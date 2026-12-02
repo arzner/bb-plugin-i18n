@@ -40,6 +40,15 @@ across the whole interface.
 | permission mode | режим доступа |
 | usage | расход |
 | limit | лимит |
+| checkout (noun: a project's copy on a machine) | рабочая копия |
+| steer (a running turn) | направить |
+| follow-up | уточнение |
+| handoff | передача |
+| queued message | сообщение в очереди |
+| toast | уведомление |
+| server move | перенос сервера |
+| desktop app | приложение для ПК |
+| safe mode (plugins) | безопасный режим |
 
 ## Git and VCS
 
