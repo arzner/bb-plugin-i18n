@@ -1,0 +1,118 @@
+# Russian glossary for bb
+
+Fixed terminology. No deviations: one English string = one Russian variant
+across the whole interface.
+
+## Core terms
+
+| English | Russian |
+|---|---|
+| thread | тред |
+| new thread | новый тред |
+| side chat | сайд-чат |
+| turn | ход |
+| project | проект |
+| environment | окружение |
+| worktree | рабочее дерево |
+| machine | машина |
+| host | хост |
+| provider | провайдер |
+| model | модель |
+| reasoning | рассуждение |
+| plugin | плагин |
+| skill | навык |
+| prompt | промпт |
+| tool | инструмент |
+| agent | агент |
+| settings | настройки |
+| automation | автоматизация |
+| workflow | воркфлоу |
+| memory | память |
+| terminal | терминал |
+| panel | панель |
+| pane | область |
+| sidebar | боковая панель |
+| composer | поле ввода |
+| timeline | лента |
+| attachment | вложение |
+| goal | цель |
+| plan | план |
+| permission mode | режим доступа |
+| usage | расход |
+| limit | лимит |
+
+## Git and VCS
+
+| English | Russian |
+|---|---|
+| commit (noun) | коммит |
+| commit (verb) | закоммитить |
+| branch | ветка |
+| merge | слияние |
+| merge (verb) | влить |
+| merge base | база слияния |
+| diff | дифф |
+| pull request | пул-реквест |
+| fork (verb) | форкнуть |
+| stash | стеш |
+| rebase | ребейз |
+| checkout | переключиться |
+
+## Actions (buttons: imperative, no period)
+
+| English | Russian |
+|---|---|
+| Send | Отправить |
+| Stop | Остановить |
+| Retry | Повторить |
+| Cancel | Отмена |
+| Close | Закрыть |
+| Delete | Удалить |
+| Remove | Убрать |
+| Rename | Переименовать |
+| Edit | Изменить |
+| Copy | Копировать |
+| Save | Сохранить |
+| Open | Открыть |
+| Create | Создать |
+| Add | Добавить |
+| Update | Обновить |
+| Install | Установить |
+| Enable | Включить |
+| Disable | Отключить |
+| Archive | В архив |
+| Unarchive | Из архива |
+| Pin | Закрепить |
+| Unpin | Открепить |
+| Search | Поиск |
+| Loading… | Загрузка… |
+| Done | Готово |
+| Failed | Ошибка |
+| Running | Выполняется |
+| Idle | Простой |
+| Unread | Непрочитанные |
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows.
+2. **Sentence case:** capitalize the first word only, the rest lowercase
+   («Новый тред», not «Новый Тред»).
+3. **Buttons and menu items use the imperative** («Удалить»), not a verbal
+   noun («Удаление»).
+4. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
+   `Loading…` → `Загрузка…`, `Sort by` → `Сортировка`.
+5. **Headings have no trailing period.** Full-sentence hints keep the period
+   if the original has one.
+6. **Shorter than the original or about the same.** A string lives in a narrow
+   button or sidebar row; prefer «Создать новый тред в этом рабочем дереве»
+   over long descriptions.
+7. **aria-label and tooltip** (context contains `aria-label`) are translated
+   the same way as the visible label of the same action.
+8. **Do not guess:** if a string is a code fragment, an icon name, a file path,
+   a technical identifier, or its meaning is unclear without context, leave
+   `ru` empty. An empty value is safe: the string simply stays English.
+9. **Informal "ты", not "Вы".** Address the user with «ты» or impersonally
+   («Нельзя удалить»; «Выберите проект» → «Выбери проект» only when the
+   original is an imperative). Prefer impersonal phrasing by default.

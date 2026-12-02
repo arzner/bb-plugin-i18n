@@ -1,185 +1,144 @@
-# Русификатор bb
+# Language · Язык · Sprache
 
-> **Происхождение.** Плагин основан на русификаторе
-> [`bb-plugin-ru`](https://github.com/nick8cyber/bb-addons/tree/main/plugins/bb-plugin-ru)
-> из репозитория [nick8cyber/bb-addons](https://github.com/nick8cyber/bb-addons)
-> и развивается отдельно с согласия автора. История коммитов оригинала
-> сохранена. Лицензия — [MIT](LICENSE).
+A [bb](https://getbb.app) plugin that translates the bb interface. Messages,
+code, diffs and whatever you type are never touched.
 
-Плагин переводит интерфейс bb на русский язык. Переписку, код, диффы и то, что
-ты печатаешь, он не трогает.
-
-```sh
-bb plugin install ./bb-plugin-ru
-```
-
-Дальше ничего настраивать не нужно: перевод включается сразу. Кнопка-глобус в
-подвале боковой панели переключает язык на месте, без перезагрузки окна.
-
-## Почему это плагин, а не языковой пакет
-
-У bb нет слоя i18n: строки зашиты в JSX, каталогов локалей нет. Поэтому перевод
-работает как контент-скрипт — обходит текстовые узлы уже отрисованного
-интерфейса и подменяет те, что **точно** совпали со словарём, а
-MutationObserver догоняет всё, что React дорисовал позже.
-
-Из этого следуют два свойства, которые стоит понимать заранее:
-
-- **Словарь неполный и всегда будет.** Сейчас в нём 3140 строк: боковая панель,
-  поле ввода, шапка и лента треда, все страницы настроек (включая горячие
-  клавиши целиком), расширения, диалоги, правая панель, описания встроенных
-  плагинов. Строку, которой в словаре нет, ты просто увидишь по-английски.
-- **Новая версия bb приносит новые строки.** Обновление bb ничего не ломает,
-  но часть подписей вернётся к английскому. Ниже — как это лечится за пять
-  минут.
-
-## Что плагин не переводит принципиально
-
-Совпадение только точное и только вне защищённых поддеревьев:
-
-| Область | Якорь в DOM |
+| Language | State |
 |---|---|
-| тела сообщений — и твои, и ответы агента | `[data-markdown-preview]`, `[data-message-column]` |
-| диффы в ленте | `[data-timeline-file-diff]` |
-| текст сообщений в очереди | `[data-queued-message-row]` |
-| код и вывод команд | `pre`, `code`, `kbd`, `samp` |
-| то, что ты печатаешь | `textarea`, `input`, `contenteditable` |
-| упоминания `@` | `[data-prompt-mention]` |
-| что угодно по твоему выбору | `[data-bb-ru-skip]` |
+| Русский | full dictionary, ~3100 strings |
+| Deutsch | in progress, not offered until the dictionary is ready |
 
-Ответ агента «Done» — это ответ агента, а не кнопка «Done». Проверено вживую:
-текст сообщений в треде побайтово одинаков при включённом и выключенном
-переводе.
+Translations come from curated dictionaries bundled with the plugin. Nothing is
+sent to a translation service, and the plugin works offline.
 
-Подсказки (`placeholder`, `aria-label`, `title`, `data-placeholder`) переводятся
-и у полей ввода — это подписи интерфейса, а не данные. Само значение поля
-остаётся неприкосновенным.
+> **Origin.** This plugin grew out of the Russian localization
+> [`bb-plugin-ru`](https://github.com/nick8cyber/bb-addons/tree/main/plugins/bb-plugin-ru)
+> by nick8cyber and is developed separately with the author's consent. The
+> original commit history is preserved. License: [MIT](LICENSE).
 
-Исключение — внутренности редактора промпта (`.ProseMirror *`, `.tiptap *`).
-Tiptap держит своё представление документа и на любую правку атрибута
-перерисовывает узел обратно: замер в живом bb показал 120 мутаций в секунду в
-бесконечном пинг-понге. Поэтому мы туда не лезем. Цена — серая подсказка
-«Ask anything.» в пустом поле ввода остаётся английской; `aria-label` самого
-редактора, который читает скринридер, переведён.
-
-## Как дорастить словарь
-
-Плагин умеет сам собирать строки, которые ему незнакомы.
+## Install
 
 ```sh
-bb plugin config ru set collectMissing true
-bb plugin reload ru
-# полистай bb, потом:
-bb ru missing --limit 50
+bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
 ```
 
-Копилка отбрасывает то, что ключом словаря быть не может: пути, kebab-case
-идентификаторы, подписи со счётчиками (`Codex · 31% 5h`) и шаблоны с
-подставленными именами. Остаётся рабочий список на перевод.
+Nothing else to set up. By default the language follows your browser
+(`auto`). Change it under **Settings → Language · Язык · Sprache**: Automatic,
+one of the languages, or English (original). The switch happens in place,
+without reloading the window, and is remembered per browser.
 
-Дальше:
+## How it works
 
-1. Добавь пары в `dict/core.json` (`{"en": "…", "ru": "…"}`).
-2. `npm run dict` — соберёт `src/dictionary.ts`.
-3. `npm run build && bb plugin reload ru`.
+bb has no i18n layer: strings are written straight into JSX. So the plugin
+works as a content script. It walks the text nodes of the rendered interface,
+replaces those that **exactly** match a dictionary key, and a
+`MutationObserver` catches whatever React renders later. Every replacement
+remembers the original, so switching back to English restores it without a
+reload.
 
-Терминология зафиксирована в [dict/GLOSSARY.md](dict/GLOSSARY.md) — thread →
-тред, worktree → рабочее дерево и так далее. Держись его: разнобой в терминах
-хуже английского оригинала.
+Two consequences worth knowing:
 
-Пустое значение `ru` — это осознанное «оставить английским». Так помечены
-строки, смысл которых без контекста непонятен.
+- **A dictionary is never complete.** A string that is not in the dictionary
+  stays English.
+- **A new bb version brings new strings.** An update breaks nothing, but some
+  labels fall back to English until the dictionary catches up.
 
-### Откуда взялся словарь
+### What is never translated
 
-`dict/src/batch*.json` — строки, извлечённые из исходников bb (JSX-текст,
-`placeholder`, `aria-label`, подписи в пропсах) и переведённые пакетно.
-`dict/core.json` — выверенные вручную значения, они перекрывают пакеты.
-Сборка склеивает всё это, раскодирует HTML-сущности (`Couldn&apos;t` → `Couldn't`,
-иначе ключ никогда не совпадёт с DOM) и сортирует.
+Matches are exact and only outside protected subtrees:
 
-## Команды
+| Area | DOM anchor |
+|---|---|
+| message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
+| diffs in the timeline | `[data-timeline-file-diff]` |
+| queued messages | `[data-queued-message-row]` |
+| code and command output | `pre`, `code`, `kbd`, `samp` |
+| what you type | `textarea`, `input`, `contenteditable` |
+| `@` mentions | `[data-prompt-mention]` |
+| anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 
-```
-bb ru stats               состояние сбора и размер копилки
-bb ru missing [--limit N] непереведённые строки, самые частые первыми
-bb ru clear               очистить копилку
-```
+An agent answering "Done" is an answer, not a "Done" button.
 
-## Аудит на русском
+Hints (`placeholder`, `aria-label`, `title`, `data-placeholder`) are translated
+on input fields too: they are interface labels, not data. The value of a field
+is never touched. The one exception is the inside of the prompt editor
+(`.ProseMirror *`, `.tiptap *`): Tiptap re-renders any attribute change, which
+would start an endless mutation loop, so the grey "Ask anything." placeholder
+stays English.
 
-Язык результатов теперь задаётся в [Advisor](../bb-plugin-advisor/README.md):
-`outputLanguage=ru` по умолчанию. Advisor добавляет языковой контракт в каждый
-запрос и проверяет ответ перед показом. При необходимости выполняется один
-ограниченный перевод с сохранением оценки, кода и команд.
+## Growing a dictionary
+
+The plugin can collect strings its dictionary does not know, per language:
 
 ```sh
-bb plugin config advisor set outputLanguage ru
+bb plugin config i18n set collectMissing true
+bb plugin reload i18n
+# use bb in the target language for a while, then:
+bb i18n missing --locale ru --limit 50
 ```
 
-`outputLanguage=auto` отключает эту обработку. Прежний переключатель
-`ru.advisorRussian` устарел и больше не внедряет инструкции в сессии.
-Перевод интерфейса по-прежнему работает независимо от языка review.
+The collection skips what cannot be a dictionary key: paths, kebab-case
+identifiers, labels with counters (`Codex · 31% 5h`) and templates with names
+filled in.
 
-## Разработка
+Then:
+
+1. Add pairs to `dict/<lang>/core.json`, e.g. `{"en": "…", "ru": "…"}`.
+2. `npm run dict` rebuilds `src/dictionaries/`.
+3. `npm run build && bb plugin reload i18n`.
+
+Each language has its terminology fixed in `dict/<lang>/GLOSSARY.md`
+(thread → тред, worktree → рабочее дерево, …). Stick to it: inconsistent terms
+are worse than the English original.
+
+An empty translation means "keep English on purpose". It marks strings whose
+meaning is unclear without context.
+
+`dict/exclude.json` is shared by all languages. It lists English fragments of
+sentences that bb splits with a link or inline code: translating such a piece
+alone gives a half-English sentence, so it stays English.
+
+### Adding a language
+
+1. Create `dict/<code>/core.json` (`[]` to start) and `dict/<code>/GLOSSARY.md`.
+2. Add the code and its native name to `src/locale.ts` and a message catalog to
+   `src/messages.ts`.
+3. `npm run dict`. A language appears in the settings once its dictionary has
+   strings.
+
+## Commands
+
+```
+bb i18n stats [--locale L]               collecting state and collection size
+bb i18n missing [--locale L] [--limit N] untranslated strings, most frequent first
+bb i18n clear [--locale L]               clear the collection
+```
+
+All commands accept `--json`.
+
+## Development
 
 ```sh
 npm install
-npm test          # 64 теста: чистая логика, DOM в jsdom, бэкенд на харнессе SDK
+npm test          # pure logic, DOM in jsdom, backend on the SDK harness
 npm run typecheck
+npm run dict      # rebuild src/dictionaries/ from dict/
 npm run build
 ```
 
-Устройство: `src/translate.ts` — чистые правила (что переводить, что не
-трогать), `src/translator.ts` — работа с живым DOM и откат, `src/runtime.ts` —
-общее состояние фронтенда, `server.ts` — копилка и CLI, `app.tsx` —
-контент-скрипт, раздел настроек, кнопка переключения.
+Layout: `src/translate.ts` holds the pure rules (what to translate, what to
+leave alone), `src/translator.ts` works with the live DOM and reverts,
+`src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
+state, `src/messages.ts` holds the plugin's own texts, `server.ts` is the
+collection and the CLI, `app.tsx` is the content script and the settings
+section.
 
-## Сколько переведено
+## Known limitations
 
-Замер `node tools/coverage.mjs` по полному набору из 20 маршрутов (главная, все
-16 разделов настроек, расширения, навыки, автоматизации — список в самом
-скрипте):
-
-```
-ИТОГО узлов: EN 758, RU 2031 → покрытие 72.8%
-```
-
-Цифра 73% занижена тем, что в остатке почти всё — не пропущенный перевод:
-
-| Английских узлов | Что это |
-|---|---|
-| ~460 | имена плагинов и продуктов: Agent Proxy, Dispatch, Codex, Claude Code, Advisor… В боковой панели настроек этот список повторяется на каждой из 20 страниц, отсюда и вес. Имена собственные не переводятся. |
-| ~150 | идентификаторы проектов (`proj_…`) в списках тредов и автоматизаций — данные |
-| ~60 | динамика: даты, счётчики, «2m ago», «Nov 6, 1:55 AM» |
-| ~40 | описания сторонних плагинов и навыков из каталога и реестра — данные, приходящие с сервера каталога, а не текст bb |
-| ~20 | обрывки фраз, разрезанных ссылкой или inline-кодом (см. `dict/exclude.json`), и предложения длиннее MAX_STRING_LENGTH — оставлены английскими осознанно |
-| ~25 | пользовательские данные: названия тредов и машин, бейджи |
-
-То есть **из переводимого текста bb переведено ~99%**; собственно непереведённых
-подписей интерфейса в остатке практически нет.
-
-Две оговорки, чтобы цифру можно было проверять, а не верить:
-
-- считаются **узлы, а не различные строки**, поэтому длинная однообразная
-  страница весит больше короткой: `/settings/keyboard` даёт 365 русских узлов из
-  2031. Смотри разбивку по маршрутам в выводе скрипта.
-- на страницах каталога плагинов и реестра навыков доля английского выше (50%):
-  там основной текст — присланные каталогом описания сторонних расширений.
-
-## Известные ограничения
-
-- Фраза, разрезанная ссылкой или inline-кодом на несколько текстовых узлов,
-  переводится только по частям, а это даёт полуанглийскую строку в неверном
-  падеже. Такие куски занесены в `dict/exclude.json` и остаются английскими
-  целиком — это осознанный выбор в пользу читаемости. Тест
-  `src/dictionary.test.ts` не даёт им вернуться в словарь при следующем
-  пакетном переводе.
-- Подписи, собранные из шаблона с подставленным именем («Fork *имя навыка*
-  into a new bb skill»), словарём не покрываются никак.
-- Перевод живёт в DOM, поэтому исчезает при перезагрузке окна на миг раньше,
-  чем применяется снова.
-- Подсказка в пустом поле ввода промпта остаётся английской — см. выше про
-  Tiptap. Проверено, что при включённом плагине приложение не производит ни
-  одной лишней мутации DOM в устоявшемся интерфейсе (замер на четырёх
-  экранах: 0 против 0 с выключенным плагином).
+- A sentence split by a link or inline code into several text nodes can only
+  be translated piece by piece. Such pieces are listed in `dict/exclude.json`
+  and stay English as a whole, on purpose.
+- Labels built from a template with a name filled in ("Fork *skill name* into a
+  new bb skill") cannot be covered by an exact-match dictionary.
+- The translation lives in the DOM, so on a window reload it disappears for a
+  moment before it is applied again.

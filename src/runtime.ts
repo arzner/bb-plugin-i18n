@@ -1,38 +1,63 @@
 /**
- * Общее состояние фронтенда плагина.
+ * Shared frontend state of the plugin.
  *
- * Контент-скрипт и React-слоты живут в одном бандле и в одном окне, поэтому
- * переключатель в настройках и кнопка в подвале боковой панели управляют одним и
- * тем же переводчиком через этот модуль — без похода на сервер.
+ * The content script and the React slots live in one bundle and one window, so
+ * the settings section drives the same translator through this module, without
+ * a round trip to the server.
  */
 
-import { DICTIONARY, DICTIONARY_SIZE } from "./dictionary.js";
+import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
+import {
+  DEFAULT_PREFERENCE,
+  isPreference,
+  resolveLocale,
+  type LanguagePreference,
+  type Locale,
+} from "./locale.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 
-const ENABLED_KEY = "bb-plugin-ru:enabled";
-const RPC_BASE = "/api/v1/plugins/ru/rpc";
+const PREFERENCE_KEY = "bb-plugin-i18n:language";
+const RPC_BASE = "/api/v1/plugins/i18n/rpc";
 
+let mounted = false;
 let translator: Translator | null = null;
+let activeLocale: Locale | null = null;
 let collecting = false;
 const listeners = new Set<() => void>();
 
-export { DICTIONARY_SIZE };
+export { DICTIONARY_SIZES };
 
-export function isEnabled(): boolean {
+export function getPreference(): LanguagePreference {
   try {
-    // По умолчанию плагин включён: его для этого и ставят.
-    return window.localStorage.getItem(ENABLED_KEY) !== "off";
+    const stored = window.localStorage.getItem(PREFERENCE_KEY);
+    return isPreference(stored) ? stored : DEFAULT_PREFERENCE;
   } catch {
-    return true;
+    return DEFAULT_PREFERENCE;
   }
 }
 
-function persist(enabled: boolean): void {
+function persist(preference: LanguagePreference): void {
   try {
-    window.localStorage.setItem(ENABLED_KEY, enabled ? "on" : "off");
+    window.localStorage.setItem(PREFERENCE_KEY, preference);
   } catch {
-    // Приватный режим без localStorage — переключатель просто не запомнится.
+    // Private mode without localStorage: the choice just is not remembered.
   }
+}
+
+function browserLanguages(): readonly string[] {
+  if (typeof navigator === "undefined") return [];
+  if (navigator.languages.length > 0) return navigator.languages;
+  return navigator.language ? [navigator.language] : [];
+}
+
+/** The language `auto` resolves to in this browser, or `null` for English. */
+export function autoLocale(): Locale | null {
+  return resolveLocale("auto", browserLanguages());
+}
+
+/** The language bb is translated into right now, or `null` for English. */
+export function getActiveLocale(): Locale | null {
+  return activeLocale;
 }
 
 export function subscribe(listener: () => void): () => void {
@@ -45,9 +70,9 @@ function notify(): void {
 }
 
 /**
- * Ответ сервера про сбор приходит уже после того, как раздел настроек
- * отрисовался, поэтому смену состояния надо объявить — иначе страница до конца
- * жизни окна показывает «сбор выключен».
+ * The server's answer about collecting arrives after the settings section has
+ * rendered, so the change has to be announced; otherwise the page shows
+ * "collecting is off" for the lifetime of the window.
  */
 function applyCollecting(next: boolean): void {
   const changed = collecting !== next;
@@ -72,55 +97,65 @@ async function callRpc<T>(method: string, input: unknown): Promise<T | null> {
   }
 }
 
-/** Создаёт переводчик и, если плагин включён, сразу применяет перевод. */
+/**
+ * Puts the translator in line with the preference: reverts the old language
+ * (if any) and applies the new one. Switching never needs a window reload.
+ */
+function apply(preference: LanguagePreference): void {
+  const next = resolveLocale(preference, browserLanguages());
+  if (next === activeLocale && (next === null || translator !== null)) return;
+
+  translator?.stop();
+  translator = null;
+  activeLocale = next;
+
+  if (next !== null) {
+    const locale = next;
+    translator = new Translator({
+      dictionary: DICTIONARIES[locale],
+      collectMissing: collecting,
+      onMissing: (keys) => {
+        void callRpc<{ accepted: number; collecting: boolean }>("reportMissing", {
+          locale,
+          strings: [...keys].slice(0, 200),
+        }).then((result) => {
+          if (result === null) return;
+          // The server owns the collecting switch: turned off there, we stop.
+          applyCollecting(result.collecting);
+        });
+      },
+    });
+    translator.start();
+  }
+}
+
+/** Creates the translator and applies the saved language right away. */
 export function mount(): () => void {
-  translator = new Translator({
-    dictionary: DICTIONARY,
-    collectMissing: collecting,
-    onMissing: (keys) => {
-      void callRpc<{ accepted: number; collecting: boolean }>("reportMissing", {
-        strings: [...keys].slice(0, 200),
-      }).then((result) => {
-        if (result === null) return;
-        // Сервер — источник истины про сбор: выключили в настройках — молчим.
-        applyCollecting(result.collecting);
-      });
+  mounted = true;
+
+  void callRpc<{ collecting: boolean; missingCount: number }>("status", null).then(
+    (status) => {
+      if (status !== null) applyCollecting(status.collecting);
     },
-  });
+  );
 
-  void callRpc<{ collecting: boolean; missingCount: number }>(
-    "status",
-    null,
-  ).then((status) => {
-    if (status !== null) applyCollecting(status.collecting);
-  });
-
-  if (isEnabled()) translator.start();
+  apply(getPreference());
   notify();
 
   return () => {
+    mounted = false;
     translator?.stop();
     translator = null;
+    activeLocale = null;
     notify();
   };
 }
 
-/** Включает или выключает перевод немедленно, без перезагрузки окна. */
-export function setEnabled(enabled: boolean): void {
-  persist(enabled);
-  if (translator === null) {
-    notify();
-    return;
-  }
-  if (enabled) translator.start();
-  else translator.stop();
+/** Changes the language immediately, without reloading the window. */
+export function setPreference(preference: LanguagePreference): void {
+  persist(preference);
+  if (mounted) apply(preference);
   notify();
-}
-
-export function toggle(): boolean {
-  const next = !isEnabled();
-  setEnabled(next);
-  return next;
 }
 
 export function stats(): TranslatorStats | null {
@@ -132,20 +167,21 @@ export function isCollecting(): boolean {
 }
 
 export interface MissingRow {
+  locale: string;
   text: string;
   count: number;
   firstSeenAt: string;
   lastSeenAt: string;
 }
 
-export function fetchMissing(limit: number): Promise<MissingRow[]> {
-  return callRpc<{ rows: MissingRow[] }>("listMissing", { limit }).then(
+export function fetchMissing(locale: Locale, limit: number): Promise<MissingRow[]> {
+  return callRpc<{ rows: MissingRow[] }>("listMissing", { locale, limit }).then(
     (result) => result?.rows ?? [],
   );
 }
 
-export function clearMissing(): Promise<number> {
-  return callRpc<{ removed: number }>("clearMissing", null).then(
+export function clearMissing(locale: Locale): Promise<number> {
+  return callRpc<{ removed: number }>("clearMissing", { locale }).then(
     (result) => result?.removed ?? 0,
   );
 }

@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+
+import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
+import { isPreference, LOCALES, NATIVE_NAMES, resolveLocale, type Locale } from "./locale.js";
+
+const BOTH: readonly Locale[] = ["ru", "de"];
+
+describe("resolveLocale", () => {
+  it("returns English for off, whatever the browser says", () => {
+    expect(resolveLocale("off", ["ru-RU"], BOTH)).toBeNull();
+  });
+
+  it("forces the chosen language", () => {
+    expect(resolveLocale("de", ["ru-RU", "en"], BOTH)).toBe("de");
+    expect(resolveLocale("ru", [], BOTH)).toBe("ru");
+  });
+
+  it("follows the first supported browser language on auto", () => {
+    expect(resolveLocale("auto", ["ru-RU", "en-US"], BOTH)).toBe("ru");
+    expect(resolveLocale("auto", ["de-AT", "ru"], BOTH)).toBe("de");
+    expect(resolveLocale("auto", ["fr-FR", "de-DE"], BOTH)).toBe("de");
+    expect(resolveLocale("auto", ["ru_RU"], BOTH)).toBe("ru");
+  });
+
+  it("keeps English when English comes first", () => {
+    expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
+  });
+
+  it("keeps English when no language is supported", () => {
+    expect(resolveLocale("auto", ["fr", "ja"], BOTH)).toBeNull();
+    expect(resolveLocale("auto", [], BOTH)).toBeNull();
+  });
+});
+
+describe("preferences", () => {
+  it("accepts auto, off and supported languages only", () => {
+    expect(isPreference("auto")).toBe(true);
+    expect(isPreference("off")).toBe(true);
+    for (const code of LOCALES) expect(isPreference(code)).toBe(true);
+    expect(isPreference("fr")).toBe(false);
+    expect(isPreference(null)).toBe(false);
+  });
+
+  it("offers exactly the languages whose dictionary has strings", () => {
+    const filled = Object.keys(DICTIONARIES).filter(
+      (code) => DICTIONARY_SIZES[code as Locale] > 0,
+    );
+    expect([...LOCALES].sort()).toEqual(filled.sort());
+    for (const code of Object.keys(DICTIONARIES)) {
+      expect(NATIVE_NAMES[code as Locale]).toBeTruthy();
+    }
+  });
+
+  it("never resolves to a language that is not offered", () => {
+    expect(resolveLocale("de", [], ["ru"])).toBeNull();
+    expect(resolveLocale("auto", ["de-DE", "ru"], ["ru"])).toBe("ru");
+  });
+});

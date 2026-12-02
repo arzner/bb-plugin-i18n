@@ -1,12 +1,13 @@
 /**
- * Подмена подписей интерфейса в живом DOM приложения bb.
+ * Swaps interface labels in the live DOM of the bb app.
  *
- * У bb нет слоя i18n: строки зашиты в JSX. Поэтому русификатор работает как
- * контент-скрипт — обходит текстовые узлы и переводит те, что точно совпали со
- * словарём, а MutationObserver догоняет всё, что React отрисовал позже.
+ * bb has no i18n layer: strings are written straight into JSX. So the plugin
+ * works as a content script: it walks text nodes and translates those that
+ * exactly match the dictionary, and a MutationObserver catches whatever React
+ * renders later.
  *
- * Каждая подмена запоминает оригинал, поэтому `revert()` возвращает интерфейс к
- * английскому без перезагрузки окна.
+ * Every swap remembers the original, so `revert()` brings the interface back
+ * to English without reloading the window.
  */
 
 import {
@@ -18,23 +19,23 @@ import {
 } from "./translate.js";
 
 export interface TranslatorStats {
-  /** Сколько текстовых узлов сейчас держат русский текст. */
+  /** How many text nodes hold translated text right now. */
   readonly textNodes: number;
-  /** Сколько атрибутов сейчас держат русский текст. */
+  /** How many attributes hold translated text right now. */
   readonly attributes: number;
-  /** Сколько уникальных строк словарь не знает (если сбор включён). */
+  /** How many unique strings the dictionary does not know (when collecting). */
   readonly missing: number;
 }
 
 export interface TranslatorOptions {
   dictionary: Readonly<Record<string, string>>;
-  /** Корень наблюдения; по умолчанию `document.body`. */
+  /** Root to observe; `document.body` by default. */
   root?: Element;
-  /** Собирать строки, которых нет в словаре. */
+  /** Collect strings that are not in the dictionary. */
   collectMissing?: boolean;
-  /** Пачка новых непереведённых строк — не чаще раза в `flushDelayMs`. */
+  /** A batch of new untranslated strings, at most once per `flushDelayMs`. */
   onMissing?: (keys: readonly string[]) => void;
-  /** Задержка отправки копилки, мс. */
+  /** Delay before a batch of untranslated strings is sent, ms. */
   flushDelayMs?: number;
 }
 
@@ -51,7 +52,7 @@ export class Translator {
   private enabled = false;
   private observer: MutationObserver | null = null;
 
-  /** Что мы записали сами: защита от повторной обработки и от циклов. */
+  /** What we wrote ourselves: guards against reprocessing and loops. */
   private readonly writtenText = new WeakMap<Text, string>();
   private readonly originalText = new WeakMap<Text, string>();
   private readonly touchedText = new Set<Text>();
@@ -101,7 +102,7 @@ export class Translator {
     this.collectMissing = collect;
   }
 
-  /** Включает перевод: разовый проход по документу плюс наблюдение. */
+  /** Turns translation on: one pass over the document plus observation. */
   start(): void {
     if (this.enabled) return;
     this.enabled = true;
@@ -130,7 +131,7 @@ export class Translator {
     });
   }
 
-  /** Выключает перевод и возвращает английские подписи на место. */
+  /** Turns translation off and puts the English labels back. */
   stop(): void {
     this.observer?.disconnect();
     this.observer = null;
@@ -143,7 +144,7 @@ export class Translator {
     this.revert();
   }
 
-  /** Немедленно обрабатывает отложенную очередь (нужно тестам). */
+  /** Processes the pending queue immediately (used by tests). */
   flush(): void {
     this.cancelFlush();
     const queued = this.queue;
@@ -187,8 +188,8 @@ export class Translator {
     if (node.nodeType !== Node.ELEMENT_NODE) return;
 
     const element = node as Element;
-    // Слабая граница: внутри поля ввода ещё есть что переводить (подсказки),
-    // а его содержимое отсечёт проверка каждого текстового узла.
+    // A weak boundary: inside an input there are still hints to translate,
+    // and its content is cut off by the check on every text node.
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
 
     this.translateAttributes(element);
@@ -217,7 +218,7 @@ export class Translator {
   }
 
   private translateTextNode(node: Text): void {
-    // Уже наша строка и с тех пор не менялась — работы нет.
+    // Our own string, unchanged since: nothing to do.
     if (this.writtenText.get(node) === node.data) return;
     if (node.parentElement === null) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
@@ -271,12 +272,12 @@ export class Translator {
     }
   }
 
-  /** Возвращает оригинальные подписи всем узлам, которые мы меняли. */
+  /** Restores the original labels of every node we changed. */
   revert(): void {
     for (const node of this.touchedText) {
       const original = this.originalText.get(node);
       if (original === undefined) continue;
-      // Если поверх нашей строки уже написал кто-то другой — не мешаем ему.
+      // If someone else wrote over our string since, leave theirs alone.
       if (node.data === this.writtenText.get(node)) node.data = original;
       this.writtenText.delete(node);
       this.originalText.delete(node);
@@ -300,7 +301,7 @@ export class Translator {
     this.touchedAttributes.clear();
   }
 
-  /** Непереведённые строки, самые частые первыми. */
+  /** Untranslated strings, most frequent first. */
   missingStrings(limit = 100): readonly { text: string; count: number }[] {
     return [...this.missing.entries()]
       .map(([text, count]) => ({ text, count }))
@@ -336,8 +337,9 @@ export class Translator {
   }
 
   /**
-   * Множество тронутых узлов держит на них сильные ссылки — иначе нечего было бы
-   * возвращать при выключении. Отсоединённые от документа узлы отпускаем.
+   * The set of touched nodes holds strong references to them, otherwise there
+   * would be nothing to restore on turn-off. Nodes detached from the document
+   * are released.
    */
   private pruneTouched(): void {
     if (this.touchedText.size > TOUCHED_PRUNE_THRESHOLD) {
