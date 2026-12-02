@@ -1,28 +1,27 @@
-# Glossar: bb auf Deutsch
+# German glossary for bb
 
-> **ENTWURF.** Noch nicht von einer Muttersprachlerin / einem Muttersprachler
-> geprüft. Offene Fragen stehen am Ende. Solange das Wörterbuch leer ist, bietet
-> das Plugin Deutsch nicht an.
+> **DRAFT.** Not yet reviewed by a native speaker. Open questions are at the
+> end. While the dictionary is empty, the plugin does not offer German.
 
-Einheitliche Terminologie: ein englischer Begriff = eine deutsche Entsprechung
-in der gesamten Oberfläche.
+Fixed terminology: one English term = one German equivalent across the whole
+interface.
 
-## Grundbegriffe
+## Core terms
 
-| English | Deutsch | Anmerkung |
+| English | German | Note |
 |---|---|---|
-| thread | Thread | etabliert in Entwickler-Tools; „Unterhaltung“ wäre zu lang |
+| thread | Thread | established in developer tools; „Unterhaltung“ would be too long |
 | new thread | Neuer Thread | |
 | side chat | Nebenchat | |
 | turn | Runde | |
 | project | Projekt | |
 | environment | Umgebung | |
-| worktree | Worktree | Git-Begriff, nicht übersetzen |
+| worktree | Worktree | Git term, not translated |
 | machine | Rechner | |
 | host | Host | |
 | provider | Anbieter | |
 | model | Modell | |
-| reasoning | Reasoning | offen: „Denkaufwand“? |
+| reasoning | Reasoning | open: „Denkaufwand“? |
 | plugin | Plugin | |
 | skill | Skill | |
 | prompt | Prompt | |
@@ -31,7 +30,7 @@ in der gesamten Oberfläche.
 | settings | Einstellungen | |
 | automation | Automatisierung | |
 | workflow | Workflow | |
-| memory | Gedächtnis | offen: „Speicher“ ist mehrdeutig |
+| memory | Gedächtnis | open: „Speicher“ is ambiguous |
 | terminal | Terminal | |
 | panel | Bereich | |
 | pane | Bereich | |
@@ -47,27 +46,27 @@ in der gesamten Oberfläche.
 
 ## Git
 
-Git-Begriffe bleiben überwiegend englisch, wie in deutschsprachigen
-Entwicklerteams üblich.
+Git terms mostly stay English, as is common in German-speaking developer
+teams.
 
-| English | Deutsch |
+| English | German |
 |---|---|
-| commit (Subst.) | Commit |
-| commit (Verb) | committen |
+| commit (noun) | Commit |
+| commit (verb) | committen |
 | branch | Branch |
-| merge (Subst.) | Merge |
-| merge (Verb) | mergen |
+| merge (noun) | Merge |
+| merge (verb) | mergen |
 | merge base | Merge-Basis |
 | diff | Diff |
 | pull request | Pull Request |
-| fork (Verb) | forken |
+| fork (verb) | forken |
 | stash | Stash |
 | rebase | Rebase |
 | checkout | auschecken |
 
-## Aktionen (Schaltflächen: Infinitiv, ohne Punkt)
+## Actions (buttons: infinitive, no period)
 
-| English | Deutsch |
+| English | German |
 |---|---|
 | Send | Senden |
 | Stop | Stoppen |
@@ -99,32 +98,31 @@ Entwicklerteams üblich.
 | Idle | Inaktiv |
 | Unread | Ungelesen |
 
-## Regeln
+## Rules
 
-1. **Eigennamen nicht übersetzen:** BB, bb, Codex, Claude Code, Claude, Cursor,
-   Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty, Mermaid,
-   Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows.
-2. **Schaltflächen und Menüpunkte im Infinitiv** („Löschen“), nicht als
-   Substantiv („Löschung“).
-3. **Satzzeichen am Ende wie im Original:** `…`, `:`, `?`, `!`, Pfeile.
-4. **Länge:** Deutsch ist im Schnitt 20–35 % länger als Englisch. In
-   Schaltflächen, Menüs und der Seitenleiste die kürzeste korrekte Variante
-   wählen; jede neue Zeichenkette wird in der laufenden Oberfläche auf
-   Abschneiden geprüft.
-5. **Komposita mit englischen Begriffen** mit Bindestrich: „Plugin-Einstellungen“,
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows.
+2. **Buttons and menu items use the infinitive** („Löschen“), not a noun
+   („Löschung“).
+3. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
+4. **Length:** German is on average 20–35 % longer than English. In buttons,
+   menus and the sidebar pick the shortest correct variant; every new string is
+   checked for truncation in the running interface.
+5. **Compounds with English terms** take a hyphen: „Plugin-Einstellungen“,
    „Git-Status“, „Worktree-Pfad“.
-6. **aria-label und Tooltip** genauso übersetzen wie die sichtbare Beschriftung
-   derselben Aktion.
-7. **Nicht raten:** Ist eine Zeichenkette ein Code-Fragment, ein Bezeichner oder
-   ohne Kontext unverständlich, bleibt `de` leer. Leer ist sicher: die
-   Zeichenkette bleibt englisch.
-8. **Anrede:** neutral formulieren, wo es geht („Datei auswählen“ statt „Wähle
-   eine Datei“ / „Wählen Sie eine Datei“). Siehe offene Frage 1.
+6. **aria-label and tooltip** are translated the same way as the visible label
+   of the same action.
+7. **Do not guess:** if a string is a code fragment, an identifier, or unclear
+   without context, leave `de` empty. Empty is safe: the string stays English.
+8. **Form of address:** phrase neutrally where possible („Datei auswählen“
+   rather than „Wähle eine Datei“ / „Wählen Sie eine Datei“). See open
+   question 1.
 
-## Offene Fragen
+## Open questions
 
-1. **du oder Sie**, wo eine neutrale Formulierung nicht möglich ist? Die
-   russische Übersetzung duzt („ты“); viele deutsche Entwickler-Tools siezen.
-2. „Thread“ oder „Unterhaltung“? Entwurf: „Thread“.
-3. „memory“: „Gedächtnis“ oder „Erinnerungen“?
-4. „reasoning“: „Reasoning“ oder „Denkaufwand“?
+1. **du or Sie** where neutral phrasing is impossible? The Russian translation
+   uses the informal «ты»; many German developer tools use „Sie“.
+2. „Thread“ or „Unterhaltung“? Draft: „Thread“.
+3. „memory“: „Gedächtnis“ or „Erinnerungen“?
+4. „reasoning“: „Reasoning“ or „Denkaufwand“?

@@ -4,10 +4,10 @@ import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
 import { normalizeKey } from "./translate.js";
 
 /**
- * Слова, с которых начинается кусок предложения, а не самостоятельная подпись.
- * Такой ключ означает, что в словарь просочился текст ссылки или хвост фразы,
- * разрезанной тегом: точная подмена даст полуанглийскую строку в неверном
- * падеже («configured from его страницу настроек»).
+ * Words that start a piece of a sentence rather than a standalone label. Such a
+ * key means link text or the tail of a sentence split by a tag leaked into the
+ * dictionary: an exact swap would give a half-English string in the wrong
+ * grammatical case ("configured from его страницу настроек").
  */
 const FRAGMENT_STARTERS = new Set([
   "its",

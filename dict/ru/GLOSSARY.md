@@ -1,11 +1,11 @@
-# Глоссарий русификатора bb
+# Russian glossary for bb
 
-Единая терминология. Отклоняться нельзя: одна английская строка = один русский
-вариант во всём интерфейсе.
+Fixed terminology. No deviations: one English string = one Russian variant
+across the whole interface.
 
-## Базовые термины
+## Core terms
 
-| English | Русский |
+| English | Russian |
 |---|---|
 | thread | тред |
 | new thread | новый тред |
@@ -41,26 +41,26 @@
 | usage | расход |
 | limit | лимит |
 
-## Git и VCS
+## Git and VCS
 
-| English | Русский |
+| English | Russian |
 |---|---|
-| commit (сущ.) | коммит |
-| commit (глаг.) | закоммитить |
+| commit (noun) | коммит |
+| commit (verb) | закоммитить |
 | branch | ветка |
 | merge | слияние |
-| merge (глаг.) | влить |
+| merge (verb) | влить |
 | merge base | база слияния |
 | diff | дифф |
 | pull request | пул-реквест |
-| fork (глаг.) | форкнуть |
+| fork (verb) | форкнуть |
 | stash | стеш |
 | rebase | ребейз |
 | checkout | переключиться |
 
-## Действия (кнопки — императив, без точки)
+## Actions (buttons: imperative, no period)
 
-| English | Русский |
+| English | Russian |
 |---|---|
 | Send | Отправить |
 | Stop | Остановить |
@@ -92,27 +92,27 @@
 | Idle | Простой |
 | Unread | Непрочитанные |
 
-## Правила
+## Rules
 
-1. **Не переводить имена собственные:** BB, bb, Codex, Claude Code, Claude,
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
    Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
    Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows.
-2. **Регистр как в оригинале по смыслу:** первое слово с заглавной, остальные
-   строчные («Новый тред», не «Новый Тред»).
-3. **Кнопки и пункты меню — императив** («Удалить»), не отглагольное
-   существительное («Удаление»).
-4. **Сохранять концевые символы** оригинала: `…`, `:`, `?`, `!`, стрелки.
+2. **Sentence case:** capitalize the first word only, the rest lowercase
+   («Новый тред», not «Новый Тред»).
+3. **Buttons and menu items use the imperative** («Удалить»), not a verbal
+   noun («Удаление»).
+4. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
    `Loading…` → `Загрузка…`, `Sort by` → `Сортировка`.
-5. **Заголовки без точки в конце.** Полные предложения-подсказки — с точкой,
-   если она есть в оригинале.
-6. **Короче оригинала или примерно так же.** Строка живёт в узкой кнопке или
-   строке боковой панели; «Создать новый тред в этом рабочем дереве» вместо
-   развёрнутых описаний.
-7. **aria-label и tooltip** (context содержит `aria-label`) переводим так же,
-   как видимую надпись того же действия.
-8. **Не выдумывать:** если строка — фрагмент кода, имя иконки, путь к файлу,
-   технический идентификатор или её смысл без контекста непонятен, оставь
-   `ru` пустым. Пустое значение безопасно: строка просто останется английской.
-9. **Ты, а не Вы.** Обращение на «ты» или безличное («Нельзя удалить»,
-   «Выберите проект» → «Выбери проект» только если в оригинале императив).
-   По умолчанию предпочитай безличные формулировки.
+5. **Headings have no trailing period.** Full-sentence hints keep the period
+   if the original has one.
+6. **Shorter than the original or about the same.** A string lives in a narrow
+   button or sidebar row; prefer «Создать новый тред в этом рабочем дереве»
+   over long descriptions.
+7. **aria-label and tooltip** (context contains `aria-label`) are translated
+   the same way as the visible label of the same action.
+8. **Do not guess:** if a string is a code fragment, an icon name, a file path,
+   a technical identifier, or its meaning is unclear without context, leave
+   `ru` empty. An empty value is safe: the string simply stays English.
+9. **Informal "ты", not "Вы".** Address the user with «ты» or impersonally
+   («Нельзя удалить»; «Выберите проект» → «Выбери проект» only when the
+   original is an imperative). Prefer impersonal phrasing by default.

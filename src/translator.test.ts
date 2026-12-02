@@ -36,43 +36,43 @@ function start(
   return translator;
 }
 
-describe("перевод подписей", () => {
-  it("переводит текстовые узлы интерфейса", () => {
+describe("translating labels", () => {
+  it("translates interface text nodes", () => {
     html(`<button>Settings</button><span> New thread </span>`);
     start();
     expect(root.querySelector("button")?.textContent).toBe("Настройки");
     expect(root.querySelector("span")?.textContent).toBe(" Новый тред ");
   });
 
-  it("переводит placeholder, aria-label и title", () => {
+  it("translates placeholder, aria-label and title", () => {
     html(
       `<input placeholder="Search files" aria-label="Send" />` +
         `<a title="Settings" href="#">x</a>`,
     );
     start();
     const input = root.querySelector("input")!;
-    // Подсказка поля ввода — подпись интерфейса, её переводим…
+    // An input hint is an interface label, so it is translated…
     expect(input.getAttribute("placeholder")).toBe("Поиск файлов");
     expect(input.getAttribute("aria-label")).toBe("Отправить");
     expect(root.querySelector("a")?.getAttribute("title")).toBe("Настройки");
   });
 
-  it("переводит подсказку поля, но не его содержимое", () => {
+  it("translates an input hint but not its value", () => {
     html(`<textarea placeholder="Search files">New thread</textarea>`);
     start();
     const textarea = root.querySelector("textarea")!;
-    // …а вот значение поля — это то, что печатает человек.
+    // …while the value is what a person types.
     expect(textarea.getAttribute("placeholder")).toBe("Поиск файлов");
     expect(textarea.textContent).toBe("New thread");
   });
 
-  it("не переводит подсказки внутри переписки", () => {
+  it("does not translate hints inside the conversation", () => {
     html(`<div data-message-column=""><a title="Settings" href="#">x</a></div>`);
     start();
     expect(root.querySelector("a")?.getAttribute("title")).toBe("Settings");
   });
 
-  it("переводит подсказки у обычных элементов", () => {
+  it("translates hints on ordinary elements", () => {
     html(`<div aria-label="Search files"><button title="Send">go</button></div>`);
     start();
     expect(root.querySelector("div")?.getAttribute("aria-label")).toBe(
@@ -84,14 +84,14 @@ describe("перевод подписей", () => {
   });
 });
 
-describe("защищённые области", () => {
-  it("не трогает тела сообщений переписки", () => {
+describe("protected areas", () => {
+  it("leaves message bodies alone", () => {
     html(`<div data-message-column=""><p>Settings</p></div>`);
     start();
     expect(root.querySelector("p")?.textContent).toBe("Settings");
   });
 
-  it("не трогает код, поля ввода и редактируемый текст", () => {
+  it("leaves code, inputs and editable text alone", () => {
     html(
       `<pre>Settings</pre><code>Send</code>` +
         `<textarea>Settings</textarea>` +
@@ -105,19 +105,19 @@ describe("защищённые области", () => {
     expect(
       root.querySelector('[contenteditable="true"]')?.textContent,
     ).toBe("New thread");
-    // contenteditable="false" — обычный текст, его переводим.
+    // contenteditable="false" is ordinary text, so it is translated.
     expect(
       root.querySelector('[contenteditable="false"]')?.textContent,
     ).toBe("Новый тред");
   });
 
-  it("уважает явный отказ через data-bb-ru-skip", () => {
+  it("respects an explicit opt-out via data-bb-ru-skip", () => {
     html(`<div data-bb-ru-skip=""><span>Settings</span></div>`);
     start();
     expect(root.querySelector("span")?.textContent).toBe("Settings");
   });
 
-  it("уважает явный отказ через data-bb-i18n-skip", () => {
+  it("respects an explicit opt-out via data-bb-i18n-skip", () => {
     html(`<div data-bb-i18n-skip=""><span title="Settings">Settings</span></div>`);
     start();
     expect(root.querySelector("span")?.textContent).toBe("Settings");
@@ -125,8 +125,8 @@ describe("защищённые области", () => {
   });
 });
 
-describe("догоняющий перевод", () => {
-  it("переводит то, что React дорисовал позже", async () => {
+describe("catching up with later renders", () => {
+  it("translates what React renders later", async () => {
     html(`<div id="host"></div>`);
     start();
     const host = root.querySelector("#host")!;
@@ -138,7 +138,7 @@ describe("догоняющий перевод", () => {
     });
   });
 
-  it("переводит заново, если React вернул английский текст", async () => {
+  it("translates again when React puts English back", async () => {
     html(`<button>Send</button>`);
     start();
     const button = root.querySelector("button")!;
@@ -150,7 +150,7 @@ describe("догоняющий перевод", () => {
     });
   });
 
-  it("не зацикливается на собственных записях", async () => {
+  it("does not loop on its own writes", async () => {
     html(`<button>Send</button>`);
     const instance = start();
     const spy = vi.spyOn(instance as unknown as { revert: () => void }, "revert");
@@ -160,8 +160,8 @@ describe("догоняющий перевод", () => {
   });
 });
 
-describe("возврат к английскому", () => {
-  it("восстанавливает текст и атрибуты при выключении", () => {
+describe("reverting to English", () => {
+  it("restores text and attributes on turn-off", () => {
     html(`<button title="Send">Settings</button>`);
     const instance = start();
     expect(root.querySelector("button")?.textContent).toBe("Настройки");
@@ -174,7 +174,7 @@ describe("возврат к английскому", () => {
     expect(button.getAttribute("title")).toBe("Send");
   });
 
-  it("не перетирает текст, который после нас изменил кто-то другой", () => {
+  it("does not overwrite text someone else changed after us", () => {
     html(`<button>Settings</button>`);
     const instance = start();
     const node = root.querySelector("button")!.firstChild!;
@@ -187,27 +187,27 @@ describe("возврат к английскому", () => {
   });
 });
 
-describe("копилка непереведённых строк", () => {
-  it("собирает только то, чего нет в словаре", () => {
+describe("collection of untranslated strings", () => {
+  it("collects only what the dictionary lacks", () => {
     html(`<button>Settings</button><span>Merge base</span><i>42</i>`);
     const instance = start({ collectMissing: true });
     const missing = instance.missingStrings();
     expect(missing.map((row) => row.text)).toEqual(["Merge base"]);
   });
 
-  it("молчит, когда сбор выключен", () => {
+  it("stays silent while collecting is off", () => {
     html(`<span>Merge base</span>`);
     const instance = start();
     expect(instance.missingStrings()).toEqual([]);
   });
 
-  it("не собирает содержимое переписки", () => {
+  it("does not collect conversation content", () => {
     html(`<div data-message-column=""><p>Absolutely unknown phrase</p></div>`);
     const instance = start({ collectMissing: true });
     expect(instance.missingStrings()).toEqual([]);
   });
 
-  it("отдаёт пачку наружу", async () => {
+  it("hands a batch out", async () => {
     const onMissing = vi.fn();
     html(`<span>Merge base</span>`);
     start({ collectMissing: true, onMissing, flushDelayMs: 1 });
@@ -217,8 +217,8 @@ describe("копилка непереведённых строк", () => {
   });
 });
 
-describe("статистика", () => {
-  it("считает подписи и подсказки", () => {
+describe("statistics", () => {
+  it("counts labels and hints", () => {
     html(`<button title="Send">Settings</button>`);
     const instance = start();
     const current = instance.stats();
@@ -227,21 +227,21 @@ describe("статистика", () => {
   });
 });
 
-describe("подсказка редактора промпта", () => {
-  it("переводит data-placeholder даже внутри contenteditable", () => {
+describe("prompt editor placeholder", () => {
+  it("translates data-placeholder even inside contenteditable", () => {
     html(
       `<div contenteditable="true"><p data-placeholder="Search files">New thread</p></div>`,
     );
     start();
     const paragraph = root.querySelector("p")!;
     expect(paragraph.getAttribute("data-placeholder")).toBe("Поиск файлов");
-    // Набранный текст остаётся неприкосновенным.
+    // Typed text stays untouched.
     expect(paragraph.textContent).toBe("New thread");
   });
 });
 
-describe("переписка защищена на обеих сборках bb", () => {
-  it("не трогает тело сообщения с data-markdown-preview (bb 0.39)", () => {
+describe("conversation is protected on both bb builds", () => {
+  it("leaves a data-markdown-preview message body alone (bb 0.39)", () => {
     html(
       `<div data-timeline-row-id="1"><div data-markdown-preview=""><p>Send</p></div></div>`,
     );
@@ -249,7 +249,7 @@ describe("переписка защищена на обеих сборках bb"
     expect(root.querySelector("p")?.textContent).toBe("Send");
   });
 
-  it("не трогает дифф и текст сообщения в очереди", () => {
+  it("leaves diffs and queued message text alone", () => {
     html(
       `<div data-timeline-file-diff=""><span>Settings</span></div>` +
         `<div data-queued-message-row=""><span>Send</span></div>`,
@@ -259,7 +259,7 @@ describe("переписка защищена на обеих сборках bb"
     expect(root.querySelector("[data-queued-message-row] span")?.textContent).toBe("Send");
   });
 
-  it("переводит подписи вокруг сообщения, не заходя внутрь", () => {
+  it("translates labels around a message without entering it", () => {
     html(
       `<div data-timeline-row-id="1">` +
         `<button title="Copy message">c</button>` +
@@ -274,25 +274,25 @@ describe("переписка защищена на обеих сборках bb"
   });
 });
 
-describe("редактор промпта", () => {
-  it("не трогает внутренние узлы Tiptap, чтобы не устроить пинг-понг", () => {
+describe("prompt editor", () => {
+  it("leaves Tiptap internals alone to avoid a ping-pong", () => {
     html(
       `<div class="tiptap ProseMirror" contenteditable="true" aria-label="Search files">` +
         `<p data-placeholder="Send" class="is-editor-empty"><br /></p>` +
         `</div>`,
     );
     start();
-    // Атрибуты самого редактора переводим…
+    // The editor's own attributes are translated…
     expect(root.querySelector(".ProseMirror")?.getAttribute("aria-label")).toBe(
       "Поиск файлов",
     );
-    // …а его внутреннее оформление оставляем ProseMirror.
+    // …while its internal markup is left to ProseMirror.
     expect(root.querySelector("p")?.getAttribute("data-placeholder")).toBe("Send");
   });
 });
 
-describe("служебные теги", () => {
-  it("не трогает содержимое style и script", () => {
+describe("service tags", () => {
+  it("leaves style and script content alone", () => {
     html(`<style>.x{content:"Send"}</style><script>var a = "Settings";</script>`);
     const instance = start({ collectMissing: true });
     expect(root.querySelector("style")?.textContent).toBe('.x{content:"Send"}');

@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 /**
- * Замер покрытия перевода по живому интерфейсу bb.
+ * Measures translation coverage on the live bb interface (Russian only for now;
+ * a multi-language version comes with the dictionary update).
  *
- * Обходит маршруты в headless-браузере, ждёт, пока перевод устоится, и считает
- * видимые текстовые узлы: сколько русских, сколько ещё английских. Считает
- * только то, что плагин имеет право переводить — переписка, код и поля ввода
- * исключены теми же селекторами, что и в самом плагине.
+ * Walks routes in a headless browser, waits for the translation to settle, and
+ * counts visible text nodes: how many are Russian, how many are still English.
+ * It counts only what the plugin may translate: conversation, code and inputs
+ * are excluded with the same selectors the plugin uses.
  *
- * Запуск:  node tools/coverage.mjs [маршрут…]
- * Нужен playwright и запущенный bb на 127.0.0.1:38886.
+ * Run:  node tools/coverage.mjs [route…]
+ * Needs playwright and a running bb on 127.0.0.1:38886.
  *
- * Считаются УЗЛЫ, а не различные строки, поэтому длинная однообразная страница
- * (например, горячие клавиши) весит в итоге больше короткой. Смотри разбивку по
- * маршрутам, а не только итог.
+ * It counts NODES, not distinct strings, so a long repetitive page (keyboard
+ * shortcuts, for instance) weighs more than a short one. Look at the per-route
+ * breakdown, not just the total.
  */
 import { writeFileSync } from "node:fs";
 
@@ -20,7 +21,7 @@ import { chromium } from "playwright";
 
 const BASE = process.env.BB_URL ?? "http://127.0.0.1:38886";
 
-/** Маршруты самого bb плюс каталоги: у каталогов текст приходит с сервера. */
+/** bb's own routes plus catalogs; catalog text comes from the server. */
 const DEFAULT_ROUTES = [
   "/",
   "/settings",
@@ -81,8 +82,8 @@ for (const route of routes) {
       waitUntil: "domcontentloaded",
       timeout: 25000,
     });
-    // Ждём, пока перевод вообще запустится: «Новый тред» есть на каждом
-    // экране, и пока его не видно по-русски, плагин ещё не применил словарь.
+    // Wait until translation starts at all: "New thread" is on every screen,
+    // and until it shows in Russian the plugin has not applied the dictionary.
     await page
       .waitForFunction(
         () => {
@@ -99,7 +100,7 @@ for (const route of routes) {
         { timeout: 30000, polling: 500 },
       )
       .catch(() => {});
-    // Ждём, пока перевод устоится: React дорисовывает, плагин догоняет.
+    // Wait until translation settles: React renders more, the plugin catches up.
     await page
       .waitForFunction(
         () => {
@@ -157,15 +158,15 @@ for (const route of routes) {
       `${route.padEnd(40)} EN ${String(result.en.length).padStart(4)}   RU ${String(result.ru).padStart(4)}   ${share.toFixed(0)}%`,
     );
   } catch (error) {
-    console.log(`${route.padEnd(40)} ошибка: ${String(error).slice(0, 60)}`);
+    console.log(`${route.padEnd(40)} error: ${String(error).slice(0, 60)}`);
   }
 }
 
 const share = (100 * totalRu) / (totalRu + totalEn || 1);
 console.log(
-  `\nИТОГО узлов: EN ${totalEn}, RU ${totalRu} → покрытие ${share.toFixed(1)}%`,
+  `\nTOTAL nodes: EN ${totalEn}, RU ${totalRu} → coverage ${share.toFixed(1)}%`,
 );
-console.log(`уникальных английских строк: ${english.size}`);
+console.log(`unique English strings: ${english.size}`);
 for (const [text, count] of [...english.entries()]
   .sort((left, right) => right[1] - left[1])
   .slice(0, 40)) {
