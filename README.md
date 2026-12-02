@@ -126,6 +126,15 @@ npm run dict      # rebuild src/dictionaries/ from dict/
 npm run build
 ```
 
+`tools/coverage.mjs` measures coverage on a running bb: it opens routes in a
+headless Chrome with the plugin set to a language and counts visible labels
+that are translated or still English. Point it at a test instance of bb, not
+at the one you work in:
+
+```sh
+BB_URL=http://127.0.0.1:39886 node tools/coverage.mjs --locale ru
+```
+
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
