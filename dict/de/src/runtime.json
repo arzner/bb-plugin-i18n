@@ -1,0 +1,6 @@
+[
+ {"en": "GitHub pull request status and actions for each environment's branch", "de": "Status und Aktionen des GitHub-Pull-Requests für den Branch jeder Umgebung"},
+ {"en": "Run `codex` on the machine to sign in.", "de": "Führe `codex` auf dem Rechner aus, um dich anzumelden."},
+ {"en": "Run `claude` on the machine to sign in.", "de": "Führe `claude` auf dem Rechner aus, um dich anzumelden."},
+ {"en": "Sign in to your bb account to use bb connect", "de": "Melde dich bei deinem bb-Konto an, um bb connect zu verwenden"}
+]
