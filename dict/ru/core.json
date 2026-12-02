@@ -1194,5 +1194,21 @@
   {
     "en": "Saving…",
     "ru": "Сохранение…"
+  },
+  {
+    "en": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
+    "ru": "Переводит интерфейс bb на русский и немецкий по выверенным офлайн-словарям. Переписка, код и поля ввода не затрагиваются."
+  },
+  {
+    "en": "Collect untranslated strings",
+    "ru": "Собирать непереведённые строки"
+  },
+  {
+    "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+    "ru": "Запоминать подписи интерфейса, которых ещё нет в словаре текущего языка. Посмотреть их: `bb i18n missing`."
+  },
+  {
+    "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+    "ru": "Перевод подписей интерфейса bb. Переключается на месте, без перезагрузки окна."
   }
 ]

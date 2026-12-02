@@ -14,5 +14,5 @@ export type DictionaryLocale = keyof typeof DICTIONARIES;
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
   de: 0,
-  ru: 3140,
+  ru: 3144,
 };
