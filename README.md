@@ -36,6 +36,10 @@ replaces those that **exactly** match a dictionary key, and a
 remembers the original, so switching back to English restores it without a
 reload.
 
+Labels that bb builds from a number or a name ("3 projects", "On studio-mac")
+are covered by [templates](#templates-with-numbers-and-names). Exact keys match
+at any length, so long settings descriptions are translated too.
+
 Two consequences worth knowing:
 
 - **A dictionary is never complete.** A string that is not in the dictionary
@@ -63,8 +67,28 @@ Hints (`placeholder`, `aria-label`, `title`, `data-placeholder`) are translated
 on input fields too: they are interface labels, not data. The value of a field
 is never touched. The one exception is the inside of the prompt editor
 (`.ProseMirror *`, `.tiptap *`): Tiptap re-renders any attribute change, which
-would start an endless mutation loop, so the grey "Ask anything." placeholder
-stays English.
+would start an endless mutation loop, so the plugin never writes there.
+
+The grey placeholder of the prompt editor ("Ask anything.") is translated
+without touching the editor. bb draws it with CSS
+`content: attr(data-placeholder)` on the empty first paragraph, so the plugin
+adds a stylesheet (`<style data-bb-i18n-placeholders>`) with one rule per known
+placeholder:
+
+```css
+:is(.ProseMirror,.tiptap) p.is-empty.is-editor-empty:first-child[data-placeholder="Ask anything."]::before {
+  content: "Frag irgendwas.";
+}
+```
+
+The rule is unlayered, so it wins over bb's rule in `@layer components`. The
+collapsed follow-up composer takes its shorter text from the CSS variable
+`--promptbox-container-compact-placeholder` on `form[data-promptbox]`; a mirror
+of bb's `@container` rule matches that declaration in the form's `style`
+attribute. The list of placeholders is `EDITOR_PLACEHOLDERS` in
+`src/placeholder-style.ts`; their translations come from the active
+dictionary. The stylesheet is rebuilt on a language switch and removed when
+translation is turned off.
 
 ## Growing a dictionary
 
@@ -104,8 +128,8 @@ bb i18n missing --locale ru --limit 50
 ```
 
 The collection skips what cannot be a dictionary key: paths, kebab-case
-identifiers, labels with counters (`Codex · 31% 5h`) and templates with names
-filled in.
+identifiers, strings over 240 characters and labels with counters
+(`Codex · 31% 5h`). Labels with counters are covered by templates instead.
 
 Then:
 
@@ -119,6 +143,41 @@ are worse than the English original.
 
 An empty translation means "keep English on purpose". It marks strings whose
 meaning is unclear without context.
+
+### Templates with numbers and names
+
+`dict/<lang>/patterns.json` holds labels bb builds at runtime. Same format, with
+placeholders:
+
+```json
+[
+  { "en": "{n} project|{n} projects", "ru": "{n} проект|{n} проекта|{n} проектов" },
+  { "en": "On {name}", "de": "Auf {name}" },
+  { "en": "Installed on {n} of {n2} machines", "de": "Auf {n} von {n2} Rechner installiert|Auf {n} von {n2} Rechnern installiert" }
+]
+```
+
+- `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
+  thousands separators (`3`, `1.5`, `1,024`).
+- `{name}`, `{name2}`, … match a short name: 1 to 64 characters on one line,
+  starting and ending with a non-space.
+- `|` in `en` separates English spellings (singular and plural); any of them
+  matches.
+- `|` in the translation separates plural forms in the CLDR order of the
+  language's categories: Russian `one|few|many`, German `one|other`. The form
+  is chosen by `Intl.PluralRules` for the last number in the English text (the
+  one the noun follows). A category without its own form uses the last form;
+  a single form means no plural.
+
+Matching is strict: the whole label must match (anchored at both ends), exact
+keys are tried first, templates only run on strings up to 240 characters, and
+protected subtrees are skipped exactly as for exact keys. Templates are
+compiled once per language. A malformed template fails `npm run dict` or the
+dictionary tests. Placeholders in any other dictionary file are an error.
+
+Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
+"Auf …". Prefer a number slot or a longer literal context when there is a
+choice.
 
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
@@ -163,7 +222,8 @@ BB_URL=http://127.0.0.1:39886 node tools/coverage.mjs --locale ru
 
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
-`src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
+`src/patterns.ts` compiles templates, `src/placeholder-style.ts` builds the
+editor placeholder stylesheet, `src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
 state, `src/messages.ts` holds the plugin's own texts, `server.ts` is the
 collection and the CLI, `app.tsx` is the content script and the settings
 section.
@@ -173,7 +233,8 @@ section.
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece. Such pieces are listed in `dict/exclude.json`
   and stay English as a whole, on purpose.
-- Labels built from a template with a name filled in ("Fork *skill name* into a
-  new bb skill") cannot be covered by an exact-match dictionary.
+- Labels built from a template are only translated when `patterns.json` has
+  that template. Labels split across several text nodes (a count in one
+  `<span>`, the noun in the next) cannot be matched as a whole.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.

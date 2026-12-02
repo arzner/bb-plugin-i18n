@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { compilePatterns } from "./patterns.js";
+import { PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
 import { Translator } from "./translator.js";
 
 const DICT = {
@@ -298,5 +300,99 @@ describe("service tags", () => {
     expect(root.querySelector("style")?.textContent).toBe('.x{content:"Send"}');
     expect(root.querySelector("script")?.textContent).toBe('var a = "Settings";');
     expect(instance.missingStrings()).toEqual([]);
+  });
+});
+
+describe("templates in the DOM", () => {
+  const templates = compilePatterns("ru", [
+    { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" },
+    { en: "On {name}", text: "На {name}" },
+  ]);
+
+  it("translates text and hints built from a template", () => {
+    html(`<span>12 projects</span><button aria-label="On studio-mac">m</button>`);
+    start({ templates });
+    expect(root.querySelector("span")?.textContent).toBe("12 проектов");
+    expect(root.querySelector("button")?.getAttribute("aria-label")).toBe("На studio-mac");
+  });
+
+  it("follows a counter React updates in place", async () => {
+    html(`<span>1 project</span>`);
+    start({ templates });
+    const span = root.querySelector("span")!;
+    expect(span.textContent).toBe("1 проект");
+    span.firstChild!.nodeValue = "2 projects";
+    await vi.waitFor(() => expect(span.textContent).toBe("2 проекта"));
+  });
+
+  it("never matches inside protected content", () => {
+    html(
+      `<div data-message-column=""><p>3 projects</p></div>` +
+        `<pre>On studio-mac</pre>` +
+        `<div class="ProseMirror" contenteditable="true"><p>On studio-mac</p></div>`,
+    );
+    start({ templates });
+    expect(root.querySelector("[data-message-column] p")?.textContent).toBe("3 projects");
+    expect(root.querySelector("pre")?.textContent).toBe("On studio-mac");
+    expect(root.querySelector(".ProseMirror p")?.textContent).toBe("On studio-mac");
+  });
+
+  it("reverts a template translation", () => {
+    html(`<span>12 projects</span>`);
+    const instance = start({ templates });
+    instance.stop();
+    translator = null;
+    expect(root.querySelector("span")?.textContent).toBe("12 projects");
+  });
+});
+
+describe("long labels", () => {
+  it("translates an exact hit over 240 characters", () => {
+    const long = `Load each plugin's stylesheet so the browser can skip it. ${"z".repeat(240)}`;
+    html(`<p>${long}</p>`);
+    start({ dictionary: { ...DICT, [long]: "Длинное описание." } });
+    expect(root.querySelector("p")?.textContent).toBe("Длинное описание.");
+  });
+});
+
+describe("editor placeholder stylesheet", () => {
+  const styles = () =>
+    document.querySelectorAll<HTMLStyleElement>(`style[${PLACEHOLDER_STYLE_ATTRIBUTE}]`);
+  const PLACEHOLDER_DICT = { ...DICT, "Ask anything.": "Спроси о чём угодно." };
+
+  it("is installed on start without touching the editor", () => {
+    html(
+      `<div class="tiptap ProseMirror" contenteditable="true">` +
+        `<p class="is-empty is-editor-empty" data-placeholder="Ask anything."><br /></p>` +
+        `</div>`,
+    );
+    const paragraph = root.querySelector("p")!;
+    const changes: MutationRecord[] = [];
+    const watcher = new MutationObserver((records) => changes.push(...records));
+    watcher.observe(root, { subtree: true, attributes: true, childList: true });
+
+    start({ dictionary: PLACEHOLDER_DICT });
+    watcher.takeRecords().forEach((record) => changes.push(record));
+    watcher.disconnect();
+
+    expect(styles()).toHaveLength(1);
+    expect(styles()[0]?.textContent).toContain(
+      '[data-placeholder="Ask anything."]::before{content:"Спроси о чём угодно."}',
+    );
+    expect(paragraph.getAttribute("data-placeholder")).toBe("Ask anything.");
+    expect(changes).toEqual([]);
+  });
+
+  it("is removed on stop", () => {
+    const instance = start({ dictionary: PLACEHOLDER_DICT });
+    expect(styles()).toHaveLength(1);
+    instance.stop();
+    translator = null;
+    expect(styles()).toHaveLength(0);
+  });
+
+  it("is not added when no placeholder is translated", () => {
+    start({ editorPlaceholders: [] });
+    expect(styles()).toHaveLength(0);
   });
 });

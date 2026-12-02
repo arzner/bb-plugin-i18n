@@ -1,7 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
- * Source: dict/de/src/*.json + dict/de/core.json, build: npm run dict
+ * Source: dict/de/src/*.json + dict/de/core.json
+ * + dict/de/patterns.json, build: npm run dict
  */
+
+import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% übrig",
@@ -5335,3 +5338,31 @@ const dictionary: Readonly<Record<string, string>> = {
 };
 
 export default dictionary;
+
+export const patterns: readonly PatternEntry[] = [
+  { en: "{n} project|{n} projects", text: "{n} Projekt|{n} Projekte" },
+  { en: "{n} machine|{n} machines", text: "{n} Rechner" },
+  { en: "{n} thread|{n} threads", text: "{n} Thread|{n} Threads" },
+  { en: "On {name}", text: "Auf {name}" },
+  { en: "Import {n} project|Import {n} projects", text: "{n} Projekt importieren|{n} Projekte importieren" },
+  { en: "{n} machines need attention", text: "{n} Rechner brauchen Aufmerksamkeit" },
+  { en: "{n} machines are offline", text: "{n} Rechner sind offline" },
+  { en: "Installed on {n} machines", text: "Auf {n} Rechnern installiert" },
+  { en: "Installed on {n} of {n2} machines", text: "Auf {n} von {n2} Rechner installiert|Auf {n} von {n2} Rechnern installiert" },
+  { en: "Update all {n} machines now", text: "Alle {n} Rechner jetzt aktualisieren" },
+  { en: "Update all {n} plugin|Update all {n} plugins", text: "{n} Plugin aktualisieren|Alle {n} Plugins aktualisieren" },
+  { en: "{n} plugins aren’t running|{n} plugins are not running", text: "{n} Plugins laufen nicht" },
+  { en: "{n} thread running|{n} threads running", text: "{n} Thread läuft|{n} Threads laufen" },
+  { en: "Updates when all threads are idle ({n} running)", text: "Update, sobald alle Threads inaktiv sind ({n} läuft)|Update, sobald alle Threads inaktiv sind ({n} laufen)" },
+  { en: "Expand {n} threads", text: "{n} Threads aufklappen" },
+  { en: "Collapse {n} threads", text: "{n} Threads einklappen" },
+  { en: "Archive {n} threads?", text: "{n} Threads archivieren?" },
+  { en: "Delete {n} threads?", text: "{n} Threads löschen?" },
+  { en: "Mention {n} threads", text: "{n} Threads erwähnen" },
+  { en: "{n} threads updated", text: "{n} Threads aktualisiert" },
+  { en: "Show {n} more", text: "{n} weitere anzeigen" },
+  { en: "{n} more", text: "{n} weitere" },
+  { en: "Step {n} of {n2}", text: "Schritt {n} von {n2}" },
+  { en: "Context window {n}% used", text: "Kontextfenster zu {n} % belegt" },
+  { en: "Updated bb to {name}", text: "bb auf {name} aktualisiert" },
+];

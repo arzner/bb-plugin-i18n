@@ -6,7 +6,7 @@
  * a round trip to the server.
  */
 
-import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
+import { DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
 import {
   DEFAULT_PREFERENCE,
   isPreference,
@@ -14,6 +14,7 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
+import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
@@ -24,6 +25,17 @@ let translator: Translator | null = null;
 let activeLocale: Locale | null = null;
 let collecting = false;
 const listeners = new Set<() => void>();
+const compiledPatterns = new Map<Locale, PatternMatcher>();
+
+/** A language's templates, compiled on first use and kept for later switches. */
+export function patternsFor(locale: Locale): PatternMatcher {
+  let matcher = compiledPatterns.get(locale);
+  if (matcher === undefined) {
+    matcher = compilePatterns(locale, PATTERNS[locale]);
+    compiledPatterns.set(locale, matcher);
+  }
+  return matcher;
+}
 
 export { DICTIONARY_SIZES };
 
@@ -113,6 +125,7 @@ function apply(preference: LanguagePreference): void {
     const locale = next;
     translator = new Translator({
       dictionary: DICTIONARIES[locale],
+      templates: patternsFor(locale),
       collectMissing: collecting,
       onMissing: (keys) => {
         void callRpc<{ accepted: number; collecting: boolean }>("reportMissing", {

@@ -1,7 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
- * Source: dict/ru/src/*.json + dict/ru/core.json, build: npm run dict
+ * Source: dict/ru/src/*.json + dict/ru/core.json
+ * + dict/ru/patterns.json, build: npm run dict
  */
+
+import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% осталось",
@@ -5447,3 +5450,31 @@ const dictionary: Readonly<Record<string, string>> = {
 };
 
 export default dictionary;
+
+export const patterns: readonly PatternEntry[] = [
+  { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" },
+  { en: "{n} machine|{n} machines", text: "{n} машина|{n} машины|{n} машин" },
+  { en: "{n} thread|{n} threads", text: "{n} тред|{n} треда|{n} тредов" },
+  { en: "On {name}", text: "На {name}" },
+  { en: "Import {n} project|Import {n} projects", text: "Импортировать {n} проект|Импортировать {n} проекта|Импортировать {n} проектов" },
+  { en: "{n} machines need attention", text: "Машин, требующих внимания: {n}" },
+  { en: "{n} machines are offline", text: "Машин не в сети: {n}" },
+  { en: "Installed on {n} machines", text: "Установлен на машинах: {n}" },
+  { en: "Installed on {n} of {n2} machines", text: "Установлен на {n} из {n2} машины|Установлен на {n} из {n2} машин|Установлен на {n} из {n2} машин" },
+  { en: "Update all {n} machines now", text: "Обновить все машины сейчас ({n})" },
+  { en: "Update all {n} plugin|Update all {n} plugins", text: "Обновить все плагины ({n})" },
+  { en: "{n} plugins aren’t running|{n} plugins are not running", text: "Не запущено плагинов: {n}" },
+  { en: "{n} thread running|{n} threads running", text: "Выполняется {n} тред|Выполняются {n} треда|Выполняются {n} тредов" },
+  { en: "Updates when all threads are idle ({n} running)", text: "Обновление, когда все треды будут простаивать (выполняется: {n})" },
+  { en: "Expand {n} threads", text: "Развернуть треды ({n})" },
+  { en: "Collapse {n} threads", text: "Свернуть треды ({n})" },
+  { en: "Archive {n} threads?", text: "Перенести треды в архив ({n})?" },
+  { en: "Delete {n} threads?", text: "Удалить треды ({n})?" },
+  { en: "Mention {n} threads", text: "Упомянуть треды ({n})" },
+  { en: "{n} threads updated", text: "Обновлено тредов: {n}" },
+  { en: "Show {n} more", text: "Показать ещё {n}" },
+  { en: "{n} more", text: "Ещё {n}" },
+  { en: "Step {n} of {n2}", text: "Шаг {n} из {n2}" },
+  { en: "Context window {n}% used", text: "Окно контекста заполнено на {n}%" },
+  { en: "Updated bb to {name}", text: "bb обновлён до {name}" },
+];

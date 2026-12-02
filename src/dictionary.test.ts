@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
-import { normalizeKey } from "./translate.js";
+import { DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
+import { compilePatterns } from "./patterns.js";
+import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
 
 /**
  * Words that start a piece of a sentence rather than a standalone label. Such a
@@ -54,6 +55,26 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
         return first === first.toLowerCase() && FRAGMENT_STARTERS.has(first);
       });
       expect(offenders).toEqual([]);
+    });
+
+    it("compiles every template", () => {
+      const templates = PATTERNS[locale as keyof typeof PATTERNS];
+      const matcher = compilePatterns(locale, templates);
+      expect(matcher.size).toBeGreaterThanOrEqual(templates.length);
+    });
+
+    it("keeps templates out of the exact keys", () => {
+      for (const key of Object.keys(dictionary)) {
+        expect(key).not.toMatch(/\{(?:n|name)\d*\}/);
+      }
+    });
+
+    it("translates the long settings descriptions over the length limit", () => {
+      const long = Object.keys(dictionary).filter((key) => key.length > MAX_STRING_LENGTH);
+      expect(long.length).toBeGreaterThan(0);
+      for (const key of long) {
+        expect(translateValue(dictionary, key)).toBe(dictionary[key]);
+      }
     });
 
     it("never translates a string into itself", () => {
