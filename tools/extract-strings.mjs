@@ -156,7 +156,8 @@ export function looksLikeText(raw) {
   // URLs, selectors, code and markup.
   if (/^(https?|wss?|file|data|blob):/i.test(text)) return false;
   if (/^[a-z-]+\(.*\)$/.test(text)) return false; // CSS functions
-  if (/[{}<>;]|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
+  // A semicolon followed by a space is prose ("…; existing rows keep…").
+  if (/[{}<>]|;(?!\s)|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
   if (/^[.#[]/.test(text) && !/\s[a-z]+\s/.test(text)) return false;
   // Tailwind-like class lists: several tokens, all of them lowercase-dashed.
   if (/^[a-z0-9:/[\]!.%_-]+(?: [a-z0-9:/[\]!.%_-]+)+$/.test(text) && /-/.test(text))
@@ -474,11 +475,22 @@ function knownKeys(lang) {
   return keys;
 }
 
+/**
+ * Keys no language should translate: sentence fragments (dict/exclude.json)
+ * and candidates a translator confirmed never reach the screen
+ * (dict/source/not-ui.json, a plain sorted list of strings).
+ */
 function excludedKeys() {
-  const path = join(dictDir, "exclude.json");
-  return new Set(
-    existsSync(path) ? readJson(path).map((entry) => normalizeKey(entry.en)) : [],
-  );
+  const keys = new Set();
+  const exclude = join(dictDir, "exclude.json");
+  if (existsSync(exclude)) {
+    for (const entry of readJson(exclude)) keys.add(normalizeKey(entry.en));
+  }
+  const notUi = join(sourceDir, "not-ui.json");
+  if (existsSync(notUi)) {
+    for (const text of readJson(notUi)) keys.add(normalizeKey(text));
+  }
+  return keys;
 }
 
 function languages() {

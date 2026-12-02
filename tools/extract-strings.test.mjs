@@ -13,6 +13,7 @@ describe("looksLikeText", () => {
     "Couldn't load surrounding context.",
     "Search title, project, or message…",
     "and more",
+    "Takes effect from the next message; existing rows keep their titles.",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
   });
@@ -28,6 +29,7 @@ describe("looksLikeText", () => {
     "color-mix(in oklab, var(--primary) 12%, transparent)",
     "SELECT * FROM threads",
     "x => x + 1",
+    "a;b",
     "MAX_ROWS",
     "pending",
     "## Highlights\n\n- One",

@@ -154,5 +154,521 @@
  {
   "en": "to summarize local command failures.",
   "why": "Continuation of a changelog sentence after a heading or inline code, starting in lowercase; translating it piecemeal gives a half-English string (rule in dictionary.test.ts)."
+ },
+ {
+  "en": "'s access to this server.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "'s files and point at a checkout you already have.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ", a third-party marketplace that BB does not review.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ", or",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ", then join the bb beta to install the app on your iPhone.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ", then paste the code it shows you.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". Context determines which command runs.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". Replace it with",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". The primary machine uses its local Git authentication.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". The server on",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". bb renames it to a backup folder next to it and never merges it.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Choose a new name for this",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Cleanup failed and",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Its",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Showing the first",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Switched from",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Their",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "This revokes",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Your plugin data is snapshotted first — if",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "after the move.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "agents",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and check again when a compatible plugin version is available.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and its data automatically.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and its data.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "connected",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "crashed",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "fails to start, bb restores",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "follows, so updating changes it to",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "from",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "from bb",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "from the next turn",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "global settings",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "imported",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "in",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "in the terminal below.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "in the terminal.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "into",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "is controlling this tab",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "is not affected.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "is not connected. Removing it now skips environment cleanup on the machine: files and worktrees left on its disk are not deleted, and its environments become read-only history. The machine provider's removal still runs. Use this only if the machine is gone or will not come back.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "is outside the version range",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "is up to date",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "isn’t compatible with this bb",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "keeps its cookies in a protected folder. Turn on Full Disk Access for BB in System Settings → Privacy & Security, then come back. You can turn it off again after the import.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "kept when the server moved to",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "last seen",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "link?",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "links for this BB site on this device",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "manual",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "may include breaking changes. Check its release notes before updating.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "more",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "of",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "on",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "plugin",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "reconnected",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "remains installed. Keep using it and check again when a compatible plugin version is available.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "selected",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "that",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "to",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "to continue.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "to fix",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "tokens",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "transferred to",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "will be archived too. Archived threads stay available and can be unarchived.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "will be deleted too.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "· message",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "… This can take a while.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "). Remove it from",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ", from this bb's machine or another enrolled machine, answer on the next address too.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": ". Your code and data stay on this machine.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Activity ·",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "All entries (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Archived threads only (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Files changed ·",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "It has",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Missing checkouts (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Only your",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Other instances (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Revoke all (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Signed out here, but getbb.app didn't confirm it revoked this server (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "They all have",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Too large to display (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Turn on the switch above, or run",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Unavailable ·",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Unavailable —",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Unidentified source (",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "You can revoke your phone’s access from the",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Your",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "account can open this bb. Manage the account under Plugins → bb account.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "account has reached its machine limit.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "agents working now",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and discard your unsaved changes?",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "and try again.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "at the vault root",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "attachment",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "awaiting removal",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "changed files. Additional changes are omitted.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "changed lines).",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "failed to upload.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "file",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "found",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "free of",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "importance",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "in flight · used by",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "in the dashboard, then try again.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "notifications above to receive updates.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "on GitHub",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "opened by",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "opened this issue · updated",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "opened this pull request · updated",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "passing",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "s timeout",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "selected ·",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "since",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "threads on every machine now route through this account. Usage refreshes in the background.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "used",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "was created, but",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "was not found.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "will stop working on all devices until you turn remote access back on. This bb stays signed in to your bb account.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "working now",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "your dashboard",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "· other accounts preferred from",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "· shown",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "” and its run history will be permanently removed.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "must stay closed during the import. macOS may ask for Keychain access to its encryption key; choose Allow.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Your bb connect address keeps working; both answer at once. Ports you share with",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "entries; this project is larger.",
+  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  }
 ]

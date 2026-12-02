@@ -1,0 +1,4992 @@
+[
+ {
+  "en": "% left",
+  "ru": "% осталось",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "% used",
+  "ru": "% использовано",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "(default)",
+  "ru": "(по умолчанию)",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "(offline)",
+  "ru": "(не в сети)",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "1 attachment",
+  "ru": "1 вложение",
+  "context": "QueuedMessagesList · aria-label"
+ },
+ {
+  "en": "1 machine",
+  "ru": "1 машина",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "ru": "1 плагин не запущен",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "1 second",
+  "ru": "1 секунда",
+  "context": "index · text"
+ },
+ {
+  "en": "1 thread",
+  "ru": "1 тред",
+  "context": "index,plugin-frontend · text"
+ },
+ {
+  "en": "1 unarchived thread on this machine:",
+  "ru": "1 неархивированный тред на этой машине:",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "1 update available",
+  "ru": "Доступно 1 обновление",
+  "context": "index · text"
+ },
+ {
+  "en": "12 running",
+  "ru": "12 выполняются",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "2 prototypes ready",
+  "ru": "2 прототипа готовы",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "3 prototypes",
+  "ru": "3 прототипа",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "9 open",
+  "ru": "9 открыто",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "ru": "Сообщение уже отправляется.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "A more reliable bb",
+  "ru": "Более надёжный bb",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "A much faster mobile app",
+  "ru": "Гораздо более быстрое мобильное приложение",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Choose the address it should use.",
+  "ru": "Новая машина должна достучаться до этого сервера по сети. Выбери адрес, который она будет использовать.",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "A newer version is required.",
+  "ru": "Нужна более новая версия.",
+  "context": "root-compose · text"
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "ru": "Проекту нужна хотя бы одна рабочая копия.",
+  "context": "ProjectDetailSettingsView · disabledReason"
+ },
+ {
+  "en": "A section with this name already exists.",
+  "ru": "Раздел с таким названием уже существует.",
+  "context": "index,plugin:thread-list/app · error"
+ },
+ {
+  "en": "A service is still stopping.",
+  "ru": "Сервис ещё останавливается.",
+  "context": "index · text"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "ru": "В боковой панели помещается не больше 8 областей",
+  "context": "ThreadSecondaryPanel · message"
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "ru": "В раскладке помещается не больше 8 областей",
+  "context": "index · message"
+ },
+ {
+  "en": "ACP provider",
+  "ru": "ACP-провайдер",
+  "context": "index · ariaLabel"
+ },
+ {
+  "en": "Abandon move",
+  "ru": "Прервать перенос",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "Abandon move…",
+  "ru": "Прервать перенос…",
+  "context": "ServerMoveOverlayView · children"
+ },
+ {
+  "en": "Abandoning…",
+  "ru": "Прерывание…",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "About the bb server",
+  "ru": "О сервере bb",
+  "context": "SettingsView · aria-label"
+ },
+ {
+  "en": "Accessing bb from your phone",
+  "ru": "Доступ к bb с телефона",
+  "context": "SettingsView · title"
+ },
+ {
+  "en": "Account Pooler, push notifications, and a new plugin catalog",
+  "ru": "Account Pooler, push-уведомления и новый каталог плагинов",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Active",
+  "ru": "Активные",
+  "context": "ThreadSearchPaletteMode,plugin:automations/app · children,label"
+ },
+ {
+  "en": "Active child threads",
+  "ru": "Активные дочерние треды",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Add a folder that isn't listed",
+  "ru": "Добавить папку, которой нет в списке",
+  "context": "OnboardingFlow · children"
+ },
+ {
+  "en": "Add a project",
+  "ru": "Добавить проект",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Add to draft",
+  "ru": "Добавить в черновик",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Add variable",
+  "ru": "Добавить переменную",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Add your projects",
+  "ru": "Добавь свои проекты",
+  "context": "index · title"
+ },
+ {
+  "en": "Add, choose, configure, route, or coordinate who runs a thread.",
+  "ru": "Добавляй, выбирай, настраивай, маршрутизируй и координируй тех, кто выполняет тред.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Adding…",
+  "ru": "Добавление…",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "ru": "Добавляет страницу, которую плагин открывает сам, вне навигации.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "ru": "Добавляет строку во вкладку «Инфо» треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "ru": "Добавляет строку в карточку контекста треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "ru": "Добавляет строку под заголовком треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "ru": "Добавляет раздел во вкладку «Инфо» треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "ru": "Добавляет раздел в карточку контекста треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "ru": "Добавляет действие на панель вкладок браузера.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "ru": "Добавляет действие в нижнюю часть боковой панели.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "ru": "Добавляет действие в меню треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "ru": "Добавляет элемент в каждую строку треда в боковой панели.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "ru": "Добавляет содержимое, раскрывающееся из нижней части боковой панели.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "ru": "Добавляет контекст рядом с полем ввода треда.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Agent",
+  "ru": "Агент",
+  "context": "QueuedMessagesList,index · aria-label,children,label"
+ },
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "ru": "Агенты работают на твоей машине. bb нужен хотя бы один установленный агент с выполненным входом.",
+  "context": "index · description"
+ },
+ {
+  "en": "All",
+  "ru": "Все",
+  "context": "ThreadSearchPaletteMode,ToolsView · children,global,summary"
+ },
+ {
+  "en": "All categories",
+  "ru": "Все категории",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Allow mic access in your settings.",
+  "ru": "Разреши доступ к микрофону в настройках.",
+  "context": "MicrophonePreferences · text"
+ },
+ {
+  "en": "Also from the CLI:",
+  "ru": "Также из CLI:",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Also used by",
+  "ru": "Также используется в",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Always allow",
+  "ru": "Всегда разрешать",
+  "context": "ApplicationUrlDialogView,plugin:provider-codex/app · children"
+ },
+ {
+  "en": "Always allowed",
+  "ru": "Всегда разрешены",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "ru": "Другой плагин использует этот ID",
+  "context": "ToolsView · title"
+ },
+ {
+  "en": "Approval needed",
+  "ru": "Нужно подтверждение",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Archive the existing bb data at",
+  "ru": "Перенести в архив существующие данные bb в",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Archive thread?",
+  "ru": "Перенести тред в архив?",
+  "context": "ThreadArchiveDialog,plugin:theme-preview/app · children,text"
+ },
+ {
+  "en": "Archived thread",
+  "ru": "Тред в архиве",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Arrow down",
+  "ru": "Стрелка вниз",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Arrow left",
+  "ru": "Стрелка влево",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Arrow right",
+  "ru": "Стрелка вправо",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Arrow up",
+  "ru": "Стрелка вверх",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Asked",
+  "ru": "Спросил",
+  "context": "plugin:ask-user-question/server,thread-detail · completed,text"
+ },
+ {
+  "en": "Assistant",
+  "ru": "Ассистент",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Attachment",
+  "ru": "Вложение",
+  "context": "index,thread-detail · text"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "ru": "Только вложение (1 файл)",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Author not found.",
+  "ru": "Автор не найден.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "Automatic GH_TOKEN",
+  "ru": "Автоматический GH_TOKEN",
+  "context": "ProjectsSettingsSection · aria-label"
+ },
+ {
+  "en": "Automatic GH_TOKEN value",
+  "ru": "Значение автоматического GH_TOKEN",
+  "context": "ProjectsSettingsSection · aria-label"
+ },
+ {
+  "en": "Automatic updates, steadier turns, and a faster app",
+  "ru": "Автоматические обновления, более стабильные ходы и более быстрое приложение",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Automatic variable name",
+  "ru": "Имя автоматической переменной",
+  "context": "ProjectsSettingsSection · aria-label"
+ },
+ {
+  "en": "Available through TestFlight",
+  "ru": "Доступно через TestFlight",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced.",
+  "ru": "BB спрашивает перед открытием ссылок вроде linear:// в другом приложении. Разрешения хранятся на этом устройстве и не синхронизируются.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Back to active child threads",
+  "ru": "Назад к активным дочерним тредам",
+  "context": "thread-detail · aria-label"
+ },
+ {
+  "en": "Background agent running",
+  "ru": "Работает фоновый агент",
+  "context": "plugin-frontend · background-agent"
+ },
+ {
+  "en": "Background database checkpoints",
+  "ru": "Фоновые контрольные точки базы данных",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "ru": "Сбалансированные светлая и тёмная (палитра Schoonover)",
+  "context": "index · description"
+ },
+ {
+  "en": "Before you move",
+  "ru": "Перед переносом",
+  "context": "MachineRenameDialog · heading"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "ru": "Заблокировано плагином",
+  "context": "index · title"
+ },
+ {
+  "en": "Branch names follow the title.",
+  "ru": "Названия веток следуют за названием треда.",
+  "context": "SettingsView · hint"
+ },
+ {
+  "en": "Branches",
+  "ru": "Ветки",
+  "context": "plugin-frontend,plugin:git/app · label,text"
+ },
+ {
+  "en": "Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in.",
+  "ru": "Перенести сессии с выполненным входом из браузера на этой машине в браузер BB, чтобы превью и вкладки агентов открывались уже авторизованными.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "ru": "Подключи эту машину к сети, чтобы сменить её папку.",
+  "context": "ProjectDetailSettingsView · disabledReason"
+ },
+ {
+  "en": "Browse, open, preview, or edit files and document vaults.",
+  "ru": "Просматривай, открывай, смотри и редактируй файлы и хранилища документов.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Browsers",
+  "ru": "Браузеры",
+  "context": "SettingsView · title"
+ },
+ {
+  "en": "Built in",
+  "ru": "Встроенный",
+  "context": "plugin-ui,plugin:provider-acp/app · accessibleLabel,built-in,display"
+ },
+ {
+  "en": "Built-in",
+  "ru": "Встроенный",
+  "context": "ToolsView · bb-builtin"
+ },
+ {
+  "en": "Built-in updater",
+  "ru": "Встроенный механизм обновления",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Bulk plugin update actions",
+  "ru": "Массовые действия с обновлениями плагинов",
+  "context": "SettingsView · aria-label"
+ },
+ {
+  "en": "CLI not found",
+  "ru": "CLI не найден",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "CSV view mode",
+  "ru": "Режим просмотра CSV",
+  "context": "FilePreview · text"
+ },
+ {
+  "en": "Can't open this mic. Choose another.",
+  "ru": "Не удаётся открыть этот микрофон. Выбери другой.",
+  "context": "MicrophonePreferences · text"
+ },
+ {
+  "en": "Can't reach this tab",
+  "ru": "Не удаётся открыть эту вкладку",
+  "context": "BrowserTabDeck · title"
+ },
+ {
+  "en": "Cancel move",
+  "ru": "Отменить перенос",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "Cancelled",
+  "ru": "Отменено",
+  "context": "plugin-frontend,plugin:workflows/app · label,text"
+ },
+ {
+  "en": "Cancelling installation…",
+  "ru": "Отмена установки…",
+  "context": "index · text"
+ },
+ {
+  "en": "Cancelling…",
+  "ru": "Отмена…",
+  "context": "ServerMoveOverlayView,ToolsView · cancelling,text"
+ },
+ {
+  "en": "Change folder",
+  "ru": "Сменить папку",
+  "context": "ProjectDetailSettingsView · label"
+ },
+ {
+  "en": "Change send time",
+  "ru": "Изменить время отправки",
+  "context": "QueuedMessagesList · children"
+ },
+ {
+  "en": "Change what people see or do inside an open thread.",
+  "ru": "Меняй то, что видно и что можно делать внутри открытого треда.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "ru": "Изменённые файлы с числом строк по каждому файлу для одного окружения и цели, с патчами для небольших файлов.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "ru": "Изменения остаются на этом устройстве.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "ru": "Здесь появляются изменения, пул-реквесты и связанные треды.",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Changing the AI service failed",
+  "ru": "Не удалось сменить ИИ-сервис",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Check",
+  "ru": "Проверить",
+  "context": "AddMachineDialog,OnboardingFlow · buttonLabel,completed,text"
+ },
+ {
+  "en": "Check address",
+  "ru": "Проверить адрес",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "Check again",
+  "ru": "Проверить снова",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Check for desktop releases",
+  "ru": "Проверить релизы приложения для ПК",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "ru": "Проверь, что приложение назначения установлено.",
+  "context": "index · description"
+ },
+ {
+  "en": "Check the path, then reload.",
+  "ru": "Проверь путь и перезагрузи.",
+  "context": "index · text"
+ },
+ {
+  "en": "Checking for a newer desktop release…",
+  "ru": "Проверка нового релиза приложения для ПК…",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Checking machine access…",
+  "ru": "Проверка доступа к машине…",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Checking npm for a newer release…",
+  "ru": "Проверка нового релиза в npm…",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Checking the latest release…",
+  "ru": "Проверка последнего релиза…",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Checking the new address",
+  "ru": "Проверка нового адреса",
+  "context": "index · text"
+ },
+ {
+  "en": "Checking the server’s GitHub login…",
+  "ru": "Проверка входа сервера в GitHub…",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Checkouts",
+  "ru": "Рабочие копии",
+  "context": "ProjectDetailSettingsView · title"
+ },
+ {
+  "en": "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+  "ru": "Проверяет каждый час и перезапускает bb в новой версии, когда ни один тред не выполнялся 15 минут.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Choose a date.",
+  "ru": "Выбери дату.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "Choose a folder",
+  "ru": "Выбрать папку",
+  "context": "OnboardingFlow · children"
+ },
+ {
+  "en": "Choose a future time.",
+  "ru": "Выбери время в будущем.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "Choose a new name for",
+  "ru": "Выбери новое имя для",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Choose a real date and time.",
+  "ru": "Выбери настоящие дату и время.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "Choose a time.",
+  "ru": "Выбери время.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "ru": "Выбери локальные Git-репозитории, которые использовались за последние 30 дней.",
+  "context": "index · description"
+ },
+ {
+  "en": "Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected.",
+  "ru": "Выбери сервисы для названий тредов, сообщений коммитов и голосового ввода. «Автоматически» сначала выбирает bb cloud, затем другие доступные сервисы. Выбранный сервис остаётся выбранным.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there.",
+  "ru": "Выбери машины, на которые их установить. Каждая получит навыки в ~/.agents/skills и ~/.claude/skills, заменив уже имеющиеся копии.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Cleanup failed",
+  "ru": "Очистка не удалась",
+  "context": "MachineRenameDialog,SettingsView · children,text"
+ },
+ {
+  "en": "Clear all",
+  "ru": "Очистить всё",
+  "context": "index · label"
+ },
+ {
+  "en": "Clear custom name",
+  "ru": "Сбросить своё название",
+  "context": "index,inline-rename-editor · aria-label,children"
+ },
+ {
+  "en": "Clear filter",
+  "ru": "Сбросить фильтр",
+  "context": "ToolsView,plugin:github/app · aria-label,children"
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "ru": "Снять отметку «Просмотрено» с одного файла или все отметки для цели.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Clear project selection",
+  "ru": "Сбросить выбор проектов",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Clear search",
+  "ru": "Очистить поиск",
+  "context": "plugin:automations/app,resource-list · aria-label,children"
+ },
+ {
+  "en": "Clear settings search",
+  "ru": "Очистить поиск в настройках",
+  "context": "SettingsSidebar · aria-label"
+ },
+ {
+  "en": "Clear sort",
+  "ru": "Сбросить сортировку",
+  "context": "plugin:automations/app,resource-list · children"
+ },
+ {
+  "en": "Click to open voice preferences.",
+  "ru": "Нажми, чтобы открыть настройки голоса.",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Cloning onto",
+  "ru": "Клонирование на",
+  "context": "root-compose · children"
+ },
+ {
+  "en": "Close adding a machine",
+  "ru": "Закрыть добавление машины",
+  "context": "OnboardingFlow · label"
+ },
+ {
+  "en": "Close other tabs",
+  "ru": "Закрыть другие вкладки",
+  "context": "ThreadSecondaryPanel · children"
+ },
+ {
+  "en": "Close popup",
+  "ru": "Закрыть всплывающее окно",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Close tab",
+  "ru": "Закрыть вкладку",
+  "context": "ThreadSecondaryPanel · children"
+ },
+ {
+  "en": "Close tabs to the right",
+  "ru": "Закрыть вкладки справа",
+  "context": "ThreadSecondaryPanel · children"
+ },
+ {
+  "en": "Close terminal find",
+  "ru": "Закрыть поиск в терминале",
+  "context": "ThreadTerminalView · aria-label"
+ },
+ {
+  "en": "Close toast",
+  "ru": "Закрыть уведомление",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Close video preview",
+  "ru": "Закрыть превью видео",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Close voice preferences",
+  "ru": "Закрыть настройки голоса",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "ru": "JSON темы кода должен содержать непустое имя",
+  "context": "index · message"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "ru": "Имя темы кода может содержать буквы, цифры, «.», «_», «:» и «-» и не может начинаться с «.»",
+  "context": "index · text"
+ },
+ {
+  "en": "Collapse",
+  "ru": "Свернуть",
+  "context": "TimelineFileDiffBlock,plugin:git/app · text,title"
+ },
+ {
+  "en": "Collapse machine status",
+  "ru": "Свернуть статус машины",
+  "context": "thread-detail · collapseLabel"
+ },
+ {
+  "en": "Collapse parent thread",
+  "ru": "Свернуть родительский тред",
+  "context": "thread-detail · collapseLabel"
+ },
+ {
+  "en": "Collapse to-do list",
+  "ru": "Свернуть список задач",
+  "context": "thread-detail · collapseLabel"
+ },
+ {
+  "en": "Command expired",
+  "ru": "Срок действия команды истёк",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Command expires in",
+  "ru": "Команда истекает через",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Command used",
+  "ru": "Использованная команда",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Comments and blank lines are ignored.",
+  "ru": "Комментарии и пустые строки игнорируются.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Commit messages",
+  "ru": "Сообщения коммитов",
+  "context": "SettingsView,localhost-link-rewrite-description · label,title"
+ },
+ {
+  "en": "Commits say “bb: automated commit”.",
+  "ru": "Коммиты подписываются «bb: automated commit».",
+  "context": "SettingsView · offDescription"
+ },
+ {
+  "en": "Compact first",
+  "ru": "Сначала сжать",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Compare an environment against a branch, or null for its default.",
+  "ru": "Сравнить окружение с веткой или, если null, с веткой по умолчанию.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Compare on GitHub",
+  "ru": "Сравнить на GitHub",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Complete",
+  "ru": "Готово",
+  "context": "AddMachineDialog,plugin:account-pool/app · children,label,submitLabel"
+ },
+ {
+  "en": "Complete the required settings.",
+  "ru": "Заполни обязательные настройки.",
+  "context": "index,plugin:plugin-api-docs/app · anchors,text"
+ },
+ {
+  "en": "Composer plugin crashed",
+  "ru": "Плагин поля ввода упал",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Composer submission listener failed",
+  "ru": "Сбой обработчика отправки в поле ввода",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Configure",
+  "ru": "Настроить",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Configure how machines should connect to this bb server.",
+  "ru": "Настрой, как машины подключаются к этому серверу bb.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Configured folder unavailable.",
+  "ru": "Настроенная папка недоступна.",
+  "context": "index · text"
+ },
+ {
+  "en": "Connect a coding agent",
+  "ru": "Подключи агента для кода",
+  "context": "index · title"
+ },
+ {
+  "en": "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills.",
+  "ru": "Подключи машину, чтобы установить их в ~/.agents/skills и ~/.claude/skills.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Connecting didn't finish · try again",
+  "ru": "Подключение не завершилось · попробуй снова",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Connecting to microphone…",
+  "ru": "Подключение к микрофону…",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Connecting…",
+  "ru": "Подключение…",
+  "context": "MicrophonePreferences,plugin:connect-next/app · children,label"
+ },
+ {
+  "en": "Connection lost during update",
+  "ru": "Соединение потеряно во время обновления",
+  "context": "index · interrupted"
+ },
+ {
+  "en": "Connection method",
+  "ru": "Способ подключения",
+  "context": "AddMachineDialog · children,label"
+ },
+ {
+  "en": "Continue",
+  "ru": "Продолжить",
+  "context": "index · primaryLabel"
+ },
+ {
+  "en": "Continued in",
+  "ru": "Продолжено в",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Control durable knowledge or standing context available to agents.",
+  "ru": "Управляй долговременными знаниями и постоянным контекстом, доступным агентам.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Control for next key",
+  "ru": "Control для следующей клавиши",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Convert the environment's open pull request back to a draft.",
+  "ru": "Вернуть открытый пул-реквест окружения в черновик.",
+  "context": "plugin-frontend,plugin:github-pr-status/app · experimental_description"
+ },
+ {
+  "en": "Cool, muted arctic blues",
+  "ru": "Прохладные приглушённые арктические синие",
+  "context": "index · description"
+ },
+ {
+  "en": "Copied",
+  "ru": "Скопировано",
+  "context": "AddMachineDialog,ToolsView · children,label,text"
+ },
+ {
+  "en": "Copied image exceeds 35 MB",
+  "ru": "Скопированное изображение больше 35 МБ",
+  "context": "index · text"
+ },
+ {
+  "en": "Copied image is empty",
+  "ru": "Скопированное изображение пустое",
+  "context": "index · text"
+ },
+ {
+  "en": "Copied image unavailable",
+  "ru": "Скопированное изображение недоступно",
+  "context": "index · text"
+ },
+ {
+  "en": "Copy Link",
+  "ru": "Копировать ссылку",
+  "context": "ThreadTerminalView · children"
+ },
+ {
+  "en": "Copy marketplace link",
+  "ru": "Копировать ссылку на маркетплейс",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "Copy notification",
+  "ru": "Копировать уведомление",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Copy recent writes into bb's database files on a background thread instead of during a save, so heavy writing doesn't pause the server. Applies immediately.",
+  "ru": "Переносить недавние записи в файлы базы данных bb в фоновом потоке, а не во время сохранения, чтобы интенсивная запись не останавливала сервер. Применяется сразу.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Copy update log",
+  "ru": "Копировать журнал обновления",
+  "context": "index · label"
+ },
+ {
+  "en": "Could not change provider availability.",
+  "ru": "Не удалось изменить доступность провайдера.",
+  "context": "SettingsView · errorMessage"
+ },
+ {
+  "en": "Could not check installed browsers.",
+  "ru": "Не удалось проверить установленные браузеры.",
+  "context": "SettingsView · message"
+ },
+ {
+  "en": "Could not load machine variables. Try refreshing this page.",
+  "ru": "Не удалось загрузить переменные машины. Попробуй обновить страницу.",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "ru": "Не удалось загрузить настройки плагина.",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Could not load.",
+  "ru": "Не удалось загрузить.",
+  "context": "index · children"
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "ru": "Не удалось открыть Plugin Guide",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Could not resume the machine.",
+  "ru": "Не удалось возобновить работу машины.",
+  "context": "thread-detail · fallbackMessage"
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "ru": "Не удалось сохранить название. Попробуй снова.",
+  "context": "index,plugin:thread-list/app · error"
+ },
+ {
+  "en": "Could not save this setting",
+  "ru": "Не удалось сохранить эту настройку",
+  "context": "ToolsView · fallbackMessage"
+ },
+ {
+  "en": "Could not start the download.",
+  "ru": "Не удалось начать загрузку.",
+  "context": "plugin-frontend · description"
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "ru": "Не удалось отменить перенос.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "ru": "Не удалось отменить запланированное обновление bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "ru": "Не удалось изменить автоматические обновления bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't check npm for a newer release.",
+  "ru": "Не удалось проверить новый релиз в npm.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Couldn't check this agent",
+  "ru": "Не удалось проверить этого агента",
+  "context": "OnboardingFlow · unknown"
+ },
+ {
+  "en": "Couldn't determine the latest desktop release.",
+  "ru": "Не удалось определить последний релиз приложения для ПК.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "ru": "Не удалось скрыть результат обновления",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't install. Check your connection and retry.",
+  "ru": "Не удалось установить. Проверь подключение и повтори.",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Couldn't load agent",
+  "ru": "Не удалось загрузить агента",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't load agents",
+  "ru": "Не удалось загрузить агентов",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't load projects.",
+  "ru": "Не удалось загрузить проекты.",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Couldn't load the changelog.",
+  "ru": "Не удалось загрузить список изменений.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Couldn't load this project.",
+  "ru": "Не удалось загрузить этот проект.",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "ru": "Не удалось загрузить настройки тредов по умолчанию.",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Couldn't open application link",
+  "ru": "Не удалось открыть ссылку приложения",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't prepare a reconnect command.",
+  "ru": "Не удалось подготовить команду переподключения.",
+  "context": "MachineRenameDialog · fallbackMessage"
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "ru": "Не удалось подготовить команду подключения.",
+  "context": "AddMachineDialog · fallbackMessage"
+ },
+ {
+  "en": "Couldn't remove app link approval",
+  "ru": "Не удалось убрать разрешение для ссылки приложения",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Couldn't save the address.",
+  "ru": "Не удалось сохранить адрес.",
+  "context": "AddMachineDialog · fallbackMessage"
+ },
+ {
+  "en": "Couldn't send the code. Try again.",
+  "ru": "Не удалось отправить код. Попробуй снова.",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Couldn't start terminal",
+  "ru": "Не удалось запустить терминал",
+  "context": "ThreadTerminalPanel · children"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "ru": "Не удалось запустить обновление bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "Couldn't start the move.",
+  "ru": "Не удалось начать перенос.",
+  "context": "MachineRenameDialog · fallbackMessage"
+ },
+ {
+  "en": "Couldn't transcribe your recording",
+  "ru": "Не удалось расшифровать запись",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "ru": "Не удалось проверить, могут ли машины достучаться до этого сервера.",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Couldn’t load threads",
+  "ru": "Не удалось загрузить треды",
+  "context": "ThreadSearchPaletteMode · text"
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "ru": "Не удалось обновить плагины.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "ru": "Не удалось синхронизировать настройки интерфейса",
+  "context": "index · text"
+ },
+ {
+  "en": "Create and manage the places where threads run.",
+  "ru": "Создавай места, где выполняются треды, и управляй ими.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Create and manage where threads run, locally or in the cloud.",
+  "ru": "Создавай места, где выполняются треды, локально или в облаке, и управляй ими.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "ru": "Создать новый тред (Enter)",
+  "context": "thread-detail · submitTitle"
+ },
+ {
+  "en": "Creating...",
+  "ru": "Создание...",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Custom environments, machine plugins, and browser control",
+  "ru": "Свои окружения, плагины машин и управление браузером",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "ru": "Имя своей темы совпадает с id встроенной палитры",
+  "context": "index · text"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "ru": "Имя своей темы может содержать буквы, цифры, «.», «_» и «-» и не может начинаться с «.»",
+  "context": "index · text"
+ },
+ {
+  "en": "Customizable navigation, new and improved ACP support, and diff review",
+  "ru": "Настраиваемая навигация, новая и улучшенная поддержка ACP и ревью диффов",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "ru": "Настраивай в bb почти всё с помощью плагинов. Включи несколько и меняй их когда угодно.",
+  "context": "index · description"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "ru": "Тёмная высококонтрастная, фиолетовая и розовая",
+  "context": "index · description"
+ },
+ {
+  "en": "Date",
+  "ru": "Дата",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · children"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "ru": "Сочетание по умолчанию не назначено: оно уже используется в",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Default:",
+  "ru": "По умолчанию:",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Delete old copy",
+  "ru": "Удалить старую копию",
+  "context": "MachineSettingsView · children,text"
+ },
+ {
+  "en": "Delete project",
+  "ru": "Удалить проект",
+  "context": "ProjectDetailSettingsView,ProjectsSettingsSection · children,label"
+ },
+ {
+  "en": "Delete the old server copy?",
+  "ru": "Удалить старую копию сервера?",
+  "context": "MachineSettingsView · children"
+ },
+ {
+  "en": "Deleted",
+  "ru": "Удалён",
+  "context": "plugin:git/app,thread-detail · deleted,label,text"
+ },
+ {
+  "en": "Deleting",
+  "ru": "Удаляется",
+  "context": "thread-detail · deleted,text"
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "ru": "Удаление старой копии не завершилось",
+  "context": "index · text"
+ },
+ {
+  "en": "Deleting…",
+  "ru": "Удаление…",
+  "context": "MachineSettingsView,QueuedMessagesList · children,text"
+ },
+ {
+  "en": "Delivered",
+  "ru": "Доставлен",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Delivery",
+  "ru": "Доставка",
+  "context": "ToolsView,plugin:plugin-api-docs/app · text"
+ },
+ {
+  "en": "Deny",
+  "ru": "Отклонить",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Desktop updates haven't been checked yet.",
+  "ru": "Обновления приложения для ПК ещё не проверялись.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "ru": "Подробности — источник, версии, диапазон",
+  "context": "ToolsView · summary"
+ },
+ {
+  "en": "Devices",
+  "ru": "Устройства",
+  "context": "index · label"
+ },
+ {
+  "en": "Didn't respond in time.",
+  "ru": "Не ответил вовремя.",
+  "context": "index · text"
+ },
+ {
+  "en": "Diff filtering, safer archiving, and plugin safe mode",
+  "ru": "Фильтрация диффов, более безопасная архивация и безопасный режим плагинов",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Direct download for Android phones",
+  "ru": "Прямая загрузка для Android-телефонов",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Direct install",
+  "ru": "Прямая установка",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "Disabled — no automatic GitHub credentials are sent to other machines.",
+  "ru": "Отключено — автоматические учётные данные GitHub не передаются другим машинам.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Discard changes",
+  "ru": "Отменить изменения",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Discard recording",
+  "ru": "Удалить запись",
+  "context": "plugin-frontend · aria-label,children"
+ },
+ {
+  "en": "Disconnected",
+  "ru": "Отключено",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "ru": "Находи плагины для bb. Установи готовый или опиши свой и собери его по промпту.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+  "ru": "Не видишь своего агента? bb подхватит другие ACP-агенты, как только они будут установлены.",
+  "context": "OnboardingFlow · children"
+ },
+ {
+  "en": "Download Android APK",
+  "ru": "Скачать Android APK",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Download size",
+  "ru": "Размер загрузки",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Download the APK and open it on your phone to install. Allow installation from your browser if prompted.",
+  "ru": "Скачай APK и открой его на телефоне, чтобы установить. Если появится запрос, разреши установку из браузера.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Download the update and restart bb",
+  "ru": "Скачать обновление и перезапустить bb",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "Downloaded",
+  "ru": "Загружено",
+  "context": "update-state · label"
+ },
+ {
+  "en": "Drive",
+  "ru": "Диск",
+  "context": "RemotePathBrowser · mobileTitle"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "ru": "Сбросить кеш git-чтений окружения и обновить все их представления, например после коммита.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Editing…",
+  "ru": "Изменение…",
+  "context": "QueuedMessagesList · text"
+ },
+ {
+  "en": "Enabling…",
+  "ru": "Включение…",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "End of input (Control D)",
+  "ru": "Конец ввода (Control D)",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Enter a finite number",
+  "ru": "Введи конечное число",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "ru": "Введи корректный HTTP- или HTTPS-URL без учётных данных",
+  "context": "AddMachineDialog · text"
+ },
+ {
+  "en": "Enter a variable name.",
+  "ru": "Введи имя переменной.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run.",
+  "ru": "Enter добавляет уточнение — оно запустится, когда агент остановится. Command+Enter (Ctrl+Enter в Windows и Linux) направляет текущий запуск.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later.",
+  "ru": "Enter сразу направляет текущий запуск. Command+Enter (Ctrl+Enter в Windows и Linux) добавляет уточнение на потом.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Environment file contents",
+  "ru": "Содержимое файла окружения",
+  "context": "ProjectsSettingsSection · aria-label"
+ },
+ {
+  "en": "Environment not found",
+  "ru": "Окружение не найдено",
+  "context": "index,plugin:git/server · message,text"
+ },
+ {
+  "en": "Environment unavailable",
+  "ru": "Окружение недоступно",
+  "context": "index,plugin-frontend · label,message,text"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "ru": "Окружение недоступно. История этого треда по-прежнему доступна.",
+  "context": "thread-detail · description"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "ru": "Каждый завершённый ход, сбой и блокировка",
+  "context": "index · description"
+ },
+ {
+  "en": "Exit handoff",
+  "ru": "Выйти из передачи",
+  "context": "plugin-frontend,thread-detail · aria-label"
+ },
+ {
+  "en": "Expand",
+  "ru": "Развернуть",
+  "context": "TimelineFileDiffBlock,plugin:browser-automation/app · text,title"
+ },
+ {
+  "en": "Expires in",
+  "ru": "Истекает через",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Exporting server data",
+  "ru": "Экспорт данных сервера",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "ru": "Не удалось перенести треды окружения в архив",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "ru": "Не удалось перенести некоторые треды в архив",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "ru": "Не удалось перенести тред и его дочерние треды в архив.",
+  "context": "index · errorMessage"
+ },
+ {
+  "en": "Failed to archive thread.",
+  "ru": "Не удалось перенести тред в архив.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "ru": "Не удалось изменить уведомления родителя для некоторых тредов.",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "ru": "Не удалось изменить уведомления родителя.",
+  "context": "index,thread-detail · errorMessage,text"
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "ru": "Не удалось изменить параметр агента.",
+  "context": "thread-detail · errorMessage"
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "ru": "Не удалось изменить установку bb CLI.",
+  "context": "index · errorMessage"
+ },
+ {
+  "en": "Failed to change when the queued message sends",
+  "ru": "Не удалось изменить время отправки сообщения в очереди",
+  "context": "QueuedMessagesList · fallbackMessage"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "ru": "Не удалось очистить кеш плагинов",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to connect to bb on this device",
+  "ru": "Не удалось подключиться к bb на этом устройстве",
+  "context": "SettingsView · fallbackMessage"
+ },
+ {
+  "en": "Failed to copy file contents",
+  "ru": "Не удалось скопировать содержимое файла",
+  "context": "FilePreview · errorMessage"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "ru": "Не удалось скопировать ссылку на маркетплейс.",
+  "context": "ToolsView · errorMessage"
+ },
+ {
+  "en": "Failed to copy message link",
+  "ru": "Не удалось скопировать ссылку на сообщение",
+  "context": "thread-detail · errorMessage"
+ },
+ {
+  "en": "Failed to copy selection",
+  "ru": "Не удалось скопировать выделение",
+  "context": "ThreadTerminalView · errorMessage"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "ru": "Не удалось скопировать ссылку на тред",
+  "context": "index · errorMessage"
+ },
+ {
+  "en": "Failed to delete threads.",
+  "ru": "Не удалось удалить треды.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "ru": "Не удалось изменить сообщение в очереди",
+  "context": "thread-detail · fallbackMessage"
+ },
+ {
+  "en": "Failed to fork thread.",
+  "ru": "Не удалось форкнуть тред.",
+  "context": "thread-detail · errorMessage"
+ },
+ {
+  "en": "Failed to load details.",
+  "ru": "Не удалось загрузить подробности.",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Failed to load message",
+  "ru": "Не удалось загрузить сообщение",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "ru": "Не удалось загрузить активность субагента.",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Failed to mark threads read",
+  "ru": "Не удалось отметить треды прочитанными",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "ru": "Не удалось отметить треды непрочитанными",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to pin threads.",
+  "ru": "Не удалось закрепить треды.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "ru": "Не удалось заново сгенерировать название.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to rename thread.",
+  "ru": "Не удалось переименовать тред.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to reorder project.",
+  "ru": "Не удалось изменить порядок проекта.",
+  "context": "index · errorMessage"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "ru": "Не удалось восстановить треды из архива",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "ru": "Не удалось восстановить рабочее пространство.",
+  "context": "index · errorMessage"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "ru": "Не удалось выключить безопасный режим плагинов",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "ru": "Не удалось включить безопасный режим плагинов",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "ru": "Не удалось вернуть треды из архива.",
+  "context": "index · fallbackMessage"
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "ru": "Не удалось открепить треды.",
+  "context": "index · text"
+ },
+ {
+  "en": "Failed · try again",
+  "ru": "Ошибка · попробуй снова",
+  "context": "index · text"
+ },
+ {
+  "en": "Faster styles inside plugins",
+  "ru": "Более быстрые стили внутри плагинов",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Fetched:",
+  "ru": "Получено:",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Fetching:",
+  "ru": "Получение:",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Fewest first",
+  "ru": "Сначала меньше",
+  "context": "ToolsView · asc"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "ru": "Редактор файлов, быстрая палитра и провайдеры агентов",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "ru": "Файлы, отмеченные как просмотренные, для окружения и цели диффа.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Filter",
+  "ru": "Фильтр",
+  "context": "ThreadSearchPaletteMode,plugin:thread-list/app · aria-label,children,label"
+ },
+ {
+  "en": "Filter & sort",
+  "ru": "Фильтр и сортировка",
+  "context": "ToolsView · children,label,text"
+ },
+ {
+  "en": "Filter and sort",
+  "ru": "Фильтр и сортировка",
+  "context": "ThreadSearchPaletteMode · mobileTitle"
+ },
+ {
+  "en": "Filter plugins by category",
+  "ru": "Фильтровать плагины по категории",
+  "context": "ToolsView · mobileTitle"
+ },
+ {
+  "en": "Filters: All",
+  "ru": "Фильтры: все",
+  "context": "plugin:automations/app,resource-list · tooltip"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "ru": "Находи, распознавай, упорядочивай и архивируй треды.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Finishing sign-in…",
+  "ru": "Завершение входа…",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Fit image to screen",
+  "ru": "Вписать изображение в экран",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Fix before moving",
+  "ru": "Исправь перед переносом",
+  "context": "MachineRenameDialog · heading"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "ru": "Исправь плагин и перезагрузи.",
+  "context": "index · text"
+ },
+ {
+  "en": "Focus split",
+  "ru": "Фокус на области",
+  "context": "index · label"
+ },
+ {
+  "en": "Folder",
+  "ru": "Папка",
+  "context": "ToolsView,index · aria-label,fallback,label"
+ },
+ {
+  "en": "Footnotes",
+  "ru": "Сноски",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "ru": "Передаётся на другие машины через",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "From",
+  "ru": "С",
+  "context": "QueuedMessagesList · children"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "ru": "Полный доступ к диску всё ещё выключен. Возможно, macOS потребует закрыть и снова открыть BB, чтобы разрешение вступило в силу.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "ru": "Общие настройки ещё не загрузились.",
+  "context": "index · text"
+ },
+ {
+  "en": "Generate a new command",
+  "ru": "Создать новую команду",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Generated",
+  "ru": "Сгенерировано",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Generated image",
+  "ru": "Сгенерированное изображение",
+  "context": "plugin:provider-codex/host,thread-detail · completed,text"
+ },
+ {
+  "en": "Generating",
+  "ru": "Генерация",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Generating image",
+  "ru": "Генерация изображения",
+  "context": "plugin:provider-codex/host,thread-detail · pending,text"
+ },
+ {
+  "en": "Get a new command",
+  "ru": "Получить новую команду",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Git remote",
+  "ru": "Git-ремоут",
+  "context": "ProjectDetailSettingsView · label"
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "ru": "Git-статус рабочего пространства каждого окружения по id окружения. Сравнение веток использует базу слияния окружения.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "ru": "Git-статус рабочего пространства одного окружения, в сравнении с mergeBaseBranch, если он указан.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "ru": "Дай BB полный доступ к диску в «Системных настройках» → «Конфиденциальность и безопасность» и попробуй снова.",
+  "context": "thread-and-compose · needsFullDiskAccess"
+ },
+ {
+  "en": "Global",
+  "ru": "Глобальные",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "ru": "Глобальные переменные доступны процессам под управлением BB на каждой подключённой машине. Переменные проекта переопределяют их для работы в этом проекте.",
+  "context": "ProjectsSettingsSection · description"
+ },
+ {
+  "en": "Good to know",
+  "ru": "Полезно знать",
+  "context": "MachineRenameDialog · heading"
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "ru": "Доступ через Google Play на проверке. Пока что возвращайся сюда за обновлениями.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Grant access…",
+  "ru": "Предоставить доступ…",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "HTML view mode",
+  "ru": "Режим просмотра HTML",
+  "context": "FilePreview · text"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "ru": "Передать в новый тред",
+  "context": "thread-detail · description"
+ },
+ {
+  "en": "Hand off to new thread",
+  "ru": "Передать в новый тред",
+  "context": "ModelReasoningMenu · label"
+ },
+ {
+  "en": "Hide",
+  "ru": "Скрыть",
+  "context": "ProjectsSettingsSection,SettingsView · children,label,text"
+ },
+ {
+  "en": "Hide from footer",
+  "ru": "Скрыть из нижней панели",
+  "context": "index · children"
+ },
+ {
+  "en": "Hide machines",
+  "ru": "Скрыть машины",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Hide notifications",
+  "ru": "Скрыть уведомления",
+  "context": "index · label"
+ },
+ {
+  "en": "Hides the microphone.",
+  "ru": "Микрофон скрыт.",
+  "context": "SettingsView · offDescription"
+ },
+ {
+  "en": "Host",
+  "ru": "Хост",
+  "context": "plugin:docs/app,thread-detail · children,text"
+ },
+ {
+  "en": "I've quit it",
+  "ru": "Я закрыл его",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "I've turned it on",
+  "ru": "Я включил его",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Image",
+  "ru": "Изображение",
+  "context": "plugin:environment-modal-sandbox/app,thread-detail · aria-label,children,text"
+ },
+ {
+  "en": "Image generation failed",
+  "ru": "Не удалось сгенерировать изображение",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Image preview",
+  "ru": "Превью изображения",
+  "context": "ImageTabLightboxContext · text"
+ },
+ {
+  "en": "Import",
+  "ru": "Импорт",
+  "context": "ProjectsSettingsSection,SettingsView · children"
+ },
+ {
+  "en": "Import from .env",
+  "ru": "Импорт из .env",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "ru": "Импорт из этого браузера на этой платформе невозможен.",
+  "context": "thread-and-compose · unsupportedPlatform"
+ },
+ {
+  "en": "Import…",
+  "ru": "Импорт…",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "In 1 hour",
+  "ru": "Через 1 час",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "In 10 minutes",
+  "ru": "Через 10 минут",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "In 2 hours",
+  "ru": "Через 2 часа",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "In 30 minutes",
+  "ru": "Через 30 минут",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "In 5 minutes",
+  "ru": "Через 5 минут",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "ru": "Встроенные плагины нельзя удалить.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Included with BB",
+  "ru": "Входит в BB",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Inherited from",
+  "ru": "Унаследовано от",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Input device",
+  "ru": "Устройство ввода",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "ru": "Проверяй компьютеры, на которых работает bb, и управляй ими.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Install a compatible version.",
+  "ru": "Установи совместимую версию.",
+  "context": "index · text"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "ru": "Установи bb CLI, чтобы пользоваться им вне bb. Ты сможешь управлять bb из любого терминала, как и агенты вне bb, например Claude Code или Codex. В тредах bb он уже есть.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "ru": "Установи их в ~/.agents/skills и ~/.claude/skills, чтобы агенты вне bb могли пользоваться bb CLI.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Installed:",
+  "ru": "Установлено:",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Installing",
+  "ru": "Установка",
+  "context": "resource-list · text"
+ },
+ {
+  "en": "Installing plugin…",
+  "ru": "Установка плагина…",
+  "context": "index · text"
+ },
+ {
+  "en": "Installing…",
+  "ru": "Установка…",
+  "context": "OnboardingFlow,SettingsView · busyLabel,children,running"
+ },
+ {
+  "en": "Installs",
+  "ru": "Установки",
+  "context": "ToolsView · most-installed"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "ru": "Установится сам, пока ты не работаешь",
+  "context": "index · text"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "ru": "Установится при перезапуске bb",
+  "context": "index · text"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "ru": "Прервать (Control C)",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Interrupted image generation",
+  "ru": "Генерация изображения прервана",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Invalid custom theme name",
+  "ru": "Недопустимое имя своей темы",
+  "context": "index · text"
+ },
+ {
+  "en": "Invalid diff target",
+  "ru": "Недопустимая цель диффа",
+  "context": "index · text"
+ },
+ {
+  "en": "Invalid git branch name",
+  "ru": "Недопустимое имя git-ветки",
+  "context": "index,plugin:git/app · message"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "ru": "Недопустимая родительская папка.",
+  "context": "RemotePathBrowser · text"
+ },
+ {
+  "en": "Invalid root directory.",
+  "ru": "Недопустимая корневая папка.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "ru": "Недопустимый источник. Проверь запись в маркетплейсе.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "ru": "Возможно, оно было удалено правкой или скрыто очисткой контекста.",
+  "context": "thread-detail · description"
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "ru": "Она может содержать несовместимые изменения, поэтому bb не установит её, пока ты её не проверишь.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "ru": "Она была открыта в bb на другом компьютере.",
+  "context": "BrowserTabDeck · body"
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "ru": "Оно сохранено в поле ввода, так что можно повторить.",
+  "context": "plugin-frontend · description"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "ru": "Присоединиться к iOS TestFlight",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "ru": "Оставь выбранным хотя бы один фильтр",
+  "context": "ThreadSearchPaletteMode,plugin:thread-list/app · title"
+ },
+ {
+  "en": "Keep full history",
+  "ru": "Сохранить всю историю",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Keep history",
+  "ru": "Сохранить историю",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Keep machines connected through network drops",
+  "ru": "Сохранять подключение машин при обрывах сети",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Keep using",
+  "ru": "Продолжить использовать",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Keep waiting",
+  "ru": "Подождать ещё",
+  "context": "ServerMoveOverlayView · children"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "ru": "Узнавай, когда работа завершилась, упала или требует внимания.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Label",
+  "ru": "Метка",
+  "context": "QueuedMessagesList,plugin:provider-codex/app · label,text"
+ },
+ {
+  "en": "Last update failed",
+  "ru": "Последнее обновление не удалось",
+  "context": "SettingsView · reason"
+ },
+ {
+  "en": "Latest unknown",
+  "ru": "Последняя версия неизвестна",
+  "context": "update-state · label"
+ },
+ {
+  "en": "Link copied",
+  "ru": "Ссылка скопирована",
+  "context": "BrowserTabDeck,ThreadTerminalView · successMessage,text"
+ },
+ {
+  "en": "Link target",
+  "ru": "Цель ссылки",
+  "context": "ThreadTerminalView · aria-label"
+ },
+ {
+  "en": "Listed by",
+  "ru": "В списке у",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Listening",
+  "ru": "Слушаю",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Live microphone preview",
+  "ru": "Живое превью микрофона",
+  "context": "MicrophonePreferences · aria-label"
+ },
+ {
+  "en": "Live preview",
+  "ru": "Живое превью",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload.",
+  "ru": "Загружать таблицу стилей каждого плагина отдельно, чтобы браузер мог пропускать её внутри интерфейса других плагинов, например в боковой панели и поле ввода. Так обновление стилей там становится дешевле. bb помечает интерфейс плагинов, размеченный по-старому, чтобы их стили продолжали применяться. Применяется после перезагрузки.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Load earlier activity",
+  "ru": "Загрузить более раннюю активность",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Loading author",
+  "ru": "Загрузка автора",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "Loading branches…",
+  "ru": "Загрузка веток…",
+  "context": "plugin-frontend,plugin:git/app · label"
+ },
+ {
+  "en": "Loading commands",
+  "ru": "Загрузка команд",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Loading composer",
+  "ru": "Загрузка поля ввода",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Loading connection settings…",
+  "ru": "Загрузка настроек подключения…",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Loading conversation",
+  "ru": "Загрузка разговора",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "ru": "Загрузка более ранней активности...",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Loading embedded HTML",
+  "ru": "Загрузка встроенного HTML",
+  "context": "thread-detail · aria-label"
+ },
+ {
+  "en": "Loading environments",
+  "ru": "Загрузка окружений",
+  "context": "plugin-frontend · children,label"
+ },
+ {
+  "en": "Loading file preview",
+  "ru": "Загрузка превью файла",
+  "context": "workspace-route · aria-label"
+ },
+ {
+  "en": "Loading folders…",
+  "ru": "Загрузка папок…",
+  "context": "root-compose · message"
+ },
+ {
+  "en": "Loading image",
+  "ru": "Загрузка изображения",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Loading image…",
+  "ru": "Загрузка изображения…",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Loading model picker",
+  "ru": "Загрузка выбора модели",
+  "context": "plugin-frontend · label"
+ },
+ {
+  "en": "Loading new tab",
+  "ru": "Загрузка новой вкладки",
+  "context": "workspace-route · aria-label"
+ },
+ {
+  "en": "Loading reasoning levels",
+  "ru": "Загрузка уровней рассуждения",
+  "context": "ModelReasoningMenu · aria-label"
+ },
+ {
+  "en": "Loading settings navigation",
+  "ru": "Загрузка навигации по настройкам",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "ru": "Загрузка настройки боковой панели",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "ru": "Загрузка активности субагента...",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Loading terminal",
+  "ru": "Загрузка терминала",
+  "context": "workspace-route · aria-label"
+ },
+ {
+  "en": "Loading the changelog…",
+  "ru": "Загрузка списка изменений…",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Loading threads",
+  "ru": "Загрузка тредов",
+  "context": "ThreadSearchPaletteMode,index · label,text"
+ },
+ {
+  "en": "Loading...",
+  "ru": "Загрузка...",
+  "context": "plugin-frontend,plugin:connect-next/app · children,text"
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "ru": "Локальные и удалённые ветки, с которыми можно сравнить окружение.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Looking for git repos you've touched recently…",
+  "ru": "Ищу git-репозитории, с которыми ты недавно работал…",
+  "context": "OnboardingFlow · children"
+ },
+ {
+  "en": "Lower agent CPU priority",
+  "ru": "Пониженный приоритет CPU для агентов",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "MB",
+  "ru": "МБ",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "MCP server, bb CLI install, and Settings search",
+  "ru": "MCP-сервер, установка bb CLI и поиск по настройкам",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Machine cleanup failed",
+  "ru": "Не удалось очистить машину",
+  "context": "plugin-frontend · cleanup-failed,text"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "ru": "Создание машины отменено",
+  "context": "index · text"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "ru": "Имена переменных окружения машины должны быть уникальными",
+  "context": "index · message"
+ },
+ {
+  "en": "Machine maintenance",
+  "ru": "Обслуживание машины",
+  "context": "MachineSettingsView · aria-label"
+ },
+ {
+  "en": "Machine operating system",
+  "ru": "Операционная система машины",
+  "context": "AddMachineDialog · aria-label"
+ },
+ {
+  "en": "Machine removal in progress",
+  "ru": "Машина удаляется",
+  "context": "plugin-frontend · removing,text"
+ },
+ {
+  "en": "Machine removed",
+  "ru": "Машина удалена",
+  "context": "plugin-frontend · removed"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "ru": "Настройка машины отменена",
+  "context": "AddMachineDialog · text"
+ },
+ {
+  "en": "Machine setup closed",
+  "ru": "Настройка машины закрыта",
+  "context": "AddMachineDialog · text"
+ },
+ {
+  "en": "Machine status",
+  "ru": "Статус машины",
+  "context": "thread-detail · ariaLabel"
+ },
+ {
+  "en": "Machines and apps use this address to reach the server on",
+  "ru": "Машины и приложения используют этот адрес, чтобы достучаться до сервера на",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "ru": "Машины пока не могут достучаться до этого bb",
+  "context": "plugin-frontend · text,title"
+ },
+ {
+  "en": "Machines offline",
+  "ru": "Машины не в сети",
+  "context": "index · text"
+ },
+ {
+  "en": "Main",
+  "ru": "Основное",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Make bb yours",
+  "ru": "Настрой bb под себя",
+  "context": "index · title"
+ },
+ {
+  "en": "Managed in",
+  "ru": "Управляется в",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "ru": "Отметить файл как просмотренный на ревизии, которую вернул files.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Mark read / unread",
+  "ru": "Отметить прочитанным / непрочитанным",
+  "context": "index · title"
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "ru": "Отметить черновой пул-реквест окружения как готовый к ревью.",
+  "context": "plugin-frontend,plugin:github-pr-status/app · experimental_description"
+ },
+ {
+  "en": "Marketplace",
+  "ru": "Маркетплейс",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "Marketplace link copied",
+  "ru": "Ссылка на маркетплейс скопирована",
+  "context": "ToolsView · successMessage"
+ },
+ {
+  "en": "Marketplace subdirectory",
+  "ru": "Подпапка маркетплейса",
+  "context": "SettingsView · aria-label"
+ },
+ {
+  "en": "Match case",
+  "ru": "Учитывать регистр",
+  "context": "ThreadTerminalView · aria-label"
+ },
+ {
+  "en": "Mention thread",
+  "ru": "Упомянуть тред",
+  "context": "index · label"
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "ru": "Влить пул-реквест окружения указанным способом.",
+  "context": "plugin-frontend,plugin:github-pr-status/app · experimental_description"
+ },
+ {
+  "en": "Message metadata",
+  "ru": "Метаданные сообщения",
+  "context": "plugin:plugin-api-docs/app,plugin:plugin-api-docs/server · text,title"
+ },
+ {
+  "en": "Message not found",
+  "ru": "Сообщение не найдено",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "ru": "Микрофон отключился во время записи. Выбери другой микрофон.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "ru": "Микрофон отключился. Переключаюсь на доступный микрофон…",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "ru": "Микрофон не передаёт звук. Проверь микрофон или выбери другой.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "ru": "Микрофон недоступен или уже используется",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "ru": "Предупреждение о микрофоне: открыть настройки голоса",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Mixed",
+  "ru": "Смешанный",
+  "context": "index,plugin:push-notifications/app · detail"
+ },
+ {
+  "en": "Mobile",
+  "ru": "Мобильное",
+  "context": "settings-sections · label"
+ },
+ {
+  "en": "Mobile app downloads",
+  "ru": "Загрузки мобильного приложения",
+  "context": "SettingsView · aria-label"
+ },
+ {
+  "en": "More from this author",
+  "ru": "Ещё от этого автора",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "More plugins",
+  "ru": "Другие плагины",
+  "context": "index · label"
+ },
+ {
+  "en": "More terminal keys",
+  "ru": "Другие клавиши терминала",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "More update options",
+  "ru": "Другие параметры обновления",
+  "context": "SettingsView · triggerLabel"
+ },
+ {
+  "en": "Most first",
+  "ru": "Сначала больше",
+  "context": "ToolsView · desc"
+ },
+ {
+  "en": "Move server here",
+  "ru": "Перенести сервер сюда",
+  "context": "MachineRenameDialog,SettingsView · children,label"
+ },
+ {
+  "en": "Move steps",
+  "ru": "Шаги переноса",
+  "context": "ServerMoveOverlayView · aria-label"
+ },
+ {
+  "en": "Move the server to",
+  "ru": "Перенести сервер на",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Moving stops every running turn and pauses scheduled automations.",
+  "ru": "Перенос останавливает все выполняющиеся ходы и приостанавливает запланированные автоматизации.",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "ru": "Название не может быть пустым.",
+  "context": "index,plugin:thread-list/app · text"
+ },
+ {
+  "en": "Native Windows support, service tiers, and faster conversations",
+  "ru": "Нативная поддержка Windows, уровни сервиса и более быстрые разговоры",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "ru": "Не удалось загрузить навигацию.",
+  "context": "index · children"
+ },
+ {
+  "en": "Navigation rail, reusable prompts, and notification controls",
+  "ru": "Навигационная полоса, повторно используемые промпты и управление уведомлениями",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "ru": "Нужен доступ к связке ключей, чтобы прочитать ключ шифрования cookies. Подтверди запрос и попробуй снова.",
+  "context": "thread-and-compose · needsKeychainApproval"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "ru": "Нужен элемент управления его плагина",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Never",
+  "ru": "Никогда",
+  "context": "index,plugin:account-pool/app · children,description,text"
+ },
+ {
+  "en": "New server address",
+  "ru": "Новый адрес сервера",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Newest first",
+  "ru": "Сначала новые",
+  "context": "ToolsView · desc"
+ },
+ {
+  "en": "No",
+  "ru": "Нет",
+  "context": "plugin:provider-acp/host,plugin:provider-acp/server · children,label,text"
+ },
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "ru": "Звук не обнаружен. Проверь микрофон или выбери другой.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "No audio detected. Try another mic.",
+  "ru": "Звук не обнаружен. Попробуй другой микрофон.",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "No categories are available.",
+  "ru": "Нет доступных категорий.",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "ru": "Не включён ни один плагин поля ввода.",
+  "context": "index · children"
+ },
+ {
+  "en": "No environments match.",
+  "ru": "Нет подходящих окружений.",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "No files match your search.",
+  "ru": "Нет файлов, подходящих под поиск.",
+  "context": "NewTabPage · message"
+ },
+ {
+  "en": "No git remote",
+  "ru": "Нет git-ремоута",
+  "context": "ProjectDetailSettingsView,ProjectsSettingsSection · children,text"
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "ru": "Ни один установленный плагин не оставил неиспользуемых версий.",
+  "context": "index · description"
+ },
+ {
+  "en": "No installed plugins track updates.",
+  "ru": "Ни один установленный плагин не отслеживает обновления.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "ru": "Пока нет сопряжённых машин.",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "No machines found",
+  "ru": "Машины не найдены",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "ru": "В связке ключей не найден подходящий ключ шифрования. Открой исходный браузер, войди в нём и попробуй снова. Браузерам с нестандартными именами ключей может понадобиться дополнительная поддержка.",
+  "context": "thread-and-compose · keychainItemMissing"
+ },
+ {
+  "en": "No matching threads.",
+  "ru": "Нет подходящих тредов.",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "ru": "Нет доступных микрофонов. Подключи микрофон или проверь доступ к нему.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "ru": "Не включён ни один плагин навигации.",
+  "context": "index · children"
+ },
+ {
+  "en": "No notifications yet.",
+  "ru": "Уведомлений пока нет.",
+  "context": "index · children"
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "ru": "Нет плагинов, подходящих под эти категории.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "No projects found",
+  "ru": "Проекты не найдены",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "No projects yet. Add a project to start running threads in a repository.",
+  "ru": "Проектов пока нет. Добавь проект, чтобы запускать треды в репозитории.",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "No providers available. Install a provider plugin in Settings → Plugins.",
+  "ru": "Нет доступных провайдеров. Установи плагин провайдера в «Настройки» → «Плагины».",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "No results",
+  "ru": "Нет результатов",
+  "context": "ThreadTerminalView · text"
+ },
+ {
+  "en": "No settings found",
+  "ru": "Настройки не найдены",
+  "context": "SettingsSidebar · children"
+ },
+ {
+  "en": "No shortcuts match “",
+  "ru": "Нет сочетаний, подходящих под «",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "No supported browsers were found on this machine.",
+  "ru": "На этой машине не найдено поддерживаемых браузеров.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "ru": "Не включён ни один плагин списка тредов.",
+  "context": "index · children"
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "ru": "Здесь ещё не запускался ни один тред. Параметры первого треда станут значениями по умолчанию.",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "None detected",
+  "ru": "Не обнаружено",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Not available",
+  "ru": "Недоступно",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Not available on this server.",
+  "ru": "Недоступно на этом сервере.",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Not created",
+  "ru": "Не создано",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "ru": "Не отправлено · после него было отправлено более новое сообщение",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Not set up on any machine",
+  "ru": "Не настроен ни на одной машине",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Not set up on this machine",
+  "ru": "Не настроен на этой машине",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Not signed in",
+  "ru": "Вход не выполнен",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Nothing bb ships is ready right now.",
+  "ru": "Ничего из того, что поставляется с bb, сейчас не готово.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Nothing is ready, so bb falls back.",
+  "ru": "Ничего не готово, поэтому bb использует запасной вариант.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Nothing needs attention before the move.",
+  "ru": "Перед переносом ничего не требует внимания.",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "ru": "Пока нечего использовать повторно.",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Nothing to show yet",
+  "ru": "Пока нечего показать",
+  "context": "plugin-frontend · children"
+ },
+ {
+  "en": "Nothing to update for 1 plugin.",
+  "ru": "Нечего обновлять для 1 плагина.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Notifications",
+  "ru": "Уведомления",
+  "context": "index,marketplace · aria-label,children,displayName"
+ },
+ {
+  "en": "Notify parent",
+  "ru": "Уведомить родителя",
+  "context": "index,thread-detail · label,title"
+ },
+ {
+  "en": "Off",
+  "ru": "Выкл",
+  "context": "SettingsView,index · badge,label,selectedLabel"
+ },
+ {
+  "en": "Old",
+  "ru": "Было",
+  "context": "TimelineFileDiffBlock,plugin:git/app · caption"
+ },
+ {
+  "en": "Old server copy",
+  "ru": "Старая копия сервера",
+  "context": "MachineSettingsView · title"
+ },
+ {
+  "en": "Oldest first",
+  "ru": "Сначала старые",
+  "context": "ToolsView · asc"
+ },
+ {
+  "en": "On",
+  "ru": "Вкл",
+  "context": "plugin-frontend,thread-detail · label,selectedLabel,text"
+ },
+ {
+  "en": "On the other machine, run:",
+  "ru": "На другой машине выполни:",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "ru": "Патч одного файла на ключ. Ключи строятся функцией gitPatchKey из контракта по пути и ревизии из записи files.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Only available in the BB desktop app.",
+  "ru": "Доступно только в приложении BB для ПК.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "ru": "Только сбои, прерывания и блокировки",
+  "context": "index · description"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "ru": "Запущены только плагины, входящие в bb.",
+  "context": "index · description"
+ },
+ {
+  "en": "Open Link",
+  "ru": "Открыть ссылку",
+  "context": "ThreadTerminalView · children"
+ },
+ {
+  "en": "Open System Settings",
+  "ru": "Открыть «Системные настройки»",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Open in browser",
+  "ru": "Открыть в браузере",
+  "context": "BrowserTabDeck · children"
+ },
+ {
+  "en": "Open machine",
+  "ru": "Открыть машину",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "ru": "Открыть новую вкладку в этой области",
+  "context": "ThreadSecondaryPanel · newTabAriaLabel"
+ },
+ {
+  "en": "Open plugin",
+  "ru": "Открыть плагин",
+  "context": "index · text"
+ },
+ {
+  "en": "Open terminal link?",
+  "ru": "Открыть ссылку из терминала?",
+  "context": "ThreadTerminalView · children"
+ },
+ {
+  "en": "Open the new address",
+  "ru": "Открыть новый адрес",
+  "context": "ServerMoveOverlayView · children"
+ },
+ {
+  "en": "Opens a search view",
+  "ru": "Открывает поиск",
+  "context": "CommandPaletteBody · children"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "ru": "Открывает файлы, которые показывает плагин, в просмотрщике плагина.",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Opens in a new tab",
+  "ru": "Открывается в новой вкладке",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "ru": "Открывает содержимое плагина рядом с полем ввода, на месте меню упоминаний.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Optional",
+  "ru": "Необязательно",
+  "context": "plugin:ask-user-question/app,plugin:provider-codex/app · children"
+ },
+ {
+  "en": "Options",
+  "ru": "Параметры",
+  "context": "QueuedMessagesList,index · srLabel,text"
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "ru": "Порядок встроенных действий и действий плагинов в нижней части боковой панели.",
+  "context": "index · text"
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "ru": "Порядок пунктов навигации в боковой панели.",
+  "context": "index · text"
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "ru": "Другие машины не могут достучаться до localhost. Используй домен или адрес в общей сети.",
+  "context": "AddMachineDialog · text"
+ },
+ {
+  "en": "Override",
+  "ru": "Переопределить",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "ru": "Переопределить GH_TOKEN",
+  "context": "ProjectsSettingsSection · aria-label"
+ },
+ {
+  "en": "Overview",
+  "ru": "Обзор",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Paste",
+  "ru": "Вставить",
+  "context": "ThreadTerminalView · children,label"
+ },
+ {
+  "en": "Paste the code here",
+  "ru": "Вставь код сюда",
+  "context": "AddMachineDialog · placeholder"
+ },
+ {
+  "en": "Path not found",
+  "ru": "Путь не найден",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Paused",
+  "ru": "Приостановлено",
+  "context": "MachineRenameDialog,plugin:automations/app · description,label,text"
+ },
+ {
+  "en": "Pausing",
+  "ru": "Приостановка",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "ru": "Настраивай внешний вид и ощущения от bb.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Pick a time in the future.",
+  "ru": "Выбери время в будущем.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "ru": "Выбери время в пределах следующего года.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "Pick an environment",
+  "ru": "Выбери окружение",
+  "context": "plugin-frontend · label"
+ },
+ {
+  "en": "Pin thread context",
+  "ru": "Закрепить контекст треда",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Plan Mode",
+  "ru": "Режим плана",
+  "context": "plugin-frontend · label"
+ },
+ {
+  "en": "Plan mode active",
+  "ru": "Режим плана включён",
+  "context": "plugin-frontend · plan-mode"
+ },
+ {
+  "en": "Plan review",
+  "ru": "Ревью плана",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "ru": "Планируй, отслеживай, распределяй, расписывай или автоматизируй работу.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Please try opening the link again.",
+  "ru": "Попробуй открыть ссылку ещё раз.",
+  "context": "thread-detail · description"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "ru": "Plugin Guide недоступен в каталоге.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "ru": "Ошибка RPC-запроса плагина",
+  "context": "plugin-frontend,plugin:git/app · message"
+ },
+ {
+  "en": "Plugin action failed",
+  "ru": "Не удалось выполнить действие плагина",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "ru": "Кеш плагинов уже чист",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin categories",
+  "ru": "Категории плагинов",
+  "context": "ToolsView · aria-label"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "ru": "Сбой хука dispatch плагина",
+  "context": "index · title"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "ru": "Файлы плагина отсутствуют.",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin install cancelled",
+  "ru": "Установка плагина отменена",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin installation failed",
+  "ru": "Не удалось установить плагин",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin installation queued",
+  "ru": "Установка плагина в очереди",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin is up to date",
+  "ru": "Плагин обновлён до последней версии",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin pages",
+  "ru": "Страницы плагинов",
+  "context": "CommandPaletteBody · group"
+ },
+ {
+  "en": "Plugin removal failed",
+  "ru": "Не удалось удалить плагин",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "ru": "Безопасный режим плагинов выключен",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "ru": "Безопасный режим плагинов включён",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin settings",
+  "ru": "Настройки плагинов",
+  "context": "CommandPaletteBody,localhost-link-rewrite-description · context,group"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown.",
+  "ru": "Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или __automatic__ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается.",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or __automatic__ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy __builtin__ and navigation/navigation resolve to __automatic__.",
+  "ru": "Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или __automatic__ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие __builtin__ и navigation/navigation означают __automatic__.",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list.",
+  "ru": "Плагин, который рисует список тредов в боковой панели, или __automatic__ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший __builtin__ означает thread-list/thread-list.",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "ru": "Не удалось удалить плагин",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Plugin update failed",
+  "ru": "Не удалось обновить плагин",
+  "context": "ToolsView,index · text"
+ },
+ {
+  "en": "Plugin update queued",
+  "ru": "Обновление плагина в очереди",
+  "context": "index · text"
+ },
+ {
+  "en": "Plugin updated",
+  "ru": "Плагин обновлён",
+  "context": "index · text"
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "ru": "Предпочитаемый микрофон (недоступен)",
+  "context": "MicrophonePreferences · label"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "ru": "Предпочитаемый микрофон отключён. Пока он не подключится, используется другой вход.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "ru": "Предпочитаемый микрофон недоступен. Пока он не вернётся, используется другой вход.",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "ru": "Префикс должен быть началом допустимого имени git-ветки",
+  "context": "index · message"
+ },
+ {
+  "en": "Preparing a command…",
+  "ru": "Подготовка команды…",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "ru": "Подготовка команды переподключения…",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "ru": "Подготовка команды подключения…",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Project ID",
+  "ru": "ID проекта",
+  "context": "ProjectDetailSettingsView · label"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "ru": "Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут.",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "Project information",
+  "ru": "Информация о проекте",
+  "context": "ProjectDetailSettingsView · title"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "ru": "Путь проекта должен быть абсолютным.",
+  "context": "index · text"
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "ru": "Путь проекта должен указывать на папку проекта, а не на корень файловой системы.",
+  "context": "index · text"
+ },
+ {
+  "en": "Prompt cache expired",
+  "ru": "Кеш промпта истёк",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "ru": "Защищай учётные данные и предотвращай небезопасный код.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "ru": "Установка CLI провайдера не завершилась",
+  "context": "index · text"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "ru": "Не удалось загрузить плагин провайдера",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Provisioning",
+  "ru": "Подготовка",
+  "context": "plugin-frontend · compactLabel,label,text"
+ },
+ {
+  "en": "Published",
+  "ru": "Опубликован",
+  "context": "ToolsView · recently-added"
+ },
+ {
+  "en": "Question",
+  "ru": "Вопрос",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "ru": "Поставить сообщение в очередь до переподключения хоста",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "ru": "В очередь до возвращения хоста",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Queued message",
+  "ru": "Сообщение в очереди",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Queued message failed to send",
+  "ru": "Не удалось отправить сообщение из очереди",
+  "context": "plugin-frontend · queued-failed"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "ru": "Сначала закрой браузер, чтобы можно было прочитать его базу cookies.",
+  "context": "thread-and-compose · browserRunning"
+ },
+ {
+  "en": "Quote",
+  "ru": "Цитата",
+  "context": "plugin:tasks/app,thread-detail · label,text"
+ },
+ {
+  "en": "Ran an automation",
+  "ru": "Запустил автоматизацию",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "ru": "Перепроверить пул-реквест окружения на GitHub сейчас, независимо от возраста сохранённой записи, и завершиться, когда запись станет актуальной.",
+  "context": "plugin-frontend,plugin:github-pr-status/app · experimental_description"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "ru": "Чтение и расшифровка cookies. macOS может запросить доступ к связке ключей.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Ready to connect devices.",
+  "ru": "Готово к подключению устройств.",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Recheck",
+  "ru": "Перепроверить",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "Reconnect",
+  "ru": "Переподключить",
+  "context": "MachineRenameDialog · label"
+ },
+ {
+  "en": "Reconnect machine",
+  "ru": "Переподключить машину",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Reconnected",
+  "ru": "Переподключено",
+  "context": "ThreadTerminalView · text"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "ru": "Переподключение к этой вкладке",
+  "context": "BrowserTabDeck · title"
+ },
+ {
+  "en": "Reconnecting…",
+  "ru": "Переподключение…",
+  "context": "ThreadTerminalView,plugin:connect/app · children,text"
+ },
+ {
+  "en": "Regenerating title",
+  "ru": "Обновление названия",
+  "context": "index · text"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "ru": "Переустанови из его источника.",
+  "context": "index · text"
+ },
+ {
+  "en": "Relaunch",
+  "ru": "Перезапустить",
+  "context": "SettingsView · buttonLabel"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "ru": "Подробности релиза недоступны. APK всё равно можно скачать.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Relevance",
+  "ru": "Релевантность",
+  "context": "ThreadSearchPaletteMode · label"
+ },
+ {
+  "en": "Reloading…",
+  "ru": "Перезагрузка…",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "Remove anyway",
+  "ru": "Всё равно удалить",
+  "context": "MachineRenameDialog,plugin:storage-retention/app · action,children"
+ },
+ {
+  "en": "Remove checkout",
+  "ru": "Удалить рабочую копию",
+  "context": "ProjectDetailSettingsView · label"
+ },
+ {
+  "en": "Remove send time",
+  "ru": "Убрать время отправки",
+  "context": "QueuedMessagesList · children"
+ },
+ {
+  "en": "Remove split",
+  "ru": "Убрать разделение",
+  "context": "ThreadSecondaryPanel · aria-label"
+ },
+ {
+  "en": "Removing",
+  "ru": "Удаление",
+  "context": "MachineRenameDialog,plugin:tasks/app · aria-label,text"
+ },
+ {
+  "en": "Removing…",
+  "ru": "Удаление…",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Renamed",
+  "ru": "Переименован",
+  "context": "plugin:git/app,thread-detail · label,renamed,text"
+ },
+ {
+  "en": "Renaming",
+  "ru": "Переименовывается",
+  "context": "thread-detail · renamed,text"
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "ru": "Рисует плавающий интерфейс поверх всего приложения.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "ru": "Рисует эти блоки кода внутри сообщений ассистента.",
+  "context": "ToolsView · detail"
+ },
+ {
+  "en": "Replace binding",
+  "ru": "Заменить привязку",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "ru": "Заменяет название треда в его заголовке.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "ru": "Репозитории, в которых может работать bb. Перетаскивай, чтобы изменить порядок проектов в боковой панели.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Reset",
+  "ru": "Сбросить",
+  "context": "index · children"
+ },
+ {
+  "en": "Reset zoom",
+  "ru": "Сбросить масштаб",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "ru": "Перезапускать и обновлять bb автоматически",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "ru": "Перезапускать и обновлять сервер автоматически",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Restart into the update without waiting for threads",
+  "ru": "Перезапустить в обновление, не дожидаясь тредов",
+  "context": "SettingsView · primaryTooltip"
+ },
+ {
+  "en": "Restart now",
+  "ru": "Перезапустить сейчас",
+  "context": "index · restartLabel"
+ },
+ {
+  "en": "Restarting into the update…",
+  "ru": "Перезапуск в обновление…",
+  "context": "index · text"
+ },
+ {
+  "en": "Restore split",
+  "ru": "Восстановить разделение",
+  "context": "workspace-route · text"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "ru": "Восстанови папку и перезагрузи.",
+  "context": "index · text"
+ },
+ {
+  "en": "Restore workspace",
+  "ru": "Восстановить рабочее пространство",
+  "context": "thread-detail · label"
+ },
+ {
+  "en": "Restoring...",
+  "ru": "Восстановление...",
+  "context": "thread-detail · pendingLabel"
+ },
+ {
+  "en": "Restoring…",
+  "ru": "Восстановление…",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Resume",
+  "ru": "Возобновить",
+  "context": "MachineRenameDialog,thread-detail · children,label"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "ru": "Возобновлять прерванные треды после перезапуска",
+  "context": "SettingsView · aria-label,label"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "ru": "Возобновлять треды, прерванные обновлением, сбоем или перезапуском, и сообщать агенту, что было прервано. Сообщения из очереди отправляются после этого.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "Resuming",
+  "ru": "Возобновление",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "Retry cleanup",
+  "ru": "Повторить очистку",
+  "context": "MachineRenameDialog · label"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "ru": "Повторить проверку релиза приложения для ПК",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "Retry the release check",
+  "ru": "Повторить проверку релиза",
+  "context": "SettingsView · actionLabel"
+ },
+ {
+  "en": "Retrying…",
+  "ru": "Повтор…",
+  "context": "MachineSettingsView,SettingsView · children,text"
+ },
+ {
+  "en": "Return to commands",
+  "ru": "Вернуться к командам",
+  "context": "index · clearLabel"
+ },
+ {
+  "en": "Reuse",
+  "ru": "Повторно",
+  "context": "plugin-frontend · compactModeLabel,modeLabel"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "ru": "Использовать существующее окружение",
+  "context": "plugin-frontend · aria-label,heading"
+ },
+ {
+  "en": "Reuse existing",
+  "ru": "Использовать существующее",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "ru": "Проверь её, чтобы изменить диапазон и обновить.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "ru": "Правый клик или Shift+F10 — настройки голоса",
+  "context": "plugin-frontend · aria-description"
+ },
+ {
+  "en": "Run in PowerShell",
+  "ru": "Выполнить в PowerShell",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Save variables",
+  "ru": "Сохранить переменные",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "ru": "Секрет сохранён · введи, чтобы заменить",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "Saving name",
+  "ru": "Сохранение названия",
+  "context": "inline-rename-editor,plugin:thread-list/app · aria-label,children"
+ },
+ {
+  "en": "Scan again",
+  "ru": "Сканировать снова",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "ru": "Отложенная отправка, лимиты параллельности и переработанное мобильное приложение",
+  "context": "SettingsView · headline"
+ },
+ {
+  "en": "Search commands…",
+  "ru": "Поиск команд…",
+  "context": "index · placeholder"
+ },
+ {
+  "en": "Search environments",
+  "ru": "Поиск окружений",
+  "context": "plugin-frontend · aria-label,label,placeholder"
+ },
+ {
+  "en": "Search files and actions",
+  "ru": "Поиск файлов и действий",
+  "context": "NewTabPage · text"
+ },
+ {
+  "en": "Search machines",
+  "ru": "Поиск машин",
+  "context": "plugin-frontend · aria-label,label,placeholder"
+ },
+ {
+  "en": "Search parent threads",
+  "ru": "Поиск родительских тредов",
+  "context": "thread-detail · aria-label,label"
+ },
+ {
+  "en": "Search plugins...",
+  "ru": "Поиск плагинов...",
+  "context": "ToolsView · searchPlaceholder"
+ },
+ {
+  "en": "Search results",
+  "ru": "Результаты поиска",
+  "context": "NewTabPage,SettingsView · aria-label,label"
+ },
+ {
+  "en": "Search threads…",
+  "ru": "Поиск тредов…",
+  "context": "plugin:theme-preview/app,thread-detail · placeholder"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "ru": "Поиск по названию, проекту или сообщению…",
+  "context": "index · placeholder"
+ },
+ {
+  "en": "Searching threads",
+  "ru": "Поиск тредов",
+  "context": "ThreadSearchPaletteMode · text"
+ },
+ {
+  "en": "Section",
+  "ru": "Раздел",
+  "context": "index · text"
+ },
+ {
+  "en": "Sections",
+  "ru": "Разделы",
+  "context": "plugin-frontend,plugin:thread-list/app · aria-label,children,groupLabel"
+ },
+ {
+  "en": "Select",
+  "ru": "Выбрать",
+  "context": "plugin-frontend,plugin:provider-pi/app · shortLabel,text"
+ },
+ {
+  "en": "Selection copied",
+  "ru": "Выделение скопировано",
+  "context": "ThreadTerminalView · successMessage,text"
+ },
+ {
+  "en": "Select…",
+  "ru": "Выбрать…",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Send time removed",
+  "ru": "Время отправки убрано",
+  "context": "QueuedMessagesList · text"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "ru": "Отправится после перезапуска bb для обновления",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "ru": "Отправится, когда тред остановится",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Sending…",
+  "ru": "Отправка…",
+  "context": "QueuedMessagesList · text"
+ },
+ {
+  "en": "Sent",
+  "ru": "Отправлено",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Server address",
+  "ru": "Адрес сервера",
+  "context": "AddMachineDialog · aria-label,label"
+ },
+ {
+  "en": "Server move abandoned",
+  "ru": "Перенос сервера прерван",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "Server move cancelled",
+  "ru": "Перенос сервера отменён",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "Server move stopped",
+  "ru": "Перенос сервера остановлен",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "ru": "Диагностика производительности сервера",
+  "context": "SettingsView,localhost-link-rewrite-description · label,title"
+ },
+ {
+  "en": "Session cost",
+  "ru": "Стоимость сессии",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "ru": "Укажи подпапку, если marketplace.json лежит не в корне репозитория.",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Set up",
+  "ru": "Настроить",
+  "context": "AddMachineDialog,ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "Set up machine access",
+  "ru": "Настроить доступ машины",
+  "context": "AddMachineDialog,ToolsView · children"
+ },
+ {
+  "en": "Settings search results",
+  "ru": "Результаты поиска по настройкам",
+  "context": "SettingsSidebar · aria-label"
+ },
+ {
+  "en": "Setup steps",
+  "ru": "Шаги настройки",
+  "context": "OnboardingFlow · aria-label"
+ },
+ {
+  "en": "Shared · project",
+  "ru": "Общий · проект",
+  "context": "ToolsView · shared-project"
+ },
+ {
+  "en": "Shared · user",
+  "ru": "Общий · пользователь",
+  "context": "ToolsView · shared-user"
+ },
+ {
+  "en": "Shelf not found.",
+  "ru": "Полка не найдена.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "Shortcut already used by",
+  "ru": "Сочетание уже используется в",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Show",
+  "ru": "Показать",
+  "context": "ProjectsSettingsSection,plugin:secrets/app · text"
+ },
+ {
+  "en": "Show 1 more line",
+  "ru": "Показать ещё 1 строку",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Show all machines",
+  "ru": "Показать все машины",
+  "context": "ProjectDetailSettingsView,SettingsView · children"
+ },
+ {
+  "en": "Show fewer machines",
+  "ru": "Показать меньше машин",
+  "context": "ProjectDetailSettingsView,SettingsView · children"
+ },
+ {
+  "en": "Show footer",
+  "ru": "Показать нижнюю панель",
+  "context": "index · children"
+ },
+ {
+  "en": "Show more archived threads",
+  "ru": "Показать больше тредов из архива",
+  "context": "ThreadSearchPaletteMode · aria-label"
+ },
+ {
+  "en": "Show more threads",
+  "ru": "Показать больше тредов",
+  "context": "ThreadSearchPaletteMode · aria-label"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "ru": "Показать или скрыть клавиатуру",
+  "context": "ThreadTerminalView · label"
+ },
+ {
+  "en": "Show terminal",
+  "ru": "Показать терминал",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Showing variables for",
+  "ru": "Показаны переменные для",
+  "context": "ProjectsSettingsSection · children"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "ru": "Действия нижней части боковой панели перенесены в меню «Ещё».",
+  "context": "index · text"
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "ru": "Плагин заголовка боковой панели упал",
+  "context": "index · text"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "ru": "Плагин навигации боковой панели упал",
+  "context": "index · text"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "ru": "Вход не завершился · попробуй снова",
+  "context": "OnboardingFlow · signInFailed"
+ },
+ {
+  "en": "Skill",
+  "ru": "Навык",
+  "context": "index · fallback,text"
+ },
+ {
+  "en": "Skill install did not finish",
+  "ru": "Установка навыка не завершилась",
+  "context": "index · text"
+ },
+ {
+  "en": "Skip this version",
+  "ru": "Пропустить эту версию",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Skipped",
+  "ru": "Пропущено",
+  "context": "ServerMoveOverlayView,plugin:automations/app · children,label,text"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "ru": "Пропущено до более новой версии",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Some plugins did not start",
+  "ru": "Некоторые плагины не запустились",
+  "context": "index · text"
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "ru": "Успокаивающая пастель — Latte светлая, Mocha тёмная",
+  "context": "index · description"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "ru": "Порядок сортировки при хронологической организации боковой панели.",
+  "context": "index · text"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "ru": "Нет доступа к источнику. Проверь права на репозиторий.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Source checkout",
+  "ru": "Рабочая копия исходников",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "ru": "Источник не найден. Проверь запись в маркетплейсе.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Source profile",
+  "ru": "Исходный профиль",
+  "context": "SettingsView · aria-label"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "ru": "Источник недоступен. Попробуй снова.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Speak to check your microphone.",
+  "ru": "Скажи что-нибудь, чтобы проверить микрофон.",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "Speed",
+  "ru": "Скорость",
+  "context": "ModelReasoningMenu · aria-label,children"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "ru": "Запустить фоновый fetch из origin (или из единственного ремоута, если origin нет) для репозитория окружения, не чаще раза в 30 секунд на репозиторий. Обновлённые ветки приходят через branches.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "ru": "Начни задачу за рабочим столом, а потом проверяй её откуда угодно. Это можно изменить позже в настройках.",
+  "context": "index · description"
+ },
+ {
+  "en": "Start using bb",
+  "ru": "Начать работу с bb",
+  "context": "index · primaryLabel"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "ru": "Начать голосовой ввод · правый клик — настройки голоса",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Starting",
+  "ru": "Запуск",
+  "context": "index,plugin:tasks/app · label"
+ },
+ {
+  "en": "Starting terminal",
+  "ru": "Запуск терминала",
+  "context": "ThreadTerminalPanel · aria-label"
+ },
+ {
+  "en": "Starting terminal…",
+  "ru": "Запуск терминала…",
+  "context": "ThreadTerminalPanel · text"
+ },
+ {
+  "en": "Starting the new server",
+  "ru": "Запуск нового сервера",
+  "context": "index · text"
+ },
+ {
+  "en": "Steer",
+  "ru": "Направить",
+  "context": "SettingsView,plugin:composer/app · label,steer,text"
+ },
+ {
+  "en": "Steer failed",
+  "ru": "Не удалось направить",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Steer pending",
+  "ru": "Направление ожидает",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Steer when ready",
+  "ru": "Направить, когда будет готово",
+  "context": "QueuedMessagesList · text"
+ },
+ {
+  "en": "Stop all and move",
+  "ru": "Остановить всё и перенести",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "Stop and add text",
+  "ru": "Остановить и добавить текст",
+  "context": "plugin-frontend · aria-label"
+ },
+ {
+  "en": "Stopping running work",
+  "ru": "Остановка выполняющейся работы",
+  "context": "index · text"
+ },
+ {
+  "en": "Storage",
+  "ru": "Хранилище",
+  "context": "index,plugin:plugin-api-docs/app · text,title"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "ru": "Подпапка (необязательно)",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Submit",
+  "ru": "Отправить",
+  "context": "plugin:ask-user-question/app,plugin:plugin-api-docs/app · children,text"
+ },
+ {
+  "en": "Suggestions",
+  "ru": "Подсказки",
+  "context": "plugin-frontend,plugin:composer/app · label,text"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "ru": "Сжать историю, затем отправить.",
+  "context": "thread-detail · description"
+ },
+ {
+  "en": "Suspend",
+  "ru": "Приостановить",
+  "context": "MachineRenameDialog · label"
+ },
+ {
+  "en": "Switch",
+  "ru": "Переключить",
+  "context": "plugin:account-pool/app,plugin:automations/app · children,text"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "ru": "Переключись в то окно, чтобы продолжить просмотр.",
+  "context": "BrowserTabDeck · body"
+ },
+ {
+  "en": "Switching machines over",
+  "ru": "Переключение машин",
+  "context": "index · text"
+ },
+ {
+  "en": "Take over",
+  "ru": "Перехватить",
+  "context": "BrowserTabDeck · children"
+ },
+ {
+  "en": "Target",
+  "ru": "Цель",
+  "context": "index · text"
+ },
+ {
+  "en": "Task",
+  "ru": "Задача",
+  "context": "plugin:tasks/app,workspace-route · children,text,title"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "ru": "Клавиши управления терминалом",
+  "context": "ThreadTerminalView · aria-label"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "ru": "Вывод терминала может скрывать настоящий адрес ссылки. Проверь адрес перед открытием.",
+  "context": "ThreadTerminalView · children"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "ru": "Из этого браузера больше нельзя импортировать.",
+  "context": "thread-and-compose · unknownSource"
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "ru": "Этот профиль браузера больше не существует.",
+  "context": "thread-and-compose · unknownSourceProfile"
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "ru": "Этот вариант уже прошёл. Выбери другое время.",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · message"
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "ru": "Плагин GitHub PR Status не вернул пул-реквест",
+  "context": "index · message"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "ru": "Пул-реквест на GitHub для текущей ветки каждого окружения по id окружения.",
+  "context": "plugin-frontend,plugin:github-pr-status/app · experimental_description"
+ },
+ {
+  "en": "The author catalog is not available.",
+  "ru": "Каталог автора недоступен.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "ru": "Браузер не может преобразовать изображение из буфера обмена",
+  "context": "index · text"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "ru": "Браузер не может закодировать изображение из буфера обмена",
+  "context": "index · text"
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "ru": "Не удалось прочитать базу cookies браузера.",
+  "context": "thread-and-compose · readFailed"
+ },
+ {
+  "en": "The composer couldn't load.",
+  "ru": "Не удалось загрузить поле ввода.",
+  "context": "index · message"
+ },
+ {
+  "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
+  "ru": "Вычислительный ресурс и его сохранённые снимки удаляются. Его окружения остаются историей только для чтения.",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "ru": "Последний поиск не удался. На странице показаны сохранённые результаты каталога.",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "The move stopped before it finished.",
+  "ru": "Перенос остановился, не завершившись.",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "ru": "Новая машина подключится к твоему серверу bb. Держи машину сервера включённой, чтобы новая машина могла продолжать работу.",
+  "context": "AddMachineDialog · text"
+ },
+ {
+  "en": "The next queued message changed.",
+  "ru": "Следующее сообщение в очереди изменилось.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "ru": "Старая или новая версия одного изменённого файла, для расширения контекста диффа.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "ru": "Каталог плагинов недоступен.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "The plugin form crashed.",
+  "ru": "Форма плагина упала.",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "ru": "Форма плагина недоступна.",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "The plugin is starting.",
+  "ru": "Плагин запускается.",
+  "context": "index · text"
+ },
+ {
+  "en": "The plugin search is not available.",
+  "ru": "Поиск плагинов недоступен.",
+  "context": "ToolsView · message"
+ },
+ {
+  "en": "The provider cleans up resources it owns. Its environments remain as read-only history.",
+  "ru": "Провайдер очищает принадлежащие ему ресурсы. Его окружения остаются историей только для чтения.",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "The request failed",
+  "ru": "Запрос не удался",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "ru": "Восстановленная версия может продолжать работать. Попробуй снова, когда появится совместимое обновление.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "The scan ran out of time, so some repos may be missing.",
+  "ru": "Время сканирования истекло, поэтому некоторых репозиториев может не быть.",
+  "context": "OnboardingFlow · children"
+ },
+ {
+  "en": "The selected model is still loading.",
+  "ru": "Выбранная модель ещё загружается.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "The selection is not valid.",
+  "ru": "Выбор недопустим.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "The server keeps running where it was.",
+  "ru": "Сервер продолжает работать там же, где был.",
+  "context": "ServerMoveOverlayView · text"
+ },
+ {
+  "en": "The server machine can't be removed.",
+  "ru": "Машину сервера нельзя удалить.",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "The server machine can't be removed. Move the server to another machine first.",
+  "ru": "Машину сервера нельзя удалить. Сначала перенеси сервер на другую машину.",
+  "context": "MachineRenameDialog · text"
+ },
+ {
+  "en": "The server’s GitHub login will be used after saving.",
+  "ru": "После сохранения будет использоваться вход сервера в GitHub.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "The standard bb look",
+  "ru": "Стандартный вид bb",
+  "context": "index · description"
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "ru": "Не удалось обратиться к системной связке ключей. Убедись, что она запущена и разблокирована, и попробуй снова.",
+  "context": "thread-and-compose · keychainUnavailable"
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "ru": "Вкладка откроется снова, как только bb переподключится.",
+  "context": "BrowserTabDeck · body"
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "ru": "Единый дифф, список файлов и shortstat для одного окружения и цели.",
+  "context": "plugin:git/app,thread-detail · experimental_description"
+ },
+ {
+  "en": "Then reload.",
+  "ru": "Затем перезагрузи.",
+  "context": "index · text"
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "ru": "Нет нового сообщения, для которого можно запланировать отправку или прикрепить данные.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "ru": "Сейчас нечего отправлять.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "ru": "Это приложение не сообщает номер сборки. Скачай последний APK, чтобы проверить обновления.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "This application link is blocked or invalid.",
+  "ru": "Эта ссылка приложения заблокирована или недопустима.",
+  "context": "index · text"
+ },
+ {
+  "en": "This browser can't use a mic.",
+  "ru": "Этот браузер не может использовать микрофон.",
+  "context": "MicrophonePreferences · children"
+ },
+ {
+  "en": "This build includes changes since",
+  "ru": "Эта сборка включает изменения начиная с",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "ru": "Это поле ввода сейчас не может отправить сообщение.",
+  "context": "plugin-frontend,plugin:composer/app · text"
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "ru": "Это поле ввода не поддерживает программную отправку.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "ru": "В этом поле ввода нет параметров для выбора.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This composer is no longer available.",
+  "ru": "Это поле ввода больше недоступно.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "ru": "Это поле ввода ещё не готово к отправке.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "ru": "Это поле ввода ещё не готово.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "ru": "Этого поля ввода нет на экране.",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "This computer",
+  "ru": "Этот компьютер",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "This connection method is not installed. Choose another method above.",
+  "ru": "Этот способ подключения не установлен. Выбери другой способ выше.",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "This evening",
+  "ru": "Сегодня вечером",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · label"
+ },
+ {
+  "en": "This file is too large to preview.",
+  "ru": "Файл слишком большой для превью.",
+  "context": "FilePreview · text"
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "ru": "Превью для этого типа файлов недоступно.",
+  "context": "FilePreview · text"
+ },
+ {
+  "en": "This item no longer exists.",
+  "ru": "Этот элемент больше не существует.",
+  "context": "index,plugin:thread-list/app · error"
+ },
+ {
+  "en": "This only takes a moment.",
+  "ru": "Это займёт всего мгновение.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "ru": "Это безвозвратно удалит базу данных, настройки и данные плагинов",
+  "context": "MachineSettingsView · children"
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "ru": "С этого префикса не может начинаться допустимое имя git-ветки.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "This project no longer exists.",
+  "ru": "Этот проект больше не существует.",
+  "context": "ProjectDetailSettingsView · children"
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "ru": "Эта вкладка открыта в другом окне bb",
+  "context": "BrowserTabDeck · title"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "ru": "Эта вкладка открыта в приложении bb для ПК.",
+  "context": "BrowserTabDeck · body"
+ },
+ {
+  "en": "This tab is open on another computer",
+  "ru": "Эта вкладка открыта на другом компьютере",
+  "context": "BrowserTabDeck · title"
+ },
+ {
+  "en": "This thread is unavailable while its machine is being removed. Its history will be preserved.",
+  "ru": "Этот тред недоступен, пока его машина удаляется. Его история сохранится.",
+  "context": "plugin-frontend · removing"
+ },
+ {
+  "en": "This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone.",
+  "ru": "Этот тред недоступен, пока не завершена очистка машины. Повтори очистку в настройках машины или удали машину без очистки, если её больше нет.",
+  "context": "plugin-frontend · cleanup-failed"
+ },
+ {
+  "en": "This thread's model options are still loading.",
+  "ru": "Параметры модели этого треда ещё загружаются.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "This thread’s machine was removed. You can still view its history.",
+  "ru": "Машина этого треда удалена. Его историю по-прежнему можно посмотреть.",
+  "context": "plugin-frontend · removed"
+ },
+ {
+  "en": "This version is incompatible with bb.",
+  "ru": "Эта версия несовместима с bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "This will open an application on this device.",
+  "ru": "Будет открыто приложение на этом устройстве.",
+  "context": "ApplicationUrlDialogView · children"
+ },
+ {
+  "en": "This will stop current work.",
+  "ru": "Это остановит текущую работу.",
+  "context": "ThreadArchiveDialog · text"
+ },
+ {
+  "en": "Thread context",
+  "ru": "Контекст треда",
+  "context": "plugin-frontend · aria-label,children,mobileTitle"
+ },
+ {
+  "en": "Thread defaults",
+  "ru": "Параметры тредов по умолчанию",
+  "context": "ProjectDetailSettingsView · title"
+ },
+ {
+  "en": "Thread list",
+  "ru": "Список тредов",
+  "context": "index,marketplace · displayName,firstParty,manifest.name"
+ },
+ {
+  "en": "Thread list couldn't load.",
+  "ru": "Не удалось загрузить список тредов.",
+  "context": "index · message"
+ },
+ {
+  "en": "Thread list plugin crashed",
+  "ru": "Плагин списка тредов упал",
+  "context": "index · text"
+ },
+ {
+  "en": "Thread titles",
+  "ru": "Названия тредов",
+  "context": "SettingsView,localhost-link-rewrite-description · label,title"
+ },
+ {
+  "en": "Thread working with unsubmitted draft",
+  "ru": "Тред работает, есть неотправленный черновик",
+  "context": "plugin-frontend · working-draft"
+ },
+ {
+  "en": "Threads archived",
+  "ru": "Треды перенесены в архив",
+  "context": "index · text"
+ },
+ {
+  "en": "Threads · Archived",
+  "ru": "Треды · Архив",
+  "context": "index · text"
+ },
+ {
+  "en": "Time",
+  "ru": "Время",
+  "context": "QueuedMessagesList,plugin:scheduled-send/app · children"
+ },
+ {
+  "en": "Timed out",
+  "ru": "Время ожидания истекло",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Timeline image preview",
+  "ru": "Превью изображения в ленте",
+  "context": "thread-detail · title"
+ },
+ {
+  "en": "Titles use the start of the prompt.",
+  "ru": "Названия берутся из начала промпта.",
+  "context": "SettingsView · offDescription"
+ },
+ {
+  "en": "To change which machine runs the server, open the ⋯ menu on another machine below and choose",
+  "ru": "Чтобы сменить машину, на которой работает сервер, открой меню ⋯ у другой машины ниже и выбери",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Today",
+  "ru": "Сегодня",
+  "context": "index,plugin:tasks/app · children,text"
+ },
+ {
+  "en": "Tool:",
+  "ru": "Инструмент:",
+  "context": "thread-detail · children"
+ },
+ {
+  "en": "Top-level section order when the sidebar is organized by machine.",
+  "ru": "Порядок разделов верхнего уровня, когда боковая панель упорядочена по машинам.",
+  "context": "index · text"
+ },
+ {
+  "en": "Top-level section order when the sidebar is organized by project.",
+  "ru": "Порядок разделов верхнего уровня, когда боковая панель упорядочена по проектам.",
+  "context": "index · text"
+ },
+ {
+  "en": "Top-level section order when the sidebar is organized chronologically.",
+  "ru": "Порядок разделов верхнего уровня, когда боковая панель упорядочена хронологически.",
+  "context": "index · text"
+ },
+ {
+  "en": "Transcribes the microphone in the composer.",
+  "ru": "Расшифровывает речь с микрофона в поле ввода.",
+  "context": "SettingsView · hint"
+ },
+ {
+  "en": "Transcription did not finish",
+  "ru": "Расшифровка не завершилась",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Try again.",
+  "ru": "Попробуй снова.",
+  "context": "SettingsView,index · description,fallbackMessage"
+ },
+ {
+  "en": "Try reloading it.",
+  "ru": "Попробуй перезагрузить.",
+  "context": "index · text"
+ },
+ {
+  "en": "Turn didn't start · sends on the next turn",
+  "ru": "Ход не начался · отправится в следующем ходе",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Turn off",
+  "ru": "Выключить",
+  "context": "OnboardingFlow,plugin:connect/app · children,text"
+ },
+ {
+  "en": "Type a message before submitting it.",
+  "ru": "Введи сообщение перед отправкой.",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Type a message first.",
+  "ru": "Сначала введи сообщение.",
+  "context": "plugin-frontend,plugin:composer/app · text"
+ },
+ {
+  "en": "Type at least 2 characters",
+  "ru": "Введи хотя бы 2 символа",
+  "context": "ThreadSearchPaletteMode · text"
+ },
+ {
+  "en": "Unable to check for updates. You can still download the latest APK.",
+  "ru": "Не удалось проверить обновления. Последний APK всё равно можно скачать.",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Unable to read clipboard. Use your keyboard’s Paste action.",
+  "ru": "Не удалось прочитать буфер обмена. Используй вставку с клавиатуры.",
+  "context": "ThreadTerminalView · text"
+ },
+ {
+  "en": "Unarchiving...",
+  "ru": "Возврат из архива...",
+  "context": "thread-detail · pendingLabel"
+ },
+ {
+  "en": "Unavailable for this version of BB.",
+  "ru": "Недоступно для этой версии BB.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Unavailable method",
+  "ru": "Недоступный способ",
+  "context": "AddMachineDialog · label"
+ },
+ {
+  "en": "Unavailable plugin",
+  "ru": "Недоступный плагин",
+  "context": "SettingsView · title"
+ },
+ {
+  "en": "Unavailable thread",
+  "ru": "Недоступный тред",
+  "context": "index,plugin-frontend · label,text"
+ },
+ {
+  "en": "Unavailable — machine removed",
+  "ru": "Недоступно — машина удалена",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Understand or control token, context-window, and provider-quota use.",
+  "ru": "Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Understand, inspect, build, or debug bb and its plugin surfaces.",
+  "ru": "Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Uninstall",
+  "ru": "Удалить",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Unpin thread context",
+  "ru": "Открепить контекст треда",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Unsupported",
+  "ru": "Не поддерживается",
+  "context": "SettingsView · text"
+ },
+ {
+  "en": "Update and restart",
+  "ru": "Обновить и перезапустить",
+  "context": "index · confirmLabel"
+ },
+ {
+  "en": "Update bb now?",
+  "ru": "Обновить bb сейчас?",
+  "context": "index · title"
+ },
+ {
+  "en": "Update bb.",
+  "ru": "Обнови bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "Update in terminal",
+  "ru": "Обновить в терминале",
+  "context": "update-state · label"
+ },
+ {
+  "en": "Update log copied",
+  "ru": "Журнал обновления скопирован",
+  "context": "index · successMessage"
+ },
+ {
+  "en": "Update needed",
+  "ru": "Нужно обновление",
+  "context": "OnboardingFlow · updateNeeded"
+ },
+ {
+  "en": "Update now",
+  "ru": "Обновить сейчас",
+  "context": "SettingsView · label"
+ },
+ {
+  "en": "Update or reinstall bb.",
+  "ru": "Обнови или переустанови bb.",
+  "context": "index · text"
+ },
+ {
+  "en": "Update outside the version range",
+  "ru": "Обновление вне диапазона версий",
+  "context": "ToolsView · aria-label"
+ },
+ {
+  "en": "Update the BB desktop app to open application links.",
+  "ru": "Обнови приложение BB для ПК, чтобы открывать ссылки приложений.",
+  "context": "index · text"
+ },
+ {
+  "en": "Update the BB mobile app to open application links.",
+  "ru": "Обнови мобильное приложение BB, чтобы открывать ссылки приложений.",
+  "context": "index · text"
+ },
+ {
+  "en": "Update to",
+  "ru": "Обновить до",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "Updated",
+  "ru": "Обновлено",
+  "context": "SettingsView,plugin:github/app · children,text"
+ },
+ {
+  "en": "Updating",
+  "ru": "Обновление",
+  "context": "SettingsView,index · children,text"
+ },
+ {
+  "en": "Updating bb",
+  "ru": "Обновление bb",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Updating bb to",
+  "ru": "Обновление bb до",
+  "context": "index · children"
+ },
+ {
+  "en": "Updating plugin…",
+  "ru": "Обновление плагина…",
+  "context": "index · text"
+ },
+ {
+  "en": "Use Command, Control, or Alt with a key, or a function key",
+  "ru": "Используй Command, Control или Alt вместе с клавишей либо функциональную клавишу",
+  "context": "index · text"
+ },
+ {
+  "en": "Use Escape to close the command palette.",
+  "ru": "Нажми Escape, чтобы закрыть палитру команд.",
+  "context": "index · description"
+ },
+ {
+  "en": "Use Escape to return to commands.",
+  "ru": "Нажми Escape, чтобы вернуться к командам.",
+  "context": "ThreadSearchPaletteMode · text"
+ },
+ {
+  "en": "Use bb away from this computer",
+  "ru": "Пользуйся bb вдали от этого компьютера",
+  "context": "index · title"
+ },
+ {
+  "en": "Use bb from your phone",
+  "ru": "Пользуйся bb с телефона",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Value",
+  "ru": "Значение",
+  "context": "plugin:provider-codex/host,thread-detail · text,title"
+ },
+ {
+  "en": "Variable name already exists.",
+  "ru": "Переменная с таким именем уже существует.",
+  "context": "ProjectsSettingsSection · text"
+ },
+ {
+  "en": "View all",
+  "ru": "Показать все",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "View installed plugin",
+  "ru": "Открыть установленный плагин",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "View listing",
+  "ru": "Открыть запись в каталоге",
+  "context": "ToolsView · label"
+ },
+ {
+  "en": "View the failed bb update",
+  "ru": "Открыть неудавшееся обновление bb",
+  "context": "SettingsView · openLabel"
+ },
+ {
+  "en": "Viewed",
+  "ru": "Просмотрено",
+  "context": "plugin:git/app,thread-detail · children,text"
+ },
+ {
+  "en": "Viewing",
+  "ru": "Просматривается",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Voice input",
+  "ru": "Голосовой ввод",
+  "context": "SettingsView,localhost-link-rewrite-description · label,title"
+ },
+ {
+  "en": "Voice input needs an HTTPS connection to this server",
+  "ru": "Для голосового ввода нужно HTTPS-подключение к этому серверу",
+  "context": "plugin-frontend · text"
+ },
+ {
+  "en": "Voice preferences",
+  "ru": "Настройки голоса",
+  "context": "plugin-frontend · aria-label,mobileTitle"
+ },
+ {
+  "en": "Wait, then reload.",
+  "ru": "Подожди и перезагрузи.",
+  "context": "index · text"
+ },
+ {
+  "en": "Waiting for another install to finish. Click to cancel.",
+  "ru": "Ожидание завершения другой установки. Нажми, чтобы отменить.",
+  "context": "ToolsView · text"
+ },
+ {
+  "en": "Waiting for it to connect…",
+  "ru": "Ожидание подключения…",
+  "context": "AddMachineDialog · children"
+ },
+ {
+  "en": "Waiting for the machine to reconnect…",
+  "ru": "Ожидание переподключения машины…",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "Waiting for this computer to connect…",
+  "ru": "Ожидание подключения этого компьютера…",
+  "context": "OnboardingFlow · text"
+ },
+ {
+  "en": "Waiting for turn to start",
+  "ru": "Ожидание начала хода",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Waiting for workspace",
+  "ru": "Ожидание рабочего пространства",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Waiting for your reply",
+  "ru": "Ждёт твоего ответа",
+  "context": "thread-detail · text"
+ },
+ {
+  "en": "Waiting…",
+  "ru": "Ожидание…",
+  "context": "OnboardingFlow · busyLabel"
+ },
+ {
+  "en": "Warm retro earth tones",
+  "ru": "Тёплые ретро-оттенки земли",
+  "context": "index · description"
+ },
+ {
+  "en": "What new threads in this project start with. bb remembers the last options you used here.",
+  "ru": "С каких параметров начинаются новые треды в этом проекте. bb запоминает последние параметры, которые ты здесь использовал.",
+  "context": "ProjectDetailSettingsView · text"
+ },
+ {
+  "en": "What's new in bb",
+  "ru": "Что нового в bb",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop.",
+  "ru": "Если соединение машины с сервером обрывается меньше чем на 30 секунд, она продолжает с того же места, а не переподключается с нуля, так что её терминалы и выполняющиеся запросы не прерываются. Применяется со следующего обрыва.",
+  "context": "SettingsView · description"
+ },
+ {
+  "en": "When stuck",
+  "ru": "При зависании",
+  "context": "index · label"
+ },
+ {
+  "en": "Where this project lives on each machine. A machine needs a checkout before it can run threads for this project.",
+  "ru": "Где этот проект находится на каждой машине. Машине нужна рабочая копия, прежде чем она сможет выполнять треды этого проекта.",
+  "context": "ProjectDetailSettingsView · text"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom.",
+  "ru": "Сворачивать ли соседние треды с общим окружением рабочего дерева в одну строку. auto группирует их во всех режимах организации, кроме Custom.",
+  "context": "index · text"
+ },
+ {
+  "en": "Which profile's cookies should be copied into the BB browser?",
+  "ru": "Cookies какого профиля скопировать в браузер BB?",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo.",
+  "ru": "Сетевые пути Windows не поддерживаются. Подключи общую папку как диск и используй путь вида C:\\Users\\me\\repo.",
+  "context": "index · text"
+ },
+ {
+  "en": "Work with repositories, builds, changes, pull requests, issues, and reviews.",
+  "ru": "Работай с репозиториями, сборками, изменениями, пул-реквестами, задачами и ревью.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Work with shells and command-line programs inside bb.",
+  "ru": "Работай с оболочками и программами командной строки внутри bb.",
+  "context": "index,marketplace · description"
+ },
+ {
+  "en": "Worked",
+  "ru": "Работал",
+  "context": "thread-detail · text,verb"
+ },
+ {
+  "en": "Workflow",
+  "ru": "Воркфлоу",
+  "context": "plugin-frontend,plugin-ui · aria-label,ariaLabel,tasks-and-workflows"
+ },
+ {
+  "en": "Workflow running",
+  "ru": "Выполняется воркфлоу",
+  "context": "plugin-frontend · workflow"
+ },
+ {
+  "en": "Working",
+  "ru": "Работает",
+  "context": "plugin:tasks/app,thread-detail · aria-label,label,text"
+ },
+ {
+  "en": "Written when you use the Commit action.",
+  "ru": "Записывается, когда используешь действие «Коммит».",
+  "context": "SettingsView · hint"
+ },
+ {
+  "en": "Yes",
+  "ru": "Да",
+  "context": "plugin:provider-acp/host,plugin:provider-acp/server · children,label,text"
+ },
+ {
+  "en": "Yesterday",
+  "ru": "Вчера",
+  "context": "index,plugin:theme-preview/app · children,text"
+ },
+ {
+  "en": "You do not have permission to rename this item.",
+  "ru": "У тебя нет прав на переименование этого элемента.",
+  "context": "index,plugin:thread-list/app · error"
+ },
+ {
+  "en": "Your enabled plugins are running again.",
+  "ru": "Включённые плагины снова работают.",
+  "context": "index · description"
+ },
+ {
+  "en": "Your threads, settings and plugin data move to",
+  "ru": "Твои треды, настройки и данные плагинов переедут на",
+  "context": "MachineRenameDialog · children"
+ },
+ {
+  "en": "You’re running a newer build than the latest published release",
+  "ru": "У тебя сборка новее последнего опубликованного релиза",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "You’re up to date",
+  "ru": "У тебя последняя версия",
+  "context": "SettingsView · children"
+ },
+ {
+  "en": "Zoom",
+  "ru": "Масштаб",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "bb couldn't reconnect. Try again in a moment.",
+  "ru": "bb не удалось переподключиться. Попробуй снова через минуту.",
+  "context": "BrowserTabDeck · body"
+ },
+ {
+  "en": "bb couldn't scan this computer for git repos.",
+  "ru": "bb не удалось просканировать этот компьютер в поисках git-репозиториев.",
+  "context": "OnboardingFlow · message"
+ },
+ {
+  "en": "bb couldn’t activate",
+  "ru": "bb не удалось активировать",
+  "context": "ToolsView · children"
+ },
+ {
+  "en": "bb kept running the version it had before.",
+  "ru": "bb продолжил работать на прежней версии.",
+  "context": "index · children"
+ },
+ {
+  "en": "bb update",
+  "ru": "Обновление bb",
+  "context": "index · aria-label"
+ },
+ {
+  "en": "bb · project",
+  "ru": "bb · проект",
+  "context": "ToolsView · bb-project"
+ },
+ {
+  "en": "bb · user",
+  "ru": "bb · пользователь",
+  "context": "ToolsView · bb-user"
+ },
+ {
+  "en": "empty repo",
+  "ru": "пустой репозиторий",
+  "context": "plugin:git/app,thread-detail · label"
+ },
+ {
+  "en": "macOS or Linux",
+  "ru": "macOS или Linux",
+  "context": "AddMachineDialog · label"
+ },
+ {
+  "en": "needs setup",
+  "ru": "нужна настройка",
+  "context": "ProjectDetailSettingsView,ProjectsSettingsSection · children"
+ },
+ {
+  "en": "· provisioning failed",
+  "ru": "· подготовка не удалась",
+  "context": "thread-detail · children"
+ }
+]
