@@ -68,6 +68,32 @@ stays English.
 
 ## Growing a dictionary
 
+### Strings of a bb release
+
+bb is published to npm as `bb-app`. `tools/extract-strings.mjs` parses its
+frontend chunks and the bundles of its built-in plugins and keeps the literals
+that look like interface text:
+
+```sh
+npm run strings                      # bb-app@latest from npm, report only
+npm run strings -- --version 0.50.1 --write
+npm run strings -- --todo ru --out /tmp/todo-ru.json
+```
+
+`--write` updates the committed snapshot `dict/source/bb-app.jsonl` (one
+candidate per line with the bundle it came from and the property it is
+assigned to) and `dict/source/meta.json` (the bb version). The diff of the
+snapshot in a pull request is the list of strings a bb release added or
+removed.
+
+`--todo <lang>` lists candidates the language neither translates nor excludes,
+ranked by visibility: `tier` 1 is bb itself, 2 the interface of a built-in
+plugin, 3 text sent by plugin servers, 4 developer-only plugins. The snapshot
+is a superset: it also holds literals that never reach the screen (log lines,
+library errors). Those are simply left untranslated.
+
+### Strings seen at runtime
+
 The plugin can collect strings its dictionary does not know, per language:
 
 ```sh

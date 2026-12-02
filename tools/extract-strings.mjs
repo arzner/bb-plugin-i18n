@@ -1,0 +1,599 @@
+#!/usr/bin/env node
+/**
+ * Extracts candidate interface strings from a bb release.
+ *
+ * bb ships to npm as `bb-app` (MIT). Its frontend chunks and the bundles of
+ * its built-in plugins contain every English label as a string literal. This
+ * tool parses those bundles, keeps literals that look like interface text, and
+ * writes a sorted snapshot that is committed to the repository:
+ *
+ *   dict/source/bb-app.jsonl   one candidate per line: { en, where, as }
+ *   dict/source/meta.json      the bb-app version the snapshot was taken from
+ *
+ * Diffing two snapshots shows what a bb release added or removed, which is
+ * what translators need. The snapshot is a superset: it also holds literals
+ * that never reach the screen (log lines, internal ids that look like words).
+ * Those are simply never translated.
+ *
+ * Usage:
+ *   node tools/extract-strings.mjs [--version <v> | --bb-app <dir>] [--write]
+ *                                  [--todo <lang> [--out <file>]]
+ *
+ *   --version <v>   download bb-app@<v> from npm (default: latest)
+ *   --bb-app <dir>  use an unpacked or installed bb-app package instead
+ *   --write         update dict/source/ with the new snapshot
+ *   --todo <lang>   write candidates that <lang> neither translates nor
+ *                   excludes, with their context, to --out (default stdout)
+ */
+
+import { execFileSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+import ts from "typescript";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dictDir = join(root, "dict");
+const sourceDir = join(dictDir, "source");
+const snapshotPath = join(sourceDir, "bb-app.jsonl");
+const metaPath = join(sourceDir, "meta.json");
+
+// ---------------------------------------------------------------------------
+// Which literals count as interface text
+// ---------------------------------------------------------------------------
+
+/** Properties whose string value is never shown as text. */
+const NON_TEXT_PROPS = new Set([
+  "className",
+  "class",
+  "style",
+  "href",
+  "src",
+  "srcSet",
+  "to",
+  "path",
+  "pathname",
+  "url",
+  "id",
+  "key",
+  "queryKey",
+  "mutationKey",
+  "role",
+  "type",
+  "variant",
+  "size",
+  "side",
+  "align",
+  "orientation",
+  "mode",
+  "kind",
+  "status",
+  "state",
+  "method",
+  "icon",
+  "iconName",
+  "color",
+  "d",
+  "fill",
+  "stroke",
+  "viewBox",
+  "xmlns",
+  "displayName",
+  "testId",
+  "data-testid",
+  "data-slot",
+  "data-state",
+  "autoComplete",
+  "inputMode",
+  "enterKeyHint",
+  "target",
+  "rel",
+  "accept",
+  "event",
+  "channel",
+  "command",
+  "shortcut",
+  "hotkey",
+  "keys",
+  "format",
+  "language",
+  "lang",
+  "locale",
+  "mimeType",
+  "contentType",
+  "encoding",
+  "pattern",
+  "regex",
+  "schema",
+  "scope",
+  "slot",
+  "name",
+  // Inline styles and other machine-facing values.
+  "background",
+  "backgroundColor",
+  "gridTemplateColumns",
+  "transform",
+  "transition",
+  "width",
+  "height",
+  "keywords",
+  "capability",
+  "glyph",
+  "apiSymbols",
+  "slotKind",
+]);
+
+/**
+ * `name` is mostly an identifier, but plugin manifests and settings use it for
+ * a display name. Those cases come in through the manifest reader below.
+ */
+
+const MAX_LENGTH = 400;
+
+/** Does this literal read like something a person sees on screen? */
+export function looksLikeText(raw) {
+  if (raw.length < 2 || raw.length > MAX_LENGTH) return false;
+  // Release notes and other multi-paragraph Markdown are content, and a text
+  // node never holds a whole paragraph block anyway.
+  if (/\n\s*\n/.test(raw) || /^\s*(#{1,6} |[-*] )/m.test(raw)) return false;
+  const text = raw.replace(/\s+/g, " ").trim();
+  if (!/[A-Za-z]{2}/.test(text)) return false;
+  // Identifiers, keys, CSS classes, paths, mime types, dotted names.
+  if (/^[a-z0-9_$.:/@#-]+$/.test(text)) return false;
+  if (/^[A-Z0-9_]+$/.test(text) && text.length > 1 && /_/.test(text)) return false;
+  if (/^[a-z]+[A-Z][A-Za-z0-9]*$/.test(text)) return false; // camelCase
+  if (/^[A-Z][a-z]+(?:[A-Z][a-z0-9]+)+$/.test(text)) return false; // PascalCase
+  // URLs, selectors, code and markup.
+  if (/^(https?|wss?|file|data|blob):/i.test(text)) return false;
+  if (/^[a-z-]+\(.*\)$/.test(text)) return false; // CSS functions
+  if (/[{}<>;]|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
+  if (/^[.#[]/.test(text) && !/\s[a-z]+\s/.test(text)) return false;
+  // Tailwind-like class lists: several tokens, all of them lowercase-dashed.
+  if (/^[a-z0-9:/[\]!.%_-]+(?: [a-z0-9:/[\]!.%_-]+)+$/.test(text) && /-/.test(text))
+    return false;
+  // Format strings and SQL.
+  if (/%[sdifoOj]/.test(text)) return false;
+  if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|PRAGMA|WITH) /.test(text))
+    return false;
+  // Plain lowercase single words are mostly enum values; real labels of one
+  // word are capitalized in bb.
+  if (/^[a-z][a-z-]*$/.test(text)) return false;
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Locating and reading a bb-app package
+// ---------------------------------------------------------------------------
+
+function fetchPackage(version) {
+  const work = mkdtempSync(join(tmpdir(), "bb-app-"));
+  const packed = execFileSync(
+    "npm",
+    ["pack", `bb-app@${version}`, "--silent", "--pack-destination", work],
+    { encoding: "utf8" },
+  )
+    .trim()
+    .split("\n")
+    .pop();
+  execFileSync("tar", ["-xzf", join(work, packed), "-C", work]);
+  return {
+    dir: join(work, "package"),
+    cleanup: () => rmSync(work, { recursive: true, force: true }),
+  };
+}
+
+function listBundles(appDir) {
+  const bundles = [];
+  const assets = join(appDir, "app", "dist", "assets");
+  for (const file of readdirSync(assets).sort()) {
+    if (!file.endsWith(".js")) continue;
+    // `SettingsView-CWkRwHtD.js` → `SettingsView`.
+    bundles.push({
+      where: file.replace(/-[\w-]{8}\.js$/, "").replace(/\.js$/, ""),
+      path: join(assets, file),
+      app: true,
+    });
+  }
+  const plugins = join(appDir, "server", "dist", "builtin-plugins");
+  for (const plugin of readdirSync(plugins).sort()) {
+    const dist = join(plugins, plugin, "dist");
+    if (!existsSync(dist)) continue;
+    for (const file of readdirSync(dist).sort()) {
+      if (file.endsWith(".js"))
+        bundles.push({
+          where: `plugin:${plugin}/${file.replace(/\.js$/, "")}`,
+          path: join(dist, file),
+          app: false,
+        });
+    }
+  }
+  return bundles;
+}
+
+function propertyName(node) {
+  const name = node.name;
+  if (name && (ts.isIdentifier(name) || ts.isStringLiteral(name))) return name.text;
+  return null;
+}
+
+function literalText(node) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
+    return node.text;
+  return null;
+}
+
+/** Where a literal sits: the property it is assigned to, or `text`. */
+function positionOf(node) {
+  let current = node;
+  // Climb through `a ? "x" : "y"`, `a || "x"`, `["x", y]` and parentheses.
+  for (;;) {
+    const parent = current.parent;
+    if (!parent) return "text";
+    if (
+      ts.isConditionalExpression(parent) ||
+      ts.isParenthesizedExpression(parent) ||
+      ts.isArrayLiteralExpression(parent) ||
+      (ts.isBinaryExpression(parent) &&
+        [
+          ts.SyntaxKind.BarBarToken,
+          ts.SyntaxKind.QuestionQuestionToken,
+          ts.SyntaxKind.AmpersandAmpersandToken,
+        ].includes(parent.operatorToken.kind))
+    ) {
+      current = parent;
+      continue;
+    }
+    if (ts.isPropertyAssignment(parent) && parent.initializer === current) {
+      return propertyName(parent) ?? "text";
+    }
+    if (
+      ts.isCaseClause(parent) ||
+      (ts.isBinaryExpression(parent) &&
+        /=/.test(ts.tokenToString(parent.operatorToken.kind) ?? "") &&
+        parent.operatorToken.kind !== ts.SyntaxKind.EqualsToken)
+    ) {
+      // `x === "foo"`, `case "foo":` compare against values, not labels.
+      return null;
+    }
+    if (
+      ts.isElementAccessExpression(parent) ||
+      ts.isImportDeclaration(parent) ||
+      ts.isExportDeclaration(parent) ||
+      (ts.isCallExpression(parent) &&
+        ts.isIdentifier(parent.expression) &&
+        parent.expression.text === "require")
+    ) {
+      return null;
+    }
+    return "text";
+  }
+}
+
+/**
+ * Chunks of third-party code that ride along in the app bundle: React and
+ * friends, Mermaid (its chunks carry an uppercase hash), KaTeX, xterm, graph
+ * layout and drag-and-drop libraries. Syntax grammars and color themes need no
+ * entry here: their literals are regular expressions and scope names, which
+ * the text filter drops anyway.
+ */
+const VENDOR_CHUNK =
+  /^(boot-vendor|dist|worker-portable|rolldown-runtime|plugin-zod-runtime|katex|markdown-katex|xterm|addon-.*|cytoscape\..*|dagre.*|graphlib|d3-.*|rough\..*|sortable\..*|mermaid.*|.*Diagram.*|.*-[A-Z0-9]{8})$/;
+
+/**
+ * Plugin servers and host daemons are mostly protocol and vendored code. Only
+ * these properties carry text that reaches the interface (settings, tool
+ * activity rows, provider errors).
+ */
+const BACKEND_TEXT_PROPS = new Set([
+  "label",
+  "description",
+  "title",
+  "placeholder",
+  "message",
+  "summary",
+  "reason",
+  "pending",
+  "completed",
+  "hint",
+  "helpText",
+  "emptyText",
+]);
+
+/**
+ * A bare literal (not a property value) is a label only in context, as in
+ * `busy ? "Saving…" : "Save"`. Demand that it reads like a phrase.
+ */
+export function looksLikePhrase(text) {
+  if (!/^[A-Z0-9…]/.test(text)) return false;
+  if (!/[a-z]/.test(text)) return false;
+  if (/[A-Za-z0-9]_[A-Za-z0-9]/.test(text)) return false;
+  return true;
+}
+
+function bundleClass(bundle) {
+  if (bundle.app) return VENDOR_CHUNK.test(bundle.where) ? null : "app";
+  return bundle.where.endsWith("/app") ? "app" : "backend";
+}
+
+function accepts(kind, position, raw) {
+  if (position === null || NON_TEXT_PROPS.has(position) || position.startsWith("data-"))
+    return false;
+  // A word glued to a value, as in `children: [count, " files"]`, renders as
+  // its own text node even though it is a lowercase single word.
+  if (
+    kind === "app" &&
+    position === "children" &&
+    /^\s|\s$/.test(raw) &&
+    /^\s*[a-z]+(?: [a-z]+)*\s*$/.test(raw)
+  ) {
+    return true;
+  }
+  if (!looksLikeText(raw)) return false;
+  if (kind === "backend") return BACKEND_TEXT_PROPS.has(position);
+  if (position === "text") return looksLikePhrase(raw.replace(/\s+/g, " ").trim());
+  return true;
+}
+
+function extractFrom(bundle, found) {
+  const kind = bundleClass(bundle);
+  if (kind === null) return;
+  const source = readFileSync(bundle.path, "utf8");
+  const file = ts.createSourceFile(
+    bundle.path,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.JS,
+  );
+  const visit = (node) => {
+    const raw = literalText(node);
+    if (raw !== null) {
+      const position = positionOf(node);
+      if (accepts(kind, position, raw)) record(found, raw, bundle.where, position);
+    }
+    // Template literals with substitutions are skipped: bb renders them as one
+    // text node with variable content, which an exact-match dictionary cannot
+    // translate anyway.
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+}
+
+function record(found, raw, where, position) {
+  const en = raw.replace(/\s+/g, " ").trim();
+  let entry = found.get(en);
+  if (!entry) found.set(en, (entry = { where: new Set(), as: new Set() }));
+  entry.where.add(where);
+  entry.as.add(position);
+}
+
+/** Names and descriptions of built-in plugins and marketplace categories. */
+function extractManifests(appDir, found) {
+  const plugins = join(appDir, "server", "dist", "builtin-plugins");
+  for (const plugin of readdirSync(plugins).sort()) {
+    const manifest = join(plugins, plugin, "package.json");
+    if (!existsSync(manifest)) continue;
+    const bb = JSON.parse(readFileSync(manifest, "utf8")).bb ?? {};
+    for (const field of ["name", "description"]) {
+      if (typeof bb[field] === "string" && /[A-Za-z]{2}/.test(bb[field])) {
+        record(found, bb[field], `plugin:${plugin}`, `manifest.${field}`);
+      }
+    }
+  }
+  const catalog = join(plugins, "marketplace.json");
+  if (existsSync(catalog)) {
+    const walk = (value) => {
+      if (Array.isArray(value)) return value.forEach(walk);
+      if (value && typeof value === "object") {
+        for (const [key, inner] of Object.entries(value)) {
+          if (
+            ["displayName", "description", "name"].includes(key) &&
+            typeof inner === "string" &&
+            /[A-Za-z]{2}/.test(inner) &&
+            !/^[a-z0-9-]+$/.test(inner)
+          ) {
+            record(found, inner, "marketplace", key);
+          } else walk(inner);
+        }
+      }
+    };
+    walk(JSON.parse(readFileSync(catalog, "utf8")));
+  }
+}
+
+export function extract(appDir) {
+  const found = new Map();
+  for (const bundle of listBundles(appDir)) extractFrom(bundle, found);
+  extractManifests(appDir, found);
+  return [...found.entries()]
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    .map(([en, entry]) => ({
+      en,
+      where: [...entry.where].sort(),
+      as: [...entry.as].sort(),
+    }));
+}
+
+// ---------------------------------------------------------------------------
+// Dictionaries
+// ---------------------------------------------------------------------------
+
+const ENTITIES = {
+  "&apos;": "'",
+  "&rsquo;": "’",
+  "&lsquo;": "‘",
+  "&quot;": '"',
+  "&ldquo;": "“",
+  "&rdquo;": "”",
+  "&nbsp;": " ",
+  "&mdash;": "—",
+  "&ndash;": "–",
+  "&hellip;": "…",
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+};
+
+function normalizeKey(value) {
+  return value
+    .replace(
+      /&(?:apos|rsquo|lsquo|quot|ldquo|rdquo|nbsp|mdash|ndash|hellip|amp|lt|gt);/g,
+      (match) => ENTITIES[match],
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+/** Every English key a language has an opinion about (translated or not). */
+function knownKeys(lang) {
+  const keys = new Set();
+  const langDir = join(dictDir, lang);
+  const files = [];
+  if (existsSync(join(langDir, "src"))) {
+    for (const file of readdirSync(join(langDir, "src")).sort()) {
+      if (file.endsWith(".json")) files.push(join(langDir, "src", file));
+    }
+  }
+  if (existsSync(join(langDir, "core.json"))) files.push(join(langDir, "core.json"));
+  for (const file of files)
+    for (const entry of readJson(file)) keys.add(normalizeKey(entry.en));
+  return keys;
+}
+
+function excludedKeys() {
+  const path = join(dictDir, "exclude.json");
+  return new Set(
+    existsSync(path) ? readJson(path).map((entry) => normalizeKey(entry.en)) : [],
+  );
+}
+
+function languages() {
+  return readdirSync(dictDir)
+    .filter((name) => /^[a-z]{2,3}$/.test(name))
+    .sort();
+}
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+
+/** Plugins that only plugin authors open; their text is translated last. */
+const DEVELOPER_PLUGINS = new Set([
+  "plugin-api-docs",
+  "plugin-api-tester",
+  "theme-preview",
+]);
+
+/**
+ * Translation priority of a candidate, by its most visible source:
+ * 1 bb itself, 2 the interface of a built-in plugin or catalog text,
+ * 3 text sent by a plugin server or host daemon, 4 developer-only plugins.
+ */
+export function tierOf(entry) {
+  let best = 4;
+  for (const where of entry.where) {
+    const match = /^plugin:([^/]+)(?:\/(.+))?$/.exec(where);
+    let tier;
+    if (!match) tier = where === "marketplace" ? 2 : 1;
+    else if (DEVELOPER_PLUGINS.has(match[1])) tier = 4;
+    else tier = match[2] === undefined || match[2] === "app" ? 2 : 3;
+    best = Math.min(best, tier);
+  }
+  return best;
+}
+
+function readSnapshot() {
+  if (!existsSync(snapshotPath)) return null;
+  return readFileSync(snapshotPath, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+}
+
+function main() {
+  const { values } = parseArgs({
+    options: {
+      version: { type: "string" },
+      "bb-app": { type: "string" },
+      write: { type: "boolean", default: false },
+      todo: { type: "string" },
+      out: { type: "string" },
+    },
+  });
+
+  const fetched = values["bb-app"] ? null : fetchPackage(values.version ?? "latest");
+  const appDir = values["bb-app"] ?? fetched.dir;
+  try {
+    const version = readJson(join(appDir, "package.json")).version;
+    const strings = extract(appDir);
+    const current = new Set(strings.map((entry) => entry.en));
+
+    const previous = readSnapshot();
+    const previousMeta = existsSync(metaPath) ? readJson(metaPath) : null;
+    const log = (line) => process.stderr.write(`${line}\n`);
+    log(`bb-app ${version}: ${strings.length} candidate strings`);
+    if (previous) {
+      const before = new Set(previous.map((entry) => entry.en));
+      const added = strings.filter((entry) => !before.has(entry.en)).length;
+      const removed = previous.filter((entry) => !current.has(entry.en)).length;
+      log(`since snapshot of ${previousMeta?.bbApp ?? "?"}: +${added} −${removed}`);
+    }
+
+    const excluded = excludedKeys();
+    for (const lang of languages()) {
+      const known = knownKeys(lang);
+      const open = strings.filter(
+        (entry) => !known.has(entry.en) && !excluded.has(entry.en),
+      ).length;
+      const stale = [...known].filter((key) => !current.has(key)).length;
+      log(
+        `${lang}: ${known.size} keys, ${open} candidates without an entry, ${stale} keys not in this bb`,
+      );
+    }
+
+    if (values.write) {
+      writeFileSync(
+        snapshotPath,
+        strings.map((entry) => JSON.stringify(entry)).join("\n") + "\n",
+      );
+      writeFileSync(
+        metaPath,
+        JSON.stringify({ bbApp: version, strings: strings.length }, null, 2) + "\n",
+      );
+      log(`wrote ${snapshotPath.replace(`${root}/`, "")}`);
+    }
+
+    if (values.todo) {
+      const known = knownKeys(values.todo);
+      const todo = strings
+        .filter((entry) => !known.has(entry.en) && !excluded.has(entry.en))
+        .map((entry) => ({ tier: tierOf(entry), ...entry }))
+        .sort((left, right) => left.tier - right.tier || (left.en < right.en ? -1 : 1));
+      const tiers = Object.entries(Object.groupBy(todo, (entry) => entry.tier));
+      log(
+        `todo ${values.todo}: ${tiers.map(([tier, rows]) => `tier ${tier}: ${rows.length}`).join(", ")}`,
+      );
+      const body = JSON.stringify(todo, null, 1) + "\n";
+      if (values.out) writeFileSync(values.out, body);
+      else process.stdout.write(body);
+    }
+  } finally {
+    fetched?.cleanup();
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();
