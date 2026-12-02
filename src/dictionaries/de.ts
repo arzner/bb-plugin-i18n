@@ -3070,7 +3070,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Pane arrangement": "Anordnung der Bereiche",
   "Panel": "Bereich",
   "Panel tab": "Tab im Seitenbereich",
-  "Parent": "Übergeordnet",
+  "Parent": "Eltern",
   "Parent Account Pooler available": "Übergeordneter Account Pooler verfügbar",
   "Parent change operation message requires a status": "Eine Nachricht über den Wechsel des übergeordneten Threads braucht einen Status",
   "Parent thread": "Übergeordneter Thread",
