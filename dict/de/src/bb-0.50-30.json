@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Use a worktree you already have",
+  "de": "Einen vorhandenen Worktree verwenden"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "de": "Den Standard-Branch des Repositorys verwenden"
+ },
+ {
+  "en": "Work in:",
+  "de": "Arbeiten in:"
+ },
+ {
+  "en": "Default branch",
+  "de": "Standard-Branch"
+ },
+ {
+  "en": "Add image",
+  "de": "Image hinzufügen"
+ },
+ {
+  "en": "Add preset",
+  "de": "Voreinstellung hinzufügen"
+ },
+ {
+  "en": "Default is bundled and always first; several add a picker to the composer.",
+  "de": "Der Standard ist integriert und steht immer an erster Stelle; mehrere fügen dem Eingabefeld eine Auswahl hinzu."
+ },
+ {
+  "en": "Images",
+  "de": "Images"
+ },
+ {
+  "en": "Loading launch options…",
+  "de": "Startoptionen werden geladen…"
+ },
+ {
+  "en": "Memory (MiB)",
+  "de": "Arbeitsspeicher (MiB)"
+ },
+ {
+  "en": "Modal image ID",
+  "de": "Modal-Image-ID"
+ },
+ {
+  "en": "Modal sandbox options",
+  "de": "Optionen der Modal-Sandbox"
+ },
+ {
+  "en": "One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB.",
+  "de": "Eine Voreinstellung wird zum Standard; mehrere fügen dem Eingabefeld eine Auswahl hinzu. Ohne Voreinstellung reservieren neue Sandboxes 1 CPU und 2 GiB."
+ },
+ {
+  "en": "Preset",
+  "de": "Voreinstellung"
+ },
+ {
+  "en": "Sandbox sizes",
+  "de": "Sandbox-Größen"
+ },
+ {
+  "en": "Save changes",
+  "de": "Änderungen speichern"
+ },
+ {
+  "en": "Size preset",
+  "de": "Größenvoreinstellung"
+ },
+ {
+  "en": "Unsaved changes",
+  "de": "Ungespeicherte Änderungen"
+ },
+ {
+  "en": "Large",
+  "de": "Groß"
+ },
+ {
+  "en": "Attach HEAD to a branch in this checkout to create or switch branches here.",
+  "de": "Hänge HEAD in diesem Checkout an einen Branch, um hier Branches zu erstellen oder zu wechseln."
+ },
+ {
+  "en": "Branch changes are unavailable because this checkout could not be inspected.",
+  "de": "Branch-Änderungen sind nicht verfügbar, weil dieser Checkout nicht untersucht werden konnte."
+ },
+ {
+  "en": "Checking checkout",
+  "de": "Checkout wird geprüft"
+ },
+ {
+  "en": "Checking checkout state",
+  "de": "Zustand des Checkouts wird geprüft"
+ },
+ {
+  "en": "Checking whether branch changes are available…",
+  "de": "Es wird geprüft, ob Branch-Änderungen verfügbar sind…"
+ },
+ {
+  "en": "Checkout an existing branch",
+  "de": "Einen vorhandenen Branch auschecken"
+ },
+ {
+  "en": "Checkout blocked before the first commit",
+  "de": "Checkout vor dem ersten Commit blockiert"
+ },
+ {
+  "en": "Checkout blocked by uncommitted changes",
+  "de": "Checkout durch nicht committete Änderungen blockiert"
+ },
+ {
+  "en": "Checkout blocked by unresolved conflicts",
+  "de": "Checkout durch ungelöste Konflikte blockiert"
+ },
+ {
+  "en": "Checkout blocked while HEAD is detached",
+  "de": "Checkout blockiert, solange HEAD losgelöst ist"
+ },
+ {
+  "en": "Checkout state is unavailable",
+  "de": "Zustand des Checkouts ist nicht verfügbar"
+ },
+ {
+  "en": "Checkout:",
+  "de": "Checkout:"
+ },
+ {
+  "en": "Commit or stash the uncommitted changes in this checkout to create or switch branches.",
+  "de": "Committe oder stashe die nicht committeten Änderungen in diesem Checkout, um Branches zu erstellen oder zu wechseln."
+ },
+ {
+  "en": "Conflicts",
+  "de": "Konflikte"
+ },
+ {
+  "en": "Create the first commit in this checkout to create or switch branches.",
+  "de": "Erstelle den ersten Commit in diesem Checkout, um Branches zu erstellen oder zu wechseln."
+ },
+ {
+  "en": "Current",
+  "de": "Aktuell"
+ },
+ {
+  "en": "Current (",
+  "de": "Aktuell ("
+ },
+ {
+  "en": "Current (detached)",
+  "de": "Aktuell (losgelöst)"
+ },
+ {
+  "en": "Current (empty repo)",
+  "de": "Aktuell (leeres Repository)"
+ },
+ {
+  "en": "Current:",
+  "de": "Aktuell:"
+ },
+ {
+  "en": "Detached",
+  "de": "Losgelöst"
+ },
+ {
+  "en": "Empty repo",
+  "de": "Leeres Repository"
+ },
+ {
+  "en": "New branch",
+  "de": "Neuer Branch"
+ },
+ {
+  "en": "New branch from:",
+  "de": "Neuer Branch von:"
+ },
+ {
+  "en": "No local branches found.",
+  "de": "Keine lokalen Branches gefunden."
+ },
+ {
+  "en": "Operation",
+  "de": "Vorgang"
+ },
+ {
+  "en": "Rebase",
+  "de": "Rebase"
+ },
+ {
+  "en": "Resolve the conflicts and finish or abort the Git operation to change branches.",
+  "de": "Löse die Konflikte und schließe den Git-Vorgang ab oder brich ihn ab, um den Branch zu wechseln."
+ },
+ {
+  "en": "Revert",
+  "de": "Revert"
+ },
+ {
+  "en": "Start from:",
+  "de": "Beginnen ab:"
+ },
+ {
+  "en": "Unknown checkout",
+  "de": "Unbekannter Checkout"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "de": "Den Standard-Branch des Repositorys verwenden"
+ },
+ {
+  "en": "Dirty",
+  "de": "Geändert"
+ },
+ {
+  "en": "Unknown",
+  "de": "Unbekannt"
+ },
+ {
+  "en": "Merge",
+  "de": "Merge"
+ },
+ {
+  "en": "Ahead",
+  "de": "Voraus"
+ },
+ {
+  "en": "All changes",
+  "de": "Alle Änderungen"
+ },
+ {
+  "en": "All types",
+  "de": "Alle Typen"
+ },
+ {
+  "en": "Behind",
+  "de": "Zurück"
+ },
+ {
+  "en": "Binary file.",
+  "de": "Binärdatei."
+ },
+ {
+  "en": "Branch has diverged.",
+  "de": "Branch ist auseinandergelaufen."
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "de": "Branch liegt hinter seiner Merge-Basis."
+ },
+ {
+  "en": "Clear file filter",
+  "de": "Dateifilter zurücksetzen"
+ },
+ {
+  "en": "Close filename search",
+  "de": "Dateinamensuche schließen"
+ },
+ {
+  "en": "Collapse all files",
+  "de": "Alle Dateien einklappen"
+ },
+ {
+  "en": "Collapse changed files",
+  "de": "Geänderte Dateien einklappen"
+ },
+ {
+  "en": "Commit",
+  "de": "Commit"
+ },
+ {
+  "en": "Commit changes",
+  "de": "Änderungen committen"
+ },
+ {
+  "en": "Commit created",
+  "de": "Commit erstellt"
+ },
+ {
+  "en": "Commit failed",
+  "de": "Commit fehlgeschlagen"
+ },
+ {
+  "en": "Commit queued",
+  "de": "Commit eingereiht"
+ },
+ {
+  "en": "Committed",
+  "de": "Committet"
+ },
+ {
+  "en": "Committed changes",
+  "de": "Committete Änderungen"
+ },
+ {
+  "en": "Conflict",
+  "de": "Konflikt"
+ },
+ {
+  "en": "Copy checkout value",
+  "de": "Checkout-Wert kopieren"
+ },
+ {
+  "en": "Create a commit from the current workspace changes.",
+  "de": "Einen Commit aus den aktuellen Änderungen im Arbeitsbereich erstellen."
+ },
+ {
+  "en": "Creating commit",
+  "de": "Commit wird erstellt"
+ },
+ {
+  "en": "Diff settings",
+  "de": "Diff-Einstellungen"
+ },
+ {
+  "en": "Expand all files",
+  "de": "Alle Dateien aufklappen"
+ },
+ {
+  "en": "Failed to load file diff",
+  "de": "Datei-Diff konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load git diff",
+  "de": "Git-Diff konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "de": "Der Diff dieser Datei konnte nicht geladen werden."
+ },
+ {
+  "en": "Failed to start git action",
+  "de": "Git-Aktion konnte nicht gestartet werden"
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "de": "Branch der Merge-Basis konnte nicht aktualisiert werden"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "de": "„Angesehen“ konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "File extensions",
+  "de": "Dateiendungen"
+ },
+ {
+  "en": "Files changed",
+  "de": "Geänderte Dateien"
+ },
+ {
+  "en": "Filter changed files by path",
+  "de": "Geänderte Dateien nach Pfad filtern"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "de": "Dateien filtern, z. B. *.md, docs/**, !*.test.ts"
+ },
+ {
+  "en": "Git status",
+  "de": "Git-Status"
+ },
+ {
+  "en": "Hide whitespace",
+  "de": "Leerraum ausblenden"
+ },
+ {
+  "en": "Loading changes",
+  "de": "Änderungen werden geladen"
+ },
+ {
+  "en": "Loading diff",
+  "de": "Diff wird geladen"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "de": "Lokale Commits warten auf den Merge."
+ },
+ {
+  "en": "Merge base",
+  "de": "Merge-Basis"
+ },
+ {
+  "en": "Modified",
+  "de": "Geändert"
+ },
+ {
+  "en": "No changed files detected.",
+  "de": "Keine geänderten Dateien erkannt."
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "de": "Keine geänderten Dateien passen zu den aktuellen Filtern."
+ },
+ {
+  "en": "No changes",
+  "de": "Keine Änderungen"
+ },
+ {
+  "en": "No diff to display.",
+  "de": "Kein Diff zum Anzeigen."
+ },
+ {
+  "en": "No extension",
+  "de": "Ohne Endung"
+ },
+ {
+  "en": "No files match filter",
+  "de": "Keine Dateien passen zum Filter"
+ },
+ {
+  "en": "No local changes.",
+  "de": "Keine lokalen Änderungen."
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "de": "Für diese Datei gibt es keinen darstellbaren Diff."
+ },
+ {
+  "en": "Only whitespace changes.",
+  "de": "Nur Änderungen am Leerraum."
+ },
+ {
+  "en": "Open diff",
+  "de": "Diff öffnen"
+ },
+ {
+  "en": "Reset filters",
+  "de": "Filter zurücksetzen"
+ },
+ {
+  "en": "Search filenames",
+  "de": "Dateinamen durchsuchen"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "de": "Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten."
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "de": "Dieser Diff wurde für die Anzeige gekürzt."
+ },
+ {
+  "en": "Toggle diff",
+  "de": "Diff ein-/ausblenden"
+ },
+ {
+  "en": "Uncommitted changes",
+  "de": "Nicht committete Änderungen"
+ },
+ {
+  "en": "Uncommitted files",
+  "de": "Nicht committete Dateien"
+ },
+ {
+  "en": "Unified",
+  "de": "Einheitlich"
+ },
+ {
+  "en": "Untracked",
+  "de": "Nicht verfolgt"
+ },
+ {
+  "en": "Viewed files",
+  "de": "Angesehene Dateien"
+ },
+ {
+  "en": "Workspace not found.",
+  "de": "Arbeitsbereich nicht gefunden."
+ },
+ {
+  "en": "Filter files",
+  "de": "Dateien filtern"
+ },
+ {
+  "en": "Changed files",
+  "de": "Geänderte Dateien"
+ },
+ {
+  "en": "Changes",
+  "de": "Änderungen"
+ },
+ {
+  "en": "Commits",
+  "de": "Commits"
+ },
+ {
+  "en": "Diff",
+  "de": "Diff"
+ },
+ {
+  "en": "Uncommitted",
+  "de": "Nicht committet"
+ },
+ {
+  "en": "Added",
+  "de": "Hinzugefügt"
+ },
+ {
+  "en": "Deleted files",
+  "de": "Gelöschte Dateien"
+ },
+ {
+  "en": "Split",
+  "de": "Geteilt"
+ },
+ {
+  "en": "Auto-merge",
+  "de": "Auto-Merge"
+ },
+ {
+  "en": "Auto-merge on",
+  "de": "Auto-Merge an"
+ },
+ {
+  "en": "Blocked by rules",
+  "de": "Durch Regeln blockiert"
+ },
+ {
+  "en": "Changes requested",
+  "de": "Änderungen angefordert"
+ },
+ {
+  "en": "checks failing",
+  "de": "Checks schlagen fehl"
+ },
+ {
+  "en": "Checks failing",
+  "de": "Checks schlagen fehl"
+ },
+ {
+  "en": "checks passing",
+  "de": "Checks bestanden"
+ },
+ {
+  "en": "Checks passing",
+  "de": "Checks bestanden"
+ },
+ {
+  "en": "checks running",
+  "de": "Checks laufen"
+ },
+ {
+  "en": "Checks running",
+  "de": "Checks laufen"
+ },
+ {
+  "en": "Checks unknown",
+  "de": "Status der Checks unbekannt"
+ },
+ {
+  "en": "Choose pull request merge method",
+  "de": "Merge-Methode für den Pull Request wählen"
+ },
+ {
+  "en": "Convert to draft",
+  "de": "In Entwurf umwandeln"
+ },
+ {
+  "en": "Converting pull request to draft",
+  "de": "Pull Request wird in einen Entwurf umgewandelt"
+ },
+ {
+  "en": "Failed to merge pull request",
+  "de": "Pull Request konnte nicht gemergt werden"
+ },
+ {
+  "en": "Failed to update pull request",
+  "de": "Pull Request konnte nicht aktualisiert werden"
+ },
+ {
+  "en": "Mark ready",
+  "de": "Als bereit markieren"
+ },
+ {
+  "en": "Mark ready for review",
+  "de": "Als bereit zum Review markieren"
+ },
+ {
+  "en": "Marking pull request ready",
+  "de": "Pull Request wird als bereit markiert"
+ },
+ {
+  "en": "Marking...",
+  "de": "Wird markiert..."
+ },
+ {
+  "en": "Merge pull request",
+  "de": "Pull Request mergen"
+ },
+ {
+  "en": "Merging pull request",
+  "de": "Pull Request wird gemergt"
+ },
+ {
+  "en": "No checks",
+  "de": "Keine Checks"
+ },
+ {
+  "en": "Open on GitHub",
+  "de": "Auf GitHub öffnen"
+ },
+ {
+  "en": "Pull request actions",
+  "de": "Aktionen für den Pull Request"
+ }
+]

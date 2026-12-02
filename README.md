@@ -5,8 +5,8 @@ code, diffs and whatever you type are never touched.
 
 | Language | State |
 |---|---|
-| Русский | full dictionary, ~3100 strings |
-| Deutsch | in progress, not offered until the dictionary is ready |
+| Русский | full dictionary, ~5400 strings |
+| Deutsch | full dictionary, ~5300 strings, awaiting native review |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.

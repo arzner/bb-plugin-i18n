@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Get new posts by email",
+  "de": "Neue Beiträge per E-Mail erhalten"
+ },
+ {
+  "en": "Get new posts in your inbox. No spam.",
+  "de": "Neue Beiträge direkt in dein Postfach. Kein Spam."
+ },
+ {
+  "en": "Get release notes by email",
+  "de": "Release Notes per E-Mail erhalten"
+ },
+ {
+  "en": "Get release notes in your inbox. No spam.",
+  "de": "Release Notes direkt in dein Postfach. Kein Spam."
+ },
+ {
+  "en": "Git and pull requests as plugins:",
+  "de": "Git und Pull Requests als Plugins:"
+ },
+ {
+  "en": "Give your bb a private URL and open it from any browser. Your code and data never leave your machine.",
+  "de": "Gib deinem bb eine private URL und öffne es in jedem Browser. Dein Code und deine Daten verlassen nie deinen Rechner."
+ },
+ {
+  "en": "Go to next page",
+  "de": "Zur nächsten Seite"
+ },
+ {
+  "en": "Go to previous page",
+  "de": "Zur vorherigen Seite"
+ },
+ {
+  "en": "Goal controls",
+  "de": "Steuerung des Ziels"
+ },
+ {
+  "en": "Grant Claude agent access to your Design projects",
+  "de": "Dem Claude-Agent Zugriff auf deine Design-Projekte geben"
+ },
+ {
+  "en": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+  "de": "Den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder Idee ausfragen. Verwende das, wenn der Nutzer sein Denken auf die Probe stellen will oder eine der „grill“-Auslöserphrasen verwendet."
+ },
+ {
+  "en": "Guided",
+  "de": "Geführt"
+ },
+ {
+  "en": "Hand off",
+  "de": "Übergeben"
+ },
+ {
+  "en": "Hand off from here",
+  "de": "Ab hier übergeben"
+ },
+ {
+  "en": "Handed the repro back to the parent thread.",
+  "de": "Die Reproduktion an den übergeordneten Thread zurückgegeben."
+ },
+ {
+  "en": "Handing off up to a selected message",
+  "de": "Übergabe bis zur ausgewählten Nachricht"
+ },
+ {
+  "en": "Handoff plugin details",
+  "de": "Details zum Plugin Handoff"
+ },
+ {
+  "en": "have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here.",
+  "de": "spiele gerade mit Tiling-Fensterverwaltung für Agent-Unterhaltungen herum. ist ein bisschen zu verrückt, aber ich glaube, da steckt was drin."
+ },
+ {
+  "en": "Headers",
+  "de": "Header"
+ },
+ {
+  "en": "Headroom",
+  "de": "Headroom"
+ },
+ {
+  "en": "Headroom plugin details",
+  "de": "Details zum Plugin Headroom"
+ },
+ {
+  "en": "Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.",
+  "de": "Dem Nutzer helfen, das aktuelle Thema visuell zu verstehen – mit knappen Diagrammen, Skizzen der Codestruktur und gezielten HTML-Artefakten."
+ },
+ {
+  "en": "Hide changes",
+  "de": "Änderungen ausblenden"
+ },
+ {
+  "en": "Hide right panel (⌘ J)",
+  "de": "Rechten Bereich ausblenden (⌘ J)"
+ },
+ {
+  "en": "Hide right panel (Ctrl + J)",
+  "de": "Rechten Bereich ausblenden (Ctrl + J)"
+ },
+ {
+  "en": "Hide servers",
+  "de": "Server ausblenden"
+ },
+ {
+  "en": "Hide the reviewer's work",
+  "de": "Arbeit des Reviewers ausblenden"
+ },
+ {
+  "en": "Highlights",
+  "de": "Highlights"
+ },
+ {
+  "en": "Host disconnected",
+  "de": "Host getrennt"
+ },
+ {
+  "en": "How should I dedupe the timeline fetch?",
+  "de": "Wie soll ich den doppelten Abruf des Verlaufs beseitigen?"
+ },
+ {
+  "en": "I'll build it as a bb plugin and mount it in your sidebar.",
+  "de": "Ich baue es als bb-Plugin und binde es in deine Seitenleiste ein."
+ },
+ {
+  "en": "I'll keep dispatching and ping you when something needs a call.",
+  "de": "Ich verteile weiter und melde mich, wenn etwas eine Entscheidung braucht."
+ },
+ {
+  "en": "Idle provider session release",
+  "de": "Freigabe inaktiver Anbieter-Sitzungen"
+ },
+ {
+  "en": "If you give us your email address to follow releases, we keep it to send you those emails, and nothing else. Every email has an unsubscribe link.",
+  "de": "Wenn du uns deine E-Mail-Adresse gibst, um Releases zu verfolgen, speichern wir sie, um dir diese E-Mails zu schicken, und für nichts anderes. Jede E-Mail enthält einen Abmeldelink."
+ },
+ {
+  "en": "Implement a piece of work based on a spec or set of tickets.",
+  "de": "Eine Arbeit anhand einer Spezifikation oder einer Reihe von Tickets umsetzen."
+ },
+ {
+  "en": "Independent expert help and phase-bounded perspective synthesis for bb agents.",
+  "de": "Unabhängige Expertenhilfe und phasenweise Synthese von Perspektiven für bb-Agents."
+ },
+ {
+  "en": "Infra › CI",
+  "de": "Infra › CI"
+ },
+ {
+  "en": "Inline visualizations plugin details",
+  "de": "Details zum Plugin Inline visualizations"
+ },
+ {
+  "en": "inside threads, and retryable host RPCs.",
+  "de": "innerhalb von Threads und wiederholbare Host-RPCs."
+ },
+ {
+  "en": "Inspect advisor configuration and review history",
+  "de": "Konfiguration von Advisor und Review-Verlauf ansehen"
+ },
+ {
+  "en": "Inspect BB Pi provider support for message editing and context compaction.",
+  "de": "Unterstützung des BB-Pi-Anbieters für das Bearbeiten von Nachrichten und das Komprimieren des Kontexts prüfen."
+ },
+ {
+  "en": "Inspect or change global and per-host limits on concurrently running BB threads.",
+  "de": "Globale und Host-spezifische Limits für gleichzeitig laufende BB-Threads ansehen oder ändern."
+ },
+ {
+  "en": "Inspect or manage BB state with the bb CLI; use for BB commands and configuration.",
+  "de": "BB-Status mit der bb CLI ansehen oder verwalten; für BB-Befehle und Konfiguration."
+ },
+ {
+  "en": "Install a version compatible with this bb.",
+  "de": "Installiere eine Version, die mit diesem bb kompatibel ist."
+ },
+ {
+  "en": "Install Agentation",
+  "de": "Agentation installieren"
+ },
+ {
+  "en": "Install Agentation → Mentions",
+  "de": "Agentation → Mentions installieren"
+ },
+ {
+  "en": "Install Amp",
+  "de": "Amp installieren"
+ },
+ {
+  "en": "Install Arc Switcher",
+  "de": "Arc Switcher installieren"
+ },
+ {
+  "en": "Install Ayu",
+  "de": "Ayu installieren"
+ },
+ {
+  "en": "Install bb Monokai",
+  "de": "bb Monokai installieren"
+ },
+ {
+  "en": "Install BB UI Reference",
+  "de": "BB UI Reference installieren"
+ },
+ {
+  "en": "Install Better LaTeX",
+  "de": "Better LaTeX installieren"
+ },
+ {
+  "en": "Install Call Stacks",
+  "de": "Call Stacks installieren"
+ },
+ {
+  "en": "Install Cascade",
+  "de": "Cascade installieren"
+ },
+ {
+  "en": "Install Checklists",
+  "de": "Checklists installieren"
+ },
+ {
+  "en": "Install Chime",
+  "de": "Chime installieren"
+ },
+ {
+  "en": "Install Context Meter",
+  "de": "Context Meter installieren"
+ },
+ {
+  "en": "Install Dependabot",
+  "de": "Dependabot installieren"
+ },
+ {
+  "en": "Install Disk Usage",
+  "de": "Disk Usage installieren"
+ },
+ {
+  "en": "Install Docs",
+  "de": "Docs installieren"
+ },
+ {
+  "en": "Install Emoji React",
+  "de": "Emoji React installieren"
+ },
+ {
+  "en": "Install Floating Terminal",
+  "de": "Floating Terminal installieren"
+ },
+ {
+  "en": "Install Fonts",
+  "de": "Fonts installieren"
+ },
+ {
+  "en": "Install GitHub",
+  "de": "GitHub installieren"
+ },
+ {
+  "en": "Install GitHub Stack",
+  "de": "GitHub Stack installieren"
+ },
+ {
+  "en": "Install GitLab",
+  "de": "GitLab installieren"
+ },
+ {
+  "en": "Install Global Workflows",
+  "de": "Global Workflows installieren"
+ },
+ {
+  "en": "Install GTD Sidebar",
+  "de": "GTD Sidebar installieren"
+ },
+ {
+  "en": "Install Image Preview",
+  "de": "Image Preview installieren"
+ },
+ {
+  "en": "Install Message Timestamps",
+  "de": "Message Timestamps installieren"
+ },
+ {
+  "en": "Install Monaco",
+  "de": "Monaco installieren"
+ },
+ {
+  "en": "Install Needs Attention",
+  "de": "Needs Attention installieren"
+ },
+ {
+  "en": "Install Noema",
+  "de": "Noema installieren"
+ },
+ {
+  "en": "Installed plugin id is unavailable",
+  "de": "ID des installierten Plugins nicht verfügbar"
+ },
+ {
+  "en": "Installed plugins settings",
+  "de": "Einstellungen der installierten Plugins"
+ },
+ {
+  "en": "Installing plugin",
+  "de": "Plugin wird installiert"
+ },
+ {
+  "en": "Installing the plugin failed",
+  "de": "Installation des Plugins fehlgeschlagen"
+ },
+ {
+  "en": "Interactive preview of the bb app",
+  "de": "Interaktive Vorschau der bb-App"
+ },
+ {
+  "en": "Invalid hook call",
+  "de": "Ungültiger Hook-Aufruf"
+ },
+ {
+  "en": "Invalid local path",
+  "de": "Ungültiger lokaler Pfad"
+ },
+ {
+  "en": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+  "de": "Eine Frage anhand vertrauenswürdiger Primärquellen untersuchen und die Ergebnisse als Markdown-Datei im Repo festhalten. Verwende das, wenn der Nutzer ein Thema recherchiert, Fakten zu Doku oder API gesammelt oder Lesearbeit an einen Hintergrund-Agent delegiert haben möchte."
+ },
+ {
+  "en": "is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages",
+  "de": "als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an"
+ },
+ {
+  "en": "Is the sidebar visible",
+  "de": "Ist die Seitenleiste sichtbar"
+ },
+ {
+  "en": "It runs on your machine, and is waiting for you when you&rsquo;re back.",
+  "de": "Es läuft auf deinem Rechner und wartet auf dich, wenn du zurück bist."
+ },
+ {
+  "en": "July 31, 2026",
+  "de": "31. Juli 2026"
+ },
+ {
+  "en": "just now",
+  "de": "gerade eben"
+ },
+ {
+  "en": "Keep Awake plugin details",
+  "de": "Details zum Plugin „Wach halten“"
+ },
+ {
+  "en": "Keeping and deleting data",
+  "de": "Daten aufbewahren und löschen"
+ },
+ {
+  "en": "Keeps selected macOS hosts awake while bb is running.",
+  "de": "Hält ausgewählte macOS-Hosts wach, solange bb läuft."
+ },
+ {
+  "en": "Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window.",
+  "de": "Hält Threads im grünen Bereich, indem der Kontext gegen ein von dir gesetztes Limit statt gegen das volle Fenster des Anbieters gemessen wird."
+ },
+ {
+  "en": "key found automatically",
+  "de": "Schlüssel wird automatisch gefunden"
+ },
+ {
+  "en": "key from a command",
+  "de": "Schlüssel aus einem Befehl"
+ },
+ {
+  "en": "key from a template",
+  "de": "Schlüssel aus einer Vorlage"
+ },
+ {
+  "en": "key written in models.json",
+  "de": "Schlüssel steht in models.json"
+ },
+ {
+  "en": "Lanes",
+  "de": "Lanes"
+ },
+ {
+  "en": "Lanes plugin details",
+  "de": "Details zum Plugin Lanes"
+ },
+ {
+  "en": "Learn what bb can do",
+  "de": "Erfahre, was bb kann"
+ },
+ {
+  "en": "Less CPU on busy Macs:",
+  "de": "Weniger CPU auf ausgelasteten Macs:"
+ },
+ {
+  "en": "Less memory and bandwidth:",
+  "de": "Weniger Arbeitsspeicher und Bandbreite:"
+ },
+ {
+  "en": "links such as",
+  "de": "Links wie"
+ },
+ {
+  "en": "Listed files in .",
+  "de": ""
+ },
+ {
+  "en": "Listing files in .",
+  "de": ""
+ },
+ {
+  "en": "Live model choices from each enrolled bb machine.",
+  "de": "Verfügbare Modelle jedes registrierten bb-Rechners."
+ },
+ {
+  "en": "live updates are about 4x smaller.",
+  "de": "Live-Updates sind etwa 4-mal kleiner."
+ },
+ {
+  "en": "Load failed",
+  "de": "Laden fehlgeschlagen"
+ },
+ {
+  "en": "Loading files...",
+  "de": "Dateien werden geladen…"
+ },
+ {
+  "en": "Loading grilling",
+  "de": "grilling wird geladen"
+ },
+ {
+  "en": "Loading handoff",
+  "de": "handoff wird geladen"
+ },
+ {
+  "en": "Loading implement",
+  "de": "implement wird geladen"
+ },
+ {
+  "en": "Loading machine models…",
+  "de": "Modelle der Rechner werden geladen…"
+ },
+ {
+  "en": "Loading projects",
+  "de": "Projekte werden geladen"
+ },
+ {
+  "en": "Loading prototype",
+  "de": "prototype wird geladen"
+ },
+ {
+  "en": "Loading providers and usage…",
+  "de": "Anbieter und Nutzung werden geladen…"
+ },
+ {
+  "en": "Loading queued message details…",
+  "de": "Details der Nachricht in der Warteschlange werden geladen…"
+ },
+ {
+  "en": "Loading research",
+  "de": "research wird geladen"
+ },
+ {
+  "en": "Loading reviews…",
+  "de": "Reviews werden geladen…"
+ },
+ {
+  "en": "Loading tdd",
+  "de": "tdd wird geladen"
+ },
+ {
+  "en": "Loading teach",
+  "de": "teach wird geladen"
+ },
+ {
+  "en": "Loading the reviewer's work…",
+  "de": "Arbeit des Reviewers wird geladen…"
+ },
+ {
+  "en": "Loading threads...",
+  "de": "Threads werden geladen…"
+ },
+ {
+  "en": "Loading triage",
+  "de": "triage wird geladen"
+ },
+ {
+  "en": "Loading wayfinder",
+  "de": "wayfinder wird geladen"
+ },
+ {
+  "en": "Loading wizard",
+  "de": "wizard wird geladen"
+ },
+ {
+  "en": "Lowercase letters, numbers, and dashes only.",
+  "de": "Nur Kleinbuchstaben, Ziffern und Bindestriche."
+ },
+ {
+  "en": "machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page.",
+  "de": "Tunnel der Rechner geben einen hängenden Handshake auf, etwa wenn der Computer mitten im Verbindungsaufbau schläft, und verbinden sich neu. bb connect next zeigt eine bb-Seite statt der Fehlerseite von frp."
+ },
+ {
+  "en": "Machine updates",
+  "de": "Updates der Rechner"
+ },
+ {
+  "en": "Machines and configuration",
+  "de": "Rechner und Konfiguration"
+ },
+ {
+  "en": "Make default",
+  "de": "Als Standard festlegen"
+ },
+ {
+  "en": "Make prompt box larger",
+  "de": "Eingabefeld vergrößern"
+ },
+ {
+  "en": "Make prompt box smaller",
+  "de": "Eingabefeld verkleinern"
+ },
+ {
+  "en": "Manage bb and provider CLI updates across all machines.",
+  "de": "Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten."
+ },
+ {
+  "en": "Manage machines in bb",
+  "de": "Rechner in bb verwalten"
+ },
+ {
+  "en": "Manually",
+  "de": "Manuell"
+ },
+ {
+  "en": "Many of bb&rsquo;s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins.",
+  "de": "Viele Funktionen von bb selbst sind mit denselben Werkzeugen gebaut, die du auch hast. Die GitHub-Integration, die Erinnerung der Agents, geplante Jobs und sogar der Fernzugriff sind alles Plugins."
+ },
+ {
+  "en": "Mark as unread",
+  "de": "Als ungelesen markieren"
+ },
+ {
+  "en": "Mark read and Pin can be bound to keyboard shortcuts.",
+  "de": "„Als gelesen markieren“ und „Anheften“ lassen sich Tastenkürzeln zuweisen."
+ },
+ {
+  "en": "Markdown formatting in prompt box",
+  "de": "Markdown-Formatierung im Eingabefeld"
+ },
+ {
+  "en": "Maximum turns reached",
+  "de": "Maximale Anzahl an Runden erreicht"
+ },
+ {
+  "en": "Memory files",
+  "de": "Erinnerungsdateien"
+ },
+ {
+  "en": "Memory plugin details",
+  "de": "Details zum Plugin „Erinnerungen“"
+ },
+ {
+  "en": "Mergeability unknown",
+  "de": "Mergebarkeit unbekannt"
+ },
+ {
+  "en": "Mergeable",
+  "de": "Mergebar"
+ },
+ {
+  "en": "Merged Pull Request",
+  "de": "Gemergter Pull Request"
+ },
+ {
+  "en": "Message from Agent",
+  "de": "Nachricht vom Agent"
+ },
+ {
+  "en": "Message queue edge cases:",
+  "de": "Randfälle der Nachrichten-Warteschlange:"
+ },
+ {
+  "en": "Message this thread",
+  "de": "Diesem Thread schreiben"
+ },
+ {
+  "en": "messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing.",
+  "de": "Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen."
+ },
+ {
+  "en": "Microphone is already in use",
+  "de": "Das Mikrofon wird bereits verwendet"
+ },
+ {
+  "en": "Minor",
+  "de": "Kleinigkeit"
+ },
+ {
+  "en": "Missing from models.json",
+  "de": "Fehlt in models.json"
+ }
+]

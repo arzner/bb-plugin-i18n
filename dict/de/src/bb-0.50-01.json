@@ -1,0 +1,602 @@
+[
+ {
+  "en": "A new machine has to reach this server over the network. Choose the address it should use.",
+  "de": "Ein neuer Rechner muss diesen Server über das Netzwerk erreichen. Wähle die Adresse, die er verwenden soll."
+ },
+ {
+  "en": "Checking machine access…",
+  "de": "Zugriff des Rechners wird geprüft…"
+ },
+ {
+  "en": "Choose how your devices reach this bb server.",
+  "de": "Wähle, wie deine Geräte diesen bb-Server erreichen."
+ },
+ {
+  "en": "Command expired",
+  "de": "Befehl abgelaufen"
+ },
+ {
+  "en": "Command expires in",
+  "de": "Befehl läuft ab in"
+ },
+ {
+  "en": "Command used",
+  "de": "Verwendeter Befehl"
+ },
+ {
+  "en": "Connection method",
+  "de": "Verbindungsart"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "de": "Konnte nicht prüfen, ob Rechner diesen Server erreichen."
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "de": "Der Registrierungsbefehl konnte nicht vorbereitet werden."
+ },
+ {
+  "en": "Couldn't save the address.",
+  "de": "Die Adresse konnte nicht gespeichert werden."
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "de": "Gib eine gültige HTTP- oder HTTPS-URL ohne Zugangsdaten ein"
+ },
+ {
+  "en": "Expires in",
+  "de": "Läuft ab in"
+ },
+ {
+  "en": "Generate a new command",
+  "de": "Neuen Befehl erzeugen"
+ },
+ {
+  "en": "Get a new command",
+  "de": "Neuen Befehl holen"
+ },
+ {
+  "en": "Loading connection settings…",
+  "de": "Verbindungseinstellungen werden geladen…"
+ },
+ {
+  "en": "Machine access",
+  "de": "Rechnerzugriff"
+ },
+ {
+  "en": "Machine operating system",
+  "de": "Betriebssystem des Rechners"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "de": "Einrichtung des Rechners abgebrochen"
+ },
+ {
+  "en": "Machine setup closed",
+  "de": "Einrichtung des Rechners geschlossen"
+ },
+ {
+  "en": "macOS or Linux",
+  "de": "macOS oder Linux"
+ },
+ {
+  "en": "On the other machine, run:",
+  "de": "Führe auf dem anderen Rechner aus:"
+ },
+ {
+  "en": "Open machine",
+  "de": "Rechner öffnen"
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "de": "Andere Rechner können localhost nicht erreichen. Verwende eine Domain oder eine Adresse im gemeinsamen Netzwerk."
+ },
+ {
+  "en": "Paste the code here",
+  "de": "Code hier einfügen"
+ },
+ {
+  "en": "Preparing a command…",
+  "de": "Befehl wird vorbereitet…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "de": "Registrierungsbefehl wird vorbereitet…"
+ },
+ {
+  "en": "Ready to connect devices.",
+  "de": "Bereit, Geräte zu verbinden."
+ },
+ {
+  "en": "Run in PowerShell",
+  "de": "In PowerShell ausführen"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "de": "Führe diesen Befehl auf dem Rechner aus, den du hinzufügen möchtest. Er installiert bb und hält den Rechner mit diesem Server verbunden."
+ },
+ {
+  "en": "Server address",
+  "de": "Serveradresse"
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "de": "Der neue Rechner verbindet sich mit deinem bb-Server. Lass den Server-Rechner eingeschaltet, damit der neue Rechner weiterarbeiten kann."
+ },
+ {
+  "en": "This connection method is not installed. Choose another method above.",
+  "de": "Diese Verbindungsart ist nicht installiert. Wähle oben eine andere."
+ },
+ {
+  "en": "Unavailable method",
+  "de": "Nicht verfügbare Verbindungsart"
+ },
+ {
+  "en": "Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work.",
+  "de": "Verwende deine eigene Domain oder eine Adresse im gemeinsamen Netzwerk. Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht."
+ },
+ {
+  "en": "Waiting for it to connect…",
+  "de": "Warte auf Verbindung…"
+ },
+ {
+  "en": "Waiting for the machine to connect…",
+  "de": "Warte, bis sich der Rechner verbindet…"
+ },
+ {
+  "en": "Try again",
+  "de": "Erneut versuchen"
+ },
+ {
+  "en": "Unavailable",
+  "de": "Nicht verfügbar"
+ },
+ {
+  "en": "Add a machine",
+  "de": "Rechner hinzufügen"
+ },
+ {
+  "en": "Check",
+  "de": "Prüfen"
+ },
+ {
+  "en": "Ready",
+  "de": "Bereit"
+ },
+ {
+  "en": "Complete",
+  "de": "Abgeschlossen"
+ },
+ {
+  "en": "Copy code",
+  "de": "Code kopieren"
+ },
+ {
+  "en": "Manage",
+  "de": "Verwalten"
+ },
+ {
+  "en": "Set up",
+  "de": "Einrichten"
+ },
+ {
+  "en": "Saving…",
+  "de": "Wird gespeichert…"
+ },
+ {
+  "en": "Save",
+  "de": "Speichern"
+ },
+ {
+  "en": "Copy",
+  "de": "Kopieren"
+ },
+ {
+  "en": "Copy command",
+  "de": "Befehl kopieren"
+ },
+ {
+  "en": "Copied",
+  "de": "Kopiert"
+ },
+ {
+  "en": "Set up machine access",
+  "de": "Rechnerzugriff einrichten"
+ },
+ {
+  "en": "Failed to open file externally",
+  "de": "Datei konnte nicht extern geöffnet werden"
+ },
+ {
+  "en": "The file target is not available on its declared host.",
+  "de": "Das Dateiziel ist auf dem angegebenen Host nicht verfügbar."
+ },
+ {
+  "en": "This will open an application on this device.",
+  "de": "Dadurch wird eine Anwendung auf diesem Gerät geöffnet."
+ },
+ {
+  "en": "Cancel",
+  "de": "Abbrechen"
+ },
+ {
+  "en": "Always allow",
+  "de": "Immer erlauben"
+ },
+ {
+  "en": "Open",
+  "de": "Öffnen"
+ },
+ {
+  "en": "Load full file",
+  "de": "Ganze Datei laden"
+ },
+ {
+  "en": "Address and search bar",
+  "de": "Adress- und Suchleiste"
+ },
+ {
+  "en": "bb couldn't reconnect. Try again in a moment.",
+  "de": "bb konnte die Verbindung nicht wiederherstellen. Versuche es gleich noch einmal."
+ },
+ {
+  "en": "Browser navigation",
+  "de": "Browser-Navigation"
+ },
+ {
+  "en": "Browser tabs need the desktop app",
+  "de": "Browser-Tabs benötigen die Desktop-App"
+ },
+ {
+  "en": "Can't reach this tab",
+  "de": "Dieser Tab ist nicht erreichbar"
+ },
+ {
+  "en": "Clear recently visited",
+  "de": "Zuletzt besuchte löschen"
+ },
+ {
+  "en": "Close find bar",
+  "de": "Suchleiste schließen"
+ },
+ {
+  "en": "Connection not secure",
+  "de": "Verbindung nicht sicher"
+ },
+ {
+  "en": "Enter a URL",
+  "de": "URL eingeben"
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "de": "Er wurde in bb auf einem anderen Computer geöffnet."
+ },
+ {
+  "en": "Open in browser",
+  "de": "Im Browser öffnen"
+ },
+ {
+  "en": "Page blocked",
+  "de": "Seite blockiert"
+ },
+ {
+  "en": "Page unavailable",
+  "de": "Seite nicht verfügbar"
+ },
+ {
+  "en": "Recently visited",
+  "de": "Zuletzt besucht"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "de": "Verbindung zu diesem Tab wird wiederhergestellt"
+ },
+ {
+  "en": "Secure connection",
+  "de": "Sichere Verbindung"
+ },
+ {
+  "en": "Server not reachable",
+  "de": "Server nicht erreichbar"
+ },
+ {
+  "en": "Stop",
+  "de": "Stoppen"
+ },
+ {
+  "en": "Stop loading",
+  "de": "Laden stoppen"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "de": "Wechsle zu diesem Fenster, um weiterzusurfen."
+ },
+ {
+  "en": "Take over",
+  "de": "Übernehmen"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "de": "Der Browser konnte diese Seite nicht laden. Lade sie neu oder öffne sie extern."
+ },
+ {
+  "en": "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+  "de": "Der integrierte Webbrowser läuft in der bb-Desktop-App. Öffne diesen Thread dort, um im Web zu surfen."
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "de": "Der Tab wird wieder geöffnet, sobald bb die Verbindung wiederhergestellt hat."
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "de": "Dieser Tab ist in einem anderen bb-Fenster geöffnet"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "de": "Dieser Tab ist in der bb-Desktop-App geöffnet."
+ },
+ {
+  "en": "This tab is open on another computer",
+  "de": "Dieser Tab ist auf einem anderen Computer geöffnet"
+ },
+ {
+  "en": "Open externally",
+  "de": "Extern öffnen"
+ },
+ {
+  "en": "Open in external browser",
+  "de": "Im externen Browser öffnen"
+ },
+ {
+  "en": "Copy link",
+  "de": "Link kopieren"
+ },
+ {
+  "en": "Find in page",
+  "de": "Auf Seite suchen"
+ },
+ {
+  "en": "Go back",
+  "de": "Zurück"
+ },
+ {
+  "en": "Go forward",
+  "de": "Vorwärts"
+ },
+ {
+  "en": "Clear",
+  "de": "Leeren"
+ },
+ {
+  "en": "Link copied",
+  "de": "Link kopiert"
+ },
+ {
+  "en": "Next match",
+  "de": "Nächster Treffer"
+ },
+ {
+  "en": "Previous match",
+  "de": "Vorheriger Treffer"
+ },
+ {
+  "en": "Reload",
+  "de": "Neu laden"
+ },
+ {
+  "en": "No matching commands",
+  "de": "Keine passenden Befehle"
+ },
+ {
+  "en": "Opens a search view",
+  "de": "Öffnet eine Suchansicht"
+ },
+ {
+  "en": "Plugin pages",
+  "de": "Plugin-Seiten"
+ },
+ {
+  "en": "Servers",
+  "de": "Server"
+ },
+ {
+  "en": "Plugin settings",
+  "de": "Plugin-Einstellungen"
+ },
+ {
+  "en": "Actions",
+  "de": "Aktionen"
+ },
+ {
+  "en": "Commands",
+  "de": "Befehle"
+ },
+ {
+  "en": "Plugins",
+  "de": "Plugins"
+ },
+ {
+  "en": "Settings",
+  "de": "Einstellungen"
+ },
+ {
+  "en": "Threads",
+  "de": "Threads"
+ },
+ {
+  "en": "BB preview",
+  "de": "BB-Vorschau"
+ },
+ {
+  "en": "Open preview",
+  "de": "Vorschau öffnen"
+ },
+ {
+  "en": "Open with",
+  "de": "Öffnen mit"
+ },
+ {
+  "en": "Copy file path",
+  "de": "Dateipfad kopieren"
+ },
+ {
+  "en": "Failed to copy file path",
+  "de": "Dateipfad konnte nicht kopiert werden"
+ },
+ {
+  "en": "File path copied",
+  "de": "Dateipfad kopiert"
+ },
+ {
+  "en": "Copy file name",
+  "de": "Dateinamen kopieren"
+ },
+ {
+  "en": "Failed to copy file name",
+  "de": "Dateiname konnte nicht kopiert werden"
+ },
+ {
+  "en": "File name copied",
+  "de": "Dateiname kopiert"
+ },
+ {
+  "en": "Open in",
+  "de": "Öffnen in"
+ },
+ {
+  "en": "Copied to clipboard",
+  "de": "In die Zwischenablage kopiert"
+ },
+ {
+  "en": "Copy CSV",
+  "de": "CSV kopieren"
+ },
+ {
+  "en": "Copy file contents",
+  "de": "Dateiinhalt kopieren"
+ },
+ {
+  "en": "Copy HTML source",
+  "de": "HTML-Quelltext kopieren"
+ },
+ {
+  "en": "Copy markdown",
+  "de": "Markdown kopieren"
+ },
+ {
+  "en": "CSV view mode",
+  "de": "CSV-Ansichtsmodus"
+ },
+ {
+  "en": "Empty file.",
+  "de": "Leere Datei."
+ },
+ {
+  "en": "Failed to copy file contents",
+  "de": "Dateiinhalt konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to load file",
+  "de": "Datei konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "de": "HTML-Vorschau konnte nicht geladen werden."
+ },
+ {
+  "en": "File actions",
+  "de": "Dateiaktionen"
+ },
+ {
+  "en": "File not found.",
+  "de": "Datei nicht gefunden."
+ },
+ {
+  "en": "HTML view mode",
+  "de": "HTML-Ansichtsmodus"
+ },
+ {
+  "en": "Loading preview…",
+  "de": "Vorschau wird geladen…"
+ },
+ {
+  "en": "Markdown view mode",
+  "de": "Markdown-Ansichtsmodus"
+ },
+ {
+  "en": "Raw",
+  "de": "Rohtext"
+ },
+ {
+  "en": "Refresh file",
+  "de": "Datei aktualisieren"
+ },
+ {
+  "en": "Refreshing file",
+  "de": "Datei wird aktualisiert"
+ },
+ {
+  "en": "This file is too large to preview.",
+  "de": "Diese Datei ist zu groß für eine Vorschau."
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "de": "Für diesen Dateityp ist keine Vorschau möglich."
+ },
+ {
+  "en": "File",
+  "de": "Datei"
+ },
+ {
+  "en": "Open in editor",
+  "de": "Im Editor öffnen"
+ },
+ {
+  "en": "Preview",
+  "de": "Vorschau"
+ },
+ {
+  "en": "Download",
+  "de": "Herunterladen"
+ },
+ {
+  "en": "Image preview",
+  "de": "Bildvorschau"
+ },
+ {
+  "en": "1 second",
+  "de": "1 Sekunde"
+ },
+ {
+  "en": "1 update available",
+  "de": "1 Update verfügbar"
+ },
+ {
+  "en": "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+  "de": "Neu laden ist sicher. Deine Threads liegen auf dem Server, ein nicht gesendeter Entwurf bleibt lokal erhalten. Wenn das wieder passiert, öffne die Browserkonsole und schick uns die Meldung unten."
+ },
+ {
+  "en": "A service is still stopping.",
+  "de": "Ein Dienst wird noch beendet."
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "de": "Eine geteilte Ansicht unterstützt höchstens 8 Bereiche"
+ },
+ {
+  "en": "A thread cannot be its own parent.",
+  "de": "Ein Thread kann nicht sein eigener übergeordneter Thread sein."
+ },
+ {
+  "en": "ACP provider",
+  "de": "ACP-Anbieter"
+ },
+ {
+  "en": "Add local path",
+  "de": "Lokalen Pfad hinzufügen"
+ },
+ {
+  "en": "Add your projects",
+  "de": "Füge deine Projekte hinzu"
+ }
+]

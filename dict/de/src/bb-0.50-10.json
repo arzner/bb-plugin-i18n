@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Missing from models.json.",
+  "de": "Fehlt in models.json."
+ },
+ {
+  "en": "Mobile app",
+  "de": "Mobile App"
+ },
+ {
+  "en": "Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin",
+  "de": "Mobile bb-Vorschau: Ein Prompt verlangt nach einer Aufgabenverwaltung, und der Agent baut sie als Plugin"
+ },
+ {
+  "en": "Mock CLI Traffic",
+  "de": "CLI-Verkehr simulieren"
+ },
+ {
+  "en": "Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place.",
+  "de": "Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort."
+ },
+ {
+  "en": "More pages",
+  "de": "Weitere Seiten"
+ },
+ {
+  "en": "More sidebar navigation",
+  "de": "Weitere Navigation der Seitenleiste"
+ },
+ {
+  "en": "Mount only nearby rows in long timelines and expanded timeline details.",
+  "de": "In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern."
+ },
+ {
+  "en": "Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread.",
+  "de": "Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen."
+ },
+ {
+  "en": "Move your server — experimental.",
+  "de": "Server umziehen – experimentell."
+ },
+ {
+  "en": "Much smaller live updates:",
+  "de": "Viel kleinere Live-Updates:"
+ },
+ {
+  "en": "Multi-machine picker — experimental.",
+  "de": "Auswahl aus mehreren Rechnern – experimentell."
+ },
+ {
+  "en": "Must fix",
+  "de": "Muss behoben werden"
+ },
+ {
+  "en": "Needs your input:",
+  "de": "Braucht deine Eingabe:"
+ },
+ {
+  "en": "Never connected",
+  "de": "Nie verbunden"
+ },
+ {
+  "en": "new",
+  "de": "neu"
+ },
+ {
+  "en": "New automation options",
+  "de": "Optionen für neue Automatisierung"
+ },
+ {
+  "en": "New bb skill options",
+  "de": "Optionen für neuen bb-Skill"
+ },
+ {
+  "en": "New branches are unavailable right now.",
+  "de": "Neue Branches sind gerade nicht verfügbar."
+ },
+ {
+  "en": "NEW divider before final assistant message",
+  "de": "NEU-Trenner vor der letzten Antwort des Assistenten"
+ },
+ {
+  "en": "NEW divider before final assistant message:",
+  "de": "NEU-Trenner vor der letzten Antwort des Assistenten:"
+ },
+ {
+  "en": "New experiments",
+  "de": "Neue Experimente"
+ },
+ {
+  "en": "New features, improvements, and fixes in every bb release.",
+  "de": "Neue Funktionen, Verbesserungen und Fehlerbehebungen in jedem bb-Release."
+ },
+ {
+  "en": "New onboarding",
+  "de": "Neues Onboarding"
+ },
+ {
+  "en": "New plugin options",
+  "de": "Optionen für neues Plugin"
+ },
+ {
+  "en": "New surfaces:",
+  "de": "Neue Oberflächen:"
+ },
+ {
+  "en": "New Tab",
+  "de": "Neuer Tab"
+ },
+ {
+  "en": "New thread — open in split",
+  "de": "Neuer Thread – in geteilter Ansicht öffnen"
+ },
+ {
+  "en": "New thread (⇧ ⌘ O)",
+  "de": "Neuer Thread (⇧ ⌘ O)"
+ },
+ {
+  "en": "New thread (Ctrl + Shift + O)",
+  "de": "Neuer Thread (Ctrl + Shift + O)"
+ },
+ {
+  "en": "New thread options",
+  "de": "Optionen für neuen Thread"
+ },
+ {
+  "en": "New to this local Cloud?",
+  "de": "Neu in dieser lokalen Cloud?"
+ },
+ {
+  "en": "New worktrees require a Git repository with at least one commit",
+  "de": "Neue Worktrees brauchen ein Git-Repository mit mindestens einem Commit"
+ },
+ {
+  "en": "Newest compatible",
+  "de": "Neueste kompatible"
+ },
+ {
+  "en": "Nightly changelog",
+  "de": "Nightly-Changelog"
+ },
+ {
+  "en": "Nightly changelog draft",
+  "de": "Entwurf des Nightly-Changelogs"
+ },
+ {
+  "en": "No advisor reviews on this thread yet.",
+  "de": "In diesem Thread gibt es noch keine Reviews von Advisor."
+ },
+ {
+  "en": "No agent provider is enabled. Enable a provider plugin under Plugins.",
+  "de": "Kein Agent-Anbieter aktiviert. Aktiviere ein Anbieter-Plugin unter Plugins."
+ },
+ {
+  "en": "No diff was available for this file.",
+  "de": "Für diese Datei war kein Diff verfügbar."
+ },
+ {
+  "en": "No enrolled machines found.",
+  "de": "Keine registrierten Rechner gefunden."
+ },
+ {
+  "en": "No files yet.",
+  "de": "Noch keine Dateien."
+ },
+ {
+  "en": "No further detail was given.",
+  "de": "Keine weiteren Details angegeben."
+ },
+ {
+  "en": "No issues",
+  "de": "Keine Probleme"
+ },
+ {
+  "en": "no key",
+  "de": "kein Schlüssel"
+ },
+ {
+  "en": "No key",
+  "de": "Kein Schlüssel"
+ },
+ {
+  "en": "No microphones found.",
+  "de": "Keine Mikrofone gefunden."
+ },
+ {
+  "en": "no models yet",
+  "de": "noch keine Modelle"
+ },
+ {
+  "en": "No more stale state:",
+  "de": "Schluss mit veraltetem Zustand:"
+ },
+ {
+  "en": "No new occurrences in the last 10 minutes.",
+  "de": "Keine neuen Vorkommen in den letzten 10 Minuten."
+ },
+ {
+  "en": "No projects",
+  "de": "Keine Projekte"
+ },
+ {
+  "en": "No providers available.",
+  "de": "Keine Anbieter verfügbar."
+ },
+ {
+  "en": "No providers yet. Add one to give pi more models.",
+  "de": "Noch keine Anbieter. Füge einen hinzu, um pi mehr Modelle zu geben."
+ },
+ {
+  "en": "No renderable diff",
+  "de": "Kein darstellbarer Diff"
+ },
+ {
+  "en": "No review",
+  "de": "Kein Review"
+ },
+ {
+  "en": "No review ran",
+  "de": "Kein Review ausgeführt"
+ },
+ {
+  "en": "No sources configured.",
+  "de": "Keine Quellen konfiguriert."
+ },
+ {
+  "en": "No worktrees in this project yet",
+  "de": "In diesem Projekt gibt es noch keine Worktrees"
+ },
+ {
+  "en": "No worktrees in this project yet.",
+  "de": "In diesem Projekt gibt es noch keine Worktrees."
+ },
+ {
+  "en": "Not an issue",
+  "de": "Kein Problem"
+ },
+ {
+  "en": "Not reviewed",
+  "de": "Nicht geprüft"
+ },
+ {
+  "en": "Note (optional)",
+  "de": "Notiz (optional)"
+ },
+ {
+  "en": "Notes on building the IDE that builds itself.",
+  "de": "Notizen über den Bau der IDE, die sich selbst baut."
+ },
+ {
+  "en": "Nothing is saved for this provider yet. Test the connection to see what the gateway offers.",
+  "de": "Für diesen Anbieter ist noch nichts gespeichert. Teste die Verbindung, um zu sehen, was das Gateway anbietet."
+ },
+ {
+  "en": "Nothing is stopping you from building your ideal workbench.",
+  "de": "Nichts hält dich davon ab, deine ideale Werkbank zu bauen."
+ },
+ {
+  "en": "Nothing needs your attention right now.",
+  "de": "Gerade braucht nichts deine Aufmerksamkeit."
+ },
+ {
+  "en": "Nothing outstanding. Earlier reviews are in the log below.",
+  "de": "Nichts offen. Frühere Reviews stehen im Protokoll unten."
+ },
+ {
+  "en": "Nothing selectable — either nothing is free, or paid models are hidden while free-only is on.",
+  "de": "Nichts auswählbar – entweder ist nichts kostenlos, oder kostenpflichtige Modelle sind ausgeblendet, solange „nur kostenlose“ aktiv ist."
+ },
+ {
+  "en": "Nothing to update on 1 machine. 1 offline.",
+  "de": "Nichts zu aktualisieren auf 1 Rechner. 1 offline."
+ },
+ {
+  "en": "Notifications alt+T",
+  "de": "Benachrichtigungen Alt+T"
+ },
+ {
+  "en": "ntfy notifications",
+  "de": "ntfy-Benachrichtigungen"
+ },
+ {
+  "en": "ntfy notifications plugin details",
+  "de": "Details zum Plugin ntfy notifications"
+ },
+ {
+  "en": "offline",
+  "de": "offline"
+ },
+ {
+  "en": "On desktop, right-click a link to",
+  "de": "Klicke auf dem Desktop mit der rechten Maustaste auf einen Link, um"
+ },
+ {
+  "en": "On it. Spawning a worker thread.",
+  "de": "Mach ich. Starte einen Worker-Thread."
+ },
+ {
+  "en": "On mobile, fix long-pressing a sidebar thread opening more than its menu, double taps starting a rename, closing a header menu moving the timeline, and sidebar and Thread Info icon alignment and safe-area padding.",
+  "de": "Auf Mobilgeräten behoben: Langes Drücken auf einen Thread in der Seitenleiste öffnete mehr als sein Menü, Doppeltippen startete das Umbenennen, das Schließen eines Kopfzeilenmenüs verschob den Verlauf, dazu die Ausrichtung der Symbole in Seitenleiste und Thread Info sowie der Abstand zum sicheren Bereich."
+ },
+ {
+  "en": "on the bb server&rsquo;s machine.",
+  "de": "auf dem Rechner des bb-Servers."
+ },
+ {
+  "en": "One page",
+  "de": "Eine Seite"
+ },
+ {
+  "en": "one panel controller (",
+  "de": "ein Bereichs-Controller ("
+ },
+ {
+  "en": "One request in flight; everyone awaits it. Simplest.",
+  "de": "Eine Anfrage läuft; alle warten darauf. Am einfachsten."
+ },
+ {
+  "en": "One thread is waiting on you:",
+  "de": "Ein Thread wartet auf dich:"
+ },
+ {
+  "en": "One-click, no terminal",
+  "de": "Ein Klick, kein Terminal"
+ },
+ {
+  "en": "Only a reference is saved — the value stays where it is today.",
+  "de": "Gespeichert wird nur ein Verweis – der Wert bleibt, wo er heute ist."
+ },
+ {
+  "en": "Only ticked",
+  "de": "Nur angehakte"
+ },
+ {
+  "en": "Open ACP providers details",
+  "de": "Details zu ACP providers öffnen"
+ },
+ {
+  "en": "Open Advisor details",
+  "de": "Details zu Advisor öffnen"
+ },
+ {
+  "en": "Open Agent Proxy details",
+  "de": "Details zu Agent Proxy öffnen"
+ },
+ {
+  "en": "Open Agentation → Mentions details",
+  "de": "Details zu Agentation → Mentions öffnen"
+ },
+ {
+  "en": "Open Agentation details",
+  "de": "Details zu Agentation öffnen"
+ },
+ {
+  "en": "Open Amp details",
+  "de": "Details zu Amp öffnen"
+ },
+ {
+  "en": "Open Arc Switcher details",
+  "de": "Details zu Arc Switcher öffnen"
+ },
+ {
+  "en": "Open as full thread",
+  "de": "Als vollständigen Thread öffnen"
+ },
+ {
+  "en": "Open Ask User Question details",
+  "de": "Details zu „Rückfrage an den Nutzer“ öffnen"
+ },
+ {
+  "en": "Open Automations details",
+  "de": "Details zu Automations öffnen"
+ },
+ {
+  "en": "Open Ayu details",
+  "de": "Details zu Ayu öffnen"
+ },
+ {
+  "en": "Open bb Monokai details",
+  "de": "Details zu bb Monokai öffnen"
+ },
+ {
+  "en": "Open BB UI Reference details",
+  "de": "Details zu BB UI Reference öffnen"
+ },
+ {
+  "en": "Open Better LaTeX details",
+  "de": "Details zu Better LaTeX öffnen"
+ },
+ {
+  "en": "Open Call Stacks details",
+  "de": "Details zu Call Stacks öffnen"
+ },
+ {
+  "en": "Open Cascade details",
+  "de": "Details zu Cascade öffnen"
+ },
+ {
+  "en": "Open Checklists details",
+  "de": "Details zu Checklists öffnen"
+ },
+ {
+  "en": "Open Chime details",
+  "de": "Details zu Chime öffnen"
+ },
+ {
+  "en": "Open Claude Code provider details",
+  "de": "Details zum Claude-Code-Anbieter öffnen"
+ },
+ {
+  "en": "Open Codex provider details",
+  "de": "Details zum Codex-Anbieter öffnen"
+ },
+ {
+  "en": "Open Context Meter details",
+  "de": "Details zu Context Meter öffnen"
+ },
+ {
+  "en": "Open Create custom light palette",
+  "de": "„Eigene helle Palette erstellen“ öffnen"
+ },
+ {
+  "en": "Open Create custom light palette — Thread working",
+  "de": "„Eigene helle Palette erstellen“ öffnen – Thread arbeitet"
+ },
+ {
+  "en": "Open Create custom light palette (unsubmitted draft)",
+  "de": "„Eigene helle Palette erstellen“ öffnen (nicht gesendeter Entwurf)"
+ },
+ {
+  "en": "Open Custom instructions details",
+  "de": "Details zu Custom instructions öffnen"
+ },
+ {
+  "en": "Open Dependabot details",
+  "de": "Details zu Dependabot öffnen"
+ },
+ {
+  "en": "Open Disk Usage details",
+  "de": "Details zu Disk Usage öffnen"
+ },
+ {
+  "en": "Open Dispatch details",
+  "de": "Details zu Dispatch öffnen"
+ },
+ {
+  "en": "Open Docs details",
+  "de": "Details zu Docs öffnen"
+ },
+ {
+  "en": "Open Emoji React details",
+  "de": "Details zu Emoji React öffnen"
+ },
+ {
+  "en": "Open file",
+  "de": "Datei öffnen"
+ },
+ {
+  "en": "Open Floating Terminal details",
+  "de": "Details zu Floating Terminal öffnen"
+ },
+ {
+  "en": "Open Fonts details",
+  "de": "Details zu Fonts öffnen"
+ },
+ {
+  "en": "Open GitHub details",
+  "de": "Details zu GitHub öffnen"
+ },
+ {
+  "en": "Open GitHub Stack details",
+  "de": "Details zu GitHub Stack öffnen"
+ },
+ {
+  "en": "Open GitLab details",
+  "de": "Details zu GitLab öffnen"
+ },
+ {
+  "en": "Open Global Workflows details",
+  "de": "Details zu Global Workflows öffnen"
+ },
+ {
+  "en": "Open GTD Sidebar details",
+  "de": "Details zu GTD Sidebar öffnen"
+ },
+ {
+  "en": "Open Handoff details",
+  "de": "Details zu Handoff öffnen"
+ },
+ {
+  "en": "Open Headroom details",
+  "de": "Details zu Headroom öffnen"
+ },
+ {
+  "en": "Open Image Preview details",
+  "de": "Details zu Image Preview öffnen"
+ },
+ {
+  "en": "Open in Browser",
+  "de": "Im Browser öffnen"
+ },
+ {
+  "en": "open in their apps, after asking first.",
+  "de": "werden in ihren Apps geöffnet, nach vorheriger Rückfrage."
+ },
+ {
+  "en": "Open Inline visualizations details",
+  "de": "Details zu Inline visualizations öffnen"
+ },
+ {
+  "en": "Open Keep Awake details",
+  "de": "Details zu „Wach halten“ öffnen"
+ },
+ {
+  "en": "Open Lanes details",
+  "de": "Details zu Lanes öffnen"
+ },
+ {
+  "en": "Open Memory details",
+  "de": "Details zu „Erinnerungen“ öffnen"
+ },
+ {
+  "en": "open menu",
+  "de": "Menü öffnen"
+ },
+ {
+  "en": "Open Message Timestamps details",
+  "de": "Details zu Message Timestamps öffnen"
+ },
+ {
+  "en": "Open Monaco details",
+  "de": "Details zu Monaco öffnen"
+ },
+ {
+  "en": "Open Needs Attention details",
+  "de": "Details zu Needs Attention öffnen"
+ },
+ {
+  "en": "Open new tab (⌘ T)",
+  "de": "Neuen Tab öffnen (⌘ T)"
+ },
+ {
+  "en": "Open new tab (Ctrl + T)",
+  "de": "Neuen Tab öffnen (Ctrl + T)"
+ },
+ {
+  "en": "Open Noema details",
+  "de": "Details zu Noema öffnen"
+ },
+ {
+  "en": "Open or close the environment diff.",
+  "de": "Den Diff der Umgebung öffnen oder schließen."
+ },
+ {
+  "en": "Open Pi provider details",
+  "de": "Details zum Pi-Anbieter öffnen"
+ },
+ {
+  "en": "Open Provider retry details",
+  "de": "Details zu „Anbieter-Wiederholung“ öffnen"
+ },
+ {
+  "en": "Open Pull Request",
+  "de": "Offener Pull Request"
+ },
+ {
+  "en": "Open Remote access details",
+  "de": "Details zu Remote access öffnen"
+ },
+ {
+  "en": "Open Secrets details",
+  "de": "Details zu Secrets öffnen"
+ },
+ {
+  "en": "Open server and daemon logs",
+  "de": "Protokolle von Server und Daemon öffnen"
+ },
+ {
+  "en": "Open Side chat details",
+  "de": "Details zu Side chat öffnen"
+ },
+ {
+  "en": "Open split thread 1",
+  "de": "Geteilten Thread 1 öffnen"
+ },
+ {
+  "en": "Open split thread 2",
+  "de": "Geteilten Thread 2 öffnen"
+ },
+ {
+  "en": "Open split thread 3",
+  "de": "Geteilten Thread 3 öffnen"
+ },
+ {
+  "en": "Open split thread 4",
+  "de": "Geteilten Thread 4 öffnen"
+ },
+ {
+  "en": "Open split thread 5",
+  "de": "Geteilten Thread 5 öffnen"
+ }
+]

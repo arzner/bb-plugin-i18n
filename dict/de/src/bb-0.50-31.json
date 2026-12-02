@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Pull request was not merged",
+  "de": "Pull Request wurde nicht gemergt"
+ },
+ {
+  "en": "Pull request was not updated",
+  "de": "Pull Request wurde nicht aktualisiert"
+ },
+ {
+  "en": "Queued to merge",
+  "de": "Zum Mergen eingereiht"
+ },
+ {
+  "en": "Ready to merge",
+  "de": "Bereit zum Mergen"
+ },
+ {
+  "en": "Rebase and merge",
+  "de": "Rebase und Merge"
+ },
+ {
+  "en": "Rebase merging pull request",
+  "de": "Pull Request wird per Rebase gemergt"
+ },
+ {
+  "en": "Review requested",
+  "de": "Review angefordert"
+ },
+ {
+  "en": "Review required",
+  "de": "Review erforderlich"
+ },
+ {
+  "en": "Squash merge",
+  "de": "Squash-Merge"
+ },
+ {
+  "en": "Squash merging pull request",
+  "de": "Pull Request wird per Squash gemergt"
+ },
+ {
+  "en": "Closed",
+  "de": "Geschlossen"
+ },
+ {
+  "en": "Merged",
+  "de": "Gemergt"
+ },
+ {
+  "en": "Pull request",
+  "de": "Pull Request"
+ },
+ {
+  "en": "A star on GitHub helps bb grow.",
+  "de": "Ein Stern auf GitHub hilft bb zu wachsen."
+ },
+ {
+  "en": "Enjoying bb?",
+  "de": "Gefällt dir bb?"
+ },
+ {
+  "en": "Star on GitHub",
+  "de": "Stern auf GitHub vergeben"
+ },
+ {
+  "en": "(no description)",
+  "de": "(keine Beschreibung)"
+ },
+ {
+  "en": "(you)",
+  "de": "(du)"
+ },
+ {
+  "en": "← Issues",
+  "de": "← Issues"
+ },
+ {
+  "en": "All PRs",
+  "de": "Alle PRs"
+ },
+ {
+  "en": "Assign to me",
+  "de": "Mir zuweisen"
+ },
+ {
+  "en": "Assignee",
+  "de": "Zuständig"
+ },
+ {
+  "en": "Assignees",
+  "de": "Zuständige"
+ },
+ {
+  "en": "changes requested",
+  "de": "Änderungen angefordert"
+ },
+ {
+  "en": "Checks",
+  "de": "Checks"
+ },
+ {
+  "en": "Close issue",
+  "de": "Issue schließen"
+ },
+ {
+  "en": "CLOSED",
+  "de": "GESCHLOSSEN"
+ },
+ {
+  "en": "Could not copy the link",
+  "de": "Der Link konnte nicht kopiert werden"
+ },
+ {
+  "en": "Create issue",
+  "de": "Issue erstellen"
+ },
+ {
+  "en": "Creating…",
+  "de": "Wird erstellt…"
+ },
+ {
+  "en": "Description (markdown)",
+  "de": "Beschreibung (Markdown)"
+ },
+ {
+  "en": "Diff too large to inline —",
+  "de": "Diff zu groß für die Anzeige –"
+ },
+ {
+  "en": "Filter — is:open assignee:@me label:bug, or plain text",
+  "de": "Filter – is:open assignee:@me label:bug oder einfacher Text"
+ },
+ {
+  "en": "GitHub CLI not authenticated",
+  "de": "GitHub CLI nicht authentifiziert"
+ },
+ {
+  "en": "GitHub CLI unavailable — retrying",
+  "de": "GitHub CLI nicht verfügbar – neuer Versuch"
+ },
+ {
+  "en": "Issue created",
+  "de": "Issue erstellt"
+ },
+ {
+  "en": "Issues",
+  "de": "Issues"
+ },
+ {
+  "en": "Leave a comment…",
+  "de": "Hinterlasse einen Kommentar…"
+ },
+ {
+  "en": "MERGED",
+  "de": "GEMERGT"
+ },
+ {
+  "en": "New issue",
+  "de": "Neues Issue"
+ },
+ {
+  "en": "No assignable users",
+  "de": "Keine zuweisbaren Nutzer"
+ },
+ {
+  "en": "No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting.",
+  "de": "Noch werden keine GitHub-Repositorys verfolgt. Erstelle ein BB-Projekt, dessen Checkout einen GitHub-Remote „origin“ hat, oder füge Repositorys über die Plugin-Einstellung extraRepos hinzu."
+ },
+ {
+  "en": "No labels in repo",
+  "de": "Keine Labels im Repository"
+ },
+ {
+  "en": "No one assigned",
+  "de": "Niemand zugewiesen"
+ },
+ {
+  "en": "No open pull requests in the tracked repos.",
+  "de": "Keine offenen Pull Requests in den verfolgten Repositorys."
+ },
+ {
+  "en": "No pull request is linked to this thread yet — pick one:",
+  "de": "Mit diesem Thread ist noch kein Pull Request verknüpft – wähle einen:"
+ },
+ {
+  "en": "No reviewers",
+  "de": "Keine Reviewer"
+ },
+ {
+  "en": "None yet",
+  "de": "Noch keine"
+ },
+ {
+  "en": "OPEN",
+  "de": "OFFEN"
+ },
+ {
+  "en": "Open on GitHub ↗",
+  "de": "Auf GitHub öffnen ↗"
+ },
+ {
+  "en": "Posting…",
+  "de": "Wird gepostet…"
+ },
+ {
+  "en": "Pull requests",
+  "de": "Pull Requests"
+ },
+ {
+  "en": "Refresh GitHub data",
+  "de": "GitHub-Daten aktualisieren"
+ },
+ {
+  "en": "Reopen issue",
+  "de": "Issue wieder öffnen"
+ },
+ {
+  "en": "Repository",
+  "de": "Repository"
+ },
+ {
+  "en": "requested changes",
+  "de": "hat Änderungen angefordert"
+ },
+ {
+  "en": "review requested",
+  "de": "Review angefordert"
+ },
+ {
+  "en": "review required",
+  "de": "Review erforderlich"
+ },
+ {
+  "en": "Review with agent",
+  "de": "Review mit Agent"
+ },
+ {
+  "en": "Reviewers",
+  "de": "Reviewer"
+ },
+ {
+  "en": "Send agent",
+  "de": "Agent schicken"
+ },
+ {
+  "en": "Start",
+  "de": "Starten"
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "de": "Synchronisierung fehlgeschlagen – prüfe `gh auth status`"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "de": "GitHub-Daten werden synchronisiert"
+ },
+ {
+  "en": "Syncing…",
+  "de": "Wird synchronisiert…"
+ },
+ {
+  "en": "Title",
+  "de": "Titel"
+ },
+ {
+  "en": "Unassign me",
+  "de": "Mich entfernen"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "de": "auf GitHub ansehen ↗"
+ },
+ {
+  "en": "Agents",
+  "de": "Agents"
+ },
+ {
+  "en": "Comment",
+  "de": "Kommentar"
+ },
+ {
+  "en": "Labels",
+  "de": "Labels"
+ },
+ {
+  "en": "Copy Markdown",
+  "de": "Markdown kopieren"
+ },
+ {
+  "en": "Failed to load",
+  "de": "Laden fehlgeschlagen"
+ },
+ {
+  "en": "Hide source",
+  "de": "Quelltext ausblenden"
+ },
+ {
+  "en": "Inline visualization page",
+  "de": "Seite der eingebetteten Visualisierung"
+ },
+ {
+  "en": "Open in sidebar",
+  "de": "In der Seitenleiste öffnen"
+ },
+ {
+  "en": "Show source",
+  "de": "Quelltext anzeigen"
+ },
+ {
+  "en": "Writing visualization…",
+  "de": "Visualisierung wird geschrieben…"
+ },
+ {
+  "en": "All hosts",
+  "de": "Alle Hosts"
+ },
+ {
+  "en": "Choose individual Macs below.",
+  "de": "Wähle unten einzelne Macs aus."
+ },
+ {
+  "en": "Choose which Macs to keep awake.",
+  "de": "Wähle, welche Macs wach bleiben sollen."
+ },
+ {
+  "en": "Hosts",
+  "de": "Hosts"
+ },
+ {
+  "en": "Include hosts added in the future. Only macOS and Windows hosts are supported.",
+  "de": "Auch künftig hinzugefügte Hosts einbeziehen. Nur macOS- und Windows-Hosts werden unterstützt."
+ },
+ {
+  "en": "Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac.",
+  "de": "Hält ausgewählte Macs wach, solange bb läuft. Zuklappen oder „Ruhezustand“ versetzt den Mac trotzdem in den Ruhezustand."
+ },
+ {
+  "en": "Loading hosts…",
+  "de": "Hosts werden geladen…"
+ },
+ {
+  "en": "Prevent idle sleep",
+  "de": "Ruhezustand bei Inaktivität verhindern"
+ },
+ {
+  "en": "Specific hosts",
+  "de": "Bestimmte Hosts"
+ },
+ {
+  "en": "comma, separated",
+  "de": "durch Kommas getrennt"
+ },
+ {
+  "en": "Importance",
+  "de": "Wichtigkeit"
+ },
+ {
+  "en": "Loading memories…",
+  "de": "Erinnerungen werden geladen…"
+ },
+ {
+  "en": "Memory details",
+  "de": "Details der Erinnerung"
+ },
+ {
+  "en": "Memory importance",
+  "de": "Wichtigkeit der Erinnerung"
+ },
+ {
+  "en": "Memory kind",
+  "de": "Art der Erinnerung"
+ },
+ {
+  "en": "Memory summary",
+  "de": "Zusammenfassung der Erinnerung"
+ },
+ {
+  "en": "Memory tags",
+  "de": "Tags der Erinnerung"
+ },
+ {
+  "en": "No memories stored yet.",
+  "de": "Noch keine Erinnerungen gespeichert."
+ },
+ {
+  "en": "Pinned memory",
+  "de": "Angeheftete Erinnerung"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "de": "Prüfe und verwalte anbieterunabhängige globale und Projekt-Erinnerungen."
+ },
+ {
+  "en": "Summary",
+  "de": "Zusammenfassung"
+ },
+ {
+  "en": "Tags",
+  "de": "Tags"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "de": "Dieses Plugin teilt Erinnerungen über alle Anbieter hinweg. Wir empfehlen, die anbietereigene Erinnerungsfunktion unter Einstellungen → Plugins → Claude-Code-Anbieter und Codex-Anbieter zu deaktivieren, um doppelte oder widersprüchliche Speicher zu vermeiden."
+ },
+ {
+  "en": "Pinned",
+  "de": "Angeheftet"
+ },
+ {
+  "en": "Absolute path copied",
+  "de": "Absoluter Pfad kopiert"
+ },
+ {
+  "en": "Copy absolute path",
+  "de": "Absoluten Pfad kopieren"
+ },
+ {
+  "en": "Copy filename",
+  "de": "Dateinamen kopieren"
+ },
+ {
+  "en": "Copy relative path",
+  "de": "Relativen Pfad kopieren"
+ },
+ {
+  "en": "Could not list files",
+  "de": "Dateien konnten nicht aufgelistet werden"
+ },
+ {
+  "en": "Could not open this file",
+  "de": "Diese Datei konnte nicht geöffnet werden"
+ },
+ {
+  "en": "Could not save — unsaved changes",
+  "de": "Speichern fehlgeschlagen – ungespeicherte Änderungen"
+ },
+ {
+  "en": "Discard",
+  "de": "Verwerfen"
+ },
+ {
+  "en": "Discard and open",
+  "de": "Verwerfen und öffnen"
+ },
+ {
+  "en": "Discard your edits and load the latest saved file",
+  "de": "Deine Bearbeitungen verwerfen und die zuletzt gespeicherte Datei laden"
+ },
+ {
+  "en": "Disk version loaded.",
+  "de": "Version von der Festplatte geladen."
+ },
+ {
+  "en": "File changed on disk, edits not saved.",
+  "de": "Datei auf der Festplatte geändert, Bearbeitungen nicht gespeichert."
+ },
+ {
+  "en": "Filename copied",
+  "de": "Dateiname kopiert"
+ },
+ {
+  "en": "Filter files…",
+  "de": "Dateien filtern…"
+ },
+ {
+  "en": "Hide files",
+  "de": "Dateien ausblenden"
+ },
+ {
+  "en": "Keep disk version",
+  "de": "Version von der Festplatte behalten"
+ },
+ {
+  "en": "Loading files…",
+  "de": "Dateien werden geladen…"
+ },
+ {
+  "en": "No files",
+  "de": "Keine Dateien"
+ },
+ {
+  "en": "Relative path copied",
+  "de": "Relativer Pfad kopiert"
+ },
+ {
+  "en": "Reload failed",
+  "de": "Neuladen fehlgeschlagen"
+ },
+ {
+  "en": "Reload from disk",
+  "de": "Von der Festplatte neu laden"
+ },
+ {
+  "en": "Reload from disk and discard your unsaved changes?",
+  "de": "Von der Festplatte neu laden und deine ungespeicherten Änderungen verwerfen?"
+ },
+ {
+  "en": "Reloading file",
+  "de": "Datei wird neu geladen"
+ },
+ {
+  "en": "Replace the saved file with your edits",
+  "de": "Die gespeicherte Datei durch deine Bearbeitungen ersetzen"
+ },
+ {
+  "en": "Resize the file tree",
+  "de": "Größe des Dateibaums ändern"
+ },
+ {
+  "en": "Resolve the file conflict below",
+  "de": "Löse den Dateikonflikt unten"
+ },
+ {
+  "en": "Save failed",
+  "de": "Speichern fehlgeschlagen"
+ },
+ {
+  "en": "Save my edits",
+  "de": "Meine Bearbeitungen speichern"
+ },
+ {
+  "en": "Show in files",
+  "de": "In Dateien anzeigen"
+ },
+ {
+  "en": "Hide from",
+  "de": "Ausblenden aus"
+ },
+ {
+  "en": "Icons on the left edge",
+  "de": "Symbole am linken Rand"
+ },
+ {
+  "en": "Labeled rows above the thread list",
+  "de": "Beschriftete Zeilen über der Thread-Liste"
+ },
+ {
+  "en": "Rail",
+  "de": "Leiste"
+ },
+ {
+  "en": "Top list",
+  "de": "Liste oben"
+ },
+ {
+  "en": "Failed to load PDF:",
+  "de": "PDF konnte nicht geladen werden:"
+ },
+ {
+  "en": "Loading PDF…",
+  "de": "PDF wird geladen…"
+ },
+ {
+  "en": "PDF viewer",
+  "de": "PDF-Viewer"
+ },
+ {
+  "en": "Rendering PDF…",
+  "de": "PDF wird gerendert…"
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "de": "Der Browser konnte den PDF-Viewer nicht öffnen."
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "de": "Die Dateiantwort war kein PDF."
+ },
+ {
+  "en": "Add title",
+  "de": "Titel hinzufügen"
+ },
+ {
+  "en": "Edit title",
+  "de": "Titel bearbeiten"
+ },
+ {
+  "en": "Loading prompts timed out. Try again.",
+  "de": "Zeitüberschreitung beim Laden der Prompts. Versuche es erneut."
+ },
+ {
+  "en": "No prompts found",
+  "de": "Keine Prompts gefunden"
+ },
+ {
+  "en": "Prompt preview",
+  "de": "Prompt-Vorschau"
+ },
+ {
+  "en": "Prompt title",
+  "de": "Prompt-Titel"
+ },
+ {
+  "en": "Prompts",
+  "de": "Prompts"
+ },
+ {
+  "en": "Prompts…",
+  "de": "Prompts…"
+ }
+]

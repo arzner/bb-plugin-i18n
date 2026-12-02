@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Automatic",
+  "de": "Automatisch"
+ },
+ {
+  "en": "Disabled",
+  "de": "Deaktiviert"
+ },
+ {
+  "en": "Hide",
+  "de": "Ausblenden"
+ },
+ {
+  "en": "Import",
+  "de": "Importieren"
+ },
+ {
+  "en": "1 attachment",
+  "de": "1 Anhang"
+ },
+ {
+  "en": "Change send time",
+  "de": "Sendezeit ändern"
+ },
+ {
+  "en": "Collapse queued messages",
+  "de": "Nachrichten in der Warteschlange einklappen"
+ },
+ {
+  "en": "Editing…",
+  "de": "Wird bearbeitet…"
+ },
+ {
+  "en": "Failed to change when the queued message sends",
+  "de": "Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden"
+ },
+ {
+  "en": "From",
+  "de": "Von"
+ },
+ {
+  "en": "Messages above send together",
+  "de": "Die Nachrichten oben werden zusammen gesendet"
+ },
+ {
+  "en": "Remove send time",
+  "de": "Sendezeit entfernen"
+ },
+ {
+  "en": "Send now",
+  "de": "Jetzt senden"
+ },
+ {
+  "en": "Send time removed",
+  "de": "Sendezeit entfernt"
+ },
+ {
+  "en": "Sending…",
+  "de": "Wird gesendet…"
+ },
+ {
+  "en": "Steer when ready",
+  "de": "Lenken, sobald bereit"
+ },
+ {
+  "en": "Stop editing queued message",
+  "de": "Bearbeiten der Nachricht in der Warteschlange beenden"
+ },
+ {
+  "en": "Toggle queued messages",
+  "de": "Nachrichten in der Warteschlange umschalten"
+ },
+ {
+  "en": "Agent",
+  "de": "Agent"
+ },
+ {
+  "en": "Options",
+  "de": "Optionen"
+ },
+ {
+  "en": "Label",
+  "de": "Label"
+ },
+ {
+  "en": "Choose a date.",
+  "de": "Wähle ein Datum."
+ },
+ {
+  "en": "Choose a future time.",
+  "de": "Wähle einen Zeitpunkt in der Zukunft."
+ },
+ {
+  "en": "Choose a real date and time.",
+  "de": "Wähle ein gültiges Datum und eine gültige Uhrzeit."
+ },
+ {
+  "en": "Choose a time.",
+  "de": "Wähle eine Uhrzeit."
+ },
+ {
+  "en": "Choose when this message should send.",
+  "de": "Wähle, wann diese Nachricht gesendet werden soll."
+ },
+ {
+  "en": "Custom date and time",
+  "de": "Eigenes Datum und eigene Uhrzeit"
+ },
+ {
+  "en": "Date",
+  "de": "Datum"
+ },
+ {
+  "en": "In 1 hour",
+  "de": "In 1 Stunde"
+ },
+ {
+  "en": "In 10 minutes",
+  "de": "In 10 Minuten"
+ },
+ {
+  "en": "In 2 hours",
+  "de": "In 2 Stunden"
+ },
+ {
+  "en": "In 30 minutes",
+  "de": "In 30 Minuten"
+ },
+ {
+  "en": "In 5 minutes",
+  "de": "In 5 Minuten"
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "de": "Wähle einen Zeitpunkt innerhalb des nächsten Jahres."
+ },
+ {
+  "en": "Sends",
+  "de": "Sendet"
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "de": "Diese Option ist vorbei. Wähle eine andere Zeit."
+ },
+ {
+  "en": "This evening",
+  "de": "Heute Abend"
+ },
+ {
+  "en": "Time",
+  "de": "Uhrzeit"
+ },
+ {
+  "en": "Tomorrow morning",
+  "de": "Morgen früh"
+ },
+ {
+  "en": "When",
+  "de": "Wann"
+ },
+ {
+  "en": "When to send",
+  "de": "Wann senden"
+ },
+ {
+  "en": "Queue",
+  "de": "Warteschlange"
+ },
+ {
+  "en": "Queued messages",
+  "de": "Nachrichten in der Warteschlange"
+ },
+ {
+  "en": "Delete",
+  "de": "Löschen"
+ },
+ {
+  "en": "Edit",
+  "de": "Bearbeiten"
+ },
+ {
+  "en": "Cancel new folder",
+  "de": "Neuen Ordner abbrechen"
+ },
+ {
+  "en": "Couldn't create that folder.",
+  "de": "Dieser Ordner konnte nicht erstellt werden."
+ },
+ {
+  "en": "Couldn't read this folder.",
+  "de": "Dieser Ordner konnte nicht gelesen werden."
+ },
+ {
+  "en": "Create new folder",
+  "de": "Neuen Ordner erstellen"
+ },
+ {
+  "en": "Drive",
+  "de": "Laufwerk"
+ },
+ {
+  "en": "Edit path",
+  "de": "Pfad bearbeiten"
+ },
+ {
+  "en": "Enter a folder name.",
+  "de": "Gib einen Ordnernamen ein."
+ },
+ {
+  "en": "Folder names can't contain slashes.",
+  "de": "Ordnernamen dürfen keine Schrägstriche enthalten."
+ },
+ {
+  "en": "Go to parent folder",
+  "de": "Zum übergeordneten Ordner"
+ },
+ {
+  "en": "Go to path",
+  "de": "Zum Pfad gehen"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "de": "Ungültiges übergeordnetes Verzeichnis."
+ },
+ {
+  "en": "This folder is empty.",
+  "de": "Dieser Ordner ist leer."
+ },
+ {
+  "en": "Create folder",
+  "de": "Ordner erstellen"
+ },
+ {
+  "en": "Folder name",
+  "de": "Ordnername"
+ },
+ {
+  "en": "New folder",
+  "de": "Neuer Ordner"
+ },
+ {
+  "en": "New folder name",
+  "de": "Name des neuen Ordners"
+ },
+ {
+  "en": "Installing",
+  "de": "Wird installiert"
+ },
+ {
+  "en": "A newer version is required.",
+  "de": "Eine neuere Version ist erforderlich."
+ },
+ {
+  "en": "Choose a folder.",
+  "de": "Wähle einen Ordner."
+ },
+ {
+  "en": "Clone & continue",
+  "de": "Klonen & weiter"
+ },
+ {
+  "en": "Clone destination",
+  "de": "Klonziel"
+ },
+ {
+  "en": "Clone from the project remote",
+  "de": "Vom Remote des Projekts klonen"
+ },
+ {
+  "en": "Cloning onto",
+  "de": "Wird geklont auf"
+ },
+ {
+  "en": "Creating thread",
+  "de": "Thread wird erstellt"
+ },
+ {
+  "en": "Failed to load projects.",
+  "de": "Projekte konnten nicht geladen werden."
+ },
+ {
+  "en": "Loading folders…",
+  "de": "Ordner werden geladen…"
+ },
+ {
+  "en": "Pick a different destination, or use the existing-folder option to point at what's already there.",
+  "de": "Wähle ein anderes Ziel oder nutze die Option für einen vorhandenen Ordner, um auf das zu verweisen, was schon da ist."
+ },
+ {
+  "en": "Setup method",
+  "de": "Einrichtungsmethode"
+ },
+ {
+  "en": "Use folder & continue",
+  "de": "Ordner verwenden & weiter"
+ },
+ {
+  "en": "Use this destination",
+  "de": "Dieses Ziel verwenden"
+ },
+ {
+  "en": "No thread details available.",
+  "de": "Keine Thread-Details verfügbar."
+ },
+ {
+  "en": "Abandon move",
+  "de": "Umzug aufgeben"
+ },
+ {
+  "en": "Abandon move…",
+  "de": "Umzug aufgeben…"
+ },
+ {
+  "en": "Abandoning…",
+  "de": "Wird aufgegeben…"
+ },
+ {
+  "en": "Cancel move",
+  "de": "Umzug abbrechen"
+ },
+ {
+  "en": "Keep waiting",
+  "de": "Weiter warten"
+ },
+ {
+  "en": "Move steps",
+  "de": "Umzugsschritte"
+ },
+ {
+  "en": "Open the new address",
+  "de": "Neue Adresse öffnen"
+ },
+ {
+  "en": "Server move abandoned",
+  "de": "Serverumzug aufgegeben"
+ },
+ {
+  "en": "Server move cancelled",
+  "de": "Serverumzug abgebrochen"
+ },
+ {
+  "en": "Server move stopped",
+  "de": "Serverumzug gestoppt"
+ },
+ {
+  "en": "The move stopped before it finished.",
+  "de": "Der Umzug wurde gestoppt, bevor er abgeschlossen war."
+ },
+ {
+  "en": "The server keeps running where it was.",
+  "de": "Der Server läuft weiter, wo er war."
+ },
+ {
+  "en": "Waiting",
+  "de": "Wartet"
+ },
+ {
+  "en": "Skipped",
+  "de": "Übersprungen"
+ },
+ {
+  "en": "Cancelling…",
+  "de": "Wird abgebrochen…"
+ },
+ {
+  "en": "Failed",
+  "de": "Fehlgeschlagen"
+ },
+ {
+  "en": "In progress",
+  "de": "Läuft"
+ },
+ {
+  "en": "Mobile",
+  "de": "Mobil"
+ },
+ {
+  "en": "Clear settings search",
+  "de": "Suche in den Einstellungen leeren"
+ },
+ {
+  "en": "No settings found",
+  "de": "Keine Einstellungen gefunden"
+ },
+ {
+  "en": "Search settings",
+  "de": "Einstellungen durchsuchen"
+ },
+ {
+  "en": "Settings search results",
+  "de": "Suchergebnisse in den Einstellungen"
+ },
+ {
+  "en": "This device",
+  "de": "Dieses Gerät"
+ },
+ {
+  "en": "This phone",
+  "de": "Dieses Handy"
+ },
+ {
+  "en": "Search",
+  "de": "Suchen"
+ },
+ {
+  "en": "Archived",
+  "de": "Archiviert"
+ },
+ {
+  "en": "(default)",
+  "de": "(Standard)"
+ },
+ {
+  "en": "1 other machine has nothing to update",
+  "de": "1 weiterer Rechner hat nichts zu aktualisieren"
+ },
+ {
+  "en": "A more reliable bb",
+  "de": "Ein zuverlässigeres bb"
+ },
+ {
+  "en": "A much faster mobile app",
+  "de": "Eine viel schnellere mobile App"
+ },
+ {
+  "en": "About the bb server",
+  "de": "Über den bb-Server"
+ },
+ {
+  "en": "Accessing bb from your phone",
+  "de": "bb vom Handy aus nutzen"
+ },
+ {
+  "en": "Account Pooler, push notifications, and a new plugin catalog",
+  "de": "Account Pooler, Push-Benachrichtigungen und ein neuer Plugin-Katalog"
+ },
+ {
+  "en": "Adding the marketplace failed",
+  "de": "Hinzufügen des Marktplatzes fehlgeschlagen"
+ },
+ {
+  "en": "Adding…",
+  "de": "Wird hinzugefügt…"
+ },
+ {
+  "en": "All threads",
+  "de": "Alle Threads"
+ },
+ {
+  "en": "All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server.",
+  "de": "Alle deine Rechner verbinden sich mit einem zentralen bb-Server, auf dem deine Threads und Einstellungen gespeichert sind. Wähle für den Server einen Rechner, der wach und online bleiben kann."
+ },
+ {
+  "en": "Also from the CLI:",
+  "de": "Auch über die CLI:"
+ },
+ {
+  "en": "Also used by",
+  "de": "Auch verwendet von"
+ },
+ {
+  "en": "Always allowed",
+  "de": "Immer erlaubt"
+ },
+ {
+  "en": "Applies to file diffs in threads, the diff panel, and plugin views.",
+  "de": "Gilt für Datei-Diffs in Threads, im Diff-Bereich und in Plugin-Ansichten."
+ },
+ {
+  "en": "Ask before archiving a thread with unarchived child threads.",
+  "de": "Vor dem Archivieren eines Threads mit nicht archivierten Unter-Threads nachfragen."
+ },
+ {
+  "en": "August 11, 2026",
+  "de": "11. August 2026"
+ },
+ {
+  "en": "August 15, 2026",
+  "de": "15. August 2026"
+ },
+ {
+  "en": "August 19, 2026",
+  "de": "19. August 2026"
+ },
+ {
+  "en": "August 4, 2026",
+  "de": "4. August 2026"
+ },
+ {
+  "en": "August 8, 2026",
+  "de": "8. August 2026"
+ },
+ {
+  "en": "Automatic updates, steadier turns, and a faster app",
+  "de": "Automatische Updates, stabilere Runden und eine schnellere App"
+ },
+ {
+  "en": "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.",
+  "de": "Ausgewählten Terminaltext automatisch kopieren und eine Benachrichtigung anzeigen. Betrifft keinen Text an anderen Stellen der App. Das Einfügen per Mittelklick unter Linux nutzt unabhängig davon die primäre Auswahl."
+ },
+ {
+  "en": "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+  "de": "Passende Plugins automatisch verwenden oder für jeden Dateityp einen Viewer wählen. Klicke mit der rechten Maustaste auf einen Dateilink für eine einmalige Wahl."
+ },
+ {
+  "en": "Available through TestFlight",
+  "de": "Über TestFlight verfügbar"
+ },
+ {
+  "en": "Background database checkpoints",
+  "de": "Datenbank-Checkpoints im Hintergrund"
+ },
+ {
+  "en": "bb (built-in)",
+  "de": "bb (integriert)"
+ },
+ {
+  "en": "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced.",
+  "de": "BB fragt nach, bevor Links wie linear:// in einer anderen App geöffnet werden. Freigaben bleiben auf diesem Gerät und werden nicht synchronisiert."
+ },
+ {
+  "en": "bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code.",
+  "de": "bb liest Plugin-Kataloge aus diesen Marktplätzen. Beim Hinzufügen wird der Katalog geprüft und zwischengespeichert; Plugin-Code wird dabei nie installiert, aktualisiert oder ausgeführt."
+ },
+ {
+  "en": "Become an early adopter",
+  "de": "Early Adopter werden"
+ },
+ {
+  "en": "Blocked",
+  "de": "Blockiert"
+ },
+ {
+  "en": "Branch names follow the title.",
+  "de": "Branch-Namen folgen dem Titel."
+ },
+ {
+  "en": "Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in.",
+  "de": "Angemeldete Sitzungen aus einem Browser auf diesem Rechner in den BB-Browser übernehmen, damit Vorschauen und Agent-Tabs bereits angemeldet öffnen."
+ },
+ {
+  "en": "Browsers",
+  "de": "Browser"
+ },
+ {
+  "en": "Built-in preview",
+  "de": "Integrierte Vorschau"
+ },
+ {
+  "en": "Built-in updater",
+  "de": "Integrierter Updater"
+ },
+ {
+  "en": "Bulk plugin update actions",
+  "de": "Sammelaktionen für Plugin-Updates"
+ },
+ {
+  "en": "Bulk update actions",
+  "de": "Sammelaktionen für Updates"
+ },
+ {
+  "en": "Changelog",
+  "de": "Changelog"
+ },
+ {
+  "en": "Changing the AI service failed",
+  "de": "Wechsel des KI-Dienstes fehlgeschlagen"
+ },
+ {
+  "en": "Chat with other bb users and follow development on GitHub.",
+  "de": "Chatte mit anderen bb-Nutzern und verfolge die Entwicklung auf GitHub."
+ },
+ {
+  "en": "Check for desktop releases",
+  "de": "Nach Desktop-Releases suchen"
+ },
+ {
+  "en": "Check microphone access",
+  "de": "Mikrofonzugriff prüfen"
+ },
+ {
+  "en": "Checking for a newer desktop release…",
+  "de": "Suche nach einem neueren Desktop-Release…"
+ },
+ {
+  "en": "Checking for updates…",
+  "de": "Suche nach Updates…"
+ },
+ {
+  "en": "Checking npm for a newer release…",
+  "de": "Suche auf npm nach einem neueren Release…"
+ },
+ {
+  "en": "Checking the latest release…",
+  "de": "Neuestes Release wird geprüft…"
+ },
+ {
+  "en": "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+  "de": "Prüft stündlich und startet bb in einer neuen Version neu, sobald 15 Minuten lang kein Thread gelaufen ist."
+ }
+]

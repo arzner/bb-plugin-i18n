@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Put your agents to work.",
+  "de": "Lass deine Agents arbeiten."
+ },
+ {
+  "en": "Question for you",
+  "de": "Eine Frage an dich"
+ },
+ {
+  "en": "Queue follow-up (Enter)",
+  "de": "Nachfrage einreihen (Enter)"
+ },
+ {
+  "en": "Queue follow-up (Enter), ⌘ Enter to steer",
+  "de": "Nachfrage einreihen (Enter), ⌘ Enter zum Lenken"
+ },
+ {
+  "en": "Queue follow-up (Enter), Ctrl + Enter to steer",
+  "de": "Nachfrage einreihen (Enter), Ctrl + Enter zum Lenken"
+ },
+ {
+  "en": "Queue follow-up (Enter), Ctrl+Enter to steer",
+  "de": "Nachfrage einreihen (Enter), Ctrl+Enter zum Lenken"
+ },
+ {
+  "en": "Queued — goes to the agent with your next message",
+  "de": "Eingereiht – geht mit deiner nächsten Nachricht an den Agent"
+ },
+ {
+  "en": "Queued message not found",
+  "de": "Nachricht in der Warteschlange nicht gefunden"
+ },
+ {
+  "en": "Ran ...",
+  "de": "Ausgeführt …"
+ },
+ {
+  "en": "Ran 12 tests",
+  "de": "12 Tests ausgeführt"
+ },
+ {
+  "en": "Ran 48 tests",
+  "de": "48 Tests ausgeführt"
+ },
+ {
+  "en": "Ran advisor_review",
+  "de": "advisor_review ausgeführt"
+ },
+ {
+  "en": "Ran bb status --json",
+  "de": "bb status --json ausgeführt"
+ },
+ {
+  "en": "Ran headroom_status",
+  "de": "headroom_status ausgeführt"
+ },
+ {
+  "en": "Ran progressive_skill_used",
+  "de": "progressive_skill_used ausgeführt"
+ },
+ {
+  "en": "Ran security_scan",
+  "de": "security_scan ausgeführt"
+ },
+ {
+  "en": "Ran tool manage_task",
+  "de": "Tool manage_task ausgeführt"
+ },
+ {
+  "en": "Ran tool read_file",
+  "de": "Tool read_file ausgeführt"
+ },
+ {
+  "en": "Ran tool run_command",
+  "de": "Tool run_command ausgeführt"
+ },
+ {
+  "en": "Ran tool search_web",
+  "de": "Tool search_web ausgeführt"
+ },
+ {
+  "en": "Ran tool view_file",
+  "de": "Tool view_file ausgeführt"
+ },
+ {
+  "en": "Re-checked the stack trace",
+  "de": "Stacktrace erneut geprüft"
+ },
+ {
+  "en": "Re-pair",
+  "de": "Neu koppeln"
+ },
+ {
+  "en": "Read aloud",
+  "de": "Vorlesen"
+ },
+ {
+  "en": "Read applyPromo.ts",
+  "de": "applyPromo.ts gelesen"
+ },
+ {
+  "en": "Read from",
+  "de": "Gelesen aus"
+ },
+ {
+  "en": "Read from a command — never stored by bb",
+  "de": "Aus einem Befehl gelesen – bb speichert ihn nie"
+ },
+ {
+  "en": "Read from a file — never stored by bb",
+  "de": "Aus einer Datei gelesen – bb speichert ihn nie"
+ },
+ {
+  "en": "Read LIN-482",
+  "de": "LIN-482 gelesen"
+ },
+ {
+  "en": "Read shell",
+  "de": "Shell lesen"
+ },
+ {
+  "en": "Read x",
+  "de": "x gelesen"
+ },
+ {
+  "en": "Record shortcut for Archive thread, current shortcut unassigned",
+  "de": "Tastenkürzel für „Thread archivieren“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Close focused chat pane, current shortcut Ctrl + Shift + X",
+  "de": "Tastenkürzel für „Fokussierten Chatbereich schließen“ aufnehmen, aktuell Ctrl + Shift + X"
+ },
+ {
+  "en": "Record shortcut for Close panel tab, current shortcut Ctrl + W",
+  "de": "Tastenkürzel für „Tab im Seitenbereich schließen“ aufnehmen, aktuell Ctrl + W"
+ },
+ {
+  "en": "Record shortcut for Cycle model backward, current shortcut Alt + Shift + M",
+  "de": "Tastenkürzel für „Vorheriges Modell“ aufnehmen, aktuell Alt + Shift + M"
+ },
+ {
+  "en": "Record shortcut for Cycle model forward, current shortcut Alt + M",
+  "de": "Tastenkürzel für „Nächstes Modell“ aufnehmen, aktuell Alt + M"
+ },
+ {
+  "en": "Record shortcut for Cycle provider backward, current shortcut Alt + Shift + P",
+  "de": "Tastenkürzel für „Vorheriger Anbieter“ aufnehmen, aktuell Alt + Shift + P"
+ },
+ {
+  "en": "Record shortcut for Cycle provider forward, current shortcut Alt + P",
+  "de": "Tastenkürzel für „Nächster Anbieter“ aufnehmen, aktuell Alt + P"
+ },
+ {
+  "en": "Record shortcut for Cycle reasoning effort backward, current shortcut Alt + Shift + T",
+  "de": "Tastenkürzel für „Denkaufwand verringern“ aufnehmen, aktuell Alt + Shift + T"
+ },
+ {
+  "en": "Record shortcut for Cycle reasoning effort forward, current shortcut Alt + T",
+  "de": "Tastenkürzel für „Denkaufwand erhöhen“ aufnehmen, aktuell Alt + T"
+ },
+ {
+  "en": "Record shortcut for Focus composer, current shortcut Ctrl + Shift + C",
+  "de": "Tastenkürzel für „Eingabefeld fokussieren“ aufnehmen, aktuell Ctrl + Shift + C"
+ },
+ {
+  "en": "Record shortcut for Focus location, current shortcut unassigned",
+  "de": "Tastenkürzel für „Adressleiste fokussieren“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Focus next chat pane, current shortcut unassigned",
+  "de": "Tastenkürzel für „Nächsten Chatbereich fokussieren“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Focus previous chat pane, current shortcut unassigned",
+  "de": "Tastenkürzel für „Vorherigen Chatbereich fokussieren“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for New panel tab, current shortcut Ctrl + T",
+  "de": "Tastenkürzel für „Neuer Tab im Seitenbereich“ aufnehmen, aktuell Ctrl + T"
+ },
+ {
+  "en": "Record shortcut for New thread, current shortcut Ctrl + Shift + O",
+  "de": "Tastenkürzel für „Neuer Thread“ aufnehmen, aktuell Ctrl + Shift + O"
+ },
+ {
+  "en": "Record shortcut for New window, current shortcut unassigned",
+  "de": "Tastenkürzel für „Neues Fenster“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Next thread, current shortcut Ctrl + Shift + ]",
+  "de": "Tastenkürzel für „Nächster Thread“ aufnehmen, aktuell Ctrl + Shift + ]"
+ },
+ {
+  "en": "Record shortcut for Open in preferred app, current shortcut Ctrl + O",
+  "de": "Tastenkürzel für „In bevorzugter App öffnen“ aufnehmen, aktuell Ctrl + O"
+ },
+ {
+  "en": "Record shortcut for Open server settings, current shortcut unassigned",
+  "de": "Tastenkürzel für „Servereinstellungen öffnen“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Open settings, current shortcut Ctrl + ,",
+  "de": "Tastenkürzel für „Einstellungen öffnen“ aufnehmen, aktuell Ctrl + ,"
+ },
+ {
+  "en": "Record shortcut for Open terminal, current shortcut Ctrl + Shift + Enter",
+  "de": "Tastenkürzel für „Terminal öffnen“ aufnehmen, aktuell Ctrl + Shift + Enter"
+ },
+ {
+  "en": "Record shortcut for Previous thread, current shortcut Ctrl + Shift + [",
+  "de": "Tastenkürzel für „Vorheriger Thread“ aufnehmen, aktuell Ctrl + Shift + ["
+ },
+ {
+  "en": "Record shortcut for Quick open file, current shortcut Ctrl + P",
+  "de": "Tastenkürzel für „Datei schnell öffnen“ aufnehmen, aktuell Ctrl + P"
+ },
+ {
+  "en": "Record shortcut for Reload page, current shortcut unassigned",
+  "de": "Tastenkürzel für „Seite neu laden“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Rename thread, current shortcut unassigned",
+  "de": "Tastenkürzel für „Thread umbenennen“ aufnehmen, aktuell nicht zugewiesen"
+ },
+ {
+  "en": "Record shortcut for Search threads, current shortcut Ctrl + K",
+  "de": "Tastenkürzel für „Threads suchen“ aufnehmen, aktuell Ctrl + K"
+ },
+ {
+  "en": "Record shortcut for Toggle diff, current shortcut Ctrl + D",
+  "de": "Tastenkürzel für „Diff umschalten“ aufnehmen, aktuell Ctrl + D"
+ },
+ {
+  "en": "Record shortcut for Toggle focused chat pane size, current shortcut Ctrl + Shift + E",
+  "de": "Tastenkürzel für „Größe des fokussierten Chatbereichs umschalten“ aufnehmen, aktuell Ctrl + Shift + E"
+ },
+ {
+  "en": "Record shortcut for Toggle model picker, current shortcut Ctrl + Shift + M",
+  "de": "Tastenkürzel für „Modellauswahl umschalten“ aufnehmen, aktuell Ctrl + Shift + M"
+ },
+ {
+  "en": "Record shortcut for Toggle panel, current shortcut Ctrl + J",
+  "de": "Tastenkürzel für „Bereich umschalten“ aufnehmen, aktuell Ctrl + J"
+ },
+ {
+  "en": "Refactor the auth flow",
+  "de": "Den Auth-Ablauf refaktorieren"
+ },
+ {
+  "en": "Refactor the timeline cache",
+  "de": "Den Verlaufs-Cache refaktorieren"
+ },
+ {
+  "en": "Refactor the timeline cache to drop the duplicate fetch.",
+  "de": "Refaktoriere den Verlaufs-Cache, um den doppelten Abruf zu beseitigen."
+ },
+ {
+  "en": "Refresh agent usage",
+  "de": "Agent-Nutzung aktualisieren"
+ },
+ {
+  "en": "Refresh BB Community",
+  "de": "BB Community aktualisieren"
+ },
+ {
+  "en": "Refresh models",
+  "de": "Modelle aktualisieren"
+ },
+ {
+  "en": "Refreshing agent usage",
+  "de": "Agent-Nutzung wird aktualisiert"
+ },
+ {
+  "en": "Refreshing overwrites the edits made outside bb.",
+  "de": "Beim Aktualisieren werden die außerhalb von bb gemachten Änderungen überschrieben."
+ },
+ {
+  "en": "registered panel + bb tasks CLI",
+  "de": "Bereich registriert + bb tasks CLI"
+ },
+ {
+  "en": "Release",
+  "de": "Release"
+ },
+ {
+  "en": "Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes.",
+  "de": "Wiederherstellbare Anbieter-Sitzungen nach 30 Minuten Inaktivität freigeben. Eine Änderung kann bis zu fünf Minuten dauern."
+ },
+ {
+  "en": "Reliability",
+  "de": "Zuverlässigkeit"
+ },
+ {
+  "en": "Reload the plugin. If it still fails, remove it and install it again.",
+  "de": "Lade das Plugin neu. Wenn es weiterhin fehlschlägt, entferne es und installiere es erneut."
+ },
+ {
+  "en": "Reload the plugin. If it still fails, restart bb.",
+  "de": "Lade das Plugin neu. Wenn es weiterhin fehlschlägt, starte bb neu."
+ },
+ {
+  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+  "de": "Oberflächentexte merken, die das Wörterbuch der aktuellen Sprache noch nicht kennt. Mit `bb i18n missing` werden sie angezeigt."
+ },
+ {
+  "en": "Remote access isn't ready yet.",
+  "de": "Der Fernzugriff ist noch nicht bereit."
+ },
+ {
+  "en": "Remote access plugin details",
+  "de": "Details zum Plugin Remote access"
+ },
+ {
+  "en": "Remove bb CLI",
+  "de": "bb CLI entfernen"
+ },
+ {
+  "en": "Remove image.png",
+  "de": "image.png entfernen"
+ },
+ {
+  "en": "Remove Provider usage from footer",
+  "de": "„Anbieter-Nutzung“ aus der Fußzeile entfernen"
+ },
+ {
+  "en": "Remove Servers from footer",
+  "de": "„Server“ aus der Fußzeile entfernen"
+ },
+ {
+  "en": "Remove Settings from footer",
+  "de": "„Einstellungen“ aus der Fußzeile entfernen"
+ },
+ {
+  "en": "Remove the plugin, then install it again from its source.",
+  "de": "Entferne das Plugin und installiere es dann erneut aus seiner Quelle."
+ },
+ {
+  "en": "Remove this address?",
+  "de": "Diese Adresse entfernen?"
+ },
+ {
+  "en": "Remove…",
+  "de": "Entfernen…"
+ },
+ {
+  "en": "Rename section",
+  "de": "Abschnitt umbenennen"
+ },
+ {
+  "en": "Render workspace HTML visualizations inline in assistant messages.",
+  "de": "HTML-Visualisierungen aus dem Arbeitsbereich direkt in Nachrichten des Assistenten anzeigen."
+ },
+ {
+  "en": "Reopen",
+  "de": "Wieder öffnen"
+ },
+ {
+  "en": "Reorder Mobile apps",
+  "de": "„Mobile Apps“ verschieben"
+ },
+ {
+  "en": "Reorder Provider usage",
+  "de": "„Anbieter-Nutzung“ verschieben"
+ },
+ {
+  "en": "Reorder Report a bug",
+  "de": "„Fehler melden“ verschieben"
+ },
+ {
+  "en": "Reorder Servers",
+  "de": "„Server“ verschieben"
+ },
+ {
+  "en": "Reorder Settings",
+  "de": "„Einstellungen“ verschieben"
+ },
+ {
+  "en": "Replace",
+  "de": "Ersetzen"
+ },
+ {
+  "en": "Reply…",
+  "de": "Antworten…"
+ },
+ {
+  "en": "Replying to side chat",
+  "de": "Antwort im Nebenchat"
+ },
+ {
+  "en": "Reproduce the null cart",
+  "de": "Den leeren Warenkorb reproduzieren"
+ },
+ {
+  "en": "Reproduce the null cart in applyPromo.",
+  "de": "Reproduziere den null-Warenkorb in applyPromo."
+ },
+ {
+  "en": "Request user-supplied credentials securely into a dotenv file without exposing their values to the agent.",
+  "de": "Vom Nutzer bereitgestellte Zugangsdaten sicher in eine dotenv-Datei anfordern, ohne ihre Werte dem Agent offenzulegen."
+ },
+ {
+  "en": "Requested by",
+  "de": "Angefordert von"
+ },
+ {
+  "en": "Required settings are incomplete.",
+  "de": "Erforderliche Einstellungen sind unvollständig."
+ },
+ {
+  "en": "Reset shortcut for Archive thread",
+  "de": "Tastenkürzel für „Thread archivieren“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Close focused chat pane",
+  "de": "Tastenkürzel für „Fokussierten Chatbereich schließen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Close panel tab",
+  "de": "Tastenkürzel für „Tab im Seitenbereich schließen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle model backward",
+  "de": "Tastenkürzel für „Vorheriges Modell“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle model forward",
+  "de": "Tastenkürzel für „Nächstes Modell“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider backward",
+  "de": "Tastenkürzel für „Vorheriger Anbieter“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider forward",
+  "de": "Tastenkürzel für „Nächster Anbieter“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort backward",
+  "de": "Tastenkürzel für „Denkaufwand verringern“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort forward",
+  "de": "Tastenkürzel für „Denkaufwand erhöhen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Focus composer",
+  "de": "Tastenkürzel für „Eingabefeld fokussieren“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Focus location",
+  "de": "Tastenkürzel für „Adressleiste fokussieren“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Focus next chat pane",
+  "de": "Tastenkürzel für „Nächsten Chatbereich fokussieren“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Focus previous chat pane",
+  "de": "Tastenkürzel für „Vorherigen Chatbereich fokussieren“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for New panel tab",
+  "de": "Tastenkürzel für „Neuer Tab im Seitenbereich“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for New thread",
+  "de": "Tastenkürzel für „Neuer Thread“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for New window",
+  "de": "Tastenkürzel für „Neues Fenster“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Next thread",
+  "de": "Tastenkürzel für „Nächster Thread“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Open in preferred app",
+  "de": "Tastenkürzel für „In bevorzugter App öffnen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Open server settings",
+  "de": "Tastenkürzel für „Servereinstellungen öffnen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Open settings",
+  "de": "Tastenkürzel für „Einstellungen öffnen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Open terminal",
+  "de": "Tastenkürzel für „Terminal öffnen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Previous thread",
+  "de": "Tastenkürzel für „Vorheriger Thread“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Quick open file",
+  "de": "Tastenkürzel für „Datei schnell öffnen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Reload page",
+  "de": "Tastenkürzel für „Seite neu laden“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Rename thread",
+  "de": "Tastenkürzel für „Thread umbenennen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Search threads",
+  "de": "Tastenkürzel für „Threads suchen“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Toggle diff",
+  "de": "Tastenkürzel für „Diff umschalten“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Toggle focused chat pane size",
+  "de": "Tastenkürzel für „Größe des fokussierten Chatbereichs umschalten“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Toggle model picker",
+  "de": "Tastenkürzel für „Modellauswahl umschalten“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Toggle panel",
+  "de": "Tastenkürzel für „Bereich umschalten“ zurücksetzen"
+ },
+ {
+  "en": "Reset shortcut for Toggle sidebar",
+  "de": "Tastenkürzel für „Seitenleiste umschalten“ zurücksetzen"
+ },
+ {
+  "en": "Restart bb. If the files are still missing, reinstall bb.",
+  "de": "Starte bb neu. Wenn die Dateien weiterhin fehlen, installiere bb neu."
+ },
+ {
+  "en": "Resume company logos",
+  "de": "Firmenlogos fortsetzen"
+ },
+ {
+  "en": "Retrieve relevant durable BB memories or save verified knowledge useful to future threads.",
+  "de": "Relevante dauerhafte BB-Erinnerungen abrufen oder geprüftes Wissen speichern, das künftigen Threads nützt."
+ },
+ {
+  "en": "Reuse existing worktree",
+  "de": "Vorhandenen Worktree wiederverwenden"
+ },
+ {
+  "en": "Reuse worktree",
+  "de": "Worktree wiederverwenden"
+ },
+ {
+  "en": "Reusing existing worktree",
+  "de": "Vorhandener Worktree wird wiederverwendet"
+ },
+ {
+  "en": "Review now",
+  "de": "Jetzt prüfen"
+ },
+ {
+  "en": "Review pending",
+  "de": "Review ausstehend"
+ },
+ {
+  "en": "Review requested permissions",
+  "de": "Angeforderte Berechtigungen prüfen"
+ },
+ {
+  "en": "Review unavailable",
+  "de": "Review nicht verfügbar"
+ },
+ {
+  "en": "Reviewing…",
+  "de": "Wird geprüft…"
+ },
+ {
+  "en": "Ring color",
+  "de": "Ringfarbe"
+ },
+ {
+  "en": "Root threads",
+  "de": "Oberste Threads"
+ },
+ {
+  "en": "Route Claude Code through CLI-style traffic.",
+  "de": "Claude Code über Verkehr im CLI-Stil leiten."
+ },
+ {
+  "en": "rules, hooks that answer \"ask\", and Claude Code's own safety checks.",
+  "de": "Regeln, Hooks, die mit „ask“ antworten, und die eigenen Sicherheitsprüfungen von Claude Code."
+ },
+ {
+  "en": "Run bb threads with agy, the Antigravity CLI.",
+  "de": "bb-Threads mit agy ausführen, der Antigravity-CLI."
+ },
+ {
+  "en": "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
+  "de": "CLIProxyAPI als dauerhaften Dienst unter macOS oder Linux betreiben, mit OAuth-Konten, Anbietern, Nutzung und Agent-Anbindung."
+ }
+]

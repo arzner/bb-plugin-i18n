@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Edited files",
+  "de": "Dateien bearbeitet"
+ },
+ {
+  "en": "Editing file",
+  "de": "Bearbeitet Datei"
+ },
+ {
+  "en": "Editing files",
+  "de": "Bearbeitet Dateien"
+ },
+ {
+  "en": "Fetched",
+  "de": "Abgerufen"
+ },
+ {
+  "en": "Fetched page",
+  "de": "Seite abgerufen"
+ },
+ {
+  "en": "Fetching",
+  "de": "Ruft ab"
+ },
+ {
+  "en": "Fetching page",
+  "de": "Ruft Seite ab"
+ },
+ {
+  "en": "Finding files",
+  "de": "Sucht Dateien"
+ },
+ {
+  "en": "Found files",
+  "de": "Dateien gefunden"
+ },
+ {
+  "en": "Monthly",
+  "de": "Monatlich"
+ },
+ {
+  "en": "Moved file",
+  "de": "Datei verschoben"
+ },
+ {
+  "en": "Moving file",
+  "de": "Verschiebt Datei"
+ },
+ {
+  "en": "On-demand spend",
+  "de": "Ausgaben auf Abruf"
+ },
+ {
+  "en": "Plan usage",
+  "de": "Nutzung im Tarif"
+ },
+ {
+  "en": "Provider error",
+  "de": "Fehler des Anbieters"
+ },
+ {
+  "en": "Ran command",
+  "de": "Befehl ausgeführt"
+ },
+ {
+  "en": "Read file",
+  "de": "Datei gelesen"
+ },
+ {
+  "en": "Reading file",
+  "de": "Liest Datei"
+ },
+ {
+  "en": "Running command",
+  "de": "Führt Befehl aus"
+ },
+ {
+  "en": "Running subagent",
+  "de": "Subagent läuft"
+ },
+ {
+  "en": "Running tool",
+  "de": "Tool läuft"
+ },
+ {
+  "en": "Searched files",
+  "de": "Dateien durchsucht"
+ },
+ {
+  "en": "Searching files",
+  "de": "Durchsucht Dateien"
+ },
+ {
+  "en": "Subagent finished",
+  "de": "Subagent fertig"
+ },
+ {
+  "en": "Switched mode",
+  "de": "Modus gewechselt"
+ },
+ {
+  "en": "Switching mode",
+  "de": "Wechselt Modus"
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "de": "Der ACP-Agent wurde beendet, während seine Sitzung wiederhergestellt wurde; die Sitzung wurde vor dem Fortfahren wiederhergestellt."
+ },
+ {
+  "en": "Thinking",
+  "de": "Denkt nach"
+ },
+ {
+  "en": "Writing file",
+  "de": "Schreibt Datei"
+ },
+ {
+  "en": "Writing files",
+  "de": "Schreibt Dateien"
+ },
+ {
+  "en": "Wrote file",
+  "de": "Datei geschrieben"
+ },
+ {
+  "en": "Wrote files",
+  "de": "Dateien geschrieben"
+ },
+ {
+  "en": "Custom agents",
+  "de": "Eigene Agents"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "de": "Listet die Agents aus der Registry des Agent Client Protocol auf und fügt sie bb als Anbieter hinzu. Hinzugefügte Agents laufen über npx oder uvx auf dem Rechner, auf dem der Thread läuft."
+ },
+ {
+  "en": "Fast",
+  "de": "Schnell"
+ },
+ {
+  "en": "Background agent finished",
+  "de": "Hintergrund-Agent fertig"
+ },
+ {
+  "en": "Background command finished",
+  "de": "Hintergrundbefehl fertig"
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "de": "Einstellung für Claude Artifacts geändert"
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "de": "Einstellung für den 1M-Kontext von Claude Code geändert"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "de": "Claude Code konnte die Tarifnutzung dieses Kontos nicht lesen."
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "de": "Berechtigungen von Claude Code geändert"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "de": "Subagent-Einstellung von Claude Code geändert"
+ },
+ {
+  "en": "Created task",
+  "de": "Aufgabe erstellt"
+ },
+ {
+  "en": "Creating task",
+  "de": "Erstellt Aufgabe"
+ },
+ {
+  "en": "Edited notebook",
+  "de": "Notebook bearbeitet"
+ },
+ {
+  "en": "Editing notebook",
+  "de": "Bearbeitet Notebook"
+ },
+ {
+  "en": "Entered plan mode",
+  "de": "Planmodus aktiviert"
+ },
+ {
+  "en": "Entered worktree",
+  "de": "Worktree betreten"
+ },
+ {
+  "en": "Entering plan mode",
+  "de": "Aktiviert Planmodus"
+ },
+ {
+  "en": "Entering worktree",
+  "de": "Betritt Worktree"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "de": "Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden."
+ },
+ {
+  "en": "Launched subagent",
+  "de": "Subagent gestartet"
+ },
+ {
+  "en": "Launching subagent",
+  "de": "Startet Subagent"
+ },
+ {
+  "en": "Leaving worktree",
+  "de": "Verlässt Worktree"
+ },
+ {
+  "en": "Left worktree",
+  "de": "Worktree verlassen"
+ },
+ {
+  "en": "Listed agents",
+  "de": "Agents aufgelistet"
+ },
+ {
+  "en": "Listed directory",
+  "de": "Verzeichnis aufgelistet"
+ },
+ {
+  "en": "Listed tasks",
+  "de": "Aufgaben aufgelistet"
+ },
+ {
+  "en": "Listing agents",
+  "de": "Listet Agents auf"
+ },
+ {
+  "en": "Listing directory",
+  "de": "Listet Verzeichnis auf"
+ },
+ {
+  "en": "Listing tasks",
+  "de": "Listet Aufgaben auf"
+ },
+ {
+  "en": "Loaded skill",
+  "de": "Skill geladen"
+ },
+ {
+  "en": "Monitored",
+  "de": "Überwacht"
+ },
+ {
+  "en": "Monitoring",
+  "de": "Überwacht gerade"
+ },
+ {
+  "en": "Outside of sandbox",
+  "de": "Außerhalb der Sandbox"
+ },
+ {
+  "en": "Presented plan",
+  "de": "Plan vorgelegt"
+ },
+ {
+  "en": "Presenting plan",
+  "de": "Legt Plan vor"
+ },
+ {
+  "en": "Ran skill",
+  "de": "Skill ausgeführt"
+ },
+ {
+  "en": "Read shell output",
+  "de": "Shell-Ausgabe gelesen"
+ },
+ {
+  "en": "Read task",
+  "de": "Aufgabe gelesen"
+ },
+ {
+  "en": "Read task output",
+  "de": "Aufgabenausgabe gelesen"
+ },
+ {
+  "en": "Read todos",
+  "de": "To-dos gelesen"
+ },
+ {
+  "en": "Reading shell output",
+  "de": "Liest Shell-Ausgabe"
+ },
+ {
+  "en": "Reading task",
+  "de": "Liest Aufgabe"
+ },
+ {
+  "en": "Reading task output",
+  "de": "Liest Aufgabenausgabe"
+ },
+ {
+  "en": "Reading todos",
+  "de": "Liest To-dos"
+ },
+ {
+  "en": "Returned structured output",
+  "de": "Strukturierte Ausgabe zurückgegeben"
+ },
+ {
+  "en": "Returning structured output",
+  "de": "Gibt strukturierte Ausgabe zurück"
+ },
+ {
+  "en": "Running background agent",
+  "de": "Hintergrund-Agent läuft"
+ },
+ {
+  "en": "Running background command",
+  "de": "Führt Hintergrundbefehl aus"
+ },
+ {
+  "en": "Running skill",
+  "de": "Führt Skill aus"
+ },
+ {
+  "en": "Running workflow",
+  "de": "Führt Workflow aus"
+ },
+ {
+  "en": "Scheduled wake-up",
+  "de": "Aufwecken geplant"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "de": "Plant Aufwecken"
+ },
+ {
+  "en": "Searched tools",
+  "de": "Tools durchsucht"
+ },
+ {
+  "en": "Searching tools",
+  "de": "Durchsucht Tools"
+ },
+ {
+  "en": "Started background command",
+  "de": "Hintergrundbefehl gestartet"
+ },
+ {
+  "en": "Starting background command",
+  "de": "Startet Hintergrundbefehl"
+ },
+ {
+  "en": "Stopped shell",
+  "de": "Shell gestoppt"
+ },
+ {
+  "en": "Stopped task",
+  "de": "Aufgabe gestoppt"
+ },
+ {
+  "en": "Stopping shell",
+  "de": "Stoppt Shell"
+ },
+ {
+  "en": "Stopping task",
+  "de": "Stoppt Aufgabe"
+ },
+ {
+  "en": "Updated task",
+  "de": "Aufgabe aktualisiert"
+ },
+ {
+  "en": "Updated todos",
+  "de": "To-dos aktualisiert"
+ },
+ {
+  "en": "Updating task",
+  "de": "Aktualisiert Aufgabe"
+ },
+ {
+  "en": "Updating todos",
+  "de": "Aktualisiert To-dos"
+ },
+ {
+  "en": "Workflow finished",
+  "de": "Workflow fertig"
+ },
+ {
+  "en": "Messaged agent",
+  "de": "Nachricht an Agent gesendet"
+ },
+ {
+  "en": "Messaging agent",
+  "de": "Schreibt Agent"
+ },
+ {
+  "en": "Searched the web",
+  "de": "Im Web gesucht"
+ },
+ {
+  "en": "Searching the web",
+  "de": "Sucht im Web"
+ },
+ {
+  "en": "Started workflow",
+  "de": "Workflow gestartet"
+ },
+ {
+  "en": "Starting workflow",
+  "de": "Startet Workflow"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "de": "Claude Code erlauben, seine eigene automatische Erinnerungsfunktion für bb-Threads zu lesen und zu schreiben."
+ },
+ {
+  "en": "Approvals in Full Access",
+  "de": "Freigaben im Vollzugriff"
+ },
+ {
+  "en": "Claude Code memory",
+  "de": "Erinnerungen von Claude Code"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "de": "Sandbox von Claude Code"
+ },
+ {
+  "en": "Claude in Chrome",
+  "de": "Claude in Chrome"
+ },
+ {
+  "en": "Command descriptions",
+  "de": "Befehlsbeschreibungen"
+ },
+ {
+  "en": "Disable 1M context",
+  "de": "1M-Kontext deaktivieren"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "de": "Das Kontextfenster mit 1M Tokens für Claude-Code-Threads deaktivieren. Gilt ab der nächsten Runde."
+ },
+ {
+  "en": "Disable Workflow tool",
+  "de": "Workflow-Tool deaktivieren"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "de": "Extra hoher Aufwand plus ständige Workflow-Orchestrierung."
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "de": "Schnellere Antworten auf unterstützten Opus-Modellen zu höheren Kosten pro Token."
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "de": "Claude Code seine Artifact-Tools geben, um claude.ai-Artefakte zu lesen, zu veröffentlichen und zu bearbeiten. Claude kann private Seiten ohne Nachfrage auf claude.ai veröffentlichen. Erfordert eine claude.ai-Anmeldung auf dem Host. Gilt ab der nächsten Runde."
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "de": "Die eigenen Subagent-Tools von Claude Code ausblenden, damit Agents über bb delegieren. Änderungen starten Claude vor der nächsten Runde neu; die Unterhaltung bleibt erhalten."
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "de": "Das eigene Workflow-Tool von Claude Code für bb-Threads ausblenden."
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "de": "Bash-Befehle in den Modi „Bearbeitungen annehmen“ und „Für mich freigeben“ in der Sandbox von Claude Code ausführen. Schalte es aus, um stattdessen die eigenen Befehlsfreigaben und Sandbox-Einstellungen von Claude Code zu verwenden."
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "de": "Die eigenen Freigabeabfragen von Claude Code im Vollzugriff anzeigen: permissions.ask-Regeln, PreToolUse-Hooks, die mit ask antworten, und die integrierten Sicherheitsprüfungen von Claude Code. Aus gibt jede Anfrage frei, sodass unbeaufsichtigte Threads nie warten. Gilt ab der nächsten Runde."
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "de": "Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host."
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "de": "Zeilen mit Bash-Befehlen mit Claudes Kurzbeschreibung des Befehls statt mit dem Befehl selbst betiteln. Freigabeabfragen zeigen weiterhin den Befehl. Gilt ab der nächsten Nachricht des jeweiligen Threads; bestehende Zeilen behalten ihre Titel."
+ },
+ {
+  "en": "Disable provider subagents",
+  "de": "Subagents des Anbieters deaktivieren"
+ },
+ {
+  "en": "Agent finished",
+  "de": "Agent fertig"
+ },
+ {
+  "en": "Closed agent",
+  "de": "Agent geschlossen"
+ },
+ {
+  "en": "Closing agent",
+  "de": "Schließt Agent"
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "de": "Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten."
+ },
+ {
+  "en": "Ran JavaScript",
+  "de": "JavaScript ausgeführt"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "de": "macOS-Berechtigungen angefordert"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "de": "Fordert macOS-Berechtigungen an"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "de": "JavaScript-Sitzung zurückgesetzt"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "de": "Setzt JavaScript-Sitzung zurück"
+ },
+ {
+  "en": "Responded",
+  "de": "Geantwortet"
+ },
+ {
+  "en": "Responding",
+  "de": "Antwortet"
+ },
+ {
+  "en": "Resumed agent",
+  "de": "Agent fortgesetzt"
+ },
+ {
+  "en": "Resuming agent",
+  "de": "Setzt Agent fort"
+ },
+ {
+  "en": "Running agent",
+  "de": "Agent läuft"
+ },
+ {
+  "en": "Running JavaScript",
+  "de": "Führt JavaScript aus"
+ },
+ {
+  "en": "Spawned agent",
+  "de": "Agent erzeugt"
+ },
+ {
+  "en": "Spawning agent",
+  "de": "Erzeugt Agent"
+ },
+ {
+  "en": "Spend control",
+  "de": "Ausgabenkontrolle"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "de": "Dieses Formular verwendet Felder oder Einschränkungen, die BB nicht anzeigen kann."
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "de": "Dieser Link ist keine gültige HTTP- oder HTTPS-URL, oder seine Anfragekennung fehlt."
+ },
+ {
+  "en": "Viewed image",
+  "de": "Bild angesehen"
+ },
+ {
+  "en": "Viewing image",
+  "de": "Sieht Bild an"
+ },
+ {
+  "en": "Waited for agents",
+  "de": "Auf Agents gewartet"
+ },
+ {
+  "en": "Waiting for agents",
+  "de": "Wartet auf Agents"
+ },
+ {
+  "en": "Weekly limit",
+  "de": "Wochenlimit"
+ },
+ {
+  "en": "Writing plan",
+  "de": "Schreibt Plan"
+ },
+ {
+  "en": "Wrote plan",
+  "de": "Plan geschrieben"
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "de": "Codex erlauben, sich an vorhandene Erinnerungen zu erinnern und aus bb-Threads neue Erinnerungen zu erzeugen."
+ }
+]

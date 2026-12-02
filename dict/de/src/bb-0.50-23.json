@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Forks",
+  "de": "Forks"
+ },
+ {
+  "en": "Generated",
+  "de": "Erzeugt"
+ },
+ {
+  "en": "Generating",
+  "de": "Wird erzeugt"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "de": "An einen neuen Thread übergeben"
+ },
+ {
+  "en": "Image attachment",
+  "de": "Bildanhang"
+ },
+ {
+  "en": "Image generation failed",
+  "de": "Bilderzeugung fehlgeschlagen"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "de": "Bildvorschau nicht verfügbar."
+ },
+ {
+  "en": "In context",
+  "de": "Im Kontext"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "de": "Abruf unterbrochen:"
+ },
+ {
+  "en": "Interrupted image generation",
+  "de": "Bilderzeugung unterbrochen"
+ },
+ {
+  "en": "Interrupted image view:",
+  "de": "Bildanzeige unterbrochen:"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "de": "Subagent unterbrochen:"
+ },
+ {
+  "en": "Interrupted web search:",
+  "de": "Websuche unterbrochen:"
+ },
+ {
+  "en": "Interrupted workflow:",
+  "de": "Workflow unterbrochen:"
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "de": "Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet."
+ },
+ {
+  "en": "Keep full history",
+  "de": "Vollständigen Verlauf behalten"
+ },
+ {
+  "en": "Keep history",
+  "de": "Verlauf behalten"
+ },
+ {
+  "en": "Keep planning",
+  "de": "Weiter planen"
+ },
+ {
+  "en": "List files",
+  "de": "Dateien auflisten"
+ },
+ {
+  "en": "Listing",
+  "de": "Listet auf"
+ },
+ {
+  "en": "Load earlier activity",
+  "de": "Frühere Aktivität laden"
+ },
+ {
+  "en": "Load older messages",
+  "de": "Ältere Nachrichten laden"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "de": "Wird bei Bedarf geladen. Nicht in der aktuellen Nutzung enthalten."
+ },
+ {
+  "en": "Loading earlier activity...",
+  "de": "Frühere Aktivität wird geladen…"
+ },
+ {
+  "en": "Loading embedded HTML",
+  "de": "Eingebettetes HTML wird geladen"
+ },
+ {
+  "en": "Loading latest messages…",
+  "de": "Neueste Nachrichten werden geladen…"
+ },
+ {
+  "en": "Loading older messages...",
+  "de": "Ältere Nachrichten werden geladen…"
+ },
+ {
+  "en": "Loading older messages…",
+  "de": "Ältere Nachrichten werden geladen…"
+ },
+ {
+  "en": "Loading queued messages",
+  "de": "Nachrichten in der Warteschlange werden geladen"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "de": "Aktivität des Subagents wird geladen…"
+ },
+ {
+  "en": "Loading threads…",
+  "de": "Threads werden geladen…"
+ },
+ {
+  "en": "Loading turn details...",
+  "de": "Details der Runde werden geladen…"
+ },
+ {
+  "en": "Machine status",
+  "de": "Rechnerstatus"
+ },
+ {
+  "en": "Mermaid diagram",
+  "de": "Mermaid-Diagramm"
+ },
+ {
+  "en": "Message",
+  "de": "Nachricht"
+ },
+ {
+  "en": "Message from",
+  "de": "Nachricht von"
+ },
+ {
+  "en": "Message link copied",
+  "de": "Nachrichtenlink kopiert"
+ },
+ {
+  "en": "Message not found",
+  "de": "Nachricht nicht gefunden"
+ },
+ {
+  "en": "Model fallback",
+  "de": "Ersatzmodell"
+ },
+ {
+  "en": "Needs input",
+  "de": "Eingabe erforderlich"
+ },
+ {
+  "en": "Network access",
+  "de": "Netzwerkzugriff"
+ },
+ {
+  "en": "New messages",
+  "de": "Neue Nachrichten"
+ },
+ {
+  "en": "New thread in this environment",
+  "de": "Neuer Thread in dieser Umgebung"
+ },
+ {
+  "en": "No answer",
+  "de": "Keine Antwort"
+ },
+ {
+  "en": "No files match search.",
+  "de": "Keine Dateien passen zur Suche."
+ },
+ {
+  "en": "No matching threads.",
+  "de": "Keine passenden Threads."
+ },
+ {
+  "en": "No prompt text.",
+  "de": "Kein Prompt-Text."
+ },
+ {
+  "en": "Not created",
+  "de": "Nicht erstellt"
+ },
+ {
+  "en": "Not found",
+  "de": "Nicht gefunden"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "de": "Nicht gesendet · danach wurde eine neuere Nachricht gesendet"
+ },
+ {
+  "en": "Open Mermaid diagram",
+  "de": "Mermaid-Diagramm öffnen"
+ },
+ {
+  "en": "Open with built-in preview",
+  "de": "Mit integrierter Vorschau öffnen"
+ },
+ {
+  "en": "Open Workspace",
+  "de": "Arbeitsbereich öffnen"
+ },
+ {
+  "en": "Parent",
+  "de": "Übergeordnet"
+ },
+ {
+  "en": "Parent thread",
+  "de": "Übergeordneter Thread"
+ },
+ {
+  "en": "Permission denied",
+  "de": "Berechtigung verweigert"
+ },
+ {
+  "en": "Permission denied:",
+  "de": "Berechtigung verweigert:"
+ },
+ {
+  "en": "Permission grant interrupted",
+  "de": "Erteilung der Berechtigung unterbrochen"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "de": "Erteilung der Berechtigung unterbrochen:"
+ },
+ {
+  "en": "Permission granted",
+  "de": "Berechtigung erteilt"
+ },
+ {
+  "en": "Permission granted:",
+  "de": "Berechtigung erteilt:"
+ },
+ {
+  "en": "Permission request",
+  "de": "Berechtigungsanfrage"
+ },
+ {
+  "en": "Plan ready for review",
+  "de": "Plan bereit zum Review"
+ },
+ {
+  "en": "Plan review",
+  "de": "Plan-Review"
+ },
+ {
+  "en": "Please try opening the link again.",
+  "de": "Versuche bitte, den Link erneut zu öffnen."
+ },
+ {
+  "en": "Prompt cache expired",
+  "de": "Prompt-Cache abgelaufen"
+ },
+ {
+  "en": "Question",
+  "de": "Frage"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "de": "Nachricht einreihen, bis sich der Host wieder verbindet"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "de": "Nachricht einreihen, die nach dem Stopp läuft"
+ },
+ {
+  "en": "Queue for after the stop",
+  "de": "Für nach dem Stopp einreihen"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "de": "Für nach dem Stopp einreihen (Enter)"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "de": "Einreihen, bis der Host zurück ist"
+ },
+ {
+  "en": "Queued message",
+  "de": "Nachricht in der Warteschlange"
+ },
+ {
+  "en": "Ran",
+  "de": "Ausgeführt"
+ },
+ {
+  "en": "Ran an automation",
+  "de": "Eine Automatisierung ausgeführt"
+ },
+ {
+  "en": "Ran background agent:",
+  "de": "Hintergrund-Agent ausgeführt:"
+ },
+ {
+  "en": "Ran background command:",
+  "de": "Hintergrundbefehl ausgeführt:"
+ },
+ {
+  "en": "Ran subagent:",
+  "de": "Subagent ausgeführt:"
+ },
+ {
+  "en": "Ran web search:",
+  "de": "Websuche ausgeführt:"
+ },
+ {
+  "en": "Ran workflow:",
+  "de": "Workflow ausgeführt:"
+ },
+ {
+  "en": "Read 1 path",
+  "de": "1 Pfad gelesen"
+ },
+ {
+  "en": "Reading",
+  "de": "Liest"
+ },
+ {
+  "en": "Ready to code?",
+  "de": "Bereit zum Coden?"
+ },
+ {
+  "en": "released from",
+  "de": "freigegeben von"
+ },
+ {
+  "en": "Renaming",
+  "de": "Benennt um"
+ },
+ {
+  "en": "Rendering diagram...",
+  "de": "Diagramm wird gerendert…"
+ },
+ {
+  "en": "Researched",
+  "de": "Recherchiert"
+ },
+ {
+  "en": "Researching",
+  "de": "Recherchiert gerade"
+ },
+ {
+  "en": "Reset view",
+  "de": "Ansicht zurücksetzen"
+ },
+ {
+  "en": "Restore workspace",
+  "de": "Arbeitsbereich wiederherstellen"
+ },
+ {
+  "en": "Restoring...",
+  "de": "Wird wiederhergestellt…"
+ },
+ {
+  "en": "Restoring…",
+  "de": "Wird wiederhergestellt…"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "de": "Mit einer Nachfrage erneut versuchen"
+ },
+ {
+  "en": "Retry loading threads",
+  "de": "Threads erneut laden"
+ },
+ {
+  "en": "Running background agent:",
+  "de": "Hintergrund-Agent läuft:"
+ },
+ {
+  "en": "Running background command:",
+  "de": "Hintergrundbefehl läuft:"
+ },
+ {
+  "en": "Running subagent:",
+  "de": "Subagent läuft:"
+ },
+ {
+  "en": "Running tool:",
+  "de": "Tool läuft:"
+ },
+ {
+  "en": "Running web search:",
+  "de": "Websuche läuft:"
+ },
+ {
+  "en": "Running workflow:",
+  "de": "Workflow läuft:"
+ },
+ {
+  "en": "Scroll to latest event",
+  "de": "Zum neuesten Ereignis scrollen"
+ },
+ {
+  "en": "Search parent threads",
+  "de": "Übergeordnete Threads suchen"
+ },
+ {
+  "en": "Send a follow-up",
+  "de": "Nachfrage senden"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "de": "Wird gesendet, nachdem bb für das Update neu gestartet ist"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "de": "Wird gesendet, wenn der Thread stoppt"
+ },
+ {
+  "en": "Sent",
+  "de": "Gesendet"
+ },
+ {
+  "en": "Sent a BB system message",
+  "de": "BB-Systemnachricht gesendet"
+ },
+ {
+  "en": "Sent an agent message",
+  "de": "Agent-Nachricht gesendet"
+ },
+ {
+  "en": "Sent attachments",
+  "de": "Gesendete Anhänge"
+ },
+ {
+  "en": "Session cost",
+  "de": "Sitzungskosten"
+ },
+ {
+  "en": "Session grant",
+  "de": "Freigabe für die Sitzung"
+ },
+ {
+  "en": "Setting up workspace...",
+  "de": "Arbeitsbereich wird eingerichtet…"
+ },
+ {
+  "en": "Setting up...",
+  "de": "Wird eingerichtet…"
+ },
+ {
+  "en": "Show 1 more line",
+  "de": "1 weitere Zeile anzeigen"
+ },
+ {
+  "en": "Show Mermaid source",
+  "de": "Mermaid-Quelltext anzeigen"
+ },
+ {
+  "en": "Starting...",
+  "de": "Wird gestartet…"
+ },
+ {
+  "en": "Steer failed",
+  "de": "Lenken fehlgeschlagen"
+ },
+ {
+  "en": "Steer pending",
+  "de": "Lenken ausstehend"
+ },
+ {
+  "en": "Stop editing sent message",
+  "de": "Bearbeiten der gesendeten Nachricht beenden"
+ },
+ {
+  "en": "Stop requested",
+  "de": "Stopp angefordert"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "de": "Bearbeitung senden (Enter)"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "de": "Den Verlauf zusammenfassen und dann senden."
+ },
+ {
+  "en": "System Message",
+  "de": "Systemnachricht"
+ },
+ {
+  "en": "The message being edited is no longer available.",
+  "de": "Die bearbeitete Nachricht ist nicht mehr verfügbar."
+ },
+ {
+  "en": "The next queued message changed.",
+  "de": "Die nächste Nachricht in der Warteschlange hat sich geändert."
+ },
+ {
+  "en": "The plugin form crashed.",
+  "de": "Das Plugin-Formular ist abgestürzt."
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "de": "Das Plugin-Formular ist nicht verfügbar."
+ },
+ {
+  "en": "The selected model is still loading.",
+  "de": "Das ausgewählte Modell wird noch geladen."
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "de": "Es gibt keine neue Nachricht, für die etwas geplant oder an die Daten angehängt werden könnten."
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "de": "Gerade gibt es nichts zu senden."
+ },
+ {
+  "en": "Thinking…",
+  "de": "Denkt nach…"
+ },
+ {
+  "en": "This thread is a child of",
+  "de": "Dieser Thread ist ein Unter-Thread von"
+ },
+ {
+  "en": "This thread was forked from",
+  "de": "Dieser Thread wurde geforkt von"
+ },
+ {
+  "en": "This thread's model options are still loading.",
+  "de": "Die Modelloptionen dieses Threads werden noch geladen."
+ },
+ {
+  "en": "Thread context before sending",
+  "de": "Thread-Kontext vor dem Senden"
+ },
+ {
+  "en": "Thread details",
+  "de": "Thread-Details"
+ },
+ {
+  "en": "Thread file links are only available when the thread has an environment.",
+  "de": "Dateilinks im Thread sind nur verfügbar, wenn der Thread eine Umgebung hat."
+ },
+ {
+  "en": "Thread file links must use absolute file paths.",
+  "de": "Dateilinks im Thread müssen absolute Dateipfade verwenden."
+ },
+ {
+  "en": "Thread history",
+  "de": "Thread-Verlauf"
+ },
+ {
+  "en": "Thread is archived",
+  "de": "Thread ist archiviert"
+ },
+ {
+  "en": "Thread timeline renderer context is missing",
+  "de": "Kontext des Verlauf-Renderers fehlt"
+ },
+ {
+  "en": "Thread timeline turn-state context is missing",
+  "de": "Kontext des Rundenstatus im Verlauf fehlt"
+ },
+ {
+  "en": "Timeline image preview",
+  "de": "Bildvorschau im Verlauf"
+ },
+ {
+  "en": "To-do list",
+  "de": "To-do-Liste"
+ },
+ {
+  "en": "Tool:",
+  "de": "Tool:"
+ },
+ {
+  "en": "Turn didn't start · sends on the next turn",
+  "de": "Runde nicht gestartet · wird in der nächsten Runde gesendet"
+ },
+ {
+  "en": "Type a message before submitting it.",
+  "de": "Gib eine Nachricht ein, bevor du sie sendest."
+ },
+ {
+  "en": "Unarchive thread",
+  "de": "Thread aus dem Archiv holen"
+ },
+ {
+  "en": "Unarchiving...",
+  "de": "Wird aus dem Archiv geholt…"
+ },
+ {
+  "en": "User answer requested",
+  "de": "Antwort des Nutzers angefordert"
+ }
+]

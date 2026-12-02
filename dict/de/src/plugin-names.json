@@ -1,0 +1,14 @@
+[
+ {"en": "Agent Annotations", "de": "Agent-Annotationen"},
+ {"en": "Browser Automation", "de": "Browser-Automatisierung"},
+ {"en": "PDF preview", "de": "PDF-Vorschau"},
+ {"en": "Theme Preview", "de": "Theme-Vorschau"},
+ {"en": "GitHub PR Status", "de": "GitHub-PR-Status"},
+ {"en": "Plugin API Tester", "de": "Plugin-API-Tester"},
+ {"en": "Plugin API Tester is active", "de": "Plugin-API-Tester ist aktiv"},
+ {"en": "Modal Sandbox [Experimental]", "de": "Modal Sandbox [Experimentell]"},
+ {"en": "Enable Keep Awake", "de": "„Wach halten“ aktivieren"},
+ {"en": "Disable Keep Awake", "de": "„Wach halten“ deaktivieren"},
+ {"en": "Show or replace the Keep Awake host selection", "de": "Hostauswahl von „Wach halten“ anzeigen oder ersetzen"},
+ {"en": "Show whether Keep Awake is enabled and which hosts it uses", "de": "Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet"}
+]

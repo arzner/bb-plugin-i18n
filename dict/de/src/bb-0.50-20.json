@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Choose automatic activation, BB's viewer, or a specific plugin on this device.",
+  "de": "Wähle automatische Aktivierung, den Viewer von BB oder ein bestimmtes Plugin auf diesem Gerät."
+ },
+ {
+  "en": "Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected.",
+  "de": "Wähle Dienste für Thread-Titel, Commit-Nachrichten und Spracheingabe. „Automatisch“ bevorzugt bb cloud, danach andere verfügbare Dienste. Ein von dir gewählter Dienst bleibt ausgewählt."
+ },
+ {
+  "en": "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there.",
+  "de": "Wähle die Rechner, auf denen sie installiert werden sollen. Jeder erhält die Skills in ~/.agents/skills und ~/.claude/skills; vorhandene Kopien werden ersetzt."
+ },
+ {
+  "en": "Choose which agents you use in BB. Drag to reorder them in provider pickers.",
+  "de": "Wähle, welche Agents du in BB verwendest. Ziehe sie, um ihre Reihenfolge in den Anbieterauswahlen zu ändern."
+ },
+ {
+  "en": "Click a shortcut, then press its new keys. Changes sync to every bb window.",
+  "de": "Klicke auf ein Tastenkürzel und drücke dann die neuen Tasten. Änderungen werden mit jedem bb-Fenster synchronisiert."
+ },
+ {
+  "en": "Collapse finished turns",
+  "de": "Abgeschlossene Runden einklappen"
+ },
+ {
+  "en": "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain.",
+  "de": "CPU-Profile und detaillierte Leistungsprotokolle erfassen, solange der Server mit --perf-diagnostics gestartet wurde. Ausschalten beendet die Erfassung; gespeicherte Profile bleiben erhalten."
+ },
+ {
+  "en": "Command line",
+  "de": "Kommandozeile"
+ },
+ {
+  "en": "Commits say “bb: automated commit”.",
+  "de": "Commits heißen „bb: automated commit“."
+ },
+ {
+  "en": "Compact before resuming expired sessions",
+  "de": "Vor dem Fortsetzen abgelaufener Sitzungen komprimieren"
+ },
+ {
+  "en": "Compare on GitHub",
+  "de": "Auf GitHub vergleichen"
+ },
+ {
+  "en": "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills.",
+  "de": "Verbinde einen Rechner, um sie in ~/.agents/skills und ~/.claude/skills zu installieren."
+ },
+ {
+  "en": "Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access.",
+  "de": "Verbinde diesen Browser mit bb auf diesem Gerät, damit er installierte Editoren finden kann. bb kontaktiert den lokalen Helfer erst, nachdem du „Aktivieren“ gewählt hast; dein Browser fragt eventuell nach Zugriff auf das lokale Netzwerk."
+ },
+ {
+  "en": "Copy on select",
+  "de": "Beim Auswählen kopieren"
+ },
+ {
+  "en": "Copy recent writes into bb's database files on a background thread instead of during a save, so heavy writing doesn't pause the server. Applies immediately.",
+  "de": "Neue Schreibvorgänge in einem Hintergrund-Thread statt beim Speichern in die Datenbankdateien von bb übernehmen, damit viel Schreiben den Server nicht anhält. Gilt sofort."
+ },
+ {
+  "en": "Copy the upgrade command",
+  "de": "Upgrade-Befehl kopieren"
+ },
+ {
+  "en": "Could not change provider availability.",
+  "de": "Die Verfügbarkeit des Anbieters konnte nicht geändert werden."
+ },
+ {
+  "en": "Could not check installed browsers.",
+  "de": "Installierte Browser konnten nicht geprüft werden."
+ },
+ {
+  "en": "Couldn't check for updates",
+  "de": "Updates konnten nicht geprüft werden"
+ },
+ {
+  "en": "Couldn't check npm for a newer release.",
+  "de": "npm konnte nicht auf ein neueres Release geprüft werden."
+ },
+ {
+  "en": "Couldn't copy upgrade command",
+  "de": "Upgrade-Befehl konnte nicht kopiert werden"
+ },
+ {
+  "en": "Couldn't determine the latest desktop release.",
+  "de": "Das neueste Desktop-Release ließ sich nicht ermitteln."
+ },
+ {
+  "en": "Couldn't load the changelog.",
+  "de": "Der Changelog konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't remove app link approval",
+  "de": "Freigabe für den App-Link konnte nicht entfernt werden"
+ },
+ {
+  "en": "Custom environments, machine plugins, and browser control",
+  "de": "Eigene Umgebungen, Rechner-Plugins und Browsersteuerung"
+ },
+ {
+  "en": "Customizable navigation, new and improved ACP support, and diff review",
+  "de": "Anpassbare Navigation, neue und verbesserte ACP-Unterstützung und Diff-Review"
+ },
+ {
+  "en": "Default shortcut",
+  "de": "Standard-Tastenkürzel"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "de": "Standard-Tastenkürzel nicht belegt: wird auch verwendet von"
+ },
+ {
+  "en": "Default shortcuts",
+  "de": "Standard-Tastenkürzel"
+ },
+ {
+  "en": "Default:",
+  "de": "Standard:"
+ },
+ {
+  "en": "Defaults:",
+  "de": "Standards:"
+ },
+ {
+  "en": "Desktop",
+  "de": "Desktop"
+ },
+ {
+  "en": "Desktop updates haven't been checked yet.",
+  "de": "Desktop-Updates wurden noch nicht geprüft."
+ },
+ {
+  "en": "Diff filtering, safer archiving, and plugin safe mode",
+  "de": "Diff-Filter, sichereres Archivieren und Plugin-Sicherheitsmodus"
+ },
+ {
+  "en": "Direct download for Android phones",
+  "de": "Direkter Download für Android-Handys"
+ },
+ {
+  "en": "Directory default",
+  "de": "Verzeichnis-Standard"
+ },
+ {
+  "en": "Disconnected",
+  "de": "Getrennt"
+ },
+ {
+  "en": "Don't show a system notification for a thread that is open in a visible, focused bb window or tab. Other threads, and the same thread in a window you're not using, still notify.",
+  "de": "Keine Systembenachrichtigung für einen Thread anzeigen, der in einem sichtbaren, fokussierten bb-Fenster oder Tab geöffnet ist. Andere Threads und derselbe Thread in einem Fenster, das du gerade nicht nutzt, benachrichtigen weiterhin."
+ },
+ {
+  "en": "Download Android APK",
+  "de": "Android-APK herunterladen"
+ },
+ {
+  "en": "Download failed",
+  "de": "Download fehlgeschlagen"
+ },
+ {
+  "en": "Download size",
+  "de": "Downloadgröße"
+ },
+ {
+  "en": "Download the APK and open it on your phone to install. Allow installation from your browser if prompted.",
+  "de": "Lade die APK herunter und öffne sie zum Installieren auf deinem Handy. Erlaube bei Nachfrage die Installation aus deinem Browser."
+ },
+ {
+  "en": "Download the update and restart bb",
+  "de": "Update herunterladen und bb neu starten"
+ },
+ {
+  "en": "Drag to reorder.",
+  "de": "Zum Umsortieren ziehen."
+ },
+ {
+  "en": "Earlier messages stay in the thread for you to read. The agent doesn't see them.",
+  "de": "Frühere Nachrichten bleiben zum Lesen im Thread. Der Agent sieht sie nicht."
+ },
+ {
+  "en": "Early features that are off by default. Opt in to try them.",
+  "de": "Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren."
+ },
+ {
+  "en": "Enabling…",
+  "de": "Wird aktiviert…"
+ },
+ {
+  "en": "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run.",
+  "de": "Enter fügt eine Nachfrage hinzu, die läuft, sobald der Agent stoppt. Command+Enter (Ctrl+Enter unter Windows und Linux) lenkt den Lauf."
+ },
+ {
+  "en": "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later.",
+  "de": "Enter lenkt den Lauf sofort. Command+Enter (Ctrl+Enter unter Windows und Linux) fügt eine Nachfrage für später hinzu."
+ },
+ {
+  "en": "Extensions Page and Plugin Marketplaces",
+  "de": "Erweiterungsseite und Plugin-Marktplätze"
+ },
+ {
+  "en": "Failed to connect to bb on this device",
+  "de": "Verbindung zu bb auf diesem Gerät fehlgeschlagen"
+ },
+ {
+  "en": "Faster large threads and a long list of fixes",
+  "de": "Schnellere große Threads und eine lange Liste von Fehlerbehebungen"
+ },
+ {
+  "en": "Faster loading, lighter live updates, and a long list of fixes",
+  "de": "Schnelleres Laden, leichtere Live-Updates und eine lange Liste von Fehlerbehebungen"
+ },
+ {
+  "en": "Faster styles inside plugins",
+  "de": "Schnellere Styles in Plugins"
+ },
+ {
+  "en": "File default",
+  "de": "Datei-Standard"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "de": "Dateieditor, Schnellpalette und Agent-Anbieter"
+ },
+ {
+  "en": "Find and restore archived threads from across your projects.",
+  "de": "Archivierte Threads aus all deinen Projekten finden und wiederherstellen."
+ },
+ {
+  "en": "Fixes and improvements",
+  "de": "Fehlerbehebungen und Verbesserungen"
+ },
+ {
+  "en": "Fresher models, cross-provider questions",
+  "de": "Neuere Modelle, Fragen über Anbieter hinweg"
+ },
+ {
+  "en": "Full changelog",
+  "de": "Vollständiger Changelog"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "de": "Festplattenvollzugriff ist noch aus. macOS verlangt eventuell, BB zu beenden und wieder zu öffnen, bevor die Freigabe greift."
+ },
+ {
+  "en": "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.",
+  "de": "Neue Experimente früher standardmäßig aktiviert bekommen und uns helfen, Funktionen zu testen, bevor sie alle erreichen. Jederzeit abschaltbar; Experimente, die du selbst umschaltest, behalten deine Wahl."
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "de": "Der Zugang über Google Play wird noch geprüft. Schau bis dahin hier nach Updates."
+ },
+ {
+  "en": "Grant access…",
+  "de": "Zugriff gewähren…"
+ },
+ {
+  "en": "Hide machines",
+  "de": "Rechner ausblenden"
+ },
+ {
+  "en": "Hide the custom models from config.json in every model picker, so a screen share does not show them.",
+  "de": "Die eigenen Modelle aus config.json in jeder Modellauswahl ausblenden, damit sie bei einer Bildschirmfreigabe nicht zu sehen sind."
+ },
+ {
+  "en": "Hides the microphone.",
+  "de": "Blendet das Mikrofon aus."
+ },
+ {
+  "en": "How machines connect",
+  "de": "Wie sich Rechner verbinden"
+ },
+ {
+  "en": "I've quit it",
+  "de": "Ich habe es beendet"
+ },
+ {
+  "en": "I've turned it on",
+  "de": "Ich habe es eingeschaltet"
+ },
+ {
+  "en": "Import…",
+  "de": "Importieren…"
+ },
+ {
+  "en": "Install bb CLI skills",
+  "de": "Skills der bb CLI installieren"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "de": "Installiere die bb CLI für die Nutzung außerhalb von bb. Du kannst bb dann aus jedem Terminal steuern, ebenso Agents außerhalb von bb wie Claude Code oder Codex. Threads in bb haben sie bereits."
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "de": "Installiere sie in ~/.agents/skills und ~/.claude/skills, damit Agents außerhalb von bb die bb CLI verwenden können."
+ },
+ {
+  "en": "Installed:",
+  "de": "Installiert:"
+ },
+ {
+  "en": "Interface",
+  "de": "Oberfläche"
+ },
+ {
+  "en": "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+  "de": "Sein Katalog und die zwischengespeicherten Symbole werden gelöscht. Daraus installierte Plugins laufen als Direktinstallationen weiter und suchen weiterhin in ihrer gespeicherten Quelle nach Updates."
+ },
+ {
+  "en": "Join Discord",
+  "de": "Discord beitreten"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "de": "iOS-TestFlight beitreten"
+ },
+ {
+  "en": "Join the server for support, feedback, and announcements.",
+  "de": "Tritt dem Server bei für Support, Feedback und Ankündigungen."
+ },
+ {
+  "en": "July 14, 2026",
+  "de": "14. Juli 2026"
+ },
+ {
+  "en": "July 17, 2026",
+  "de": "17. Juli 2026"
+ },
+ {
+  "en": "July 21, 2026",
+  "de": "21. Juli 2026"
+ },
+ {
+  "en": "July 28, 2026",
+  "de": "28. Juli 2026"
+ },
+ {
+  "en": "July 9, 2026",
+  "de": "9. Juli 2026"
+ },
+ {
+  "en": "Keep bb responsive when agents saturate the CPU. Agent processes, setup and teardown scripts, and the builds and tests they launch run at a lower CPU priority; on macOS the bb server and machine daemon also get app-level scheduling. Terminals keep normal priority. Turning it on or off takes effect after restarting bb, including restarts for updates.",
+  "de": "bb bleibt reaktionsfähig, auch wenn Agents die CPU auslasten. Agent-Prozesse, Einrichtungs- und Abbauskripte sowie die von ihnen gestarteten Builds und Tests laufen mit niedrigerer CPU-Priorität; unter macOS erhalten bb-Server und Rechner-Daemon zusätzlich App-Scheduling. Terminals behalten die normale Priorität. Ein- oder Ausschalten wirkt nach einem Neustart von bb, auch bei Neustarts für Updates."
+ },
+ {
+  "en": "Keep machines connected through network drops",
+  "de": "Rechner bei Netzwerkabbrüchen verbunden halten"
+ },
+ {
+  "en": "Keyboard shortcuts",
+  "de": "Tastenkürzel"
+ },
+ {
+  "en": "Last update failed",
+  "de": "Letztes Update fehlgeschlagen"
+ },
+ {
+  "en": "Links",
+  "de": "Links"
+ },
+ {
+  "en": "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
+  "de": "Plugins mit Updates auf der Seite „Updates“ auflisten, einzeln oder alle auf einmal aktualisieren und im Update-Badge der Seitenleiste mitzählen."
+ },
+ {
+  "en": "Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload.",
+  "de": "Das Stylesheet jedes Plugins separat laden, damit der Browser es in der Oberfläche anderer Plugins wie Seitenleiste und Eingabefeld überspringen kann; das macht Style-Updates dort günstiger. bb markiert Plugin-Oberflächen, die ein Plugin auf die alte Art gekennzeichnet hat, damit ihre Styles weiter greifen. Wirkt nach einem Neuladen."
+ },
+ {
+  "en": "Load microphones",
+  "de": "Mikrofone laden"
+ },
+ {
+  "en": "Loading microphones.",
+  "de": "Mikrofone werden geladen."
+ },
+ {
+  "en": "Loading providers…",
+  "de": "Anbieter werden geladen…"
+ },
+ {
+  "en": "Loading the changelog…",
+  "de": "Changelog wird geladen…"
+ },
+ {
+  "en": "Local editor integration",
+  "de": "Integration lokaler Editoren"
+ },
+ {
+  "en": "Lower agent CPU priority",
+  "de": "Niedrigere CPU-Priorität für Agents"
+ },
+ {
+  "en": "Marketplace refreshed",
+  "de": "Marktplatz aktualisiert"
+ },
+ {
+  "en": "Marketplace removed",
+  "de": "Marktplatz entfernt"
+ },
+ {
+  "en": "Marketplace source",
+  "de": "Quelle des Marktplatzes"
+ },
+ {
+  "en": "Marketplace subdirectory",
+  "de": "Unterverzeichnis des Marktplatzes"
+ },
+ {
+  "en": "MB",
+  "de": "MB"
+ },
+ {
+  "en": "MCP server, bb CLI install, and Settings search",
+  "de": "MCP-Server, Installation der bb CLI und Suche in den Einstellungen"
+ },
+ {
+  "en": "Mobile app downloads",
+  "de": "Downloads der mobilen App"
+ },
+ {
+  "en": "More agents, more models, redesigned Settings",
+  "de": "Mehr Agents, mehr Modelle, neu gestaltete Einstellungen"
+ },
+ {
+  "en": "More update options",
+  "de": "Weitere Update-Optionen"
+ },
+ {
+  "en": "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server.",
+  "de": "Den bb-Server unter Einstellungen → Rechner auf einen anderen Rechner umziehen und Serverdaten mit bb server exportieren oder importieren."
+ },
+ {
+  "en": "Multi-machine workflows and bb Connect",
+  "de": "Workflows über mehrere Rechner und bb Connect"
+ },
+ {
+  "en": "Native Windows support, service tiers, and faster conversations",
+  "de": "Native Windows-Unterstützung, Service-Stufen und schnellere Unterhaltungen"
+ },
+ {
+  "en": "Navigation rail, reusable prompts, and notification controls",
+  "de": "Navigationsleiste, wiederverwendbare Prompts und Steuerung der Benachrichtigungen"
+ },
+ {
+  "en": "Never refreshed",
+  "de": "Nie aktualisiert"
+ },
+ {
+  "en": "No apps are always allowed.",
+  "de": "Keine Apps sind immer erlaubt."
+ },
+ {
+  "en": "No archived threads match these filters.",
+  "de": "Keine archivierten Threads passen zu diesen Filtern."
+ },
+ {
+  "en": "No archived threads match your search.",
+  "de": "Keine archivierten Threads passen zu deiner Suche."
+ },
+ {
+  "en": "No installed plugins track updates.",
+  "de": "Kein installiertes Plugin verfolgt Updates."
+ },
+ {
+  "en": "No machines available.",
+  "de": "Keine Rechner verfügbar."
+ },
+ {
+  "en": "No machines yet.",
+  "de": "Noch keine Rechner."
+ },
+ {
+  "en": "No prefix",
+  "de": "Kein Präfix"
+ },
+ {
+  "en": "No providers available. Install a provider plugin in Settings → Plugins.",
+  "de": "Keine Anbieter verfügbar. Installiere ein Anbieter-Plugin unter Einstellungen → Plugins."
+ },
+ {
+  "en": "No shortcuts match “",
+  "de": "Keine Tastenkürzel passen zu „"
+ },
+ {
+  "en": "No supported browsers were found on this machine.",
+  "de": "Auf diesem Rechner wurden keine unterstützten Browser gefunden."
+ },
+ {
+  "en": "Nothing bb ships is ready right now.",
+  "de": "Nichts, was bb mitliefert, ist gerade bereit."
+ },
+ {
+  "en": "Nothing is ready, so bb falls back.",
+  "de": "Nichts ist bereit, daher weicht bb aus."
+ },
+ {
+  "en": "Nothing to update for 1 plugin.",
+  "de": "Nichts zu aktualisieren für 1 Plugin."
+ },
+ {
+  "en": "Official",
+  "de": "Offiziell"
+ },
+ {
+  "en": "Only available in the BB desktop app.",
+  "de": "Nur in der BB-Desktop-App verfügbar."
+ },
+ {
+  "en": "Open System Settings",
+  "de": "Systemeinstellungen öffnen"
+ },
+ {
+  "en": "Open web links inside bb.",
+  "de": "Weblinks innerhalb von bb öffnen."
+ },
+ {
+  "en": "Out of date",
+  "de": "Veraltet"
+ },
+ {
+  "en": "Plugin commands",
+  "de": "Plugin-Befehle"
+ },
+ {
+  "en": "Plugin updates",
+  "de": "Plugin-Updates"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "de": "Das bevorzugte Mikrofon ist getrennt. Bis es sich wieder verbindet, wird ein anderer Eingang verwendet."
+ },
+ {
+  "en": "Press a non-modifier key.",
+  "de": "Drücke eine Taste, die keine Sondertaste ist."
+ },
+ {
+  "en": "Press keys",
+  "de": "Tasten drücken"
+ },
+ {
+  "en": "Privacy & diagnostics",
+  "de": "Datenschutz & Diagnose"
+ },
+ {
+  "en": "Quieter updates and safer approvals",
+  "de": "Leisere Updates und sicherere Freigaben"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "de": "Cookies werden gelesen und entschlüsselt. macOS fragt eventuell nach Zugriff auf den Schlüsselbund."
+ },
+ {
+  "en": "Recheck",
+  "de": "Erneut prüfen"
+ },
+ {
+  "en": "Refreshing the marketplace failed",
+  "de": "Aktualisieren des Marktplatzes fehlgeschlagen"
+ },
+ {
+  "en": "Relaunch",
+  "de": "Neu starten"
+ },
+ {
+  "en": "Relaunch bb to finish updating",
+  "de": "bb neu starten, um das Update abzuschließen"
+ },
+ {
+  "en": "Relaunch failed",
+  "de": "Neustart fehlgeschlagen"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "de": "Release-Details sind nicht verfügbar. Du kannst die APK trotzdem herunterladen."
+ },
+ {
+  "en": "Removing the marketplace failed",
+  "de": "Entfernen des Marktplatzes fehlgeschlagen"
+ },
+ {
+  "en": "Removing…",
+  "de": "Wird entfernt…"
+ },
+ {
+  "en": "Replace binding",
+  "de": "Belegung ersetzen"
+ },
+ {
+  "en": "Reset all",
+  "de": "Alle zurücksetzen"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "de": "bb automatisch neu starten und aktualisieren"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "de": "Den Server automatisch neu starten und aktualisieren"
+ }
+]

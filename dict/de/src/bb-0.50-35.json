@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Customize list",
+  "de": "Liste anpassen"
+ },
+ {
+  "en": "Empty",
+  "de": "Leer"
+ },
+ {
+  "en": "Empty projects",
+  "de": "Leere Projekte"
+ },
+ {
+  "en": "Environment actions",
+  "de": "Aktionen für die Umgebung"
+ },
+ {
+  "en": "Environment ids whose rows are collapsed.",
+  "de": "IDs der Umgebungen, deren Zeilen eingeklappt sind."
+ },
+ {
+  "en": "Environment name",
+  "de": "Name der Umgebung"
+ },
+ {
+  "en": "Failed to create section.",
+  "de": "Abschnitt konnte nicht erstellt werden."
+ },
+ {
+  "en": "Failed to move thread.",
+  "de": "Thread konnte nicht verschoben werden."
+ },
+ {
+  "en": "Failed to move threads.",
+  "de": "Threads konnten nicht verschoben werden."
+ },
+ {
+  "en": "Failed to remove section.",
+  "de": "Abschnitt konnte nicht entfernt werden."
+ },
+ {
+  "en": "Failed to reorder pinned thread.",
+  "de": "Reihenfolge des angehefteten Threads konnte nicht geändert werden."
+ },
+ {
+  "en": "Failed to unpin and move thread.",
+  "de": "Thread konnte nicht gelöst und verschoben werden."
+ },
+ {
+  "en": "Groups",
+  "de": "Gruppen"
+ },
+ {
+  "en": "Hide from list",
+  "de": "Aus der Liste ausblenden"
+ },
+ {
+  "en": "Hide from sidebar",
+  "de": "Aus der Seitenleiste ausblenden"
+ },
+ {
+  "en": "How the list groups threads: by project, chronologically with custom sections, or by machine.",
+  "de": "Wie die Liste Threads gruppiert: nach Projekt, chronologisch mit eigenen Abschnitten oder nach Rechner."
+ },
+ {
+  "en": "In another project",
+  "de": "In einem anderen Projekt"
+ },
+ {
+  "en": "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.",
+  "de": "Threads mit Ungelesen-Punkt über den übrigen anzeigen, wobei die gewählte Sortierung innerhalb jeder Gruppe erhalten bleibt. Der geöffnete Thread behält seinen Platz, bis ein anderer Thread geöffnet wird."
+ },
+ {
+  "en": "Load more archived threads",
+  "de": "Weitere archivierte Threads laden"
+ },
+ {
+  "en": "Machine ids whose rows are collapsed.",
+  "de": "IDs der Rechner, deren Zeilen eingeklappt sind."
+ },
+ {
+  "en": "Metadata",
+  "de": "Metadaten"
+ },
+ {
+  "en": "Move to section",
+  "de": "In Abschnitt verschieben"
+ },
+ {
+  "en": "New section",
+  "de": "Neuer Abschnitt"
+ },
+ {
+  "en": "No machine",
+  "de": "Kein Rechner"
+ },
+ {
+  "en": "Organize",
+  "de": "Ordnen"
+ },
+ {
+  "en": "Pinned threads, custom sections, projects, machines, and nested threads.",
+  "de": "Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads."
+ },
+ {
+  "en": "Project ids whose rows are collapsed.",
+  "de": "IDs der Projekte, deren Zeilen eingeklappt sind."
+ },
+ {
+  "en": "Project name",
+  "de": "Projektname"
+ },
+ {
+  "en": "Provider icons",
+  "de": "Anbietersymbole"
+ },
+ {
+  "en": "Remove section",
+  "de": "Abschnitt entfernen"
+ },
+ {
+  "en": "Remove section?",
+  "de": "Abschnitt entfernen?"
+ },
+ {
+  "en": "Retry loading",
+  "de": "Erneut laden"
+ },
+ {
+  "en": "Row actions",
+  "de": "Zeilenaktionen"
+ },
+ {
+  "en": "Rows",
+  "de": "Zeilen"
+ },
+ {
+  "en": "Section name",
+  "de": "Name des Abschnitts"
+ },
+ {
+  "en": "Section name already exists.",
+  "de": "Ein Abschnitt mit diesem Namen existiert bereits."
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "de": "Der Name des Abschnitts darf nicht leer sein."
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "de": "Das Anbietersymbol des Agents vor dem Titel jedes Threads anzeigen."
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "de": "Plugin-Metadaten wie den Status des Pull Requests in jeder Thread-Zeile anzeigen."
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "de": "Projektgruppen ohne sichtbare Threads anzeigen, wenn nach Projekt geordnet wird."
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "de": "Sortierfeld für die chronologische Ordnung."
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "de": "Das Projekt und seine Threads werden aus bb entfernt. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "de": "IDs der Threads, deren Unter-Threads eingeklappt sind."
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "de": "In der Liste angezeigte Thread-Zustände: aktiv, archiviert oder beides. Mindestens einer ist erforderlich."
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "de": "Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben."
+ },
+ {
+  "en": "Threads unavailable",
+  "de": "Threads nicht verfügbar"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "de": "Reihenfolge der obersten Ebene bei Ordnung nach Rechner."
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "de": "Reihenfolge der obersten Ebene bei Ordnung nach Projekt."
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "de": "Reihenfolge der obersten Ebene bei chronologischer Ordnung."
+ },
+ {
+  "en": "Unknown machine",
+  "de": "Unbekannter Rechner"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "de": "Ob benachbarte Threads mit gemeinsamem Worktree zu einer Zeile zusammengefasst werden. auto gruppiert sie in jeder Ordnung außer der chronologischen."
+ },
+ {
+  "en": "Worktree group",
+  "de": "Worktree-Gruppe"
+ },
+ {
+  "en": "Active workflows",
+  "de": "Aktive Workflows"
+ },
+ {
+  "en": "Agent calls",
+  "de": "Agent-Aufrufe"
+ },
+ {
+  "en": "Cache hits",
+  "de": "Cache-Treffer"
+ },
+ {
+  "en": "Could not refresh:",
+  "de": "Aktualisierung fehlgeschlagen:"
+ },
+ {
+  "en": "No workflow runs were found for this thread.",
+  "de": "Für diesen Thread wurden keine Workflow-Läufe gefunden."
+ },
+ {
+  "en": "Not started",
+  "de": "Nicht gestartet"
+ },
+ {
+  "en": "Open in right panel",
+  "de": "Im rechten Bereich öffnen"
+ },
+ {
+  "en": "Other work",
+  "de": "Andere Arbeit"
+ },
+ {
+  "en": "Phases",
+  "de": "Phasen"
+ },
+ {
+  "en": "Result",
+  "de": "Ergebnis"
+ },
+ {
+  "en": "Run details",
+  "de": "Details des Laufs"
+ },
+ {
+  "en": "Started",
+  "de": "Gestartet"
+ },
+ {
+  "en": "Stop workflow",
+  "de": "Workflow stoppen"
+ },
+ {
+  "en": "Stopping…",
+  "de": "Wird gestoppt…"
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "de": "Dieser Workflow-Bereich hat ungültige Laufparameter."
+ },
+ {
+  "en": "Workflow run",
+  "de": "Workflow-Lauf"
+ },
+ {
+  "en": "Workflow run not found.",
+  "de": "Workflow-Lauf nicht gefunden."
+ },
+ {
+  "en": "Claude account",
+  "de": "Claude-Konto"
+ },
+ {
+  "en": "Claude API key",
+  "de": "Claude-API-Schlüssel"
+ },
+ {
+  "en": "Code expired, start again.",
+  "de": "Code abgelaufen, beginne neu."
+ },
+ {
+  "en": "Codex account",
+  "de": "Codex-Konto"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "de": "Das Codex-Konto konnte nicht gespeichert werden. Beginne neu."
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "de": "Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu."
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "de": "Die Codex-Autorisierung wurde abgelehnt. Beginne neu."
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "de": "Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu."
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "de": "Anmeldesitzung nicht gefunden. Beginne neu."
+ },
+ {
+  "en": "Proxied",
+  "de": "Über Proxy"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "de": "Über den Account-Pooler-Hub geleitet"
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "de": "Das aktuelle Account-Pooler-Konto ist vorübergehend durch ein Ratenlimit eingeschränkt."
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "de": "Das vorherige Token funktioniert noch zehn Minuten. Tokens werden nie ausgegeben."
+ },
+ {
+  "en": "Browser annotations",
+  "de": "Browser-Annotationen"
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "de": "Wie lange eine Fragekarte geöffnet bleibt und auf deine Antwort wartet."
+ },
+ {
+  "en": "Question timeout",
+  "de": "Zeitlimit für Fragen"
+ },
+ {
+  "en": "Asked a question",
+  "de": "Hat eine Frage gestellt"
+ },
+ {
+  "en": "Asking a question",
+  "de": "Stellt eine Frage"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "de": "bb cloud schreibt Thread-Titel und Commit-Nachrichten und transkribiert Spracheingaben für angemeldete bb-Konten. Es ist standardmäßig an; schalte es mit `bb ai off` aus. Welche Aufgaben es verwenden, wählst du mit `bb settings ai-services set`."
+ },
+ {
+  "en": "BB CLI skill",
+  "de": "BB-CLI-Skill"
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "de": "BB-Plugins und SDK-Erweiterungen erstellen und ändern."
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "de": "BB-Skills erstellen und verbessern."
+ },
+ {
+  "en": "Enable bundled skills",
+  "de": "Mitgelieferte Skills aktivieren"
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "de": "BB über die CLI untersuchen und verwalten."
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "de": "Die ausgewählten Skills von BB guide für Agents verfügbar machen."
+ },
+ {
+  "en": "Plugin authoring skill",
+  "de": "Skill zum Erstellen von Plugins"
+ },
+ {
+  "en": "Plugin submission skill",
+  "de": "Skill zum Einreichen von Plugins"
+ },
+ {
+  "en": "Prepare and submit a BB plugin to the Community marketplace.",
+  "de": "Ein BB-Plugin für den Community-Marktplatz vorbereiten und einreichen."
+ },
+ {
+  "en": "Send BB introduction",
+  "de": "BB-Einführung senden"
+ },
+ {
+  "en": "Skill creator skill",
+  "de": "Skill zum Erstellen von Skills"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "de": "Agents über die BB CLI, Threads und klickbare Links informieren. Gilt für neue Agent-Sitzungen."
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "de": "Ein Limit hält neue Runden in der Warteschlange, bis ein laufender Thread untätig wird. Das automatische Host-Limit ist ein Thread pro verfügbarem Prozessor."
+ },
+ {
+  "en": "Reach this bb at its next address (beta)",
+  "de": "Dieses bb unter seiner next-Adresse erreichen (Beta)"
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "de": "Dieses bb unter seiner getbb.app-Adresse erreichbar halten, solange es bei deinem bb-Konto angemeldet ist. Beim Ausschalten bleibt das Konto angemeldet."
+ },
+ {
+  "en": "Remote access",
+  "de": "Fernzugriff"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "de": "Agents über den Fernzugriff informieren"
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "de": "Eine private getbb.app-Adresse verwenden."
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "de": "Wenn du BB aus der Ferne verwendest, Agents anweisen, Server über Connect freizugeben. Gilt für neue Agent-Sitzungen."
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "de": "Gib Agents zusätzliche Anweisungen und Kontext für Aufgaben auf diesem bb-Host."
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "de": "Der Text wird an die Anweisungen angehängt, die bb jedem Agent auf diesem Host bereits gibt."
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "de": "Einen isolierten Git-Worktree für deine Änderungen erstellen."
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "de": "Im entfernten Worktree war kein Branch ausgecheckt, daher gibt es keinen Branch, auf dem er wiederhergestellt werden kann."
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "de": "Eine Sandbox in deinem Modal-Konto erstellen."
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "de": "Debug-Sandboxes sind kurzlebig: Das gespeicherte Image läuft 30 Minuten lang, ohne Secrets des Rechners."
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "de": "Nach Inaktivität in den Ruhezustand (Minuten)"
+ },
+ {
+  "en": "Modal app name",
+  "de": "Name der Modal-App"
+ },
+ {
+  "en": "Modal token id",
+  "de": "Modal-Token-ID"
+ },
+ {
+  "en": "Modal token secret",
+  "de": "Modal-Token-Secret"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "de": "Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter."
+ },
+ {
+  "en": "The app name must not be blank.",
+  "de": "Der Name der App darf nicht leer sein."
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "de": "Die Modal-App, in der die Sandboxes erstellt werden."
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "de": "Die Token-ID-Hälfte eines Modal-API-Tokens (modal token new schreibt eines nach ~/.modal.toml)."
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "de": "Die Token-Secret-Hälfte desselben Modal-API-Tokens."
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "de": "Ein persönliches Verzeichnis ohne Projekt erstellen."
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "de": "Im entfernten Arbeitsbereich war kein Branch ausgecheckt, daher gibt es keinen Branch, auf dem er wiederhergestellt werden kann."
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "de": "In einem Projekt-Checkout auf diesem Rechner arbeiten."
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "de": "Führt git auf dem Rechner der Umgebung aus. Markiere Dateien als angesehen, so wie im Tab „Diff“."
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "de": "Geänderte Dateien und die Merge-Basis über dem Eingabefeld anzeigen."
+ },
+ {
+  "en": "Show Commit button",
+  "de": "Commit-Schaltfläche anzeigen"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "de": "„Commit“ in der Kopfzeile des Threads und im Aktionsmenü anzeigen."
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "de": "Git-Änderungen über dem Eingabefeld anzeigen"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "de": "Pull Request über dem Eingabefeld anzeigen"
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "de": "Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen."
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "de": "Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird."
+ },
+ {
+  "en": "Default BB project",
+  "de": "Standard-BB-Projekt"
+ },
+ {
+  "en": "Extra repositories",
+  "de": "Zusätzliche Repositorys"
+ },
+ {
+  "en": "GitHub issues",
+  "de": "GitHub-Issues"
+ },
+ {
+  "en": "GitHub pull requests",
+  "de": "GitHub-Pull-Requests"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "de": "Verfolgte Repositorys stammen aus den GitHub-Remotes der verknüpften Projekte sowie der Einstellung extraRepos."
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "de": "Wo Agent-Threads für Repositorys starten, die keinem BB-Projekt zugeordnet sind."
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "de": "„Wach halten“ verhindert, dass ausgewählte macOS- oder Windows-Hosts bei Inaktivität in den Ruhezustand gehen, solange bb läuft."
+ },
+ {
+  "en": "Method not allowed.",
+  "de": "Methode nicht erlaubt."
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "de": "Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über dein bb-Konto an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse direkt verwenden."
+ },
+ {
+  "en": "This file is not text",
+  "de": "Diese Datei ist keine Textdatei"
+ },
+ {
+  "en": "Compacted context",
+  "de": "Kontext komprimiert"
+ },
+ {
+  "en": "Compacting context",
+  "de": "Kontext wird komprimiert"
+ },
+ {
+  "en": "Context compaction skipped",
+  "de": "Komprimierung des Kontexts übersprungen"
+ },
+ {
+  "en": "Deleted file",
+  "de": "Datei gelöscht"
+ },
+ {
+  "en": "Deleting file",
+  "de": "Löscht Datei"
+ },
+ {
+  "en": "Deleting files",
+  "de": "Löscht Dateien"
+ },
+ {
+  "en": "Edited file",
+  "de": "Datei bearbeitet"
+ }
+]

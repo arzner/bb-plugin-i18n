@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Open split thread 6",
+  "de": "Geteilten Thread 6 öffnen"
+ },
+ {
+  "en": "Open split thread 7",
+  "de": "Geteilten Thread 7 öffnen"
+ },
+ {
+  "en": "Open split thread 8",
+  "de": "Geteilten Thread 8 öffnen"
+ },
+ {
+  "en": "Open split thread 9",
+  "de": "Geteilten Thread 9 öffnen"
+ },
+ {
+  "en": "Open Tasks details",
+  "de": "Details zu Tasks öffnen"
+ },
+ {
+  "en": "Open the desktop log viewer for the bb server and host daemon.",
+  "de": "Den Desktop-Protokollbetrachter für den bb-Server und den Host-Daemon öffnen."
+ },
+ {
+  "en": "Open thread 1",
+  "de": "Thread 1 öffnen"
+ },
+ {
+  "en": "Open thread 2",
+  "de": "Thread 2 öffnen"
+ },
+ {
+  "en": "Open thread 3",
+  "de": "Thread 3 öffnen"
+ },
+ {
+  "en": "Open thread 4",
+  "de": "Thread 4 öffnen"
+ },
+ {
+  "en": "Open thread 5",
+  "de": "Thread 5 öffnen"
+ },
+ {
+  "en": "Open thread 6",
+  "de": "Thread 6 öffnen"
+ },
+ {
+  "en": "Open thread 7",
+  "de": "Thread 7 öffnen"
+ },
+ {
+  "en": "Open thread 8",
+  "de": "Thread 8 öffnen"
+ },
+ {
+  "en": "Open thread 9",
+  "de": "Thread 9 öffnen"
+ },
+ {
+  "en": "Open visible sidebar thread 1.",
+  "de": "Sichtbaren Thread 1 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 2.",
+  "de": "Sichtbaren Thread 2 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 3.",
+  "de": "Sichtbaren Thread 3 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 4.",
+  "de": "Sichtbaren Thread 4 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 5.",
+  "de": "Sichtbaren Thread 5 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 6.",
+  "de": "Sichtbaren Thread 6 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 7.",
+  "de": "Sichtbaren Thread 7 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 8.",
+  "de": "Sichtbaren Thread 8 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open visible sidebar thread 9.",
+  "de": "Sichtbaren Thread 9 der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open with Markdown PRO",
+  "de": "Mit Markdown PRO öffnen"
+ },
+ {
+  "en": "Open Workflows details",
+  "de": "Details zu Workflows öffnen"
+ },
+ {
+  "en": "Open workspace in Htop (Ctrl + O)",
+  "de": "Arbeitsbereich in Htop öffnen (Ctrl + O)"
+ },
+ {
+  "en": "opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time.",
+  "de": "Das Öffnen oder Schließen einer Plugin-Seite gestaltet nicht mehr die ganze App neu, und das Menü „Öffnen“ reagiert sofort, statt jedes Mal deine Apps neu zu durchsuchen."
+ },
+ {
+  "en": "OpenRouter Free Models Router",
+  "de": "OpenRouter Free Models Router"
+ },
+ {
+  "en": "Operation interrupted",
+  "de": "Vorgang unterbrochen"
+ },
+ {
+  "en": "Operation update",
+  "de": "Vorgangs-Update"
+ },
+ {
+  "en": "Other improvements",
+  "de": "Weitere Verbesserungen"
+ },
+ {
+  "en": "Other options",
+  "de": "Weitere Optionen"
+ },
+ {
+  "en": "Overwrite and refresh",
+  "de": "Überschreiben und aktualisieren"
+ },
+ {
+  "en": "Overwrite and save",
+  "de": "Überschreiben und speichern"
+ },
+ {
+  "en": "Ownership change …",
+  "de": "Eigentümerwechsel …"
+ },
+ {
+  "en": "Ownership change completed",
+  "de": "Eigentümerwechsel abgeschlossen"
+ },
+ {
+  "en": "Ownership change failed",
+  "de": "Eigentümerwechsel fehlgeschlagen"
+ },
+ {
+  "en": "paid",
+  "de": "kostenpflichtig"
+ },
+ {
+  "en": "Paid models will be offered too — picking one spends real money.",
+  "de": "Kostenpflichtige Modelle werden ebenfalls angeboten – wer eines wählt, gibt echtes Geld aus."
+ },
+ {
+  "en": "Pair a machine to run projects and threads on it.",
+  "de": "Koppel einen Rechner, um Projekte und Threads darauf auszuführen."
+ },
+ {
+  "en": "Pair again",
+  "de": "Erneut koppeln"
+ },
+ {
+  "en": "Pair again…",
+  "de": "Erneut koppeln…"
+ },
+ {
+  "en": "Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code.",
+  "de": "Die bb-App für Mobilgeräte über bb connect koppeln: zeigt „Mobilgerät hinzufügen“ unter Fernzugriff und aktiviert bb connect machine-code."
+ },
+ {
+  "en": "Pair the new bb",
+  "de": "Neues bb koppeln"
+ },
+ {
+  "en": "Parent …",
+  "de": "Übergeordnet …"
+ },
+ {
+  "en": "Parent change operation message requires a status",
+  "de": "Eine Nachricht über den Wechsel des übergeordneten Threads braucht einen Status"
+ },
+ {
+  "en": "Password",
+  "de": "Passwort"
+ },
+ {
+  "en": "path is covered now.",
+  "de": "Pfad ist jetzt abgedeckt."
+ },
+ {
+  "en": "Pattern-matched security warnings for code the agent writes.",
+  "de": "Musterbasierte Sicherheitswarnungen für Code, den der Agent schreibt."
+ },
+ {
+  "en": "Pause company logos",
+  "de": "Firmenlogos anhalten"
+ },
+ {
+  "en": "Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees.",
+  "de": "Bereitstellungsskripte pro Repo, Protokolle und Git-Hook-Anbindung für frische bb-Worktrees."
+ },
+ {
+  "en": "Performance",
+  "de": "Leistung"
+ },
+ {
+  "en": "Permission mode: Accept Edits - Applies edits inside the workspace automatically. Anything beyond the workspace asks you first.",
+  "de": "Berechtigungsmodus: Bearbeitungen annehmen – Bearbeitungen im Arbeitsbereich werden automatisch übernommen. Alles außerhalb des Arbeitsbereichs fragt dich zuerst."
+ },
+ {
+  "en": "Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "de": "Berechtigungsmodus: Für mich freigeben – dieselbe Sandbox des Arbeitsbereichs, Anfragen werden automatisch geprüft. Riskante Aktionen können trotzdem bei dir landen."
+ },
+ {
+  "en": "Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine.",
+  "de": "Berechtigungsmodus: Vollzugriff – keine Sandbox und keine Freigaben; der Agent kann auf deinem Rechner alles ausführen."
+ },
+ {
+  "en": "Perspectives",
+  "de": "Perspectives"
+ },
+ {
+  "en": "Perspectives plugin details",
+  "de": "Details zum Plugin Perspectives"
+ },
+ {
+  "en": "Perspectives settings",
+  "de": "Einstellungen von Perspectives"
+ },
+ {
+  "en": "Pi completes each assistant message on time, Claude Code threads fork when",
+  "de": "Pi schließt jede Nachricht des Assistenten rechtzeitig ab, Threads von Claude Code forken, wenn"
+ },
+ {
+  "en": "Pi Gateways",
+  "de": "Pi Gateways"
+ },
+ {
+  "en": "Pi Gateways settings",
+  "de": "Einstellungen von Pi Gateways"
+ },
+ {
+  "en": "Pi provider plugin details",
+  "de": "Details zum Plugin Pi provider"
+ },
+ {
+  "en": "pi reserves this name for itself. It cannot be edited here.",
+  "de": "pi reserviert diesen Namen für sich. Er kann hier nicht bearbeitet werden."
+ },
+ {
+  "en": "Pi update available",
+  "de": "Pi-Update verfügbar"
+ },
+ {
+  "en": "Pi: Loading models...",
+  "de": "Pi: Modelle werden geladen…"
+ },
+ {
+  "en": "pi's own catalogue was not found — saving is blocked until it can be checked.",
+  "de": "Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann."
+ },
+ {
+  "en": "Pick a worktree",
+  "de": "Worktree auswählen"
+ },
+ {
+  "en": "Pick its address — every bb gets its own URL.",
+  "de": "Wähle seine Adresse – jedes bb bekommt eine eigene URL."
+ },
+ {
+  "en": "Pick up skills added or changed on disk during this session",
+  "de": "Skills übernehmen, die während dieser Sitzung auf der Festplatte hinzugefügt oder geändert wurden"
+ },
+ {
+  "en": "Pick your address",
+  "de": "Wähle deine Adresse"
+ },
+ {
+  "en": "Pierre Dark Tritanopia",
+  "de": "Pierre Dark Tritanopia"
+ },
+ {
+  "en": "Pierre Light Tritanopia",
+  "de": "Pierre Light Tritanopia"
+ },
+ {
+  "en": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+  "de": "Plane ein großes Arbeitspaket (mehr, als eine Agent-Sitzung fassen kann) als gemeinsame Karte von Entscheidungstickets in deinem Issue-Tracker und löse sie nacheinander, bis der Weg zum Ziel klar ist."
+ },
+ {
+  "en": "Plan mode controls",
+  "de": "Steuerung des Planmodus"
+ },
+ {
+  "en": "Please continue.",
+  "de": "Bitte mach weiter."
+ },
+ {
+  "en": "Plugin interaction pending",
+  "de": "Plugin-Interaktion ausstehend"
+ },
+ {
+  "en": "Plugin marketplaces settings",
+  "de": "Einstellungen der Plugin-Marktplätze"
+ },
+ {
+  "en": "Plugin name",
+  "de": "Plugin-Name"
+ },
+ {
+  "en": "Plugin not found",
+  "de": "Plugin nicht gefunden"
+ },
+ {
+  "en": "Plugin settings saved",
+  "de": "Plugin-Einstellungen gespeichert"
+ },
+ {
+  "en": "Plugin: bb--git",
+  "de": "Plugin: bb--git"
+ },
+ {
+  "en": "Plugin: live-call",
+  "de": "Plugin: live-call"
+ },
+ {
+  "en": "Plugins → connect",
+  "de": "Plugins → connect"
+ },
+ {
+  "en": "Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt.",
+  "de": "Plugins fügen bb Oberflächen, Befehle, Dienste, Zeitpläne und Skills hinzu. Installiere ein offizielles Plugin oder beschreibe dein eigenes und baue es aus einem Prompt."
+ },
+ {
+  "en": "Plugins options",
+  "de": "Plugin-Optionen"
+ },
+ {
+  "en": "Point localhost links at this host.",
+  "de": "localhost-Links auf diesen Host leiten."
+ },
+ {
+  "en": "Port module to TS",
+  "de": "Modul auf TS portieren"
+ },
+ {
+  "en": "Port the settings panel",
+  "de": "Einstellungsbereich portieren"
+ },
+ {
+  "en": "Post front matter is not closed",
+  "de": "Das Front Matter des Beitrags ist nicht geschlossen"
+ },
+ {
+  "en": "Post must start with --- front matter",
+  "de": "Der Beitrag muss mit Front Matter (---) beginnen"
+ },
+ {
+  "en": "Preferences and drafts",
+  "de": "Einstellungen und Entwürfe"
+ },
+ {
+  "en": "Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested.",
+  "de": "Ein BB-Plugin vorbereiten und beim Community-Marktplatz einreichen, wenn eine Veröffentlichung oder ein Marktplatz-PR gewünscht ist."
+ },
+ {
+  "en": "Previous over the list",
+  "de": "Vorheriger in der Liste"
+ },
+ {
+  "en": "price not listed*",
+  "de": "Preis nicht angegeben*"
+ },
+ {
+  "en": "price unknown",
+  "de": "Preis unbekannt"
+ },
+ {
+  "en": "Prices appear once the connection is tested — the list above is what models.json holds today.",
+  "de": "Preise erscheinen, sobald die Verbindung getestet ist – die Liste oben ist das, was models.json heute enthält."
+ },
+ {
+  "en": "Primary",
+  "de": "Primär"
+ },
+ {
+  "en": "Privacy",
+  "de": "Datenschutz"
+ },
+ {
+  "en": "Privacy — bb",
+  "de": "Datenschutz — bb"
+ },
+ {
+  "en": "Privacy Blur",
+  "de": "Privacy Blur"
+ },
+ {
+  "en": "Product updates and what we&rsquo;re building next. No spam.",
+  "de": "Produktneuigkeiten und woran wir als Nächstes bauen. Kein Spam."
+ },
+ {
+  "en": "Progress update",
+  "de": "Fortschritts-Update"
+ },
+ {
+  "en": "Progressive Skill",
+  "de": "Progressive Skill"
+ },
+ {
+  "en": "Progressive Skill plugin details",
+  "de": "Details zum Plugin Progressive Skill"
+ },
+ {
+  "en": "Progressive Skill settings",
+  "de": "Einstellungen von Progressive Skill"
+ },
+ {
+  "en": "Project folder not found",
+  "de": "Projektordner nicht gefunden"
+ },
+ {
+  "en": "Project source has no commits. Create an initial commit before creating a worktree",
+  "de": "Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst"
+ },
+ {
+  "en": "Project source unavailable",
+  "de": "Projektquelle nicht verfügbar"
+ },
+ {
+  "en": "Project Sources",
+  "de": "Projektquellen"
+ },
+ {
+  "en": "Project: BB",
+  "de": "Projekt: BB"
+ },
+ {
+  "en": "Project: No project",
+  "de": "Projekt: Kein Projekt"
+ },
+ {
+  "en": "Projects settings",
+  "de": "Projekteinstellungen"
+ },
+ {
+  "en": "Projects unavailable",
+  "de": "Projekte nicht verfügbar"
+ },
+ {
+  "en": "Projects, sections, and nested threads.",
+  "de": "Projekte, Abschnitte und verschachtelte Threads."
+ },
+ {
+  "en": "Prompt mode",
+  "de": "Prompt-Modus"
+ },
+ {
+  "en": "Provider authorization failed",
+  "de": "Autorisierung beim Anbieter fehlgeschlagen"
+ },
+ {
+  "en": "Provider billing issue",
+  "de": "Abrechnungsproblem beim Anbieter"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "de": "Budget des Anbieters überschritten"
+ },
+ {
+  "en": "Provider connection failed",
+  "de": "Verbindung zum Anbieter fehlgeschlagen"
+ },
+ {
+  "en": "Provider error (error)",
+  "de": "Anbieterfehler (Fehler)"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "de": "Anbieter nach zu vielen Versuchen fehlgeschlagen"
+ },
+ {
+  "en": "Provider icon",
+  "de": "Anbietersymbol"
+ },
+ {
+  "en": "Provider internal error",
+  "de": "Interner Fehler des Anbieters"
+ },
+ {
+  "en": "Provider logo",
+  "de": "Anbieterlogo"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "de": "Limit für Ausgabe-Tokens des Anbieters erreicht"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "de": "Richtlinie des Anbieters hat die Anfrage blockiert"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "de": "Rate-Limit des Anbieters erreicht"
+ },
+ {
+  "en": "Provider rate limit reached (error)",
+  "de": "Rate-Limit des Anbieters erreicht (Fehler)"
+ },
+ {
+  "en": "Provider rejected request",
+  "de": "Anbieter hat die Anfrage abgelehnt"
+ },
+ {
+  "en": "Provider retry plugin details",
+  "de": "Details zum Plugin „Anbieter-Wiederholung“"
+ },
+ {
+  "en": "Provider retry settings",
+  "de": "Einstellungen für „Anbieter-Wiederholung“"
+ },
+ {
+  "en": "Provider sandbox error",
+  "de": "Sandbox-Fehler des Anbieters"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "de": "Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren."
+ },
+ {
+  "en": "Provider stream disconnected",
+  "de": "Stream des Anbieters getrennt"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "de": "Die Runde beim Anbieter reagiert nicht mehr"
+ },
+ {
+  "en": "Provider usage (Pro)",
+  "de": "Anbieter-Nutzung (Pro)"
+ },
+ {
+  "en": "Provider usage (Pro) settings",
+  "de": "Einstellungen von Provider usage (Pro)"
+ },
+ {
+  "en": "Provider, model and reasoning (⇧ ⌘ M)",
+  "de": "Anbieter, Modell und Denkaufwand (⇧ ⌘ M)"
+ },
+ {
+  "en": "Provider, model and reasoning (Ctrl + Shift + M)",
+  "de": "Anbieter, Modell und Denkaufwand (Ctrl + Shift + M)"
+ },
+ {
+  "en": "Providers settings",
+  "de": "Anbieter-Einstellungen"
+ },
+ {
+  "en": "Provisioned thread",
+  "de": "Bereitgestellter Thread"
+ },
+ {
+  "en": "Provisioning thread",
+  "de": "Thread wird bereitgestellt"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "de": "Bereitstellung des Threads fehlgeschlagen"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "de": "Bereitstellung des Threads unterbrochen"
+ },
+ {
+  "en": "Provisioning thread...",
+  "de": "Thread wird bereitgestellt…"
+ },
+ {
+  "en": "Push notifications settings",
+  "de": "Einstellungen für Push-Benachrichtigungen"
+ },
+ {
+  "en": "Push to your phone via ntfy.sh when a thread needs your attention.",
+  "de": "Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht."
+ },
+ {
+  "en": "Pushed the guard and a follow-up. Re-running the suite.",
+  "de": "Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut."
+ },
+ {
+  "en": "Pushed timeline updates",
+  "de": "Gepushte Verlaufs-Updates"
+ }
+]

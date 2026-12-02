@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Background services",
+  "de": "Hintergrunddienste"
+ },
+ {
+  "en": "bb · project",
+  "de": "bb · Projekt"
+ },
+ {
+  "en": "bb · user",
+  "de": "bb · Nutzer"
+ },
+ {
+  "en": "bb couldn’t activate",
+  "de": "bb konnte nicht aktivieren"
+ },
+ {
+  "en": "Built-in",
+  "de": "Integriert"
+ },
+ {
+  "en": "Built-in skill",
+  "de": "Integrierter Skill"
+ },
+ {
+  "en": "Bundled with plugin",
+  "de": "Mit dem Plugin ausgeliefert"
+ },
+ {
+  "en": "Can draw the sidebar navigation; configured in Appearance.",
+  "de": "Kann die Navigation der Seitenleiste darstellen; wird unter Darstellung konfiguriert."
+ },
+ {
+  "en": "Can replace the sidebar thread list; configured in Appearance.",
+  "de": "Kann die Thread-Liste der Seitenleiste ersetzen; wird unter Darstellung konfiguriert."
+ },
+ {
+  "en": "Can replace the thread composer; configured in Appearance.",
+  "de": "Kann das Eingabefeld des Threads ersetzen; wird unter Darstellung konfiguriert."
+ },
+ {
+  "en": "Captions",
+  "de": "Untertitel"
+ },
+ {
+  "en": "captions and music added",
+  "de": "Untertitel und Musik hinzugefügt"
+ },
+ {
+  "en": "Checking skill source",
+  "de": "Skill-Quelle wird geprüft"
+ },
+ {
+  "en": "Checkout flow",
+  "de": "Checkout-Ablauf"
+ },
+ {
+  "en": "Chief of staff",
+  "de": "Stabschef"
+ },
+ {
+  "en": "CI pass",
+  "de": "CI bestanden"
+ },
+ {
+  "en": "CLI command",
+  "de": "CLI-Befehl"
+ },
+ {
+  "en": "collects logs, recent deploys, and failing checks before proposing the smallest fix",
+  "de": "sammelt Protokolle, aktuelle Deployments und fehlschlagende Checks, bevor es die kleinste Korrektur vorschlägt"
+ },
+ {
+  "en": "Compatible with your bb and plugin SDK",
+  "de": "Kompatibel mit deinem bb und Plugin-SDK"
+ },
+ {
+  "en": "Copy marketplace link",
+  "de": "Marktplatz-Link kopieren"
+ },
+ {
+  "en": "Copy path",
+  "de": "Pfad kopieren"
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "de": "Plugin-Einstellungen konnten nicht geladen werden."
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "de": "Plugin Guide konnte nicht geöffnet werden"
+ },
+ {
+  "en": "Could not save this setting",
+  "de": "Diese Einstellung konnte nicht gespeichert werden"
+ },
+ {
+  "en": "Couldn't load more from skills.sh.",
+  "de": "Von skills.sh konnte nicht mehr geladen werden."
+ },
+ {
+  "en": "Couldn't load plugin.",
+  "de": "Plugin konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load plugins.",
+  "de": "Plugins konnten nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load skill.",
+  "de": "Skill konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load skills.",
+  "de": "Skills konnten nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load skills.sh.",
+  "de": "skills.sh konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load the installed plugin.",
+  "de": "Das installierte Plugin konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "de": "Plugins konnten nicht aktualisiert werden."
+ },
+ {
+  "en": "Delegate your backlog and get briefed on only what needs you.",
+  "de": "Delegiere deinen Backlog und lass dich nur über das informieren, was dich braucht."
+ },
+ {
+  "en": "Delete skill",
+  "de": "Skill löschen"
+ },
+ {
+  "en": "Delete skill?",
+  "de": "Skill löschen?"
+ },
+ {
+  "en": "Deploys",
+  "de": "Deployments"
+ },
+ {
+  "en": "Describe a product flow and compare working prototypes side by side.",
+  "de": "Beschreibe einen Produktablauf und vergleiche funktionierende Prototypen nebeneinander."
+ },
+ {
+  "en": "Describe the plugin you want to build…",
+  "de": "Beschreibe das Plugin, das du bauen möchtest…"
+ },
+ {
+  "en": "Details — source, versions",
+  "de": "Details – Quelle, Versionen"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "de": "Details – Quelle, Versionen, Bereich"
+ },
+ {
+  "en": "Direct install",
+  "de": "Direktinstallation"
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "de": "Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt."
+ },
+ {
+  "en": "Discovered from",
+  "de": "Gefunden über"
+ },
+ {
+  "en": "Drop in raw clips and let agents assemble a polished first cut.",
+  "de": "Wirf Rohclips hinein und lass Agents einen polierten ersten Schnitt zusammenstellen."
+ },
+ {
+  "en": "Enable this plugin to edit its settings.",
+  "de": "Aktiviere dieses Plugin, um seine Einstellungen zu bearbeiten."
+ },
+ {
+  "en": "Enter a finite number",
+  "de": "Gib eine endliche Zahl ein"
+ },
+ {
+  "en": "Explore plugin capabilities",
+  "de": "Fähigkeiten des Plugins erkunden"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "de": "Marktplatz-Link konnte nicht kopiert werden."
+ },
+ {
+  "en": "Failed to copy path.",
+  "de": "Pfad konnte nicht kopiert werden."
+ },
+ {
+  "en": "Failed to delete skill.",
+  "de": "Skill konnte nicht gelöscht werden."
+ },
+ {
+  "en": "Failed to reload plugin",
+  "de": "Plugin konnte nicht neu geladen werden"
+ },
+ {
+  "en": "Fewest first",
+  "de": "Wenigste zuerst"
+ },
+ {
+  "en": "File opener",
+  "de": "Dateiöffner"
+ },
+ {
+  "en": "Filter & sort",
+  "de": "Filtern & sortieren"
+ },
+ {
+  "en": "Filter plugins by category",
+  "de": "Plugins nach Kategorie filtern"
+ },
+ {
+  "en": "first cut · 00:42",
+  "de": "erster Schnitt · 00:42"
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "de": "GitHub-Repository-URL · npm:package[@version] · ./local/path"
+ },
+ {
+  "en": "Homepage section",
+  "de": "Abschnitt der Startseite"
+ },
+ {
+  "en": "Imported",
+  "de": "Importiert"
+ },
+ {
+  "en": "Inbox",
+  "de": "Posteingang"
+ },
+ {
+  "en": "Incident debug",
+  "de": "Incident-Debugging"
+ },
+ {
+  "en": "Included",
+  "de": "Enthalten"
+ },
+ {
+  "en": "Included in plugin",
+  "de": "Im Plugin enthalten"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "de": "Enthaltene Plugins können nicht deinstalliert werden."
+ },
+ {
+  "en": "Included with",
+  "de": "Enthalten in"
+ },
+ {
+  "en": "Included with BB",
+  "de": "In BB enthalten"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "de": "In BB enthalten; deaktiviere stattdessen dieses Plugin."
+ },
+ {
+  "en": "Install date unavailable",
+  "de": "Installationsdatum nicht verfügbar"
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "de": "Aus npm, einem Git-Repository oder einem lokalen Pfad installieren."
+ },
+ {
+  "en": "Install from source",
+  "de": "Aus Quelle installieren"
+ },
+ {
+  "en": "Install this plugin from the source its marketplace lists.",
+  "de": "Dieses Plugin aus der Quelle installieren, die sein Marktplatz angibt."
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "de": "Dieses mit BB ausgelieferte Plugin installieren."
+ },
+ {
+  "en": "Installs",
+  "de": "Installationen"
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "de": "Ungültige Quelle. Prüfe den Eintrag im Marktplatz."
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "de": "Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast."
+ },
+ {
+  "en": "Kanban board",
+  "de": "Kanban-Board"
+ },
+ {
+  "en": "Keep using",
+  "de": "Weiter verwenden"
+ },
+ {
+  "en": "Launch video",
+  "de": "Video ansehen"
+ },
+ {
+  "en": "Listed by",
+  "de": "Gelistet von"
+ },
+ {
+  "en": "Live dashboard",
+  "de": "Live-Dashboard"
+ },
+ {
+  "en": "Loading author",
+  "de": "Autor wird geladen"
+ },
+ {
+  "en": "Loading plugin",
+  "de": "Plugin wird geladen"
+ },
+ {
+  "en": "Loading plugin settings…",
+  "de": "Plugin-Einstellungen werden geladen…"
+ },
+ {
+  "en": "Loading plugins",
+  "de": "Plugins werden geladen"
+ },
+ {
+  "en": "Loading registry skill",
+  "de": "Skill aus der Registry wird geladen"
+ },
+ {
+  "en": "Loading skills",
+  "de": "Skills werden geladen"
+ },
+ {
+  "en": "Loading skills.sh skills",
+  "de": "Skills von skills.sh werden geladen"
+ },
+ {
+  "en": "Marketplace",
+  "de": "Marktplatz"
+ },
+ {
+  "en": "Marketplace link copied",
+  "de": "Marktplatz-Link kopiert"
+ },
+ {
+  "en": "More from this author",
+  "de": "Mehr von diesem Autor"
+ },
+ {
+  "en": "Most first",
+  "de": "Meiste zuerst"
+ },
+ {
+  "en": "needs you",
+  "de": "braucht dich"
+ },
+ {
+  "en": "New bb skill",
+  "de": "Neuer bb-Skill"
+ },
+ {
+  "en": "New plugin",
+  "de": "Neues Plugin"
+ },
+ {
+  "en": "Newest first",
+  "de": "Neueste zuerst"
+ },
+ {
+  "en": "Next slide",
+  "de": "Nächste Folie"
+ },
+ {
+  "en": "No categories are available.",
+  "de": "Keine Kategorien verfügbar."
+ },
+ {
+  "en": "No editor configured",
+  "de": "Kein Editor konfiguriert"
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "de": "Keine Plugins passen zu diesen Kategoriefiltern."
+ },
+ {
+  "en": "No plugins match these filters.",
+  "de": "Keine Plugins passen zu diesen Filtern."
+ },
+ {
+  "en": "No plugins match this search.",
+  "de": "Keine Plugins passen zu dieser Suche."
+ },
+ {
+  "en": "No skills in your library.",
+  "de": "Keine Skills in deiner Bibliothek."
+ },
+ {
+  "en": "No skills match these filters.",
+  "de": "Keine Skills passen zu diesen Filtern."
+ },
+ {
+  "en": "No skills.sh resources available.",
+  "de": "Keine Ressourcen von skills.sh verfügbar."
+ },
+ {
+  "en": "Not now",
+  "de": "Nicht jetzt"
+ },
+ {
+  "en": "not resolved",
+  "de": "nicht aufgelöst"
+ },
+ {
+  "en": "not running",
+  "de": "läuft nicht"
+ },
+ {
+  "en": "npm package",
+  "de": "npm-Paket"
+ },
+ {
+  "en": "Oldest first",
+  "de": "Älteste zuerst"
+ },
+ {
+  "en": "Only SKILL.md can be edited",
+  "de": "Nur SKILL.md kann bearbeitet werden"
+ },
+ {
+  "en": "Open on skills.sh",
+  "de": "Auf skills.sh öffnen"
+ },
+ {
+  "en": "Open PRs",
+  "de": "Offene PRs"
+ },
+ {
+  "en": "Open source",
+  "de": "Quelle öffnen"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "de": "Öffnet die Dateien, die das Plugin anzeigt, in einem vom Plugin bereitgestellten Viewer."
+ },
+ {
+  "en": "Opens in a new tab",
+  "de": "Öffnet sich in einem neuen Tab"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "de": "Öffnet Plugin-Inhalte neben dem Eingabefeld, an der Stelle des Erwähnungsmenüs."
+ },
+ {
+  "en": "Opens supported files in a plugin-provided viewer.",
+  "de": "Öffnet unterstützte Dateien in einem vom Plugin bereitgestellten Viewer."
+ },
+ {
+  "en": "Opens these files in a plugin-provided viewer:",
+  "de": "Öffnet diese Dateien in einem vom Plugin bereitgestellten Viewer:"
+ },
+ {
+  "en": "Opens this plugin's configuration.",
+  "de": "Öffnet die Konfiguration dieses Plugins."
+ },
+ {
+  "en": "Other requirements",
+  "de": "Weitere Anforderungen"
+ },
+ {
+  "en": "Overview",
+  "de": "Überblick"
+ },
+ {
+  "en": "Plugin categories",
+  "de": "Plugin-Kategorien"
+ },
+ {
+  "en": "Plugin examples",
+  "de": "Plugin-Beispiele"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "de": "Plugin Guide ist im Katalog nicht verfügbar."
+ },
+ {
+  "en": "Plugin not found.",
+  "de": "Plugin nicht gefunden."
+ },
+ {
+  "en": "Plugin removal failed",
+  "de": "Entfernen des Plugins fehlgeschlagen"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "de": "Plugin aus bb entfernt"
+ },
+ {
+  "en": "Plugin source",
+  "de": "Plugin-Quelle"
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "de": "Deinstallation des Plugins fehlgeschlagen"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "de": "Plugin deinstalliert"
+ },
+ {
+  "en": "PR review",
+  "de": "PR-Review"
+ },
+ {
+  "en": "Previous slide",
+  "de": "Vorherige Folie"
+ },
+ {
+  "en": "Prompt mentions",
+  "de": "Erwähnungen im Prompt"
+ },
+ {
+  "en": "Prototyping lab",
+  "de": "Prototyping-Labor"
+ },
+ {
+  "en": "Published",
+  "de": "Veröffentlicht"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "de": "Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite."
+ },
+ {
+  "en": "Release notes",
+  "de": "Release Notes"
+ },
+ {
+  "en": "Reloading…",
+  "de": "Wird neu geladen…"
+ },
+ {
+  "en": "Remove from bb",
+  "de": "Aus bb entfernen"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "de": "Plugin aus bb entfernen?"
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "de": "Stellt eine eigene Interaktion in einem Thread dar."
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "de": "Stellt app-weite schwebende Oberflächeninhalte dar."
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "de": "Stellt vom Plugin bereitgestellte Inhalte in Thread-Nachrichten dar."
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "de": "Stellt diese umzäunten Codeblöcke in Nachrichten des Assistenten dar."
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "de": "Ersetzt die Darstellung von Diffs überall in der App."
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "de": "Ersetzt die Darstellung von Quellcode überall in der App."
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "de": "Ersetzt den Thread-Titel in der Kopfzeile des Threads."
+ },
+ {
+  "en": "reply drafted",
+  "de": "Antwortentwurf erstellt"
+ },
+ {
+  "en": "resolves to commit",
+  "de": "wird zu Commit aufgelöst"
+ },
+ {
+  "en": "resolves to tag",
+  "de": "wird zu Tag aufgelöst"
+ }
+]

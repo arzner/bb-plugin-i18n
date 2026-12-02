@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Add a prompt before changing this automation.",
+  "de": "Füge einen Prompt hinzu, bevor du diese Automatisierung änderst."
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "de": "Füge einen Prompt hinzu, bevor du diese Automatisierung ausführst."
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "de": "Bereits ausgeführt. Bearbeite sie, um sie neu zu planen."
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "de": "Beim Erzeugen der Beschreibung des Ausdrucks ist ein Fehler aufgetreten. Prüfe die Syntax des Cron-Ausdrucks."
+ },
+ {
+  "en": "April",
+  "de": "April"
+ },
+ {
+  "en": "At",
+  "de": "Um"
+ },
+ {
+  "en": "August",
+  "de": "August"
+ },
+ {
+  "en": "Automation deleted",
+  "de": "Automatisierung gelöscht"
+ },
+ {
+  "en": "Automation name",
+  "de": "Name der Automatisierung"
+ },
+ {
+  "en": "Automation prompt",
+  "de": "Prompt der Automatisierung"
+ },
+ {
+  "en": "Automation route required",
+  "de": "Route der Automatisierung erforderlich"
+ },
+ {
+  "en": "Automation updated",
+  "de": "Automatisierung aktualisiert"
+ },
+ {
+  "en": "Calendar",
+  "de": "Kalender"
+ },
+ {
+  "en": "CI failure triage",
+  "de": "Triage von CI-Fehlern"
+ },
+ {
+  "en": "Couldn't load automations.",
+  "de": "Automatisierungen konnten nicht geladen werden."
+ },
+ {
+  "en": "Custom schedule",
+  "de": "Eigener Zeitplan"
+ },
+ {
+  "en": "December",
+  "de": "Dezember"
+ },
+ {
+  "en": "Delete automation",
+  "de": "Automatisierung löschen"
+ },
+ {
+  "en": "Delete automation?",
+  "de": "Automatisierung löschen?"
+ },
+ {
+  "en": "Dependency drift",
+  "de": "Abweichende Abhängigkeiten"
+ },
+ {
+  "en": "Edit prompt",
+  "de": "Prompt bearbeiten"
+ },
+ {
+  "en": "Edit with chat",
+  "de": "Per Chat bearbeiten"
+ },
+ {
+  "en": "Existing thread",
+  "de": "Bestehender Thread"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "de": "Abgelaufen – zum Neuplanen bearbeiten"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "de": "Abgelaufene Automatisierung; zum Neuplanen bearbeiten"
+ },
+ {
+  "en": "February",
+  "de": "Februar"
+ },
+ {
+  "en": "Loading automation",
+  "de": "Automatisierung wird geladen"
+ },
+ {
+  "en": "Loading automations",
+  "de": "Automatisierungen werden geladen"
+ },
+ {
+  "en": "Loading runs",
+  "de": "Läufe werden geladen"
+ },
+ {
+  "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
+  "de": "Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus."
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "de": "Ausführungszeit verpasst. Bearbeite sie, um sie neu zu planen."
+ },
+ {
+  "en": "New automation",
+  "de": "Neue Automatisierung"
+ },
+ {
+  "en": "Next run",
+  "de": "Nächster Lauf"
+ },
+ {
+  "en": "No automations installed.",
+  "de": "Keine Automatisierungen installiert."
+ },
+ {
+  "en": "No automations match these filters.",
+  "de": "Keine Automatisierungen passen zu diesen Filtern."
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "de": "keine Ausgabe – stille Prüfung, nichts gemeldet"
+ },
+ {
+  "en": "No runs yet.",
+  "de": "Noch keine Läufe."
+ },
+ {
+  "en": "Not scheduled",
+  "de": "Nicht geplant"
+ },
+ {
+  "en": "One time",
+  "de": "Einmalig"
+ },
+ {
+  "en": "Page",
+  "de": "Seite"
+ },
+ {
+  "en": "Pause automation",
+  "de": "Automatisierung pausieren"
+ },
+ {
+  "en": "Prompt",
+  "de": "Prompt"
+ },
+ {
+  "en": "Prompt required",
+  "de": "Prompt erforderlich"
+ },
+ {
+  "en": "Release readiness",
+  "de": "Release-Bereitschaft"
+ },
+ {
+  "en": "Results pagination",
+  "de": "Seitennavigation der Ergebnisse"
+ },
+ {
+  "en": "Resume automation",
+  "de": "Automatisierung fortsetzen"
+ },
+ {
+  "en": "Reuse environment",
+  "de": "Umgebung wiederverwenden"
+ },
+ {
+  "en": "Run now",
+  "de": "Jetzt ausführen"
+ },
+ {
+  "en": "Run once, at startup",
+  "de": "Einmal beim Start ausführen"
+ },
+ {
+  "en": "Run started",
+  "de": "Lauf gestartet"
+ },
+ {
+  "en": "Runs",
+  "de": "Läufe"
+ },
+ {
+  "en": "Runs unavailable.",
+  "de": "Läufe nicht verfügbar."
+ },
+ {
+  "en": "Save Prompt",
+  "de": "Prompt speichern"
+ },
+ {
+  "en": "Saved prompt",
+  "de": "Gespeicherter Prompt"
+ },
+ {
+  "en": "Schedule",
+  "de": "Zeitplan"
+ },
+ {
+  "en": "Script",
+  "de": "Skript"
+ },
+ {
+  "en": "Script content unavailable.",
+  "de": "Skriptinhalt nicht verfügbar."
+ },
+ {
+  "en": "Script contents",
+  "de": "Skriptinhalt"
+ },
+ {
+  "en": "Search automations",
+  "de": "Automatisierungen durchsuchen"
+ },
+ {
+  "en": "Stale worktrees",
+  "de": "Veraltete Worktrees"
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "de": "Die gespeicherte Konfiguration der Automatisierung kann nicht gelesen werden."
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "de": "Die gespeicherte Konfiguration kann nicht gelesen werden."
+ },
+ {
+  "en": "Use template",
+  "de": "Vorlage verwenden"
+ },
+ {
+  "en": "Working directory unavailable",
+  "de": "Arbeitsverzeichnis nicht verfügbar"
+ },
+ {
+  "en": "Personal",
+  "de": "Persönlich"
+ },
+ {
+  "en": "New worktree",
+  "de": "Neuer Worktree"
+ },
+ {
+  "en": "Completed",
+  "de": "Abgeschlossen"
+ },
+ {
+  "en": "Previous",
+  "de": "Zurück"
+ },
+ {
+  "en": "Project default",
+  "de": "Projekt-Standard"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one. Check the account above.",
+  "de": "Eine andere Anmeldung oder eine Abmeldung hat diese ersetzt. Prüfe das Konto oben."
+ },
+ {
+  "en": "Approve this bb on getbb.app. You sign in with GitHub there.",
+  "de": "Bestätige dieses bb auf getbb.app. Dort meldest du dich mit GitHub an."
+ },
+ {
+  "en": "bb account login",
+  "de": "Anmeldung beim bb-Konto"
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "de": "bb hat die Kopplung gespeichert, aber getbb.app hat dein Konto noch nicht zurückgegeben. bb versucht es weiter."
+ },
+ {
+  "en": "Couldn't reach getbb.app. Check your connection, then try again.",
+  "de": "getbb.app war nicht erreichbar. Prüfe deine Verbindung und versuche es dann erneut."
+ },
+ {
+  "en": "Failed to load your bb account:",
+  "de": "Dein bb-Konto konnte nicht geladen werden:"
+ },
+ {
+  "en": "From a terminal:",
+  "de": "Aus einem Terminal:"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "de": "getbb.app konnte diese Anfrage gerade nicht bearbeiten. Versuche es in einer Minute erneut."
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "de": "getbb.app vergisst dieses bb. Fernzugriff und gehostete Dienste stoppen, bis du dich erneut anmeldest."
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "de": "getbb.app hat die neue Kopplung abgelehnt. Versuche es erneut."
+ },
+ {
+  "en": "Getting a sign-in code…",
+  "de": "Anmeldecode wird abgerufen…"
+ },
+ {
+  "en": "Not claimed yet",
+  "de": "Noch nicht beansprucht"
+ },
+ {
+  "en": "Remote access and hosted services start once it does.",
+  "de": "Fernzugriff und gehostete Dienste starten, sobald das passiert."
+ },
+ {
+  "en": "Remote access and hosted services use this account.",
+  "de": "Fernzugriff und gehostete Dienste verwenden dieses Konto."
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "de": "Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es."
+ },
+ {
+  "en": "Sign out",
+  "de": "Abmelden"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "de": "Von deinem bb-Konto abmelden?"
+ },
+ {
+  "en": "Signing out…",
+  "de": "Wird abgemeldet…"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "de": "Dieser Code ist abgelaufen. Hol dir einen neuen im Dashboard von getbb.app."
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "de": "Dieser Code ist ungültig oder abgelaufen. Hol dir einen neuen im Dashboard von getbb.app."
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "de": "Dieser Code wurde bereits verwendet. Hol dir einen neuen im Dashboard von getbb.app."
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "de": "Das getbb.app-Konto, bei dem dieses bb angemeldet ist."
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "de": "Dieses bb ist mit getbb.app gekoppelt, hat dein Konto aber noch nicht geladen. Es versucht es weiter."
+ },
+ {
+  "en": "This server",
+  "de": "Dieser Server"
+ },
+ {
+  "en": "Apex origin, e.g. https://getbb.app",
+  "de": "Apex-Origin, z. B. https://getbb.app"
+ },
+ {
+  "en": "Confirm this code on",
+  "de": "Bestätige diesen Code auf"
+ },
+ {
+  "en": "Get a new code",
+  "de": "Neuen Code holen"
+ },
+ {
+  "en": "Have a pairing code?",
+  "de": "Hast du einen Kopplungscode?"
+ },
+ {
+  "en": "Open getbb.app",
+  "de": "getbb.app öffnen"
+ },
+ {
+  "en": "Pair",
+  "de": "Koppeln"
+ },
+ {
+  "en": "Pairing code",
+  "de": "Kopplungscode"
+ },
+ {
+  "en": "Sign in to your bb account",
+  "de": "Bei deinem bb-Konto anmelden"
+ },
+ {
+  "en": "Sign-in code",
+  "de": "Anmeldecode"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "de": "Die Anmeldung wurde nicht abgeschlossen."
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "de": "Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut."
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "de": "Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen."
+ },
+ {
+  "en": "Browser preview",
+  "de": "Browser-Vorschau"
+ },
+ {
+  "en": "Connecting",
+  "de": "Wird verbunden"
+ },
+ {
+  "en": "Ended",
+  "de": "Beendet"
+ },
+ {
+  "en": "Expand browser preview",
+  "de": "Browser-Vorschau vergrößern"
+ },
+ {
+  "en": "Headless browser",
+  "de": "Headless-Browser"
+ },
+ {
+  "en": "Live",
+  "de": "Live"
+ },
+ {
+  "en": "Loading browser preview",
+  "de": "Browser-Vorschau wird geladen"
+ },
+ {
+  "en": "Attachments",
+  "de": "Anhänge"
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "de": "Das Eingabefeld von bb: Rich Text, @-Erwähnungen, Slash-Befehle, Sprache und Anhänge."
+ },
+ {
+  "en": "child thread",
+  "de": "Unter-Thread"
+ },
+ {
+  "en": "Close suggestions",
+  "de": "Vorschläge schließen"
+ },
+ {
+  "en": "Collapse prompt box",
+  "de": "Prompt-Feld einklappen"
+ },
+ {
+  "en": "Failed to load commands",
+  "de": "Befehle konnten nicht geladen werden"
+ },
+ {
+  "en": "Failed to load suggestions",
+  "de": "Vorschläge konnten nicht geladen werden"
+ },
+ {
+  "en": "Finish voice input first.",
+  "de": "Beende zuerst die Spracheingabe."
+ },
+ {
+  "en": "No matching mentions",
+  "de": "Keine passenden Erwähnungen"
+ },
+ {
+  "en": "Prompt actions",
+  "de": "Prompt-Aktionen"
+ },
+ {
+  "en": "same environment",
+  "de": "gleiche Umgebung"
+ },
+ {
+  "en": "same parent",
+  "de": "gleicher übergeordneter Thread"
+ },
+ {
+  "en": "Searching commands…",
+  "de": "Befehle werden gesucht…"
+ },
+ {
+  "en": "Searching mentions…",
+  "de": "Erwähnungen werden gesucht…"
+ },
+ {
+  "en": "Send options",
+  "de": "Sendeoptionen"
+ },
+ {
+  "en": "Stop run",
+  "de": "Lauf stoppen"
+ },
+ {
+  "en": "The copied image could not be attached",
+  "de": "Das kopierte Bild konnte nicht angehängt werden"
+ },
+ {
+  "en": "Type to search mentions",
+  "de": "Tippe, um Erwähnungen zu suchen"
+ },
+ {
+  "en": "Updating results",
+  "de": "Ergebnisse werden aktualisiert"
+ },
+ {
+  "en": "Uploading",
+  "de": "Wird hochgeladen"
+ },
+ {
+  "en": "Insert",
+  "de": "Einfügen"
+ },
+ {
+  "en": "Text",
+  "de": "Text"
+ },
+ {
+  "en": "Write something …",
+  "de": "Schreib etwas …"
+ },
+ {
+  "en": "Attach files",
+  "de": "Dateien anhängen"
+ },
+ {
+  "en": "Goal",
+  "de": "Ziel"
+ },
+ {
+  "en": "Untitled thread",
+  "de": "Unbenannter Thread"
+ },
+ {
+  "en": "Auto allows one thread per available processor.",
+  "de": "„Automatisch“ erlaubt einen Thread pro verfügbarem Prozessor."
+ },
+ {
+  "en": "Detecting processors…",
+  "de": "Prozessoren werden erkannt…"
+ },
+ {
+  "en": "Host limits",
+  "de": "Host-Limits"
+ },
+ {
+  "en": "Leave blank for no overall limit. Use 0 to pause new work.",
+  "de": "Leer lassen für kein Gesamtlimit. Mit 0 pausierst du neue Arbeit."
+ },
+ {
+  "en": "Loading limits…",
+  "de": "Limits werden geladen…"
+ },
+ {
+  "en": "Overall limit",
+  "de": "Gesamtlimit"
+ },
+ {
+  "en": "Overall thread limit",
+  "de": "Gesamtlimit für Threads"
+ },
+ {
+  "en": "Unlimited",
+  "de": "Unbegrenzt"
+ },
+ {
+  "en": "No hosts available.",
+  "de": "Keine Hosts verfügbar."
+ },
+ {
+  "en": "Saved",
+  "de": "Gespeichert"
+ },
+ {
+  "en": "Can't reach the gate",
+  "de": "Das Gate ist nicht erreichbar"
+ },
+ {
+  "en": "Couldn't start the tunnel",
+  "de": "Der Tunnel konnte nicht gestartet werden"
+ }
+]

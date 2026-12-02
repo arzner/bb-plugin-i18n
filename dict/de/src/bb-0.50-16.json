@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Speak to check your microphone.",
+  "de": "Sprich, um dein Mikrofon zu testen."
+ },
+ {
+  "en": "This browser can't use a mic.",
+  "de": "Dieser Browser kann kein Mikrofon verwenden."
+ },
+ {
+  "en": "Connecting…",
+  "de": "Verbindung wird hergestellt…"
+ },
+ {
+  "en": "Microphone",
+  "de": "Mikrofon"
+ },
+ {
+  "en": "System default",
+  "de": "Systemstandard"
+ },
+ {
+  "en": "Fewer models",
+  "de": "Weniger Modelle"
+ },
+ {
+  "en": "Hand off to new thread",
+  "de": "An neuen Thread übergeben"
+ },
+ {
+  "en": "Loading reasoning levels",
+  "de": "Stufen des Denkaufwands werden geladen"
+ },
+ {
+  "en": "Med",
+  "de": "Mittel"
+ },
+ {
+  "en": "Models",
+  "de": "Modelle"
+ },
+ {
+  "en": "More models",
+  "de": "Mehr Modelle"
+ },
+ {
+  "en": "No models match your search",
+  "de": "Keine Modelle passen zu deiner Suche"
+ },
+ {
+  "en": "Speed",
+  "de": "Geschwindigkeit"
+ },
+ {
+  "en": "XHigh",
+  "de": "Sehr hoch"
+ },
+ {
+  "en": "Could not load models.",
+  "de": "Modelle konnten nicht geladen werden."
+ },
+ {
+  "en": "Loading models",
+  "de": "Modelle werden geladen"
+ },
+ {
+  "en": "No models available",
+  "de": "Keine Modelle verfügbar"
+ },
+ {
+  "en": "Model",
+  "de": "Modell"
+ },
+ {
+  "en": "Reasoning",
+  "de": "Denkaufwand"
+ },
+ {
+  "en": "Default",
+  "de": "Standard"
+ },
+ {
+  "en": "No files match your search.",
+  "de": "Keine Dateien passen zu deiner Suche."
+ },
+ {
+  "en": "No results match your search.",
+  "de": "Keine Ergebnisse passen zu deiner Suche."
+ },
+ {
+  "en": "No searchable source",
+  "de": "Keine durchsuchbare Quelle"
+ },
+ {
+  "en": "No searchable source is available.",
+  "de": "Es ist keine durchsuchbare Quelle verfügbar."
+ },
+ {
+  "en": "Plans, mockups, and files you open will show up here.",
+  "de": "Pläne, Mockups und geöffnete Dateien erscheinen hier."
+ },
+ {
+  "en": "Search failed.",
+  "de": "Suche fehlgeschlagen."
+ },
+ {
+  "en": "Search files and actions",
+  "de": "Dateien und Aktionen suchen"
+ },
+ {
+  "en": "Searching files...",
+  "de": "Dateien werden durchsucht…"
+ },
+ {
+  "en": "Type to search files.",
+  "de": "Tippe, um Dateien zu suchen."
+ },
+ {
+  "en": "Workspace",
+  "de": "Arbeitsbereich"
+ },
+ {
+  "en": "Thread storage",
+  "de": "Thread-Speicher"
+ },
+ {
+  "en": "Open browser",
+  "de": "Browser öffnen"
+ },
+ {
+  "en": "Start terminal",
+  "de": "Terminal starten"
+ },
+ {
+  "en": "Recent",
+  "de": "Zuletzt verwendet"
+ },
+ {
+  "en": "Search results",
+  "de": "Suchergebnisse"
+ },
+ {
+  "en": "Search files",
+  "de": "Dateien suchen"
+ },
+ {
+  "en": "Terminal",
+  "de": "Terminal"
+ },
+ {
+  "en": "Files",
+  "de": "Dateien"
+ },
+ {
+  "en": "Show less",
+  "de": "Weniger anzeigen"
+ },
+ {
+  "en": "Add a folder that isn't listed",
+  "de": "Einen nicht aufgeführten Ordner hinzufügen"
+ },
+ {
+  "en": "Add another machine",
+  "de": "Weiteren Rechner hinzufügen"
+ },
+ {
+  "en": "Already added",
+  "de": "Bereits hinzugefügt"
+ },
+ {
+  "en": "bb couldn't scan this computer for git repos.",
+  "de": "bb konnte diesen Computer nicht nach Git-Repos durchsuchen."
+ },
+ {
+  "en": "Choose a folder",
+  "de": "Ordner auswählen"
+ },
+ {
+  "en": "Choose a provider and sign in below.",
+  "de": "Wähle unten einen Anbieter und melde dich an."
+ },
+ {
+  "en": "Clear project selection",
+  "de": "Projektauswahl aufheben"
+ },
+ {
+  "en": "Close adding a machine",
+  "de": "Hinzufügen eines Rechners schließen"
+ },
+ {
+  "en": "Connecting didn't finish · try again",
+  "de": "Verbindung nicht abgeschlossen · erneut versuchen"
+ },
+ {
+  "en": "Couldn't check this agent",
+  "de": "Dieser Agent konnte nicht geprüft werden"
+ },
+ {
+  "en": "Couldn't install. Check your connection and retry.",
+  "de": "Installation fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+ },
+ {
+  "en": "Couldn't send the code. Try again.",
+  "de": "Der Code konnte nicht gesendet werden. Versuche es erneut."
+ },
+ {
+  "en": "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+  "de": "Dein Agent fehlt? bb erkennt weitere ACP-Agents, sobald du sie installiert hast."
+ },
+ {
+  "en": "Enter this code",
+  "de": "Gib diesen Code ein"
+ },
+ {
+  "en": "Finishing sign-in…",
+  "de": "Anmeldung wird abgeschlossen…"
+ },
+ {
+  "en": "Hide terminal",
+  "de": "Terminal ausblenden"
+ },
+ {
+  "en": "Last active",
+  "de": "Zuletzt aktiv"
+ },
+ {
+  "en": "Looking for git repos you've touched recently…",
+  "de": "Suche nach Git-Repos, an denen du kürzlich gearbeitet hast…"
+ },
+ {
+  "en": "Not available on this server.",
+  "de": "Auf diesem Server nicht verfügbar."
+ },
+ {
+  "en": "Scan again",
+  "de": "Erneut suchen"
+ },
+ {
+  "en": "Select all",
+  "de": "Alle auswählen"
+ },
+ {
+  "en": "Select all projects",
+  "de": "Alle Projekte auswählen"
+ },
+ {
+  "en": "Setup steps",
+  "de": "Einrichtungsschritte"
+ },
+ {
+  "en": "Show terminal",
+  "de": "Terminal anzeigen"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "de": "Anmeldung nicht abgeschlossen · erneut versuchen"
+ },
+ {
+  "en": "Starting sign in…",
+  "de": "Anmeldung wird gestartet…"
+ },
+ {
+  "en": "The scan ran out of time, so some repos may be missing.",
+  "de": "Die Suche hat zu lange gedauert, daher fehlen möglicherweise einige Repos."
+ },
+ {
+  "en": "This computer",
+  "de": "Dieser Computer"
+ },
+ {
+  "en": "Update needed",
+  "de": "Update erforderlich"
+ },
+ {
+  "en": "Waiting for this computer to connect…",
+  "de": "Warte, bis sich dieser Computer verbindet…"
+ },
+ {
+  "en": "Waiting…",
+  "de": "Warte…"
+ },
+ {
+  "en": "Where agents run",
+  "de": "Wo Agents laufen"
+ },
+ {
+  "en": "Where you use bb",
+  "de": "Wo du bb verwendest"
+ },
+ {
+  "en": "Updating…",
+  "de": "Wird aktualisiert…"
+ },
+ {
+  "en": "Back",
+  "de": "Zurück"
+ },
+ {
+  "en": "Sign in to",
+  "de": "Anmelden bei"
+ },
+ {
+  "en": "Sign in",
+  "de": "Anmelden"
+ },
+ {
+  "en": "Turn off",
+  "de": "Ausschalten"
+ },
+ {
+  "en": "Turn on",
+  "de": "Einschalten"
+ },
+ {
+  "en": "Close",
+  "de": "Schließen"
+ },
+ {
+  "en": "Install",
+  "de": "Installieren"
+ },
+ {
+  "en": "Installing…",
+  "de": "Wird installiert…"
+ },
+ {
+  "en": "Retry",
+  "de": "Erneut versuchen"
+ },
+ {
+  "en": "Show details",
+  "de": "Details anzeigen"
+ },
+ {
+  "en": "Update",
+  "de": "Aktualisieren"
+ },
+ {
+  "en": "Hide details",
+  "de": "Details ausblenden"
+ },
+ {
+  "en": "BB Official",
+  "de": "BB Official"
+ },
+ {
+  "en": "Failed to apply the code theme to the Pierre worker pool",
+  "de": "Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden"
+ },
+ {
+  "en": "Above the selected machine's permission limit. Change it in Settings → Machines.",
+  "de": "Über dem Berechtigungslimit des gewählten Rechners. Ändere es unter Einstellungen → Rechner."
+ },
+ {
+  "en": "Add to draft",
+  "de": "Zum Entwurf hinzufügen"
+ },
+ {
+  "en": "Agent options",
+  "de": "Agent-Optionen"
+ },
+ {
+  "en": "Applies edits inside the workspace automatically. Anything beyond the workspace asks you first.",
+  "de": "Übernimmt Bearbeitungen im Arbeitsbereich automatisch. Alles außerhalb des Arbeitsbereichs fragt dich zuerst."
+ },
+ {
+  "en": "Archived thread",
+  "de": "Archivierter Thread"
+ },
+ {
+  "en": "Ask anything.",
+  "de": "Frag irgendwas."
+ },
+ {
+  "en": "Attachment upload failed",
+  "de": "Hochladen des Anhangs fehlgeschlagen"
+ },
+ {
+  "en": "Attachments could not be moved to the selected project",
+  "de": "Anhänge konnten nicht in das gewählte Projekt verschoben werden"
+ },
+ {
+  "en": "Background agent running",
+  "de": "Hintergrund-Agent läuft"
+ },
+ {
+  "en": "Background command running",
+  "de": "Hintergrundbefehl läuft"
+ },
+ {
+  "en": "Cancel recording",
+  "de": "Aufnahme abbrechen"
+ },
+ {
+  "en": "Cancel transcription",
+  "de": "Transkription abbrechen"
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "de": "Änderungen, Pull Requests und zugehörige Threads erscheinen hier."
+ },
+ {
+  "en": "CLI not found",
+  "de": "CLI nicht gefunden"
+ },
+ {
+  "en": "Click to open voice preferences.",
+  "de": "Klicke, um die Spracheinstellungen zu öffnen."
+ },
+ {
+  "en": "Close image preview",
+  "de": "Bildvorschau schließen"
+ },
+ {
+  "en": "Close popup",
+  "de": "Popup schließen"
+ },
+ {
+  "en": "Close toast",
+  "de": "Meldung schließen"
+ },
+ {
+  "en": "Close video preview",
+  "de": "Videovorschau schließen"
+ },
+ {
+  "en": "Close voice preferences",
+  "de": "Spracheinstellungen schließen"
+ },
+ {
+  "en": "Composer plugin crashed",
+  "de": "Eingabefeld-Plugin ist abgestürzt"
+ },
+ {
+  "en": "Composer submission listener failed",
+  "de": "Listener für das Senden im Eingabefeld fehlgeschlagen"
+ },
+ {
+  "en": "Configure",
+  "de": "Konfigurieren"
+ },
+ {
+  "en": "Configure how machines should connect to this bb server.",
+  "de": "Lege fest, wie sich Rechner mit diesem bb-Server verbinden."
+ },
+ {
+  "en": "Could not load the project's execution defaults.",
+  "de": "Die Ausführungsstandards des Projekts konnten nicht geladen werden."
+ },
+ {
+  "en": "Could not start the download.",
+  "de": "Der Download konnte nicht gestartet werden."
+ },
+ {
+  "en": "Couldn't transcribe your recording",
+  "de": "Deine Aufnahme konnte nicht transkribiert werden"
+ },
+ {
+  "en": "Creating...",
+  "de": "Wird erstellt…"
+ },
+ {
+  "en": "Discard recording",
+  "de": "Aufnahme verwerfen"
+ },
+ {
+  "en": "Don't work in a project",
+  "de": "Nicht in einem Projekt arbeiten"
+ },
+ {
+  "en": "Enter a prompt or attach a file.",
+  "de": "Gib einen Prompt ein oder hänge eine Datei an."
+ },
+ {
+  "en": "Failed to load models",
+  "de": "Modelle konnten nicht geladen werden"
+ },
+ {
+  "en": "Failed to start voice recording",
+  "de": "Sprachaufnahme konnte nicht gestartet werden"
+ },
+ {
+  "en": "Fit image to screen",
+  "de": "Bild an Bildschirm anpassen"
+ },
+ {
+  "en": "Full",
+  "de": "Voll"
+ },
+ {
+  "en": "Host is offline",
+  "de": "Host ist offline"
+ },
+ {
+  "en": "Invalid root directory.",
+  "de": "Ungültiges Stammverzeichnis."
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "de": "Die Nachricht ist in ihrem Eingabefeld gespeichert, du kannst es also erneut versuchen."
+ },
+ {
+  "en": "Loading conversation",
+  "de": "Unterhaltung wird geladen"
+ },
+ {
+  "en": "Loading environments",
+  "de": "Umgebungen werden geladen"
+ },
+ {
+  "en": "Loading image",
+  "de": "Bild wird geladen"
+ },
+ {
+  "en": "Loading image…",
+  "de": "Bild wird geladen…"
+ },
+ {
+  "en": "Loading model picker",
+  "de": "Modellauswahl wird geladen"
+ },
+ {
+  "en": "Loading models from the selected machine...",
+  "de": "Modelle werden vom gewählten Rechner geladen…"
+ },
+ {
+  "en": "Loading projects…",
+  "de": "Projekte werden geladen…"
+ },
+ {
+  "en": "Loading the project's execution defaults...",
+  "de": "Ausführungsstandards des Projekts werden geladen…"
+ },
+ {
+  "en": "Local host daemon is unavailable.",
+  "de": "Der lokale Host-Daemon ist nicht verfügbar."
+ },
+ {
+  "en": "Machine cleanup failed",
+  "de": "Aufräumen des Rechners fehlgeschlagen"
+ },
+ {
+  "en": "Machine removal in progress",
+  "de": "Rechner wird entfernt"
+ },
+ {
+  "en": "Machine removed",
+  "de": "Rechner entfernt"
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "de": "Rechner können dieses bb noch nicht erreichen"
+ },
+ {
+  "en": "Main",
+  "de": "Haupt"
+ },
+ {
+  "en": "Microphone devices unavailable",
+  "de": "Mikrofongeräte nicht verfügbar"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "de": "Das Mikrofon wurde während der Aufnahme getrennt. Wähle ein anderes Mikrofon."
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "de": "Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon…"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "de": "Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes."
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "de": "Das Mikrofon ist nicht verfügbar oder wird bereits verwendet"
+ },
+ {
+  "en": "Microphone permission denied",
+  "de": "Mikrofonzugriff verweigert"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "de": "Mikrofonwarnung: Spracheinstellungen öffnen"
+ },
+ {
+  "en": "More plugin actions",
+  "de": "Weitere Plugin-Aktionen"
+ },
+ {
+  "en": "Moving attachments to the selected project...",
+  "de": "Anhänge werden in das gewählte Projekt verschoben…"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "de": "Braucht das Steuerelement seines Plugins"
+ },
+ {
+  "en": "Next image",
+  "de": "Nächstes Bild"
+ }
+]

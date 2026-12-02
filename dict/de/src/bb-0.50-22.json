@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Dark",
+  "de": "Dunkel"
+ },
+ {
+  "en": "Fade out splits that do not have focus.",
+  "de": "Bereiche ohne Fokus abblenden."
+ },
+ {
+  "en": "Light",
+  "de": "Hell"
+ },
+ {
+  "en": "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.",
+  "de": "Paletten ändern die Farben von bb, einschließlich der Syntaxfarben in Diffs und Dateivorschauen. Wähle eine integrierte Palette oder erstelle eine aus einem Prompt."
+ },
+ {
+  "en": "Providers",
+  "de": "Anbieter"
+ },
+ {
+  "en": "Tint browser tabs to tell instances apart.",
+  "de": "Browser-Tabs einfärben, um Instanzen zu unterscheiden."
+ },
+ {
+  "en": "Custom",
+  "de": "Eigene"
+ },
+ {
+  "en": "Loading archived threads…",
+  "de": "Archivierte Threads werden geladen…"
+ },
+ {
+  "en": "Community",
+  "de": "Community"
+ },
+ {
+  "en": "Experiments",
+  "de": "Experimente"
+ },
+ {
+  "en": "Plugin marketplaces",
+  "de": "Plugin-Marktplätze"
+ },
+ {
+  "en": "Child threads",
+  "de": "Unter-Threads"
+ },
+ {
+  "en": "Configuration",
+  "de": "Konfiguration"
+ },
+ {
+  "en": "Disable",
+  "de": "Deaktivieren"
+ },
+ {
+  "en": "Enable",
+  "de": "Aktivieren"
+ },
+ {
+  "en": "Loading",
+  "de": "Wird geladen"
+ },
+ {
+  "en": "Restarting",
+  "de": "Wird neu gestartet"
+ },
+ {
+  "en": "Update available",
+  "de": "Update verfügbar"
+ },
+ {
+  "en": "Version",
+  "de": "Version"
+ },
+ {
+  "en": "View details",
+  "de": "Details ansehen"
+ },
+ {
+  "en": "Not installed",
+  "de": "Nicht installiert"
+ },
+ {
+  "en": "Footer icons",
+  "de": "Symbole der Fußzeile"
+ },
+ {
+  "en": "More menu",
+  "de": "Menü „Mehr“"
+ },
+ {
+  "en": "More menu items",
+  "de": "Einträge im Menü „Mehr“"
+ },
+ {
+  "en": "exit code",
+  "de": "Exit-Code"
+ },
+ {
+  "en": "Couldn’t sync tabs",
+  "de": "Tabs konnten nicht synchronisiert werden"
+ },
+ {
+  "en": "Failed to close terminal.",
+  "de": "Terminal konnte nicht geschlossen werden."
+ },
+ {
+  "en": "Failed to create thread.",
+  "de": "Thread konnte nicht erstellt werden."
+ },
+ {
+  "en": "Failed to delete queued message.",
+  "de": "Nachricht aus der Warteschlange konnte nicht gelöscht werden."
+ },
+ {
+  "en": "Failed to edit the message.",
+  "de": "Die Nachricht konnte nicht bearbeitet werden."
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "de": "Nachrichten in der Warteschlange konnten nicht gruppiert werden."
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "de": "Terminal konnte nicht umbenannt werden."
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "de": "Nachricht in der Warteschlange konnte nicht verschoben werden."
+ },
+ {
+  "en": "Failed to send message.",
+  "de": "Nachricht konnte nicht gesendet werden."
+ },
+ {
+  "en": "Failed to send queued message.",
+  "de": "Nachricht aus der Warteschlange konnte nicht gesendet werden."
+ },
+ {
+  "en": "Failed to start terminal.",
+  "de": "Terminal konnte nicht gestartet werden."
+ },
+ {
+  "en": "Failed to stop thread.",
+  "de": "Thread konnte nicht gestoppt werden."
+ },
+ {
+  "en": "Failed to update queued message.",
+  "de": "Nachricht in der Warteschlange konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "de": "Gib BB unter Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut."
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "de": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich."
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "de": "Braucht Zugriff auf den Schlüsselbund, um den Schlüssel für die Cookie-Verschlüsselung zu lesen. Bestätige die Abfrage und versuche es erneut."
+ },
+ {
+  "en": "New tab",
+  "de": "Neuer Tab"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "de": "Im Schlüsselbund wurde kein passender Verschlüsselungsschlüssel gefunden. Öffne den Quellbrowser, melde dich an und versuche es erneut. Browser mit eigenen Schlüsselnamen brauchen eventuell zusätzliche Unterstützung."
+ },
+ {
+  "en": "No terminals",
+  "de": "Keine Terminals"
+ },
+ {
+  "en": "Please try again.",
+  "de": "Bitte versuche es erneut."
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "de": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann."
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "de": "Aus diesem Browser kann nicht mehr importiert werden."
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "de": "Dieses Browserprofil existiert nicht mehr."
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "de": "Die Cookie-Datenbank des Browsers konnte nicht gelesen werden."
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "de": "Der Schlüsselbund des Systems war nicht erreichbar. Prüfe, ob er läuft und entsperrt ist, und versuche es erneut."
+ },
+ {
+  "en": "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+  "de": "Dieser Dateiöffner ist nicht verfügbar. Das Plugin lädt vielleicht noch oder wurde deaktiviert oder entfernt – öffne die Datei erneut, um die integrierte Vorschau zu verwenden."
+ },
+ {
+  "en": "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.",
+  "de": "Dieser Plugin-Tab ist nicht verfügbar. Das Plugin lädt vielleicht noch oder wurde deaktiviert oder entfernt."
+ },
+ {
+  "en": "· provisioning failed",
+  "de": "· Bereitstellung fehlgeschlagen"
+ },
+ {
+  "en": "(offline)",
+  "de": "(offline)"
+ },
+ {
+  "en": "% left",
+  "de": "% übrig"
+ },
+ {
+  "en": "% used",
+  "de": "% verbraucht"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "de": "Eine Nachricht wird bereits gesendet."
+ },
+ {
+  "en": "Active child threads",
+  "de": "Aktive Unter-Threads"
+ },
+ {
+  "en": "Agent messages",
+  "de": "Nachrichten des Agents"
+ },
+ {
+  "en": "Allow for session",
+  "de": "Für die Sitzung erlauben"
+ },
+ {
+  "en": "Allow once",
+  "de": "Einmal erlauben"
+ },
+ {
+  "en": "Approval needed",
+  "de": "Freigabe erforderlich"
+ },
+ {
+  "en": "Approve plan",
+  "de": "Plan freigeben"
+ },
+ {
+  "en": "Ask a follow-up",
+  "de": "Nachfrage stellen"
+ },
+ {
+  "en": "Ask for a follow-up. @ to mention files, folders, sections, or threads",
+  "de": "Stell eine Nachfrage. @, um Dateien, Ordner, Abschnitte oder Threads zu erwähnen"
+ },
+ {
+  "en": "Assign parent thread",
+  "de": "Übergeordneten Thread zuweisen"
+ },
+ {
+  "en": "assigned to",
+  "de": "zugewiesen an"
+ },
+ {
+  "en": "Assistant",
+  "de": "Assistent"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "de": "Nur Anhang (1 Datei)"
+ },
+ {
+  "en": "Available on demand",
+  "de": "Bei Bedarf verfügbar"
+ },
+ {
+  "en": "Back to active child threads",
+  "de": "Zurück zu aktiven Unter-Threads"
+ },
+ {
+  "en": "Background activity",
+  "de": "Hintergrundaktivität"
+ },
+ {
+  "en": "Background agent",
+  "de": "Hintergrund-Agent"
+ },
+ {
+  "en": "Background agent failed:",
+  "de": "Hintergrund-Agent fehlgeschlagen:"
+ },
+ {
+  "en": "Background agent interrupted:",
+  "de": "Hintergrund-Agent unterbrochen:"
+ },
+ {
+  "en": "Background agents",
+  "de": "Hintergrund-Agents"
+ },
+ {
+  "en": "Background command",
+  "de": "Hintergrundbefehl"
+ },
+ {
+  "en": "Background command failed:",
+  "de": "Hintergrundbefehl fehlgeschlagen:"
+ },
+ {
+  "en": "Background command interrupted:",
+  "de": "Hintergrundbefehl unterbrochen:"
+ },
+ {
+  "en": "Background commands",
+  "de": "Hintergrundbefehle"
+ },
+ {
+  "en": "Cannot summarize an empty timeline activity run",
+  "de": "Ein leerer Aktivitätslauf im Verlauf lässt sich nicht zusammenfassen"
+ },
+ {
+  "en": "Choose another app",
+  "de": "Andere App wählen"
+ },
+ {
+  "en": "Choose another app to open workspace",
+  "de": "Andere App zum Öffnen des Arbeitsbereichs wählen"
+ },
+ {
+  "en": "Clear parent thread",
+  "de": "Übergeordneten Thread entfernen"
+ },
+ {
+  "en": "Click to collapse",
+  "de": "Zum Einklappen klicken"
+ },
+ {
+  "en": "Collapse machine status",
+  "de": "Rechnerstatus einklappen"
+ },
+ {
+  "en": "Collapse parent thread",
+  "de": "Übergeordneten Thread einklappen"
+ },
+ {
+  "en": "Collapse to-do list",
+  "de": "To-do-Liste einklappen"
+ },
+ {
+  "en": "Command:",
+  "de": "Befehl:"
+ },
+ {
+  "en": "Compact first",
+  "de": "Zuerst komprimieren"
+ },
+ {
+  "en": "Context window",
+  "de": "Kontextfenster"
+ },
+ {
+  "en": "Continued in",
+  "de": "Fortgesetzt in"
+ },
+ {
+  "en": "Copy directory",
+  "de": "Verzeichnis kopieren"
+ },
+ {
+  "en": "Copy Mermaid source",
+  "de": "Mermaid-Quelltext kopieren"
+ },
+ {
+  "en": "Copy message",
+  "de": "Nachricht kopieren"
+ },
+ {
+  "en": "Could not resume the machine.",
+  "de": "Der Rechner konnte nicht fortgesetzt werden."
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "de": "Neuen Thread erstellen (Enter)"
+ },
+ {
+  "en": "Creating",
+  "de": "Erstellt"
+ },
+ {
+  "en": "Default App",
+  "de": "Standard-App"
+ },
+ {
+  "en": "Deleting",
+  "de": "Löscht"
+ },
+ {
+  "en": "Delivered",
+  "de": "Zugestellt"
+ },
+ {
+  "en": "Delivering answer",
+  "de": "Antwort wird zugestellt"
+ },
+ {
+  "en": "Delivering answers to",
+  "de": "Antworten werden zugestellt an"
+ },
+ {
+  "en": "Delivering permission",
+  "de": "Berechtigung wird zugestellt"
+ },
+ {
+  "en": "Delivering permissions",
+  "de": "Berechtigungen werden zugestellt"
+ },
+ {
+  "en": "Deny",
+  "de": "Ablehnen"
+ },
+ {
+  "en": "Directory copied",
+  "de": "Verzeichnis kopiert"
+ },
+ {
+  "en": "Dismiss model fallback",
+  "de": "Ersatzmodell ausblenden"
+ },
+ {
+  "en": "Do you want to grant this permission?",
+  "de": "Möchtest du diese Berechtigung erteilen?"
+ },
+ {
+  "en": "Do you want to make these changes?",
+  "de": "Möchtest du diese Änderungen vornehmen?"
+ },
+ {
+  "en": "Do you want to run this command?",
+  "de": "Möchtest du diesen Befehl ausführen?"
+ },
+ {
+  "en": "Edit message",
+  "de": "Nachricht bearbeiten"
+ },
+ {
+  "en": "Edited",
+  "de": "Bearbeitet"
+ },
+ {
+  "en": "Editing",
+  "de": "Bearbeitet"
+ },
+ {
+  "en": "Editing message",
+  "de": "Nachricht wird bearbeitet"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "de": "Umgebung nicht verfügbar. Du kannst den Verlauf dieses Threads weiterhin ansehen."
+ },
+ {
+  "en": "Estimated context",
+  "de": "Geschätzter Kontext"
+ },
+ {
+  "en": "Exit plan mode",
+  "de": "Planmodus verlassen"
+ },
+ {
+  "en": "Expanded image",
+  "de": "Vergrößertes Bild"
+ },
+ {
+  "en": "Expanded image preview",
+  "de": "Vergrößerte Bildvorschau"
+ },
+ {
+  "en": "Expanded Mermaid diagram preview with zoom and pan controls.",
+  "de": "Vergrößerte Vorschau des Mermaid-Diagramms mit Zoom- und Verschiebesteuerung."
+ },
+ {
+  "en": "Failed subagent:",
+  "de": "Subagent fehlgeschlagen:"
+ },
+ {
+  "en": "Failed to assign parent thread.",
+  "de": "Übergeordneter Thread konnte nicht zugewiesen werden."
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "de": "Die Agent-Option konnte nicht geändert werden."
+ },
+ {
+  "en": "Failed to copy directory",
+  "de": "Verzeichnis konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to copy message link",
+  "de": "Nachrichtenlink konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to delete queued message",
+  "de": "Nachricht aus der Warteschlange konnte nicht gelöscht werden"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "de": "Nachricht in der Warteschlange konnte nicht bearbeitet werden"
+ },
+ {
+  "en": "Failed to edit the message",
+  "de": "Die Nachricht konnte nicht bearbeitet werden"
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "de": "Planmodus konnte nicht verlassen werden."
+ },
+ {
+  "en": "Failed to fork thread.",
+  "de": "Thread konnte nicht geforkt werden."
+ },
+ {
+  "en": "Failed to load details.",
+  "de": "Details konnten nicht geladen werden."
+ },
+ {
+  "en": "Failed to load message",
+  "de": "Nachricht konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "de": "Aktivität des Subagents konnte nicht geladen werden."
+ },
+ {
+  "en": "Failed to load thread.",
+  "de": "Thread konnte nicht geladen werden."
+ },
+ {
+  "en": "Failed to load timeline",
+  "de": "Verlauf konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "de": "Details der Runde konnten nicht geladen werden."
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "de": "Ausstehende Interaktion konnte nicht aufgelöst werden"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "de": "Ausstehende Interaktion konnte nicht aufgelöst werden."
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "de": "Plan-Review konnte nicht abgeschlossen werden"
+ },
+ {
+  "en": "Failed to submit answer",
+  "de": "Antwort konnte nicht gesendet werden"
+ },
+ {
+  "en": "Failed workflow:",
+  "de": "Workflow fehlgeschlagen:"
+ },
+ {
+  "en": "Fetched:",
+  "de": "Abgerufen:"
+ },
+ {
+  "en": "Fetching:",
+  "de": "Wird abgerufen:"
+ },
+ {
+  "en": "File attachment",
+  "de": "Dateianhang"
+ },
+ {
+  "en": "File changes pending approval",
+  "de": "Dateiänderungen warten auf Freigabe"
+ },
+ {
+  "en": "File Manager",
+  "de": "Dateimanager"
+ },
+ {
+  "en": "Footnotes",
+  "de": "Fußnoten"
+ },
+ {
+  "en": "Fork into new thread",
+  "de": "In neuen Thread forken"
+ },
+ {
+  "en": "Forked from",
+  "de": "Geforkt von"
+ }
+]
