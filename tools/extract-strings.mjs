@@ -156,7 +156,8 @@ export function looksLikeText(raw) {
   // URLs, selectors, code and markup.
   if (/^(https?|wss?|file|data|blob):/i.test(text)) return false;
   if (/^[a-z-]+\(.*\)$/.test(text)) return false; // CSS functions
-  if (/[{}<>;]|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
+  // A semicolon followed by a space is prose ("…; existing rows keep…").
+  if (/[{}<>]|;(?!\s)|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
   if (/^[.#[]/.test(text) && !/\s[a-z]+\s/.test(text)) return false;
   // Tailwind-like class lists: several tokens, all of them lowercase-dashed.
   if (/^[a-z0-9:/[\]!.%_-]+(?: [a-z0-9:/[\]!.%_-]+)+$/.test(text) && /-/.test(text))
