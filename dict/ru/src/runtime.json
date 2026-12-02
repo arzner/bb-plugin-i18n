@@ -1,0 +1,18 @@
+[
+ {
+  "en": "GitHub pull request status and actions for each environment's branch",
+  "ru": "Статус и действия пул-реквеста GitHub для ветки каждого окружения"
+ },
+ {
+  "en": "Run `codex` on the machine to sign in.",
+  "ru": "Запусти `codex` на машине, чтобы войти."
+ },
+ {
+  "en": "Run `claude` on the machine to sign in.",
+  "ru": "Запусти `claude` на машине, чтобы войти."
+ },
+ {
+  "en": "Sign in to your bb account to use bb connect",
+  "ru": "Войди в аккаунт bb, чтобы пользоваться bb connect"
+ }
+]

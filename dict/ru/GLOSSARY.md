@@ -101,6 +101,55 @@ across the whole interface.
 | Idle | Простой |
 | Unread | Непрочитанные |
 
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in quotes, so it is not read as a common noun: «Удалить «Память»»,
+«Сведения о плагине «Не давать уснуть»». A sentence uses exactly the name the
+plugin itself shows (Settings → Plugins → «Провайдер Claude Code»).
+
+| English | Russian |
+|---|---|
+| ACP providers | Провайдеры ACP |
+| Agent Annotations | Аннотации агента |
+| Ask User Question | Вопрос пользователю |
+| Automations | Автоматизации |
+| Browser Automation | Автоматизация браузера |
+| Claude Code provider | Провайдер Claude Code |
+| Codex provider | Провайдер Codex |
+| Concurrency limit | Лимит параллелизма |
+| Custom instructions | Пользовательские инструкции |
+| Drafts | Черновики |
+| GitHub PR Status | Статус PR на GitHub |
+| GitHub Star | Звезда GitHub |
+| Inline visualizations | Встроенные визуализации |
+| Keep Awake | Не давать уснуть |
+| Memory | Память |
+| PDF preview | Предпросмотр PDF |
+| Pi provider | Провайдер Pi |
+| Plugin API Tester | Тестер API плагинов |
+| Prompt Library | Библиотека промптов |
+| Provider retry | Повтор у провайдера |
+| Provider usage | Расход провайдеров |
+| Remote access | Удалённый доступ |
+| Secrets | Секреты |
+| Side chat | Сайд-чат |
+| Tasks | Задачи |
+| Theme Preview | Предпросмотр темы |
+| Workflows | Воркфлоу |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official. Only a
+tag next to a product name is translated: «Modal Sandbox [Экспериментально]».
+Third-party plugin names (Lanes, Headroom, Monaco, Noema, …) stay as they are.
+
+## Status lines
+
+Tool activity in the timeline («Loaded skill», «Viewed image») reports what
+happened, so it is a short sentence, not an adjective with a noun:
+«Навык загружен», «Изображение просмотрено», «Дождался агентов».
+
 ## Rules
 
 1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
@@ -142,3 +191,8 @@ format is described in the README ("Templates with numbers and names").
    5 машин).
 4. **`{name}` is someone's data** (a machine, a version): never decline it,
    build the phrase around it («На {name}», «bb обновлён до {name}»).
+10. **Plugin names:** descriptive names of built-in plugins are translated,
+    product names are not (see "Plugin names").
+11. **«ё» only where it is pronounced.** Short participles and verbal nouns
+    take «е»: «Обновление», «Подключено», «удалены», «Свернуть»,
+    «Развернуть»; full participles keep «ё»: «свёрнутый», «удалённый».

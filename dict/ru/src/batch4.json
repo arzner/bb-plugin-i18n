@@ -221,7 +221,7 @@
  },
  {
   "en": "Some terminal output was unavailable after reconnect",
-  "ru": "Часть вывода терминала была недоступна после переподключёния",
+  "ru": "Часть вывода терминала была недоступна после переподключения",
   "context": "components/thread/terminal/ThreadTerminalView.tsx"
  },
  {
@@ -296,7 +296,7 @@
  },
  {
   "en": "Terminal connection lost; reconnecting...",
-  "ru": "Соединение с терминалом потеряно; переподключёние...",
+  "ru": "Соединение с терминалом потеряно; переподключение...",
   "context": "components/thread/terminal/ThreadTerminalView.tsx"
  },
  {
@@ -416,7 +416,7 @@
  },
  {
   "en": "Update didn&apos;t finish",
-  "ru": "Обновлёние не завершилось",
+  "ru": "Обновление не завершилось",
   "context": "components/settings/UpdatesSettingsSection.tsx"
  },
  {
@@ -431,7 +431,7 @@
  },
  {
   "en": "Updating…",
-  "ru": "Обновлёние…",
+  "ru": "Обновление…",
   "context": "components/promptbox/banner/ProviderCliVersionBanner.tsx"
  },
  {
@@ -456,7 +456,7 @@
  },
  {
   "en": "Waiting for the machine to connect…",
-  "ru": "Ожидание подключёния машины…",
+  "ru": "Ожидание подключения машины…",
   "context": "components/dialogs/AddMachineDialog.tsx"
  },
  {

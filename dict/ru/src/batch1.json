@@ -121,7 +121,7 @@
  },
  {
   "en": "BB Official",
-  "ru": "Официальные BB",
+  "ru": "BB Official",
   "context": "components/tools/ExtensionsDetailStates.stories.tsx"
  },
  {
@@ -131,7 +131,7 @@
  },
  {
   "en": "Bulk update actions",
-  "ru": "Массовые действия обновлёния",
+  "ru": "Массовые действия обновления",
   "context": "components/settings/UpdatesSettingsSection.stories.tsx"
  },
  {
@@ -461,7 +461,7 @@
  },
  {
   "en": "Collapse prompt box",
-  "ru": "Свёрнуть поле ввода",
+  "ru": "Свернуть поле ввода",
   "context": "components/promptbox/PromptBoxInternal.tsx"
  },
  {
@@ -481,7 +481,7 @@
  },
  {
   "en": "Connection not secure",
-  "ru": "Незащищённое подключёние",
+  "ru": "Незащищённое подключение",
   "context": "components/secondary-panel/BrowserTabContent.tsx"
  },
  {

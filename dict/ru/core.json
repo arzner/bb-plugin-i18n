@@ -93,7 +93,7 @@
   },
   {
     "en": "BB Official",
-    "ru": "Официальные BB"
+    "ru": "BB Official"
   },
   {
     "en": "BB actions",
@@ -1210,5 +1210,53 @@
   {
     "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
     "ru": "Перевод подписей интерфейса bb. Переключается на месте, без перезагрузки окна."
+  },
+  {
+    "en": "Enable Keep Awake",
+    "ru": "Включить «Не давать уснуть»"
+  },
+  {
+    "en": "Disable Keep Awake",
+    "ru": "Отключить «Не давать уснуть»"
+  },
+  {
+    "en": "Show or replace the Keep Awake host selection",
+    "ru": "Показать или заменить выбор хостов для «Не давать уснуть»"
+  },
+  {
+    "en": "Show whether Keep Awake is enabled and which hosts it uses",
+    "ru": "Показать, включён ли плагин «Не давать уснуть» и какие хосты он использует"
+  },
+  {
+    "en": "Agent Annotations",
+    "ru": "Аннотации агента"
+  },
+  {
+    "en": "Browser Automation",
+    "ru": "Автоматизация браузера"
+  },
+  {
+    "en": "PDF preview",
+    "ru": "Предпросмотр PDF"
+  },
+  {
+    "en": "Theme Preview",
+    "ru": "Предпросмотр темы"
+  },
+  {
+    "en": "GitHub PR Status",
+    "ru": "Статус PR на GitHub"
+  },
+  {
+    "en": "Plugin API Tester",
+    "ru": "Тестер API плагинов"
+  },
+  {
+    "en": "Plugin API Tester is active",
+    "ru": "Тестер API плагинов активен"
+  },
+  {
+    "en": "Modal Sandbox [Experimental]",
+    "ru": "Modal Sandbox [Экспериментально]"
   }
 ]
