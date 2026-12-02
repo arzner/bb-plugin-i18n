@@ -38,7 +38,8 @@
     "build": "bb plugin build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "dict": "node scripts/build-dictionary.mjs"
+    "dict": "node scripts/build-dictionary.mjs",
+    "strings": "node tools/extract-strings.mjs"
   },
   "dependencies": {
     "@get-bb/plugin-sdk": "0.4.87",
