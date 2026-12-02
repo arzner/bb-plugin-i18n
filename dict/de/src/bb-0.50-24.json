@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Viewed image:",
+  "de": "Bild angesehen:"
+ },
+ {
+  "en": "Viewing",
+  "de": "Sieht an"
+ },
+ {
+  "en": "Viewing image:",
+  "de": "Bild wird angesehen:"
+ },
+ {
+  "en": "Waiting for answer",
+  "de": "Warte auf Antwort"
+ },
+ {
+  "en": "Waiting for answers to",
+  "de": "Warte auf Antworten auf"
+ },
+ {
+  "en": "Waiting for approval",
+  "de": "Warte auf Freigabe"
+ },
+ {
+  "en": "Waiting for approval to edit",
+  "de": "Warte auf Freigabe zum Bearbeiten"
+ },
+ {
+  "en": "Waiting for permission",
+  "de": "Warte auf Berechtigung"
+ },
+ {
+  "en": "Waiting for permissions",
+  "de": "Warte auf Berechtigungen"
+ },
+ {
+  "en": "Waiting for turn to start",
+  "de": "Warte auf Start der Runde"
+ },
+ {
+  "en": "Waiting for workspace",
+  "de": "Warte auf Arbeitsbereich"
+ },
+ {
+  "en": "Waiting for your reply",
+  "de": "Wartet auf deine Antwort"
+ },
+ {
+  "en": "Worked",
+  "de": "Gearbeitet"
+ },
+ {
+  "en": "Worked for",
+  "de": "Gearbeitet für"
+ },
+ {
+  "en": "Working...",
+  "de": "Arbeitet…"
+ },
+ {
+  "en": "Write 1 path",
+  "de": "1 Pfad schreiben"
+ },
+ {
+  "en": "Your messages",
+  "de": "Deine Nachrichten"
+ },
+ {
+  "en": "Close pane",
+  "de": "Bereich schließen"
+ },
+ {
+  "en": "Read",
+  "de": "Lesen"
+ },
+ {
+  "en": "This will stop current work.",
+  "de": "Dadurch wird die laufende Arbeit gestoppt."
+ },
+ {
+  "en": "Archive",
+  "de": "Archivieren"
+ },
+ {
+  "en": "Archive thread?",
+  "de": "Thread archivieren?"
+ },
+ {
+  "en": "This action cannot be undone.",
+  "de": "Diese Aktion lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "Couldn’t load threads",
+  "de": "Threads konnten nicht geladen werden"
+ },
+ {
+  "en": "Filter and sort",
+  "de": "Filtern und sortieren"
+ },
+ {
+  "en": "No matching threads",
+  "de": "Keine passenden Threads"
+ },
+ {
+  "en": "Relevance",
+  "de": "Relevanz"
+ },
+ {
+  "en": "Searching threads",
+  "de": "Threads werden durchsucht"
+ },
+ {
+  "en": "Show more archived threads",
+  "de": "Weitere archivierte Threads anzeigen"
+ },
+ {
+  "en": "Show more threads",
+  "de": "Weitere Threads anzeigen"
+ },
+ {
+  "en": "Type at least 2 characters",
+  "de": "Gib mindestens 2 Zeichen ein"
+ },
+ {
+  "en": "Use Escape to return to commands.",
+  "de": "Mit Escape kehrst du zu den Befehlen zurück."
+ },
+ {
+  "en": "Loading threads",
+  "de": "Threads werden geladen"
+ },
+ {
+  "en": "Open in split",
+  "de": "In geteilter Ansicht öffnen"
+ },
+ {
+  "en": "Show more",
+  "de": "Mehr anzeigen"
+ },
+ {
+  "en": "Active",
+  "de": "Aktiv"
+ },
+ {
+  "en": "Created at",
+  "de": "Erstellt am"
+ },
+ {
+  "en": "Filter",
+  "de": "Filter"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "de": "Lass mindestens einen Filter ausgewählt"
+ },
+ {
+  "en": "No threads",
+  "de": "Keine Threads"
+ },
+ {
+  "en": "Sort by",
+  "de": "Sortieren nach"
+ },
+ {
+  "en": "Updated at",
+  "de": "Aktualisiert am"
+ },
+ {
+  "en": "All",
+  "de": "Alle"
+ },
+ {
+  "en": "A sidebar group's active tab must belong to that group",
+  "de": "Der aktive Tab einer Seitenleisten-Gruppe muss zu dieser Gruppe gehören"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "de": "Eine geteilte Seitenleiste unterstützt höchstens 8 Bereiche"
+ },
+ {
+  "en": "Close other tabs",
+  "de": "Andere Tabs schließen"
+ },
+ {
+  "en": "Close tab",
+  "de": "Tab schließen"
+ },
+ {
+  "en": "Close tabs to the right",
+  "de": "Tabs rechts schließen"
+ },
+ {
+  "en": "Each sidebar pane must reference one unique tab group",
+  "de": "Jeder Bereich der Seitenleiste muss auf genau eine eigene Tab-Gruppe verweisen"
+ },
+ {
+  "en": "Group tab here",
+  "de": "Tab hier gruppieren"
+ },
+ {
+  "en": "Next tab",
+  "de": "Nächster Tab"
+ },
+ {
+  "en": "No file preview content provided.",
+  "de": "Kein Inhalt für die Dateivorschau angegeben."
+ },
+ {
+  "en": "Open new tab",
+  "de": "Neuen Tab öffnen"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "de": "Neuen Tab in diesem Bereich öffnen"
+ },
+ {
+  "en": "Panel tab",
+  "de": "Tab im Seitenbereich"
+ },
+ {
+  "en": "Previous tab",
+  "de": "Vorheriger Tab"
+ },
+ {
+  "en": "Remove split",
+  "de": "Aufteilung entfernen"
+ },
+ {
+  "en": "Resize right panel panes",
+  "de": "Größe der Bereiche im rechten Bereich ändern"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "de": "Größe der gestapelten Bereiche im rechten Bereich ändern"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "de": "Größe von Thread und rechtem Bereich ändern"
+ },
+ {
+  "en": "Right panel views",
+  "de": "Ansichten des rechten Bereichs"
+ },
+ {
+  "en": "Scroll tabs left",
+  "de": "Tabs nach links scrollen"
+ },
+ {
+  "en": "Scroll tabs right",
+  "de": "Tabs nach rechts scrollen"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "de": "IDs der Seitenleisten-Bereiche müssen eindeutig sein"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "de": "Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "de": "Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "de": "Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein"
+ },
+ {
+  "en": "The focused sidebar pane must exist",
+  "de": "Der fokussierte Bereich der Seitenleiste muss existieren"
+ },
+ {
+  "en": "This panel view is unavailable.",
+  "de": "Diese Bereichsansicht ist nicht verfügbar."
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "de": "Das Ziel der Dateivorschau auf dem Host ist unvollständig"
+ },
+ {
+  "en": "Couldn't start terminal",
+  "de": "Terminal konnte nicht gestartet werden"
+ },
+ {
+  "en": "Failed to load terminals.",
+  "de": "Terminals konnten nicht geladen werden."
+ },
+ {
+  "en": "Starting terminal",
+  "de": "Terminal wird gestartet"
+ },
+ {
+  "en": "Starting terminal…",
+  "de": "Terminal wird gestartet…"
+ },
+ {
+  "en": "Terminal exited",
+  "de": "Terminal beendet"
+ },
+ {
+  "en": "Arrow down",
+  "de": "Pfeil nach unten"
+ },
+ {
+  "en": "Arrow left",
+  "de": "Pfeil nach links"
+ },
+ {
+  "en": "Arrow right",
+  "de": "Pfeil nach rechts"
+ },
+ {
+  "en": "Arrow up",
+  "de": "Pfeil nach oben"
+ },
+ {
+  "en": "Close terminal find",
+  "de": "Suche im Terminal schließen"
+ },
+ {
+  "en": "Control for next key",
+  "de": "Control für die nächste Taste"
+ },
+ {
+  "en": "Copy Link",
+  "de": "Link kopieren"
+ },
+ {
+  "en": "End of input (Control D)",
+  "de": "Ende der Eingabe (Control D)"
+ },
+ {
+  "en": "Failed to copy selection",
+  "de": "Auswahl konnte nicht kopiert werden"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "de": "Unterbrechen (Control C)"
+ },
+ {
+  "en": "Link target",
+  "de": "Linkziel"
+ },
+ {
+  "en": "Match case",
+  "de": "Groß-/Kleinschreibung beachten"
+ },
+ {
+  "en": "More terminal keys",
+  "de": "Weitere Terminaltasten"
+ },
+ {
+  "en": "No results",
+  "de": "Keine Ergebnisse"
+ },
+ {
+  "en": "Open Link",
+  "de": "Link öffnen"
+ },
+ {
+  "en": "Open terminal link?",
+  "de": "Link aus dem Terminal öffnen?"
+ },
+ {
+  "en": "Paste",
+  "de": "Einfügen"
+ },
+ {
+  "en": "Reconnected",
+  "de": "Wieder verbunden"
+ },
+ {
+  "en": "Selection copied",
+  "de": "Auswahl kopiert"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "de": "Tastatur ein- oder ausblenden"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "de": "Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar"
+ },
+ {
+  "en": "Terminal disconnected",
+  "de": "Terminal getrennt"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "de": "Tastatursteuerung des Terminals"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "de": "Terminalausgabe kann das Ziel eines Links verschleiern. Prüfe die Adresse, bevor du ihn öffnest."
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "de": "Das Terminal hat eine ungültige Servernachricht erhalten"
+ },
+ {
+  "en": "Unable to read clipboard. Use your keyboard’s Paste action.",
+  "de": "Die Zwischenablage konnte nicht gelesen werden. Verwende die Einfügen-Funktion deiner Tastatur."
+ },
+ {
+  "en": "Find in terminal",
+  "de": "Im Terminal suchen"
+ },
+ {
+  "en": "Reconnecting…",
+  "de": "Verbindung wird wiederhergestellt…"
+ },
+ {
+  "en": "Failed to copy",
+  "de": "Kopieren fehlgeschlagen"
+ },
+ {
+  "en": "No diff available.",
+  "de": "Kein Diff verfügbar."
+ },
+ {
+  "en": "New",
+  "de": "Neu"
+ },
+ {
+  "en": "Expand",
+  "de": "Aufklappen"
+ },
+ {
+  "en": "Collapse",
+  "de": "Einklappen"
+ },
+ {
+  "en": "Couldn't load surrounding context.",
+  "de": "Umgebender Kontext konnte nicht geladen werden."
+ },
+ {
+  "en": "Expand context",
+  "de": "Kontext erweitern"
+ },
+ {
+  "en": "Load diff",
+  "de": "Diff laden"
+ },
+ {
+  "en": "Loading context…",
+  "de": "Kontext wird geladen…"
+ },
+ {
+  "en": "No preview available for this image.",
+  "de": "Für dieses Bild ist keine Vorschau verfügbar."
+ },
+ {
+  "en": "Old",
+  "de": "Alt"
+ },
+ {
+  "en": "This file was deleted.",
+  "de": "Diese Datei wurde gelöscht."
+ },
+ {
+  "en": "→ compare side by side",
+  "de": "→ nebeneinander vergleichen"
+ },
+ {
+  "en": "→ fix thread opened",
+  "de": "→ Thread für die Korrektur geöffnet"
+ },
+ {
+  "en": "→ rendering first cut",
+  "de": "→ erster Entwurf wird gerendert"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "de": "1 Plugin läuft nicht"
+ },
+ {
+  "en": "12 running",
+  "de": "12 laufen"
+ },
+ {
+  "en": "2 prototypes ready",
+  "de": "2 Prototypen fertig"
+ },
+ {
+  "en": "3 prototypes",
+  "de": "3 Prototypen"
+ },
+ {
+  "en": "9 open",
+  "de": "9 offen"
+ },
+ {
+  "en": "Add plugin",
+  "de": "Plugin hinzufügen"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "de": "Fügt eine Seite hinzu, die das Plugin selbst öffnet, außerhalb der Navigation."
+ },
+ {
+  "en": "Adds a page to the app sidebar.",
+  "de": "Fügt der Seitenleiste der App eine Seite hinzu."
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "de": "Fügt der Thread-Kontextkarte eine Zeile hinzu."
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "de": "Fügt dem Tab „Info“ des Threads eine Zeile hinzu."
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "de": "Fügt unter der Kopfzeile des Threads eine Zeile hinzu."
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "de": "Fügt der Thread-Kontextkarte einen Abschnitt hinzu."
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "de": "Fügt dem Tab „Info“ des Threads einen Abschnitt hinzu."
+ },
+ {
+  "en": "Adds an action beside the thread composer.",
+  "de": "Fügt neben dem Eingabefeld des Threads eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an action that opens a panel beside a thread.",
+  "de": "Fügt eine Aktion hinzu, die neben einem Thread einen Bereich öffnet."
+ },
+ {
+  "en": "Adds an action that opens a panel beside the New thread screen.",
+  "de": "Fügt eine Aktion hinzu, die neben dem Bildschirm „Neuer Thread“ einen Bereich öffnet."
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "de": "Fügt den Symbolleisten der Browser-Tabs eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an action to messages in threads.",
+  "de": "Fügt Nachrichten in Threads eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "de": "Fügt der Fußzeile der Seitenleiste eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an action to thread headers.",
+  "de": "Fügt den Kopfzeilen von Threads eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "de": "Fügt den Thread-Menüs eine Aktion hinzu."
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "de": "Fügt jeder Thread-Zeile in der Seitenleiste ein Element hinzu."
+ },
+ {
+  "en": "Adds an item to the composer’s add menu.",
+  "de": "Fügt dem Hinzufügen-Menü des Eingabefelds einen Eintrag hinzu."
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "de": "Fügt Inhalte hinzu, die aus der Fußzeile der Seitenleiste aufklappen."
+ },
+ {
+  "en": "Adds content to the Home page.",
+  "de": "Fügt der Startseite Inhalte hinzu."
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "de": "Fügt neben dem Eingabefeld eines Threads Kontext hinzu."
+ },
+ {
+  "en": "Adds rich-text behavior while composing a message.",
+  "de": "Fügt beim Verfassen einer Nachricht Rich-Text-Verhalten hinzu."
+ },
+ {
+  "en": "All categories",
+  "de": "Alle Kategorien"
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "de": "Ein anderes Plugin verwendet diese ID"
+ },
+ {
+  "en": "Audio",
+  "de": "Audio"
+ },
+ {
+  "en": "Author not found.",
+  "de": "Autor nicht gefunden."
+ },
+ {
+  "en": "Background service",
+  "de": "Hintergrunddienst"
+ }
+]

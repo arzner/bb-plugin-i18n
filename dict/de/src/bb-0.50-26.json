@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Resolving the listed source…",
+  "de": "Angegebene Quelle wird aufgelöst…"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "de": "Prüfe es, um den Bereich zu ändern und zu aktualisieren."
+ },
+ {
+  "en": "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first",
+  "de": "prüft einen GitHub-PR, sieht sich geänderte Dateien an, führt gezielte Tests aus und meldet blockierende Befunde zuerst"
+ },
+ {
+  "en": "Scheduled jobs",
+  "de": "Geplante Jobs"
+ },
+ {
+  "en": "Search installed plugins",
+  "de": "Installierte Plugins durchsuchen"
+ },
+ {
+  "en": "Search plugins",
+  "de": "Plugins durchsuchen"
+ },
+ {
+  "en": "Search plugins...",
+  "de": "Plugins durchsuchen..."
+ },
+ {
+  "en": "Search skills",
+  "de": "Skills durchsuchen"
+ },
+ {
+  "en": "Select a project…",
+  "de": "Projekt auswählen…"
+ },
+ {
+  "en": "Select…",
+  "de": "Auswählen…"
+ },
+ {
+  "en": "semver range",
+  "de": "Semver-Bereich"
+ },
+ {
+  "en": "Service",
+  "de": "Dienst"
+ },
+ {
+  "en": "Shared · project",
+  "de": "Geteilt · Projekt"
+ },
+ {
+  "en": "Shared · user",
+  "de": "Geteilt · Nutzer"
+ },
+ {
+  "en": "Shelf not found.",
+  "de": "Regal nicht gefunden."
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "de": "Liefere ein Board aus, auf dem deine Agents Karten verschieben, während sie arbeiten."
+ },
+ {
+  "en": "Ships with bb",
+  "de": "Wird mit bb ausgeliefert"
+ },
+ {
+  "en": "Show full description",
+  "de": "Vollständige Beschreibung anzeigen"
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "de": "Zeigt Informationen über dem Eingabefeld des Threads."
+ },
+ {
+  "en": "Skill name",
+  "de": "Name des Skills"
+ },
+ {
+  "en": "Skill not found.",
+  "de": "Skill nicht gefunden."
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "de": "Zugriff auf die Quelle verweigert. Prüfe die Berechtigungen des Repositorys."
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "de": "Quelle nicht gefunden. Prüfe den Eintrag im Marktplatz."
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "de": "Quelle nicht verfügbar. Versuche es erneut."
+ },
+ {
+  "en": "Start from an example",
+  "de": "Mit einem Beispiel beginnen"
+ },
+ {
+  "en": "Stopped",
+  "de": "Gestoppt"
+ },
+ {
+  "en": "Support inbox",
+  "de": "Support-Posteingang"
+ },
+ {
+  "en": "Technical details",
+  "de": "Technische Details"
+ },
+ {
+  "en": "The author catalog is not available.",
+  "de": "Der Katalog des Autors ist nicht verfügbar."
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "de": "Die letzte Suche ist fehlgeschlagen. Die Seite zeigt gespeicherte Katalogergebnisse."
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "de": "Der Plugin-Katalog ist nicht verfügbar."
+ },
+ {
+  "en": "The plugin search is not available.",
+  "de": "Die Plugin-Suche ist nicht verfügbar."
+ },
+ {
+  "en": "The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details.",
+  "de": "Die auf diesem bb-Host installierten Plugins. Schalte sie ein oder aus, spiele Updates ein oder öffne sie für Einstellungen und Details."
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "de": "Die wiederhergestellte Version kann weiterlaufen. Versuche es erneut, sobald ein kompatibles Update verfügbar ist."
+ },
+ {
+  "en": "The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb.",
+  "de": "Die Skills auf diesem bb-Host – deine, die deiner Anbieter und die in Plugins enthaltenen. Diese funktionieren mit jedem Agent, den du in bb verwendest."
+ },
+ {
+  "en": "The source does not include SKILL.md content.",
+  "de": "Die Quelle enthält keinen Inhalt für SKILL.md."
+ },
+ {
+  "en": "The update couldn’t be completed.",
+  "de": "Das Update konnte nicht abgeschlossen werden."
+ },
+ {
+  "en": "This plugin does not describe itself.",
+  "de": "Dieses Plugin beschreibt sich nicht selbst."
+ },
+ {
+  "en": "This plugin is not installed.",
+  "de": "Dieses Plugin ist nicht installiert."
+ },
+ {
+  "en": "This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed.",
+  "de": "Dieses Plugin läuft nicht, daher können seine Befehle, Einstellungen, Agent-Tools, App-Oberflächen und Thread-Integrationen nicht aufgelistet werden."
+ },
+ {
+  "en": "This registry skill could not be loaded.",
+  "de": "Dieser Skill aus der Registry konnte nicht geladen werden."
+ },
+ {
+  "en": "This registry skill is no longer available from its source.",
+  "de": "Dieser Skill aus der Registry ist in seiner Quelle nicht mehr verfügbar."
+ },
+ {
+  "en": "Throughput",
+  "de": "Durchsatz"
+ },
+ {
+  "en": "Trending agent skills from",
+  "de": "Angesagte Agent-Skills von"
+ },
+ {
+  "en": "Triage user reports into fixes without leaving bb.",
+  "de": "Bearbeite Nutzermeldungen bis zur Korrektur, ohne bb zu verlassen."
+ },
+ {
+  "en": "Turn bb into",
+  "de": "Mach aus bb"
+ },
+ {
+  "en": "turns merged PRs into concise customer-facing release notes with links and risk notes",
+  "de": "macht aus gemergten PRs knappe Release Notes für Kunden, mit Links und Hinweisen zu Risiken"
+ },
+ {
+  "en": "Type",
+  "de": "Typ"
+ },
+ {
+  "en": "Unavailable for this version of BB.",
+  "de": "Für diese Version von BB nicht verfügbar."
+ },
+ {
+  "en": "Uninstall",
+  "de": "Deinstallieren"
+ },
+ {
+  "en": "Uninstall plugin?",
+  "de": "Plugin deinstallieren?"
+ },
+ {
+  "en": "Update bb to install this plugin",
+  "de": "Aktualisiere bb, um dieses Plugin zu installieren"
+ },
+ {
+  "en": "Update blocked",
+  "de": "Update blockiert"
+ },
+ {
+  "en": "Update needs attention",
+  "de": "Update braucht Aufmerksamkeit"
+ },
+ {
+  "en": "Update outside the version range",
+  "de": "Update außerhalb des Versionsbereichs"
+ },
+ {
+  "en": "Update to",
+  "de": "Aktualisieren auf"
+ },
+ {
+  "en": "Video editor",
+  "de": "Videoeditor"
+ },
+ {
+  "en": "View all",
+  "de": "Alle anzeigen"
+ },
+ {
+  "en": "View installed plugin",
+  "de": "Installiertes Plugin ansehen"
+ },
+ {
+  "en": "View listing",
+  "de": "Eintrag ansehen"
+ },
+ {
+  "en": "Waiting for another install to finish. Click to cancel.",
+  "de": "Warte, bis eine andere Installation abgeschlossen ist. Klicke zum Abbrechen."
+ },
+ {
+  "en": "What you can build with bb plugins",
+  "de": "Was du mit bb-Plugins bauen kannst"
+ },
+ {
+  "en": "Working for you",
+  "de": "Arbeitet für dich"
+ },
+ {
+  "en": "Browse plugins",
+  "de": "Plugins durchstöbern"
+ },
+ {
+  "en": "Details",
+  "de": "Details"
+ },
+ {
+  "en": "Folder",
+  "de": "Ordner"
+ },
+ {
+  "en": "Open settings",
+  "de": "Einstellungen öffnen"
+ },
+ {
+  "en": "Plugin",
+  "de": "Plugin"
+ },
+ {
+  "en": "Plugin update failed",
+  "de": "Plugin-Update fehlgeschlagen"
+ },
+ {
+  "en": "Update failed",
+  "de": "Update fehlgeschlagen"
+ },
+ {
+  "en": "Local",
+  "de": "Lokal"
+ },
+ {
+  "en": "Examples",
+  "de": "Beispiele"
+ },
+ {
+  "en": "Running",
+  "de": "Läuft"
+ },
+ {
+  "en": "Sort",
+  "de": "Sortieren"
+ },
+ {
+  "en": "Status",
+  "de": "Status"
+ },
+ {
+  "en": "Succeeded",
+  "de": "Erfolgreich"
+ },
+ {
+  "en": "Clear filter",
+  "de": "Filter zurücksetzen"
+ },
+ {
+  "en": "Review",
+  "de": "Review"
+ },
+ {
+  "en": "Capabilities",
+  "de": "Fähigkeiten"
+ },
+ {
+  "en": "Delivery",
+  "de": "Auslieferung"
+ },
+ {
+  "en": "Plugin details",
+  "de": "Plugin-Details"
+ },
+ {
+  "en": "Updates with bb",
+  "de": "Wird mit bb aktualisiert"
+ },
+ {
+  "en": "Loading skill",
+  "de": "Skill wird geladen"
+ },
+ {
+  "en": "Source",
+  "de": "Quelle"
+ },
+ {
+  "en": "Category",
+  "de": "Kategorie"
+ },
+ {
+  "en": "Todo",
+  "de": "Zu erledigen"
+ },
+ {
+  "en": "Available",
+  "de": "Verfügbar"
+ },
+ {
+  "en": "Queued",
+  "de": "In der Warteschlange"
+ },
+ {
+  "en": "Fork",
+  "de": "Fork"
+ },
+ {
+  "en": "Listed",
+  "de": "Gelistet"
+ },
+ {
+  "en": "Scheduled",
+  "de": "Geplant"
+ },
+ {
+  "en": "User",
+  "de": "Nutzer"
+ },
+ {
+  "en": "Video",
+  "de": "Video"
+ },
+ {
+  "en": "Panel",
+  "de": "Bereich"
+ },
+ {
+  "en": "Downloaded",
+  "de": "Heruntergeladen"
+ },
+ {
+  "en": "Latest unknown",
+  "de": "Neueste Version unbekannt"
+ },
+ {
+  "en": "Update in terminal",
+  "de": "Im Terminal aktualisieren"
+ },
+ {
+  "en": "Exit Full Screen",
+  "de": "Vollbild beenden"
+ },
+ {
+  "en": "Full Screen",
+  "de": "Vollbild"
+ },
+ {
+  "en": "Loading file preview",
+  "de": "Dateivorschau wird geladen"
+ },
+ {
+  "en": "Loading new tab",
+  "de": "Neuer Tab wird geladen"
+ },
+ {
+  "en": "Loading terminal",
+  "de": "Terminal wird geladen"
+ },
+ {
+  "en": "Maximize pane",
+  "de": "Bereich maximieren"
+ },
+ {
+  "en": "Move",
+  "de": "Verschieben"
+ },
+ {
+  "en": "Move bottom",
+  "de": "Nach unten"
+ },
+ {
+  "en": "Move left",
+  "de": "Nach links"
+ },
+ {
+  "en": "Move pane",
+  "de": "Bereich verschieben"
+ },
+ {
+  "en": "Move right",
+  "de": "Nach rechts"
+ },
+ {
+  "en": "Move top",
+  "de": "Nach oben"
+ },
+ {
+  "en": "Pane arrangement",
+  "de": "Anordnung der Bereiche"
+ },
+ {
+  "en": "Resize right panel",
+  "de": "Größe des rechten Bereichs ändern"
+ },
+ {
+  "en": "Restore split",
+  "de": "Aufteilung wiederherstellen"
+ },
+ {
+  "en": "This pane has no right panel.",
+  "de": "Dieser Bereich hat keinen rechten Bereich."
+ },
+ {
+  "en": "This plugin panel is not available. The plugin may have been disabled or removed.",
+  "de": "Dieser Plugin-Bereich ist nicht verfügbar. Das Plugin wurde möglicherweise deaktiviert oder entfernt."
+ },
+ {
+  "en": "Agents & Providers",
+  "de": "Agents & Anbieter"
+ },
+ {
+  "en": "Code & Reviews",
+  "de": "Code & Reviews"
+ },
+ {
+  "en": "Command Line",
+  "de": "Kommandozeile"
+ },
+ {
+  "en": "Environments",
+  "de": "Umgebungen"
+ },
+ {
+  "en": "Environments & Cloud",
+  "de": "Umgebungen & Cloud"
+ },
+ {
+  "en": "File Viewers & Editors",
+  "de": "Datei-Viewer & Editoren"
+ },
+ {
+  "en": "Memory & Context",
+  "de": "Erinnerungen & Kontext"
+ },
+ {
+  "en": "Plugin Development",
+  "de": "Plugin-Entwicklung"
+ },
+ {
+  "en": "Plugins that ship with bb.",
+  "de": "Plugins, die mit bb ausgeliefert werden."
+ },
+ {
+  "en": "Security",
+  "de": "Sicherheit"
+ },
+ {
+  "en": "Tasks & Workflows",
+  "de": "Aufgaben & Workflows"
+ },
+ {
+  "en": "Themes & Appearance",
+  "de": "Themes & Darstellung"
+ },
+ {
+  "en": "Thread Content",
+  "de": "Thread-Inhalte"
+ },
+ {
+  "en": "Thread Management",
+  "de": "Thread-Verwaltung"
+ },
+ {
+  "en": "Token Usage & Limits",
+  "de": "Token-Nutzung & Limits"
+ },
+ {
+  "en": "Utilities",
+  "de": "Hilfsmittel"
+ },
+ {
+  "en": "Account Pooler [Experimental]",
+  "de": "Account Pooler [Experimentell]"
+ },
+ {
+  "en": "Routes Claude and Codex API traffic across provider account pools.",
+  "de": "Leitet API-Verkehr von Claude und Codex über Pools von Anbieterkonten."
+ },
+ {
+  "en": "Select elements in a Browser tab, comment on them, and add them to the prompt.",
+  "de": "Wähle Elemente in einem Browser-Tab aus, kommentiere sie und füge sie dem Prompt hinzu."
+ },
+ {
+  "en": "Ask User Question",
+  "de": "Ask User Question"
+ },
+ {
+  "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
+  "de": "Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, so wie es AskUserQuestion in Claude Code nativ tut."
+ },
+ {
+  "en": "Schedule recurring and one-shot agent or script work.",
+  "de": "Plant wiederkehrende und einmalige Arbeit von Agents oder Skripten."
+ },
+ {
+  "en": "Personal workspace",
+  "de": "Persönlicher Arbeitsbereich"
+ },
+ {
+  "en": "Worktree",
+  "de": "Worktree"
+ },
+ {
+  "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
+  "de": "Meldet dieses bb bei deinem getbb.app-Konto an und verwahrt seine Server-Zugangsdaten für Fernzugriff und gehostete Dienste."
+ },
+ {
+  "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
+  "de": "Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, in deinem bb-Konto enthalten."
+ },
+ {
+  "en": "Control the BB introduction and bundled agent skills.",
+  "de": "Steuert die BB-Einführung und die mitgelieferten Agent-Skills."
+ },
+ {
+  "en": "Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions.",
+  "de": "Lässt BB den integrierten Browser und Browser auf verbundenen Rechnern steuern, mit eingebetteten Vorschauen für Headless-Sitzungen."
+ },
+ {
+  "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
+  "de": "Das Eingabefeld von bb: das Prompt-Feld mit Rich Text, @-Erwähnungen, Slash-Befehlen, Sprache und Anhängen."
+ },
+ {
+  "en": "Concurrency limit",
+  "de": "Concurrency limit"
+ },
+ {
+  "en": "Control the number of concurrent threads that are running in bb",
+  "de": "Steuert die Zahl gleichzeitig laufender Threads in bb"
+ },
+ {
+  "en": "Remote access via getbb.app — this bb becomes reachable at https://<handle>.getbb.app. Disable to cut off all remote access.",
+  "de": "Fernzugriff über getbb.app – dieses bb ist unter https://<handle>.getbb.app erreichbar. Deaktiviere es, um jeden Fernzugriff zu unterbinden."
+ },
+ {
+  "en": "Beta: also reach this bb at https://<label>.next.<your bb account's domain> through bb's Fly gate, next to bb connect.",
+  "de": "Beta: dieses bb zusätzlich unter https://<label>.next.<Domain deines bb-Kontos> über das Fly-Gate von bb erreichen, neben bb connect."
+ },
+ {
+  "en": "Add persistent custom instructions to agent tasks on this bb host.",
+  "de": "Fügt Agent-Aufgaben auf diesem bb-Host dauerhafte eigene Anweisungen hinzu."
+ },
+ {
+  "en": "Custom instructions",
+  "de": "Eigene Anweisungen"
+ },
+ {
+  "en": "Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes.",
+  "de": "Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie."
+ }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "en": "Codex memory",
+  "de": "Erinnerungen von Codex"
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "de": "Maximaler Aufwand plus automatische Delegation von Aufgaben."
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "de": "Verhindern, dass Codex eigene Subagents startet, damit Agents über bb delegieren."
+ },
+ {
+  "en": "Context compaction failed",
+  "de": "Komprimierung des Kontexts fehlgeschlagen"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "de": "Komprimierung des Kontexts unterbrochen"
+ },
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "de": "Keinen Neuversuch nach einem Abo-Limit planen, wenn dessen Zurücksetzen weiter entfernt ist als diese Zeit."
+ },
+ {
+  "en": "Maximum automatic wait",
+  "de": "Maximale automatische Wartezeit"
+ },
+ {
+  "en": "Provider overloaded",
+  "de": "Anbieter überlastet"
+ },
+ {
+  "en": "Provider unavailable",
+  "de": "Anbieter nicht verfügbar"
+ },
+ {
+  "en": "Rate limited",
+  "de": "Ratenlimit erreicht"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "de": "Die Nutzung konnte nicht erfasst werden."
+ },
+ {
+  "en": "bb notifications are working",
+  "de": "bb-Benachrichtigungen funktionieren"
+ },
+ {
+  "en": "Child thread notifications",
+  "de": "Benachrichtigungen für Unter-Threads"
+ },
+ {
+  "en": "Default notifications",
+  "de": "Standard-Benachrichtigungen"
+ },
+ {
+  "en": "Desktop notifications",
+  "de": "Desktop-Benachrichtigungen"
+ },
+ {
+  "en": "Expo push relay URL",
+  "de": "URL des Expo-Push-Relays"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "de": "Für Unter-Threads, die du nicht eingestellt hast. Die Stufe eines Threads begrenzt auch seine Unter-Threads."
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "de": "Für Threads, die du nicht eingestellt hast. „Nur bei benötigter Eingabe“ überspringt abgeschlossene Runden."
+ },
+ {
+  "en": "Mobile notifications",
+  "de": "Mobile Benachrichtigungen"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "de": "Push-Nachrichten an deine registrierten Handys und Tablets senden."
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "de": "Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen."
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "de": "Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft."
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "de": "Der Endpunkt des Expo-Push-Relays für die Zustellung auf Mobilgeräte."
+ },
+ {
+  "en": "Web notifications",
+  "de": "Web-Benachrichtigungen"
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "de": "Erlaubte Agent-Aufrufe pro Workflow-Lauf (1–1000)."
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "de": "Agent-Aufrufe, die ein Workflow gleichzeitig ausführen darf (1–64)."
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "de": "Gleichzeitige Workflow-Läufe im gesamten Plugin (1–32)."
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "de": "Tage, die Daten abgeschlossener Workflows aufbewahrt werden (1–3650)."
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "de": "Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000)."
+ },
+ {
+  "en": "Maximum active runs",
+  "de": "Maximal aktive Läufe"
+ },
+ {
+  "en": "Maximum agent calls",
+  "de": "Maximale Agent-Aufrufe"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "de": "Maximale Bytes pro Benachrichtigung"
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "de": "Maximale UTF-8-Größe einer Abschlussbenachrichtigung (1024–262144)."
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "de": "Agent-Parallelität pro Lauf"
+ },
+ {
+  "en": "Retention (days)",
+  "de": "Aufbewahrung (Tage)"
+ },
+ {
+  "en": "Retention days",
+  "de": "Aufbewahrungstage"
+ },
+ {
+  "en": "Returned structured result",
+  "de": "Strukturiertes Ergebnis zurückgegeben"
+ },
+ {
+  "en": "Returning structured result",
+  "de": "Gibt strukturiertes Ergebnis zurück"
+ },
+ {
+  "en": "Total run timeout",
+  "de": "Gesamtzeitlimit des Laufs"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "de": "Gesamtzeitlimit des Laufs (Millisekunden)"
+ },
+ {
+  "en": "Thread row metadata",
+  "de": "Metadaten der Thread-Zeile"
+ }
+]

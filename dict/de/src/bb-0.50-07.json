@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Close Advisor",
+  "de": "Advisor schließen"
+ },
+ {
+  "en": "Close Hand off",
+  "de": "Übergabe schließen"
+ },
+ {
+  "en": "Closed Pull Request",
+  "de": "Geschlossener Pull Request"
+ },
+ {
+  "en": "Codex and Claude Code updates available",
+  "de": "Updates für Codex und Claude Code verfügbar"
+ },
+ {
+  "en": "Codex Parent",
+  "de": "Übergeordneter Codex"
+ },
+ {
+  "en": "Codex provider plugin details",
+  "de": "Details zum Plugin Codex provider"
+ },
+ {
+  "en": "Codex provider settings",
+  "de": "Einstellungen des Codex-Anbieters"
+ },
+ {
+  "en": "Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon.",
+  "de": "Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol."
+ },
+ {
+  "en": "Codex update available",
+  "de": "Codex-Update verfügbar"
+ },
+ {
+  "en": "Codex, Claude Code and Pi updates available",
+  "de": "Updates für Codex, Claude Code und Pi verfügbar"
+ },
+ {
+  "en": "Codex: Loading models...",
+  "de": "Codex: Modelle werden geladen…"
+ },
+ {
+  "en": "Collapsed thread list",
+  "de": "Eingeklappte Thread-Liste"
+ },
+ {
+  "en": "collapsing a tool call, resizing, restoring a thread, or an idle scroll no longer leaves you just above the latest message with the jump-to-bottom button showing.",
+  "de": "Einklappen eines Tool-Aufrufs, Größenänderung, Wiederherstellen eines Threads oder Scrollen im Leerlauf lassen dich nicht mehr knapp über der neuesten Nachricht mit sichtbarer Schaltfläche „Nach unten“ stehen."
+ },
+ {
+  "en": "Collect untranslated strings",
+  "de": "Nicht übersetzte Texte sammeln"
+ },
+ {
+  "en": "command, and a skill that teaches every agent to use it.",
+  "de": "-Befehl und ein Skill, der jedem Agent beibringt, ihn zu verwenden."
+ },
+ {
+  "en": "Commands and shortcuts.",
+  "de": "Befehle und Tastenkürzel."
+ },
+ {
+  "en": "Commands without the wait:",
+  "de": "Befehle ohne Wartezeit:"
+ },
+ {
+  "en": "Commit + squash merge",
+  "de": "Commit + Squash-Merge"
+ },
+ {
+  "en": "Commit and squash merge",
+  "de": "Committen und per Squash mergen"
+ },
+ {
+  "en": "Commit the current workspace changes, then squash merge this branch.",
+  "de": "Die aktuellen Änderungen im Arbeitsbereich committen und diesen Branch dann per Squash mergen."
+ },
+ {
+  "en": "Compact Codex and Claude usage limits in the sidebar footer.",
+  "de": "Kompakte Anzeige der Nutzungslimits von Codex und Claude in der Fußzeile der Seitenleiste."
+ },
+ {
+  "en": "Compact context",
+  "de": "Kontext komprimieren"
+ },
+ {
+  "en": "Complete the Configuration section; bb reloads the plugin after you save.",
+  "de": "Fülle den Abschnitt Konfiguration aus; bb lädt das Plugin nach dem Speichern neu."
+ },
+ {
+  "en": "Composer controls — experimental.",
+  "de": "Steuerelemente des Eingabefelds – experimentell."
+ },
+ {
+  "en": "Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects.",
+  "de": "Große Nachrichten auf der Live-Verbindung komprimieren, etwa Verlaufs-Updates; das verkleinert sie beim Fernzugriff etwa um das 4-Fache. Wirkt, wenn sich die App neu verbindet."
+ },
+ {
+  "en": "Compressed live updates",
+  "de": "Komprimierte Live-Updates"
+ },
+ {
+  "en": "Compressed live updates:",
+  "de": "Komprimierte Live-Updates:"
+ },
+ {
+  "en": "Computers that can run your tasks. Pair a machine to run projects and threads on it.",
+  "de": "Computer, die deine Aufgaben ausführen können. Koppel einen Rechner, um Projekte und Threads darauf auszuführen."
+ },
+ {
+  "en": "Concurrency limit settings",
+  "de": "Einstellungen für das Parallelitätslimit"
+ },
+ {
+  "en": "Configuration warning",
+  "de": "Konfigurationswarnung"
+ },
+ {
+  "en": "Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool.",
+  "de": "Konten, Authentifizierung, Kontingent-Routing und Failover des Account Pooler über bb pool konfigurieren oder diagnostizieren."
+ },
+ {
+  "en": "Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB.",
+  "de": "Erkennung von ACP-Agents, eigene Modelle, Skills und Komprimierung in BB konfigurieren oder Fehler beheben."
+ },
+ {
+  "en": "Configure or troubleshoot BB-specific Claude Code provider settings and session behavior.",
+  "de": "BB-spezifische Einstellungen des Claude-Code-Anbieters und Sitzungsverhalten konfigurieren oder Fehler beheben."
+ },
+ {
+  "en": "Configure usage credits or request them from your admin when you hit a limit",
+  "de": "Nutzungsguthaben einrichten oder bei deinem Admin anfordern, wenn du ein Limit erreichst"
+ },
+ {
+  "en": "Confirm",
+  "de": "Bestätigen"
+ },
+ {
+  "en": "Confirm delete",
+  "de": "Löschen bestätigen"
+ },
+ {
+  "en": "Connect another bb",
+  "de": "Weiteres bb verbinden"
+ },
+ {
+  "en": "Connect this machine",
+  "de": "Diesen Rechner verbinden"
+ },
+ {
+  "en": "Connected machines follow the server version automatically.",
+  "de": "Verbundene Rechner folgen automatisch der Serverversion."
+ },
+ {
+  "en": "Connection",
+  "de": "Verbindung"
+ },
+ {
+  "en": "Connections recover:",
+  "de": "Verbindungen erholen sich:"
+ },
+ {
+  "en": "Consulted advisor",
+  "de": "Advisor befragt"
+ },
+ {
+  "en": "Consulting advisor",
+  "de": "Advisor wird befragt"
+ },
+ {
+  "en": "Contact",
+  "de": "Kontakt"
+ },
+ {
+  "en": "Context budget monitoring — token headroom for BB agent threads.",
+  "de": "Überwachung des Kontextbudgets – Token-Spielraum für BB-Agent-Threads."
+ },
+ {
+  "en": "Context clear interrupted",
+  "de": "Leeren des Kontexts unterbrochen"
+ },
+ {
+  "en": "Context cleared",
+  "de": "Kontext geleert"
+ },
+ {
+  "en": "Context compacted",
+  "de": "Kontext komprimiert"
+ },
+ {
+  "en": "Context Meter",
+  "de": "Context Meter"
+ },
+ {
+  "en": "Context window exceeded",
+  "de": "Kontextfenster überschritten"
+ },
+ {
+  "en": "Continue a session from another agent — Claude Code, Codex, Gemini CLI, OpenCode…",
+  "de": "Eine Sitzung eines anderen Agents fortsetzen – Claude Code, Codex, Gemini CLI, OpenCode…"
+ },
+ {
+  "en": "Continue turns after Codex and Claude Code subscription limits reset.",
+  "de": "Runden fortsetzen, nachdem die Abo-Limits von Codex und Claude Code zurückgesetzt wurden."
+ },
+ {
+  "en": "Continue with GitHub",
+  "de": "Weiter mit GitHub"
+ },
+ {
+  "en": "Control finished turns.",
+  "de": "Abgeschlossene Runden steuern."
+ },
+ {
+  "en": "Copy branch name: master",
+  "de": "Branch-Namen kopieren: master"
+ },
+ {
+  "en": "Copy thread link",
+  "de": "Thread-Link kopieren"
+ },
+ {
+  "en": "Corrective follow-up started just now",
+  "de": "Korrigierende Nachfrage gerade gestartet"
+ },
+ {
+  "en": "Could not add you to the list.",
+  "de": "Du konntest nicht zur Liste hinzugefügt werden."
+ },
+ {
+  "en": "Could not authenticate",
+  "de": "Authentifizierung nicht möglich"
+ },
+ {
+  "en": "Could not claim that address. Try another.",
+  "de": "Diese Adresse konnte nicht gesichert werden. Versuche eine andere."
+ },
+ {
+  "en": "Could not determine whether this workspace uses Git.",
+  "de": "Es ließ sich nicht feststellen, ob dieser Arbeitsbereich Git verwendet."
+ },
+ {
+  "en": "Could not reach the authentication service",
+  "de": "Der Authentifizierungsdienst ist nicht erreichbar"
+ },
+ {
+  "en": "Could not reach the server. Try again.",
+  "de": "Der Server ist nicht erreichbar. Versuche es erneut."
+ },
+ {
+  "en": "Could not reach the signup service.",
+  "de": "Der Registrierungsdienst ist nicht erreichbar."
+ },
+ {
+  "en": "Could not start bb",
+  "de": "bb konnte nicht gestartet werden"
+ },
+ {
+  "en": "Couldn't create a join code.",
+  "de": "Beitrittscode konnte nicht erstellt werden."
+ },
+ {
+  "en": "Couldn't load providers or usage right now.",
+  "de": "Anbieter oder Nutzung konnten gerade nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load usage right now. Make sure the selected machine is connected, then reload usage.",
+  "de": "Die Nutzung konnte gerade nicht geladen werden. Prüfe, ob der gewählte Rechner verbunden ist, und lade die Nutzung dann neu."
+ },
+ {
+  "en": "Couldn't refresh usage. Showing the last available update.",
+  "de": "Nutzung konnte nicht aktualisiert werden. Angezeigt wird der letzte verfügbare Stand."
+ },
+ {
+  "en": "Couldn’t refresh usage. Showing the last available update.",
+  "de": "Nutzung konnte nicht aktualisiert werden. Angezeigt wird der letzte verfügbare Stand."
+ },
+ {
+  "en": "Create a plugin options",
+  "de": "Optionen für „Plugin erstellen“"
+ },
+ {
+  "en": "Create an account",
+  "de": "Konto erstellen"
+ },
+ {
+  "en": "Create and edit Markdown documents across local and connected-host vaults.",
+  "de": "Markdown-Dokumente in Ablagen auf lokalen und verbundenen Hosts erstellen und bearbeiten."
+ },
+ {
+  "en": "Create custom dark palette",
+  "de": "Eigene dunkle Palette erstellen"
+ },
+ {
+  "en": "Create custom light palette",
+  "de": "Eigene helle Palette erstellen"
+ },
+ {
+  "en": "Create local account",
+  "de": "Lokales Konto erstellen"
+ },
+ {
+  "en": "Create new branch",
+  "de": "Neuen Branch erstellen"
+ },
+ {
+  "en": "Create new thread in this worktree",
+  "de": "Neuen Thread in diesem Worktree erstellen"
+ },
+ {
+  "en": "Create one from a local folder",
+  "de": "Eins aus einem lokalen Ordner erstellen"
+ },
+ {
+  "en": "Create or change BB plugins and Plugin SDK extensions, including CLI commands, agent tools, providers, and UI surfaces.",
+  "de": "BB-Plugins und Plugin-SDK-Erweiterungen erstellen oder ändern, einschließlich CLI-Befehlen, Agent-Tools, Anbietern und Oberflächen."
+ },
+ {
+  "en": "Create or improve BB skills, including their triggers, instructions, and supporting resources.",
+  "de": "BB-Skills erstellen oder verbessern, einschließlich ihrer Auslöser, Anweisungen und unterstützenden Ressourcen."
+ },
+ {
+  "en": "Creating a join code…",
+  "de": "Beitrittscode wird erstellt…"
+ },
+ {
+  "en": "Current (main)",
+  "de": "Aktuell (main)"
+ },
+ {
+  "en": "Current checkout",
+  "de": "Aktueller Checkout"
+ },
+ {
+  "en": "Current: master",
+  "de": "Aktuell: master"
+ },
+ {
+  "en": "Custom endpoint",
+  "de": "Eigener Endpunkt"
+ },
+ {
+  "en": "Custom endpoint…",
+  "de": "Eigener Endpunkt…"
+ },
+ {
+  "en": "Custom instructions plugin details",
+  "de": "Details zum Plugin Custom instructions"
+ },
+ {
+  "en": "Custom instructions settings",
+  "de": "Einstellungen von Custom instructions"
+ },
+ {
+  "en": "Data held by the bb apps is yours. Deleting the iOS app removes its profiles, preferences, and drafts from the device.",
+  "de": "Die Daten der bb-Apps gehören dir. Wenn du die iOS-App löschst, werden ihre Profile, Einstellungen und Entwürfe vom Gerät entfernt."
+ },
+ {
+  "en": "Date and time plugin for threads",
+  "de": "Datums- und Uhrzeit-Plugin für Threads"
+ },
+ {
+  "en": "Debounce holds for 200ms. One call, asserted.",
+  "de": "Debounce hält 200 ms. Ein Aufruf, geprüft."
+ },
+ {
+  "en": "Debug",
+  "de": "Debug"
+ },
+ {
+  "en": "Decided",
+  "de": "Entschieden"
+ },
+ {
+  "en": "Default shortcut for Close focused chat pane",
+  "de": "Standard-Tastenkürzel für „Fokussierten Chatbereich schließen“"
+ },
+ {
+  "en": "Default shortcut for Close panel tab",
+  "de": "Standard-Tastenkürzel für „Tab im Seitenbereich schließen“"
+ },
+ {
+  "en": "Default shortcut for Cycle model backward",
+  "de": "Standard-Tastenkürzel für „Vorheriges Modell“"
+ },
+ {
+  "en": "Default shortcut for Cycle model forward",
+  "de": "Standard-Tastenkürzel für „Nächstes Modell“"
+ },
+ {
+  "en": "Default shortcut for Cycle provider backward",
+  "de": "Standard-Tastenkürzel für „Vorheriger Anbieter“"
+ },
+ {
+  "en": "Default shortcut for Cycle provider forward",
+  "de": "Standard-Tastenkürzel für „Nächster Anbieter“"
+ },
+ {
+  "en": "Default shortcut for Cycle reasoning effort backward",
+  "de": "Standard-Tastenkürzel für „Denkaufwand verringern“"
+ },
+ {
+  "en": "Default shortcut for Cycle reasoning effort forward",
+  "de": "Standard-Tastenkürzel für „Denkaufwand erhöhen“"
+ },
+ {
+  "en": "Default shortcut for Focus composer",
+  "de": "Standard-Tastenkürzel für „Eingabefeld fokussieren“"
+ },
+ {
+  "en": "Default shortcut for Focus location",
+  "de": "Standard-Tastenkürzel für „Adressleiste fokussieren“"
+ },
+ {
+  "en": "Default shortcut for New panel tab",
+  "de": "Standard-Tastenkürzel für „Neuer Tab im Seitenbereich“"
+ },
+ {
+  "en": "Default shortcut for New window",
+  "de": "Standard-Tastenkürzel für „Neues Fenster“"
+ },
+ {
+  "en": "Default shortcut for Open in preferred app",
+  "de": "Standard-Tastenkürzel für „In bevorzugter App öffnen“"
+ },
+ {
+  "en": "Default shortcut for Open settings",
+  "de": "Standard-Tastenkürzel für „Einstellungen öffnen“"
+ },
+ {
+  "en": "Default shortcut for Quick open file",
+  "de": "Standard-Tastenkürzel für „Datei schnell öffnen“"
+ },
+ {
+  "en": "Default shortcut for Reload page",
+  "de": "Standard-Tastenkürzel für „Seite neu laden“"
+ },
+ {
+  "en": "Default shortcut for Search threads",
+  "de": "Standard-Tastenkürzel für „Threads suchen“"
+ },
+ {
+  "en": "Default shortcut for Toggle diff",
+  "de": "Standard-Tastenkürzel für „Diff umschalten“"
+ },
+ {
+  "en": "Default shortcut for Toggle focused chat pane size",
+  "de": "Standard-Tastenkürzel für „Größe des fokussierten Chatbereichs umschalten“"
+ },
+ {
+  "en": "Default shortcut for Toggle model picker",
+  "de": "Standard-Tastenkürzel für „Modellauswahl umschalten“"
+ },
+ {
+  "en": "Default shortcut for Toggle panel",
+  "de": "Standard-Tastenkürzel für „Bereich umschalten“"
+ },
+ {
+  "en": "Default shortcut for Toggle sidebar",
+  "de": "Standard-Tastenkürzel für „Seitenleiste umschalten“"
+ },
+ {
+  "en": "Default shortcuts for New thread",
+  "de": "Standard-Tastenkürzel für „Neuer Thread“"
+ },
+ {
+  "en": "Default shortcuts for Next thread",
+  "de": "Standard-Tastenkürzel für „Nächster Thread“"
+ },
+ {
+  "en": "Default shortcuts for Open terminal",
+  "de": "Standard-Tastenkürzel für „Terminal öffnen“"
+ },
+ {
+  "en": "Default shortcuts for Previous thread",
+  "de": "Standard-Tastenkürzel für „Vorheriger Thread“"
+ },
+ {
+  "en": "Deletes the entry from models.json. pi stops offering these models, and this cannot be undone.",
+  "de": "Löscht den Eintrag aus models.json. pi bietet diese Modelle dann nicht mehr an; das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "delisted",
+  "de": "aus dem Katalog entfernt"
+ },
+ {
+  "en": "Deprecation notice",
+  "de": "Hinweis zur Abkündigung"
+ },
+ {
+  "en": "Design Changelog Page",
+  "de": "Changelog-Seite gestalten"
+ },
+ {
+  "en": "Desloppify High-Priority Worker",
+  "de": "Desloppify-Worker mit hoher Priorität"
+ },
+ {
+  "en": "Devin: Loading models...",
+  "de": "Devin: Modelle werden geladen…"
+ },
+ {
+  "en": "Diagnose automatic retries of BB turns after provider subscription-window limits.",
+  "de": "Automatische Wiederholungen von BB-Runden nach Limits des Abo-Zeitfensters eines Anbieters diagnostizieren."
+ },
+ {
+  "en": "Diagnose BB-specific Codex session controls, model acceptance, and durable goals.",
+  "de": "BB-spezifische Sitzungssteuerung von Codex, Modellannahme und dauerhafte Ziele diagnostizieren."
+ },
+ {
+  "en": "Did I cook??",
+  "de": "Hab ich abgeliefert??"
+ },
+ {
+  "en": "Didn't run",
+  "de": "Nicht ausgeführt"
+ },
+ {
+  "en": "Diff tab",
+  "de": "Diff-Tab"
+ },
+ {
+  "en": "Diff view mode",
+  "de": "Diff-Ansichtsmodus"
+ },
+ {
+  "en": "diffs work when the default branch exists only on the remote, and",
+  "de": "Diffs funktionieren, wenn der Standard-Branch nur auf dem Remote existiert, und"
+ },
+ {
+  "en": "Direct",
+  "de": "Direkt"
+ },
+ {
+  "en": "Disable advisor",
+  "de": "advisor deaktivieren"
+ },
+ {
+  "en": "Disable Advisor",
+  "de": "Advisor deaktivieren"
+ },
+ {
+  "en": "Disable automations",
+  "de": "automations deaktivieren"
+ },
+ {
+  "en": "Disable compact-ui",
+  "de": "compact-ui deaktivieren"
+ },
+ {
+  "en": "Disable connect",
+  "de": "connect deaktivieren"
+ },
+ {
+  "en": "Disable diff line wrap",
+  "de": "Zeilenumbruch im Diff deaktivieren"
+ },
+ {
+  "en": "Disable dispatch",
+  "de": "dispatch deaktivieren"
+ },
+ {
+  "en": "Disable handoff",
+  "de": "handoff deaktivieren"
+ },
+ {
+  "en": "Disable headroom",
+  "de": "headroom deaktivieren"
+ },
+ {
+  "en": "Disable lanes",
+  "de": "lanes deaktivieren"
+ },
+ {
+  "en": "Disable line wrap",
+  "de": "Zeilenumbruch deaktivieren"
+ },
+ {
+  "en": "Disable memory",
+  "de": "memory deaktivieren"
+ },
+ {
+  "en": "Disable ntfy",
+  "de": "ntfy deaktivieren"
+ },
+ {
+  "en": "Disable perspectives",
+  "de": "perspectives deaktivieren"
+ },
+ {
+  "en": "Disable secrets",
+  "de": "secrets deaktivieren"
+ },
+ {
+  "en": "Disable tasks",
+  "de": "tasks deaktivieren"
+ }
+]

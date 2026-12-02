@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Save title",
+  "de": "Titel speichern"
+ },
+ {
+  "en": "Search prompts",
+  "de": "Prompts durchsuchen"
+ },
+ {
+  "en": "Search scope",
+  "de": "Suchbereich"
+ },
+ {
+  "en": "Searching prompts",
+  "de": "Prompts werden durchsucht"
+ },
+ {
+  "en": "Star",
+  "de": "Mit Stern markieren"
+ },
+ {
+  "en": "Star current draft",
+  "de": "Aktuellen Entwurf mit Stern markieren"
+ },
+ {
+  "en": "Star draft",
+  "de": "Entwurf mit Stern markieren"
+ },
+ {
+  "en": "Star prompt",
+  "de": "Prompt mit Stern markieren"
+ },
+ {
+  "en": "Starred",
+  "de": "Mit Stern"
+ },
+ {
+  "en": "Unstar",
+  "de": "Stern entfernen"
+ },
+ {
+  "en": "Agent registry",
+  "de": "Agent-Registry"
+ },
+ {
+  "en": "Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread.",
+  "de": "Agents aus der offiziellen ACP-Registry. Ein hinzugefügter Agent wird zum Anbieter im Eingabefeld des Threads; er läuft über npx oder uvx auf dem Rechner, auf dem der Thread läuft."
+ },
+ {
+  "en": "Loading the registry…",
+  "de": "Registry wird geladen…"
+ },
+ {
+  "en": "Manual install",
+  "de": "Manuelle Installation"
+ },
+ {
+  "en": "No agent matches that search.",
+  "de": "Kein Agent passt zu dieser Suche."
+ },
+ {
+  "en": "No agents to show.",
+  "de": "Keine Agents zum Anzeigen."
+ },
+ {
+  "en": "Refreshing…",
+  "de": "Wird aktualisiert…"
+ },
+ {
+  "en": "Search agents",
+  "de": "Agents durchsuchen"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "de": "Wird nur als herunterladbare Binärdatei ausgeliefert. Installiere sie selbst und füge sie dann unter „Eigene Agents“ mit ihrem Befehl hinzu."
+ },
+ {
+  "en": "Decline",
+  "de": "Ablehnen"
+ },
+ {
+  "en": "Allow",
+  "de": "Erlauben"
+ },
+ {
+  "en": "Allow for this session",
+  "de": "Für diese Sitzung erlauben"
+ },
+ {
+  "en": "App",
+  "de": "App"
+ },
+ {
+  "en": "Choose each option only once.",
+  "de": "Wähle jede Option nur einmal."
+ },
+ {
+  "en": "Choose from the offered options.",
+  "de": "Wähle aus den angebotenen Optionen."
+ },
+ {
+  "en": "Choose one of the offered options.",
+  "de": "Wähle eine der angebotenen Optionen."
+ },
+ {
+  "en": "Choose Yes or No.",
+  "de": "Wähle Ja oder Nein."
+ },
+ {
+  "en": "Clear active Goal",
+  "de": "Aktives Ziel löschen"
+ },
+ {
+  "en": "Clear Goal",
+  "de": "Ziel löschen"
+ },
+ {
+  "en": "Could not open this link. Try again or decline the request.",
+  "de": "Dieser Link konnte nicht geöffnet werden. Versuche es erneut oder lehne die Anfrage ab."
+ },
+ {
+  "en": "Could not send this response. Try again or stop the turn.",
+  "de": "Diese Antwort konnte nicht gesendet werden. Versuche es erneut oder stoppe die Runde."
+ },
+ {
+  "en": "Could not stop this turn. Try again.",
+  "de": "Diese Runde konnte nicht gestoppt werden. Versuche es erneut."
+ },
+ {
+  "en": "Enter a finite number.",
+  "de": "Gib eine endliche Zahl ein."
+ },
+ {
+  "en": "Enter a text value.",
+  "de": "Gib einen Textwert ein."
+ },
+ {
+  "en": "Enter a whole number.",
+  "de": "Gib eine ganze Zahl ein."
+ },
+ {
+  "en": "Failed to clear Goal.",
+  "de": "Ziel konnte nicht gelöscht werden."
+ },
+ {
+  "en": "Form fields",
+  "de": "Formularfelder"
+ },
+ {
+  "en": "Form values must contain only the requested fields and supported values.",
+  "de": "Formularwerte dürfen nur die angeforderten Felder und unterstützte Werte enthalten."
+ },
+ {
+  "en": "Goal blocked",
+  "de": "Ziel blockiert"
+ },
+ {
+  "en": "Goal paused",
+  "de": "Ziel pausiert"
+ },
+ {
+  "en": "Goal usage limited",
+  "de": "Ziel durch Nutzungslimit eingeschränkt"
+ },
+ {
+  "en": "High risk",
+  "de": "Hohes Risiko"
+ },
+ {
+  "en": "MCP server · tool call approval",
+  "de": "MCP-Server · Freigabe eines Tool-Aufrufs"
+ },
+ {
+  "en": "No arguments",
+  "de": "Keine Argumente"
+ },
+ {
+  "en": "No goal objective.",
+  "de": "Kein Ziel festgelegt."
+ },
+ {
+  "en": "not shown",
+  "de": "nicht angezeigt"
+ },
+ {
+  "en": "Open link again",
+  "de": "Link erneut öffnen"
+ },
+ {
+  "en": "Requested by MCP server",
+  "de": "Vom MCP-Server angefordert"
+ },
+ {
+  "en": "Retry response",
+  "de": "Antwort erneut versuchen"
+ },
+ {
+  "en": "Sending response…",
+  "de": "Antwort wird gesendet…"
+ },
+ {
+  "en": "Submit response",
+  "de": "Antwort absenden"
+ },
+ {
+  "en": "The response contains fields that were not requested.",
+  "de": "Die Antwort enthält Felder, die nicht angefordert wurden."
+ },
+ {
+  "en": "This field is required.",
+  "de": "Dieses Feld ist erforderlich."
+ },
+ {
+  "en": "Tool arguments",
+  "de": "Tool-Argumente"
+ },
+ {
+  "en": "This request could not be displayed.",
+  "de": "Diese Anfrage konnte nicht angezeigt werden."
+ },
+ {
+  "en": "All accounts",
+  "de": "Alle Konten"
+ },
+ {
+  "en": "Collapse provider usage",
+  "de": "Nutzung des Anbieters einklappen"
+ },
+ {
+  "en": "Couldn’t load usage.",
+  "de": "Nutzung konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn’t refresh usage.",
+  "de": "Nutzung konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Couldn’t refresh. Showing last update.",
+  "de": "Aktualisierung fehlgeschlagen. Der letzte Stand wird angezeigt."
+ },
+ {
+  "en": "Loading usage…",
+  "de": "Nutzung wird geladen…"
+ },
+ {
+  "en": "No accounts report usage yet. Configure accounts in the source plugin’s settings.",
+  "de": "Noch meldet kein Konto Nutzung. Konfiguriere Konten in den Einstellungen des Quell-Plugins."
+ },
+ {
+  "en": "No providers report usage limits on this machine.",
+  "de": "Auf diesem Rechner meldet kein Anbieter Nutzungslimits."
+ },
+ {
+  "en": "No usage limits reported for this plan.",
+  "de": "Für diesen Tarif werden keine Nutzungslimits gemeldet."
+ },
+ {
+  "en": "No usage sources available.",
+  "de": "Keine Nutzungsquellen verfügbar."
+ },
+ {
+  "en": "Provider usage could not be loaded.",
+  "de": "Die Nutzung des Anbieters konnte nicht geladen werden."
+ },
+ {
+  "en": "Provider usage refresh failed",
+  "de": "Aktualisieren der Anbieternutzung fehlgeschlagen"
+ },
+ {
+  "en": "Reload provider usage",
+  "de": "Nutzung des Anbieters neu laden"
+ },
+ {
+  "en": "Reload usage data",
+  "de": "Nutzungsdaten neu laden"
+ },
+ {
+  "en": "Reloading usage data",
+  "de": "Nutzungsdaten werden neu geladen"
+ },
+ {
+  "en": "Reset time not reported",
+  "de": "Zeitpunkt des Zurücksetzens nicht gemeldet"
+ },
+ {
+  "en": "Reset time not reported.",
+  "de": "Zeitpunkt des Zurücksetzens nicht gemeldet."
+ },
+ {
+  "en": "Resetting now",
+  "de": "Wird jetzt zurückgesetzt"
+ },
+ {
+  "en": "Usage",
+  "de": "Nutzung"
+ },
+ {
+  "en": "Usage machine",
+  "de": "Rechner für die Nutzung"
+ },
+ {
+  "en": "Usage machine:",
+  "de": "Rechner für die Nutzung:"
+ },
+ {
+  "en": "Usage not provided.",
+  "de": "Nutzung nicht angegeben."
+ },
+ {
+  "en": "Usage not reported.",
+  "de": "Nutzung nicht gemeldet."
+ },
+ {
+  "en": "Usage provider",
+  "de": "Anbieter der Nutzung"
+ },
+ {
+  "en": "Usage source",
+  "de": "Quelle der Nutzung"
+ },
+ {
+  "en": "Usage unavailable.",
+  "de": "Nutzung nicht verfügbar."
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "de": "Die Nutzung deines Anbieter-Abos."
+ },
+ {
+  "en": "Usage limits",
+  "de": "Nutzungslimits"
+ },
+ {
+  "en": "All activity",
+  "de": "Alle Aktivitäten"
+ },
+ {
+  "en": "Allow notifications",
+  "de": "Benachrichtigungen erlauben"
+ },
+ {
+  "en": "Allow notifications on this device to receive thread updates.",
+  "de": "Erlaube Benachrichtigungen auf diesem Gerät, um Updates zu Threads zu erhalten."
+ },
+ {
+  "en": "Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread.",
+  "de": "Kanaleinstellungen gelten für diesen bb-Server. Jeder Browser braucht eine Berechtigung. Klicke auf eine Benachrichtigung, um ihren Thread zu öffnen."
+ },
+ {
+  "en": "Failed to update notifications",
+  "de": "Benachrichtigungen konnten nicht aktualisiert werden"
+ },
+ {
+  "en": "Limited by a parent thread",
+  "de": "Durch einen übergeordneten Thread eingeschränkt"
+ },
+ {
+  "en": "Limited by an ancestor thread",
+  "de": "Durch einen Vorgänger-Thread eingeschränkt"
+ },
+ {
+  "en": "Muted",
+  "de": "Stumm"
+ },
+ {
+  "en": "Needs input only",
+  "de": "Nur bei benötigter Eingabe"
+ },
+ {
+  "en": "Notifications allowed. Your system notification settings also apply.",
+  "de": "Benachrichtigungen erlaubt. Deine Systemeinstellungen für Benachrichtigungen gelten ebenfalls."
+ },
+ {
+  "en": "Notifications are blocked. Allow them in your browser or system notification settings, then return here.",
+  "de": "Benachrichtigungen sind blockiert. Erlaube sie in den Benachrichtigungseinstellungen deines Browsers oder Systems und kehre dann hierher zurück."
+ },
+ {
+  "en": "Notifications unavailable",
+  "de": "Benachrichtigungen nicht verfügbar"
+ },
+ {
+  "en": "Same as default",
+  "de": "Wie Standard"
+ },
+ {
+  "en": "Send test notification",
+  "de": "Testbenachrichtigung senden"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "de": "Einige Threads sind durch einen übergeordneten Thread eingeschränkt"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "de": "Systembenachrichtigungen sind hier nicht verfügbar. Verwende einen unterstützten Browser über HTTPS oder localhost."
+ },
+ {
+  "en": "This browser",
+  "de": "Dieser Browser"
+ },
+ {
+  "en": "This desktop app",
+  "de": "Diese Desktop-App"
+ },
+ {
+  "en": "Choose when this thread should start. It will use the model and environment selected in the composer.",
+  "de": "Wähle, wann dieser Thread starten soll. Er verwendet das Modell und die Umgebung, die im Eingabefeld ausgewählt sind."
+ },
+ {
+  "en": "Nothing to schedule",
+  "de": "Nichts zu planen"
+ },
+ {
+  "en": "Schedule send",
+  "de": "Senden planen"
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "de": "Den aktuellen Entwurf zum Senden zu einer Zeit deiner Wahl planen."
+ },
+ {
+  "en": "Scheduling…",
+  "de": "Wird geplant…"
+ },
+ {
+  "en": "Send later…",
+  "de": "Später senden…"
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "de": "Diese Zeit ist gerade verstrichen. Wähle eine andere."
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "de": "Gib zuerst eine Nachricht ein und wähle dann „Später senden“."
+ },
+ {
+  "en": "A secret value cannot be represented safely in a single dotenv assignment.",
+  "de": "Ein Secret-Wert lässt sich nicht sicher in einer einzelnen dotenv-Zuweisung darstellen."
+ },
+ {
+  "en": "Dotenv files with multiline quoted values cannot be reconciled safely.",
+  "de": "Dotenv-Dateien mit mehrzeiligen Werten in Anführungszeichen lassen sich nicht sicher abgleichen."
+ },
+ {
+  "en": "Every secret must be a non-empty single-line value no larger than 16 KiB.",
+  "de": "Jedes Secret muss ein nicht leerer einzeiliger Wert von höchstens 16 KiB sein."
+ },
+ {
+  "en": "One value cannot be represented safely in a dotenv assignment.",
+  "de": "Ein Wert lässt sich nicht sicher in einer dotenv-Zuweisung darstellen."
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "de": "Secrets werden direkt geschrieben in"
+ },
+ {
+  "en": "This secret request is invalid.",
+  "de": "Diese Secret-Anfrage ist ungültig."
+ },
+ {
+  "en": "Add secrets",
+  "de": "Secrets hinzufügen"
+ },
+ {
+  "en": "Plugin returned an unexpected createSideChat response.",
+  "de": "Das Plugin hat eine unerwartete createSideChat-Antwort zurückgegeben."
+ },
+ {
+  "en": "Reply in side chat",
+  "de": "Im Nebenchat antworten"
+ },
+ {
+  "en": "Replying to",
+  "de": "Antwort auf"
+ },
+ {
+  "en": "Send to main thread",
+  "de": "An den Haupt-Thread senden"
+ },
+ {
+  "en": "Sent to main thread",
+  "de": "An den Haupt-Thread gesendet"
+ },
+ {
+  "en": "Show full message",
+  "de": "Ganze Nachricht anzeigen"
+ },
+ {
+  "en": "Start side chat",
+  "de": "Nebenchat starten"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "de": "Diesem Nebenchat-Tab fehlt der Verweis auf seinen Thread."
+ },
+ {
+  "en": "(archived)",
+  "de": "(archiviert)"
+ },
+ {
+  "en": "1 day",
+  "de": "1 Tag"
+ },
+ {
+  "en": "1 week",
+  "de": "1 Woche"
+ },
+ {
+  "en": "1 year",
+  "de": "1 Jahr"
+ },
+ {
+  "en": "A BB environment now uses this worktree",
+  "de": "Eine BB-Umgebung verwendet jetzt diesen Worktree"
+ },
+ {
+  "en": "A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately.",
+  "de": "Ein Ort, an dem dein Agent Dinge ablegt, die nicht ins Repository gehören, etwa Pläne, Berichte und Notizdateien, die du nicht committen willst. Leeren entfernt diese Dateien endgültig. Dein Unterhaltungsverlauf und hochgeladene Anhänge werden getrennt aufbewahrt."
+ },
+ {
+  "en": "Add a persistent machine in Settings → Machines to inspect its storage.",
+  "de": "Füge unter Einstellungen → Rechner einen dauerhaften Rechner hinzu, um seinen Speicher zu prüfen."
+ },
+ {
+  "en": "After",
+  "de": "Nach"
+ },
+ {
+  "en": "After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data.",
+  "de": "Nach Scans ~/.bb-dev-Ordner mit fehlenden Checkouts entfernen und ihre Server stoppen. Die Prüfung läuft stündlich, auch für bestehende Entwicklungsdaten."
+ },
+ {
+  "en": "After this long with no activity.",
+  "de": "Nach so langer Zeit ohne Aktivität."
+ },
+ {
+  "en": "All files in archived threads",
+  "de": "Alle Dateien in archivierten Threads"
+ },
+ {
+  "en": "All machines",
+  "de": "Alle Rechner"
+ },
+ {
+  "en": "All online machines",
+  "de": "Alle Rechner online"
+ },
+ {
+  "en": "Also linked to",
+  "de": "Auch verknüpft mit"
+ },
+ {
+  "en": "Any time",
+  "de": "Jederzeit"
+ },
+ {
+  "en": "Archive inactive threads",
+  "de": "Inaktive Threads archivieren"
+ },
+ {
+  "en": "Archive or delete inactive threads across all projects. Changes save automatically.",
+  "de": "Inaktive Threads in allen Projekten archivieren oder löschen. Änderungen werden automatisch gespeichert."
+ },
+ {
+  "en": "Archived thread files deleted",
+  "de": "Dateien archivierter Threads gelöscht"
+ },
+ {
+  "en": "Archived-file cleanup started in the background.",
+  "de": "Bereinigung archivierter Dateien im Hintergrund gestartet."
+ },
+ {
+  "en": "Automatic retention",
+  "de": "Automatische Aufbewahrung"
+ },
+ {
+  "en": "Automation targets aren’t protected on their own, so pin the ones you want to keep.",
+  "de": "Ziele von Automatisierungen sind nicht eigens geschützt; hefte also die an, die du behalten willst."
+ },
+ {
+  "en": "Awaiting cleanup",
+  "de": "Wartet auf Bereinigung"
+ },
+ {
+  "en": "BB development",
+  "de": "BB-Entwicklung"
+ },
+ {
+  "en": "BB development storage",
+  "de": "Speicher der BB-Entwicklung"
+ },
+ {
+  "en": "BB is retrying the cleanup",
+  "de": "BB versucht die Bereinigung erneut"
+ },
+ {
+  "en": "BB worktrees",
+  "de": "BB-Worktrees"
+ }
+]

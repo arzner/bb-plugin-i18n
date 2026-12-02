@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Archiving environment...",
+  "de": "Umgebung wird archiviert…"
+ },
+ {
+  "en": "as they happen, and editing a note's heading no longer renames its file.",
+  "de": "sobald sie entstehen, und das Bearbeiten der Überschrift einer Notiz benennt ihre Datei nicht mehr um."
+ },
+ {
+  "en": "Ask anything. @ to mention files or folders",
+  "de": "Frag irgendwas. @, um Dateien oder Ordner zu erwähnen"
+ },
+ {
+  "en": "Ask User Question plugin details",
+  "de": "Details zum Plugin Ask User Question"
+ },
+ {
+  "en": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+  "de": "Frag, welcher Skill oder Ablauf zu deiner Situation passt. Ein Wegweiser durch die Skills in diesem Repo."
+ },
+ {
+  "en": "assigned to you",
+  "de": "dir zugewiesen"
+ },
+ {
+  "en": "Assistant messages",
+  "de": "Nachrichten des Assistenten"
+ },
+ {
+  "en": "At least 3 characters.",
+  "de": "Mindestens 3 Zeichen."
+ },
+ {
+  "en": "At most 30 characters.",
+  "de": "Höchstens 30 Zeichen."
+ },
+ {
+  "en": "Attached image preview",
+  "de": "Vorschau des angehängten Bildes"
+ },
+ {
+  "en": "August 20, 2026",
+  "de": "20. August 2026"
+ },
+ {
+  "en": "August 3, 2026",
+  "de": "3. August 2026"
+ },
+ {
+  "en": "Author or run durable BB workflows when the user requests workflow execution or multi-agent orchestration.",
+  "de": "Dauerhafte BB-Workflows erstellen oder ausführen, wenn der Nutzer die Ausführung eines Workflows oder die Orchestrierung mehrerer Agents anfordert."
+ },
+ {
+  "en": "Auto Free",
+  "de": "Auto (kostenlos)"
+ },
+ {
+  "en": "Autocompact buffer",
+  "de": "Puffer für automatisches Komprimieren"
+ },
+ {
+  "en": "Automatic (Markdown PRO)",
+  "de": "Automatisch (Markdown PRO)"
+ },
+ {
+  "en": "Automatic (Markdown)",
+  "de": "Automatisch (Markdown)"
+ },
+ {
+  "en": "Automatic (PDF viewer)",
+  "de": "Automatisch (PDF-Viewer)"
+ },
+ {
+  "en": "Automatically import my projects",
+  "de": "Meine Projekte automatisch importieren"
+ },
+ {
+  "en": "Automations panel options",
+  "de": "Optionen des Automatisierungsbereichs"
+ },
+ {
+  "en": "Automations plugin details",
+  "de": "Details zum Plugin Automations"
+ },
+ {
+  "en": "Background work running",
+  "de": "Hintergrundarbeit läuft"
+ },
+ {
+  "en": "Base branch selection is unavailable right now.",
+  "de": "Die Auswahl des Basis-Branches ist gerade nicht verfügbar."
+ },
+ {
+  "en": "Bash was denied automatically",
+  "de": "Bash wurde automatisch abgelehnt"
+ },
+ {
+  "en": "BB actions",
+  "de": "BB-Aktionen"
+ },
+ {
+  "en": "bb advisor",
+  "de": "bb advisor"
+ },
+ {
+  "en": "bb can control, customize, and automate itself, laying the groundwork for your own software factory.",
+  "de": "bb kann sich selbst steuern, anpassen und automatisieren und legt damit den Grundstein für deine eigene Softwarefabrik."
+ },
+ {
+  "en": "BB Community",
+  "de": "BB Community"
+ },
+ {
+  "en": "bb daemon",
+  "de": "bb-Daemon"
+ },
+ {
+  "en": "bb finds your tools:",
+  "de": "bb findet deine Tools:"
+ },
+ {
+  "en": "bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data.",
+  "de": "bb ist ein Entwicklerwerkzeug. Es richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine Daten von ihnen."
+ },
+ {
+  "en": "bb is free and open source (MIT)",
+  "de": "bb ist kostenlos und Open Source (MIT)"
+ },
+ {
+  "en": "bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs plugin code.",
+  "de": "bb liest Plugin-Kataloge aus diesen Marktplätzen. Beim Hinzufügen wird der Katalog geprüft und zwischengespeichert; Plugin-Code wird dabei nie installiert."
+ },
+ {
+  "en": "bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us.",
+  "de": "bb läuft auf deinen eigenen Rechnern. Deine Prompts, dein Code und deine Dateien gehen an den bb-Server, den du betreibst, und von dort an den KI-Anbieter deiner Wahl. Zu uns gelangen sie nicht."
+ },
+ {
+  "en": "bb sidebar grouped by machine, with threads running on two computers",
+  "de": "bb-Seitenleiste nach Rechner gruppiert, mit Threads auf zwei Computern"
+ },
+ {
+  "en": "bb spawns and manages a worker thread for each provider",
+  "de": "bb startet und verwaltet für jeden Anbieter einen Worker-Thread"
+ },
+ {
+  "en": "bb update available",
+  "de": "bb-Update verfügbar"
+ },
+ {
+  "en": "bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents.",
+  "de": "bb beobachtet nur die Threads, die du gerade ansiehst, statt der Dateien aller Threads, sodass die Dateiüberwachung von macOS auch auf Rechnern mit vielen Agents ruhig bleibt."
+ },
+ {
+  "en": "Beta",
+  "de": "Beta"
+ },
+ {
+  "en": "Blocked by hooks",
+  "de": "Von Hooks blockiert"
+ },
+ {
+  "en": "Blog",
+  "de": "Blog"
+ },
+ {
+  "en": "Blog — bb",
+  "de": "Blog — bb"
+ },
+ {
+  "en": "Branch checkout is unavailable right now.",
+  "de": "Das Auschecken von Branches ist gerade nicht verfügbar."
+ },
+ {
+  "en": "Branch from: default",
+  "de": "Branch von: Standard"
+ },
+ {
+  "en": "Branch selection is unavailable right now.",
+  "de": "Die Branch-Auswahl ist gerade nicht verfügbar."
+ },
+ {
+  "en": "Browser extensions — experimental.",
+  "de": "Browser-Erweiterungen – experimentell."
+ },
+ {
+  "en": "Browser tools",
+  "de": "Browser-Tools"
+ },
+ {
+  "en": "Bug fixes",
+  "de": "Fehlerbehebungen"
+ },
+ {
+  "en": "Build a tasks plugin",
+  "de": "Ein Aufgaben-Plugin bauen"
+ },
+ {
+  "en": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
+  "de": "Das Domänenmodell eines Projekts aufbauen und schärfen. Verwende das bei Diskussionen über die Terminologie der Codebasis, beim Schreiben oder Bearbeiten einer CONTEXT.md oder beim Festhalten oder Bearbeiten eines ADR."
+ },
+ {
+  "en": "Built an empty-cart fixture",
+  "de": "Fixture für einen leeren Warenkorb erstellt"
+ },
+ {
+  "en": "built-in",
+  "de": "integriert"
+ },
+ {
+  "en": "By:",
+  "de": "Von:"
+ },
+ {
+  "en": "Bypass Permissions",
+  "de": "Berechtigungen umgehen"
+ },
+ {
+  "en": "Cache the result for a few seconds, then refetch.",
+  "de": "Das Ergebnis einige Sekunden zwischenspeichern und dann neu abrufen."
+ },
+ {
+  "en": "Calm, configurable sounds for AI turns and attention events.",
+  "de": "Ruhige, konfigurierbare Klänge für KI-Runden und Ereignisse, die Aufmerksamkeit erfordern."
+ },
+ {
+  "en": "can't be null at the call site.",
+  "de": "kann an der Aufrufstelle nicht null sein."
+ },
+ {
+  "en": "Cancel fork",
+  "de": "Forken abbrechen"
+ },
+ {
+  "en": "Cancelling the timer on unmount so there's no leak.",
+  "de": "Der Timer wird beim Unmount abgebrochen, damit nichts leckt."
+ },
+ {
+  "en": "Cannot build timeline bounds from an empty message list",
+  "de": "Aus einer leeren Nachrichtenliste lassen sich keine Verlaufsgrenzen bilden"
+ },
+ {
+  "en": "Cannot derive summary message bounds from no messages",
+  "de": "Ohne Nachrichten lassen sich keine Grenzen für die Zusammenfassung ableiten"
+ },
+ {
+  "en": "Change",
+  "de": "Ändern"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "de": "Status ändern, aktuell Backlog"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "de": "Status ändern, aktuell Abgebrochen"
+ },
+ {
+  "en": "Change status, currently Done",
+  "de": "Status ändern, aktuell Erledigt"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "de": "Status ändern, aktuell In Arbeit"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "de": "Status ändern, aktuell Im Review"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "de": "Status ändern, aktuell Zu erledigen"
+ },
+ {
+  "en": "Changelog — bb",
+  "de": "Changelog — bb"
+ },
+ {
+  "en": "Changelog preview",
+  "de": "Changelog-Vorschau"
+ },
+ {
+  "en": "Chats shown per project",
+  "de": "Chats pro Projekt"
+ },
+ {
+  "en": "Check for updates",
+  "de": "Nach Updates suchen"
+ },
+ {
+  "en": "Checked for blockers",
+  "de": "Auf Blocker geprüft"
+ },
+ {
+  "en": "Checked just now",
+  "de": "Gerade eben geprüft"
+ },
+ {
+  "en": "Checked Sentry for new events",
+  "de": "Sentry auf neue Ereignisse geprüft"
+ },
+ {
+  "en": "Checked the other call sites",
+  "de": "Die anderen Aufrufstellen geprüft"
+ },
+ {
+  "en": "Checking for plugin updates failed",
+  "de": "Suche nach Plugin-Updates fehlgeschlagen"
+ },
+ {
+  "en": "Checking Git support…",
+  "de": "Git-Unterstützung wird geprüft…"
+ },
+ {
+  "en": "Checking pending interactions...",
+  "de": "Ausstehende Interaktionen werden geprüft…"
+ },
+ {
+  "en": "Checking target branch",
+  "de": "Ziel-Branch wird geprüft"
+ },
+ {
+  "en": "Checks pending",
+  "de": "Checks ausstehend"
+ },
+ {
+  "en": "Chief",
+  "de": "Chef"
+ },
+ {
+  "en": "Child threads will be deleted.",
+  "de": "Unter-Threads werden gelöscht."
+ },
+ {
+  "en": "Children",
+  "de": "Unter-Threads"
+ },
+ {
+  "en": "Choose a new name for this section.",
+  "de": "Wähle einen neuen Namen für diesen Abschnitt."
+ },
+ {
+  "en": "Choose answer 1",
+  "de": "Antwort 1 wählen"
+ },
+ {
+  "en": "Choose answer 2",
+  "de": "Antwort 2 wählen"
+ },
+ {
+  "en": "Choose answer 3",
+  "de": "Antwort 3 wählen"
+ },
+ {
+  "en": "Choose answer 4",
+  "de": "Antwort 4 wählen"
+ },
+ {
+  "en": "Choose answer 5",
+  "de": "Antwort 5 wählen"
+ },
+ {
+  "en": "Choose answer 6",
+  "de": "Antwort 6 wählen"
+ },
+ {
+  "en": "Choose answer 7",
+  "de": "Antwort 7 wählen"
+ },
+ {
+  "en": "Choose answer 8",
+  "de": "Antwort 8 wählen"
+ },
+ {
+  "en": "Choose answer 9",
+  "de": "Antwort 9 wählen"
+ },
+ {
+  "en": "Choose automatic activation, BB's list, or a specific plugin on this device.",
+  "de": "Wähle automatische Aktivierung, die Liste von BB oder ein bestimmtes Plugin auf diesem Gerät."
+ },
+ {
+  "en": "Choose local fonts and tune typography independently of your BB theme.",
+  "de": "Lokale Schriften wählen und die Typografie unabhängig vom BB-Theme abstimmen."
+ },
+ {
+  "en": "Choose models",
+  "de": "Modelle wählen"
+ },
+ {
+  "en": "Choose visible answer 1 when bb asks a question.",
+  "de": "Die sichtbare Antwort 1 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 2 when bb asks a question.",
+  "de": "Die sichtbare Antwort 2 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 3 when bb asks a question.",
+  "de": "Die sichtbare Antwort 3 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 4 when bb asks a question.",
+  "de": "Die sichtbare Antwort 4 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 5 when bb asks a question.",
+  "de": "Die sichtbare Antwort 5 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 6 when bb asks a question.",
+  "de": "Die sichtbare Antwort 6 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 7 when bb asks a question.",
+  "de": "Die sichtbare Antwort 7 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 8 when bb asks a question.",
+  "de": "Die sichtbare Antwort 8 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "Choose visible answer 9 when bb asks a question.",
+  "de": "Die sichtbare Antwort 9 wählen, wenn bb eine Frage stellt."
+ },
+ {
+  "en": "chosen automatically so it cannot clash",
+  "de": "automatisch gewählt, damit es keine Kollision gibt"
+ },
+ {
+  "en": "Claim your account address first.",
+  "de": "Sichere dir zuerst deine Kontoadresse."
+ },
+ {
+  "en": "Claim your address",
+  "de": "Adresse sichern"
+ },
+ {
+  "en": "Claude Code and Codex updates available",
+  "de": "Updates für Claude Code und Codex verfügbar"
+ },
+ {
+  "en": "Claude Code and Pi updates available",
+  "de": "Updates für Claude Code und Pi verfügbar"
+ },
+ {
+  "en": "Claude Code provider plugin details",
+  "de": "Details zum Plugin Claude Code provider"
+ },
+ {
+  "en": "Claude Code provider settings",
+  "de": "Einstellungen des Claude-Code-Anbieters"
+ },
+ {
+  "en": "Claude Code update available",
+  "de": "Claude-Code-Update verfügbar"
+ },
+ {
+  "en": "Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread.",
+  "de": "Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp und Hermes leben alle in bb. Gib eine Aufgabe dem, der am besten passt, und lass einen Agent einen anderen starten und steuern – jeden in seinem eigenen Thread."
+ },
+ {
+  "en": "Claude Code: Loading models...",
+  "de": "Claude Code: Modelle werden geladen…"
+ },
+ {
+  "en": "Claude Code's Full Access approves everything again",
+  "de": "Full Access in Claude Code genehmigt wieder alles"
+ },
+ {
+  "en": "Claude usage is rate limited right now. Try again shortly.",
+  "de": "Die Nutzung von Claude ist gerade begrenzt. Versuche es gleich noch einmal."
+ },
+ {
+  "en": "Clear and close search",
+  "de": "Suche leeren und schließen"
+ },
+ {
+  "en": "Clear shortcut for Archive thread",
+  "de": "Tastenkürzel für „Thread archivieren“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Close focused chat pane",
+  "de": "Tastenkürzel für „Fokussierten Chatbereich schließen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Close panel tab",
+  "de": "Tastenkürzel für „Tab im Seitenbereich schließen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle model backward",
+  "de": "Tastenkürzel für „Vorheriges Modell“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle model forward",
+  "de": "Tastenkürzel für „Nächstes Modell“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider backward",
+  "de": "Tastenkürzel für „Vorheriger Anbieter“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider forward",
+  "de": "Tastenkürzel für „Nächster Anbieter“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort backward",
+  "de": "Tastenkürzel für „Denkaufwand verringern“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort forward",
+  "de": "Tastenkürzel für „Denkaufwand erhöhen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Focus composer",
+  "de": "Tastenkürzel für „Eingabefeld fokussieren“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Focus location",
+  "de": "Tastenkürzel für „Adressleiste fokussieren“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Focus next chat pane",
+  "de": "Tastenkürzel für „Nächsten Chatbereich fokussieren“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Focus previous chat pane",
+  "de": "Tastenkürzel für „Vorherigen Chatbereich fokussieren“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for New panel tab",
+  "de": "Tastenkürzel für „Neuer Tab im Seitenbereich“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for New thread",
+  "de": "Tastenkürzel für „Neuer Thread“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for New window",
+  "de": "Tastenkürzel für „Neues Fenster“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Next thread",
+  "de": "Tastenkürzel für „Nächster Thread“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Open in preferred app",
+  "de": "Tastenkürzel für „In bevorzugter App öffnen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Open server settings",
+  "de": "Tastenkürzel für „Servereinstellungen öffnen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Open settings",
+  "de": "Tastenkürzel für „Einstellungen öffnen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Open terminal",
+  "de": "Tastenkürzel für „Terminal öffnen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Previous thread",
+  "de": "Tastenkürzel für „Vorheriger Thread“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Quick open file",
+  "de": "Tastenkürzel für „Datei schnell öffnen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Reload page",
+  "de": "Tastenkürzel für „Seite neu laden“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Rename thread",
+  "de": "Tastenkürzel für „Thread umbenennen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Search threads",
+  "de": "Tastenkürzel für „Threads suchen“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Toggle diff",
+  "de": "Tastenkürzel für „Diff umschalten“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Toggle focused chat pane size",
+  "de": "Tastenkürzel für „Größe des fokussierten Chatbereichs umschalten“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Toggle model picker",
+  "de": "Tastenkürzel für „Modellauswahl umschalten“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Toggle panel",
+  "de": "Tastenkürzel für „Bereich umschalten“ entfernen"
+ },
+ {
+  "en": "Clear shortcut for Toggle sidebar",
+  "de": "Tastenkürzel für „Seitenleiste umschalten“ entfernen"
+ }
+]

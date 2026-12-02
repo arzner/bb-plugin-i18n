@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Backlog",
+  "de": "Backlog"
+ },
+ {
+  "en": "Base branch",
+  "de": "Basis-Branch"
+ },
+ {
+  "en": "Board",
+  "de": "Board"
+ },
+ {
+  "en": "Bold",
+  "de": "Fett"
+ },
+ {
+  "en": "Bullet list",
+  "de": "Aufzählung"
+ },
+ {
+  "en": "Canceled",
+  "de": "Abgebrochen"
+ },
+ {
+  "en": "Change status",
+  "de": "Status ändern"
+ },
+ {
+  "en": "Change status…",
+  "de": "Status ändern…"
+ },
+ {
+  "en": "Checking what the folder contains…",
+  "de": "Inhalt des Ordners wird geprüft…"
+ },
+ {
+  "en": "Checklist",
+  "de": "Checkliste"
+ },
+ {
+  "en": "Choose dispatch preset",
+  "de": "Dispatch-Voreinstellung wählen"
+ },
+ {
+  "en": "Clear filters",
+  "de": "Filter zurücksetzen"
+ },
+ {
+  "en": "Code block",
+  "de": "Codeblock"
+ },
+ {
+  "en": "Couldn't check this thread's pull request",
+  "de": "Der Pull Request dieses Threads konnte nicht geprüft werden"
+ },
+ {
+  "en": "Couldn't load tasks",
+  "de": "Aufgaben konnten nicht geladen werden"
+ },
+ {
+  "en": "Couldn't load this task",
+  "de": "Diese Aufgabe konnte nicht geladen werden"
+ },
+ {
+  "en": "Create “",
+  "de": "Erstellen: “"
+ },
+ {
+  "en": "Create a project first — labels are project-scoped.",
+  "de": "Erstelle zuerst ein Projekt – Labels gelten pro Projekt."
+ },
+ {
+  "en": "Create a project to start tracking tasks and dispatching work to agents.",
+  "de": "Erstelle ein Projekt, um Aufgaben zu verfolgen und Arbeit an Agents zu verteilen."
+ },
+ {
+  "en": "Create a task with a title, description, attributes, and attachments.",
+  "de": "Erstelle eine Aufgabe mit Titel, Beschreibung, Eigenschaften und Anhängen."
+ },
+ {
+  "en": "Create more",
+  "de": "Weitere erstellen"
+ },
+ {
+  "en": "Create preset",
+  "de": "Voreinstellung erstellen"
+ },
+ {
+  "en": "Create project",
+  "de": "Projekt erstellen"
+ },
+ {
+  "en": "Create task",
+  "de": "Aufgabe erstellen"
+ },
+ {
+  "en": "Create the first task to start tracking work.",
+  "de": "Erstelle die erste Aufgabe, um Arbeit zu verfolgen."
+ },
+ {
+  "en": "Default machine",
+  "de": "Standard-Rechner"
+ },
+ {
+  "en": "Delete folder",
+  "de": "Ordner löschen"
+ },
+ {
+  "en": "Delete label",
+  "de": "Label löschen"
+ },
+ {
+  "en": "Description — rich text, round-trips as markdown for agents",
+  "de": "Beschreibung – Rich Text, für Agents als Markdown übertragen"
+ },
+ {
+  "en": "Detach",
+  "de": "Lösen"
+ },
+ {
+  "en": "Detach from task",
+  "de": "Von der Aufgabe lösen"
+ },
+ {
+  "en": "Detach thread?",
+  "de": "Thread lösen?"
+ },
+ {
+  "en": "Discard draft",
+  "de": "Entwurf verwerfen"
+ },
+ {
+  "en": "Dispatch a task to an agent preset and it will show up here while it runs.",
+  "de": "Übergib eine Aufgabe an eine Agent-Voreinstellung, dann erscheint sie hier, solange sie läuft."
+ },
+ {
+  "en": "Dispatch target",
+  "de": "Dispatch-Ziel"
+ },
+ {
+  "en": "Dispatch with preset",
+  "de": "Mit Voreinstellung übergeben"
+ },
+ {
+  "en": "Dispatching…",
+  "de": "Wird übergeben…"
+ },
+ {
+  "en": "Due date",
+  "de": "Fälligkeitsdatum"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "de": "z. B. Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "de": "z. B. Tasks Plugin"
+ },
+ {
+  "en": "Each project's labels, keyed by project id. Unknown projects have no labels.",
+  "de": "Die Labels jedes Projekts, nach Projekt-ID. Unbekannte Projekte haben keine Labels."
+ },
+ {
+  "en": "Edit dispatch target",
+  "de": "Dispatch-Ziel bearbeiten"
+ },
+ {
+  "en": "Edit labels",
+  "de": "Labels bearbeiten"
+ },
+ {
+  "en": "Edit preset",
+  "de": "Voreinstellung bearbeiten"
+ },
+ {
+  "en": "Every task matching the filters, unpaged, for views that show a whole project or filter.",
+  "de": "Alle Aufgaben, die zu den Filtern passen, ohne Seitenaufteilung, für Ansichten, die ein ganzes Projekt oder einen Filter zeigen."
+ },
+ {
+  "en": "Execution environment",
+  "de": "Ausführungsumgebung"
+ },
+ {
+  "en": "Extra instructions prepended to dispatched threads",
+  "de": "Zusätzliche Anweisungen, die übergebenen Threads vorangestellt werden"
+ },
+ {
+  "en": "Failed to load the board:",
+  "de": "Board konnte nicht geladen werden:"
+ },
+ {
+  "en": "Folders",
+  "de": "Ordner"
+ },
+ {
+  "en": "Formatting",
+  "de": "Formatierung"
+ },
+ {
+  "en": "Gray",
+  "de": "Grau"
+ },
+ {
+  "en": "Heading",
+  "de": "Überschrift"
+ },
+ {
+  "en": "In Progress",
+  "de": "In Arbeit"
+ },
+ {
+  "en": "In Review",
+  "de": "Im Review"
+ },
+ {
+  "en": "Indigo",
+  "de": "Indigo"
+ },
+ {
+  "en": "Inline code",
+  "de": "Inline-Code"
+ },
+ {
+  "en": "Instructions",
+  "de": "Anweisungen"
+ },
+ {
+  "en": "Invalid task link. Expected a task key like TSK-4.",
+  "de": "Ungültiger Aufgabenlink. Erwartet wird ein Aufgabenschlüssel wie TSK-4."
+ },
+ {
+  "en": "Italic",
+  "de": "Kursiv"
+ },
+ {
+  "en": "Labels, agent presets, and folders.",
+  "de": "Labels, Agent-Voreinstellungen und Ordner."
+ },
+ {
+  "en": "Latest responding agent can’t be notified",
+  "de": "Der zuletzt antwortende Agent kann nicht benachrichtigt werden"
+ },
+ {
+  "en": "Leave a comment… @-mention tasks and threads to link them",
+  "de": "Hinterlasse einen Kommentar… erwähne Aufgaben und Threads mit @, um sie zu verknüpfen"
+ },
+ {
+  "en": "Link a bb project…",
+  "de": "Ein bb-Projekt verknüpfen…"
+ },
+ {
+  "en": "Linked bb project",
+  "de": "Verknüpftes bb-Projekt"
+ },
+ {
+  "en": "List",
+  "de": "Liste"
+ },
+ {
+  "en": "Manual",
+  "de": "Manuell"
+ },
+ {
+  "en": "Mention a task or thread",
+  "de": "Eine Aufgabe oder einen Thread erwähnen"
+ },
+ {
+  "en": "Move to project",
+  "de": "In Projekt verschieben"
+ },
+ {
+  "en": "Move to project…",
+  "de": "In Projekt verschieben…"
+ },
+ {
+  "en": "New folder…",
+  "de": "Neuer Ordner…"
+ },
+ {
+  "en": "New label",
+  "de": "Neues Label"
+ },
+ {
+  "en": "New preset",
+  "de": "Neue Voreinstellung"
+ },
+ {
+  "en": "New task",
+  "de": "Neue Aufgabe"
+ },
+ {
+  "en": "Next task",
+  "de": "Nächste Aufgabe"
+ },
+ {
+  "en": "Next week",
+  "de": "Nächste Woche"
+ },
+ {
+  "en": "No activity yet.",
+  "de": "Noch keine Aktivität."
+ },
+ {
+  "en": "No agents working right now",
+  "de": "Gerade arbeiten keine Agents"
+ },
+ {
+  "en": "No due date",
+  "de": "Kein Fälligkeitsdatum"
+ },
+ {
+  "en": "No folder",
+  "de": "Kein Ordner"
+ },
+ {
+  "en": "No folders yet — create one from the New project dialog.",
+  "de": "Noch keine Ordner – erstelle einen im Dialog „Neues Projekt“."
+ },
+ {
+  "en": "No labels in this project.",
+  "de": "Keine Labels in diesem Projekt."
+ },
+ {
+  "en": "No labels yet.",
+  "de": "Noch keine Labels."
+ },
+ {
+  "en": "No matching options.",
+  "de": "Keine passenden Optionen."
+ },
+ {
+  "en": "No matching projects.",
+  "de": "Keine passenden Projekte."
+ },
+ {
+  "en": "No presets yet.",
+  "de": "Noch keine Voreinstellungen."
+ },
+ {
+  "en": "No prior agent reply to notify",
+  "de": "Keine frühere Agent-Antwort zum Benachrichtigen"
+ },
+ {
+  "en": "No priority",
+  "de": "Keine Priorität"
+ },
+ {
+  "en": "No projects yet",
+  "de": "Noch keine Projekte"
+ },
+ {
+  "en": "No tasks match these filters",
+  "de": "Keine Aufgaben passen zu diesen Filtern"
+ },
+ {
+  "en": "No tasks yet",
+  "de": "Noch keine Aufgaben"
+ },
+ {
+  "en": "none active",
+  "de": "keine aktiv"
+ },
+ {
+  "en": "Not linked",
+  "de": "Nicht verknüpft"
+ },
+ {
+  "en": "notified the last responding agent",
+  "de": "hat den zuletzt antwortenden Agent benachrichtigt"
+ },
+ {
+  "en": "Open a task card from a message to view it here.",
+  "de": "Öffne eine Aufgabenkarte aus einer Nachricht, um sie hier anzusehen."
+ },
+ {
+  "en": "Open Tasks",
+  "de": "Aufgaben öffnen"
+ },
+ {
+  "en": "Optional. Linking a bb project enables dispatching to agents.",
+  "de": "Optional. Mit einem verknüpften bb-Projekt kannst du Aufgaben an Agents übergeben."
+ },
+ {
+  "en": "Permissions",
+  "de": "Berechtigungen"
+ },
+ {
+  "en": "PR unavailable",
+  "de": "PR nicht verfügbar"
+ },
+ {
+  "en": "Prefix",
+  "de": "Präfix"
+ },
+ {
+  "en": "Presets",
+  "de": "Voreinstellungen"
+ },
+ {
+  "en": "Presets available when dispatching a task to an agent.",
+  "de": "Voreinstellungen, die beim Übergeben einer Aufgabe an einen Agent verfügbar sind."
+ },
+ {
+  "en": "Presets pick the provider, model, and guardrails for dispatched threads.",
+  "de": "Voreinstellungen legen Anbieter, Modell und Leitplanken für übergebene Threads fest."
+ },
+ {
+  "en": "Previous task",
+  "de": "Vorherige Aufgabe"
+ },
+ {
+  "en": "project default base — leave empty",
+  "de": "Projekt-Standardbasis – leer lassen"
+ },
+ {
+  "en": "Projects group tasks under a shared key prefix.",
+  "de": "Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen."
+ },
+ {
+  "en": "Properties",
+  "de": "Eigenschaften"
+ },
+ {
+  "en": "Provider, model, and reasoning",
+  "de": "Anbieter, Modell und Denkaufwand"
+ },
+ {
+  "en": "Reactions coming soon",
+  "de": "Reaktionen kommen bald"
+ },
+ {
+  "en": "Refresh tasks",
+  "de": "Aufgaben aktualisieren"
+ },
+ {
+  "en": "Remove attachment?",
+  "de": "Anhang entfernen?"
+ },
+ {
+  "en": "Remove attachments over the 25 MB limit before creating the task.",
+  "de": "Entferne Anhänge über dem Limit von 25 MB, bevor du die Aufgabe erstellst."
+ },
+ {
+  "en": "Remove due date",
+  "de": "Fälligkeitsdatum entfernen"
+ },
+ {
+  "en": "Retry the uploads below, remove a file to skip it, or skip them all and open the task.",
+  "de": "Wiederhole die Uploads unten, entferne eine Datei, um sie zu überspringen, oder überspringe alle und öffne die Aufgabe."
+ },
+ {
+  "en": "Save preset",
+  "de": "Voreinstellung speichern"
+ },
+ {
+  "en": "Set due date",
+  "de": "Fälligkeitsdatum festlegen"
+ },
+ {
+  "en": "Set priority to…",
+  "de": "Priorität festlegen auf…"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "de": "Anhänge überspringen und Aufgabe öffnen"
+ },
+ {
+  "en": "Sort tasks",
+  "de": "Aufgaben sortieren"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "de": "Erzeugt einen neuen Worktree"
+ },
+ {
+  "en": "Sub-task of",
+  "de": "Unteraufgabe von"
+ },
+ {
+  "en": "Sub-tasks completed",
+  "de": "Unteraufgaben abgeschlossen"
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "de": "Aufgabenschlüssel verwenden dieses Präfix, z. B. TSK-12. Großbuchstaben, eindeutig."
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "de": "Aufgabe nicht gefunden – gelöscht oder ihr Schlüssel hat sich geändert"
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "de": "Dieses Präfix wird bereits von einem anderen Projekt verwendet."
+ },
+ {
+  "en": "The folder is empty.",
+  "de": "Der Ordner ist leer."
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "de": "Dieses Label wird von keiner Aufgabe verwendet."
+ },
+ {
+  "en": "Tier",
+  "de": "Stufe"
+ },
+ {
+  "en": "Tomorrow",
+  "de": "Morgen"
+ },
+ {
+  "en": "Top level",
+  "de": "Oberste Ebene"
+ },
+ {
+  "en": "Unlink",
+  "de": "Verknüpfung lösen"
+ },
+ {
+  "en": "Urgent",
+  "de": "Dringend"
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "de": "Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben."
+ },
+ {
+  "en": "Comment body cannot be empty",
+  "de": "Der Kommentar darf nicht leer sein"
+ },
+ {
+  "en": "Label name",
+  "de": "Name des Labels"
+ },
+ {
+  "en": "Task title",
+  "de": "Titel der Aufgabe"
+ },
+ {
+  "en": "Color",
+  "de": "Farbe"
+ },
+ {
+  "en": "You",
+  "de": "Du"
+ },
+ {
+  "en": "Add to list",
+  "de": "Zur Liste hinzufügen"
+ },
+ {
+  "en": "Add to sidebar",
+  "de": "Zur Seitenleiste hinzufügen"
+ },
+ {
+  "en": "Alphabetical",
+  "de": "Alphabetisch"
+ },
+ {
+  "en": "Archived threads unavailable",
+  "de": "Archivierte Threads nicht verfügbar"
+ },
+ {
+  "en": "Built-in sections (pinned, threads) that are collapsed.",
+  "de": "Eingeklappte integrierte Abschnitte (angeheftet, Threads)."
+ },
+ {
+  "en": "By environment",
+  "de": "Nach Umgebung"
+ },
+ {
+  "en": "By machine",
+  "de": "Nach Rechner"
+ },
+ {
+  "en": "By project",
+  "de": "Nach Projekt"
+ },
+ {
+  "en": "By read status",
+  "de": "Nach Lesestatus"
+ },
+ {
+  "en": "Create a section for threads.",
+  "de": "Einen Abschnitt für Threads erstellen."
+ },
+ {
+  "en": "Create section",
+  "de": "Abschnitt erstellen"
+ },
+ {
+  "en": "Custom section ids that are collapsed.",
+  "de": "IDs eingeklappter eigener Abschnitte."
+ },
+ {
+  "en": "Customize actions",
+  "de": "Aktionen anpassen"
+ }
+]

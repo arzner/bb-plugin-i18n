@@ -1,0 +1,602 @@
+[
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "de": "Kein Ton erkannt. Prüfe dein Mikrofon oder wähle ein anderes."
+ },
+ {
+  "en": "No audio was captured",
+  "de": "Es wurde kein Ton aufgenommen"
+ },
+ {
+  "en": "No environments match.",
+  "de": "Keine passenden Umgebungen."
+ },
+ {
+  "en": "No host",
+  "de": "Kein Host"
+ },
+ {
+  "en": "No host connected",
+  "de": "Kein Host verbunden"
+ },
+ {
+  "en": "No machines found",
+  "de": "Keine Rechner gefunden"
+ },
+ {
+  "en": "No microphone was found",
+  "de": "Kein Mikrofon gefunden"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "de": "Keine Mikrofone verfügbar. Schließe ein Mikrofon an oder prüfe den Mikrofonzugriff."
+ },
+ {
+  "en": "No microphones found",
+  "de": "Keine Mikrofone gefunden"
+ },
+ {
+  "en": "No project",
+  "de": "Kein Projekt"
+ },
+ {
+  "en": "No projects found",
+  "de": "Keine Projekte gefunden"
+ },
+ {
+  "en": "No sandbox and no approvals — the agent can run anything on your machine.",
+  "de": "Keine Sandbox und keine Freigaben – der Agent kann auf deinem Rechner alles ausführen."
+ },
+ {
+  "en": "Not set up for this project",
+  "de": "Für dieses Projekt nicht eingerichtet"
+ },
+ {
+  "en": "Not signed in",
+  "de": "Nicht angemeldet"
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "de": "Noch nichts zum Wiederverwenden."
+ },
+ {
+  "en": "Nothing to show yet",
+  "de": "Noch nichts anzuzeigen"
+ },
+ {
+  "en": "Pick a time in the future.",
+  "de": "Wähle einen Zeitpunkt in der Zukunft."
+ },
+ {
+  "en": "Pick an environment",
+  "de": "Umgebung auswählen"
+ },
+ {
+  "en": "Pin thread context",
+  "de": "Thread-Kontext anheften"
+ },
+ {
+  "en": "Plan Mode",
+  "de": "Planmodus"
+ },
+ {
+  "en": "Plan mode active",
+  "de": "Planmodus aktiv"
+ },
+ {
+  "en": "Plugin action failed",
+  "de": "Plugin-Aktion fehlgeschlagen"
+ },
+ {
+  "en": "Previous image",
+  "de": "Vorheriges Bild"
+ },
+ {
+  "en": "Project commands",
+  "de": "Projektbefehle"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "de": "Anbieter-Plugin konnte nicht geladen werden"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "de": "Anbieter, Modell und Denkaufwand"
+ },
+ {
+  "en": "Provisioning",
+  "de": "Bereitstellung"
+ },
+ {
+  "en": "Queued message failed to send",
+  "de": "Nachricht aus der Warteschlange konnte nicht gesendet werden"
+ },
+ {
+  "en": "Recording",
+  "de": "Aufnahme"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "de": "Aufnahme zu kurz (mindestens 1 Sekunde)"
+ },
+ {
+  "en": "Reuse",
+  "de": "Wiederverwenden"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "de": "Vorhandene Umgebung wiederverwenden"
+ },
+ {
+  "en": "Reuse existing",
+  "de": "Vorhandene wiederverwenden"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "de": "Rechtsklick oder Shift+F10 für Spracheinstellungen"
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "de": "Dieselbe Sandbox des Arbeitsbereichs, Anfragen werden automatisch geprüft. Riskante Aktionen können trotzdem bei dir landen."
+ },
+ {
+  "en": "Search environments",
+  "de": "Umgebungen suchen"
+ },
+ {
+  "en": "Search machines",
+  "de": "Rechner suchen"
+ },
+ {
+  "en": "Search models",
+  "de": "Modelle suchen"
+ },
+ {
+  "en": "Search projects",
+  "de": "Projekte suchen"
+ },
+ {
+  "en": "Select a model.",
+  "de": "Wähle ein Modell."
+ },
+ {
+  "en": "Select a provider.",
+  "de": "Wähle einen Anbieter."
+ },
+ {
+  "en": "Select an environment.",
+  "de": "Wähle eine Umgebung."
+ },
+ {
+  "en": "Select model",
+  "de": "Modell auswählen"
+ },
+ {
+  "en": "Selected microphone was not found",
+  "de": "Das ausgewählte Mikrofon wurde nicht gefunden"
+ },
+ {
+  "en": "Send voice input",
+  "de": "Spracheingabe senden"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "de": "Spracheingabe starten · Rechtsklick für Spracheinstellungen"
+ },
+ {
+  "en": "Stop and add text",
+  "de": "Stoppen und Text hinzufügen"
+ },
+ {
+  "en": "Stop and add to draft",
+  "de": "Stoppen und zum Entwurf hinzufügen"
+ },
+ {
+  "en": "The selection is not valid.",
+  "de": "Die Auswahl ist ungültig."
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "de": "Dieses Eingabefeld kann nicht programmatisch senden."
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "de": "Dieses Eingabefeld hat keine Auswahlen zum Setzen."
+ },
+ {
+  "en": "This composer is no longer available.",
+  "de": "Dieses Eingabefeld ist nicht mehr verfügbar."
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "de": "Dieses Eingabefeld ist noch nicht bereit zum Senden."
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "de": "Dieses Eingabefeld ist noch nicht bereit."
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "de": "Dieses Eingabefeld ist nicht auf dem Bildschirm."
+ },
+ {
+  "en": "This thread is unavailable while its machine is being removed. Its history will be preserved.",
+  "de": "Dieser Thread ist nicht verfügbar, solange sein Rechner entfernt wird. Sein Verlauf bleibt erhalten."
+ },
+ {
+  "en": "This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone.",
+  "de": "Dieser Thread ist nicht verfügbar, solange das Aufräumen des Rechners aussteht. Wiederhole das Aufräumen in den Rechnereinstellungen oder entferne den Rechner ohne Aufräumen, wenn es ihn nicht mehr gibt."
+ },
+ {
+  "en": "This thread’s machine was removed. You can still view its history.",
+  "de": "Der Rechner dieses Threads wurde entfernt. Du kannst seinen Verlauf weiterhin ansehen."
+ },
+ {
+  "en": "Thread context",
+  "de": "Thread-Kontext"
+ },
+ {
+  "en": "Thread has a message waiting to send",
+  "de": "Im Thread wartet eine Nachricht auf das Senden"
+ },
+ {
+  "en": "Thread has unsubmitted draft",
+  "de": "Thread hat einen nicht gesendeten Entwurf"
+ },
+ {
+  "en": "Thread needs user input",
+  "de": "Thread braucht eine Eingabe"
+ },
+ {
+  "en": "Thread working",
+  "de": "Thread arbeitet"
+ },
+ {
+  "en": "Thread working with unsubmitted draft",
+  "de": "Thread arbeitet, nicht gesendeter Entwurf vorhanden"
+ },
+ {
+  "en": "Timed out",
+  "de": "Zeitüberschreitung"
+ },
+ {
+  "en": "Transcribing",
+  "de": "Wird transkribiert"
+ },
+ {
+  "en": "Transcribing and sending",
+  "de": "Wird transkribiert und gesendet"
+ },
+ {
+  "en": "Transcribing voice input",
+  "de": "Spracheingabe wird transkribiert"
+ },
+ {
+  "en": "Transcription did not finish",
+  "de": "Transkription nicht abgeschlossen"
+ },
+ {
+  "en": "Unavailable — machine removed",
+  "de": "Nicht verfügbar – Rechner entfernt"
+ },
+ {
+  "en": "Unpin thread context",
+  "de": "Thread-Kontext lösen"
+ },
+ {
+  "en": "Unread thread failed",
+  "de": "Ungelesener Thread fehlgeschlagen"
+ },
+ {
+  "en": "Unread thread succeeded",
+  "de": "Ungelesener Thread erfolgreich"
+ },
+ {
+  "en": "User commands",
+  "de": "Benutzerbefehle"
+ },
+ {
+  "en": "Voice capture was aborted",
+  "de": "Sprachaufnahme abgebrochen"
+ },
+ {
+  "en": "Voice input failed",
+  "de": "Spracheingabe fehlgeschlagen"
+ },
+ {
+  "en": "Voice input is not supported in this browser",
+  "de": "Spracheingabe wird in diesem Browser nicht unterstützt"
+ },
+ {
+  "en": "Voice input needs an HTTPS connection to this server",
+  "de": "Spracheingabe braucht eine HTTPS-Verbindung zu diesem Server"
+ },
+ {
+  "en": "Voice preferences",
+  "de": "Spracheinstellungen"
+ },
+ {
+  "en": "Voice recording failed",
+  "de": "Sprachaufnahme fehlgeschlagen"
+ },
+ {
+  "en": "Work in a project",
+  "de": "In einem Projekt arbeiten"
+ },
+ {
+  "en": "Workflow running",
+  "de": "Workflow läuft"
+ },
+ {
+  "en": "Working locally",
+  "de": "Lokal"
+ },
+ {
+  "en": "Working remotely",
+  "de": "Remote"
+ },
+ {
+  "en": "Workflow",
+  "de": "Workflow"
+ },
+ {
+  "en": "Max",
+  "de": "Max"
+ },
+ {
+  "en": "Ultra",
+  "de": "Ultra"
+ },
+ {
+  "en": "Environment",
+  "de": "Umgebung"
+ },
+ {
+  "en": "Ask anything. @ to mention files, folders, or sections",
+  "de": "Frag irgendwas. @, um Dateien, Ordner oder Abschnitte zu erwähnen"
+ },
+ {
+  "en": "Plan",
+  "de": "Plan"
+ },
+ {
+  "en": "Send",
+  "de": "Senden"
+ },
+ {
+  "en": "Start voice input",
+  "de": "Spracheingabe starten"
+ },
+ {
+  "en": "Submit (Enter)",
+  "de": "Senden (Enter)"
+ },
+ {
+  "en": "Submitting...",
+  "de": "Wird gesendet…"
+ },
+ {
+  "en": "Suggestions",
+  "de": "Vorschläge"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "de": "Dieses Eingabefeld kann gerade nicht senden."
+ },
+ {
+  "en": "Type a message first.",
+  "de": "Gib zuerst eine Nachricht ein."
+ },
+ {
+  "en": "Uploading attachments...",
+  "de": "Anhänge werden hochgeladen…"
+ },
+ {
+  "en": "Loading...",
+  "de": "Wird geladen…"
+ },
+ {
+  "en": "Branch from:",
+  "de": "Branch von:"
+ },
+ {
+  "en": "Loading branches...",
+  "de": "Branches werden geladen…"
+ },
+ {
+  "en": "No branches found.",
+  "de": "Keine Branches gefunden."
+ },
+ {
+  "en": "Search branches",
+  "de": "Branches suchen"
+ },
+ {
+  "en": "Branch",
+  "de": "Branch"
+ },
+ {
+  "en": "Branches",
+  "de": "Branches"
+ },
+ {
+  "en": "Loading branches…",
+  "de": "Branches werden geladen…"
+ },
+ {
+  "en": "More actions",
+  "de": "Weitere Aktionen"
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "de": "RPC-Anfrage des Plugins fehlgeschlagen"
+ },
+ {
+  "en": "Select branch",
+  "de": "Branch auswählen"
+ },
+ {
+  "en": "Convert the environment's open pull request back to a draft.",
+  "de": "Den offenen Pull Request der Umgebung wieder in einen Entwurf umwandeln."
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "de": "Den Pull-Request-Entwurf der Umgebung als bereit für das Review markieren."
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "de": "Den Pull Request der Umgebung mit der angegebenen Methode mergen."
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "de": "Den Pull Request der Umgebung jetzt auf GitHub erneut prüfen, unabhängig vom Alter des gespeicherten Eintrags, und abschließen, sobald der Eintrag aktuell ist."
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "de": "Der GitHub-Pull-Request für den aktuellen Branch jeder Umgebung, nach Umgebungs-ID."
+ },
+ {
+  "en": "Full Access",
+  "de": "Vollzugriff"
+ },
+ {
+  "en": "High",
+  "de": "Hoch"
+ },
+ {
+  "en": "Extra High",
+  "de": "Sehr hoch"
+ },
+ {
+  "en": "Low",
+  "de": "Niedrig"
+ },
+ {
+  "en": "Medium",
+  "de": "Mittel"
+ },
+ {
+  "en": "Select",
+  "de": "Auswählen"
+ },
+ {
+  "en": "Accept Edits",
+  "de": "Bearbeitungen annehmen"
+ },
+ {
+  "en": "Approve for me",
+  "de": "Für mich freigeben"
+ },
+ {
+  "en": "New project",
+  "de": "Neues Projekt"
+ },
+ {
+  "en": "Sections",
+  "de": "Abschnitte"
+ },
+ {
+  "en": "Thread actions",
+  "de": "Thread-Aktionen"
+ },
+ {
+  "en": "Cancelled",
+  "de": "Abgebrochen"
+ },
+ {
+  "en": "Exit handoff",
+  "de": "Übergabe verlassen"
+ },
+ {
+  "en": "Failed to open file locally",
+  "de": "Datei konnte nicht lokal geöffnet werden"
+ },
+ {
+  "en": "Handoff to new thread",
+  "de": "An neuen Thread übergeben"
+ },
+ {
+  "en": "Loading models...",
+  "de": "Modelle werden geladen…"
+ },
+ {
+  "en": "On",
+  "de": "An"
+ },
+ {
+  "en": "Starting thread...",
+  "de": "Thread wird gestartet…"
+ },
+ {
+  "en": "Experimental",
+  "de": "Experimentell"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "de": "Plugins laufen als voll vertrauenswürdiger Code mit Zugriff auf deinen Computer. Installiere nur aus Quellen, denen du vertraust."
+ },
+ {
+  "en": "Built in",
+  "de": "Integriert"
+ },
+ {
+  "en": "Switch",
+  "de": "Wechseln"
+ },
+ {
+  "en": "Error",
+  "de": "Fehler"
+ },
+ {
+  "en": "Next",
+  "de": "Weiter"
+ },
+ {
+  "en": "Submit",
+  "de": "Senden"
+ },
+ {
+  "en": "Optional",
+  "de": "Optional"
+ },
+ {
+  "en": "Other…",
+  "de": "Sonstiges…"
+ },
+ {
+  "en": "Submit answer",
+  "de": "Antwort senden"
+ },
+ {
+  "en": "Type your own answer…",
+  "de": "Eigene Antwort eingeben…"
+ },
+ {
+  "en": "Asked",
+  "de": "Gefragt"
+ },
+ {
+  "en": "Clear search",
+  "de": "Suche leeren"
+ },
+ {
+  "en": "Clear sort",
+  "de": "Sortierung aufheben"
+ },
+ {
+  "en": "Filters",
+  "de": "Filter"
+ },
+ {
+  "en": "Filters: All",
+  "de": "Filter: Alle"
+ },
+ {
+  "en": "Automation",
+  "de": "Automatisierung"
+ },
+ {
+  "en": "Attached image",
+  "de": "Angehängtes Bild"
+ }
+]

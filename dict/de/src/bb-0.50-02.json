@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "de": "Agents laufen auf deinem Rechner. bb braucht mindestens einen installierten und angemeldeten Agent."
+ },
+ {
+  "en": "All threads are idle; updating shortly",
+  "de": "Alle Threads sind inaktiv; Update folgt in Kürze"
+ },
+ {
+  "en": "Already open — focus pane",
+  "de": "Bereits geöffnet – Bereich fokussieren"
+ },
+ {
+  "en": "Archive the focused thread.",
+  "de": "Den fokussierten Thread archivieren."
+ },
+ {
+  "en": "Archive thread",
+  "de": "Thread archivieren"
+ },
+ {
+  "en": "Authentication completed",
+  "de": "Authentifizierung abgeschlossen"
+ },
+ {
+  "en": "Authentication failed",
+  "de": "Authentifizierung fehlgeschlagen"
+ },
+ {
+  "en": "Back to app",
+  "de": "Zurück zur App"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "de": "Ausgewogen hell und dunkel (Schoonover-Palette)"
+ },
+ {
+  "en": "bb hit an error and stopped",
+  "de": "bb ist auf einen Fehler gestoßen und wurde angehalten"
+ },
+ {
+  "en": "bb kept running the version it had before.",
+  "de": "bb läuft weiter mit der bisherigen Version."
+ },
+ {
+  "en": "bb update",
+  "de": "bb-Update"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "de": "Von einem Plugin blockiert"
+ },
+ {
+  "en": "Breadcrumb",
+  "de": "Brotkrumen"
+ },
+ {
+  "en": "Browse skills",
+  "de": "Skills durchsuchen"
+ },
+ {
+  "en": "Cancel question",
+  "de": "Frage abbrechen"
+ },
+ {
+  "en": "Cancelling installation…",
+  "de": "Installation wird abgebrochen…"
+ },
+ {
+  "en": "Canvas 2D context unavailable",
+  "de": "Canvas-2D-Kontext nicht verfügbar"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "de": "Änderungen bleiben auf diesem Gerät."
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "de": "Prüfe, ob die Ziel-App installiert ist."
+ },
+ {
+  "en": "Check the path, then reload.",
+  "de": "Prüfe den Pfad und lade dann neu."
+ },
+ {
+  "en": "Checking the new address",
+  "de": "Neue Adresse wird geprüft"
+ },
+ {
+  "en": "Choose a thread that is not a child of this thread.",
+  "de": "Wähle einen Thread, der kein Unter-Thread dieses Threads ist."
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "de": "Wähle lokale Git-Repositorys, die in den letzten 30 Tagen verwendet wurden."
+ },
+ {
+  "en": "Clean up plugin cache",
+  "de": "Plugin-Cache bereinigen"
+ },
+ {
+  "en": "Clear all",
+  "de": "Alle löschen"
+ },
+ {
+  "en": "Close focused chat pane",
+  "de": "Fokussierten Chatbereich schließen"
+ },
+ {
+  "en": "Close panel tab",
+  "de": "Tab im Seitenbereich schließen"
+ },
+ {
+  "en": "Close the active panel tab or terminal.",
+  "de": "Aktiven Tab im Seitenbereich oder das Terminal schließen."
+ },
+ {
+  "en": "Close the focused chat pane when more than one is open.",
+  "de": "Fokussierten Chatbereich schließen, wenn mehr als einer geöffnet ist."
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "de": "Das JSON eines Code-Themes muss einen nicht leeren Namen enthalten"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "de": "Namen von Code-Themes dürfen Buchstaben, Ziffern, '.', '_', ':' und '-' enthalten und nicht mit '.' beginnen"
+ },
+ {
+  "en": "Command",
+  "de": "Befehl"
+ },
+ {
+  "en": "Command finished without reporting success.",
+  "de": "Der Befehl wurde beendet, ohne Erfolg zu melden."
+ },
+ {
+  "en": "Composer and models",
+  "de": "Eingabefeld und Modelle"
+ },
+ {
+  "en": "Configured folder unavailable.",
+  "de": "Konfigurierter Ordner nicht verfügbar."
+ },
+ {
+  "en": "Connect a coding agent",
+  "de": "Coding-Agent verbinden"
+ },
+ {
+  "en": "Connection lost during update",
+  "de": "Verbindung während des Updates verloren"
+ },
+ {
+  "en": "Continue",
+  "de": "Weiter"
+ },
+ {
+  "en": "Cool, muted arctic blues",
+  "de": "Kühle, gedämpfte arktische Blautöne"
+ },
+ {
+  "en": "Copied image exceeds 35 MB",
+  "de": "Kopiertes Bild ist größer als 35 MB"
+ },
+ {
+  "en": "Copied image is empty",
+  "de": "Kopiertes Bild ist leer"
+ },
+ {
+  "en": "Copied image unavailable",
+  "de": "Kopiertes Bild nicht verfügbar"
+ },
+ {
+  "en": "Copied text; image could not be copied",
+  "de": "Text kopiert; das Bild konnte nicht kopiert werden"
+ },
+ {
+  "en": "Copy notification",
+  "de": "Benachrichtigung kopieren"
+ },
+ {
+  "en": "Copy setup log",
+  "de": "Einrichtungsprotokoll kopieren"
+ },
+ {
+  "en": "Copy update log",
+  "de": "Update-Protokoll kopieren"
+ },
+ {
+  "en": "Could not load.",
+  "de": "Konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "de": "Das Verschieben konnte nicht abgebrochen werden."
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "de": "Das geplante bb-Update konnte nicht abgebrochen werden."
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "de": "Automatische bb-Updates konnten nicht geändert werden."
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "de": "Das Update-Ergebnis konnte nicht ausgeblendet werden"
+ },
+ {
+  "en": "Couldn't load agent",
+  "de": "Agent konnte nicht geladen werden"
+ },
+ {
+  "en": "Couldn't load agents",
+  "de": "Agents konnten nicht geladen werden"
+ },
+ {
+  "en": "Couldn't open application link",
+  "de": "App-Link konnte nicht geöffnet werden"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "de": "Das bb-Update konnte nicht gestartet werden."
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "de": "Oberflächeneinstellungen konnten nicht synchronisiert werden"
+ },
+ {
+  "en": "Create a new, distinct bb skill using the skills.sh entry below as a reference.",
+  "de": "Erstelle einen neuen, eigenständigen bb-Skill und nutze den skills.sh-Eintrag unten als Vorlage."
+ },
+ {
+  "en": "Create a plugin",
+  "de": "Plugin erstellen"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "de": "Der Name des eigenen Themes kollidiert mit der ID einer integrierten Palette"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "de": "Namen eigener Themes dürfen Buchstaben, Ziffern, '.', '_' und '-' enthalten und nicht mit '.' beginnen"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "de": "Passe mit Plugins fast alles in bb an. Aktiviere ein paar und ändere sie jederzeit."
+ },
+ {
+  "en": "Customize footer",
+  "de": "Fußzeile anpassen"
+ },
+ {
+  "en": "Cycle model backward",
+  "de": "Vorheriges Modell"
+ },
+ {
+  "en": "Cycle model forward",
+  "de": "Nächstes Modell"
+ },
+ {
+  "en": "Cycle provider backward",
+  "de": "Vorheriger Anbieter"
+ },
+ {
+  "en": "Cycle provider forward",
+  "de": "Nächster Anbieter"
+ },
+ {
+  "en": "Cycle reasoning effort backward",
+  "de": "Denkaufwand verringern"
+ },
+ {
+  "en": "Cycle reasoning effort forward",
+  "de": "Denkaufwand erhöhen"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "de": "Dunkel, kontrastreich, Lila und Pink"
+ },
+ {
+  "en": "Degraded",
+  "de": "Eingeschränkt"
+ },
+ {
+  "en": "Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.",
+  "de": "Zwischengespeicherte Plugin-Versionen löschen, die kein installiertes Plugin verwendet, etwa Reste früherer bb-Releases."
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "de": "Das Löschen der alten Kopie wurde nicht abgeschlossen"
+ },
+ {
+  "en": "Desired changes: [Replace this with how the new skill should differ from the reference.]",
+  "de": "Gewünschte Änderungen: [Beschreibe hier, worin sich der neue Skill von der Vorlage unterscheiden soll.]"
+ },
+ {
+  "en": "Devices",
+  "de": "Geräte"
+ },
+ {
+  "en": "Didn't respond in time.",
+  "de": "Hat nicht rechtzeitig geantwortet."
+ },
+ {
+  "en": "Dismiss notification",
+  "de": "Benachrichtigung schließen"
+ },
+ {
+  "en": "Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files.",
+  "de": "Installiere, ändere oder überschreibe den Vorlagen-Skill nicht und kopiere seinen Inhalt nicht wörtlich. Erstelle einen eigenen Skill mit eigenem Namen und eigenen Dateien."
+ },
+ {
+  "en": "Error details",
+  "de": "Fehlerdetails"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "de": "Jede abgeschlossene Runde, jeder Fehler und jede Blockade"
+ },
+ {
+  "en": "Expand the right panel over the conversation, or restore the conversation.",
+  "de": "Den rechten Bereich über die Unterhaltung erweitern oder die Unterhaltung wiederherstellen."
+ },
+ {
+  "en": "Exporting server data",
+  "de": "Serverdaten werden exportiert"
+ },
+ {
+  "en": "Failed · try again",
+  "de": "Fehlgeschlagen · erneut versuchen"
+ },
+ {
+  "en": "Failed to add local source.",
+  "de": "Lokale Quelle konnte nicht hinzugefügt werden."
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "de": "Threads der Umgebung konnten nicht archiviert werden"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "de": "Einige Threads konnten nicht archiviert werden"
+ },
+ {
+  "en": "Failed to archive thread",
+  "de": "Thread konnte nicht archiviert werden"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "de": "Thread und seine Unter-Threads konnten nicht archiviert werden."
+ },
+ {
+  "en": "Failed to archive thread.",
+  "de": "Thread konnte nicht archiviert werden."
+ },
+ {
+  "en": "Failed to archive threads.",
+  "de": "Threads konnten nicht archiviert werden."
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "de": "Benachrichtigungen an den übergeordneten Thread konnten für einige Threads nicht geändert werden."
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "de": "Die Installation der bb CLI konnte nicht geändert werden."
+ },
+ {
+  "en": "Failed to check thread state",
+  "de": "Thread-Status konnte nicht geprüft werden"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "de": "Plugin-Cache konnte nicht bereinigt werden"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "de": "Thread-Link konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to create project.",
+  "de": "Projekt konnte nicht erstellt werden."
+ },
+ {
+  "en": "Failed to delete thread.",
+  "de": "Thread konnte nicht gelöscht werden."
+ },
+ {
+  "en": "Failed to delete threads.",
+  "de": "Threads konnten nicht gelöscht werden."
+ },
+ {
+  "en": "Failed to edit message",
+  "de": "Nachricht konnte nicht bearbeitet werden"
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "de": "Die Skills der bb CLI konnten nicht installiert werden."
+ },
+ {
+  "en": "Failed to load diff",
+  "de": "Diff konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "de": "Details der Rundenzusammenfassung konnten nicht geladen werden."
+ },
+ {
+  "en": "Failed to mark thread read",
+  "de": "Thread konnte nicht als gelesen markiert werden"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "de": "Thread konnte nicht als gelesen markiert werden."
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "de": "Thread konnte nicht als ungelesen markiert werden"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "de": "Thread konnte nicht als ungelesen markiert werden."
+ },
+ {
+  "en": "Failed to mark threads read",
+  "de": "Threads konnten nicht als gelesen markiert werden"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "de": "Threads konnten nicht als ungelesen markiert werden"
+ },
+ {
+  "en": "Failed to open terminal",
+  "de": "Terminal konnte nicht geöffnet werden"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "de": "Thread konnte nicht angeheftet werden."
+ },
+ {
+  "en": "Failed to pin threads.",
+  "de": "Threads konnten nicht angeheftet werden."
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "de": "Titel konnte nicht neu erzeugt werden."
+ },
+ {
+  "en": "Failed to remove source.",
+  "de": "Quelle konnte nicht entfernt werden."
+ },
+ {
+  "en": "Failed to rename thread.",
+  "de": "Thread konnte nicht umbenannt werden."
+ },
+ {
+  "en": "Failed to reorder project.",
+  "de": "Projekt konnte nicht umsortiert werden."
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "de": "Archivierte Threads konnten nicht wiederhergestellt werden"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "de": "Arbeitsbereich konnte nicht wiederhergestellt werden."
+ },
+ {
+  "en": "Failed to stop thread",
+  "de": "Thread konnte nicht gestoppt werden"
+ },
+ {
+  "en": "Failed to submit response",
+  "de": "Antwort konnte nicht gesendet werden"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "de": "Plugin-Sicherheitsmodus konnte nicht ausgeschaltet werden"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "de": "Plugin-Sicherheitsmodus konnte nicht eingeschaltet werden"
+ },
+ {
+  "en": "Failed to unarchive thread.",
+  "de": "Thread konnte nicht aus dem Archiv geholt werden."
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "de": "Threads konnten nicht aus dem Archiv geholt werden."
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "de": "Threads konnten nicht gelöst werden."
+ },
+ {
+  "en": "Failed to update appearance.",
+  "de": "Darstellung konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update experiments.",
+  "de": "Experimente konnten nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update general settings.",
+  "de": "Allgemeine Einstellungen konnten nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "de": "Tastenkürzel konnten nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update local source.",
+  "de": "Lokale Quelle konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update project.",
+  "de": "Projekt konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to update thread.",
+  "de": "Thread konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "de": "Anhang konnte nicht hochgeladen werden."
+ },
+ {
+  "en": "Find in window",
+  "de": "Im Fenster suchen"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "de": "Korrigiere das Plugin und lade dann neu."
+ },
+ {
+  "en": "Focus chat pane down",
+  "de": "Chatbereich unten fokussieren"
+ },
+ {
+  "en": "Focus chat pane left",
+  "de": "Chatbereich links fokussieren"
+ },
+ {
+  "en": "Focus chat pane right",
+  "de": "Chatbereich rechts fokussieren"
+ },
+ {
+  "en": "Focus chat pane up",
+  "de": "Chatbereich oben fokussieren"
+ },
+ {
+  "en": "Focus composer",
+  "de": "Eingabefeld fokussieren"
+ },
+ {
+  "en": "Focus location",
+  "de": "Adressleiste fokussieren"
+ },
+ {
+  "en": "Focus next chat pane",
+  "de": "Nächsten Chatbereich fokussieren"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "de": "Vorherigen Chatbereich fokussieren"
+ },
+ {
+  "en": "Focus split",
+  "de": "Bereich fokussieren"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "de": "Das aktive Eingabefeld fokussieren und den Cursor ans Ende setzen."
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "de": "Den Chatbereich über dem aktuellen fokussieren."
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "de": "Den Chatbereich unter dem aktuellen fokussieren."
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "de": "Den Chatbereich links vom aktuellen fokussieren."
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "de": "Den Chatbereich rechts vom aktuellen fokussieren."
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "de": "Die Adressleiste des integrierten Browsers fokussieren."
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "de": "Den nächsten Chatbereich in Lesereihenfolge fokussieren."
+ }
+]

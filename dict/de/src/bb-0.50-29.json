@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Credential refused",
+  "de": "Zugangsdaten abgelehnt"
+ },
+ {
+  "en": "Failed to load connect next status:",
+  "de": "Status von connect next konnte nicht geladen werden:"
+ },
+ {
+  "en": "Shared ports on the next address",
+  "de": "Geteilte Ports unter der next-Adresse"
+ },
+ {
+  "en": "The gate refused this bb's credential",
+  "de": "Das Gate hat die Zugangsdaten dieses bb abgelehnt"
+ },
+ {
+  "en": "Waiting for a bb account sign-in",
+  "de": "Warte auf Anmeldung beim bb-Konto"
+ },
+ {
+  "en": "Shared ports",
+  "de": "Geteilte Ports"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "de": "Unerwartete Statusantwort."
+ },
+ {
+  "en": "Idle",
+  "de": "Inaktiv"
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "de": "— bb versucht es weiter, und der Fernzugriff startet, sobald es klappt."
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "de": "— prüfe unter bb account, welches Konto dieses bb verwendet."
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "de": "— prüfe deine Verbindung und versuche es dann erneut."
+ },
+ {
+  "en": "— each code works once.",
+  "de": "— jeder Code funktioniert nur einmal."
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "de": "— sie gelten nur 10 Minuten."
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "de": "— schalte bb account unter Plugins ein und versuche es dann erneut."
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "de": "Eine private Webadresse für deinen bb-Server, etwa me.getbb.app, um bb aus jedem Browser oder auf deinem Handy zu nutzen. Deine Projekte und Dateien bleiben auf deinen Rechnern."
+ },
+ {
+  "en": "Add mobile device",
+  "de": "Mobilgerät hinzufügen"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "de": "Agents können auch ihre Dev-Server freigeben – zum Ansehen ist dieselbe Anmeldung des Eigentümers nötig."
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "de": "Eine andere Anmeldung oder eine Abmeldung hat diese ersetzt."
+ },
+ {
+  "en": "bb connect is on",
+  "de": "bb connect ist an"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "de": "bb connect verbindet sich neu…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "de": "bb connect startet…"
+ },
+ {
+  "en": "Code expired",
+  "de": "Code abgelaufen"
+ },
+ {
+  "en": "Code expires in",
+  "de": "Code läuft ab in"
+ },
+ {
+  "en": "Copy install link",
+  "de": "Installationslink kopieren"
+ },
+ {
+  "en": "Copy pairing code",
+  "de": "Kopplungscode kopieren"
+ },
+ {
+  "en": "Copy URL",
+  "de": "URL kopieren"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "de": "Kopplung mit dem Handy konnte nicht geladen werden:"
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "de": "bb connect konnte nicht geladen werden:"
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "de": "getbb.app war für einen Kopplungscode nicht erreichbar. bb versucht es weiter."
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "de": "getbb.app war zum Starten der Anmeldung nicht erreichbar. Prüfe deine Verbindung und versuche es dann erneut."
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "de": "getbb.app war nicht erreichbar."
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "de": "Der Connect-Dienst war zum Erstellen eines Codes nicht erreichbar – prüfe deine Verbindung und versuche es dann erneut."
+ },
+ {
+  "en": "Don't have the app yet?",
+  "de": "Hast du die App noch nicht?"
+ },
+ {
+  "en": "Each new code works once.",
+  "de": "Jeder neue Code funktioniert nur einmal."
+ },
+ {
+  "en": "Expose",
+  "de": "Freigeben"
+ },
+ {
+  "en": "Expose a port",
+  "de": "Port freigeben"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "de": "Status des Fernzugriffs konnte nicht geladen werden:"
+ },
+ {
+  "en": "Finish signing in on",
+  "de": "Schließe die Anmeldung ab auf"
+ },
+ {
+  "en": "Generate a new code",
+  "de": "Neuen Code erzeugen"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "de": "Erzeuge einen neuen Code und scanne ihn oder gib ihn in der mobilen bb-App ein."
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "de": "getbb.app hat die neue Kopplung abgelehnt."
+ },
+ {
+  "en": "Getting a pairing code…",
+  "de": "Kopplungscode wird abgerufen…"
+ },
+ {
+  "en": "I have the app",
+  "de": "Ich habe die App"
+ },
+ {
+  "en": "Install link copied",
+  "de": "Installationslink kopiert"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "de": "Installiere die bb-App auf deinem Handy:"
+ },
+ {
+  "en": "Mobile pairing code",
+  "de": "Kopplungscode für das Mobilgerät"
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "de": "Öffne die bb-App und scanne diesen Code:"
+ },
+ {
+  "en": "Open the dashboard",
+  "de": "Dashboard öffnen"
+ },
+ {
+  "en": "Pair your phone",
+  "de": "Handy koppeln"
+ },
+ {
+  "en": "Phone paired",
+  "de": "Handy gekoppelt"
+ },
+ {
+  "en": "Port",
+  "de": "Port"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "de": "Der Port muss eine ganze Zahl zwischen 1 und 65535 sein"
+ },
+ {
+  "en": "Port to share",
+  "de": "Freizugebender Port"
+ },
+ {
+  "en": "Press ⌘C",
+  "de": "Drücke ⌘C"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "de": "QR-Code zum Koppeln der mobilen bb-App"
+ },
+ {
+  "en": "Remote access is off",
+  "de": "Fernzugriff ist aus"
+ },
+ {
+  "en": "Remote access turned off",
+  "de": "Fernzugriff ausgeschaltet"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "de": "Der Fernzugriff verwendet dein bb-Konto. Sobald du dich anmeldest, erhält dieses bb eine private URL wie"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "de": "Entfernte Geräte können dieses bb gerade nicht erreichen. Der lokale Zugriff ist nicht betroffen."
+ },
+ {
+  "en": "Revoke",
+  "de": "Widerrufen"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "de": "Widerrufe ein Gerät, das du nicht mehr verwendest"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "de": "Scanne einen Code oder gib ihn ein."
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "de": "Scanne ihn mit der mobilen bb-App oder gib den Code von Hand ein."
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "de": "Scanne mit der Kamera deines Handys."
+ },
+ {
+  "en": "Show pairing code",
+  "de": "Kopplungscode anzeigen"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "de": "Angemeldet. Fernzugriff wird gestartet…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "de": "Angemeldet. bb connect wird eingeschaltet…"
+ },
+ {
+  "en": "That code has expired.",
+  "de": "Dieser Code ist abgelaufen."
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "de": "Dieser Code ist ungültig oder abgelaufen."
+ },
+ {
+  "en": "That code was already used.",
+  "de": "Dieser Code wurde bereits verwendet."
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "de": "Das Plugin bb account ist aus."
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "de": "Das Plugin bb account ist aus. Schalte es unter Plugins ein und versuche es dann erneut."
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "de": "Dieses bb ist von deinem bb-Konto abgemeldet und kann daher kein Handy koppeln."
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "de": "Dieses bb ist abgemeldet. Öffne „Verwalten“, um dich anzumelden, und versuche es dann erneut."
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "de": "Dieses bb hat die Kopplung gespeichert, aber getbb.app hat dein Konto noch nicht zurückgegeben."
+ },
+ {
+  "en": "This bb stays signed in to your bb account. Turn remote access on to reach it again",
+  "de": "Dieses bb bleibt bei deinem bb-Konto angemeldet. Schalte den Fernzugriff ein, um es wieder zu erreichen"
+ },
+ {
+  "en": "This code works once.",
+  "de": "Dieser Code funktioniert nur einmal."
+ },
+ {
+  "en": "Turn off remote access?",
+  "de": "Fernzugriff ausschalten?"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "de": "Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet."
+ },
+ {
+  "en": "Turning off…",
+  "de": "Wird ausgeschaltet…"
+ },
+ {
+  "en": "unknown reason",
+  "de": "unbekannter Grund"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "de": "Nutze dieses bb von jedem Gerät, überall – ermöglicht durch getbb.app."
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "de": "Dein bb ist wieder erreichbar unter:"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "de": "— wähle über das Menü „Öffnen mit“ des Tabs einen anderen Viewer."
+ },
+ {
+  "en": "Add this file to a Docs vault before uploading images",
+  "de": "Füge diese Datei einem Docs-Vault hinzu, bevor du Bilder hochlädst"
+ },
+ {
+  "en": "Add vault",
+  "de": "Vault hinzufügen"
+ },
+ {
+  "en": "Ask for changes",
+  "de": "Änderungen anfordern"
+ },
+ {
+  "en": "Choose a document to open.",
+  "de": "Wähle ein Dokument zum Öffnen."
+ },
+ {
+  "en": "Could not copy the document",
+  "de": "Das Dokument konnte nicht kopiert werden"
+ },
+ {
+  "en": "Could not load vaults:",
+  "de": "Vaults konnten nicht geladen werden:"
+ },
+ {
+  "en": "Could not read image",
+  "de": "Das Bild konnte nicht gelesen werden"
+ },
+ {
+  "en": "Create it",
+  "de": "Erstellen"
+ },
+ {
+  "en": "Document",
+  "de": "Dokument"
+ },
+ {
+  "en": "Document actions",
+  "de": "Dokumentaktionen"
+ },
+ {
+  "en": "Document content",
+  "de": "Dokumentinhalt"
+ },
+ {
+  "en": "Document copied",
+  "de": "Dokument kopiert"
+ },
+ {
+  "en": "Document metadata",
+  "de": "Metadaten des Dokuments"
+ },
+ {
+  "en": "Folder path",
+  "de": "Ordnerpfad"
+ },
+ {
+  "en": "Host unavailable",
+  "de": "Host nicht verfügbar"
+ },
+ {
+  "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+  "de": "Ungültiger Docs-Link. Erwartet werden ein Vault und ein Markdown- oder HTML-Pfad."
+ },
+ {
+  "en": "Keep mine",
+  "de": "Meine behalten"
+ },
+ {
+  "en": "Loading document",
+  "de": "Dokument wird geladen"
+ },
+ {
+  "en": "Loading vaults…",
+  "de": "Vaults werden geladen…"
+ },
+ {
+  "en": "Move to top level",
+  "de": "Auf die oberste Ebene verschieben"
+ },
+ {
+  "en": "New note",
+  "de": "Neue Notiz"
+ },
+ {
+  "en": "Notes",
+  "de": "Notizen"
+ },
+ {
+  "en": "Notes sidebar actions",
+  "de": "Aktionen der Notizen-Seitenleiste"
+ },
+ {
+  "en": "Open a notes folder from this machine or a connected host.",
+  "de": "Öffne einen Notizordner von diesem Rechner oder einem verbundenen Host."
+ },
+ {
+  "en": "Open file externally",
+  "de": "Datei extern öffnen"
+ },
+ {
+  "en": "Open in Docs",
+  "de": "In Docs öffnen"
+ },
+ {
+  "en": "Open in tab",
+  "de": "In Tab öffnen"
+ },
+ {
+  "en": "Proposed deletion",
+  "de": "Vorgeschlagene Löschung"
+ },
+ {
+  "en": "Redo",
+  "de": "Wiederholen"
+ },
+ {
+  "en": "Reject",
+  "de": "Ablehnen"
+ },
+ {
+  "en": "Save a copy",
+  "de": "Kopie speichern"
+ },
+ {
+  "en": "Search notes",
+  "de": "Notizen durchsuchen"
+ },
+ {
+  "en": "Search this vault",
+  "de": "Diesen Vault durchsuchen"
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "de": "Wähle eine Notiz oder HTML-Seite."
+ },
+ {
+  "en": "Server machine",
+  "de": "Server-Rechner"
+ },
+ {
+  "en": "Start writing…",
+  "de": "Fang an zu schreiben…"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "de": "Dieses Dokument wurde woanders geändert, während du es bearbeitet hast."
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "de": "Dieses Dokument hat sich geändert. Fordere einen aktualisierten Vorschlag an, bevor du ihn annimmst."
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "de": "Dieses Dokument wurde woanders verschoben oder gelöscht."
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "de": "Dieses Dokument wurde verschoben oder gelöscht."
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "de": "Baum nach 5.000 Einträgen abgeschnitten."
+ },
+ {
+  "en": "Updating document…",
+  "de": "Dokument wird aktualisiert…"
+ },
+ {
+  "en": "Use theirs",
+  "de": "Andere Version übernehmen"
+ },
+ {
+  "en": "Vault",
+  "de": "Vault"
+ },
+ {
+  "en": "Vault host",
+  "de": "Vault-Host"
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "de": "Dieses Dokument wurde woanders geändert."
+ },
+ {
+  "en": "Name",
+  "de": "Name"
+ },
+ {
+  "en": "Accept",
+  "de": "Annehmen"
+ },
+ {
+  "en": "Draft saved",
+  "de": "Entwurf gespeichert"
+ },
+ {
+  "en": "Keep this message in the queue until you send it manually.",
+  "de": "Diese Nachricht in der Warteschlange behalten, bis du sie manuell sendest."
+ },
+ {
+  "en": "Nothing to save",
+  "de": "Nichts zu speichern"
+ },
+ {
+  "en": "Save draft…",
+  "de": "Entwurf speichern…"
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "de": "Gib zuerst eine Nachricht ein und speichere sie dann als Entwurf."
+ },
+ {
+  "en": "Draft",
+  "de": "Entwurf"
+ },
+ {
+  "en": "· locked",
+  "de": "· gesperrt"
+ },
+ {
+  "en": "· prunable",
+  "de": "· bereinigbar"
+ },
+ {
+  "en": "Could not load worktrees. Select Existing worktree to retry.",
+  "de": "Worktrees konnten nicht geladen werden. Wähle „Bestehender Worktree“, um es erneut zu versuchen."
+ },
+ {
+  "en": "Create a worktree for this thread",
+  "de": "Einen Worktree für diesen Thread erstellen"
+ },
+ {
+  "en": "Existing worktree",
+  "de": "Bestehender Worktree"
+ },
+ {
+  "en": "Existing worktree:",
+  "de": "Bestehender Worktree:"
+ },
+ {
+  "en": "Loading worktrees...",
+  "de": "Worktrees werden geladen..."
+ },
+ {
+  "en": "No existing worktrees found.",
+  "de": "Keine bestehenden Worktrees gefunden."
+ },
+ {
+  "en": "No matching worktrees found.",
+  "de": "Keine passenden Worktrees gefunden."
+ },
+ {
+  "en": "Reuse:",
+  "de": "Wiederverwenden:"
+ },
+ {
+  "en": "Search worktrees",
+  "de": "Worktrees durchsuchen"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "de": "Wähle „Bestehender Worktree“, um Worktrees zu laden."
+ }
+]

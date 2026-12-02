@@ -1,0 +1,602 @@
+[
+ {
+  "en": "We do not sell your data.",
+  "de": "Wir verkaufen deine Daten nicht."
+ },
+ {
+  "en": "We do not share it with advertisers.",
+  "de": "Wir geben sie nicht an Werbetreibende weiter."
+ },
+ {
+  "en": "We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository.",
+  "de": "Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen."
+ },
+ {
+  "en": "We'll show the next bb release here.",
+  "de": "Hier zeigen wir das nächste bb-Release an."
+ },
+ {
+  "en": "Web Push Notify",
+  "de": "Web Push Notify"
+ },
+ {
+  "en": "Web Push Notify settings",
+  "de": "Einstellungen von Web Push Notify"
+ },
+ {
+  "en": "What bb collects, what stays on your own machines, and what bb connect can see.",
+  "de": "Was bb erfasst, was auf deinen eigenen Rechnern bleibt und was bb connect sehen kann."
+ },
+ {
+  "en": "What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects.",
+  "de": "Was kann bb, und wie kannst du (mein Agent) damit interagieren? Fasse die Fähigkeiten von bb zusammen und wie du die bb CLI für die Arbeit mit Threads und Projekten nutzen würdest."
+ },
+ {
+  "en": "What the relay can see.",
+  "de": "Was das Relay sehen kann."
+ },
+ {
+  "en": "What we do not do",
+  "de": "Was wir nicht tun"
+ },
+ {
+  "en": "What's new",
+  "de": "Neuigkeiten"
+ },
+ {
+  "en": "When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible.",
+  "de": "Wenn eine Runde endet, ihre Arbeit in eine Zeile „Worked for“ einklappen und die endgültige Antwort sichtbar lassen. Schalte einen Anbieter aus, um jeden Schritt seiner abgeschlossenen Runden sichtbar zu halten."
+ },
+ {
+  "en": "When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider.",
+  "de": "Wenn du einen Thread öffnest, dessen Runde während deiner Abwesenheit endete, den NEU-Trenner vor die letzte Antwort des Assistenten in dieser Runde setzen – oder vor den Fehler, der sie beendet hat – statt vor den ersten Tool-Aufruf. Die Arbeit der Runde bleibt über dem Trenner."
+ },
+ {
+  "en": "When you sign in to bb connect, we store:",
+  "de": "Wenn du dich bei bb connect anmeldest, speichern wir:"
+ },
+ {
+  "en": "when your local branch is behind, falling back to the last fetched copy when the fetch fails.",
+  "de": "wenn dein lokaler Branch hinterherhinkt, mit Rückgriff auf die zuletzt abgerufene Kopie, wenn der Fetch fehlschlägt."
+ },
+ {
+  "en": "Where the API key lives",
+  "de": "Wo der API-Schlüssel liegt"
+ },
+ {
+  "en": "Where the key should live from now on",
+  "de": "Wo der Schlüssel ab jetzt liegen soll"
+ },
+ {
+  "en": "Windows (via WSL), Linux & remote machines",
+  "de": "Windows (über WSL), Linux & entfernte Rechner"
+ },
+ {
+  "en": "Wire up the tasks CLI",
+  "de": "Die Tasks-CLI anbinden"
+ },
+ {
+  "en": "Won't fix",
+  "de": "Wird nicht behoben"
+ },
+ {
+  "en": "Work › Q3",
+  "de": "Arbeit › Q3"
+ },
+ {
+  "en": "Work in checkout",
+  "de": "Im Checkout arbeiten"
+ },
+ {
+  "en": "Work locally",
+  "de": "Lokal arbeiten"
+ },
+ {
+  "en": "Work on host",
+  "de": "Auf dem Host arbeiten"
+ },
+ {
+  "en": "Work remotely",
+  "de": "Remote arbeiten"
+ },
+ {
+  "en": "Worked for …",
+  "de": "Gearbeitet …"
+ },
+ {
+  "en": "Worked for (8m 14s)",
+  "de": "Gearbeitet (8m 14s)"
+ },
+ {
+  "en": "Worked for...",
+  "de": "Gearbeitet…"
+ },
+ {
+  "en": "Worker thread",
+  "de": "Worker-Thread"
+ },
+ {
+  "en": "Workflows settings",
+  "de": "Einstellungen von Workflows"
+ },
+ {
+  "en": "Working tree",
+  "de": "Arbeitsverzeichnis"
+ },
+ {
+  "en": "Working with agents",
+  "de": "Arbeiten mit Agents"
+ },
+ {
+  "en": "Works with",
+  "de": "Funktioniert mit"
+ },
+ {
+  "en": "Workspace and navigation",
+  "de": "Arbeitsbereich und Navigation"
+ },
+ {
+  "en": "Workspace cleaning up",
+  "de": "Arbeitsbereich wird aufgeräumt"
+ },
+ {
+  "en": "Workspace is being cleaned up.",
+  "de": "Der Arbeitsbereich wird aufgeräumt."
+ },
+ {
+  "en": "Worktree actions",
+  "de": "Worktree-Aktionen"
+ },
+ {
+  "en": "Worktree Setup",
+  "de": "Worktree Setup"
+ },
+ {
+  "en": "Worktree Setup settings",
+  "de": "Einstellungen von Worktree Setup"
+ },
+ {
+  "en": "Wrap diff lines",
+  "de": "Diff-Zeilen umbrechen"
+ },
+ {
+  "en": "Wrap long lines",
+  "de": "Lange Zeilen umbrechen"
+ },
+ {
+  "en": "Write it back",
+  "de": "Zurückschreiben"
+ },
+ {
+  "en": "Write release notes",
+  "de": "Release Notes schreiben"
+ },
+ {
+  "en": "Write to",
+  "de": "Schreiben nach"
+ },
+ {
+  "en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+  "de": "Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md."
+ },
+ {
+  "en": "Written in models.json",
+  "de": "Steht in models.json"
+ },
+ {
+  "en": "Wrote",
+  "de": "Geschrieben"
+ },
+ {
+  "en": "Wrote a failing test",
+  "de": "Einen fehlschlagenden Test geschrieben"
+ },
+ {
+  "en": "wrote plugin: tasks",
+  "de": "Plugin geschrieben: tasks"
+ },
+ {
+  "en": "You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately.",
+  "de": "Du kannst jeden Rechner jederzeit im connect-Dashboard widerrufen. Mit dem Widerruf ist seine Adresse sofort ungültig."
+ },
+ {
+  "en": "You decided not to fix it",
+  "de": "Du hast entschieden, es nicht zu beheben"
+ },
+ {
+  "en": "You dismissed it",
+  "de": "Du hast es verworfen"
+ },
+ {
+  "en": "You marked it fixed",
+  "de": "Du hast es als behoben markiert"
+ },
+ {
+  "en": "You said it isn't an issue",
+  "de": "Du hast gesagt, es sei kein Problem"
+ },
+ {
+  "en": "You're all caught up",
+  "de": "Du bist auf dem neuesten Stand"
+ },
+ {
+  "en": "You've already claimed an address on this account.",
+  "de": "Du hast für dieses Konto bereits eine Adresse gesichert."
+ },
+ {
+  "en": "You&rsquo;re on the list. We&rsquo;ll be in touch.",
+  "de": "Du stehst auf der Liste. Wir melden uns."
+ },
+ {
+  "en": "Your bb will live at",
+  "de": "Dein bb wird erreichbar sein unter"
+ },
+ {
+  "en": "Your bb, reachable anywhere",
+  "de": "Dein bb, überall erreichbar"
+ },
+ {
+  "en": "Your bbs",
+  "de": "Deine bbs"
+ },
+ {
+  "en": "Your GitHub account details: name, email address, GitHub login, and avatar URL.",
+  "de": "Deine GitHub-Kontodaten: Name, E-Mail-Adresse, GitHub-Login und Avatar-URL."
+ },
+ {
+  "en": "Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself.",
+  "de": "Dein Handle und ein Eintrag für jeden Rechner und Server, den du registrierst: sein Name, seine Subdomain und ein Hash seiner Zugangsdaten. Die Zugangsdaten selbst speichern wir nicht."
+ },
+ {
+  "en": "Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page.",
+  "de": "Bilder in der Lightbox zoomen und verschieben, und die rechte Seitenleiste merkt sich ihre Breite für jeden Thread und jede Plugin-Seite."
+ },
+ {
+  "en": "bb CLI skills",
+  "de": "Skills der bb CLI"
+ },
+ {
+  "en": "1 unarchived thread on this machine:",
+  "de": "1 nicht archivierter Thread auf diesem Rechner:"
+ },
+ {
+  "en": "Archive the existing bb data at",
+  "de": "Die vorhandenen bb-Daten archivieren unter"
+ },
+ {
+  "en": "Before you move",
+  "de": "Vor dem Umzug"
+ },
+ {
+  "en": "Check address",
+  "de": "Adresse prüfen"
+ },
+ {
+  "en": "Check again",
+  "de": "Erneut prüfen"
+ },
+ {
+  "en": "Choose a new name for",
+  "de": "Wähle einen neuen Namen für"
+ },
+ {
+  "en": "Couldn't prepare a reconnect command.",
+  "de": "Der Befehl zum erneuten Verbinden konnte nicht vorbereitet werden."
+ },
+ {
+  "en": "Couldn't start the move.",
+  "de": "Der Umzug konnte nicht gestartet werden."
+ },
+ {
+  "en": "Fix before moving",
+  "de": "Vor dem Umzug beheben"
+ },
+ {
+  "en": "Good to know",
+  "de": "Gut zu wissen"
+ },
+ {
+  "en": "Machines and apps use this address to reach the server on",
+  "de": "Rechner und Apps erreichen den Server über diese Adresse auf"
+ },
+ {
+  "en": "Move the server to",
+  "de": "Server umziehen auf"
+ },
+ {
+  "en": "Moving stops every running turn and pauses scheduled automations.",
+  "de": "Der Umzug stoppt alle laufenden Runden und pausiert geplante Automatisierungen."
+ },
+ {
+  "en": "New server address",
+  "de": "Neue Serveradresse"
+ },
+ {
+  "en": "Nothing needs attention before the move.",
+  "de": "Vor dem Umzug braucht nichts Aufmerksamkeit."
+ },
+ {
+  "en": "Pausing",
+  "de": "Wird pausiert"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "de": "Befehl zum erneuten Verbinden wird vorbereitet…"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "de": "Projekt-Checkouts bleiben auf seiner Festplatte, aber seine Umgebungen werden zu schreibgeschütztem Verlauf, und er kann keine neue Arbeit ausführen, bis er erneut gekoppelt wird."
+ },
+ {
+  "en": "Reconnect",
+  "de": "Neu verbinden"
+ },
+ {
+  "en": "Reconnect machine",
+  "de": "Rechner neu verbinden"
+ },
+ {
+  "en": "Rename machine",
+  "de": "Rechner umbenennen"
+ },
+ {
+  "en": "Resuming",
+  "de": "Wird fortgesetzt"
+ },
+ {
+  "en": "Retry cleanup",
+  "de": "Aufräumen wiederholen"
+ },
+ {
+  "en": "Retrying update…",
+  "de": "Update wird wiederholt…"
+ },
+ {
+  "en": "Stop all and move",
+  "de": "Alles stoppen und umziehen"
+ },
+ {
+  "en": "Suspend",
+  "de": "Pausieren"
+ },
+ {
+  "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
+  "de": "Die Rechenressource und ihre gespeicherten Snapshots werden gelöscht. Deren Umgebungen bleiben als schreibgeschützter Verlauf erhalten."
+ },
+ {
+  "en": "The provider cleans up resources it owns. Its environments remain as read-only history.",
+  "de": "Der Anbieter räumt die Ressourcen auf, die ihm gehören. Seine Umgebungen bleiben als schreibgeschützter Verlauf erhalten."
+ },
+ {
+  "en": "The server machine can't be removed.",
+  "de": "Der Server-Rechner kann nicht entfernt werden."
+ },
+ {
+  "en": "The server machine can't be removed. Move the server to another machine first.",
+  "de": "Der Server-Rechner kann nicht entfernt werden. Zieh den Server zuerst auf einen anderen Rechner um."
+ },
+ {
+  "en": "Waiting for the machine to reconnect…",
+  "de": "Warte, bis sich der Rechner wieder verbindet…"
+ },
+ {
+  "en": "Your threads, settings and plugin data move to",
+  "de": "Deine Threads, Einstellungen und Plugin-Daten ziehen um auf"
+ },
+ {
+  "en": "Checking…",
+  "de": "Wird geprüft…"
+ },
+ {
+  "en": "Remove machine",
+  "de": "Rechner entfernen"
+ },
+ {
+  "en": "Retry update",
+  "de": "Update wiederholen"
+ },
+ {
+  "en": "Paused",
+  "de": "Pausiert"
+ },
+ {
+  "en": "Checking",
+  "de": "Wird geprüft"
+ },
+ {
+  "en": "Starting…",
+  "de": "Wird gestartet…"
+ },
+ {
+  "en": "Online",
+  "de": "Online"
+ },
+ {
+  "en": "Remove anyway",
+  "de": "Trotzdem entfernen"
+ },
+ {
+  "en": "Removing",
+  "de": "Wird entfernt"
+ },
+ {
+  "en": "Machine name",
+  "de": "Rechnername"
+ },
+ {
+  "en": "Offline",
+  "de": "Offline"
+ },
+ {
+  "en": "Rename",
+  "de": "Umbenennen"
+ },
+ {
+  "en": "Done",
+  "de": "Fertig"
+ },
+ {
+  "en": "Cleanup failed",
+  "de": "Aufräumen fehlgeschlagen"
+ },
+ {
+  "en": "Move server here",
+  "de": "Server hierher umziehen"
+ },
+ {
+  "en": "Remove",
+  "de": "Entfernen"
+ },
+ {
+  "en": "Resume",
+  "de": "Fortsetzen"
+ },
+ {
+  "en": "Delete old copy",
+  "de": "Alte Kopie löschen"
+ },
+ {
+  "en": "Delete the old server copy?",
+  "de": "Die alte Serverkopie löschen?"
+ },
+ {
+  "en": "Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.",
+  "de": "Höchster Berechtigungsmodus, mit dem Threads auf dem gewählten Rechner laufen dürfen. Threads, die mehr verlangen, werden darauf herabgestuft, und ein Anbieter, der nichts so Niedriges unterstützt, kann hier nicht laufen."
+ },
+ {
+  "en": "Machine information",
+  "de": "Rechnerinformationen"
+ },
+ {
+  "en": "Machine is no longer paired.",
+  "de": "Der Rechner ist nicht mehr gekoppelt."
+ },
+ {
+  "en": "Machine maintenance",
+  "de": "Wartung des Rechners"
+ },
+ {
+  "en": "None installed",
+  "de": "Nichts installiert"
+ },
+ {
+  "en": "Old server copy",
+  "de": "Alte Serverkopie"
+ },
+ {
+  "en": "Permission limit",
+  "de": "Berechtigungslimit"
+ },
+ {
+  "en": "Status unavailable",
+  "de": "Status nicht verfügbar"
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "de": "Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten endgültig gelöscht"
+ },
+ {
+  "en": "Unavailable while offline",
+  "de": "Offline nicht verfügbar"
+ },
+ {
+  "en": "Updates",
+  "de": "Updates"
+ },
+ {
+  "en": "None",
+  "de": "Keine"
+ },
+ {
+  "en": "Up to date",
+  "de": "Aktuell"
+ },
+ {
+  "en": "Loading…",
+  "de": "Wird geladen…"
+ },
+ {
+  "en": "Danger zone",
+  "de": "Gefahrenzone"
+ },
+ {
+  "en": "Projects",
+  "de": "Projekte"
+ },
+ {
+  "en": "Deleting…",
+  "de": "Wird gelöscht…"
+ },
+ {
+  "en": "Couldn't rename the machine.",
+  "de": "Der Rechner konnte nicht umbenannt werden."
+ },
+ {
+  "en": "Installed",
+  "de": "Installiert"
+ },
+ {
+  "en": "Machines",
+  "de": "Rechner"
+ },
+ {
+  "en": "Provider CLIs",
+  "de": "Anbieter-CLIs"
+ },
+ {
+  "en": "Retrying…",
+  "de": "Wird wiederholt…"
+ },
+ {
+  "en": "Server",
+  "de": "Server"
+ },
+ {
+  "en": "This machine",
+  "de": "Dieser Rechner"
+ },
+ {
+  "en": "Workflows",
+  "de": "Workflows"
+ },
+ {
+  "en": "Allow mic access in your settings.",
+  "de": "Erlaube den Mikrofonzugriff in deinen Einstellungen."
+ },
+ {
+  "en": "Can't open this mic. Choose another.",
+  "de": "Dieses Mikrofon lässt sich nicht öffnen. Wähle ein anderes."
+ },
+ {
+  "en": "Connecting to microphone…",
+  "de": "Verbindung zum Mikrofon wird hergestellt…"
+ },
+ {
+  "en": "Input device",
+  "de": "Eingabegerät"
+ },
+ {
+  "en": "Listening",
+  "de": "Hört zu"
+ },
+ {
+  "en": "Live microphone preview",
+  "de": "Live-Vorschau des Mikrofons"
+ },
+ {
+  "en": "Live preview",
+  "de": "Live-Vorschau"
+ },
+ {
+  "en": "No audio detected. Try another mic.",
+  "de": "Kein Ton erkannt. Versuche ein anderes Mikrofon."
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "de": "Bevorzugtes Mikrofon (nicht verfügbar)"
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "de": "Bevorzugtes Mikrofon nicht verfügbar. Bis es zurück ist, wird ein anderer Eingang verwendet."
+ }
+]

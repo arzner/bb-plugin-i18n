@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "de": "Die nächste Suche, Aktion oder den nächsten zuletzt verwendeten Eintrag auf der ausgewählten Seite „Neuer Tab“ fokussieren."
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "de": "Den vorherigen Chatbereich in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "de": "Die vorherige Suche, Aktion oder den vorherigen zuletzt verwendeten Eintrag auf der ausgewählten Seite „Neuer Tab“ fokussieren."
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "de": "Die allgemeinen Einstellungen sind noch nicht geladen."
+ },
+ {
+  "en": "Go back in this window's history.",
+  "de": "Im Verlauf dieses Fensters zurückgehen."
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "de": "Im Verlauf dieses Fensters vorwärtsgehen."
+ },
+ {
+  "en": "Hide footer",
+  "de": "Fußzeile ausblenden"
+ },
+ {
+  "en": "Hide from footer",
+  "de": "Aus der Fußzeile entfernen"
+ },
+ {
+  "en": "Hide notifications",
+  "de": "Benachrichtigungen ausblenden"
+ },
+ {
+  "en": "Host offline",
+  "de": "Host offline"
+ },
+ {
+  "en": "Host paused",
+  "de": "Host pausiert"
+ },
+ {
+  "en": "Host removed",
+  "de": "Host entfernt"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "de": "Ungültige Echtzeitnachricht ignoriert"
+ },
+ {
+  "en": "Incompatible",
+  "de": "Inkompatibel"
+ },
+ {
+  "en": "Install a compatible version.",
+  "de": "Installiere eine kompatible Version."
+ },
+ {
+  "en": "Installed version unknown",
+  "de": "Installierte Version unbekannt"
+ },
+ {
+  "en": "Installing plugin…",
+  "de": "Plugin wird installiert…"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "de": "Installiert sich, wenn du gerade nicht arbeitest"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "de": "Wird beim Neustart von bb installiert"
+ },
+ {
+  "en": "Invalid custom theme name",
+  "de": "Ungültiger Name für eigenes Theme"
+ },
+ {
+  "en": "Invalid diff target",
+  "de": "Ungültiges Diff-Ziel"
+ },
+ {
+  "en": "Loading commands",
+  "de": "Befehle werden geladen"
+ },
+ {
+  "en": "Loading composer",
+  "de": "Eingabefeld wird geladen"
+ },
+ {
+  "en": "Loading footer customization",
+  "de": "Fußzeilen-Anpassung wird geladen"
+ },
+ {
+  "en": "Loading more…",
+  "de": "Weitere werden geladen…"
+ },
+ {
+  "en": "Loading page",
+  "de": "Seite wird geladen"
+ },
+ {
+  "en": "Loading settings navigation",
+  "de": "Navigation der Einstellungen wird geladen"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "de": "Anpassung der Seitenleiste wird geladen"
+ },
+ {
+  "en": "Loading thread",
+  "de": "Thread wird geladen"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "de": "Erstellen des Rechners abgebrochen"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "de": "Namen von Umgebungsvariablen des Rechners müssen eindeutig sein"
+ },
+ {
+  "en": "Machines offline",
+  "de": "Rechner offline"
+ },
+ {
+  "en": "Make bb yours",
+  "de": "Mach bb zu deinem"
+ },
+ {
+  "en": "Mark read",
+  "de": "Als gelesen markieren"
+ },
+ {
+  "en": "Mark read / unread",
+  "de": "Als gelesen / ungelesen markieren"
+ },
+ {
+  "en": "Mark the focused thread read or unread.",
+  "de": "Den fokussierten Thread als gelesen oder ungelesen markieren."
+ },
+ {
+  "en": "Mark thread read or unread",
+  "de": "Thread als gelesen oder ungelesen markieren"
+ },
+ {
+  "en": "Mark unread",
+  "de": "Als ungelesen markieren"
+ },
+ {
+  "en": "Maximize the focused chat pane or restore its split layout.",
+  "de": "Den fokussierten Chatbereich maximieren oder die geteilte Ansicht wiederherstellen."
+ },
+ {
+  "en": "Mention thread",
+  "de": "Thread erwähnen"
+ },
+ {
+  "en": "Missing",
+  "de": "Fehlt"
+ },
+ {
+  "en": "More footer actions",
+  "de": "Weitere Aktionen der Fußzeile"
+ },
+ {
+  "en": "More plugins",
+  "de": "Weitere Plugins"
+ },
+ {
+  "en": "My skills",
+  "de": "Meine Skills"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "de": "Navigation konnte nicht geladen werden."
+ },
+ {
+  "en": "Needs attention",
+  "de": "Erfordert Aufmerksamkeit"
+ },
+ {
+  "en": "New panel tab",
+  "de": "Neuer Tab im Seitenbereich"
+ },
+ {
+  "en": "New window",
+  "de": "Neues Fenster"
+ },
+ {
+  "en": "Next New tab item",
+  "de": "Nächster Eintrag in „Neuer Tab“"
+ },
+ {
+  "en": "Next panel tab",
+  "de": "Nächster Tab im Seitenbereich"
+ },
+ {
+  "en": "Next thread",
+  "de": "Nächster Thread"
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "de": "Kein Eingabefeld-Plugin aktiviert."
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "de": "Kein installiertes Plugin hat ungenutzte Versionen hinterlassen."
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "de": "Kein Navigations-Plugin aktiviert."
+ },
+ {
+  "en": "No notifications yet.",
+  "de": "Noch keine Benachrichtigungen."
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "de": "Kein Plugin für die Thread-Liste aktiviert."
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "de": "Nur Fehler, Unterbrechungen und Blockaden"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "de": "Es laufen nur die mit bb ausgelieferten Plugins."
+ },
+ {
+  "en": "Open a tab in the secondary panel.",
+  "de": "Einen Tab im Seitenbereich öffnen."
+ },
+ {
+  "en": "Open a terminal in the secondary panel.",
+  "de": "Ein Terminal im Seitenbereich öffnen."
+ },
+ {
+  "en": "Open another bb desktop window.",
+  "de": "Ein weiteres bb-Desktop-Fenster öffnen."
+ },
+ {
+  "en": "Open bb settings.",
+  "de": "Die bb-Einstellungen öffnen."
+ },
+ {
+  "en": "Open data directory",
+  "de": "Datenverzeichnis öffnen"
+ },
+ {
+  "en": "Open in preferred app",
+  "de": "In bevorzugter App öffnen"
+ },
+ {
+  "en": "Open local desktop, server, and host daemon logs.",
+  "de": "Lokale Protokolle von Desktop, Server und Host-Daemon öffnen."
+ },
+ {
+  "en": "Open local logs",
+  "de": "Lokale Protokolle öffnen"
+ },
+ {
+  "en": "Open or close the focused composer's model picker.",
+  "de": "Die Modellauswahl im aktiven Eingabefeld öffnen oder schließen."
+ },
+ {
+  "en": "Open plugin",
+  "de": "Plugin öffnen"
+ },
+ {
+  "en": "Open quick palette",
+  "de": "Schnellpalette öffnen"
+ },
+ {
+  "en": "Open server settings",
+  "de": "Servereinstellungen öffnen"
+ },
+ {
+  "en": "Open settings to add or manage bb servers.",
+  "de": "Die Einstellungen öffnen, um bb-Server hinzuzufügen oder zu verwalten."
+ },
+ {
+  "en": "Open terminal",
+  "de": "Terminal öffnen"
+ },
+ {
+  "en": "Open the find bar for the active embedded browser page.",
+  "de": "Die Suchleiste für die aktive Seite des integrierten Browsers öffnen."
+ },
+ {
+  "en": "Open the next visible sidebar thread.",
+  "de": "Den nächsten sichtbaren Thread in der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open the notification center to read and clear past notifications.",
+  "de": "Die Benachrichtigungszentrale öffnen, um frühere Benachrichtigungen zu lesen und zu löschen."
+ },
+ {
+  "en": "Open the previous visible sidebar thread.",
+  "de": "Den vorherigen sichtbaren Thread in der Seitenleiste öffnen."
+ },
+ {
+  "en": "Open the workspace in the preferred editor or terminal.",
+  "de": "Den Arbeitsbereich im bevorzugten Editor oder Terminal öffnen."
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "de": "Reihenfolge der integrierten und Plugin-Aktionen in der Fußzeile der Seitenleiste."
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "de": "Reihenfolge der Navigationsziele in der Seitenleiste."
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "de": "Bereichs-IDs müssen eindeutig sein"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "de": "Übergeordneter Thread nicht verfügbar"
+ },
+ {
+  "en": "Pin",
+  "de": "Anheften"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "de": "Den fokussierten Thread anheften oder lösen."
+ },
+ {
+  "en": "Pin or unpin thread",
+  "de": "Thread anheften oder lösen"
+ },
+ {
+  "en": "Please try again",
+  "de": "Bitte versuche es erneut"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "de": "Der Plugin-Cache ist bereits sauber"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "de": "Dispatch-Hook des Plugins fehlgeschlagen"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "de": "Plugin-Dateien fehlen."
+ },
+ {
+  "en": "Plugin install cancelled",
+  "de": "Plugin-Installation abgebrochen"
+ },
+ {
+  "en": "Plugin installation failed",
+  "de": "Plugin-Installation fehlgeschlagen"
+ },
+ {
+  "en": "Plugin installation queued",
+  "de": "Plugin-Installation in der Warteschlange"
+ },
+ {
+  "en": "Plugin installed",
+  "de": "Plugin installiert"
+ },
+ {
+  "en": "Plugin is up to date",
+  "de": "Plugin ist aktuell"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "de": "Plugin-Sicherheitsmodus ist aus"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "de": "Plugin-Sicherheitsmodus ist an"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown.",
+  "de": "Plugin, das das Eingabefeld zeichnet: ein Plugin-Schlüssel wie bb--composer/composer oder __automatic__ für das erste Eingabefeld aus einem von dir installierten Plugin, danach das mitgelieferte Composer-Plugin. Ist kein Eingabefeld-Plugin aktiviert, wird kein Eingabefeld angezeigt."
+ },
+ {
+  "en": "Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or __automatic__ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy __builtin__ and navigation/navigation resolve to __automatic__.",
+  "de": "Plugin, das die Navigation der Seitenleiste zeichnet: navigation/rail (die Symbolleiste des mitgelieferten Navigation-Plugins am linken Rand der Seitenleiste), navigation/top-list (seine beschrifteten Zeilen über der Thread-Liste), ein anderer Plugin-Schlüssel oder __automatic__ für die erste Navigation aus einem anderen als dem mitgelieferten Plugin, ersatzweise navigation/rail. Die veralteten Werte __builtin__ und navigation/navigation werden zu __automatic__."
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list.",
+  "de": "Plugin, das die Thread-Liste in der Seitenleiste darstellt, oder __automatic__ für das erste installierte Thread-Listen-Plugin außer dem mitgelieferten thread-list/thread-list, ersatzweise dieses. Das veraltete __builtin__ wird zu thread-list/thread-list."
+ },
+ {
+  "en": "Plugin update queued",
+  "de": "Plugin-Update in der Warteschlange"
+ },
+ {
+  "en": "Plugin updated",
+  "de": "Plugin aktualisiert"
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "de": "Das Präfix muss ein gültiger Anfang eines Git-Branch-Namens sein"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "de": "Die Schaltfläche „Abbrechen“ der Fragekarte drücken."
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "de": "Die Schaltfläche „Weiter“ oder „Senden“ der Fragekarte drücken."
+ },
+ {
+  "en": "Previous New tab item",
+  "de": "Vorheriger Eintrag in „Neuer Tab“"
+ },
+ {
+  "en": "Previous panel tab",
+  "de": "Vorheriger Tab im Seitenbereich"
+ },
+ {
+  "en": "Previous thread",
+  "de": "Vorheriger Thread"
+ },
+ {
+  "en": "Project deleted",
+  "de": "Projekt gelöscht"
+ },
+ {
+  "en": "Project deletion in progress",
+  "de": "Projekt wird gelöscht"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "de": "Der Projektpfad muss ein absoluter Pfad sein."
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "de": "Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems."
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "de": "Installation der Anbieter-CLI wurde nicht abgeschlossen"
+ },
+ {
+  "en": "Questions",
+  "de": "Fragen"
+ },
+ {
+  "en": "Quick open file",
+  "de": "Datei schnell öffnen"
+ },
+ {
+  "en": "Regenerate title",
+  "de": "Titel neu erzeugen"
+ },
+ {
+  "en": "Regenerating title",
+  "de": "Titel wird neu erzeugt"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "de": "Installiere es erneut aus seiner Quelle."
+ },
+ {
+  "en": "Reload bb",
+  "de": "bb neu laden"
+ },
+ {
+  "en": "Reload page",
+  "de": "Seite neu laden"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "de": "Die aktive Seite des integrierten Browsers neu laden."
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "de": "Das aktuelle bb-Desktop-Fenster neu laden."
+ },
+ {
+  "en": "Reload window",
+  "de": "Fenster neu laden"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "de": "Den fokussierten Thread umbenennen."
+ },
+ {
+  "en": "Rename thread",
+  "de": "Thread umbenennen"
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "de": "Geschlossenen Tab im Seitenbereich wieder öffnen"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "de": "Den zuletzt geschlossenen Tab im Seitenbereich wieder öffnen."
+ },
+ {
+  "en": "Replace this chat",
+  "de": "Diesen Chat ersetzen"
+ },
+ {
+  "en": "Report a bug",
+  "de": "Fehler melden"
+ },
+ {
+  "en": "Request failed.",
+  "de": "Anfrage fehlgeschlagen."
+ },
+ {
+  "en": "Reset",
+  "de": "Zurücksetzen"
+ },
+ {
+  "en": "Reset zoom",
+  "de": "Zoom zurücksetzen"
+ },
+ {
+  "en": "Restart now",
+  "de": "Jetzt neu starten"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "de": "Die Plugins neu starten, die vor dem Sicherheitsmodus aktiviert waren."
+ },
+ {
+  "en": "Restarting into the update…",
+  "de": "Neustart mit dem Update…"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "de": "Stelle den Ordner wieder her und lade dann neu."
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "de": "Aus Einstellungen, Plugins, Skills oder einer Plugin-Seite mit eigener Seitenleiste zur App zurückkehren."
+ },
+ {
+  "en": "Return to commands",
+  "de": "Zurück zu den Befehlen"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "de": "Das bb-Datenverzeichnis im Dateimanager des Systems anzeigen."
+ },
+ {
+  "en": "Scroll to top",
+  "de": "Nach oben scrollen"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "de": "bb-Befehle per Tastatur suchen und ausführen."
+ },
+ {
+  "en": "Search commands…",
+  "de": "Befehle suchen…"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "de": "Im Verlauf des fokussierten Terminals suchen."
+ },
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "de": "Den Text im aktuellen bb-Desktop-Fenster durchsuchen."
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "de": "Threads in der Schnellpalette suchen."
+ },
+ {
+  "en": "Search title, project, or message…",
+  "de": "Titel, Projekt oder Nachricht suchen…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "de": "Dateien des Arbeitsbereichs in einem neuen Tab im Seitenbereich suchen."
+ },
+ {
+  "en": "Section",
+  "de": "Abschnitt"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "de": "Die nächsthöhere unterstützte Stufe des Denkaufwands wählen, nach der höchsten wieder von vorn."
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "de": "Die nächstniedrigere unterstützte Stufe des Denkaufwands wählen, vor der niedrigsten wieder von hinten."
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "de": "Das nächste Modell des Anbieters im Eingabefeld wählen, am Ende wieder von vorn."
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "de": "Den nächsten Anbieter für das Eingabefeld wählen, am Ende wieder von vorn."
+ }
+]

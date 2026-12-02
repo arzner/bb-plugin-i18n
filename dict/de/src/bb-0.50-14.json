@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Terminal connection lost; reconnecting...",
+  "de": "Verbindung zum Terminal verloren; wird wiederhergestellt…"
+ },
+ {
+  "en": "Terminal reconnected",
+  "de": "Terminal wieder verbunden"
+ },
+ {
+  "en": "Terminal running",
+  "de": "Terminal läuft"
+ },
+ {
+  "en": "Terminal starting",
+  "de": "Terminal wird gestartet"
+ },
+ {
+  "en": "Terminals unavailable.",
+  "de": "Terminals nicht verfügbar."
+ },
+ {
+  "en": "Test & add",
+  "de": "Testen & hinzufügen"
+ },
+ {
+  "en": "Texting the Crunch bot, which spawns a bb thread",
+  "de": "Nachricht an den Crunch-Bot, der einen bb-Thread startet"
+ },
+ {
+  "en": "Thank you to",
+  "de": "Danke an"
+ },
+ {
+  "en": "Thank you to the contributors and co-authors outside the core team:",
+  "de": "Danke an die Mitwirkenden und Co-Autoren außerhalb des Kernteams:"
+ },
+ {
+  "en": "Thank you to the contributors outside the core team:",
+  "de": "Danke an die Mitwirkenden außerhalb des Kernteams:"
+ },
+ {
+  "en": "Thank you to the fourteen contributors and co-authors outside the core team:",
+  "de": "Danke an die vierzehn Mitwirkenden und Co-Autoren außerhalb des Kernteams:"
+ },
+ {
+  "en": "Thanks",
+  "de": "Danksagungen"
+ },
+ {
+  "en": "That address is already taken. Pick another.",
+  "de": "Diese Adresse ist bereits vergeben. Wähle eine andere."
+ },
+ {
+  "en": "that lets you reach your own machine from somewhere else.",
+  "de": "mit dem du deinen eigenen Rechner von woanders erreichst."
+ },
+ {
+  "en": "That name is reserved. Pick another.",
+  "de": "Dieser Name ist reserviert. Wähle einen anderen."
+ },
+ {
+  "en": "The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it.",
+  "de": "Die Zugriffstokens, die dich bei GitHub angemeldet halten, und deine bb-Anmeldesitzungen. Ein Sitzungseintrag enthält die IP-Adresse und den User-Agent des Browsers, der ihn erstellt hat."
+ },
+ {
+  "en": "The advisor found a real problem worth fixing, but not a blocking one.",
+  "de": "Advisor hat ein echtes Problem gefunden, das behoben werden sollte, aber nicht blockiert."
+ },
+ {
+  "en": "The advisor found something it thinks must be fixed before this work is finished.",
+  "de": "Advisor hat etwas gefunden, das seiner Meinung nach behoben werden muss, bevor diese Arbeit fertig ist."
+ },
+ {
+  "en": "The advisor reviewed this turn and found nothing actionable.",
+  "de": "Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden."
+ },
+ {
+  "en": "The agent asks through",
+  "de": "Der Agent fragt über"
+ },
+ {
+  "en": "The agent was told this before and did not resolve it.",
+  "de": "Der Agent wurde schon einmal darauf hingewiesen und hat es nicht behoben."
+ },
+ {
+  "en": "The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us.",
+  "de": "Die App fragt nur dann nach Kamera, Mikrofon und Fotomediathek, wenn du ein Bild anhängst oder einen Prompt diktierst. Diese Inhalte gehen an deinen bb-Server, nicht an uns."
+ },
+ {
+  "en": "The bb apps",
+  "de": "Die bb-Apps"
+ },
+ {
+  "en": "The Commit button is hidden by default.",
+  "de": "Die Schaltfläche „Commit“ ist standardmäßig ausgeblendet."
+ },
+ {
+  "en": "The composer is ready sooner:",
+  "de": "Das Eingabefeld ist früher bereit:"
+ },
+ {
+  "en": "The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere.",
+  "de": "Das Plugin Connect ist deaktiviert, daher ist der Fernzugriff aus. Aktiviere es und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert."
+ },
+ {
+  "en": "The gang's all here",
+  "de": "Die ganze Bande ist da"
+ },
+ {
+  "en": "The IDE that builds itself",
+  "de": "Die IDE, die sich selbst baut"
+ },
+ {
+  "en": "The iOS app keeps this on the device:",
+  "de": "Die iOS-App speichert Folgendes auf dem Gerät:"
+ },
+ {
+  "en": "The iOS app sends no analytics, no telemetry, and no crash reports to us.",
+  "de": "Die iOS-App sendet uns keine Analysedaten, keine Telemetrie und keine Absturzberichte."
+ },
+ {
+  "en": "The new version",
+  "de": "Die neue Version"
+ },
+ {
+  "en": "The plugin is marked &ldquo;Update failed&rdquo; in the installed list until an update succeeds.",
+  "de": "Das Plugin ist in der Liste der installierten Plugins als „Update fehlgeschlagen“ markiert, bis ein Update gelingt."
+ },
+ {
+  "en": "The plugin, its installed files, and its settings, secrets, and schedules are removed from this BB host.",
+  "de": "Das Plugin, seine installierten Dateien sowie seine Einstellungen, Secrets und Zeitpläne werden von diesem BB-Host entfernt."
+ },
+ {
+  "en": "The plugin's files are missing.",
+  "de": "Die Dateien des Plugins fehlen."
+ },
+ {
+  "en": "The review did not run, so nothing was checked. This is not an approval.",
+  "de": "Das Review wurde nicht ausgeführt, also wurde nichts geprüft. Das ist keine Freigabe."
+ },
+ {
+  "en": "The reviewer thread for this review is no longer available.",
+  "de": "Der Reviewer-Thread für dieses Review ist nicht mehr verfügbar."
+ },
+ {
+  "en": "The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a `bb ayu` colour lookup.",
+  "de": "Die drei ayu-Themes – Light, Dark, Mirage – mit einem Bereich zum Erkunden der Palette und einer Farbsuche per `bb ayu`."
+ },
+ {
+  "en": "The timeline stays at the bottom:",
+  "de": "Der Verlauf bleibt unten:"
+ },
+ {
+  "en": "The user overruled or accepted the latest finding. Advisor did not verify a fix.",
+  "de": "Der Nutzer hat den letzten Befund verworfen oder akzeptiert. Advisor hat keine Korrektur geprüft."
+ },
+ {
+  "en": "These are on for early adopters. Turn on",
+  "de": "Diese sind für Early Adopters aktiv. Aktiviere"
+ },
+ {
+  "en": "Thinking...",
+  "de": "Denkt nach…"
+ },
+ {
+  "en": "third-party marketplace",
+  "de": "Marktplatz eines Drittanbieters"
+ },
+ {
+  "en": "This bb will live at",
+  "de": "Dieses bb wird erreichbar sein unter"
+ },
+ {
+  "en": "This becomes your bb&rsquo;s permanent URL. Lowercase letters, numbers, and dashes.",
+  "de": "Das wird die dauerhafte URL deines bb. Kleinbuchstaben, Ziffern und Bindestriche."
+ },
+ {
+  "en": "This environment has been archived.",
+  "de": "Diese Umgebung wurde archiviert."
+ },
+ {
+  "en": "This environment is being archived.",
+  "de": "Diese Umgebung wird archiviert."
+ },
+ {
+  "en": "This finding is no longer open.",
+  "de": "Dieser Befund ist nicht mehr offen."
+ },
+ {
+  "en": "This key is written in models.json. Replace it with a reference?",
+  "de": "Dieser Schlüssel steht direkt in models.json. Durch einen Verweis ersetzen?"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers to avoid duplicate or conflicting stores.",
+  "de": "Dieses Plugin teilt Erinnerungen zwischen Anbietern. Wir empfehlen, die anbietereigene Erinnerung unter Einstellungen → Anbieter zu deaktivieren, um doppelte oder widersprüchliche Speicher zu vermeiden."
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers.",
+  "de": "Dieses Plugin teilt Erinnerungen zwischen Anbietern. Wir empfehlen, die anbietereigene Erinnerung unter Einstellungen → Anbieter zu deaktivieren."
+ },
+ {
+  "en": "This plugin version isn't compatible with your version of bb.",
+  "de": "Diese Plugin-Version ist nicht mit deiner bb-Version kompatibel."
+ },
+ {
+  "en": "This policy covers three separate things. You can use the first one alone.",
+  "de": "Diese Richtlinie umfasst drei getrennte Dinge. Das erste kannst du allein nutzen."
+ },
+ {
+  "en": "This thread is a side chat of",
+  "de": "Dieser Thread ist ein Nebenchat von"
+ },
+ {
+  "en": "This website",
+  "de": "Diese Website"
+ },
+ {
+  "en": "Thread Archived",
+  "de": "Thread archiviert"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "de": "Thread-Details: Projekt-Checkout"
+ },
+ {
+  "en": "Thread integration",
+  "de": "Thread-Integration"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "de": "Thread unterbrochen, weil der Host-Daemon getrennt wurde"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected (error)",
+  "de": "Thread unterbrochen, weil der Host-Daemon getrennt wurde (Fehler)"
+ },
+ {
+  "en": "Thread rollback failed",
+  "de": "Zurücksetzen des Threads fehlgeschlagen"
+ },
+ {
+  "en": "Thread search results",
+  "de": "Ergebnisse der Thread-Suche"
+ },
+ {
+  "en": "Thread storage file tree",
+  "de": "Dateibaum des Thread-Speichers"
+ },
+ {
+  "en": "Thread storage path is not available yet.",
+  "de": "Der Pfad des Thread-Speichers ist noch nicht verfügbar."
+ },
+ {
+  "en": "Thread timeline sender metadata context is missing",
+  "de": "Kontext der Absender-Metadaten im Thread-Verlauf fehlt"
+ },
+ {
+  "en": "threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first.",
+  "de": "Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen."
+ },
+ {
+  "en": "Threads in this section will move back to Unorganized.",
+  "de": "Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“."
+ },
+ {
+  "en": "throws. Reproduced.",
+  "de": "wirft einen Fehler. Reproduziert."
+ },
+ {
+  "en": "Tick at least one model",
+  "de": "Hake mindestens ein Modell an"
+ },
+ {
+  "en": "Tightening the type so",
+  "de": "Der Typ wird verschärft, damit"
+ },
+ {
+  "en": "Timeline windowing",
+  "de": "Fensterung des Verlaufs"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "de": "Tool-Ausführung unterbrochen"
+ },
+ {
+  "en": "tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run",
+  "de": "Mit mise, asdf, Volta oder Homebrew installierte Tools werden gefunden, wenn bb als Dienst oder aus dem Dock läuft, Plugins können"
+ },
+ {
+  "en": "Top list (built-in)",
+  "de": "Obere Liste (integriert)"
+ },
+ {
+  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
+  "de": "Die wichtigsten Threads, die dich brauchen, auf der Startseite: Fehler, ausstehende Eingaben, ungelesene abgeschlossene Runden."
+ },
+ {
+  "en": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
+  "de": "Übersetzt die bb-Oberfläche mit gepflegten Offline-Wörterbüchern ins Russische und Deutsche. Nachrichten, Code und Eingabefelder bleiben unverändert."
+ },
+ {
+  "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+  "de": "Übersetzung der Oberflächentexte von bb. Wechselt an Ort und Stelle, ohne das Fenster neu zu laden."
+ },
+ {
+  "en": "Triage flaky integration tests",
+  "de": "Instabile Integrationstests sichten"
+ },
+ {
+  "en": "Triage the Sentry spike",
+  "de": "Den Sentry-Anstieg sichten"
+ },
+ {
+  "en": "Triage the Sentry spike on checkout.",
+  "de": "Den Sentry-Anstieg beim Checkout sichten."
+ },
+ {
+  "en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+  "de": "Mach aus einer Entscheidung, die du nicht ganz beantworten kannst, einen Fragebogen, den jemand anderes ausfüllt."
+ },
+ {
+  "en": "Turn bb into …",
+  "de": "Mach aus bb …"
+ },
+ {
+  "en": "Turn finished — reply needed",
+  "de": "Runde beendet – Antwort nötig"
+ },
+ {
+  "en": "Turn is not steerable",
+  "de": "Die Runde lässt sich nicht lenken"
+ },
+ {
+  "en": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+  "de": "Die aktuelle Unterhaltung in eine Spezifikation verwandeln und im Issue-Tracker des Projekts veröffentlichen: kein Interview, nur eine Zusammenfassung dessen, was schon besprochen wurde."
+ },
+ {
+  "en": "Two more inputs could reuse this. Noted it on LIN-482.",
+  "de": "Zwei weitere Eingaben könnten das wiederverwenden. In LIN-482 notiert."
+ },
+ {
+  "en": "Type to search threads.",
+  "de": "Tippe, um Threads zu suchen."
+ },
+ {
+  "en": "Unavailable microphone",
+  "de": "Nicht verfügbares Mikrofon"
+ },
+ {
+  "en": "Uninstall ACP providers",
+  "de": "ACP providers deinstallieren"
+ },
+ {
+  "en": "Uninstall Advisor",
+  "de": "Advisor deinstallieren"
+ },
+ {
+  "en": "Uninstall Agent Proxy",
+  "de": "Agent Proxy deinstallieren"
+ },
+ {
+  "en": "Uninstall Ask User Question",
+  "de": "Ask User Question deinstallieren"
+ },
+ {
+  "en": "Uninstall Automations",
+  "de": "Automations deinstallieren"
+ },
+ {
+  "en": "Uninstall Claude Code provider",
+  "de": "Claude Code provider deinstallieren"
+ },
+ {
+  "en": "Uninstall Codex provider",
+  "de": "Codex provider deinstallieren"
+ },
+ {
+  "en": "Uninstall Custom instructions",
+  "de": "Custom instructions deinstallieren"
+ },
+ {
+  "en": "Uninstall Dispatch",
+  "de": "Dispatch deinstallieren"
+ },
+ {
+  "en": "Uninstall Handoff",
+  "de": "Handoff deinstallieren"
+ },
+ {
+  "en": "Uninstall Headroom",
+  "de": "Headroom deinstallieren"
+ },
+ {
+  "en": "Uninstall Inline visualizations",
+  "de": "Inline visualizations deinstallieren"
+ },
+ {
+  "en": "Uninstall Keep Awake",
+  "de": "Keep Awake deinstallieren"
+ },
+ {
+  "en": "Uninstall Lanes",
+  "de": "Lanes deinstallieren"
+ },
+ {
+  "en": "Uninstall Memory",
+  "de": "Memory deinstallieren"
+ },
+ {
+  "en": "Uninstall Pi provider",
+  "de": "Pi provider deinstallieren"
+ },
+ {
+  "en": "Uninstall Provider retry",
+  "de": "Provider retry deinstallieren"
+ },
+ {
+  "en": "Uninstall Remote access",
+  "de": "Remote access deinstallieren"
+ },
+ {
+  "en": "Uninstall Secrets",
+  "de": "Secrets deinstallieren"
+ },
+ {
+  "en": "Uninstall Side chat",
+  "de": "Side chat deinstallieren"
+ },
+ {
+  "en": "Uninstall Tasks",
+  "de": "Tasks deinstallieren"
+ },
+ {
+  "en": "Uninstall Workflows",
+  "de": "Workflows deinstallieren"
+ },
+ {
+  "en": "Unread",
+  "de": "Ungelesen"
+ },
+ {
+  "en": "Update bb to load a compatible bundled plugin.",
+  "de": "Aktualisiere bb, um ein kompatibles mitgeliefertes Plugin zu laden."
+ },
+ {
+  "en": "Update check incomplete",
+  "de": "Update-Prüfung unvollständig"
+ },
+ {
+  "en": "Update x.y.z",
+  "de": "Auf x.y.z aktualisieren"
+ },
+ {
+  "en": "Updates settings",
+  "de": "Update-Einstellungen"
+ },
+ {
+  "en": "Uploading image.png",
+  "de": "image.png wird hochgeladen"
+ },
+ {
+  "en": "Usability",
+  "de": "Bedienbarkeit"
+ },
+ {
+  "en": "Usage limits machine",
+  "de": "Rechner für Nutzungslimits"
+ },
+ {
+  "en": "Usage Tracker plugin details",
+  "de": "Details zum Plugin Usage Tracker"
+ },
+ {
+  "en": "Use branch name",
+  "de": "Branch-Namen verwenden"
+ },
+ {
+  "en": "Use Enter to steer the current run and Command+Enter to queue a follow-up.",
+  "de": "Mit Enter lenkst du den aktuellen Lauf, mit Command+Enter reihst du eine Nachfrage ein."
+ },
+ {
+  "en": "Use the collapsed sidebar list",
+  "de": "Eingeklappte Liste der Seitenleiste verwenden"
+ },
+ {
+  "en": "Used by builders at",
+  "de": "Genutzt von Entwicklern bei"
+ },
+ {
+  "en": "User decided",
+  "de": "Vom Nutzer entschieden"
+ },
+ {
+  "en": "User messages",
+  "de": "Nachrichten des Nutzers"
+ },
+ {
+  "en": "using a terminal?",
+  "de": "lieber im Terminal?"
+ },
+ {
+  "en": "Variable",
+  "de": "Variable"
+ },
+ {
+  "en": "Verifying the debounce once more.",
+  "de": "Debounce wird noch einmal geprüft."
+ },
+ {
+  "en": "View details for grilling",
+  "de": "Details zu grilling anzeigen"
+ },
+ {
+  "en": "View details for handoff",
+  "de": "Details zu handoff anzeigen"
+ },
+ {
+  "en": "View details for implement",
+  "de": "Details zu implement anzeigen"
+ },
+ {
+  "en": "View details for prototype",
+  "de": "Details zu prototype anzeigen"
+ },
+ {
+  "en": "View details for research",
+  "de": "Details zu research anzeigen"
+ },
+ {
+  "en": "View details for tdd",
+  "de": "Details zu tdd anzeigen"
+ },
+ {
+  "en": "View details for teach",
+  "de": "Details zu teach anzeigen"
+ },
+ {
+  "en": "View details for triage",
+  "de": "Details zu triage anzeigen"
+ },
+ {
+  "en": "View details for wayfinder",
+  "de": "Details zu wayfinder anzeigen"
+ },
+ {
+  "en": "View details for wizard",
+  "de": "Details zu wizard anzeigen"
+ },
+ {
+  "en": "View on X",
+  "de": "Auf X ansehen"
+ },
+ {
+  "en": "View review",
+  "de": "Review ansehen"
+ },
+ {
+  "en": "View the source →",
+  "de": "Quellcode ansehen →"
+ },
+ {
+  "en": "Voice transcription returned an empty result.",
+  "de": "Die Sprachtranskription hat ein leeres Ergebnis geliefert."
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "de": "Die Sprachtranskription wurde abgebrochen"
+ },
+ {
+  "en": "Wait a moment, then reload the plugin.",
+  "de": "Warte einen Moment und lade das Plugin dann neu."
+ },
+ {
+  "en": "Waiting for completed turn",
+  "de": "Warte auf abgeschlossene Runde"
+ },
+ {
+  "en": "Waiting for host to reconnect...",
+  "de": "Warte, bis sich der Host wieder verbindet…"
+ },
+ {
+  "en": "Waiting for it to connect… this dialog closes itself.",
+  "de": "Warte auf Verbindung… dieser Dialog schließt sich von selbst."
+ },
+ {
+  "en": "Waiting for it to connect… this page updates automatically.",
+  "de": "Warte auf Verbindung… diese Seite aktualisiert sich automatisch."
+ },
+ {
+  "en": "Waiting for reconnection",
+  "de": "Warte auf erneute Verbindung"
+ },
+ {
+  "en": "Walk through agent detection and adding projects again.",
+  "de": "Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen."
+ },
+ {
+  "en": "We do not read, store, or train on your prompts, your code, or your agent conversations.",
+  "de": "Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit."
+ }
+]

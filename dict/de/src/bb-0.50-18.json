@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Attached media preview",
+  "de": "Vorschau des angehängten Mediums"
+ },
+ {
+  "en": "Close search",
+  "de": "Suche schließen"
+ },
+ {
+  "en": "Host",
+  "de": "Host"
+ },
+ {
+  "en": "Detached HEAD",
+  "de": "Detached HEAD"
+ },
+ {
+  "en": "Image",
+  "de": "Bild"
+ },
+ {
+  "en": "Checkout",
+  "de": "Auschecken"
+ },
+ {
+  "en": "Workspace status unavailable.",
+  "de": "Status des Arbeitsbereichs nicht verfügbar."
+ },
+ {
+  "en": "Copy branch name",
+  "de": "Branch-Namen kopieren"
+ },
+ {
+  "en": "Branch name copied",
+  "de": "Branch-Name kopiert"
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "de": "Geänderte Dateien mit Zeilenzahlen pro Datei für eine Umgebung und ein Ziel, mit Patches für kleine Dateien."
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "de": "Die Markierung „Angesehen“ einer Datei oder alle Markierungen für das Ziel entfernen."
+ },
+ {
+  "en": "Commit SHA copied",
+  "de": "Commit-SHA kopiert"
+ },
+ {
+  "en": "Compare an environment against a branch, or null for its default.",
+  "de": "Eine Umgebung mit einem Branch vergleichen oder, bei null, mit ihrem Standard-Branch."
+ },
+ {
+  "en": "Copy commit SHA",
+  "de": "Commit-SHA kopieren"
+ },
+ {
+  "en": "Deleted",
+  "de": "Gelöscht"
+ },
+ {
+  "en": "detached HEAD",
+  "de": "detached HEAD"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "de": "Zwischengespeicherte Git-Lesevorgänge einer Umgebung verwerfen und alle Ansichten davon aktualisieren, etwa nach einem Commit."
+ },
+ {
+  "en": "empty repo",
+  "de": "leeres Repo"
+ },
+ {
+  "en": "Empty repository",
+  "de": "Leeres Repository"
+ },
+ {
+  "en": "Failed to copy branch name",
+  "de": "Branch-Name konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to copy commit SHA",
+  "de": "Commit-SHA konnte nicht kopiert werden"
+ },
+ {
+  "en": "Failed to copy value",
+  "de": "Wert konnte nicht kopiert werden"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "de": "Als angesehen markierte Dateien für eine Umgebung und ein Diff-Ziel."
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "de": "Git-Status des Arbeitsbereichs jeder Umgebung, nach Umgebungs-ID. Der Branch-Vergleich verwendet die Merge-Basis der Umgebung."
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "de": "Git-Status des Arbeitsbereichs einer Umgebung, verglichen mit mergeBaseBranch, wenn angegeben."
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "de": "Lokale und Remote-Branches, mit denen sich eine Umgebung vergleichen lässt."
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "de": "Eine Datei bei einer von files gelieferten Revision als angesehen markieren."
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "de": "Ein Patch pro Datei und Schlüssel. Schlüssel werden mit gitPatchKey aus dem Vertrag aus Pfad und Revision eines files-Eintrags gebildet."
+ },
+ {
+  "en": "Open file in tab",
+  "de": "Datei in Tab öffnen"
+ },
+ {
+  "en": "Renamed",
+  "de": "Umbenannt"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "de": "Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches."
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "de": "Die alte oder neue Seite einer geänderten Datei, um den Diff-Kontext zu erweitern."
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "de": "Der Unified Diff, die Dateiliste und shortstat für eine Umgebung und ein Ziel."
+ },
+ {
+  "en": "unknown checkout",
+  "de": "unbekannter Checkout"
+ },
+ {
+  "en": "Value copied",
+  "de": "Wert kopiert"
+ },
+ {
+  "en": "Viewed",
+  "de": "Angesehen"
+ },
+ {
+  "en": "Wrap lines",
+  "de": "Zeilen umbrechen"
+ },
+ {
+  "en": "Message actions",
+  "de": "Nachrichtenaktionen"
+ },
+ {
+  "en": "Message metadata",
+  "de": "Metadaten der Nachricht"
+ },
+ {
+  "en": "Add to chat",
+  "de": "Zum Chat hinzufügen"
+ },
+ {
+  "en": "No",
+  "de": "Nein"
+ },
+ {
+  "en": "Ran tool",
+  "de": "Tool ausgeführt"
+ },
+ {
+  "en": "Searched",
+  "de": "Gesucht"
+ },
+ {
+  "en": "Searching",
+  "de": "Sucht"
+ },
+ {
+  "en": "Thought",
+  "de": "Nachgedacht"
+ },
+ {
+  "en": "Updated plan",
+  "de": "Plan aktualisiert"
+ },
+ {
+  "en": "Updating plan",
+  "de": "Plan wird aktualisiert"
+ },
+ {
+  "en": "Yes",
+  "de": "Ja"
+ },
+ {
+  "en": "Stop turn",
+  "de": "Runde stoppen"
+ },
+ {
+  "en": "Generated image",
+  "de": "Bild erzeugt"
+ },
+ {
+  "en": "Generating image",
+  "de": "Bild wird erzeugt"
+ },
+ {
+  "en": "Value",
+  "de": "Wert"
+ },
+ {
+  "en": "Answered",
+  "de": "Beantwortet"
+ },
+ {
+  "en": "Not installed on this machine.",
+  "de": "Auf diesem Rechner nicht installiert."
+ },
+ {
+  "en": "Quote",
+  "de": "Zitat"
+ },
+ {
+  "en": "Working",
+  "de": "Arbeitet"
+ },
+ {
+  "en": "Task",
+  "de": "Aufgabe"
+ },
+ {
+  "en": "General",
+  "de": "Allgemein"
+ },
+ {
+  "en": "Keyboard",
+  "de": "Tastatur"
+ },
+ {
+  "en": "Directory",
+  "de": "Verzeichnis"
+ },
+ {
+  "en": "Search threads…",
+  "de": "Threads suchen…"
+ },
+ {
+  "en": "Thread table of contents",
+  "de": "Inhaltsverzeichnis des Threads"
+ },
+ {
+  "en": "No machines",
+  "de": "Keine Rechner"
+ },
+ {
+  "en": "Machine",
+  "de": "Rechner"
+ },
+ {
+  "en": "Right panel",
+  "de": "Rechter Bereich"
+ },
+ {
+  "en": "Show right panel",
+  "de": "Rechten Bereich anzeigen"
+ },
+ {
+  "en": "Hide right panel",
+  "de": "Rechten Bereich ausblenden"
+ },
+ {
+  "en": "This thread is no longer available.",
+  "de": "Dieser Thread ist nicht mehr verfügbar."
+ },
+ {
+  "en": "Remove project?",
+  "de": "Projekt entfernen?"
+ },
+ {
+  "en": "Remove project",
+  "de": "Projekt entfernen"
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "de": "Ein Projekt braucht mindestens einen Checkout."
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "de": "Bring diesen Rechner online, um seinen Ordner zu ändern."
+ },
+ {
+  "en": "Change folder",
+  "de": "Ordner ändern"
+ },
+ {
+  "en": "Checkouts",
+  "de": "Checkouts"
+ },
+ {
+  "en": "Couldn't load this project.",
+  "de": "Dieses Projekt konnte nicht geladen werden."
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "de": "Thread-Standards konnten nicht geladen werden."
+ },
+ {
+  "en": "Git remote",
+  "de": "Git-Remote"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "de": "Noch keine Rechner gekoppelt."
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "de": "Hier lief noch kein Thread. Die Optionen des ersten Threads werden zu den Standards."
+ },
+ {
+  "en": "None detected",
+  "de": "Nichts erkannt"
+ },
+ {
+  "en": "Not set up on this machine",
+  "de": "Auf diesem Rechner nicht eingerichtet"
+ },
+ {
+  "en": "Path not found",
+  "de": "Pfad nicht gefunden"
+ },
+ {
+  "en": "Project ID",
+  "de": "Projekt-ID"
+ },
+ {
+  "en": "Project information",
+  "de": "Projektinformationen"
+ },
+ {
+  "en": "Remove checkout",
+  "de": "Checkout entfernen"
+ },
+ {
+  "en": "Remove source",
+  "de": "Quelle entfernen"
+ },
+ {
+  "en": "Remove source?",
+  "de": "Quelle entfernen?"
+ },
+ {
+  "en": "This project no longer exists.",
+  "de": "Dieses Projekt existiert nicht mehr."
+ },
+ {
+  "en": "Thread defaults",
+  "de": "Thread-Standards"
+ },
+ {
+  "en": "What new threads in this project start with. bb remembers the last options you used here.",
+  "de": "Womit neue Threads in diesem Projekt starten. bb merkt sich die zuletzt hier verwendeten Optionen."
+ },
+ {
+  "en": "Where this project lives on each machine. A machine needs a checkout before it can run threads for this project.",
+  "de": "Wo dieses Projekt auf jedem Rechner liegt. Ein Rechner braucht einen Checkout, bevor er Threads für dieses Projekt ausführen kann."
+ },
+ {
+  "en": "Permission mode",
+  "de": "Berechtigungsmodus"
+ },
+ {
+  "en": "Delete project",
+  "de": "Projekt löschen"
+ },
+ {
+  "en": "needs setup",
+  "de": "Einrichtung nötig"
+ },
+ {
+  "en": "No git remote",
+  "de": "Kein Git-Remote"
+ },
+ {
+  "en": "Show all machines",
+  "de": "Alle Rechner anzeigen"
+ },
+ {
+  "en": "Show fewer machines",
+  "de": "Weniger Rechner anzeigen"
+ },
+ {
+  "en": "Created",
+  "de": "Erstellt"
+ },
+ {
+  "en": "Provider",
+  "de": "Anbieter"
+ },
+ {
+  "en": "Add project",
+  "de": "Projekt hinzufügen"
+ },
+ {
+  "en": "Add project source",
+  "de": "Projektquelle hinzufügen"
+ },
+ {
+  "en": "Add source",
+  "de": "Quelle hinzufügen"
+ },
+ {
+  "en": "Choose a project folder.",
+  "de": "Wähle einen Projektordner."
+ },
+ {
+  "en": "Could not derive a project name from that path.",
+  "de": "Aus diesem Pfad ließ sich kein Projektname ableiten."
+ },
+ {
+  "en": "Every machine is offline. Bring one online to browse its folders.",
+  "de": "Alle Rechner sind offline. Bring einen online, um seine Ordner zu durchsuchen."
+ },
+ {
+  "en": "No machine is online. Start one to choose a project folder.",
+  "de": "Kein Rechner ist online. Starte einen, um einen Projektordner zu wählen."
+ },
+ {
+  "en": "Project name:",
+  "de": "Projektname:"
+ },
+ {
+  "en": "Save path",
+  "de": "Pfad speichern"
+ },
+ {
+  "en": "Select a machine",
+  "de": "Wähle einen Rechner"
+ },
+ {
+  "en": "Update project path",
+  "de": "Projektpfad aktualisieren"
+ },
+ {
+  "en": "Project path",
+  "de": "Projektpfad"
+ },
+ {
+  "en": "1 machine",
+  "de": "1 Rechner"
+ },
+ {
+  "en": "Add a project",
+  "de": "Projekt hinzufügen"
+ },
+ {
+  "en": "Add variable",
+  "de": "Variable hinzufügen"
+ },
+ {
+  "en": "Automatic GH_TOKEN",
+  "de": "Automatisches GH_TOKEN"
+ },
+ {
+  "en": "Automatic GH_TOKEN value",
+  "de": "Wert des automatischen GH_TOKEN"
+ },
+ {
+  "en": "Automatic variable name",
+  "de": "Name der automatischen Variable"
+ },
+ {
+  "en": "Checking the server’s GitHub login…",
+  "de": "GitHub-Anmeldung des Servers wird geprüft…"
+ },
+ {
+  "en": "Comments and blank lines are ignored.",
+  "de": "Kommentare und Leerzeilen werden ignoriert."
+ },
+ {
+  "en": "Could not load machine variables. Try refreshing this page.",
+  "de": "Die Variablen des Rechners konnten nicht geladen werden. Lade diese Seite neu."
+ },
+ {
+  "en": "Couldn't load projects.",
+  "de": "Projekte konnten nicht geladen werden."
+ },
+ {
+  "en": "Disabled — no automatic GitHub credentials are sent to other machines.",
+  "de": "Deaktiviert – es werden keine automatischen GitHub-Zugangsdaten an andere Rechner gesendet."
+ },
+ {
+  "en": "Discard changes",
+  "de": "Änderungen verwerfen"
+ },
+ {
+  "en": "Enter a variable name.",
+  "de": "Gib einen Variablennamen ein."
+ },
+ {
+  "en": "Environment file contents",
+  "de": "Inhalt der Umgebungsdatei"
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "de": "An andere Rechner weitergegeben über"
+ },
+ {
+  "en": "Global",
+  "de": "Global"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "de": "Globale Variablen stehen von BB verwalteten Prozessen auf jedem verbundenen Rechner zur Verfügung. Projektvariablen überschreiben sie für die Arbeit in diesem Projekt."
+ },
+ {
+  "en": "Import from .env",
+  "de": "Aus .env importieren"
+ },
+ {
+  "en": "Inherited from",
+  "de": "Geerbt von"
+ },
+ {
+  "en": "Managed in",
+  "de": "Verwaltet in"
+ },
+ {
+  "en": "No projects yet. Add a project to start running threads in a repository.",
+  "de": "Noch keine Projekte. Füge ein Projekt hinzu, um Threads in einem Repository auszuführen."
+ },
+ {
+  "en": "Not available",
+  "de": "Nicht verfügbar"
+ },
+ {
+  "en": "Not set up on any machine",
+  "de": "Auf keinem Rechner eingerichtet"
+ },
+ {
+  "en": "Override",
+  "de": "Überschreiben"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "de": "GH_TOKEN überschreiben"
+ },
+ {
+  "en": "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+  "de": "Füge den Inhalt einer .env-Datei ein. Vorhandene Variablen mit gleichem Namen werden ersetzt; gespeichert wird erst, wenn du den Abschnitt speicherst."
+ },
+ {
+  "en": "Replaces the global value; remove it to inherit again.",
+  "de": "Ersetzt den globalen Wert; entferne ihn, um wieder zu erben."
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "de": "Repositorys, in denen bb arbeiten kann. Ziehe sie, um die Reihenfolge der Projekte in der Seitenleiste zu ändern."
+ },
+ {
+  "en": "Save variables",
+  "de": "Variablen speichern"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "de": "Gespeichertes Secret · eingeben zum Ersetzen"
+ },
+ {
+  "en": "Showing variables for",
+  "de": "Variablen werden angezeigt für"
+ },
+ {
+  "en": "Some changes could not be saved. Your edits are retained; try saving again.",
+  "de": "Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern."
+ },
+ {
+  "en": "The server’s GitHub login will be used after saving.",
+  "de": "Nach dem Speichern wird die GitHub-Anmeldung des Servers verwendet."
+ },
+ {
+  "en": "Use uppercase letters, numbers, and underscores; start with a letter or underscore.",
+  "de": "Verwende Großbuchstaben, Ziffern und Unterstriche; beginne mit einem Buchstaben oder Unterstrich."
+ },
+ {
+  "en": "Variable name already exists.",
+  "de": "Der Variablenname existiert bereits."
+ },
+ {
+  "en": "All projects",
+  "de": "Alle Projekte"
+ },
+ {
+  "en": "Scope",
+  "de": "Geltungsbereich"
+ },
+ {
+  "en": "Show",
+  "de": "Anzeigen"
+ },
+ {
+  "en": "Environment variables",
+  "de": "Umgebungsvariablen"
+ }
+]

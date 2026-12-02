@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Restart into the update without waiting for threads",
+  "de": "Mit dem Update neu starten, ohne auf Threads zu warten"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "de": "Unterbrochene Threads nach einem Neustart fortsetzen"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "de": "Threads fortsetzen, die durch ein Update, einen Absturz oder einen Neustart unterbrochen wurden, und dem Agent mitteilen, was abgeschnitten wurde. Nachrichten in der Warteschlange werden danach gesendet."
+ },
+ {
+  "en": "Retry all",
+  "de": "Alle wiederholen"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "de": "Prüfung des Desktop-Releases wiederholen"
+ },
+ {
+  "en": "Retry the download",
+  "de": "Download wiederholen"
+ },
+ {
+  "en": "Retry the release check",
+  "de": "Release-Prüfung wiederholen"
+ },
+ {
+  "en": "Saved drafts, browser annotations, and live browser previews",
+  "de": "Gespeicherte Entwürfe, Browser-Anmerkungen und Live-Vorschauen im Browser"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "de": "Geplantes Senden, Parallelitätslimits und eine neu gebaute mobile App"
+ },
+ {
+  "en": "Search archived threads",
+  "de": "Archivierte Threads suchen"
+ },
+ {
+  "en": "Search archived threads…",
+  "de": "Archivierte Threads suchen…"
+ },
+ {
+  "en": "Search keyboard shortcuts",
+  "de": "Tastenkürzel suchen"
+ },
+ {
+  "en": "Search shortcuts",
+  "de": "Tastenkürzel suchen"
+ },
+ {
+  "en": "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.",
+  "de": "Anonyme Nutzungsdaten wie App-Starts, Einrichtungsfortschritt und Funktionsnutzung senden, um bb zu verbessern. Ausschalten wirkt für diesen Server sofort."
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "de": "Gib ein Unterverzeichnis an, wenn das Repository marketplace.json nicht im Stammverzeichnis hat."
+ },
+ {
+  "en": "Shortcut already used by",
+  "de": "Tastenkürzel wird bereits verwendet von"
+ },
+ {
+  "en": "Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript.",
+  "de": "Änderungen, Pull Request sowie über- und untergeordnete Threads eines Threads in einer Karte oben rechts in jedem Thread-Bereich statt über dem Eingabefeld anzeigen. Eine Schaltfläche in der Kopfzeile öffnet oder heftet sie an; breite Bereiche zeigen sie neben dem Verlauf."
+ },
+ {
+  "en": "Show all",
+  "de": "Alle anzeigen"
+ },
+ {
+  "en": "Show machines",
+  "de": "Rechner anzeigen"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "de": "Die Umgebungsauflösung des Anbieters und unbehandelte Anbieter-Ereignisse zur Fehlersuche anzeigen."
+ },
+ {
+  "en": "Show setup guide",
+  "de": "Einrichtungsleitfaden anzeigen"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "de": "Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können."
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "de": "Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird."
+ },
+ {
+  "en": "Skip notifications for the thread you're viewing",
+  "de": "Keine Benachrichtigungen für den Thread, den du gerade ansiehst"
+ },
+ {
+  "en": "Skip this version",
+  "de": "Diese Version überspringen"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "de": "Übersprungen bis zu einer neueren Version"
+ },
+ {
+  "en": "Source checkout",
+  "de": "Quell-Checkout"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "de": "Quellcode, Issues und Releases des bb-Projekts."
+ },
+ {
+  "en": "Source profile",
+  "de": "Quellprofil"
+ },
+ {
+  "en": "Splits for everyone",
+  "de": "Geteilte Ansichten für alle"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "de": "Agents stoppen, die so lange inaktiv waren, um Arbeitsspeicher freizugeben. Threads behalten ihren Verlauf und machen bei deiner nächsten Nachricht weiter. Wird alle 5 Minuten geprüft."
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "de": "Unterverzeichnis (optional)"
+ },
+ {
+  "en": "Summarize shell commands",
+  "de": "Shell-Befehle zusammenfassen"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "de": "Syntaxhervorhebung und Randspalten aus dem bb-Code-Theme."
+ },
+ {
+  "en": "System",
+  "de": "System"
+ },
+ {
+  "en": "Terminals",
+  "de": "Terminals"
+ },
+ {
+  "en": "Test",
+  "de": "Testen"
+ },
+ {
+  "en": "Testing…",
+  "de": "Wird getestet…"
+ },
+ {
+  "en": "The changelog has no releases",
+  "de": "Der Changelog enthält keine Releases"
+ },
+ {
+  "en": "The prompt box in threads, the New thread screen, and message editors.",
+  "de": "Das Eingabefeld in Threads, der Bildschirm „Neuer Thread“ und Nachrichteneditoren."
+ },
+ {
+  "en": "The request failed",
+  "de": "Die Anfrage ist fehlgeschlagen"
+ },
+ {
+  "en": "The update check did not complete.",
+  "de": "Die Update-Prüfung wurde nicht abgeschlossen."
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "de": "Diese App meldet ihre Build-Nummer nicht. Lade die neueste APK herunter, um nach Updates zu suchen."
+ },
+ {
+  "en": "This browser does not expose microphone devices.",
+  "de": "Dieser Browser stellt keine Mikrofongeräte bereit."
+ },
+ {
+  "en": "This build includes changes since",
+  "de": "Dieser Build enthält Änderungen seit"
+ },
+ {
+  "en": "This only takes a moment.",
+  "de": "Das dauert nur einen Moment."
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "de": "Mit diesem Präfix kann kein gültiger Git-Branch-Name beginnen."
+ },
+ {
+  "en": "Threads & editing",
+  "de": "Threads & Bearbeiten"
+ },
+ {
+  "en": "Titles use the start of the prompt.",
+  "de": "Titel verwenden den Anfang des Prompts."
+ },
+ {
+  "en": "To change which machine runs the server, open the ⋯ menu on another machine below and choose",
+  "de": "Um den Rechner zu ändern, auf dem der Server läuft, öffne das Menü ⋯ eines anderen Rechners unten und wähle"
+ },
+ {
+  "en": "Transcribes the microphone in the composer.",
+  "de": "Transkribiert das Mikrofon im Eingabefeld."
+ },
+ {
+  "en": "Turn this off to use the default service tier for all new turns, including those from queued messages and automations.",
+  "de": "Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen."
+ },
+ {
+  "en": "Unable to check for updates. You can still download the latest APK.",
+  "de": "Updates konnten nicht geprüft werden. Du kannst die neueste APK trotzdem herunterladen."
+ },
+ {
+  "en": "Unassigned",
+  "de": "Nicht zugewiesen"
+ },
+ {
+  "en": "Unavailable plugin",
+  "de": "Nicht verfügbares Plugin"
+ },
+ {
+  "en": "Unified and split diffs from the bb code theme.",
+  "de": "Einheitliche und geteilte Diffs aus dem bb-Code-Theme."
+ },
+ {
+  "en": "Unknown error",
+  "de": "Unbekannter Fehler"
+ },
+ {
+  "en": "Unsupported",
+  "de": "Nicht unterstützt"
+ },
+ {
+  "en": "Update bb",
+  "de": "bb aktualisieren"
+ },
+ {
+  "en": "Update check failed",
+  "de": "Update-Prüfung fehlgeschlagen"
+ },
+ {
+  "en": "Update didn't finish",
+  "de": "Update nicht abgeschlossen"
+ },
+ {
+  "en": "Update now",
+  "de": "Jetzt aktualisieren"
+ },
+ {
+  "en": "Update retry failed",
+  "de": "Wiederholung des Updates fehlgeschlagen"
+ },
+ {
+  "en": "Update this app to reconnect",
+  "de": "Aktualisiere diese App, um dich wieder zu verbinden"
+ },
+ {
+  "en": "Updating bb",
+  "de": "bb wird aktualisiert"
+ },
+ {
+  "en": "Upgrade command copied",
+  "de": "Upgrade-Befehl kopiert"
+ },
+ {
+  "en": "Use bb from your phone",
+  "de": "Nutze bb vom Handy aus"
+ },
+ {
+  "en": "Use Command, Control, or Alt with a key.",
+  "de": "Verwende Command, Control oder Alt mit einer Taste."
+ },
+ {
+  "en": "Used for prompt voice input.",
+  "de": "Wird für die Spracheingabe von Prompts verwendet."
+ },
+ {
+  "en": "View on GitHub",
+  "de": "Auf GitHub ansehen"
+ },
+ {
+  "en": "View the failed bb update",
+  "de": "Das fehlgeschlagene bb-Update ansehen"
+ },
+ {
+  "en": "Voice Input",
+  "de": "Spracheingabe"
+ },
+ {
+  "en": "Walk through connecting an agent, adding projects, plugins, and devices again.",
+  "de": "Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen."
+ },
+ {
+  "en": "Web",
+  "de": "Web"
+ },
+ {
+  "en": "What draws New thread, Plugins, Skills, and plugin pages in the sidebar.",
+  "de": "Was „Neuer Thread“, Plugins, Skills und Plugin-Seiten in der Seitenleiste darstellt."
+ },
+ {
+  "en": "What Enter does in the prompt box while the thread runs.",
+  "de": "Was Enter im Eingabefeld macht, während der Thread läuft."
+ },
+ {
+  "en": "What's new in bb",
+  "de": "Neuigkeiten in bb"
+ },
+ {
+  "en": "When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop.",
+  "de": "Bricht die Verbindung eines Rechners zum Server für weniger als 30 Sekunden ab, macht er dort weiter, wo er aufgehört hat, statt sich neu zu verbinden, sodass seine Terminals und laufenden Anfragen weiterlaufen. Gilt ab dem nächsten Abbruch."
+ },
+ {
+  "en": "When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible.",
+  "de": "Wenn eine Runde endet, ihre Arbeit in eine Zeile „Worked for“ einklappen und die endgültige Antwort sichtbar lassen. Schalte das Einklappen aus, um jeden Schritt einer abgeschlossenen Runde sichtbar zu halten."
+ },
+ {
+  "en": "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi).",
+  "de": "Wenn ein inaktiver Thread mindestens 100k Tokens hält und sein Prompt-Cache abgelaufen ist, bietet das Eingabefeld vor deinem nächsten Senden an, zu komprimieren. Funktioniert mit unterstützten Anbietern (z. B. Claude Code, Pi)."
+ },
+ {
+  "en": "Which plugin draws your threads in the sidebar.",
+  "de": "Welches Plugin deine Threads in der Seitenleiste darstellt."
+ },
+ {
+  "en": "Which profile's cookies should be copied into the BB browser?",
+  "de": "Die Cookies welches Profils sollen in den BB-Browser kopiert werden?"
+ },
+ {
+  "en": "Written when you use the Commit action.",
+  "de": "Wird geschrieben, wenn du die Aktion „Commit“ verwendest."
+ },
+ {
+  "en": "You’re running a newer build than the latest published release",
+  "de": "Du verwendest einen neueren Build als das neueste veröffentlichte Release"
+ },
+ {
+  "en": "You’re up to date",
+  "de": "Du bist auf dem neuesten Stand"
+ },
+ {
+  "en": "Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb.",
+  "de": "Dein Browser hat den Zugriff auf bb auf diesem Gerät blockiert. Erlaube dieser Website in den Browsereinstellungen den Zugriff auf das lokale Netzwerk und lade bb dann neu."
+ },
+ {
+  "en": "Mobile apps",
+  "de": "Mobile Apps"
+ },
+ {
+  "en": "Off",
+  "de": "Aus"
+ },
+ {
+  "en": "Sidebar navigation",
+  "de": "Navigation der Seitenleiste"
+ },
+ {
+  "en": "Skills",
+  "de": "Skills"
+ },
+ {
+  "en": "Try again.",
+  "de": "Versuche es erneut."
+ },
+ {
+  "en": "Update all",
+  "de": "Alle aktualisieren"
+ },
+ {
+  "en": "Updating",
+  "de": "Wird aktualisiert"
+ },
+ {
+  "en": "View log",
+  "de": "Protokoll ansehen"
+ },
+ {
+  "en": "Allow faster service tiers",
+  "de": "Schnellere Service-Stufen erlauben"
+ },
+ {
+  "en": "App links",
+  "de": "App-Links"
+ },
+ {
+  "en": "Commit messages",
+  "de": "Commit-Nachrichten"
+ },
+ {
+  "en": "Composer",
+  "de": "Eingabefeld"
+ },
+ {
+  "en": "Default thread followup behavior",
+  "de": "Standardverhalten für Nachfragen im Thread"
+ },
+ {
+  "en": "Diffs",
+  "de": "Diffs"
+ },
+ {
+  "en": "Early adopter",
+  "de": "Early Adopter"
+ },
+ {
+  "en": "Fade inactive splits",
+  "de": "Inaktive Bereiche abblenden"
+ },
+ {
+  "en": "Favicon color",
+  "de": "Favicon-Farbe"
+ },
+ {
+  "en": "File openers",
+  "de": "Dateiöffner"
+ },
+ {
+  "en": "File preferences",
+  "de": "Dateieinstellungen"
+ },
+ {
+  "en": "Navigate to threads on creation",
+  "de": "Beim Erstellen zu Threads wechseln"
+ },
+ {
+  "en": "Navigation",
+  "de": "Navigation"
+ },
+ {
+  "en": "New branch prefix",
+  "de": "Präfix für neue Branches"
+ },
+ {
+  "en": "Open links in the in-app browser",
+  "de": "Links im integrierten Browser öffnen"
+ },
+ {
+  "en": "Palette",
+  "de": "Palette"
+ },
+ {
+  "en": "Release idle agent sessions",
+  "de": "Inaktive Agent-Sitzungen freigeben"
+ },
+ {
+  "en": "Rewrite localhost links",
+  "de": "localhost-Links umschreiben"
+ },
+ {
+  "en": "Server move",
+  "de": "Serverumzug"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "de": "Leistungsdiagnose des Servers"
+ },
+ {
+  "en": "Setup guide",
+  "de": "Einrichtungsleitfaden"
+ },
+ {
+  "en": "Share anonymous usage data",
+  "de": "Anonyme Nutzungsdaten teilen"
+ },
+ {
+  "en": "Show diagnostic events",
+  "de": "Diagnoseereignisse anzeigen"
+ },
+ {
+  "en": "Show keyboard hints when holding CMD / Control",
+  "de": "Tastaturhinweise beim Halten von CMD / Control anzeigen"
+ },
+ {
+  "en": "Show messages from before a context clear",
+  "de": "Nachrichten von vor dem Leeren des Kontexts anzeigen"
+ },
+ {
+  "en": "Sidebar footer",
+  "de": "Fußzeile der Seitenleiste"
+ },
+ {
+  "en": "Sidebar thread list",
+  "de": "Thread-Liste der Seitenleiste"
+ },
+ {
+  "en": "Source code",
+  "de": "Quellcode"
+ },
+ {
+  "en": "Streamer mode",
+  "de": "Streamer-Modus"
+ },
+ {
+  "en": "Theme",
+  "de": "Theme"
+ },
+ {
+  "en": "Thread archive confirmation",
+  "de": "Bestätigung beim Archivieren von Threads"
+ },
+ {
+  "en": "Thread titles",
+  "de": "Thread-Titel"
+ },
+ {
+  "en": "Voice input",
+  "de": "Spracheingabe"
+ },
+ {
+  "en": "Loading microphones",
+  "de": "Mikrofone werden geladen"
+ },
+ {
+  "en": "No local app can open directories.",
+  "de": "Keine lokale App kann Verzeichnisse öffnen."
+ },
+ {
+  "en": "No local app can open files.",
+  "de": "Keine lokale App kann Dateien öffnen."
+ },
+ {
+  "en": "this machine",
+  "de": "dieser Rechner"
+ },
+ {
+  "en": "Load more",
+  "de": "Mehr laden"
+ },
+ {
+  "en": "Steer",
+  "de": "Lenken"
+ },
+ {
+  "en": "Refresh",
+  "de": "Aktualisieren"
+ },
+ {
+  "en": "Updated",
+  "de": "Aktualisiert"
+ },
+ {
+  "en": "AI services",
+  "de": "KI-Dienste"
+ },
+ {
+  "en": "Thread context card",
+  "de": "Thread-Kontextkarte"
+ },
+ {
+  "en": "Add",
+  "de": "Hinzufügen"
+ },
+ {
+  "en": "Archived threads",
+  "de": "Archivierte Threads"
+ },
+ {
+  "en": "Unknown project",
+  "de": "Unbekanntes Projekt"
+ },
+ {
+  "en": "Blue",
+  "de": "Blau"
+ },
+ {
+  "en": "Create",
+  "de": "Erstellen"
+ },
+ {
+  "en": "Green",
+  "de": "Grün"
+ },
+ {
+  "en": "Orange",
+  "de": "Orange"
+ },
+ {
+  "en": "Pink",
+  "de": "Pink"
+ },
+ {
+  "en": "Purple",
+  "de": "Lila"
+ },
+ {
+  "en": "Red",
+  "de": "Rot"
+ },
+ {
+  "en": "Teal",
+  "de": "Türkis"
+ },
+ {
+  "en": "Yellow",
+  "de": "Gelb"
+ },
+ {
+  "en": "Appearance",
+  "de": "Darstellung"
+ }
+]

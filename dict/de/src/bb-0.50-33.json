@@ -1,0 +1,602 @@
+[
+ {
+  "en": "BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files.",
+  "de": "BB-Worktrees sind die verwalteten Checkouts, die BB verfolgt. Andere Worktrees wurden denselben Repositorys außerhalb von BB hinzugefügt, etwa von Agents per git worktree add. Projekte mit einer Quelle hier sind auch dann enthalten, wenn sie keine Worktrees haben. Diese Zahlen sind von den Thread-Dateien getrennt."
+ },
+ {
+  "en": "Checkout cleanup started.",
+  "de": "Bereinigung der Checkouts gestartet."
+ },
+ {
+  "en": "Checkout no longer exists",
+  "de": "Checkout existiert nicht mehr"
+ },
+ {
+  "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",
+  "de": "Checkouts archivierter Threads, die BB noch nicht entfernt hat. BB versucht es weiter und entfernt unterbrochene, sobald darin nichts mehr läuft und sie keine nicht committeten Änderungen haben."
+ },
+ {
+  "en": "Checks hourly",
+  "de": "Prüft stündlich"
+ },
+ {
+  "en": "Clean up",
+  "de": "Bereinigen"
+ },
+ {
+  "en": "Cleanup was interrupted. BB removes it once nothing is running in it and it has no uncommitted changes",
+  "de": "Die Bereinigung wurde unterbrochen. BB entfernt ihn, sobald darin nichts mehr läuft und er keine nicht committeten Änderungen hat"
+ },
+ {
+  "en": "Clear all archived thread files?",
+  "de": "Alle Dateien archivierter Threads leeren?"
+ },
+ {
+  "en": "Clear archived files",
+  "de": "Archivierte Dateien leeren"
+ },
+ {
+  "en": "Clear files",
+  "de": "Dateien leeren"
+ },
+ {
+  "en": "Clear files permanently removes a stopped thread’s stored files, including small files. Conversation history is kept.",
+  "de": "„Dateien leeren“ entfernt die gespeicherten Dateien eines gestoppten Threads endgültig, auch kleine Dateien. Der Unterhaltungsverlauf bleibt erhalten."
+ },
+ {
+  "en": "Confirm cleanup",
+  "de": "Bereinigung bestätigen"
+ },
+ {
+  "en": "Copy dev data path",
+  "de": "Pfad der Entwicklungsdaten kopieren"
+ },
+ {
+  "en": "Copy source checkout path",
+  "de": "Pfad des Quell-Checkouts kopieren"
+ },
+ {
+  "en": "Could not check whether the checkout exists",
+  "de": "Es konnte nicht geprüft werden, ob der Checkout existiert"
+ },
+ {
+  "en": "Couldn’t clean up leftover worktrees",
+  "de": "Übrig gebliebene Worktrees konnten nicht bereinigt werden"
+ },
+ {
+  "en": "Couldn’t delete archived thread files",
+  "de": "Dateien archivierter Threads konnten nicht gelöscht werden"
+ },
+ {
+  "en": "Couldn’t delete development data",
+  "de": "Entwicklungsdaten konnten nicht gelöscht werden"
+ },
+ {
+  "en": "Couldn’t delete large archived files",
+  "de": "Große archivierte Dateien konnten nicht gelöscht werden"
+ },
+ {
+  "en": "Couldn’t delete orphaned files",
+  "de": "Verwaiste Dateien konnten nicht gelöscht werden"
+ },
+ {
+  "en": "Couldn’t delete thread files",
+  "de": "Thread-Dateien konnten nicht gelöscht werden"
+ },
+ {
+  "en": "Couldn’t refresh retention settings",
+  "de": "Aufbewahrungseinstellungen konnten nicht aktualisiert werden"
+ },
+ {
+  "en": "Couldn’t remove worktree",
+  "de": "Worktree konnte nicht entfernt werden"
+ },
+ {
+  "en": "Couldn’t remove worktrees",
+  "de": "Worktrees konnten nicht entfernt werden"
+ },
+ {
+  "en": "Couldn’t save setting",
+  "de": "Einstellung konnte nicht gespeichert werden"
+ },
+ {
+  "en": "Couldn’t start storage scan",
+  "de": "Speicherscan konnte nicht gestartet werden"
+ },
+ {
+  "en": "Count",
+  "de": "Anzahl"
+ },
+ {
+  "en": "Databases, logs, and thread files from local development instances in ~/.bb-dev.",
+  "de": "Datenbanken, Protokolle und Thread-Dateien lokaler Entwicklungsinstanzen in ~/.bb-dev."
+ },
+ {
+  "en": "Delete archived threads",
+  "de": "Archivierte Threads löschen"
+ },
+ {
+  "en": "Delete development data when its checkout is removed",
+  "de": "Entwicklungsdaten löschen, wenn ihr Checkout entfernt wird"
+ },
+ {
+  "en": "Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone.",
+  "de": "Ordner löschen, die keinem Thread mehr zugeordnet sind. Bestehende Threads und ihre Dateien bleiben erhalten. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "Delete large files",
+  "de": "Große Dateien löschen"
+ },
+ {
+  "en": "Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone.",
+  "de": "Datenbanken, Protokolle und Thread-Dateien von Entwicklungsinstanzen löschen, deren Quell-Checkout nicht mehr existiert. Noch laufende Entwicklungsserver aus diesen Checkouts werden zuerst gestoppt. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository.",
+  "de": "Diese Checkouts löschen, einschließlich ignorierter Dateien wie Abhängigkeiten, Build-Ausgaben und lokaler env-Dateien. Branches und Commits auf Branches bleiben im Repository."
+ },
+ {
+  "en": "Delete thread storage on archive",
+  "de": "Thread-Speicher beim Archivieren löschen"
+ },
+ {
+  "en": "Dev data path",
+  "de": "Pfad der Entwicklungsdaten"
+ },
+ {
+  "en": "Dev server running at last scan",
+  "de": "Entwicklungsserver lief beim letzten Scan"
+ },
+ {
+  "en": "Development data deleted",
+  "de": "Entwicklungsdaten gelöscht"
+ },
+ {
+  "en": "Development instances without a checkout",
+  "de": "Entwicklungsinstanzen ohne Checkout"
+ },
+ {
+  "en": "Development storage cleanup started in the background.",
+  "de": "Bereinigung des Entwicklungsspeichers im Hintergrund gestartet."
+ },
+ {
+  "en": "Disk space:",
+  "de": "Speicherplatz:"
+ },
+ {
+  "en": "Every linked thread is archived",
+  "de": "Jeder verknüpfte Thread ist archiviert"
+ },
+ {
+  "en": "Files left behind by deleted threads. BB cleans these up automatically while idle.",
+  "de": "Dateien, die gelöschte Threads hinterlassen haben. BB bereinigt sie automatisch im Leerlauf."
+ },
+ {
+  "en": "Filter development storage",
+  "de": "Entwicklungsspeicher filtern"
+ },
+ {
+  "en": "Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches.",
+  "de": "Git-Worktrees deiner Projekte, die BB nicht erstellt hat, etwa solche, die Agents per git worktree add hinzugefügt haben. Beim Entfernen bleiben ihre Branches erhalten."
+ },
+ {
+  "en": "It is locked, which usually means a tool or agent still relies on it.",
+  "de": "Er ist gesperrt, was meist bedeutet, dass ein Tool oder Agent noch darauf angewiesen ist."
+ },
+ {
+  "en": "It is no longer a worktree of this repository",
+  "de": "Er ist kein Worktree dieses Repositorys mehr"
+ },
+ {
+  "en": "Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.",
+  "de": "Seine Commits, die auf keinem Branch oder Tag liegen, werden unerreichbar, und git löscht sie bei einer späteren Bereinigung."
+ },
+ {
+  "en": "Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone.",
+  "de": "Sein Entwicklungsserver läuft. BB stoppt ihn und löscht dann seine Datenbank, Protokolle und Thread-Dateien. Der Quell-Checkout bleibt erhalten. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "Its uncommitted and untracked changes are deleted.",
+  "de": "Seine nicht committeten und nicht verfolgten Änderungen werden gelöscht."
+ },
+ {
+  "en": "Kept because a program is still running in this folder",
+  "de": "Behalten, weil in diesem Ordner noch ein Programm läuft"
+ },
+ {
+  "en": "Kept because this machine’s BB can’t check for running programs yet; update BB on this machine",
+  "de": "Behalten, weil BB auf diesem Rechner noch nicht nach laufenden Programmen suchen kann; aktualisiere BB auf diesem Rechner"
+ },
+ {
+  "en": "Large archived files deleted",
+  "de": "Große archivierte Dateien gelöscht"
+ },
+ {
+  "en": "Large files in archived threads",
+  "de": "Große Dateien in archivierten Threads"
+ },
+ {
+  "en": "Large-file cleanup started in the background.",
+  "de": "Bereinigung großer Dateien im Hintergrund gestartet."
+ },
+ {
+  "en": "Left over from a BB environment that was removed",
+  "de": "Übrig von einer entfernten BB-Umgebung"
+ },
+ {
+  "en": "Leftover worktree cleanup finished",
+  "de": "Bereinigung übrig gebliebener Worktrees abgeschlossen"
+ },
+ {
+  "en": "Leftover worktrees",
+  "de": "Übrig gebliebene Worktrees"
+ },
+ {
+  "en": "Linked threads",
+  "de": "Verknüpfte Threads"
+ },
+ {
+  "en": "Loading storage",
+  "de": "Speicher wird geladen"
+ },
+ {
+  "en": "Machine storage",
+  "de": "Speicher des Rechners"
+ },
+ {
+  "en": "Make sure no agent is still working in them. This can’t be undone.",
+  "de": "Stell sicher, dass kein Agent mehr darin arbeitet. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "No entries in this category.",
+  "de": "Keine Einträge in dieser Kategorie."
+ },
+ {
+  "en": "No machines connected yet",
+  "de": "Noch keine Rechner verbunden"
+ },
+ {
+  "en": "No matching thread in this BB",
+  "de": "Kein passender Thread in diesem BB"
+ },
+ {
+  "en": "No projects with sources or managed worktrees on this machine.",
+  "de": "Keine Projekte mit Quellen oder verwalteten Worktrees auf diesem Rechner."
+ },
+ {
+  "en": "No thread files found in the last scan.",
+  "de": "Beim letzten Scan wurden keine Thread-Dateien gefunden."
+ },
+ {
+  "en": "Not used in",
+  "de": "Nicht verwendet in"
+ },
+ {
+  "en": "Online machines",
+  "de": "Rechner online"
+ },
+ {
+  "en": "Orphan cleanup started in the background.",
+  "de": "Bereinigung verwaister Dateien im Hintergrund gestartet."
+ },
+ {
+  "en": "Orphaned",
+  "de": "Verwaist"
+ },
+ {
+  "en": "Orphaned files deleted",
+  "de": "Verwaiste Dateien gelöscht"
+ },
+ {
+  "en": "Orphaned storage",
+  "de": "Verwaister Speicher"
+ },
+ {
+  "en": "Other instances",
+  "de": "Andere Instanzen"
+ },
+ {
+  "en": "Other worktrees",
+  "de": "Andere Worktrees"
+ },
+ {
+  "en": "Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped.",
+  "de": "Dateien nach dem Archivieren endgültig entfernen, auch bei bereits archivierten Threads. Unterhaltungen und hochgeladene Anhänge bleiben erhalten. Angeheftete Threads werden übersprungen."
+ },
+ {
+  "en": "Permanently, after this long in the archive.",
+  "de": "Endgültig, nach so langer Zeit im Archiv."
+ },
+ {
+  "en": "Pinned threads are never archived or deleted.",
+  "de": "Angeheftete Threads werden nie archiviert oder gelöscht."
+ },
+ {
+  "en": "Project worktree counts on this machine",
+  "de": "Anzahl der Projekt-Worktrees auf diesem Rechner"
+ },
+ {
+  "en": "Remove all",
+  "de": "Alle entfernen"
+ },
+ {
+  "en": "Remove instance",
+  "de": "Instanz entfernen"
+ },
+ {
+  "en": "Remove instances",
+  "de": "Instanzen entfernen"
+ },
+ {
+  "en": "Remove orphans",
+  "de": "Verwaiste entfernen"
+ },
+ {
+  "en": "Remove selected",
+  "de": "Ausgewählte entfernen"
+ },
+ {
+  "en": "Remove worktree",
+  "de": "Worktree entfernen"
+ },
+ {
+  "en": "Remove worktrees",
+  "de": "Worktrees entfernen"
+ },
+ {
+  "en": "Rescan",
+  "de": "Erneut scannen"
+ },
+ {
+  "en": "Rescan machine",
+  "de": "Rechner erneut scannen"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "de": "Prüfe gespeicherte Dateien und gib Speicherplatz auf diesem Rechner frei."
+ },
+ {
+  "en": "Scan",
+  "de": "Scannen"
+ },
+ {
+  "en": "Scan all",
+  "de": "Alle scannen"
+ },
+ {
+  "en": "Scan failed:",
+  "de": "Scan fehlgeschlagen:"
+ },
+ {
+  "en": "Scan machine",
+  "de": "Rechner scannen"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "de": "Scanne diesen Rechner, um Thread-Dateien zu messen und Speicher zu finden, den du bereinigen kannst. Beim Scannen wird nichts entfernt."
+ },
+ {
+  "en": "Scanned",
+  "de": "Gescannt"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "de": "Scan läuft im Hintergrund. Große Verzeichnisse können ein paar Minuten dauern."
+ },
+ {
+  "en": "Scanning this machine",
+  "de": "Dieser Rechner wird gescannt"
+ },
+ {
+  "en": "Scanning…",
+  "de": "Wird gescannt…"
+ },
+ {
+  "en": "See what’s taking up space",
+  "de": "Sieh dir an, was Platz belegt"
+ },
+ {
+  "en": "Show fewer",
+  "de": "Weniger anzeigen"
+ },
+ {
+  "en": "Size",
+  "de": "Größe"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "de": "Quell-Checkout konnte nicht ermittelt werden"
+ },
+ {
+  "en": "Source checkout path",
+  "de": "Pfad des Quell-Checkouts"
+ },
+ {
+  "en": "Stop and remove",
+  "de": "Stoppen und entfernen"
+ },
+ {
+  "en": "Storage & retention",
+  "de": "Speicher & Aufbewahrung"
+ },
+ {
+  "en": "Storage breakdown",
+  "de": "Aufschlüsselung des Speichers"
+ },
+ {
+  "en": "Storage by category",
+  "de": "Speicher nach Kategorie"
+ },
+ {
+  "en": "Storage scan completed",
+  "de": "Speicherscan abgeschlossen"
+ },
+ {
+  "en": "Storage scan failed",
+  "de": "Speicherscan fehlgeschlagen"
+ },
+ {
+  "en": "Storage scan started",
+  "de": "Speicherscan gestartet"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "de": "Der Speicher wurde neu gestartet, bevor diese Bereinigung abgeschlossen war. Scanne den Rechner, um zu sehen, was entfernt wurde"
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "de": "Der Checkout wird gelöscht, einschließlich ignorierter Dateien. Sein Branch bleibt erhalten. Das lässt sich nicht rückgängig machen."
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "de": "Die erste Prüfung läuft innerhalb der nächsten Stunde."
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "de": "Der Worktree hat Commits, die auf keinem Branch liegen"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "de": "Der Worktree hat nicht committete Änderungen"
+ },
+ {
+  "en": "The worktree is locked",
+  "de": "Der Worktree ist gesperrt"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "de": "Dieses BB läuft aus dieser Instanz"
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "de": "Dieser Rechner ist offline. Scannen und Bereinigen sind verfügbar, sobald er sich wieder verbindet."
+ },
+ {
+  "en": "Thread files deleted",
+  "de": "Thread-Dateien gelöscht"
+ },
+ {
+  "en": "Threads using the most storage",
+  "de": "Threads mit dem meisten Speicherverbrauch"
+ },
+ {
+  "en": "Total",
+  "de": "Gesamt"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "de": "Unerwartetes Ergebnis der Bereinigung"
+ },
+ {
+  "en": "Unidentified sources",
+  "de": "Nicht erkannte Quellen"
+ },
+ {
+  "en": "What is thread storage?",
+  "de": "Was ist der Thread-Speicher?"
+ },
+ {
+  "en": "Worktree removal started.",
+  "de": "Entfernen des Worktrees gestartet."
+ },
+ {
+  "en": "Worktree removed",
+  "de": "Worktree entfernt"
+ },
+ {
+  "en": "Worktrees by project",
+  "de": "Worktrees nach Projekt"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "de": "Außerhalb von BB erstellte Worktrees"
+ },
+ {
+  "en": "Worktrees removed",
+  "de": "Worktrees entfernt"
+ },
+ {
+  "en": "Open thread",
+  "de": "Thread öffnen"
+ },
+ {
+  "en": "Clear selection",
+  "de": "Auswahl aufheben"
+ },
+ {
+  "en": "· attached",
+  "de": "· angehängt"
+ },
+ {
+  "en": "(current)",
+  "de": "(aktuell)"
+ },
+ {
+  "en": "(unavailable)",
+  "de": "(nicht verfügbar)"
+ },
+ {
+  "en": "1 open task",
+  "de": "1 offene Aufgabe"
+ },
+ {
+  "en": "Activity",
+  "de": "Aktivität"
+ },
+ {
+  "en": "Add a description… rich text: headings, lists, code, checkboxes, @mentions",
+  "de": "Füge eine Beschreibung hinzu… Rich Text: Überschriften, Listen, Code, Checkboxen, @Erwähnungen"
+ },
+ {
+  "en": "Add a preset…",
+  "de": "Voreinstellung hinzufügen…"
+ },
+ {
+  "en": "Add label",
+  "de": "Label hinzufügen"
+ },
+ {
+  "en": "Add labels…",
+  "de": "Labels hinzufügen…"
+ },
+ {
+  "en": "Add reaction",
+  "de": "Reaktion hinzufügen"
+ },
+ {
+  "en": "Add sub-task",
+  "de": "Unteraufgabe hinzufügen"
+ },
+ {
+  "en": "Agent presets",
+  "de": "Agent-Voreinstellungen"
+ },
+ {
+  "en": "Agent starting",
+  "de": "Agent startet"
+ },
+ {
+  "en": "Agent threads",
+  "de": "Agent-Threads"
+ },
+ {
+  "en": "Agent working",
+  "de": "Agent arbeitet"
+ },
+ {
+  "en": "All tasks",
+  "de": "Alle Aufgaben"
+ },
+ {
+  "en": "Attach file",
+  "de": "Datei anhängen"
+ },
+ {
+  "en": "Attachment counts and starting or working agent threads of top-level tasks, in one project or all projects. Tasks with neither are omitted.",
+  "de": "Anzahl der Anhänge sowie startende oder arbeitende Agent-Threads von Aufgaben der obersten Ebene, in einem Projekt oder allen Projekten. Aufgaben ohne beides werden ausgelassen."
+ },
+ {
+  "en": "Back (Esc)",
+  "de": "Zurück (Esc)"
+ }
+]

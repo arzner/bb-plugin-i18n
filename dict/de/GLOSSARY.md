@@ -1,7 +1,7 @@
 # German glossary for bb
 
-> **DRAFT.** Not yet reviewed by a native speaker. Open questions are at the
-> end. While the dictionary is empty, the plugin does not offer German.
+> Terminology decisions are settled (see "Decisions" at the end). The
+> translations themselves still need a native speaker's review.
 
 Fixed terminology: one English term = one German equivalent across the whole
 interface.
@@ -12,7 +12,7 @@ interface.
 |---|---|---|
 | thread | Thread | established in developer tools; „Unterhaltung“ would be too long |
 | new thread | Neuer Thread | |
-| side chat | Nebenchat | |
+| side chat | Nebenchat | also the plugin name |
 | turn | Runde | |
 | project | Projekt | |
 | environment | Umgebung | |
@@ -21,7 +21,9 @@ interface.
 | host | Host | |
 | provider | Anbieter | |
 | model | Modell | |
-| reasoning | Reasoning | open: „Denkaufwand“? |
+| reasoning (effort setting) | Denkaufwand | „Cycle reasoning effort forward“ → „Denkaufwand erhöhen“ |
+| effort | Aufwand | as in Claude's German UI („Aufwandsstufe“) |
+| thinking (indicator) | Denkt nach… | |
 | plugin | Plugin | |
 | skill | Skill | |
 | prompt | Prompt | |
@@ -30,7 +32,10 @@ interface.
 | settings | Einstellungen | |
 | automation | Automatisierung | |
 | workflow | Workflow | |
-| memory | Gedächtnis | open: „Speicher“ is ambiguous |
+| memory (agent memory, the feature) | Erinnerung | as in ChatGPT's German UI |
+| memories (stored entries) | Erinnerungen | „Loading memories…“ → „Erinnerungen werden geladen…“ |
+| memory (RAM) | Arbeitsspeicher | „Memory (MiB)“ → „Arbeitsspeicher (MiB)“ |
+| Memory (the plugin name) | Memory | proper name, not translated |
 | terminal | Terminal | |
 | panel | Bereich | |
 | pane | Bereich | |
@@ -41,8 +46,33 @@ interface.
 | goal | Ziel | |
 | plan | Plan | |
 | permission mode | Berechtigungsmodus | |
-| usage | Verbrauch | |
+| usage | Nutzung | as in Claude's German UI („Nutzungslimits“) |
 | limit | Limit | |
+| secondary panel | Seitenbereich | |
+| right panel | rechter Bereich | |
+| footer | Fußzeile | |
+| follow-up | Nachfrage | |
+| steer (a running turn) | lenken | |
+| queue / queued | Warteschlange / einreihen | |
+| child thread | Unter-Thread | |
+| parent thread | übergeordneter Thread | |
+| workspace | Arbeitsbereich | |
+| preset | Voreinstellung | |
+| remote access | Fernzugriff | |
+| pairing / pair | Kopplung / koppeln | |
+| approve / approval | freigeben / Freigabe | |
+| compact (context) | komprimieren | |
+| vault (Docs plugin) | Vault | |
+| secret | Secret | |
+
+## Permission modes
+
+| English | German |
+|---|---|
+| Accept Edits | Bearbeitungen annehmen |
+| Approve for me | Für mich freigeben |
+| Full Access | Vollzugriff |
+| Bypass Permissions | Berechtigungen umgehen |
 
 ## Git
 
@@ -116,13 +146,15 @@ teams.
 7. **Do not guess:** if a string is a code fragment, an identifier, or unclear
    without context, leave `de` empty. Empty is safe: the string stays English.
 8. **Form of address:** phrase neutrally where possible („Datei auswählen“
-   rather than „Wähle eine Datei“ / „Wählen Sie eine Datei“). See open
-   question 1.
+   rather than „Wähle eine Datei“). Where a sentence needs a subject, use
+   informal **du**, lowercase („Möchtest du … löschen?“, „deine Threads“), as
+   ChatGPT and most modern developer tools do. Never „Sie“.
 
-## Open questions
+## Decisions
 
-1. **du or Sie** where neutral phrasing is impossible? The Russian translation
-   uses the informal «ты»; many German developer tools use „Sie“.
-2. „Thread“ or „Unterhaltung“? Draft: „Thread“.
-3. „memory“: „Gedächtnis“ or „Erinnerungen“?
-4. „reasoning“: „Reasoning“ or „Denkaufwand“?
+1. Form of address: **du** (matches the Russian «ты», shorter strings, the
+   norm in ChatGPT and current developer tools).
+2. thread: **Thread**.
+3. memory: **Erinnerung** / **Erinnerungen**, RAM is **Arbeitsspeicher**.
+4. reasoning: **Denkaufwand**, effort: **Aufwand**, thinking: **Denken** /
+   „Denkt nach…“.

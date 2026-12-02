@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Disconnect",
+  "de": "Trennen"
+ },
+ {
+  "en": "Disconnect your bb?",
+  "de": "Dein bb trennen?"
+ },
+ {
+  "en": "Disconnect…",
+  "de": "Trennen…"
+ },
+ {
+  "en": "Disconnecting forgets this bb's credential.",
+  "de": "Beim Trennen werden die Zugangsdaten dieses bb vergessen."
+ },
+ {
+  "en": "Discover CLI commands contributed by installed BB plugins and their invocation paths.",
+  "de": "CLI-Befehle installierter BB-Plugins und ihre Aufrufpfade finden."
+ },
+ {
+  "en": "Discoverable RPCs — experimental.",
+  "de": "Auffindbare RPCs – experimentell."
+ },
+ {
+  "en": "Disk Usage",
+  "de": "Speicherplatzbelegung"
+ },
+ {
+  "en": "Dispatch context — experimental.",
+  "de": "Dispatch-Kontext – experimentell."
+ },
+ {
+  "en": "Dispatch plugin details",
+  "de": "Details zum Plugin Dispatch"
+ },
+ {
+  "en": "Dispatched the changelog follow-up. Nothing else needs you.",
+  "de": "Die Nachfrage zum Changelog ist verteilt. Sonst braucht dich nichts."
+ },
+ {
+  "en": "Display name",
+  "de": "Anzeigename"
+ },
+ {
+  "en": "Display options",
+  "de": "Anzeigeoptionen"
+ },
+ {
+  "en": "Do this later",
+  "de": "Später erledigen"
+ },
+ {
+  "en": "Docs shows changes from other windows, agents and",
+  "de": "Docs zeigt Änderungen aus anderen Fenstern, von Agents und"
+ },
+ {
+  "en": "Document the plugin API",
+  "de": "Plugin-API dokumentieren"
+ },
+ {
+  "en": "Done. Tasks is live, and your agents can use it.",
+  "de": "Fertig. Tasks läuft, und deine Agents können es verwenden."
+ },
+ {
+  "en": "Download for macOS",
+  "de": "Für macOS herunterladen"
+ },
+ {
+  "en": "Draft Pull Request",
+  "de": "Pull-Request-Entwurf"
+ },
+ {
+  "en": "Drafts plugin details",
+  "de": "Details zum Plugin Drafts"
+ },
+ {
+  "en": "Drag down to dock the queue",
+  "de": "Nach unten ziehen, um die Warteschlange anzudocken"
+ },
+ {
+  "en": "Drag up to open the queue workspace",
+  "de": "Nach oben ziehen, um den Arbeitsbereich der Warteschlange zu öffnen"
+ },
+ {
+  "en": "Dubai-PC is offline",
+  "de": "Dubai-PC ist offline"
+ },
+ {
+  "en": "Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb.",
+  "de": "Jeder läuft über dein eigenes Abo: den Tarif des Anbieters, den du schon bezahlst – abgerechnet vom Anbieter, nicht von bb."
+ },
+ {
+  "en": "Edit a sent message and replace the conversation from that point. Workspace changes are kept.",
+  "de": "Eine gesendete Nachricht bearbeiten und die Unterhaltung ab dieser Stelle ersetzen. Änderungen im Arbeitsbereich bleiben erhalten."
+ },
+ {
+  "en": "Edit local path",
+  "de": "Lokalen Pfad bearbeiten"
+ },
+ {
+  "en": "Edit messages",
+  "de": "Nachrichten bearbeiten"
+ },
+ {
+  "en": "Edited 1 file",
+  "de": "1 Datei bearbeitet"
+ },
+ {
+  "en": "Edited 2 files",
+  "de": "2 Dateien bearbeitet"
+ },
+ {
+  "en": "Edited promo.test.ts",
+  "de": "promo.test.ts bearbeitet"
+ },
+ {
+  "en": "Editing 4 files, deleting 1 file",
+  "de": "Bearbeitet 4 Dateien, löscht 1 Datei"
+ },
+ {
+  "en": "editing a skill resends only the files that changed instead of the whole folder, a 34 MiB attachment peaks at under 2 MiB of memory instead of 65 MiB, and updates and plugin downloads stream to disk.",
+  "de": "Beim Bearbeiten eines Skills werden nur die geänderten Dateien statt des ganzen Ordners neu gesendet, ein Anhang von 34 MiB braucht in der Spitze unter 2 MiB Arbeitsspeicher statt 65 MiB, und Updates und Plugin-Downloads werden direkt auf die Festplatte gestreamt."
+ },
+ {
+  "en": "Element type is invalid",
+  "de": "Ungültiger Elementtyp"
+ },
+ {
+  "en": "Email address",
+  "de": "E-Mail-Adresse"
+ },
+ {
+  "en": "Email signup is not configured.",
+  "de": "Registrierung per E-Mail ist nicht eingerichtet."
+ },
+ {
+  "en": "Enable debug logging for this session and help diagnose issues",
+  "de": "Debug-Protokollierung für diese Sitzung aktivieren und bei der Fehlersuche helfen"
+ },
+ {
+  "en": "Enable the Connect plugin",
+  "de": "Plugin Connect aktivieren"
+ },
+ {
+  "en": "Enable the new first-run guide for agent setup and project selection.",
+  "de": "Den neuen Einstiegsleitfaden für die Agent-Einrichtung und Projektauswahl aktivieren."
+ },
+ {
+  "en": "Enable this plugin",
+  "de": "Dieses Plugin aktivieren"
+ },
+ {
+  "en": "Enter a valid email address.",
+  "de": "Gib eine gültige E-Mail-Adresse ein."
+ },
+ {
+  "en": "Enter your name",
+  "de": "Gib deinen Namen ein"
+ },
+ {
+  "en": "Environment archived",
+  "de": "Umgebung archiviert"
+ },
+ {
+  "en": "Environment update requires at least one field",
+  "de": "Für ein Update der Umgebung ist mindestens ein Feld nötig"
+ },
+ {
+  "en": "Environment variables settings",
+  "de": "Einstellungen für Umgebungsvariablen"
+ },
+ {
+  "en": "Environment: Project checkout",
+  "de": "Umgebung: Projekt-Checkout"
+ },
+ {
+  "en": "Environment: Working locally",
+  "de": "Umgebung: Lokal arbeiten"
+ },
+ {
+  "en": "Error event",
+  "de": "Fehlerereignis"
+ },
+ {
+  "en": "Even with main",
+  "de": "Gleichauf mit main"
+ },
+ {
+  "en": "Even with master",
+  "de": "Gleichauf mit master"
+ },
+ {
+  "en": "Every 10 min",
+  "de": "Alle 10 Minuten"
+ },
+ {
+  "en": "Every 15 min",
+  "de": "Alle 15 Minuten"
+ },
+ {
+  "en": "Every 5 min",
+  "de": "Alle 5 Minuten"
+ },
+ {
+  "en": "every free model",
+  "de": "alle kostenlosen Modelle"
+ },
+ {
+  "en": "Every free model",
+  "de": "Alle kostenlosen Modelle"
+ },
+ {
+  "en": "Every free model will be saved",
+  "de": "Alle kostenlosen Modelle werden gespeichert"
+ },
+ {
+  "en": "Everything after that message stays out of the handoff.",
+  "de": "Alles nach dieser Nachricht bleibt außerhalb der Übergabe."
+ },
+ {
+  "en": "Expand a one-liner and route it to the right project as a new thread.",
+  "de": "Einen Einzeiler ausarbeiten und als neuen Thread an das richtige Projekt leiten."
+ },
+ {
+  "en": "Expand queued messages",
+  "de": "Nachrichten in der Warteschlange ausklappen"
+ },
+ {
+  "en": "Expected commit action response.",
+  "de": "Antwort auf die Commit-Aktion erwartet."
+ },
+ {
+  "en": "Expected parsed prompt input",
+  "de": "Geparste Prompt-Eingabe erwartet"
+ },
+ {
+  "en": "Expected pull request draft action response.",
+  "de": "Antwort auf die Aktion „Pull Request als Entwurf“ erwartet."
+ },
+ {
+  "en": "Expected pull request merge action response.",
+  "de": "Antwort auf die Merge-Aktion des Pull Requests erwartet."
+ },
+ {
+  "en": "Expected pull request ready action response.",
+  "de": "Antwort auf die Aktion „Pull Request bereit“ erwartet."
+ },
+ {
+  "en": "Expected squash merge action response.",
+  "de": "Antwort auf die Squash-Merge-Aktion erwartet."
+ },
+ {
+  "en": "Explore plugin workshop",
+  "de": "Plugin-Werkstatt erkunden"
+ },
+ {
+  "en": "Explore project threads",
+  "de": "Projekt-Threads erkunden"
+ },
+ {
+  "en": "Explored",
+  "de": "Erkundet"
+ },
+ {
+  "en": "Explored 14 commits",
+  "de": "14 Commits erkundet"
+ },
+ {
+  "en": "Explored 3 files",
+  "de": "3 Dateien erkundet"
+ },
+ {
+  "en": "Explored 4 files",
+  "de": "4 Dateien erkundet"
+ },
+ {
+  "en": "Exploring",
+  "de": "Wird erkundet"
+ },
+ {
+  "en": "Extended",
+  "de": "Erweitert"
+ },
+ {
+  "en": "Extensions",
+  "de": "Erweiterungen"
+ },
+ {
+  "en": "Failed to archive thread and children",
+  "de": "Thread und Unterelemente konnten nicht archiviert werden"
+ },
+ {
+  "en": "Failed to archive thread and children.",
+  "de": "Thread und Unter-Threads konnten nicht archiviert werden."
+ },
+ {
+  "en": "Failed to delete plugin",
+  "de": "Plugin konnte nicht gelöscht werden"
+ },
+ {
+  "en": "Failed to fetch",
+  "de": "Abruf fehlgeschlagen"
+ },
+ {
+  "en": "Failed to queue message.",
+  "de": "Nachricht konnte nicht in die Warteschlange gestellt werden."
+ },
+ {
+  "en": "Failed to rename section.",
+  "de": "Abschnitt konnte nicht umbenannt werden."
+ },
+ {
+  "en": "Failed to reorder pinned threads.",
+  "de": "Angeheftete Threads konnten nicht umsortiert werden."
+ },
+ {
+  "en": "Failed to run environment action.",
+  "de": "Umgebungsaktion konnte nicht ausgeführt werden."
+ },
+ {
+  "en": "Failed to update environment.",
+  "de": "Umgebung konnte nicht aktualisiert werden."
+ },
+ {
+  "en": "Fast mode",
+  "de": "Schneller Modus"
+ },
+ {
+  "en": "Favorite Models",
+  "de": "Lieblingsmodelle"
+ },
+ {
+  "en": "Favorite Models settings",
+  "de": "Einstellungen für Lieblingsmodelle"
+ },
+ {
+  "en": "Fetching URL",
+  "de": "URL wird abgerufen"
+ },
+ {
+  "en": "File Preferences",
+  "de": "Dateieinstellungen"
+ },
+ {
+  "en": "file saves on machines are atomic, so a crash or full disk can't leave a half-written file, and updates and plugin downloads are checksum-verified.",
+  "de": "Dateien werden auf den Rechnern atomar gespeichert, sodass ein Absturz oder eine volle Festplatte keine halb geschriebene Datei hinterlassen kann, und Updates und Plugin-Downloads werden per Prüfsumme verifiziert."
+ },
+ {
+  "en": "File search results",
+  "de": "Dateisuchergebnisse"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "de": "Plugins nach Kategorie filtern: Alle Kategorien"
+ },
+ {
+  "en": "Filter the diff panel",
+  "de": "Diff-Bereich filtern"
+ },
+ {
+  "en": "Find repos touched in the last 30 days",
+  "de": "Repos finden, die in den letzten 30 Tagen bearbeitet wurden"
+ },
+ {
+  "en": "First-principles codebase simplification",
+  "de": "Vereinfachung der Codebasis nach ersten Prinzipien"
+ },
+ {
+  "en": "Fix auth bug",
+  "de": "Auth-Bug beheben"
+ },
+ {
+  "en": "Fix auth bug assigned to parent",
+  "de": "Auth-Bug beheben, dem übergeordneten Thread zugewiesen"
+ },
+ {
+  "en": "Fix CI on main",
+  "de": "CI auf main reparieren"
+ },
+ {
+  "en": "Fix copying a file-path link, which now gives a plain path, and inline code, which now stays inline code.",
+  "de": "Kopieren eines Dateipfad-Links ergibt jetzt einen einfachen Pfad, und Inline-Code bleibt beim Kopieren Inline-Code."
+ },
+ {
+  "en": "Fix failed plugin actions showing two error toasts.",
+  "de": "Fehlgeschlagene Plugin-Aktionen zeigen nicht mehr zwei Fehlermeldungen."
+ },
+ {
+  "en": "Fix find in page snapping back while a scrolled-up thread is streaming, and the timeline's scroll height being wrong after its hidden pane is shown again.",
+  "de": "„Auf Seite suchen“ springt nicht mehr zurück, während ein hochgescrollter Thread streamt, und die Scrollhöhe des Verlaufs stimmt wieder, nachdem sein ausgeblendeter Bereich erneut angezeigt wird."
+ },
+ {
+  "en": "Fix in new turn",
+  "de": "In neuer Runde beheben"
+ },
+ {
+  "en": "Fix the composer resetting when the window resizes across the compact breakpoint.",
+  "de": "Das Eingabefeld wird nicht mehr zurückgesetzt, wenn die Fenstergröße den kompakten Umbruchpunkt überschreitet."
+ },
+ {
+  "en": "Fix the desktop \"Show right panel\" button sometimes not responding.",
+  "de": "Die Desktop-Schaltfläche „Rechten Bereich anzeigen“ reagiert wieder zuverlässig."
+ },
+ {
+  "en": "Fix the plugin, then reload it.",
+  "de": "Korrigiere das Plugin und lade es dann neu."
+ },
+ {
+  "en": "Fix the voice waveform staying still with reduced motion on.",
+  "de": "Die Sprachwellenform bewegt sich jetzt auch bei reduzierter Bewegung."
+ },
+ {
+  "en": "Fixed by the service you picked",
+  "de": "Vom gewählten Dienst festgelegt"
+ },
+ {
+  "en": "Fixes and performance",
+  "de": "Fehlerbehebungen und Leistung"
+ },
+ {
+  "en": "Focus chat pane 1",
+  "de": "Chatbereich 1 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 1 in reading order.",
+  "de": "Chatbereich 1 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 2",
+  "de": "Chatbereich 2 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 2 in reading order.",
+  "de": "Chatbereich 2 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 3",
+  "de": "Chatbereich 3 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 3 in reading order.",
+  "de": "Chatbereich 3 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 4",
+  "de": "Chatbereich 4 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 4 in reading order.",
+  "de": "Chatbereich 4 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 5",
+  "de": "Chatbereich 5 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 5 in reading order.",
+  "de": "Chatbereich 5 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 6",
+  "de": "Chatbereich 6 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 6 in reading order.",
+  "de": "Chatbereich 6 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 7",
+  "de": "Chatbereich 7 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 7 in reading order.",
+  "de": "Chatbereich 7 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus chat pane 8",
+  "de": "Chatbereich 8 fokussieren"
+ },
+ {
+  "en": "Focus chat pane 8 in reading order.",
+  "de": "Chatbereich 8 in Lesereihenfolge fokussieren."
+ },
+ {
+  "en": "Focus the sidebar thread search.",
+  "de": "Die Thread-Suche in der Seitenleiste fokussieren."
+ },
+ {
+  "en": "Follow primary thread",
+  "de": "Dem Haupt-Thread folgen"
+ },
+ {
+  "en": "Follow-up started",
+  "de": "Nachfrage gestartet"
+ },
+ {
+  "en": "For plugin authors upgrading:",
+  "de": "Für Plugin-Autoren beim Upgrade:"
+ },
+ {
+  "en": "Fork grilling into a new bb skill",
+  "de": "grilling als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork handoff into a new bb skill",
+  "de": "handoff als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork implement into a new bb skill",
+  "de": "implement als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork it. Make it your own.",
+  "de": "Fork es. Mach es zu deinem."
+ },
+ {
+  "en": "Fork prototype into a new bb skill",
+  "de": "prototype als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork research into a new bb skill",
+  "de": "research als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork tdd into a new bb skill",
+  "de": "tdd als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork teach into a new bb skill",
+  "de": "teach als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork triage into a new bb skill",
+  "de": "triage als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork wayfinder into a new bb skill",
+  "de": "wayfinder als neuen bb-Skill forken"
+ },
+ {
+  "en": "Fork wizard into a new bb skill",
+  "de": "wizard als neuen bb-Skill forken"
+ },
+ {
+  "en": "Forked from …",
+  "de": "Geforkt von …"
+ },
+ {
+  "en": "Forms and timeline entries.",
+  "de": "Formulare und Verlaufseinträge."
+ },
+ {
+  "en": "Found the duplicate fetch. Two ways to fix it.",
+  "de": "Doppelten Abruf gefunden. Zwei Wege, ihn zu beheben."
+ },
+ {
+  "en": "free",
+  "de": "kostenlos"
+ },
+ {
+  "en": "Free models only (zero-priced)",
+  "de": "Nur kostenlose Modelle (Preis null)"
+ },
+ {
+  "en": "Free Models Router",
+  "de": "Free Models Router"
+ },
+ {
+  "en": "Free space",
+  "de": "Freier Speicher"
+ },
+ {
+  "en": "Free, open source, and local-first. Install in under a minute.",
+  "de": "Kostenlos, Open Source und local-first. In unter einer Minute installiert."
+ },
+ {
+  "en": "Frontend Parent",
+  "de": "Übergeordnetes Frontend"
+ },
+ {
+  "en": "Fully customizable.",
+  "de": "Vollständig anpassbar."
+ },
+ {
+  "en": "Fusion",
+  "de": "Fusion"
+ },
+ {
+  "en": "Generate a one-line session recap now",
+  "de": "Jetzt eine einzeilige Zusammenfassung der Sitzung erzeugen"
+ },
+ {
+  "en": "Generate a report analyzing your Claude Code sessions",
+  "de": "Einen Bericht mit einer Analyse deiner Claude-Code-Sitzungen erzeugen"
+ },
+ {
+  "en": "Get a tour of its capabilities",
+  "de": "Lass dir seine Möglichkeiten zeigen"
+ }
+]

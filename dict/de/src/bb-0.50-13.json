@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Running advisor_review",
+  "de": "advisor_review wird ausgeführt"
+ },
+ {
+  "en": "Running bash",
+  "de": "bash wird ausgeführt"
+ },
+ {
+  "en": "Running tool Read shell",
+  "de": "Tool Read shell wird ausgeführt"
+ },
+ {
+  "en": "Running tool: run_command",
+  "de": "Tool wird ausgeführt: run_command"
+ },
+ {
+  "en": "Running tool: schedule",
+  "de": "Tool wird ausgeführt: schedule"
+ },
+ {
+  "en": "Running tool: search_web",
+  "de": "Tool wird ausgeführt: search_web"
+ },
+ {
+  "en": "Safer files and updates:",
+  "de": "Sicherere Dateien und Updates:"
+ },
+ {
+  "en": "Save anyway",
+  "de": "Trotzdem speichern"
+ },
+ {
+  "en": "Save drafts.",
+  "de": "Entwürfe speichern."
+ },
+ {
+  "en": "Save multiple servers.",
+  "de": "Mehrere Server speichern."
+ },
+ {
+  "en": "Save settings",
+  "de": "Einstellungen speichern"
+ },
+ {
+  "en": "Saved as",
+  "de": "Gespeichert als"
+ },
+ {
+  "en": "Saving overwrites the edits made outside bb.",
+  "de": "Beim Speichern werden die außerhalb von bb gemachten Änderungen überschrieben."
+ },
+ {
+  "en": "Saving plugin settings failed",
+  "de": "Plugin-Einstellungen konnten nicht gespeichert werden"
+ },
+ {
+  "en": "scan to open on another device",
+  "de": "scannen, um es auf einem anderen Gerät zu öffnen"
+ },
+ {
+  "en": "Schedule or manage recurring and one-shot BB agent or script automations.",
+  "de": "Wiederkehrende und einmalige Automatisierungen von BB-Agents oder Skripten planen oder verwalten."
+ },
+ {
+  "en": "Search my home directory (max depth 3) for git repositories touched in the last 30 days and import only those projects into bb using the cli",
+  "de": "Durchsuche mein Home-Verzeichnis (maximale Tiefe 3) nach Git-Repositorys, die in den letzten 30 Tagen bearbeitet wurden, und importiere nur diese Projekte mit der CLI in bb"
+ },
+ {
+  "en": "Search threads (Ctrl + K)",
+  "de": "Threads suchen (Ctrl + K)"
+ },
+ {
+  "en": "Search threads options",
+  "de": "Optionen der Thread-Suche"
+ },
+ {
+  "en": "Searched for ^[+-]",
+  "de": "Gesucht nach ^[+-]"
+ },
+ {
+  "en": "Searched for src=\"[\"^]+",
+  "de": "Gesucht nach src=\"[\"^]+"
+ },
+ {
+  "en": "Searched for test",
+  "de": "Gesucht nach test"
+ },
+ {
+  "en": "Searched for y",
+  "de": "Gesucht nach y"
+ },
+ {
+  "en": "Searching threads...",
+  "de": "Threads werden durchsucht…"
+ },
+ {
+  "en": "Secrets plugin details",
+  "de": "Details zum Plugin Secrets"
+ },
+ {
+  "en": "Security Guidance",
+  "de": "Security Guidance"
+ },
+ {
+  "en": "Security Guidance plugin details",
+  "de": "Details zum Plugin Security Guidance"
+ },
+ {
+  "en": "Security Guidance settings",
+  "de": "Einstellungen von Security Guidance"
+ },
+ {
+  "en": "See all",
+  "de": "Alle ansehen"
+ },
+ {
+  "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
+  "de": "Zeigt, was auf dem Host des bb-Servers Speicherplatz belegt, mit Aufschlüsselung nach Verzeichnis."
+ },
+ {
+  "en": "Select all free",
+  "de": "Alle kostenlosen auswählen"
+ },
+ {
+  "en": "Select all listed",
+  "de": "Alle aufgeführten auswählen"
+ },
+ {
+  "en": "Select multiple sidebar threads",
+  "de": "Mehrere Threads in der Seitenleiste auswählen"
+ },
+ {
+  "en": "Select multiple sidebar threads:",
+  "de": "Mehrere Threads in der Seitenleiste auswählen:"
+ },
+ {
+  "en": "Selected microphone is unavailable.",
+  "de": "Das ausgewählte Mikrofon ist nicht verfügbar."
+ },
+ {
+  "en": "Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update.",
+  "de": "Änderungen am Verlauf eines geöffneten Threads über die Live-Verbindung senden, statt nach jedem Update das neueste Fenster neu zu laden."
+ },
+ {
+  "en": "Sent to Agent",
+  "de": "An den Agent gesendet"
+ },
+ {
+  "en": "Sent to the agent just now",
+  "de": "Gerade eben an den Agent gesendet"
+ },
+ {
+  "en": "Sentry triage is re-running tests; LIN-482 is verifying.",
+  "de": "Die Sentry-Triage führt die Tests erneut aus; LIN-482 wird verifiziert."
+ },
+ {
+  "en": "Server profiles",
+  "de": "Serverprofile"
+ },
+ {
+  "en": "Server Switcher",
+  "de": "Server Switcher"
+ },
+ {
+  "en": "Service URL",
+  "de": "Dienst-URL"
+ },
+ {
+  "en": "Session Mode: build",
+  "de": "Sitzungsmodus: build"
+ },
+ {
+  "en": "Session Mode: Bypass Permissions",
+  "de": "Sitzungsmodus: Berechtigungen umgehen"
+ },
+ {
+  "en": "Session Mode: Code",
+  "de": "Sitzungsmodus: Code"
+ },
+ {
+  "en": "Set a goal — keep working until the condition is met",
+  "de": "Ziel setzen – weiterarbeiten, bis die Bedingung erfüllt ist"
+ },
+ {
+  "en": "Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins.",
+  "de": "Lege den Standard-Agent und seine Reihenfolge in den Anbieterauswahlen fest. Jeden Anbieter konfigurierst du auf seiner Plugin-Seite unter Plugins."
+ },
+ {
+  "en": "Set up a project on it →",
+  "de": "Ein Projekt darauf einrichten →"
+ },
+ {
+  "en": "Set up remote access",
+  "de": "Fernzugriff einrichten"
+ },
+ {
+  "en": "Set up remote access first, then come back here to get a pairing command that works from anywhere.",
+  "de": "Richte zuerst den Fernzugriff ein und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert."
+ },
+ {
+  "en": "setting to keep being asked about",
+  "de": "-Einstellung, um weiterhin gefragt zu werden bei"
+ },
+ {
+  "en": "Settings (⌘ ,)",
+  "de": "Einstellungen (⌘ ,)"
+ },
+ {
+  "en": "Settings (Ctrl + ,)",
+  "de": "Einstellungen (Ctrl + ,)"
+ },
+ {
+  "en": "Shared diff and syntax-highlighting code loads only for plugins that use it.",
+  "de": "Gemeinsamer Code für Diffs und Syntaxhervorhebung wird nur für Plugins geladen, die ihn verwenden."
+ },
+ {
+  "en": "Shared in-flight promise",
+  "de": "Gemeinsames laufendes Promise"
+ },
+ {
+  "en": "Ship task delegation",
+  "de": "Aufgabendelegation ausliefern"
+ },
+ {
+  "en": "Ship the release",
+  "de": "Das Release ausliefern"
+ },
+ {
+  "en": "Short TTL cache",
+  "de": "Cache mit kurzer TTL"
+ },
+ {
+  "en": "Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine.",
+  "de": "Kurzlebige Kopplungscodes und ein Audit-Protokoll der Kontoaktionen, etwa beim Registrieren oder Widerrufen eines Rechners."
+ },
+ {
+  "en": "Should fix",
+  "de": "Sollte behoben werden"
+ },
+ {
+  "en": "Show again",
+  "de": "Wieder anzeigen"
+ },
+ {
+  "en": "Show changes",
+  "de": "Änderungen anzeigen"
+ },
+ {
+  "en": "Show current context usage",
+  "de": "Aktuelle Kontextnutzung anzeigen"
+ },
+ {
+  "en": "Show diff panel",
+  "de": "Diff-Bereich anzeigen"
+ },
+ {
+  "en": "Show diff panel (⌘ D)",
+  "de": "Diff-Bereich anzeigen (⌘ D)"
+ },
+ {
+  "en": "Show diff panel (Ctrl + D)",
+  "de": "Diff-Bereich anzeigen (Ctrl + D)"
+ },
+ {
+  "en": "Show full diff",
+  "de": "Vollständigen Diff anzeigen"
+ },
+ {
+  "en": "Show in sidebar",
+  "de": "In der Seitenleiste anzeigen"
+ },
+ {
+  "en": "Show N more",
+  "de": "N weitere anzeigen"
+ },
+ {
+  "en": "Show QR for phone",
+  "de": "QR-Code fürs Handy anzeigen"
+ },
+ {
+  "en": "Show queued messages",
+  "de": "Nachrichten in der Warteschlange anzeigen"
+ },
+ {
+  "en": "Show raw provider events bb does not recognize. Development builds always show these events.",
+  "de": "Rohe Anbieter-Ereignisse anzeigen, die bb nicht erkennt. Entwicklungs-Builds zeigen diese Ereignisse immer."
+ },
+ {
+  "en": "Show right panel (⌘ J)",
+  "de": "Rechten Bereich anzeigen (⌘ J)"
+ },
+ {
+  "en": "Show right panel (Ctrl + J)",
+  "de": "Rechten Bereich anzeigen (Ctrl + J)"
+ },
+ {
+  "en": "Show session cost, plan usage, and what's contributing to your limits",
+  "de": "Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen"
+ },
+ {
+  "en": "Show the branch's GitHub pull request in the Info tab",
+  "de": "Den GitHub-Pull-Request des Branches im Tab „Info“ anzeigen"
+ },
+ {
+  "en": "Show the chat count next to a project",
+  "de": "Anzahl der Chats neben einem Projekt anzeigen"
+ },
+ {
+  "en": "Show the git branch in a row",
+  "de": "Git-Branch in einer Zeile anzeigen"
+ },
+ {
+  "en": "Show the latest release notes as a compact preview on the Updates page.",
+  "de": "Die neuesten Release Notes als kompakte Vorschau auf der Seite „Updates“ anzeigen."
+ },
+ {
+  "en": "Show the reviewer's work",
+  "de": "Arbeit des Reviewers anzeigen"
+ },
+ {
+  "en": "Show thread info panel",
+  "de": "Thread-Info-Bereich anzeigen"
+ },
+ {
+  "en": "Show unhandled provider events",
+  "de": "Unbehandelte Anbieter-Ereignisse anzeigen"
+ },
+ {
+  "en": "Show which loaded skills are unused and costing context",
+  "de": "Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten"
+ },
+ {
+  "en": "Showing cached catalog results because the latest search failed.",
+  "de": "Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist."
+ },
+ {
+  "en": "Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer.",
+  "de": "Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld."
+ },
+ {
+  "en": "Side chat of",
+  "de": "Nebenchat von"
+ },
+ {
+  "en": "Side chat of …",
+  "de": "Nebenchat von …"
+ },
+ {
+  "en": "Side chat plugin details",
+  "de": "Details zum Plugin Side chat"
+ },
+ {
+  "en": "Sidebar Collapse",
+  "de": "Sidebar Collapse"
+ },
+ {
+  "en": "Sidebar Collapse settings",
+  "de": "Einstellungen von Sidebar Collapse"
+ },
+ {
+  "en": "Sidebar display options",
+  "de": "Anzeigeoptionen der Seitenleiste"
+ },
+ {
+  "en": "Sidebar plugin crashed",
+  "de": "Plugin der Seitenleiste ist abgestürzt"
+ },
+ {
+  "en": "Sign in with email",
+  "de": "Mit E-Mail anmelden"
+ },
+ {
+  "en": "Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use.",
+  "de": "Dieses bb mit bb account bei seinem getbb.app-Konto an- oder abmelden und prüfen, welches Konto Fernzugriff und gehostete Dienste verwenden."
+ },
+ {
+  "en": "Singleton context-management group has no message",
+  "de": "Die Singleton-Gruppe der Kontextverwaltung hat keine Nachricht"
+ },
+ {
+  "en": "Skills options",
+  "de": "Skill-Optionen"
+ },
+ {
+  "en": "slash command and skill lists come from a cache instead of waiting on the machine for each new thread.",
+  "de": "Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten."
+ },
+ {
+  "en": "Smart skill index compaction — usage-ranked, budget-capped skill lists.",
+  "de": "Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze."
+ },
+ {
+  "en": "Snappier UI:",
+  "de": "Flottere Oberfläche:"
+ },
+ {
+  "en": "Some ticked models are in no catalogue seen here. They will be saved by name only.",
+  "de": "Einige angehakte Modelle stehen in keinem hier bekannten Katalog. Diese werden nur mit ihrem Namen gespeichert."
+ },
+ {
+  "en": "Something went wrong. Try again.",
+  "de": "Etwas ist schiefgelaufen. Versuche es erneut."
+ },
+ {
+  "en": "Sort: Automation name, ascending",
+  "de": "Sortierung: Name der Automatisierung, aufsteigend"
+ },
+ {
+  "en": "Sort: Plugin name, ascending",
+  "de": "Sortierung: Plugin-Name, aufsteigend"
+ },
+ {
+  "en": "Source actions",
+  "de": "Quellaktionen"
+ },
+ {
+  "en": "spawn a thread to fix the failing CI on main",
+  "de": "starte einen Thread, um das fehlschlagende CI auf main zu reparieren"
+ },
+ {
+  "en": "Spawned 1 worker",
+  "de": "1 Worker gestartet"
+ },
+ {
+  "en": "Spawned 2 workers",
+  "de": "2 Worker gestartet"
+ },
+ {
+  "en": "Spawned a subagent:",
+  "de": "Subagent gestartet:"
+ },
+ {
+  "en": "Speak settings",
+  "de": "Einstellungen für Sprachausgabe"
+ },
+ {
+  "en": "Special Case Handling",
+  "de": "Behandlung von Sonderfällen"
+ },
+ {
+  "en": "Split diff view",
+  "de": "Geteilte Diff-Ansicht"
+ },
+ {
+  "en": "Squash merge completed",
+  "de": "Squash-Merge abgeschlossen"
+ },
+ {
+  "en": "Squash merge failed",
+  "de": "Squash-Merge fehlgeschlagen"
+ },
+ {
+  "en": "Squash merge queued",
+  "de": "Squash-Merge in der Warteschlange"
+ },
+ {
+  "en": "Squash merge requires a local target branch.",
+  "de": "Ein Squash-Merge braucht einen lokalen Ziel-Branch."
+ },
+ {
+  "en": "Squash merge requires an existing local target branch.",
+  "de": "Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch."
+ },
+ {
+  "en": "Squash merge this branch into the selected merge base.",
+  "de": "Diesen Branch per Squash in die gewählte Merge-Basis mergen."
+ },
+ {
+  "en": "Squash merging",
+  "de": "Squash-Merge läuft"
+ },
+ {
+  "en": "Stacked diff view",
+  "de": "Gestapelte Diff-Ansicht"
+ },
+ {
+  "en": "Start a corrective turn now, or it will be shared with the agent on your next message.",
+  "de": "Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben."
+ },
+ {
+  "en": "Start a new conversation",
+  "de": "Neue Unterhaltung beginnen"
+ },
+ {
+  "en": "Start a new thread",
+  "de": "Neuen Thread starten"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "de": "Frischen Kontext in diesem Thread beginnen"
+ },
+ {
+  "en": "Start on LIN-482",
+  "de": "Mit LIN-482 anfangen"
+ },
+ {
+  "en": "Starting terminal...",
+  "de": "Terminal wird gestartet…"
+ },
+ {
+  "en": "Stay in the loop.",
+  "de": "Bleib auf dem Laufenden."
+ },
+ {
+  "en": "Steer current run (Enter)",
+  "de": "Aktuellen Lauf lenken (Enter)"
+ },
+ {
+  "en": "Steer running threads on Enter",
+  "de": "Laufende Threads mit Enter lenken"
+ },
+ {
+  "en": "Stop and transcribe recording",
+  "de": "Aufnahme stoppen und transkribieren"
+ },
+ {
+  "en": "Stop. That last message did not land: re-pitch it.",
+  "de": "Stopp. Die letzte Nachricht ist nicht angekommen: formuliere sie neu."
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "de": "Gestoppt – Host-Daemon neu gestartet"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "de": "Gestoppt – die Runde beim Anbieter reagierte nicht mehr"
+ },
+ {
+  "en": "Stopped manually",
+  "de": "Manuell gestoppt"
+ },
+ {
+  "en": "Stopping run...",
+  "de": "Lauf wird gestoppt…"
+ },
+ {
+  "en": "Stopping thread...",
+  "de": "Thread wird gestoppt…"
+ },
+ {
+  "en": "Storage & retention (Experimental) finds and removes worktrees created outside bb, also with",
+  "de": "Storage & retention (Experimental) findet und entfernt Worktrees, die außerhalb von bb erstellt wurden, auch mit"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "de": "Wiederholungen für strukturierte Ausgabe erschöpft"
+ },
+ {
+  "en": "Swept 4 active threads",
+  "de": "4 aktive Threads durchgesehen"
+ },
+ {
+  "en": "Switch changed files bucket",
+  "de": "Gruppe der geänderten Dateien wechseln"
+ },
+ {
+  "en": "Switch server",
+  "de": "Server wechseln"
+ },
+ {
+  "en": "Switch to",
+  "de": "Wechseln zu"
+ },
+ {
+  "en": "System error",
+  "de": "Systemfehler"
+ },
+ {
+  "en": "System prompt",
+  "de": "System-Prompt"
+ },
+ {
+  "en": "Tasks panel options",
+  "de": "Optionen des Aufgabenbereichs"
+ },
+ {
+  "en": "Tasks plugin details",
+  "de": "Details zum Plugin Tasks"
+ },
+ {
+  "en": "Tasks Pro",
+  "de": "Tasks Pro"
+ },
+ {
+  "en": "Tasks Pro panel options",
+  "de": "Optionen des Bereichs Tasks Pro"
+ },
+ {
+  "en": "Teach bb to …",
+  "de": "bb beibringen, …"
+ },
+ {
+  "en": "Teach the user a new skill or concept, within this workspace.",
+  "de": "Dem Nutzer in diesem Arbeitsbereich einen neuen Skill oder ein neues Konzept beibringen."
+ },
+ {
+  "en": "Team",
+  "de": "Team"
+ }
+]

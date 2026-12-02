@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Workspace is still starting.",
+  "de": "Der Arbeitsbereich wird noch gestartet."
+ },
+ {
+  "en": "Workspace is unavailable.",
+  "de": "Der Arbeitsbereich ist nicht verfügbar."
+ },
+ {
+  "en": "Workspace no longer exists.",
+  "de": "Der Arbeitsbereich existiert nicht mehr."
+ },
+ {
+  "en": "Workspace setup failed.",
+  "de": "Einrichtung des Arbeitsbereichs fehlgeschlagen."
+ },
+ {
+  "en": "Workspace unavailable",
+  "de": "Arbeitsbereich nicht verfügbar"
+ },
+ {
+  "en": "Environment not found",
+  "de": "Umgebung nicht gefunden"
+ },
+ {
+  "en": "Dismiss",
+  "de": "Schließen"
+ },
+ {
+  "en": "Customize navigation",
+  "de": "Navigation anpassen"
+ },
+ {
+  "en": "More",
+  "de": "Mehr"
+ },
+ {
+  "en": "Browser",
+  "de": "Browser"
+ },
+ {
+  "en": "Complete the required settings.",
+  "de": "Fülle die erforderlichen Einstellungen aus."
+ },
+ {
+  "en": "Needs configuration",
+  "de": "Konfiguration erforderlich"
+ },
+ {
+  "en": "New thread",
+  "de": "Neuer Thread"
+ },
+ {
+  "en": "Quick palette",
+  "de": "Schnellpalette"
+ },
+ {
+  "en": "Search commands",
+  "de": "Befehle suchen"
+ },
+ {
+  "en": "Search threads",
+  "de": "Threads suchen"
+ },
+ {
+  "en": "Sidebar",
+  "de": "Seitenleiste"
+ },
+ {
+  "en": "Storage",
+  "de": "Speicher"
+ },
+ {
+  "en": "Mixed",
+  "de": "Gemischt"
+ },
+ {
+  "en": "Starting",
+  "de": "Wird gestartet"
+ },
+ {
+  "en": "Today",
+  "de": "Heute"
+ },
+ {
+  "en": "Info",
+  "de": "Info"
+ },
+ {
+  "en": "Yesterday",
+  "de": "Gestern"
+ },
+ {
+  "en": "A section with this name already exists.",
+  "de": "Ein Abschnitt mit diesem Namen existiert bereits."
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "de": "Der Name konnte nicht gespeichert werden. Versuche es erneut."
+ },
+ {
+  "en": "Failed to remove project.",
+  "de": "Projekt konnte nicht entfernt werden."
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "de": "Thread konnte nicht gelöst werden."
+ },
+ {
+  "en": "Loading sidebar navigation",
+  "de": "Navigation der Seitenleiste wird geladen"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "de": "Der Name darf nicht leer sein."
+ },
+ {
+  "en": "New thread in environment",
+  "de": "Neuer Thread in der Umgebung"
+ },
+ {
+  "en": "Project settings",
+  "de": "Projekteinstellungen"
+ },
+ {
+  "en": "This item no longer exists.",
+  "de": "Dieses Element existiert nicht mehr."
+ },
+ {
+  "en": "Thread name",
+  "de": "Thread-Name"
+ },
+ {
+  "en": "You do not have permission to rename this item.",
+  "de": "Du darfst dieses Element nicht umbenennen."
+ },
+ {
+  "en": "Installed plugins",
+  "de": "Installierte Plugins"
+ },
+ {
+  "en": "Attachment",
+  "de": "Anhang"
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "de": "Benachrichtigungen an den übergeordneten Thread konnten nicht geändert werden."
+ },
+ {
+  "en": "Failed to create thread",
+  "de": "Thread konnte nicht erstellt werden"
+ },
+ {
+  "en": "Failed to group queued messages",
+  "de": "Nachrichten in der Warteschlange konnten nicht gruppiert werden"
+ },
+ {
+  "en": "Failed to load thread storage",
+  "de": "Thread-Speicher konnte nicht geladen werden"
+ },
+ {
+  "en": "Failed to queue message",
+  "de": "Nachricht konnte nicht in die Warteschlange gestellt werden"
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "de": "Nachricht in der Warteschlange konnte nicht verschoben werden"
+ },
+ {
+  "en": "Failed to send message",
+  "de": "Nachricht konnte nicht gesendet werden"
+ },
+ {
+  "en": "Failed to send queued message",
+  "de": "Nachricht aus der Warteschlange konnte nicht gesendet werden"
+ },
+ {
+  "en": "Failed to update queued message",
+  "de": "Nachricht in der Warteschlange konnte nicht aktualisiert werden"
+ },
+ {
+  "en": "Next question",
+  "de": "Nächste Frage"
+ },
+ {
+  "en": "Notify parent",
+  "de": "Übergeordneten Thread benachrichtigen"
+ },
+ {
+  "en": "Previous question",
+  "de": "Vorherige Frage"
+ },
+ {
+  "en": "Request failed",
+  "de": "Anfrage fehlgeschlagen"
+ },
+ {
+  "en": "Unarchive",
+  "de": "Aus dem Archiv holen"
+ },
+ {
+  "en": "Zoom in",
+  "de": "Vergrößern"
+ },
+ {
+  "en": "Zoom out",
+  "de": "Verkleinern"
+ },
+ {
+  "en": "Saving name",
+  "de": "Name wird gespeichert"
+ },
+ {
+  "en": "— nothing was checked, so this is not an approval.",
+  "de": "– es wurde nichts geprüft, also ist das keine Freigabe."
+ },
+ {
+  "en": ", and",
+  "de": ", und"
+ },
+ {
+  "en": ", and bb's own processes use your shell's proxy settings and the system's certificates.",
+  "de": ", und bbs eigene Prozesse verwenden die Proxy-Einstellungen deiner Shell und die Zertifikate des Systems."
+ },
+ {
+  "en": ", and header thread actions replace",
+  "de": ", und Thread-Aktionen in der Kopfzeile ersetzen"
+ },
+ {
+  "en": ", and Ratul Sarna.",
+  "de": ", und Ratul Sarna."
+ },
+ {
+  "en": ", and removes worktrees in the background.",
+  "de": ", und entfernt Worktrees im Hintergrund."
+ },
+ {
+  "en": ", as it did before 0.47.0. Turn on the new",
+  "de": ", wie vor 0.47.0. Aktiviere die neue"
+ },
+ {
+  "en": ": Loading models...",
+  "de": ": Modelle werden geladen…"
+ },
+ {
+  "en": ". SDK RPC calls also accept an abort signal.",
+  "de": ". SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal."
+ },
+ {
+  "en": ". The old \"Show Git changes and Commit button\" setting is now",
+  "de": ". Die alte Einstellung „Show Git changes and Commit button“ ist jetzt"
+ },
+ {
+  "en": ". The old members keep working, and the plugin build warns with the replacement.",
+  "de": ". Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz."
+ },
+ {
+  "en": ".markdown files",
+  "de": ".markdown-Dateien"
+ },
+ {
+  "en": ".md files",
+  "de": ".md-Dateien"
+ },
+ {
+  "en": ".mdx files",
+  "de": ".mdx-Dateien"
+ },
+ {
+  "en": ".pdf files",
+  "de": ".pdf-Dateien"
+ },
+ {
+  "en": "(empty message)",
+  "de": "(leere Nachricht)"
+ },
+ {
+  "en": "(Git) and",
+  "de": "(Git) und"
+ },
+ {
+  "en": "(GitHub PR Status), and your saved choice carries over to both.",
+  "de": "(GitHub PR Status), und deine gespeicherte Auswahl gilt für beide."
+ },
+ {
+  "en": ") replaces",
+  "de": ") ersetzt"
+ },
+ {
+  "en": "🧠 Extended",
+  "de": "🧠 Erweitert"
+ },
+ {
+  "en": "1 machine, all in sync",
+  "de": "1 Rechner, alles synchron"
+ },
+ {
+  "en": "1 project",
+  "de": "1 Projekt"
+ },
+ {
+  "en": "1–10 of 13",
+  "de": "1–10 von 13"
+ },
+ {
+  "en": "13 projects",
+  "de": "13 Projekte"
+ },
+ {
+  "en": "14 user-facing commits since yesterday. Grouped them by area.",
+  "de": "14 nutzerrelevante Commits seit gestern. Nach Bereich gruppiert."
+ },
+ {
+  "en": "20 min past the hour",
+  "de": "20 Min. nach der vollen Stunde"
+ },
+ {
+  "en": "20 min past the hour, every 2 hours",
+  "de": "20 Min. nach der vollen Stunde, alle 2 Stunden"
+ },
+ {
+  "en": "30 minutes",
+  "de": "30 Minuten"
+ },
+ {
+  "en": "40 min past the hour",
+  "de": "40 Min. nach der vollen Stunde"
+ },
+ {
+  "en": "A changed service URL must be tested before it can be saved.",
+  "de": "Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann."
+ },
+ {
+  "en": "A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal.",
+  "de": "Eine dunkle Palette der Monokai-Familie für bb: eine Bedeutung pro Farbton, eine einzige Textabstufung und ein passendes Terminal."
+ },
+ {
+  "en": "A persistent second-model reviewer for bb coding threads.",
+  "de": "Ein dauerhafter Reviewer mit einem zweiten Modell für Coding-Threads in bb."
+ },
+ {
+  "en": "A persistent telemetry opt-out is available in settings.",
+  "de": "In den Einstellungen kannst du Telemetrie dauerhaft deaktivieren."
+ },
+ {
+  "en": "A quality and performance release: bb loads faster, sends far less over the wire, uses less CPU and memory on your machines, and fixes a long list of rough edges.",
+  "de": "Ein Release für Qualität und Leistung: bb lädt schneller, überträgt viel weniger Daten, braucht weniger CPU und Arbeitsspeicher auf deinen Rechnern und behebt eine lange Liste von Ecken und Kanten."
+ },
+ {
+  "en": "A review is already running.",
+  "de": "Ein Review läuft bereits."
+ },
+ {
+  "en": "A review is running right now. Nothing has been checked yet.",
+  "de": "Gerade läuft ein Review. Bisher wurde nichts geprüft."
+ },
+ {
+  "en": "A searchable picker separates machine selection from environment selection for projects with several machines.",
+  "de": "Eine durchsuchbare Auswahl trennt bei Projekten mit mehreren Rechnern die Wahl des Rechners von der Wahl der Umgebung."
+ },
+ {
+  "en": "A small suggestion. Safe to ignore.",
+  "de": "Ein kleiner Vorschlag. Kann ignoriert werden."
+ },
+ {
+  "en": "About",
+  "de": "Über"
+ },
+ {
+  "en": "Accounts and usage.",
+  "de": "Konten und Nutzung."
+ },
+ {
+  "en": "ACP providers plugin details",
+  "de": "Details zum Plugin ACP providers"
+ },
+ {
+  "en": "ACP providers settings",
+  "de": "Einstellungen der ACP-Anbieter"
+ },
+ {
+  "en": "Active child thread:",
+  "de": "Aktiver Unter-Thread:"
+ },
+ {
+  "en": "Adaptive",
+  "de": "Adaptiv"
+ },
+ {
+  "en": "Add a bb",
+  "de": "bb hinzufügen"
+ },
+ {
+  "en": "Add a task management system",
+  "de": "Aufgabenverwaltung hinzufügen"
+ },
+ {
+  "en": "Add integration tests",
+  "de": "Integrationstests hinzufügen"
+ },
+ {
+  "en": "Add label filters",
+  "de": "Label-Filter hinzufügen"
+ },
+ {
+  "en": "Add machine",
+  "de": "Rechner hinzufügen"
+ },
+ {
+  "en": "Add machines from bb Settings → Machines.",
+  "de": "Rechner fügst du in bb unter Einstellungen → Rechner hinzu."
+ },
+ {
+  "en": "Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title.",
+  "de": "Fügt im Menü Anordnen → Zeilen der integrierten Thread-Liste „Metadaten“ hinzu. Ist der Eintrag aktiviert, können Plugins Details wie den Pull Request eines Threads in einer zweiten Zeile unter seinem Titel anzeigen."
+ },
+ {
+  "en": "Add Mobile apps to footer",
+  "de": "„Mobile Apps“ zur Fußzeile hinzufügen"
+ },
+ {
+  "en": "Add on a machine",
+  "de": "Auf einem Rechner hinzufügen"
+ },
+ {
+  "en": "Add provider",
+  "de": "Anbieter hinzufügen"
+ },
+ {
+  "en": "Add Report a bug to footer",
+  "de": "„Fehler melden“ zur Fußzeile hinzufügen"
+ },
+ {
+  "en": "Add the required configuration, then reload the plugin.",
+  "de": "Füge die erforderliche Konfiguration hinzu und lade das Plugin dann neu."
+ },
+ {
+  "en": "Add to chat inserts a quote here",
+  "de": "„Zum Chat hinzufügen“ fügt hier ein Zitat ein"
+ },
+ {
+  "en": "Added a case for an empty cart with an active promo.",
+  "de": "Fall für einen leeren Warenkorb mit aktivem Rabattcode ergänzt."
+ },
+ {
+  "en": "Added the debounce and a test. Verifying.",
+  "de": "Debounce und einen Test ergänzt. Wird geprüft."
+ },
+ {
+  "en": "Address",
+  "de": "Adresse"
+ },
+ {
+  "en": "Adds an action to the app sidebar.",
+  "de": "Fügt der Seitenleiste der App eine Aktion hinzu."
+ },
+ {
+  "en": "Adopt agent session",
+  "de": "Agent-Sitzung übernehmen"
+ },
+ {
+  "en": "Advisor actions",
+  "de": "Advisor-Aktionen"
+ },
+ {
+  "en": "Advisor model by machine",
+  "de": "Advisor-Modell pro Rechner"
+ },
+ {
+  "en": "Advisor plugin details",
+  "de": "Details zum Plugin Advisor"
+ },
+ {
+  "en": "Advisor reviewed your last turn",
+  "de": "Advisor hat deine letzte Runde geprüft"
+ },
+ {
+  "en": "Advisor status unavailable — any pending review will still be sent to the agent. (",
+  "de": "Advisor-Status nicht verfügbar – ein ausstehendes Review wird trotzdem an den Agent gesendet. ("
+ },
+ {
+  "en": "Advisor verdict",
+  "de": "Urteil von Advisor"
+ },
+ {
+  "en": "Advisor will review when the current agent turn has a completed answer.",
+  "de": "Advisor prüft, sobald die aktuelle Runde des Agents eine fertige Antwort hat."
+ },
+ {
+  "en": "Advisor will review when this agent turn completes.",
+  "de": "Advisor prüft, sobald diese Runde des Agents abgeschlossen ist."
+ },
+ {
+  "en": "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
+  "de": "Advisor: Keine Probleme. none Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden."
+ },
+ {
+  "en": "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
+  "de": "Advisor: Sollte behoben werden. Warnungen in der Seitenleiste und Zähler für destruktive Aktionen sind jetzt nicht mehr von Erfolgszählern zu unterscheiden. Advisor hat ein echtes Problem gefunden, das behoben werden sollte, aber nicht blockiert."
+ },
+ {
+  "en": "Agent Proxy plugin details",
+  "de": "Details zum Plugin Agent Proxy"
+ },
+ {
+  "en": "Agent tool",
+  "de": "Agent-Tool"
+ },
+ {
+  "en": "Agent usage limits",
+  "de": "Nutzungslimits der Agents"
+ },
+ {
+  "en": "Agents:",
+  "de": "Agents:"
+ },
+ {
+  "en": "Alerts",
+  "de": "Warnungen"
+ },
+ {
+  "en": "All green. The null",
+  "de": "Alles grün. Der Wert null"
+ },
+ {
+  "en": "All plugins are up to date",
+  "de": "Alle Plugins sind aktuell"
+ },
+ {
+  "en": "All Threads",
+  "de": "Alle Threads"
+ },
+ {
+  "en": "Already registered?",
+  "de": "Bereits registriert?"
+ },
+ {
+  "en": "Always show chats waiting for you",
+  "de": "Chats, die auf dich warten, immer anzeigen"
+ },
+ {
+  "en": "An active promo on an empty",
+  "de": "Ein aktiver Rabattcode auf einen leeren"
+ },
+ {
+  "en": "Another machine cannot use this address.",
+  "de": "Ein anderer Rechner kann diese Adresse nicht verwenden."
+ },
+ {
+  "en": "Another supported API endpoint.",
+  "de": "Ein anderer unterstützter API-Endpunkt."
+ },
+ {
+  "en": "Antigravity (agy): Loading models...",
+  "de": "Antigravity (agy): Modelle werden geladen…"
+ },
+ {
+  "en": "Antigravity provider",
+  "de": "Antigravity-Anbieter"
+ },
+ {
+  "en": "Antigravity provider settings",
+  "de": "Einstellungen des Antigravity-Anbieters"
+ },
+ {
+  "en": "Anything can kick off work.",
+  "de": "Alles Mögliche kann Arbeit anstoßen."
+ },
+ {
+  "en": "Anything need me?",
+  "de": "Braucht mich etwas?"
+ },
+ {
+  "en": "API format",
+  "de": "API-Format"
+ },
+ {
+  "en": "App links:",
+  "de": "App-Links:"
+ },
+ {
+  "en": "App surface",
+  "de": "App-Oberfläche"
+ },
+ {
+  "en": "Approved",
+  "de": "Freigegeben"
+ },
+ {
+  "en": "Archive worktree",
+  "de": "Worktree archivieren"
+ },
+ {
+  "en": "Archived 1 thread",
+  "de": "1 Thread archiviert"
+ },
+ {
+  "en": "Archived threads settings",
+  "de": "Einstellungen für archivierte Threads"
+ }
+]

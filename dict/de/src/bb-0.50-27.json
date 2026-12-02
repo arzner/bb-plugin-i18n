@@ -1,0 +1,602 @@
+[
+ {
+  "en": "Docs",
+  "de": "Dokumentation"
+ },
+ {
+  "en": "Drafts",
+  "de": "Entwürfe"
+ },
+ {
+  "en": "Save a composer draft as a manually sent queued message.",
+  "de": "Einen Entwurf aus dem Eingabefeld als manuell zu sendende Nachricht in der Warteschlange speichern."
+ },
+ {
+  "en": "Run a thread in a fresh git worktree on an enrolled machine",
+  "de": "Einen Thread in einem frischen Git-Worktree auf einem angemeldeten Rechner ausführen"
+ },
+ {
+  "en": "Run bb threads in on-demand, isolated sandboxes",
+  "de": "bb-Threads in isolierten Sandboxes auf Abruf ausführen"
+ },
+ {
+  "en": "Give every thread without a project its own personal workspace on the machine",
+  "de": "Gib jedem Thread ohne Projekt einen eigenen persönlichen Arbeitsbereich auf dem Rechner"
+ },
+ {
+  "en": "Project checkout",
+  "de": "Projekt-Checkout"
+ },
+ {
+  "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
+  "de": "Einen Thread im eigenen Checkout des Projekts auf einem angemeldeten Rechner ausführen, auf dem Branch deiner Wahl"
+ },
+ {
+  "en": "Git status, changed files and the Diff tab for each environment",
+  "de": "Git-Status, geänderte Dateien und der Tab „Diff“ für jede Umgebung"
+ },
+ {
+  "en": "Browse GitHub issues and pull requests in BB, then send them to agents.",
+  "de": "Durchstöbere GitHub-Issues und Pull Requests in BB und schicke sie dann an Agents."
+ },
+ {
+  "en": "Asks once for a GitHub star after you have sent a few prompts.",
+  "de": "Bittet einmalig um einen GitHub-Stern, nachdem du ein paar Prompts gesendet hast."
+ },
+ {
+  "en": "GitHub Star",
+  "de": "GitHub Star"
+ },
+ {
+  "en": "Inline visualizations",
+  "de": "Eingebettete Visualisierungen"
+ },
+ {
+  "en": "Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file.",
+  "de": "Zeigt HTML-Visualisierungen direkt in Nachrichten des Assistenten – als umzäunter Block in der Antwort oder aus einer Datei im Arbeitsbereich oder Thread-Speicher – sowie Markdown-Dokumente aus einer Datei."
+ },
+ {
+  "en": "Keep Awake",
+  "de": "Keep Awake"
+ },
+ {
+  "en": "Keeps selected macOS and Windows hosts awake while bb is running.",
+  "de": "Hält ausgewählte macOS- und Windows-Hosts wach, solange bb läuft."
+ },
+ {
+  "en": "Control bb from ChatGPT, Claude and other MCP clients.",
+  "de": "Steuere bb aus ChatGPT, Claude und anderen MCP-Clients."
+ },
+ {
+  "en": "MCP server",
+  "de": "MCP-Server"
+ },
+ {
+  "en": "Memory",
+  "de": "Memory"
+ },
+ {
+  "en": "Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin.",
+  "de": "Anbieterunabhängige dauerhafte Erinnerungen für Agents. Wir empfehlen, die anbietereigene Erinnerungsfunktion zu deaktivieren, wenn du dieses Plugin verwendest."
+ },
+ {
+  "en": "Edit files in BB with the Monaco editor instead of the read-only preview.",
+  "de": "Bearbeite Dateien in BB mit dem Monaco-Editor statt der schreibgeschützten Vorschau."
+ },
+ {
+  "en": "File Editor",
+  "de": "Dateieditor"
+ },
+ {
+  "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
+  "de": "Die Seitenleisten-Navigation von bb: die Layouts „Leiste“ und „Liste oben“ für Neuer Thread, Plugins, Skills, Automatisierungen und Plugin-Bereiche."
+ },
+ {
+  "en": "Preview PDF files with the browser's built-in viewer.",
+  "de": "Zeigt PDF-Dateien im integrierten Viewer des Browsers an."
+ },
+ {
+  "en": "Browse the bb plugin API as an annotated map of the product.",
+  "de": "Durchstöbere die Plugin-API von bb als kommentierte Karte des Produkts."
+ },
+ {
+  "en": "ACP providers",
+  "de": "ACP-Anbieter"
+ },
+ {
+  "en": "Claude Code provider",
+  "de": "Claude-Code-Anbieter"
+ },
+ {
+  "en": "Codex provider",
+  "de": "Codex-Anbieter"
+ },
+ {
+  "en": "Pi provider",
+  "de": "Pi-Anbieter"
+ },
+ {
+  "en": "Provider retry",
+  "de": "Provider retry"
+ },
+ {
+  "en": "Provider usage",
+  "de": "Anbieter-Nutzung"
+ },
+ {
+  "en": "Push notifications",
+  "de": "Push-Benachrichtigungen"
+ },
+ {
+  "en": "Secrets",
+  "de": "Secrets"
+ },
+ {
+  "en": "Send later",
+  "de": "Später senden"
+ },
+ {
+  "en": "Side chat",
+  "de": "Nebenchat"
+ },
+ {
+  "en": "Storage & retention [Experimental]",
+  "de": "Speicher & Aufbewahrung [Experimentell]"
+ },
+ {
+  "en": "Tasks",
+  "de": "Aufgaben"
+ },
+ {
+  "en": "Exercise and inspect bb plugin API surfaces during development.",
+  "de": "Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie."
+ },
+ {
+  "en": "Prompt Library",
+  "de": "Prompt Library"
+ },
+ {
+  "en": "Search previous prompts, star favorites, and insert them into the composer.",
+  "de": "Durchsuche frühere Prompts, markiere Favoriten mit einem Stern und füge sie ins Eingabefeld ein."
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Cursor, opencode, omp and more).",
+  "de": "Führt bb-Threads mit ACP-Agents aus (unterstützt Cursor, opencode, omp und mehr)."
+ },
+ {
+  "en": "Run bb threads with Claude Code.",
+  "de": "Führt bb-Threads mit Claude Code aus."
+ },
+ {
+  "en": "Run bb threads with Codex.",
+  "de": "Führt bb-Threads mit Codex aus."
+ },
+ {
+  "en": "Run bb threads with Pi.",
+  "de": "Führt bb-Threads mit Pi aus."
+ },
+ {
+  "en": "Retry turns after transient provider errors and when subscription limits reset.",
+  "de": "Runden nach vorübergehenden Fehlern des Anbieters und nach dem Zurücksetzen von Abo-Limits wiederholen."
+ },
+ {
+  "en": "View provider usage in plugin settings and an optional sidebar footer card.",
+  "de": "Zeigt die Nutzung des Anbieters in den Plugin-Einstellungen und optional als Karte in der Fußzeile der Seitenleiste."
+ },
+ {
+  "en": "Notifications for threads that need attention on mobile, web, and desktop",
+  "de": "Benachrichtigungen über Threads, die Aufmerksamkeit brauchen, auf Mobilgerät, im Web und auf dem Desktop"
+ },
+ {
+  "en": "Schedule the current composer draft to send at a later time.",
+  "de": "Den aktuellen Entwurf aus dem Eingabefeld für einen späteren Zeitpunkt zum Senden planen."
+ },
+ {
+  "en": "Securely request credentials from a user and reconcile them into dotenv files.",
+  "de": "Fordert Zugangsdaten sicher beim Nutzer an und überträgt sie in dotenv-Dateien."
+ },
+ {
+  "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
+  "de": "Auf Nachrichten in versteckten Nebenchat-Forks antworten, die in einem Thread-Bereich angezeigt werden."
+ },
+ {
+  "en": "Inspect machine storage and automatically archive or delete old threads.",
+  "de": "Prüfe den Speicher der Rechner und archiviere oder lösche alte Threads automatisch."
+ },
+ {
+  "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
+  "de": "Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden."
+ },
+ {
+  "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",
+  "de": "Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen."
+ },
+ {
+  "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
+  "de": "Die Thread-Liste der Seitenleiste von bb: angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads."
+ },
+ {
+  "en": "Run durable, provider-independent agent workflows.",
+  "de": "Führt dauerhafte, anbieterunabhängige Agent-Workflows aus."
+ },
+ {
+  "en": "· refreshing…",
+  "de": "· wird aktualisiert…"
+ },
+ {
+  "en": "7 day",
+  "de": "7 Tage"
+ },
+ {
+  "en": "Account id",
+  "de": "Konto-ID"
+ },
+ {
+  "en": "Account priority",
+  "de": "Priorität des Kontos"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "de": "Füge ein Claude- oder Codex-Konto hinzu, dann laufen Threads auf jedem Rechner darüber. Bis dahin funktioniert die eigene Anmeldung deines Rechners weiter."
+ },
+ {
+  "en": "Add account",
+  "de": "Konto hinzufügen"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "de": "Anthropic-API-Schlüssel hinzufügen"
+ },
+ {
+  "en": "Add another",
+  "de": "Weiteres hinzufügen"
+ },
+ {
+  "en": "Add API key",
+  "de": "API-Schlüssel hinzufügen"
+ },
+ {
+  "en": "Add API key…",
+  "de": "API-Schlüssel hinzufügen…"
+ },
+ {
+  "en": "Advanced",
+  "de": "Erweitert"
+ },
+ {
+  "en": "Anthropic API key",
+  "de": "Anthropic-API-Schlüssel"
+ },
+ {
+  "en": "Anthropic upstream base URL",
+  "de": "Upstream-Basis-URL für Anthropic"
+ },
+ {
+  "en": "Authorization URL copied",
+  "de": "Autorisierungs-URL kopiert"
+ },
+ {
+  "en": "Claude authorization code",
+  "de": "Claude-Autorisierungscode"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "de": "Claude-Code-Threads auf jedem Rechner laufen über diese Konten."
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "de": "Codex-Threads laufen über diese ChatGPT-Konten."
+ },
+ {
+  "en": "Codex upstream base URL",
+  "de": "Upstream-Basis-URL für Codex"
+ },
+ {
+  "en": "Codex user code",
+  "de": "Codex-Nutzercode"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "de": "Codex-Anmeldecode kopieren"
+ },
+ {
+  "en": "Email",
+  "de": "E-Mail"
+ },
+ {
+  "en": "Extra usage available",
+  "de": "Zusätzliche Nutzung verfügbar"
+ },
+ {
+  "en": "Fable 7 day",
+  "de": "Fable 7 Tage"
+ },
+ {
+  "en": "Haiku 7 day",
+  "de": "Haiku 7 Tage"
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "de": "Seine Priorität, sein Aktivierungsstatus und seine angehefteten Unterhaltungen bleiben unverändert."
+ },
+ {
+  "en": "Last used",
+  "de": "Zuletzt verwendet"
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "de": "Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet."
+ },
+ {
+  "en": "Machine tokens",
+  "de": "Rechner-Tokens"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "de": "Kostenpflichtiger Ersatz, gespeichert im geschützten Secret-Verzeichnis von Account Pooler."
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "de": "Kostenpflichtiger Ersatz, wird nie zuerst verwendet"
+ },
+ {
+  "en": "Must be a valid URL.",
+  "de": "Muss eine gültige URL sein."
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "de": "Muss eine HTTP- oder HTTPS-URL sein."
+ },
+ {
+  "en": "Must be at most 1.",
+  "de": "Darf höchstens 1 sein."
+ },
+ {
+  "en": "Must be greater than 0 and at most 1.",
+  "de": "Muss größer als 0 und höchstens 1 sein."
+ },
+ {
+  "en": "Must be greater than 0.",
+  "de": "Muss größer als 0 sein."
+ },
+ {
+  "en": "No accounts in the pool",
+  "de": "Keine Konten im Pool"
+ },
+ {
+  "en": "No accounts yet.",
+  "de": "Noch keine Konten."
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "de": "Noch keine Nutzungslimits beobachtet."
+ },
+ {
+  "en": "not accepting",
+  "de": "nimmt nicht an"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "de": "Öffne die Bestätigungsseite, melde dich bei ChatGPT an und gib diesen Code ein."
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "de": "Öffnet ChatGPT mit einem Gerätecode"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "de": "Öffnet claude.ai, füge den Code danach hier ein"
+ },
+ {
+  "en": "Opus 7 day",
+  "de": "Opus 7 Tage"
+ },
+ {
+  "en": "Other 7 day",
+  "de": "Andere 7 Tage"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "de": "Übergeordneter Account Pooler verfügbar"
+ },
+ {
+  "en": "Paste code#state here",
+  "de": "code#state hier einfügen"
+ },
+ {
+  "en": "Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them.",
+  "de": "Konten unterhalb dieses Kontingentanteils bevorzugen. Konten darüber werden weiter genutzt, solange der Anbieter sie annimmt."
+ },
+ {
+  "en": "QA override for Anthropic traffic.",
+  "de": "QA-Überschreibung für Anthropic-Verkehr."
+ },
+ {
+  "en": "QA override for ChatGPT Codex traffic.",
+  "de": "QA-Überschreibung für ChatGPT-Codex-Verkehr."
+ },
+ {
+  "en": "Quota switch threshold",
+  "de": "Schwelle für den Kontingentwechsel"
+ },
+ {
+  "en": "Refresh usage",
+  "de": "Nutzung aktualisieren"
+ },
+ {
+  "en": "refreshing usage…",
+  "de": "Nutzung wird aktualisiert…"
+ },
+ {
+  "en": "Rotate",
+  "de": "Rotieren"
+ },
+ {
+  "en": "Secondary limit",
+  "de": "Sekundäres Limit"
+ },
+ {
+  "en": "Set priority…",
+  "de": "Priorität festlegen…"
+ },
+ {
+  "en": "Sign in again",
+  "de": "Erneut anmelden"
+ },
+ {
+  "en": "Sign in again…",
+  "de": "Erneut anmelden…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "de": "Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein."
+ },
+ {
+  "en": "Sign in to Claude",
+  "de": "Bei Claude anmelden"
+ },
+ {
+  "en": "Sign in to Codex",
+  "de": "Bei Codex anmelden"
+ },
+ {
+  "en": "Sign-in code copied",
+  "de": "Anmeldecode kopiert"
+ },
+ {
+  "en": "Signed in again to",
+  "de": "Erneut angemeldet bei"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "de": "Sonnet 7 Tage"
+ },
+ {
+  "en": "Start again",
+  "de": "Neu beginnen"
+ },
+ {
+  "en": "Starting sign-in…",
+  "de": "Anmeldung wird gestartet…"
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "de": "Dadurch wird die Secret-Datei des Kontos gelöscht. Threads greifen auf die Anmeldung ihres Rechners zurück, wenn kein anderes Konto im Pool verfügbar ist."
+ },
+ {
+  "en": "Usage limit",
+  "de": "Nutzungslimit"
+ },
+ {
+  "en": "Usage refreshed",
+  "de": "Nutzung aktualisiert"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "de": "Übergeordneten Account Pooler verwenden"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "de": "Übergeordneter Account Pooler wird verwendet"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "de": "Warte auf deine Autorisierung… läuft ab in"
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "de": "Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell."
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "de": "Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell."
+ },
+ {
+  "en": "Context",
+  "de": "Kontext"
+ },
+ {
+  "en": "Connected",
+  "de": "Verbunden"
+ },
+ {
+  "en": "Kind",
+  "de": "Art"
+ },
+ {
+  "en": "API key",
+  "de": "API-Schlüssel"
+ },
+ {
+  "en": "5 hour",
+  "de": "5 Stunden"
+ },
+ {
+  "en": "Weekly",
+  "de": "Wöchentlich"
+ },
+ {
+  "en": "Priority",
+  "de": "Priorität"
+ },
+ {
+  "en": "Set priority",
+  "de": "Priorität festlegen"
+ },
+ {
+  "en": "Always",
+  "de": "Immer"
+ },
+ {
+  "en": "Backward",
+  "de": "Zurück"
+ },
+ {
+  "en": "Forward",
+  "de": "Vorwärts"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "de": "Drücke die Leertaste, um ein ziehbares Element aufzunehmen. Verschiebe es beim Ziehen mit den Pfeiltasten. Drücke erneut die Leertaste, um es an der neuen Position abzulegen, oder Escape zum Abbrechen."
+ },
+ {
+  "en": "Add to prompt",
+  "de": "Zum Prompt hinzufügen"
+ },
+ {
+  "en": "Agent annotations",
+  "de": "Agent annotations"
+ },
+ {
+  "en": "Annotate elements",
+  "de": "Elemente annotieren"
+ },
+ {
+  "en": "Annotate elements is available in the desktop app",
+  "de": "Elemente annotieren ist in der Desktop-App verfügbar"
+ },
+ {
+  "en": "Annotation comment",
+  "de": "Kommentar zur Annotation"
+ },
+ {
+  "en": "New annotation",
+  "de": "Neue Annotation"
+ },
+ {
+  "en": "Stop annotating",
+  "de": "Annotieren beenden"
+ },
+ {
+  "en": "What should change?",
+  "de": "Was soll sich ändern?"
+ },
+ {
+  "en": "This question could not be displayed.",
+  "de": "Diese Frage konnte nicht angezeigt werden."
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "de": "Füge einen Prompt hinzu, bevor du diese Automatisierung änderst"
+ }
+]
