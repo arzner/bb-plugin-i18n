@@ -206,27 +206,27 @@
  },
  {
   "en": "Open Lanes details",
-  "ru": "Открыть подробности Lanes",
+  "ru": "Сведения о плагине Lanes",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Open Message Timestamps details",
-  "ru": "Открыть подробности меток времени сообщений",
+  "ru": "Сведения о плагине Message Timestamps",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Open Monaco details",
-  "ru": "Открыть подробности Monaco",
+  "ru": "Сведения о плагине Monaco",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Open Needs Attention details",
-  "ru": "Открыть подробности «Требуют внимания»",
+  "ru": "Сведения о плагине Needs Attention",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Open Noema details",
-  "ru": "Открыть подробности Noema",
+  "ru": "Сведения о плагине Noema",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -291,7 +291,7 @@
  },
  {
   "en": "Plugins → connect",
-  "ru": "Плагины → подключёние",
+  "ru": "Плагины → connect",
   "context": "routes/dashboard.tsx"
  },
  {
@@ -346,7 +346,7 @@
  },
  {
   "en": "Quieter updates and safer approvals",
-  "ru": "Ненавязчивые обновлёния и более безопасные подтверждения",
+  "ru": "Ненавязчивые обновления и более безопасные подтверждения",
   "context": "components/settings/changelog-preview.ts"
  },
  {

@@ -1791,7 +1791,7 @@
  },
  {
   "en": "Generated image",
-  "ru": "Сгенерированное изображение",
+  "ru": "Изображение сгенерировано",
   "context": "plugin:provider-codex/host,thread-detail · completed,text"
  },
  {
@@ -2826,7 +2826,7 @@
  },
  {
   "en": "Old",
-  "ru": "Было",
+  "ru": "Старое",
   "context": "TimelineFileDiffBlock,plugin:git/app · caption"
  },
  {
@@ -3536,7 +3536,7 @@
  },
  {
   "en": "Reuse",
-  "ru": "Повторно",
+  "ru": "Использовать повторно",
   "context": "plugin-frontend · compactModeLabel,modeLabel"
  },
  {
@@ -4071,7 +4071,7 @@
  },
  {
   "en": "The GitHub PR Status plugin returned no pull request",
-  "ru": "Плагин GitHub PR Status не вернул пул-реквест",
+  "ru": "Плагин «Статус PR на GitHub» не вернул пул-реквест",
   "context": "index · message"
  },
  {

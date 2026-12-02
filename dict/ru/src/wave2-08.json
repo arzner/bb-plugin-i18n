@@ -6,12 +6,12 @@
  },
  {
   "en": "Checking for plugin updates failed",
-  "ru": "Не удалось проверить обновлёния плагинов",
+  "ru": "Не удалось проверить обновления плагинов",
   "context": "components/plugin/management/CheckPluginUpdatesButton.tsx"
  },
  {
   "en": "Checking for updates…",
-  "ru": "Проверка обновлёний…",
+  "ru": "Проверка обновлений…",
   "context": "components/plugin/management/CheckPluginUpdatesButton.tsx"
  },
  {
@@ -36,7 +36,7 @@
  },
  {
   "en": "Child threads will be deleted.",
-  "ru": "Дочерние треды будут удалёны.",
+  "ru": "Дочерние треды будут удалены.",
   "context": "components/dialogs/ThreadDeleteDialog.tsx"
  },
  {
@@ -81,7 +81,7 @@
  },
  {
   "en": "Click to collapse",
-  "ru": "Нажми, чтобы свёрнуть",
+  "ru": "Нажми, чтобы свернуть",
   "context": "components/ui/expandable-line.tsx"
  },
  {
@@ -106,7 +106,7 @@
  },
  {
   "en": "Collapse all files",
-  "ru": "Свёрнуть все файлы",
+  "ru": "Свернуть все файлы",
   "context": "components/secondary-panel/GitDiffToolbar.tsx"
  },
  {
@@ -216,7 +216,7 @@
  },
  {
   "en": "Copy the upgrade command",
-  "ru": "Копировать команду обновлёния",
+  "ru": "Копировать команду обновления",
   "context": "components/settings/UpdatesSettingsSection.tsx"
  },
  {
@@ -261,7 +261,7 @@
  },
  {
   "en": "Couldn&apos;t check for updates",
-  "ru": "Не удалось проверить обновлёния",
+  "ru": "Не удалось проверить обновления",
   "context": "components/settings/UpdatesSettingsSection.tsx"
  },
  {
@@ -271,17 +271,17 @@
  },
  {
   "en": "Couldn&apos;t load usage right now. Make sure the selected machine is connected, then reload usage.",
-  "ru": "Сейчас не удалось загрузить расход. Убедись, что выбранная машина подключёна, затем обнови расход.",
+  "ru": "Сейчас не удалось загрузить расход. Убедись, что выбранная машина подключена, затем обнови расход.",
   "context": "components/settings/UsageLimitsSettingsSection.tsx"
  },
  {
   "en": "Couldn't copy upgrade command",
-  "ru": "Не удалось скопировать команду обновлёния",
+  "ru": "Не удалось скопировать команду обновления",
   "context": "components/settings/UpdatesSettingsSection.tsx"
  },
  {
   "en": "Couldn't create a join code.",
-  "ru": "Не удалось создать код подключёния.",
+  "ru": "Не удалось создать код подключения.",
   "context": "components/dialogs/AddMachineDialog.tsx"
  },
  {
@@ -346,7 +346,7 @@
  },
  {
   "en": "Data held by the bb apps is yours. Deleting the iOS app removes its profiles, preferences, and drafts from the device.",
-  "ru": "Данные приложений bb принадлежат тебе. Удалёние приложения для iOS стирает с устройства его профили, настройки и черновики.",
+  "ru": "Данные приложений bb принадлежат тебе. Удаление приложения для iOS стирает с устройства его профили, настройки и черновики.",
   "context": "routes/privacy.tsx"
  },
  {
@@ -531,7 +531,7 @@
  },
  {
   "en": "Environment update requires at least one field",
-  "ru": "Для обновлёния окружения нужно хотя бы одно поле",
+  "ru": "Для обновления окружения нужно хотя бы одно поле",
   "context": "hooks/mutations/environment-mutations.ts"
  },
  {
@@ -546,7 +546,7 @@
  },
  {
   "en": "Expand all files",
-  "ru": "Развёрнуть все файлы",
+  "ru": "Развернуть все файлы",
   "context": "components/secondary-panel/GitDiffToolbar.tsx"
  },
  {
