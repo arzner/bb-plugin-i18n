@@ -1,0 +1,52 @@
+# Agent instructions for bb-plugin-i18n
+
+A bb plugin that translates the bb interface (Russian, German) with curated
+offline dictionaries. Read `README.md` for how it works.
+
+## Language
+
+- Everything in the repository is English: code, comments, tests, commit
+  messages, branch names, pull requests, docs.
+- Dictionary values and glossaries are the exception: they are in their
+  language.
+
+## Git and pull requests
+
+- One task = one branch = one pull request. Branch names: `feat/…`, `fix/…`,
+  `release/bb-X.Y.Z`. Rename the branch before the first commit.
+- The maintainer squash-merges. Never merge yourself, never push to `main`.
+- No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated
+  with …" lines, no session links in commits, pull requests or comments.
+- Never commit `node_modules/`, `dist/`, `livecheck-report/` or sandbox
+  dotfiles that may appear in the worktree (`.bashrc`, `.profile`, `.zshrc`,
+  `.zprofile`, `.gitconfig`, `.gitmodules`, `.mcp.json`, `.ripgreprc`,
+  `.claude/`, `.idea`, `.vscode`). Stage files by path, not with `git add -A`.
+
+## Dictionaries
+
+- Sources: `dict/<lang>/src/*.json` and `dict/<lang>/core.json` (core wins),
+  shared exclusions in `dict/exclude.json`. `npm run dict` generates
+  `src/dictionaries/`; commit the generated files too.
+- `dict/<lang>/GLOSSARY.md` is binding: terms, plugin names, form of address.
+  A new recurring term goes into the glossary in the same pull request.
+- `dict/source/bb-app.jsonl` is the snapshot of bb's strings, `meta.json` its
+  bb version. Only `npm run strings -- --write` changes them.
+
+## Checks
+
+```sh
+npm run dict && npm test && npm run typecheck && npm run build
+npm run livecheck            # translation on a throwaway bb, see docs/RELEASE.md
+```
+
+`livecheck` needs the network and Chrome: run it outside the command sandbox.
+
+## Never touch the bb you work in
+
+The bb that runs this agent listens on port 38886. Do not install, reload or
+configure the plugin there and do not point tools at it. Test on a throwaway
+bb (`npm run livecheck` starts one on port 39886 with its own data directory).
+
+## New bb release
+
+Follow `docs/RELEASE.md` from start to end.

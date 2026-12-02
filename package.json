@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-i18n",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline translation of the bb interface into Russian and German with curated dictionaries. Messages, code and input fields stay untouched.",
   "type": "module",
   "license": "MIT",
@@ -17,9 +17,11 @@
     "i18n",
     "localization",
     "translation",
+    "language",
     "russian",
     "german",
-    "deutsch"
+    "deutsch",
+    "interface"
   ],
   "engines": {
     "bb": ">=0.39",
@@ -27,19 +29,27 @@
   },
   "bb": {
     "name": "Language · Язык · Sprache",
-    "description": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
+    "description": "Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
     "branding": {
       "icon": "Globe"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
   },
+  "bbMarketplace": {
+    "category": "themes-and-appearance",
+    "screenshots": [
+      "./screenshots/settings-plugin-ru.png",
+      "./screenshots/settings-appearance-de.png"
+    ]
+  },
   "scripts": {
     "build": "bb plugin build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "dict": "node scripts/build-dictionary.mjs",
-    "strings": "node tools/extract-strings.mjs"
+    "strings": "node tools/extract-strings.mjs",
+    "livecheck": "node tools/livecheck.mjs"
   },
   "dependencies": {
     "@get-bb/plugin-sdk": "0.4.87",

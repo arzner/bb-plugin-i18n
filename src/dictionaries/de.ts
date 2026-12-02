@@ -4932,6 +4932,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use a worktree you already have": "Einen vorhandenen Worktree verwenden",
   "Use bb away from this computer": "Nutze bb auch abseits dieses Computers",
   "Use bb from your phone": "Nutze bb vom Handy aus",
+  "Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb auf Russisch oder Deutsch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert.",
   "Use branch name": "Branch-Namen verwenden",
   "Use folder & continue": "Ordner verwenden & weiter",
   "Use template": "Vorlage verwenden",

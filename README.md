@@ -18,6 +18,8 @@ sent to a translation service, and the plugin works offline.
 
 ## Install
 
+Search for "Language" in bb under Plugins → Marketplace, or from a terminal:
+
 ```sh
 bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
 ```
@@ -152,14 +154,23 @@ npm run dict      # rebuild src/dictionaries/ from dict/
 npm run build
 ```
 
-`tools/coverage.mjs` measures coverage on a running bb: it opens routes in a
-headless Chrome with the plugin set to a language and counts visible labels
-that are translated or still English. Point it at a test instance of bb, not
-at the one you work in:
+`npm run livecheck` checks the translation on a real bb: it starts a
+throwaway bb of the snapshot's version on port 39886 with its own data
+directory, installs the plugin from the checkout, creates a few demo agent
+threads, and reports per language the coverage of visible labels, the English
+strings left and the translated labels that get clipped, with screenshots. It
+never touches the bb you work in. `--base <url>` uses a running test bb
+instead, `--no-threads` skips the agent threads. See the header of
+`tools/livecheck.mjs` for all options.
 
-```sh
-BB_URL=http://127.0.0.1:39886 node tools/coverage.mjs --locale ru
-```
+### New bb releases
+
+A daily bb automation (`tools/release-watch.mjs`) notices a new bb release on
+npm and starts an agent thread that follows
+[docs/RELEASE.md](docs/RELEASE.md): new strings, translation, tests, live check,
+a pull request and a notification. Merging a version bump to `main` tags it
+and publishes a release, which the bb marketplace lists. See
+[CHANGELOG.md](CHANGELOG.md).
 
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
