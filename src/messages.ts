@@ -1,0 +1,109 @@
+/**
+ * Texts of the plugin's own interface (its settings section and toasts).
+ *
+ * They are not looked up in the bb dictionaries: they contain numbers and
+ * names, and an exact-match dictionary cannot hold those. English is used when
+ * translation is off, so the section always speaks the language bb is shown in.
+ */
+
+import type { Locale } from "./locale.js";
+import { pluralize } from "./plural.js";
+
+export type UiLocale = Locale | "en";
+
+export interface Messages {
+  languageLabel: string;
+  auto: string;
+  off: string;
+  autoResolvesTo: (language: string) => string;
+  autoFallsBack: string;
+  dictionarySize: (count: number) => string;
+  translatedNow: (labels: number, hints: number) => string;
+  scopeNote: string;
+  languageSet: (language: string) => string;
+  translationOff: string;
+  missingButton: string;
+  clearButton: string;
+  cleared: (count: number) => string;
+  collectingOff: string;
+  nothingCollected: string;
+}
+
+const en: Messages = {
+  languageLabel: "Interface language",
+  auto: "Automatic",
+  off: "English (original)",
+  autoResolvesTo: (language) => `Automatic: your browser language is ${language}.`,
+  autoFallsBack:
+    "Automatic: your browser language has no dictionary yet, so bb stays in English.",
+  dictionarySize: (count) =>
+    `${pluralize("en", count, { one: "string", other: "strings" })} in the dictionary`,
+  translatedNow: (labels, hints) =>
+    `translated right now: ${pluralize("en", labels, { one: "label", other: "labels" })} ` +
+    `and ${pluralize("en", hints, { one: "hint", other: "hints" })}`,
+  scopeNote:
+    "Only bb's own labels are translated. Messages, code, diffs and input fields are never touched.",
+  languageSet: (language) => `Interface language: ${language}`,
+  translationOff: "Interface in English",
+  missingButton: "Untranslated strings",
+  clearButton: "Clear",
+  cleared: (count) =>
+    `Cleared ${pluralize("en", count, { one: "string", other: "strings" })}`,
+  collectingOff: "Collecting untranslated strings is off. Turn it on:",
+  nothingCollected: "Nothing collected yet.",
+};
+
+const ru: Messages = {
+  languageLabel: "Язык интерфейса",
+  auto: "Автоматически",
+  off: "English (оригинал)",
+  autoResolvesTo: (language) => `Автоматически: язык браузера — ${language}.`,
+  autoFallsBack:
+    "Автоматически: для языка браузера словаря пока нет, поэтому bb остаётся на английском.",
+  dictionarySize: (count) =>
+    `в словаре ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
+  translatedNow: (labels, hints) =>
+    `сейчас переведено ${pluralize("ru", labels, { one: "подпись", few: "подписи", many: "подписей", other: "подписи" })} ` +
+    `и ${pluralize("ru", hints, { one: "подсказка", few: "подсказки", many: "подсказок", other: "подсказки" })}`,
+  scopeNote:
+    "Переводятся только подписи самого bb. Переписка, код, диффы и поля ввода не затрагиваются.",
+  languageSet: (language) => `Язык интерфейса: ${language}`,
+  translationOff: "Интерфейс на английском",
+  missingButton: "Непереведённые строки",
+  clearButton: "Очистить",
+  cleared: (count) =>
+    `Очищено: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
+  collectingOff: "Сбор непереведённых строк выключен. Включить:",
+  nothingCollected: "Пока ничего не собрано.",
+};
+
+/** Draft: to be proofread by a native speaker before the German release. */
+const de: Messages = {
+  languageLabel: "Sprache der Oberfläche",
+  auto: "Automatisch",
+  off: "English (Original)",
+  autoResolvesTo: (language) => `Automatisch: Die Browsersprache ist ${language}.`,
+  autoFallsBack:
+    "Automatisch: Für die Browsersprache gibt es noch kein Wörterbuch, daher bleibt bb auf Englisch.",
+  dictionarySize: (count) =>
+    `${pluralize("de", count, { one: "Eintrag", other: "Einträge" })} im Wörterbuch`,
+  translatedNow: (labels, hints) =>
+    `aktuell übersetzt: ${pluralize("de", labels, { one: "Beschriftung", other: "Beschriftungen" })} ` +
+    `und ${pluralize("de", hints, { one: "Hinweis", other: "Hinweise" })}`,
+  scopeNote:
+    "Übersetzt werden nur die Beschriftungen von bb selbst. Nachrichten, Code, Diffs und Eingabefelder bleiben unverändert.",
+  languageSet: (language) => `Sprache der Oberfläche: ${language}`,
+  translationOff: "Oberfläche auf Englisch",
+  missingButton: "Nicht übersetzte Texte",
+  clearButton: "Leeren",
+  cleared: (count) =>
+    `Geleert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
+  collectingOff: "Das Sammeln nicht übersetzter Texte ist aus. Einschalten:",
+  nothingCollected: "Noch nichts gesammelt.",
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de };
+
+export function messagesFor(locale: Locale | null): Messages {
+  return CATALOG[locale ?? "en"];
+}

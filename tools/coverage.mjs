@@ -35,7 +35,7 @@ const DEFAULT_ROUTES = [
   "/settings/usage",
   "/settings/marketplaces",
   "/settings/community",
-  "/settings/plugins/ru",
+  "/settings/plugins/i18n",
   "/settings/plugins/memory",
   "/settings/plugins/tasks",
   "/extensions/plugins?view=installed",

@@ -1,29 +1,32 @@
 /**
- * Русские числительные: «1 подпись», «2 подписи», «5 подписей».
+ * Plural forms through `Intl.PluralRules`, so every language uses its own
+ * rules: Russian has one/few/many, German and English have one/other.
  *
- * Свой интерфейс плагина обязан быть грамотным — иначе странно требовать
- * качества от перевода.
+ * The plugin's own interface has to be grammatical, otherwise it would be odd
+ * to demand quality from the translation.
  */
-export function plural(
-  count: number,
-  one: string,
-  few: string,
-  many: string,
-): string {
-  const abs = Math.abs(count) % 100;
-  const last = abs % 10;
-  if (abs > 10 && abs < 20) return many;
-  if (last > 1 && last < 5) return few;
-  if (last === 1) return one;
-  return many;
+
+export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & {
+  other: string;
+};
+
+const rulesCache = new Map<string, Intl.PluralRules>();
+
+function rulesFor(locale: string): Intl.PluralRules {
+  let rules = rulesCache.get(locale);
+  if (rules === undefined) {
+    rules = new Intl.PluralRules(locale);
+    rulesCache.set(locale, rules);
+  }
+  return rules;
 }
 
-/** «5 строк» — число вместе с согласованным словом. */
-export function pluralize(
-  count: number,
-  one: string,
-  few: string,
-  many: string,
-): string {
-  return `${count} ${plural(count, one, few, many)}`;
+/** The word form that agrees with `count`: «1 строка», «2 строки», «5 строк». */
+export function plural(locale: string, count: number, forms: PluralForms): string {
+  return forms[rulesFor(locale).select(count)] ?? forms.other;
+}
+
+/** The number together with the agreeing word. */
+export function pluralize(locale: string, count: number, forms: PluralForms): string {
+  return `${count} ${plural(locale, count, forms)}`;
 }

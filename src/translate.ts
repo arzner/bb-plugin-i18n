@@ -22,6 +22,8 @@ export const PROTECTED_SELECTOR = [
   "[data-timeline-file-diff]",
   "[data-queued-message-row]",
   "[data-prompt-mention]",
+  "[data-bb-i18n-skip]",
+  // Kept for pages marked by the plugin this one grew out of.
   "[data-bb-ru-skip]",
   "pre",
   "code",
@@ -54,6 +56,8 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "[data-message-column]",
   "[data-timeline-file-diff]",
   "[data-prompt-mention]",
+  "[data-bb-i18n-skip]",
+  // Kept for pages marked by the plugin this one grew out of.
   "[data-bb-ru-skip]",
   "pre",
   "code",

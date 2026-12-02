@@ -1,9 +1,9 @@
 /**
- * СГЕНЕРИРОВАННЫЙ ФАЙЛ — не редактировать вручную.
- * Источник: dict/src/batch*.json + dict/core.json, сборка: npm run dict
+ * GENERATED FILE, do not edit by hand.
+ * Source: dict/ru/src/*.json + dict/ru/core.json, build: npm run dict
  */
 
-export const DICTIONARY: Readonly<Record<string, string>> = {
+const dictionary: Readonly<Record<string, string>> = {
   "(Git) and": "(Git) и",
   "(GitHub PR Status), and your saved choice carries over to both.": "(GitHub PR Status), и твой сохранённый выбор переносится на обе.",
   "(empty message)": "(пустое сообщение)",
@@ -720,6 +720,7 @@ export const DICTIONARY: Readonly<Record<string, string>> = {
   "Disable Advisor": "Отключить Advisor",
   "Disable advisor": "Отключить советника",
   "Disable automations": "Отключить автоматизации",
+  "Disable compact-ui": "Отключить Compact UI",
   "Disable connect": "Отключить подключение",
   "Disable diff line wrap": "Отключить перенос строк в диффе",
   "Disable dispatch": "Отключить распределение задач",
@@ -731,7 +732,6 @@ export const DICTIONARY: Readonly<Record<string, string>> = {
   "Disable ntfy": "Отключить ntfy",
   "Disable perspectives": "Отключить perspectives",
   "Disable secrets": "Отключить секреты",
-  "Disable compact-ui": "Отключить Compact UI",
   "Disable tasks": "Отключить задачи",
   "Disabled": "Отключено",
   "Disconnect": "Отключить",
@@ -3146,4 +3146,4 @@ export const DICTIONARY: Readonly<Record<string, string>> = {
   "🧠 Extended": "🧠 Расширенное",
 };
 
-export const DICTIONARY_SIZE = 3140;
+export default dictionary;

@@ -1,19 +1,44 @@
 {
-  "name": "bb-plugin-ru",
+  "name": "bb-plugin-i18n",
   "version": "0.1.0",
+  "description": "Offline translation of the bb interface into Russian and German with curated dictionaries. Messages, code and input fields stay untouched.",
   "type": "module",
+  "license": "MIT",
+  "author": "Alexander Arzner",
+  "contributors": [
+    "nick8cyber (original bb-plugin-ru)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arzner/bb-plugin-i18n.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "i18n",
+    "localization",
+    "translation",
+    "russian",
+    "german",
+    "deutsch"
+  ],
   "engines": {
     "bb": ">=0.39",
     "bbPluginSdk": ">=0.4.8"
   },
   "bb": {
-    "name": "Русификатор",
-    "description": "Переводит интерфейс bb на русский язык. Переписка, код и поля ввода не затрагиваются.",
+    "name": "Language · Язык · Sprache",
+    "description": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
     "branding": {
       "icon": "Globe"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dict": "node scripts/build-dictionary.mjs"
   },
   "dependencies": {
     "@get-bb/plugin-sdk": "0.4.87",
@@ -53,12 +78,5 @@
     "typescript": "^5.7.0",
     "vaul": "^1.1.2",
     "vitest": "^3.2.4"
-  },
-  "description": "Русификатор интерфейса bb: переводит подписи интерфейса на русский, не касаясь содержимого переписки.",
-  "scripts": {
-    "build": "bb plugin build",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "dict": "node scripts/build-dictionary.mjs"
   }
 }

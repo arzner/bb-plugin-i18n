@@ -116,6 +116,13 @@ describe("защищённые области", () => {
     start();
     expect(root.querySelector("span")?.textContent).toBe("Settings");
   });
+
+  it("уважает явный отказ через data-bb-i18n-skip", () => {
+    html(`<div data-bb-i18n-skip=""><span title="Settings">Settings</span></div>`);
+    start();
+    expect(root.querySelector("span")?.textContent).toBe("Settings");
+    expect(root.querySelector("span")?.getAttribute("title")).toBe("Settings");
+  });
 });
 
 describe("догоняющий перевод", () => {
