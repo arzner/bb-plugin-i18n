@@ -15,7 +15,8 @@
  *   --bb-version <v>     bb-app version to run (default: dict/source/meta.json)
  *   --bb-app <dir>       use this unpacked bb-app package instead of npm
  *   --base <url>         use an already running TEST bb; nothing is started
- *   --port <n>           server port of the throwaway bb (default 39886)
+ *   --port <n>           server port of the throwaway bb (default 39886; the
+ *                        host daemon gets the next one)
  *   --out <dir>          report directory (default: livecheck-report)
  *   --no-threads         skip the agent threads (no provider login needed)
  *   --shots <dir>        also write marketplace screenshots to <dir>
@@ -24,6 +25,10 @@
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
  * <locale>/*.png screenshots.
+ *
+ * Exit code 0: every screen and scenario was checked. 1: something could not
+ * be checked (a screen did not load, translation did not start, a thread
+ * failed); the report is still written and lists the problems.
  *
  * Needs `playwright-core` (a dev dependency), Google Chrome (or CHROME_PATH),
  * npm for downloading bb-app, and for the threads: Claude Code and Codex
@@ -66,10 +71,23 @@ const { values, positionals } = parseArgs({
   },
 });
 
-const LIVE_PORT = "38886";
-if (values.port === LIVE_PORT || values.base?.includes(`:${LIVE_PORT}`)) {
+/** The bb you work in. Nothing here may talk to it. */
+const LIVE_PORT = 38886;
+const port = Number(values.port);
+if (!Number.isInteger(port) || port < 1024 || port > 65534) {
+  throw new Error(`invalid --port: ${values.port}`);
+}
+let base = values.base ? new URL(values.base).origin : undefined;
+const basePort = base
+  ? Number(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80))
+  : port;
+if ([port, port + 1, basePort].includes(LIVE_PORT)) {
   throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
 }
+
+const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
+  pathToFileURL(join(root, "src", "translate.ts")).href
+);
 
 const locales = (
   values.locale?.split(",") ??
@@ -115,29 +133,6 @@ const ROUTES = positionals.length
       "/automations",
     ];
 
-/** Subtrees the plugin never translates; same list as src/translate.ts. */
-const PROTECTED = [
-  "[data-markdown-preview]",
-  "[data-message-column] [data-markdown-preview]",
-  "[data-timeline-file-diff]",
-  "[data-queued-message-row]",
-  "[data-prompt-mention]",
-  "[data-bb-i18n-skip]",
-  "pre",
-  "code",
-  "kbd",
-  "samp",
-  "style",
-  "script",
-  "textarea",
-  "input",
-  "select",
-  "option",
-  '[contenteditable]:not([contenteditable="false"])',
-  ".cm-editor",
-  ".monaco-editor",
-].join(",");
-
 const THREADS = [
   {
     provider: "claude-code",
@@ -166,6 +161,12 @@ const THREADS = [
 
 const log = (...parts) => console.log("[livecheck]", ...parts);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+/** Everything that could not be checked; a non-empty list fails the run. */
+const problems = [];
+const problem = (text) => {
+  problems.push(text);
+  log(`problem: ${text}`);
+};
 
 // ---------------------------------------------------------------------------
 // A throwaway bb
@@ -194,35 +195,62 @@ function findBbApp(version) {
   return pkg;
 }
 
-async function waitForHttp(url, seconds) {
-  for (let i = 0; i < seconds; i += 1) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {}
-    await sleep(1000);
-  }
-  throw new Error(`${url} did not answer within ${seconds}s`);
-}
-
 let bb = null;
 let work = null;
-let base = values.base;
+
+/**
+ * Environment for every bb command: none of the BB_* variables of the thread
+ * this may run in (BB_CLI would re-exec into the working bb's CLI, BB_THREAD_ID
+ * and friends point at it), only the test instance.
+ */
+function testEnv() {
+  const env = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    if (!key.startsWith("BB_")) env[key] = value;
+  }
+  env.BB_SERVER_URL = base;
+  if (bb) {
+    env.BB_DATA_DIR = bb.dataDir;
+    env.BB_HOST_DAEMON_PORT = String(port + 1);
+  }
+  return env;
+}
+
+function bbCommand(args) {
+  return bb
+    ? [process.execPath, [join(bb.app, "dist", "bb.js"), ...args]]
+    : ["bb", args];
+}
 
 function bbCli(args, options = {}) {
-  const env = { ...process.env, BB_SERVER_URL: base };
-  if (bb) return execFileSync(process.execPath, [join(bb.app, "dist", "bb.js"), ...args], { encoding: "utf8", env, ...options });
-  return execFileSync("bb", args, { encoding: "utf8", env, ...options });
+  const [command, argv] = bbCommand(args);
+  return execFileSync(command, argv, { encoding: "utf8", env: testEnv(), ...options });
 }
 const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 
+async function answers(url) {
+  try {
+    await fetch(url, { signal: AbortSignal.timeout(2000) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function startBb() {
+  base = `http://127.0.0.1:${port}`;
+  if ((await answers(`${base}/`)) || (await answers(`http://127.0.0.1:${port + 1}/`))) {
+    throw new Error(
+      `port ${port} or ${port + 1} is in use (a bb left over from an earlier run?); ` +
+        "stop it or pass another --port",
+    );
+  }
   const app = findBbApp(bbVersion);
   work = mkdtempSync(join(tmpdir(), "bb-livecheck-"));
   const dataDir = join(work, "data");
   mkdirSync(dataDir);
-  const port = Number(values.port);
-  const logFile = openSync(join(work, "bb.log"), "a");
+  const logPath = join(work, "bb.log");
+  const logFile = openSync(logPath, "a");
   const child = spawn(
     process.execPath,
     [
@@ -233,25 +261,58 @@ async function startBb() {
       "--no-in-app-updates",
       "--bundled",
     ],
-    { stdio: ["ignore", logFile, logFile], detached: true },
+    { stdio: ["ignore", logFile, logFile], detached: true, env: testEnv() },
   );
+  bb = { app, dataDir, pid: child.pid, exited: null };
+  child.on("exit", (code) => {
+    bb.exited = code ?? "signal";
+  });
   child.unref();
-  bb = { app, dataDir };
-  base = `http://127.0.0.1:${port}`;
   log(`bb ${bbVersion} starting on ${base} (data in ${dataDir})`);
-  await waitForHttp(`${base}/`, 120);
+  for (let second = 0; second < 120; second += 1) {
+    if (bb.exited !== null) {
+      const tail = readFileSync(logPath, "utf8").split("\n").slice(-15).join("\n");
+      throw new Error(`bb exited during start (${bb.exited}):\n${tail}`);
+    }
+    if (await answers(`${base}/`)) return;
+    await sleep(1000);
+  }
+  throw new Error(`bb did not answer on ${base} within 120s`);
 }
 
-function stopBb() {
-  if (!bb) return;
+function alive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let stopped = false;
+async function stopBb() {
+  if (!bb || stopped) return;
+  stopped = true;
   try {
     execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
       stdio: "ignore",
       timeout: 60000,
+      env: testEnv(),
     });
   } catch {}
-  if (!values.keep) rmSync(work, { recursive: true, force: true });
-  else log(`kept: ${work}`);
+  // The launcher was started in its own process group: stop whatever is left.
+  for (const signal of ["SIGTERM", "SIGKILL"]) {
+    if (!alive(bb.pid)) break;
+    try {
+      process.kill(-bb.pid, signal);
+    } catch {}
+    for (let i = 0; i < 20 && alive(bb.pid); i += 1) await sleep(500);
+  }
+  if (alive(bb.pid)) {
+    log(`bb (pid ${bb.pid}) did not stop; its data stays in ${work}`);
+  } else if (!values.keep) {
+    rmSync(work, { recursive: true, force: true });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -284,9 +345,18 @@ async function finishOnboarding(browser) {
   }
   await page.waitForTimeout(2000);
   if (await page.getByRole("button", { name: /^(Continue|Start using bb)/ }).count()) {
-    log("warning: the first-run guide is still open; screens will show it instead of bb");
+    problem("the first-run guide is still open; screens show it instead of bb");
   }
   await context.close();
+}
+
+function threadState(id) {
+  try {
+    const shown = bbJson(["thread", "show", id]);
+    return shown.thread?.runtime?.displayStatus ?? shown.thread?.status ?? "unknown";
+  } catch (error) {
+    return `unreadable: ${String(error.stderr ?? error).slice(0, 120)}`;
+  }
 }
 
 async function createThreads() {
@@ -305,7 +375,7 @@ async function createThreads() {
     bbCli(["plugin", "enable", "ask-user-question"], { stdio: "ignore" });
   } catch {}
 
-  const ids = [];
+  const threads = [];
   for (const thread of THREADS) {
     try {
       const created = bbJson([
@@ -313,53 +383,82 @@ async function createThreads() {
         "--provider", thread.provider, "--title", thread.title, ...thread.args,
         "--prompt", thread.prompt,
       ]);
-      ids.push(created.id);
+      threads.push({ id: created.id, ...thread });
       log(`thread ${created.id}: ${thread.provider} "${thread.title}"`);
     } catch (error) {
-      log(`thread "${thread.title}" (${thread.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+      problem(`thread "${thread.title}" (${thread.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
     }
   }
+  // A thread that asks a question stays active until the timeout: that is fine,
+  // its screen is what we want to see. A failed thread is a problem.
   await Promise.all(
-    ids.map(
-      (id) =>
+    threads.map(
+      ({ id }) =>
         new Promise((resolve) => {
-          const env = { ...process.env, BB_SERVER_URL: base };
-          const args = ["thread", "wait", id, "--timeout", "280s"];
-          const child = bb
-            ? spawn(process.execPath, [join(bb.app, "dist", "bb.js"), ...args], { env, stdio: "ignore" })
-            : spawn("bb", args, { env, stdio: "ignore" });
+          const [command, argv] = bbCommand(["thread", "wait", id, "--timeout", "280s"]);
+          const child = spawn(command, argv, { env: testEnv(), stdio: "ignore" });
           child.on("exit", resolve);
           child.on("error", resolve);
         }),
     ),
   );
-  return ids;
+  for (const thread of threads) {
+    thread.state = threadState(thread.id);
+    log(`thread ${thread.id}: ${thread.state}`);
+    if (/error|fail|unreadable/i.test(thread.state)) {
+      problem(`thread "${thread.title}" (${thread.provider}) ended as ${thread.state}`);
+    }
+  }
+  return threads;
 }
 
 // ---------------------------------------------------------------------------
 // Scanning a screen
 // ---------------------------------------------------------------------------
 
-/** Waits until the translated node count stops changing. */
+/** Sets the language and gives the page what it needs to tell translated text. */
+async function prepareContext(context, code) {
+  await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
+  await context.addInitScript(
+    ({ list, punctuation }) => {
+      const set = new Set(list);
+      const rule = new RegExp(punctuation);
+      // Same matching as the plugin: "Settings:" is "Settings" plus a mark.
+      window.__i18nTranslated = (text) => {
+        if (set.has(text)) return true;
+        const match = rule.exec(text);
+        return Boolean(match && set.has(match[1]));
+      };
+    },
+    {
+      list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
+      punctuation: TRAILING_PUNCTUATION.source,
+    },
+  );
+}
+
+/** Waits until the translated node count stops changing; false if it never starts. */
 async function settle(page) {
-  await page
+  const settled = await page
     .waitForFunction(
       () => {
         let count = 0;
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
-          if (window.__i18n.has(node.data.trim())) count += 1;
+          if (window.__i18nTranslated(node.data.trim())) count += 1;
         }
         const previous = window.__i18nPrevious ?? -1;
         window.__i18nPrevious = count;
         return previous === count && count > 0;
       },
       undefined,
-      { timeout: 15000, polling: 700 },
+      { timeout: 20000, polling: 700 },
     )
-    .catch(() => {});
+    .then(() => true)
+    .catch(() => false);
   await page.waitForTimeout(800);
+  return settled;
 }
 
 /** Counts translated and English text nodes and finds clipped translations. */
@@ -375,7 +474,7 @@ function scan(page) {
       if (!parent.offsetParent && parent.tagName !== "BODY") continue;
       const text = node.data.replace(/\s+/g, " ").trim();
       if (text.length < 2) continue;
-      if (window.__i18n.has(text)) {
+      if (window.__i18nTranslated(text)) {
         translated += 1;
         continue;
       }
@@ -388,12 +487,13 @@ function scan(page) {
     for (const element of document.querySelectorAll("body *")) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
       if (!element.offsetParent || element.clientWidth < 4) continue;
+      if (element.closest(protectedSelector)) continue;
       const own = [...element.childNodes]
         .filter((child) => child.nodeType === 3)
         .map((child) => child.data.trim())
         .join(" ")
         .trim();
-      if (!own || !window.__i18n.has(own)) continue;
+      if (!own || !window.__i18nTranslated(own)) continue;
       const style = getComputedStyle(element);
       const overflowX =
         element.scrollWidth > element.clientWidth + 1 &&
@@ -406,13 +506,12 @@ function scan(page) {
       }
     }
     return { left, translated, clipped };
-  }, PROTECTED);
+  }, PROTECTED_SELECTOR);
 }
 
 const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "") || "home";
 
-async function checkLocale(browser, code, threadIds) {
-  const translations = [...new Set(Object.values(dictionaries[code]))];
+async function checkLocale(browser, code, threads) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
   const result = { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
@@ -433,34 +532,37 @@ async function checkLocale(browser, code, threadIds) {
     log(`${code} ${screen.padEnd(48)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
   };
 
-  for (const [width, height, shoot] of [
+  for (const [width, height, main] of [
     [1500, 1000, true],
     [1100, 800, false],
   ]) {
     const context = await browser.newContext({ viewport: { width, height } });
-    await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
-    await context.addInitScript((list) => {
-      window.__i18n = new Set(list);
-    }, translations);
+    await prepareContext(context, code);
     const page = await context.newPage();
     const visit = async (route, name) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
-        await settle(page);
-        if (shoot) await page.screenshot({ path: join(dir, `${name}.png`) });
+        if (!(await settle(page))) {
+          problem(`${code} ${name}@${width}: no translated label appeared`);
+          if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
+          return false;
+        }
+        if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
         const scanned = await scan(page);
-        if (shoot) note(name, scanned);
+        if (main) note(name, scanned);
         else for (const item of scanned.clipped) {
           if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen: `${name}@${width}` });
         }
+        return true;
       } catch (error) {
-        log(`${code} ${route}: ${String(error).slice(0, 100)}`);
+        problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+        return false;
       }
     };
     for (const route of ROUTES) await visit(route, slug(route));
-    if (shoot) {
-      for (const id of threadIds) {
-        await visit(`/threads/${id}`, `thread-${id}`);
+    if (main) {
+      for (const { id } of threads) {
+        if (!(await visit(`/threads/${id}`, `thread-${id}`))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
         await page.mouse.move(700, 500);
         for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
@@ -477,22 +579,19 @@ async function checkLocale(browser, code, threadIds) {
   return result;
 }
 
-async function marketplaceShots(browser, threadIds) {
+async function marketplaceShots(browser, threads) {
   mkdirSync(values.shots, { recursive: true });
   const shots = [
     { code: "ru", route: "/settings/plugins/i18n", file: "settings-plugin-ru.png" },
     { code: "de", route: "/settings/appearance", file: "settings-appearance-de.png" },
-    ...threadIds.slice(0, 1).map((id) => ({ code: "de", route: `/threads/${id}`, file: "thread-de.png" })),
+    ...threads.slice(0, 1).map(({ id }) => ({ code: "de", route: `/threads/${id}`, file: "thread-de.png" })),
   ].filter((shot) => dictionaries[shot.code]);
   for (const shot of shots) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), shot.code);
-    await context.addInitScript((list) => {
-      window.__i18n = new Set(list);
-    }, [...new Set(Object.values(dictionaries[shot.code]))]);
+    await prepareContext(context, shot.code);
     const page = await context.newPage();
     await page.goto(`${base}${shot.route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
-    await settle(page);
+    if (!(await settle(page))) problem(`marketplace screenshot ${shot.file}: no translated label appeared`);
     await page.screenshot({ path: join(values.shots, shot.file) });
     log(`marketplace screenshot ${shot.file}`);
     await context.close();
@@ -503,10 +602,21 @@ async function marketplaceShots(browser, threadIds) {
 // Report
 // ---------------------------------------------------------------------------
 
-function writeReport(results, threadIds) {
-  const json = { bbApp: bbVersion, threads: threadIds.length, locales: {} };
+function writeReport(results, threads) {
+  const json = {
+    bbApp: bbVersion,
+    complete: problems.length === 0,
+    problems,
+    threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
+    locales: {},
+  };
   const lines = [`## Live check on bb ${bbVersion}`, ""];
-  lines.push(`Screens: ${ROUTES.length} routes and ${threadIds.length} agent threads.`, "");
+  const screens = Object.values(results)[0]?.screens.length ?? 0;
+  lines.push(
+    `Checked ${screens} screens per language (${ROUTES.length} routes planned, ` +
+      `${threads.length} of ${values["no-threads"] ? 0 : THREADS.length} agent threads).`,
+    "",
+  );
   lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels |");
   lines.push("|---|---|---|---|");
   for (const [code, result] of Object.entries(results)) {
@@ -522,6 +632,10 @@ function writeReport(results, threadIds) {
         .map(([text, entry]) => ({ text, ...entry })),
       clipped: [...result.clipped.values()],
     };
+  }
+  if (problems.length) {
+    lines.push("", "### Not checked", "", "The numbers above are incomplete:", "");
+    for (const item of problems) lines.push(`- ${item}`);
   }
   for (const [code, data] of Object.entries(json.locales)) {
     if (data.clipped.length) {
@@ -545,29 +659,39 @@ function writeReport(results, threadIds) {
 
 // ---------------------------------------------------------------------------
 
-process.on("SIGINT", () => {
-  stopBb();
-  process.exit(130);
-});
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+  process.on(signal, () => {
+    stopBb().finally(() => process.exit(128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1)));
+  });
+}
 
 let browser;
+let failed = false;
+const results = {};
+let threads = [];
 try {
   if (!base) {
     await startBb();
     bbCli(["plugin", "install", root, "--yes"], { stdio: "ignore" });
+    const installed = bbJson(["plugin", "list"]);
+    const list = installed.plugins ?? installed;
+    if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
     log("plugin installed from", root);
   }
   browser = await chromium.launch(
     process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
   );
   if (bb) await finishOnboarding(browser);
-  const threadIds = values["no-threads"] ? [] : await createThreads();
-  const results = {};
-  for (const code of locales) results[code] = await checkLocale(browser, code, threadIds);
-  if (values.shots) await marketplaceShots(browser, threadIds);
-  writeReport(results, threadIds);
+  threads = values["no-threads"] ? [] : await createThreads();
+  for (const code of locales) results[code] = await checkLocale(browser, code, threads);
+  if (values.shots) await marketplaceShots(browser, threads);
+} catch (error) {
+  failed = true;
+  problem(`aborted: ${String(error?.stack ?? error).split("\n").slice(0, 3).join(" ")}`);
 } finally {
-  await browser?.close();
-  if (!values.keep) stopBb();
-  else log(`bb is still running on ${base}; stop it with: node ${join(bb?.app ?? "", "dist", "bb-app.js")} stop --data-dir ${bb?.dataDir}`);
+  await browser?.close().catch(() => {});
+  writeReport(results, threads);
+  if (!values.keep) await stopBb();
+  else if (bb) log(`bb is still running on ${base}; stop it with: node ${join(bb.app, "dist", "bb-app.js")} stop --data-dir ${bb.dataDir}`);
 }
+process.exit(failed || problems.length ? 1 : 0);

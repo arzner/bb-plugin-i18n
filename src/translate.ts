@@ -114,7 +114,7 @@ export function isCandidateString(raw: string): boolean {
   return /[A-Za-z]/.test(key);
 }
 
-const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
+export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
 
 /**
  * Looks up the translation of a value taken from the DOM.
