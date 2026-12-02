@@ -533,7 +533,7 @@
  },
  {
   "en": "Ask User Question",
-  "de": "Ask User Question"
+  "de": "Rückfrage an den Nutzer"
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
@@ -573,7 +573,7 @@
  },
  {
   "en": "Concurrency limit",
-  "de": "Concurrency limit"
+  "de": "Parallelitätslimit"
  },
  {
   "en": "Control the number of concurrent threads that are running in bb",

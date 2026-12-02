@@ -365,7 +365,7 @@
  },
  {
   "en": "Open Ask User Question details",
-  "de": "Details zu Ask User Question öffnen"
+  "de": "Details zu „Rückfrage an den Nutzer“ öffnen"
  },
  {
   "en": "Open Automations details",
@@ -509,7 +509,7 @@
  },
  {
   "en": "Open Keep Awake details",
-  "de": "Details zu Keep Awake öffnen"
+  "de": "Details zu „Wach halten“ öffnen"
  },
  {
   "en": "Open Lanes details",
@@ -517,7 +517,7 @@
  },
  {
   "en": "Open Memory details",
-  "de": "Details zu Memory öffnen"
+  "de": "Details zu „Erinnerungen“ öffnen"
  },
  {
   "en": "open menu",
@@ -557,7 +557,7 @@
  },
  {
   "en": "Open Provider retry details",
-  "de": "Details zu Provider retry öffnen"
+  "de": "Details zu „Anbieter-Wiederholung“ öffnen"
  },
  {
   "en": "Open Pull Request",

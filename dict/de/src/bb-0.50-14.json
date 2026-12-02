@@ -361,7 +361,7 @@
  },
  {
   "en": "Uninstall Ask User Question",
-  "de": "Ask User Question deinstallieren"
+  "de": "„Rückfrage an den Nutzer“ deinstallieren"
  },
  {
   "en": "Uninstall Automations",
@@ -397,7 +397,7 @@
  },
  {
   "en": "Uninstall Keep Awake",
-  "de": "Keep Awake deinstallieren"
+  "de": "„Wach halten“ deinstallieren"
  },
  {
   "en": "Uninstall Lanes",
@@ -405,7 +405,7 @@
  },
  {
   "en": "Uninstall Memory",
-  "de": "Memory deinstallieren"
+  "de": "„Erinnerungen“ deinstallieren"
  },
  {
   "en": "Uninstall Pi provider",
@@ -413,7 +413,7 @@
  },
  {
   "en": "Uninstall Provider retry",
-  "de": "Provider retry deinstallieren"
+  "de": "„Anbieter-Wiederholung“ deinstallieren"
  },
  {
   "en": "Uninstall Remote access",

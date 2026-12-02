@@ -35,7 +35,7 @@ interface.
 | memory (agent memory, the feature) | Erinnerung | as in ChatGPT's German UI |
 | memories (stored entries) | Erinnerungen | „Loading memories…“ → „Erinnerungen werden geladen…“ |
 | memory (RAM) | Arbeitsspeicher | „Memory (MiB)“ → „Arbeitsspeicher (MiB)“ |
-| Memory (the plugin name) | Memory | proper name, not translated |
+| Memory (the plugin name) | Erinnerungen | see "Plugin names" |
 | terminal | Terminal | |
 | panel | Bereich | |
 | pane | Bereich | |
@@ -128,6 +128,34 @@ teams.
 | Idle | Inaktiv |
 | Unread | Ungelesen |
 
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in German quotes: „Wach halten“ deinstallieren.
+
+| English | German |
+|---|---|
+| Agent Annotations | Agent-Annotationen |
+| Ask User Question | Rückfrage an den Nutzer |
+| Browser Automation | Browser-Automatisierung |
+| Concurrency limit | Parallelitätslimit |
+| GitHub PR Status | GitHub-PR-Status |
+| GitHub Star | GitHub-Stern |
+| Keep Awake | Wach halten |
+| Memory | Erinnerungen |
+| PDF preview | PDF-Vorschau |
+| Plugin API Tester | Plugin-API-Tester |
+| Prompt Library | Prompt-Bibliothek |
+| Provider retry | Anbieter-Wiederholung |
+| Provider usage | Anbieter-Nutzung |
+| Side chat | Nebenchat |
+| Theme Preview | Theme-Vorschau |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official. Secrets also
+stays „Secrets“, the usual word among German developers.
+
 ## Rules
 
 1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
@@ -155,6 +183,9 @@ teams.
 1. Form of address: **du** (matches the Russian «ты», shorter strings, the
    norm in ChatGPT and current developer tools).
 2. thread: **Thread**.
-3. memory: **Erinnerung** / **Erinnerungen**, RAM is **Arbeitsspeicher**.
+3. memory: **Erinnerung** / **Erinnerungen**, RAM is **Arbeitsspeicher**; the
+   Memory plugin is **Erinnerungen**.
 4. reasoning: **Denkaufwand**, effort: **Aufwand**, thinking: **Denken** /
    „Denkt nach…“.
+5. Plugin names: descriptive names are translated, product names are not
+   (see "Plugin names").

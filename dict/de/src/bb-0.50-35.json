@@ -557,7 +557,7 @@
  },
  {
   "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
-  "de": "Keep Awake verhindert, dass ausgewählte macOS- oder Windows-Hosts bei Inaktivität in den Ruhezustand gehen, solange bb läuft."
+  "de": "„Wach halten“ verhindert, dass ausgewählte macOS- oder Windows-Hosts bei Inaktivität in den Ruhezustand gehen, solange bb läuft."
  },
  {
   "en": "Method not allowed.",

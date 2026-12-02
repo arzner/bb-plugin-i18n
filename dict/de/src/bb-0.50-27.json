@@ -45,7 +45,7 @@
  },
  {
   "en": "GitHub Star",
-  "de": "GitHub Star"
+  "de": "GitHub-Stern"
  },
  {
   "en": "Inline visualizations",
@@ -57,7 +57,7 @@
  },
  {
   "en": "Keep Awake",
-  "de": "Keep Awake"
+  "de": "Wach halten"
  },
  {
   "en": "Keeps selected macOS and Windows hosts awake while bb is running.",
@@ -73,7 +73,7 @@
  },
  {
   "en": "Memory",
-  "de": "Memory"
+  "de": "Erinnerungen"
  },
  {
   "en": "Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin.",
@@ -117,7 +117,7 @@
  },
  {
   "en": "Provider retry",
-  "de": "Provider retry"
+  "de": "Anbieter-Wiederholung"
  },
  {
   "en": "Provider usage",
@@ -153,7 +153,7 @@
  },
  {
   "en": "Prompt Library",
-  "de": "Prompt Library"
+  "de": "Prompt-Bibliothek"
  },
  {
   "en": "Search previous prompts, star favorites, and insert them into the composer.",
@@ -565,7 +565,7 @@
  },
  {
   "en": "Agent annotations",
-  "de": "Agent annotations"
+  "de": "Agent-Annotationen"
  },
  {
   "en": "Annotate elements",
