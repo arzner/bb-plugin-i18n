@@ -86,6 +86,34 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
   });
 }
 
+describe("templates from live thread screens", () => {
+  const cases: Record<string, Record<string, string>> = {
+    ru: {
+      "2 files": "2 файла",
+      "1 tool": "1 инструмент",
+      "5 commands": "5 команд",
+      "11h ago": "11 ч назад",
+      "Import 2 projects": "Импортировать 2 проекта",
+    },
+    de: {
+      "2 files": "2 Dateien",
+      "1 tool": "1 Tool",
+      "5 commands": "5 Befehle",
+      "11h ago": "vor 11 Std.",
+      "1d ago": "vor 1 Tag",
+      "Import 2 projects": "2 Projekte importieren",
+    },
+  };
+  for (const [locale, expected] of Object.entries(cases)) {
+    it(`translates real labels in ${locale}`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      for (const [english, translated] of Object.entries(expected)) {
+        expect(matcher.translate(english), english).toBe(translated);
+      }
+    });
+  }
+});
+
 describe("Russian dictionary", () => {
   it("is the full one carried over from bb-plugin-ru", () => {
     expect(DICTIONARY_SIZES.ru).toBeGreaterThan(3000);

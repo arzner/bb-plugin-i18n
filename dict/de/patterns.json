@@ -23,5 +23,16 @@
   { "en": "{n} more", "de": "{n} weitere" },
   { "en": "Step {n} of {n2}", "de": "Schritt {n} von {n2}" },
   { "en": "Context window {n}% used", "de": "Kontextfenster zu {n} % belegt" },
-  { "en": "Updated bb to {name}", "de": "bb auf {name} aktualisiert" }
+  { "en": "Updated bb to {name}", "de": "bb auf {name} aktualisiert" },
+  { "en": "{n} file|{n} files", "de": "{n} Datei|{n} Dateien" },
+  { "en": "{n} tool|{n} tools", "de": "{n} Tool|{n} Tools" },
+  { "en": "{n} command|{n} commands", "de": "{n} Befehl|{n} Befehle" },
+  { "en": "{n} search|{n} searches", "de": "{n} Suche|{n} Suchen" },
+  { "en": "{n} image|{n} images", "de": "{n} Bild|{n} Bilder" },
+  { "en": "{n} subagent|{n} subagents", "de": "{n} Subagent|{n} Subagents" },
+  { "en": "{n} web page|{n} web pages", "de": "{n} Webseite|{n} Webseiten" },
+  { "en": "{n}m ago|{n} min ago", "de": "vor {n} Min." },
+  { "en": "{n}h ago", "de": "vor {n} Std." },
+  { "en": "{n}d ago", "de": "vor {n} Tag|vor {n} Tagen" },
+  { "en": "{n}w ago", "de": "vor {n} Woche|vor {n} Wochen" }
 ]

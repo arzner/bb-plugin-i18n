@@ -174,6 +174,11 @@ happened, so it is a short sentence, not an adjective with a noun:
 9. **Informal "ты", not "Вы".** Address the user with «ты» or impersonally
    («Нельзя удалить»; «Выберите проект» → «Выбери проект» only when the
    original is an imperative). Prefer impersonal phrasing by default.
+10. **Plugin names:** descriptive names of built-in plugins are translated,
+    product names are not (see "Plugin names").
+11. **«ё» only where it is pronounced.** Short participles and verbal nouns
+    take «е»: «Обновление», «Подключено», «удалены», «Свернуть»,
+    «Развернуть»; full participles keep «ё»: «свёрнутый», «удалённый».
 
 ## Templates (patterns.json)
 
@@ -190,9 +195,4 @@ format is described in the README ("Templates with numbers and names").
    («Установлен на {n} из {n2} машины|…машин|…машин»: из 1, 21 машины; из 2,
    5 машин).
 4. **`{name}` is someone's data** (a machine, a version): never decline it,
-   build the phrase around it («На {name}», «bb обновлён до {name}»).
-10. **Plugin names:** descriptive names of built-in plugins are translated,
-    product names are not (see "Plugin names").
-11. **«ё» only where it is pronounced.** Short participles and verbal nouns
-    take «е»: «Обновление», «Подключено», «удалены», «Свернуть»,
-    «Развернуть»; full participles keep «ё»: «свёрнутый», «удалённый».
+   build the phrase around it («На {name}», «bb обновлен до {name}»).
