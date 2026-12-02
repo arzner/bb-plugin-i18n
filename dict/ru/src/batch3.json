@@ -16,7 +16,7 @@
  },
  {
   "en": "Creating a join code…",
-  "ru": "Создание кода подключёния…",
+  "ru": "Создание кода подключения…",
   "context": "components/dialogs/AddMachineDialog.tsx"
  },
  {

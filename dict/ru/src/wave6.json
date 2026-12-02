@@ -257,7 +257,7 @@
  },
  {
   "en": "Viewed image",
-  "ru": "Просмотренное изображение"
+  "ru": "Изображение просмотрено"
  },
  {
   "en": "Thread Archived",
@@ -469,7 +469,7 @@
  },
  {
   "en": "Account Pooler [Experimental]",
-  "ru": "Пул аккаунтов [Экспериментально]"
+  "ru": "Account Pooler [Экспериментально]"
  },
  {
   "en": "Privacy Blur",
@@ -485,7 +485,7 @@
  },
  {
   "en": "Drafts plugin details",
-  "ru": "Детали плагина черновиков"
+  "ru": "Сведения о плагине «Черновики»"
  },
  {
   "en": "Run bb threads with agy, the Antigravity CLI.",
@@ -873,7 +873,7 @@
  },
  {
   "en": "Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool.",
-  "ru": "Настройка и диагностика аккаунтов пула, аутентификации, маршрутизации квот и переключения при сбоях через bb pool."
+  "ru": "Настройка и диагностика аккаунтов Account Pooler, аутентификации, маршрутизации квот и переключения при сбоях через bb pool."
  },
  {
   "en": "Diagnose BB-specific Codex session controls, model acceptance, and durable goals.",

@@ -106,7 +106,7 @@
   },
   {
     "en": "Show the latest release notes as a compact preview on the Updates page.",
-    "ru": "Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновлёния».",
+    "ru": "Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления».",
     "context": "views/SettingsView.tsx"
   },
   {
@@ -231,7 +231,7 @@
   },
   {
     "en": "The update check did not complete.",
-    "ru": "Проверка обновлёний не завершилась.",
+    "ru": "Проверка обновлений не завершилась.",
     "context": "components/plugin/management/CheckPluginUpdatesButton.tsx"
   },
   {
@@ -241,7 +241,7 @@
   },
   {
     "en": "This environment has been archived.",
-    "ru": "Это окружение перемещёно в архив.",
+    "ru": "Это окружение перемещено в архив.",
     "context": "components/promptbox/banner/ThreadPromptContextBanner.test.tsx"
   },
   {
@@ -341,7 +341,7 @@
   },
   {
     "en": "Updating plan",
-    "ru": "Обновлёние плана",
+    "ru": "Обновление плана",
     "context": "timeline-row-title.ts"
   },
   {
@@ -406,7 +406,7 @@
   },
   {
     "en": "Waiting for reconnection",
-    "ru": "Ожидание повторного подключёния",
+    "ru": "Ожидание повторного подключения",
     "context": "components/thread/timeline/ThreadTimelinePanelContent.tsx"
   },
   {
@@ -611,7 +611,7 @@
   },
   {
     "en": "All plugins are up to date",
-    "ru": "Все плагины обновлёны",
+    "ru": "Все плагины обновлены",
     "context": "components/plugin/management/CheckPluginUpdatesButton.tsx"
   },
   {

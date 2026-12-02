@@ -3601,7 +3601,7 @@
  },
  {
   "en": "Reuse:",
-  "ru": "Повторно:",
+  "ru": "Использовать повторно:",
   "context": "plugin:environment-git-worktree/app · text"
  },
  {
@@ -4361,12 +4361,12 @@
  },
  {
   "en": "The bb account plugin is off.",
-  "ru": "Плагин аккаунта bb выключен.",
+  "ru": "Плагин bb account выключен.",
   "context": "plugin:connect/app · lead"
  },
  {
   "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
-  "ru": "Плагин аккаунта bb выключен. Включи его в разделе «Плагины» и попробуй снова.",
+  "ru": "Плагин bb account выключен. Включи его в разделе «Плагины» и попробуй снова.",
   "context": "plugin:connect/app · text"
  },
  {
@@ -5621,7 +5621,7 @@
  },
  {
   "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
-  "ru": "Keep Awake не даёт выбранным хостам macOS или Windows засыпать при простое, пока работает bb.",
+  "ru": "Плагин «Не давать уснуть» не даёт выбранным хостам macOS или Windows засыпать при простое, пока работает bb.",
   "context": "plugin:keep-awake/server · description"
  },
  {
@@ -6306,7 +6306,7 @@
  },
  {
   "en": "Waited for agents",
-  "ru": "Агенты дождались",
+  "ru": "Дождался агентов",
   "context": "plugin:provider-codex/host · completed"
  },
  {

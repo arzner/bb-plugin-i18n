@@ -31,7 +31,7 @@
  },
  {
   "en": "Expand context",
-  "ru": "Развёрнуть контекст",
+  "ru": "Развернуть контекст",
   "context": "components/git-diff/GitDiffCardBody.tsx"
  },
  {
@@ -126,7 +126,7 @@
  },
  {
   "en": "Collapse queued messages",
-  "ru": "Свёрнуть сообщения в очереди",
+  "ru": "Свернуть сообщения в очереди",
   "context": "components/promptbox/banner/QueuedMessagesList.test.tsx"
  },
  {
@@ -201,7 +201,7 @@
  },
  {
   "en": "Retry update",
-  "ru": "Повторить обновлёние",
+  "ru": "Повторить обновление",
   "context": "components/settings/MachinesSettingsSection.test.tsx"
  },
  {
@@ -261,7 +261,7 @@
  },
  {
   "en": "Update available",
-  "ru": "Доступно обновлёние",
+  "ru": "Доступно обновление",
   "context": "components/plugin/management/PluginRowSignal.test.tsx"
  },
  {
@@ -446,7 +446,7 @@
  },
  {
   "en": "Up to date",
-  "ru": "Обновлёно",
+  "ru": "Обновлено",
   "context": "components/secondary-panel/ThreadMetadataContent.tsx"
  },
  {
@@ -566,7 +566,7 @@
  },
  {
   "en": "Expand queued messages",
-  "ru": "Развёрнуть сообщения в очереди",
+  "ru": "Развернуть сообщения в очереди",
   "context": "components/promptbox/banner/QueuedMessagesList.test.tsx"
  },
  {
@@ -681,7 +681,7 @@
  },
  {
   "en": "ACP providers plugin details",
-  "ru": "Сведения о плагине ACP providers",
+  "ru": "Сведения о плагине «Провайдеры ACP»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -706,12 +706,12 @@
  },
  {
   "en": "Ask User Question plugin details",
-  "ru": "Сведения о плагине Ask User Question",
+  "ru": "Сведения о плагине «Вопрос пользователю»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Automations plugin details",
-  "ru": "Сведения о плагине Automations",
+  "ru": "Сведения о плагине «Автоматизации»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -771,7 +771,7 @@
  },
  {
   "en": "Claude Code provider plugin details",
-  "ru": "Сведения о плагине Claude Code provider",
+  "ru": "Сведения о плагине «Провайдер Claude Code»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {

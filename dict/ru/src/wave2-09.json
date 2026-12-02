@@ -386,7 +386,7 @@
  },
  {
   "en": "Keeping and deleting data",
-  "ru": "Хранение и удалёние данных",
+  "ru": "Хранение и удаление данных",
   "context": "routes/privacy.tsx"
  },
  {
@@ -571,7 +571,7 @@
  },
  {
   "en": "Moving attachments to the selected project...",
-  "ru": "Перемещёние вложений в выбранный проект...",
+  "ru": "Перемещение вложений в выбранный проект...",
   "context": "components/promptbox/NewThreadComposer.tsx"
  },
  {

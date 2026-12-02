@@ -5,7 +5,7 @@
  },
  {
   "en": "(GitHub PR Status), and your saved choice carries over to both.",
-  "ru": "(GitHub PR Status), и твой сохранённый выбор переносится на обе."
+  "ru": "(«Статус PR на GitHub»), и твой сохранённый выбор переносится на обе."
  },
  {
   "en": ") replaces",
@@ -361,7 +361,7 @@
  },
  {
   "en": "Custom instructions settings",
-  "ru": "Настройки Custom instructions"
+  "ru": "Настройки «Пользовательские инструкции»"
  },
  {
   "en": "Default thread followup behavior",
@@ -673,7 +673,7 @@
  },
  {
   "en": "Loaded skill",
-  "ru": "Загруженный навык"
+  "ru": "Навык загружен"
  },
  {
   "en": "Loaded when needed. Excluded from current usage.",
@@ -1037,7 +1037,7 @@
  },
  {
   "en": "Provider retry settings",
-  "ru": "Настройки Provider retry"
+  "ru": "Настройки «Повтор у провайдера»"
  },
  {
   "en": "Provider session was replaced; provider-side context was lost.",
@@ -1045,11 +1045,11 @@
  },
  {
   "en": "Provider usage",
-  "ru": "Расход провайдера"
+  "ru": "Расход провайдеров"
  },
  {
   "en": "Provider usage (Pro) settings",
-  "ru": "Настройки Provider usage (Pro)"
+  "ru": "Настройки «Расход провайдеров (Pro)»"
  },
  {
   "en": "Provider, model and reasoning (⇧ ⌘ M)",
@@ -1433,7 +1433,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "ru": "Входит этот bb в твой аккаунт getbb.app и хранит серверные креды для удалённого доступа и хостед-сервисов."
+  "ru": "Входит в аккаунт getbb.app от имени этого bb и хранит его серверные учётные данные для удалённого доступа и облачных сервисов."
  },
  {
   "en": "Skip notifications for the thread you're viewing",
@@ -1561,7 +1561,7 @@
  },
  {
   "en": "Thought",
-  "ru": "Размышление"
+  "ru": "Подумал"
  },
  {
   "en": "Thread archive confirmation",
