@@ -1,0 +1,132 @@
+import { describe, expect, it } from "vitest";
+
+import { compilePatterns, pluralCategories } from "./patterns.js";
+
+const RU = compilePatterns("ru", [
+  { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" },
+  { en: "On {name}", text: "На {name}" },
+  { en: "{n} thread running|{n} threads running", text: "Выполняется {n} тред|Выполняются {n} треда|Выполняются {n} тредов" },
+  { en: "Installed on {n} of {n2} machines", text: "Установлен на {n} из {n2} машины|Установлен на {n} из {n2} машин" },
+  { en: "Context window {n}% used", text: "Окно контекста заполнено на {n}%" },
+]);
+
+const DE = compilePatterns("de", [
+  { en: "{n} project|{n} projects", text: "{n} Projekt|{n} Projekte" },
+  { en: "On {name}", text: "Auf {name}" },
+]);
+
+describe("plural categories", () => {
+  it("follow CLDR order, not the engine's", () => {
+    expect(pluralCategories("ru")).toEqual(["one", "few", "many", "other"]);
+    expect(pluralCategories("de")).toEqual(["one", "other"]);
+  });
+});
+
+describe("templates with numbers", () => {
+  it("pick the Russian plural form by Intl.PluralRules", () => {
+    expect(RU.translate("0 projects")).toBe("0 проектов");
+    expect(RU.translate("1 project")).toBe("1 проект");
+    expect(RU.translate("2 projects")).toBe("2 проекта");
+    expect(RU.translate("5 projects")).toBe("5 проектов");
+    expect(RU.translate("11 projects")).toBe("11 проектов");
+    expect(RU.translate("21 projects")).toBe("21 проект");
+    expect(RU.translate("1,024 projects")).toBe("1,024 проекта");
+  });
+
+  it("pick the German plural form", () => {
+    expect(DE.translate("1 project")).toBe("1 Projekt");
+    expect(DE.translate("0 projects")).toBe("0 Projekte");
+    expect(DE.translate("12 projects")).toBe("12 Projekte");
+  });
+
+  it("fall back to the last form for a category without one", () => {
+    // Russian "other" is for fractions; the entry lists three forms only.
+    expect(RU.translate("1.5 projects")).toBe("1.5 проектов");
+  });
+
+  it("agree with the last number, the one the noun follows", () => {
+    expect(RU.translate("Installed on 1 of 21 machines")).toBe(
+      "Установлен на 1 из 21 машины",
+    );
+    expect(RU.translate("Installed on 2 of 5 machines")).toBe(
+      "Установлен на 2 из 5 машин",
+    );
+  });
+
+  it("keep literal characters around a number", () => {
+    expect(RU.translate("Context window 31% used")).toBe(
+      "Окно контекста заполнено на 31%",
+    );
+  });
+
+  it("capture only numbers in a number slot", () => {
+    expect(RU.translate("many projects")).toBeNull();
+    expect(RU.translate("3 4 projects")).toBeNull();
+    expect(RU.translate("-1 projects")).toBeNull();
+    expect(RU.translate("12 running")).toBeNull();
+  });
+});
+
+describe("templates with names", () => {
+  it("fill in a short name", () => {
+    expect(DE.translate("On studio-mac")).toBe("Auf studio-mac");
+    expect(RU.translate("On Alex's MacBook Pro")).toBe("На Alex's MacBook Pro");
+  });
+
+  it("refuse a name that is too long or empty", () => {
+    expect(DE.translate(`On ${"x".repeat(65)}`)).toBeNull();
+    expect(DE.translate("On ")).toBeNull();
+    expect(DE.translate("On")).toBeNull();
+  });
+
+  it("match the whole string only", () => {
+    expect(DE.translate("Turn it On studio")).toBeNull();
+    expect(DE.translate("3 projects ago")).toBeNull();
+    expect(RU.translate("I have 3 projects")).toBeNull();
+  });
+});
+
+describe("compiling templates", () => {
+  it("rejects an unknown placeholder", () => {
+    expect(() => compilePatterns("ru", [{ en: "{count} files", text: "{count} файлов" }])).toThrow(
+      /unknown placeholder/,
+    );
+  });
+
+  it("rejects a translation that uses a placeholder English lacks", () => {
+    expect(() => compilePatterns("de", [{ en: "{n} files", text: "{name} Dateien" }])).toThrow(
+      /English lacks/,
+    );
+  });
+
+  it("rejects more plural forms than the language has", () => {
+    expect(() =>
+      compilePatterns("de", [{ en: "{n} files", text: "{n} Datei|{n} Dateien|{n} Dateien" }]),
+    ).toThrow(/plural forms/);
+  });
+
+  it("rejects plural forms without a number", () => {
+    expect(() =>
+      compilePatterns("de", [{ en: "On {name}", text: "Auf {name}|Bei {name}" }]),
+    ).toThrow(/number placeholder/);
+  });
+
+  it("rejects a template without words or without placeholders", () => {
+    expect(() => compilePatterns("de", [{ en: "{n}", text: "{n}" }])).toThrow();
+    expect(() => compilePatterns("de", [{ en: "Projects", text: "Projekte" }])).toThrow(
+      /at least one placeholder/,
+    );
+  });
+
+  it("rejects placeholders that touch each other", () => {
+    expect(() => compilePatterns("de", [{ en: "{n}{n2} files", text: "{n}{n2} Dateien" }])).toThrow(
+      /touch/,
+    );
+  });
+
+  it("rejects English alternatives with different placeholders", () => {
+    expect(() =>
+      compilePatterns("de", [{ en: "{n} file|{name} files", text: "{n} Datei" }]),
+    ).toThrow(/alternatives/);
+  });
+});

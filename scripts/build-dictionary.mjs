@@ -6,10 +6,19 @@
  *
  *   dict/<lang>/src/*.json   batches of strings extracted from bb sources
  *   dict/<lang>/core.json    hand-checked values; they override the batches
+ *   dict/<lang>/patterns.json  templates with numbers and names (optional)
  *   dict/<lang>/GLOSSARY.md  fixed terminology for that language
  *
  * Every entry is `{ "en": "<English UI string>", "<lang>": "<translation>" }`.
  * An empty translation means "keep English on purpose" and is not emitted.
+ *
+ * Templates use placeholders: `{n}` for a number, `{name}` for a short name,
+ * `|` between English alternatives and between plural forms of the
+ * translation, e.g. `{"en": "{n} project|{n} projects",
+ * "ru": "{n} проект|{n} проекта|{n} проектов"}`. They live in patterns.json
+ * only; a placeholder in any other file is an error, so a template never ends
+ * up as an exact key that can never match. The format is checked here and
+ * compiled by src/patterns.ts (the dictionary tests compile every template).
  *
  * dict/exclude.json is shared by all languages: it lists English fragments of
  * sentences that bb splits with a link or inline code. Translating such a piece
@@ -84,6 +93,36 @@ function readEntries(path, lang) {
   });
 }
 
+/** Same syntax as src/patterns.ts. */
+const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
+const KNOWN_PLACEHOLDER = /^(?:n|name)\d*$/;
+
+function placeholders(value) {
+  return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]);
+}
+
+function readPatterns(path, lang) {
+  if (!existsSync(path)) return [];
+  const entries = readEntries(path, lang);
+  for (const { en, text } of entries) {
+    const names = placeholders(en);
+    if (names.length === 0) {
+      throw new Error(`${path}: "${en}" has no placeholder; put it in core.json`);
+    }
+    for (const name of names) {
+      if (!KNOWN_PLACEHOLDER.test(name)) {
+        throw new Error(`${path}: "${en}" uses {${name}}; use {n…} or {name…}`);
+      }
+    }
+    for (const name of placeholders(text)) {
+      if (!names.includes(name)) {
+        throw new Error(`${path}: "${en}": translation uses {${name}}, English lacks it`);
+      }
+    }
+  }
+  return entries.filter(({ en, text }) => en.length > 0 && text.length > 0);
+}
+
 const excluded = new Set(
   JSON.parse(readFileSync(join(dictDir, "exclude.json"), "utf8")).map((entry) =>
     normalizeKey(entry.en),
@@ -121,6 +160,10 @@ for (const lang of languages) {
   for (const source of [...sources, core]) {
     for (const { en, text } of readEntries(source, lang)) {
       if (en.length === 0) continue;
+      const stray = placeholders(en).find((name) => KNOWN_PLACEHOLDER.test(name));
+      if (stray !== undefined) {
+        throw new Error(`${source}: "${en}" has {${stray}}; templates go to patterns.json`);
+      }
       if (text.length === 0) {
         skippedEmpty += 1;
         continue;
@@ -144,32 +187,45 @@ for (const lang of languages) {
     .map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(merged.get(key))},`)
     .join("\n");
 
+  const templates = readPatterns(join(langDir, "patterns.json"), lang);
+  const templateBody = templates
+    .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
+    .join("\n");
+
   writeFileSync(
     join(outDir, `${lang}.ts`),
     `/**
  * GENERATED FILE, do not edit by hand.
- * Source: dict/${lang}/src/*.json + dict/${lang}/core.json, build: npm run dict
+ * Source: dict/${lang}/src/*.json + dict/${lang}/core.json
+ * + dict/${lang}/patterns.json, build: npm run dict
  */
+
+import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
 ${body}
 };
 
 export default dictionary;
+
+export const patterns: readonly PatternEntry[] = [
+${templateBody}
+];
 `,
     "utf8",
   );
 
   sizes[lang] = keys.length;
   console.log(
-    `${lang}: ${keys.length} strings from ${sources.length + 1} files ` +
+    `${lang}: ${keys.length} strings and ${templates.length} templates ` +
+      `from ${sources.length + 1} files ` +
       `(no translation: ${skippedEmpty}, same as English: ${skippedIdentical}, ` +
       `excluded fragments: ${skippedExcluded})`,
   );
 }
 
 const imports = languages
-  .map((lang) => `import ${lang} from "./${lang}.js";`)
+  .map((lang) => `import ${lang}, { patterns as ${lang}Patterns } from "./${lang}.js";`)
   .join("\n");
 
 writeFileSync(
@@ -178,6 +234,7 @@ writeFileSync(
  * GENERATED FILE, do not edit by hand. Build: npm run dict
  */
 
+import type { PatternEntry } from "../patterns.js";
 ${imports}
 
 export const DICTIONARIES = {
@@ -185,6 +242,11 @@ ${languages.map((lang) => `  ${lang},`).join("\n")}
 } as const satisfies Record<string, Readonly<Record<string, string>>>;
 
 export type DictionaryLocale = keyof typeof DICTIONARIES;
+
+/** Templates with numbers and names, per language (dict/<lang>/patterns.json). */
+export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]>> = {
+${languages.map((lang) => `  ${lang}: ${lang}Patterns,`).join("\n")}
+};
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
 ${languages.map((lang) => `  ${lang}: ${sizes[lang]},`).join("\n")}

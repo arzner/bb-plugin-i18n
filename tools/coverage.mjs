@@ -43,10 +43,34 @@ const { values, positionals } = parseArgs({
 const locale = values.locale;
 if (!/^[a-z]{2,3}$/.test(locale)) throw new Error(`invalid --locale: ${locale}`);
 
-const { default: dictionary } = await import(
+const { default: dictionary, patterns = [] } = await import(
   pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
 );
 const translations = [...new Set(Object.values(dictionary))];
+
+/**
+ * A label translated by a template ("12 Projekte") is not a dictionary value,
+ * so every plural form of every template becomes an anchored regex, with the
+ * same number and name slots as src/patterns.ts.
+ */
+const templateSources = patterns.flatMap(({ text }) =>
+  text.split("|").map(
+    (form) =>
+      "^" +
+      form
+        .trim()
+        .split(/(\{[a-z][a-z0-9]*\})/)
+        .map((part) =>
+          /^\{n\d*\}$/.test(part)
+            ? String.raw`[\d.,]+`
+            : /^\{name\d*\}$/.test(part)
+              ? String.raw`\S(?:.{0,62}\S)?`
+              : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        )
+        .join("") +
+      "$",
+  ),
+);
 if (translations.length === 0) throw new Error(`the ${locale} dictionary is empty`);
 const marker = dictionary["New thread"];
 
@@ -107,9 +131,15 @@ const context = await browser.newContext({ viewport: { width: 1500, height: 1000
 await context.addInitScript((code) => {
   window.localStorage.setItem("bb-plugin-i18n:language", code);
 }, locale);
-await context.addInitScript((list) => {
-  window.__i18nTranslations = new Set(list);
-}, translations);
+await context.addInitScript(
+  ({ list, sources }) => {
+    window.__i18nTranslations = new Set(list);
+    const templates = sources.map((source) => new RegExp(source));
+    window.__i18nIsTranslated = (text) =>
+      window.__i18nTranslations.has(text) || templates.some((regex) => regex.test(text));
+  },
+  { list: translations, sources: templateSources },
+);
 const page = await context.newPage();
 
 const english = new Map();
@@ -170,7 +200,7 @@ for (const route of routes) {
         if (!parent.offsetParent && parent.tagName !== "BODY") continue;
         const text = node.data.replace(/\s+/g, " ").trim();
         if (text.length < 2) continue;
-        if (window.__i18nTranslations.has(text)) {
+        if (window.__i18nIsTranslated(text)) {
           translated += 1;
           continue;
         }
