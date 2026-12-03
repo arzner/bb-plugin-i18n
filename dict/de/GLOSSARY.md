@@ -55,7 +55,7 @@ interface.
 | steer (a running turn) | lenken | |
 | queue / queued | Warteschlange / einreihen | |
 | child thread | Unter-Thread | |
-| parent thread | übergeordneter Thread | |
+| parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
 | workspace | Arbeitsbereich | |
 | preset | Voreinstellung | |
 | remote access | Fernzugriff | |
