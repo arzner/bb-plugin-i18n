@@ -94,13 +94,41 @@ const locales = (
   readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}$/.test(name))
 ).map((code) => code.trim());
 
+/**
+ * A label translated by a template ("12 Projekte") is not a dictionary value,
+ * so every plural form of every template becomes an anchored regex, with the
+ * same number and name slots as src/patterns.ts.
+ */
+function templateSources(patterns) {
+  return patterns.flatMap(({ text }) =>
+    text.split("|").map(
+      (form) =>
+        "^" +
+        form
+          .trim()
+          .split(/(\{[a-z][a-z0-9]*\})/)
+          .map((part) =>
+            /^\{n\d*\}$/.test(part)
+              ? String.raw`[\d.,]+`
+              : /^\{name\d*\}$/.test(part)
+                ? String.raw`\S(?:.{0,62}\S)?`
+                : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+          )
+          .join("") +
+        "$",
+    ),
+  );
+}
+
 const dictionaries = {};
+const templates = {};
 for (const code of locales) {
   if (!/^[a-z]{2,3}$/.test(code)) throw new Error(`invalid locale: ${code}`);
-  const { default: dictionary } = await import(
+  const { default: dictionary, patterns = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
+  templates[code] = templateSources(patterns);
 }
 
 const bbVersion =
@@ -420,19 +448,23 @@ async function createThreads() {
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript(
-    ({ list, punctuation }) => {
+    ({ list, punctuation, sources }) => {
       const set = new Set(list);
       const rule = new RegExp(punctuation);
-      // Same matching as the plugin: "Settings:" is "Settings" plus a mark.
+      const patterns = sources.map((source) => new RegExp(source));
+      // Same matching as the plugin: "Settings:" is "Settings" plus a mark,
+      // "12 Projekte" comes from a template.
       window.__i18nTranslated = (text) => {
         if (set.has(text)) return true;
         const match = rule.exec(text);
-        return Boolean(match && set.has(match[1]));
+        if (match && set.has(match[1])) return true;
+        return patterns.some((pattern) => pattern.test(text));
       };
     },
     {
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
       punctuation: TRAILING_PUNCTUATION.source,
+      sources: templates[code],
     },
   );
 }

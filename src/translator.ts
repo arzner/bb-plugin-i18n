@@ -11,11 +11,17 @@
  */
 
 import {
+  EDITOR_PLACEHOLDERS,
+  buildPlaceholderCss,
+  installPlaceholderStyle,
+} from "./placeholder-style.js";
+import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   missingKey,
   translateValue,
+  type TemplateMatcher,
 } from "./translate.js";
 
 export interface TranslatorStats {
@@ -29,6 +35,13 @@ export interface TranslatorStats {
 
 export interface TranslatorOptions {
   dictionary: Readonly<Record<string, string>>;
+  /** Templates with numbers and names, compiled once per language. */
+  templates?: TemplateMatcher | null;
+  /**
+   * Editor placeholder values to translate through a stylesheet;
+   * `EDITOR_PLACEHOLDERS` by default, an empty list turns it off.
+   */
+  editorPlaceholders?: readonly string[];
   /** Root to observe; `document.body` by default. */
   root?: Element;
   /** Collect strings that are not in the dictionary. */
@@ -44,12 +57,15 @@ const TOUCHED_PRUNE_THRESHOLD = 4000;
 
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
+  private readonly templates: TemplateMatcher | null;
+  private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
   private readonly onMissing: ((keys: readonly string[]) => void) | undefined;
   private readonly flushDelayMs: number;
 
   private collectMissing: boolean;
   private enabled = false;
+  private removePlaceholderStyle: (() => void) | null = null;
   private observer: MutationObserver | null = null;
 
   /** What we wrote ourselves: guards against reprocessing and loops. */
@@ -76,6 +92,8 @@ export class Translator {
 
   constructor(options: TranslatorOptions) {
     this.dictionary = options.dictionary;
+    this.templates = options.templates ?? null;
+    this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
     this.collectMissing = options.collectMissing ?? false;
     this.onMissing = options.onMissing;
@@ -106,6 +124,7 @@ export class Translator {
   start(): void {
     if (this.enabled) return;
     this.enabled = true;
+    this.installPlaceholderStyle();
     this.translateSubtree(this.root);
     this.flushMissingSoon();
 
@@ -223,7 +242,7 @@ export class Translator {
     if (node.parentElement === null) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
 
-    const next = translateValue(this.dictionary, node.data);
+    const next = translateValue(this.dictionary, node.data, this.templates);
     if (next === null) {
       this.recordMissing(node.data);
       return;
@@ -246,7 +265,7 @@ export class Translator {
         continue;
       }
 
-      const next = translateValue(this.dictionary, value);
+      const next = translateValue(this.dictionary, value, this.templates);
       if (next === null) {
         this.recordMissing(value);
         continue;
@@ -272,8 +291,23 @@ export class Translator {
     }
   }
 
+  /**
+   * The editor placeholder lives inside `.ProseMirror`, where attributes must
+   * not be touched, so it is translated by CSS `content` instead.
+   */
+  private installPlaceholderStyle(): void {
+    this.removePlaceholderStyle?.();
+    const css = buildPlaceholderCss(this.editorPlaceholders, (english) =>
+      translateValue(this.dictionary, english, this.templates),
+    );
+    this.removePlaceholderStyle = installPlaceholderStyle(this.root.ownerDocument, css);
+  }
+
   /** Restores the original labels of every node we changed. */
   revert(): void {
+    this.removePlaceholderStyle?.();
+    this.removePlaceholderStyle = null;
+
     for (const node of this.touchedText) {
       const original = this.originalText.get(node);
       if (original === undefined) continue;

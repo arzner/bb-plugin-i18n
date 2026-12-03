@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { DICTIONARIES, DICTIONARY_SIZES } from "./dictionaries/index.js";
-import { normalizeKey } from "./translate.js";
+import { DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
+import { compilePatterns } from "./patterns.js";
+import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
 
 /**
  * Words that start a piece of a sentence rather than a standalone label. Such a
@@ -56,6 +57,26 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
       expect(offenders).toEqual([]);
     });
 
+    it("compiles every template", () => {
+      const templates = PATTERNS[locale as keyof typeof PATTERNS];
+      const matcher = compilePatterns(locale, templates);
+      expect(matcher.size).toBeGreaterThanOrEqual(templates.length);
+    });
+
+    it("keeps templates out of the exact keys", () => {
+      for (const key of Object.keys(dictionary)) {
+        expect(key).not.toMatch(/\{(?:n|name)\d*\}/);
+      }
+    });
+
+    it("translates the long settings descriptions over the length limit", () => {
+      const long = Object.keys(dictionary).filter((key) => key.length > MAX_STRING_LENGTH);
+      expect(long.length).toBeGreaterThan(0);
+      for (const key of long) {
+        expect(translateValue(dictionary, key)).toBe(dictionary[key]);
+      }
+    });
+
     it("never translates a string into itself", () => {
       for (const [key, value] of Object.entries(dictionary)) {
         expect(value).not.toBe(key);
@@ -64,6 +85,34 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
     });
   });
 }
+
+describe("templates from live thread screens", () => {
+  const cases: Record<string, Record<string, string>> = {
+    ru: {
+      "2 files": "2 файла",
+      "1 tool": "1 инструмент",
+      "5 commands": "5 команд",
+      "11h ago": "11 ч назад",
+      "Import 2 projects": "Импортировать 2 проекта",
+    },
+    de: {
+      "2 files": "2 Dateien",
+      "1 tool": "1 Tool",
+      "5 commands": "5 Befehle",
+      "11h ago": "vor 11 Std.",
+      "1d ago": "vor 1 Tag",
+      "Import 2 projects": "2 Projekte importieren",
+    },
+  };
+  for (const [locale, expected] of Object.entries(cases)) {
+    it(`translates real labels in ${locale}`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      for (const [english, translated] of Object.entries(expected)) {
+        expect(matcher.translate(english), english).toBe(translated);
+      }
+    });
+  }
+});
 
 describe("Russian dictionary", () => {
   it("is the full one carried over from bb-plugin-ru", () => {

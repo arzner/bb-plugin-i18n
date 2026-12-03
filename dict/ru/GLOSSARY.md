@@ -179,3 +179,20 @@ happened, so it is a short sentence, not an adjective with a noun:
 11. **«ё» only where it is pronounced.** Short participles and verbal nouns
     take «е»: «Обновление», «Подключено», «удалены», «Свернуть»,
     «Развернуть»; full participles keep «ё»: «свёрнутый», «удалённый».
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/ru/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **Plural forms in the order one|few|many:** `{n} тред|{n} треда|{n} тредов`
+   (1, 21 тред; 2, 3, 4 треда; 0, 5, 11 тредов). A fourth form (`other`) is
+   only needed for fractions; without it the last form is used.
+2. **Avoid agreement where it gets awkward.** After a verb or a preposition
+   the noun changes case; a label with a colon or parentheses reads well and
+   needs one form: «Машин не в сети: {n}», «Свернуть треды ({n})».
+3. **With two numbers** the form agrees with the last one, as in English
+   («Установлен на {n} из {n2} машины|…машин|…машин»: из 1, 21 машины; из 2,
+   5 машин).
+4. **`{name}` is someone's data** (a machine, a version): never decline it,
+   build the phrase around it («На {name}», «bb обновлен до {name}»).

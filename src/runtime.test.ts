@@ -36,6 +36,8 @@ afterEach(() => {
 });
 
 const label = () => document.querySelector("button")?.textContent;
+const placeholderCss = () =>
+  document.querySelector("style[data-bb-i18n-placeholders]")?.textContent ?? null;
 
 describe("runtime", () => {
   it("follows the browser language by default", async () => {
@@ -97,5 +99,42 @@ describe("runtime", () => {
     stop();
     expect(label()).toBe("Settings");
     expect(runtime.getActiveLocale()).toBeNull();
+  });
+
+  it("swaps the placeholder stylesheet on a language switch and drops it for English", async () => {
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(placeholderCss()).toBeNull();
+
+    runtime.setPreference("ru");
+    expect(placeholderCss()).toContain('content:"Спроси о чём угодно."');
+
+    runtime.setPreference("de");
+    expect(placeholderCss()).toContain('content:"Frag irgendwas."');
+    expect(placeholderCss()).not.toContain("Спроси");
+    expect(document.querySelectorAll("style[data-bb-i18n-placeholders]")).toHaveLength(1);
+
+    runtime.setPreference("off");
+    expect(placeholderCss()).toBeNull();
+  });
+
+  it("translates templates with the active language's plural rules", async () => {
+    document.body.innerHTML = `<button>Settings</button><span>5 projects</span>`;
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    const span = () => document.querySelector("span")?.textContent;
+
+    runtime.setPreference("ru");
+    expect(span()).toBe("5 проектов");
+    runtime.setPreference("de");
+    expect(span()).toBe("5 Projekte");
+    runtime.setPreference("off");
+    expect(span()).toBe("5 projects");
+  });
+
+  it("compiles a language's templates once", async () => {
+    const runtime = await loadRuntime();
+    expect(runtime.patternsFor("ru")).toBe(runtime.patternsFor("ru"));
+    expect(runtime.patternsFor("ru")).not.toBe(runtime.patternsFor("de"));
   });
 });

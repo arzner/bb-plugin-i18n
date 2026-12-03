@@ -1,0 +1,230 @@
+/**
+ * Template entries: labels bb builds at runtime from a number or a name
+ * ("3 projects", "On studio-mac"), which an exact dictionary can never match.
+ *
+ * An entry looks like an exact one, with placeholders in braces:
+ *
+ *   { "en": "{n} project|{n} projects", "ru": "{n} проект|{n} проекта|{n} проектов" }
+ *   { "en": "On {name}", "de": "Auf {name}" }
+ *
+ * - `{n}`, `{n2}`, … capture a number (digits, optionally with a decimal part
+ *   or thousands separators), never words.
+ * - `{name}`, `{name2}`, … capture a short name: 1 to 64 characters on one
+ *   line that start and end with a non-space.
+ * - `|` in `en` lists alternative English spellings (singular and plural);
+ *   each is matched on its own.
+ * - `|` in the translation lists plural forms in the CLDR order of the
+ *   language's categories (zero, one, two, few, many, other: ru uses
+ *   one|few|many, de uses one|other). The form is picked by
+ *   `Intl.PluralRules` for the last number in the English text, the one the
+ *   noun follows ("{n} of {n2} machines" agrees with `{n2}`). A category
+ *   without its own form falls back to the last form.
+ *
+ * Matching is anchored at both ends of the normalized string, so a template
+ * never matches inside a longer text, and it runs only on nodes that the exact
+ * lookup has already cleared for translation (same protected subtrees).
+ */
+
+export interface PatternEntry {
+  readonly en: string;
+  readonly text: string;
+}
+
+export interface PatternMatcher {
+  /** How many compiled English alternatives there are. */
+  readonly size: number;
+  /** The translation of a normalized key, or `null` if no template matches. */
+  translate(key: string): string | null;
+}
+
+type SlotKind = "number" | "name";
+
+interface CompiledPattern {
+  readonly regex: RegExp;
+  readonly slots: readonly string[];
+  /** Longest literal piece: a cheap `includes` check before the regex. */
+  readonly anchor: string;
+  /** Length of all literal text, used to try the most specific first. */
+  readonly literalLength: number;
+  readonly forms: readonly string[];
+  /** Slot whose value picks the plural form, or `null` without numbers. */
+  readonly pluralSlot: string | null;
+}
+
+const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
+const NUMBER_SLOT = /^n\d*$/;
+const NAME_SLOT = /^name\d*$/;
+
+const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
+const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,62}\S)?)`;
+
+/** CLDR order of plural categories; forms in a translation follow it. */
+const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = [
+  "zero",
+  "one",
+  "two",
+  "few",
+  "many",
+  "other",
+];
+
+function slotKind(name: string): SlotKind | null {
+  if (NUMBER_SLOT.test(name)) return "number";
+  if (NAME_SLOT.test(name)) return "name";
+  return null;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Placeholder names in a string, in order of appearance. */
+export function placeholdersOf(value: string): string[] {
+  return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]!);
+}
+
+/** The plural categories a language uses, in CLDR order. */
+export function pluralCategories(locale: string): Intl.LDMLPluralRule[] {
+  const used = new Set(new Intl.PluralRules(locale).resolvedOptions().pluralCategories);
+  return CLDR_ORDER.filter((category) => used.has(category));
+}
+
+function compileAlternative(
+  en: string,
+  forms: readonly string[],
+): CompiledPattern {
+  const slots: string[] = [];
+  let source = "^";
+  let anchor = "";
+  let literalLength = 0;
+  let last = 0;
+
+  const addLiteral = (literal: string) => {
+    source += escapeRegExp(literal);
+    literalLength += literal.length;
+    if (literal.trim().length > anchor.trim().length) anchor = literal;
+  };
+
+  for (const match of en.matchAll(PLACEHOLDER)) {
+    const name = match[1]!;
+    const kind = slotKind(name);
+    if (kind === null) {
+      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…} or {name…}`);
+    }
+    if (slots.includes(name)) {
+      throw new Error(`"${en}": placeholder {${name}} appears twice`);
+    }
+    if (slots.length > 0 && match.index === last) {
+      throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
+    }
+    addLiteral(en.slice(last, match.index));
+    source += kind === "number" ? NUMBER_SOURCE : NAME_SOURCE;
+    slots.push(name);
+    last = match.index + match[0].length;
+  }
+  addLiteral(en.slice(last));
+  source += "$";
+
+  if (slots.length === 0) {
+    throw new Error(`"${en}": a template needs at least one placeholder`);
+  }
+  const literal = en.replace(PLACEHOLDER, "");
+  if (!/[A-Za-z]{2}/.test(literal)) {
+    throw new Error(`"${en}": a template needs English words around its placeholders`);
+  }
+
+  for (const form of forms) {
+    for (const name of placeholdersOf(form)) {
+      if (!slots.includes(name)) {
+        throw new Error(`"${en}": the translation uses {${name}}, which English lacks`);
+      }
+    }
+  }
+
+  // The noun follows the last number in English: "3 of 5 machines".
+  const numbers = slots.filter((name) => slotKind(name) === "number");
+  const pluralSlot = numbers[numbers.length - 1] ?? null;
+
+  return {
+    regex: new RegExp(source),
+    slots,
+    anchor: anchor.trim(),
+    literalLength,
+    forms,
+    pluralSlot,
+  };
+}
+
+/**
+ * Compiles a language's templates once. Throws on a malformed entry, so a bad
+ * template fails the dictionary tests instead of silently never matching.
+ */
+export function compilePatterns(
+  locale: string,
+  entries: readonly PatternEntry[],
+): PatternMatcher {
+  const categories = pluralCategories(locale);
+  const rules = new Intl.PluralRules(locale);
+  const compiled: CompiledPattern[] = [];
+
+  for (const entry of entries) {
+    const forms = entry.text.split("|").map((form) => form.trim());
+    if (forms.some((form) => form.length === 0)) {
+      throw new Error(`"${entry.en}": empty plural form in "${entry.text}"`);
+    }
+    if (forms.length > categories.length) {
+      throw new Error(
+        `"${entry.en}": ${forms.length} plural forms, but ${locale} has ` +
+          `${categories.length} (${categories.join(", ")})`,
+      );
+    }
+    const alternatives = entry.en.split("|").map((alternative) => alternative.trim());
+    const reference = [...placeholdersOf(alternatives[0] ?? "")].sort().join(",");
+    for (const alternative of alternatives) {
+      if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
+        throw new Error(`"${entry.en}": alternatives differ in placeholders`);
+      }
+      const pattern = compileAlternative(alternative, forms);
+      if (forms.length > 1 && pattern.pluralSlot === null) {
+        throw new Error(`"${entry.en}": plural forms need a number placeholder`);
+      }
+      compiled.push(pattern);
+    }
+  }
+
+  // The most specific template wins: "{n} running threads" before "{n} {name}".
+  compiled.sort((left, right) => right.literalLength - left.literalLength);
+
+  const pick = (pattern: CompiledPattern, values: Map<string, string>): string => {
+    if (pattern.forms.length === 1 || pattern.pluralSlot === null) {
+      return pattern.forms[0]!;
+    }
+    const count = Number((values.get(pattern.pluralSlot) ?? "").replace(/,/g, ""));
+    const index = categories.indexOf(rules.select(count));
+    return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
+  };
+
+  return {
+    size: compiled.length,
+    translate(key: string): string | null {
+      for (const pattern of compiled) {
+        if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
+        const match = pattern.regex.exec(key);
+        if (match === null) continue;
+        const values = new Map<string, string>();
+        pattern.slots.forEach((name, index) => values.set(name, match[index + 1]!));
+        return pick(pattern, values).replace(
+          PLACEHOLDER,
+          (whole, name: string) => values.get(name) ?? whole,
+        );
+      }
+      return null;
+    },
+  };
+}
+
+/** A matcher that never matches, for languages without templates. */
+export const NO_PATTERNS: PatternMatcher = {
+  size: 0,
+  translate: () => null,
+};

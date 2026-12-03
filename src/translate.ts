@@ -67,7 +67,8 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   // It keeps its own model of the document and re-renders a node on any
   // attribute change of ours: measured in live bb, 120 mutations per second in
   // an endless ping-pong. The editor's own attributes are outside this rule, so
-  // its aria-label is still translated.
+  // its aria-label is still translated. The grey placeholder inside it is
+  // translated by a stylesheet instead (see placeholder-style.ts).
   ".ProseMirror *",
   ".tiptap *",
   "style",
@@ -77,9 +78,10 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
- * Attributes whose values the user sees. `data-placeholder` is the Tiptap
- * placeholder of the prompt input: bb renders it through CSS
- * `content: attr(data-placeholder)`, so otherwise it would stay English.
+ * Attributes whose values the user sees. `data-placeholder` is how Tiptap and
+ * a few other widgets carry a hint that CSS shows through
+ * `content: attr(data-placeholder)`. Inside the prompt editor that attribute is
+ * protected, and the stylesheet from placeholder-style.ts covers it.
  */
 export const TRANSLATABLE_ATTRIBUTES = [
   "placeholder",
@@ -90,12 +92,14 @@ export const TRANSLATABLE_ATTRIBUTES = [
 ] as const;
 
 /**
- * Strings longer than this are almost certainly not interface labels.
+ * Strings longer than this are not collected as missing and are not matched
+ * against templates: they are almost certainly not interface labels.
  *
- * The ceiling is high on purpose: settings pages consist of descriptions like
- * "Tint browser tabs to tell instances apart.", which easily exceed 120
- * characters. It adds no risk: matching is exact anyway, and the conversation
- * is protected by subtrees.
+ * The ceiling does not apply to exact dictionary hits. Some settings
+ * descriptions are longer ("Keep bb responsive when agents saturate the CPU.
+ * …"), and an exact match is safe at any length: a person's text never equals
+ * a whole curated description by accident, and the conversation is protected
+ * by subtrees anyway.
  */
 export const MAX_STRING_LENGTH = 240;
 
@@ -105,8 +109,9 @@ export function normalizeKey(raw: string): string {
 }
 
 /**
- * Whether a string is a translation candidate. Drops empty and too long strings
- * and those without a single Latin letter (numbers, icon glyphs, paths).
+ * Whether a string is worth collecting as missing. Drops empty and too long
+ * strings and those without a single Latin letter (numbers, icon glyphs,
+ * paths).
  */
 export function isCandidateString(raw: string): boolean {
   const key = normalizeKey(raw);
@@ -114,35 +119,84 @@ export function isCandidateString(raw: string): boolean {
   return /[A-Za-z]/.test(key);
 }
 
+/**
+ * Own entries only: a text node reading "constructor" must not resolve to
+ * `Object.prototype.constructor`.
+ */
+function lookup(
+  dictionary: Readonly<Record<string, string>>,
+  key: string,
+): string | undefined {
+  if (!Object.prototype.hasOwnProperty.call(dictionary, key)) return undefined;
+  const value = dictionary[key];
+  return typeof value === "string" ? value : undefined;
+}
+
+const scanLimits = new WeakMap<object, number>();
+
+/**
+ * The longest raw value worth looking at for this dictionary. A text node
+ * longer than twice its longest key cannot normalize down to any key (unless
+ * it is mostly whitespace, which interface labels are not), so it is dropped
+ * with one length comparison, before any regex touches it.
+ */
+function scanLimit(dictionary: Readonly<Record<string, string>>): number {
+  let limit = scanLimits.get(dictionary);
+  if (limit === undefined) {
+    let longest = MAX_STRING_LENGTH;
+    for (const key in dictionary) {
+      if (key.length > longest) longest = key.length;
+    }
+    limit = longest * 2;
+    scanLimits.set(dictionary, limit);
+  }
+  return limit;
+}
+
 export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
+const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
+
+/** What `translateValue` can match a string against besides exact keys. */
+export interface TemplateMatcher {
+  translate(key: string): string | null;
+}
 
 /**
  * Looks up the translation of a value taken from the DOM.
  *
  * Returns the replacement with the original's edge whitespace kept (React often
- * produces text nodes like `" Settings "`), or `null` when the dictionary does
- * not know the string. Matching is exact only: that is what protects user text,
- * since a phrase a person wrote almost never equals a whole button label.
+ * produces text nodes like `" Settings "`), or `null` when neither the
+ * dictionary nor a template knows the string. Exact keys match at any length;
+ * templates only up to `MAX_STRING_LENGTH`. Matching is always on the whole
+ * string: that is what protects user text, since a phrase a person wrote
+ * almost never equals a whole button label.
  */
 export function translateValue(
   dictionary: Readonly<Record<string, string>>,
   raw: string,
+  templates: TemplateMatcher | null = null,
 ): string | null {
-  const edges = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw);
+  if (raw.length === 0 || raw.length > scanLimit(dictionary)) return null;
+
+  const edges = EDGES.exec(raw);
   if (!edges) return null;
   const [, leading, core, trailing] = edges;
-  if (!core || !isCandidateString(core)) return null;
+  if (!core) return null;
 
   const key = normalizeKey(core);
-  let hit = dictionary[key];
+  let hit = lookup(dictionary, key);
 
   if (hit === undefined) {
     // "Settings:" and "Loading…" live in the dictionary without the trailing mark.
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     if (punctuation) {
-      const base = dictionary[punctuation[1]];
+      const base = lookup(dictionary, punctuation[1]!);
       if (base !== undefined && base.length > 0) hit = base + punctuation[2];
     }
+  }
+
+  if (hit === undefined && templates !== null && key.length <= MAX_STRING_LENGTH) {
+    hit = templates.translate(key) ?? undefined;
   }
 
   if (hit === undefined || hit.length === 0 || hit === key) return null;
@@ -174,9 +228,11 @@ export function missingKey(
   dictionary: Readonly<Record<string, string>>,
   raw: string,
 ): string | null {
+  // Length first: a huge text node is dropped before any regex runs on it.
+  if (raw.length === 0 || raw.length > MAX_STRING_LENGTH * 4) return null;
   if (!isCandidateString(raw)) return null;
   const key = normalizeKey(raw);
-  if (dictionary[key] !== undefined) return null;
+  if (lookup(dictionary, key) !== undefined) return null;
   // Meaningful labels only: at least two letters, not a lone symbol.
   if (!/[A-Za-z]{2}/.test(key)) return null;
   if (DYNAMIC_MARKERS.test(key)) return null;

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { compilePatterns } from "./patterns.js";
 import {
+  MAX_STRING_LENGTH,
   isCandidateString,
   missingKey,
   normalizeKey,
@@ -138,5 +140,72 @@ describe("missingKey: hyphens in normal text", () => {
 
   it("but still drops a lone identifier", () => {
     expect(missingKey(DICT, "ai-avatar-video")).toBeNull();
+  });
+});
+
+const LONG_EN =
+  "Keep bb responsive when agents saturate the CPU. " +
+  "x".repeat(MAX_STRING_LENGTH) +
+  " The end.";
+
+describe("translateValue: long strings", () => {
+  const dictionary = { ...DICT, [LONG_EN]: "Длинное описание." };
+
+  it("translates an exact hit longer than MAX_STRING_LENGTH", () => {
+    expect(LONG_EN.length).toBeGreaterThan(MAX_STRING_LENGTH);
+    expect(translateValue(dictionary, LONG_EN)).toBe("Длинное описание.");
+    expect(translateValue(dictionary, `  ${LONG_EN.replace(/ /g, "  ")}\n`)).toBe(
+      "  Длинное описание.\n",
+    );
+  });
+
+  it("still leaves an unknown long string alone and does not collect it", () => {
+    const other = LONG_EN.replace("The end", "Another end");
+    expect(translateValue(dictionary, other)).toBeNull();
+    expect(missingKey(dictionary, other)).toBeNull();
+  });
+
+  it("drops a huge text node before normalizing it", () => {
+    // Collapsing the padding would give the key "Settings", but a value this
+    // much longer than the longest key is rejected by its length alone.
+    const padded = `Settings${" ".repeat(10_000)}`;
+    expect(translateValue(DICT, padded)).toBeNull();
+    expect(missingKey(DICT, padded)).toBeNull();
+    expect(translateValue(DICT, "y".repeat(5_000_000))).toBeNull();
+  });
+});
+
+describe("translateValue: dictionary is a plain map", () => {
+  it("does not resolve keys of Object.prototype", () => {
+    expect(translateValue(DICT, "constructor")).toBeNull();
+    expect(translateValue(DICT, "toString")).toBeNull();
+    expect(translateValue(DICT, "__proto__")).toBeNull();
+    expect(missingKey(DICT, "Constructor here")).toBe("Constructor here");
+  });
+});
+
+describe("translateValue: templates", () => {
+  const templates = compilePatterns("ru", [
+    { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" },
+    { en: "On {name}", text: "На {name}" },
+  ]);
+
+  it("translates a label built from a template", () => {
+    expect(translateValue(DICT, " 3 projects ", templates)).toBe(" 3 проекта ");
+    expect(translateValue(DICT, "On studio-mac", templates)).toBe("На studio-mac");
+  });
+
+  it("prefers an exact key over a template", () => {
+    const dictionary = { ...DICT, "On hold": "На паузе" };
+    expect(translateValue(dictionary, "On hold", templates)).toBe("На паузе");
+  });
+
+  it("does not match templates against long strings", () => {
+    const long = `On ${"word ".repeat(60)}`;
+    expect(translateValue(DICT, long, templates)).toBeNull();
+  });
+
+  it("does nothing without templates", () => {
+    expect(translateValue(DICT, "3 projects")).toBeNull();
   });
 });

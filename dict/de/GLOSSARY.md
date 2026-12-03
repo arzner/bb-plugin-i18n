@@ -55,7 +55,7 @@ interface.
 | steer (a running turn) | lenken | |
 | queue / queued | Warteschlange / einreihen | |
 | child thread | Unter-Thread | |
-| parent thread | übergeordneter Thread | |
+| parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
 | workspace | Arbeitsbereich | |
 | preset | Voreinstellung | |
 | remote access | Fernzugriff | |
@@ -177,6 +177,21 @@ stays „Secrets“, the usual word among German developers.
    rather than „Wähle eine Datei“). Where a sentence needs a subject, use
    informal **du**, lowercase („Möchtest du … löschen?“, „deine Threads“), as
    ChatGPT and most modern developer tools do. Never „Sie“.
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/de/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **Plural forms in the order one|other:** `{n} Thread|{n} Threads`
+   (1 Thread; 0, 2, 12 Threads). Words with the same plural form need only one
+   form: `{n} Rechner`.
+2. **With two numbers** the form agrees with the last one, as in English
+   („Auf {n} von {n2} Rechner installiert|Auf {n} von {n2} Rechnern
+   installiert“).
+3. **Percent with a space,** as DIN 5008 asks: „zu {n} % belegt“.
+4. **`{name}` is someone's data** (a machine, a version): never inflect it,
+   build the phrase around it („Auf {name}“, „bb auf {name} aktualisiert“).
 
 ## Decisions
 
