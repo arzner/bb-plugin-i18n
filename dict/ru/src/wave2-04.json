@@ -186,12 +186,12 @@
  },
  {
   "en": "Support inbox",
-  "ru": "Обращения в поддержку",
+  "ru": "Поддержка",
   "context": "components/plugin/browse-hero/browse-hero-archetypes.ts"
  },
  {
   "en": "System default",
-  "ru": "Системное значение",
+  "ru": "Как в системе",
   "context": "components/settings/VoiceInputSettingsSection.tsx"
  },
  {

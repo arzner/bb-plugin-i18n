@@ -601,7 +601,7 @@
  },
  {
   "en": "Parent",
-  "ru": "Родительский тред",
+  "ru": "Родитель",
   "context": "components/secondary-panel/ThreadMetadataContent.tsx"
  },
  {
