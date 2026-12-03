@@ -10,11 +10,24 @@ offline dictionaries. Read `README.md` for how it works.
 - Dictionary values and glossaries are the exception: they are in their
   language.
 
+## Work items
+
+- Open work lives in GitHub issues of `arzner/bb-plugin-i18n`
+  (`gh issue list`). A thread takes one issue; start by reading it and the
+  issues it links.
+- Something found on the way that is out of scope becomes a new issue, not an
+  extra change in the current pull request.
+- The pull request says `Closes #N`. An issue that needs a person (a native
+  speaker, a repository setting) is never closed by an agent.
+- New bb releases need no issue: the daily automation starts their thread
+  (see `docs/RELEASE.md`).
+
 ## Git and pull requests
 
 - One task = one branch = one pull request. Branch names: `feat/…`, `fix/…`,
   `release/bb-X.Y.Z`. Rename the branch before the first commit.
-- The maintainer squash-merges. Never merge yourself, never push to `main`.
+- The maintainer squash-merges. Never merge unless the maintainer says so in
+  the thread; never push to `main`.
 - No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated
   with …" lines, no session links in commits, pull requests or comments.
 - Never commit `node_modules/`, `dist/`, `livecheck-report/` or sandbox
