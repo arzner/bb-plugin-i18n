@@ -222,6 +222,13 @@ never touches the bb you work in. `--base <url>` uses a running test bb
 instead, `--no-threads` skips the agent threads. See the header of
 `tools/livecheck.mjs` for all options.
 
+CI runs the same check without agent threads on every pull request and on
+`main` (job `livecheck` in `.github/workflows/ci.yml`). It fails when a screen
+could not be checked, a label is clipped, or the coverage of a language drops
+by more than two points against the latest green run on `main`; the label
+`coverage-drop-ok` allows a drop. The verdict is kept up to date in one pull
+request comment, the report and screenshots are a workflow artifact.
+
 ### New bb releases
 
 A daily bb automation (`tools/release-watch.mjs`) notices a new bb release on

@@ -103,6 +103,10 @@ Read `report.md`, then look at `report.json` and the screenshots:
 
 Repeat until nothing clipped is left and the English left is explained.
 
+CI repeats this check without agent threads on the pull request (job
+`livecheck`, see step 5) and is the gate. The local run stays: it is faster,
+and only it sees the agent-thread screens.
+
 `--shots screenshots` refreshes the marketplace screenshots listed under
 `bbMarketplace.screenshots` in `package.json`. Look at them before committing:
 no e-mail addresses, home paths or other private data. Do not commit a
@@ -138,7 +142,15 @@ bb marketplace picks the tag up.
    --base-branch release/bb-X.Y.Z --prompt "Review pull request #N of
    arzner/bb-plugin-i18n …; do not change files or comment on GitHub"`),
    wait for it, fix what is right, answer what is not, push again.
-4. CI (`.github/workflows/ci.yml`) must be green.
+4. CI (`.github/workflows/ci.yml`) must be green, including the job
+   `livecheck`: it runs the live check without agent threads on bb from
+   `dict/source/meta.json` and fails on a screen not checked, a clipped label,
+   or a coverage drop of more than two points against the latest green run on
+   `main`. Its verdict is the pull request comment that starts with "Live
+   check"; the report and screenshots are the `livecheck` artifact of the
+   workflow run. Fix what it finds and push again. A drop that is right (bb
+   added untranslatable screens) is explained in the pull request; only the
+   maintainer adds the label `coverage-drop-ok`.
 
 ## 6. Tell the maintainer
 
