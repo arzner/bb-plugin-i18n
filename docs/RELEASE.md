@@ -1,0 +1,184 @@
+# Updating the translations for a new bb release
+
+This is the runbook an agent follows when bb publishes a new version. The
+daily automation (`tools/release-watch.mjs`, see "Automation" below) starts a
+thread with a prompt like "bb X.Y.Z is out … follow docs/RELEASE.md". The
+thread works on its own and ends with a pull request and a notification; the
+maintainer only reviews and merges.
+
+`X.Y.Z` below is the new bb version, `$PREV` the one in
+`dict/source/meta.json` before the update. Pass `X.Y.Z` explicitly to every
+command: `latest` on npm can move while you work.
+
+## 0. Prepare
+
+1. Read `AGENTS.md`, `dict/ru/GLOSSARY.md` and `dict/de/GLOSSARY.md`. The
+   glossaries are binding.
+2. Rename the branch before the first commit:
+   `git branch -m release/bb-X.Y.Z`.
+3. `npm ci`.
+4. Make a scratch directory for todo lists and reports and use it in every step
+   (`$TMPDIR` may be unset):
+
+   ```sh
+   WORK=$(mktemp -d)
+   ```
+
+## 1. Take the new strings
+
+```sh
+npm run strings -- --version X.Y.Z --write
+git diff --stat dict/source/
+```
+
+The snapshot diff is the list of strings bb added or removed. Keep removed
+strings in the dictionaries: users on older bb versions still see them.
+
+For every language:
+
+```sh
+npm run strings -- --version X.Y.Z --todo ru --out "$WORK/todo-ru.json"
+npm run strings -- --version X.Y.Z --todo de --out "$WORK/todo-de.json"
+```
+
+## 2. Translate
+
+- Translate tiers 1–3 (bb, the interface of built-in plugins, text from plugin
+  servers). Tier 4 (developer-only plugins) only when it is cheap.
+- Put the new pairs into `dict/<lang>/src/bb-X.Y.json` (one file per release;
+  split into numbered files above ~400 strings). Format:
+  `[{"en": "…", "ru": "…"}]`.
+- Skip what is not interface text (log lines, identifiers, library errors):
+  leave it out. Keep a string English on purpose with an empty translation.
+- A sentence fragment that bb splits with a link or code goes to
+  `dict/exclude.json`, never into a dictionary. The tests reject lowercase
+  fragments.
+- Follow the glossary of each language strictly, including the plugin-name
+  rule and the form of address (Russian: informal «ты» or impersonal;
+  German: informal „du“, lowercase). A new term that recurs goes into the
+  glossary in the same pull request.
+- Keep labels short: buttons, tabs and table keys have little room. German
+  runs about 30 % longer than English; prefer the shorter of two correct words.
+- A string that changed its English text but keeps its meaning: translate the
+  new key; the old pair stays.
+
+Then:
+
+```sh
+npm run dict
+npm test
+npm run typecheck
+npm run build
+```
+
+All must pass.
+
+## 3. Check in a running bb
+
+```sh
+npm run livecheck -- --bb-version X.Y.Z --out "$WORK/livecheck" --shots screenshots
+```
+
+It starts a throwaway bb X.Y.Z on port 39886 with its own data directory,
+installs the plugin from the worktree, creates three demo agent threads
+(Claude Code and Codex must be logged in) and checks every language. It needs
+the network and Chrome, so run it outside the command sandbox. Never point it
+at the bb you work in (port 38886); the tool refuses to.
+
+Exit code 1 means some screen or scenario could not be checked: the report
+lists it under "Not checked" and its numbers are incomplete. Find the cause
+(a port in use, a provider not logged in, a page that did not load) and run
+again. If a provider cannot be used at all, run with `--no-threads` and say so
+in the pull request.
+
+Read `report.md`, then look at `report.json` and the screenshots:
+
+- **Clipped labels**: shorten the translation and run the check again.
+- **English strings left**: translate what is a whole interface string in the
+  snapshot. Templates with numbers or names ("2 files", "8:40 PM") and pieces
+  of split sentences cannot be fixed in a dictionary: list them in the pull
+  request under "Engine limits", do not invent workarounds.
+- Compare the coverage with the previous release pull request. A drop of more
+  than two points needs an explanation in the pull request.
+
+Repeat until nothing clipped is left and the English left is explained.
+
+`--shots screenshots` refreshes the marketplace screenshots listed under
+`bbMarketplace.screenshots` in `package.json`. Look at them before committing:
+no e-mail addresses, home paths or other private data. Do not commit a
+screenshot that `package.json` does not reference.
+
+## 4. Release notes and version
+
+- `package.json`: raise the minor version (`0.3.0` → `0.4.0`). Fixes without a
+  new bb release raise the patch version.
+- `CHANGELOG.md`: a new section on top, `## <plugin version> (bb X.Y.Z)`,
+  with the number of new strings per language. The release workflow uses
+  this section as the release notes.
+- `README.md`: update the string counts in the language table if they changed
+  by more than 100.
+
+Merging to `main` tags the version and publishes a GitHub release once the
+checks of that commit pass (job `release` in `.github/workflows/ci.yml`); the
+bb marketplace picks the tag up.
+
+## 5. Pull request
+
+1. Commit with a message like `bb X.Y.Z: translations for ru and de`. No AI
+   attribution anywhere: no `Co-Authored-By`, no "Generated with" lines.
+2. `git push -u origin release/bb-X.Y.Z` and open the pull request against
+   `main`. Body:
+   - summary: bb `$PREV` → `X.Y.Z`, new strings per language;
+   - the `report.md` of the last live check;
+   - "Engine limits": English left that a dictionary cannot fix;
+   - "Open questions": terms or wordings you were unsure about.
+3. Review: start a Codex child thread that reviews the pull request
+   (`bb thread create --project "$BB_PROJECT_ID" --parent-self --provider codex
+   --model gpt-6.2-astra --reasoning-level xhigh --new-environment worktree
+   --base-branch release/bb-X.Y.Z --prompt "Review pull request #N of
+   arzner/bb-plugin-i18n …; do not change files or comment on GitHub"`),
+   wait for it, fix what is right, answer what is not, push again.
+4. CI (`.github/workflows/ci.yml`) must be green.
+
+## 6. Tell the maintainer
+
+```sh
+bb push-notifications send --title "bb-plugin-i18n: bb X.Y.Z ready to merge" \
+  --body "<pull request URL>" --thread "$BB_THREAD_ID"
+```
+
+Then stop. Do not merge.
+
+## Automation
+
+The daily check is a bb script automation in this project:
+
+```sh
+bb automation create --project <project id> --name "bb release watch" \
+  --cron "0 7 * * *" --timezone Europe/Berlin \
+  --script-file tools/release-watch.mjs --interpreter node --timeout 2m
+```
+
+It prints nothing on days without a new bb release. When bb on npm is newer
+than `dict/source/meta.json` on `main`, it starts a thread with full access in
+a fresh worktree that follows this runbook. Only one update runs at a time:
+while a `release/bb-…` pull request is open, or a started thread has not
+opened one yet, it waits; the next bb version is picked up on the first run
+after the merge. A thread without a pull request after two days gets a push
+notification instead of a second thread. Network or GitHub failures fail the
+run, and bb retries it. The automation keeps its own copy of the
+script: after changing `tools/release-watch.mjs`, refresh it with
+`bb automation update <id> --project <project id> --script-file tools/release-watch.mjs`.
+
+## Marketplace listing (one-time, by the owner)
+
+The bb marketplace crawler lists a GitHub plugin only when the repository has
+the topic `bb-plugin`. The owner sets it once:
+
+```sh
+gh repo edit arzner/bb-plugin-i18n --add-topic bb-plugin
+```
+
+After the next `vX.Y.Z` tag, check the verdict for `github:arzner/bb-plugin-i18n`
+in https://getbb.app/marketplace/v1/index/v1/report.json (`"status": "listed"`,
+no warnings). Agents do not change repository settings.

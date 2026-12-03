@@ -153,7 +153,7 @@ function scanLimit(dictionary: Readonly<Record<string, string>>): number {
   return limit;
 }
 
-const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
+export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
 const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 
 /** What `translateValue` can match a string against besides exact keys. */
