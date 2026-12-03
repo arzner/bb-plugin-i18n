@@ -28,6 +28,37 @@ jobs:
           npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
           npm run build
 
+  livecheck:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install bb
+        run: npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
+      - name: Environment
+        run: |
+          which google-chrome || true
+          google-chrome --version || true
+          ps -p 1 -o comm=
+          cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || true
+      - name: Live check
+        run: npm run livecheck -- --no-threads --keep --out livecheck-report
+      - name: bb log
+        if: always()
+        run: find /tmp -maxdepth 3 -name bb.log -exec tail -n 80 {} \; || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livecheck
+          path: livecheck-report/
+          if-no-files-found: ignore
+
   # Tags every new package.json version that reaches main and publishes a
   # GitHub release; the bb marketplace lists the plugin from these vX.Y.Z tags.
   # Runs only after the checks of the same commit passed, and can be re-run:
