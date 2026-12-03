@@ -54,6 +54,14 @@ npm run livecheck            # translation on a throwaway bb, see docs/RELEASE.m
 
 `livecheck` needs the network and Chrome: run it outside the command sandbox.
 
+CI is the gate: job `livecheck` runs the live check without agent threads on
+every pull request and fails on a screen not checked, a clipped label, or a
+coverage drop of more than two points against `main`. Never add the
+`coverage-drop-ok` label yourself; explain the drop in the pull request and
+leave the label to the maintainer. Run the local live check anyway: it is
+faster feedback and the only check of the agent-thread screens (they need
+Claude Code and Codex logins that CI does not have).
+
 ## Never touch the bb you work in
 
 The bb that runs this agent listens on port 38886. Do not install, reload or

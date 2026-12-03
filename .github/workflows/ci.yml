@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+    # labeled/unlabeled: the `coverage-drop-ok` label changes the live check verdict.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -27,6 +29,81 @@ jobs:
         run: |
           npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
           npm run build
+
+  # Checks the translation in a running bb (tools/livecheck.mjs) without agent
+  # threads: CI has no Claude Code or Codex login. Fails when a screen could not
+  # be checked, a label is clipped, or the coverage of a language dropped by
+  # more than two points against the latest green run on main (unless the pull
+  # request has the `coverage-drop-ok` label). On pull requests it keeps one
+  # comment with the result up to date.
+  livecheck:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install the bb version the dictionaries target
+        run: npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
+      - name: bb plugin publish --check (bb 0.51 and later)
+        run: |
+          version=$(node -p "require('./dict/source/meta.json').bbApp")
+          if node -e 'const [a, b] = process.argv[1].split(".").map(Number); process.exit(a > 0 || b >= 51 ? 0 : 1)' "$version"; then
+            bb plugin publish --check
+          else
+            echo "bb $version has no 'bb plugin publish --check'; skipped"
+          fi
+      - name: Live check
+        id: live
+        continue-on-error: true
+        run: npm run livecheck -- --no-threads --out livecheck-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livecheck
+          path: livecheck-report/
+          if-no-files-found: ignore
+      - name: Report of the latest green run on main
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$run" ] || ! gh run download "$run" --repo "$GITHUB_REPOSITORY" --name livecheck --dir livecheck-main; then
+            echo "::notice::no live check report from main; coverage is not compared"
+          fi
+      - name: Verdict
+        id: gate
+        continue-on-error: true
+        run: |
+          node tools/livecheck-gate.mjs --report livecheck-report --baseline livecheck-main \
+            --comment livecheck-comment.md \
+            ${{ contains(github.event.pull_request.labels.*.name, 'coverage-drop-ok') && '--allow-drop' || '' }}
+      - name: Pull request comment
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- bb-plugin-i18n:livecheck -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@livecheck-comment.md >/dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file livecheck-comment.md
+          fi
+      - name: Fail on the verdict
+        if: steps.gate.outcome != 'success'
+        run: exit 1
 
   # Tags every new package.json version that reaches main and publishes a
   # GitHub release; the bb marketplace lists the plugin from these vX.Y.Z tags.
