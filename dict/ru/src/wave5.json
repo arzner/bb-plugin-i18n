@@ -177,11 +177,11 @@
  },
  {
   "en": "Automatic (Markdown PRO)",
-  "ru": "Автоматически (Markdown PRO)"
+  "ru": "Авто (Markdown PRO)"
  },
  {
   "en": "Automatic (PDF viewer)",
-  "ru": "Автоматически (просмотрщик PDF)"
+  "ru": "Авто (просмотр PDF)"
  },
  {
   "en": "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.",

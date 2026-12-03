@@ -57,6 +57,7 @@ interface.
 | child thread | Unter-Thread | |
 | parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
 | workspace | Arbeitsbereich | |
+| Automatic (…) (a file viewer option) | Auto (…) | „Automatisch (PDF-Viewer)“ gets cut off in Settings → Files |
 | preset | Voreinstellung | |
 | remote access | Fernzugriff | |
 | pairing / pair | Kopplung / koppeln | |

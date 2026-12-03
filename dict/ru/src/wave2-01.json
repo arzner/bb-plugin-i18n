@@ -581,7 +581,7 @@
  },
  {
   "en": "Live dashboard",
-  "ru": "Интерактивный дашборд",
+  "ru": "Живой дашборд",
   "context": "components/plugin/browse-hero/browse-hero-archetypes.ts"
  },
  {
