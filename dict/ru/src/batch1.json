@@ -236,7 +236,7 @@
  },
  {
   "en": "Default",
-  "ru": "По умолчанию",
+  "ru": "Стандарт",
   "context": "components/settings/ProvidersSettingsSection.tsx"
  },
  {

@@ -49,6 +49,11 @@ across the whole interface.
 | server move | перенос сервера |
 | desktop app | приложение для ПК |
 | safe mode (plugins) | безопасный режим |
+| parent thread | родительский тред |
+| Parent (bare key in the thread info panel) | Родитель |
+| Default (an option) | Стандарт |
+| System default | Как в системе |
+| Automatic (…) (a file viewer option) | Авто (…) |
 
 ## Git and VCS
 
