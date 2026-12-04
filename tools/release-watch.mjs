@@ -14,9 +14,16 @@
  * stays without a pull request for two days triggers a notification instead
  * of a second thread.
  *
+ * The automation runs a stored copy of this file. Every run first compares
+ * that copy with tools/release-watch.mjs on main and, when they differ, sends
+ * a notification that points to the update automation
+ * (tools/release-watch-update.mjs). The file from main is only compared, never
+ * executed. A failed self-check is reported in the output and does not stop
+ * the release check.
+ *
  * Output: nothing when there is nothing to do (bb records a silent run), one
  * line when a thread starts or a notification is sent. A network or GitHub
- * failure exits non-zero, so bb retries the run.
+ * failure of the release check exits non-zero, so bb retries the run.
  *
  * Environment (bb injects the first two into automations):
  *   BB_PROJECT_ID    project to start the thread in (required)
@@ -27,11 +34,15 @@
  *                    (default: bb-plugin-i18n; empty: no section). Without a
  *                    section of that name the thread starts outside sections.
  *   I18N_STATE_DIR   where started updates are remembered (default: cwd)
+ *   I18N_SELF_REF    branch the self-check compares with (default: main; for tests)
+ *   I18N_UPDATER_NAME  name of the update automation named in the outdated-copy
+ *                    notification (default: bb release watch (i18n): update script)
  *   DRY_RUN=1        report what would happen, change nothing
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const repo = process.env.I18N_REPO ?? "arzner/bb-plugin-i18n";
 const owner = repo.split("/")[0];
@@ -57,6 +68,46 @@ async function get(url) {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return response.json();
+}
+
+/** GET the raw content of a file of the repository at `ref`. */
+async function getFile(path, ref) {
+  const url = `https://api.github.com/repos/${repo}/contents/${path}?ref=${ref}`;
+  const response = await fetch(url, {
+    headers: { "user-agent": "bb-plugin-i18n-release-watch", accept: "application/vnd.github.raw" },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response.text();
+}
+
+/**
+ * Compares this running copy with tools/release-watch.mjs on main and asks
+ * the maintainer to run the update automation when they differ. The file from
+ * main is only compared as text. A failure is printed and otherwise ignored:
+ * it must not block the release check.
+ */
+async function selfCheck() {
+  const updater = process.env.I18N_UPDATER_NAME ?? "bb release watch (i18n): update script";
+  const ref = process.env.I18N_SELF_REF || "main";
+  const changes = `https://github.com/${repo}/commits/${ref}/tools/release-watch.mjs`;
+  try {
+    const upstream = await getFile("tools/release-watch.mjs", ref);
+    const own = readFileSync(fileURLToPath(import.meta.url), "utf8");
+    if (own === upstream) return;
+    if (dryRun) {
+      say(`would report that this copy differs from tools/release-watch.mjs on ${ref} (run "${updater}")`);
+      return;
+    }
+    execFileSync(bb, [
+      "push-notifications", "send",
+      "--title", "bb-plugin-i18n: release watch script is out of date",
+      "--body", `Press "Run now" on the automation "${updater}". Changes: ${changes}`,
+    ], { stdio: "ignore" });
+    say(`this copy differs from tools/release-watch.mjs on ${ref}; notified (run "${updater}")`);
+  } catch (error) {
+    say(`self-check failed: ${error.message ?? error}`);
+  }
 }
 
 /** Compares dotted numeric versions; prerelease tags are not expected on latest. */
@@ -87,6 +138,8 @@ function sectionId(name) {
     return null;
   }
 }
+
+await selfCheck();
 
 const latest = (await get("https://registry.npmjs.org/bb-app/latest")).version;
 const meta = await get(`https://raw.githubusercontent.com/${repo}/main/dict/source/meta.json?t=${Date.now()}`);

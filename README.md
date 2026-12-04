@@ -237,6 +237,9 @@ npm and starts an agent thread that follows
 a pull request and a notification. Merging a version bump to `main` tags it
 and publishes a release, which the bb marketplace lists. See
 [CHANGELOG.md](CHANGELOG.md).
+When the watch's stored copy of the script falls behind `main`, it says so in
+a notification; a disabled companion automation
+(`tools/release-watch-update.mjs`) installs the current script on "Run now".
 
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
