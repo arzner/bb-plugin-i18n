@@ -34,5 +34,12 @@
   { "en": "{n}m ago|{n} min ago", "de": "vor {n} Min." },
   { "en": "{n}h ago", "de": "vor {n} Std." },
   { "en": "{n}d ago", "de": "vor {n} Tag|vor {n} Tagen" },
-  { "en": "{n}w ago", "de": "vor {n} Woche|vor {n} Wochen" }
+  { "en": "{n}w ago", "de": "vor {n} Woche|vor {n} Wochen" },
+  { "en": "{n} warm worktree|{n} warm worktrees", "de": "{n} vorbereiteter Worktree|{n} vorbereitete Worktrees" },
+  { "en": "Update {n} CLIs and plugins", "de": "{n} CLIs und Plugins aktualisieren" },
+  { "en": "Update {n} agent CLI|Update {n} agent CLIs", "de": "{n} Agent-CLI aktualisieren|{n} Agent-CLIs aktualisieren" },
+  { "en": "Update {n} plugin|Update {n} plugins", "de": "{n} Plugin aktualisieren|{n} Plugins aktualisieren" },
+  { "en": "Restart into bb {name} now", "de": "Jetzt in bb {name} neu starten" },
+  { "en": "::{name} directives", "de": "Direktiven ::{name}" },
+  { "en": "{name} code blocks", "de": "Codeblöcke {name}" }
 ]

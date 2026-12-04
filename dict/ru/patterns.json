@@ -34,5 +34,12 @@
   { "en": "{n}m ago|{n} min ago", "ru": "{n} мин назад" },
   { "en": "{n}h ago", "ru": "{n} ч назад" },
   { "en": "{n}d ago", "ru": "{n} дн. назад" },
-  { "en": "{n}w ago", "ru": "{n} нед. назад" }
+  { "en": "{n}w ago", "ru": "{n} нед. назад" },
+  { "en": "{n} warm worktree|{n} warm worktrees", "ru": "{n} готовое рабочее дерево|{n} готовых рабочих дерева|{n} готовых рабочих деревьев" },
+  { "en": "Update {n} CLIs and plugins", "ru": "Обновить CLI и плагины ({n})" },
+  { "en": "Update {n} agent CLI|Update {n} agent CLIs", "ru": "Обновить CLI агентов ({n})" },
+  { "en": "Update {n} plugin|Update {n} plugins", "ru": "Обновить плагины ({n})" },
+  { "en": "Restart into bb {name} now", "ru": "Перезапустить с bb {name}" },
+  { "en": "::{name} directives", "ru": "Директивы ::{name}" },
+  { "en": "{name} code blocks", "ru": "Блоки кода {name}" }
 ]

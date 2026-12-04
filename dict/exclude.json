@@ -670,5 +670,29 @@
  {
   "en": "entries; this project is larger.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "No route is ready yet. Set one up in",
+  "why": "Sentence before the link \"Settings → Machines\" in the Add machine dialog; translated alone it gives a half-English sentence."
+ },
+ {
+  "en": "Settings → Machines",
+  "why": "Link text inside \"No route is ready yet. Set one up in Settings → Machines.\"; the sentence around it stays English."
+ },
+ {
+  "en": "Always show",
+  "why": "Start of \"Always show <plugin> with\" in the message directive menu, split by the plugin name."
+ },
+ {
+  "en": "with",
+  "why": "Tail of \"Always show <plugin> with\", split by the plugin name."
+ },
+ {
+  "en": "This project (",
+  "why": "Start of \"This project (<n> repos)\" in the GitHub plugin's repository picker, split by the count."
+ },
+ {
+  "en": "repos)",
+  "why": "Tail of \"This project (<n> repos)\", split by the count."
  }
 ]

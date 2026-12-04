@@ -1,0 +1,786 @@
+[
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "ru": "Новая машина должна достучаться до этого сервера по сети. Настрой хотя бы один маршрут к нему."
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "ru": "Полоса твоих сообщений с переходом к каждому."
+ },
+ {
+  "en": "Add a route",
+  "ru": "Добавить маршрут"
+ },
+ {
+  "en": "Add address",
+  "ru": "Добавить адрес"
+ },
+ {
+  "en": "Add folder",
+  "ru": "Добавить папку"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "ru": "Добавить папку (машина не в сети)"
+ },
+ {
+  "en": "Address copied",
+  "ru": "Адрес скопирован"
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "ru": "Добавляет пункт на полосу рядом с разговором."
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "ru": "Любой в этой сети сможет пользоваться bb; добавляй только сеть, которой доверяешь."
+ },
+ {
+  "en": "Ask before quitting",
+  "ru": "Спрашивать перед выходом"
+ },
+ {
+  "en": "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.",
+  "ru": "Спрашивать, если выход из приложения для ПК остановит агентов, работающих на сервере bb этого компьютера. Показывается, только пока это окно использует этот сервер."
+ },
+ {
+  "en": "CLIs and plugins",
+  "ru": "CLI и плагины"
+ },
+ {
+  "en": "Change routes",
+  "ru": "Изменить маршруты"
+ },
+ {
+  "en": "Choose environment",
+  "ru": "Выбрать окружение"
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "ru": "Выбери, как отображаются блоки кода и директивы в Markdown."
+ },
+ {
+  "en": "Choose plugin",
+  "ru": "Выбрать плагин"
+ },
+ {
+  "en": "Connect your phone",
+  "ru": "Подключить телефон"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "ru": "Не удалось загрузить папки."
+ },
+ {
+  "en": "December 2, 2026",
+  "ru": "2 декабря 2026 г."
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "ru": "Устройства пробуют их сверху вниз. Перетаскивай, чтобы изменить порядок."
+ },
+ {
+  "en": "Disabled. Not refreshed, and its plugins are hidden",
+  "ru": "Отключен. Не обновляется, его плагины скрыты"
+ },
+ {
+  "en": "Disabling the marketplace failed",
+  "ru": "Не удалось отключить маркетплейс"
+ },
+ {
+  "en": "Edit address",
+  "ru": "Изменить адрес"
+ },
+ {
+  "en": "Enabling the marketplace failed",
+  "ru": "Не удалось включить маркетплейс"
+ },
+ {
+  "en": "Failed to add folder.",
+  "ru": "Не удалось добавить папку."
+ },
+ {
+  "en": "Failed to change folder.",
+  "ru": "Не удалось изменить папку."
+ },
+ {
+  "en": "Failed to remove folder.",
+  "ru": "Не удалось убрать папку."
+ },
+ {
+  "en": "Failed to stop background task.",
+  "ru": "Не удалось остановить фоновую задачу."
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "ru": "Диффы файлов в тредах, панели диффов и представлениях плагинов."
+ },
+ {
+  "en": "Fix",
+  "ru": "Исправить"
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "ru": "Перевести фокус на поле поиска на странице настроек."
+ },
+ {
+  "en": "Force reload window",
+  "ru": "Принудительно перезагрузить окно"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "ru": "Git-репозитории окружения: его основная папка, дополнительные папки и найденные в них репозитории. Пусто, если их нет."
+ },
+ {
+  "en": "How devices reach this server",
+  "ru": "Как устройства достигают этого сервера"
+ },
+ {
+  "en": "Install from",
+  "ru": "Установить из"
+ },
+ {
+  "en": "Loading thread info",
+  "ru": "Загрузка сведений о треде"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects.",
+  "ru": "Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке, переходя к следующему, когда он перестаёт работать. Позволяет добавить маршрут через локальную сеть. Применяется при следующем подключении каждой машины."
+ },
+ {
+  "en": "New manual address",
+  "ru": "Новый адрес вручную"
+ },
+ {
+  "en": "Not chosen",
+  "ru": "Не выбран"
+ },
+ {
+  "en": "Not found on this machine.",
+  "ru": "Не найдено на этой машине."
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "ru": "Сейчас bb доступен только с этого компьютера. Добавь маршрут, чтобы могли подключиться другие машины и телефон."
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "ru": "Другие машины и телефон подключаются к bb по этим маршрутам."
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "ru": "Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или __automatic__ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Ключ отключённого или удалённого плагина работает как __automatic__. Если ни один плагин поля ввода не включён, поле ввода не показывается."
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "ru": "Плагин, который рисует список тредов в боковой панели, или __automatic__ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший __builtin__ означает thread-list/thread-list. Ключ отключённого или удалённого плагина работает как __automatic__."
+ },
+ {
+  "en": "Reach machines over several routes",
+  "ru": "Связь с машинами по нескольким маршрутам"
+ },
+ {
+  "en": "Read-only shared skill",
+  "ru": "Общий навык только для чтения"
+ },
+ {
+  "en": "Ready routes",
+  "ru": "Готовые маршруты"
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "ru": "Перезагрузить текущее окно bb для ПК в обход кеша."
+ },
+ {
+  "en": "Remove folder",
+  "ru": "Убрать папку"
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "ru": "Заменяет оглавление треда рядом с разговором."
+ },
+ {
+  "en": "Restart bb now",
+  "ru": "Перезапустить bb сейчас"
+ },
+ {
+  "en": "Routes",
+  "ru": "Маршруты"
+ },
+ {
+  "en": "Routes to add",
+  "ru": "Маршруты для добавления"
+ },
+ {
+  "en": "Save folder",
+  "ru": "Сохранить папку"
+ },
+ {
+  "en": "Selection actions",
+  "ru": "Действия с выделенным"
+ },
+ {
+  "en": "Settings…",
+  "ru": "Настройки…"
+ },
+ {
+  "en": "Shared",
+  "ru": "Общий"
+ },
+ {
+  "en": "Show as text",
+  "ru": "Показать как текст"
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "ru": "Показывать обновления CLI провайдеров в боковой панели"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "ru": "Показывает в сообщении выбор плагина и текст директивы, пока ты не выберешь плагин."
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "ru": "Показывает исходный текст директивы."
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "ru": "Снова войти в bb Connect…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "ru": "Войти в bb Connect…"
+ },
+ {
+  "en": "Skip",
+  "ru": "Пропустить"
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "ru": "Исходные файлы в предпросмотре файлов и представлениях плагинов."
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "ru": "Сообщение покинуло очередь до сохранения правки."
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "ru": "Оглавление твоих сообщений рядом с тредом."
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "ru": "Название треда в его верхней части."
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "ru": "Название треда, переименование на месте."
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "ru": "Этот сервер уже слушает все сети, поэтому устройства здесь могут подключиться к нему сейчас."
+ },
+ {
+  "en": "Thread header title",
+  "ru": "Заголовок треда"
+ },
+ {
+  "en": "Thread outline",
+  "ru": "Оглавление треда"
+ },
+ {
+  "en": "Turn this off if your agent CLIs are updated outside bb. This page still lists their updates.",
+  "ru": "Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления."
+ },
+ {
+  "en": "Update preferences",
+  "ru": "Настройки обновлений"
+ },
+ {
+  "en": "Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; [] shows it again. Settings → Updates and bb updates still list skipped updates.",
+  "ru": "Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; [] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления."
+ },
+ {
+  "en": "Warm worktrees, multi-folder projects, and new agents",
+  "ru": "Готовые рабочие деревья, проекты из нескольких папок и новые агенты"
+ },
+ {
+  "en": "Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn.",
+  "ru": "Где этот проект находится на каждой машине, плюс дополнительные папки, которые его треды там тоже могут читать и изменять. Машине нужна основная папка, прежде чем она сможет выполнять треды этого проекта. Изменения папок применяются со следующего хода каждого треда."
+ },
+ {
+  "en": "Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them.",
+  "ru": "Показываются ли обновления CLI агентов в кнопке обновлений боковой панели. false исключает их из счётчика, карточки и кнопки обновления в карточке; «Настройки» → «Обновления» и bb updates по-прежнему их показывают."
+ },
+ {
+  "en": "Your devices must be able to reach this address; localhost won’t work.",
+  "ru": "Устройства должны достигать этого адреса; localhost не подойдёт."
+ },
+ {
+  "en": "Your message edit is in the composer",
+  "ru": "Правка сообщения — в поле ввода"
+ },
+ {
+  "en": "Your phone reaches bb over the same routes as your machines.",
+  "ru": "Телефон подключается к bb по тем же маршрутам, что и машины."
+ },
+ {
+  "en": "Your queued message edit is in the composer",
+  "ru": "Правка сообщения из очереди — в поле ввода"
+ },
+ {
+  "en": "bb's code block.",
+  "ru": "Блок кода bb."
+ },
+ {
+  "en": "bb's file preview.",
+  "ru": "Предпросмотр файлов bb."
+ },
+ {
+  "en": "via",
+  "ru": "через"
+ },
+ {
+  "en": "VSCodium",
+  "ru": ""
+ },
+ {
+  "en": "Add server…",
+  "ru": "Добавить сервер…"
+ },
+ {
+  "en": "After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above.",
+  "ru": "Через столько времени в архиве переносить их из базы данных bb в файлы этого плагина. Восстановить их можно в «Холодном хранилище» выше."
+ },
+ {
+  "en": "All repositories",
+  "ru": "Все репозитории"
+ },
+ {
+  "en": "All storage",
+  "ru": "Всё хранилище"
+ },
+ {
+  "en": "Approve this machine",
+  "ru": "Одобри эту машину"
+ },
+ {
+  "en": "Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically.",
+  "ru": "Архивировать, переносить в холодное хранилище или удалять неактивные треды во всех проектах. Изменения сохраняются автоматически."
+ },
+ {
+  "en": "Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history.",
+  "ru": "Архивные треды, перенесённые из базы данных bb в файлы. Восстановленный тред возвращается в архив со всей историей."
+ },
+ {
+  "en": "Checking the address…",
+  "ru": "Проверка адреса…"
+ },
+ {
+  "en": "Cold storage",
+  "ru": "Холодное хранилище"
+ },
+ {
+  "en": "Cold storage moves archived threads out of bb’s database into compressed files.",
+  "ru": "Холодное хранилище переносит архивные треды из базы данных bb в сжатые файлы."
+ },
+ {
+  "en": "Connect Tailscale",
+  "ru": "Подключить Tailscale"
+ },
+ {
+  "en": "Copy address",
+  "ru": "Копировать адрес"
+ },
+ {
+  "en": "Couldn't read Tailscale",
+  "ru": "Не удалось прочитать Tailscale"
+ },
+ {
+  "en": "Couldn't remove the Tailscale Serve mapping",
+  "ru": "Не удалось убрать сопоставление Tailscale Serve"
+ },
+ {
+  "en": "Couldn't set up Tailscale Serve",
+  "ru": "Не удалось настроить Tailscale Serve"
+ },
+ {
+  "en": "Couldn’t delete thread from cold storage",
+  "ru": "Не удалось удалить тред из холодного хранилища"
+ },
+ {
+  "en": "Couldn’t load cold storage",
+  "ru": "Не удалось загрузить холодное хранилище"
+ },
+ {
+  "en": "Couldn’t restore thread",
+  "ru": "Не удалось восстановить тред"
+ },
+ {
+  "en": "Current server",
+  "ru": "Текущий сервер"
+ },
+ {
+  "en": "Download Tailscale",
+  "ru": "Скачать Tailscale"
+ },
+ {
+  "en": "Failed to load Tailscale status:",
+  "ru": "Не удалось загрузить статус Tailscale:"
+ },
+ {
+  "en": "Folder worktrees",
+  "ru": "Рабочие деревья папок"
+ },
+ {
+  "en": "Folder worktrees:",
+  "ru": "Рабочие деревья папок:"
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "ru": "Даёт bb приватный HTTPS-адрес в твоём tailnet."
+ },
+ {
+  "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
+  "ru": "Просматривай хранилище машин и автоматически архивируй, переноси в холодное хранилище или удаляй старые треды."
+ },
+ {
+  "en": "Install Tailscale",
+  "ru": "Установить Tailscale"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "ru": "Установи Tailscale на машину с этим сервером bb и войди в него."
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "ru": "Лимиты сбросились после последнего обновления."
+ },
+ {
+  "en": "Loading servers",
+  "ru": "Загрузка серверов"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "ru": "Переносить архивные треды в холодное хранилище"
+ },
+ {
+  "en": "Moving…",
+  "ru": "Перенос…"
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "ru": "Больше не папка git-проекта на этой машине; сними отметку, чтобы не создавать для неё рабочее дерево"
+ },
+ {
+  "en": "No projects yet.",
+  "ru": "Проектов пока нет."
+ },
+ {
+  "en": "Not set up",
+  "ru": "Не настроено"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "ru": "В холодном хранилище пока пусто. Здесь появятся треды, перенесённые правилом холодного хранилища или командой bb storage cold-store."
+ },
+ {
+  "en": "Nothing moved yet",
+  "ru": "Пока ничего не перенесено"
+ },
+ {
+  "en": "Open DNS settings",
+  "ru": "Открыть настройки DNS"
+ },
+ {
+  "en": "Open machines",
+  "ru": "Открыть машины"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "ru": "Открыть настройки рабочих деревьев, например готовые рабочие деревья"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "ru": "Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются."
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "ru": "Публично в интернете (Funnel включён)"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.",
+  "ru": "Приватный доступ к этому bb по адресу https://<machine>.<tailnet>.ts.net через Tailscale Serve, настройка в один клик."
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "ru": "Доступен в твоём tailnet"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "ru": "Ведёт на другой сервер bb"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "ru": "Удаление сопоставления Tailscale Serve от bb…"
+ },
+ {
+  "en": "Restore",
+  "ru": "Восстановить"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "ru": "Ведёт треды bb на агентах ACP (поддерживаются Grok Build, opencode, omp и другие)."
+ },
+ {
+  "en": "Search cold storage",
+  "ru": "Поиск в холодном хранилище"
+ },
+ {
+  "en": "Search tasks",
+  "ru": "Поиск задач"
+ },
+ {
+  "en": "Search titles",
+  "ru": "Поиск по названиям"
+ },
+ {
+  "en": "Serve ports are in use",
+  "ru": "Порты Serve заняты"
+ },
+ {
+  "en": "Server switcher",
+  "ru": "Переключатель серверов"
+ },
+ {
+  "en": "Set up by bb",
+  "ru": "Настроено bb"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "ru": "Настроено вне bb, поэтому bb не будет это убирать"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "ru": "Настроено, но пока не отвечает"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "ru": "Настройка Tailscale Serve…"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "ru": "Войти в Tailscale"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "ru": "Войди в Tailscale на машине с этим сервером bb."
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "ru": "Продолжает работать, если bb остановлен или плагин выключен. «Убрать» выключает это."
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "ru": "Переключай серверы, добавляй новые или входи в bb Connect из нижней части боковой панели в bb для ПК и мобильном приложении."
+ },
+ {
+  "en": "Tailscale",
+  "ru": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "ru": "Tailscale Serve настроен, но адрес пока не отвечает"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "ru": "Tailscale Serve настроен, но адрес ведёт на другой сервер bb"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "ru": "Сопоставление Tailscale Serve убрано"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "ru": "Tailscale нужны HTTPS-сертификаты, чтобы отдавать bb по адресу https://. Они в тех же настройках DNS."
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "ru": "Tailscale нужен MagicDNS, чтобы дать этой машине имя в ts.net."
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "ru": "Так bb остаётся быстрым по мере роста истории. Перенесённые треды пропадают из архива и поиска; восстановленный тред возвращается со всей историей."
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "ru": "Эта машина ждёт одобрения в твоём tailnet."
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "ru": "Тред удалён из холодного хранилища"
+ },
+ {
+  "en": "Thread restored",
+  "ru": "Тред восстановлен"
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "ru": "Включи HTTPS-сертификаты"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "ru": "Включи MagicDNS"
+ },
+ {
+  "en": "Warm worktrees",
+  "ru": "Готовые рабочие деревья"
+ },
+ {
+  "en": "Worktree settings",
+  "ru": "Настройки рабочих деревьев"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "ru": "Рабочие деревья, подготовленные заранее, чтобы новые треды на ветке по умолчанию стартовали сразу. Каждая машина держит их число, заданное для проекта, если ты не задашь своё."
+ },
+ {
+  "en": "warm",
+  "ru": "готово"
+ },
+ {
+  "en": "· forwards to",
+  "ru": "· перенаправляет на"
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "ru": "Проект с готовыми рабочими деревьями держит столько рабочих деревьев на каждой машине с рабочей копией — на базе по умолчанию, с завершённой настройкой, — чтобы новый тред в рабочем дереве на базе по умолчанию стартовал без ожидания git или скрипта настройки. Машина может держать своё число вместо проектного."
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "ru": "Дней в архиве до переноса в холодное хранилище или никогда"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "ru": "Вернуть тред из холодного хранилища в bb"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "ru": "Папки, доступные Claude Code для записи, изменились"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "ru": "Маршрутизация провайдера Codex изменилась; история разговора сохранена."
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "ru": "Установи Tailscale на машину этого сервера, чтобы подключаться к bb через свой tailnet"
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "ru": "Держать готовые рабочие деревья для новых тредов"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "ru": "Разместить плагин BB в публичном маркетплейсе."
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "ru": "Показать треды после этого ID треда — последнего на предыдущей странице"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "ru": "Показать треды в холодном хранилище, сначала новые"
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "ru": "Машина, чью рабочую копию настроить, — ID из вывода `bb host list`; можно не указывать, если у проекта одна рабочая копия"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "ru": "Перенести архивный тред в холодное хранилище: записать в файл и убрать из базы данных bb"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "ru": "Сначала уведомлять устройство, которым ты пользуешься"
+ },
+ {
+  "en": "Only this project ID",
+  "ru": "Только этот ID проекта"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "ru": "Только треды, в названии которых есть этот текст"
+ },
+ {
+  "en": "Other",
+  "ru": "Другое"
+ },
+ {
+  "en": "Pay as you go",
+  "ru": "Оплата по факту"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "ru": "Безвозвратно удалить тред из холодного хранилища"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "ru": "Навык публикации плагинов"
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "ru": "ID проекта, как его выводит `bb project list`"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "ru": "Убрать сопоставление Tailscale Serve, созданное bb"
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "ru": "Задать, сколько готовых рабочих деревьев держит проект"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "ru": "Задать число только для рабочей копии одной машины — ID из вывода `bb host list`"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "ru": "Настрой Tailscale Serve для bb в «Настройки» → «Tailscale» или выполни bb tailscale setup"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "ru": "Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят)"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "ru": "Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины"
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "ru": "Показать проекты с готовыми рабочими деревьями"
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "ru": "Показать, ведёт ли Tailscale Serve на этот bb, и его адрес"
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "ru": "Готовые рабочие деревья проекта на машине получают также рабочее дерево каждой указанной папки проекта на этой машине с завершённой настройкой и выдаются только новым тредам, которые ответвляют ровно эти папки. Папки задаются для каждой машины, потому что у рабочей копии каждой машины свои пути. Не указывай ни одной, чтобы перестать ответвлять папки. Деревья, созданные с другими папками, заменяются."
+ },
+ {
+  "en": "This side of the file is not available",
+  "ru": "Эта сторона файла недоступна"
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "ru": "Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet."
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "ru": "Пока ты пользуешься bb на телефоне, в браузере или в приложении для ПК, устройство этого типа получает уведомление сразу, а остальные — через 90 секунд и только если тред всё ещё не прочитан."
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "ru": "grok usage вернул неожиданный ответ."
+ }
+]

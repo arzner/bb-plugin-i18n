@@ -3,6 +3,17 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.3.0 (bb 0.51.0)
+
+- Dictionaries brought up to bb 0.51.0: 194 new strings in Russian and 194 in
+  German, plus 7 new templates per language (warm worktree counts, update
+  button labels, Markdown renderer choices).
+- New screens translated: routes in the Add machine dialog, project folders,
+  the Tailscale plugin, cold storage in Storage & retention, warm worktrees,
+  the server switcher, thread outline and thread header choices.
+- Glossaries: route, warm worktrees, cold storage, thread outline, rail,
+  directive, tailnet; the Server switcher plugin name.
+
 ## 0.2.0 (bb 0.50.1)
 
 - German: full dictionary, about 5,300 strings, awaiting a native speaker's
