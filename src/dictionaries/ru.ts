@@ -2235,6 +2235,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Instructions": "Инструкции",
   "Interactive preview of the bb app": "Интерактивный предпросмотр приложения bb",
   "Interface": "Интерфейс",
+  "Interface Language": "Язык интерфейса",
   "Interrupt (Control C)": "Прервать (Control C)",
   "Interrupted fetch:": "Прерванное получение:",
   "Interrupted image generation": "Генерация изображения прервана",

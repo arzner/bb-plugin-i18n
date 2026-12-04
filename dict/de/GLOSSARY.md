@@ -151,6 +151,7 @@ goes in German quotes: „Wach halten“ deinstallieren.
 | Concurrency limit | Parallelitätslimit |
 | GitHub PR Status | GitHub-PR-Status |
 | GitHub Star | GitHub-Stern |
+| Interface Language (this plugin) | Oberflächensprache |
 | Keep Awake | Wach halten |
 | Memory | Erinnerungen |
 | PDF preview | PDF-Vorschau |
@@ -166,6 +167,9 @@ Kept in English (product names): bb account, bb cloud AI, bb connect,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Secrets also
 stays „Secrets“, the usual word among German developers.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: „Sprache · Language“ (`languageWord` in `src/messages.ts`).
 
 ## Rules
 

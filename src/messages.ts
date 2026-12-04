@@ -12,6 +12,11 @@ import { pluralize } from "./plural.js";
 export type UiLocale = Locale | "en";
 
 export interface Messages {
+  /**
+   * The word "Language" in this language. It names the settings section as
+   * "<word> · Language"; a new language only needs this word.
+   */
+  languageWord: string;
   languageLabel: string;
   auto: string;
   off: string;
@@ -30,6 +35,7 @@ export interface Messages {
 }
 
 const en: Messages = {
+  languageWord: "Language",
   languageLabel: "Interface language",
   auto: "Automatic",
   off: "English (original)",
@@ -54,6 +60,7 @@ const en: Messages = {
 };
 
 const ru: Messages = {
+  languageWord: "Язык",
   languageLabel: "Язык интерфейса",
   auto: "Автоматически",
   off: "English (оригинал)",
@@ -78,6 +85,7 @@ const ru: Messages = {
 };
 
 const de: Messages = {
+  languageWord: "Sprache",
   languageLabel: "Sprache der Oberfläche",
   auto: "Automatisch",
   off: "English (Original)",
@@ -105,4 +113,20 @@ const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de };
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];
+}
+
+/**
+ * The settings section title as registered with bb. The host renders it as a
+ * plain string, so the translator replaces it with `sectionTitle(locale)`.
+ */
+export const SECTION_TITLE = "Language";
+
+/**
+ * The settings section title shown in `locale`: "<word> · Language". The
+ * English word stays, so a user stuck in an unfamiliar language still finds
+ * the section; English (or translation off) shows just "Language".
+ */
+export function sectionTitle(locale: Locale | null): string {
+  const word = messagesFor(locale).languageWord;
+  return word === SECTION_TITLE ? SECTION_TITLE : `${word} · ${SECTION_TITLE}`;
 }

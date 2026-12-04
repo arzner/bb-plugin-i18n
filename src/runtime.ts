@@ -14,6 +14,7 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
+import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 
@@ -110,6 +111,14 @@ async function callRpc<T>(method: string, input: unknown): Promise<T | null> {
 }
 
 /**
+ * The bundled dictionary plus the title of the plugin's own settings section,
+ * which comes from the message catalog rather than from the bb dictionaries.
+ */
+export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> {
+  return { ...DICTIONARIES[locale], [SECTION_TITLE]: sectionTitle(locale) };
+}
+
+/**
  * Puts the translator in line with the preference: reverts the old language
  * (if any) and applies the new one. Switching never needs a window reload.
  */
@@ -124,7 +133,7 @@ function apply(preference: LanguagePreference): void {
   if (next !== null) {
     const locale = next;
     translator = new Translator({
-      dictionary: DICTIONARIES[locale],
+      dictionary: dictionaryFor(locale),
       templates: patternsFor(locale),
       collectMissing: collecting,
       onMissing: (keys) => {

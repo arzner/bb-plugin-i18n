@@ -1,4 +1,4 @@
-# Language · Язык · Sprache
+# Interface Language
 
 A [bb](https://getbb.app) plugin that translates the bb interface. Messages,
 code, diffs and whatever you type are never touched.
@@ -25,8 +25,9 @@ bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
 ```
 
 Nothing else to set up. By default the language follows your browser
-(`auto`). Change it under **Settings → Language · Язык · Sprache**: Automatic,
-one of the languages, or English (original). The switch happens in place,
+(`auto`). Change it under **Settings → Plugins → Interface Language**, section
+**Language** (in Russian «Язык · Language», in German „Sprache · Language“):
+Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
 ## How it works
@@ -189,7 +190,9 @@ alone gives a half-English sentence, so it stays English.
 
 1. Create `dict/<code>/core.json` (`[]` to start) and `dict/<code>/GLOSSARY.md`.
 2. Add the code and its native name to `src/locale.ts` and a message catalog to
-   `src/messages.ts`.
+   `src/messages.ts`. The catalog's `languageWord` (the word for "Language")
+   also titles the settings section, as "<word> · Language"; nothing else
+   needs a code change.
 3. `npm run dict`. A language appears in the settings once its dictionary has
    strings.
 

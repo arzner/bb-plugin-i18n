@@ -2185,6 +2185,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Instructions": "Anweisungen",
   "Interactive preview of the bb app": "Interaktive Vorschau der bb-App",
   "Interface": "Oberfläche",
+  "Interface Language": "Oberflächensprache",
   "Interrupt (Control C)": "Unterbrechen (Control C)",
   "Interrupted fetch:": "Abruf unterbrochen:",
   "Interrupted image generation": "Bilderzeugung unterbrochen",
