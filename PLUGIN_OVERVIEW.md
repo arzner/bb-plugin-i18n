@@ -6,7 +6,7 @@
 - **Your content stays as it is.** Messages from you and the agents, code,
   diffs, terminal output and everything you type are never translated.
 - **Switch in place.** Pick Automatic (follows the browser), Русский, Deutsch or
-  English under Settings → Language · Язык · Sprache. The interface changes
+  English under Settings → Plugins → Interface Language. The interface changes
   without a reload, and English comes back exactly as it was.
 
 ## How it works
@@ -23,8 +23,8 @@ every screen.
   labels stay English; updates follow each bb release.
 - Labels assembled from parts (counters like "2 files", times, names inserted
   into a sentence) can stay partly English.
-- The German translation is complete but still waits for a native speaker's
-  review. Corrections are welcome as issues or pull requests.
+- The German translation is complete and reviewed by a native speaker.
+  Corrections are welcome as issues or pull requests.
 
 ## Links
 

@@ -3,6 +3,18 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.3.1 (bb 0.51.0)
+
+- German: the dictionary has been reviewed by a native speaker; the
+  "awaiting native review" notes are gone from the README, the marketplace
+  overview and the German glossary.
+- The plugin is now called "Interface Language" (was "Language · Язык ·
+  Sprache"); in Russian «Язык интерфейса», in German „Oberflächensprache“.
+- The settings section is titled in the active language with the English word
+  kept, so it does not grow with every language: «Язык · Language»,
+  „Sprache · Language“, and just "Language" in English. A new language only
+  needs its word in the message catalog.
+
 ## 0.3.0 (bb 0.51.0)
 
 - Dictionaries brought up to bb 0.51.0: 194 new strings in Russian and 194 in

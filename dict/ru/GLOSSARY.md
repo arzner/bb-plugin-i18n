@@ -137,6 +137,7 @@ plugin itself shows (Settings → Plugins → «Провайдер Claude Code»
 | GitHub PR Status | Статус PR на GitHub |
 | GitHub Star | Звезда GitHub |
 | Inline visualizations | Встроенные визуализации |
+| Interface Language (this plugin) | Язык интерфейса |
 | Keep Awake | Не давать уснуть |
 | Memory | Память |
 | PDF preview | Предпросмотр PDF |
@@ -158,6 +159,9 @@ Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a
 tag next to a product name is translated: «Modal Sandbox [Экспериментально]».
 Third-party plugin names (Lanes, Headroom, Monaco, Noema, …) stay as they are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: «Язык · Language» (`languageWord` in `src/messages.ts`).
 
 ## Status lines
 

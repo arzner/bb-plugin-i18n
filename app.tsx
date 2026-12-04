@@ -10,7 +10,7 @@ import { definePluginApp } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LOCALES, NATIVE_NAMES, type LanguagePreference } from "./src/locale";
-import { messagesFor } from "./src/messages";
+import { messagesFor, SECTION_TITLE } from "./src/messages";
 import {
   autoLocale,
   clearMissing,
@@ -166,7 +166,7 @@ export default definePluginApp((app) => {
 
   app.slots.settingsSection({
     id: "i18n",
-    title: "Language · Язык · Sprache",
+    title: SECTION_TITLE,
     description: "Translation of bb's interface labels. Switches in place, without reloading the window.",
     component: SettingsSection,
   });

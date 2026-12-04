@@ -137,4 +137,18 @@ describe("runtime", () => {
     expect(runtime.patternsFor("ru")).toBe(runtime.patternsFor("ru"));
     expect(runtime.patternsFor("ru")).not.toBe(runtime.patternsFor("de"));
   });
+
+  it("titles the settings section in the active language and keeps the English word", async () => {
+    document.body.innerHTML = `<h2>Language</h2>`;
+    const title = () => document.querySelector("h2")?.textContent;
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+
+    runtime.setPreference("ru");
+    expect(title()).toBe("Язык · Language");
+    runtime.setPreference("de");
+    expect(title()).toBe("Sprache · Language");
+    runtime.setPreference("off");
+    expect(title()).toBe("Language");
+  });
 });
