@@ -163,15 +163,24 @@ Then stop. Do not merge.
 
 ## Automation
 
-The daily check is a bb script automation in this project:
+Two bb script automations in this project, installed once from a checkout of
+`main`:
 
 ```sh
-bb automation create --project <project id> --name "bb release watch" \
+bb automation create --project <project id> --name "bb release watch (i18n)" \
   --cron "0 7 * * *" --timezone Europe/Berlin \
-  --script-file tools/release-watch.mjs --interpreter node --timeout 2m
+  --script-file tools/release-watch.mjs --interpreter node --timeout 2m \
+  --working-directory automation-storage
+bb automation create --project <project id> --name "bb release watch (i18n): update script" \
+  --disabled --cron "0 7 * * *" --timezone Europe/Berlin \
+  --script-file tools/release-watch-update.mjs --interpreter node --timeout 2m \
+  --working-directory automation-storage
 ```
 
-It prints nothing on days without a new bb release. When bb on npm is newer
+### The watch
+
+`bb release watch (i18n)` runs daily. It prints nothing on days without a new
+bb release. When bb on npm is newer
 than `dict/source/meta.json` on `main`, it starts a thread with full access in
 a fresh worktree that follows this runbook. The thread goes into the sidebar
 section `bb-plugin-i18n`, looked up by name because section ids are local to
@@ -182,9 +191,37 @@ while a `release/bb-…` pull request is open, or a started thread has not
 opened one yet, it waits; the next bb version is picked up on the first run
 after the merge. A thread without a pull request after two days gets a push
 notification instead of a second thread. Network or GitHub failures fail the
-run, and bb retries it. The automation keeps its own copy of the
-script: after changing `tools/release-watch.mjs`, refresh it with
-`bb automation update <id> --project <project id> --script-file tools/release-watch.mjs`.
+run, and bb retries it. It remembers started threads in
+`i18n-release-watch.json` in its working directory, hence
+`--working-directory automation-storage`.
+
+### Keeping the watch's copy current
+
+An automation runs its own stored copy of the script, not the file in the
+repository. On every run the watch first compares that copy with
+`tools/release-watch.mjs` on `main`. When they differ, it sends the push
+notification "release watch script is out of date" with a link to the changes,
+every day until the copy is refreshed. The file from `main` is only compared,
+never executed. A failed comparison (network, GitHub) is printed in the run
+output and does not affect the release check.
+
+On that notification, open `bb release watch (i18n): update script` under
+Automations and choose **Run now** in its `⋯` menu (or run
+`bb automation run <updater id> --project <project id>`). The updater is
+disabled, so its schedule never fires; it only runs when started by hand. It:
+
+- finds the watch automation of the project by its name (another name: the
+  updater's environment variable `I18N_WATCH_NAME`);
+- downloads `tools/release-watch.mjs` and `tools/release-watch-update.mjs` from
+  the current commit of `main` and installs them with `bb automation update`
+  into the watch and into itself, so neither copy goes stale; schedule,
+  environment and the enabled state stay as they are;
+- prints one line naming the installed commit, for example
+  `installed main at 1a2b3c4 (2026-12-04, "…") into bb release watch (i18n) (auto_…) and this automation (auto_…)`.
+
+The updater installs what is on `main`; it does not run it. The next run of
+the watch uses the new copy. Both scripts take `DRY_RUN=1` to report what they
+would do without changing anything.
 
 ## Marketplace listing (one-time, by the owner)
 
