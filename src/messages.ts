@@ -77,7 +77,6 @@ const ru: Messages = {
   nothingCollected: "Пока ничего не собрано.",
 };
 
-/** Draft: to be proofread by a native speaker before the German release. */
 const de: Messages = {
   languageLabel: "Sprache der Oberfläche",
   auto: "Automatisch",

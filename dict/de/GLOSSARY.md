@@ -1,7 +1,7 @@
 # German glossary for bb
 
 > Terminology decisions are settled (see "Decisions" at the end). The
-> translations themselves still need a native speaker's review.
+> translations have been reviewed by a native speaker.
 
 Fixed terminology: one English term = one German equivalent across the whole
 interface.

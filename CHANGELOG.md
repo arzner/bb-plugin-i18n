@@ -3,6 +3,12 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.3.1 (bb 0.51.0)
+
+- German: the dictionary has been reviewed by a native speaker; the
+  "awaiting native review" notes are gone from the README, the marketplace
+  overview and the German glossary.
+
 ## 0.3.0 (bb 0.51.0)
 
 - Dictionaries brought up to bb 0.51.0: 194 new strings in Russian and 194 in

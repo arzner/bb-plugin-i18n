@@ -23,8 +23,8 @@ every screen.
   labels stay English; updates follow each bb release.
 - Labels assembled from parts (counters like "2 files", times, names inserted
   into a sentence) can stay partly English.
-- The German translation is complete but still waits for a native speaker's
-  review. Corrections are welcome as issues or pull requests.
+- The German translation is complete and reviewed by a native speaker.
+  Corrections are welcome as issues or pull requests.
 
 ## Links
 
