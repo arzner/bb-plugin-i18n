@@ -673,7 +673,7 @@
  },
  {
   "en": "No route is ready yet. Set one up in",
-  "why": "Sentence before the link \"Settings → Machines\" in the Add machine dialog; translated alone it gives a half-English sentence."
+  "why": "Sentence before the link \"Settings → Machines\" in the Connect your phone section of the Add machine dialog; translated alone it gives a half-English sentence."
  },
  {
   "en": "Settings → Machines",
@@ -681,11 +681,11 @@
  },
  {
   "en": "Always show",
-  "why": "Start of \"Always show <plugin> with\" in the message directive menu, split by the plugin name."
+  "why": "Start of \"Always show ::<directive> with\" in the message directive menu, split by the directive name."
  },
  {
   "en": "with",
-  "why": "Tail of \"Always show <plugin> with\", split by the plugin name."
+  "why": "Tail of \"Always show ::<directive> with\", split by the directive name."
  },
  {
   "en": "This project (",
@@ -694,5 +694,9 @@
  {
   "en": "repos)",
   "why": "Tail of \"This project (<n> repos)\", split by the count."
+ },
+ {
+  "en": "via",
+  "why": "Start of \"via <route name>\" in the machine connection status; the route name is a separate node (\"via Manual\" would become \"через Вручную\")."
  }
 ]

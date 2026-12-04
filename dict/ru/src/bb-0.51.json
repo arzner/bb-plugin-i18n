@@ -33,7 +33,7 @@
  },
  {
   "en": "Anyone on this network can use bb; only add it on a network you trust.",
-  "ru": "Любой в этой сети сможет пользоваться bb; добавляй только сеть, которой доверяешь."
+  "ru": "Любой в этой сети сможет пользоваться bb. Добавляй этот маршрут только в доверенной сети."
  },
  {
   "en": "Ask before quitting",
@@ -169,7 +169,7 @@
  },
  {
   "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
-  "ru": "Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или __automatic__ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Ключ отключённого или удалённого плагина работает как __automatic__. Если ни один плагин поля ввода не включён, поле ввода не показывается."
+  "ru": "Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или __automatic__ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как __automatic__. Если ни один плагин поля ввода не включён, поле ввода не показывается."
  },
  {
   "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
@@ -336,10 +336,6 @@
   "ru": "Предпросмотр файлов bb."
  },
  {
-  "en": "via",
-  "ru": "через"
- },
- {
   "en": "VSCodium",
   "ru": ""
  },
@@ -449,7 +445,7 @@
  },
  {
   "en": "Install Tailscale on the machine running this bb server, then sign in.",
-  "ru": "Установи Tailscale на машину с этим сервером bb и войди в него."
+  "ru": "Установи Tailscale на машину, где работает этот сервер bb, и войди в Tailscale."
  },
  {
   "en": "Limits have reset since the last update.",
@@ -657,7 +653,7 @@
  },
  {
   "en": "Archived days before moving to cold storage, or never",
-  "ru": "Дней в архиве до переноса в холодное хранилище или никогда"
+  "ru": "Дней в архиве до переноса в холодное хранилище (never — не переносить)"
  },
  {
   "en": "Bring a thread in cold storage back into bb",
@@ -717,7 +713,7 @@
  },
  {
   "en": "Pay as you go",
-  "ru": "Оплата по факту"
+  "ru": "Оплата за использование"
  },
  {
   "en": "Permanently delete a thread in cold storage",
@@ -782,5 +778,9 @@
  {
   "en": "grok usage printed an unexpected answer.",
   "ru": "grok usage вернул неожиданный ответ."
+ },
+ {
+  "en": "inline-vis code blocks",
+  "ru": "Блоки кода inline-vis"
  }
 ]

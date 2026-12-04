@@ -36,10 +36,10 @@
   { "en": "{n}d ago", "de": "vor {n} Tag|vor {n} Tagen" },
   { "en": "{n}w ago", "de": "vor {n} Woche|vor {n} Wochen" },
   { "en": "{n} warm worktree|{n} warm worktrees", "de": "{n} vorbereiteter Worktree|{n} vorbereitete Worktrees" },
-  { "en": "Update {n} CLIs and plugins", "de": "{n} CLIs und Plugins aktualisieren" },
+  { "en": "Update {n} CLIs and plugins", "de": "CLIs und Plugins aktualisieren ({n})" },
   { "en": "Update {n} agent CLI|Update {n} agent CLIs", "de": "{n} Agent-CLI aktualisieren|{n} Agent-CLIs aktualisieren" },
   { "en": "Update {n} plugin|Update {n} plugins", "de": "{n} Plugin aktualisieren|{n} Plugins aktualisieren" },
   { "en": "Restart into bb {name} now", "de": "Jetzt in bb {name} neu starten" },
   { "en": "::{name} directives", "de": "Direktiven ::{name}" },
-  { "en": "{name} code blocks", "de": "Codeblöcke {name}" }
+  { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "de": "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." }
 ]
