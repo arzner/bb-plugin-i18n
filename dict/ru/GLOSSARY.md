@@ -54,6 +54,14 @@ across the whole interface.
 | Default (an option) | Стандарт |
 | System default | Как в системе |
 | Automatic (…) (a file viewer option) | Авто (…) |
+| route (how machines reach the server) | маршрут |
+| warm worktrees (set up ahead of time) | готовые рабочие деревья |
+| warm (badge next to a count) | готово |
+| cold storage (archived threads moved to files) | холодное хранилище |
+| thread outline | оглавление треда |
+| rail (strip beside the conversation) | полоса |
+| directive (Markdown) | директива |
+| tailnet | tailnet |
 
 ## Git and VCS
 
@@ -139,13 +147,15 @@ plugin itself shows (Settings → Plugins → «Провайдер Claude Code»
 | Provider usage | Расход провайдеров |
 | Remote access | Удалённый доступ |
 | Secrets | Секреты |
+| Server switcher | Переключатель серверов |
 | Side chat | Сайд-чат |
 | Tasks | Задачи |
 | Theme Preview | Предпросмотр темы |
 | Workflows | Воркфлоу |
 
 Kept in English (product names): bb account, bb cloud AI, bb connect,
-Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official. Only a
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a
 tag next to a product name is translated: «Modal Sandbox [Экспериментально]».
 Third-party plugin names (Lanes, Headroom, Monaco, Noema, …) stay as they are.
 

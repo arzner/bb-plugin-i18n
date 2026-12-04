@@ -65,6 +65,14 @@ interface.
 | compact (context) | komprimieren | |
 | vault (Docs plugin) | Vault | |
 | secret | Secret | |
+| route (how machines reach the server) | Route | |
+| warm worktrees | vorbereitete Worktrees | „warme Worktrees“ is not German; the badge „3 warm“ is „3 bereit“ |
+| cold storage | Kaltspeicher | archived threads moved out of the database into files |
+| thread outline | Thread-Gliederung | |
+| rail (strip beside the conversation) | Leiste | |
+| directive (Markdown) | Direktive | |
+| tailnet | Tailnet | |
+| phone | Handy | |
 
 ## Permission modes
 
@@ -150,11 +158,13 @@ goes in German quotes: „Wach halten“ deinstallieren.
 | Prompt Library | Prompt-Bibliothek |
 | Provider retry | Anbieter-Wiederholung |
 | Provider usage | Anbieter-Nutzung |
+| Server switcher | Serverwechsler |
 | Side chat | Nebenchat |
 | Theme Preview | Theme-Vorschau |
 
 Kept in English (product names): bb account, bb cloud AI, bb connect,
-Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official. Secrets also
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Secrets also
 stays „Secrets“, the usual word among German developers.
 
 ## Rules

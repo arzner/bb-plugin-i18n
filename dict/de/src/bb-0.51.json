@@ -1,0 +1,870 @@
+[
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "de": "Ein neuer Rechner muss diesen Server über das Netzwerk erreichen. Richte mindestens eine Route dafür ein."
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "de": "Eine Leiste deiner Nachrichten, die zu jeder springt."
+ },
+ {
+  "en": "Add a route",
+  "de": "Route hinzufügen"
+ },
+ {
+  "en": "Add address",
+  "de": "Adresse hinzufügen"
+ },
+ {
+  "en": "Add folder",
+  "de": "Ordner hinzufügen"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "de": "Ordner hinzufügen (Rechner offline)"
+ },
+ {
+  "en": "Address copied",
+  "de": "Adresse kopiert"
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "de": "Fügt der Leiste neben der Unterhaltung einen Eintrag hinzu."
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "de": "Alle in diesem Netzwerk können bb nutzen. Füge diese Route nur in einem vertrauenswürdigen Netzwerk hinzu."
+ },
+ {
+  "en": "Ask before quitting",
+  "de": "Vor dem Beenden fragen"
+ },
+ {
+  "en": "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.",
+  "de": "Vorher fragen, wenn das Beenden der Desktop-App Agents stoppen würde, die auf dem bb-Server dieses Computers arbeiten. Nur sichtbar, solange dieses Fenster diesen Server nutzt."
+ },
+ {
+  "en": "CLIs and plugins",
+  "de": "CLIs und Plugins"
+ },
+ {
+  "en": "Change routes",
+  "de": "Routen ändern"
+ },
+ {
+  "en": "Choose environment",
+  "de": "Umgebung wählen"
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "de": "Wähle, wie Codeblöcke und Direktiven in Markdown dargestellt werden."
+ },
+ {
+  "en": "Choose plugin",
+  "de": "Plugin wählen"
+ },
+ {
+  "en": "Connect your phone",
+  "de": "Handy verbinden"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "de": "Ordner konnten nicht geladen werden."
+ },
+ {
+  "en": "December 2, 2026",
+  "de": "2. Dezember 2026"
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "de": "Geräte probieren sie von oben nach unten. Zum Umsortieren ziehen."
+ },
+ {
+  "en": "Disabled. Not refreshed, and its plugins are hidden",
+  "de": "Deaktiviert. Wird nicht aktualisiert, seine Plugins sind ausgeblendet"
+ },
+ {
+  "en": "Disabling the marketplace failed",
+  "de": "Marktplatz konnte nicht deaktiviert werden"
+ },
+ {
+  "en": "Edit address",
+  "de": "Adresse bearbeiten"
+ },
+ {
+  "en": "Enabling the marketplace failed",
+  "de": "Marktplatz konnte nicht aktiviert werden"
+ },
+ {
+  "en": "Failed to add folder.",
+  "de": "Ordner konnte nicht hinzugefügt werden."
+ },
+ {
+  "en": "Failed to change folder.",
+  "de": "Ordner konnte nicht geändert werden."
+ },
+ {
+  "en": "Failed to remove folder.",
+  "de": "Ordner konnte nicht entfernt werden."
+ },
+ {
+  "en": "Failed to stop background task.",
+  "de": "Hintergrundaufgabe konnte nicht gestoppt werden."
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "de": "Datei-Diffs in Threads, im Diff-Bereich und in Plugin-Ansichten."
+ },
+ {
+  "en": "Fix",
+  "de": "Beheben"
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "de": "Das Suchfeld auf der Einstellungsseite fokussieren."
+ },
+ {
+  "en": "Force reload window",
+  "de": "Fenster ohne Cache neu laden"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "de": "Git-Repositorys einer Umgebung: ihr Hauptordner, zusätzliche Ordner und darin gefundene Repos. Leer, wenn es keine gibt."
+ },
+ {
+  "en": "How devices reach this server",
+  "de": "Wie Geräte diesen Server erreichen"
+ },
+ {
+  "en": "Install from",
+  "de": "Installieren aus"
+ },
+ {
+  "en": "Loading thread info",
+  "de": "Thread-Infos werden geladen"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects.",
+  "de": "Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet; fällt sie aus, nehmen sie die nächste. Ermöglicht eine Route über das lokale Netzwerk. Gilt ab der nächsten Verbindung jedes Rechners."
+ },
+ {
+  "en": "New manual address",
+  "de": "Neue manuelle Adresse"
+ },
+ {
+  "en": "Not chosen",
+  "de": "Nicht gewählt"
+ },
+ {
+  "en": "Not found on this machine.",
+  "de": "Auf diesem Rechner nicht gefunden."
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "de": "Gerade erreicht nur dieser Computer bb. Füge eine Route hinzu, damit sich andere Rechner und dein Handy verbinden können."
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "de": "Andere Rechner und dein Handy verbinden sich über diese Routen mit bb."
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "de": "Plugin, das das Eingabefeld zeichnet: ein Plugin-Schlüssel wie bb--composer/composer oder __automatic__ für das erste Eingabefeld aus einem von dir installierten Plugin, danach das mitgelieferte Plugin „Eingabefeld“. Ein Plugin-Schlüssel, dessen Plugin deaktiviert oder deinstalliert ist, verhält sich wie __automatic__. Ist kein Eingabefeld-Plugin aktiviert, wird kein Eingabefeld angezeigt."
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "de": "Plugin, das die Thread-Liste in der Seitenleiste darstellt, oder __automatic__ für das erste installierte Thread-Listen-Plugin außer dem mitgelieferten thread-list/thread-list, ersatzweise dieses. Das veraltete __builtin__ wird zu thread-list/thread-list. Ein Plugin-Schlüssel, dessen Plugin deaktiviert oder deinstalliert ist, verhält sich wie __automatic__."
+ },
+ {
+  "en": "Reach machines over several routes",
+  "de": "Rechner über mehrere Routen erreichen"
+ },
+ {
+  "en": "Read-only shared skill",
+  "de": "Geteilter Skill, schreibgeschützt"
+ },
+ {
+  "en": "Ready routes",
+  "de": "Bereite Routen"
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "de": "Das aktuelle bb-Desktop-Fenster unter Umgehung des Caches neu laden."
+ },
+ {
+  "en": "Remove folder",
+  "de": "Ordner entfernen"
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "de": "Ersetzt die Thread-Gliederung neben der Unterhaltung."
+ },
+ {
+  "en": "Restart bb now",
+  "de": "bb jetzt neu starten"
+ },
+ {
+  "en": "Routes",
+  "de": "Routen"
+ },
+ {
+  "en": "Routes to add",
+  "de": "Hinzuzufügende Routen"
+ },
+ {
+  "en": "Save folder",
+  "de": "Ordner speichern"
+ },
+ {
+  "en": "Selection actions",
+  "de": "Aktionen für Auswahl"
+ },
+ {
+  "en": "Settings…",
+  "de": "Einstellungen…"
+ },
+ {
+  "en": "Shared",
+  "de": "Geteilt"
+ },
+ {
+  "en": "Show as text",
+  "de": "Als Text anzeigen"
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "de": "Anbieter-CLI-Updates in der Seitenleiste zeigen"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "de": "Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst."
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "de": "Zeigt den Quelltext der Direktive."
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "de": "Erneut bei bb Connect anmelden…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "de": "Bei bb Connect anmelden…"
+ },
+ {
+  "en": "Skip",
+  "de": "Überspringen"
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "de": "Quelldateien in der Dateivorschau und in Plugin-Ansichten."
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "de": "Die Nachricht hat die Warteschlange verlassen, bevor die Änderung gespeichert wurde."
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "de": "Die Gliederung deiner Nachrichten neben einem Thread."
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "de": "Der Thread-Titel oben im Thread."
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "de": "Der Name des Threads, direkt umbenennbar."
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "de": "Dieser Server lauscht bereits in allen Netzwerken, Geräte hier erreichen ihn also schon jetzt."
+ },
+ {
+  "en": "Thread header title",
+  "de": "Thread-Titel"
+ },
+ {
+  "en": "Thread outline",
+  "de": "Thread-Gliederung"
+ },
+ {
+  "en": "Turn this off if your agent CLIs are updated outside bb. This page still lists their updates.",
+  "de": "Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin."
+ },
+ {
+  "en": "Update preferences",
+  "de": "Update-Einstellungen"
+ },
+ {
+  "en": "Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; [] shows it again. Settings → Updates and bb updates still list skipped updates.",
+  "de": "In der Karte des Update-Buttons der Seitenleiste übersprungene Updates. Der Button bleibt verborgen, solange jedes Update, das er zeigen würde, in dieser Liste steht, und erscheint wieder, wenn ein neues kommt; [] zeigt ihn wieder. Einstellungen → Updates und bb updates listen übersprungene Updates weiterhin."
+ },
+ {
+  "en": "Warm worktrees, multi-folder projects, and new agents",
+  "de": "Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents"
+ },
+ {
+  "en": "Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn.",
+  "de": "Wo dieses Projekt auf jedem Rechner liegt, dazu weitere Ordner, die seine Threads dort ebenfalls lesen und schreiben dürfen. Ein Rechner braucht einen Hauptordner, bevor er Threads für dieses Projekt ausführen kann. Ordneränderungen gelten ab der nächsten Runde jedes Threads."
+ },
+ {
+  "en": "Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them.",
+  "de": "Ob Agent-CLI-Updates im Update-Button der Seitenleiste erscheinen. false lässt sie aus seinem Zähler, der Karte und deren Update-Button heraus; Einstellungen → Updates und bb updates listen sie weiterhin."
+ },
+ {
+  "en": "Your devices must be able to reach this address; localhost won’t work.",
+  "de": "Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht."
+ },
+ {
+  "en": "Your message edit is in the composer",
+  "de": "Deine Änderung der Nachricht ist im Eingabefeld"
+ },
+ {
+  "en": "Your phone reaches bb over the same routes as your machines.",
+  "de": "Dein Handy erreicht bb über dieselben Routen wie deine Rechner."
+ },
+ {
+  "en": "Your queued message edit is in the composer",
+  "de": "Deine Änderung der eingereihten Nachricht ist im Eingabefeld"
+ },
+ {
+  "en": "bb's code block.",
+  "de": "Der Codeblock von bb."
+ },
+ {
+  "en": "bb's file preview.",
+  "de": "Die Dateivorschau von bb."
+ },
+ {
+  "en": "VSCodium",
+  "de": ""
+ },
+ {
+  "en": "Android Studio",
+  "de": ""
+ },
+ {
+  "en": "Antigravity",
+  "de": ""
+ },
+ {
+  "en": "BB",
+  "de": ""
+ },
+ {
+  "en": "CircleX",
+  "de": ""
+ },
+ {
+  "en": "Code",
+  "de": ""
+ },
+ {
+  "en": "Cursor",
+  "de": ""
+ },
+ {
+  "en": "Devin Desktop",
+  "de": ""
+ },
+ {
+  "en": "Discord",
+  "de": ""
+ },
+ {
+  "en": "IntelliJ IDEA",
+  "de": ""
+ },
+ {
+  "en": "Plus",
+  "de": ""
+ },
+ {
+  "en": "Remote",
+  "de": ""
+ },
+ {
+  "en": "Sublime Text",
+  "de": ""
+ },
+ {
+  "en": "bb —",
+  "de": ""
+ },
+ {
+  "en": "Dispatch",
+  "de": ""
+ },
+ {
+  "en": "GitHub",
+  "de": ""
+ },
+ {
+  "en": "bb connect",
+  "de": ""
+ },
+ {
+  "en": "Account Pooler",
+  "de": ""
+ },
+ {
+  "en": "Claude Artifacts",
+  "de": ""
+ },
+ {
+  "en": "Claude Code",
+  "de": ""
+ },
+ {
+  "en": "Codex",
+  "de": ""
+ },
+ {
+  "en": "Ultrafast",
+  "de": ""
+ },
+ {
+  "en": "Add server…",
+  "de": "Server hinzufügen…"
+ },
+ {
+  "en": "After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above.",
+  "de": "Nach so langer Zeit im Archiv aus der Datenbank von bb in Dateien dieses Plugins verschieben. Wiederherstellen kannst du sie oben unter Kaltspeicher."
+ },
+ {
+  "en": "All repositories",
+  "de": "Alle Repositorys"
+ },
+ {
+  "en": "All storage",
+  "de": "Gesamter Speicher"
+ },
+ {
+  "en": "Approve this machine",
+  "de": "Diesen Rechner freigeben"
+ },
+ {
+  "en": "Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically.",
+  "de": "Inaktive Threads in allen Projekten archivieren, in den Kaltspeicher verschieben oder löschen. Änderungen werden automatisch gespeichert."
+ },
+ {
+  "en": "Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history.",
+  "de": "Archivierte Threads, aus der Datenbank von bb in Dateien verschoben. Ein wiederhergestellter Thread kommt mit seinem ganzen Verlauf ins Archiv zurück."
+ },
+ {
+  "en": "Checking the address…",
+  "de": "Adresse wird geprüft…"
+ },
+ {
+  "en": "Cold storage",
+  "de": "Kaltspeicher"
+ },
+ {
+  "en": "Cold storage moves archived threads out of bb’s database into compressed files.",
+  "de": "Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien."
+ },
+ {
+  "en": "Connect Tailscale",
+  "de": "Tailscale verbinden"
+ },
+ {
+  "en": "Copy address",
+  "de": "Adresse kopieren"
+ },
+ {
+  "en": "Couldn't read Tailscale",
+  "de": "Tailscale konnte nicht gelesen werden"
+ },
+ {
+  "en": "Couldn't remove the Tailscale Serve mapping",
+  "de": "Tailscale-Serve-Zuordnung konnte nicht entfernt werden"
+ },
+ {
+  "en": "Couldn't set up Tailscale Serve",
+  "de": "Tailscale Serve konnte nicht eingerichtet werden"
+ },
+ {
+  "en": "Couldn’t delete thread from cold storage",
+  "de": "Thread konnte nicht aus dem Kaltspeicher gelöscht werden"
+ },
+ {
+  "en": "Couldn’t load cold storage",
+  "de": "Kaltspeicher konnte nicht geladen werden"
+ },
+ {
+  "en": "Couldn’t restore thread",
+  "de": "Thread konnte nicht wiederhergestellt werden"
+ },
+ {
+  "en": "Current server",
+  "de": "Aktueller Server"
+ },
+ {
+  "en": "Download Tailscale",
+  "de": "Tailscale herunterladen"
+ },
+ {
+  "en": "Failed to load Tailscale status:",
+  "de": "Tailscale-Status konnte nicht geladen werden:"
+ },
+ {
+  "en": "Folder worktrees",
+  "de": "Ordner-Worktrees"
+ },
+ {
+  "en": "Folder worktrees:",
+  "de": "Ordner-Worktrees:"
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "de": "Gibt bb eine private HTTPS-Adresse in deinem Tailnet."
+ },
+ {
+  "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
+  "de": "Prüfe den Speicher der Rechner und archiviere alte Threads automatisch, verschiebe sie in den Kaltspeicher oder lösche sie."
+ },
+ {
+  "en": "Install Tailscale",
+  "de": "Tailscale installieren"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "de": "Installiere Tailscale auf dem Rechner mit diesem bb-Server und melde dich an."
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "de": "Die Limits wurden seit der letzten Aktualisierung zurückgesetzt."
+ },
+ {
+  "en": "Loading servers",
+  "de": "Server werden geladen"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "de": "Archivierte Threads in den Kaltspeicher verschieben"
+ },
+ {
+  "en": "Moving…",
+  "de": "Wird verschoben…"
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "de": "Auf diesem Rechner kein Git-Projektordner mehr; Haken entfernen, damit kein Worktree mehr davon angelegt wird"
+ },
+ {
+  "en": "No projects yet.",
+  "de": "Noch keine Projekte."
+ },
+ {
+  "en": "Not set up",
+  "de": "Nicht eingerichtet"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "de": "Noch nichts im Kaltspeicher. Hier erscheinen Threads, die die Kaltspeicher-Regel oder bb storage cold-store verschoben hat."
+ },
+ {
+  "en": "Nothing moved yet",
+  "de": "Noch nichts verschoben"
+ },
+ {
+  "en": "Open DNS settings",
+  "de": "DNS-Einstellungen öffnen"
+ },
+ {
+  "en": "Open machines",
+  "de": "Rechner öffnen"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "de": "Worktree-Einstellungen öffnen, etwa vorbereitete Worktrees"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "de": "Angeheftete Threads werden nie archiviert, in den Kaltspeicher verschoben oder gelöscht."
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "de": "Öffentlich im Internet (Funnel ist an)"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.",
+  "de": "Erreiche dieses bb privat unter https://<machine>.<tailnet>.ts.net über Tailscale Serve, mit einem Klick eingerichtet."
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "de": "In deinem Tailnet erreichbar"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "de": "Führt zu einem anderen bb-Server"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "de": "Tailscale-Serve-Zuordnung von bb wird entfernt…"
+ },
+ {
+  "en": "Restore",
+  "de": "Wiederherstellen"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "de": "Führt bb-Threads mit ACP-Agents aus (unterstützt Grok Build, opencode, omp und mehr)."
+ },
+ {
+  "en": "Search cold storage",
+  "de": "Kaltspeicher durchsuchen"
+ },
+ {
+  "en": "Search tasks",
+  "de": "Aufgaben suchen"
+ },
+ {
+  "en": "Search titles",
+  "de": "Titel durchsuchen"
+ },
+ {
+  "en": "Serve ports are in use",
+  "de": "Serve-Ports sind belegt"
+ },
+ {
+  "en": "Server switcher",
+  "de": "Serverwechsler"
+ },
+ {
+  "en": "Set up by bb",
+  "de": "Von bb eingerichtet"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "de": "Außerhalb von bb eingerichtet, daher entfernt bb es nicht"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "de": "Eingerichtet, antwortet aber noch nicht"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "de": "Tailscale Serve wird eingerichtet…"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "de": "Bei Tailscale anmelden"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "de": "Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an."
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "de": "Bleibt an, wenn bb stoppt oder dieses Plugin ausgeschaltet wird. „Entfernen“ schaltet es aus."
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "de": "Server wechseln, einen hinzufügen oder dich bei bb Connect anmelden – über die Fußzeile der Seitenleiste in bb Desktop und der mobilen App."
+ },
+ {
+  "en": "Tailscale",
+  "de": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "de": "Tailscale Serve ist eingerichtet, aber die Adresse antwortet noch nicht"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "de": "Tailscale Serve ist eingerichtet, aber die Adresse führt zu einem anderen bb-Server"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "de": "Tailscale-Serve-Zuordnung entfernt"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "de": "Tailscale braucht HTTPS-Zertifikate, um bb unter einer https://-Adresse bereitzustellen. Sie sind in denselben DNS-Einstellungen."
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "de": "Tailscale braucht MagicDNS, um diesem Rechner einen ts.net-Namen zu geben."
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "de": "So bleibt bb schnell, auch wenn dein Verlauf wächst. Verschobene Threads verschwinden aus Archiv und Suche; ein wiederhergestellter Thread kommt mit seinem ganzen Verlauf zurück."
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "de": "Dieser Rechner wartet in deinem Tailnet auf Freigabe."
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "de": "Thread aus dem Kaltspeicher gelöscht"
+ },
+ {
+  "en": "Thread restored",
+  "de": "Thread wiederhergestellt"
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "de": "HTTPS-Zertifikate aktivieren"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "de": "MagicDNS aktivieren"
+ },
+ {
+  "en": "Warm worktrees",
+  "de": "Vorbereitete Worktrees"
+ },
+ {
+  "en": "Worktree settings",
+  "de": "Worktree-Einstellungen"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "de": "Vorab eingerichtete Worktrees, damit neue Threads auf dem Standard-Branch sofort starten. Jeder Rechner übernimmt die Anzahl des Projekts, sofern du ihm keine eigene gibst."
+ },
+ {
+  "en": "warm",
+  "de": "bereit"
+ },
+ {
+  "en": "· forwards to",
+  "de": "· leitet weiter an"
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "de": "Ein Projekt mit vorbereiteten Worktrees hält so viele Worktrees auf jedem Rechner mit Checkout bereit, auf seiner Standardbasis und fertig eingerichtet, damit ein neuer Worktree-Thread auf der Standardbasis startet, ohne auf Git oder das Setup-Skript zu warten. Ein Rechner kann statt der Anzahl des Projekts eine eigene haben."
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "de": "Tage im Archiv bis zum Verschieben in den Kaltspeicher (never: nie verschieben)"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "de": "Einen Thread aus dem Kaltspeicher zurück in bb holen"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "de": "Beschreibbare Ordner von Claude Code geändert"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "de": "Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten."
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "de": "Installiere Tailscale auf dem Rechner dieses Servers, um bb über dein Tailnet zu erreichen"
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "de": "Vorbereitete Worktrees für neue Threads bereithalten"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "de": "Ein BB-Plugin im öffentlichen Marktplatz listen."
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "de": "Threads nach dieser Thread-ID auflisten, der letzten der vorigen Seite"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "de": "Threads im Kaltspeicher auflisten, neueste zuerst"
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "de": "Rechner, dessen Checkout eingestellt wird, mit der ID aus `bb host list`; optional, wenn das Projekt nur einen Checkout hat"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "de": "Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "de": "Zuerst das Gerät benachrichtigen, das du gerade nutzt"
+ },
+ {
+  "en": "Only this project ID",
+  "de": "Nur diese Projekt-ID"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "de": "Nur Threads, deren Titel diesen Text enthält"
+ },
+ {
+  "en": "Other",
+  "de": "Sonstiges"
+ },
+ {
+  "en": "Pay as you go",
+  "de": "Nutzungsbasiert"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "de": "Einen Thread im Kaltspeicher endgültig löschen"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "de": "Skill zum Veröffentlichen von Plugins"
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "de": "Projekt-ID, wie `bb project list` sie ausgibt"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "de": "Die von bb angelegte Tailscale-Serve-Zuordnung entfernen"
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "de": "Festlegen, wie viele vorbereitete Worktrees ein Projekt bereithält"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "de": "Die Anzahl nur für den Checkout eines Rechners festlegen, mit der ID aus `bb host list`"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "de": "Richte Tailscale Serve für bb unter Einstellungen → Tailscale ein oder führe bb tailscale setup aus"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "de": "Tailscale Serve für dieses bb einrichten (Port 443 oder der eigene Port von bb, wenn 443 belegt ist)"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "de": "Festlegen, welche Projektordner in den vorbereiteten Worktrees eines Rechners eigene Worktrees bekommen"
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "de": "Projekte mit vorbereiteten Worktrees anzeigen"
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "de": "Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse"
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "de": "Die vorbereiteten Worktrees des Projekts auf einem Rechner bekommen zusätzlich einen fertig eingerichteten Worktree jedes aufgeführten Projektordners auf diesem Rechner und gehen nur an neue Threads, die genau diese Ordner abzweigen. Ordner werden pro Rechner festgelegt, weil der Checkout jedes Rechners eigene Ordnerpfade hat. Keinen angeben, um keine Ordner mehr abzuzweigen. Mit anderen Ordnern angelegte Einträge werden ersetzt."
+ },
+ {
+  "en": "This side of the file is not available",
+  "de": "Diese Seite der Datei ist nicht verfügbar"
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "de": "Die private Tailnet-Adresse dieses Servers nutzen (Tailscale Serve). Rechner müssen im selben Tailnet sein."
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "de": "Während du bb auf dem Handy, im Browser oder in der Desktop-App nutzt, wird diese Geräteart sofort benachrichtigt und die anderen 90 Sekunden später, nur wenn der Thread dann noch ungelesen ist."
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "de": "grok usage hat eine unerwartete Antwort ausgegeben."
+ },
+ {
+  "en": "inline-vis code blocks",
+  "de": "Codeblöcke inline-vis"
+ }
+]
