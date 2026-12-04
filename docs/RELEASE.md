@@ -173,7 +173,11 @@ bb automation create --project <project id> --name "bb release watch" \
 
 It prints nothing on days without a new bb release. When bb on npm is newer
 than `dict/source/meta.json` on `main`, it starts a thread with full access in
-a fresh worktree that follows this runbook. Only one update runs at a time:
+a fresh worktree that follows this runbook. The thread goes into the sidebar
+section `bb-plugin-i18n`, looked up by name because section ids are local to
+each bb; without a section of that name it starts outside sections. Another
+name comes from the automation's environment variable `I18N_SECTION` (empty:
+no section). Only one update runs at a time:
 while a `release/bb-…` pull request is open, or a started thread has not
 opened one yet, it waits; the next bb version is picked up on the first run
 after the merge. A thread without a pull request after two days gets a push
