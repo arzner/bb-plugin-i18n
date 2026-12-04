@@ -205,8 +205,8 @@ every day until the copy is refreshed. The file from `main` is only compared,
 never executed. A failed comparison (network, GitHub) is printed in the run
 output and does not affect the release check.
 
-On that notification, open the project's automations and press **Run now** on
-`bb release watch (i18n): update script` (or run
+On that notification, open `bb release watch (i18n): update script` under
+Automations and choose **Run now** in its `⋯` menu (or run
 `bb automation run <updater id> --project <project id>`). The updater is
 disabled, so its schedule never fires; it only runs when started by hand. It:
 
