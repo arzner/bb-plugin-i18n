@@ -23,6 +23,9 @@
  *   BB_CLI           bb CLI to use (default: bb on PATH)
  *   I18N_REPO        GitHub owner/name (default: arzner/bb-plugin-i18n)
  *   I18N_PROVIDER    provider of the update thread (default: claude-code)
+ *   I18N_SECTION     name of the sidebar section for the update thread
+ *                    (default: bb-plugin-i18n; empty: no section). Without a
+ *                    section of that name the thread starts outside sections.
  *   I18N_STATE_DIR   where started updates are remembered (default: cwd)
  *   DRY_RUN=1        report what would happen, change nothing
  */
@@ -68,6 +71,21 @@ function newer(a, b) {
 
 function bbJson(args) {
   return JSON.parse(execFileSync(bb, [...args, "--json"], { encoding: "utf8" }));
+}
+
+/**
+ * Id of the thread section named `name`, or `null`. Section ids are local to
+ * each bb, so the section is looked up by name. A failed lookup only costs the
+ * placement in the sidebar, so it does not fail the run.
+ */
+function sectionId(name) {
+  if (!name) return null;
+  try {
+    const sections = bbJson(["thread", "section", "list"]);
+    return sections.find((section) => section.name === name)?.id ?? null;
+  } catch {
+    return null;
+  }
 }
 
 const latest = (await get("https://registry.npmjs.org/bb-app/latest")).version;
@@ -130,7 +148,11 @@ const prompt = [
   `decide goes into the pull request description as an open question.`,
 ].join(" ");
 
-if (dryRun) quiet(`would start a thread for bb ${latest} (dictionaries at ${current})`);
+const sectionName = process.env.I18N_SECTION ?? "bb-plugin-i18n";
+const section = sectionId(sectionName);
+const where = section ? `in section ${sectionName} (${section})` : "outside sections";
+
+if (dryRun) quiet(`would start a thread for bb ${latest} (dictionaries at ${current}) ${where}`);
 
 const thread = bbJson([
   "thread", "create",
@@ -141,7 +163,8 @@ const thread = bbJson([
   "--permission-mode", "full",
   "--title", `Translations for bb ${latest}`,
   "--prompt", prompt,
+  ...(section ? ["--section", section] : []),
 ]);
 state[latest] = { thread: thread.id, at: Date.now() };
 writeFileSync(stateFile, JSON.stringify(state, null, 1));
-say(`bb ${latest} is out (dictionaries at ${current}); started thread ${thread.id}`);
+say(`bb ${latest} is out (dictionaries at ${current}); started thread ${thread.id} ${where}`);
