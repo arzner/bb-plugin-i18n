@@ -1,7 +1,17 @@
 # Interface Language
 
-A [bb](https://getbb.app) plugin that translates the bb interface. Messages,
-code, diffs and whatever you type are never touched.
+Use the [bb](https://getbb.app) interface in your language: offline, curated
+dictionaries; your messages and code stay untouched.
+
+[![CI](https://github.com/arzner/bb-plugin-i18n/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arzner/bb-plugin-i18n/actions/workflows/ci.yml?query=branch%3Amain)
+[![Latest release](https://img.shields.io/github/v/release/arzner/bb-plugin-i18n)](https://github.com/arzner/bb-plugin-i18n/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/arzner/bb-plugin-i18n)](LICENSE)
+
+![bb in German: the settings sidebar and this plugin's page, with the language switch](docs/hero.png)
+
+A [bb](https://getbb.app) plugin that translates the bb interface: menus,
+settings, dialogs and the built-in plugins. Messages, code, diffs and whatever
+you type are never touched.
 
 | Language | State |
 |---|---|
@@ -18,7 +28,10 @@ sent to a translation service, and the plugin works offline.
 
 ## Install
 
-Search for "Language" in bb under Plugins → Marketplace, or from a terminal:
+**From the bb marketplace:** in bb, open Plugins → Marketplace, search for
+"Interface Language" and install it.
+
+**From a terminal:**
 
 ```sh
 bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
@@ -224,6 +237,17 @@ strings left and the translated labels that get clipped, with screenshots. It
 never touches the bb you work in. `--base <url>` uses a running test bb
 instead, `--no-threads` skips the agent threads. See the header of
 `tools/livecheck.mjs` for all options.
+
+The images of this page, `docs/hero.png` and the social preview
+`docs/social-preview.png` (1280×640, uploaded under the repository's
+Settings → Social preview), come from the same throwaway bb:
+
+```sh
+npm run livecheck -- --keep          # leaves the throwaway bb running
+node tools/repo-images.mjs --base http://127.0.0.1:39886
+```
+
+Look at every image before committing it: no account e-mail, no names.
 
 CI runs the same check without agent threads on every pull request and on
 `main` (job `livecheck` in `.github/workflows/ci.yml`). It fails when a screen
