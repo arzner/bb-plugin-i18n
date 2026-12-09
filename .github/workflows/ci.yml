@@ -67,7 +67,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: livecheck-smoke
+          # Not livecheck-*: the job `livecheck` reads those as languages.
+          name: smoke-diagnostics
           path: livecheck-report-smoke/
           if-no-files-found: ignore
 
@@ -187,10 +188,11 @@ jobs:
 
   # Tags every new package.json version that reaches main and publishes a
   # GitHub release; the bb marketplace lists the plugin from these vX.Y.Z tags.
-  # Runs only after the checks of the same commit passed, and can be re-run:
+  # Runs only after the checks and the smoke test of the live check of the
+  # same commit passed, and can be re-run:
   # it creates whatever of tag and release is missing.
   release:
-    needs: check
+    needs: [check, livecheck-smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

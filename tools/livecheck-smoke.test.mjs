@@ -96,10 +96,20 @@ describe("screen scenario", () => {
     run.report.problems = ["de settings_appearance@1100: no translated label appeared"];
     run.files = [];
     expect(screenErrors(run, { locale: "de", bbApp: "0.52.0" })).toEqual([
+      // The problem went into report.json only, not into this report.md.
+      "report.md does not list under Not checked: de settings_appearance@1100: no translated label appeared",
       expect.stringMatching(/^not complete/),
       "bbApp 0.51.0, expected 0.52.0",
       "report.md does not start with its heading",
       "no screenshot of the screen",
+    ]);
+  });
+
+  it("reports a report of the wrong shape instead of tripping over it", () => {
+    const run = screenRun();
+    run.report.locales.de.screens = {};
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "locales.de: screens is not a list of screens",
     ]);
   });
 
@@ -148,6 +158,23 @@ describe("no-page scenario", () => {
     expect(errors).toContain("the check aborted");
   });
 
+  it("fails a dropped connection reported as a page without translation", () => {
+    const run = noPageRun();
+    const json = { ...run.report, problems: run.report.problems.map((item) => item.replace(/drop@(\d+): .*/, "drop@$1: no translated label appeared")) };
+    expect(noPageErrors(asRun(json, 1, run.files), { locale: "de" })).toEqual([
+      "drop@1500 is not reported as a failed navigation",
+      "drop@1100 is not reported as a failed navigation",
+    ]);
+  });
+
+  it("fails a report.md that does not list every problem under Not checked", () => {
+    const run = noPageRun();
+    run.markdown = run.markdown.replace(/\n- de drop@1100: [^\n]*/, "");
+    expect(noPageErrors(run, { locale: "de" })).toEqual([
+      expect.stringMatching(/^report\.md does not list under Not checked: de drop@1100: /),
+    ]);
+  });
+
   it("fails a page that counted as checked", () => {
     const run = noPageRun();
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de drop@1100"));
@@ -155,6 +182,7 @@ describe("no-page scenario", () => {
     expect(noPageErrors(run, { locale: "de" })).toEqual([
       "0 problems for de drop@1100:, expected 1",
       expect.stringMatching(/^3 problems, expected 4/),
+      "drop@1100 is not reported as a failed navigation",
     ]);
   });
 });

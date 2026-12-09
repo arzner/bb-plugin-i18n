@@ -388,8 +388,9 @@ does not read as a broken translation. In the same image and isolation as
 something already answering on the throwaway bb's port, and against a stand-in
 server with a page that shows no translation and one whose connection drops.
 The last two must end in "Not checked" entries of the report, not in a crash.
-Reports and logs go to `livecheck-report-smoke/`. CI runs it on every pull
-request (job `livecheck-smoke`). It is not part of `npm test` (it needs Docker
+Each run writes its reports and logs to a new `smoke-XXXXXX` directory in
+`livecheck-report-smoke/` (or `--out`). CI runs it on every pull request and
+on `main` (job `livecheck-smoke`; the release waits for it). It is not part of `npm test` (it needs Docker
 and the network); the pure parts of the check
 (screens, template regexes, the in-page matching and clipped-label test,
 coverage and report.json) are unit-tested there instead.

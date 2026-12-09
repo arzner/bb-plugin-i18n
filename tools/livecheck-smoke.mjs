@@ -23,8 +23,9 @@
  *
  *   --locale <l>       the language to check (default de)
  *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
- *   --out <dir>        reports and logs of the three runs (default
- *                      livecheck-report-smoke)
+ *   --out <dir>        where each smoke run writes the reports and logs of
+ *                      its three checks, in a new smoke-XXXXXX directory
+ *                      (default livecheck-report-smoke)
  *   --rebuild          build the image from scratch
  *
  * Exit code 0: every scenario passed. 1: a scenario failed (its log is in
@@ -34,7 +35,7 @@
  * part of `npm test`: it downloads the image's parts and bb-app.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -103,25 +104,37 @@ export function shapeErrors(report) {
   return errors;
 }
 
-/** Errors common to every scenario: how the check ended and whether it wrote its report. */
+/**
+ * Errors common to every scenario: how the check ended, whether it wrote its
+ * report, and whether report.md lists every problem under "Not checked".
+ * `usable` is false when the report is missing or not of the documented
+ * shape: the scenario's own checks would only trip over it.
+ */
 function runErrors(run, code) {
   const errors = [];
   if (run.timedOut) errors.push("the check did not finish in time");
   else if (run.code !== code) errors.push(`exit code ${run.code}, expected ${code}`);
   if (!run.report) {
     errors.push(`no readable report.json${run.reportError ? ` (${run.reportError})` : ""}`);
-    return errors;
+    return { errors, usable: false };
   }
-  errors.push(...shapeErrors(run.report));
+  const shape = shapeErrors(run.report);
+  errors.push(...shape);
   if (!run.markdown) errors.push("no report.md");
-  return errors;
+  else if (!shape.length) {
+    const notChecked = run.markdown.split("\n### Not checked\n")[1] ?? "";
+    for (const item of run.report.problems) {
+      if (!notChecked.includes(`\n- ${item}\n`)) errors.push(`report.md does not list under Not checked: ${item}`);
+    }
+  }
+  return { errors, usable: shape.length === 0 };
 }
 
 /** The `screen` scenario: one screen, one language, everything checked. */
 export function screenErrors(run, { locale, bbApp }) {
-  const errors = runErrors(run, 0);
+  const { errors, usable } = runErrors(run, 0);
   const { report, markdown = "" } = run;
-  if (!report) return errors;
+  if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
   check(report.complete === true, `not complete: ${JSON.stringify(report.problems)}`);
   check(report.bbApp === bbApp, `bbApp ${report.bbApp}, expected ${bbApp}`);
@@ -142,9 +155,9 @@ export function screenErrors(run, { locale, bbApp }) {
 
 /** The `port-taken` scenario: a report with the port as its only problem. */
 export function portTakenErrors(run, { port }) {
-  const errors = runErrors(run, 1);
+  const { errors, usable } = runErrors(run, 1);
   const { report, markdown = "" } = run;
-  if (!report) return errors;
+  if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
   check(report.complete === false, "complete although the port was taken");
   check(
@@ -160,9 +173,9 @@ export function portTakenErrors(run, { port }) {
 
 /** The `no-page` scenario: one problem per page and window size, no abort. */
 export function noPageErrors(run, { locale }) {
-  const errors = runErrors(run, 1);
+  const { errors, usable } = runErrors(run, 1);
   const { report, markdown = "" } = run;
-  if (!report) return errors;
+  if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
   check(report.complete === false, "complete although no page loaded");
   const problems = report.problems ?? [];
@@ -182,6 +195,12 @@ export function noPageErrors(run, { locale }) {
     check(
       problems.includes(`${locale} blank@${width}: no translated label appeared`),
       `blank@${width} is not reported as showing no translated label`,
+    );
+    // The dropped connection must fail the navigation itself, not the wait
+    // for a translated label.
+    check(
+      problems.some((item) => item.startsWith(`${locale} drop@${width}: `) && /page\.goto: net::ERR_/.test(item)),
+      `drop@${width} is not reported as a failed navigation`,
     );
   }
   check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
@@ -209,8 +228,7 @@ function listFiles(dir) {
 /** Runs tools/livecheck.mjs with `args` and collects what it left in its own report directory. */
 async function runCheck(out, name, args, timeoutMs) {
   const dir = join(out, name);
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir);
   const logPath = join(out, `${name}.log`);
   const logFile = openSync(logPath, "w");
   const started = Date.now();
@@ -250,7 +268,10 @@ function listen(server, port) {
 const close = (server) => new Promise((resolve) => server.close(() => resolve()));
 
 async function inContainer(values) {
-  const { locale, out } = values;
+  const { locale } = values;
+  // A new directory per run: nothing that is already in --out is touched.
+  const out = mkdtempSync(join(values.out, "smoke-"));
+  log(`reports and logs in ${relative(values.out, out)}/ of the output directory`);
   const bbApp = values["bb-version"];
   const common = ["--no-threads", "--bb-version", bbApp, "--locale", locale];
   const scenarios = [
