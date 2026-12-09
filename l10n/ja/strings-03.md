@@ -671,7 +671,7 @@
 | Remove attachments over the 25 MB limit before creating the task. | タスクを作成する前に、25 MB の上限を超える添付ファイルを削除してください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Remove checkout | 作業コピーを削除 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | 期日を削除 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Remove folder | フォルダーを削除 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove folder | フォルダーを外す | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | bb から削除 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | インスタンスを削除 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
 | Remove instances | インスタンスを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |

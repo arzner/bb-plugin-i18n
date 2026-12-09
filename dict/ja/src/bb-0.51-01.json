@@ -1,11 +1,11 @@
 [
  {
   "en": "% left",
-  "ja": "残り%"
+  "ja": "%残り"
  },
  {
   "en": "% used",
-  "ja": "使用済み%"
+  "ja": "%使用済み"
  },
  {
   "en": "(default)",
@@ -481,7 +481,7 @@
  },
  {
   "en": "Archive the existing bb data at",
-  "ja": "既存の bb データのアーカイブ先："
+  "ja": "次の場所にある既存の bb データをアーカイブ："
  },
  {
   "en": "Archive the focused thread.",

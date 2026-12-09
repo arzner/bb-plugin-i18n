@@ -186,3 +186,12 @@ describe("Russian dictionary", () => {
     expect(DICTIONARY_SIZES.ru).toBeGreaterThan(3000);
   });
 });
+
+describe("Japanese suffixes after a number in its own text node", () => {
+  // bb renders "75" and "% left" as separate nodes, so the mark has to stay
+  // first: "75%残り", not "75残り%".
+  it("keeps the percent sign next to the number", () => {
+    expect(translateValue(DICTIONARIES.ja, "% left")).toBe("%残り");
+    expect(translateValue(DICTIONARIES.ja, "% used")).toBe("%使用済み");
+  });
+});

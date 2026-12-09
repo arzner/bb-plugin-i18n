@@ -6,8 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| % left | 残り% | thread-detail (text) | `src/bb-0.51-01.json` |
-| % used | 使用済み% | thread-detail (text) | `src/bb-0.51-01.json` |
+| % left | %残り | thread-detail (text) | `src/bb-0.51-01.json` |
+| % used | %使用済み | thread-detail (text) | `src/bb-0.51-01.json` |
 | (archived) | （アーカイブ済み） | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | (current) | （現在） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (default) | （デフォルト） | SettingsView (text) | `src/bb-0.51-01.json` |
@@ -220,7 +220,7 @@
 | Approve this machine | このマシンを承認 | plugin tailscale (title) | `src/bb-0.51-07.json` |
 | Archive | アーカイブ | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | 非アクティブなスレッドをアーカイブ | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-07.json` |
-| Archive the existing bb data at | 既存の bb データのアーカイブ先： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
+| Archive the existing bb data at | 次の場所にある既存の bb データをアーカイブ： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Archive the focused thread. | 選択中のスレッドをアーカイブします。 | index (text) | `src/bb-0.51-01.json` |
 | Archive thread | スレッドをアーカイブ | index (text) | `src/bb-0.51-01.json` |
 | Archive thread? | スレッドをアーカイブしますか？ | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |
@@ -874,7 +874,7 @@
 | Create the first commit in this checkout to create or switch branches. | ブランチを作成・切り替えるには、この作業コピーで最初のコミットを作成してください。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-07.json` |
 | Create the first task to start tracking work. | 最初のタスクを作成して、作業の追跡を始めましょう。 | plugin tasks (description) | `src/bb-0.51-07.json` |
 | Create “ | 作成：“ | plugin tasks (text) | `src/bb-0.51-07.json` |
-| Created | 作成日時 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
+| Created | 作成 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 作成日時 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | タスクを作成しました | plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Creating | 作成中 | thread-detail (created, text) | `src/bb-0.51-02.json` |

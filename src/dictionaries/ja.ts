@@ -7,8 +7,8 @@
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
-  "% left": "残り%",
-  "% used": "使用済み%",
+  "% left": "%残り",
+  "% used": "%使用済み",
   "(archived)": "（アーカイブ済み）",
   "(current)": "（現在）",
   "(default)": "（デフォルト）",
@@ -215,7 +215,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Approve this machine": "このマシンを承認",
   "Archive": "アーカイブ",
   "Archive inactive threads": "非アクティブなスレッドをアーカイブ",
-  "Archive the existing bb data at": "既存の bb データのアーカイブ先：",
+  "Archive the existing bb data at": "次の場所にある既存の bb データをアーカイブ：",
   "Archive the focused thread.": "選択中のスレッドをアーカイブします。",
   "Archive thread": "スレッドをアーカイブ",
   "Archive thread?": "スレッドをアーカイブしますか？",
@@ -831,7 +831,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Create the first commit in this checkout to create or switch branches.": "ブランチを作成・切り替えるには、この作業コピーで最初のコミットを作成してください。",
   "Create the first task to start tracking work.": "最初のタスクを作成して、作業の追跡を始めましょう。",
   "Create “": "作成：“",
-  "Created": "作成日時",
+  "Created": "作成",
   "Created at": "作成日時",
   "Created task": "タスクを作成しました",
   "Creating": "作成中",
@@ -2589,7 +2589,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Remove attachments over the 25 MB limit before creating the task.": "タスクを作成する前に、25 MB の上限を超える添付ファイルを削除してください。",
   "Remove checkout": "作業コピーを削除",
   "Remove due date": "期日を削除",
-  "Remove folder": "フォルダーを削除",
+  "Remove folder": "フォルダーを外す",
   "Remove from bb": "bb から削除",
   "Remove instance": "インスタンスを削除",
   "Remove instances": "インスタンスを削除",

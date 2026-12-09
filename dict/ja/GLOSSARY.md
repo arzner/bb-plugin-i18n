@@ -6,7 +6,9 @@
 > `ozekimasaki/bb@feat/ja-localization`), and the dictionary and glossary of
 > [hashi-yu/japanese](https://github.com/hashi-yu/japanese). Their entries
 > were read, checked against this glossary and rewritten where they
-> disagreed with it; nothing was copied unchecked.
+> disagreed with it; nothing was copied unchecked. Many entries are kept as
+> they were; the copyright and permission notices of both works are in
+> [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 >
 > Terminology decisions are listed under "Decisions" at the end. The
 > dictionary awaits a review by a native speaker.

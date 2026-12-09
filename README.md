@@ -26,7 +26,9 @@ sent to a translation service, and the plugin works offline.
 > **Origin.** This plugin grew out of the Russian localization
 > [`bb-plugin-ru`](https://github.com/nick8cyber/bb-addons/tree/main/plugins/bb-plugin-ru)
 > by nick8cyber and is developed separately with the author's consent. The
-> original commit history is preserved. License: [MIT](LICENSE).
+> original commit history is preserved. License: [MIT](LICENSE); the Japanese
+> dictionary builds on two MIT-licensed works, see
+> [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Install
 
