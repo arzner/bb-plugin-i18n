@@ -3,8 +3,8 @@
  * Decides whether a live check passes in CI and writes the pull request comment.
  *
  * Usage:
- *   node tools/livecheck-gate.mjs --report <dir> [--baseline <dir>] [--allow-drop]
- *                                 [--max-drop 2] [--comment <file>]
+ *   node tools/livecheck-gate.mjs --report <dir> [--baseline <file>] [--allow-drop]
+ *                                 [--max-drop 2] [--comment <file>] [--summary <file>]
  *   node tools/livecheck-gate.mjs --reports <dir> --expect <l,l> --merged <dir> …
  *
  *   --report <dir>     output directory of tools/livecheck.mjs (report.json, report.md)
@@ -13,9 +13,16 @@
  *                      files are merged into one report
  *   --expect <l,l>     with --reports: languages that must have a report
  *   --merged <dir>     with --reports: write the merged report.json and report.md
- *                      here (the `livecheck` artifact, the baseline of later runs)
- *   --baseline <dir>   the same directory from the latest run on main; without it
- *                      the coverage is not compared
+ *                      here (the `livecheck` artifact)
+ *   --baseline <file>  the coverage baseline of main: baseline.json from the
+ *                      branch `livecheck-baseline` (see --summary); a directory
+ *                      is read as a report directory. When the file
+ *                      is missing or unreadable the coverage is not compared,
+ *                      and the comment opens with a warning that says so;
+ *                      without --baseline it is not compared either, quietly
+ *   --summary <file>   when the verdict passes, write the coverage summary of
+ *                      this run here (numbers only, the shape of --baseline);
+ *                      CI publishes it from every green push to main
  *   --allow-drop       a coverage drop does not fail (pull request label
  *                      `coverage-drop-ok`)
  *   --max-drop <n>     largest allowed drop in percentage points (default 2)
@@ -26,7 +33,7 @@
  * than --max-drop points against the baseline. The phone layout
  * (`report.compact`) counts as a language of its own, `<code>@<width>`.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -36,6 +43,10 @@ import { mergeReports, renderMarkdown } from "./livecheck-report.mjs";
 /** Marks the pull request comment so the workflow can update it instead of adding one. */
 export const COMMENT_MARKER = "<!-- bb-plugin-i18n:livecheck -->";
 const MAX_COMMENT = 65000;
+/** The branch CI publishes the coverage baseline of main to (`baseline.json`). */
+export const BASELINE_BRANCH = "livecheck-baseline";
+/** Version of the baseline.json format; another one is refused, not misread. */
+export const BASELINE_SCHEMA = 1;
 
 /**
  * Every checked layout of a report, keyed `<code>` (desktop) and
@@ -53,15 +64,27 @@ export function layouts(report) {
 
 /**
  * @param {object | null} report  report.json of this run (null: missing)
- * @param {object | null} baseline report.json of the latest run on main
- * @returns {{ failures: string[], notes: string[], rows: object[] }}
+ * @param {object | null} baseline coverage baseline of main (`summarize`), or
+ *   a report.json; null: coverage not compared
+ * @param {object} options
+ * @param {string} [options.baselineProblem] why there is no baseline although
+ *   one was expected: a warning, not a quiet note
+ * @returns {{ failures: string[], warnings: string[], notes: string[], rows: object[] }}
  */
-export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = {}) {
+export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, baselineProblem } = {}) {
   const failures = [];
+  const warnings = [];
   const notes = [];
   const rows = [];
+  if (!baseline && baselineProblem) {
+    warnings.push(
+      `**Coverage not compared:** ${baselineProblem} A coverage drop cannot fail this check. ` +
+        `Every green push to \`main\` publishes the baseline (\`baseline.json\` on the branch ` +
+        `\`${BASELINE_BRANCH}\`).`,
+    );
+  }
   if (!report) {
-    return { failures: ["the live check wrote no report.json"], notes, rows };
+    return { failures: ["the live check wrote no report.json"], warnings, notes, rows };
   }
   if (!report.complete) {
     failures.push(
@@ -69,11 +92,16 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = 
     );
   }
   if (!baseline) {
-    notes.push("No report from `main` to compare with: coverage not compared.");
-  } else if (baseline.bbApp !== report.bbApp) {
-    notes.push(
-      `\`main\` was checked on bb ${baseline.bbApp}, this pull request on bb ${report.bbApp}.`,
-    );
+    if (!baselineProblem) notes.push("No baseline from `main` given: coverage not compared.");
+  } else {
+    if (baseline.commit) {
+      notes.push(`Coverage compared with \`main\` at ${String(baseline.commit).slice(0, 7)}.`);
+    }
+    if (baseline.bbApp !== report.bbApp) {
+      notes.push(
+        `\`main\` was checked on bb ${baseline.bbApp}, this pull request on bb ${report.bbApp}.`,
+      );
+    }
   }
   const baseLayouts = layouts(baseline);
   const checked = layouts(report);
@@ -102,15 +130,132 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = 
   for (const code of baseLayouts.keys()) {
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
   }
-  return { failures, notes, rows };
+  return { failures, warnings, notes, rows };
+}
+
+/** The numbers of one layout table of a report (`locales` or `compact.locales`). */
+function layoutNumbers(table) {
+  return Object.fromEntries(
+    Object.entries(table ?? {}).map(([code, data]) => [
+      code,
+      {
+        coverage: data.coverage,
+        translatedNodes: data.translatedNodes,
+        englishNodes: data.englishNodes,
+        screens: data.screens?.length ?? 0,
+        clipped: data.clipped?.length ?? 0,
+      },
+    ]),
+  );
+}
+
+/**
+ * The coverage baseline of a passing report: numbers only, per language and
+ * per phone row, in the shape `evaluate` and `layouts` read. `commit`, `run`
+ * and `date` say where it comes from.
+ */
+export function summarize(report, { commit = null, run = null, date = null } = {}) {
+  const summary = {
+    schema: BASELINE_SCHEMA,
+    commit,
+    run,
+    date,
+    bbApp: report.bbApp,
+    locales: layoutNumbers(report.locales),
+  };
+  if (report.compact) {
+    summary.compact = { width: report.compact.width, locales: layoutNumbers(report.compact.locales) };
+  }
+  return summary;
+}
+
+const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+
+function checkTable(table, where) {
+  if (!isObject(table)) throw new Error(`${where} is not an object`);
+  for (const [code, data] of Object.entries(table)) {
+    const value = data?.coverage;
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 100) {
+      throw new Error(`${where}.${code}.coverage is not a percentage`);
+    }
+  }
+}
+
+/**
+ * Throws unless `data` is a baseline the gate can compare every row with:
+ * the format version, a percentage for every language, and the phone layout
+ * with exactly the same languages (the gate requires a phone row for each,
+ * so a baseline without one would skip that row silently).
+ */
+export function checkBaseline(data) {
+  if (!isObject(data)) throw new Error("not an object");
+  if (data.schema !== BASELINE_SCHEMA) {
+    throw new Error(`format ${JSON.stringify(data.schema)}, expected ${BASELINE_SCHEMA}`);
+  }
+  checkTable(data.locales, "locales");
+  const codes = Object.keys(data.locales);
+  if (!codes.length) throw new Error("no languages");
+  if (!isObject(data.compact) || !Number.isInteger(data.compact.width) || data.compact.width <= 0) {
+    throw new Error("compact.width is not a width");
+  }
+  checkTable(data.compact.locales, "compact.locales");
+  const phone = Object.keys(data.compact.locales);
+  const missing = codes.filter((code) => !phone.includes(code));
+  const extra = phone.filter((code) => !codes.includes(code));
+  if (missing.length) throw new Error(`no phone row for ${missing.join(", ")}`);
+  if (extra.length) throw new Error(`phone row without its language: ${extra.join(", ")}`);
+  return data;
+}
+
+/** baseline.json text → the baseline; throws on anything the gate could misread. */
+export function parseBaseline(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error(`not JSON: ${String(error?.message ?? error).split("\n")[0].slice(0, 80)}`);
+  }
+  return checkBaseline(data);
+}
+
+/**
+ * The baseline of --baseline: `{ baseline }`, or `{ problem }` with the
+ * sentence the warning shows when it is missing or unreadable. A directory
+ * is read as before baseline.json existed: its report.json (a `livecheck`
+ * artifact), or its baseline.json when there is one.
+ */
+export function readBaseline(path) {
+  if (existsSync(path) && statSync(path).isDirectory()) {
+    if (!existsSync(join(path, "baseline.json"))) {
+      try {
+        const report = readReport(path);
+        if (report) return { baseline: report, problem: undefined };
+      } catch (error) {
+        return { baseline: null, problem: unreadable(error) };
+      }
+    }
+    path = join(path, "baseline.json");
+  }
+  if (!existsSync(path)) return { baseline: null, problem: "there is no coverage baseline from `main`." };
+  try {
+    return { baseline: parseBaseline(readFileSync(path, "utf8")), problem: undefined };
+  } catch (error) {
+    return { baseline: null, problem: unreadable(error) };
+  }
+}
+
+function unreadable(error) {
+  const reason = String(error?.message ?? error).split("\n")[0].slice(0, 120).replace(/`/g, "'");
+  return `the coverage baseline from \`main\` is unreadable (${reason}).`;
 }
 
 const signed = (value) => (value > 0 ? `+${value}` : String(value));
 
 /** The pull request comment: verdict, comparison with main, then the full report.md. */
-export function comment({ failures, notes, rows }, reportMarkdown, runUrl) {
+export function comment({ failures, warnings = [], notes, rows }, reportMarkdown, runUrl) {
   const lines = [COMMENT_MARKER, ""];
   lines.push(failures.length ? "### ❌ Live check failed" : "### ✅ Live check passed", "");
+  for (const item of warnings) lines.push("> [!WARNING]", `> ${item}`, "");
   for (const item of failures) lines.push(`- ${item}`);
   if (failures.length) lines.push("");
   if (rows.length) {
@@ -199,6 +344,7 @@ function main() {
       expect: { type: "string" },
       merged: { type: "string" },
       baseline: { type: "string" },
+      summary: { type: "string" },
       "allow-drop": { type: "boolean", default: false },
       "max-drop": { type: "string", default: "2" },
       comment: { type: "string" },
@@ -207,16 +353,34 @@ function main() {
   const maxDrop = Number(values["max-drop"]);
   if (!Number.isFinite(maxDrop) || maxDrop < 0) throw new Error(`invalid --max-drop: ${values["max-drop"]}`);
   const { report, markdown } = loadReport(values);
-  const result = evaluate(report, readReport(values.baseline), {
+  const { baseline, problem } = values.baseline ? readBaseline(values.baseline) : { baseline: null };
+  const result = evaluate(report, baseline, {
     maxDrop,
     allowDrop: values["allow-drop"],
+    baselineProblem: problem,
   });
+  if (values.summary && report && !result.failures.length) {
+    const summary = summarize(report, {
+      commit: process.env.GITHUB_SHA || null,
+      run: process.env.GITHUB_RUN_ID ? Number(process.env.GITHUB_RUN_ID) : null,
+      date: new Date().toISOString(),
+    });
+    // The same check as reading it: a summary the next pull request would
+    // refuse fails this run instead of becoming the baseline.
+    try {
+      checkBaseline(summary);
+      writeFileSync(values.summary, JSON.stringify(summary, null, 1) + "\n");
+    } catch (error) {
+      result.failures.push(`the coverage summary is not a valid baseline (${error.message})`);
+    }
+  }
   const runUrl = process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
     : undefined;
   const text = comment(result, markdown, runUrl);
   if (values.comment) writeFileSync(values.comment, text);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, text, { flag: "a" });
+  for (const item of result.warnings) console.log(`::warning::${item}`);
   for (const item of result.notes) console.log(`note: ${item}`);
   for (const item of result.failures) console.log(`::error::${item}`);
   process.exit(result.failures.length ? 1 : 0);

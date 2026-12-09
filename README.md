@@ -436,10 +436,14 @@ in `.github/workflows/ci.yml`; a new language needs no workflow edit). The job
 `livecheck` merges their reports and is the verdict: it fails when a screen
 could not be checked, a label is clipped, or the coverage of a language (on
 desktop, or on the phone as `<language>@390`) drops by more than two points
-against the latest green run on `main`; the label
-`coverage-drop-ok` allows a drop. The verdict is kept up to date in one pull
-request comment. The screenshots of a language are the workflow artifact
-`livecheck-<language>`, the merged report is the artifact `livecheck`.
+against the baseline of `main`; the label
+`coverage-drop-ok` allows a drop. The baseline is `baseline.json` on the
+branch `livecheck-baseline`: the coverage numbers of the latest green push to
+`main`, committed there by the job `livecheck-baseline` (a branch does not
+expire like a workflow artifact). Without it the coverage is not compared, and
+the pull request comment opens with a warning. The verdict is kept up to date
+in one pull request comment. The screenshots of a language are the workflow
+artifact `livecheck-<language>`, the merged report is the artifact `livecheck`.
 
 ### New bb releases
 

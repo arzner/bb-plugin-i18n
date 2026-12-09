@@ -7,6 +7,12 @@ on:
   push:
     branches: [main]
 
+env:
+  # The durable coverage baseline of main: baseline.json on this branch. The job
+  # `livecheck-baseline` writes it on every green push to main, the job
+  # `livecheck` of a pull request compares with it.
+  BASELINE_BRANCH: livecheck-baseline
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -121,10 +127,13 @@ jobs:
 
   # The verdict over all languages: fails when a screen could not be checked
   # (or a language has no report), a label is clipped, or the coverage of a
-  # language dropped by more than two points against the latest green run on
-  # main (unless the pull request has the `coverage-drop-ok` label). Uploads the
-  # merged report as the artifact `livecheck`, the baseline of later runs. On
-  # pull requests it keeps one comment with the result up to date.
+  # language or phone row dropped by more than two points against the baseline
+  # of main on the branch $BASELINE_BRANCH (unless the pull request has the
+  # `coverage-drop-ok` label). Without a baseline the coverage is not compared
+  # and the pull request comment opens with a warning. Uploads the merged
+  # report as the artifact `livecheck`; a passing run adds its coverage
+  # summary, baseline.json. On pull requests it keeps one comment with the
+  # result up to date.
   livecheck:
     needs: [check, livecheck-language]
     if: ${{ !cancelled() && needs.check.result == 'success' }}
@@ -132,7 +141,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      actions: read
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
@@ -145,24 +153,39 @@ jobs:
         with:
           pattern: livecheck-*
           path: livecheck-reports
-      - name: Report of the latest green run on main
+      # A missing branch or file is left to the verdict, which warns in the pull
+      # request comment; a failing fetch fails the job instead of quietly
+      # skipping the comparison.
+      - name: Coverage baseline of main
         if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push \
-            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -z "$run" ] || ! gh run download "$run" --repo "$GITHUB_REPOSITORY" --name livecheck --dir livecheck-main; then
-            echo "::notice::no live check report from main; coverage is not compared"
+          mkdir -p livecheck-main
+          status=0
+          git ls-remote --exit-code origin "refs/heads/$BASELINE_BRANCH" >/dev/null || status=$?
+          if [ "$status" = 2 ]; then
+            echo "::warning::no branch $BASELINE_BRANCH: coverage is not compared"
+            exit 0
+          fi
+          [ "$status" = 0 ] || { echo "::error::cannot read the branch $BASELINE_BRANCH"; exit 1; }
+          git fetch --quiet --no-tags --depth=1 origin "refs/heads/$BASELINE_BRANCH"
+          if git cat-file -e FETCH_HEAD:baseline.json 2>/dev/null; then
+            git show FETCH_HEAD:baseline.json > livecheck-main/baseline.json
+            git log -1 --format="%s (%cs)" FETCH_HEAD
+          else
+            echo "::warning::$BASELINE_BRANCH has no baseline.json: coverage is not compared"
           fi
       - name: Verdict
         id: gate
         continue-on-error: true
         env:
           LOCALES: ${{ needs.check.outputs.locales }}
+        # On main nothing is compared: a drop a pull request was allowed by
+        # the label must not fail main and keep the baseline from moving.
         run: |
           node tools/livecheck-gate.mjs --reports livecheck-reports --expect "$LOCALES" \
-            --merged livecheck-report --baseline livecheck-main --comment livecheck-comment.md \
+            --merged livecheck-report --summary livecheck-report/baseline.json \
+            --comment livecheck-comment.md \
+            ${{ github.event_name == 'pull_request' && '--baseline livecheck-main/baseline.json' || '' }} \
             ${{ contains(github.event.pull_request.labels.*.name, 'coverage-drop-ok') && '--allow-drop' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -186,6 +209,76 @@ jobs:
       - name: Fail on the verdict
         if: steps.gate.outcome != 'success'
         run: exit 1
+
+  # Publishes the coverage of a green push to main (baseline.json of the
+  # artifact `livecheck`: numbers per language and phone row, no screenshots)
+  # as a commit on the branch $BASELINE_BRANCH, the baseline pull requests
+  # compare with. A branch, unlike an artifact, does not expire. Runs only when
+  # every other job of the run passed (a green run, as the artifact baseline
+  # was); never replaces the baseline of a newer commit of main (a re-run of an
+  # old run), and retries when another run published first.
+  livecheck-baseline:
+    needs: [check, livecheck-smoke, livecheck-language, livecheck, release]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: livecheck
+          path: livecheck-report
+      - name: Publish the baseline
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          summary=livecheck-report/baseline.json
+          test -s "$summary" || { echo "::error::the artifact livecheck has no baseline.json"; exit 1; }
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          ref="refs/heads/$BASELINE_BRANCH"
+          blob=$(git hash-object -w "$summary")
+          tree=$(printf '100644 blob %s\tbaseline.json\n' "$blob" | git mktree)
+          for attempt in 1 2 3; do
+            parent=
+            status=0
+            git ls-remote --exit-code origin "$ref" >/dev/null || status=$?
+            if [ "$status" = 0 ]; then
+              # main as it is now: the baseline may be of a commit pushed
+              # after this run started.
+              git fetch --quiet --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
+              git fetch --quiet --no-tags origin "$ref"
+              parent=$(git rev-parse FETCH_HEAD)
+              published=$(git show "$parent:baseline.json" 2>/dev/null |
+                node -e 'try { console.log(JSON.parse(require("fs").readFileSync(0, "utf8")).commit ?? "") } catch {}')
+              # A commit that is not on main (any more) is replaced.
+              if [ -n "$published" ] && git cat-file -e "$published^{commit}" 2>/dev/null &&
+                 git merge-base --is-ancestor "$published" origin/main &&
+                 ! git merge-base --is-ancestor "$published" "$GITHUB_SHA"; then
+                echo "$BASELINE_BRANCH has the baseline of $published, newer than $GITHUB_SHA; left as it is"
+                exit 0
+              fi
+            elif [ "$status" != 2 ]; then
+              echo "::error::cannot read the branch $BASELINE_BRANCH"
+              exit 1
+            fi
+            commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} \
+              -m "Coverage baseline of $GITHUB_SHA" -m "$RUN_URL")
+            if git push --quiet origin "$commit:$ref"; then
+              echo "published $commit to $BASELINE_BRANCH"
+              cat "$summary"
+              exit 0
+            fi
+            echo "push $attempt failed; trying again"
+            sleep $((attempt * 5))
+          done
+          echo "::error::could not publish the baseline to $BASELINE_BRANCH"
+          exit 1
 
   # Tags every new package.json version that reaches main and publishes a
   # GitHub release; the bb marketplace lists the plugin from these vX.Y.Z tags.

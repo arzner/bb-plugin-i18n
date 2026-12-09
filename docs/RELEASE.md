@@ -184,7 +184,8 @@ bb marketplace picks the tag up.
    jobs: `livecheck (<language>)` runs the live check of one language without
    agent threads on bb from `dict/source/meta.json`, and `livecheck` fails on
    a screen not checked, a clipped label, or a coverage drop of more than two
-   points against the latest green run on `main`. Its verdict is the pull
+   points against the baseline of `main` (branch `livecheck-baseline`; a
+   comment that warns "Coverage not compared" had none). Its verdict is the pull
    request comment that starts with "Live check"; the merged report is the
    `livecheck` artifact of the workflow run, the screenshots of each language
    the `livecheck-<language>` artifact. Fix what it finds and push again. A
