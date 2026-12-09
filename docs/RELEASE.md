@@ -87,8 +87,9 @@ installs the plugin from the worktree, creates three demo agent threads
 the network and Chrome, so run it outside the command sandbox. Never point it
 at the bb you work in (port 38886); the tool refuses to.
 
-For readable zh-CN screenshots Chrome needs a CJK font; without one, Han
-characters render as boxes (coverage and clipping are still right). Check with
+For zh-CN Chrome needs a CJK font; without one, Han characters render as
+boxes. Coverage is still right, but the screenshots are unreadable and the
+clipped-label check measures boxes instead of glyphs. Check with
 `fc-list :lang=zh-cn`; if it lists nothing, install `fonts-noto-cjk` or point
 `FONTCONFIG_FILE` at a fontconfig file that adds a directory with Noto Sans SC.
 CI installs `fonts-noto-cjk` in the `livecheck` job.
