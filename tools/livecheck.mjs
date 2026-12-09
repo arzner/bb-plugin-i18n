@@ -506,8 +506,10 @@ async function prepareContext(context, code) {
         if (wideMatch && set.has(wideMatch[1])) return true;
         return patterns.some((pattern) => pattern.test(text));
       };
-      // The English text of every node the plugin translated, as it was
-      // before: the clipped-label check puts it back to measure it.
+      // The English text of every node the plugin translated, with what the
+      // plugin wrote over it: the clipped-label check puts the English back
+      // to measure it. A record holds only while the node still shows that
+      // translation; the app writing new text into the node ends it.
       window.__i18nOriginals = new WeakMap();
       new MutationObserver((records) => {
         for (const record of records) {
@@ -515,9 +517,11 @@ async function prepareContext(context, code) {
           if (record.type !== "characterData" || record.oldValue === null) continue;
           const before = record.oldValue.replace(/\s+/g, " ").trim();
           const after = node.data.replace(/\s+/g, " ").trim();
-          if (before === after || !before) continue;
-          if (window.__i18nTranslated(after) && !window.__i18nTranslated(before)) {
-            window.__i18nOriginals.set(node, record.oldValue);
+          if (before === after) continue;
+          if (before && window.__i18nTranslated(after) && !window.__i18nTranslated(before)) {
+            window.__i18nOriginals.set(node, { original: record.oldValue, written: node.data });
+          } else if (window.__i18nOriginals.get(node)?.written !== node.data) {
+            window.__i18nOriginals.delete(node);
           }
         }
       }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
@@ -588,24 +592,28 @@ function scan(page) {
       return overflowX || overflowY;
     };
     // bb itself cuts some labels on narrow screens (the phone header). A label
-    // counts as clipped only when the English it replaced fits: the original
-    // text goes back into the same nodes for one synchronous layout, then the
-    // translation is restored. A node without a recorded original counts as
-    // clipped.
-    const englishFits = (element, style, nodes) => {
-      const saved = nodes.map((node) => node.data);
-      const shown = saved.map((text) => window.__i18nTranslated(text.replace(/\s+/g, " ").trim()));
-      const originals = nodes.map((node, i) => (shown[i] ? window.__i18nOriginals.get(node) : undefined));
-      if (originals.some((original, i) => shown[i] && original === undefined)) return true;
+    // counts as clipped only when the English it replaced fits: the English
+    // goes back into every translated text node of the element (nested ones
+    // too) for one synchronous layout, then the translation is restored.
+    // Text the plugin did not translate (no record) stays as it is.
+    const originalOf = (node) => {
+      const record = window.__i18nOriginals.get(node);
+      return record && record.written === node.data ? record.original : undefined;
+    };
+    const englishFits = (element, style) => {
+      const swaps = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const original = originalOf(node);
+        if (original !== undefined) swaps.push([node, node.data, original]);
+      }
+      if (!swaps.length) return false;
       try {
-        nodes.forEach((node, i) => {
-          if (originals[i] !== undefined) node.data = originals[i];
-        });
+        for (const [node, , original] of swaps) node.data = original;
         return !overflows(element, style);
       } finally {
-        nodes.forEach((node, i) => {
-          if (node.data !== saved[i]) node.data = saved[i];
-        });
+        for (const [node, saved] of swaps) if (node.data !== saved) node.data = saved;
       }
     };
     for (const element of document.querySelectorAll("body *")) {
@@ -622,7 +630,8 @@ function scan(page) {
       if (!overflows(element, style)) continue;
       const width = element.clientWidth;
       const needed = element.scrollWidth;
-      if (englishFits(element, style, nodes)) {
+      if (nodes.every((child) => originalOf(child) === undefined)) continue;
+      if (englishFits(element, style)) {
         clipped.push({ text: own, width, needed });
       }
     }
@@ -722,10 +731,18 @@ async function checkLocale(browser, code, threads, menuThread) {
           await page.mouse.move(700, 500);
           for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
         }
-        // Handles, not nth(i): an expanded toggle leaves the selector and would
-        // shift the indexes past the next collapsed one.
-        const toggles = await page.locator('button[aria-expanded="false"]').elementHandles();
-        for (const toggle of toggles.slice(0, 12)) await toggle.click({ timeout: 1000 }).catch(() => {});
+        // Look the toggles up again after every click: opening one group can
+        // shift or re-mount the others. Each toggle is tried once (marked).
+        for (let i = 0; i < 12; i += 1) {
+          const toggle = page
+            .locator('button[aria-expanded="false"]:not([data-livecheck-tried])')
+            .filter({ visible: true })
+            .first();
+          if (!(await toggle.count())) break;
+          await toggle.evaluate((element) => (element.dataset.livecheckTried = "")).catch(() => {});
+          await toggle.click({ timeout: 1000 }).catch(() => {});
+          await page.waitForTimeout(200);
+        }
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`);
       }
@@ -774,23 +791,23 @@ async function checkPhoneMenus(page, code, menuThread, record) {
       : titles.first();
     await row.waitFor({ state: "attached", timeout: 10000 });
     await row.scrollIntoViewIfNeeded({ timeout: 5000 });
-    const dialogs = page.locator('[role="dialog"]');
-    const before = await dialogs.count();
+    // The thread menu is a dialog that opens now (marked: the ones already
+    // there) and offers the thread's "Copy link" action.
+    await page.evaluate(() => {
+      for (const dialog of document.querySelectorAll('[role="dialog"]')) dialog.dataset.livecheckSeen = "";
+    });
     await longPress(page, row);
-    // The thread menu is a new sheet, not the drawer, with a list of actions.
+    const copyLink = [dictionaries[code]["Copy link"], "Copy link"].filter(Boolean);
     await page.waitForFunction(
-      (count) => {
-        const sheets = [...document.querySelectorAll('[role="dialog"]')];
-        return (
-          sheets.length > count &&
-          sheets.some(
-            (sheet) =>
-              !sheet.querySelector("[data-sidebar]") &&
-              sheet.querySelectorAll('button, [role="menuitem"]').length >= 4,
-          )
-        );
-      },
-      before,
+      (labels) =>
+        [...document.querySelectorAll('[role="dialog"]:not([data-livecheck-seen])')].some(
+          (dialog) =>
+            dialog.getClientRects().length > 0 &&
+            [...dialog.querySelectorAll('button, [role="menuitem"]')].some((item) =>
+              labels.some((label) => item.textContent.includes(label)),
+            ),
+        ),
+      copyLink,
       { timeout: 5000 },
     );
     await page.waitForTimeout(1000);
