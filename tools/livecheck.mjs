@@ -127,6 +127,9 @@ function templateSources(patterns) {
 
 const dictionaries = {};
 const templates = {};
+/** [English regex, translated regex] of every template, all plural forms. */
+const templatePairs = {};
+const anyForm = (sources) => sources.map((source) => `(?:${source})`).join("|");
 for (const code of locales) {
   if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(code)) throw new Error(`invalid locale: ${code}`);
   const { default: dictionary, patterns = [] } = await import(
@@ -134,6 +137,10 @@ for (const code of locales) {
   );
   dictionaries[code] = dictionary;
   templates[code] = templateSources(patterns);
+  templatePairs[code] = patterns.map(({ en, text }) => [
+    anyForm(templateSources([{ text: en }])),
+    anyForm(templateSources([{ text }])),
+  ]);
 }
 
 const bbVersion =
@@ -490,8 +497,10 @@ async function createThreads() {
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript(
-    ({ list, punctuation, sources }) => {
+    ({ list, entries, punctuation, sources, templatePairs }) => {
       const set = new Set(list);
+      const dictionary = new Map(entries);
+      const templatesBoth = templatePairs.map(([en, text]) => [new RegExp(en), new RegExp(text)]);
       const rule = new RegExp(punctuation);
       // After Chinese text the plugin carries the mark over full-width ("错误：").
       const wide = /^(.*?[^\s。：！？…])([。：！？…])$/;
@@ -506,6 +515,16 @@ async function prepareContext(context, code) {
         if (wideMatch && set.has(wideMatch[1])) return true;
         return patterns.some((pattern) => pattern.test(text));
       };
+      // Whether the plugin turns `before` into `after`: a dictionary entry,
+      // an entry plus a trailing mark (carried over full-width after Chinese),
+      // or both sides of one template.
+      window.__i18nTranslation = (before, after) => {
+        if (dictionary.get(before) === after) return true;
+        const match = rule.exec(before);
+        const base = match && dictionary.get(match[1]);
+        if (base && after.startsWith(base) && after.length - base.length <= match[2].length) return true;
+        return templatesBoth.some(([en, text]) => en.test(before) && text.test(after));
+      };
       // The English text of every node the plugin translated, with what the
       // plugin wrote over it: the clipped-label check puts the English back
       // to measure it. A record holds only while the node still shows that
@@ -518,7 +537,7 @@ async function prepareContext(context, code) {
           const before = record.oldValue.replace(/\s+/g, " ").trim();
           const after = node.data.replace(/\s+/g, " ").trim();
           if (before === after) continue;
-          if (before && window.__i18nTranslated(after) && !window.__i18nTranslated(before)) {
+          if (before && window.__i18nTranslation(before, after)) {
             window.__i18nOriginals.set(node, { original: record.oldValue, written: node.data });
           } else if (window.__i18nOriginals.get(node)?.written !== node.data) {
             window.__i18nOriginals.delete(node);
@@ -528,6 +547,8 @@ async function prepareContext(context, code) {
     },
     {
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
+      entries: Object.entries(dictionaries[code]).filter(([english, text]) => text && text !== english),
+      templatePairs: templatePairs[code],
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
     },
@@ -631,17 +652,26 @@ function scan(page, unclipped = null) {
       if (!element.offsetParent || element.clientWidth < 4) continue;
       if (element.closest(protectedSelector)) continue;
       if (unclipped && element.closest(unclipped)) continue;
-      const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
+      let nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
+      if (!nodes.length) {
+        // A label whose text sits in child elements (<button><span>…</span>):
+        // the button's edge can cut it too. Only small labels, not layout.
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        let child;
+        while ((child = walker.nextNode()) && nodes.length <= 3) {
+          if (child.data.trim()) nodes.push(child);
+        }
+        if (!nodes.length || nodes.length > 3) continue;
+      }
       const own = nodes
         .map((child) => child.data.trim())
         .join(" ")
         .trim();
-      if (!own || !window.__i18nTranslated(own)) continue;
+      if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
       const style = getComputedStyle(element);
       if (!overflows(element, style)) continue;
       const width = element.clientWidth;
       const needed = element.scrollWidth;
-      if (nodes.every((child) => originalOf(child) === undefined)) continue;
       if (englishFits(element, style)) {
         clipped.push({ text: own, width, needed });
       }
@@ -744,16 +774,24 @@ async function checkLocale(browser, code, threads, menuThread) {
         }
         // Look the toggles up again after every click: opening one group can
         // shift or re-mount the others. Each toggle is tried once (marked).
+        let stuck = 0;
         for (let i = 0; i < 12; i += 1) {
-          const toggle = page
+          const toggle = await page
             .locator('button[aria-expanded="false"]:not([data-livecheck-tried])')
             .filter({ visible: true })
-            .first();
-          if (!(await toggle.count())) break;
-          await toggle.evaluate((element) => (element.dataset.livecheckTried = "")).catch(() => {});
-          await toggle.click({ timeout: 1000 }).catch(() => {});
-          await page.waitForTimeout(200);
+            .first()
+            .elementHandle({ timeout: 1000 })
+            .catch(() => null);
+          if (!toggle) break;
+          await toggle.evaluate((element) => (element.dataset.livecheckTried = ""));
+          await toggle.click({ timeout: 2000 }).catch(() => {});
+          await page.waitForTimeout(300);
+          const opened = await toggle
+            .evaluate((element) => !element.isConnected || element.getAttribute("aria-expanded") !== "false")
+            .catch(() => true);
+          if (!opened) stuck += 1;
         }
+        if (stuck) problem(`${code} thread-${id}-expanded${suffix}: ${stuck} collapsed group(s) did not open`);
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`);
       }
