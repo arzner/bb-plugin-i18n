@@ -85,12 +85,25 @@ export const overlaysFor = (justOpened) => OVERLAYS.filter(({ always }) => justO
 
 /**
  * In the page (also passed to `page.evaluate` as is): the first overlay of
- * `overlays` that is rendered in `root`, as "<name>" or "<name> (<label>)",
- * or null when the screen is free. Uses nothing outside its arguments.
+ * `overlays` that is shown in `root`, as "<name>" or "<name> (<label>)", or
+ * null when the screen is free. Shown: rendered, inside the window, and not
+ * put away (bb keeps the phone's closed sidebar drawer mounted as an inert
+ * dialog, `data-state="closed"`, beside the screen). Uses nothing outside its
+ * arguments.
  */
 export function coveringOverlay(overlays, root = document) {
+  const view = root.defaultView;
+  const shown = (node) => {
+    if (!node.getClientRects().length) return false;
+    if (node.closest('[inert], [aria-hidden="true"], [data-state="closed"]')) return false;
+    const box = node.getBoundingClientRect();
+    return (
+      box.width > 0 && box.height > 0 && box.right > 0 && box.bottom > 0 &&
+      box.left < view.innerWidth && box.top < view.innerHeight
+    );
+  };
   for (const { name, selector } of overlays) {
-    const element = [...root.querySelectorAll(selector)].find((node) => node.getClientRects().length > 0);
+    const element = [...root.querySelectorAll(selector)].find(shown);
     if (!element) continue;
     const label = (
       element.getAttribute("aria-label") ||

@@ -240,11 +240,14 @@ describe("pageScript", () => {
 });
 
 describe("coveringOverlay", () => {
-  // jsdom has no layout: an element counts as rendered when it says so.
+  // jsdom has no layout (its window is 1024×768): an element is rendered
+  // unless inside [data-hidden], at the top left unless it gives data-left.
   function page(html) {
     const { document } = new JSDOM(`<!doctype html><body>${html}</body>`).window;
     for (const element of document.querySelectorAll("*")) {
+      const left = Number(element.closest("[data-left]")?.dataset.left ?? 0);
       element.getClientRects = () => (element.closest("[data-hidden]") ? [] : [{ width: 10, height: 10 }]);
+      element.getBoundingClientRect = () => ({ left, top: 0, right: left + 300, bottom: 600, width: 300, height: 600 });
     }
     return document;
   }
@@ -275,6 +278,18 @@ describe("coveringOverlay", () => {
   it("leaves the app alone, and overlays that are not rendered", () => {
     expect(coveringOverlay(overlaysFor(true), page(app))).toBeNull();
     expect(coveringOverlay(overlaysFor(true), page(`${app}<div data-hidden>${guide}${dialog}</div>`))).toBeNull();
+  });
+
+  it("leaves the phone's closed sidebar drawer alone: inert, closed, beside the screen", () => {
+    const drawer = (attributes) =>
+      `<div role="dialog" aria-modal="true" aria-label="Seitenleiste" data-sidebar="panel" ${attributes}>` +
+      '<div data-sidebar="sidebar">Einstellungen</div></div>';
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer('inert data-state="closed"')))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer('data-state="closed"')))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer("inert")))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer('data-left="-300"')))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer('data-left="1024"')))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + drawer('data-state="open"')))).toBe("a dialog (Seitenleiste)");
   });
 
   it("keeps the guide checked on every screen and runs in the page without this module", () => {
