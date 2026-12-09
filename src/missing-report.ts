@@ -1,0 +1,115 @@
+/**
+ * What the settings section hands on from the untranslated strings it
+ * collected: a `core.json` template to paste into a dictionary, and a link
+ * that opens a prefilled GitHub issue with the same template.
+ *
+ * The issue is written in English whatever the interface language: it goes
+ * to the repository, where everything but dictionary values is English.
+ */
+import type { Locale } from "./locale.js";
+
+/**
+ * How many strings the server keeps per language; "Copy as JSON" asks for up
+ * to this many, so it always copies the whole collection.
+ */
+export const MAX_COLLECTED_PER_LOCALE = 5000;
+
+/**
+ * Longest new-issue link handed out. GitHub answers 414 a little above 8000
+ * characters; the margin leaves room for browsers and proxies.
+ */
+export const MAX_ISSUE_URL_LENGTH = 6000;
+
+/**
+ * The strings as `dict/<locale>/core.json` entries with an empty translation:
+ * the format of the dictionary sources, ready to be filled in and merged.
+ */
+export function missingTemplate(locale: Locale, texts: readonly string[]): string {
+  return JSON.stringify(
+    texts.map((en) => ({ en, [locale]: "" })),
+    null,
+    2,
+  );
+}
+
+export interface MissingReport {
+  locale: Locale;
+  /** Most frequent first. */
+  texts: readonly string[];
+  /** How many strings the collection holds for `locale`; at least `texts.length`. */
+  total: number;
+  /** `null` when this bb does not say. */
+  bbVersion: string | null;
+  pluginVersion: string;
+}
+
+export function issueTitle(locale: Locale): string {
+  return `Untranslated strings (${locale})`;
+}
+
+/** A Markdown fence longer than any run of backticks in `text`. */
+function fenceFor(text: string): string {
+  const longest = Math.max(0, ...[...text.matchAll(/`+/g)].map((match) => match[0].length));
+  return "`".repeat(Math.max(3, longest + 1));
+}
+
+/** The issue text with the first `included` strings of the report. */
+export function issueBody(report: MissingReport, included: number): string {
+  const { locale } = report;
+  const template = missingTemplate(locale, report.texts.slice(0, included));
+  const fence = fenceFor(template);
+  const left = Math.max(report.total, report.texts.length) - included;
+  const lines = [
+    `Strings the plugin collected that the \`${locale}\` dictionary does not translate yet, most frequent first, as a template for \`dict/${locale}/core.json\`.`,
+    "",
+    `- bb: ${report.bbVersion ?? "unknown"}`,
+    `- Plugin: ${report.pluginVersion}`,
+    `- Locale: ${locale}`,
+    "",
+    `${fence}json`,
+    template,
+    fence,
+  ];
+  if (left > 0) {
+    lines.push(
+      "",
+      `${left} less frequent ${left === 1 ? "string is" : "strings are"} left out to keep this link short. ` +
+        "The plugin's settings section copies the full list as JSON; paste it here.",
+    );
+  }
+  return lines.join("\n");
+}
+
+function newIssueUrl(repositoryUrl: string, title: string, body: string): string {
+  const query = new URLSearchParams({ title, body });
+  // URLSearchParams writes spaces as "+"; GitHub reads both, "%20" is safer.
+  return `${repositoryUrl}/issues/new?${query.toString().replace(/\+/g, "%20")}`;
+}
+
+/**
+ * The prefilled new-issue link, with as many of the most frequent strings as
+ * fit into `maxLength`; the body says how many are left out.
+ */
+export function issueUrl(
+  repositoryUrl: string,
+  report: MissingReport,
+  maxLength = MAX_ISSUE_URL_LENGTH,
+): { url: string; included: number } {
+  const title = issueTitle(report.locale);
+  const build = (included: number) => newIssueUrl(repositoryUrl, title, issueBody(report, included));
+
+  const all = build(report.texts.length);
+  if (all.length <= maxLength) return { url: all, included: report.texts.length };
+
+  // A cut list carries a note, so it is searched for apart from the full one.
+  // The length grows with every string: the largest count that fits is found
+  // by bisection.
+  let low = 0;
+  let high = report.texts.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (build(middle).length <= maxLength) low = middle;
+    else high = middle - 1;
+  }
+  return { url: build(low), included: low };
+}

@@ -435,3 +435,48 @@ describe("user dictionary edge cases", () => {
     }
   });
 });
+
+describe("collecting switched from the settings section", () => {
+  it("does not let the answer to a batch sent before switching off turn it back on", async () => {
+    const server = { collecting: true, reports: 0 };
+    let answerReport!: () => void;
+    const reportGate = new Promise<void>((resolve) => (answerReport = resolve));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: { body: string }) => {
+        const method = url.split("/").pop();
+        if (method === "status") {
+          return { json: async () => ({ ok: true, result: { collecting: server.collecting, missingCount: 0 } }) };
+        }
+        if (method === "reportMissing") {
+          server.reports += 1;
+          // Answered with the setting as it was when the batch arrived.
+          const collecting = server.collecting;
+          await reportGate;
+          return { json: async () => ({ ok: true, result: { accepted: 1, collecting } }) };
+        }
+        if (method === "setCollecting") {
+          server.collecting = (JSON.parse(init.body) as { collecting: boolean }).collecting;
+          return { json: async () => ({ ok: true, result: { saved: true } }) };
+        }
+        return { json: async () => ({ ok: false, error: "unknown" }) };
+      }),
+    );
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await vi.waitFor(() => expect(runtime.isCollecting()).toBe(true));
+
+    // A label the dictionary does not know goes out in the next batch.
+    const extra = document.createElement("span");
+    extra.textContent = "Zzyzx Quarble Frobnicator";
+    document.body.appendChild(extra);
+    await vi.waitFor(() => expect(server.reports).toBe(1), { timeout: 5000 });
+
+    expect(await runtime.setCollecting(false)).toBeNull();
+    expect(runtime.isCollecting()).toBe(false);
+    answerReport();
+    await settle();
+    expect(runtime.isCollecting()).toBe(false);
+  });
+});

@@ -182,11 +182,26 @@ library errors). Those are simply left untranslated.
 
 ### Strings seen at runtime
 
-The plugin can collect strings its dictionary does not know, per language:
+The plugin can collect strings its dictionary does not know, per language.
+Turn on "Collect untranslated strings" in the Language section of the
+settings, use bb in that language for a while, and the section lists what was
+collected for the active language, most frequent first. Two buttons hand the
+list on:
+
+- **Copy as JSON** copies the whole collection (not only the 500 strings
+  shown) as `core.json` entries with an empty translation,
+  `[{"en": "…", "ru": ""}]`, ready to fill in.
+- **Report on GitHub** opens a new issue in this repository prefilled with
+  the same template, the bb and plugin versions and the language. A link has
+  a length limit: when the list does not fit, the issue gets the most
+  frequent strings and says how many are left out; paste the copied JSON for
+  the rest.
+
+While collecting is off, strings collected earlier stay listed, to copy or
+clear. The same from a terminal:
 
 ```sh
 bb plugin config i18n set collectMissing true
-bb plugin reload i18n
 # use bb in the target language for a while, then:
 bb i18n missing --locale ru --limit 50
 ```
@@ -194,6 +209,8 @@ bb i18n missing --locale ru --limit 50
 The collection skips what cannot be a dictionary key: paths, kebab-case
 identifiers, strings over 240 characters and labels with counters
 (`Codex · 31% 5h`). Labels with counters are covered by templates instead.
+The settings section and `bb i18n missing` read the same collection in the
+same order.
 
 Then:
 
