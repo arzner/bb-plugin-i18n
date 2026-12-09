@@ -17,7 +17,7 @@ you type are never touched.
 |---|---|
 | Русский | full dictionary, ~5650 strings |
 | Deutsch | full dictionary, ~5500 strings |
-| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review |
+| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -64,6 +64,14 @@ applies them on its own. Install one with `bb plugin outdated` and
 `bb plugin update i18n`, or under **Settings → Updates**, which lists plugin
 updates once the "Plugin updates" experiment is on (**Settings → Experiments**,
 or "Become an early adopter").
+
+The plugin's own section shows the installed version and asks bb whether a
+release within the version range the plugin was installed with is out:
+"Version 0.4.0 · 0.4.1 available · Update". The button asks once more, then
+runs bb's update, with bb's checks and rollback; the plugin itself never looks
+for releases. With the "Plugin updates" experiment on, the button gives way to
+a link to Settings → Updates. A release outside the range may break things, so
+the section only names it and points to Settings → Updates.
 
 Installed with the older command without a range? bb cannot change the range
 of a branch install (`bb plugin update i18n --range` refuses it), so remove the
@@ -185,7 +193,7 @@ identifiers, strings over 240 characters and labels with counters
 Then:
 
 1. Add pairs to `dict/<lang>/core.json`, e.g. `{"en": "…", "ru": "…"}`.
-2. `npm run dict` rebuilds `src/dictionaries/`.
+2. `npm run dict` rebuilds `src/dictionaries/` and the review sheets in `l10n/`.
 3. `npm run build && bb plugin reload i18n`.
 
 Each language has its terminology fixed in `dict/<lang>/GLOSSARY.md`
@@ -235,19 +243,96 @@ choice.
 sentences that bb splits with a link or inline code: translating such a piece
 alone gives a half-English sentence, so it stays English.
 
+### Reviewing a translation
+
+A native speaker reviews a language from its review sheet in
+[`l10n/`](l10n/README.md) ([Русский](l10n/ru/README.md),
+[Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md)): every string
+of the dictionary next to its English original, where bb shows it and the
+dictionary file it comes from, strings kept in English marked as such, and the
+templates with their plural forms. No JSON to read. Corrections go into the
+language's native review issue (Simplified Chinese:
+[#34](https://github.com/arzner/bb-plugin-i18n/issues/34)) or a new issue.
+
+`npm run dict` writes the sheets of every language in `dict/` (generator:
+`scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
+CI fails when they are out of date.
+
 ### Adding a language
 
-1. Create `dict/<code>/core.json` (`[]` to start) and `dict/<code>/GLOSSARY.md`.
-   The code is a language subtag, with a region when the script matters
-   (`zh-CN`). A regional code serves the browser tags listed for it in
-   `SERVED_TAGS` in `src/locale.ts`: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
-   `zh-Hans`, not Traditional Chinese.
-2. Add the code and its native name to `src/locale.ts` and a message catalog to
-   `src/messages.ts`. The catalog's `languageWord` (the word for "Language")
-   also titles the settings section, as "<word> · Language"; nothing else
-   needs a code change.
-3. `npm run dict`. A language appears in the settings once its dictionary has
-   strings.
+A pull request that adds a language is measured against this list. Every
+item is done in that pull request unless it says otherwise.
+
+1. **Code and glossary, before translating.** The code is a language subtag,
+   with a region when the script or variant matters (`zh-CN`, `pt-BR`).
+   Write `dict/<code>/GLOSSARY.md` first: the core terms (thread, agent,
+   worktree, provider, …), the rule for plugin names, and the form of
+   address (Russian «ты» or impersonal, German „du“, Chinese 你). Translate
+   from the English source strings; another language's dictionary is
+   reference only.
+2. **Dictionary sources and generated output.**
+   - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
+     `npm run strings -- --todo <code> --out todo.json` lists them by tier;
+     translate tiers 1–3 (see [docs/RELEASE.md](docs/RELEASE.md), step 2).
+   - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
+   - `dict/<code>/patterns.json`: every template of the other languages, with
+     the plural forms in the CLDR order of the new language.
+   - `npm run dict`, then commit `src/dictionaries/` and the review sheet in
+     `l10n/<code>/` with the sources.
+3. **Code.**
+   - `src/locale.ts`: the code in `ALL_LOCALES` and its native name in
+     `NATIVE_NAMES`. A code with a region serves only the browser tags that
+     `SERVED_TAGS` lists for it: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
+     `zh-Hans`, not Traditional Chinese. A new regional code needs its own
+     rule there.
+   - `src/messages.ts`: a message catalog. Its `languageWord` (the word for
+     "Language") also titles the settings section, as "<word> · Language".
+   - `server.ts`: the code in the `--locale` usage lines.
+   - Tests: the language's entries in the per-language tables of
+     `src/dictionary.test.ts` (labels from live thread screens, exact keys
+     over templates), the catalog in `src/messages.test.ts`, the browser tags
+     in `src/locale.test.ts`.
+4. **A script the plugin has not seen yet** (today: Latin, Cyrillic, Han).
+   - `TRANSLATED_SCRIPT` in `src/translate.ts`, so the collection of missing
+     strings skips text in that script.
+   - Full-width marks after a value (`ENDS_IN_HAN` in `src/translate.ts`) and
+     the same matching in `tools/livecheck.mjs`, if the language writes them.
+   - A font: locally `fc-list :lang=<code>` must list one; in CI the job
+     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn`.
+     Add the new language to that check.
+5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
+   on their own; there is no list to edit. Run `npm run livecheck` locally
+   (it alone sees the agent-thread screens), fix every clipped label, and put
+   the coverage from `report.md` into the pull request. `main` has no
+   coverage for the new language yet, so its first pull request is not
+   compared; after the merge a drop of more than two points fails CI.
+6. **Marketplace screenshot.** Add a shot of the language to
+   `marketplaceShots` in `tools/livecheck.mjs`, generate it with
+   `npm run livecheck -- --shots screenshots`, check it for private data, and
+   list it under `bbMarketplace.screenshots` in `package.json`.
+7. **Language lists.**
+   - `package.json`: `description`, `bb.description`, `keywords`.
+   - `PLUGIN_OVERVIEW.md`: "What you get", the languages of the switch, and
+     "Things to know" (awaiting a native speaker's review).
+   - `README.md`: the language table at the top, with "awaiting a native
+     speaker's review".
+   - `docs/RELEASE.md`: the `--todo` commands, the form of address per
+     language, the commit message example.
+8. **Version.** A new language raises the minor version in `package.json`
+   and adds a `CHANGELOG.md` section (see [docs/RELEASE.md](docs/RELEASE.md),
+   step 4).
+9. **Review sheet.** `npm run dict` generates `l10n/<code>/` (see
+   [Reviewing a translation](#reviewing-a-translation)); it is committed with
+   the dictionary and linked from the native-review issue.
+10. **Native-speaker review issue.** Open "<code>: native speaker review"
+    together with the pull request, like
+    [#34](https://github.com/arzner/bb-plugin-i18n/issues/34) for zh-CN: the
+    glossary decisions worth a second look, the review sheet, and when it is
+    done (the "awaiting a native speaker's review" notes are gone). The pull
+    request links it but does not close it. It needs a person: an agent
+    never closes it.
+
+A language appears in the settings once its dictionary has strings.
 
 ## Commands
 
@@ -265,7 +350,7 @@ All commands accept `--json`.
 npm install
 npm test          # pure logic, DOM in jsdom, backend on the SDK harness
 npm run typecheck
-npm run dict      # rebuild src/dictionaries/ from dict/
+npm run dict      # rebuild src/dictionaries/ and l10n/ from dict/
 npm run build
 ```
 
@@ -281,6 +366,52 @@ thread's long-press menu open); the phone numbers are reported apart as
 running test bb instead, `--no-threads` skips the agent threads. See the
 header of `tools/livecheck.mjs` for all options.
 
+`npm run livecheck:docker` runs the same check in a container
+([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
+Chrome, the CJK font CI installs, and bb-app of the snapshot's version, one
+image tag per version). It takes the same options except `--base`, `--bb-app`
+and `--keep`, and writes the report to `--out`, by default
+`livecheck-report-docker/`. The first run builds the image (a few minutes);
+later runs reuse it, and a new bb version only adds its own layers.
+`--rebuild` builds from scratch with a fresh Chrome.
+
+- It always runs with `--no-threads`: no Claude Code or Codex credentials go
+  into the container, so the agent-thread screens still need the bare-host
+  run.
+- The checkout is mounted read-only; only the report directory (and
+  `--shots`) is writable.
+- No port is published. Inside, outgoing TCP to ports 38886 and 38887 is
+  rejected at any address, and every address of the host is unreachable;
+  both are checked before each run without sending a packet to the host. The
+  bb you work in cannot be touched.
+- The throwaway bb uses port 39886 in the container's own network: the
+  container run has no port conflict with a bare-host `npm run livecheck`,
+  and both can run at the same time. Their reports go to different
+  directories by default; keep them apart when you pass `--out` or
+  `--shots`.
+- Memory is capped at 3 GB (a full run peaks near 2.3 GB;
+  `LIVECHECK_DOCKER_MEMORY` changes it).
+- Images of old bb versions stay until removed:
+  `docker image rm bb-plugin-i18n-livecheck:bb-<version>`.
+- It needs Docker Engine on Linux for the current user and Chrome's Linux
+  build (x86-64 only); like the bare-host run, start it outside a command
+  sandbox. Rootless Docker is handled (the report then belongs to the
+  host user too) but untested.
+
+`npm run livecheck:smoke` tests the live check itself, so that a broken tool
+does not read as a broken translation. In the same image and isolation as
+`livecheck:docker` it runs the check three times: one screen in one language
+(it must pass, with a report of the documented shape and a screenshot), with
+something already answering on the throwaway bb's port, and against a stand-in
+server with a page that shows no translation and one whose connection drops.
+The last two must end in "Not checked" entries of the report, not in a crash.
+Each run writes its reports and logs to a new `smoke-XXXXXX` directory in
+`livecheck-report-smoke/` (or `--out`). CI runs it on every pull request and
+on `main` (job `livecheck-smoke`; the release waits for it). It is not part of `npm test` (it needs Docker
+and the network); the pure parts of the check
+(screens, template regexes, the in-page matching and clipped-label test,
+coverage and report.json) are unit-tested there instead.
+
 The images of this page, `docs/hero.png` and the social preview
 `docs/social-preview.png` (1280×640, uploaded under the repository's
 Settings → Social preview), come from the same throwaway bb:
@@ -293,12 +424,15 @@ node tools/repo-images.mjs --base http://127.0.0.1:39886
 Look at every image before committing it: no account e-mail, no names.
 
 CI runs the same check without agent threads on every pull request and on
-`main` (job `livecheck` in `.github/workflows/ci.yml`). It fails when a screen
+`main`, one job per language of `src/dictionaries/` (`livecheck (<language>)`
+in `.github/workflows/ci.yml`; a new language needs no workflow edit). The job
+`livecheck` merges their reports and is the verdict: it fails when a screen
 could not be checked, a label is clipped, or the coverage of a language (on
 desktop, or on the phone as `<language>@390`) drops by more than two points
 against the latest green run on `main`; the label
 `coverage-drop-ok` allows a drop. The verdict is kept up to date in one pull
-request comment, the report and screenshots are a workflow artifact.
+request comment. The screenshots of a language are the workflow artifact
+`livecheck-<language>`, the merged report is the artifact `livecheck`.
 
 ### New bb releases
 

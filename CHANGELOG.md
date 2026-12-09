@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.4.1 (bb 0.51.0)
+## 0.5.1 (bb 0.51.0)
 
 - Shorter Russian and German labels where the phone layout of bb cut them:
   the Provider usage plugin description (ru, de), «Просмотр и правка» for
@@ -16,6 +16,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   header, which bb cuts with an ellipsis by design, is not checked for it.
 - New template for ru, de and zh-CN: "Open workspace in {name}" (the
   workspace menu of a thread on the phone).
+
+## 0.5.0 (bb 0.51.0)
+
+- The settings section shows the installed version and, when bb's update
+  check finds one, a release within the saved version range:
+  "Version 0.4.0 · 0.4.1 available · Update". The button asks once more
+  ("Update to 0.4.1?"), then runs bb's update job (bb's checks and rollback)
+  and follows it; a failure or rollback is shown in the section, and a
+  rollback again after a reload while bb still offers the same release. The plugin makes no requests of its own: it asks bb
+  (`plugins.checkUpdates`). With bb's "Plugin updates" experiment on,
+  Settings → Updates lists the update and the button becomes a link there. A
+  release outside the range is only named, with a link to Settings → Updates.
+  Nothing appears outside the section: no toasts, no badges. On a bb without
+  these plugin APIs the line is left out.
 
 ## 0.4.0 (bb 0.51.0)
 

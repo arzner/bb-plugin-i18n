@@ -30,7 +30,7 @@ offline dictionaries. Read `README.md` for how it works.
   the thread; never push to `main`.
 - No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated
   with …" lines, no session links in commits, pull requests or comments.
-- Never commit `node_modules/`, `dist/`, `livecheck-report/` or sandbox
+- Never commit `node_modules/`, `dist/`, `livecheck-report*/` or sandbox
   dotfiles that may appear in the worktree (`.bashrc`, `.profile`, `.zshrc`,
   `.zprofile`, `.gitconfig`, `.gitmodules`, `.mcp.json`, `.ripgreprc`,
   `.claude/`, `.idea`, `.vscode`). Stage files by path, not with `git add -A`.
@@ -39,7 +39,8 @@ offline dictionaries. Read `README.md` for how it works.
 
 - Sources: `dict/<lang>/src/*.json` and `dict/<lang>/core.json` (core wins),
   shared exclusions in `dict/exclude.json`. `npm run dict` generates
-  `src/dictionaries/`; commit the generated files too.
+  `src/dictionaries/` and the review sheets in `l10n/`; commit the generated
+  files too.
 - `dict/<lang>/GLOSSARY.md` is binding: terms, plugin names, form of address.
   A new recurring term goes into the glossary in the same pull request.
 - `dict/source/bb-app.jsonl` is the snapshot of bb's strings, `meta.json` its
@@ -50,12 +51,19 @@ offline dictionaries. Read `README.md` for how it works.
 ```sh
 npm run dict && npm test && npm run typecheck && npm run build
 npm run livecheck            # translation on a throwaway bb, see docs/RELEASE.md
+npm run livecheck:docker     # the same without threads, in a container
+npm run livecheck:smoke      # the live check tool itself, in the container
 ```
 
 `livecheck` needs the network and Chrome: run it outside the command sandbox.
+`livecheck:docker` needs Docker, which the command sandbox cannot reach either;
+it is cut off from the host and can run next to a bare-host `livecheck`, but
+it does not replace it: only the bare-host run sees the agent-thread screens.
+`livecheck:smoke` needs Docker too; run it after changing `tools/livecheck*.mjs`
+or `docker/livecheck/`.
 
-CI is the gate: job `livecheck` runs the live check without agent threads on
-every pull request and fails on a screen not checked, a clipped label, or a
+CI is the gate: the live check runs without agent threads on every pull
+request, one job per language, and the job `livecheck` fails on a screen not checked, a clipped label, or a
 coverage drop of more than two points against `main`. Never add the
 `coverage-drop-ok` label yourself; explain the drop in the pull request and
 leave the label to the maintainer. Run the local live check anyway: it is

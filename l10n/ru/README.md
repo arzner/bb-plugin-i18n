@@ -1,0 +1,123 @@
+<!-- GENERATED FILE, do not edit by hand. Source: dict/ru/, build: npm run dict -->
+
+# ru review sheet
+
+Every string of the ru dictionary next to its English original, for a
+review by a native speaker.
+
+Terms, plugin names and the form of address are fixed in
+[GLOSSARY.md](../../dict/ru/GLOSSARY.md). A term that is wrong there is
+wrong everywhere, so it is the best place to start.
+
+Found a wrong or clumsy translation? Comment on the language's native review
+issue, or open an issue in this repository. Quote the English text of the row
+and say what it should be. Nobody needs to edit these files: they are
+generated from the dictionary files named in the column File by
+`npm run dict`.
+
+## How to read a row
+
+- **English**: the text bb shows in English.
+- **Translation**: what the plugin shows instead. In italics when the string
+  has no translation of its own:
+  - *not used: sentence fragment*: bb splits the sentence with a link or a
+    piece of code, and a piece translated alone would read wrong, so the
+    whole sentence stays English (`dict/exclude.json`);
+  - *kept in English on purpose*: the string stays English, usually because
+    its meaning is unclear without context;
+  - *same as English*: the translation is the English text (a name, a term
+    that is not translated).
+
+  Such a string can still be translated through a related entry ("Checkout:"
+  through "Checkout") or a template; then the row shows that text and says
+  *shown through a related entry or a template*.
+- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+  the string snapshot `dict/source/bb-app.jsonl`: a part of the app
+  (`SettingsView`, `thread-detail`, `index` for the main bundle) or
+  `plugin <name>` for a built-in plugin; in parentheses the kind of text
+  (`label`, `title`, `placeholder`, `text`, …). Empty when the string
+  is not in the snapshot: it was seen in a running bb, or comes from an
+  earlier bb release.
+- **File**: the dictionary file under `dict/ru/` the translation comes
+  from. `core.json` overrides the files in `src/`.
+
+## Counts
+
+| Strings | Count |
+|---|---|
+| translated | 5652 |
+| kept in English on purpose | 85 |
+| same as English | 188 |
+| not used: sentence fragment | 10 |
+| no translation of its own, but shown through a related entry or a template | 0 |
+| templates | 45 |
+
+## Strings
+
+In alphabetical order of the English text.
+
+| Page | From | To |
+|---|---|---|
+| [1](strings-01.md) | % left | Commit messages |
+| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish signing in on |
+| [3](strings-03.md) | Finish voice input first. | No archived threads match your search. |
+| [4](strings-04.md) | No arguments | Release, capabilities, and health live o… |
+| [5](strings-05.md) | released from | Tell agents about remote access |
+| [6](strings-06.md) | Tell agents about the BB CLI, threads, a… | 🧠 Extended |
+
+## Templates
+
+Labels that bb builds with a number or a name (`dict/ru/patterns.json`).
+`{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
+(a project, a machine, a plugin). Lines of the English column are spellings
+of the same label. Lines of the translation are its plural forms
+(one, few, many, other in ru), each led by
+examples of the numbers it is used for.
+
+| English | Translation |
+|---|---|
+| `{n}` project<br>`{n}` projects | **1, 21, 31:** `{n}` проект<br>**2, 3, 4:** `{n}` проекта<br>**0, 5, 6, 0.5:** `{n}` проектов |
+| `{n}` machine<br>`{n}` machines | **1, 21, 31:** `{n}` машина<br>**2, 3, 4:** `{n}` машины<br>**0, 5, 6, 0.5:** `{n}` машин |
+| `{n}` thread<br>`{n}` threads | **1, 21, 31:** `{n}` тред<br>**2, 3, 4:** `{n}` треда<br>**0, 5, 6, 0.5:** `{n}` тредов |
+| On `{name}` | На `{name}` |
+| Import `{n}` project<br>Import `{n}` projects | **1, 21, 31:** Импортировать `{n}` проект<br>**2, 3, 4:** Импортировать `{n}` проекта<br>**0, 5, 6, 0.5:** Импортировать `{n}` проектов |
+| `{n}` machines need attention | Машин, требующих внимания: `{n}` |
+| `{n}` machines are offline | Машин не в сети: `{n}` |
+| Installed on `{n}` machines | Установлен на машинах: `{n}` |
+| Installed on `{n}` of `{n2}` machines | **1, 21, 31:** Установлен на `{n}` из `{n2}` машины<br>**2, 3, 4:** Установлен на `{n}` из `{n2}` машин<br>**0, 5, 6, 0.5:** Установлен на `{n}` из `{n2}` машин |
+| Update all `{n}` machines now | Обновить все машины сейчас (`{n}`) |
+| Update all `{n}` plugin<br>Update all `{n}` plugins | Обновить все плагины (`{n}`) |
+| `{n}` plugins aren’t running<br>`{n}` plugins are not running | Не запущено плагинов: `{n}` |
+| `{n}` thread running<br>`{n}` threads running | **1, 21, 31:** Выполняется `{n}` тред<br>**2, 3, 4:** Выполняются `{n}` треда<br>**0, 5, 6, 0.5:** Выполняются `{n}` тредов |
+| Updates when all threads are idle (`{n}` running) | Обновление, когда все треды будут простаивать (выполняется: `{n}`) |
+| Expand `{n}` threads | Развернуть треды (`{n}`) |
+| Collapse `{n}` threads | Свернуть треды (`{n}`) |
+| Archive `{n}` threads? | Перенести треды в архив (`{n}`)? |
+| Delete `{n}` threads? | Удалить треды (`{n}`)? |
+| Delete `{n}` thread<br>Delete `{n}` threads | Удалить треды (`{n}`) |
+| Mention `{n}` threads | Упомянуть треды (`{n}`) |
+| `{n}` threads updated | Обновлено тредов: `{n}` |
+| Show `{n}` more | Показать ещё `{n}` |
+| `{n}` more | Ещё `{n}` |
+| Step `{n}` of `{n2}` | Шаг `{n}` из `{n2}` |
+| Context window `{n}`% used | Окно контекста заполнено на `{n}`% |
+| Updated bb to `{name}` | bb обновлен до `{name}` |
+| `{n}` file<br>`{n}` files | **1, 21, 31:** `{n}` файл<br>**2, 3, 4:** `{n}` файла<br>**0, 5, 6, 0.5:** `{n}` файлов |
+| `{n}` tool<br>`{n}` tools | **1, 21, 31:** `{n}` инструмент<br>**2, 3, 4:** `{n}` инструмента<br>**0, 5, 6, 0.5:** `{n}` инструментов |
+| `{n}` command<br>`{n}` commands | **1, 21, 31:** `{n}` команда<br>**2, 3, 4:** `{n}` команды<br>**0, 5, 6, 0.5:** `{n}` команд |
+| `{n}` search<br>`{n}` searches | **1, 21, 31:** `{n}` поиск<br>**2, 3, 4:** `{n}` поиска<br>**0, 5, 6, 0.5:** `{n}` поисков |
+| `{n}` image<br>`{n}` images | **1, 21, 31:** `{n}` изображение<br>**2, 3, 4:** `{n}` изображения<br>**0, 5, 6, 0.5:** `{n}` изображений |
+| `{n}` subagent<br>`{n}` subagents | **1, 21, 31:** `{n}` субагент<br>**2, 3, 4:** `{n}` субагента<br>**0, 5, 6, 0.5:** `{n}` субагентов |
+| `{n}` web page<br>`{n}` web pages | **1, 21, 31:** `{n}` веб-страница<br>**2, 3, 4:** `{n}` веб-страницы<br>**0, 5, 6, 0.5:** `{n}` веб-страниц |
+| `{n}`m ago<br>`{n}` min ago | `{n}` мин назад |
+| `{n}`h ago | `{n}` ч назад |
+| `{n}`d ago | `{n}` дн. назад |
+| `{n}`w ago | `{n}` нед. назад |
+| `{n}` warm worktree<br>`{n}` warm worktrees | **1, 21, 31:** `{n}` готовое рабочее дерево<br>**2, 3, 4:** `{n}` готовых рабочих дерева<br>**0, 5, 6, 0.5:** `{n}` готовых рабочих деревьев |
+| Update `{n}` CLIs and plugins | Обновить CLI и плагины (`{n}`) |
+| Update `{n}` agent CLI<br>Update `{n}` agent CLIs | Обновить CLI агентов (`{n}`) |
+| Update `{n}` plugin<br>Update `{n}` plugins | Обновить плагины (`{n}`) |
+| Restart into bb `{name}` now | Перезапустить bb `{name}` сейчас |
+| ::`{name}` directives | Директивы ::`{name}` |
+| Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: `{n}`, тред стартует сразу. |
+| Open workspace in `{name}` | Открыть рабочую область в `{name}` |

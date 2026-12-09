@@ -37,6 +37,25 @@ export interface Messages {
   cleared: (count: number) => string;
   collectingOff: string;
   nothingCollected: string;
+  /** The version line: "<version> · <available> · <action>". */
+  version: (version: string) => string;
+  /** Separator of the version line's parts. */
+  separator: string;
+  updateAvailable: (version: string) => string;
+  /** A release only outside the saved range; bb offers it, this section does not. */
+  updateOutsideRange: (version: string) => string;
+  updateButton: string;
+  updating: string;
+  updateFailed: (error: string) => string;
+  /** bb rolled the update back; `detail` is bb's reason (English), if any. */
+  updateRolledBack: (detail?: string) => string;
+  /** Link to bb's Settings → Updates, named as bb's sidebar names it. */
+  updatesLink: string;
+  /** The step before bb's update starts, as bb's own update asks. */
+  confirmUpdate: (version: string) => string;
+  notNow: string;
+  /** bb stopped answering about a running update. */
+  updateLost: string;
 }
 
 const en: Messages = {
@@ -65,6 +84,20 @@ const en: Messages = {
     `Cleared ${pluralize("en", count, { one: "string", other: "strings" })}`,
   collectingOff: "Collecting untranslated strings is off. Turn it on:",
   nothingCollected: "Nothing collected yet.",
+  version: (version) => `Version ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} available`,
+  updateOutsideRange: (version) => `${version} available outside the version range`,
+  updateButton: "Update",
+  updating: "Updating…",
+  updateFailed: (error) => `Update failed: ${error}`,
+  updateRolledBack: (detail) =>
+    `The update was rolled back; this version keeps running.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Settings → Updates",
+  confirmUpdate: (version) => `Update to ${version}?`,
+  notNow: "Not now",
+  updateLost:
+    "No answer from bb about the update; it may still be running. Reopen this page to see the result.",
 };
 
 const ru: Messages = {
@@ -93,6 +126,20 @@ const ru: Messages = {
     `Очищено: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
   collectingOff: "Сбор непереведённых строк выключен. Включить:",
   nothingCollected: "Пока ничего не собрано.",
+  version: (version) => `Версия ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `доступна ${version}`,
+  updateOutsideRange: (version) => `доступна ${version} вне диапазона версий`,
+  updateButton: "Обновить",
+  updating: "Обновление…",
+  updateFailed: (error) => `Обновление не удалось: ${error}`,
+  updateRolledBack: (detail) =>
+    `Обновление откачено, работает прежняя версия.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Настройки → Обновления",
+  confirmUpdate: (version) => `Обновить до ${version}?`,
+  notNow: "Не сейчас",
+  updateLost:
+    "bb не отвечает об обновлении; возможно, оно ещё идёт. Открой эту страницу снова, чтобы увидеть результат.",
 };
 
 const de: Messages = {
@@ -121,6 +168,20 @@ const de: Messages = {
     `Geleert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
   collectingOff: "Das Sammeln nicht übersetzter Texte ist aus. Einschalten:",
   nothingCollected: "Noch nichts gesammelt.",
+  version: (version) => `Version ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} verfügbar`,
+  updateOutsideRange: (version) => `${version} verfügbar, außerhalb des Versionsbereichs`,
+  updateButton: "Aktualisieren",
+  updating: "Wird aktualisiert…",
+  updateFailed: (error) => `Update fehlgeschlagen: ${error}`,
+  updateRolledBack: (detail) =>
+    `Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Einstellungen → Updates",
+  confirmUpdate: (version) => `Auf ${version} aktualisieren?`,
+  notNow: "Nicht jetzt",
+  updateLost:
+    "bb meldet nichts mehr zum Update; es läuft vielleicht noch. Öffne diese Seite erneut, um das Ergebnis zu sehen.",
 };
 
 /**
@@ -153,6 +214,19 @@ const zhCN: Messages = {
   cleared: (count) => `已清空 ${pluralize("zh-CN", count, { other: "条字符串" })}`,
   collectingOff: "未开启未翻译字符串的收集。开启方法：",
   nothingCollected: "尚未收集到任何内容。",
+  version: (version) => `版本 ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `可更新至 ${version}`,
+  updateOutsideRange: (version) => `${version} 已发布，超出版本范围`,
+  updateButton: "更新",
+  updating: "正在更新…",
+  updateFailed: (error) => `更新失败：${error}`,
+  // No space after a full-width stop.
+  updateRolledBack: (detail) => `更新已回滚，原版本继续运行。${detail ?? ""}`,
+  updatesLink: "设置 → 更新",
+  confirmUpdate: (version) => `更新至 ${version}？`,
+  notNow: "暂不",
+  updateLost: "bb 未返回更新状态，更新可能仍在进行。请重新打开此页面查看结果。",
 };
 
 const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN };

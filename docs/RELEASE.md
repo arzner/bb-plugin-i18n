@@ -6,6 +6,11 @@ thread with a prompt like "bb X.Y.Z is out … follow docs/RELEASE.md". The
 thread works on its own and ends with a pull request and a notification; the
 maintainer only reviews and merges.
 
+This runbook updates the languages that exist. Adding a language is a
+separate pull request that follows the checklist "Adding a language" in
+[README.md](../README.md#adding-a-language); it also adds the language to the
+per-language lines below.
+
 `X.Y.Z` below is the new bb version, `$PREV` the one in
 `dict/source/meta.json` before the update. Pass `X.Y.Z` explicitly to every
 command: `latest` on npm can move while you work.
@@ -87,6 +92,26 @@ installs the plugin from the worktree, creates three demo agent threads
 the network and Chrome, so run it outside the command sandbox. Never point it
 at the bb you work in (port 38886); the tool refuses to.
 
+For zh-CN Chrome needs a CJK font; without one, Han characters render as
+boxes. Coverage is still right, but the screenshots are unreadable and the
+clipped-label check measures boxes instead of glyphs. Check with
+`fc-list :lang=zh-cn`; if it lists nothing, install `fonts-noto-cjk` or point
+`FONTCONFIG_FILE` at a fontconfig file that adds a directory with Noto Sans SC.
+CI installs `fonts-noto-cjk` in the live check job of every language: the
+language menu names each language in its own script.
+
+Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z
+--out "$WORK/livecheck-docker"` runs the same check without agent threads in
+a container with Google Chrome and the CJK font CI uses, cut off from the
+host (see the README, "Development"). It has no port conflict with a
+bare-host `npm run livecheck`, so both can run at the same time. It does not
+replace the run above: only the bare-host run sees the agent-thread screens.
+Where Docker is available, also run `npm run livecheck:smoke -- --bb-version
+X.Y.Z`: it tests the live check tool itself on the new bb in the same
+container, so that a tool broken by the release does not read as a broken
+translation. CI runs it on every pull request and on `main`, and the release
+job waits for it.
+
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. Find the cause
 (a port in use, a provider not logged in, a page that did not load) and run
@@ -111,9 +136,9 @@ drawer and a thread's long-press menu). Both follow the same rules:
 
 Repeat until nothing clipped is left and the English left is explained.
 
-CI repeats this check without agent threads on the pull request (job
-`livecheck`, see step 5) and is the gate. The local run stays: it is faster,
-and only it sees the agent-thread screens.
+CI repeats this check without agent threads on the pull request (one job per
+language, judged by the job `livecheck`, see step 5) and is the gate. The
+local run stays: it is faster, and only it sees the agent-thread screens.
 
 `--shots screenshots` refreshes the marketplace screenshots listed under
 `bbMarketplace.screenshots` in `package.json`. Look at them before committing:
@@ -150,15 +175,16 @@ bb marketplace picks the tag up.
    --base-branch release/bb-X.Y.Z --prompt "Review pull request #N of
    arzner/bb-plugin-i18n …; do not change files or comment on GitHub"`),
    wait for it, fix what is right, answer what is not, push again.
-4. CI (`.github/workflows/ci.yml`) must be green, including the job
-   `livecheck`: it runs the live check without agent threads on bb from
-   `dict/source/meta.json` and fails on a screen not checked, a clipped label,
-   or a coverage drop of more than two points against the latest green run on
-   `main`. Its verdict is the pull request comment that starts with "Live
-   check"; the report and screenshots are the `livecheck` artifact of the
-   workflow run. Fix what it finds and push again. A drop that is right (bb
-   added untranslatable screens) is explained in the pull request; only the
-   maintainer adds the label `coverage-drop-ok`.
+4. CI (`.github/workflows/ci.yml`) must be green, including the live check
+   jobs: `livecheck (<language>)` runs the live check of one language without
+   agent threads on bb from `dict/source/meta.json`, and `livecheck` fails on
+   a screen not checked, a clipped label, or a coverage drop of more than two
+   points against the latest green run on `main`. Its verdict is the pull
+   request comment that starts with "Live check"; the merged report is the
+   `livecheck` artifact of the workflow run, the screenshots of each language
+   the `livecheck-<language>` artifact. Fix what it finds and push again. A
+   drop that is right (bb added untranslatable screens) is explained in the
+   pull request; only the maintainer adds the label `coverage-drop-ok`.
 
 ## 6. Tell the maintainer
 

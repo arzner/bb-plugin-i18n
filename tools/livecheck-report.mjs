@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+/**
+ * Pieces of the live check that need no browser: which languages there are,
+ * which ports a run may use, the CI matrix, counting a language's screens,
+ * report.json and report.md, and merging the reports of single-language runs
+ * into one.
+ *
+ * Usage (CI):
+ *   node tools/livecheck-report.mjs matrix
+ *
+ * prints two lines for $GITHUB_OUTPUT: `locales=de,ru,…` and
+ * `matrix=["de","ru",…]`, the languages of the registry in src/dictionaries/,
+ * so adding a language never needs a workflow edit.
+ */
+import { readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** A language is a BCP 47 tag: `ru`, `zh-CN` (same rule as scripts/build-dictionary.mjs). */
+export const LANG = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
+
+/** The languages of the registry: every generated src/dictionaries/<lang>.ts. */
+export function registryLocales(dir = join(root, "src", "dictionaries")) {
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".ts"))
+    .map((name) => name.slice(0, -3))
+    .filter((name) => LANG.test(name))
+    .sort();
+}
+
+/**
+ * `--locale de,ru` → `["de", "ru"]`; no value → every known language.
+ * Unknown or repeated languages are errors, not silent no-ops.
+ */
+export function selectLocales(value, known) {
+  if (value === undefined) return [...known];
+  const list = value.split(",").map((code) => code.trim()).filter(Boolean);
+  if (!list.length) throw new Error("--locale: no language given");
+  for (const code of list) {
+    if (!known.includes(code)) {
+      throw new Error(`--locale: unknown language "${code}" (known: ${known.join(", ")})`);
+    }
+  }
+  const repeated = list.find((code, index) => list.indexOf(code) !== index);
+  if (repeated) throw new Error(`--locale: "${repeated}" given twice`);
+  return list;
+}
+
+/** The bb you work in. Nothing in the live check may talk to it. */
+export const LIVE_PORT = 38886;
+
+/**
+ * The server port of the throwaway bb (`--port`; its host daemon gets the
+ * next one) and the origin of `--base`. Refuses an invalid port and any
+ * target that is the bb you work in.
+ */
+export function resolveTarget({ port: portValue, base: baseValue }) {
+  const port = Number(portValue);
+  if (!Number.isInteger(port) || port < 1024 || port > 65534) {
+    throw new Error(`invalid --port: ${portValue}`);
+  }
+  const base = baseValue ? new URL(baseValue).origin : undefined;
+  const basePort = base
+    ? Number(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80))
+    : port;
+  if ([port, port + 1, basePort].includes(LIVE_PORT)) {
+    throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
+  }
+  return { port, base };
+}
+
+/** Share of translated text nodes in percent; 0 when there is no text at all. */
+export const coverage = (translated, english) => (100 * translated) / (translated + english || 1);
+
+/** What tools/livecheck.mjs collects for one language before the report. */
+export function newLocaleResult() {
+  return { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
+}
+
+/** Adds clipped labels; the first screen a label was clipped on is the one reported. */
+export function noteClipped(result, screen, clipped) {
+  for (const item of clipped) {
+    if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen });
+  }
+}
+
+/**
+ * Adds the scan of a screen (`{ translated, left, clipped }`): its counts, the
+ * English strings left with up to three screens each, and its clipped labels.
+ */
+export function noteScan(result, screen, scanned) {
+  result.translated += scanned.translated;
+  result.english += scanned.left.length;
+  for (const text of scanned.left) {
+    const entry = result.left.get(text) ?? { count: 0, screens: [] };
+    entry.count += 1;
+    if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
+    result.left.set(text, entry);
+  }
+  noteClipped(result, screen, scanned.clipped);
+  result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
+}
+
+/** report.json entry of one language in one layout. */
+function localeEntry(result) {
+  const share = coverage(result.translated, result.english);
+  return {
+    coverage: Number(share.toFixed(1)),
+    translatedNodes: result.translated,
+    englishNodes: result.english,
+    screens: result.screens,
+    english: [...result.left]
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([text, entry]) => ({ text, ...entry })),
+    clipped: [...result.clipped.values()],
+  };
+}
+
+/**
+ * report.json: `results` maps each checked language to its `newLocaleResult`;
+ * the run is complete when nothing landed in `problems`. A result with a
+ * `compact` result (the phone layout, `phoneWidth` wide) adds the section
+ * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
+ * `<code>@<width>`.
+ */
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth }) {
+  const json = {
+    bbApp,
+    complete: problems.length === 0,
+    problems,
+    routes,
+    threadsPlanned,
+    threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
+    locales: {},
+  };
+  for (const [code, result] of Object.entries(results)) {
+    json.locales[code] = localeEntry(result);
+    if (result.compact) {
+      json.compact ??= { width: phoneWidth, locales: {} };
+      json.compact.locales[code] = localeEntry(result.compact);
+    }
+  }
+  return json;
+}
+
+/** Every layout of a report as [label, entry]: `ru`, then `ru@390`. */
+function sections(report) {
+  const list = [];
+  for (const [code, data] of Object.entries(report.locales ?? {})) {
+    list.push([code, data]);
+    const phone = report.compact?.locales?.[code];
+    if (phone) list.push([`${code}@${report.compact.width}`, phone]);
+  }
+  return list;
+}
+
+const share = (data) => coverage(data.translatedNodes, data.englishNodes);
+
+/** report.md (the summary for a pull request) from report.json. */
+export function renderMarkdown(report) {
+  const locales = sections(report);
+  const lines = [`## Live check on bb ${report.bbApp}`, ""];
+  const range = (entries) => {
+    const counts = [...new Set(entries.map((data) => data.screens?.length ?? 0))].sort((a, b) => a - b);
+    return counts.length > 1 ? `${counts[0]}–${counts.at(-1)}` : String(counts[0] ?? 0);
+  };
+  const desktop = range(Object.values(report.locales ?? {}));
+  const screens = report.compact
+    ? `${desktop} desktop and ${range(Object.values(report.compact.locales ?? {}))} phone ` +
+      `(${report.compact.width}px)`
+    : desktop;
+  lines.push(
+    `Checked ${screens} screens per language (${report.routes ?? "?"} routes planned, ` +
+      `${report.threads?.length ?? 0} of ${report.threadsPlanned ?? 0} agent threads).`,
+    "",
+  );
+  lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels |");
+  lines.push("|---|---|---|---|");
+  for (const [code, data] of locales) {
+    lines.push(
+      `| ${code} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} |`,
+    );
+  }
+  if (report.problems?.length) {
+    lines.push("", "### Not checked", "", "The numbers above are incomplete:", "");
+    for (const item of report.problems) lines.push(`- ${item}`);
+  }
+  for (const [code, data] of locales) {
+    if (data.clipped?.length) {
+      lines.push("", `### ${code}: clipped labels`, "");
+      for (const item of data.clipped) {
+        lines.push(`- "${item.text}" on ${item.screen} (${item.width}px, needs ${item.needed}px)`);
+      }
+    }
+    lines.push("", `<details><summary>${code}: most frequent English strings left</summary>`, "");
+    for (const item of (data.english ?? []).slice(0, 40)) {
+      lines.push(`- ${item.count}× ${item.text.slice(0, 100).replace(/[|<>]/g, " ")}`);
+    }
+    lines.push("", "</details>");
+  }
+  return lines.join("\n") + "\n";
+}
+
+/**
+ * One report.json from the reports of single-language runs (the CI matrix).
+ * `expected` lists the languages that must be there; a missing one is a
+ * problem, so the merged report is incomplete and the gate fails. `broken`
+ * lists `{ locale, error }` of reports that could not be read: a problem of
+ * that language, while the others are still reported.
+ */
+export function mergeReports(reports, expected = [], broken = []) {
+  const merged = {
+    bbApp: reports[0]?.bbApp ?? "?",
+    complete: true,
+    problems: [],
+    routes: 0,
+    threadsPlanned: 0,
+    threads: [],
+    locales: {},
+  };
+  const seen = new Set();
+  for (const { locale, error } of broken) {
+    merged.problems.push(`${locale}: report.json unreadable (${error})`);
+  }
+  for (const report of reports) {
+    const codes = Object.keys(report.locales ?? {});
+    const tag = codes.join(", ") || "?";
+    if (report.bbApp !== merged.bbApp) {
+      merged.problems.push(`${tag}: checked on bb ${report.bbApp}, not ${merged.bbApp}`);
+    }
+    if (!report.complete) merged.complete = false;
+    for (const item of report.problems ?? []) {
+      merged.problems.push(codes.some((code) => item.startsWith(`${code} `)) ? item : `${tag}: ${item}`);
+    }
+    merged.routes = Math.max(merged.routes, report.routes ?? 0);
+    merged.threadsPlanned = Math.max(merged.threadsPlanned, report.threadsPlanned ?? 0);
+    for (const thread of report.threads ?? []) {
+      if (!seen.has(thread.id)) merged.threads.push(thread);
+      seen.add(thread.id);
+    }
+    for (const code of codes) {
+      if (merged.locales[code]) merged.problems.push(`${code}: reported twice`);
+      merged.locales[code] = report.locales[code];
+    }
+    if (report.compact) {
+      merged.compact ??= { width: report.compact.width, locales: {} };
+      if (report.compact.width !== merged.compact.width) {
+        merged.problems.push(`${tag}: phone checked at ${report.compact.width}px, not ${merged.compact.width}px`);
+      }
+      Object.assign(merged.compact.locales, report.compact.locales);
+    }
+  }
+  for (const code of expected) {
+    if (merged.locales[code] || broken.some(({ locale }) => locale === code)) continue;
+    merged.problems.push(`${code}: no report (the live check of this language did not finish)`);
+  }
+  if (merged.problems.length) merged.complete = false;
+  const order = [...expected, ...Object.keys(merged.locales).sort()];
+  const ordered = (table) =>
+    Object.fromEntries([...new Set(order)].filter((code) => table[code]).map((code) => [code, table[code]]));
+  merged.locales = ordered(merged.locales);
+  if (merged.compact) merged.compact.locales = ordered(merged.compact.locales);
+  return merged;
+}
+
+function main() {
+  const [command] = process.argv.slice(2);
+  if (command !== "matrix") {
+    console.error("usage: node tools/livecheck-report.mjs matrix");
+    process.exit(2);
+  }
+  const locales = registryLocales();
+  if (!locales.length) throw new Error("no dictionaries in src/dictionaries/");
+  console.log(`locales=${locales.join(",")}`);
+  console.log(`matrix=${JSON.stringify(locales)}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();
