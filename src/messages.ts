@@ -27,6 +27,8 @@ export interface Messages {
   /** Punctuation of the status line "<language>: <size>, <translated now>". */
   colon: string;
   comma: string;
+  /** Space between a sentence and the command after it; none after a full-width colon. */
+  codeGap: string;
   scopeNote: string;
   languageSet: (language: string) => string;
   translationOff: string;
@@ -52,6 +54,7 @@ const en: Messages = {
     `and ${pluralize("en", hints, { one: "hint", other: "hints" })}`,
   colon: ": ",
   comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Only bb's own labels are translated. Messages, code, diffs and input fields are never touched.",
   languageSet: (language) => `Interface language: ${language}`,
@@ -79,6 +82,7 @@ const ru: Messages = {
     `и ${pluralize("ru", hints, { one: "подсказка", few: "подсказки", many: "подсказок", other: "подсказки" })}`,
   colon: ": ",
   comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Переводятся только подписи самого bb. Переписка, код, диффы и поля ввода не затрагиваются.",
   languageSet: (language) => `Язык интерфейса: ${language}`,
@@ -106,6 +110,7 @@ const de: Messages = {
     `und ${pluralize("de", hints, { one: "Hinweis", other: "Hinweise" })}`,
   colon: ": ",
   comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Übersetzt werden nur die Beschriftungen von bb selbst. Nachrichten, Code, Diffs und Eingabefelder bleiben unverändert.",
   languageSet: (language) => `Sprache der Oberfläche: ${language}`,
@@ -139,6 +144,7 @@ const zhCN: Messages = {
     `${pluralize("zh-CN", hints, { other: "条提示" })}`,
   colon: "：",
   comma: "，",
+  codeGap: "",
   scopeNote: "仅翻译 bb 自身的界面文字。消息、代码、差异和输入框不会被改动。",
   languageSet: (language) => `界面语言：${language}`,
   translationOff: "界面为英文",

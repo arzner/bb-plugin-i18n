@@ -600,10 +600,6 @@
   "zh-CN": "也可通过 CLI："
  },
  {
-  "en": "Also used by",
-  "zh-CN": "也用于"
- },
- {
   "en": "Always allowed",
   "zh-CN": "始终允许"
  },
@@ -878,10 +874,6 @@
  {
   "en": "Default shortcut",
   "zh-CN": "默认快捷键"
- },
- {
-  "en": "Default shortcut left unbound: also used by",
-  "zh-CN": "默认快捷键未绑定，因为已被占用："
  },
  {
   "en": "Default shortcuts",
@@ -1578,10 +1570,6 @@
  {
   "en": "Share anonymous usage data",
   "zh-CN": "共享匿名使用数据"
- },
- {
-  "en": "Shortcut already used by",
-  "zh-CN": "快捷键已被占用："
  },
  {
   "en": "Show all",

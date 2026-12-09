@@ -134,7 +134,8 @@ function SettingsSection() {
           </div>
           {collecting ? null : (
             <p className="text-muted-foreground">
-              {t.collectingOff}{" "}
+              {t.collectingOff}
+              {t.codeGap}
               <span className="font-mono text-xs">
                 bb plugin config i18n set collectMissing true
               </span>

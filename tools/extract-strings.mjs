@@ -495,7 +495,7 @@ function excludedKeys() {
 
 function languages() {
   return readdirSync(dictDir)
-    .filter((name) => /^[a-z]{2,3}$/.test(name))
+    .filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
     .sort();
 }
 

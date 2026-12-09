@@ -313,7 +313,7 @@
  },
  {
   "en": "Disable automations",
-  "zh-CN": "停用 automations"
+  "zh-CN": "停用“自动化”"
  },
  {
   "en": "Disable compact-ui",
@@ -333,7 +333,7 @@
  },
  {
   "en": "Disable handoff",
-  "zh-CN": "停用 handoff"
+  "zh-CN": "停用“交接”"
  },
  {
   "en": "Disable headroom",
@@ -349,7 +349,7 @@
  },
  {
   "en": "Disable memory",
-  "zh-CN": "停用 memory"
+  "zh-CN": "停用“记忆”"
  },
  {
   "en": "Disable ntfy",
@@ -361,11 +361,11 @@
  },
  {
   "en": "Disable secrets",
-  "zh-CN": "停用 secrets"
+  "zh-CN": "停用“机密”"
  },
  {
   "en": "Disable tasks",
-  "zh-CN": "停用 tasks"
+  "zh-CN": "停用“任务”"
  },
  {
   "en": "Disconnect",

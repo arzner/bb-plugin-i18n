@@ -804,10 +804,6 @@
   "zh-CN": "在 getbb.app 上批准此 bb。你需要在那里使用 GitHub 登录。"
  },
  {
-  "en": "bb account login",
-  "zh-CN": "bb 账号登录"
- },
- {
   "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
   "zh-CN": "bb 已保存配对，但 getbb.app 尚未返回你的账号。bb 会继续重试。"
  },
@@ -1597,6 +1593,6 @@
  },
  {
   "en": "Image",
-  "zh-CN": "镜像"
+  "zh-CN": "图片"
  }
 ]
