@@ -40,6 +40,7 @@ function screenRun() {
   }
   return asRun(report({ results: { de: withPhone(result, phone) } }), 0, [
     "de/settings_appearance.png",
+    ...[slug(SCREEN), ...PHONE_SCREENS].map((name) => `de/${name}@${PHONE_WIDTH}.png`),
     "report.json",
     "report.md",
   ]);
@@ -123,6 +124,7 @@ describe("screen scenario", () => {
       "bbApp 0.51.0, expected 0.52.0",
       "report.md does not start with its heading",
       "no screenshot of the screen",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
     ]);
   });
 
@@ -140,6 +142,18 @@ describe("screen scenario", () => {
       "screens are not just settings_appearance",
       "no translated label counted",
       "phone screens are not settings_appearance, drawer, thread-menu",
+      "no translated label counted on the phone",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
+    ]);
+  });
+
+  it("fails a run without phone translations or phone screenshots", () => {
+    const run = screenRun();
+    run.report.compact.locales.de.translatedNodes = 0;
+    run.files = run.files.filter((file) => !file.includes("@"));
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "no translated label counted on the phone",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
     ]);
   });
 
@@ -149,6 +163,7 @@ describe("screen scenario", () => {
     run.markdown = renderMarkdown(run.report);
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "phone screens are not settings_appearance, drawer, thread-menu",
+      "no translated label counted on the phone",
       "report.md has no row for de@390",
     ]);
   });

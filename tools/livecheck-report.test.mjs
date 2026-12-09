@@ -275,6 +275,15 @@ describe("mergeReports", () => {
     expect(merged.problems).toEqual(["ru: phone checked at 375px, not 390px"]);
   });
 
+  it("does not let one job's phone row replace another's", () => {
+    const clipped = [{ text: "Einstellungen", screens: ["home@390"] }];
+    const stray = one("ru", { compact: { width: 390, locales: { ru: entry(), de: entry() } } });
+    const merged = mergeReports([one("de", {}, {}, { clipped }), stray]);
+    expect(merged.compact.locales.de.clipped).toEqual(clipped);
+    expect(merged.problems).toEqual(["de@390: reported twice"]);
+    expect(evaluate(merged, null).failures.length).toBeGreaterThan(0);
+  });
+
   it("marks a missing language as a problem", () => {
     const merged = mergeReports([one("de")], ["de", "ru"]);
     expect(merged.complete).toBe(false);

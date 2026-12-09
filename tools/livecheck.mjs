@@ -384,8 +384,8 @@ function demoProject() {
  * created anyway; it fails at once, which is fine: only its row is used.
  */
 function placeholderThread() {
-  const { project, machine } = demoProject();
   try {
+    const { project, machine } = demoProject();
     const created = bbJson([
       "thread", "create", "--project", project, "--machine", machine,
       "--provider", "pi", "--model", "livecheck-placeholder", "--title", "Menu thread",
@@ -517,7 +517,7 @@ function scan(page, unclipped = null) {
         scrollWidth: element.scrollWidth,
         clientHeight: element.clientHeight,
         scrollHeight: element.scrollHeight,
-        overflow: style.overflow,
+        overflowX: style.overflowX,
         textOverflow: style.textOverflow,
         overflowY: style.overflowY,
       });
@@ -671,7 +671,10 @@ async function checkPhoneMenus(page, code, menuThread, record) {
   try {
     // Home was recorded already; only open it again.
     await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
-    await settle(page);
+    if (!(await settle(page))) {
+      problem(`${code} drawer@${width}: no translated label appeared`);
+      return;
+    }
     await page.locator('[data-sidebar="trigger"]').first().click({ timeout: 5000 });
     await sidebar.first().waitFor({ state: "visible", timeout: 5000 });
     await page.waitForTimeout(1000);

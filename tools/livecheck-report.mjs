@@ -249,7 +249,13 @@ export function mergeReports(reports, expected = [], broken = []) {
       if (report.compact.width !== merged.compact.width) {
         merged.problems.push(`${tag}: phone checked at ${report.compact.width}px, not ${merged.compact.width}px`);
       }
-      Object.assign(merged.compact.locales, report.compact.locales);
+      for (const [code, result] of Object.entries(report.compact.locales ?? {})) {
+        if (merged.compact.locales[code]) {
+          merged.problems.push(`${code}@${merged.compact.width}: reported twice`);
+          continue;
+        }
+        merged.compact.locales[code] = result;
+      }
     }
   }
   for (const code of expected) {

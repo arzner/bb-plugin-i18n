@@ -118,7 +118,7 @@ describe("isClipped", () => {
     scrollWidth: 100,
     clientHeight: 20,
     scrollHeight: 20,
-    overflow: "hidden",
+    overflowX: "hidden",
     textOverflow: "clip",
     overflowY: "hidden",
     ...extra,
@@ -131,11 +131,18 @@ describe("isClipped", () => {
 
   it("finds a label cut on the right", () => {
     expect(isClipped(box({ scrollWidth: 102 }))).toBe(true);
-    expect(isClipped(box({ scrollWidth: 140, overflow: "visible", textOverflow: "ellipsis" }))).toBe(true);
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "visible", textOverflow: "ellipsis" }))).toBe(true);
   });
 
   it("does not count wider content that stays visible", () => {
-    expect(isClipped(box({ scrollWidth: 140, overflow: "visible" }))).toBe(false);
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "visible" }))).toBe(false);
+  });
+
+  it("does not count a label the user can scroll sideways", () => {
+    for (const overflowX of ["auto", "scroll"]) {
+      expect(isClipped(box({ scrollWidth: 140, overflowX })), overflowX).toBe(false);
+    }
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "clip" }))).toBe(true);
   });
 
   it("finds a label cut at the bottom unless it shows or scrolls", () => {
@@ -198,7 +205,7 @@ describe("pageScript", () => {
     expect(window.__i18nTranslated("Settings")).toBe(false);
     expect(window.__i18nEnglish("Settings")).toBe(true);
     expect(window.__i18nEnglish("v1.2.3")).toBe(false);
-    const box = { clientWidth: 50, scrollWidth: 80, clientHeight: 20, scrollHeight: 20, overflow: "hidden" };
+    const box = { clientWidth: 50, scrollWidth: 80, clientHeight: 20, scrollHeight: 20, overflowX: "hidden" };
     expect(window.__i18nClipped({ ...box, textOverflow: "clip", overflowY: "hidden" })).toBe(true);
     expect(window.__i18nTranslation("Settings", "Einstellungen")).toBe(false);
     expect(typeof window.__i18nOriginals.get).toBe("function");

@@ -164,11 +164,16 @@ export function screenErrors(run, { locale, bbApp }) {
       JSON.stringify([slug(SCREEN), ...PHONE_SCREENS].map((name) => `${name}@${PHONE_WIDTH}`)),
     `phone screens are not ${slug(SCREEN)}, ${PHONE_SCREENS.join(", ")}`,
   );
+  check(phone?.translatedNodes > 0, "no translated label counted on the phone");
   check(markdown.includes(`\n| ${locale}@${PHONE_WIDTH} | `), `report.md has no row for ${locale}@${PHONE_WIDTH}`);
   check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
   check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);
   check(!markdown.includes("### Not checked"), "report.md lists something as not checked");
   check(run.files?.includes(`${locale}/${slug(SCREEN)}.png`), "no screenshot of the screen");
+  const phoneShots = [slug(SCREEN), ...PHONE_SCREENS].filter(
+    (name) => !run.files?.includes(`${locale}/${name}@${PHONE_WIDTH}.png`),
+  );
+  check(!phoneShots.length, `no phone screenshot of ${phoneShots.join(", ")}`);
   return errors;
 }
 

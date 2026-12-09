@@ -200,10 +200,11 @@ export function countsAsEnglish(text) {
  * (overflow other than visible) or cuts it with an ellipsis; taller content
  * clips when the element neither shows nor scrolls it. One pixel is rounding.
  */
-export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight, overflow, textOverflow, overflowY }) {
-  const overflowX = scrollWidth > clientWidth + 1 && (overflow !== "visible" || textOverflow === "ellipsis");
-  const overflowYClipped = scrollHeight > clientHeight + 1 && !["visible", "auto", "scroll"].includes(overflowY);
-  return overflowX || overflowYClipped;
+export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight, overflowX, textOverflow, overflowY }) {
+  // A label the user can scroll to the end (overflow-x: auto or scroll) is not cut.
+  const clippedX = scrollWidth > clientWidth + 1 && (["hidden", "clip"].includes(overflowX) || textOverflow === "ellipsis");
+  const clippedY = scrollHeight > clientHeight + 1 && !["visible", "auto", "scroll"].includes(overflowY);
+  return clippedX || clippedY;
 }
 
 /**
