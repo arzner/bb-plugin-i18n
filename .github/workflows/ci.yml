@@ -51,6 +51,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The runner has no CJK font: without it the zh-CN screenshots show boxes
+      # instead of Han characters.
+      - name: Install a CJK font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no font for zh-CN"; exit 1; }
       - name: Install the bb version the dictionaries target
         run: npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
       - name: bb plugin publish --check (bb 0.51 and later)
