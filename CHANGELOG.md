@@ -3,6 +3,17 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.6.1 (bb 0.51.0)
+
+- Your own translations: the Language section of the settings has an editor
+  for a per-language user dictionary (JSON keyed by language code, English
+  text → translation), also available as the plugin setting
+  `userDictionary`. Your entries win over the shipped dictionary and apply
+  without a reload; a translation equal to its English text keeps that label
+  English. Text with problems is reported in the editor and never applied;
+  a save from a stale editor is refused instead of overwriting entries saved
+  elsewhere. See "Your own translations" in the README.
+
 ## 0.6.0 (bb 0.51.0)
 
 - New language: Japanese (`ja`, 日本語), about 3,900 strings and all 45

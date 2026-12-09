@@ -1,5 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DICTIONARIES } from "./dictionaries/index.js";
+import { LOCALES } from "./locale.js";
+import { messagesFor, sectionTitle } from "./messages.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
 
@@ -150,5 +153,285 @@ describe("runtime", () => {
     expect(title()).toBe("Sprache · Language");
     runtime.setPreference("off");
     expect(title()).toBe("Language");
+  });
+});
+
+const USER_DICTIONARY_KEY = "bb-plugin-i18n:user-dictionary";
+
+/**
+ * The plugin server as the runtime sees it: `status` answers with `stored`,
+ * `saveUserDictionary` stores what it gets (or refuses with `refuse`).
+ */
+function fakeServer(initial: string) {
+  const server = {
+    stored: initial,
+    refuse: null as string | null,
+    /** Unresolved until `answer()`: the window's first pass runs before it. */
+    gate: null as Promise<void> | null,
+    /** Per-read gates, consumed in order; overrides `gate`. */
+    gates: [] as Promise<void>[],
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init: { body: string }) => {
+      const method = url.split("/").pop();
+      const input = JSON.parse(init.body) as { text?: string; base?: string };
+      if (method === "status") {
+        const stored = server.stored;
+        await (server.gates.shift() ?? server.gate);
+        return {
+          json: async () => ({
+            ok: true,
+            result: { collecting: false, missingCount: 0, userDictionary: stored },
+          }),
+        };
+      }
+      if (method === "saveUserDictionary") {
+        if (server.refuse !== null) {
+          return { json: async () => ({ ok: true, result: { saved: false, error: server.refuse } }) };
+        }
+        if (input.base !== server.stored) {
+          return {
+            json: async () => ({ ok: true, result: { saved: false, conflict: true, error: "changed" } }),
+          };
+        }
+        server.stored = (input.text ?? "").trim().length === 0 ? "" : (input.text ?? "");
+        return { json: async () => ({ ok: true, result: { saved: true } }) };
+      }
+      return { json: async () => ({ ok: false, error: "unknown" }) };
+    }),
+  );
+  return server;
+}
+
+/** Lets the pending fetch promises settle. */
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("user dictionary", () => {
+  it("applies the server's entries per language and keeps the languages apart", async () => {
+    const entries = Object.fromEntries(
+      LOCALES.map((code) => [code, { Settings: `Mine (${code})` }]),
+    );
+    fakeServer(JSON.stringify(entries));
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    for (const code of LOCALES) {
+      runtime.setPreference(code);
+      expect(label()).toBe(`Mine (${code})`);
+    }
+    runtime.setPreference("off");
+    expect(label()).toBe("Settings");
+  });
+
+  it("leaves a language without entries exactly as shipped", async () => {
+    const [first, ...rest] = LOCALES;
+    fakeServer(JSON.stringify({ [first!]: { Settings: "Mine" } }));
+    const runtime = await loadRuntime();
+    // Before the server answers there are no user entries at all.
+    const shipped = new Map(rest.map((code) => [code, runtime.dictionaryFor(code)]));
+    unmount = runtime.mount();
+    await settle();
+
+    for (const code of rest) {
+      runtime.setPreference(code);
+      expect(label()).toBe(DICTIONARIES[code].Settings);
+      expect(runtime.dictionaryFor(code)).toEqual(shipped.get(code));
+    }
+  });
+
+  it("applies a saved change in place, without a reload", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(label()).toBe("Настройки");
+
+    const first = `{"ru": {"Settings": "Опции"}}`;
+    const second = `{"ru": {"Settings": "Settings"}}`;
+    expect(await runtime.saveUserDictionary(first, "")).toEqual({ ok: true });
+    expect(label()).toBe("Опции");
+    expect(server.stored).toBe(first);
+
+    expect(await runtime.saveUserDictionary(second, first)).toEqual({ ok: true });
+    expect(label()).toBe("Settings");
+
+    expect(await runtime.saveUserDictionary("", second)).toEqual({ ok: true });
+    expect(label()).toBe("Настройки");
+    expect(window.localStorage.getItem(USER_DICTIONARY_KEY)).toBeNull();
+  });
+
+  it("keeps the dictionary when the server refuses to save", async () => {
+    const server = fakeServer("");
+    server.refuse = "nope";
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Опции"}}`, "")).toEqual({
+      ok: false,
+      conflict: false,
+      error: "nope",
+    });
+    expect(label()).toBe("Настройки");
+    expect(runtime.getUserDictionaryText()).toBe("");
+  });
+
+  it("ignores broken text from the server and keeps translating", async () => {
+    fakeServer(`{"ru": {"Settings": "Опции",}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    expect(label()).toBe("Настройки");
+    expect(runtime.getUserDictionary().problems).toHaveLength(1);
+    expect(runtime.getUserDictionary().overrides).toEqual({});
+  });
+
+  it("translates with the cached entries before the server answers", async () => {
+    const server = fakeServer(`{"ru": {"Settings": "Опции 2"}}`);
+    let answer!: () => void;
+    server.gate = new Promise((resolve) => (answer = resolve));
+    window.localStorage.setItem(USER_DICTIONARY_KEY, `{"ru": {"Settings": "Опции"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(label()).toBe("Опции");
+
+    answer();
+    await settle();
+    expect(label()).toBe("Опции 2");
+    expect(window.localStorage.getItem(USER_DICTIONARY_KEY)).toBe(`{"ru": {"Settings": "Опции 2"}}`);
+  });
+
+  it("picks up a change made with bb plugin config when the section refreshes", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "de");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(label()).toBe("Einstellungen");
+
+    server.stored = `{"de": {"Settings": "Optionen"}}`;
+    await runtime.refreshStatus();
+    expect(label()).toBe("Optionen");
+  });
+
+  it("restores the English originals on unmount", async () => {
+    fakeServer(`{"ru": {"Settings": "Опции"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    const stop = runtime.mount();
+    await settle();
+    expect(label()).toBe("Опции");
+    stop();
+    expect(label()).toBe("Settings");
+  });
+});
+
+describe("user dictionary and a late server answer", () => {
+  it("does not let a status read from before a save undo it", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    let answer!: () => void;
+    server.gate = new Promise((resolve) => (answer = resolve));
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Опции"}}`, "")).toEqual({ ok: true });
+    expect(label()).toBe("Опции");
+    // The status read started on mount answers only now, with the text before the save.
+    server.stored = "";
+    answer();
+    await settle();
+    expect(label()).toBe("Опции");
+  });
+});
+
+describe("user dictionary edge cases", () => {
+  it("drops a status answer older than one already applied", async () => {
+    const server = fakeServer(`{"ru": {"Settings": "Старое"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    let answerFirst!: () => void;
+    server.gates = [new Promise((resolve) => (answerFirst = resolve)), Promise.resolve()];
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(runtime.isUserDictionaryLoaded()).toBe(false);
+
+    server.stored = `{"ru": {"Settings": "Новое"}}`;
+    await runtime.refreshStatus();
+    expect(label()).toBe("Новое");
+    expect(runtime.isUserDictionaryLoaded()).toBe(true);
+
+    answerFirst();
+    await settle();
+    expect(label()).toBe("Новое");
+    expect(window.localStorage.getItem("bb-plugin-i18n:user-dictionary")).toBe(
+      `{"ru": {"Settings": "Новое"}}`,
+    );
+  });
+
+  it("refuses a save whose base is stale and shows what was saved meanwhile", async () => {
+    const server = fakeServer(`{"ru": {"Settings": "Чужое"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    const outcome = await runtime.saveUserDictionary(`{"de": {"Settings": "Optionen"}}`, "");
+    expect(outcome).toMatchObject({ ok: false, conflict: true });
+    expect(server.stored).toBe(`{"ru": {"Settings": "Чужое"}}`);
+    expect(label()).toBe("Чужое");
+  });
+
+  it("picks up a change from elsewhere when the window gets focus back", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "de");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    server.stored = `{"de": {"Settings": "Optionen"}}`;
+    window.dispatchEvent(new Event("focus"));
+    await settle();
+    expect(label()).toBe("Optionen");
+  });
+
+  it("keeps the active language when localStorage is unavailable", async () => {
+    fakeServer("");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    runtime.setPreference("de");
+    expect(label()).toBe("Einstellungen");
+
+    const getItem = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("denied");
+    });
+    try {
+      expect(await runtime.saveUserDictionary(`{"de": {"Settings": "Optionen"}}`, "")).toEqual({ ok: true });
+      expect(runtime.getActiveLocale()).toBe("de");
+      expect(label()).toBe("Optionen");
+    } finally {
+      getItem.mockRestore();
+    }
+  });
+
+  it("translates bb's own form field of the setting in every language", async () => {
+    const en = messagesFor(null);
+    document.body.innerHTML = `<label>${en.ownLabel}</label><p>${en.ownSettingDescription}</p>`;
+    fakeServer("");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    for (const code of LOCALES) {
+      runtime.setPreference(code);
+      expect(document.querySelector("label")?.textContent).toBe(messagesFor(code).ownLabel);
+      expect(document.querySelector("p")?.textContent).toBe(messagesFor(code).ownSettingDescription);
+      expect(messagesFor(code).ownSettingDescription).toContain(sectionTitle(code));
+    }
   });
 });

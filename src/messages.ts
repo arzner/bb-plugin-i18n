@@ -8,6 +8,7 @@
 
 import type { Locale } from "./locale.js";
 import { pluralize } from "./plural.js";
+import type { UserDictionaryProblem } from "./user-dictionary.js";
 
 export type UiLocale = Locale | "en";
 
@@ -56,6 +57,35 @@ export interface Messages {
   notNow: string;
   /** bb stopped answering about a running update. */
   updateLost: string;
+  /** The user dictionary editor: the user's own translations. */
+  ownLabel: string;
+  ownHint: string;
+  ownSave: string;
+  ownSaved: string;
+  /** How many of the user's entries the active language uses. */
+  ownInUse: (count: number, language: string) => string;
+  /** Language codes in the user dictionary that have no dictionary yet. */
+  ownWaiting: (codes: string) => string;
+  /** The stored text has problems, so none of it applies. */
+  ownStoredIgnored: string;
+  ownSaveFailed: (error: string) => string;
+  /** The saved text changed elsewhere since the draft started. */
+  ownConflict: string;
+  ownDiscard: string;
+  /**
+   * bb's own form field of the setting `userDictionary`: its label is
+   * `ownLabel`, this its description. The English one is the descriptor's.
+   */
+  ownSettingDescription: string;
+  /** Problems of the user dictionary's text (see user-dictionary.ts). */
+  problemSyntax: (detail: string) => string;
+  problemTooLong: (max: number) => string;
+  /** The text, or the value of `locale`, is not an object. */
+  problemShape: (locale?: string) => string;
+  problemLocale: (code: string) => string;
+  problemKey: (locale: string) => string;
+  problemValue: (locale: string, key: string) => string;
+  problemDuplicate: (locale: string, key: string) => string;
 }
 
 const en: Messages = {
@@ -98,6 +128,32 @@ const en: Messages = {
   notNow: "Not now",
   updateLost:
     "No answer from bb about the update; it may still be running. Reopen this page to see the result.",
+  ownLabel: "Your own translations",
+  ownHint:
+    "JSON by language code: English text → your translation. Your entries win over the dictionary; a translation equal to the English text keeps that label English. Applies right away.",
+  ownSave: "Save",
+  ownSaved: "Your translations are saved",
+  ownInUse: (count, language) =>
+    `In use (${language}): ${pluralize("en", count, { one: "entry", other: "entries" })}`,
+  ownWaiting: (codes) => `No dictionary for ${codes} yet; those entries wait for it.`,
+  ownStoredIgnored: "The saved translations have errors and are ignored until fixed.",
+  ownSaveFailed: (error) => `Not saved: ${error}`,
+  ownConflict:
+    "The saved translations changed elsewhere meanwhile. Save again to replace them with yours, or Discard to see them.",
+  ownDiscard: "Discard",
+  ownSettingDescription:
+    'JSON by language code, English text → your translation, e.g. {"de": {"Settings": "Optionen"}}. Your entries win over the dictionary; a translation equal to the English text keeps that label English. Easier to edit in the Language section of the settings.',
+  problemSyntax: (detail) => `Not valid JSON: ${detail}`,
+  problemTooLong: (max) => `Too long: at most ${max} characters.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `Expected an object such as {"de": {"Settings": "Optionen"}}.`
+      : `${locale}: expected an object of "English text": "translation" pairs.`,
+  problemLocale: (code) => `"${code}" is not a language code such as ru, de or zh-CN.`,
+  problemKey: (locale) => `${locale}: an English text is empty.`,
+  problemValue: (locale, key) =>
+    `${locale} → "${key}": the translation must be a non-empty string.`,
+  problemDuplicate: (locale, key) => `${locale} → "${key}" appears twice.`,
 };
 
 const ru: Messages = {
@@ -140,6 +196,32 @@ const ru: Messages = {
   notNow: "Не сейчас",
   updateLost:
     "bb не отвечает об обновлении; возможно, оно ещё идёт. Открой эту страницу снова, чтобы увидеть результат.",
+  ownLabel: "Свои переводы",
+  ownHint:
+    "JSON по кодам языков: английский текст → твой перевод. Твои записи важнее словаря; если перевод совпадает с английским текстом, подпись остаётся английской. Действует сразу.",
+  ownSave: "Сохранить",
+  ownSaved: "Свои переводы сохранены",
+  ownInUse: (count, language) =>
+    `Действуют (${language}): ${pluralize("ru", count, { one: "запись", few: "записи", many: "записей", other: "записи" })}`,
+  ownWaiting: (codes) => `Для ${codes} словаря пока нет; эти записи подождут его.`,
+  ownStoredIgnored: "В сохранённых переводах есть ошибки, поэтому они не применяются.",
+  ownSaveFailed: (error) => `Не сохранено: ${error}`,
+  ownConflict:
+    "Сохранённые переводы тем временем изменились в другом месте. Сохрани ещё раз, чтобы заменить их своими, или нажми «Отменить», чтобы их увидеть.",
+  ownDiscard: "Отменить",
+  ownSettingDescription:
+    'JSON по кодам языков: английский текст → твой перевод, например {"ru": {"Settings": "Опции"}}. Твои записи важнее словаря; перевод, совпадающий с английским текстом, оставляет подпись английской. Удобнее править в разделе «Язык · Language» настроек.',
+  problemSyntax: (detail) => `Это не JSON: ${detail}`,
+  problemTooLong: (max) => `Слишком длинно: не больше ${max} символов.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `Нужен объект вида {"ru": {"Settings": "Настройки"}}.`
+      : `${locale}: нужен объект из пар "английский текст": "перевод".`,
+  problemLocale: (code) => `«${code}» — не код языка вроде ru, de или zh-CN.`,
+  problemKey: (locale) => `${locale}: пустой английский текст.`,
+  problemValue: (locale, key) =>
+    `${locale} → «${key}»: перевод должен быть непустой строкой.`,
+  problemDuplicate: (locale, key) => `${locale} → «${key}» встречается дважды.`,
 };
 
 const de: Messages = {
@@ -182,6 +264,34 @@ const de: Messages = {
   notNow: "Nicht jetzt",
   updateLost:
     "bb meldet nichts mehr zum Update; es läuft vielleicht noch. Öffne diese Seite erneut, um das Ergebnis zu sehen.",
+  ownLabel: "Eigene Übersetzungen",
+  ownHint:
+    "JSON nach Sprachcode: englischer Text → deine Übersetzung. Deine Einträge haben Vorrang vor dem Wörterbuch; ist die Übersetzung gleich dem englischen Text, bleibt die Beschriftung englisch. Wirkt sofort.",
+  ownSave: "Speichern",
+  ownSaved: "Eigene Übersetzungen gespeichert",
+  ownInUse: (count, language) =>
+    `Aktiv (${language}): ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
+  ownWaiting: (codes) =>
+    `Für ${codes} gibt es noch kein Wörterbuch; diese Einträge warten darauf.`,
+  ownStoredIgnored:
+    "Die gespeicherten Übersetzungen enthalten Fehler und bleiben unwirksam, bis sie behoben sind.",
+  ownSaveFailed: (error) => `Nicht gespeichert: ${error}`,
+  ownConflict:
+    "Die gespeicherten Übersetzungen wurden inzwischen anderswo geändert. Speichere erneut, um sie durch deine zu ersetzen, oder wähle „Verwerfen“, um sie zu sehen.",
+  ownDiscard: "Verwerfen",
+  ownSettingDescription:
+    'JSON nach Sprachcode: englischer Text → deine Übersetzung, z. B. {"de": {"Settings": "Optionen"}}. Deine Einträge haben Vorrang vor dem Wörterbuch; ist die Übersetzung gleich dem englischen Text, bleibt die Beschriftung englisch. Bequemer zu bearbeiten im Abschnitt „Sprache · Language“ der Einstellungen.',
+  problemSyntax: (detail) => `Kein gültiges JSON: ${detail}`,
+  problemTooLong: (max) => `Zu lang: höchstens ${max} Zeichen.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `Erwartet wird ein Objekt wie {"de": {"Settings": "Optionen"}}.`
+      : `${locale}: Erwartet wird ein Objekt aus Paaren "englischer Text": "Übersetzung".`,
+  problemLocale: (code) => `„${code}“ ist kein Sprachcode wie ru, de oder zh-CN.`,
+  problemKey: (locale) => `${locale}: Ein englischer Text ist leer.`,
+  problemValue: (locale, key) =>
+    `${locale} → „${key}“: Die Übersetzung muss ein nicht leerer Text sein.`,
+  problemDuplicate: (locale, key) => `${locale} → „${key}“ kommt doppelt vor.`,
 };
 
 /**
@@ -227,6 +337,30 @@ const zhCN: Messages = {
   confirmUpdate: (version) => `更新至 ${version}？`,
   notNow: "暂不",
   updateLost: "bb 未返回更新状态，更新可能仍在进行。请重新打开此页面查看结果。",
+  ownLabel: "自定义翻译",
+  ownHint:
+    "按语言代码组织的 JSON：英文文本 → 你的译文。你的条目优先于词典；译文与英文文本相同时，该标签保持英文。立即生效。",
+  ownSave: "保存",
+  ownSaved: "自定义翻译已保存",
+  ownInUse: (count, language) =>
+    `已生效（${language}）：${pluralize("zh-CN", count, { other: "条" })}`,
+  ownWaiting: (codes) => `${codes} 暂无词典，这些条目将在词典推出后生效。`,
+  ownStoredIgnored: "已保存的翻译有错误，修正前不会生效。",
+  ownSaveFailed: (error) => `未保存：${error}`,
+  ownConflict: "已保存的翻译已在别处被修改。再次保存将用你的内容替换它们，或点击“放弃”查看它们。",
+  ownDiscard: "放弃",
+  ownSettingDescription:
+    '按语言代码组织的 JSON：英文文本 → 你的译文，例如 {"zh-CN": {"Settings": "设定"}}。你的条目优先于词典；译文与英文文本相同时，该标签保持英文。在设置的“语言 · Language”部分编辑更方便。',
+  problemSyntax: (detail) => `不是有效的 JSON：${detail}`,
+  problemTooLong: (max) => `太长：最多 ${max} 个字符。`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `应为对象，例如 {"zh-CN": {"Settings": "设置"}}。`
+      : `${locale}：应为由 "英文文本": "译文" 组成的对象。`,
+  problemLocale: (code) => `"${code}" 不是语言代码（如 ru、de、zh-CN）。`,
+  problemKey: (locale) => `${locale}：英文文本为空。`,
+  problemValue: (locale, key) => `${locale} → "${key}"：译文必须是非空字符串。`,
+  problemDuplicate: (locale, key) => `${locale} → "${key}" 出现了两次。`,
 };
 
 /**
@@ -274,6 +408,30 @@ const ja: Messages = {
   notNow: "後で",
   updateLost:
     "更新について bb から応答がありません。まだ実行中の可能性があります。結果を確認するには、このページを開き直してください。",
+  ownLabel: "独自の翻訳",
+  ownHint:
+    "言語コードごとの JSON：英語のテキスト → 独自の翻訳。独自の項目は辞書より優先されます。翻訳を英語のテキストと同じにすると、そのラベルは英語のままになります。すぐに反映されます。",
+  ownSave: "保存",
+  ownSaved: "独自の翻訳を保存しました",
+  ownInUse: (count, language) => `適用中（${language}）：${count}件`,
+  ownWaiting: (codes) => `${codes} の辞書はまだありません。これらの項目は辞書の追加後に適用されます。`,
+  ownStoredIgnored: "保存された翻訳にエラーがあるため、修正されるまで適用されません。",
+  ownSaveFailed: (error) => `保存されませんでした：${error}`,
+  ownConflict:
+    "保存された翻訳が他の場所で変更されました。もう一度保存すると独自の内容で置き換えます。「破棄」を押すと変更後の内容を表示します。",
+  ownDiscard: "破棄",
+  ownSettingDescription:
+    '言語コードごとの JSON：英語のテキスト → 独自の翻訳。例：{"ja": {"Settings": "環境設定"}}。独自の項目は辞書より優先されます。翻訳を英語のテキストと同じにすると、そのラベルは英語のままになります。設定の「言語 · Language」セクションのほうが編集しやすくなります。',
+  problemSyntax: (detail) => `有効な JSON ではありません：${detail}`,
+  problemTooLong: (max) => `長すぎます：最大${max}文字です。`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `{"ja": {"Settings": "設定"}} のようなオブジェクトが必要です。`
+      : `${locale}：「"英語のテキスト": "翻訳"」の組からなるオブジェクトが必要です。`,
+  problemLocale: (code) => `「${code}」は言語コード（ru、de、zh-CN など）ではありません。`,
+  problemKey: (locale) => `${locale}：英語のテキストが空です。`,
+  problemValue: (locale, key) => `${locale} → 「${key}」：翻訳は空でない文字列にしてください。`,
+  problemDuplicate: (locale, key) => `${locale} → 「${key}」が重複しています。`,
 };
 
 const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja };
@@ -296,4 +454,24 @@ export const SECTION_TITLE = "Language";
 export function sectionTitle(locale: Locale | null): string {
   const word = messagesFor(locale).languageWord;
   return word === SECTION_TITLE ? SECTION_TITLE : `${word} · ${SECTION_TITLE}`;
+}
+
+/** One problem of the user dictionary's text, worded in `t`'s language. */
+export function describeProblem(t: Messages, problem: UserDictionaryProblem): string {
+  switch (problem.kind) {
+    case "syntax":
+      return t.problemSyntax(problem.detail);
+    case "tooLong":
+      return t.problemTooLong(problem.max);
+    case "shape":
+      return t.problemShape(problem.locale);
+    case "locale":
+      return t.problemLocale(problem.locale);
+    case "key":
+      return t.problemKey(problem.locale);
+    case "value":
+      return t.problemValue(problem.locale, problem.key);
+    case "duplicate":
+      return t.problemDuplicate(problem.locale, problem.key);
+  }
 }

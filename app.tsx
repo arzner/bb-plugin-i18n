@@ -2,8 +2,9 @@
  * Frontend of the plugin.
  *
  * The content script mounts the translator into the app shell; the settings
- * section picks the language and shows the untranslated strings. React and the
- * SDK come from bb itself; `bb plugin build` bundles this file into dist/app.js.
+ * section picks the language, edits the user's own translations and shows the
+ * untranslated strings. React and the SDK come from bb itself;
+ * `bb plugin build` bundles this file into dist/app.js.
  */
 import { useCallback, useEffect, useState } from "react";
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
@@ -18,13 +19,18 @@ import {
   fetchMissing,
   getActiveLocale,
   getPreference,
+  getUserDictionaryText,
   isCollecting,
+  isUserDictionaryLoaded,
   mount,
+  refreshStatus,
+  saveUserDictionary,
   setPreference,
   stats,
   subscribe,
   type MissingRow,
 } from "./src/runtime";
+import { UserDictionaryEditor } from "./src/user-dictionary-editor";
 import { HAS_UPDATE_API, VersionLine } from "./src/version-line";
 
 /**
@@ -44,6 +50,9 @@ function useTranslatorState(): void {
   }, []);
 }
 
+/** How often the open settings section reads the saved user dictionary. */
+const USER_DICTIONARY_POLL_MS = 5000;
+
 const PREFERENCES: readonly LanguagePreference[] = ["auto", ...LOCALES, "off"];
 
 function SettingsSection() {
@@ -58,6 +67,14 @@ function SettingsSection() {
 
   // Rows belong to one language; a switch makes them stale.
   useEffect(() => setRows(null), [active]);
+
+  // The user dictionary may change elsewhere: bb's own form field of the
+  // setting on this page, `bb plugin config`, another window.
+  useEffect(() => {
+    void refreshStatus();
+    const timer = setInterval(() => void refreshStatus(), USER_DICTIONARY_POLL_MS);
+    return () => clearInterval(timer);
+  }, []);
 
   const label = (option: LanguagePreference): string =>
     option === "auto" ? t.auto : option === "off" ? t.off : NATIVE_NAMES[option];
@@ -113,6 +130,21 @@ function SettingsSection() {
       <p className="text-muted-foreground">{t.scopeNote}</p>
 
       {HAS_UPDATE_API ? <VersionLine t={t} /> : null}
+
+      <UserDictionaryEditor
+        t={t}
+        active={active}
+        saved={getUserDictionaryText()}
+        loaded={isUserDictionaryLoaded()}
+        onSave={async (text, base) => {
+          const outcome = await saveUserDictionary(text, base);
+          if (outcome.ok) {
+            toast.success(messagesFor(getActiveLocale()).ownSaved);
+            return null;
+          }
+          return { conflict: outcome.conflict, error: outcome.error };
+        }}
+      />
 
       {active === null ? null : (
         <div className="space-y-2">
