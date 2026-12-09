@@ -29,9 +29,9 @@
  *
  * Takes the options of tools/livecheck.mjs except --base, --bb-app and --keep,
  * which need the host; --out defaults to livecheck-report-docker. Exit code:
- * the one of the check (0 complete, 1 not everything checked); 2 when Docker
- * is not usable or the image does not build; 137 when the container ran out
- * of memory.
+ * the one of the check (0 complete, 1 not everything checked); 2 for a wrong
+ * option, when Docker is not usable or the image does not build; 137 when
+ * the container ran out of memory.
  *
  * Docker must be reachable for the current user, so run it outside a command
  * sandbox.
@@ -88,7 +88,14 @@ export function plan(argv, { cwd = process.cwd(), meta } = {}) {
     args.push("--shots", "/shots");
   }
   if (values.locale) args.push("--locale", values.locale);
-  if (values.port) args.push("--port", values.port);
+  if (values.port) {
+    // The container rejects 38886-38887 even on its own loopback.
+    const port = Number(values.port);
+    if ([port, port + 1].some((used) => used === 38886 || used === 38887)) {
+      throw new Error(`--port ${values.port}: 38886 and 38887 belong to the bb you work in`);
+    }
+    args.push("--port", values.port);
+  }
   // After "--", so that a route can never be read as an option inside.
   if (positionals.length) args.push("--", ...positionals);
   return {
@@ -155,7 +162,14 @@ function containerUser() {
 async function main() {
   const log = (...parts) => console.log("[livecheck-docker]", ...parts);
   const meta = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
-  const planned = plan(process.argv.slice(2), { meta });
+  let planned;
+  try {
+    planned = plan(process.argv.slice(2), { meta });
+  } catch (error) {
+    console.error(`[livecheck-docker] ${error.message}`);
+    process.exitCode = 2;
+    return;
+  }
 
   try {
     execFileSync("docker", ["version", "--format", "{{.Server.Version}}"], { stdio: "pipe" });
@@ -184,7 +198,8 @@ async function main() {
     image = readFileSync(iidfile, "utf8").trim();
   } catch {
     console.error(`[livecheck-docker] building ${planned.tag} failed; see the output above`);
-    process.exit(2);
+    process.exitCode = 2;
+    return;
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

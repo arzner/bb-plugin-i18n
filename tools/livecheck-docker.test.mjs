@@ -66,6 +66,13 @@ describe("plan", () => {
     expect(() => plan(["--keep"], { meta })).toThrow(/--keep/);
   });
 
+  it("refuses a port that collides with the working bb's ports", () => {
+    expect(() => plan(["--port", "38886"], { meta })).toThrow(/38886/);
+    expect(() => plan(["--port", "38887"], { meta })).toThrow(/38886/);
+    expect(() => plan(["--port", "38885"], { meta })).toThrow(/38886/);
+    expect(plan(["--port", "40886"], { meta }).args).toContain("40886");
+  });
+
   it("refuses a version that is not one", () => {
     expect(() => plan(["--bb-version", "latest"], { meta })).toThrow(/invalid bb version/);
     expect(() => plan([], { meta: {} })).toThrow(/invalid bb version/);

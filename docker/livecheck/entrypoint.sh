@@ -25,12 +25,14 @@ gid="${LIVECHECK_GID:?}"
 #    than 127.0.0.1). Nothing below sends a packet to the host.
 #
 #    a. The bb you work in, at whatever address the container might reach it:
-#       outgoing TCP to its ports (38886, host daemon 38887) is rejected, for
-#       IPv4 and IPv6. The throwaway bb uses 39886, so nothing else needs them.
+#       outgoing TCP to its ports (38886, host daemon 38887) is rejected. The
+#       IPv6 rules go in whenever the kernel has IPv6, even with no address
+#       yet, so an address that comes later is covered too. The throwaway bb
+#       uses 39886, so nothing else needs these ports.
 iptables -A OUTPUT -p tcp --dport 38886:38887 -j REJECT --reject-with tcp-reset
 ipv6=0
-if [ -n "$(ip -6 -o addr show | awk '$2 != "lo"')" ]; then ipv6=1; fi
-if [ "$ipv6" = 1 ]; then
+if [ -e /proc/net/if_inet6 ]; then
+  ipv6=1
   ip6tables -A OUTPUT -p tcp --dport 38886:38887 -j REJECT --reject-with tcp-reset
   # Link-local addresses of the host are reachable on the bridge without a route.
   ip6tables -A OUTPUT -d fe80::/10 -p tcp -j REJECT --reject-with tcp-reset
@@ -52,29 +54,47 @@ done
 [ "${#blocked[@]}" -gt 0 ] || fail "no host address to block"
 
 #    c. Check both without contacting the host: the kernel must refuse a route
-#       to every host address, and the port rule must stop a connection to a
-#       listener on 38886 inside the container (it applies to loopback too).
+#       to every host address, and a connection to a listener on 38886 and
+#       38887 inside the container must be refused (the rules apply to
+#       loopback too), over IPv4 and, where the loopback has it, IPv6.
 for addr in "${blocked[@]}"; do
   if answer="$(ip route get "$addr" 2>&1)"; then fail "the host is routable at $addr: $answer"; fi
   case "$answer" in *"No route to host"* | *unreachable*) ;; *) fail "unexpected route to $addr: $answer" ;; esac
 done
-node --input-type=module <<'EOF'
+node --input-type=module - "$ipv6" <<'EOF'
 const { createServer, connect } = await import("node:net");
-const server = createServer().listen(38886, "127.0.0.1");
-await new Promise((resolve) => server.on("listening", resolve));
-const outcome = await new Promise((resolve) => {
-  const socket = connect({ host: "127.0.0.1", port: 38886, timeout: 3000 });
-  const done = (value) => {
-    socket.destroy();
-    resolve(value);
-  };
-  socket.on("connect", () => done("connected"));
-  socket.on("timeout", () => done("timeout"));
-  socket.on("error", (error) => done(error.code));
-});
-server.close();
-if (outcome === "connected") {
-  console.error("[livecheck-docker] port 38886 is not blocked");
+const hosts = process.argv[2] === "1" ? ["127.0.0.1", "::1"] : ["127.0.0.1"];
+const failures = [];
+for (const host of hosts) {
+  for (const port of [38886, 38887]) {
+    const server = createServer();
+    const listening = await new Promise((resolve) => {
+      server.once("listening", () => resolve(true));
+      server.once("error", (error) => resolve(error.code));
+      server.listen(port, host);
+    });
+    // No IPv6 on the loopback: nothing in the container can use IPv6.
+    if (listening === "EADDRNOTAVAIL" && host === "::1") break;
+    if (listening !== true) {
+      failures.push(`${host}:${port} cannot listen (${listening})`);
+      continue;
+    }
+    const outcome = await new Promise((resolve) => {
+      const socket = connect({ host, port, timeout: 3000 });
+      const done = (value) => {
+        socket.destroy();
+        resolve(value);
+      };
+      socket.on("connect", () => done("connected"));
+      socket.on("timeout", () => done("timeout"));
+      socket.on("error", (error) => done(error.code));
+    });
+    server.close();
+    if (outcome !== "ECONNREFUSED") failures.push(`${host}:${port} ${outcome}`);
+  }
+}
+if (failures.length) {
+  console.error(`[livecheck-docker] ports of the working bb not blocked: ${failures.join(", ")}`);
   process.exit(1);
 }
 EOF
