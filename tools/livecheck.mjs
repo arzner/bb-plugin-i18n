@@ -522,8 +522,16 @@ async function prepareContext(context, code) {
         if (dictionary.get(before) === after) return true;
         const match = rule.exec(before);
         const base = match && dictionary.get(match[1]);
-        if (base && after.startsWith(base) && after.length - base.length <= match[2].length) return true;
-        return templatesBoth.some(([en, text]) => en.test(before) && text.test(after));
+        if (base) {
+          const wideMark = { ".": "。", ":": "：", "!": "！", "?": "？", "...": "…", "…": "…" }[match[2]];
+          if (after === base + match[2] || after === base + wideMark) return true;
+        }
+        // A template keeps the numbers of its text.
+        const numbers = (text) => (text.match(/\d[\d.,]*/g) ?? []).join(" ");
+        return (
+          numbers(before) === numbers(after) &&
+          templatesBoth.some(([en, text]) => en.test(before) && text.test(after))
+        );
       };
       // The English text of every node the plugin translated, with what the
       // plugin wrote over it: the clipped-label check puts the English back
@@ -614,9 +622,10 @@ function scan(page, unclipped = null) {
     }
     const clipped = [];
     const overflows = (element, style) => {
+      // Text a scroll container shows on scrolling is not clipped.
       const overflowX =
         element.scrollWidth > element.clientWidth + 1 &&
-        (style.overflow !== "visible" || style.textOverflow === "ellipsis");
+        (["hidden", "clip"].includes(style.overflowX) || style.textOverflow === "ellipsis");
       const overflowY =
         element.scrollHeight > element.clientHeight + 1 &&
         !["visible", "auto", "scroll"].includes(style.overflowY);
@@ -653,9 +662,17 @@ function scan(page, unclipped = null) {
       if (element.closest(protectedSelector)) continue;
       if (unclipped && element.closest(unclipped)) continue;
       let nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
-      if (!nodes.length) {
-        // A label whose text sits in child elements (<button><span>…</span>):
-        // the button's edge can cut it too. Only small labels, not layout.
+      if (!nodes.some((child) => /\p{L}/u.test(child.data))) {
+        // A label whose words sit in child elements (<button><span>…</span> →):
+        // the button's edge can cut them too. Only small labels, not layout,
+        // and only when something overflows at all.
+        if (
+          element.scrollWidth <= element.clientWidth + 1 &&
+          element.scrollHeight <= element.clientHeight + 1
+        ) {
+          continue;
+        }
+        nodes = [];
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         let child;
         while ((child = walker.nextNode()) && nodes.length <= 3) {
@@ -791,7 +808,9 @@ async function checkLocale(browser, code, threads, menuThread) {
             .catch(() => true);
           if (!opened) stuck += 1;
         }
-        if (stuck) problem(`${code} thread-${id}-expanded${suffix}: ${stuck} collapsed group(s) did not open`);
+        // Best effort, as on desktop: a toggle may stay collapsed on purpose
+        // (a disabled menu button), so this is a note, not a problem.
+        if (stuck) log(`${code} thread-${id}-expanded${suffix}: ${stuck} toggle(s) stayed collapsed`);
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`);
       }
