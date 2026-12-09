@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to load your bb account:",
+  "uk": "Не вдалося завантажити обліковий запис bb:"
+ },
+ {
+  "en": "Failed to merge pull request",
+  "uk": "Не вдалося злити пул-реквест"
+ },
+ {
+  "en": "Failed to move thread.",
+  "uk": "Не вдалося перемістити тред."
+ },
+ {
+  "en": "Failed to move threads.",
+  "uk": "Не вдалося перемістити треди."
+ },
+ {
+  "en": "Failed to remove section.",
+  "uk": "Не вдалося видалити розділ."
+ },
+ {
+  "en": "Failed to reorder pinned thread.",
+  "uk": "Не вдалося змінити порядок закріпленого треду."
+ },
+ {
+  "en": "Failed to unpin and move thread.",
+  "uk": "Не вдалося відкріпити й перемістити тред."
+ },
+ {
+  "en": "Failed to update notifications",
+  "uk": "Не вдалося оновити сповіщення"
+ },
+ {
+  "en": "Failed to update pull request",
+  "uk": "Не вдалося оновити пул-реквест"
+ },
+ {
+  "en": "File Editor",
+  "uk": "Редактор файлів"
+ },
+ {
+  "en": "File Viewers & Editors",
+  "uk": "Перегляд і редагування файлів"
+ },
+ {
+  "en": "File changed on disk, edits not saved.",
+  "uk": "Файл змінився на диску, правки не збережено."
+ },
+ {
+  "en": "Filename copied",
+  "uk": "Назву файлу скопійовано"
+ },
+ {
+  "en": "Files changed",
+  "uk": "Змінені файли"
+ },
+ {
+  "en": "Files left behind by deleted threads. BB cleans these up automatically while idle.",
+  "uk": "Файли, що лишилися після видалених тредів. BB очищає їх автоматично, коли простоює."
+ },
+ {
+  "en": "Filter development storage",
+  "uk": "Фільтрувати сховище розробки"
+ },
+ {
+  "en": "Filter files",
+  "uk": "Фільтрувати файли"
+ },
+ {
+  "en": "Filter files…",
+  "uk": "Фільтрувати файли…"
+ },
+ {
+  "en": "Filter — is:open assignee:@me label:bug, or plain text",
+  "uk": "Фільтр — is:open assignee:@me label:bug або звичайний текст"
+ },
+ {
+  "en": "Folder path",
+  "uk": "Шлях до теки"
+ },
+ {
+  "en": "Folder worktrees",
+  "uk": "Робочі дерева тек"
+ },
+ {
+  "en": "Folder worktrees:",
+  "uk": "Робочі дерева тек:"
+ },
+ {
+  "en": "Form fields",
+  "uk": "Поля форми"
+ },
+ {
+  "en": "Formatting",
+  "uk": "Форматування"
+ },
+ {
+  "en": "Forward",
+  "uk": "Вперед"
+ },
+ {
+  "en": "From a terminal:",
+  "uk": "З термінала:"
+ },
+ {
+  "en": "Get a new code",
+  "uk": "Отримати новий код"
+ },
+ {
+  "en": "Getting a sign-in code…",
+  "uk": "Отримання коду входу…"
+ },
+ {
+  "en": "Git status",
+  "uk": "Статус Git"
+ },
+ {
+  "en": "Git status, changed files and the Diff tab for each environment",
+  "uk": "Статус Git, змінені файли й вкладка «Диф» для кожного середовища"
+ },
+ {
+  "en": "Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches.",
+  "uk": "Робочі дерева Git твоїх проєктів, які створив не BB, наприклад додані агентами через git worktree add. Видалення зберігає їхні гілки."
+ },
+ {
+  "en": "GitHub",
+  "uk": ""
+ },
+ {
+  "en": "GitHub CLI not authenticated",
+  "uk": "GitHub CLI не автентифіковано"
+ },
+ {
+  "en": "GitHub CLI unavailable — retrying",
+  "uk": "GitHub CLI недоступний — повторна спроба"
+ },
+ {
+  "en": "GitHub Star",
+  "uk": "Зірка GitHub"
+ },
+ {
+  "en": "Give every thread without a project its own personal workspace on the machine",
+  "uk": "Дати кожному треду без проєкту власний особистий робочий простір на машині"
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "uk": "Дає bb приватну HTTPS-адресу у твоєму tailnet."
+ },
+ {
+  "en": "Goal",
+  "uk": "Ціль"
+ },
+ {
+  "en": "Goal blocked",
+  "uk": "Ціль заблоковано"
+ },
+ {
+  "en": "Goal paused",
+  "uk": "Ціль призупинено"
+ },
+ {
+  "en": "Goal usage limited",
+  "uk": "Ціль обмежено лімітом використання"
+ },
+ {
+  "en": "Gray",
+  "uk": "Сірий"
+ },
+ {
+  "en": "Groups",
+  "uk": "Групи"
+ },
+ {
+  "en": "Have a pairing code?",
+  "uk": "Маєш код сполучення?"
+ },
+ {
+  "en": "Heading",
+  "uk": "Заголовок"
+ },
+ {
+  "en": "Headless browser",
+  "uk": "Браузер без інтерфейсу"
+ },
+ {
+  "en": "Hide files",
+  "uk": "Приховати файли"
+ },
+ {
+  "en": "Hide from",
+  "uk": "Приховати з"
+ },
+ {
+  "en": "Hide from list",
+  "uk": "Приховати зі списку"
+ },
+ {
+  "en": "Hide from sidebar",
+  "uk": "Приховати з бічної панелі"
+ },
+ {
+  "en": "Hide source",
+  "uk": "Приховати вихідний код"
+ },
+ {
+  "en": "High risk",
+  "uk": "Високий ризик"
+ },
+ {
+  "en": "Host limits",
+  "uk": "Ліміти хостів"
+ },
+ {
+  "en": "Host unavailable",
+  "uk": "Хост недоступний"
+ },
+ {
+  "en": "Hosts",
+  "uk": "Хости"
+ },
+ {
+  "en": "How the list groups threads: by project, chronologically with custom sections, or by machine.",
+  "uk": "Як список групує треди: за проєктами, хронологічно з власними розділами або за машинами."
+ },
+ {
+  "en": "Icons on the left edge",
+  "uk": "Значки біля лівого краю"
+ },
+ {
+  "en": "Idle",
+  "uk": "Простоює"
+ },
+ {
+  "en": "Images",
+  "uk": "Образи"
+ },
+ {
+  "en": "Importance",
+  "uk": "Важливість"
+ },
+ {
+  "en": "In Progress",
+  "uk": "У роботі"
+ },
+ {
+  "en": "In Review",
+  "uk": "На рев’ю"
+ },
+ {
+  "en": "In another project",
+  "uk": "В іншому проєкті"
+ },
+ {
+  "en": "Include hosts added in the future. Only macOS and Windows hosts are supported.",
+  "uk": "Включати хости, додані в майбутньому. Підтримуються лише хости macOS і Windows."
+ },
+ {
+  "en": "Indigo",
+  "uk": "Індиго"
+ },
+ {
+  "en": "Inline code",
+  "uk": "Вбудований код"
+ },
+ {
+  "en": "Inline visualization page",
+  "uk": "Сторінка вбудованої візуалізації"
+ },
+ {
+  "en": "Inline visualizations",
+  "uk": "Вбудовані візуалізації"
+ },
+ {
+  "en": "Insert",
+  "uk": "Вставити"
+ },
+ {
+  "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
+  "uk": "Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди."
+ },
+ {
+  "en": "Install Tailscale",
+  "uk": "Встановити Tailscale"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "uk": "Встанови Tailscale на машині, де працює цей сервер bb, а потім увійди."
+ },
+ {
+  "en": "Instructions",
+  "uk": "Інструкції"
+ },
+ {
+  "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+  "uk": "Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML."
+ },
+ {
+  "en": "Invalid task link. Expected a task key like TSK-4.",
+  "uk": "Неприпустиме посилання на завдання. Очікувався ключ завдання на кшталт TSK-4."
+ },
+ {
+  "en": "Issue created",
+  "uk": "Задачу створено"
+ },
+ {
+  "en": "Issues",
+  "uk": "Задачі"
+ },
+ {
+  "en": "It is locked, which usually means a tool or agent still relies on it.",
+  "uk": "Воно заблоковане, що зазвичай означає, що інструмент чи агент досі на нього покладається."
+ },
+ {
+  "en": "It is no longer a worktree of this repository",
+  "uk": "Воно більше не є робочим деревом цього репозиторію"
+ },
+ {
+  "en": "Italic",
+  "uk": "Курсив"
+ },
+ {
+  "en": "Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.",
+  "uk": "Його коміти, що не належать жодній гілці чи тегу, стають недосяжними, і git видалить їх під час пізнішого очищення."
+ },
+ {
+  "en": "Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone.",
+  "uk": "Його сервер розробки працює. BB зупинить його, а потім видалить його базу даних, журнали й файли тредів. Робоча копія вихідного коду лишається. Цю дію не можна скасувати."
+ },
+ {
+  "en": "Its uncommitted and untracked changes are deleted.",
+  "uk": "Його незакомічені й невідстежувані зміни буде видалено."
+ },
+ {
+  "en": "Keep Awake",
+  "uk": "Не засинати"
+ },
+ {
+  "en": "Keep disk version",
+  "uk": "Залишити версію з диска"
+ },
+ {
+  "en": "Keep mine",
+  "uk": "Залишити мою"
+ },
+ {
+  "en": "Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac.",
+  "uk": "Не давати вибраним Mac засинати, поки працює bb. Якщо закрити кришку або вибрати «Сон», Mac усе одно засне."
+ },
+ {
+  "en": "Keep this message in the queue until you send it manually.",
+  "uk": "Тримати це повідомлення в черзі, доки ти не надішлеш його вручну."
+ },
+ {
+  "en": "Keeps selected macOS and Windows hosts awake while bb is running.",
+  "uk": "Не дає вибраним хостам macOS і Windows засинати, поки працює bb."
+ },
+ {
+  "en": "Kept because a program is still running in this folder",
+  "uk": "Залишено, бо в цій теці ще працює програма"
+ },
+ {
+  "en": "Kept because this machine’s BB can’t check for running programs yet; update BB on this machine",
+  "uk": "Залишено, бо BB на цій машині ще не вміє перевіряти запущені програми; онови BB на цій машині"
+ },
+ {
+  "en": "Kind",
+  "uk": "Вид"
+ },
+ {
+  "en": "Label name",
+  "uk": "Назва мітки"
+ },
+ {
+  "en": "Labeled rows above the thread list",
+  "uk": "Підписані рядки над списком тредів"
+ },
+ {
+  "en": "Labels",
+  "uk": "Мітки"
+ },
+ {
+  "en": "Labels, agent presets, and folders.",
+  "uk": "Мітки, пресети агентів і теки."
+ },
+ {
+  "en": "Large",
+  "uk": "Великий"
+ },
+ {
+  "en": "Large archived files deleted",
+  "uk": "Великі файли архіву видалено"
+ },
+ {
+  "en": "Large files in archived threads",
+  "uk": "Великі файли в архівованих тредах"
+ },
+ {
+  "en": "Large-file cleanup started in the background.",
+  "uk": "Очищення великих файлів запущено у фоні."
+ },
+ {
+  "en": "Latest responding agent can’t be notified",
+  "uk": "Агента, що відповів останнім, не можна сповістити"
+ },
+ {
+  "en": "Leave a comment…",
+  "uk": "Залиш коментар…"
+ },
+ {
+  "en": "Leave a comment… @-mention tasks and threads to link them",
+  "uk": "Залиш коментар… Згадай через @ завдання й треди, щоб пов’язати їх"
+ },
+ {
+  "en": "Leave blank for no overall limit. Use 0 to pause new work.",
+  "uk": "Залиш порожнім, щоб не мати загального ліміту. 0 призупиняє нову роботу."
+ },
+ {
+  "en": "Left over from a BB environment that was removed",
+  "uk": "Залишилося від середовища BB, яке прибрали"
+ },
+ {
+  "en": "Leftover worktree cleanup finished",
+  "uk": "Очищення залишкових робочих дерев завершено"
+ },
+ {
+  "en": "Leftover worktrees",
+  "uk": "Залишкові робочі дерева"
+ },
+ {
+  "en": "Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions.",
+  "uk": "Дозволь BB керувати вбудованим браузером і браузерами на під’єднаних машинах, із вбудованим переглядом для сеансів без інтерфейсу."
+ },
+ {
+  "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
+  "uk": "Дозволяє будь-якому провайдерові ставити користувачу запитання з варіантами відповідей, як це нативно робить AskUserQuestion у Claude Code."
+ },
+ {
+  "en": "Limited by a parent thread",
+  "uk": "Обмежено батьківським тредом"
+ },
+ {
+  "en": "Limited by an ancestor thread",
+  "uk": "Обмежено тредом-предком"
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "uk": "Ліміти скинулися після останнього оновлення."
+ },
+ {
+  "en": "Link a bb project…",
+  "uk": "Пов’язати з проєктом bb…"
+ },
+ {
+  "en": "Linked bb project",
+  "uk": "Пов’язаний проєкт bb"
+ },
+ {
+  "en": "Linked threads",
+  "uk": "Пов’язані треди"
+ },
+ {
+  "en": "List",
+  "uk": "Список"
+ },
+ {
+  "en": "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.",
+  "uk": "Показувати треди з позначкою непрочитаного над іншими, зберігаючи вибране сортування в кожній групі. Відкритий тред лишається на місці, доки не відкриєш інший."
+ },
+ {
+  "en": "Live",
+  "uk": "Наживо"
+ },
+ {
+  "en": "Load more archived threads",
+  "uk": "Завантажити ще архівовані треди"
+ },
+ {
+  "en": "Loading PDF…",
+  "uk": "Завантаження PDF…"
+ },
+ {
+  "en": "Loading browser preview",
+  "uk": "Завантаження перегляду браузера"
+ },
+ {
+  "en": "Loading document",
+  "uk": "Завантаження документа"
+ },
+ {
+  "en": "Loading files…",
+  "uk": "Завантаження файлів…"
+ },
+ {
+  "en": "Loading hosts…",
+  "uk": "Завантаження хостів…"
+ },
+ {
+  "en": "Loading launch options…",
+  "uk": "Завантаження параметрів запуску…"
+ },
+ {
+  "en": "Loading limits…",
+  "uk": "Завантаження лімітів…"
+ },
+ {
+  "en": "Loading memories…",
+  "uk": "Завантаження спогадів…"
+ },
+ {
+  "en": "Loading prompts timed out. Try again.",
+  "uk": "Час завантаження промптів минув. Спробуй ще раз."
+ },
+ {
+  "en": "Loading servers",
+  "uk": "Завантаження серверів"
+ },
+ {
+  "en": "Loading storage",
+  "uk": "Завантаження сховища"
+ },
+ {
+  "en": "Loading the registry…",
+  "uk": "Завантаження реєстру…"
+ },
+ {
+  "en": "Loading usage…",
+  "uk": "Завантаження використання…"
+ },
+ {
+  "en": "Loading vaults…",
+  "uk": "Завантаження сховищ…"
+ },
+ {
+  "en": "Loading worktrees...",
+  "uk": "Завантаження робочих дерев..."
+ },
+ {
+  "en": "MCP server",
+  "uk": "MCP-сервер"
+ },
+ {
+  "en": "MCP server · tool call approval",
+  "uk": "MCP-сервер · схвалення виклику інструмента"
+ },
+ {
+  "en": "MERGED",
+  "uk": "ЗЛИТО"
+ },
+ {
+  "en": "Machine ids whose rows are collapsed.",
+  "uk": "ID машин, рядки яких згорнуто."
+ },
+ {
+  "en": "Machine storage",
+  "uk": "Сховище машини"
+ },
+ {
+  "en": "Make sure no agent is still working in them. This can’t be undone.",
+  "uk": "Переконайся, що в них більше не працює жоден агент. Цю дію не можна скасувати."
+ },
+ {
+  "en": "Manage",
+  "uk": "Керувати"
+ },
+ {
+  "en": "Manual install",
+  "uk": "Ручне встановлення"
+ },
+ {
+  "en": "Mark ready",
+  "uk": "Позначити готовим"
+ },
+ {
+  "en": "Mark ready for review",
+  "uk": "Позначити готовим до рев’ю"
+ },
+ {
+  "en": "Marking pull request ready",
+  "uk": "Позначення пул-реквесту готовим"
+ },
+ {
+  "en": "Marking...",
+  "uk": "Позначення..."
+ },
+ {
+  "en": "Memory",
+  "uk": "Пам’ять"
+ },
+ {
+  "en": "Memory & Context",
+  "uk": "Пам’ять і контекст"
+ },
+ {
+  "en": "Memory (MiB)",
+  "uk": "Пам’ять (МіБ)"
+ },
+ {
+  "en": "Memory details",
+  "uk": "Подробиці пам’яті"
+ },
+ {
+  "en": "Memory importance",
+  "uk": "Важливість спогаду"
+ },
+ {
+  "en": "Memory kind",
+  "uk": "Вид спогаду"
+ },
+ {
+  "en": "Memory summary",
+  "uk": "Короткий зміст спогаду"
+ },
+ {
+  "en": "Memory tags",
+  "uk": "Теги спогаду"
+ },
+ {
+  "en": "Mention a task or thread",
+  "uk": "Згадати завдання або тред"
+ },
+ {
+  "en": "Merge",
+  "uk": "Злиття"
+ },
+ {
+  "en": "Merge base",
+  "uk": "База злиття"
+ },
+ {
+  "en": "Merge pull request",
+  "uk": "Злити пул-реквест"
+ },
+ {
+  "en": "Merged",
+  "uk": "Злито"
+ },
+ {
+  "en": "Merging pull request",
+  "uk": "Злиття пул-реквесту"
+ },
+ {
+  "en": "Metadata",
+  "uk": "Метадані"
+ },
+ {
+  "en": "Modal image ID",
+  "uk": "ID образу Modal"
+ },
+ {
+  "en": "Modal sandbox options",
+  "uk": "Параметри пісочниці Modal"
+ },
+ {
+  "en": "Modified",
+  "uk": "Змінено"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "uk": "Переносити архівовані треди в холодне сховище"
+ },
+ {
+  "en": "Move to project",
+  "uk": "Перемістити в проєкт"
+ },
+ {
+  "en": "Move to project…",
+  "uk": "Перемістити в проєкт…"
+ },
+ {
+  "en": "Move to section",
+  "uk": "Перемістити в розділ"
+ },
+ {
+  "en": "Move to top level",
+  "uk": "Перемістити на верхній рівень"
+ },
+ {
+  "en": "Moving…",
+  "uk": "Перенесення…"
+ },
+ {
+  "en": "Muted",
+  "uk": "Без звуку"
+ },
+ {
+  "en": "Name",
+  "uk": "Назва"
+ },
+ {
+  "en": "Needs input only",
+  "uk": "Лише запити введення"
+ },
+ {
+  "en": "New annotation",
+  "uk": "Нова анотація"
+ },
+ {
+  "en": "New branch",
+  "uk": "Нова гілка"
+ },
+ {
+  "en": "New branch from:",
+  "uk": "Нова гілка від:"
+ },
+ {
+  "en": "New folder…",
+  "uk": "Нова тека…"
+ },
+ {
+  "en": "New issue",
+  "uk": "Нова задача"
+ },
+ {
+  "en": "New label",
+  "uk": "Нова мітка"
+ },
+ {
+  "en": "New note",
+  "uk": "Нова нотатка"
+ },
+ {
+  "en": "New preset",
+  "uk": "Новий пресет"
+ },
+ {
+  "en": "New section",
+  "uk": "Новий розділ"
+ },
+ {
+  "en": "New task",
+  "uk": "Нове завдання"
+ },
+ {
+  "en": "New worktree",
+  "uk": "Нове робоче дерево"
+ },
+ {
+  "en": "Next task",
+  "uk": "Наступне завдання"
+ },
+ {
+  "en": "Next week",
+  "uk": "Наступного тижня"
+ },
+ {
+  "en": "No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting.",
+  "uk": "Поки не відстежується жоден репозиторій GitHub. Створи проєкт BB, робоча копія якого має віддалений origin на GitHub, або додай репозиторії через налаштування плагіна extraRepos."
+ },
+ {
+  "en": "No accounts report usage yet. Configure accounts in the source plugin’s settings.",
+  "uk": "Жоден обліковий запис ще не повідомляє використання. Налаштуй облікові записи в налаштуваннях плагіна-джерела."
+ },
+ {
+  "en": "No activity yet.",
+  "uk": "Активності поки немає."
+ },
+ {
+  "en": "No agent matches that search.",
+  "uk": "Жоден агент не відповідає пошуку."
+ },
+ {
+  "en": "No agents to show.",
+  "uk": "Немає агентів для показу."
+ },
+ {
+  "en": "No agents working right now",
+  "uk": "Зараз не працює жоден агент"
+ },
+ {
+  "en": "No arguments",
+  "uk": "Без аргументів"
+ },
+ {
+  "en": "No assignable users",
+  "uk": "Немає користувачів, яких можна призначити"
+ },
+ {
+  "en": "No checks",
+  "uk": "Немає перевірок"
+ },
+ {
+  "en": "No due date",
+  "uk": "Без терміну"
+ },
+ {
+  "en": "No entries in this category.",
+  "uk": "У цій категорії немає записів."
+ },
+ {
+  "en": "No existing worktrees found.",
+  "uk": "Наявних робочих дерев не знайдено."
+ },
+ {
+  "en": "No files",
+  "uk": "Немає файлів"
+ },
+ {
+  "en": "No folder",
+  "uk": "Без теки"
+ },
+ {
+  "en": "No folders yet — create one from the New project dialog.",
+  "uk": "Тек поки немає — створи теку в діалозі нового проєкту."
+ },
+ {
+  "en": "No goal objective.",
+  "uk": "Ціль не задано."
+ },
+ {
+  "en": "No hosts available.",
+  "uk": "Немає доступних хостів."
+ },
+ {
+  "en": "No labels in repo",
+  "uk": "У репозиторії немає міток"
+ },
+ {
+  "en": "No labels in this project.",
+  "uk": "У цьому проєкті немає міток."
+ },
+ {
+  "en": "No labels yet.",
+  "uk": "Міток поки немає."
+ },
+ {
+  "en": "No local branches found.",
+  "uk": "Локальних гілок не знайдено."
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "uk": "Більше не тека Git-проєкту на цій машині; зніми позначку, щоб більше не створювати з неї робоче дерево"
+ },
+ {
+  "en": "No machine",
+  "uk": "Без машини"
+ },
+ {
+  "en": "No machines connected yet",
+  "uk": "Поки не під’єднано жодної машини"
+ },
+ {
+  "en": "No matching mentions",
+  "uk": "Згадок не знайдено"
+ },
+ {
+  "en": "No matching options.",
+  "uk": "Немає відповідних варіантів."
+ },
+ {
+  "en": "No matching projects.",
+  "uk": "Немає відповідних проєктів."
+ },
+ {
+  "en": "No matching thread in this BB",
+  "uk": "Немає відповідного треду в цьому BB"
+ },
+ {
+  "en": "No matching worktrees found.",
+  "uk": "Відповідних робочих дерев не знайдено."
+ },
+ {
+  "en": "No memories stored yet.",
+  "uk": "Спогадів поки немає."
+ },
+ {
+  "en": "No one assigned",
+  "uk": "Нікого не призначено"
+ },
+ {
+  "en": "No presets yet.",
+  "uk": "Пресетів поки немає."
+ },
+ {
+  "en": "No prior agent reply to notify",
+  "uk": "Немає попередньої відповіді агента, щоб сповістити"
+ },
+ {
+  "en": "No priority",
+  "uk": "Без пріоритету"
+ },
+ {
+  "en": "No projects with sources or managed worktrees on this machine.",
+  "uk": "На цій машині немає проєктів із джерелами чи керованими робочими деревами."
+ },
+ {
+  "en": "No projects yet",
+  "uk": "Проєктів поки немає"
+ },
+ {
+  "en": "No projects yet.",
+  "uk": "Проєктів поки немає."
+ },
+ {
+  "en": "No prompts found",
+  "uk": "Промптів не знайдено"
+ },
+ {
+  "en": "No providers report usage limits on this machine.",
+  "uk": "Жоден провайдер не повідомляє ліміти використання на цій машині."
+ },
+ {
+  "en": "No pull request is linked to this thread yet — pick one:",
+  "uk": "До цього треду ще не прив’язано пул-реквест — вибери один:"
+ },
+ {
+  "en": "No reviewers",
+  "uk": "Немає рецензентів"
+ },
+ {
+  "en": "No tasks match these filters",
+  "uk": "Немає завдань, що відповідають цим фільтрам"
+ },
+ {
+  "en": "No tasks yet",
+  "uk": "Завдань поки немає"
+ },
+ {
+  "en": "No thread files found in the last scan.",
+  "uk": "Під час останнього сканування файлів тредів не знайдено."
+ },
+ {
+  "en": "No usage limits reported for this plan.",
+  "uk": "Для цього тарифу немає даних про ліміти використання."
+ },
+ {
+  "en": "No usage sources available.",
+  "uk": "Немає доступних джерел даних про використання."
+ },
+ {
+  "en": "No workflow runs were found for this thread.",
+  "uk": "Для цього треду не знайдено запусків робочих процесів."
+ },
+ {
+  "en": "None yet",
+  "uk": "Поки немає"
+ },
+ {
+  "en": "Not claimed yet",
+  "uk": "Ще не зайнято"
+ },
+ {
+  "en": "Not linked",
+  "uk": "Не пов’язано"
+ },
+ {
+  "en": "Not set up",
+  "uk": "Не налаштовано"
+ },
+ {
+  "en": "Not started",
+  "uk": "Не почато"
+ },
+ {
+  "en": "Not used in",
+  "uk": ""
+ },
+ {
+  "en": "Notes",
+  "uk": "Нотатки"
+ },
+ {
+  "en": "Notes sidebar actions",
+  "uk": "Дії бічної панелі нотаток"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "uk": "У холодному сховищі поки нічого немає. Тут з’являються треди, перенесені політикою холодного сховища або командою bb storage cold-store."
+ },
+ {
+  "en": "Nothing moved yet",
+  "uk": "Поки нічого не перенесено"
+ },
+ {
+  "en": "Nothing to save",
+  "uk": "Нічого зберігати"
+ },
+ {
+  "en": "Nothing to schedule",
+  "uk": "Нічого планувати"
+ },
+ {
+  "en": "Notifications allowed. Your system notification settings also apply.",
+  "uk": "Сповіщення дозволено. Системні налаштування сповіщень також діють."
+ },
+ {
+  "en": "Notifications are blocked. Allow them in your browser or system notification settings, then return here.",
+  "uk": "Сповіщення заблоковано. Дозволь їх у налаштуваннях сповіщень браузера чи системи й повернися сюди."
+ },
+ {
+  "en": "Notifications for threads that need attention on mobile, web, and desktop",
+  "uk": "Сповіщення про треди, що потребують уваги, на мобільних, у вебі й на ПК"
+ },
+ {
+  "en": "Notifications unavailable",
+  "uk": "Сповіщення недоступні"
+ },
+ {
+  "en": "OPEN",
+  "uk": "ВІДКРИТО"
+ },
+ {
+  "en": "One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB.",
+  "uk": "Один пресет стає типовим; кілька додають вибір у поле введення. Без пресетів нові пісочниці резервують 1 CPU і 2 ГіБ."
+ },
+ {
+  "en": "One value cannot be represented safely in a dotenv assignment.",
+  "uk": "Одне значення не можна безпечно подати в присвоєнні dotenv."
+ },
+ {
+  "en": "Online machines",
+  "uk": "Машини в мережі"
+ },
+ {
+  "en": "Open DNS settings",
+  "uk": "Відкрити налаштування DNS"
+ },
+ {
+  "en": "Open Tasks",
+  "uk": "Відкрити завдання"
+ },
+ {
+  "en": "Open a notes folder from this machine or a connected host.",
+  "uk": "Відкрий теку нотаток із цієї машини або під’єднаного хоста."
+ },
+ {
+  "en": "Open a task card from a message to view it here.",
+  "uk": "Відкрий картку завдання з повідомлення, щоб переглянути її тут."
+ },
+ {
+  "en": "Open diff",
+  "uk": "Відкрити диф"
+ },
+ {
+  "en": "Open file externally",
+  "uk": "Відкрити файл у зовнішній програмі"
+ },
+ {
+  "en": "Open getbb.app",
+  "uk": "Відкрити getbb.app"
+ },
+ {
+  "en": "Open in Docs",
+  "uk": "Відкрити в «Документах»"
+ },
+ {
+  "en": "Open in right panel",
+  "uk": "Відкрити в правій панелі"
+ },
+ {
+  "en": "Open in sidebar",
+  "uk": "Відкрити на бічній панелі"
+ },
+ {
+  "en": "Open in tab",
+  "uk": "Відкрити у вкладці"
+ },
+ {
+  "en": "Open link again",
+  "uk": "Відкрити посилання ще раз"
+ },
+ {
+  "en": "Open machines",
+  "uk": "Відкрити машини"
+ },
+ {
+  "en": "Open on GitHub",
+  "uk": "Відкрити на GitHub"
+ },
+ {
+  "en": "Open on GitHub ↗",
+  "uk": "Відкрити на GitHub ↗"
+ },
+ {
+  "en": "Open thread",
+  "uk": "Відкрити тред"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "uk": "Відкрити налаштування робочих дерев, як-от готові робочі дерева"
+ },
+ {
+  "en": "Operation",
+  "uk": "Операція"
+ },
+ {
+  "en": "Optional. Linking a bb project enables dispatching to agents.",
+  "uk": "Необов’язково. Прив’язка проєкту bb дає змогу передавати завдання агентам."
+ },
+ {
+  "en": "Organize",
+  "uk": "Упорядкувати"
+ },
+ {
+  "en": "Orphan cleanup started in the background.",
+  "uk": "Очищення осиротілих файлів запущено у фоні."
+ },
+ {
+  "en": "Orphaned",
+  "uk": "Осиротілі"
+ },
+ {
+  "en": "Orphaned files deleted",
+  "uk": "Осиротілі файли видалено"
+ },
+ {
+  "en": "Orphaned storage",
+  "uk": "Осиротіле сховище"
+ },
+ {
+  "en": "Other instances",
+  "uk": "Інші екземпляри"
+ },
+ {
+  "en": "Other work",
+  "uk": "Інша робота"
+ },
+ {
+  "en": "Other worktrees",
+  "uk": "Інші робочі дерева"
+ },
+ {
+  "en": "Overall limit",
+  "uk": "Загальний ліміт"
+ },
+ {
+  "en": "Overall thread limit",
+  "uk": "Загальний ліміт тредів"
+ },
+ {
+  "en": "PDF viewer",
+  "uk": "Переглядач PDF"
+ },
+ {
+  "en": "PR unavailable",
+  "uk": "PR недоступний"
+ },
+ {
+  "en": "Pair",
+  "uk": "Сполучити"
+ },
+ {
+  "en": "Pairing code",
+  "uk": "Код сполучення"
+ },
+ {
+  "en": "Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped.",
+  "uk": "Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються."
+ },
+ {
+  "en": "Permanently, after this long in the archive.",
+  "uk": "Остаточно, після такого часу в архіві."
+ },
+ {
+  "en": "Permissions",
+  "uk": "Дозволи"
+ },
+ {
+  "en": "Personal",
+  "uk": "Особисте"
+ },
+ {
+  "en": "Personal workspace",
+  "uk": "Особистий робочий простір"
+ },
+ {
+  "en": "Phases",
+  "uk": "Фази"
+ },
+ {
+  "en": "Pi provider",
+  "uk": "Провайдер Pi"
+ },
+ {
+  "en": "Pinned",
+  "uk": "Закріплені"
+ },
+ {
+  "en": "Pinned memory",
+  "uk": "Закріплений спогад"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "uk": "Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються."
+ },
+ {
+  "en": "Pinned threads, custom sections, projects, machines, and nested threads.",
+  "uk": "Закріплені треди, власні розділи, проєкти, машини й вкладені треди."
+ },
+ {
+  "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
+  "uk": "Плануй і відстежуй роботу в BB, делегуй завдання агентам і тримай контекст завдань пов’язаним із робочими тредами."
+ },
+ {
+  "en": "Plugin Development",
+  "uk": "Розробка плагінів"
+ },
+ {
+  "en": "Plugin returned an unexpected createSideChat response.",
+  "uk": "Плагін повернув неочікувану відповідь createSideChat."
+ },
+ {
+  "en": "Plugins that ship with bb.",
+  "uk": "Плагіни, що постачаються з bb."
+ },
+ {
+  "en": "Posting…",
+  "uk": "Публікація…"
+ },
+ {
+  "en": "Prefix",
+  "uk": "Префікс"
+ },
+ {
+  "en": "Preset",
+  "uk": "Пресет"
+ },
+ {
+  "en": "Presets",
+  "uk": "Пресети"
+ },
+ {
+  "en": "Presets available when dispatching a task to an agent.",
+  "uk": "Пресети, доступні під час передачі завдання агенту."
+ },
+ {
+  "en": "Presets pick the provider, model, and guardrails for dispatched threads.",
+  "uk": "Пресети визначають провайдера, модель і обмеження для переданих тредів."
+ },
+ {
+  "en": "Prevent idle sleep",
+  "uk": "Не засинати під час простою"
+ },
+ {
+  "en": "Preview PDF files with the browser's built-in viewer.",
+  "uk": "Переглядай PDF-файли вбудованим переглядачем браузера."
+ },
+ {
+  "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",
+  "uk": "Переглядай і перевіряй теми bb на типових екранах застосунку, компонентах, накладках, токенах стилів і перевірках контрасту."
+ },
+ {
+  "en": "Previous task",
+  "uk": "Попереднє завдання"
+ },
+ {
+  "en": "Priority",
+  "uk": "Пріоритет"
+ },
+ {
+  "en": "Project checkout",
+  "uk": "Робоча копія проєкту"
+ },
+ {
+  "en": "Project default",
+  "uk": "Типово для проєкту"
+ },
+ {
+  "en": "Project ids whose rows are collapsed.",
+  "uk": "ID проєктів, рядки яких згорнуто."
+ },
+ {
+  "en": "Project name",
+  "uk": "Назва проєкту"
+ },
+ {
+  "en": "Project worktree counts on this machine",
+  "uk": "Кількість робочих дерев проєктів на цій машині"
+ },
+ {
+  "en": "Projects group tasks under a shared key prefix.",
+  "uk": "Проєкти групують завдання під спільним префіксом ключа."
+ },
+ {
+  "en": "Prompt Library",
+  "uk": "Бібліотека промптів"
+ },
+ {
+  "en": "Prompt actions",
+  "uk": "Дії з промптом"
+ },
+ {
+  "en": "Prompt preview",
+  "uk": "Перегляд промпту"
+ },
+ {
+  "en": "Prompt title",
+  "uk": "Назва промпту"
+ },
+ {
+  "en": "Prompts",
+  "uk": "Промпти"
+ },
+ {
+  "en": "Prompts…",
+  "uk": "Промпти…"
+ },
+ {
+  "en": "Properties",
+  "uk": "Властивості"
+ },
+ {
+  "en": "Proposed deletion",
+  "uk": "Запропоноване видалення"
+ },
+ {
+  "en": "Provider icons",
+  "uk": "Значки провайдерів"
+ },
+ {
+  "en": "Provider retry",
+  "uk": "Повтор у провайдера"
+ },
+ {
+  "en": "Provider usage",
+  "uk": "Використання провайдерів"
+ },
+ {
+  "en": "Provider usage could not be loaded.",
+  "uk": "Не вдалося завантажити використання провайдера."
+ },
+ {
+  "en": "Provider usage refresh failed",
+  "uk": "Не вдалося оновити використання провайдера"
+ },
+ {
+  "en": "Provider, model, and reasoning",
+  "uk": "Провайдер, модель і міркування"
+ },
+ {
+  "en": "Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin.",
+  "uk": "Стала пам’ять для агентів, незалежна від провайдера. Радимо вимкнути вбудовану пам’ять провайдера, коли користуєшся цим плагіном."
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "uk": "Публічно в інтернеті (Funnel увімкнено)"
+ },
+ {
+  "en": "Pull request",
+  "uk": "Пул-реквест"
+ },
+ {
+  "en": "Pull request actions",
+  "uk": "Дії з пул-реквестом"
+ },
+ {
+  "en": "Pull request was not merged",
+  "uk": "Пул-реквест не злито"
+ },
+ {
+  "en": "Pull request was not updated",
+  "uk": "Пул-реквест не оновлено"
+ },
+ {
+  "en": "Pull requests",
+  "uk": "Пул-реквести"
+ },
+ {
+  "en": "Push notifications",
+  "uk": "Push-сповіщення"
+ },
+ {
+  "en": "Queued to merge",
+  "uk": "У черзі на злиття"
+ },
+ {
+  "en": "Rail",
+  "uk": "Смуга"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.",
+  "uk": "Звертайся до цього bb приватно за адресою https://<machine>.<tailnet>.ts.net через Tailscale Serve, налаштування в один клік."
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "uk": "Доступний у твоєму tailnet"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "uk": "Веде на інший сервер bb"
+ },
+ {
+  "en": "Reactions coming soon",
+  "uk": "Реакції незабаром"
+ },
+ {
+  "en": "Ready to merge",
+  "uk": "Готовий до злиття"
+ },
+ {
+  "en": "Rebase",
+  "uk": "Ребейз"
+ },
+ {
+  "en": "Rebase and merge",
+  "uk": "Ребейз і злиття"
+ },
+ {
+  "en": "Rebase merging pull request",
+  "uk": "Злиття пул-реквесту з ребейзом"
+ }
+]

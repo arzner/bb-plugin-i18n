@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.7.0 (bb 0.51.0)
+
+- New language: Ukrainian (`uk`, Українська), 3,877 strings and all 45
+  templates with the four Ukrainian plural forms, awaiting a native speaker's
+  review. It covers bb 0.51.0's interface and built-in plugins; the developer
+  plugins (Plugin API docs, UI kit, Browser lab) and strings of older bb
+  versions stay English for now. The glossary (`dict/uk/GLOSSARY.md`) fixes
+  the terms (тред, робоче дерево, проєкт), the informal «ти» or impersonal
+  address, the 2019 spelling and the typographic apostrophe. Browsers sending
+  `uk` or `uk-UA` get it on Automatic.
+- The plugin description names Ukrainian in every language.
+- The missing-string collector ignores every Cyrillic letter, including the
+  Ukrainian «і», «ї», «є» and «ґ», which lie outside А-я.
+
 ## 0.6.1 (bb 0.51.0)
 
 - Your own translations: the Language section of the settings has an editor

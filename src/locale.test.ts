@@ -41,6 +41,15 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["jv", "de"], all)).toBe("de");
   });
 
+  it("serves Ukrainian by its primary subtag", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk"];
+    for (const tag of ["uk", "uk-UA", "uk_UA", "UK-ua"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("uk");
+    }
+    expect(resolveLocale("auto", ["uk-UA", "ru-RU"], all)).toBe("uk");
+    expect(resolveLocale("auto", ["ru-RU", "uk-UA"], all)).toBe("ru");
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

@@ -434,7 +434,49 @@ const ja: Messages = {
   problemDuplicate: (locale, key) => `${locale} → 「${key}」が重複しています。`,
 };
 
-const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja };
+const uk: Messages = {
+  languageWord: "Мова",
+  languageLabel: "Мова інтерфейсу",
+  auto: "Автоматично",
+  off: "English (оригінал)",
+  autoResolvesTo: (language) => `Автоматично: мова браузера — ${language}.`,
+  autoFallsBack:
+    "Автоматично: для мови браузера словника ще немає, тому bb лишається англійською.",
+  dictionarySize: (count) =>
+    `у словнику ${pluralize("uk", count, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}`,
+  translatedNow: (labels, hints) =>
+    `зараз перекладено ${pluralize("uk", labels, { one: "підпис", few: "підписи", many: "підписів", other: "підпису" })} ` +
+    `і ${pluralize("uk", hints, { one: "підказку", few: "підказки", many: "підказок", other: "підказки" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
+  scopeNote:
+    "Перекладаються лише підписи самого bb. Повідомлення, код, дифи й поля введення не змінюються.",
+  languageSet: (language) => `Мова інтерфейсу: ${language}`,
+  translationOff: "Інтерфейс англійською",
+  missingButton: "Неперекладені рядки",
+  clearButton: "Очистити",
+  cleared: (count) =>
+    `Очищено: ${pluralize("uk", count, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}`,
+  collectingOff: "Збирання неперекладених рядків вимкнено. Увімкнути:",
+  nothingCollected: "Поки нічого не зібрано.",
+  version: (version) => `Версія ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `доступна ${version}`,
+  updateOutsideRange: (version) => `доступна ${version} поза діапазоном версій`,
+  updateButton: "Оновити",
+  updating: "Оновлення…",
+  updateFailed: (error) => `Оновлення не вдалося: ${error}`,
+  updateRolledBack: (detail) =>
+    `Оновлення відкочено, працює попередня версія.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Налаштування → Оновлення",
+  confirmUpdate: (version) => `Оновити до ${version}?`,
+  notNow: "Не зараз",
+  updateLost:
+    "bb не відповідає щодо оновлення; можливо, воно ще триває. Відкрий цю сторінку знову, щоб побачити результат.",
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja, uk };
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];

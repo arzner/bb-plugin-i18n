@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Redo",
+  "uk": "Повторити"
+ },
+ {
+  "en": "Refresh GitHub data",
+  "uk": "Оновити дані GitHub"
+ },
+ {
+  "en": "Refresh tasks",
+  "uk": "Оновити завдання"
+ },
+ {
+  "en": "Refreshing…",
+  "uk": "Оновлення…"
+ },
+ {
+  "en": "Reject",
+  "uk": "Відхилити"
+ },
+ {
+  "en": "Relative path copied",
+  "uk": "Відносний шлях скопійовано"
+ },
+ {
+  "en": "Reload failed",
+  "uk": "Не вдалося перезавантажити"
+ },
+ {
+  "en": "Reload from disk",
+  "uk": "Перезавантажити з диска"
+ },
+ {
+  "en": "Reload from disk and discard your unsaved changes?",
+  "uk": "Перезавантажити з диска й відкинути незбережені зміни?"
+ },
+ {
+  "en": "Reload provider usage",
+  "uk": "Оновити використання провайдера"
+ },
+ {
+  "en": "Reload usage data",
+  "uk": "Оновити дані про використання"
+ },
+ {
+  "en": "Reloading file",
+  "uk": "Перезавантаження файлу"
+ },
+ {
+  "en": "Reloading usage data",
+  "uk": "Оновлення даних про використання"
+ },
+ {
+  "en": "Remote access and hosted services start once it does.",
+  "uk": "Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться."
+ },
+ {
+  "en": "Remote access and hosted services use this account.",
+  "uk": "Віддалений доступ і хмарні сервіси використовують цей обліковий запис."
+ },
+ {
+  "en": "Remote access via getbb.app — this bb becomes reachable at https://<handle>.getbb.app. Disable to cut off all remote access.",
+  "uk": "Віддалений доступ через getbb.app — цей bb стає доступним за адресою https://<handle>.getbb.app. Вимкни, щоб перекрити будь-який віддалений доступ."
+ },
+ {
+  "en": "Remove all",
+  "uk": "Видалити все"
+ },
+ {
+  "en": "Remove attachment?",
+  "uk": "Прибрати вкладення?"
+ },
+ {
+  "en": "Remove attachments over the 25 MB limit before creating the task.",
+  "uk": "Прибери вкладення понад ліміт 25 МБ, перш ніж створювати завдання."
+ },
+ {
+  "en": "Remove due date",
+  "uk": "Прибрати термін"
+ },
+ {
+  "en": "Remove instance",
+  "uk": "Видалити екземпляр"
+ },
+ {
+  "en": "Remove instances",
+  "uk": "Видалити екземпляри"
+ },
+ {
+  "en": "Remove orphans",
+  "uk": "Видалити осиротілі"
+ },
+ {
+  "en": "Remove section",
+  "uk": "Видалити розділ"
+ },
+ {
+  "en": "Remove section?",
+  "uk": "Видалити розділ?"
+ },
+ {
+  "en": "Remove selected",
+  "uk": "Видалити вибране"
+ },
+ {
+  "en": "Remove worktree",
+  "uk": "Видалити робоче дерево"
+ },
+ {
+  "en": "Remove worktrees",
+  "uk": "Видалити робочі дерева"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "uk": "Видалення зіставлення Tailscale Serve від bb…"
+ },
+ {
+  "en": "Rendering PDF…",
+  "uk": "Малювання PDF…"
+ },
+ {
+  "en": "Reopen issue",
+  "uk": "Знову відкрити задачу"
+ },
+ {
+  "en": "Replace the saved file with your edits",
+  "uk": "Замінити збережений файл твоїми правками"
+ },
+ {
+  "en": "Reply in side chat",
+  "uk": "Відповісти в бічному чаті"
+ },
+ {
+  "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
+  "uk": "Відповідай на повідомлення в прихованих форках бічного чату, що відображаються в панелі треду."
+ },
+ {
+  "en": "Replying to",
+  "uk": "Відповідь на"
+ },
+ {
+  "en": "Repository",
+  "uk": "Репозиторій"
+ },
+ {
+  "en": "Requested by MCP server",
+  "uk": "Запитано MCP-сервером"
+ },
+ {
+  "en": "Rescan",
+  "uk": "Сканувати знову"
+ },
+ {
+  "en": "Rescan machine",
+  "uk": "Сканувати машину знову"
+ },
+ {
+  "en": "Reset time not reported",
+  "uk": "Час скидання не повідомлено"
+ },
+ {
+  "en": "Reset time not reported.",
+  "uk": "Час скидання не повідомлено."
+ },
+ {
+  "en": "Resetting now",
+  "uk": "Скидається зараз"
+ },
+ {
+  "en": "Resize the file tree",
+  "uk": "Змінити розмір дерева файлів"
+ },
+ {
+  "en": "Resolve the conflicts and finish or abort the Git operation to change branches.",
+  "uk": "Розв’яжи конфлікти й заверши або перерви операцію Git, щоб змінити гілку."
+ },
+ {
+  "en": "Resolve the file conflict below",
+  "uk": "Розв’яжи конфлікт файлу нижче"
+ },
+ {
+  "en": "Restore",
+  "uk": "Відновити"
+ },
+ {
+  "en": "Result",
+  "uk": "Результат"
+ },
+ {
+  "en": "Retry loading",
+  "uk": "Повторити завантаження"
+ },
+ {
+  "en": "Retry response",
+  "uk": "Повторити відповідь"
+ },
+ {
+  "en": "Retry the uploads below, remove a file to skip it, or skip them all and open the task.",
+  "uk": "Повтори вивантаження нижче, прибери файл, щоб пропустити його, або пропусти всі й відкрий завдання."
+ },
+ {
+  "en": "Retry turns after transient provider errors and when subscription limits reset.",
+  "uk": "Повторювати ходи після тимчасових помилок провайдера й після скидання лімітів підписки."
+ },
+ {
+  "en": "Reuse:",
+  "uk": "Використати знову:"
+ },
+ {
+  "en": "Revert",
+  "uk": "Відкотити"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "uk": "Переглядай і керуй глобальними й проєктними спогадами, незалежними від провайдера."
+ },
+ {
+  "en": "Review requested",
+  "uk": "Запитано рев’ю"
+ },
+ {
+  "en": "Review required",
+  "uk": "Потрібне рев’ю"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "uk": "Переглядай збережені файли й звільняй місце на цій машині."
+ },
+ {
+  "en": "Review with agent",
+  "uk": "Рев’ю з агентом"
+ },
+ {
+  "en": "Reviewers",
+  "uk": "Рецензенти"
+ },
+ {
+  "en": "Routes Claude and Codex API traffic across provider account pools.",
+  "uk": "Розподіляє API-трафік Claude і Codex між пулами облікових записів провайдерів."
+ },
+ {
+  "en": "Row actions",
+  "uk": "Дії з рядком"
+ },
+ {
+  "en": "Rows",
+  "uk": "Рядки"
+ },
+ {
+  "en": "Run a thread in a fresh git worktree on an enrolled machine",
+  "uk": "Запускати тред у новому робочому дереві git на зареєстрованій машині"
+ },
+ {
+  "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
+  "uk": "Запускати тред у власній робочій копії проєкту на зареєстрованій машині, на гілці, яку ти вибереш"
+ },
+ {
+  "en": "Run bb threads in on-demand, isolated sandboxes",
+  "uk": "Запускай треди bb в ізольованих пісочницях на вимогу"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "uk": "Запускай треди bb з агентами ACP (підтримуються Grok Build, opencode, omp та інші)."
+ },
+ {
+  "en": "Run bb threads with Claude Code.",
+  "uk": "Запускай треди bb з Claude Code."
+ },
+ {
+  "en": "Run bb threads with Codex.",
+  "uk": "Запускай треди bb з Codex."
+ },
+ {
+  "en": "Run bb threads with Pi.",
+  "uk": "Запускай треди bb з Pi."
+ },
+ {
+  "en": "Run details",
+  "uk": "Подробиці запуску"
+ },
+ {
+  "en": "Run durable, provider-independent agent workflows.",
+  "uk": "Запускай сталі робочі процеси агентів, незалежні від провайдера."
+ },
+ {
+  "en": "Same as default",
+  "uk": "Як типово"
+ },
+ {
+  "en": "Sandbox sizes",
+  "uk": "Розміри пісочниці"
+ },
+ {
+  "en": "Save a composer draft as a manually sent queued message.",
+  "uk": "Зберегти чернетку поля введення як повідомлення в черзі, що надсилається вручну."
+ },
+ {
+  "en": "Save a copy",
+  "uk": "Зберегти копію"
+ },
+ {
+  "en": "Save changes",
+  "uk": "Зберегти зміни"
+ },
+ {
+  "en": "Save draft…",
+  "uk": "Зберегти чернетку…"
+ },
+ {
+  "en": "Save failed",
+  "uk": "Не вдалося зберегти"
+ },
+ {
+  "en": "Save my edits",
+  "uk": "Зберегти мої правки"
+ },
+ {
+  "en": "Save preset",
+  "uk": "Зберегти пресет"
+ },
+ {
+  "en": "Save title",
+  "uk": "Зберегти назву"
+ },
+ {
+  "en": "Saved",
+  "uk": "Збережено"
+ },
+ {
+  "en": "Scan",
+  "uk": "Сканувати"
+ },
+ {
+  "en": "Scan all",
+  "uk": "Сканувати все"
+ },
+ {
+  "en": "Scan failed:",
+  "uk": "Сканування не вдалося:"
+ },
+ {
+  "en": "Scan machine",
+  "uk": "Сканувати машину"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "uk": "Проскануй цю машину, щоб виміряти файли тредів і знайти сховище, яке можна очистити. Під час сканування нічого не видаляється."
+ },
+ {
+  "en": "Scanned",
+  "uk": "Проскановано"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "uk": "Сканування у фоні. Великі каталоги можуть забрати кілька хвилин."
+ },
+ {
+  "en": "Scanning this machine",
+  "uk": "Сканування цієї машини"
+ },
+ {
+  "en": "Scanning…",
+  "uk": "Сканування…"
+ },
+ {
+  "en": "Schedule recurring and one-shot agent or script work.",
+  "uk": "Плануй повторювану й одноразову роботу агентів або скриптів."
+ },
+ {
+  "en": "Schedule send",
+  "uk": "Запланувати надсилання"
+ },
+ {
+  "en": "Schedule the current composer draft to send at a later time.",
+  "uk": "Запланувати надсилання поточної чернетки поля введення на пізніше."
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "uk": "Запланувати надсилання поточної чернетки на вибраний час."
+ },
+ {
+  "en": "Scheduling…",
+  "uk": "Планування…"
+ },
+ {
+  "en": "Search agents",
+  "uk": "Пошук агентів"
+ },
+ {
+  "en": "Search cold storage",
+  "uk": "Пошук у холодному сховищі"
+ },
+ {
+  "en": "Search notes",
+  "uk": "Пошук нотаток"
+ },
+ {
+  "en": "Search previous prompts, star favorites, and insert them into the composer.",
+  "uk": "Шукай попередні промпти, позначай улюблені зірочкою й вставляй їх у поле введення."
+ },
+ {
+  "en": "Search prompts",
+  "uk": "Пошук промптів"
+ },
+ {
+  "en": "Search scope",
+  "uk": "Область пошуку"
+ },
+ {
+  "en": "Search tasks",
+  "uk": "Пошук завдань"
+ },
+ {
+  "en": "Search this vault",
+  "uk": "Пошук у цьому сховищі"
+ },
+ {
+  "en": "Search titles",
+  "uk": "Пошук за назвами"
+ },
+ {
+  "en": "Search worktrees",
+  "uk": "Пошук робочих дерев"
+ },
+ {
+  "en": "Searching commands…",
+  "uk": "Пошук команд…"
+ },
+ {
+  "en": "Searching mentions…",
+  "uk": "Пошук згадок…"
+ },
+ {
+  "en": "Searching prompts",
+  "uk": "Пошук промптів"
+ },
+ {
+  "en": "Secrets",
+  "uk": "Секрети"
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "uk": "Секрети буде записано безпосередньо в"
+ },
+ {
+  "en": "Section name",
+  "uk": "Назва розділу"
+ },
+ {
+  "en": "Section name already exists.",
+  "uk": "Розділ із такою назвою вже існує."
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "uk": "Назва розділу не може бути порожньою."
+ },
+ {
+  "en": "Securely request credentials from a user and reconcile them into dotenv files.",
+  "uk": "Безпечно запитуй облікові дані в користувача й узгоджуй їх у файли dotenv."
+ },
+ {
+  "en": "Security",
+  "uk": "Безпека"
+ },
+ {
+  "en": "See what’s taking up space",
+  "uk": "Подивись, що займає місце"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "uk": "Вибери «Наявне робоче дерево», щоб завантажити робочі дерева."
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "uk": "Вибери нотатку або HTML-сторінку."
+ },
+ {
+  "en": "Select elements in a Browser tab, comment on them, and add them to the prompt.",
+  "uk": "Вибирай елементи на вкладці браузера, коментуй їх і додавай до промпту."
+ },
+ {
+  "en": "Send agent",
+  "uk": "Надіслати агента"
+ },
+ {
+  "en": "Send later",
+  "uk": "Надіслати пізніше"
+ },
+ {
+  "en": "Send later…",
+  "uk": "Надіслати пізніше…"
+ },
+ {
+  "en": "Send options",
+  "uk": "Параметри надсилання"
+ },
+ {
+  "en": "Send test notification",
+  "uk": "Надіслати тестове сповіщення"
+ },
+ {
+  "en": "Send to main thread",
+  "uk": "Надіслати в основний тред"
+ },
+ {
+  "en": "Sending response…",
+  "uk": "Надсилання відповіді…"
+ },
+ {
+  "en": "Sent to main thread",
+  "uk": "Надіслано в основний тред"
+ },
+ {
+  "en": "Serve ports are in use",
+  "uk": "Порти Serve зайняті"
+ },
+ {
+  "en": "Server machine",
+  "uk": "Машина сервера"
+ },
+ {
+  "en": "Server switcher",
+  "uk": "Перемикач серверів"
+ },
+ {
+  "en": "Set due date",
+  "uk": "Задати термін"
+ },
+ {
+  "en": "Set priority",
+  "uk": "Задати пріоритет"
+ },
+ {
+  "en": "Set priority to…",
+  "uk": "Задати пріоритет…"
+ },
+ {
+  "en": "Set up by bb",
+  "uk": "Налаштовано bb"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "uk": "Налаштовано поза bb, тому bb не прибиратиме це"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "uk": "Налаштовано, але ще не відповідає"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "uk": "Налаштування Tailscale Serve…"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "uk": "Постачається лише як бінарний файл для завантаження. Встанови його сам, а потім додай у розділі «Власні агенти» з його командою."
+ },
+ {
+  "en": "Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file.",
+  "uk": "Показуй HTML-візуалізації просто в повідомленнях асистента — написані у відповіді як блок коду або прочитані з файлу робочого простору чи сховища треду, — а також документи Markdown із файлу."
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "uk": "Показувати значок провайдера агента перед назвою кожного треду."
+ },
+ {
+  "en": "Show fewer",
+  "uk": "Показати менше"
+ },
+ {
+  "en": "Show full message",
+  "uk": "Показати повідомлення повністю"
+ },
+ {
+  "en": "Show in files",
+  "uk": "Показати у файлах"
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "uk": "Показувати метадані плагінів, як-от статус пул-реквесту, у кожному рядку треду."
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "uk": "Показувати групи проєктів без видимих тредів, коли список упорядковано за проєктами."
+ },
+ {
+  "en": "Show source",
+  "uk": "Показати вихідний код"
+ },
+ {
+  "en": "Side chat",
+  "uk": "Бічний чат"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "uk": "Увійти в Tailscale"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "uk": "Увійди в Tailscale на машині, де працює цей сервер bb."
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "uk": "Увійди, щоб прив’язати цей bb до свого облікового запису getbb.app. Його використовують віддалений доступ і хмарні сервіси, як-от генерація назв і повідомлень комітів."
+ },
+ {
+  "en": "Sign in to your bb account",
+  "uk": "Увійти в обліковий запис bb"
+ },
+ {
+  "en": "Sign out",
+  "uk": "Вийти"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "uk": "Вийти з облікового запису bb?"
+ },
+ {
+  "en": "Sign-in code",
+  "uk": "Код входу"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "uk": "Вхід не завершився."
+ },
+ {
+  "en": "Signing out…",
+  "uk": "Вихід…"
+ },
+ {
+  "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
+  "uk": "Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів."
+ },
+ {
+  "en": "Size",
+  "uk": "Розмір"
+ },
+ {
+  "en": "Size preset",
+  "uk": "Пресет розміру"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "uk": "Пропустити вкладення й відкрити завдання"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "uk": "Деякі треди обмежено батьківським тредом"
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "uk": "Поле сортування для хронологічної організації."
+ },
+ {
+  "en": "Sort tasks",
+  "uk": "Сортування завдань"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "uk": "Не вдалося визначити робочу копію вихідного коду"
+ },
+ {
+  "en": "Source checkout path",
+  "uk": "Шлях до робочої копії вихідного коду"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "uk": "Створює нове робоче дерево"
+ },
+ {
+  "en": "Specific hosts",
+  "uk": "Окремі хости"
+ },
+ {
+  "en": "Squash merge",
+  "uk": "Злиття squash"
+ },
+ {
+  "en": "Squash merging pull request",
+  "uk": "Злиття пул-реквесту через squash"
+ },
+ {
+  "en": "Star",
+  "uk": "Додати в обране"
+ },
+ {
+  "en": "Star current draft",
+  "uk": "Додати поточну чернетку в обране"
+ },
+ {
+  "en": "Star draft",
+  "uk": "Додати чернетку в обране"
+ },
+ {
+  "en": "Star on GitHub",
+  "uk": "Поставити зірку на GitHub"
+ },
+ {
+  "en": "Star prompt",
+  "uk": "Додати промпт в обране"
+ },
+ {
+  "en": "Starred",
+  "uk": "Обране"
+ },
+ {
+  "en": "Start",
+  "uk": "Почати"
+ },
+ {
+  "en": "Start from:",
+  "uk": "Почати з:"
+ },
+ {
+  "en": "Start side chat",
+  "uk": "Почати бічний чат"
+ },
+ {
+  "en": "Start writing…",
+  "uk": "Почни писати…"
+ },
+ {
+  "en": "Started",
+  "uk": "Почато"
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "uk": "Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його."
+ },
+ {
+  "en": "Stop and remove",
+  "uk": "Зупинити й видалити"
+ },
+ {
+  "en": "Stop annotating",
+  "uk": "Припинити анотування"
+ },
+ {
+  "en": "Stop run",
+  "uk": "Зупинити виконання"
+ },
+ {
+  "en": "Stop workflow",
+  "uk": "Зупинити робочий процес"
+ },
+ {
+  "en": "Stopping…",
+  "uk": "Зупинення…"
+ },
+ {
+  "en": "Storage & retention",
+  "uk": "Сховище й зберігання"
+ },
+ {
+  "en": "Storage & retention [Experimental]",
+  "uk": "Сховище й зберігання [Експериментально]"
+ },
+ {
+  "en": "Storage breakdown",
+  "uk": "Структура сховища"
+ },
+ {
+  "en": "Storage by category",
+  "uk": "Сховище за категоріями"
+ },
+ {
+  "en": "Storage scan completed",
+  "uk": "Сканування сховища завершено"
+ },
+ {
+  "en": "Storage scan failed",
+  "uk": "Сканування сховища не вдалося"
+ },
+ {
+  "en": "Storage scan started",
+  "uk": "Сканування сховища почато"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "uk": "Сховище перезапустилося до завершення цього очищення. Проскануй машину, щоб побачити, що було видалено"
+ },
+ {
+  "en": "Sub-task of",
+  "uk": "Підзавдання для"
+ },
+ {
+  "en": "Sub-tasks completed",
+  "uk": "Підзавдання виконано"
+ },
+ {
+  "en": "Submit response",
+  "uk": "Надіслати відповідь"
+ },
+ {
+  "en": "Summary",
+  "uk": "Короткий зміст"
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "uk": "Перемикай сервери, додавай нові або входь у bb Connect з нижньої частини бічної панелі в bb Desktop і мобільному застосунку."
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "uk": "Синхронізація не вдалася — перевір `gh auth status`"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "uk": "Синхронізація даних GitHub"
+ },
+ {
+  "en": "Syncing…",
+  "uk": "Синхронізація…"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "uk": "Системні сповіщення тут недоступні. Використовуй підтримуваний браузер через HTTPS або localhost."
+ },
+ {
+  "en": "Tags",
+  "uk": "Теги"
+ },
+ {
+  "en": "Tailscale",
+  "uk": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "uk": "Tailscale Serve налаштовано, але адреса ще не відповідає"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "uk": "Tailscale Serve налаштовано, але адреса веде на інший сервер bb"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "uk": "Зіставлення Tailscale Serve прибрано"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "uk": "Tailscale потрібні HTTPS-сертифікати, щоб обслуговувати bb за адресою https://. Вони в тих самих налаштуваннях DNS."
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "uk": "Tailscale потрібен MagicDNS, щоб дати цій машині ім’я в ts.net."
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "uk": "Ключі завдань використовують цей префікс, напр. TSK-12. Великі літери, унікальний."
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "uk": "Завдання не знайдено — видалено або його ключ змінився"
+ },
+ {
+  "en": "Task title",
+  "uk": "Назва завдання"
+ },
+ {
+  "en": "Tasks",
+  "uk": "Завдання"
+ },
+ {
+  "en": "Tasks & Workflows",
+  "uk": "Завдання й робочі процеси"
+ },
+ {
+  "en": "Text",
+  "uk": "Текст"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "uk": "Термін дії цього коду минув. Отримай новий на панелі керування getbb.app."
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "uk": "Цей код недійсний або термін його дії минув. Отримай новий на панелі керування getbb.app."
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "uk": "Цей код уже використано. Отримай новий на панелі керування getbb.app."
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "uk": "Так bb лишається швидким, коли історія зростає. Перенесені треди зникають з архіву й пошуку; відновлення повертає тред з усією історією."
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "uk": "Цей префікс уже використовує інший проєкт."
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "uk": "Цей час щойно минув. Вибери інший."
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "uk": "Браузеру не вдалося відкрити переглядач PDF."
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "uk": "Робочу копію буде видалено разом з ігнорованими файлами. Її гілка лишається. Цю дію не можна скасувати."
+ },
+ {
+  "en": "The copied image could not be attached",
+  "uk": "Не вдалося вкласти скопійоване зображення"
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "uk": "Відповідь із файлом не є PDF."
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "uk": "Перша перевірка відбудеться протягом години."
+ },
+ {
+  "en": "The folder is empty.",
+  "uk": "Тека порожня."
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "uk": "Обліковий запис getbb.app, у який виконано вхід цього bb."
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "uk": "Проєкт і його треди буде прибрано з bb. Цю дію не можна скасувати."
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "uk": "Робоче дерево має коміти, що не належать жодній гілці"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "uk": "У робочому дереві є незакомічені зміни"
+ },
+ {
+  "en": "The worktree is locked",
+  "uk": "Робоче дерево заблоковано"
+ },
+ {
+  "en": "Themes & Appearance",
+  "uk": "Теми й вигляд"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "uk": "Цей BB працює з цього екземпляра"
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "uk": "Цей bb сполучено з getbb.app, але він ще не завантажив твій обліковий запис. Він повторює спроби."
+ },
+ {
+  "en": "This browser",
+  "uk": "Цей браузер"
+ },
+ {
+  "en": "This desktop app",
+  "uk": "Цей застосунок для ПК"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "uk": "Цей документ змінено в іншому місці, поки ти редагував."
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "uk": "Цей документ змінено в іншому місці."
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "uk": "Цей документ змінено. Попроси оновлену пропозицію, перш ніж приймати."
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "uk": "Цей документ переміщено або видалено в іншому місці."
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "uk": "Цей документ переміщено або видалено."
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "uk": "Цю мітку не використовує жодне завдання."
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "uk": "Ця машина не в мережі. Сканування й очищення стануть доступні, щойно вона під’єднається."
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "uk": "Ця машина чекає на схвалення у твоєму tailnet."
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "uk": "Цей плагін спільно використовує пам’ять для всіх провайдерів. Радимо вимкнути вбудовану пам’ять провайдерів у Налаштування → Плагіни → «Провайдер Claude Code» і «Провайдер Codex», щоб уникнути дублювання чи конфлікту сховищ."
+ },
+ {
+  "en": "This question could not be displayed.",
+  "uk": "Це запитання не вдалося показати."
+ },
+ {
+  "en": "This request could not be displayed.",
+  "uk": "Цей запит не вдалося показати."
+ },
+ {
+  "en": "This secret request is invalid.",
+  "uk": "Цей запит секрету недійсний."
+ },
+ {
+  "en": "This server",
+  "uk": "Цей сервер"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "uk": "Цій вкладці бічного чату бракує посилання на тред."
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "uk": "Ця панель робочого процесу має неприпустимі параметри запуску."
+ },
+ {
+  "en": "Thread Content",
+  "uk": "Вміст тредів"
+ },
+ {
+  "en": "Thread Management",
+  "uk": "Керування тредами"
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "uk": "Тред видалено з холодного сховища"
+ },
+ {
+  "en": "Thread files deleted",
+  "uk": "Файли треду видалено"
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "uk": "ID тредів, дочірні треди яких згорнуто."
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "uk": "Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один."
+ },
+ {
+  "en": "Thread restored",
+  "uk": "Тред відновлено"
+ },
+ {
+  "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
+  "uk": "Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb."
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "uk": "Треди з цього розділу повернуться в «Треди»."
+ },
+ {
+  "en": "Threads unavailable",
+  "uk": "Треди недоступні"
+ },
+ {
+  "en": "Threads using the most storage",
+  "uk": "Треди, що займають найбільше місця"
+ },
+ {
+  "en": "Tier",
+  "uk": "Рівень"
+ },
+ {
+  "en": "Title",
+  "uk": "Назва"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "uk": "Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати."
+ },
+ {
+  "en": "Toggle diff",
+  "uk": "Показати/приховати диф"
+ },
+ {
+  "en": "Token Usage & Limits",
+  "uk": "Використання токенів і ліміти"
+ },
+ {
+  "en": "Tomorrow",
+  "uk": "Завтра"
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "uk": "Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз."
+ },
+ {
+  "en": "Tool arguments",
+  "uk": "Аргументи інструмента"
+ },
+ {
+  "en": "Top level",
+  "uk": "Верхній рівень"
+ },
+ {
+  "en": "Top list",
+  "uk": "Верхній список"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "uk": "Порядок верхнього рівня, коли список упорядковано за машинами."
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "uk": "Порядок верхнього рівня, коли список упорядковано за проєктами."
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "uk": "Порядок верхнього рівня, коли список упорядковано хронологічно."
+ },
+ {
+  "en": "Total",
+  "uk": "Усього"
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "uk": "Дерево обрізано до 5 000 записів."
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "uk": "Увімкни HTTPS-сертифікати"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "uk": "Увімкни MagicDNS"
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "uk": "Спершу введи повідомлення, потім вибери «Надіслати пізніше»."
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "uk": "Спершу введи повідомлення, потім збережи його як чернетку."
+ },
+ {
+  "en": "Type to search mentions",
+  "uk": "Почни вводити, щоб шукати згадки"
+ },
+ {
+  "en": "Unassign me",
+  "uk": "Зняти мене"
+ },
+ {
+  "en": "Uncommitted files",
+  "uk": "Незакомічені файли"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "uk": "Неочікуваний результат очищення"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "uk": "Неочікувана відповідь про статус."
+ },
+ {
+  "en": "Unidentified sources",
+  "uk": "Нерозпізнані джерела"
+ },
+ {
+  "en": "Unknown",
+  "uk": "Невідомо"
+ },
+ {
+  "en": "Unknown checkout",
+  "uk": "Невідома робоча копія"
+ },
+ {
+  "en": "Unknown machine",
+  "uk": "Невідома машина"
+ },
+ {
+  "en": "Unlimited",
+  "uk": "Без ліміту"
+ },
+ {
+  "en": "Unlink",
+  "uk": "Від’єднати"
+ },
+ {
+  "en": "Unsaved changes",
+  "uk": "Незбережені зміни"
+ },
+ {
+  "en": "Unstar",
+  "uk": "Прибрати з обраного"
+ },
+ {
+  "en": "Untitled thread",
+  "uk": "Тред без назви"
+ },
+ {
+  "en": "Updating document…",
+  "uk": "Оновлення документа…"
+ },
+ {
+  "en": "Updating results",
+  "uk": "Оновлення результатів"
+ },
+ {
+  "en": "Uploading",
+  "uk": "Вивантаження"
+ },
+ {
+  "en": "Urgent",
+  "uk": "Терміново"
+ },
+ {
+  "en": "Usage",
+  "uk": "Використання"
+ },
+ {
+  "en": "Usage limits",
+  "uk": "Ліміти використання"
+ },
+ {
+  "en": "Usage machine",
+  "uk": "Машина для використання"
+ },
+ {
+  "en": "Usage machine:",
+  "uk": "Машина для використання:"
+ },
+ {
+  "en": "Usage not provided.",
+  "uk": "Дані про використання не надано."
+ },
+ {
+  "en": "Usage not reported.",
+  "uk": "Використання не повідомлено."
+ },
+ {
+  "en": "Usage provider",
+  "uk": "Провайдер використання"
+ },
+ {
+  "en": "Usage source",
+  "uk": "Джерело даних про використання"
+ },
+ {
+  "en": "Usage unavailable.",
+  "uk": "Дані про використання недоступні."
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "uk": "Використовуй 1–10 великих літер і цифр, починаючи з літери."
+ },
+ {
+  "en": "Use a worktree you already have",
+  "uk": "Використати наявне робоче дерево"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "uk": "Використати типову гілку репозиторію"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "uk": "Використати типову гілку репозиторію"
+ },
+ {
+  "en": "Use theirs",
+  "uk": "Узяти їхню версію"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "uk": "Користуйся цим bb з будь-якого пристрою будь-де — на основі getbb.app."
+ },
+ {
+  "en": "Utilities",
+  "uk": "Утиліти"
+ },
+ {
+  "en": "Vault",
+  "uk": "Сховище"
+ },
+ {
+  "en": "Vault host",
+  "uk": "Хост сховища"
+ },
+ {
+  "en": "View provider usage in plugin settings and an optional sidebar footer card.",
+  "uk": "Переглядай використання провайдерів у налаштуваннях плагіна й у необов’язковій картці внизу бічної панелі."
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "uk": "Чекає на твоє схвалення. Схвалити можна з будь-якого пристрою."
+ },
+ {
+  "en": "Warm worktrees",
+  "uk": "Готові робочі дерева"
+ },
+ {
+  "en": "What is thread storage?",
+  "uk": "Що таке сховище треду?"
+ },
+ {
+  "en": "What should change?",
+  "uk": "Що треба змінити?"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "uk": "Чи згортаються в один рядок сусідні треди, що ділять робоче дерево. auto групує їх у всіх режимах організації, окрім хронологічного."
+ },
+ {
+  "en": "Work in:",
+  "uk": "Працювати в:"
+ },
+ {
+  "en": "Workflow run",
+  "uk": "Запуск робочого процесу"
+ },
+ {
+  "en": "Workflow run not found.",
+  "uk": "Запуск робочого процесу не знайдено."
+ },
+ {
+  "en": "Worktree",
+  "uk": "Робоче дерево"
+ },
+ {
+  "en": "Worktree group",
+  "uk": "Група робочого дерева"
+ },
+ {
+  "en": "Worktree removal started.",
+  "uk": "Видалення робочого дерева почато."
+ },
+ {
+  "en": "Worktree removed",
+  "uk": "Робоче дерево видалено"
+ },
+ {
+  "en": "Worktree settings",
+  "uk": "Налаштування робочих дерев"
+ },
+ {
+  "en": "Worktrees by project",
+  "uk": "Робочі дерева за проєктами"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "uk": "Робочі дерева, створені поза BB"
+ },
+ {
+  "en": "Worktrees removed",
+  "uk": "Робочі дерева видалено"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "uk": "Робочі дерева, підготовлені заздалегідь, щоб нові треди на типовій гілці запускалися одразу. Кожна машина зберігає кількість проєкту, якщо ти не задаси власну."
+ },
+ {
+  "en": "Write something …",
+  "uk": "Напиши щось …"
+ },
+ {
+  "en": "Writing visualization…",
+  "uk": "Створення візуалізації…"
+ },
+ {
+  "en": "You",
+  "uk": "Ти"
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "uk": "Використання підписки твого провайдера."
+ },
+ {
+  "en": "bb account login",
+  "uk": ""
+ },
+ {
+  "en": "bb connect",
+  "uk": ""
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "uk": "bb зберіг сполучення, але getbb.app ще не повернув твій обліковий запис. bb повторює спроби."
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "uk": "Поле введення bb: форматований текст, @-згадки, слеш-команди, голос і вкладення."
+ },
+ {
+  "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
+  "uk": "Поле введення bb: поле промпту з форматованим текстом, @-згадками, слеш-командами, голосом і вкладеннями."
+ },
+ {
+  "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
+  "uk": "Навігація бічної панелі bb: розкладки «Смуга» й «Верхній список» для «Нового треду», «Плагінів», «Навичок», «Автоматизацій» і панелей плагінів."
+ },
+ {
+  "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
+  "uk": "Список тредів на бічній панелі bb: закріплені треди, власні розділи, проєкти, машини й вкладені треди."
+ },
+ {
+  "en": "changes requested",
+  "uk": "запитано зміни"
+ }
+]

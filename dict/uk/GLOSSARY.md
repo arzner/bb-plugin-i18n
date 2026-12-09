@@ -1,0 +1,311 @@
+# Ukrainian glossary for bb
+
+Fixed terminology: one English term = one Ukrainian equivalent across the
+whole interface. Language code `uk` (directory `dict/uk/`, dictionary field
+`"uk"`). Browsers sending `uk` or `uk-UA` get this dictionary on Automatic.
+
+Translated from the English source strings. The Russian dictionary was read
+only to see where and how a string is used; Ukrainian terms, word order and
+declensions are this glossary's own. Spelling follows the 2019 orthography
+(«проєкт», «проєктор»). Terminology decisions are listed under "Decisions"
+at the end. The dictionary awaits a review by a native speaker.
+
+## Core terms
+
+| English | Ukrainian | Note |
+|---|---|---|
+| thread | тред | тред, треду, тредом; треди, тредів; see Decisions |
+| new thread | новий тред | |
+| child thread / parent thread | дочірній тред / батьківський тред | the bare key "Parent" is «Батьківський» |
+| conversation | розмова | |
+| side chat | бічний чат | also the plugin name |
+| turn | хід | «цей хід», «хід агента» |
+| session (a provider session) | сеанс | |
+| project | проєкт | 2019 spelling |
+| environment | середовище | |
+| worktree | робоче дерево | as in the Ukrainian Git vocabulary |
+| workspace | робочий простір | |
+| checkout (noun: a project's copy on a machine) | робоча копія | the Git verb is «перейти на» |
+| machine | машина | |
+| host | хост | |
+| server | сервер | |
+| provider | провайдер | Claude Code, Codex, Pi |
+| model | модель | |
+| reasoning | міркування | |
+| effort (reasoning effort) | рівень міркування | bare "Effort" → «Зусилля» only where space is short |
+| thinking (indicator) | Думає | |
+| plugin | плагін | |
+| marketplace | маркетплейс | |
+| skill | навичка | |
+| prompt | промпт | |
+| tool | інструмент | |
+| agent | агент | |
+| proxy | проксі | |
+| settings | налаштування | |
+| automation | автоматизація | a scheduled agent or script run |
+| workflow | робочий процес | plugin name «Робочі процеси» |
+| memory (agent memory) | пам’ять | RAM is also пам’ять |
+| terminal | термінал | |
+| panel | панель | |
+| pane | область | |
+| sidebar | бічна панель | |
+| composer | поле введення | the message box |
+| timeline | стрічка | |
+| attachment | вкладення | |
+| goal | ціль | |
+| plan | план | the permission mode and a plan the agent writes |
+| permission mode | режим доступу | |
+| usage | використання | "usage limits" → «ліміти використання» |
+| limit | ліміт | |
+| steer (a running turn) | скерувати | the button "Steer" → «Скерувати» |
+| follow-up | уточнення | |
+| handoff | передача | |
+| queue / queued message | черга / повідомлення в черзі | |
+| toast / notification | сповіщення | |
+| archive / unarchive | архівувати / розархівувати | the button "Archive" → «Архівувати» |
+| pin / unpin | закріпити / відкріпити | |
+| server move | перенесення сервера | |
+| desktop app | застосунок для ПК | "app" is «застосунок», not «додаток» |
+| safe mode (plugins) | безпечний режим | |
+| Default (an option) | Типово | not «За замовчуванням», a calque |
+| System default | Як у системі | |
+| Automatic (…) (a file viewer option) | Авто (…) | |
+| preset | пресет | |
+| remote access | віддалений доступ | |
+| pairing / pair | сполучення / сполучити | |
+| approve / approval | схвалити / схвалення | |
+| compact (context) | стиснути | |
+| sandbox | пісочниця | |
+| secret | секрет | |
+| vault (Docs plugin) | сховище | |
+| route (how machines reach the server) | маршрут | |
+| warm worktrees (set up ahead of time) | готові робочі дерева | the badge "3 warm" → «3 готові» |
+| cold storage (archived threads moved to files) | холодне сховище | |
+| thread outline | зміст треду | |
+| rail (strip beside the conversation) | смуга | |
+| directive (Markdown) | директива | |
+| instructions | інструкції | "Custom instructions" → «Власні інструкції» |
+| tailnet | tailnet | |
+| account | обліковий запис | «акаунт» only where space is short |
+| sign in / sign out | увійти / вийти | |
+| repository | репозиторій | |
+| phone | телефон | |
+| folder / directory | тека / каталог | «тека», not «папка» |
+| browser | браузер | |
+| editor | редактор | |
+| file | файл | |
+
+## Permission modes
+
+| English | Ukrainian |
+|---|---|
+| Default | Типово |
+| Plan | План |
+| Accept Edits | Приймати правки |
+| Approve for me | Схвалюй за мене |
+| Full Access | Повний доступ |
+| Bypass Permissions | Обхід дозволів |
+
+## Git and VCS
+
+| English | Ukrainian |
+|---|---|
+| commit (noun) | коміт |
+| commit (verb) | закомітити |
+| branch | гілка |
+| merge (noun) | злиття |
+| merge (verb) | злити |
+| merge base | база злиття |
+| diff | диф (in running text often «зміни») |
+| pull request | пул-реквест (short: PR) |
+| fork (verb) | форкнути |
+| stash | стеш |
+| rebase | ребейз |
+| checkout (verb) | перейти на |
+| staged / unstaged | проіндексовані / непроіндексовані |
+| remote | віддалений репозиторій |
+| upstream | upstream |
+| push / pull | надіслати (push) / отримати (pull) |
+| uncommitted | незакомічені |
+
+## Actions (buttons: infinitive, no period)
+
+Buttons and menu items use the infinitive, as Windows, macOS and the
+Ukrainian editions of GitHub and VS Code do: «Видалити», «Створити тред».
+
+| English | Ukrainian |
+|---|---|
+| Send | Надіслати |
+| Stop | Зупинити |
+| Retry | Повторити |
+| Cancel | Скасувати |
+| Close | Закрити |
+| Delete | Видалити |
+| Remove | Прибрати (from a list) |
+| Rename | Перейменувати |
+| Edit | Редагувати |
+| Copy | Копіювати |
+| Save | Зберегти |
+| Open | Відкрити |
+| Create | Створити |
+| Add | Додати |
+| Update | Оновити |
+| Install | Встановити |
+| Uninstall | Видалити |
+| Enable | Увімкнути |
+| Disable | Вимкнути |
+| Archive | Архівувати |
+| Unarchive | Розархівувати |
+| Pin | Закріпити |
+| Unpin | Відкріпити |
+| Search | Пошук |
+| Loading… | Завантаження… |
+| Done | Готово |
+| Failed | Помилка |
+| Running | Виконується |
+| Idle | Простоює |
+| Unread | Непрочитані |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in «» quotes, so it is not read as a common noun: «Видалити «Пам’ять»».
+A sentence uses exactly the name the plugin itself shows.
+
+| English | Ukrainian |
+|---|---|
+| ACP providers | Провайдери ACP |
+| Agent Annotations | Анотації агента |
+| Ask User Question | Запитання користувачу |
+| Automations | Автоматизації |
+| Browser Automation | Автоматизація браузера |
+| Claude Code provider | Провайдер Claude Code |
+| Codex provider | Провайдер Codex |
+| Concurrency limit | Ліміт паралельності |
+| Custom instructions | Власні інструкції |
+| Docs | Документи |
+| Drafts | Чернетки |
+| File Editor | Редактор файлів |
+| GitHub PR Status | Статус PR на GitHub |
+| GitHub Star | Зірка GitHub |
+| Inline visualizations | Вбудовані візуалізації |
+| Interface Language (this plugin) | Мова інтерфейсу |
+| Keep Awake | Не засинати |
+| Memory | Пам’ять |
+| PDF preview | Перегляд PDF |
+| Personal workspace | Особистий робочий простір |
+| Pi provider | Провайдер Pi |
+| Plugin API Tester | Тестер API плагінів |
+| Project checkout | Робоча копія проєкту |
+| Prompt Library | Бібліотека промптів |
+| Provider retry | Повтор у провайдера |
+| Provider usage | Використання провайдерів |
+| Remote access | Віддалений доступ |
+| Secrets | Секрети |
+| Server switcher | Перемикач серверів |
+| Side chat | Бічний чат |
+| Storage & retention | Сховище й зберігання |
+| Tasks | Завдання |
+| Theme Preview | Перегляд теми |
+| Workflows | Робочі процеси |
+| Worktree | Робоче дерево |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: «Modal Sandbox [Експериментально]». Third-party plugin names stay
+as they are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: «Мова · Language» (`languageWord` in `src/messages.ts`).
+
+## Status lines
+
+Tool activity in the timeline ("Loaded skill", "Viewed image") reports what
+happened, so it is a short past-tense sentence or a short participle:
+«Навичку завантажено», «Зображення переглянуто», «Дочекався агентів».
+
+## Typography
+
+1. **Quotes** are «», nested „“.
+2. **Apostrophe** is the typographic ’ (U+2019): «пам’ять», «з’єднання».
+3. **Dash** between words is a spaced en dash or em dash as in the
+   original; a hyphen only inside compound words («офлайн-словник»). «Веб»
+   is written together with the next word: «вебсторінка», «вебпошук».
+4. **Ellipsis:** keep the single `…` of the original («Завантаження…»).
+5. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: «Запусти `codex login` на машині.»
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP,
+   ACP, API, CLI, SSH, URL.
+2. **Sentence case:** capitalize the first word only («Новий тред», not
+   «Новий Тред»).
+3. **Buttons and menu items use the infinitive** («Видалити»), not a verbal
+   noun («Видалення»). Headings and section names are nouns.
+4. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
+5. **Headings have no trailing period.** Full-sentence hints keep the period
+   if the original has one.
+6. **Shorter than the original or about the same.** A string lives in a
+   narrow button or sidebar row. Ukrainian runs longer than English: drop
+   words the context makes obvious («Створити» rather than «Створити новий
+   тред» inside the thread menu) and prefer the shorter synonym.
+7. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+8. **Do not guess:** if a string is a code fragment, an icon name, a file
+   path, a technical identifier, or its meaning is unclear without context,
+   leave `uk` empty. An empty value is safe: the string stays English.
+9. **Informal «ти», or impersonal.** Prefer impersonal phrasing («Не вдалося
+   видалити», «Потрібно увійти»). When the original is an imperative
+   addressed to the user, use the informal singular: «Вибери проєкт»,
+   «Запусти `claude` на машині». Never «Ви», never the polite plural
+   imperative («Виберіть»).
+10. **Plugin names:** descriptive names of built-in plugins are translated,
+    product names are not (see "Plugin names").
+11. **Feminine and neuter agreement** follows the noun: «Тред архівовано»,
+    «Машина не в мережі», «Плагін вимкнено». Impersonal «-но/-то» forms
+    («збережено», «видалено», «скопійовано») report a finished action
+    without agreement problems; prefer them in toasts.
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/uk/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **Plural forms in the CLDR order one|few|many|other:**
+   `{n} тред|{n} треди|{n} тредів|{n} треду` (1, 21 тред; 2, 3, 4 треди;
+   0, 5, 11 тредів; 1.5 треду). The fourth form (`other`) is for fractions;
+   without it the last form is used, so a count that can never be
+   fractional may stop at three forms.
+2. **Avoid agreement where it gets awkward.** After a verb or a preposition
+   the noun changes case; a label with a colon or parentheses reads well and
+   needs one form: «Машин не в мережі: {n}», «Згорнути треди ({n})».
+3. **With two numbers** the form agrees with the last one, as in English
+   («Встановлено на {n} з {n2} машини|…машин|…машин»).
+4. **Relative times:** "5m ago" → «{n} хв тому», "11h ago" → «{n} год
+   тому», "1d ago" → «{n} дн. тому», "2w ago" → «{n} тиж. тому».
+5. **`{name}` is someone's data** (a machine, a version): never decline it,
+   build the phrase around it («На {name}», «bb оновлено до {name}»).
+
+## Decisions
+
+1. thread: **тред**. «Гілка» is the Ukrainian Git term for a branch and
+   would collide with it on every screen; «потік» reads as a process thread;
+   «розмова» is kept for "conversation". The loanword is what Ukrainian
+   developer communities say for an agent or chat thread.
+2. Form of address: **informal «ти», impersonal by default**, mirroring the
+   Russian dictionary's decision. Ukrainian software traditionally addresses
+   the user with «Ви»; bb's English voice is casual, so the informal register
+   fits it, and impersonal phrasing covers most strings without choosing.
+3. worktree: **робоче дерево**, the Ukrainian Git term for a working tree.
+4. workflow: **робочий процес** rather than a loanword.
+5. Default (an option): **Типово** rather than the calque «За замовчуванням».
+6. app: **застосунок**, not «додаток» (which means an add-on or appendix).
+7. folder: **тека**, not «папка».
+8. composer: **поле введення**.
+9. side chat: **бічний чат**, as it sits beside the main thread.
+10. Apostrophe: the typographic **’** (U+2019).

@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to edit the message",
+  "uk": "Не вдалося відредагувати повідомлення"
+ },
+ {
+  "en": "Failed to edit the message.",
+  "uk": "Не вдалося відредагувати повідомлення."
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "uk": "Не вдалося вийти з режиму плану."
+ },
+ {
+  "en": "Failed to fork thread.",
+  "uk": "Не вдалося форкнути тред."
+ },
+ {
+  "en": "Failed to group queued messages",
+  "uk": "Не вдалося згрупувати повідомлення в черзі"
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "uk": "Не вдалося згрупувати повідомлення в черзі."
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "uk": "Не вдалося встановити навички bb CLI."
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "uk": "Не вдалося завантажити перегляд HTML."
+ },
+ {
+  "en": "Failed to load details.",
+  "uk": "Не вдалося завантажити подробиці."
+ },
+ {
+  "en": "Failed to load diff",
+  "uk": "Не вдалося завантажити диф"
+ },
+ {
+  "en": "Failed to load file",
+  "uk": "Не вдалося завантажити файл"
+ },
+ {
+  "en": "Failed to load message",
+  "uk": "Не вдалося завантажити повідомлення"
+ },
+ {
+  "en": "Failed to load models",
+  "uk": "Не вдалося завантажити моделі"
+ },
+ {
+  "en": "Failed to load projects.",
+  "uk": "Не вдалося завантажити проєкти."
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "uk": "Не вдалося завантажити активність субагента."
+ },
+ {
+  "en": "Failed to load terminals.",
+  "uk": "Не вдалося завантажити термінали."
+ },
+ {
+  "en": "Failed to load thread storage",
+  "uk": "Не вдалося завантажити сховище треду"
+ },
+ {
+  "en": "Failed to load thread.",
+  "uk": "Не вдалося завантажити тред."
+ },
+ {
+  "en": "Failed to load timeline",
+  "uk": "Не вдалося завантажити стрічку"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "uk": "Не вдалося завантажити подробиці ходу."
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "uk": "Не вдалося завантажити подробиці підсумку ходу."
+ },
+ {
+  "en": "Failed to mark thread read",
+  "uk": "Не вдалося позначити тред прочитаним"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "uk": "Не вдалося позначити тред прочитаним."
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "uk": "Не вдалося позначити тред непрочитаним"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "uk": "Не вдалося позначити тред непрочитаним."
+ },
+ {
+  "en": "Failed to mark threads read",
+  "uk": "Не вдалося позначити треди прочитаними"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "uk": "Не вдалося позначити треди непрочитаними"
+ },
+ {
+  "en": "Failed to open file externally",
+  "uk": "Не вдалося відкрити файл у зовнішній програмі"
+ },
+ {
+  "en": "Failed to open file locally",
+  "uk": "Не вдалося відкрити файл локально"
+ },
+ {
+  "en": "Failed to open terminal",
+  "uk": "Не вдалося відкрити термінал"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "uk": "Не вдалося закріпити тред."
+ },
+ {
+  "en": "Failed to pin threads.",
+  "uk": "Не вдалося закріпити треди."
+ },
+ {
+  "en": "Failed to queue message",
+  "uk": "Не вдалося додати повідомлення в чергу"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "uk": "Не вдалося повторно згенерувати назву."
+ },
+ {
+  "en": "Failed to reload plugin",
+  "uk": "Не вдалося перезавантажити плагін"
+ },
+ {
+  "en": "Failed to remove folder.",
+  "uk": "Не вдалося прибрати теку."
+ },
+ {
+  "en": "Failed to remove project.",
+  "uk": "Не вдалося видалити проєкт."
+ },
+ {
+  "en": "Failed to remove source.",
+  "uk": "Не вдалося видалити джерело."
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "uk": "Не вдалося перейменувати термінал."
+ },
+ {
+  "en": "Failed to rename thread.",
+  "uk": "Не вдалося перейменувати тред."
+ },
+ {
+  "en": "Failed to reorder project.",
+  "uk": "Не вдалося змінити порядок проєкту."
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "uk": "Не вдалося змінити порядок повідомлення в черзі"
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "uk": "Не вдалося змінити порядок повідомлення в черзі."
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "uk": "Не вдалося обробити очікувану взаємодію"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "uk": "Не вдалося обробити очікувану взаємодію."
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "uk": "Не вдалося завершити перевірку плану"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "uk": "Не вдалося відновити треди з архіву"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "uk": "Не вдалося відновити робочий простір."
+ },
+ {
+  "en": "Failed to send message",
+  "uk": "Не вдалося надіслати повідомлення"
+ },
+ {
+  "en": "Failed to send message.",
+  "uk": "Не вдалося надіслати повідомлення."
+ },
+ {
+  "en": "Failed to send queued message",
+  "uk": "Не вдалося надіслати повідомлення з черги"
+ },
+ {
+  "en": "Failed to send queued message.",
+  "uk": "Не вдалося надіслати повідомлення з черги."
+ },
+ {
+  "en": "Failed to start terminal.",
+  "uk": "Не вдалося запустити термінал."
+ },
+ {
+  "en": "Failed to start voice recording",
+  "uk": "Не вдалося почати голосовий запис"
+ },
+ {
+  "en": "Failed to stop background task.",
+  "uk": "Не вдалося зупинити фонове завдання."
+ },
+ {
+  "en": "Failed to stop thread",
+  "uk": "Не вдалося зупинити тред"
+ },
+ {
+  "en": "Failed to stop thread.",
+  "uk": "Не вдалося зупинити тред."
+ },
+ {
+  "en": "Failed to submit answer",
+  "uk": "Не вдалося надіслати відповідь"
+ },
+ {
+  "en": "Failed to submit response",
+  "uk": "Не вдалося надіслати відповідь"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "uk": "Не вдалося вимкнути безпечний режим плагінів"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "uk": "Не вдалося увімкнути безпечний режим плагінів"
+ },
+ {
+  "en": "Failed to unarchive thread.",
+  "uk": "Не вдалося розархівувати тред."
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "uk": "Не вдалося розархівувати треди."
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "uk": "Не вдалося відкріпити тред."
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "uk": "Не вдалося відкріпити треди."
+ },
+ {
+  "en": "Failed to update appearance.",
+  "uk": "Не вдалося оновити вигляд."
+ },
+ {
+  "en": "Failed to update experiments.",
+  "uk": "Не вдалося оновити експерименти."
+ },
+ {
+  "en": "Failed to update general settings.",
+  "uk": "Не вдалося оновити загальні налаштування."
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "uk": "Не вдалося оновити сполучення клавіш."
+ },
+ {
+  "en": "Failed to update local source.",
+  "uk": "Не вдалося оновити локальне джерело."
+ },
+ {
+  "en": "Failed to update merge base",
+  "uk": "Не вдалося оновити базу злиття"
+ },
+ {
+  "en": "Failed to update project.",
+  "uk": "Не вдалося оновити проєкт."
+ },
+ {
+  "en": "Failed to update queued message",
+  "uk": "Не вдалося оновити повідомлення в черзі"
+ },
+ {
+  "en": "Failed to update queued message.",
+  "uk": "Не вдалося оновити повідомлення в черзі."
+ },
+ {
+  "en": "Failed to update thread.",
+  "uk": "Не вдалося оновити тред."
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "uk": "Не вдалося вивантажити вкладення."
+ },
+ {
+  "en": "Failed workflow:",
+  "uk": "Помилка робочого процесу:"
+ },
+ {
+  "en": "Failed · try again",
+  "uk": "Помилка · спробуй ще раз"
+ },
+ {
+  "en": "Faster large threads and a long list of fixes",
+  "uk": "Швидші великі треди й довгий список виправлень"
+ },
+ {
+  "en": "Faster loading, lighter live updates, and a long list of fixes",
+  "uk": "Швидше завантаження, легші оновлення в реальному часі й довгий список виправлень"
+ },
+ {
+  "en": "Favicon color",
+  "uk": "Колір значка вкладки"
+ },
+ {
+  "en": "Fetched:",
+  "uk": "Отримано:"
+ },
+ {
+  "en": "Fetching:",
+  "uk": "Отримання:"
+ },
+ {
+  "en": "Fewer models",
+  "uk": "Менше моделей"
+ },
+ {
+  "en": "Fewest first",
+  "uk": "Спершу найменше"
+ },
+ {
+  "en": "File",
+  "uk": "Файл"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "uk": "Редактор файлів, швидка палітра й провайдери агентів"
+ },
+ {
+  "en": "File Manager",
+  "uk": "Файловий менеджер"
+ },
+ {
+  "en": "File actions",
+  "uk": "Дії з файлом"
+ },
+ {
+  "en": "File attachment",
+  "uk": "Вкладений файл"
+ },
+ {
+  "en": "File changes pending approval",
+  "uk": "Зміни файлів очікують схвалення"
+ },
+ {
+  "en": "File default",
+  "uk": "Типовий файл"
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "uk": "Дифи файлів у тредах, панель дифів і подання плагінів."
+ },
+ {
+  "en": "File name copied",
+  "uk": "Назву файлу скопійовано"
+ },
+ {
+  "en": "File not found.",
+  "uk": "Файл не знайдено."
+ },
+ {
+  "en": "File opener",
+  "uk": "Відкриття файлів"
+ },
+ {
+  "en": "File openers",
+  "uk": "Способи відкриття файлів"
+ },
+ {
+  "en": "File path copied",
+  "uk": "Шлях до файлу скопійовано"
+ },
+ {
+  "en": "File preferences",
+  "uk": "Налаштування файлів"
+ },
+ {
+  "en": "Files",
+  "uk": "Файли"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "uk": "Файли, позначені як переглянуті, для середовища й цілі дифу."
+ },
+ {
+  "en": "Filter",
+  "uk": "Фільтр"
+ },
+ {
+  "en": "Filter & sort",
+  "uk": "Фільтр і сортування"
+ },
+ {
+  "en": "Filter and sort",
+  "uk": "Фільтр і сортування"
+ },
+ {
+  "en": "Filter plugins by category",
+  "uk": "Фільтрувати плагіни за категорією"
+ },
+ {
+  "en": "Filters",
+  "uk": "Фільтри"
+ },
+ {
+  "en": "Filters: All",
+  "uk": "Фільтри: усі"
+ },
+ {
+  "en": "Find and restore archived threads from across your projects.",
+  "uk": "Знаходь і відновлюй архівовані треди з усіх проєктів."
+ },
+ {
+  "en": "Find in page",
+  "uk": "Знайти на сторінці"
+ },
+ {
+  "en": "Find in terminal",
+  "uk": "Знайти в терміналі"
+ },
+ {
+  "en": "Find in window",
+  "uk": "Знайти у вікні"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "uk": "Знаходь, розпізнавай, упорядковуй або архівуй треди."
+ },
+ {
+  "en": "Finish voice input first.",
+  "uk": "Спершу заверши голосове введення."
+ },
+ {
+  "en": "Finishing sign-in…",
+  "uk": "Завершення входу…"
+ },
+ {
+  "en": "Fit image to screen",
+  "uk": "Вписати зображення в екран"
+ },
+ {
+  "en": "Fix",
+  "uk": "Виправити"
+ },
+ {
+  "en": "Fix before moving",
+  "uk": "Виправ перед перенесенням"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "uk": "Виправ плагін і перезавантаж."
+ },
+ {
+  "en": "Fixes and improvements",
+  "uk": "Виправлення й покращення"
+ },
+ {
+  "en": "Focus chat pane down",
+  "uk": "Фокус на область чату нижче"
+ },
+ {
+  "en": "Focus chat pane left",
+  "uk": "Фокус на область чату ліворуч"
+ },
+ {
+  "en": "Focus chat pane right",
+  "uk": "Фокус на область чату праворуч"
+ },
+ {
+  "en": "Focus chat pane up",
+  "uk": "Фокус на область чату вище"
+ },
+ {
+  "en": "Focus composer",
+  "uk": "Фокус на поле введення"
+ },
+ {
+  "en": "Focus location",
+  "uk": "Фокус на адресний рядок"
+ },
+ {
+  "en": "Focus next chat pane",
+  "uk": "Фокус на наступну область чату"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "uk": "Фокус на попередню область чату"
+ },
+ {
+  "en": "Focus split",
+  "uk": "Фокус на області"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "uk": "Перевести фокус у поле введення активного треду й поставити курсор у кінець."
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "uk": "Перевести фокус на область чату вище поточної."
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "uk": "Перевести фокус на область чату нижче поточної."
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "uk": "Перевести фокус на область чату ліворуч від поточної."
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "uk": "Перевести фокус на область чату праворуч від поточної."
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "uk": "Перевести фокус в адресний рядок вбудованого браузера."
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "uk": "Перевести фокус на наступну область чату в порядку читання."
+ },
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "uk": "Перевести фокус на наступний пошук, дію чи нещодавній елемент на вибраній сторінці нової вкладки."
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "uk": "Перевести фокус на попередню область чату в порядку читання."
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "uk": "Перевести фокус на попередній пошук, дію чи нещодавній елемент на вибраній сторінці нової вкладки."
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "uk": "Перевести фокус у поле пошуку на сторінці налаштувань."
+ },
+ {
+  "en": "Folder",
+  "uk": "Тека"
+ },
+ {
+  "en": "Folder name",
+  "uk": "Назва теки"
+ },
+ {
+  "en": "Folder names can't contain slashes.",
+  "uk": "Назви тек не можуть містити скісних рисок."
+ },
+ {
+  "en": "Folders",
+  "uk": "Теки"
+ },
+ {
+  "en": "Footer icons",
+  "uk": "Значки нижньої панелі"
+ },
+ {
+  "en": "Footnotes",
+  "uk": "Виноски"
+ },
+ {
+  "en": "Force reload window",
+  "uk": "Примусово перезавантажити вікно"
+ },
+ {
+  "en": "Fork",
+  "uk": "Форк"
+ },
+ {
+  "en": "Fork into new thread",
+  "uk": "Форкнути в новий тред"
+ },
+ {
+  "en": "Forked from",
+  "uk": "Форкнуто з"
+ },
+ {
+  "en": "Forks",
+  "uk": "Форки"
+ },
+ {
+  "en": "Form values must contain only the requested fields and supported values.",
+  "uk": "Значення форми мають містити лише запитані поля й підтримувані значення."
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "uk": "Передається на інші машини через"
+ },
+ {
+  "en": "Fresher models, cross-provider questions",
+  "uk": "Свіжіші моделі, запитання між провайдерами"
+ },
+ {
+  "en": "From",
+  "uk": ""
+ },
+ {
+  "en": "Full",
+  "uk": "Повний"
+ },
+ {
+  "en": "Full Access",
+  "uk": "Повний доступ"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "uk": "Повний доступ до диска досі вимкнено. macOS може вимагати закрити й знову відкрити BB, щоб дозвіл набув чинності."
+ },
+ {
+  "en": "Full Screen",
+  "uk": "Повноекранний режим"
+ },
+ {
+  "en": "Full changelog",
+  "uk": "Повний журнал змін"
+ },
+ {
+  "en": "General",
+  "uk": "Загальні"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "uk": "Загальні налаштування ще не завантажилися."
+ },
+ {
+  "en": "Generate a new command",
+  "uk": "Згенерувати нову команду"
+ },
+ {
+  "en": "Generated",
+  "uk": "Згенеровано"
+ },
+ {
+  "en": "Generated image",
+  "uk": "Зображення згенеровано"
+ },
+ {
+  "en": "Generating",
+  "uk": "Генерація"
+ },
+ {
+  "en": "Generating image",
+  "uk": "Генерація зображення"
+ },
+ {
+  "en": "Get a new command",
+  "uk": "Отримати нову команду"
+ },
+ {
+  "en": "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.",
+  "uk": "Отримуй нові експерименти, увімкнені типово, раніше й допомагай нам випробовувати функції, перш ніж вони дійдуть до всіх. Можна вимкнути будь-коли; експерименти, які ти перемикаєш сам, зберігають твій вибір."
+ },
+ {
+  "en": "Git remote",
+  "uk": "Віддалений Git"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "uk": "Git-репозиторії середовища: його основна тека, додаткові теки й репозиторії, знайдені в них. Порожньо, якщо їх немає."
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "uk": "Статус Git робочого простору кожного середовища за ID середовища. Порівняння гілок використовує базу злиття середовища."
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "uk": "Статус Git робочого простору одного середовища, порівняний із mergeBaseBranch, якщо його задано."
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "uk": "URL репозиторію GitHub · npm:package[@version] · ./local/path"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "uk": "Надай BB повний доступ до диска в Системних параметрах → Конфіденційність і безпека, а потім спробуй ще раз."
+ },
+ {
+  "en": "Global",
+  "uk": "Глобальні"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "uk": "Глобальні змінні доступні процесам, якими керує BB, на кожній під’єднаній машині. Змінні проєкту перевизначають їх для роботи в тому проєкті."
+ },
+ {
+  "en": "Go back",
+  "uk": "Назад"
+ },
+ {
+  "en": "Go back in this window's history.",
+  "uk": "Назад в історії цього вікна."
+ },
+ {
+  "en": "Go forward",
+  "uk": "Вперед"
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "uk": "Вперед в історії цього вікна."
+ },
+ {
+  "en": "Go to parent folder",
+  "uk": "Перейти до батьківської теки"
+ },
+ {
+  "en": "Go to path",
+  "uk": "Перейти за шляхом"
+ },
+ {
+  "en": "Good to know",
+  "uk": "Варто знати"
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "uk": "Доступ через Google Play на розгляді. Поки що повертайся сюди за оновленнями."
+ },
+ {
+  "en": "Grant access…",
+  "uk": "Надати доступ…"
+ },
+ {
+  "en": "Green",
+  "uk": "Зелений"
+ },
+ {
+  "en": "Group tab here",
+  "uk": "Згрупувати вкладку тут"
+ },
+ {
+  "en": "HTML view mode",
+  "uk": "Режим перегляду HTML"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "uk": "Передати в новий тред"
+ },
+ {
+  "en": "Hand off to new thread",
+  "uk": "Передати в новий тред"
+ },
+ {
+  "en": "Handoff to new thread",
+  "uk": "Передати в новий тред"
+ },
+ {
+  "en": "Hide",
+  "uk": "Приховати"
+ },
+ {
+  "en": "Hide details",
+  "uk": "Приховати подробиці"
+ },
+ {
+  "en": "Hide footer",
+  "uk": "Приховати нижню панель"
+ },
+ {
+  "en": "Hide from footer",
+  "uk": "Прибрати з нижньої панелі"
+ },
+ {
+  "en": "Hide machines",
+  "uk": "Приховати машини"
+ },
+ {
+  "en": "Hide notifications",
+  "uk": "Приховати сповіщення"
+ },
+ {
+  "en": "Hide right panel",
+  "uk": "Приховати праву панель"
+ },
+ {
+  "en": "Hide terminal",
+  "uk": "Приховати термінал"
+ },
+ {
+  "en": "Hide the custom models from config.json in every model picker, so a screen share does not show them.",
+  "uk": "Приховувати власні моделі з config.json у кожному виборі моделі, щоб їх не було видно під час показу екрана."
+ },
+ {
+  "en": "Hides the microphone.",
+  "uk": "Мікрофон приховано."
+ },
+ {
+  "en": "High",
+  "uk": "Високий"
+ },
+ {
+  "en": "Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.",
+  "uk": "Найвищий режим доступу, з яким може працювати будь-який тред на вибраній машині. Треди, що просять більше, отримують цей рівень, а провайдер, який не підтримує жодного такого низького режиму, тут не запуститься."
+ },
+ {
+  "en": "Homepage section",
+  "uk": "Розділ головної сторінки"
+ },
+ {
+  "en": "Host",
+  "uk": "Хост"
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "uk": "Ціль перегляду файлу на хості вказано не повністю"
+ },
+ {
+  "en": "Host is offline",
+  "uk": "Хост не в мережі"
+ },
+ {
+  "en": "Host is offline.",
+  "uk": "Хост не в мережі."
+ },
+ {
+  "en": "Host is paused.",
+  "uk": "Хост призупинено."
+ },
+ {
+  "en": "Host offline",
+  "uk": "Хост не в мережі"
+ },
+ {
+  "en": "Host paused",
+  "uk": "Хост призупинено"
+ },
+ {
+  "en": "Host removed",
+  "uk": "Хост видалено"
+ },
+ {
+  "en": "Host was removed.",
+  "uk": "Хост видалено."
+ },
+ {
+  "en": "How devices reach this server",
+  "uk": "Як пристрої дістаються до цього сервера"
+ },
+ {
+  "en": "How machines connect",
+  "uk": "Як під’єднуються машини"
+ },
+ {
+  "en": "I've quit it",
+  "uk": "Я закрив його"
+ },
+ {
+  "en": "I've turned it on",
+  "uk": "Я ввімкнув його"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "uk": "Проігноровано некоректне повідомлення реального часу"
+ },
+ {
+  "en": "Image",
+  "uk": "Зображення"
+ },
+ {
+  "en": "Image attachment",
+  "uk": "Вкладене зображення"
+ },
+ {
+  "en": "Image generation failed",
+  "uk": "Не вдалося згенерувати зображення"
+ },
+ {
+  "en": "Image preview",
+  "uk": "Перегляд зображення"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "uk": "Перегляд зображення недоступний."
+ },
+ {
+  "en": "Import",
+  "uk": "Імпорт"
+ },
+ {
+  "en": "Import from .env",
+  "uk": "Імпорт із .env"
+ },
+ {
+  "en": "Imported",
+  "uk": "Імпортовано"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "uk": "Імпорт із цього браузера неможливий на цій платформі."
+ },
+ {
+  "en": "Import…",
+  "uk": "Імпорт…"
+ },
+ {
+  "en": "In 1 hour",
+  "uk": "За 1 годину"
+ },
+ {
+  "en": "In 10 minutes",
+  "uk": "За 10 хвилин"
+ },
+ {
+  "en": "In 2 hours",
+  "uk": "За 2 години"
+ },
+ {
+  "en": "In 30 minutes",
+  "uk": "За 30 хвилин"
+ },
+ {
+  "en": "In 5 minutes",
+  "uk": "За 5 хвилин"
+ },
+ {
+  "en": "In context",
+  "uk": "У контексті"
+ },
+ {
+  "en": "In progress",
+  "uk": "Виконується"
+ },
+ {
+  "en": "Inbox",
+  "uk": "Вхідні"
+ },
+ {
+  "en": "Incident debug",
+  "uk": "Налагодження інциденту"
+ },
+ {
+  "en": "Included",
+  "uk": "Включено"
+ },
+ {
+  "en": "Included in plugin",
+  "uk": "Входить до плагіна"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "uk": "Вбудовані плагіни не можна видалити."
+ },
+ {
+  "en": "Included with",
+  "uk": "Входить до"
+ },
+ {
+  "en": "Included with BB",
+  "uk": "Входить до BB"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "uk": "Входить до BB; натомість вимкни цей плагін."
+ },
+ {
+  "en": "Incompatible",
+  "uk": "Несумісний"
+ },
+ {
+  "en": "Info",
+  "uk": "Інфо"
+ },
+ {
+  "en": "Inherited from",
+  "uk": "Успадковано від"
+ },
+ {
+  "en": "Input device",
+  "uk": "Пристрій введення"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "uk": "Переглядай комп’ютери, на яких працює bb, і керуй ними."
+ },
+ {
+  "en": "Install",
+  "uk": "Встановити"
+ },
+ {
+  "en": "Install a compatible version.",
+  "uk": "Встанови сумісну версію."
+ },
+ {
+  "en": "Install bb CLI skills",
+  "uk": "Встановити навички bb CLI"
+ },
+ {
+  "en": "Install date unavailable",
+  "uk": "Дата встановлення недоступна"
+ },
+ {
+  "en": "Install from",
+  "uk": "Встановити з"
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "uk": "Встановлюй з npm, Git-репозиторію або локального шляху."
+ },
+ {
+  "en": "Install from source",
+  "uk": "Встановити з вихідного коду"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "uk": "Встанови bb CLI, щоб користуватися ним поза bb. Ти зможеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. Треди в bb уже мають його."
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "uk": "Встанови їх у ~/.agents/skills і ~/.claude/skills, щоб агенти поза bb могли користуватися bb CLI."
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "uk": "Встанови цей плагін, що постачається разом із BB."
+ },
+ {
+  "en": "Installed",
+  "uk": "Встановлено"
+ },
+ {
+  "en": "Installed plugins",
+  "uk": "Встановлені плагіни"
+ },
+ {
+  "en": "Installed version unknown",
+  "uk": "Встановлена версія невідома"
+ },
+ {
+  "en": "Installed:",
+  "uk": "Встановлено:"
+ },
+ {
+  "en": "Installing",
+  "uk": "Встановлення"
+ },
+ {
+  "en": "Installing plugin…",
+  "uk": "Встановлення плагіна…"
+ },
+ {
+  "en": "Installing…",
+  "uk": "Встановлення…"
+ },
+ {
+  "en": "Installs",
+  "uk": "Встановлення"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "uk": "Встановиться сам, коли ти не працюєш"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "uk": "Встановиться під час перезапуску bb"
+ },
+ {
+  "en": "IntelliJ IDEA",
+  "uk": ""
+ },
+ {
+  "en": "Inter, sans-serif",
+  "uk": ""
+ },
+ {
+  "en": "Interface",
+  "uk": "Інтерфейс"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "uk": "Перервати (Control C)"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "uk": "Перерване отримання:"
+ },
+ {
+  "en": "Interrupted image generation",
+  "uk": "Генерацію зображення перервано"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "uk": "Субагента перервано:"
+ },
+ {
+  "en": "Interrupted web search:",
+  "uk": "Перерваний вебпошук:"
+ },
+ {
+  "en": "Interrupted workflow:",
+  "uk": "Робочий процес перервано:"
+ },
+ {
+  "en": "Invalid custom theme name",
+  "uk": "Неприпустима назва власної теми"
+ },
+ {
+  "en": "Invalid diff target",
+  "uk": "Неприпустима ціль дифу"
+ },
+ {
+  "en": "Invalid git branch name",
+  "uk": "Неприпустима назва гілки git"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "uk": "Неприпустима батьківська тека."
+ },
+ {
+  "en": "Invalid root directory.",
+  "uk": "Неприпустима коренева тека."
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "uk": "Неприпустиме джерело. Перевір запис у маркетплейсі."
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "uk": "Можливо, його прибрало редагування або приховало очищення контексту."
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "uk": "Він може містити несумісні зміни, тому bb не встановить його, доки ти його не переглянеш."
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "uk": "Її відкрили в bb на іншому комп’ютері."
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "uk": "Його збережено в полі введення, тож можна повторити."
+ },
+ {
+  "en": "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+  "uk": "Його каталог і кешовані значки видаляються. Встановлені з нього плагіни працюють далі як прямі встановлення й перевіряють оновлення із записаного джерела."
+ },
+ {
+  "en": "Join Discord",
+  "uk": "Приєднатися до Discord"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "uk": "Приєднатися до iOS TestFlight"
+ },
+ {
+  "en": "Join the server for support, feedback, and announcements.",
+  "uk": "Приєднуйся до сервера, щоб отримати підтримку, залишити відгук і читати оголошення."
+ },
+ {
+  "en": "July 14, 2026",
+  "uk": "14 липня 2026 р."
+ },
+ {
+  "en": "July 17, 2026",
+  "uk": "17 липня 2026 р."
+ },
+ {
+  "en": "July 21, 2026",
+  "uk": "21 липня 2026 р."
+ },
+ {
+  "en": "July 28, 2026",
+  "uk": "28 липня 2026 р."
+ },
+ {
+  "en": "July 9, 2026",
+  "uk": "9 липня 2026 р."
+ },
+ {
+  "en": "Kanban board",
+  "uk": "Канбан-дошка"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "uk": "Залиш вибраним принаймні один фільтр"
+ },
+ {
+  "en": "Keep full history",
+  "uk": "Зберегти всю історію"
+ },
+ {
+  "en": "Keep history",
+  "uk": "Зберегти історію"
+ },
+ {
+  "en": "Keep planning",
+  "uk": "Продовжити планування"
+ },
+ {
+  "en": "Keep using",
+  "uk": "Користуватися далі"
+ },
+ {
+  "en": "Keep waiting",
+  "uk": "Чекати далі"
+ },
+ {
+  "en": "Keyboard",
+  "uk": "Клавіатура"
+ },
+ {
+  "en": "Keyboard shortcuts",
+  "uk": "Сполучення клавіш"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "uk": "Дізнавайся, коли роботу завершено, вона не вдалася або потребує уваги."
+ },
+ {
+  "en": "Label",
+  "uk": "Мітка"
+ },
+ {
+  "en": "Last active",
+  "uk": "Остання активність"
+ },
+ {
+  "en": "Last update failed",
+  "uk": "Останнє оновлення не вдалося"
+ },
+ {
+  "en": "Latest unknown",
+  "uk": "Остання версія невідома"
+ },
+ {
+  "en": "Launch video",
+  "uk": "Переглянути відео"
+ },
+ {
+  "en": "Light",
+  "uk": "Світла"
+ },
+ {
+  "en": "Link copied",
+  "uk": "Посилання скопійовано"
+ },
+ {
+  "en": "Link target",
+  "uk": "Ціль посилання"
+ },
+ {
+  "en": "Links",
+  "uk": "Посилання"
+ },
+ {
+  "en": "List files",
+  "uk": "Список файлів"
+ },
+ {
+  "en": "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
+  "uk": "Показувати плагіни з оновленнями на сторінці «Оновлення», оновлювати їх по одному або всі разом і враховувати їх у лічильнику оновлень на бічній панелі."
+ },
+ {
+  "en": "Listed",
+  "uk": "Отримано список"
+ },
+ {
+  "en": "Listed by",
+  "uk": "У списку від"
+ },
+ {
+  "en": "Listening",
+  "uk": "Слухаю"
+ },
+ {
+  "en": "Listing",
+  "uk": "Отримує список"
+ },
+ {
+  "en": "Live dashboard",
+  "uk": "Жива панель"
+ },
+ {
+  "en": "Live microphone preview",
+  "uk": "Живий перегляд мікрофона"
+ },
+ {
+  "en": "Live preview",
+  "uk": "Живий перегляд"
+ },
+ {
+  "en": "Load diff",
+  "uk": "Завантажити диф"
+ },
+ {
+  "en": "Load earlier activity",
+  "uk": "Завантажити попередню активність"
+ },
+ {
+  "en": "Load full file",
+  "uk": "Завантажити весь файл"
+ },
+ {
+  "en": "Load microphones",
+  "uk": "Завантажити мікрофони"
+ },
+ {
+  "en": "Load more",
+  "uk": "Завантажити ще"
+ },
+ {
+  "en": "Load older messages",
+  "uk": "Завантажити старіші повідомлення"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "uk": "Завантажується за потреби. Не враховується в поточному використанні."
+ },
+ {
+  "en": "Loading",
+  "uk": "Завантаження"
+ },
+ {
+  "en": "Loading archived threads…",
+  "uk": "Завантаження архівованих тредів…"
+ },
+ {
+  "en": "Loading author",
+  "uk": "Завантаження автора"
+ },
+ {
+  "en": "Loading branches...",
+  "uk": "Завантаження гілок..."
+ },
+ {
+  "en": "Loading branches…",
+  "uk": "Завантаження гілок…"
+ },
+ {
+  "en": "Loading commands",
+  "uk": "Завантаження команд"
+ },
+ {
+  "en": "Loading composer",
+  "uk": "Завантаження поля введення"
+ },
+ {
+  "en": "Loading connection settings…",
+  "uk": "Завантаження налаштувань під’єднання…"
+ },
+ {
+  "en": "Loading context…",
+  "uk": "Завантаження контексту…"
+ },
+ {
+  "en": "Loading conversation",
+  "uk": "Завантаження розмови"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "uk": "Завантаження попередньої активності..."
+ },
+ {
+  "en": "Loading embedded HTML",
+  "uk": "Завантаження вбудованого HTML"
+ },
+ {
+  "en": "Loading environments",
+  "uk": "Завантаження середовищ"
+ },
+ {
+  "en": "Loading file preview",
+  "uk": "Завантаження перегляду файлу"
+ },
+ {
+  "en": "Loading folders…",
+  "uk": "Завантаження тек…"
+ },
+ {
+  "en": "Loading footer customization",
+  "uk": "Завантаження налаштувань нижньої панелі"
+ },
+ {
+  "en": "Loading image",
+  "uk": "Завантаження зображення"
+ },
+ {
+  "en": "Loading image…",
+  "uk": "Завантаження зображення…"
+ },
+ {
+  "en": "Loading latest messages…",
+  "uk": "Завантаження останніх повідомлень…"
+ }
+]
