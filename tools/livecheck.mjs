@@ -427,8 +427,11 @@ async function finishOnboarding(browser) {
         .catch(() => {});
     }
     // The guide is finished once bb stored it: a fresh load shows the app,
-    // its sidebar and no guide.
-    await openApp(page, SIDEBAR).catch(() => {});
+    // its sidebar and no guide. bb may still be reloading after the guide
+    // (plugins turned on): up to three loads.
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (await openApp(page).then(() => true, () => false)) break;
+    }
     const left = await guideStep(page);
     if (left) throw new Error(`the first-run guide did not finish: ${left} is still open`);
     if (!(await page.locator(SIDEBAR).first().isVisible())) {
@@ -442,6 +445,11 @@ async function finishOnboarding(browser) {
       const names = Array.isArray(projects) ? projects.map(({ name }) => name).join(", ") : JSON.stringify(projects).slice(0, 120);
       throw new Error(`the first-run guide imported projects of this machine into the test bb: ${names}`);
     }
+  } catch (error) {
+    // What bb showed instead goes into the report directory.
+    mkdirSync(values.out, { recursive: true });
+    await page.screenshot({ path: join(values.out, "first-run-guide.png") }).catch(() => {});
+    throw error;
   } finally {
     await context.close();
   }

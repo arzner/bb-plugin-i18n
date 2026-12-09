@@ -206,7 +206,7 @@ describe("port-taken scenario", () => {
 
 describe("no-page scenario", () => {
   it("has a blank page, a dropped connection and two covered pages", () => {
-    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "drop", "guide", "dialog"]);
+    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "guide", "dialog", "drop"]);
     expect(Object.keys(COVERED)).toEqual(["/guide", "/dialog"]);
   });
 

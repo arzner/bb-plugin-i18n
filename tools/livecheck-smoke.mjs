@@ -62,9 +62,11 @@ export const PHONE_SCREENS = ["drawer", "thread-menu"];
 /** Pages of the stand-in server: what each one does. */
 export const NO_PAGE_ROUTES = {
   "/blank": "no translated label",
-  "/drop": "connection dropped",
   "/guide": "translated, under the first-run guide",
   "/dialog": "translated, under a dialog",
+  // Last: Chrome commits its error page after page.goto has failed, which
+  // would interrupt the navigation to the next page.
+  "/drop": "connection dropped",
 };
 /** What the check reports for a covered page of the stand-in server. */
 export const COVERED = {
