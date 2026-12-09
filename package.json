@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-i18n",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Offline translation of the bb interface into Russian, German, Simplified Chinese, Japanese and Ukrainian with curated dictionaries. Messages, code and input fields stay untouched.",
   "type": "module",
   "license": "MIT",

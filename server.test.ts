@@ -2,6 +2,8 @@ import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
 import { describe, expect, it } from "vitest";
 
 import plugin from "./server.js";
+import { DICTIONARIES } from "./src/dictionaries/index.js";
+import { REGISTRY } from "./src/engine.js";
 import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
 
@@ -219,6 +221,107 @@ describe("bb i18n", () => {
     const result = await harness.behavior.runCli(["nonsense"]);
     expect(result.exitCode).toBe(1);
     expect(result.stderr).toContain("unknown command");
+  });
+});
+
+describe("bb i18n translate", () => {
+  /** A plain key of the first language in the registry, and its translation. */
+  const locale = REGISTRY[0]!;
+  const key = Object.keys(DICTIONARIES[locale]).find((candidate) => /^[A-Z][a-z]+ [a-z]+$/.test(candidate))!;
+  const value = DICTIONARIES[locale][key]!;
+
+  it("uses the language a window reported last", async () => {
+    const { harness } = await load();
+    await harness.behavior.callRpc("reportLocale", { locale: REGISTRY[1]! });
+    await harness.behavior.callRpc("reportLocale", { locale });
+    const result = await harness.behavior.runCli(["translate", key]);
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain(`locale:      ${locale} (active)`);
+    expect(result.stdout).toContain(`translation: ${value}`);
+    expect(result.stdout).toMatch(/source: {6}(core|src), key/);
+  });
+
+  it("asks for --locale while no window has reported one", async () => {
+    const { harness } = await load();
+    const result = await harness.behavior.runCli(["translate", key]);
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr).toContain("no bb window has reported its language yet");
+    expect(result.stderr).toContain(`--locale ${REGISTRY.join("|")}`);
+  });
+
+  it("asks for --locale while bb is shown in English", async () => {
+    const { harness } = await load();
+    await harness.behavior.callRpc("reportLocale", { locale: null });
+    const result = await harness.behavior.runCli(["translate", key]);
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr).toContain("bb is shown in English");
+  });
+
+  it("prefers --locale and prints JSON on request", async () => {
+    const { harness } = await load();
+    await harness.behavior.callRpc("reportLocale", { locale: REGISTRY[1]! });
+    const result = await harness.behavior.runCli(["translate", "--locale", locale, key, "--json"]);
+    expect(JSON.parse(result.stdout ?? "")).toMatchObject({
+      locale,
+      text: key,
+      translation: value,
+      key,
+      active: false,
+      keptEnglish: false,
+      userDictionaryIgnored: false,
+    });
+  });
+
+  it("joins words and takes everything after -- as text", async () => {
+    const { harness } = await load();
+    const [first, second] = key.split(" ");
+    const joined = await harness.behavior.runCli(["translate", "--locale", locale, first!, second!]);
+    expect(joined.stdout).toContain(`translation: ${value}`);
+
+    const dashed = await harness.behavior.runCli(["translate", "--locale", locale, "--", "--json"]);
+    expect(dashed.stdout).toContain("text:        --json");
+    expect(dashed.stdout).toContain("translation: no entry");
+  });
+
+  it("shows the user dictionary's entries and its keep-English entries", async () => {
+    const text = JSON.stringify({ [locale]: { [key]: "Mine", "Merge base": "Merge base" } });
+    const { harness } = await load({ userDictionary: text });
+    const override = await harness.behavior.runCli(["translate", "--locale", locale, key]);
+    expect(override.stdout).toContain("translation: Mine");
+    expect(override.stdout).toContain("source:      user dictionary");
+
+    const kept = await harness.behavior.runCli(["translate", "--locale", locale, "Merge base", "--json"]);
+    expect(JSON.parse(kept.stdout ?? "")).toMatchObject({
+      translation: null,
+      source: "user",
+      keptEnglish: true,
+    });
+  });
+
+  it("ignores a user dictionary with problems, as the frontend does, and says so", async () => {
+    const { harness } = await load({ userDictionary: `{"${locale}": {"${key}": ""}}` });
+    const result = await harness.behavior.runCli(["translate", "--locale", locale, key]);
+    expect(result.stdout).toContain(`translation: ${value}`);
+    expect(result.stdout).toContain("the user dictionary has problems and is ignored");
+  });
+
+  it("says no entry for a language without a dictionary", async () => {
+    const { harness } = await load();
+    const result = await harness.behavior.runCli(["translate", "--locale", "fr", key]);
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain('no entry: there is no dictionary for "fr"');
+  });
+
+  it("wants a text", async () => {
+    const { harness } = await load();
+    const result = await harness.behavior.runCli(["translate", "--locale", locale]);
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr).toContain("missing text");
+  });
+
+  it("refuses a malformed reported language", async () => {
+    const { harness } = await load();
+    await expect(harness.behavior.callRpc("reportLocale", { locale: "../ru" })).rejects.toThrow();
   });
 });
 

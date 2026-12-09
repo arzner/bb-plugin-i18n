@@ -6,7 +6,8 @@
  * a round trip to the server.
  */
 
-import { DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
+import { DICTIONARY_SIZES } from "./dictionaries/index.js";
+import { dictionaryFor as engineDictionaryFor, patternsFor } from "./engine.js";
 import {
   DEFAULT_PREFERENCE,
   isPreference,
@@ -14,15 +15,8 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
-import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
-import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { Translator, type TranslatorStats } from "./translator.js";
-import {
-  overridesFor,
-  parseUserDictionary,
-  withOverrides,
-  type ParsedUserDictionary,
-} from "./user-dictionary.js";
+import { overridesFor, parseUserDictionary, type ParsedUserDictionary } from "./user-dictionary.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
 /**
@@ -38,7 +32,6 @@ let translator: Translator | null = null;
 let activeLocale: Locale | null = null;
 let collecting = false;
 const listeners = new Set<() => void>();
-const compiledPatterns = new Map<Locale, PatternMatcher>();
 let userDictionaryText = "";
 /** Bumped by every save, so an older server answer cannot undo it. */
 let userDictionarySaves = 0;
@@ -51,17 +44,7 @@ let collectingWrites = 0;
 let userDictionaryLoaded = false;
 let userDictionary: ParsedUserDictionary = parseUserDictionary("");
 
-/** A language's templates, compiled on first use and kept for later switches. */
-export function patternsFor(locale: Locale): PatternMatcher {
-  let matcher = compiledPatterns.get(locale);
-  if (matcher === undefined) {
-    matcher = compilePatterns(locale, PATTERNS[locale]);
-    compiledPatterns.set(locale, matcher);
-  }
-  return matcher;
-}
-
-export { DICTIONARY_SIZES };
+export { DICTIONARY_SIZES, patternsFor };
 
 export function getPreference(): LanguagePreference {
   try {
@@ -134,23 +117,11 @@ async function callRpc<T>(method: string, input: unknown): Promise<T | null> {
 }
 
 /**
- * The bundled dictionary plus the plugin's own strings that bb renders (the
- * settings section title, bb's form field of the user dictionary setting),
- * which come from the message catalog rather than from the bb dictionaries,
- * with the user's own entries for `locale` on top.
+ * The bundled dictionary plus the plugin's own strings that bb renders, with
+ * the user's own entries for `locale` on top (see engine.ts).
  */
 export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> {
-  const en = messagesFor(null);
-  const t = messagesFor(locale);
-  return withOverrides(
-    {
-      ...DICTIONARIES[locale],
-      [SECTION_TITLE]: sectionTitle(locale),
-      [en.ownLabel]: t.ownLabel,
-      [en.ownSettingDescription]: t.ownSettingDescription,
-    },
-    overridesFor(userDictionary.overrides, locale),
-  );
+  return engineDictionaryFor(locale, overridesFor(userDictionary.overrides, locale));
 }
 
 /**
@@ -159,6 +130,16 @@ export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> 
  */
 function apply(preference: LanguagePreference): void {
   switchTo(resolveLocale(preference, browserLanguages()));
+  reportLocale();
+}
+
+/**
+ * Tells the server which language this window shows, so `bb i18n translate`
+ * without `--locale` explains the language the user looks at. Sent on load,
+ * on a switch and on focus: the window used last wins.
+ */
+function reportLocale(): void {
+  void callRpc<{ saved: boolean }>("reportLocale", { locale: activeLocale });
 }
 
 /** `force`: rebuild even when `next` is already active. */
@@ -312,7 +293,9 @@ export async function refreshStatus(): Promise<void> {
 
 /** Another window or tab may have saved meanwhile. */
 function onFocus(): void {
-  if (document.visibilityState !== "hidden") void refreshStatus();
+  if (document.visibilityState === "hidden") return;
+  void refreshStatus();
+  reportLocale();
 }
 
 /** Creates the translator and applies the saved language right away. */

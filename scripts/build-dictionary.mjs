@@ -24,7 +24,8 @@
  * sentences that bb splits with a link or inline code. Translating such a piece
  * on its own gives a half-English sentence, so it stays English everywhere.
  *
- * Output: src/dictionaries/<lang>.ts and src/dictionaries/index.ts, and a
+ * Output: src/dictionaries/<lang>.ts, src/dictionaries/index.ts and
+ * src/dictionaries/sources.ts (the file each key comes from), and a
  * review sheet per language for native speakers in l10n/<lang>/ (see
  * scripts/review-sheet.mjs). Run with `npm run dict`. The output is committed:
  * a Git install of the plugin only runs `bb plugin build`, and a reviewer reads
@@ -177,6 +178,7 @@ mkdirSync(outDir, { recursive: true });
 rmSync(sheetDir, { recursive: true, force: true });
 
 const sizes = {};
+const keySources = {};
 const sheets = [];
 
 for (const lang of languages) {
@@ -210,6 +212,12 @@ for (const lang of languages) {
   const keys = [...merged.keys()].sort((left, right) =>
     left < right ? -1 : left > right ? 1 : 0,
   );
+  const fileOf = new Map(rows.map((row) => [row.en, row.file]));
+  const fileNames = files.map(({ file }) => file);
+  keySources[lang] = {
+    files: fileNames,
+    index: keys.map((key) => fileNames.indexOf(fileOf.get(key))),
+  };
   const body = keys
     .map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(merged.get(key))},`)
     .join("\n");
@@ -307,6 +315,51 @@ ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${sizes[lang]},`).join("\n")}
+};
+`,
+  "utf8",
+);
+
+/** 40 numbers to a line: the file stays readable in a diff. */
+const indexLines = (index) => {
+  const lines = [];
+  for (let start = 0; start < index.length; start += 40) {
+    lines.push(`      ${index.slice(start, start + 40).join(", ")},`);
+  }
+  return lines.join("\n");
+};
+
+writeFileSync(
+  join(outDir, "sources.ts"),
+  `/**
+ * GENERATED FILE, do not edit by hand. Build: npm run dict
+ *
+ * The file of dict/<lang>/ each shipped key comes from, for
+ * \`bb i18n translate\`. \`index[i]\` is the position in \`files\` of the
+ * i-th key of the language's dictionary, keys in UTF-16 code unit order (the
+ * order the dictionary files list them in). Only the server imports this.
+ */
+
+import type { DictionaryLocale } from "./index.js";
+
+export interface KeySources {
+  readonly files: readonly string[];
+  readonly index: readonly number[];
+}
+
+export const SOURCES: Readonly<Record<DictionaryLocale, KeySources>> = {
+${languages
+  .map(
+    (lang) => `  ${property(lang)}: {
+    files: [
+${keySources[lang].files.map((file) => `      ${JSON.stringify(file)},`).join("\n")}
+    ],
+    index: [
+${indexLines(keySources[lang].index)}
+    ],
+  },`,
+  )
+  .join("\n")}
 };
 `,
   "utf8",

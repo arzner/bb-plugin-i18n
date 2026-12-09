@@ -178,6 +178,37 @@ const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 /** What `translateValue` can match a string against besides exact keys. */
 export interface TemplateMatcher {
   translate(key: string): string | null;
+  /** Names the template that matched as well; `PatternMatcher` has it. */
+  match?(key: string): { readonly template: string; readonly text: string } | null;
+}
+
+/**
+ * How `translateValue` treated a value, step by step, for tools that explain
+ * a translation (`bb i18n translate`). `translateValue` itself is
+ * `resolveValue(...).output`, so the explanation cannot drift from what bb
+ * shows.
+ */
+export interface Resolution {
+  /** The value trimmed with inner whitespace collapsed; "" when skipped. */
+  readonly key: string;
+  /** Why nothing was looked up: blank, or longer than any key could be. */
+  readonly skipped?: "blank" | "too-long";
+  /**
+   * What matched: the key itself, the key without its trailing mark (the
+   * dictionary has "Settings", the value reads "Settings:"), or a template.
+   */
+  readonly via?: "exact" | "punctuation" | "template";
+  /** The dictionary key that matched (`exact`, `punctuation`). */
+  readonly entry?: string;
+  /** The template's English as written in patterns.json (`template`). */
+  readonly template?: string;
+  /**
+   * The translation of `key`. Equal to `key` (or empty) means the entry
+   * keeps the label English on purpose, and `output` is `null`.
+   */
+  readonly hit?: string;
+  /** What replaces the value, edge whitespace kept, or `null` to leave it. */
+  readonly output: string | null;
 }
 
 /**
@@ -195,31 +226,58 @@ export function translateValue(
   raw: string,
   templates: TemplateMatcher | null = null,
 ): string | null {
-  if (raw.length === 0 || raw.length > scanLimit(dictionary)) return null;
+  return resolveValue(dictionary, raw, templates).output;
+}
+
+/** `translateValue` with the steps that led to its answer. */
+export function resolveValue(
+  dictionary: Readonly<Record<string, string>>,
+  raw: string,
+  templates: TemplateMatcher | null = null,
+): Resolution {
+  if (raw.length > scanLimit(dictionary)) return { key: "", skipped: "too-long", output: null };
 
   const edges = EDGES.exec(raw);
-  if (!edges) return null;
-  const [, leading, core, trailing] = edges;
-  if (!core) return null;
+  const [, leading = "", core = "", trailing = ""] = edges ?? [];
+  if (!core) return { key: "", skipped: "blank", output: null };
 
   const key = normalizeKey(core);
   let hit = lookup(dictionary, key);
+  let via: Resolution["via"];
+  let entry: string | undefined;
+  let template: string | undefined;
 
-  if (hit === undefined) {
+  if (hit !== undefined) {
+    via = "exact";
+    entry = key;
+  } else {
     // "Settings:" and "Loading…" live in the dictionary without the trailing mark.
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     if (punctuation) {
       const base = lookup(dictionary, punctuation[1]!);
-      if (base !== undefined && base.length > 0) hit = base + trailingMark(base, punctuation[2]!);
+      if (base !== undefined && base.length > 0) {
+        hit = base + trailingMark(base, punctuation[2]!);
+        via = "punctuation";
+        entry = punctuation[1]!;
+      }
     }
   }
 
   if (hit === undefined && templates !== null && key.length <= MAX_STRING_LENGTH) {
-    hit = templates.translate(key) ?? undefined;
+    if (templates.match !== undefined) {
+      const found = templates.match(key);
+      if (found !== null) {
+        hit = found.text;
+        template = found.template;
+      }
+    } else {
+      hit = templates.translate(key) ?? undefined;
+    }
+    if (hit !== undefined) via = "template";
   }
 
-  if (hit === undefined || hit.length === 0 || hit === key) return null;
-  return `${leading}${hit}${trailing}`;
+  const output = hit === undefined || hit.length === 0 || hit === key ? null : `${leading}${hit}${trailing}`;
+  return { key, via, entry, template, hit, output };
 }
 
 /**

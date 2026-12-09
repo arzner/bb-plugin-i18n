@@ -135,6 +135,25 @@ describe("runtime", () => {
     expect(span()).toBe("5 projects");
   });
 
+  it("reports the language it shows on load, on a switch and on focus", async () => {
+    const reported = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([url]) => String(url).endsWith("/reportLocale"))
+        .map(([, init]) => JSON.parse(String((init as RequestInit).body)) as unknown);
+    window.localStorage.setItem(PREFERENCE_KEY, "de");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(reported()).toEqual([{ locale: "de" }]);
+
+    runtime.setPreference("off");
+    expect(reported()).toEqual([{ locale: "de" }, { locale: null }]);
+
+    runtime.setPreference("ru");
+    window.dispatchEvent(new Event("focus"));
+    expect(reported().slice(2)).toEqual([{ locale: "ru" }, { locale: "ru" }]);
+  });
+
   it("compiles a language's templates once", async () => {
     const runtime = await loadRuntime();
     expect(runtime.patternsFor("ru")).toBe(runtime.patternsFor("ru"));
