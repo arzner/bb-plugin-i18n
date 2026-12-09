@@ -345,26 +345,33 @@ instead, `--no-threads` skips the agent threads. See the header of
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
 Chrome, the CJK font CI installs, and bb-app of the snapshot's version, one
 image tag per version). It takes the same options except `--base`, `--bb-app`
-and `--keep`, and writes the report to `--out` as usual. The first run builds
-the image (a few minutes); later runs reuse it, and a new bb version only adds
-its own layers. `--rebuild` builds from scratch with a fresh Chrome.
+and `--keep`, and writes the report to `--out`, by default
+`livecheck-report-docker/`. The first run builds the image (a few minutes);
+later runs reuse it, and a new bb version only adds its own layers.
+`--rebuild` builds from scratch with a fresh Chrome.
 
 - It always runs with `--no-threads`: no Claude Code or Codex credentials go
   into the container, so the agent-thread screens still need the bare-host
   run.
 - The checkout is mounted read-only; only the report directory (and
   `--shots`) is writable.
-- No port is published, and every address of the host is unreachable from
-  inside (checked before each run), so the bb you work in cannot be touched.
-  The throwaway bb uses port 39886 in the container's own network: the
-  container run has no port conflict with a bare-host `npm run livecheck`
-  and both can run at the same time.
+- No port is published. Inside, outgoing TCP to ports 38886 and 38887 is
+  rejected at any address, and every address of the host is unreachable;
+  both are checked before each run without sending a packet to the host. The
+  bb you work in cannot be touched.
+- The throwaway bb uses port 39886 in the container's own network: the
+  container run has no port conflict with a bare-host `npm run livecheck`,
+  and both can run at the same time. Their reports go to different
+  directories by default; keep them apart when you pass `--out` or
+  `--shots`.
 - Memory is capped at 3 GB (a full run peaks near 2.3 GB;
   `LIVECHECK_DOCKER_MEMORY` changes it).
 - Images of old bb versions stay until removed:
   `docker image rm bb-plugin-i18n-livecheck:bb-<version>`.
-- It needs Docker for the current user and Chrome's Linux build (x86-64
-  only); like the bare-host run, start it outside a command sandbox.
+- It needs Docker Engine on Linux for the current user and Chrome's Linux
+  build (x86-64 only); like the bare-host run, start it outside a command
+  sandbox. Rootless Docker is handled (the report then belongs to the
+  host user too) but untested.
 
 The images of this page, `docs/hero.png` and the social preview
 `docs/social-preview.png` (1280×640, uploaded under the repository's

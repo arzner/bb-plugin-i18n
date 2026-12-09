@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Entrypoint of the live check image (see tools/livecheck-docker.mjs, which
 # passes the environment and mounts below). Starts as root with NET_ADMIN only
 # to cut the container off from the host, then runs the check as the host user
@@ -6,73 +6,101 @@
 #
 #   /src                 the checkout, read-only
 #   /out, /shots         report and marketplace screenshots, writable
-#   LIVECHECK_UID/GID    the host user; files in /out belong to them
+#   LIVECHECK_UID/GID    the host user (0 with rootless Docker, where container
+#                        root is the host user); files in /out belong to them
 #   LIVECHECK_BLOCK      the host's addresses, separated by spaces
 #
 # Arguments go to tools/livecheck.mjs.
-set -eu
+set -euo pipefail
 
 say() { echo "[livecheck-docker] $*" >&2; }
+fail() { say "$*"; exit 1; }
 
-[ "$(id -u)" = 0 ] || { say "the entrypoint must start as root"; exit 1; }
+[ "$(id -u)" = 0 ] || fail "the entrypoint must start as root"
 uid="${LIVECHECK_UID:?}"
 gid="${LIVECHECK_GID:?}"
 
 # 1. No way to the host. A port that is not published is still reachable at
-#    any of the host's own addresses (the bb you work in listens on more than
-#    127.0.0.1), so every one of them, and the gateway, gets an unreachable
-#    route. Then each is probed: anything but "unreachable" stops the run.
+#    any of the host's own addresses (the bb you work in may listen on more
+#    than 127.0.0.1). Nothing below sends a packet to the host.
+#
+#    a. The bb you work in, at whatever address the container might reach it:
+#       outgoing TCP to its ports (38886, host daemon 38887) is rejected, for
+#       IPv4 and IPv6. The throwaway bb uses 39886, so nothing else needs them.
+iptables -A OUTPUT -p tcp --dport 38886:38887 -j REJECT --reject-with tcp-reset
+ipv6=0
+if [ -n "$(ip -6 -o addr show | awk '$2 != "lo"')" ]; then ipv6=1; fi
+if [ "$ipv6" = 1 ]; then
+  ip6tables -A OUTPUT -p tcp --dport 38886:38887 -j REJECT --reject-with tcp-reset
+  # Link-local addresses of the host are reachable on the bridge without a route.
+  ip6tables -A OUTPUT -d fe80::/10 -p tcp -j REJECT --reject-with tcp-reset
+  ip6tables -A OUTPUT -d fe80::/10 -p udp -j REJECT
+fi
+
+#    b. Every other service of the host: each of its addresses and the gateway
+#       get an unreachable route.
 gateway="$(ip -4 route show default | awk '{ print $3; exit }')"
-blocked=""
+blocked=()
 for addr in ${LIVECHECK_BLOCK:-} $gateway; do
-  case " $blocked " in *" $addr "*) continue ;; esac
+  case " ${blocked[*]} " in *" $addr "*) continue ;; esac
   case "$addr" in
-    *:*) ip -6 route add unreachable "$addr/128" 2>/dev/null || true ;;
+    *:*) [ "$ipv6" = 1 ] || continue; ip -6 route add unreachable "$addr/128" ;;
     *) ip -4 route add unreachable "$addr/32" ;;
   esac
-  blocked="$blocked $addr"
+  blocked+=("$addr")
 done
-[ -n "$blocked" ] || { say "no host address to block"; exit 1; }
-node --input-type=module - $blocked <<'EOF'
-const { connect } = await import("node:net");
-const results = await Promise.all(
-  process.argv.slice(2).map(
-    (host) =>
-      new Promise((resolve) => {
-        const socket = connect({ host, port: 38886, timeout: 3000 });
-        const done = (outcome) => {
-          socket.destroy();
-          resolve([host, outcome]);
-        };
-        socket.on("connect", () => done("connected"));
-        socket.on("timeout", () => done("timeout"));
-        socket.on("error", (error) => done(error.code));
-      }),
-  ),
-);
-const open = results.filter(([, outcome]) => !["EHOSTUNREACH", "ENETUNREACH"].includes(outcome));
-if (open.length) {
-  console.error(`[livecheck-docker] the host is reachable: ${open.map((r) => r.join(" ")).join(", ")}`);
+[ "${#blocked[@]}" -gt 0 ] || fail "no host address to block"
+
+#    c. Check both without contacting the host: the kernel must refuse a route
+#       to every host address, and the port rule must stop a connection to a
+#       listener on 38886 inside the container (it applies to loopback too).
+for addr in "${blocked[@]}"; do
+  if answer="$(ip route get "$addr" 2>&1)"; then fail "the host is routable at $addr: $answer"; fi
+  case "$answer" in *"No route to host"* | *unreachable*) ;; *) fail "unexpected route to $addr: $answer" ;; esac
+done
+node --input-type=module <<'EOF'
+const { createServer, connect } = await import("node:net");
+const server = createServer().listen(38886, "127.0.0.1");
+await new Promise((resolve) => server.on("listening", resolve));
+const outcome = await new Promise((resolve) => {
+  const socket = connect({ host: "127.0.0.1", port: 38886, timeout: 3000 });
+  const done = (value) => {
+    socket.destroy();
+    resolve(value);
+  };
+  socket.on("connect", () => done("connected"));
+  socket.on("timeout", () => done("timeout"));
+  socket.on("error", (error) => done(error.code));
+});
+server.close();
+if (outcome === "connected") {
+  console.error("[livecheck-docker] port 38886 is not blocked");
   process.exit(1);
 }
-console.error(`[livecheck-docker] host unreachable at ${results.length} addresses`);
 EOF
+say "host unreachable at ${#blocked[@]} addresses, ports 38886-38887 blocked$([ "$ipv6" = 1 ] && echo ' (IPv4 and IPv6)')"
 
 # 2. The host user, so that the report belongs to them.
 getent group "$gid" >/dev/null || groupadd -g "$gid" livecheck
 getent passwd "$uid" >/dev/null || useradd -u "$uid" -g "$gid" -M -d /tmp/home -s /bin/sh livecheck
 install -d -o "$uid" -g "$gid" /tmp/home /work /work/plugin
 
-# Runs a command as the host user without any capability. `exec` cannot run a
-# shell function, so the last step below spells it out.
-drop='setpriv --clear-groups --inh-caps=-all --bounding-set=-all --no-new-privs'
-as_user() { $drop --reuid="$uid" --regid="$gid" env HOME=/tmp/home "$@"; }
+# Runs a command as the host user without any capability (the routes and
+# rules above can no longer change).
+as_user() {
+  setpriv --reuid="$uid" --regid="$gid" --clear-groups \
+    --inh-caps=-all --bounding-set=-all --no-new-privs \
+    env HOME=/tmp/home "$@"
+}
 
 # 3. A writable copy of the checkout: installing a plugin from a path builds
 #    its dist/ in place. Dependencies come from the image.
-as_user sh -c 'tar -C /src --exclude=./node_modules --exclude=./dist --exclude=./.git \
-  --exclude=./livecheck-report -cf - . | tar -C /work/plugin -xf -'
+as_user bash -o pipefail -c 'tar -C /src --exclude=./node_modules --exclude=./dist --exclude=./.git \
+  --exclude='./livecheck-report*' -cf - . | tar -C /work/plugin -xf -'
 as_user ln -s /opt/livecheck/node_modules /work/plugin/node_modules
 
 cd /work/plugin
-exec $drop --reuid="$uid" --regid="$gid" env HOME=/tmp/home node tools/livecheck.mjs "$@"
+# `exec` needs a program, not the function: the same command spelled out.
+exec setpriv --reuid="$uid" --regid="$gid" --clear-groups \
+  --inh-caps=-all --bounding-set=-all --no-new-privs \
+  env HOME=/tmp/home node tools/livecheck.mjs "$@"

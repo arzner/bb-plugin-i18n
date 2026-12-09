@@ -14,12 +14,12 @@ FROM node:24-bookworm-slim
 
 # Google Chrome stable, the browser CI's runner has and `channel: "chrome"`
 # finds; fonts-noto-cjk as in the CI job, so zh-CN renders Han characters;
-# iproute2 for the entrypoint's routes; git because bb expects it.
+# iproute2 and iptables for the entrypoint's isolation; git because bb expects it.
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     [ "$arch" = amd64 ] || { echo "Google Chrome has no Linux build for $arch" >&2; exit 1; }; \
     apt-get update -qq; \
-    apt-get install -y -qq --no-install-recommends ca-certificates curl gnupg git iproute2 fonts-noto-cjk; \
+    apt-get install -y -qq --no-install-recommends ca-certificates curl gnupg git iproute2 iptables fonts-noto-cjk; \
     install -d -m 0755 /etc/apt/keyrings; \
     curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg; \
     echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \

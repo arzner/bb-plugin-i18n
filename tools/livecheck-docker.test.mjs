@@ -1,3 +1,5 @@
+import { parseArgs } from "node:util";
+
 import { describe, expect, it } from "vitest";
 
 import { IMAGE, hostAddresses, plan, runArgs } from "./livecheck-docker.mjs";
@@ -8,9 +10,9 @@ describe("plan", () => {
   it("targets the bb version of meta.json and always skips the agent threads", () => {
     const planned = plan([], { cwd: "/repo", meta });
     expect(planned.tag).toBe(`${IMAGE}:bb-0.51.0`);
-    expect(planned.out).toBe("/repo/livecheck-report");
+    expect(planned.out).toBe("/repo/livecheck-report-docker");
     expect(planned.args).toEqual(["--no-threads", "--bb-version", "0.51.0", "--out", "/out"]);
-    expect(planned.mounts).toEqual([{ source: "/repo/livecheck-report", target: "/out", readOnly: false }]);
+    expect(planned.mounts).toEqual([{ source: "/repo/livecheck-report-docker", target: "/out", readOnly: false }]);
   });
 
   it("builds another image for --bb-version", () => {
@@ -33,8 +35,25 @@ describe("plan", () => {
     ]);
   });
 
-  it("passes routes through", () => {
-    expect(plan(["/settings", "/automations"], { meta }).args.slice(-2)).toEqual(["/settings", "/automations"]);
+  it("passes routes after --, so that the check never reads them as options", () => {
+    expect(plan(["/settings", "/automations"], { meta }).args.slice(-3)).toEqual(["--", "/settings", "/automations"]);
+    const planned = plan(["--", "--keep", "--locale"], { meta });
+    expect(planned.args.slice(-3)).toEqual(["--", "--keep", "--locale"]);
+    // The inner parse (same options as tools/livecheck.mjs) sees routes, not options.
+    const inner = parseArgs({
+      args: planned.args,
+      allowPositionals: true,
+      options: {
+        "no-threads": { type: "boolean" },
+        "bb-version": { type: "string" },
+        out: { type: "string" },
+        keep: { type: "boolean" },
+        locale: { type: "string" },
+      },
+    });
+    expect(inner.values.keep).toBeUndefined();
+    expect(inner.values.locale).toBeUndefined();
+    expect(inner.positionals).toEqual(["--keep", "--locale"]);
   });
 
   it("accepts --no-threads without passing it twice", () => {
@@ -92,6 +111,11 @@ describe("runArgs", () => {
     expect(mounts).toHaveLength(2);
     expect(mounts[0]).toMatch(/target=\/src,readonly$/);
     expect(mounts[1]).toBe("type=bind,source=/tmp/out,target=/out");
+  });
+
+  it("runs the image ID of its own build when given one", () => {
+    const own = runArgs(plan([], { meta }), { image: "sha256:abc", uid: 1, gid: 1, block: [], name: "x" });
+    expect(own.slice(-6)[0]).toBe("sha256:abc");
   });
 
   it("hands the host addresses and user to the entrypoint", () => {
