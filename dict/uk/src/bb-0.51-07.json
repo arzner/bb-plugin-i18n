@@ -993,7 +993,7 @@
  },
  {
   "en": "Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo.",
-  "uk": "Мережеві шляхи Windows не підтримуються. Під’єднай спільний ресурс як диск і використай шлях на кшталт C:\\\\Users\\\\me\\\\repo."
+  "uk": "Мережеві шляхи Windows не підтримуються. Під’єднай спільний ресурс як диск і використай шлях на кшталт C:\\Users\\me\\repo."
  },
  {
   "en": "Work in a project",

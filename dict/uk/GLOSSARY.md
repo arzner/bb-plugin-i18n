@@ -139,6 +139,7 @@ Ukrainian editions of GitHub and VS Code do: «Видалити», «Створ�
 | Stop | Зупинити |
 | Retry | Повторити |
 | Cancel | Скасувати |
+| Discard (changes) | Відкинути; never «Скасувати», which is Cancel in the same dialog |
 | Close | Закрити |
 | Delete | Видалити |
 | Remove | Прибрати (from a list) |
@@ -309,3 +310,6 @@ format is described in the README ("Templates with numbers and names").
 8. composer: **поле введення**.
 9. side chat: **бічний чат**, as it sits beside the main thread.
 10. Apostrophe: the typographic **’** (U+2019).
+11. "Listed" stays English (empty value): one key serves the marketplace
+    label next to a publication date and the timeline prefix "Listed files
+    in …", and no Ukrainian word fits both.

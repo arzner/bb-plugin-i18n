@@ -15,7 +15,7 @@
 | Disabled — no automatic GitHub credentials are sent to other machines. | Вимкнено — автоматичні облікові дані GitHub не надсилаються іншим машинам. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Disabled. Not refreshed, and its plugins are hidden | Вимкнено. Не оновлюється, і його плагіни приховано | SettingsView (text) | `src/bb-0.51-02.json` |
 | Disabling the marketplace failed | Не вдалося вимкнути маркетплейс | SettingsView (text) | `src/bb-0.51-02.json` |
-| Discard | Скасувати | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Discard | Відкинути | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard and open | Скасувати й відкрити | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard changes | Скасувати зміни | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Discard draft | Видалити чернетку | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -718,7 +718,7 @@
 | List the threads after this thread ID, the last one of the previous page | Перелічити треди після цього ID треду — останнього на попередній сторінці | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List threads in cold storage, newest first | Перелічити треди в холодному сховищі, спершу нові | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 | List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened. | Показувати треди з позначкою непрочитаного над іншими, зберігаючи вибране сортування в кожній групі. Відкритий тред лишається на місці, доки не відкриєш інший. | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Listed | Отримано список | ToolsView, thread-detail (label, prefix) | `src/bb-0.51-03.json` |
+| Listed | *kept in English on purpose* | ToolsView, thread-detail (label, prefix) | `src/bb-0.51-03.json` |
 | Listed agents | Агентів перелічено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Listed by | У списку від | ToolsView (text) | `src/bb-0.51-03.json` |
 | Listed directory | Каталог переглянуто | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |

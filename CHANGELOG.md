@@ -5,7 +5,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.7.0 (bb 0.51.0)
 
-- New language: Ukrainian (`uk`, Українська), 3,877 strings and all 45
+- New language: Ukrainian (`uk`, Українська), 3,876 strings and all 45
   templates with the four Ukrainian plural forms, awaiting a native speaker's
   review. It covers bb 0.51.0's interface and built-in plugins; the developer
   plugins (Plugin API docs, UI kit, Browser lab) and strings of older bb

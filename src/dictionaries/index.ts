@@ -32,6 +32,6 @@ export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
   de: 5527,
   ja: 3879,
   ru: 5654,
-  uk: 3877,
+  uk: 3876,
   "zh-CN": 5585,
 };

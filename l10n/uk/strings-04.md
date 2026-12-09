@@ -162,7 +162,7 @@
 | Skipped | Пропущено | ServerMoveOverlayView (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки збережено; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | Деякі плагіни не запустилися | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Some threads are limited by a parent thread | Деякі треди обмежено батьківським тредом | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -851,7 +851,7 @@
 | While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Поки цей плагін увімкнено, bb надає кінцеву точку Model Context Protocol. Віддалені застосунки входять через твій обліковий запис bb і звертаються до неї за адресою bb connect; застосунки на цій машині можуть використовувати локальну адресу напряму. | plugin mcp (description) | `src/bb-0.51-11.json` |
 | While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Поки ти користуєшся bb на телефоні, у браузері чи в застосунку для ПК, пристрій цього типу отримує сповіщення одразу, а інші — через 90 секунд і лише якщо тред досі непрочитаний. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Window and layout | Вікно й розкладка | index (label) | `src/bb-0.51-07.json` |
-| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Мережеві шляхи Windows не підтримуються. Під’єднай спільний ресурс як диск і використай шлях на кшталт C:\\\\Users\\\\me\\\\repo. | index (text) | `src/bb-0.51-07.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Мережеві шляхи Windows не підтримуються. Під’єднай спільний ресурс як диск і використай шлях на кшталт C:\\Users\\me\\repo. | index (text) | `src/bb-0.51-07.json` |
 | Work in a project | Працювати в проєкті | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Work in a project checkout on this machine. | Працювати в робочій копії проєкту на цій машині. | plugin environment-project-checkout (description) | `src/bb-0.51-11.json` |
 | Work in: | Працювати в: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-10.json` |
