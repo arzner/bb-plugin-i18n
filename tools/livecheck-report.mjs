@@ -250,6 +250,10 @@ export function mergeReports(reports, expected = [], broken = []) {
         merged.problems.push(`${tag}: phone checked at ${report.compact.width}px, not ${merged.compact.width}px`);
       }
       for (const [code, result] of Object.entries(report.compact.locales ?? {})) {
+        if (!codes.includes(code)) {
+          merged.problems.push(`${tag}: phone row ${code}@${merged.compact.width} without its language`);
+          continue;
+        }
         if (merged.compact.locales[code]) {
           merged.problems.push(`${code}@${merged.compact.width}: reported twice`);
           continue;

@@ -280,8 +280,22 @@ describe("mergeReports", () => {
     const stray = one("ru", { compact: { width: 390, locales: { ru: entry(), de: entry() } } });
     const merged = mergeReports([one("de", {}, {}, { clipped }), stray]);
     expect(merged.compact.locales.de.clipped).toEqual(clipped);
-    expect(merged.problems).toEqual(["de@390: reported twice"]);
+    expect(merged.problems).toEqual(["ru: phone row de@390 without its language"]);
     expect(evaluate(merged, null).failures.length).toBeGreaterThan(0);
+  });
+
+  it("does not let another job's phone row stand in for a missing one", () => {
+    const de = one("de");
+    delete de.compact;
+    const stray = one("ru", { compact: { width: 390, locales: { ru: entry(), de: entry() } } });
+    const merged = mergeReports([de, stray]);
+    expect(merged.compact.locales.de).toBeUndefined();
+    expect(evaluate(merged, null).failures.join(" ")).toMatch(/de@390: not checked/);
+  });
+
+  it("flags a language reported twice on the phone", () => {
+    const merged = mergeReports([one("de"), one("de")]);
+    expect(merged.problems).toEqual(["de: reported twice", "de@390: reported twice"]);
   });
 
   it("marks a missing language as a problem", () => {

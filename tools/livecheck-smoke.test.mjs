@@ -157,6 +157,16 @@ describe("screen scenario", () => {
     ]);
   });
 
+  it("fails a run whose phone menus counted nothing", () => {
+    const run = screenRun();
+    for (const entry of run.report.compact.locales.de.screens) {
+      if (entry.screen !== `${slug(SCREEN)}@${PHONE_WIDTH}`) entry.translated = 0;
+    }
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "no translated label counted on the phone: drawer@390, thread-menu@390",
+    ]);
+  });
+
   it("fails a run without the phone layout", () => {
     const run = screenRun();
     delete run.report.compact;

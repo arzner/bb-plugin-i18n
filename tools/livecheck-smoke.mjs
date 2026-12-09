@@ -164,7 +164,10 @@ export function screenErrors(run, { locale, bbApp }) {
       JSON.stringify([slug(SCREEN), ...PHONE_SCREENS].map((name) => `${name}@${PHONE_WIDTH}`)),
     `phone screens are not ${slug(SCREEN)}, ${PHONE_SCREENS.join(", ")}`,
   );
-  check(phone?.translatedNodes > 0, "no translated label counted on the phone");
+  const untranslated = (Array.isArray(phone?.screens) ? phone.screens : [])
+    .filter(({ translated }) => !(translated > 0))
+    .map(({ screen }) => screen);
+  check(phone?.translatedNodes > 0 && !untranslated.length, `no translated label counted on the phone${untranslated.length ? `: ${untranslated.join(", ")}` : ""}`);
   check(markdown.includes(`\n| ${locale}@${PHONE_WIDTH} | `), `report.md has no row for ${locale}@${PHONE_WIDTH}`);
   check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
   check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);
