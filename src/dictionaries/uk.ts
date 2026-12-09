@@ -3646,6 +3646,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb away from this computer": "Користуйся bb не лише за цим комп’ютером",
   "Use bb from your phone": "Користуйся bb з телефона",
   "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Користуйся bb російською, німецькою, спрощеною китайською, японською або українською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються.",
+  "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Користуйся bb російською, німецькою, спрощеною китайською, японською, українською або іспанською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються.",
   "Use folder & continue": "Використати теку й продовжити",
   "Use the repository's default branch": "Використати типову гілку репозиторію",
   "Use the repository’s default branch": "Використати типову гілку репозиторію",

@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.8.0 (bb 0.51.0)
+
+- New language: Spanish (`es`, Español), 3,839 strings and 47 templates (the
+  45 of every language plus "Ran {n} tool(s)" and "Collapse {n} child
+  thread(s)"), awaiting a native speaker's review. It covers bb 0.51.0's interface and
+  built-in plugins; the developer plugins (Plugin API docs, UI kit, Browser
+  lab) and strings of older bb versions stay English for now. The glossary
+  (`dict/es/GLOSSARY.md`) fixes the variant (neutral international Spanish),
+  the terms (hilo, worktree, Ajustes), the informal «tú» or impersonal
+  address and the opening ¿ and ¡. Browsers sending `es` or any regional tag
+  (`es-ES`, `es-MX`, `es-419`, …) get it on Automatic.
+- The plugin description names Spanish in every language; the previous
+  description stays translated for bb hosts that still show it.
+
 ## 0.7.3 (bb 0.51.0)
 
 - `bb i18n translate "<text>" [--locale L] [--json]` shows what the plugin

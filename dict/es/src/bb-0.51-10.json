@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Redo",
+  "es": "Rehacer"
+ },
+ {
+  "en": "Refresh GitHub data",
+  "es": "Actualizar datos de GitHub"
+ },
+ {
+  "en": "Refresh tasks",
+  "es": "Actualizar tareas"
+ },
+ {
+  "en": "Refreshing…",
+  "es": "Actualizando…"
+ },
+ {
+  "en": "Reject",
+  "es": "Rechazar"
+ },
+ {
+  "en": "Relative path copied",
+  "es": "Ruta relativa copiada"
+ },
+ {
+  "en": "Reload failed",
+  "es": "Error al recargar"
+ },
+ {
+  "en": "Reload from disk",
+  "es": "Recargar del disco"
+ },
+ {
+  "en": "Reload from disk and discard your unsaved changes?",
+  "es": "¿Recargar del disco y descartar los cambios sin guardar?"
+ },
+ {
+  "en": "Reload provider usage",
+  "es": "Recargar uso de proveedores"
+ },
+ {
+  "en": "Reload usage data",
+  "es": "Recargar datos de uso"
+ },
+ {
+  "en": "Reloading file",
+  "es": "Recargando archivo"
+ },
+ {
+  "en": "Reloading usage data",
+  "es": "Recargando datos de uso"
+ },
+ {
+  "en": "Remote access and hosted services start once it does.",
+  "es": "El acceso remoto y los servicios alojados empiezan cuando lo haga."
+ },
+ {
+  "en": "Remote access and hosted services use this account.",
+  "es": "El acceso remoto y los servicios alojados usan esta cuenta."
+ },
+ {
+  "en": "Remote access via getbb.app — this bb becomes reachable at https://<handle>.getbb.app. Disable to cut off all remote access.",
+  "es": "Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://<handle>.getbb.app. Desactívalo para cortar todo el acceso remoto."
+ },
+ {
+  "en": "Remove all",
+  "es": "Quitar todo"
+ },
+ {
+  "en": "Remove attachment?",
+  "es": "¿Quitar adjunto?"
+ },
+ {
+  "en": "Remove attachments over the 25 MB limit before creating the task.",
+  "es": "Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea."
+ },
+ {
+  "en": "Remove due date",
+  "es": "Quitar fecha límite"
+ },
+ {
+  "en": "Remove instance",
+  "es": "Quitar instancia"
+ },
+ {
+  "en": "Remove instances",
+  "es": "Quitar instancias"
+ },
+ {
+  "en": "Remove orphans",
+  "es": "Quitar huérfanos"
+ },
+ {
+  "en": "Remove section",
+  "es": "Quitar sección"
+ },
+ {
+  "en": "Remove section?",
+  "es": "¿Quitar sección?"
+ },
+ {
+  "en": "Remove selected",
+  "es": "Quitar seleccionados"
+ },
+ {
+  "en": "Remove worktree",
+  "es": "Quitar worktree"
+ },
+ {
+  "en": "Remove worktrees",
+  "es": "Quitar worktrees"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "es": "Quitando la asignación de Tailscale Serve de bb…"
+ },
+ {
+  "en": "Rendering PDF…",
+  "es": "Renderizando PDF…"
+ },
+ {
+  "en": "Reopen issue",
+  "es": "Reabrir incidencia"
+ },
+ {
+  "en": "Replace the saved file with your edits",
+  "es": "Sustituir el archivo guardado por tus ediciones"
+ },
+ {
+  "en": "Reply in side chat",
+  "es": "Responder en el chat lateral"
+ },
+ {
+  "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
+  "es": "Responde a mensajes en forks ocultos de chat lateral que se muestran en un panel del hilo."
+ },
+ {
+  "en": "Replying to",
+  "es": "Respondiendo a"
+ },
+ {
+  "en": "Repository",
+  "es": "Repositorio"
+ },
+ {
+  "en": "Requested by MCP server",
+  "es": "Solicitado por el servidor MCP"
+ },
+ {
+  "en": "Rescan",
+  "es": "Volver a analizar"
+ },
+ {
+  "en": "Rescan machine",
+  "es": "Volver a analizar la máquina"
+ },
+ {
+  "en": "Reset time not reported",
+  "es": "Hora de reinicio no indicada"
+ },
+ {
+  "en": "Reset time not reported.",
+  "es": "Hora de reinicio no indicada."
+ },
+ {
+  "en": "Resetting now",
+  "es": "Reiniciándose ahora"
+ },
+ {
+  "en": "Resize the file tree",
+  "es": "Cambiar tamaño del árbol de archivos"
+ },
+ {
+  "en": "Resolve the conflicts and finish or abort the Git operation to change branches.",
+  "es": "Resuelve los conflictos y termina o aborta la operación de Git para cambiar de rama."
+ },
+ {
+  "en": "Resolve the file conflict below",
+  "es": "Resuelve el conflicto del archivo de abajo"
+ },
+ {
+  "en": "Restore",
+  "es": "Restaurar"
+ },
+ {
+  "en": "Result",
+  "es": "Resultado"
+ },
+ {
+  "en": "Retry loading",
+  "es": "Reintentar carga"
+ },
+ {
+  "en": "Retry response",
+  "es": "Reintentar respuesta"
+ },
+ {
+  "en": "Retry the uploads below, remove a file to skip it, or skip them all and open the task.",
+  "es": "Reintenta las subidas de abajo, quita un archivo para omitirlo u omítelas todas y abre la tarea."
+ },
+ {
+  "en": "Retry turns after transient provider errors and when subscription limits reset.",
+  "es": "Reintenta turnos tras errores transitorios del proveedor y cuando se restablecen los límites de la suscripción."
+ },
+ {
+  "en": "Reuse:",
+  "es": "Reutilizar:"
+ },
+ {
+  "en": "Revert",
+  "es": "Revertir"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "es": "Revisa y gestiona recuerdos globales y de proyecto independientes del proveedor."
+ },
+ {
+  "en": "Review requested",
+  "es": "Revisión solicitada"
+ },
+ {
+  "en": "Review required",
+  "es": "Revisión obligatoria"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "es": "Revisa los archivos guardados y libera espacio en esta máquina."
+ },
+ {
+  "en": "Review with agent",
+  "es": "Revisar con un agente"
+ },
+ {
+  "en": "Reviewers",
+  "es": "Revisores"
+ },
+ {
+  "en": "Routes Claude and Codex API traffic across provider account pools.",
+  "es": "Enruta el tráfico de la API de Claude y Codex entre grupos de cuentas de proveedores."
+ },
+ {
+  "en": "Row actions",
+  "es": "Acciones de la fila"
+ },
+ {
+  "en": "Rows",
+  "es": "Filas"
+ },
+ {
+  "en": "Run a thread in a fresh git worktree on an enrolled machine",
+  "es": "Ejecuta un hilo en un worktree de git nuevo en una máquina registrada"
+ },
+ {
+  "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
+  "es": "Ejecuta un hilo en la propia copia de trabajo del proyecto en una máquina registrada, en la rama que elijas"
+ },
+ {
+  "en": "Run bb threads in on-demand, isolated sandboxes",
+  "es": "Ejecuta hilos de bb en sandboxes aislados bajo demanda"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "es": "Ejecuta hilos de bb con agentes ACP (admite Grok Build, opencode, omp y más)."
+ },
+ {
+  "en": "Run bb threads with Claude Code.",
+  "es": "Ejecuta hilos de bb con Claude Code."
+ },
+ {
+  "en": "Run bb threads with Codex.",
+  "es": "Ejecuta hilos de bb con Codex."
+ },
+ {
+  "en": "Run bb threads with Pi.",
+  "es": "Ejecuta hilos de bb con Pi."
+ },
+ {
+  "en": "Run details",
+  "es": "Detalles de la ejecución"
+ },
+ {
+  "en": "Run durable, provider-independent agent workflows.",
+  "es": "Ejecuta flujos de trabajo de agentes duraderos e independientes del proveedor."
+ },
+ {
+  "en": "Same as default",
+  "es": "Igual que por defecto"
+ },
+ {
+  "en": "Sandbox sizes",
+  "es": "Tamaños del sandbox"
+ },
+ {
+  "en": "Save a composer draft as a manually sent queued message.",
+  "es": "Guarda un borrador del cuadro de mensaje como mensaje en cola que se envía a mano."
+ },
+ {
+  "en": "Save a copy",
+  "es": "Guardar una copia"
+ },
+ {
+  "en": "Save changes",
+  "es": "Guardar cambios"
+ },
+ {
+  "en": "Save draft…",
+  "es": "Guardar borrador…"
+ },
+ {
+  "en": "Save failed",
+  "es": "Error al guardar"
+ },
+ {
+  "en": "Save my edits",
+  "es": "Guardar mis ediciones"
+ },
+ {
+  "en": "Save preset",
+  "es": "Guardar preajuste"
+ },
+ {
+  "en": "Save title",
+  "es": "Guardar título"
+ },
+ {
+  "en": "Saved",
+  "es": "Guardado"
+ },
+ {
+  "en": "Scan",
+  "es": "Analizar"
+ },
+ {
+  "en": "Scan all",
+  "es": "Analizar todo"
+ },
+ {
+  "en": "Scan failed:",
+  "es": "Error en el análisis:"
+ },
+ {
+  "en": "Scan machine",
+  "es": "Analizar máquina"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "es": "Analiza esta máquina para medir los archivos de los hilos y encontrar almacenamiento que puedes limpiar. Durante el análisis no se elimina nada."
+ },
+ {
+  "en": "Scanned",
+  "es": "Analizado"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "es": "Analizando en segundo plano. Los directorios grandes pueden tardar unos minutos."
+ },
+ {
+  "en": "Scanning this machine",
+  "es": "Analizando esta máquina"
+ },
+ {
+  "en": "Scanning…",
+  "es": "Analizando…"
+ },
+ {
+  "en": "Schedule recurring and one-shot agent or script work.",
+  "es": "Programa trabajo de agentes o scripts, recurrente o puntual."
+ },
+ {
+  "en": "Schedule send",
+  "es": "Programar envío"
+ },
+ {
+  "en": "Schedule the current composer draft to send at a later time.",
+  "es": "Programa el borrador actual del cuadro de mensaje para enviarlo más tarde."
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "es": "Programa el borrador actual para enviarlo a la hora que elijas."
+ },
+ {
+  "en": "Scheduling…",
+  "es": "Programando…"
+ },
+ {
+  "en": "Search agents",
+  "es": "Buscar agentes"
+ },
+ {
+  "en": "Search cold storage",
+  "es": "Buscar en el almacenamiento en frío"
+ },
+ {
+  "en": "Search notes",
+  "es": "Buscar notas"
+ },
+ {
+  "en": "Search previous prompts, star favorites, and insert them into the composer.",
+  "es": "Busca prompts anteriores, marca favoritos e insértalos en el cuadro de mensaje."
+ },
+ {
+  "en": "Search prompts",
+  "es": "Buscar prompts"
+ },
+ {
+  "en": "Search scope",
+  "es": "Ámbito de búsqueda"
+ },
+ {
+  "en": "Search tasks",
+  "es": "Buscar tareas"
+ },
+ {
+  "en": "Search this vault",
+  "es": "Buscar en esta bóveda"
+ },
+ {
+  "en": "Search titles",
+  "es": "Buscar títulos"
+ },
+ {
+  "en": "Search worktrees",
+  "es": "Buscar worktrees"
+ },
+ {
+  "en": "Searching commands…",
+  "es": "Buscando comandos…"
+ },
+ {
+  "en": "Searching mentions…",
+  "es": "Buscando menciones…"
+ },
+ {
+  "en": "Searching prompts",
+  "es": "Buscando prompts"
+ },
+ {
+  "en": "Secrets",
+  "es": "Secretos"
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "es": "Los secretos se escribirán directamente en"
+ },
+ {
+  "en": "Section name",
+  "es": "Nombre de la sección"
+ },
+ {
+  "en": "Section name already exists.",
+  "es": "El nombre de la sección ya existe."
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "es": "El nombre de la sección no puede estar vacío."
+ },
+ {
+  "en": "Securely request credentials from a user and reconcile them into dotenv files.",
+  "es": "Solicita credenciales a un usuario de forma segura y concílialas en archivos dotenv."
+ },
+ {
+  "en": "Security",
+  "es": "Seguridad"
+ },
+ {
+  "en": "See what’s taking up space",
+  "es": "Mira qué ocupa espacio"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "es": "Elige Worktree existente para cargar los worktrees."
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "es": "Elige una nota o una página HTML."
+ },
+ {
+  "en": "Select elements in a Browser tab, comment on them, and add them to the prompt.",
+  "es": "Selecciona elementos en una pestaña del navegador, coméntalos y añádelos al prompt."
+ },
+ {
+  "en": "Send agent",
+  "es": "Enviar agente"
+ },
+ {
+  "en": "Send later",
+  "es": "Enviar más tarde"
+ },
+ {
+  "en": "Send later…",
+  "es": "Enviar más tarde…"
+ },
+ {
+  "en": "Send options",
+  "es": "Opciones de envío"
+ },
+ {
+  "en": "Send test notification",
+  "es": "Enviar notificación de prueba"
+ },
+ {
+  "en": "Send to main thread",
+  "es": "Enviar al hilo principal"
+ },
+ {
+  "en": "Sending response…",
+  "es": "Enviando respuesta…"
+ },
+ {
+  "en": "Sent to main thread",
+  "es": "Enviado al hilo principal"
+ },
+ {
+  "en": "Serve ports are in use",
+  "es": "Los puertos de Serve están en uso"
+ },
+ {
+  "en": "Server machine",
+  "es": "Máquina del servidor"
+ },
+ {
+  "en": "Server switcher",
+  "es": "Selector de servidor"
+ },
+ {
+  "en": "Set due date",
+  "es": "Fijar fecha límite"
+ },
+ {
+  "en": "Set priority",
+  "es": "Fijar prioridad"
+ },
+ {
+  "en": "Set priority to…",
+  "es": "Fijar prioridad en…"
+ },
+ {
+  "en": "Set up by bb",
+  "es": "Configurado por bb"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "es": "Configurado fuera de bb, así que bb no lo quitará"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "es": "Configurado, pero aún no responde"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "es": "Configurando Tailscale Serve…"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "es": "Solo se distribuye como binario descargable. Instálalo tú y luego añádelo en Agentes personalizados con su comando."
+ },
+ {
+  "en": "Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file.",
+  "es": "Muestra visualizaciones HTML integradas en los mensajes del asistente, escritas en la respuesta como bloque delimitado o leídas de un archivo del espacio de trabajo o del almacenamiento del hilo, y documentos Markdown de un archivo."
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "es": "Muestra el icono del proveedor del agente de cada hilo antes de su título."
+ },
+ {
+  "en": "Show fewer",
+  "es": "Mostrar menos"
+ },
+ {
+  "en": "Show full message",
+  "es": "Mostrar mensaje completo"
+ },
+ {
+  "en": "Show in files",
+  "es": "Mostrar en archivos"
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "es": "Muestra metadatos de plugins, como el estado de la pull request, en cada fila de hilo."
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "es": "Muestra los grupos de proyectos sin hilos visibles al organizar por proyecto."
+ },
+ {
+  "en": "Show source",
+  "es": "Mostrar código"
+ },
+ {
+  "en": "Side chat",
+  "es": "Chat lateral"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "es": "Inicia sesión en Tailscale"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "es": "Inicia sesión en Tailscale en la máquina que ejecuta este servidor de bb."
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "es": "Inicia sesión para vincular este bb a tu cuenta de getbb.app. La usan el acceso remoto y los servicios alojados, como la generación de títulos y mensajes de commit."
+ },
+ {
+  "en": "Sign in to your bb account",
+  "es": "Inicia sesión en tu cuenta de bb"
+ },
+ {
+  "en": "Sign out",
+  "es": "Cerrar sesión"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "es": "¿Cerrar sesión en tu cuenta de bb?"
+ },
+ {
+  "en": "Sign-in code",
+  "es": "Código de inicio de sesión"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "es": "El inicio de sesión no terminó."
+ },
+ {
+  "en": "Signing out…",
+  "es": "Cerrando sesión…"
+ },
+ {
+  "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
+  "es": "Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados."
+ },
+ {
+  "en": "Size",
+  "es": "Tamaño"
+ },
+ {
+  "en": "Size preset",
+  "es": "Preajuste de tamaño"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "es": "Omitir adjuntos y abrir tarea"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "es": "Algunos hilos están limitados por un hilo padre"
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "es": "Campo de orden para la organización cronológica."
+ },
+ {
+  "en": "Sort tasks",
+  "es": "Ordenar tareas"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "es": "No se pudo determinar la copia del código fuente"
+ },
+ {
+  "en": "Source checkout path",
+  "es": "Ruta de la copia del código fuente"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "es": "Crea un worktree nuevo"
+ },
+ {
+  "en": "Specific hosts",
+  "es": "Hosts concretos"
+ },
+ {
+  "en": "Squash merge",
+  "es": "Fusión con squash"
+ },
+ {
+  "en": "Squash merging pull request",
+  "es": "Fusionando la pull request con squash"
+ },
+ {
+  "en": "Star",
+  "es": "Destacar"
+ },
+ {
+  "en": "Star current draft",
+  "es": "Destacar borrador actual"
+ },
+ {
+  "en": "Star draft",
+  "es": "Destacar borrador"
+ },
+ {
+  "en": "Star on GitHub",
+  "es": "Dar estrella en GitHub"
+ },
+ {
+  "en": "Star prompt",
+  "es": "Destacar prompt"
+ },
+ {
+  "en": "Starred",
+  "es": "Destacados"
+ },
+ {
+  "en": "Start",
+  "es": "Empezar"
+ },
+ {
+  "en": "Start from:",
+  "es": "Empezar desde:"
+ },
+ {
+  "en": "Start side chat",
+  "es": "Iniciar chat lateral"
+ },
+ {
+  "en": "Start writing…",
+  "es": "Empieza a escribir…"
+ },
+ {
+  "en": "Started",
+  "es": "Iniciado"
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "es": "Sigue activo si bb se detiene o se desactiva este plugin. Quitar lo desactiva."
+ },
+ {
+  "en": "Stop and remove",
+  "es": "Detener y quitar"
+ },
+ {
+  "en": "Stop annotating",
+  "es": "Dejar de anotar"
+ },
+ {
+  "en": "Stop run",
+  "es": "Detener ejecución"
+ },
+ {
+  "en": "Stop workflow",
+  "es": "Detener flujo de trabajo"
+ },
+ {
+  "en": "Stopping…",
+  "es": "Deteniendo…"
+ },
+ {
+  "en": "Storage & retention",
+  "es": "Almacenamiento y retención"
+ },
+ {
+  "en": "Storage & retention [Experimental]",
+  "es": "Almacenamiento y retención [Experimental]"
+ },
+ {
+  "en": "Storage breakdown",
+  "es": "Desglose del almacenamiento"
+ },
+ {
+  "en": "Storage by category",
+  "es": "Almacenamiento por categoría"
+ },
+ {
+  "en": "Storage scan completed",
+  "es": "Análisis del almacenamiento completado"
+ },
+ {
+  "en": "Storage scan failed",
+  "es": "Falló el análisis del almacenamiento"
+ },
+ {
+  "en": "Storage scan started",
+  "es": "Análisis del almacenamiento iniciado"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "es": "El almacenamiento se reinició antes de que terminara esta limpieza. Analiza la máquina para ver qué se eliminó"
+ },
+ {
+  "en": "Sub-task of",
+  "es": "Subtarea de"
+ },
+ {
+  "en": "Sub-tasks completed",
+  "es": "Subtareas completadas"
+ },
+ {
+  "en": "Submit response",
+  "es": "Enviar respuesta"
+ },
+ {
+  "en": "Summary",
+  "es": "Resumen"
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "es": "Cambia de servidor, añade uno o inicia sesión en bb Connect desde el pie de la barra lateral en bb Desktop y en la app móvil."
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "es": "Error de sincronización: revisa `gh auth status`"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "es": "Sincronizando datos de GitHub"
+ },
+ {
+  "en": "Syncing…",
+  "es": "Sincronizando…"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "es": "Las notificaciones del sistema no están disponibles aquí. Usa un navegador compatible con HTTPS o localhost."
+ },
+ {
+  "en": "Tags",
+  "es": "Etiquetas"
+ },
+ {
+  "en": "Tailscale",
+  "es": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "es": "Tailscale Serve está configurado, pero la dirección aún no responde"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "es": "Tailscale Serve está configurado, pero la dirección lleva a otro servidor de bb"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "es": "Asignación de Tailscale Serve quitada"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "es": "Tailscale necesita certificados HTTPS para servir bb en una dirección https://. Están en los mismos ajustes de DNS."
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "es": "Tailscale necesita MagicDNS para dar a esta máquina un nombre ts.net."
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "es": "Las claves de las tareas usan este prefijo, p. ej., TSK-12. En mayúsculas y único."
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "es": "Tarea no encontrada: se eliminó o cambió su clave"
+ },
+ {
+  "en": "Task title",
+  "es": "Título de la tarea"
+ },
+ {
+  "en": "Tasks",
+  "es": "Tareas"
+ },
+ {
+  "en": "Tasks & Workflows",
+  "es": "Tareas y flujos"
+ },
+ {
+  "en": "Text",
+  "es": "Texto"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "es": "Ese código caducó. Obtén uno nuevo en el panel de getbb.app."
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "es": "Ese código no es válido o caducó. Obtén uno nuevo en el panel de getbb.app."
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "es": "Ese código ya se usó. Obtén uno nuevo en el panel de getbb.app."
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "es": "Así bb sigue siendo rápido a medida que crece tu historial. Los hilos movidos salen del archivo y de la búsqueda; al restaurar uno vuelve con todo su historial."
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "es": "Ese prefijo ya lo usa otro proyecto."
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "es": "Esa hora acaba de pasar. Elige otra."
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "es": "El navegador no pudo abrir el visor de PDF."
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "es": "Se elimina la copia de trabajo, incluidos los archivos ignorados. Su rama se conserva. No se puede deshacer."
+ },
+ {
+  "en": "The copied image could not be attached",
+  "es": "No se pudo adjuntar la imagen copiada"
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "es": "La respuesta del archivo no era un PDF."
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "es": "La primera comprobación se hace en menos de una hora."
+ },
+ {
+  "en": "The folder is empty.",
+  "es": "La carpeta está vacía."
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "es": "La cuenta de getbb.app con la que este bb tiene sesión iniciada."
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "es": "El proyecto y sus hilos se quitan de bb. No se puede deshacer."
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "es": "El worktree tiene commits que no están en ninguna rama"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "es": "El worktree tiene cambios sin commit"
+ },
+ {
+  "en": "The worktree is locked",
+  "es": "El worktree está bloqueado"
+ },
+ {
+  "en": "Themes & Appearance",
+  "es": "Temas y apariencia"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "es": "Este BB se ejecuta desde esta instancia"
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "es": "Este bb está vinculado con getbb.app, pero aún no ha cargado tu cuenta. Sigue reintentando."
+ },
+ {
+  "en": "This browser",
+  "es": "Este navegador"
+ },
+ {
+  "en": "This desktop app",
+  "es": "Esta app de escritorio"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "es": "Este documento cambió en otro lugar mientras lo editabas."
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "es": "Este documento cambió en otro lugar."
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "es": "Este documento cambió. Pide una propuesta actualizada antes de aceptar."
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "es": "Este documento se movió o se eliminó en otro lugar."
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "es": "Este documento se movió o se eliminó."
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "es": "Ninguna tarea usa esta etiqueta."
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "es": "Esta máquina está sin conexión. El análisis y la limpieza estarán disponibles cuando se reconecte."
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "es": "Esta máquina está esperando aprobación en tu tailnet."
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "es": "Este plugin comparte la memoria entre proveedores. Recomendamos desactivar la memoria propia del proveedor en Ajustes → Plugins → Proveedor Claude Code y Proveedor Codex para evitar almacenes duplicados o contradictorios."
+ },
+ {
+  "en": "This question could not be displayed.",
+  "es": "No se pudo mostrar esta pregunta."
+ },
+ {
+  "en": "This request could not be displayed.",
+  "es": "No se pudo mostrar esta solicitud."
+ },
+ {
+  "en": "This secret request is invalid.",
+  "es": "Esta solicitud de secreto no es válida."
+ },
+ {
+  "en": "This server",
+  "es": "Este servidor"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "es": "A esta pestaña de chat lateral le falta la referencia a su hilo."
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "es": "Este panel de flujo de trabajo tiene parámetros de ejecución no válidos."
+ },
+ {
+  "en": "Thread Content",
+  "es": "Contenido del hilo"
+ },
+ {
+  "en": "Thread Management",
+  "es": "Gestión de hilos"
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "es": "Hilo eliminado del almacenamiento en frío"
+ },
+ {
+  "en": "Thread files deleted",
+  "es": "Archivos del hilo eliminados"
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "es": "IDs de hilos cuyos hilos hijo están contraídos."
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "es": "Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno."
+ },
+ {
+  "en": "Thread restored",
+  "es": "Hilo restaurado"
+ },
+ {
+  "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
+  "es": "Títulos de hilos, mensajes de commit y entrada de voz de bb cloud, incluidos con tu cuenta de bb."
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "es": "Los hilos de esta sección volverán a Hilos."
+ },
+ {
+  "en": "Threads unavailable",
+  "es": "Hilos no disponibles"
+ },
+ {
+  "en": "Threads using the most storage",
+  "es": "Hilos que más almacenamiento usan"
+ },
+ {
+  "en": "Tier",
+  "es": "Nivel"
+ },
+ {
+  "en": "Title",
+  "es": "Título"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "es": "Para coger un elemento arrastrable, pulsa la barra espaciadora. Mientras arrastras, usa las flechas para moverlo. Pulsa de nuevo espacio para soltarlo en su nueva posición o Escape para cancelar."
+ },
+ {
+  "en": "Toggle diff",
+  "es": "Mostrar/ocultar diff"
+ },
+ {
+  "en": "Token Usage & Limits",
+  "es": "Tokens y límites"
+ },
+ {
+  "en": "Tomorrow",
+  "es": "Mañana"
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "es": "Demasiados intentos de inicio de sesión desde esta red. Espera un minuto y vuelve a intentarlo."
+ },
+ {
+  "en": "Tool arguments",
+  "es": "Argumentos de la herramienta"
+ },
+ {
+  "en": "Top level",
+  "es": "Nivel superior"
+ },
+ {
+  "en": "Top list",
+  "es": "Lista superior"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "es": "Orden superior al organizar por máquina."
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "es": "Orden superior al organizar por proyecto."
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "es": "Orden superior al organizar cronológicamente."
+ },
+ {
+  "en": "Total",
+  "es": "Total"
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "es": "Árbol truncado a 5000 entradas."
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "es": "Activa los certificados HTTPS"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "es": "Activa MagicDNS"
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "es": "Escribe antes un mensaje y luego elige Enviar más tarde."
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "es": "Escribe antes un mensaje y luego guárdalo como borrador."
+ },
+ {
+  "en": "Type to search mentions",
+  "es": "Escribe para buscar menciones"
+ },
+ {
+  "en": "Unassign me",
+  "es": "Quitarme"
+ },
+ {
+  "en": "Uncommitted files",
+  "es": "Archivos sin commit"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "es": "Resultado de limpieza inesperado"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "es": "Datos de estado inesperados."
+ },
+ {
+  "en": "Unidentified sources",
+  "es": "Orígenes sin identificar"
+ },
+ {
+  "en": "Unknown",
+  "es": "Desconocido"
+ },
+ {
+  "en": "Unknown checkout",
+  "es": "Copia de trabajo desconocida"
+ },
+ {
+  "en": "Unknown machine",
+  "es": "Máquina desconocida"
+ },
+ {
+  "en": "Unlimited",
+  "es": "Sin límite"
+ },
+ {
+  "en": "Unlink",
+  "es": "Desvincular"
+ },
+ {
+  "en": "Unsaved changes",
+  "es": "Cambios sin guardar"
+ },
+ {
+  "en": "Unstar",
+  "es": "Quitar destacado"
+ },
+ {
+  "en": "Untitled thread",
+  "es": "Hilo sin título"
+ },
+ {
+  "en": "Updating document…",
+  "es": "Actualizando documento…"
+ },
+ {
+  "en": "Updating results",
+  "es": "Actualizando resultados"
+ },
+ {
+  "en": "Uploading",
+  "es": "Subiendo"
+ },
+ {
+  "en": "Urgent",
+  "es": "Urgente"
+ },
+ {
+  "en": "Usage",
+  "es": "Uso"
+ },
+ {
+  "en": "Usage limits",
+  "es": "Límites de uso"
+ },
+ {
+  "en": "Usage machine",
+  "es": "Máquina del uso"
+ },
+ {
+  "en": "Usage machine:",
+  "es": "Máquina del uso:"
+ },
+ {
+  "en": "Usage not provided.",
+  "es": "Uso no proporcionado."
+ },
+ {
+  "en": "Usage not reported.",
+  "es": "Uso no indicado."
+ },
+ {
+  "en": "Usage provider",
+  "es": "Proveedor del uso"
+ },
+ {
+  "en": "Usage source",
+  "es": "Origen del uso"
+ },
+ {
+  "en": "Usage unavailable.",
+  "es": "Uso no disponible."
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "es": "Usa de 1 a 10 letras mayúsculas y dígitos, empezando por una letra."
+ },
+ {
+  "en": "Use a worktree you already have",
+  "es": "Usar un worktree que ya tienes"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "es": "Usar la rama predeterminada del repositorio"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "es": "Usar la rama predeterminada del repositorio"
+ },
+ {
+  "en": "Use theirs",
+  "es": "Usar la suya"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "es": "Usa este bb desde cualquier dispositivo y lugar, gracias a getbb.app."
+ },
+ {
+  "en": "Utilities",
+  "es": "Utilidades"
+ },
+ {
+  "en": "Vault",
+  "es": "Bóveda"
+ },
+ {
+  "en": "Vault host",
+  "es": "Host de la bóveda"
+ },
+ {
+  "en": "View provider usage in plugin settings and an optional sidebar footer card.",
+  "es": "Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral."
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "es": "Esperando a que lo apruebes. Puedes aprobarlo desde cualquier dispositivo."
+ },
+ {
+  "en": "Warm worktrees",
+  "es": "Worktrees listos"
+ },
+ {
+  "en": "What is thread storage?",
+  "es": "¿Qué es el almacenamiento del hilo?"
+ },
+ {
+  "en": "What should change?",
+  "es": "¿Qué debe cambiar?"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "es": "Si los hilos hermanos que comparten un worktree se agrupan en una sola fila. auto los agrupa en todas las organizaciones excepto la cronológica."
+ },
+ {
+  "en": "Work in:",
+  "es": "Trabajar en:"
+ },
+ {
+  "en": "Workflow run",
+  "es": "Ejecución del flujo"
+ },
+ {
+  "en": "Workflow run not found.",
+  "es": "Ejecución del flujo no encontrada."
+ },
+ {
+  "en": "Worktree",
+  "es": ""
+ },
+ {
+  "en": "Worktree group",
+  "es": "Grupo de worktree"
+ },
+ {
+  "en": "Worktree removal started.",
+  "es": "La eliminación del worktree empezó."
+ },
+ {
+  "en": "Worktree removed",
+  "es": "Worktree quitado"
+ },
+ {
+  "en": "Worktree settings",
+  "es": "Ajustes de worktrees"
+ },
+ {
+  "en": "Worktrees by project",
+  "es": "Worktrees por proyecto"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "es": "Worktrees creados fuera de BB"
+ },
+ {
+  "en": "Worktrees removed",
+  "es": "Worktrees quitados"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "es": "Worktrees preparados de antemano para que los hilos nuevos en la rama predeterminada empiecen al instante. Cada máquina mantiene la cantidad del proyecto salvo que le fijes una propia."
+ },
+ {
+  "en": "Write something …",
+  "es": "Escribe algo…"
+ },
+ {
+  "en": "Writing visualization…",
+  "es": "Escribiendo visualización…"
+ },
+ {
+  "en": "You",
+  "es": "Tú"
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "es": "El uso de tu suscripción al proveedor."
+ },
+ {
+  "en": "bb account login",
+  "es": ""
+ },
+ {
+  "en": "bb connect",
+  "es": ""
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "es": "bb guardó la vinculación, pero getbb.app aún no ha devuelto tu cuenta. bb sigue reintentando."
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "es": "El cuadro de mensaje de bb: texto enriquecido, @menciones, comandos con barra, voz y adjuntos."
+ },
+ {
+  "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
+  "es": "El cuadro de mensaje de bb: el cuadro del prompt con texto enriquecido, @menciones, comandos con barra, voz y adjuntos."
+ },
+ {
+  "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
+  "es": "La navegación de la barra lateral de bb: las disposiciones Franja y Lista superior para Nuevo hilo, Plugins, Habilidades, Automatizaciones y paneles de plugins."
+ },
+ {
+  "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
+  "es": "La lista de hilos de la barra lateral de bb: hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados."
+ },
+ {
+  "en": "changes requested",
+  "es": "cambios solicitados"
+ }
+]

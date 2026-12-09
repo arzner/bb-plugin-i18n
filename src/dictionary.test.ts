@@ -147,6 +147,27 @@ describe("templates from live thread screens", () => {
       "Installed on 2 of 5 machines": "Встановлено на 2 з 5 машин",
       "Installed on 1 of 21 machines": "Встановлено на 1 з 21 машини",
     },
+    es: {
+      "1 file": "1 archivo",
+      "2 files": "2 archivos",
+      "21 threads": "21 hilos",
+      "1 tool": "1 herramienta",
+      "5 commands": "5 comandos",
+      "11h ago": "hace 11 h",
+      "1d ago": "hace 1 d",
+      "Import 2 projects": "Importar 2 proyectos",
+      "Import 1 project": "Importar 1 proyecto",
+      "Delete 3 threads?": "¿Eliminar 3 hilos?",
+      "Delete 3 threads": "Eliminar 3 hilos",
+      "Delete 1 thread": "Eliminar 1 hilo",
+      "Installed on 2 of 5 machines": "Instalado en 2 de 5 máquinas",
+      "Installed on 1 of 1 machines": "Instalado en 1 de 1 máquina",
+      "1000000 threads": "1000000 hilos",
+      "Ran 1 tool": "1 herramienta ejecutada",
+      "Ran 4 tools": "4 herramientas ejecutadas",
+      "Collapse 1 child thread": "Contraer 1 hilo hijo",
+      "Collapse 3 child threads": "Contraer 3 hilos hijo",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {
@@ -167,6 +188,7 @@ describe("exact keys over templates", () => {
     "zh-CN": "本页内容",
     ja: "このページの内容",
     uk: "На цій сторінці",
+    es: "En esta página",
   };
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates "On this page" in ${locale}`, () => {
@@ -187,6 +209,7 @@ describe("delete dialog for one thread", () => {
     "zh-CN": { "Delete thread?": "删除对话？", "Delete thread": "删除对话" },
     ja: { "Delete thread?": "スレッドを削除しますか？", "Delete thread": "スレッドを削除" },
     uk: { "Delete thread?": "Видалити тред?", "Delete thread": "Видалити тред" },
+    es: { "Delete thread?": "¿Eliminar hilo?", "Delete thread": "Eliminar hilo" },
   };
   for (const [locale, labels] of Object.entries(expected)) {
     it(`translates the title and the button in ${locale}`, () => {

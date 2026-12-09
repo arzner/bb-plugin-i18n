@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Command expired",
+  "es": "El comando caducó"
+ },
+ {
+  "en": "Command expires in",
+  "es": "El comando caduca en"
+ },
+ {
+  "en": "Command finished without reporting success.",
+  "es": "El comando terminó sin informar de éxito."
+ },
+ {
+  "en": "Command line",
+  "es": "Línea de comandos"
+ },
+ {
+  "en": "Command used",
+  "es": "Comando usado"
+ },
+ {
+  "en": "Command:",
+  "es": "Comando:"
+ },
+ {
+  "en": "Commands",
+  "es": "Comandos"
+ },
+ {
+  "en": "Comments and blank lines are ignored.",
+  "es": "Los comentarios y las líneas en blanco se ignoran."
+ },
+ {
+  "en": "Commit SHA copied",
+  "es": "SHA del commit copiado"
+ },
+ {
+  "en": "Commit messages",
+  "es": "Mensajes de commit"
+ },
+ {
+  "en": "Commits say “bb: automated commit”.",
+  "es": "Los commits dicen «bb: automated commit»."
+ },
+ {
+  "en": "Community",
+  "es": "Comunidad"
+ },
+ {
+  "en": "Compact before resuming expired sessions",
+  "es": "Compactar antes de reanudar sesiones caducadas"
+ },
+ {
+  "en": "Compact first",
+  "es": "Compactar primero"
+ },
+ {
+  "en": "Compare an environment against a branch, or null for its default.",
+  "es": "Compara un entorno con una rama, o null para su rama predeterminada."
+ },
+ {
+  "en": "Compare on GitHub",
+  "es": "Comparar en GitHub"
+ },
+ {
+  "en": "Compatible with your bb and plugin SDK",
+  "es": "Compatible con tu bb y el SDK de plugins"
+ },
+ {
+  "en": "Complete",
+  "es": "Completar"
+ },
+ {
+  "en": "Complete the required settings.",
+  "es": "Completa los ajustes obligatorios."
+ },
+ {
+  "en": "Composer",
+  "es": "Cuadro de mensaje"
+ },
+ {
+  "en": "Composer and models",
+  "es": "Cuadro de mensaje y modelos"
+ },
+ {
+  "en": "Composer submission listener failed",
+  "es": "Falló el listener de envío del cuadro de mensaje"
+ },
+ {
+  "en": "Configuration",
+  "es": "Configuración"
+ },
+ {
+  "en": "Configure",
+  "es": "Configurar"
+ },
+ {
+  "en": "Configure how machines should connect to this bb server.",
+  "es": "Configura cómo deben conectarse las máquinas a este servidor de bb."
+ },
+ {
+  "en": "Configured folder unavailable.",
+  "es": "La carpeta configurada no está disponible."
+ },
+ {
+  "en": "Connect a coding agent",
+  "es": "Conecta un agente de código"
+ },
+ {
+  "en": "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills.",
+  "es": "Conecta una máquina para instalarlas en ~/.agents/skills y ~/.claude/skills."
+ },
+ {
+  "en": "Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access.",
+  "es": "Conecta este navegador a bb en este dispositivo para que pueda descubrir los editores instalados. bb solo contacta con el asistente local después de elegir Activar; el navegador puede pedir acceso a la red local."
+ },
+ {
+  "en": "Connect your phone",
+  "es": "Conecta tu teléfono"
+ },
+ {
+  "en": "Connecting didn't finish · try again",
+  "es": "La conexión no terminó · inténtalo de nuevo"
+ },
+ {
+  "en": "Connecting to microphone…",
+  "es": "Conectando al micrófono…"
+ },
+ {
+  "en": "Connecting…",
+  "es": "Conectando…"
+ },
+ {
+  "en": "Connection lost during update",
+  "es": "Conexión perdida durante la actualización"
+ },
+ {
+  "en": "Connection not secure",
+  "es": "Conexión no segura"
+ },
+ {
+  "en": "Context window",
+  "es": "Ventana de contexto"
+ },
+ {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ {
+  "en": "Continued in",
+  "es": "Continuado en"
+ },
+ {
+  "en": "Control durable knowledge or standing context available to agents.",
+  "es": "Controla el conocimiento duradero o el contexto permanente disponible para los agentes."
+ },
+ {
+  "en": "Control for next key",
+  "es": "Control para la siguiente tecla"
+ },
+ {
+  "en": "Convert the environment's open pull request back to a draft.",
+  "es": "Vuelve a convertir en borrador la pull request abierta del entorno."
+ },
+ {
+  "en": "Cool, muted arctic blues",
+  "es": "Azules árticos fríos y apagados"
+ },
+ {
+  "en": "Copied",
+  "es": "Copiado"
+ },
+ {
+  "en": "Copied image exceeds 35 MB",
+  "es": "La imagen copiada supera los 35 MB"
+ },
+ {
+  "en": "Copied image is empty",
+  "es": "La imagen copiada está vacía"
+ },
+ {
+  "en": "Copied image unavailable",
+  "es": "La imagen copiada no está disponible"
+ },
+ {
+  "en": "Copied text; image could not be copied",
+  "es": "Texto copiado; no se pudo copiar la imagen"
+ },
+ {
+  "en": "Copied to clipboard",
+  "es": "Copiado al portapapeles"
+ },
+ {
+  "en": "Copy",
+  "es": "Copiar"
+ },
+ {
+  "en": "Copy CSV",
+  "es": "Copiar CSV"
+ },
+ {
+  "en": "Copy HTML source",
+  "es": "Copiar código HTML"
+ },
+ {
+  "en": "Copy Link",
+  "es": "Copiar enlace"
+ },
+ {
+  "en": "Copy Mermaid source",
+  "es": "Copiar código Mermaid"
+ },
+ {
+  "en": "Copy branch name",
+  "es": "Copiar nombre de rama"
+ },
+ {
+  "en": "Copy code",
+  "es": "Copiar código"
+ },
+ {
+  "en": "Copy command",
+  "es": "Copiar comando"
+ },
+ {
+  "en": "Copy commit SHA",
+  "es": "Copiar SHA del commit"
+ },
+ {
+  "en": "Copy directory",
+  "es": "Copiar directorio"
+ },
+ {
+  "en": "Copy file contents",
+  "es": "Copiar contenido del archivo"
+ },
+ {
+  "en": "Copy file name",
+  "es": "Copiar nombre de archivo"
+ },
+ {
+  "en": "Copy file path",
+  "es": "Copiar ruta del archivo"
+ },
+ {
+  "en": "Copy link",
+  "es": "Copiar enlace"
+ },
+ {
+  "en": "Copy markdown",
+  "es": "Copiar Markdown"
+ },
+ {
+  "en": "Copy marketplace link",
+  "es": "Copiar enlace del marketplace"
+ },
+ {
+  "en": "Copy message",
+  "es": "Copiar mensaje"
+ },
+ {
+  "en": "Copy notification",
+  "es": "Copiar notificación"
+ },
+ {
+  "en": "Copy on select",
+  "es": "Copiar al seleccionar"
+ },
+ {
+  "en": "Copy path",
+  "es": "Copiar ruta"
+ },
+ {
+  "en": "Copy setup log",
+  "es": "Copiar registro de instalación"
+ },
+ {
+  "en": "Copy the upgrade command",
+  "es": "Copiar el comando de actualización"
+ },
+ {
+  "en": "Copy to clipboard",
+  "es": "Copiar al portapapeles"
+ },
+ {
+  "en": "Copy update log",
+  "es": "Copiar registro de actualización"
+ },
+ {
+  "en": "Could not change provider availability.",
+  "es": "No se pudo cambiar la disponibilidad del proveedor."
+ },
+ {
+  "en": "Could not check installed browsers.",
+  "es": "No se pudieron comprobar los navegadores instalados."
+ },
+ {
+  "en": "Could not derive a project name from that path.",
+  "es": "No se pudo deducir un nombre de proyecto de esa ruta."
+ },
+ {
+  "en": "Could not load machine variables. Try refreshing this page.",
+  "es": "No se pudieron cargar las variables de la máquina. Prueba a recargar esta página."
+ },
+ {
+  "en": "Could not load models.",
+  "es": "No se pudieron cargar los modelos."
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "es": "No se pudieron cargar los ajustes del plugin."
+ },
+ {
+  "en": "Could not load the project's execution defaults.",
+  "es": "No se pudieron cargar los valores de ejecución por defecto del proyecto."
+ },
+ {
+  "en": "Could not load.",
+  "es": "No se pudo cargar."
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "es": "No se pudo abrir Plugin Guide"
+ },
+ {
+  "en": "Could not reach the server. Check that it is running and try again.",
+  "es": "No se pudo contactar con el servidor. Comprueba que está en ejecución y vuelve a intentarlo."
+ },
+ {
+  "en": "Could not resume the machine.",
+  "es": "No se pudo reanudar la máquina."
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "es": "No se pudo guardar el nombre. Inténtalo de nuevo."
+ },
+ {
+  "en": "Could not save this setting",
+  "es": "No se pudo guardar este ajuste"
+ },
+ {
+  "en": "Could not start the download.",
+  "es": "No se pudo iniciar la descarga."
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "es": "No se pudo cancelar el traslado."
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "es": "No se pudo cancelar la actualización programada de bb."
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "es": "No se pudieron cambiar las actualizaciones automáticas de bb."
+ },
+ {
+  "en": "Couldn't check for updates",
+  "es": "No se pudieron buscar actualizaciones"
+ },
+ {
+  "en": "Couldn't check npm for a newer release.",
+  "es": "No se pudo buscar una versión más reciente en npm."
+ },
+ {
+  "en": "Couldn't check this agent",
+  "es": "No se pudo comprobar este agente"
+ },
+ {
+  "en": "Couldn't copy upgrade command",
+  "es": "No se pudo copiar el comando de actualización"
+ },
+ {
+  "en": "Couldn't create that folder.",
+  "es": "No se pudo crear esa carpeta."
+ },
+ {
+  "en": "Couldn't determine the latest desktop release.",
+  "es": "No se pudo determinar la última versión de escritorio."
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "es": "No se pudo descartar el resultado de la actualización"
+ },
+ {
+  "en": "Couldn't install. Check your connection and retry.",
+  "es": "No se pudo instalar. Comprueba tu conexión y reintenta."
+ },
+ {
+  "en": "Couldn't load agent",
+  "es": "No se pudo cargar el agente"
+ },
+ {
+  "en": "Couldn't load agents",
+  "es": "No se pudieron cargar los agentes"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "es": "No se pudieron cargar las carpetas."
+ },
+ {
+  "en": "Couldn't load more from skills.sh.",
+  "es": "No se pudo cargar más de skills.sh."
+ },
+ {
+  "en": "Couldn't load plugin.",
+  "es": "No se pudo cargar el plugin."
+ },
+ {
+  "en": "Couldn't load plugins.",
+  "es": "No se pudieron cargar los plugins."
+ },
+ {
+  "en": "Couldn't load projects.",
+  "es": "No se pudieron cargar los proyectos."
+ },
+ {
+  "en": "Couldn't load skill.",
+  "es": "No se pudo cargar la habilidad."
+ },
+ {
+  "en": "Couldn't load skills.",
+  "es": "No se pudieron cargar las habilidades."
+ },
+ {
+  "en": "Couldn't load skills.sh.",
+  "es": "No se pudo cargar skills.sh."
+ },
+ {
+  "en": "Couldn't load surrounding context.",
+  "es": "No se pudo cargar el contexto circundante."
+ },
+ {
+  "en": "Couldn't load the changelog.",
+  "es": "No se pudieron cargar las novedades."
+ },
+ {
+  "en": "Couldn't load the installed plugin.",
+  "es": "No se pudo cargar el plugin instalado."
+ },
+ {
+  "en": "Couldn't load this project.",
+  "es": "No se pudo cargar este proyecto."
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "es": "No se pudieron cargar los valores por defecto de los hilos."
+ },
+ {
+  "en": "Couldn't open application link",
+  "es": "No se pudo abrir el enlace de la app"
+ },
+ {
+  "en": "Couldn't prepare a reconnect command.",
+  "es": "No se pudo preparar un comando de reconexión."
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "es": "No se pudo preparar un comando de registro."
+ },
+ {
+  "en": "Couldn't read this folder.",
+  "es": "No se pudo leer esta carpeta."
+ },
+ {
+  "en": "Couldn't remove app link approval",
+  "es": "No se pudo quitar la aprobación del enlace de app"
+ },
+ {
+  "en": "Couldn't rename the machine.",
+  "es": "No se pudo renombrar la máquina."
+ },
+ {
+  "en": "Couldn't save the address.",
+  "es": "No se pudo guardar la dirección."
+ },
+ {
+  "en": "Couldn't send the code. Try again.",
+  "es": "No se pudo enviar el código. Inténtalo de nuevo."
+ },
+ {
+  "en": "Couldn't start terminal",
+  "es": "No se pudo iniciar la terminal"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "es": "No se pudo iniciar la actualización de bb."
+ },
+ {
+  "en": "Couldn't start the move.",
+  "es": "No se pudo iniciar el traslado."
+ },
+ {
+  "en": "Couldn't transcribe your recording",
+  "es": "No se pudo transcribir tu grabación"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "es": "No se pudo comprobar si las máquinas llegan a este servidor."
+ },
+ {
+  "en": "Couldn’t load threads",
+  "es": "No se pudieron cargar los hilos"
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "es": "No se pudieron actualizar los plugins."
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "es": "No se pudieron sincronizar las preferencias de la interfaz"
+ },
+ {
+  "en": "Couldn’t sync tabs",
+  "es": "No se pudieron sincronizar las pestañas"
+ },
+ {
+  "en": "Create",
+  "es": "Crear"
+ },
+ {
+  "en": "Create a new, distinct bb skill using the skills.sh entry below as a reference.",
+  "es": "Crea una habilidad de bb nueva y distinta usando la entrada de skills.sh de abajo como referencia."
+ },
+ {
+  "en": "Create a plugin",
+  "es": "Crear un plugin"
+ },
+ {
+  "en": "Create and manage the places where threads run.",
+  "es": "Crea y gestiona los lugares donde se ejecutan los hilos."
+ },
+ {
+  "en": "Create and manage where threads run, locally or in the cloud.",
+  "es": "Crea y gestiona dónde se ejecutan los hilos, en local o en la nube."
+ },
+ {
+  "en": "Create folder",
+  "es": "Crear carpeta"
+ },
+ {
+  "en": "Create new folder",
+  "es": "Crear carpeta nueva"
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "es": "Crear hilo nuevo (Intro)"
+ },
+ {
+  "en": "Created",
+  "es": "Creado"
+ },
+ {
+  "en": "Created at",
+  "es": "Fecha de creación"
+ },
+ {
+  "en": "Creating",
+  "es": "Creando"
+ },
+ {
+  "en": "Creating thread",
+  "es": "Creando hilo"
+ },
+ {
+  "en": "Creating...",
+  "es": "Creando..."
+ },
+ {
+  "en": "Cursor",
+  "es": ""
+ },
+ {
+  "en": "Custom",
+  "es": "Personalizado"
+ },
+ {
+  "en": "Custom date and time",
+  "es": "Fecha y hora personalizadas"
+ },
+ {
+  "en": "Custom environments, machine plugins, and browser control",
+  "es": "Entornos personalizados, plugins de máquina y control del navegador"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "es": "El nombre del tema personalizado coincide con el id de una paleta integrada"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "es": "Los nombres de temas personalizados pueden usar letras, dígitos, '.', '_' y '-' y no pueden empezar por '.'"
+ },
+ {
+  "en": "Customizable navigation, new and improved ACP support, and diff review",
+  "es": "Navegación personalizable, soporte de ACP nuevo y mejorado, y revisión de diffs"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "es": "Personaliza casi todo en bb con plugins. Activa unos cuantos y cámbialos cuando quieras."
+ },
+ {
+  "en": "Customize footer",
+  "es": "Personalizar pie"
+ },
+ {
+  "en": "Customize navigation",
+  "es": "Personalizar navegación"
+ },
+ {
+  "en": "Cycle model backward",
+  "es": "Modelo anterior"
+ },
+ {
+  "en": "Cycle model forward",
+  "es": "Modelo siguiente"
+ },
+ {
+  "en": "Cycle provider backward",
+  "es": "Proveedor anterior"
+ },
+ {
+  "en": "Cycle provider forward",
+  "es": "Proveedor siguiente"
+ },
+ {
+  "en": "Cycle reasoning effort backward",
+  "es": "Bajar el esfuerzo de razonamiento"
+ },
+ {
+  "en": "Cycle reasoning effort forward",
+  "es": "Subir el esfuerzo de razonamiento"
+ },
+ {
+  "en": "Danger zone",
+  "es": "Zona de peligro"
+ },
+ {
+  "en": "Dark",
+  "es": "Oscuro"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "es": "Morado y rosa oscuros de alto contraste"
+ },
+ {
+  "en": "Date",
+  "es": "Fecha"
+ },
+ {
+  "en": "December 2, 2026",
+  "es": "2 de diciembre de 2026"
+ },
+ {
+  "en": "Default",
+  "es": "Por defecto"
+ },
+ {
+  "en": "Default App",
+  "es": "App por defecto"
+ },
+ {
+  "en": "Default shortcut",
+  "es": "Atajo por defecto"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "es": "Atajo por defecto sin asignar: también lo usa"
+ },
+ {
+  "en": "Default shortcuts",
+  "es": "Atajos por defecto"
+ },
+ {
+  "en": "Default thread followup behavior",
+  "es": "Comportamiento por defecto de los mensajes de seguimiento"
+ },
+ {
+  "en": "Default:",
+  "es": "Por defecto:"
+ },
+ {
+  "en": "Defaults:",
+  "es": "Valores por defecto:"
+ },
+ {
+  "en": "Degraded",
+  "es": "Degradado"
+ },
+ {
+  "en": "Delegate your backlog and get briefed on only what needs you.",
+  "es": "Delega tus pendientes y recibe un resumen solo de lo que te necesita."
+ },
+ {
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "en": "Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.",
+  "es": "Elimina las versiones de plugins en caché que ningún plugin instalado usa, como las que dejaron versiones anteriores de bb."
+ },
+ {
+  "en": "Delete old copy",
+  "es": "Eliminar copia antigua"
+ },
+ {
+  "en": "Delete project",
+  "es": "Eliminar proyecto"
+ },
+ {
+  "en": "Delete skill",
+  "es": "Eliminar habilidad"
+ },
+ {
+  "en": "Delete skill?",
+  "es": "¿Eliminar habilidad?"
+ },
+ {
+  "en": "Delete the old server copy?",
+  "es": "¿Eliminar la copia antigua del servidor?"
+ },
+ {
+  "en": "Deleted",
+  "es": "Eliminado"
+ },
+ {
+  "en": "Deleting",
+  "es": "Eliminando"
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "es": "La eliminación de la copia antigua no terminó"
+ },
+ {
+  "en": "Deleting…",
+  "es": "Eliminando…"
+ },
+ {
+  "en": "Delivered",
+  "es": "Entregado"
+ },
+ {
+  "en": "Delivering answer",
+  "es": "Entregando respuesta"
+ },
+ {
+  "en": "Delivering answers to",
+  "es": "Entregando respuestas a"
+ },
+ {
+  "en": "Delivering permission",
+  "es": "Entregando permiso"
+ },
+ {
+  "en": "Delivering permissions",
+  "es": "Entregando permisos"
+ },
+ {
+  "en": "Delivery",
+  "es": "Entrega"
+ },
+ {
+  "en": "Deny",
+  "es": "Denegar"
+ },
+ {
+  "en": "Deploys",
+  "es": "Despliegues"
+ },
+ {
+  "en": "Describe a product flow and compare working prototypes side by side.",
+  "es": "Describe un flujo de producto y compara prototipos funcionales lado a lado."
+ },
+ {
+  "en": "Describe the plugin you want to build…",
+  "es": "Describe el plugin que quieres crear…"
+ },
+ {
+  "en": "Desired changes: [Replace this with how the new skill should differ from the reference.]",
+  "es": "Cambios deseados: [Sustituye esto por cómo debe diferir la nueva habilidad de la de referencia.]"
+ },
+ {
+  "en": "Desktop",
+  "es": "Escritorio"
+ },
+ {
+  "en": "Desktop updates haven't been checked yet.",
+  "es": "Aún no se han buscado actualizaciones de escritorio."
+ },
+ {
+  "en": "Detached HEAD",
+  "es": "HEAD separado"
+ },
+ {
+  "en": "Details",
+  "es": "Detalles"
+ },
+ {
+  "en": "Details — source, versions",
+  "es": "Detalles: origen, versiones"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "es": "Detalles: origen, versiones, rango"
+ },
+ {
+  "en": "Devices",
+  "es": "Dispositivos"
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "es": "Los dispositivos las prueban de arriba abajo. Arrastra para reordenar."
+ },
+ {
+  "en": "Devin Desktop",
+  "es": ""
+ },
+ {
+  "en": "Didn't respond in time.",
+  "es": "No respondió a tiempo."
+ },
+ {
+  "en": "Diff filtering, safer archiving, and plugin safe mode",
+  "es": "Filtrado de diffs, archivado más seguro y modo seguro de plugins"
+ },
+ {
+  "en": "Diffs",
+  "es": "Diffs"
+ },
+ {
+  "en": "Direct download for Android phones",
+  "es": "Descarga directa para teléfonos Android"
+ },
+ {
+  "en": "Direct install",
+  "es": "Instalación directa"
+ },
+ {
+  "en": "Directory",
+  "es": "Directorio"
+ },
+ {
+  "en": "Directory copied",
+  "es": "Directorio copiado"
+ },
+ {
+  "en": "Directory default",
+  "es": "Por defecto del directorio"
+ },
+ {
+  "en": "Disable",
+  "es": "Desactivar"
+ },
+ {
+  "en": "Disabled",
+  "es": "Desactivado"
+ },
+ {
+  "en": "Disabled — no automatic GitHub credentials are sent to other machines.",
+  "es": "Desactivado: no se envían credenciales automáticas de GitHub a otras máquinas."
+ },
+ {
+  "en": "Disabled. Not refreshed, and its plugins are hidden",
+  "es": "Desactivado. No se actualiza y sus plugins están ocultos"
+ },
+ {
+  "en": "Disabling the marketplace failed",
+  "es": "No se pudo desactivar el marketplace"
+ },
+ {
+  "en": "Discard changes",
+  "es": "Descartar cambios"
+ },
+ {
+  "en": "Discard recording",
+  "es": "Descartar grabación"
+ },
+ {
+  "en": "Disconnected",
+  "es": "Desconectado"
+ },
+ {
+  "en": "Discord",
+  "es": ""
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "es": "Descubre plugins para bb. Instala uno o describe el tuyo y créalo a partir de un prompt."
+ },
+ {
+  "en": "Discovered from",
+  "es": "Descubierto en"
+ },
+ {
+  "en": "Dismiss",
+  "es": "Descartar"
+ },
+ {
+  "en": "Dismiss model fallback",
+  "es": "Descartar modelo alternativo"
+ },
+ {
+  "en": "Dismiss notification",
+  "es": "Descartar notificación"
+ },
+ {
+  "en": "Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files.",
+  "es": "No instales, modifiques ni sobrescribas la habilidad de referencia, y no copies su contenido literalmente. Crea una habilidad aparte con su propio nombre y archivos."
+ },
+ {
+  "en": "Do you want to grant this permission?",
+  "es": "¿Quieres conceder este permiso?"
+ },
+ {
+  "en": "Do you want to make these changes?",
+  "es": "¿Quieres hacer estos cambios?"
+ },
+ {
+  "en": "Do you want to run this command?",
+  "es": "¿Quieres ejecutar este comando?"
+ },
+ {
+  "en": "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+  "es": "¿No ves tu agente? bb detecta otros agentes ACP en cuanto los instalas."
+ },
+ {
+  "en": "Don't work in a project",
+  "es": "No trabajar en un proyecto"
+ },
+ {
+  "en": "Done",
+  "es": "Listo"
+ },
+ {
+  "en": "Download",
+  "es": "Descargar"
+ },
+ {
+  "en": "Download Android APK",
+  "es": "Descargar APK de Android"
+ },
+ {
+  "en": "Download failed",
+  "es": "Error de descarga"
+ },
+ {
+  "en": "Download size",
+  "es": "Tamaño de descarga"
+ },
+ {
+  "en": "Download the APK and open it on your phone to install. Allow installation from your browser if prompted.",
+  "es": "Descarga el APK y ábrelo en tu teléfono para instalarlo. Permite la instalación desde el navegador si te lo pide."
+ },
+ {
+  "en": "Download the update and restart bb",
+  "es": "Descargar la actualización y reiniciar bb"
+ },
+ {
+  "en": "Downloaded",
+  "es": "Descargado"
+ },
+ {
+  "en": "Drag to reorder.",
+  "es": "Arrastra para reordenar."
+ },
+ {
+  "en": "Drive",
+  "es": "Unidad"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "es": "Descarta las lecturas de git en caché de un entorno y actualiza todas sus vistas, por ejemplo tras un commit."
+ },
+ {
+  "en": "Drop in raw clips and let agents assemble a polished first cut.",
+  "es": "Suelta clips en bruto y deja que los agentes monten un primer corte pulido."
+ },
+ {
+  "en": "Each sidebar pane must reference one unique tab group",
+  "es": "Cada panel de la barra lateral debe hacer referencia a un grupo de pestañas único"
+ },
+ {
+  "en": "Earlier messages stay in the thread for you to read. The agent doesn't see them.",
+  "es": "Los mensajes anteriores siguen en el hilo para que los leas. El agente no los ve."
+ },
+ {
+  "en": "Early adopter",
+  "es": "Pruebas anticipadas"
+ },
+ {
+  "en": "Early features that are off by default. Opt in to try them.",
+  "es": "Funciones tempranas desactivadas por defecto. Actívalas para probarlas."
+ },
+ {
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "en": "Edit address",
+  "es": "Editar dirección"
+ },
+ {
+  "en": "Edit message",
+  "es": "Editar mensaje"
+ },
+ {
+  "en": "Edit path",
+  "es": "Editar ruta"
+ },
+ {
+  "en": "Edited",
+  "es": "Editado"
+ },
+ {
+  "en": "Editing",
+  "es": "Editando"
+ },
+ {
+  "en": "Editing message",
+  "es": "Editando mensaje"
+ },
+ {
+  "en": "Editing…",
+  "es": "Editando…"
+ },
+ {
+  "en": "Empty file.",
+  "es": "Archivo vacío."
+ },
+ {
+  "en": "Empty repository",
+  "es": "Repositorio vacío"
+ },
+ {
+  "en": "Enable",
+  "es": "Activar"
+ },
+ {
+  "en": "Enable this plugin to edit its settings.",
+  "es": "Activa este plugin para editar sus ajustes."
+ },
+ {
+  "en": "Enabling the marketplace failed",
+  "es": "No se pudo activar el marketplace"
+ },
+ {
+  "en": "Enabling…",
+  "es": "Activando…"
+ },
+ {
+  "en": "End of input (Control D)",
+  "es": "Fin de entrada (Control D)"
+ },
+ {
+  "en": "Enter a URL",
+  "es": "Escribe una URL"
+ },
+ {
+  "en": "Enter a finite number",
+  "es": "Escribe un número finito"
+ },
+ {
+  "en": "Enter a finite number.",
+  "es": "Escribe un número finito."
+ },
+ {
+  "en": "Enter a folder name.",
+  "es": "Escribe un nombre de carpeta."
+ },
+ {
+  "en": "Enter a prompt or attach a file.",
+  "es": "Escribe un prompt o adjunta un archivo."
+ },
+ {
+  "en": "Enter a text value.",
+  "es": "Escribe un valor de texto."
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "es": "Escribe una URL HTTP o HTTPS válida sin credenciales"
+ },
+ {
+  "en": "Enter a variable name.",
+  "es": "Escribe un nombre de variable."
+ },
+ {
+  "en": "Enter a whole number.",
+  "es": "Escribe un número entero."
+ },
+ {
+  "en": "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run.",
+  "es": "Intro añade un seguimiento que se ejecuta cuando el agente se detiene. Comando+Intro (Ctrl+Intro en Windows y Linux) guía la ejecución."
+ },
+ {
+  "en": "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later.",
+  "es": "Intro guía la ejecución ahora. Comando+Intro (Ctrl+Intro en Windows y Linux) añade un seguimiento para después."
+ },
+ {
+  "en": "Enter this code",
+  "es": "Introduce este código"
+ },
+ {
+  "en": "Environment",
+  "es": "Entorno"
+ },
+ {
+  "en": "Environment file contents",
+  "es": "Contenido del archivo de entorno"
+ },
+ {
+  "en": "Environment not found",
+  "es": "Entorno no encontrado"
+ },
+ {
+  "en": "Environment unavailable",
+  "es": "Entorno no disponible"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "es": "Entorno no disponible. Aún puedes ver el historial de este hilo."
+ },
+ {
+  "en": "Environment variables",
+  "es": "Variables de entorno"
+ },
+ {
+  "en": "Error",
+  "es": "Error"
+ },
+ {
+  "en": "Error details",
+  "es": "Detalles del error"
+ },
+ {
+  "en": "Estimated context",
+  "es": "Contexto estimado"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "es": "Cada turno terminado, fallo y bloqueo"
+ },
+ {
+  "en": "Every machine is offline. Bring one online to browse its folders.",
+  "es": "Todas las máquinas están sin conexión. Conecta una para explorar sus carpetas."
+ },
+ {
+  "en": "Examples",
+  "es": "Ejemplos"
+ },
+ {
+  "en": "Exit Full Screen",
+  "es": "Salir de pantalla completa"
+ },
+ {
+  "en": "Exit handoff",
+  "es": "Salir del traspaso"
+ },
+ {
+  "en": "Exit plan mode",
+  "es": "Salir del modo plan"
+ },
+ {
+  "en": "Expand",
+  "es": "Expandir"
+ },
+ {
+  "en": "Expand context",
+  "es": "Expandir contexto"
+ },
+ {
+  "en": "Expand the right panel over the conversation, or restore the conversation.",
+  "es": "Expande el panel derecho sobre la conversación o restaura la conversación."
+ },
+ {
+  "en": "Expanded Mermaid diagram preview with zoom and pan controls.",
+  "es": "Vista ampliada del diagrama Mermaid con controles de zoom y desplazamiento."
+ },
+ {
+  "en": "Expanded image",
+  "es": "Imagen ampliada"
+ },
+ {
+  "en": "Expanded image preview",
+  "es": "Vista ampliada de la imagen"
+ },
+ {
+  "en": "Experimental",
+  "es": "Experimental"
+ },
+ {
+  "en": "Experiments",
+  "es": "Experimentos"
+ },
+ {
+  "en": "Expires in",
+  "es": "Caduca en"
+ },
+ {
+  "en": "Explore plugin capabilities",
+  "es": "Explorar capacidades de plugins"
+ },
+ {
+  "en": "Exporting server data",
+  "es": "Exportando datos del servidor"
+ },
+ {
+  "en": "Extensions Page and Plugin Marketplaces",
+  "es": "Página de extensiones y marketplaces de plugins"
+ },
+ {
+  "en": "Extra High",
+  "es": "Extra alto"
+ },
+ {
+  "en": "Fade inactive splits",
+  "es": "Atenuar divisiones inactivas"
+ },
+ {
+  "en": "Fade out splits that do not have focus.",
+  "es": "Atenúa las divisiones que no tienen el foco."
+ },
+ {
+  "en": "Failed",
+  "es": "Error"
+ },
+ {
+  "en": "Failed subagent:",
+  "es": "Subagente con error:"
+ },
+ {
+  "en": "Failed to add folder.",
+  "es": "No se pudo añadir la carpeta."
+ },
+ {
+  "en": "Failed to add local source.",
+  "es": "No se pudo añadir el origen local."
+ },
+ {
+  "en": "Failed to apply the code theme to the Pierre worker pool",
+  "es": "No se pudo aplicar el tema de código al grupo de workers de Pierre"
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "es": "No se pudieron archivar los hilos del entorno"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "es": "No se pudieron archivar algunos hilos"
+ },
+ {
+  "en": "Failed to archive thread",
+  "es": "No se pudo archivar el hilo"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "es": "No se pudo archivar el hilo y sus hilos hijo."
+ },
+ {
+  "en": "Failed to archive thread.",
+  "es": "No se pudo archivar el hilo."
+ },
+ {
+  "en": "Failed to archive threads.",
+  "es": "No se pudieron archivar los hilos."
+ },
+ {
+  "en": "Failed to assign parent thread.",
+  "es": "No se pudo asignar el hilo padre."
+ },
+ {
+  "en": "Failed to change folder.",
+  "es": "No se pudo cambiar la carpeta."
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "es": "No se pudieron cambiar las notificaciones al padre de algunos hilos."
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "es": "No se pudieron cambiar las notificaciones al padre."
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "es": "No se pudo cambiar la opción del agente."
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "es": "No se pudo cambiar la instalación de la CLI de bb."
+ },
+ {
+  "en": "Failed to change when the queued message sends",
+  "es": "No se pudo cambiar cuándo se envía el mensaje en cola"
+ },
+ {
+  "en": "Failed to check thread state",
+  "es": "No se pudo comprobar el estado del hilo"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "es": "No se pudo limpiar la caché de plugins"
+ },
+ {
+  "en": "Failed to close terminal.",
+  "es": "No se pudo cerrar la terminal."
+ },
+ {
+  "en": "Failed to connect to bb on this device",
+  "es": "No se pudo conectar con bb en este dispositivo"
+ },
+ {
+  "en": "Failed to copy",
+  "es": "No se pudo copiar"
+ },
+ {
+  "en": "Failed to copy branch name",
+  "es": "No se pudo copiar el nombre de rama"
+ },
+ {
+  "en": "Failed to copy commit SHA",
+  "es": "No se pudo copiar el SHA del commit"
+ },
+ {
+  "en": "Failed to copy directory",
+  "es": "No se pudo copiar el directorio"
+ },
+ {
+  "en": "Failed to copy file contents",
+  "es": "No se pudo copiar el contenido del archivo"
+ },
+ {
+  "en": "Failed to copy file name",
+  "es": "No se pudo copiar el nombre de archivo"
+ },
+ {
+  "en": "Failed to copy file path",
+  "es": "No se pudo copiar la ruta del archivo"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "es": "No se pudo copiar el enlace del marketplace."
+ },
+ {
+  "en": "Failed to copy message link",
+  "es": "No se pudo copiar el enlace del mensaje"
+ },
+ {
+  "en": "Failed to copy path.",
+  "es": "No se pudo copiar la ruta."
+ },
+ {
+  "en": "Failed to copy selection",
+  "es": "No se pudo copiar la selección"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "es": "No se pudo copiar el enlace del hilo"
+ },
+ {
+  "en": "Failed to copy value",
+  "es": "No se pudo copiar el valor"
+ },
+ {
+  "en": "Failed to create project.",
+  "es": "No se pudo crear el proyecto."
+ },
+ {
+  "en": "Failed to create thread",
+  "es": "No se pudo crear el hilo"
+ },
+ {
+  "en": "Failed to create thread.",
+  "es": "No se pudo crear el hilo."
+ },
+ {
+  "en": "Failed to delete queued message",
+  "es": "No se pudo eliminar el mensaje en cola"
+ },
+ {
+  "en": "Failed to delete queued message.",
+  "es": "No se pudo eliminar el mensaje en cola."
+ },
+ {
+  "en": "Failed to delete skill.",
+  "es": "No se pudo eliminar la habilidad."
+ },
+ {
+  "en": "Failed to delete thread.",
+  "es": "No se pudo eliminar el hilo."
+ },
+ {
+  "en": "Failed to delete threads.",
+  "es": "No se pudieron eliminar los hilos."
+ },
+ {
+  "en": "Failed to edit message",
+  "es": "No se pudo editar el mensaje"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "es": "No se pudo editar el mensaje en cola"
+ }
+]

@@ -605,7 +605,92 @@ const uk: Messages = {
   problemDuplicate: (locale, key) => `${locale} → «${key}» трапляється двічі.`,
 };
 
-const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja, uk };
+const es: Messages = {
+  languageWord: "Idioma",
+  languageLabel: "Idioma de la interfaz",
+  auto: "Automático",
+  off: "English (original)",
+  autoResolvesTo: (language) => `Automático: el idioma del navegador es ${language}.`,
+  autoFallsBack:
+    "Automático: el idioma del navegador aún no tiene diccionario, así que bb sigue en inglés.",
+  dictionarySize: (count) =>
+    `${pluralize("es", count, { one: "cadena", other: "cadenas" })} en el diccionario`,
+  translatedNow: (labels, hints) =>
+    `traducidas ahora: ${pluralize("es", labels, { one: "etiqueta", other: "etiquetas" })} ` +
+    `y ${pluralize("es", hints, { one: "pista", other: "pistas" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
+  scopeNote:
+    "Solo se traducen las etiquetas del propio bb. Los mensajes, el código, los diffs y los campos de texto no se tocan.",
+  languageSet: (language) => `Idioma de la interfaz: ${language}`,
+  translationOff: "Interfaz en inglés",
+  missingButton: "Cadenas sin traducir",
+  clearButton: "Borrar",
+  cleared: (count) =>
+    pluralize("es", count, { one: "cadena borrada", other: "cadenas borradas" }),
+  collectLabel: "Recoger cadenas sin traducir",
+  collectingOff:
+    "Actívalo y usa bb: aquí aparecen las etiquetas que le faltan al diccionario. Desde una terminal:",
+  collectFailed: (error) => `No se pudo cambiar el ajuste: ${error}`,
+  nothingCollected: "Aún no se ha recogido nada.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `Las ${shown} más frecuentes de ${pluralize("es", total, { one: "cadena", other: "cadenas" })}`
+      : `${pluralize("es", total, { one: "cadena", other: "cadenas" })}, las más frecuentes primero`,
+  copyJson: "Copiar como JSON",
+  copied: (count) =>
+    `${pluralize("es", count, { one: "cadena copiada", other: "cadenas copiadas" })} como JSON`,
+  copyFailed: "No se pudo copiar al portapapeles",
+  loadFailed: "No se pudieron leer las cadenas recogidas: el servidor del plugin no respondió",
+  clearFailed: "No se borró: el servidor del plugin no respondió",
+  reportIssue: "Informar en GitHub",
+  reportPartial: (count) =>
+    `En el enlace de GitHub solo caben las más frecuentes: ${pluralize("es", count, { one: "cadena", other: "cadenas" })}. Pega el resto desde el JSON copiado.`,
+  version: (version) => `Versión ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} disponible`,
+  updateOutsideRange: (version) => `${version} disponible fuera del rango de versiones`,
+  updateButton: "Actualizar",
+  updating: "Actualizando…",
+  updateFailed: (error) => `La actualización falló: ${error}`,
+  updateRolledBack: (detail) =>
+    `Se revirtió la actualización; esta versión sigue funcionando.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Ajustes → Actualizaciones",
+  confirmUpdate: (version) => `¿Actualizar a ${version}?`,
+  notNow: "Ahora no",
+  updateLost:
+    "bb no responde sobre la actualización; puede que siga en curso. Vuelve a abrir esta página para ver el resultado.",
+  ownLabel: "Tus propias traducciones",
+  ownHint:
+    "JSON por código de idioma: texto en inglés → tu traducción. Tus entradas tienen prioridad sobre el diccionario; si la traducción es igual al texto en inglés, la etiqueta se queda en inglés. Se aplica al instante.",
+  ownSave: "Guardar",
+  ownSaved: "Tus traducciones se guardaron",
+  ownInUse: (count, language) =>
+    `En uso (${language}): ${pluralize("es", count, { one: "entrada", other: "entradas" })}`,
+  ownWaiting: (codes) => `Aún no hay diccionario para ${codes}; esas entradas lo esperan.`,
+  ownStoredIgnored:
+    "Las traducciones guardadas tienen errores y se ignoran hasta que se corrijan.",
+  ownSaveFailed: (error) => `No se guardó: ${error}`,
+  ownConflict:
+    "Las traducciones guardadas cambiaron en otro lugar mientras tanto. Vuelve a guardar para sustituirlas por las tuyas o elige «Descartar» para verlas.",
+  ownDiscard: "Descartar",
+  ownSettingDescription:
+    'JSON por código de idioma: texto en inglés → tu traducción, p. ej., {"es": {"Settings": "Opciones"}}. Tus entradas tienen prioridad sobre el diccionario; si la traducción es igual al texto en inglés, la etiqueta se queda en inglés. Es más fácil editarlo en la sección «Idioma · Language» de los ajustes.',
+  problemSyntax: (detail) => `No es JSON válido: ${detail}`,
+  problemTooLong: (max) => `Demasiado largo: como máximo ${max} caracteres.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `Se esperaba un objeto como {"es": {"Settings": "Opciones"}}.`
+      : `${locale}: se esperaba un objeto de pares "texto en inglés": "traducción".`,
+  problemLocale: (code) => `«${code}» no es un código de idioma como ru, de o zh-CN.`,
+  problemKey: (locale) => `${locale}: un texto en inglés está vacío.`,
+  problemValue: (locale, key) =>
+    `${locale} → «${key}»: la traducción debe ser un texto no vacío.`,
+  problemDuplicate: (locale, key) => `${locale} → «${key}» aparece dos veces.`,
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja, uk, es };
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];

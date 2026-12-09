@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Other requirements",
+  "es": "Otros requisitos"
+ },
+ {
+  "en": "Other…",
+  "es": "Otro…"
+ },
+ {
+  "en": "Out of date",
+  "es": "Desactualizado"
+ },
+ {
+  "en": "Override",
+  "es": "Sustituir"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "es": "Sustituir GH_TOKEN"
+ },
+ {
+  "en": "Overview",
+  "es": "Resumen"
+ },
+ {
+  "en": "PR review",
+  "es": "Revisión de PR"
+ },
+ {
+  "en": "Page blocked",
+  "es": "Página bloqueada"
+ },
+ {
+  "en": "Page unavailable",
+  "es": "Página no disponible"
+ },
+ {
+  "en": "Palette",
+  "es": "Paleta"
+ },
+ {
+  "en": "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.",
+  "es": "Las paletas cambian los colores de bb, incluidos los de sintaxis en los diffs y las vistas previas de archivos. Elige una paleta integrada o crea una a partir de un prompt."
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "es": "Los ID de panel deben ser únicos"
+ },
+ {
+  "en": "Pane arrangement",
+  "es": "Disposición de paneles"
+ },
+ {
+  "en": "Panel",
+  "es": "Panel"
+ },
+ {
+  "en": "Panel tab",
+  "es": "Pestaña del panel"
+ },
+ {
+  "en": "Parent",
+  "es": "Padre"
+ },
+ {
+  "en": "Parent thread",
+  "es": "Hilo padre"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "es": "Hilo padre no disponible"
+ },
+ {
+  "en": "Paste",
+  "es": "Pegar"
+ },
+ {
+  "en": "Paste the code here",
+  "es": "Pega el código aquí"
+ },
+ {
+  "en": "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+  "es": "Pega el contenido de un archivo .env. Las variables existentes con el mismo nombre se sustituyen; no se guarda nada hasta que guardes la sección."
+ },
+ {
+  "en": "Paused",
+  "es": "En pausa"
+ },
+ {
+  "en": "Pausing",
+  "es": "Pausando"
+ },
+ {
+  "en": "Permission denied",
+  "es": "Permiso denegado"
+ },
+ {
+  "en": "Permission denied:",
+  "es": "Permiso denegado:"
+ },
+ {
+  "en": "Permission grant interrupted",
+  "es": "Concesión de permiso interrumpida"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "es": "Concesión de permiso interrumpida:"
+ },
+ {
+  "en": "Permission granted",
+  "es": "Permiso concedido"
+ },
+ {
+  "en": "Permission granted:",
+  "es": "Permiso concedido:"
+ },
+ {
+  "en": "Permission limit",
+  "es": "Límite de permisos"
+ },
+ {
+  "en": "Permission mode",
+  "es": "Modo de permisos"
+ },
+ {
+  "en": "Permission request",
+  "es": "Solicitud de permiso"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "es": "Personaliza el aspecto y la sensación de bb."
+ },
+ {
+  "en": "Pick a different destination, or use the existing-folder option to point at what's already there.",
+  "es": "Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay."
+ },
+ {
+  "en": "Pick a time in the future.",
+  "es": "Elige una hora futura."
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "es": "Elige una hora dentro del próximo año."
+ },
+ {
+  "en": "Pick an environment",
+  "es": "Elige un entorno"
+ },
+ {
+  "en": "Pin",
+  "es": "Fijar"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "es": "Fija o desfija el hilo enfocado."
+ },
+ {
+  "en": "Pin or unpin thread",
+  "es": "Fijar o desfijar hilo"
+ },
+ {
+  "en": "Pin thread context",
+  "es": "Fijar contexto del hilo"
+ },
+ {
+  "en": "Pink",
+  "es": "Rosa"
+ },
+ {
+  "en": "Plan",
+  "es": "Plan"
+ },
+ {
+  "en": "Plan Mode",
+  "es": "Modo plan"
+ },
+ {
+  "en": "Plan mode active",
+  "es": "Modo plan activo"
+ },
+ {
+  "en": "Plan ready for review",
+  "es": "Plan listo para revisar"
+ },
+ {
+  "en": "Plan review",
+  "es": "Revisión del plan"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "es": "Planifica, sigue, enruta, programa o automatiza el trabajo."
+ },
+ {
+  "en": "Plans, mockups, and files you open will show up here.",
+  "es": "Aquí aparecerán los planes, maquetas y archivos que abras."
+ },
+ {
+  "en": "Please try again",
+  "es": "Inténtalo de nuevo"
+ },
+ {
+  "en": "Please try again.",
+  "es": "Inténtalo de nuevo."
+ },
+ {
+  "en": "Please try opening the link again.",
+  "es": "Prueba a abrir el enlace de nuevo."
+ },
+ {
+  "en": "Plugin",
+  "es": "Plugin"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "es": "Plugin Guide no está disponible en el catálogo."
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "es": "Falló la solicitud RPC del plugin"
+ },
+ {
+  "en": "Plugin action failed",
+  "es": "Falló la acción del plugin"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "es": "La caché de plugins ya está limpia"
+ },
+ {
+  "en": "Plugin categories",
+  "es": "Categorías de plugins"
+ },
+ {
+  "en": "Plugin commands",
+  "es": "Comandos de plugins"
+ },
+ {
+  "en": "Plugin details",
+  "es": "Detalles del plugin"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "es": "Falló el hook de despacho del plugin"
+ },
+ {
+  "en": "Plugin examples",
+  "es": "Ejemplos de plugins"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "es": "Faltan archivos del plugin."
+ },
+ {
+  "en": "Plugin install cancelled",
+  "es": "Instalación del plugin cancelada"
+ },
+ {
+  "en": "Plugin installation failed",
+  "es": "Falló la instalación del plugin"
+ },
+ {
+  "en": "Plugin installation queued",
+  "es": "Instalación del plugin en cola"
+ },
+ {
+  "en": "Plugin installed",
+  "es": "Plugin instalado"
+ },
+ {
+  "en": "Plugin is up to date",
+  "es": "El plugin está actualizado"
+ },
+ {
+  "en": "Plugin marketplaces",
+  "es": "Marketplaces de plugins"
+ },
+ {
+  "en": "Plugin not found.",
+  "es": "Plugin no encontrado."
+ },
+ {
+  "en": "Plugin pages",
+  "es": "Páginas de plugins"
+ },
+ {
+  "en": "Plugin removal failed",
+  "es": "No se pudo quitar el plugin"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "es": "Plugin quitado de bb"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "es": "El modo seguro de plugins está desactivado"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "es": "El modo seguro de plugins está activado"
+ },
+ {
+  "en": "Plugin settings",
+  "es": "Ajustes del plugin"
+ },
+ {
+  "en": "Plugin source",
+  "es": "Origen del plugin"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "es": "Plugin que dibuja el campo de entrada del cuadro de mensaje: una clave de plugin como bb--composer/composer, o __automatic__ para el primer cuadro de mensaje de un plugin que hayas instalado y luego el plugin Composer incluido. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como __automatic__. Sin ningún plugin de cuadro de mensaje activado, no se muestra ningún cuadro de mensaje."
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "es": "Plugin que muestra la lista de hilos de la barra lateral, o __automatic__ para el primer plugin de lista de hilos instalado distinto del incluido thread-list/thread-list, con este como alternativa. El valor heredado __builtin__ equivale a thread-list/thread-list. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como __automatic__."
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "es": "No se pudo desinstalar el plugin"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "es": "Plugin desinstalado"
+ },
+ {
+  "en": "Plugin update failed",
+  "es": "No se pudo actualizar el plugin"
+ },
+ {
+  "en": "Plugin update queued",
+  "es": "Actualización del plugin en cola"
+ },
+ {
+  "en": "Plugin updated",
+  "es": "Plugin actualizado"
+ },
+ {
+  "en": "Plugin updates",
+  "es": "Actualizaciones de plugins"
+ },
+ {
+  "en": "Plugins",
+  "es": "Plugins"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "es": "Los plugins se ejecutan como código de plena confianza con acceso a tu equipo. Instala solo desde orígenes de confianza."
+ },
+ {
+  "en": "Plus",
+  "es": ""
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "es": "Micrófono preferido (no disponible)"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "es": "El micrófono preferido está desconectado. Se usa otra entrada hasta que se reconecte."
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "es": "Micrófono preferido no disponible. Se usa otra entrada hasta que vuelva."
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "es": "El prefijo debe ser el inicio de un nombre de rama de git válido"
+ },
+ {
+  "en": "Preparing a command…",
+  "es": "Preparando un comando…"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "es": "Preparando un comando de reconexión…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "es": "Preparando un comando de registro…"
+ },
+ {
+  "en": "Press a non-modifier key.",
+  "es": "Pulsa una tecla que no sea modificadora."
+ },
+ {
+  "en": "Press keys",
+  "es": "Pulsa las teclas"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "es": "Pulsa el botón Cancelar de la tarjeta de pregunta."
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "es": "Pulsa el botón Siguiente o Enviar de la tarjeta de pregunta."
+ },
+ {
+  "en": "Preview",
+  "es": "Vista previa"
+ },
+ {
+  "en": "Previous New tab item",
+  "es": "Elemento anterior de Nueva pestaña"
+ },
+ {
+  "en": "Previous image",
+  "es": "Imagen anterior"
+ },
+ {
+  "en": "Previous match",
+  "es": "Coincidencia anterior"
+ },
+ {
+  "en": "Previous panel tab",
+  "es": "Pestaña anterior del panel"
+ },
+ {
+  "en": "Previous question",
+  "es": "Pregunta anterior"
+ },
+ {
+  "en": "Previous slide",
+  "es": "Diapositiva anterior"
+ },
+ {
+  "en": "Previous tab",
+  "es": "Pestaña anterior"
+ },
+ {
+  "en": "Previous thread",
+  "es": "Hilo anterior"
+ },
+ {
+  "en": "Privacy & diagnostics",
+  "es": "Privacidad y diagnóstico"
+ },
+ {
+  "en": "Project",
+  "es": "Proyecto"
+ },
+ {
+  "en": "Project ID",
+  "es": "ID del proyecto"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "es": "Las copias de trabajo de proyectos se quedan en su disco, pero sus entornos pasan a ser historial de solo lectura y no puede ejecutar trabajo nuevo hasta que se vuelva a vincular."
+ },
+ {
+  "en": "Project commands",
+  "es": "Comandos del proyecto"
+ },
+ {
+  "en": "Project deleted",
+  "es": "Proyecto eliminado"
+ },
+ {
+  "en": "Project deletion in progress",
+  "es": "Eliminación del proyecto en curso"
+ },
+ {
+  "en": "Project information",
+  "es": "Información del proyecto"
+ },
+ {
+  "en": "Project name:",
+  "es": "Nombre del proyecto:"
+ },
+ {
+  "en": "Project path",
+  "es": "Ruta del proyecto"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "es": "La ruta del proyecto debe ser absoluta."
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "es": "La ruta del proyecto debe apuntar a un directorio de proyecto, no a la raíz del sistema de archivos."
+ },
+ {
+  "en": "Project settings",
+  "es": "Ajustes del proyecto"
+ },
+ {
+  "en": "Projects",
+  "es": "Proyectos"
+ },
+ {
+  "en": "Prompt cache expired",
+  "es": "La caché del prompt caducó"
+ },
+ {
+  "en": "Prompt mentions",
+  "es": "Menciones en prompts"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "es": "Protege credenciales o evita código inseguro."
+ },
+ {
+  "en": "Prototyping lab",
+  "es": "Prototipos"
+ },
+ {
+  "en": "Provider",
+  "es": "Proveedor"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "es": "La instalación de la CLI del proveedor no terminó"
+ },
+ {
+  "en": "Provider CLIs",
+  "es": "CLI de proveedores"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "es": "No se pudo cargar el plugin del proveedor"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "es": "Proveedor, modelo y razonamiento"
+ },
+ {
+  "en": "Providers",
+  "es": "Proveedores"
+ },
+ {
+  "en": "Provisioning",
+  "es": "Aprovisionando"
+ },
+ {
+  "en": "Published",
+  "es": "Publicado"
+ },
+ {
+  "en": "Purple",
+  "es": "Morado"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "es": "Pon en la página de inicio de bb las cifras que tu equipo consulta de verdad."
+ },
+ {
+  "en": "Question",
+  "es": "Pregunta"
+ },
+ {
+  "en": "Questions",
+  "es": "Preguntas"
+ },
+ {
+  "en": "Queue",
+  "es": "Cola"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "es": "Poner un mensaje en cola para cuando el host se reconecte"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "es": "Poner un mensaje en cola para después de detener"
+ },
+ {
+  "en": "Queue for after the stop",
+  "es": "En cola para después de detener"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "es": "En cola para después de detener (Intro)"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "es": "En cola para cuando vuelva el host"
+ },
+ {
+  "en": "Queued",
+  "es": "En cola"
+ },
+ {
+  "en": "Queued message",
+  "es": "Mensaje en cola"
+ },
+ {
+  "en": "Queued message failed to send",
+  "es": "No se pudo enviar el mensaje en cola"
+ },
+ {
+  "en": "Queued messages",
+  "es": "Mensajes en cola"
+ },
+ {
+  "en": "Quick open file",
+  "es": "Abrir archivo rápido"
+ },
+ {
+  "en": "Quick palette",
+  "es": "Paleta rápida"
+ },
+ {
+  "en": "QuickCreateProjectProvider is required",
+  "es": ""
+ },
+ {
+  "en": "Quieter updates and safer approvals",
+  "es": "Actualizaciones más discretas y aprobaciones más seguras"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "es": "Cierra antes el navegador para poder leer su base de datos de cookies."
+ },
+ {
+  "en": "Quote",
+  "es": "Citar"
+ },
+ {
+  "en": "Ran",
+  "es": "Ejecutado"
+ },
+ {
+  "en": "Ran an automation",
+  "es": "Ejecutó una automatización"
+ },
+ {
+  "en": "Ran background agent:",
+  "es": "Agente en segundo plano ejecutado:"
+ },
+ {
+  "en": "Ran background command:",
+  "es": "Comando en segundo plano ejecutado:"
+ },
+ {
+  "en": "Ran subagent:",
+  "es": "Subagente ejecutado:"
+ },
+ {
+  "en": "Ran tool",
+  "es": "Herramienta ejecutada"
+ },
+ {
+  "en": "Ran web search:",
+  "es": "Búsqueda web realizada:"
+ },
+ {
+  "en": "Ran workflow:",
+  "es": "Flujo de trabajo ejecutado:"
+ },
+ {
+  "en": "Raw",
+  "es": "Sin formato"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "es": "Vuelve a comprobar ahora en GitHub la pull request del entorno, sea cual sea la antigüedad de la fila guardada, y termina cuando la fila esté al día."
+ },
+ {
+  "en": "Reach machines over several routes",
+  "es": "Llegar a las máquinas por varias rutas"
+ },
+ {
+  "en": "Read",
+  "es": "Leído"
+ },
+ {
+  "en": "Read 1 path",
+  "es": "Leída 1 ruta"
+ },
+ {
+  "en": "Read-only shared skill",
+  "es": "Habilidad compartida de solo lectura"
+ },
+ {
+  "en": "Reading",
+  "es": "Leyendo"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "es": "Leyendo y descifrando cookies. Puede que macOS pida acceso al llavero."
+ },
+ {
+  "en": "Ready",
+  "es": "Listo"
+ },
+ {
+  "en": "Ready routes",
+  "es": "Rutas listas"
+ },
+ {
+  "en": "Ready to code?",
+  "es": "¿Listo para programar?"
+ },
+ {
+  "en": "Reasoning",
+  "es": "Razonamiento"
+ },
+ {
+  "en": "Recent",
+  "es": "Recientes"
+ },
+ {
+  "en": "Recently visited",
+  "es": "Visitados recientemente"
+ },
+ {
+  "en": "Recheck",
+  "es": "Volver a comprobar"
+ },
+ {
+  "en": "Reconnect",
+  "es": "Reconectar"
+ },
+ {
+  "en": "Reconnect machine",
+  "es": "Reconectar máquina"
+ },
+ {
+  "en": "Reconnected",
+  "es": "Reconectado"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "es": "Reconectando con esta pestaña"
+ },
+ {
+  "en": "Reconnecting…",
+  "es": "Reconectando…"
+ },
+ {
+  "en": "Recording",
+  "es": "Grabando"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "es": "Grabación demasiado corta (mínimo 1 segundo)"
+ },
+ {
+  "en": "Red",
+  "es": "Rojo"
+ },
+ {
+  "en": "Refresh",
+  "es": "Actualizar"
+ },
+ {
+  "en": "Refresh file",
+  "es": "Actualizar archivo"
+ },
+ {
+  "en": "Refreshing file",
+  "es": "Actualizando archivo"
+ },
+ {
+  "en": "Refreshing the marketplace failed",
+  "es": "No se pudo actualizar el marketplace"
+ },
+ {
+  "en": "Regenerate title",
+  "es": "Regenerar título"
+ },
+ {
+  "en": "Regenerating title",
+  "es": "Regenerando título"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "es": "Reinstálalo desde su origen."
+ },
+ {
+  "en": "Relaunch",
+  "es": "Reiniciar"
+ },
+ {
+  "en": "Relaunch bb to finish updating",
+  "es": "Reinicia bb para terminar la actualización"
+ },
+ {
+  "en": "Relaunch failed",
+  "es": "Error al reiniciar"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "es": "Los detalles de la versión no están disponibles. Aún puedes descargar el APK."
+ },
+ {
+  "en": "Release idle agent sessions",
+  "es": "Liberar sesiones de agente inactivas"
+ },
+ {
+  "en": "Release notes",
+  "es": "Notas de la versión"
+ },
+ {
+  "en": "Relevance",
+  "es": "Relevancia"
+ },
+ {
+  "en": "Reload",
+  "es": "Recargar"
+ },
+ {
+  "en": "Reload bb",
+  "es": "Recargar bb"
+ },
+ {
+  "en": "Reload page",
+  "es": "Recargar página"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "es": "Recarga la página activa del navegador integrado."
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "es": "Recarga la ventana de escritorio actual de bb sin usar la caché."
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "es": "Recarga la ventana de escritorio actual de bb."
+ },
+ {
+  "en": "Reload window",
+  "es": "Recargar ventana"
+ },
+ {
+  "en": "Reloading…",
+  "es": "Recargando…"
+ },
+ {
+  "en": "Remote",
+  "es": "Remoto"
+ },
+ {
+  "en": "Remove",
+  "es": "Quitar"
+ },
+ {
+  "en": "Remove anyway",
+  "es": "Quitar de todos modos"
+ },
+ {
+  "en": "Remove checkout",
+  "es": "Quitar copia de trabajo"
+ },
+ {
+  "en": "Remove folder",
+  "es": "Quitar carpeta"
+ },
+ {
+  "en": "Remove from bb",
+  "es": "Quitar de bb"
+ },
+ {
+  "en": "Remove machine",
+  "es": "Quitar máquina"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "es": "¿Quitar el plugin de bb?"
+ },
+ {
+  "en": "Remove project",
+  "es": "Quitar proyecto"
+ },
+ {
+  "en": "Remove project?",
+  "es": "¿Quitar proyecto?"
+ },
+ {
+  "en": "Remove send time",
+  "es": "Quitar hora de envío"
+ },
+ {
+  "en": "Remove source",
+  "es": "Quitar origen"
+ },
+ {
+  "en": "Remove source?",
+  "es": "¿Quitar origen?"
+ },
+ {
+  "en": "Remove split",
+  "es": "Quitar división"
+ },
+ {
+  "en": "Removing",
+  "es": "Quitando"
+ },
+ {
+  "en": "Removing the marketplace failed",
+  "es": "No se pudo quitar el marketplace"
+ },
+ {
+  "en": "Removing…",
+  "es": "Quitando…"
+ },
+ {
+  "en": "Rename",
+  "es": "Renombrar"
+ },
+ {
+  "en": "Rename machine",
+  "es": "Renombrar máquina"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "es": "Renombra el hilo enfocado."
+ },
+ {
+  "en": "Rename thread",
+  "es": "Renombrar hilo"
+ },
+ {
+  "en": "Renamed",
+  "es": "Renombrado"
+ },
+ {
+  "en": "Renaming",
+  "es": "Renombrando"
+ },
+ {
+  "en": "Rendering diagram...",
+  "es": "Dibujando diagrama..."
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "es": "Muestra una interacción personalizada dentro de un hilo."
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "es": "Muestra contenido flotante de la interfaz en toda la app."
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "es": "Muestra contenido del plugin dentro de los mensajes del hilo."
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "es": "Muestra estos bloques de código delimitados dentro de los mensajes del asistente."
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "es": "Reabrir pestaña cerrada del panel"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "es": "Reabre la última pestaña cerrada del panel secundario."
+ },
+ {
+  "en": "Replace binding",
+  "es": "Sustituir asignación"
+ },
+ {
+  "en": "Replace this chat",
+  "es": "Sustituir este chat"
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "es": "Sustituye cómo se muestran los diffs en toda la app."
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "es": "Sustituye cómo se muestra el código fuente en toda la app."
+ },
+ {
+  "en": "Replaces the global value; remove it to inherit again.",
+  "es": "Sustituye el valor global; quítalo para volver a heredarlo."
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "es": "Sustituye el índice del hilo junto a la conversación."
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "es": "Sustituye el título del hilo en su cabecera."
+ },
+ {
+  "en": "Report a bug",
+  "es": "Informar de un error"
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "es": "Repositorios en los que bb puede trabajar. Arrastra para cambiar el orden de los proyectos en la barra lateral."
+ },
+ {
+  "en": "Request failed",
+  "es": "Error en la solicitud"
+ },
+ {
+  "en": "Request failed.",
+  "es": "Error en la solicitud."
+ },
+ {
+  "en": "Researched",
+  "es": "Investigado"
+ },
+ {
+  "en": "Researching",
+  "es": "Investigando"
+ },
+ {
+  "en": "Reset",
+  "es": "Restablecer"
+ },
+ {
+  "en": "Reset all",
+  "es": "Restablecer todo"
+ },
+ {
+  "en": "Reset view",
+  "es": "Restablecer vista"
+ },
+ {
+  "en": "Reset zoom",
+  "es": "Restablecer zoom"
+ },
+ {
+  "en": "Resize right panel",
+  "es": "Cambiar tamaño del panel derecho"
+ },
+ {
+  "en": "Resize right panel panes",
+  "es": "Cambiar tamaño de los paneles del panel derecho"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "es": "Cambiar tamaño de los paneles apilados del panel derecho"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "es": "Cambiar tamaño del hilo y el panel derecho"
+ },
+ {
+  "en": "Resolving the listed source…",
+  "es": "Resolviendo el origen publicado…"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "es": "Reiniciar y actualizar bb automáticamente"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "es": "Reiniciar y actualizar el servidor automáticamente"
+ },
+ {
+  "en": "Restart bb now",
+  "es": "Reiniciar bb ahora"
+ },
+ {
+  "en": "Restart into the update without waiting for threads",
+  "es": "Reiniciar con la actualización sin esperar a los hilos"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "es": "Reinicia los plugins que estaban activados antes del modo seguro."
+ },
+ {
+  "en": "Restarting",
+  "es": "Reiniciando"
+ },
+ {
+  "en": "Restarting into the update…",
+  "es": "Reiniciando con la actualización…"
+ },
+ {
+  "en": "Restore split",
+  "es": "Restaurar división"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "es": "Restaura la carpeta y recarga."
+ },
+ {
+  "en": "Restore workspace",
+  "es": "Restaurar espacio de trabajo"
+ },
+ {
+  "en": "Restoring...",
+  "es": "Restaurando..."
+ },
+ {
+  "en": "Restoring…",
+  "es": "Restaurando…"
+ },
+ {
+  "en": "Resume",
+  "es": "Reanudar"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "es": "Reanudar hilos interrumpidos tras un reinicio"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "es": "Reanuda los hilos interrumpidos por una actualización, un fallo o un reinicio, y cuenta al agente qué se cortó. Los mensajes en cola se envían después."
+ },
+ {
+  "en": "Resuming",
+  "es": "Reanudando"
+ },
+ {
+  "en": "Retry",
+  "es": "Reintentar"
+ },
+ {
+  "en": "Retry all",
+  "es": "Reintentar todo"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "es": "Reintentar enviando un mensaje de seguimiento"
+ },
+ {
+  "en": "Retry cleanup",
+  "es": "Reintentar limpieza"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "es": "Reintentar la búsqueda de versiones de escritorio"
+ },
+ {
+  "en": "Retry the download",
+  "es": "Reintentar la descarga"
+ },
+ {
+  "en": "Retry the release check",
+  "es": "Reintentar la búsqueda de versiones"
+ },
+ {
+  "en": "Retry update",
+  "es": "Reintentar actualización"
+ },
+ {
+  "en": "Retrying update…",
+  "es": "Reintentando la actualización…"
+ },
+ {
+  "en": "Retrying…",
+  "es": "Reintentando…"
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "es": "Vuelve a la app desde Ajustes, Plugins, Habilidades o la página de un plugin con barra lateral propia."
+ },
+ {
+  "en": "Return to commands",
+  "es": "Volver a los comandos"
+ },
+ {
+  "en": "Reuse",
+  "es": "Reutilizar"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "es": "Reutilizar un entorno existente"
+ },
+ {
+  "en": "Reuse existing",
+  "es": "Reutilizar existente"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "es": "Muestra el directorio de datos de bb en el gestor de archivos del sistema."
+ },
+ {
+  "en": "Review",
+  "es": "Revisar"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "es": "Revísalo para cambiar el rango y actualizar."
+ },
+ {
+  "en": "Rewrite localhost links",
+  "es": "Reescribir enlaces a localhost"
+ },
+ {
+  "en": "Right panel",
+  "es": "Panel derecho"
+ },
+ {
+  "en": "Right panel views",
+  "es": "Vistas del panel derecho"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "es": "Clic derecho o Mayús+F10 para las preferencias de voz"
+ },
+ {
+  "en": "Routes",
+  "es": "Rutas"
+ },
+ {
+  "en": "Routes to add",
+  "es": "Rutas que añadir"
+ },
+ {
+  "en": "Run in PowerShell",
+  "es": "Ejecutar en PowerShell"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "es": "Ejecuta este comando en la máquina que quieres añadir. Instala bb y mantiene la máquina conectada a este servidor."
+ },
+ {
+  "en": "Running",
+  "es": "En curso"
+ },
+ {
+  "en": "Running background agent:",
+  "es": "Agente en segundo plano en curso:"
+ },
+ {
+  "en": "Running background command:",
+  "es": "Comando en segundo plano en curso:"
+ },
+ {
+  "en": "Running subagent:",
+  "es": "Subagente en curso:"
+ },
+ {
+  "en": "Running tool:",
+  "es": "Herramienta en curso:"
+ },
+ {
+  "en": "Running web search:",
+  "es": "Búsqueda web en curso:"
+ },
+ {
+  "en": "Running workflow:",
+  "es": "Flujo de trabajo en curso:"
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "es": "El mismo sandbox del espacio de trabajo, con las solicitudes revisadas automáticamente. Las acciones de alto riesgo aún pueden llegarte a ti."
+ },
+ {
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "en": "Save folder",
+  "es": "Guardar carpeta"
+ },
+ {
+  "en": "Save path",
+  "es": "Guardar ruta"
+ },
+ {
+  "en": "Save variables",
+  "es": "Guardar variables"
+ },
+ {
+  "en": "Saved drafts, browser annotations, and live browser previews",
+  "es": "Borradores guardados, anotaciones del navegador y vistas previas en vivo"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "es": "Secreto guardado · escribe para sustituirlo"
+ },
+ {
+  "en": "Saving name",
+  "es": "Guardando nombre"
+ },
+ {
+  "en": "Saving…",
+  "es": "Guardando…"
+ },
+ {
+  "en": "Scan again",
+  "es": "Volver a buscar"
+ },
+ {
+  "en": "Scheduled",
+  "es": "Programado"
+ },
+ {
+  "en": "Scheduled jobs",
+  "es": "Tareas programadas"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "es": "Envíos programados, límites de concurrencia y una app móvil reconstruida"
+ },
+ {
+  "en": "Scope",
+  "es": "Ámbito"
+ },
+ {
+  "en": "Scroll tabs left",
+  "es": "Desplazar pestañas a la izquierda"
+ },
+ {
+  "en": "Scroll tabs right",
+  "es": "Desplazar pestañas a la derecha"
+ },
+ {
+  "en": "Scroll to latest event",
+  "es": "Ir al último evento"
+ },
+ {
+  "en": "Scroll to top",
+  "es": "Ir arriba"
+ },
+ {
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "es": "Busca y ejecuta comandos de bb desde el teclado."
+ },
+ {
+  "en": "Search archived threads",
+  "es": "Buscar hilos archivados"
+ },
+ {
+  "en": "Search archived threads…",
+  "es": "Buscar hilos archivados…"
+ },
+ {
+  "en": "Search branches",
+  "es": "Buscar ramas"
+ },
+ {
+  "en": "Search commands",
+  "es": "Buscar comandos"
+ },
+ {
+  "en": "Search commands…",
+  "es": "Buscar comandos…"
+ },
+ {
+  "en": "Search environments",
+  "es": "Buscar entornos"
+ },
+ {
+  "en": "Search failed.",
+  "es": "La búsqueda falló."
+ },
+ {
+  "en": "Search files",
+  "es": "Buscar archivos"
+ },
+ {
+  "en": "Search files and actions",
+  "es": "Buscar archivos y acciones"
+ },
+ {
+  "en": "Search installed plugins",
+  "es": "Buscar plugins instalados"
+ },
+ {
+  "en": "Search keyboard shortcuts",
+  "es": "Buscar atajos de teclado"
+ },
+ {
+  "en": "Search machines",
+  "es": "Buscar máquinas"
+ },
+ {
+  "en": "Search models",
+  "es": "Buscar modelos"
+ },
+ {
+  "en": "Search parent threads",
+  "es": "Buscar hilos padre"
+ },
+ {
+  "en": "Search plugins",
+  "es": "Buscar plugins"
+ },
+ {
+  "en": "Search plugins...",
+  "es": "Buscar plugins..."
+ },
+ {
+  "en": "Search projects",
+  "es": "Buscar proyectos"
+ },
+ {
+  "en": "Search results",
+  "es": "Resultados de la búsqueda"
+ },
+ {
+  "en": "Search settings",
+  "es": "Buscar en ajustes"
+ },
+ {
+  "en": "Search shortcuts",
+  "es": "Buscar atajos"
+ },
+ {
+  "en": "Search skills",
+  "es": "Buscar habilidades"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "es": "Busca en el historial de la terminal enfocada."
+ }
+]

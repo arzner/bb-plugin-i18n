@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "% left",
+  "es": "% restante"
+ },
+ {
+  "en": "% used",
+  "es": "% usado"
+ },
+ {
+  "en": "(default)",
+  "es": "(por defecto)"
+ },
+ {
+  "en": "(offline)",
+  "es": "(sin conexión)"
+ },
+ {
+  "en": "1 attachment",
+  "es": "1 adjunto"
+ },
+ {
+  "en": "1 machine",
+  "es": "1 máquina"
+ },
+ {
+  "en": "1 other machine has nothing to update",
+  "es": "En 1 máquina más no hay nada que actualizar"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "es": "1 plugin no está en ejecución"
+ },
+ {
+  "en": "1 second",
+  "es": "1 segundo"
+ },
+ {
+  "en": "1 thread",
+  "es": "1 hilo"
+ },
+ {
+  "en": "1 unarchived thread on this machine:",
+  "es": "1 hilo sin archivar en esta máquina:"
+ },
+ {
+  "en": "1 update available",
+  "es": "1 actualización disponible"
+ },
+ {
+  "en": "12 running",
+  "es": "12 en curso"
+ },
+ {
+  "en": "2 prototypes ready",
+  "es": "2 prototipos listos"
+ },
+ {
+  "en": "2_pullRequest",
+  "es": ""
+ },
+ {
+  "en": "3 prototypes",
+  "es": "3 prototipos"
+ },
+ {
+  "en": "9 open",
+  "es": "9 abiertos"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "es": "Ya se está enviando un mensaje."
+ },
+ {
+  "en": "A more reliable bb",
+  "es": "Un bb más fiable"
+ },
+ {
+  "en": "A much faster mobile app",
+  "es": "Una app móvil mucho más rápida"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "es": "Una máquina nueva tiene que llegar a este servidor por la red. Configura al menos una ruta para que llegue."
+ },
+ {
+  "en": "A newer version is required.",
+  "es": "Se requiere una versión más reciente."
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "es": "Un proyecto necesita al menos una copia de trabajo."
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "es": "Una franja con tus mensajes que salta a cada uno."
+ },
+ {
+  "en": "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+  "es": "Recargar es seguro. Tus hilos viven en el servidor y un borrador sin enviar se guarda localmente. Si se repite, abre la consola del navegador y envíanos el mensaje de abajo."
+ },
+ {
+  "en": "A section with this name already exists.",
+  "es": "Ya existe una sección con este nombre."
+ },
+ {
+  "en": "A service is still stopping.",
+  "es": "Un servicio aún se está deteniendo."
+ },
+ {
+  "en": "A sidebar group's active tab must belong to that group",
+  "es": "La pestaña activa de un grupo de la barra lateral debe pertenecer a ese grupo"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "es": "Una división de la barra lateral admite como máximo 8 paneles"
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "es": "Una vista dividida admite como máximo 8 paneles"
+ },
+ {
+  "en": "A thread cannot be its own parent.",
+  "es": "Un hilo no puede ser su propio padre."
+ },
+ {
+  "en": "ACP provider",
+  "es": "Proveedor ACP"
+ },
+ {
+  "en": "AI services",
+  "es": "Servicios de IA"
+ },
+ {
+  "en": "Abandon move",
+  "es": "Abandonar traslado"
+ },
+ {
+  "en": "Abandon move…",
+  "es": "Abandonar traslado…"
+ },
+ {
+  "en": "Abandoning…",
+  "es": "Abandonando…"
+ },
+ {
+  "en": "About the bb server",
+  "es": "Sobre el servidor de bb"
+ },
+ {
+  "en": "Above the selected machine's permission limit. Change it in Settings → Machines.",
+  "es": "Supera el límite de permisos de la máquina elegida. Cámbialo en Ajustes → Máquinas."
+ },
+ {
+  "en": "Accept Edits",
+  "es": "Aceptar ediciones"
+ },
+ {
+  "en": "Account Pooler, push notifications, and a new plugin catalog",
+  "es": "Account Pooler, notificaciones push y un nuevo catálogo de plugins"
+ },
+ {
+  "en": "Actions",
+  "es": "Acciones"
+ },
+ {
+  "en": "Active",
+  "es": "Activos"
+ },
+ {
+  "en": "Active child threads",
+  "es": "Hilos hijo activos"
+ },
+ {
+  "en": "Add",
+  "es": "Añadir"
+ },
+ {
+  "en": "Add a folder that isn't listed",
+  "es": "Añadir una carpeta que no aparece"
+ },
+ {
+  "en": "Add a machine",
+  "es": "Añadir una máquina"
+ },
+ {
+  "en": "Add a project",
+  "es": "Añadir un proyecto"
+ },
+ {
+  "en": "Add a route",
+  "es": "Añadir una ruta"
+ },
+ {
+  "en": "Add address",
+  "es": "Añadir dirección"
+ },
+ {
+  "en": "Add another machine",
+  "es": "Añadir otra máquina"
+ },
+ {
+  "en": "Add folder",
+  "es": "Añadir carpeta"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "es": "Añadir carpeta (máquina sin conexión)"
+ },
+ {
+  "en": "Add local path",
+  "es": "Añadir ruta local"
+ },
+ {
+  "en": "Add plugin",
+  "es": "Añadir plugin"
+ },
+ {
+  "en": "Add project",
+  "es": "Añadir proyecto"
+ },
+ {
+  "en": "Add project source",
+  "es": "Añadir origen del proyecto"
+ },
+ {
+  "en": "Add source",
+  "es": "Añadir origen"
+ },
+ {
+  "en": "Add to chat",
+  "es": "Añadir al chat"
+ },
+ {
+  "en": "Add to draft",
+  "es": "Añadir al borrador"
+ },
+ {
+  "en": "Add variable",
+  "es": "Añadir variable"
+ },
+ {
+  "en": "Add your projects",
+  "es": "Añade tus proyectos"
+ },
+ {
+  "en": "Add, choose, configure, route, or coordinate who runs a thread.",
+  "es": "Añade, elige, configura, enruta o coordina quién ejecuta un hilo."
+ },
+ {
+  "en": "Adding the marketplace failed",
+  "es": "No se pudo añadir el marketplace"
+ },
+ {
+  "en": "Adding…",
+  "es": "Añadiendo…"
+ },
+ {
+  "en": "Address and search bar",
+  "es": "Barra de direcciones y búsqueda"
+ },
+ {
+  "en": "Address copied",
+  "es": "Dirección copiada"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "es": "Añade una página que el propio plugin abre, fuera de la navegación."
+ },
+ {
+  "en": "Adds a page to the app sidebar.",
+  "es": "Añade una página a la barra lateral de la app."
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "es": "Añade una fila a la pestaña Info del hilo."
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "es": "Añade una fila a la tarjeta de contexto del hilo."
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "es": "Añade una fila bajo la cabecera del hilo."
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "es": "Añade una sección a la pestaña Info del hilo."
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "es": "Añade una sección a la tarjeta de contexto del hilo."
+ },
+ {
+  "en": "Adds an action beside the thread composer.",
+  "es": "Añade una acción junto al cuadro de mensaje del hilo."
+ },
+ {
+  "en": "Adds an action that opens a panel beside a thread.",
+  "es": "Añade una acción que abre un panel junto a un hilo."
+ },
+ {
+  "en": "Adds an action that opens a panel beside the New thread screen.",
+  "es": "Añade una acción que abre un panel junto a la pantalla Nuevo hilo."
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "es": "Añade una acción a las barras de las pestañas del navegador."
+ },
+ {
+  "en": "Adds an action to messages in threads.",
+  "es": "Añade una acción a los mensajes de los hilos."
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "es": "Añade una acción al pie de la barra lateral de la app."
+ },
+ {
+  "en": "Adds an action to thread headers.",
+  "es": "Añade una acción a las cabeceras de los hilos."
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "es": "Añade una acción a los menús de los hilos."
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "es": "Añade un elemento a cada fila de hilo de la barra lateral."
+ },
+ {
+  "en": "Adds an item to the composer’s add menu.",
+  "es": "Añade un elemento al menú Añadir del cuadro de mensaje."
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "es": "Añade un elemento a la franja junto a la conversación."
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "es": "Añade contenido que se despliega desde el pie de la barra lateral."
+ },
+ {
+  "en": "Adds content to the Home page.",
+  "es": "Añade contenido a la página de inicio."
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "es": "Añade contexto junto al cuadro de mensaje de un hilo."
+ },
+ {
+  "en": "Adds rich-text behavior while composing a message.",
+  "es": "Añade formato de texto enriquecido al escribir un mensaje."
+ },
+ {
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "en": "Agent messages",
+  "es": "Mensajes del agente"
+ },
+ {
+  "en": "Agent options",
+  "es": "Opciones del agente"
+ },
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "es": "Los agentes se ejecutan en tu máquina. bb necesita uno instalado y con sesión iniciada."
+ },
+ {
+  "en": "All",
+  "es": "Todo"
+ },
+ {
+  "en": "All categories",
+  "es": "Todas las categorías"
+ },
+ {
+  "en": "All projects",
+  "es": "Todos los proyectos"
+ },
+ {
+  "en": "All threads",
+  "es": "Todos los hilos"
+ },
+ {
+  "en": "All threads are idle; updating shortly",
+  "es": "Todos los hilos están inactivos; actualizando en breve"
+ },
+ {
+  "en": "All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server.",
+  "es": "Todas tus máquinas se conectan a un servidor central de bb, donde se guardan tus hilos y ajustes. Elige una máquina que pueda seguir encendida y conectada para ejecutar el servidor."
+ },
+ {
+  "en": "Allow faster service tiers",
+  "es": "Permitir niveles de servicio más rápidos"
+ },
+ {
+  "en": "Allow for session",
+  "es": "Permitir en esta sesión"
+ },
+ {
+  "en": "Allow mic access in your settings.",
+  "es": "Permite el acceso al micrófono en tus ajustes."
+ },
+ {
+  "en": "Allow once",
+  "es": "Permitir una vez"
+ },
+ {
+  "en": "Already added",
+  "es": "Ya añadida"
+ },
+ {
+  "en": "Already open — focus pane",
+  "es": "Ya abierto: enfocar panel"
+ },
+ {
+  "en": "Also from the CLI:",
+  "es": "También desde la CLI:"
+ },
+ {
+  "en": "Also used by",
+  "es": "También lo usa"
+ },
+ {
+  "en": "Always allow",
+  "es": "Permitir siempre"
+ },
+ {
+  "en": "Always allowed",
+  "es": "Siempre permitido"
+ },
+ {
+  "en": "Android Studio",
+  "es": ""
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "es": "Otro plugin usa este ID"
+ },
+ {
+  "en": "Answered",
+  "es": "Respondida"
+ },
+ {
+  "en": "Antigravity",
+  "es": ""
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "es": "Cualquiera en esta red puede usar bb; añádela solo en una red de confianza."
+ },
+ {
+  "en": "App links",
+  "es": "Enlaces a apps"
+ },
+ {
+  "en": "Appearance",
+  "es": "Apariencia"
+ },
+ {
+  "en": "Applies edits inside the workspace automatically. Anything beyond the workspace asks you first.",
+  "es": "Aplica ediciones dentro del espacio de trabajo automáticamente. Todo lo que está fuera te lo pregunta antes."
+ },
+ {
+  "en": "Approval needed",
+  "es": "Se necesita aprobación"
+ },
+ {
+  "en": "Approve for me",
+  "es": "Aprueba por mí"
+ },
+ {
+  "en": "Approve plan",
+  "es": "Aprobar plan"
+ },
+ {
+  "en": "Archive",
+  "es": "Archivar"
+ },
+ {
+  "en": "Archive the existing bb data at",
+  "es": "Archivar los datos de bb existentes en"
+ },
+ {
+  "en": "Archive the focused thread.",
+  "es": "Archiva el hilo enfocado."
+ },
+ {
+  "en": "Archive thread",
+  "es": "Archivar hilo"
+ },
+ {
+  "en": "Archive thread?",
+  "es": "¿Archivar hilo?"
+ },
+ {
+  "en": "Archived",
+  "es": "Archivados"
+ },
+ {
+  "en": "Archived thread",
+  "es": "Hilo archivado"
+ },
+ {
+  "en": "Archived threads",
+  "es": "Hilos archivados"
+ },
+ {
+  "en": "Arrow down",
+  "es": "Flecha abajo"
+ },
+ {
+  "en": "Arrow left",
+  "es": "Flecha izquierda"
+ },
+ {
+  "en": "Arrow right",
+  "es": "Flecha derecha"
+ },
+ {
+  "en": "Arrow up",
+  "es": "Flecha arriba"
+ },
+ {
+  "en": "Ask a follow-up",
+  "es": "Haz una pregunta de seguimiento"
+ },
+ {
+  "en": "Ask anything.",
+  "es": "Pregunta lo que quieras."
+ },
+ {
+  "en": "Ask anything. @ to mention files, folders, or sections",
+  "es": "Pregunta lo que quieras. @ para mencionar archivos, carpetas o secciones"
+ },
+ {
+  "en": "Ask before archiving a thread with unarchived child threads.",
+  "es": "Preguntar antes de archivar un hilo con hilos hijo sin archivar."
+ },
+ {
+  "en": "Ask before quitting",
+  "es": "Preguntar antes de salir"
+ },
+ {
+  "en": "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.",
+  "es": "Preguntar antes de cerrar la app de escritorio si eso detendría agentes que trabajan en el servidor de bb de este equipo. Solo se muestra mientras esta ventana usa ese servidor."
+ },
+ {
+  "en": "Ask for a follow-up. @ to mention files, folders, sections, or threads",
+  "es": "Pide un seguimiento. @ para mencionar archivos, carpetas, secciones o hilos"
+ },
+ {
+  "en": "Asked",
+  "es": "Preguntado"
+ },
+ {
+  "en": "Assign parent thread",
+  "es": "Asignar hilo padre"
+ },
+ {
+  "en": "Assistant",
+  "es": "Asistente"
+ },
+ {
+  "en": "Attached image",
+  "es": "Imagen adjunta"
+ },
+ {
+  "en": "Attached media preview",
+  "es": "Vista previa del adjunto"
+ },
+ {
+  "en": "Attachment",
+  "es": "Adjunto"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "es": "Solo adjunto (1 archivo)"
+ },
+ {
+  "en": "Attachment upload failed",
+  "es": "No se pudo subir el adjunto"
+ },
+ {
+  "en": "Attachments could not be moved to the selected project",
+  "es": "No se pudieron mover los adjuntos al proyecto elegido"
+ },
+ {
+  "en": "Audio",
+  "es": "Audio"
+ },
+ {
+  "en": "August 11, 2026",
+  "es": "11 de agosto de 2026"
+ },
+ {
+  "en": "August 15, 2026",
+  "es": "15 de agosto de 2026"
+ },
+ {
+  "en": "August 19, 2026",
+  "es": "19 de agosto de 2026"
+ },
+ {
+  "en": "August 4, 2026",
+  "es": "4 de agosto de 2026"
+ },
+ {
+  "en": "August 8, 2026",
+  "es": "8 de agosto de 2026"
+ },
+ {
+  "en": "Authentication completed",
+  "es": "Autenticación completada"
+ },
+ {
+  "en": "Authentication failed",
+  "es": "Error de autenticación"
+ },
+ {
+  "en": "Author not found.",
+  "es": "No se encontró el autor."
+ },
+ {
+  "en": "Auto",
+  "es": ""
+ },
+ {
+  "en": "Automatic",
+  "es": "Automático"
+ },
+ {
+  "en": "Automatic GH_TOKEN",
+  "es": "GH_TOKEN automático"
+ },
+ {
+  "en": "Automatic GH_TOKEN value",
+  "es": "Valor automático de GH_TOKEN"
+ },
+ {
+  "en": "Automatic updates, steadier turns, and a faster app",
+  "es": "Actualizaciones automáticas, turnos más estables y una app más rápida"
+ },
+ {
+  "en": "Automatic variable name",
+  "es": "Nombre de variable automático"
+ },
+ {
+  "en": "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.",
+  "es": "Copia automáticamente el texto seleccionado en la terminal y muestra una notificación. No afecta al texto en otras partes de la app. El pegado con clic central de Linux usa la selección primaria por separado."
+ },
+ {
+  "en": "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+  "es": "Usa automáticamente los plugins compatibles o elige un visor para cada tipo de archivo. Haz clic derecho en un enlace a un archivo para elegir solo esa vez."
+ },
+ {
+  "en": "Automation",
+  "es": "Automatización"
+ },
+ {
+  "en": "Automations",
+  "es": "Automatizaciones"
+ },
+ {
+  "en": "Available",
+  "es": "Disponible"
+ },
+ {
+  "en": "Available on demand",
+  "es": "Disponible bajo demanda"
+ },
+ {
+  "en": "Available through TestFlight",
+  "es": "Disponible en TestFlight"
+ },
+ {
+  "en": "BB",
+  "es": ""
+ },
+ {
+  "en": "BB Official",
+  "es": ""
+ },
+ {
+  "en": "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced.",
+  "es": "BB pregunta antes de abrir enlaces como linear:// en otra app. Las aprobaciones se quedan en este dispositivo y no se sincronizan."
+ },
+ {
+  "en": "BB preview",
+  "es": "Vista previa de BB"
+ },
+ {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ {
+  "en": "Back to active child threads",
+  "es": "Volver a los hilos hijo activos"
+ },
+ {
+  "en": "Back to app",
+  "es": "Volver a la app"
+ },
+ {
+  "en": "Background activity",
+  "es": "Actividad en segundo plano"
+ },
+ {
+  "en": "Background agent",
+  "es": "Agente en segundo plano"
+ },
+ {
+  "en": "Background agent failed:",
+  "es": "Falló el agente en segundo plano:"
+ },
+ {
+  "en": "Background agent interrupted:",
+  "es": "Agente en segundo plano interrumpido:"
+ },
+ {
+  "en": "Background agent running",
+  "es": "Agente en segundo plano en curso"
+ },
+ {
+  "en": "Background agents",
+  "es": "Agentes en segundo plano"
+ },
+ {
+  "en": "Background command",
+  "es": "Comando en segundo plano"
+ },
+ {
+  "en": "Background command failed:",
+  "es": "Falló el comando en segundo plano:"
+ },
+ {
+  "en": "Background command interrupted:",
+  "es": "Comando en segundo plano interrumpido:"
+ },
+ {
+  "en": "Background command running",
+  "es": "Comando en segundo plano en curso"
+ },
+ {
+  "en": "Background commands",
+  "es": "Comandos en segundo plano"
+ },
+ {
+  "en": "Background service",
+  "es": "Servicio en segundo plano"
+ },
+ {
+  "en": "Background services",
+  "es": "Servicios en segundo plano"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "es": "Claro y oscuro equilibrados (paleta Schoonover)"
+ },
+ {
+  "en": "Become an early adopter",
+  "es": "Prueba las novedades antes"
+ },
+ {
+  "en": "Before you move",
+  "es": "Antes del traslado"
+ },
+ {
+  "en": "Blocked",
+  "es": "Bloqueado"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "es": "Bloqueado por un plugin"
+ },
+ {
+  "en": "Blue",
+  "es": "Azul"
+ },
+ {
+  "en": "Branch",
+  "es": "Rama"
+ },
+ {
+  "en": "Branch from:",
+  "es": "Rama desde:"
+ },
+ {
+  "en": "Branch name copied",
+  "es": "Nombre de rama copiado"
+ },
+ {
+  "en": "Branch names follow the title.",
+  "es": "Los nombres de rama siguen el título."
+ },
+ {
+  "en": "Branches",
+  "es": "Ramas"
+ },
+ {
+  "en": "Breadcrumb",
+  "es": "Ruta de navegación"
+ },
+ {
+  "en": "Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in.",
+  "es": "Trae al navegador de BB las sesiones iniciadas de un navegador de esta máquina, para que las vistas previas y las pestañas de los agentes abran ya con sesión iniciada."
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "es": "Conecta esta máquina para cambiar su carpeta."
+ },
+ {
+  "en": "Browse",
+  "es": "Explorar"
+ },
+ {
+  "en": "Browse plugins",
+  "es": "Explorar plugins"
+ },
+ {
+  "en": "Browse skills",
+  "es": "Explorar habilidades"
+ },
+ {
+  "en": "Browse, open, preview, or edit files and document vaults.",
+  "es": "Explora, abre, previsualiza o edita archivos y bóvedas de documentos."
+ },
+ {
+  "en": "Browser",
+  "es": "Navegador"
+ },
+ {
+  "en": "Browser navigation",
+  "es": "Navegación del navegador"
+ },
+ {
+  "en": "Browser tabs need the desktop app",
+  "es": "Las pestañas del navegador requieren la app de escritorio"
+ },
+ {
+  "en": "Browsers",
+  "es": "Navegadores"
+ },
+ {
+  "en": "Built in",
+  "es": "Integrado"
+ },
+ {
+  "en": "Built-in",
+  "es": "Integrado"
+ },
+ {
+  "en": "Built-in preview",
+  "es": "Vista previa integrada"
+ },
+ {
+  "en": "Built-in skill",
+  "es": "Habilidad integrada"
+ },
+ {
+  "en": "Built-in updater",
+  "es": "Actualizador integrado"
+ },
+ {
+  "en": "Bulk plugin update actions",
+  "es": "Acciones de actualización masiva de plugins"
+ },
+ {
+  "en": "Bulk update actions",
+  "es": "Acciones de actualización masiva"
+ },
+ {
+  "en": "Bundled with plugin",
+  "es": "Incluido con el plugin"
+ },
+ {
+  "en": "CI pass",
+  "es": "CI superada"
+ },
+ {
+  "en": "CLI command",
+  "es": "Comando de CLI"
+ },
+ {
+  "en": "CLI not found",
+  "es": "CLI no encontrada"
+ },
+ {
+  "en": "CLIs and plugins",
+  "es": "CLI y plugins"
+ },
+ {
+  "en": "CSV view mode",
+  "es": "Modo de vista CSV"
+ },
+ {
+  "en": "Can draw the sidebar navigation; configured in Appearance.",
+  "es": "Puede dibujar la navegación de la barra lateral; se configura en Apariencia."
+ },
+ {
+  "en": "Can replace the sidebar thread list; configured in Appearance.",
+  "es": "Puede reemplazar la lista de hilos de la barra lateral; se configura en Apariencia."
+ },
+ {
+  "en": "Can replace the thread composer; configured in Appearance.",
+  "es": "Puede reemplazar el cuadro de mensaje del hilo; se configura en Apariencia."
+ },
+ {
+  "en": "Can't open this mic. Choose another.",
+  "es": "No se puede abrir este micrófono. Elige otro."
+ },
+ {
+  "en": "Can't reach this tab",
+  "es": "No se puede acceder a esta pestaña"
+ },
+ {
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "en": "Cancel move",
+  "es": "Cancelar traslado"
+ },
+ {
+  "en": "Cancel new folder",
+  "es": "Cancelar carpeta nueva"
+ },
+ {
+  "en": "Cancel question",
+  "es": "Cancelar pregunta"
+ },
+ {
+  "en": "Cancel recording",
+  "es": "Cancelar grabación"
+ },
+ {
+  "en": "Cancel transcription",
+  "es": "Cancelar transcripción"
+ },
+ {
+  "en": "Cancelled",
+  "es": "Cancelado"
+ },
+ {
+  "en": "Cancelling installation…",
+  "es": "Cancelando la instalación…"
+ },
+ {
+  "en": "Cancelling…",
+  "es": "Cancelando…"
+ },
+ {
+  "en": "Cannot summarize an empty timeline activity run",
+  "es": "No se puede resumir una actividad vacía del historial"
+ },
+ {
+  "en": "Canvas 2D context unavailable",
+  "es": "Contexto Canvas 2D no disponible"
+ },
+ {
+  "en": "Capabilities",
+  "es": "Capacidades"
+ },
+ {
+  "en": "Captions",
+  "es": "Subtítulos"
+ },
+ {
+  "en": "Category",
+  "es": "Categoría"
+ },
+ {
+  "en": "Change folder",
+  "es": "Cambiar carpeta"
+ },
+ {
+  "en": "Change routes",
+  "es": "Cambiar rutas"
+ },
+ {
+  "en": "Change send time",
+  "es": "Cambiar hora de envío"
+ },
+ {
+  "en": "Change what people see or do inside an open thread.",
+  "es": "Cambia lo que se ve o se hace dentro de un hilo abierto."
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "es": "Archivos cambiados con el recuento de líneas de cada uno para un entorno y destino, con parches para los archivos pequeños."
+ },
+ {
+  "en": "Changelog",
+  "es": "Novedades"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "es": "Los cambios se quedan en este dispositivo."
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "es": "Aquí aparecen los cambios, las pull requests y los hilos relacionados."
+ },
+ {
+  "en": "Changing the AI service failed",
+  "es": "No se pudo cambiar el servicio de IA"
+ },
+ {
+  "en": "Chat with other bb users and follow development on GitHub.",
+  "es": "Chatea con otros usuarios de bb y sigue el desarrollo en GitHub."
+ },
+ {
+  "en": "Check",
+  "es": "Comprobar"
+ },
+ {
+  "en": "Check address",
+  "es": "Comprobar dirección"
+ },
+ {
+  "en": "Check again",
+  "es": "Comprobar de nuevo"
+ },
+ {
+  "en": "Check for desktop releases",
+  "es": "Buscar versiones de escritorio"
+ },
+ {
+  "en": "Check microphone access",
+  "es": "Comprobar acceso al micrófono"
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "es": "Comprueba que la app de destino está instalada."
+ },
+ {
+  "en": "Check the path, then reload.",
+  "es": "Comprueba la ruta y recarga."
+ },
+ {
+  "en": "Checking",
+  "es": "Comprobando"
+ },
+ {
+  "en": "Checking for a newer desktop release…",
+  "es": "Buscando una versión de escritorio más reciente…"
+ },
+ {
+  "en": "Checking for updates…",
+  "es": "Buscando actualizaciones…"
+ },
+ {
+  "en": "Checking machine access…",
+  "es": "Comprobando el acceso a la máquina…"
+ },
+ {
+  "en": "Checking npm for a newer release…",
+  "es": "Buscando una versión más reciente en npm…"
+ },
+ {
+  "en": "Checking skill source",
+  "es": "Comprobando el origen de la habilidad"
+ },
+ {
+  "en": "Checking the latest release…",
+  "es": "Comprobando la última versión…"
+ },
+ {
+  "en": "Checking the new address",
+  "es": "Comprobando la nueva dirección"
+ },
+ {
+  "en": "Checking the server’s GitHub login…",
+  "es": "Comprobando el inicio de sesión de GitHub del servidor…"
+ },
+ {
+  "en": "Checking…",
+  "es": "Comprobando…"
+ },
+ {
+  "en": "Checkout",
+  "es": "Copia de trabajo"
+ },
+ {
+  "en": "Checkout flow",
+  "es": "Flujo de pago"
+ },
+ {
+  "en": "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+  "es": "Comprueba cada hora y reinicia bb con una versión nueva cuando ningún hilo se haya ejecutado durante 15 minutos."
+ },
+ {
+  "en": "Chief of staff",
+  "es": "Jefe de gabinete"
+ },
+ {
+  "en": "Child threads",
+  "es": "Hilos hijo"
+ },
+ {
+  "en": "Choose Yes or No.",
+  "es": "Elige Sí o No."
+ },
+ {
+  "en": "Choose a date.",
+  "es": "Elige una fecha."
+ },
+ {
+  "en": "Choose a folder",
+  "es": "Elige una carpeta"
+ },
+ {
+  "en": "Choose a folder.",
+  "es": "Elige una carpeta."
+ },
+ {
+  "en": "Choose a future time.",
+  "es": "Elige una hora futura."
+ },
+ {
+  "en": "Choose a new name for",
+  "es": "Elige un nombre nuevo para"
+ },
+ {
+  "en": "Choose a project folder.",
+  "es": "Elige la carpeta del proyecto."
+ },
+ {
+  "en": "Choose a provider and sign in below.",
+  "es": "Elige un proveedor e inicia sesión abajo."
+ },
+ {
+  "en": "Choose a real date and time.",
+  "es": "Elige una fecha y hora válidas."
+ },
+ {
+  "en": "Choose a thread that is not a child of this thread.",
+  "es": "Elige un hilo que no sea hijo de este hilo."
+ },
+ {
+  "en": "Choose a time.",
+  "es": "Elige una hora."
+ },
+ {
+  "en": "Choose another app",
+  "es": "Elegir otra app"
+ },
+ {
+  "en": "Choose another app to open workspace",
+  "es": "Elegir otra app para abrir el espacio de trabajo"
+ },
+ {
+  "en": "Choose each option only once.",
+  "es": "Elige cada opción solo una vez."
+ },
+ {
+  "en": "Choose environment",
+  "es": "Elegir entorno"
+ },
+ {
+  "en": "Choose from the offered options.",
+  "es": "Elige entre las opciones ofrecidas."
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "es": "Elige cómo se muestran los bloques de código y las directivas en Markdown."
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "es": "Elige repos Git locales usados en los últimos 30 días."
+ },
+ {
+  "en": "Choose one of the offered options.",
+  "es": "Elige una de las opciones ofrecidas."
+ },
+ {
+  "en": "Choose plugin",
+  "es": "Elegir plugin"
+ },
+ {
+  "en": "Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected.",
+  "es": "Elige servicios para los títulos de hilos, los mensajes de commit y la entrada de voz. Automático prefiere bb cloud y luego otros servicios disponibles. El servicio que elijas se queda seleccionado."
+ },
+ {
+  "en": "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there.",
+  "es": "Elige las máquinas donde instalarlas. Cada una recibe las habilidades en ~/.agents/skills y ~/.claude/skills, que sustituyen cualquier copia existente."
+ },
+ {
+  "en": "Choose when this message should send.",
+  "es": "Elige cuándo se debe enviar este mensaje."
+ },
+ {
+  "en": "Choose which agents you use in BB. Drag to reorder them in provider pickers.",
+  "es": "Elige qué agentes usas en BB. Arrástralos para reordenarlos en los selectores de proveedor."
+ },
+ {
+  "en": "CircleX",
+  "es": ""
+ },
+ {
+  "en": "Clean up plugin cache",
+  "es": "Limpiar caché de plugins"
+ },
+ {
+  "en": "Cleanup failed",
+  "es": "Error al limpiar"
+ },
+ {
+  "en": "Clear",
+  "es": "Borrar"
+ },
+ {
+  "en": "Clear all",
+  "es": "Borrar todo"
+ },
+ {
+  "en": "Clear custom name",
+  "es": "Borrar nombre personalizado"
+ },
+ {
+  "en": "Clear filter",
+  "es": "Borrar filtro"
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "es": "Quita la marca Visto de un archivo o todas las marcas del destino."
+ },
+ {
+  "en": "Clear parent thread",
+  "es": "Quitar hilo padre"
+ },
+ {
+  "en": "Clear project selection",
+  "es": "Borrar selección de proyectos"
+ },
+ {
+  "en": "Clear recently visited",
+  "es": "Borrar visitados recientemente"
+ },
+ {
+  "en": "Clear search",
+  "es": "Borrar búsqueda"
+ },
+ {
+  "en": "Clear settings search",
+  "es": "Borrar búsqueda en ajustes"
+ },
+ {
+  "en": "Clear sort",
+  "es": "Quitar orden"
+ },
+ {
+  "en": "Click a shortcut, then press its new keys. Changes sync to every bb window.",
+  "es": "Haz clic en un atajo y pulsa sus teclas nuevas. Los cambios se sincronizan con todas las ventanas de bb."
+ },
+ {
+  "en": "Click to collapse",
+  "es": "Clic para contraer"
+ },
+ {
+  "en": "Click to open voice preferences.",
+  "es": "Clic para abrir las preferencias de voz."
+ },
+ {
+  "en": "Clock",
+  "es": "Reloj"
+ },
+ {
+  "en": "Clone & continue",
+  "es": "Clonar y continuar"
+ },
+ {
+  "en": "Clone destination",
+  "es": "Destino del clon"
+ },
+ {
+  "en": "Clone from the project remote",
+  "es": "Clonar desde el remoto del proyecto"
+ },
+ {
+  "en": "Cloning onto",
+  "es": "Clonando en"
+ },
+ {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "en": "Close adding a machine",
+  "es": "Cerrar añadir máquina"
+ },
+ {
+  "en": "Close find bar",
+  "es": "Cerrar barra de búsqueda"
+ },
+ {
+  "en": "Close focused chat pane",
+  "es": "Cerrar panel de chat enfocado"
+ },
+ {
+  "en": "Close image preview",
+  "es": "Cerrar vista previa de imagen"
+ },
+ {
+  "en": "Close other tabs",
+  "es": "Cerrar otras pestañas"
+ },
+ {
+  "en": "Close pane",
+  "es": "Cerrar panel"
+ },
+ {
+  "en": "Close panel tab",
+  "es": "Cerrar pestaña del panel"
+ },
+ {
+  "en": "Close popup",
+  "es": "Cerrar ventana emergente"
+ },
+ {
+  "en": "Close search",
+  "es": "Cerrar búsqueda"
+ },
+ {
+  "en": "Close tab",
+  "es": "Cerrar pestaña"
+ },
+ {
+  "en": "Close tabs to the right",
+  "es": "Cerrar pestañas a la derecha"
+ },
+ {
+  "en": "Close terminal find",
+  "es": "Cerrar búsqueda en la terminal"
+ },
+ {
+  "en": "Close the active panel tab or terminal.",
+  "es": "Cierra la pestaña activa del panel o la terminal."
+ },
+ {
+  "en": "Close the focused chat pane when more than one is open.",
+  "es": "Cierra el panel de chat enfocado cuando hay más de uno abierto."
+ },
+ {
+  "en": "Close toast",
+  "es": "Cerrar notificación"
+ },
+ {
+  "en": "Close video preview",
+  "es": "Cerrar vista previa de vídeo"
+ },
+ {
+  "en": "Close voice preferences",
+  "es": "Cerrar preferencias de voz"
+ },
+ {
+  "en": "Code",
+  "es": ""
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "es": "El JSON del tema de código debe incluir un nombre no vacío"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "es": "Los nombres de temas de código pueden usar letras, dígitos, '.', '_', ':' y '-' y no pueden empezar por '.'"
+ },
+ {
+  "en": "Collapse",
+  "es": "Contraer"
+ },
+ {
+  "en": "Collapse finished turns",
+  "es": "Contraer turnos terminados"
+ },
+ {
+  "en": "Collapse machine status",
+  "es": "Contraer estado de la máquina"
+ },
+ {
+  "en": "Collapse parent thread",
+  "es": "Contraer hilo padre"
+ },
+ {
+  "en": "Collapse queued messages",
+  "es": "Contraer mensajes en cola"
+ },
+ {
+  "en": "Collapse to-do list",
+  "es": "Contraer lista de tareas"
+ },
+ {
+  "en": "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain.",
+  "es": "Recoge perfiles de CPU y registros de rendimiento detallados mientras el servidor se inició con --perf-diagnostics. Al desactivarlo se detiene la recogida; los perfiles guardados se conservan."
+ },
+ {
+  "en": "Command",
+  "es": "Comando"
+ }
+]

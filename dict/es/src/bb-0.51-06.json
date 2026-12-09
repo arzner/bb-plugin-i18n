@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "es": "Busca el texto que se muestra en la ventana de escritorio actual de bb."
+ },
+ {
+  "en": "Search threads",
+  "es": "Buscar hilos"
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "es": "Busca hilos en la paleta rápida."
+ },
+ {
+  "en": "Search threads…",
+  "es": "Buscar hilos…"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "es": "Busca título, proyecto o mensaje…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "es": "Busca archivos del espacio de trabajo en una nueva pestaña del panel."
+ },
+ {
+  "en": "Searched",
+  "es": "Buscado"
+ },
+ {
+  "en": "Searching",
+  "es": "Buscando"
+ },
+ {
+  "en": "Searching files...",
+  "es": "Buscando archivos..."
+ },
+ {
+  "en": "Searching threads",
+  "es": "Buscando hilos"
+ },
+ {
+  "en": "Section",
+  "es": "Sección"
+ },
+ {
+  "en": "Sections",
+  "es": "Secciones"
+ },
+ {
+  "en": "Secure connection",
+  "es": "Conexión segura"
+ },
+ {
+  "en": "Select",
+  "es": "Seleccionar"
+ },
+ {
+  "en": "Select a machine",
+  "es": "Elige una máquina"
+ },
+ {
+  "en": "Select a model.",
+  "es": "Elige un modelo."
+ },
+ {
+  "en": "Select a project…",
+  "es": "Elige un proyecto…"
+ },
+ {
+  "en": "Select a provider.",
+  "es": "Elige un proveedor."
+ },
+ {
+  "en": "Select all",
+  "es": "Seleccionar todo"
+ },
+ {
+  "en": "Select all projects",
+  "es": "Seleccionar todos los proyectos"
+ },
+ {
+  "en": "Select an environment.",
+  "es": "Elige un entorno."
+ },
+ {
+  "en": "Select branch",
+  "es": "Elegir rama"
+ },
+ {
+  "en": "Select model",
+  "es": "Elegir modelo"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "es": "Elige el siguiente esfuerzo de razonamiento admitido más alto, volviendo al principio tras el más alto."
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "es": "Elige el siguiente esfuerzo de razonamiento admitido más bajo, volviendo al final tras el más bajo."
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "es": "Elige el siguiente modelo del proveedor del cuadro de mensaje, volviendo al principio al llegar al final."
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "es": "Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final."
+ },
+ {
+  "en": "Select the next visible right-panel tab, wrapping across panel splits.",
+  "es": "Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel."
+ },
+ {
+  "en": "Select the previous model of the composer's provider, wrapping at the beginning.",
+  "es": "Elige el modelo anterior del proveedor del cuadro de mensaje, volviendo al final al llegar al principio."
+ },
+ {
+  "en": "Select the previous provider for the composer, wrapping at the beginning.",
+  "es": "Elige el proveedor anterior del cuadro de mensaje, volviendo al final al llegar al principio."
+ },
+ {
+  "en": "Select the previous visible right-panel tab, wrapping across panel splits.",
+  "es": "Elige la pestaña visible anterior del panel derecho, pasando por todas las divisiones del panel."
+ },
+ {
+  "en": "Selected microphone was not found",
+  "es": "No se encontró el micrófono elegido"
+ },
+ {
+  "en": "Selection actions",
+  "es": "Acciones de la selección"
+ },
+ {
+  "en": "Selection copied",
+  "es": "Selección copiada"
+ },
+ {
+  "en": "Select…",
+  "es": "Elegir…"
+ },
+ {
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "en": "Send a follow-up",
+  "es": "Enviar un seguimiento"
+ },
+ {
+  "en": "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.",
+  "es": "Envía datos de uso anónimos, como inicios de la app, progreso de la configuración y uso de funciones, para ayudar a mejorar bb. Desactivarlo tiene efecto inmediato en este servidor."
+ },
+ {
+  "en": "Send now",
+  "es": "Enviar ahora"
+ },
+ {
+  "en": "Send time removed",
+  "es": "Hora de envío quitada"
+ },
+ {
+  "en": "Send voice input",
+  "es": "Enviar entrada de voz"
+ },
+ {
+  "en": "Sender thread unavailable",
+  "es": "Hilo remitente no disponible"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "es": "Se enviará cuando bb se reinicie para actualizarse"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "es": "Se enviará cuando el hilo se detenga"
+ },
+ {
+  "en": "Sending…",
+  "es": "Enviando…"
+ },
+ {
+  "en": "Sends",
+  "es": "Se envía"
+ },
+ {
+  "en": "Sent",
+  "es": "Enviado"
+ },
+ {
+  "en": "Sent a BB system message",
+  "es": "Envió un mensaje de sistema de BB"
+ },
+ {
+  "en": "Sent an agent message",
+  "es": "Envió un mensaje de agente"
+ },
+ {
+  "en": "Sent attachments",
+  "es": "Adjuntos enviados"
+ },
+ {
+  "en": "Server",
+  "es": "Servidor"
+ },
+ {
+  "en": "Server address",
+  "es": "Dirección del servidor"
+ },
+ {
+  "en": "Server move",
+  "es": "Traslado del servidor"
+ },
+ {
+  "en": "Server move abandoned",
+  "es": "Traslado del servidor abandonado"
+ },
+ {
+  "en": "Server move cancelled",
+  "es": "Traslado del servidor cancelado"
+ },
+ {
+  "en": "Server move stopped",
+  "es": "Traslado del servidor detenido"
+ },
+ {
+  "en": "Server not reachable",
+  "es": "Servidor inaccesible"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "es": "Diagnóstico de rendimiento del servidor"
+ },
+ {
+  "en": "Servers",
+  "es": "Servidores"
+ },
+ {
+  "en": "Service",
+  "es": "Servicio"
+ },
+ {
+  "en": "Session cost",
+  "es": "Coste de la sesión"
+ },
+ {
+  "en": "Session grant",
+  "es": "Permiso de sesión"
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "es": "Indica un subdirectorio si el repositorio guarda marketplace.json fuera de su raíz."
+ },
+ {
+  "en": "Set up",
+  "es": "Configurar"
+ },
+ {
+  "en": "Set up machine access",
+  "es": "Configurar acceso de máquinas"
+ },
+ {
+  "en": "Setting up workspace...",
+  "es": "Preparando el espacio de trabajo..."
+ },
+ {
+  "en": "Setting up...",
+  "es": "Preparando..."
+ },
+ {
+  "en": "Settings",
+  "es": "Ajustes"
+ },
+ {
+  "en": "Settings search results",
+  "es": "Resultados de búsqueda en ajustes"
+ },
+ {
+  "en": "Settings…",
+  "es": "Ajustes…"
+ },
+ {
+  "en": "Setup guide",
+  "es": "Guía de configuración"
+ },
+ {
+  "en": "Setup method",
+  "es": "Método de configuración"
+ },
+ {
+  "en": "Setup steps",
+  "es": "Pasos de configuración"
+ },
+ {
+  "en": "Share anonymous usage data",
+  "es": "Compartir datos de uso anónimos"
+ },
+ {
+  "en": "Shared",
+  "es": "Compartido"
+ },
+ {
+  "en": "Shared · project",
+  "es": "Compartido · proyecto"
+ },
+ {
+  "en": "Shared · user",
+  "es": "Compartido · usuario"
+ },
+ {
+  "en": "Shelf not found.",
+  "es": "Estante no encontrado."
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "es": "Crea un tablero en el que tus agentes muevan tarjetas mientras trabajan."
+ },
+ {
+  "en": "Ships with bb",
+  "es": "Viene con bb"
+ },
+ {
+  "en": "Shortcut already used by",
+  "es": "Atajo ya usado por"
+ },
+ {
+  "en": "Show",
+  "es": "Mostrar"
+ },
+ {
+  "en": "Show 1 more line",
+  "es": "Mostrar 1 línea más"
+ },
+ {
+  "en": "Show Mermaid source",
+  "es": "Mostrar código Mermaid"
+ },
+ {
+  "en": "Show all",
+  "es": "Mostrar todo"
+ },
+ {
+  "en": "Show all machines",
+  "es": "Mostrar todas las máquinas"
+ },
+ {
+  "en": "Show all notifications",
+  "es": "Mostrar todas las notificaciones"
+ },
+ {
+  "en": "Show as text",
+  "es": "Mostrar como texto"
+ },
+ {
+  "en": "Show details",
+  "es": "Mostrar detalles"
+ },
+ {
+  "en": "Show diagnostic events",
+  "es": "Mostrar eventos de diagnóstico"
+ },
+ {
+  "en": "Show fewer machines",
+  "es": "Mostrar menos máquinas"
+ },
+ {
+  "en": "Show footer",
+  "es": "Mostrar pie"
+ },
+ {
+  "en": "Show full description",
+  "es": "Mostrar descripción completa"
+ },
+ {
+  "en": "Show keyboard hints when holding CMD / Control",
+  "es": "Mostrar pistas de teclado al mantener CMD / Control"
+ },
+ {
+  "en": "Show less",
+  "es": "Mostrar menos"
+ },
+ {
+  "en": "Show machines",
+  "es": "Mostrar máquinas"
+ },
+ {
+  "en": "Show messages from before a context clear",
+  "es": "Mostrar mensajes de antes de limpiar el contexto"
+ },
+ {
+  "en": "Show more",
+  "es": "Mostrar más"
+ },
+ {
+  "en": "Show more archived threads",
+  "es": "Mostrar más hilos archivados"
+ },
+ {
+  "en": "Show more threads",
+  "es": "Mostrar más hilos"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "es": "Mostrar u ocultar teclado"
+ },
+ {
+  "en": "Show or hide the app sidebar.",
+  "es": "Muestra u oculta la barra lateral de la app."
+ },
+ {
+  "en": "Show or hide the secondary panel.",
+  "es": "Muestra u oculta el panel secundario."
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "es": "Mostrar actualizaciones de CLI de proveedores en la barra lateral"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "es": "Muestra la resolución del entorno del proveedor y los eventos del proveedor no gestionados, para solucionar problemas."
+ },
+ {
+  "en": "Show right panel",
+  "es": "Mostrar panel derecho"
+ },
+ {
+  "en": "Show setup guide",
+  "es": "Mostrar guía de configuración"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "es": "Muestra resúmenes breves de los comandos que leen, listan o buscan archivos. Desactívalo para ver el texto del comando y poder expandir cada uno para ver su salida."
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "es": "Muestra insignias de atajos al mantener Comando o Control."
+ },
+ {
+  "en": "Show terminal",
+  "es": "Mostrar terminal"
+ },
+ {
+  "en": "Show the next question without submitting.",
+  "es": "Muestra la siguiente pregunta sin enviar."
+ },
+ {
+  "en": "Show the previous question on a card with several questions.",
+  "es": "Muestra la pregunta anterior en una tarjeta con varias preguntas."
+ },
+ {
+  "en": "Showing variables for",
+  "es": "Mostrando variables de"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "es": "Muestra un selector de plugins en el mensaje, con el texto de la directiva, hasta que elijas un plugin."
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "es": "Muestra información encima del cuadro de mensaje del hilo."
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "es": "Muestra el texto fuente de la directiva."
+ },
+ {
+  "en": "Sidebar",
+  "es": "Barra lateral"
+ },
+ {
+  "en": "Sidebar footer",
+  "es": "Pie de la barra lateral"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "es": "Las acciones del pie de la barra lateral se movieron al menú Más."
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "es": "Falló el plugin de la cabecera de la barra lateral"
+ },
+ {
+  "en": "Sidebar navigation",
+  "es": "Navegación de la barra lateral"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "es": "Falló el plugin de navegación de la barra lateral"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "es": "Los ID de los paneles de la barra lateral deben ser únicos"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "es": "Los tamaños de las divisiones de la barra lateral deben estar normalizados"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "es": "Las claves de los grupos de pestañas de la barra lateral deben coincidir con sus ID"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "es": "Los grupos de pestañas de la barra lateral deben corresponder uno a uno con los paneles"
+ },
+ {
+  "en": "Sidebar thread list",
+  "es": "Lista de hilos de la barra lateral"
+ },
+ {
+  "en": "Sign in",
+  "es": "Iniciar sesión"
+ },
+ {
+  "en": "Sign in to",
+  "es": "Iniciar sesión en"
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "es": "Vuelve a iniciar sesión en bb Connect…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "es": "Inicia sesión en bb Connect…"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "es": "El inicio de sesión no terminó · inténtalo de nuevo"
+ },
+ {
+  "en": "Skill",
+  "es": "Habilidad"
+ },
+ {
+  "en": "Skill install did not finish",
+  "es": "La instalación de la habilidad no terminó"
+ },
+ {
+  "en": "Skill name",
+  "es": "Nombre de la habilidad"
+ },
+ {
+  "en": "Skill not found.",
+  "es": "Habilidad no encontrada."
+ },
+ {
+  "en": "Skills",
+  "es": "Habilidades"
+ },
+ {
+  "en": "Skip",
+  "es": "Omitir"
+ },
+ {
+  "en": "Skip this version",
+  "es": "Omitir esta versión"
+ },
+ {
+  "en": "Skipped",
+  "es": "Omitido"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "es": "Omitida hasta una versión más reciente"
+ },
+ {
+  "en": "Some changes could not be saved. Your edits are retained; try saving again.",
+  "es": "Algunos cambios no se pudieron guardar. Tus ediciones se conservan; vuelve a guardar."
+ },
+ {
+  "en": "Some plugins did not start",
+  "es": "Algunos plugins no se iniciaron"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "es": "Parte de la salida de la terminal no estaba disponible tras reconectar"
+ },
+ {
+  "en": "Something went wrong. Please close this window and try again.",
+  "es": "Algo salió mal. Cierra esta ventana y vuelve a intentarlo."
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "es": "Pastel relajante: Latte claro, Mocha oscuro"
+ },
+ {
+  "en": "Sort",
+  "es": "Ordenar"
+ },
+ {
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "es": "Orden de la organización cronológica de la barra lateral."
+ },
+ {
+  "en": "Source",
+  "es": "Origen"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "es": "Acceso al origen denegado. Revisa los permisos del repositorio."
+ },
+ {
+  "en": "Source checkout",
+  "es": "Copia del código fuente"
+ },
+ {
+  "en": "Source code",
+  "es": "Código fuente"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "es": "Código fuente, incidencias y versiones del proyecto bb."
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "es": "Archivos fuente en la vista previa de archivos y en las vistas de plugins."
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "es": "Origen no encontrado. Revisa la ficha del marketplace."
+ },
+ {
+  "en": "Source profile",
+  "es": "Perfil de origen"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "es": "Origen no disponible. Inténtalo de nuevo."
+ },
+ {
+  "en": "Speak to check your microphone.",
+  "es": "Habla para comprobar el micrófono."
+ },
+ {
+  "en": "Speed",
+  "es": "Velocidad"
+ },
+ {
+  "en": "Split sizes must match its child count",
+  "es": "Los tamaños de la división deben coincidir con su número de hijos"
+ },
+ {
+  "en": "Split sizes must sum to 1",
+  "es": "Los tamaños de la división deben sumar 1"
+ },
+ {
+  "en": "Splits for everyone",
+  "es": "Divisiones para todos"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "es": "Inicia una obtención en segundo plano de origin, o del único remoto si no hay origin, para el repositorio de un entorno, como mucho una vez cada 30 segundos por repositorio. Las ramas actualizadas llegan por branches."
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "es": "Empieza una tarea en tu escritorio y consúltala desde cualquier lugar. Puedes cambiar esto luego en Ajustes."
+ },
+ {
+  "en": "Start a thread in the active project.",
+  "es": "Inicia un hilo en el proyecto activo."
+ },
+ {
+  "en": "Start from an example",
+  "es": "Empezar desde un ejemplo"
+ },
+ {
+  "en": "Start terminal",
+  "es": "Iniciar terminal"
+ },
+ {
+  "en": "Start using bb",
+  "es": "Empezar a usar bb"
+ },
+ {
+  "en": "Start voice input",
+  "es": "Iniciar entrada de voz"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "es": "Iniciar entrada de voz · Clic derecho para las preferencias de voz"
+ },
+ {
+  "en": "Starting",
+  "es": "Iniciando"
+ },
+ {
+  "en": "Starting sign in…",
+  "es": "Iniciando el inicio de sesión…"
+ },
+ {
+  "en": "Starting terminal",
+  "es": "Iniciando terminal"
+ },
+ {
+  "en": "Starting terminal…",
+  "es": "Iniciando terminal…"
+ },
+ {
+  "en": "Starting the new server",
+  "es": "Iniciando el nuevo servidor"
+ },
+ {
+  "en": "Starting thread...",
+  "es": "Iniciando hilo..."
+ },
+ {
+  "en": "Starting...",
+  "es": "Iniciando..."
+ },
+ {
+  "en": "Starting…",
+  "es": "Iniciando…"
+ },
+ {
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "en": "Status unavailable",
+  "es": "Estado no disponible"
+ },
+ {
+  "en": "Steer",
+  "es": "Guiar"
+ },
+ {
+  "en": "Steer failed",
+  "es": "No se pudo guiar"
+ },
+ {
+  "en": "Steer pending",
+  "es": "Guía pendiente"
+ },
+ {
+  "en": "Steer when ready",
+  "es": "Guiar cuando esté listo"
+ },
+ {
+  "en": "Stop",
+  "es": "Detener"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "es": "Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos."
+ },
+ {
+  "en": "Stop all and move",
+  "es": "Detener todo y trasladar"
+ },
+ {
+  "en": "Stop and add text",
+  "es": "Detener y añadir texto"
+ },
+ {
+  "en": "Stop and add to draft",
+  "es": "Detener y añadir al borrador"
+ },
+ {
+  "en": "Stop editing queued message",
+  "es": "Dejar de editar el mensaje en cola"
+ },
+ {
+  "en": "Stop editing sent message",
+  "es": "Dejar de editar el mensaje enviado"
+ },
+ {
+  "en": "Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running.",
+  "es": "Detiene todos los plugins que instalaste, conservando el ajuste de activación de cada uno. Los plugins incluidos con bb siguen funcionando."
+ },
+ {
+  "en": "Stop loading",
+  "es": "Detener carga"
+ },
+ {
+  "en": "Stop requested",
+  "es": "Detención solicitada"
+ },
+ {
+  "en": "Stop turn",
+  "es": "Detener turno"
+ },
+ {
+  "en": "Stopped",
+  "es": "Detenido"
+ },
+ {
+  "en": "Stopping running work",
+  "es": "Deteniendo el trabajo en curso"
+ },
+ {
+  "en": "Storage",
+  "es": "Almacenamiento"
+ },
+ {
+  "en": "Streamer mode",
+  "es": "Modo streamer"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "es": "Subdirectorio (opcional)"
+ },
+ {
+  "en": "Sublime Text",
+  "es": ""
+ },
+ {
+  "en": "Submit",
+  "es": "Enviar"
+ },
+ {
+  "en": "Submit (Enter)",
+  "es": "Enviar (Intro)"
+ },
+ {
+  "en": "Submit answer",
+  "es": "Enviar respuesta"
+ },
+ {
+  "en": "Submit answers or go to the next question",
+  "es": "Envía las respuestas o pasa a la siguiente pregunta"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "es": "Enviar edición (Intro)"
+ },
+ {
+  "en": "Submitting...",
+  "es": "Enviando..."
+ },
+ {
+  "en": "Succeeded",
+  "es": "Correcto"
+ },
+ {
+  "en": "Suggestions",
+  "es": "Sugerencias"
+ },
+ {
+  "en": "Summarize shell commands",
+  "es": "Resumir comandos de shell"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "es": "Resume el historial y luego envía."
+ },
+ {
+  "en": "Support inbox",
+  "es": "Bandeja de soporte"
+ },
+ {
+  "en": "Suspend",
+  "es": "Suspender"
+ },
+ {
+  "en": "Swap chats",
+  "es": "Intercambiar chats"
+ },
+ {
+  "en": "Switch",
+  "es": "Cambiar"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "es": "Cambia a esa ventana para seguir navegando."
+ },
+ {
+  "en": "Switching machines over",
+  "es": "Cambiando las máquinas"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "es": "Resaltado de sintaxis y márgenes del tema de código de bb."
+ },
+ {
+  "en": "System",
+  "es": "Sistema"
+ },
+ {
+  "en": "System Message",
+  "es": "Mensaje del sistema"
+ },
+ {
+  "en": "System default",
+  "es": "Del sistema"
+ },
+ {
+  "en": "Take over",
+  "es": "Tomar el control"
+ },
+ {
+  "en": "Target",
+  "es": "Destino"
+ },
+ {
+  "en": "Task",
+  "es": "Tarea"
+ },
+ {
+  "en": "Teal",
+  "es": "Turquesa"
+ },
+ {
+  "en": "Technical details",
+  "es": "Detalles técnicos"
+ },
+ {
+  "en": "Terminal",
+  "es": "Terminal"
+ },
+ {
+  "en": "Terminal disconnected",
+  "es": "Terminal desconectada"
+ },
+ {
+  "en": "Terminal exited",
+  "es": "La terminal terminó"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "es": "Controles de teclado de la terminal"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "es": "La salida de la terminal puede disfrazar el destino de un enlace. Comprueba la dirección antes de abrirlo."
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "es": "La terminal recibió un mensaje del servidor no válido"
+ },
+ {
+  "en": "Terminals",
+  "es": "Terminales"
+ },
+ {
+  "en": "Test",
+  "es": "Probar"
+ },
+ {
+  "en": "Testing…",
+  "es": "Probando…"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "es": "Ese navegador ya no está disponible para importar."
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "es": "Ese perfil de navegador ya no existe."
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "es": "Esa opción ya pasó. Elige otra hora."
+ },
+ {
+  "en": "That parent thread no longer exists.",
+  "es": "Ese hilo padre ya no existe."
+ },
+ {
+  "en": "That parent thread was deleted.",
+  "es": "Ese hilo padre se eliminó."
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "es": "El plugin Estado de PR en GitHub no devolvió ninguna pull request"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "es": "La pull request de GitHub de la rama actual de cada entorno, por id de entorno."
+ },
+ {
+  "en": "The active",
+  "es": ""
+ },
+ {
+  "en": "The author catalog is not available.",
+  "es": "El catálogo de autores no está disponible."
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "es": "El navegador no puede convertir la imagen del portapapeles"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "es": "El navegador no puede codificar la imagen del portapapeles"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "es": "El navegador no pudo cargar esta página. Prueba a recargarla o a abrirla externamente."
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "es": "No se pudo leer la base de datos de cookies del navegador."
+ },
+ {
+  "en": "The changelog has no releases",
+  "es": "Las novedades no tienen versiones"
+ },
+ {
+  "en": "The composer couldn't load.",
+  "es": "No se pudo cargar el cuadro de mensaje."
+ },
+ {
+  "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
+  "es": "Se eliminan el equipo de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura."
+ },
+ {
+  "en": "The file target is not available on its declared host.",
+  "es": "El destino del archivo no está disponible en su host declarado."
+ },
+ {
+  "en": "The focused pane must exist",
+  "es": "El panel enfocado debe existir"
+ },
+ {
+  "en": "The focused sidebar pane must exist",
+  "es": "El panel enfocado de la barra lateral debe existir"
+ },
+ {
+  "en": "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+  "es": "El navegador web integrado funciona en la app de escritorio de bb. Abre allí este hilo para navegar por la web."
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "es": "La última búsqueda falló. La página muestra resultados guardados del catálogo."
+ },
+ {
+  "en": "The message being edited is no longer available.",
+  "es": "El mensaje que se estaba editando ya no está disponible."
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "es": "El mensaje salió de la cola antes de que se guardara la edición."
+ },
+ {
+  "en": "The move stopped before it finished.",
+  "es": "El traslado se detuvo antes de terminar."
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "es": "La máquina nueva se conectará a tu servidor de bb. Mantén encendida la máquina del servidor para que la nueva pueda seguir trabajando."
+ },
+ {
+  "en": "The next queued message changed.",
+  "es": "El siguiente mensaje en cola cambió."
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "es": "El lado antiguo o nuevo de un archivo cambiado, para ampliar el contexto del diff."
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "es": "El índice de tus mensajes junto a un hilo."
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "es": "El catálogo de plugins no está disponible."
+ },
+ {
+  "en": "The plugin couldn't start.",
+  "es": "El plugin no pudo iniciarse."
+ },
+ {
+  "en": "The plugin form crashed.",
+  "es": "El formulario del plugin falló."
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "es": "El formulario del plugin no está disponible."
+ },
+ {
+  "en": "The plugin is starting.",
+  "es": "El plugin se está iniciando."
+ },
+ {
+  "en": "The plugin search is not available.",
+  "es": "La búsqueda de plugins no está disponible."
+ },
+ {
+  "en": "The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details.",
+  "es": "Los plugins instalados en este host de bb. Activa o desactiva uno, aplica actualizaciones o ábrelo para ver ajustes y detalles."
+ },
+ {
+  "en": "The prompt box in threads, the New thread screen, and message editors.",
+  "es": "El cuadro del prompt en los hilos, la pantalla Nuevo hilo y los editores de mensajes."
+ },
+ {
+  "en": "The provider cleans up resources it owns. Its environments remain as read-only history.",
+  "es": "El proveedor limpia los recursos que le pertenecen. Sus entornos quedan como historial de solo lectura."
+ },
+ {
+  "en": "The request failed",
+  "es": "La solicitud falló"
+ },
+ {
+  "en": "The response contains fields that were not requested.",
+  "es": "La respuesta contiene campos que no se pidieron."
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "es": "La versión restaurada puede seguir funcionando. Vuelve a intentarlo cuando haya una actualización compatible."
+ },
+ {
+  "en": "The scan ran out of time, so some repos may be missing.",
+  "es": "La búsqueda se quedó sin tiempo, así que pueden faltar algunos repos."
+ },
+ {
+  "en": "The selected model is still loading.",
+  "es": "El modelo elegido aún se está cargando."
+ },
+ {
+  "en": "The selection is not valid.",
+  "es": "La selección no es válida."
+ },
+ {
+  "en": "The sender thread is archived.",
+  "es": "El hilo remitente está archivado."
+ },
+ {
+  "en": "The sender thread no longer exists.",
+  "es": "El hilo remitente ya no existe."
+ },
+ {
+  "en": "The sender thread was deleted.",
+  "es": "El hilo remitente se eliminó."
+ },
+ {
+  "en": "The server keeps running where it was.",
+  "es": "El servidor sigue funcionando donde estaba."
+ },
+ {
+  "en": "The server machine can't be removed.",
+  "es": "La máquina del servidor no se puede quitar."
+ },
+ {
+  "en": "The server machine can't be removed. Move the server to another machine first.",
+  "es": "La máquina del servidor no se puede quitar. Traslada antes el servidor a otra máquina."
+ },
+ {
+  "en": "The server’s GitHub login will be used after saving.",
+  "es": "Tras guardar se usará el inicio de sesión de GitHub del servidor."
+ },
+ {
+  "en": "The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb.",
+  "es": "Las habilidades de este host de bb: las tuyas, las de tus proveedores y las incluidas con plugins. Funcionan con todos los agentes que usas en bb."
+ },
+ {
+  "en": "The source does not include SKILL.md content.",
+  "es": "El origen no incluye el contenido de SKILL.md."
+ },
+ {
+  "en": "The standard bb look",
+  "es": "El aspecto estándar de bb"
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "es": "No se pudo acceder al llavero del sistema. Asegúrate de que está en ejecución y desbloqueado, y vuelve a intentarlo."
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "es": "La pestaña se vuelve a abrir en cuanto bb se reconecte."
+ },
+ {
+  "en": "The thread is already running.",
+  "es": "El hilo ya está en curso."
+ },
+ {
+  "en": "The thread is not running.",
+  "es": "El hilo no está en curso."
+ },
+ {
+  "en": "The thread is still starting.",
+  "es": "El hilo aún se está iniciando."
+ },
+ {
+  "en": "The thread is stopping.",
+  "es": "El hilo se está deteniendo."
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "es": "El título del hilo en la parte superior de un hilo."
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "es": "El nombre del hilo, renombrable en el sitio."
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "es": "El diff unificado, la lista de archivos y el shortstat de un entorno y destino."
+ },
+ {
+  "en": "The update check did not complete.",
+  "es": "La búsqueda de actualizaciones no terminó."
+ },
+ {
+  "en": "The update couldn’t be completed.",
+  "es": "No se pudo completar la actualización."
+ },
+ {
+  "en": "Theme",
+  "es": "Tema"
+ },
+ {
+  "en": "Then reload.",
+  "es": "Luego recarga."
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "es": "No hay ningún mensaje nuevo que programar ni al que adjuntar datos."
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "es": "Ahora mismo no hay nada que enviar."
+ },
+ {
+  "en": "Thinking…",
+  "es": "Pensando…"
+ },
+ {
+  "en": "This action cannot be undone.",
+  "es": "Esta acción no se puede deshacer."
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "es": "Esta app no informa de su número de compilación. Descarga el último APK para buscar actualizaciones."
+ },
+ {
+  "en": "This application link is blocked or invalid.",
+  "es": "Este enlace de app está bloqueado o no es válido."
+ },
+ {
+  "en": "This browser can't use a mic.",
+  "es": "Este navegador no puede usar un micrófono."
+ },
+ {
+  "en": "This browser does not expose microphone devices.",
+  "es": "Este navegador no expone dispositivos de micrófono."
+ },
+ {
+  "en": "This build includes changes since",
+  "es": "Esta compilación incluye cambios desde"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "es": "Este cuadro de mensaje no puede enviar ahora mismo."
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "es": "Este cuadro de mensaje no puede enviar mediante programación."
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "es": "Este cuadro de mensaje no tiene selectores que ajustar."
+ },
+ {
+  "en": "This composer is no longer available.",
+  "es": "Este cuadro de mensaje ya no está disponible."
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "es": "Este cuadro de mensaje aún no está listo para enviar."
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "es": "Este cuadro de mensaje aún no está listo."
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "es": "Este cuadro de mensaje no está en pantalla."
+ },
+ {
+  "en": "This computer",
+  "es": "Este equipo"
+ },
+ {
+  "en": "This device",
+  "es": "Este dispositivo"
+ },
+ {
+  "en": "This evening",
+  "es": "Esta tarde"
+ },
+ {
+  "en": "This field is required.",
+  "es": "Este campo es obligatorio."
+ },
+ {
+  "en": "This file is too large to preview.",
+  "es": "Este archivo es demasiado grande para la vista previa."
+ },
+ {
+  "en": "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+  "es": "Este abridor de archivos no está disponible. Puede que el plugin aún se esté cargando o que se haya desactivado o quitado: vuelve a abrir el archivo para usar la vista previa integrada."
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "es": "Este tipo de archivo no tiene vista previa."
+ },
+ {
+  "en": "This file was deleted.",
+  "es": "Este archivo se eliminó."
+ },
+ {
+  "en": "This folder is empty.",
+  "es": "Esta carpeta está vacía."
+ },
+ {
+  "en": "This item no longer exists.",
+  "es": "Este elemento ya no existe."
+ },
+ {
+  "en": "This machine",
+  "es": "Esta máquina"
+ },
+ {
+  "en": "This only takes a moment.",
+  "es": "Solo tardará un momento."
+ },
+ {
+  "en": "This pane has no right panel.",
+  "es": "Este panel no tiene panel derecho."
+ },
+ {
+  "en": "This panel view is unavailable.",
+  "es": "Esta vista del panel no está disponible."
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "es": "Esto elimina para siempre la base de datos, los ajustes y los datos de los plugins"
+ },
+ {
+  "en": "This phone",
+  "es": "Este teléfono"
+ },
+ {
+  "en": "This plugin does not describe itself.",
+  "es": "Este plugin no se describe a sí mismo."
+ },
+ {
+  "en": "This plugin is not installed.",
+  "es": "Este plugin no está instalado."
+ },
+ {
+  "en": "This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed.",
+  "es": "Este plugin no está en ejecución, así que no se pueden listar sus comandos, ajustes, herramientas de agente, superficies de la app ni integraciones con hilos."
+ },
+ {
+  "en": "This plugin panel is not available. The plugin may have been disabled or removed.",
+  "es": "Este panel del plugin no está disponible. Puede que el plugin se haya desactivado o quitado."
+ },
+ {
+  "en": "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.",
+  "es": "Esta pestaña del plugin no está disponible. Puede que el plugin aún se esté cargando o que se haya desactivado o quitado."
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "es": "Este prefijo no puede iniciar un nombre de rama de git válido."
+ },
+ {
+  "en": "This project is being deleted.",
+  "es": "Este proyecto se está eliminando."
+ },
+ {
+  "en": "This project no longer exists.",
+  "es": "Este proyecto ya no existe."
+ },
+ {
+  "en": "This project was deleted.",
+  "es": "Este proyecto se eliminó."
+ },
+ {
+  "en": "This registry skill could not be loaded.",
+  "es": "No se pudo cargar esta habilidad del registro."
+ },
+ {
+  "en": "This registry skill is no longer available from its source.",
+  "es": "Esta habilidad del registro ya no está disponible en su origen."
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "es": "Este servidor ya escucha en todas las redes, así que los dispositivos de aquí ya pueden llegar a él."
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "es": "Esta pestaña está abierta en otra ventana de bb"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "es": "Esta pestaña está abierta en la app de escritorio de bb."
+ },
+ {
+  "en": "This tab is open on another computer",
+  "es": "Esta pestaña está abierta en otro equipo"
+ },
+ {
+  "en": "This thread failed and cannot continue.",
+  "es": "Este hilo falló y no puede continuar."
+ }
+]
