@@ -3,7 +3,9 @@ import { LOCALES } from "./locale.js";
 import { messagesFor } from "./messages.js";
 import {
   followUpdateJob,
-  runUpdate,
+  latestJob,
+  MAX_READ_ERRORS,
+  startUpdate,
   updateNotice,
   type UpdateApi,
   type UpdateEntry,
@@ -14,7 +16,7 @@ import {
 const installed = { version: "d49e80bed523b17abb244d4f23751de300b1a2e8", label: "0.4.0" };
 const current: UpdateEntry = { id: "i18n", outcome: "current", installed };
 const inRange = { version: "46fba8d53cca99f7104c6ec7047eebde2235221b", label: "0.4.1" };
-const outOfRange = { candidate: { label: "0.5.0" }, range: "^0.5.0" };
+const outOfRange = { candidate: { label: "0.5.0" } };
 
 describe("updateNotice", () => {
   it("shows nothing when bb has no entry for the plugin", () => {
@@ -58,7 +60,6 @@ describe("updateNotice", () => {
         kind: "outsideRange",
         installed: "0.4.0",
         available: "0.5.0",
-        range: "^0.5.0",
       });
     }
   });
@@ -81,31 +82,53 @@ const updated: UpdateJob = {
   result: { outcome: "updated" },
 };
 
-function fakeApi(jobs: UpdateJob[], start: UpdateJob = running): UpdateApi & {
-  started: unknown[];
-} {
+function fakeApi(reads: Array<UpdateJob | Error>): UpdateApi & { started: unknown[] } {
   const started: unknown[] = [];
   return {
     started,
     experimental_startUpdate: vi.fn(async (args) => {
       started.push(args);
-      return start;
+      return running;
     }),
-    experimental_updateJobs: { get: vi.fn(async () => jobs.shift() ?? running) },
+    experimental_updateJobs: {
+      get: vi.fn(async () => {
+        const next = reads.shift() ?? running;
+        if (next instanceof Error) throw next;
+        return next;
+      }),
+    },
   };
 }
 
-describe("runUpdate", () => {
-  it("starts bb's update for the reviewed release and follows the job", async () => {
-    const api = fakeApi([running, updated]);
-    const outcome = await runUpdate(api, "i18n", inRange.version, new AbortController().signal, 0);
-    expect(outcome).toEqual({ kind: "updated" });
+const signal = () => new AbortController().signal;
+
+describe("startUpdate", () => {
+  it("asks bb to update to the release the user saw", async () => {
+    const api = fakeApi([]);
+    expect(await startUpdate(api, "i18n", inRange.version)).toEqual({ job: running });
     expect(api.started).toEqual([{ pluginId: "i18n", expectedVersion: inRange.version }]);
+  });
+
+  it("passes on bb's refusal", async () => {
+    const api = fakeApi([]);
+    api.experimental_startUpdate = async () => {
+      throw new Error("update refused: the release changed after you reviewed it");
+    };
+    expect(await startUpdate(api, "i18n", "x")).toEqual({
+      error: "update refused: the release changed after you reviewed it",
+    });
+  });
+});
+
+describe("followUpdateJob", () => {
+  it("follows the job until bb settles it", async () => {
+    const api = fakeApi([running, updated]);
+    expect(await followUpdateJob(api, running, signal(), 0)).toEqual({ kind: "updated" });
     expect(api.experimental_updateJobs.get).toHaveBeenCalledTimes(2);
   });
 
-  it("reports a rollback with bb's detail", async () => {
-    const api = fakeApi([
+  it("reports a rollback with bb's detail and a failed job with bb's error", async () => {
+    const rolledBack = fakeApi([
       {
         id: "job-1",
         pluginId: "i18n",
@@ -113,25 +136,25 @@ describe("runUpdate", () => {
         result: { outcome: "rolled-back", detail: "health check failed" },
       },
     ]);
-    const outcome = await runUpdate(api, "i18n", inRange.version, new AbortController().signal, 0);
-    expect(outcome).toEqual({ kind: "rolled-back", detail: "health check failed" });
-  });
-
-  it("reports a failed job and a refused start", async () => {
+    expect(await followUpdateJob(rolledBack, running, signal(), 0)).toEqual({
+      kind: "rolled-back",
+      detail: "health check failed",
+    });
     const failed = fakeApi([{ id: "job-1", pluginId: "i18n", state: "failed", error: "no network" }]);
-    expect(await runUpdate(failed, "i18n", "x", new AbortController().signal, 0)).toEqual({
+    expect(await followUpdateJob(failed, running, signal(), 0)).toEqual({
       kind: "failed",
       error: "no network",
     });
+  });
 
-    const refused = fakeApi([]);
-    refused.experimental_startUpdate = async () => {
-      throw new Error("update refused: the release changed after you reviewed it");
-    };
-    expect(await runUpdate(refused, "i18n", "x", new AbortController().signal, 0)).toEqual({
-      kind: "failed",
-      error: "update refused: the release changed after you reviewed it",
-    });
+  it("does not take a failed read for a failed update", async () => {
+    const api = fakeApi([new Error("offline"), new Error("offline"), running, updated]);
+    expect(await followUpdateJob(api, running, signal(), 0)).toEqual({ kind: "updated" });
+  });
+
+  it("gives up only after bb stays silent", async () => {
+    const api = fakeApi(Array.from({ length: MAX_READ_ERRORS }, () => new Error("offline")));
+    expect(await followUpdateJob(api, running, signal(), 0)).toEqual({ kind: "lost" });
   });
 
   it("stops following once the section unmounts", async () => {
@@ -143,12 +166,31 @@ describe("runUpdate", () => {
     expect(api.experimental_updateJobs.get).not.toHaveBeenCalled();
   });
 
+  it("drops a read that returns after the section unmounted", async () => {
+    const controller = new AbortController();
+    const api = fakeApi([]);
+    api.experimental_updateJobs.get = vi.fn(async () => {
+      controller.abort();
+      return updated;
+    });
+    expect(await followUpdateJob(api, running, controller.signal, 0)).toEqual({ kind: "aborted" });
+  });
+
   it("returns at once for a job that has already settled", async () => {
     const api = fakeApi([]);
-    expect(await followUpdateJob(api, updated, new AbortController().signal, 0)).toEqual({
-      kind: "updated",
-    });
+    expect(await followUpdateJob(api, updated, signal(), 0)).toEqual({ kind: "updated" });
     expect(api.experimental_updateJobs.get).not.toHaveBeenCalled();
+  });
+});
+
+describe("latestJob", () => {
+  const other: UpdateJob = { id: "job-0", pluginId: "memory", state: "running" };
+  const failed: UpdateJob = { id: "job-2", pluginId: "i18n", state: "failed", error: "x" };
+
+  it("prefers the plugin's running job, else its newest", () => {
+    expect(latestJob([other, updated, failed], "i18n")).toBe(failed);
+    expect(latestJob([running, failed], "i18n")).toBe(running);
+    expect(latestJob([other], "i18n")).toBeUndefined();
   });
 });
 
@@ -160,7 +202,8 @@ describe("version line messages", () => {
       expect(t.updateAvailable("0.4.1")).toContain("0.4.1");
       expect(t.updateOutsideRange("0.5.0")).toContain("0.5.0");
       expect(t.updateFailed("no network")).toContain("no network");
-      for (const text of [t.updateButton, t.updating, t.updateRolledBack, t.updatesLink, t.reviewOutsideRange]) {
+      expect(t.confirmUpdate("0.4.1")).toContain("0.4.1");
+      for (const text of [t.updateButton, t.updating, t.updateRolledBack, t.updatesLink, t.notNow, t.updateLost]) {
         expect(text.trim()).not.toBe("");
       }
     }
@@ -173,6 +216,9 @@ describe("version line messages", () => {
     expect(messagesFor("ru").updatesLink).toBe("Настройки → Обновления");
     expect(messagesFor("de").updatesLink).toBe("Einstellungen → Updates");
     expect(messagesFor("zh-CN").updatesLink).toBe("设置 → 更新");
+    expect(messagesFor("ru").notNow).toBe("Не сейчас");
+    expect(messagesFor("de").notNow).toBe("Nicht jetzt");
+    expect(messagesFor("zh-CN").notNow).toBe("暂不");
   });
 
   it("spaces Latin version numbers off Chinese text", () => {

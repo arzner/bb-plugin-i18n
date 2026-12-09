@@ -50,8 +50,11 @@ export interface Messages {
   updateRolledBack: string;
   /** Link to bb's Settings → Updates, named as bb's sidebar names it. */
   updatesLink: string;
-  /** Before bb's own command for a release outside the range, as bb suggests it. */
-  reviewOutsideRange: string;
+  /** The step before bb's update starts, as bb's own update asks. */
+  confirmUpdate: (version: string) => string;
+  notNow: string;
+  /** bb stopped answering about a running update. */
+  updateLost: string;
 }
 
 const en: Messages = {
@@ -89,7 +92,10 @@ const en: Messages = {
   updateFailed: (error) => `Update failed: ${error}`,
   updateRolledBack: "The update was rolled back; this version keeps running.",
   updatesLink: "Settings → Updates",
-  reviewOutsideRange: "Review it with",
+  confirmUpdate: (version) => `Update to ${version}?`,
+  notNow: "Not now",
+  updateLost:
+    "No answer from bb about the update; it may still be running. Reopen this page to see the result.",
 };
 
 const ru: Messages = {
@@ -127,7 +133,10 @@ const ru: Messages = {
   updateFailed: (error) => `Обновление не удалось: ${error}`,
   updateRolledBack: "Обновление откачено, работает прежняя версия.",
   updatesLink: "Настройки → Обновления",
-  reviewOutsideRange: "Проверить и обновить:",
+  confirmUpdate: (version) => `Обновить до ${version}?`,
+  notNow: "Не сейчас",
+  updateLost:
+    "bb не отвечает об обновлении; возможно, оно ещё идёт. Открой эту страницу снова, чтобы увидеть результат.",
 };
 
 const de: Messages = {
@@ -165,7 +174,10 @@ const de: Messages = {
   updateFailed: (error) => `Update fehlgeschlagen: ${error}`,
   updateRolledBack: "Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.",
   updatesLink: "Einstellungen → Updates",
-  reviewOutsideRange: "Prüfen und aktualisieren mit",
+  confirmUpdate: (version) => `Auf ${version} aktualisieren?`,
+  notNow: "Nicht jetzt",
+  updateLost:
+    "bb meldet nichts mehr zum Update; es läuft vielleicht noch. Öffne diese Seite erneut, um das Ergebnis zu sehen.",
 };
 
 /**
@@ -207,7 +219,9 @@ const zhCN: Messages = {
   updateFailed: (error) => `更新失败：${error}`,
   updateRolledBack: "更新已回滚，原版本继续运行。",
   updatesLink: "设置 → 更新",
-  reviewOutsideRange: "查看并更新：",
+  confirmUpdate: (version) => `更新至 ${version}？`,
+  notNow: "暂不",
+  updateLost: "bb 未返回更新状态，更新可能仍在进行。请重新打开此页面查看结果。",
 };
 
 const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN };

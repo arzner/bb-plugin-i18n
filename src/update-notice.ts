@@ -3,11 +3,11 @@
  * bb knows of one, an available update.
  *
  * Everything here comes from bb. The plugin never looks for releases itself:
- * it reads the result of bb's own update check (`plugins.listUpdateResults`,
- * refreshed by bb every six hours against the saved source and range) and
- * updates through bb's update job (`plugins.experimental_startUpdate`), with
- * bb's checks and rollback. A release outside the saved range is never offered
- * for a one-click update; the line only points to where bb offers it.
+ * it asks bb (`plugins.checkUpdates`, the same source, saved range and engine
+ * checks as bb's own six-hourly check) and updates through bb's update job
+ * (`plugins.experimental_startUpdate`), with bb's checks and rollback. A
+ * release outside the saved range is never offered here; the line only points
+ * to Settings → Updates.
  */
 
 /** The fields of bb's update check entry this line reads. */
@@ -16,7 +16,7 @@ export interface UpdateEntry {
   outcome: "current" | "update-available" | "incompatible" | "pinned" | "unavailable";
   installed: { version: string; label: string };
   candidate?: { version: string; label: string };
-  rangeUpgrade?: { candidate: { label: string }; range: string };
+  rangeUpgrade?: { candidate: { label: string } };
 }
 
 export type UpdateNotice =
@@ -33,7 +33,7 @@ export type UpdateNotice =
       canUpdate: boolean;
     }
   /** Only a release outside the saved range: bb may call it breaking. */
-  | { kind: "outsideRange"; installed: string; available: string; range: string };
+  | { kind: "outsideRange"; installed: string; available: string };
 
 /**
  * The line for the plugin's own entry. `bbListsPluginUpdates` is true when bb
@@ -56,12 +56,7 @@ export function updateNotice(
     };
   }
   if (entry.rangeUpgrade !== undefined) {
-    return {
-      kind: "outsideRange",
-      installed,
-      available: entry.rangeUpgrade.candidate.label,
-      range: entry.rangeUpgrade.range,
-    };
+    return { kind: "outsideRange", installed, available: entry.rangeUpgrade.candidate.label };
   }
   return { kind: "version", installed };
 }
@@ -89,9 +84,36 @@ export type UpdateOutcome =
   | { kind: "updated" }
   | { kind: "current" }
   | { kind: "rolled-back"; detail?: string }
+  /** bb's job failed, or bb refused to start it. */
   | { kind: "failed"; error: string }
+  /** bb stopped answering about the job; it may still be running. */
+  | { kind: "lost" }
   /** The caller went away (its signal aborted) before the job finished. */
   | { kind: "aborted" };
+
+export const isActive = (job: UpdateJob): boolean =>
+  job.state === "queued" || job.state === "running";
+
+/** The outcome of a settled job, null while it runs. */
+export function outcomeOf(job: UpdateJob): UpdateOutcome | null {
+  if (job.state === "failed") return { kind: "failed", error: job.error };
+  if (job.state !== "completed") return null;
+  const { outcome, detail } = job.result;
+  if (outcome === "rolled-back") {
+    return detail === undefined ? { kind: outcome } : { kind: outcome, detail };
+  }
+  return { kind: outcome };
+}
+
+/**
+ * The plugin's job to show when the section mounts: one still running (to
+ * follow), or else the most recent one bb still lists (bb lists them oldest
+ * first).
+ */
+export function latestJob(jobs: readonly UpdateJob[], pluginId: string): UpdateJob | undefined {
+  const own = jobs.filter((job) => job.pluginId === pluginId);
+  return own.find(isActive) ?? own.at(-1);
+}
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve) => {
@@ -105,19 +127,16 @@ const sleep = (ms: number, signal: AbortSignal) =>
     signal.addEventListener("abort", done, { once: true });
   });
 
-function outcomeOf(job: UpdateJob): UpdateOutcome | null {
-  if (job.state === "failed") return { kind: "failed", error: job.error };
-  if (job.state !== "completed") return null;
-  const { outcome, detail } = job.result;
-  if (outcome === "rolled-back") return detail === undefined ? { kind: outcome } : { kind: outcome, detail };
-  return { kind: outcome };
-}
+/** Consecutive failed reads of a job before the line gives up following it. */
+export const MAX_READ_ERRORS = 10;
 
 /**
  * Follows bb's update job `job` until it settles. When the update activates,
  * bb replaces this plugin's frontend: the section that started it unmounts and
  * the new version mounts in its place, so the caller aborts `signal` on unmount
- * and the new section reads the result from bb.
+ * and the new section reads the result from bb. A failed read is not a failed
+ * update: the job is read again, and only after `MAX_READ_ERRORS` failures in
+ * a row the outcome is `lost`.
  */
 export async function followUpdateJob(
   api: UpdateApi,
@@ -126,28 +145,37 @@ export async function followUpdateJob(
   intervalMs = 1000,
 ): Promise<UpdateOutcome> {
   let current = job;
+  let errors = 0;
   for (;;) {
     const settled = outcomeOf(current);
     if (settled !== null) return settled;
     await sleep(intervalMs, signal);
     if (signal.aborted) return { kind: "aborted" };
-    current = await api.experimental_updateJobs.get({ jobId: current.id });
+    try {
+      current = await api.experimental_updateJobs.get({ jobId: current.id });
+      errors = 0;
+    } catch {
+      errors += 1;
+      if (errors >= MAX_READ_ERRORS && !signal.aborted) return { kind: "lost" };
+    }
+    // The read cannot be cancelled: drop whatever it brought once the caller left.
+    if (signal.aborted) return { kind: "aborted" };
   }
 }
 
-/** Starts bb's update of `pluginId` to `candidateVersion` and follows it. */
-export async function runUpdate(
+/**
+ * Asks bb to update `pluginId` to the release the user saw (`candidateVersion`,
+ * so bb refuses if the release changed since). Resolves to bb's job, or to the
+ * reason bb refused to start one.
+ */
+export async function startUpdate(
   api: UpdateApi,
   pluginId: string,
   candidateVersion: string,
-  signal: AbortSignal,
-  intervalMs = 1000,
-): Promise<UpdateOutcome> {
+): Promise<{ job: UpdateJob } | { error: string }> {
   try {
-    const job = await api.experimental_startUpdate({ pluginId, expectedVersion: candidateVersion });
-    return await followUpdateJob(api, job, signal, intervalMs);
+    return { job: await api.experimental_startUpdate({ pluginId, expectedVersion: candidateVersion }) };
   } catch (error) {
-    if (signal.aborted) return { kind: "aborted" };
-    return { kind: "failed", error: error instanceof Error ? error.message : String(error) };
+    return { error: error instanceof Error ? error.message : String(error) };
   }
 }
