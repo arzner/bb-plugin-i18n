@@ -102,8 +102,10 @@ function SettingsSection() {
 
       {active === null ? null : (
         <p className="text-muted-foreground">
-          {NATIVE_NAMES[active]}: {t.dictionarySize(DICTIONARY_SIZES[active])}
-          {current === null ? "" : `, ${t.translatedNow(current.textNodes, current.attributes)}`}
+          {NATIVE_NAMES[active]}
+          {t.colon}
+          {t.dictionarySize(DICTIONARY_SIZES[active])}
+          {current === null ? "" : `${t.comma}${t.translatedNow(current.textNodes, current.attributes)}`}
         </p>
       )}
 

@@ -31,6 +31,7 @@ describe("Chinese messages", () => {
     expect(zh.autoResolvesTo("Deutsch")).toBe("自动：浏览器语言为 Deutsch。");
     expect(zh.autoResolvesTo("简体中文")).toBe("自动：浏览器语言为简体中文。");
     expect(zh.dictionarySize(5600)).toBe("词典共 5600 条字符串");
+    expect(zh.colon + zh.dictionarySize(5600) + zh.comma).toBe("：词典共 5600 条字符串，");
     expect(zh.translatedNow(1, 2)).toBe("当前已翻译 1 个标签和 2 条提示");
   });
 });

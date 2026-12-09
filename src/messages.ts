@@ -24,6 +24,9 @@ export interface Messages {
   autoFallsBack: string;
   dictionarySize: (count: number) => string;
   translatedNow: (labels: number, hints: number) => string;
+  /** Punctuation of the status line "<language>: <size>, <translated now>". */
+  colon: string;
+  comma: string;
   scopeNote: string;
   languageSet: (language: string) => string;
   translationOff: string;
@@ -47,6 +50,8 @@ const en: Messages = {
   translatedNow: (labels, hints) =>
     `translated right now: ${pluralize("en", labels, { one: "label", other: "labels" })} ` +
     `and ${pluralize("en", hints, { one: "hint", other: "hints" })}`,
+  colon: ": ",
+  comma: ", ",
   scopeNote:
     "Only bb's own labels are translated. Messages, code, diffs and input fields are never touched.",
   languageSet: (language) => `Interface language: ${language}`,
@@ -72,6 +77,8 @@ const ru: Messages = {
   translatedNow: (labels, hints) =>
     `сейчас переведено ${pluralize("ru", labels, { one: "подпись", few: "подписи", many: "подписей", other: "подписи" })} ` +
     `и ${pluralize("ru", hints, { one: "подсказка", few: "подсказки", many: "подсказок", other: "подсказки" })}`,
+  colon: ": ",
+  comma: ", ",
   scopeNote:
     "Переводятся только подписи самого bb. Переписка, код, диффы и поля ввода не затрагиваются.",
   languageSet: (language) => `Язык интерфейса: ${language}`,
@@ -97,6 +104,8 @@ const de: Messages = {
   translatedNow: (labels, hints) =>
     `aktuell übersetzt: ${pluralize("de", labels, { one: "Beschriftung", other: "Beschriftungen" })} ` +
     `und ${pluralize("de", hints, { one: "Hinweis", other: "Hinweise" })}`,
+  colon: ": ",
+  comma: ", ",
   scopeNote:
     "Übersetzt werden nur die Beschriftungen von bb selbst. Nachrichten, Code, Diffs und Eingabefelder bleiben unverändert.",
   languageSet: (language) => `Sprache der Oberfläche: ${language}`,
@@ -128,6 +137,8 @@ const zhCN: Messages = {
   translatedNow: (labels, hints) =>
     `当前已翻译 ${pluralize("zh-CN", labels, { other: "个标签" })}和 ` +
     `${pluralize("zh-CN", hints, { other: "条提示" })}`,
+  colon: "：",
+  comma: "，",
   scopeNote: "仅翻译 bb 自身的界面文字。消息、代码、差异和输入框不会被改动。",
   languageSet: (language) => `界面语言：${language}`,
   translationOff: "界面为英文",
