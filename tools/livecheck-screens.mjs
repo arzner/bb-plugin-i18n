@@ -70,13 +70,15 @@ export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"
  *
  * The first-run guide replaces the whole app until it is finished. Its
  * stepper ("Agent / Projects / Plugins / Devices") marks the current step
- * with `aria-current="step"`; the selector does not depend on the language
+ * with `aria-current="step"` (first, so the report names the step); its root
+ * is `[data-testid="onboarding"]` in bb 0.51. Neither depends on the language
  * (the plugin translates the nav's aria-label). A dialog open on a route that
  * was just opened is something bb showed on its own (a prompt, a notice) and
  * covers the route as well.
  */
 export const OVERLAYS = Object.freeze([
   { name: "the first-run guide", selector: 'nav button[aria-current="step"]', always: true },
+  { name: "the first-run guide", selector: '[data-testid="onboarding"]', always: true },
   { name: "a dialog", selector: '[role="dialog"], [role="alertdialog"]', always: false },
 ]);
 
@@ -86,7 +88,8 @@ export const overlaysFor = (justOpened) => OVERLAYS.filter(({ always }) => justO
 /**
  * In the page (also passed to `page.evaluate` as is): the first overlay of
  * `overlays` that is shown in `root`, as "<name>" or "<name> (<label>)", or
- * null when the screen is free. Shown: rendered, inside the window, and not
+ * null when the screen is free. Shown: rendered, visible (not
+ * `visibility: hidden`, not fully transparent), inside the window, and not
  * put away (bb keeps the phone's closed sidebar drawer mounted as an inert
  * dialog, `data-state="closed"`, beside the screen). Uses nothing outside its
  * arguments.
@@ -96,6 +99,10 @@ export function coveringOverlay(overlays, root = document) {
   const shown = (node) => {
     if (!node.getClientRects().length) return false;
     if (node.closest('[inert], [aria-hidden="true"], [data-state="closed"]')) return false;
+    if (node.checkVisibility && !node.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    // Without checkVisibility (not Chrome): the computed style of the element itself.
+    const style = view.getComputedStyle(node);
+    if (style.visibility === "hidden" || style.visibility === "collapse" || style.opacity === "0") return false;
     const box = node.getBoundingClientRect();
     return (
       box.width > 0 && box.height > 0 && box.right > 0 && box.bottom > 0 &&

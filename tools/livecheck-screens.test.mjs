@@ -280,6 +280,25 @@ describe("coveringOverlay", () => {
     expect(coveringOverlay(overlaysFor(true), page(`${app}<div data-hidden>${guide}${dialog}</div>`))).toBeNull();
   });
 
+  it("leaves dialogs alone that are hidden by style", () => {
+    const hidden = (style) => `<div role="dialog" aria-label="Versteckt" style="${style}"><p>Einstellungen</p></div>`;
+    expect(coveringOverlay(overlaysFor(true), page(app + hidden("visibility: hidden")))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + hidden("opacity: 0")))).toBeNull();
+    // Chrome's own test, where there is one.
+    const document = page(app + hidden(""));
+    document.querySelector('[role="dialog"]').checkVisibility = () => false;
+    expect(coveringOverlay(overlaysFor(true), document)).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(app + hidden("opacity: 0.5")))).toBe("a dialog (Versteckt)");
+  });
+
+  it("finds the guide by its root when the stepper is not there", () => {
+    const root = '<div data-testid="onboarding"><h1>Projekte hinzufügen</h1></div>';
+    expect(coveringOverlay(overlaysFor(false), page(root))).toBe("the first-run guide (Projekte hinzufügen)");
+    expect(coveringOverlay(overlaysFor(false), page(`<div data-testid="onboarding">${guide}</div>`))).toBe(
+      "the first-run guide (Projekte)",
+    );
+  });
+
   it("leaves the phone's closed sidebar drawer alone: inert, closed, beside the screen", () => {
     const drawer = (attributes) =>
       `<div role="dialog" aria-modal="true" aria-label="Seitenleiste" data-sidebar="panel" ${attributes}>` +
@@ -293,7 +312,10 @@ describe("coveringOverlay", () => {
   });
 
   it("keeps the guide checked on every screen and runs in the page without this module", () => {
-    expect(OVERLAYS.filter(({ always }) => always).map(({ name }) => name)).toEqual(["the first-run guide"]);
+    expect(OVERLAYS.filter(({ always }) => always).map(({ name }) => name)).toEqual([
+      "the first-run guide",
+      "the first-run guide",
+    ]);
     const document = page(guide);
     // page.evaluate gets the function's source and runs it in the page.
     const inPage = runInNewContext(`(${coveringOverlay})`, { document });

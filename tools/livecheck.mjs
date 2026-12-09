@@ -326,14 +326,34 @@ const TICKED = '[role="checkbox"][aria-checked="true"], [role="checkbox"][aria-c
 /** The current step of the first-run guide ("Projects"), or null when it is not open. */
 const guideStep = (page) => page.evaluate(coveringOverlay, GUIDE);
 
-/** Opens bb and waits until it shows either the first-run guide or its sidebar. */
-async function openApp(page) {
+/** The sidebar of bb's app: shown once the first-run guide is finished. */
+const SIDEBAR = '[data-sidebar="sidebar"]';
+/** The guide's Projects step while it is still looking for repositories. */
+const SCANNING = /Looking for git repos/;
+
+/** Opens bb and waits until it shows the first-run guide or its sidebar (`want`). */
+async function openApp(page, want = `${GUIDE.map(({ selector }) => selector).join(", ")}, ${SIDEBAR}`) {
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
-  await page
-    .locator(`${GUIDE[0].selector}, [data-sidebar="sidebar"]`)
-    .first()
-    .waitFor({ state: "visible", timeout: 30000 })
-    .catch(() => {});
+  await page.locator(want).first().waitFor({ state: "visible", timeout: 30000 });
+}
+
+/**
+ * Clicks the guide's button that goes on, in the page: its label is read and
+ * it is clicked in one task, so bb cannot turn it into "Import N projects"
+ * in between (it relabels the same button once its scan has found some).
+ * Null when there is no such button, or it is disabled.
+ */
+function clickGuideButton(page) {
+  return page.evaluate((source) => {
+    const pattern = new RegExp(source);
+    const buttons = [...document.querySelectorAll("button")].filter(
+      (button) => button.getClientRects().length > 0 && pattern.test(button.innerText.trim()),
+    );
+    const button = buttons.at(-1);
+    if (!button || button.disabled || button.getAttribute("aria-disabled") === "true") return null;
+    button.click();
+    return button.innerText.trim();
+  }, GUIDE_BUTTON.source);
 }
 
 /**
@@ -371,18 +391,33 @@ async function finishOnboarding(browser) {
   const page = await context.newPage();
   try {
     await openApp(page);
-    for (let step = 0; step < 12; step += 1) {
+    let waited = 0;
+    for (let step = 0; step < 40; step += 1) {
       const current = await guideStep(page);
       if (!current) break;
+      // The selection is cleared only after the scan: bb preselects what it finds.
+      await page
+        .getByText(SCANNING)
+        .first()
+        .waitFor({ state: "hidden", timeout: 60000 })
+        .catch(() => {
+          throw new Error(`the first-run guide is still looking for repositories at ${current} after 60s`);
+        });
       await clearProjectSelection(page);
-      const button = page.getByRole("button", { name: GUIDE_BUTTON }).last();
-      if (!(await button.count())) {
-        const buttons = await page.getByRole("button").allInnerTexts();
-        const shown = buttons.map((text) => text.trim()).filter(Boolean).slice(-4).join(", ");
-        throw new Error(`the first-run guide offers no way on at ${current} (buttons: ${shown})`);
+      const clicked = await clickGuideButton(page);
+      if (!clicked) {
+        // A step may enable its button late (an agent check); give it a while.
+        waited += 1;
+        if (waited > 20) {
+          const buttons = await page.getByRole("button").allInnerTexts();
+          const shown = buttons.map((text) => text.trim()).filter(Boolean).slice(-4).join(", ");
+          throw new Error(`the first-run guide offers no way on at ${current} (buttons: ${shown})`);
+        }
+        await page.waitForTimeout(1000);
+        continue;
       }
-      log(`${current}: ${(await button.innerText()).trim()}`);
-      await button.click({ timeout: 5000 }).catch(() => {});
+      waited = 0;
+      log(`${current}: ${clicked}`);
       // The next step, or the app once the guide is finished.
       await page
         .waitForFunction(`(${coveringOverlay})(${JSON.stringify(GUIDE)}) !== ${JSON.stringify(current)}`, undefined, {
@@ -391,16 +426,21 @@ async function finishOnboarding(browser) {
         })
         .catch(() => {});
     }
-    // The guide is finished once bb stored it: a fresh load shows the app.
-    await openApp(page);
+    // The guide is finished once bb stored it: a fresh load shows the app,
+    // its sidebar and no guide.
+    await openApp(page, SIDEBAR).catch(() => {});
     const left = await guideStep(page);
     if (left) throw new Error(`the first-run guide did not finish: ${left} is still open`);
+    if (!(await page.locator(SIDEBAR).first().isVisible())) {
+      throw new Error("bb shows neither the first-run guide nor its sidebar after the guide");
+    }
     log("first-run guide: finished");
-    // The demo project comes later: any project now was imported by the guide.
+    // The demo project comes later: any project now was imported by the guide,
+    // and its threads and names would be on the screens.
     const projects = bbJson(["project", "list"]);
     if (!Array.isArray(projects) || projects.length) {
       const names = Array.isArray(projects) ? projects.map(({ name }) => name).join(", ") : JSON.stringify(projects).slice(0, 120);
-      problem(`the first-run guide imported projects of this machine into the test bb: ${names}`);
+      throw new Error(`the first-run guide imported projects of this machine into the test bb: ${names}`);
     }
   } finally {
     await context.close();
