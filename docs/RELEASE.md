@@ -6,6 +6,11 @@ thread with a prompt like "bb X.Y.Z is out … follow docs/RELEASE.md". The
 thread works on its own and ends with a pull request and a notification; the
 maintainer only reviews and merges.
 
+This runbook updates the languages that exist. Adding a language is a
+separate pull request that follows the checklist "Adding a language" in
+[README.md](../README.md#adding-a-language); it also adds the language to the
+per-language lines below.
+
 `X.Y.Z` below is the new bb version, `$PREV` the one in
 `dict/source/meta.json` before the update. Pass `X.Y.Z` explicitly to every
 command: `latest` on npm can move while you work.

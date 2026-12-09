@@ -237,17 +237,80 @@ alone gives a half-English sentence, so it stays English.
 
 ### Adding a language
 
-1. Create `dict/<code>/core.json` (`[]` to start) and `dict/<code>/GLOSSARY.md`.
-   The code is a language subtag, with a region when the script matters
-   (`zh-CN`). A regional code serves the browser tags listed for it in
-   `SERVED_TAGS` in `src/locale.ts`: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
-   `zh-Hans`, not Traditional Chinese.
-2. Add the code and its native name to `src/locale.ts` and a message catalog to
-   `src/messages.ts`. The catalog's `languageWord` (the word for "Language")
-   also titles the settings section, as "<word> · Language"; nothing else
-   needs a code change.
-3. `npm run dict`. A language appears in the settings once its dictionary has
-   strings.
+A pull request that adds a language is measured against this list. Every
+item is done in that pull request unless it says otherwise.
+
+1. **Code and glossary, before translating.** The code is a language subtag,
+   with a region when the script or variant matters (`zh-CN`, `pt-BR`).
+   Write `dict/<code>/GLOSSARY.md` first: the core terms (thread, agent,
+   worktree, provider, …), the rule for plugin names, and the form of
+   address (Russian «ты» or impersonal, German „du“, Chinese 你). Translate
+   from the English source strings; another language's dictionary is
+   reference only.
+2. **Dictionary sources and generated output.**
+   - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
+     `npm run strings -- --todo <code> --out todo.json` lists them by tier;
+     translate tiers 1–3 (see [docs/RELEASE.md](docs/RELEASE.md), step 2).
+   - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
+   - `dict/<code>/patterns.json`: every template of the other languages, with
+     the plural forms in the CLDR order of the new language.
+   - `npm run dict`, then commit `src/dictionaries/` with the sources.
+3. **Code.**
+   - `src/locale.ts`: the code in `ALL_LOCALES` and its native name in
+     `NATIVE_NAMES`. A code with a region serves only the browser tags that
+     `SERVED_TAGS` lists for it: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
+     `zh-Hans`, not Traditional Chinese. A new regional code needs its own
+     rule there.
+   - `src/messages.ts`: a message catalog. Its `languageWord` (the word for
+     "Language") also titles the settings section, as "<word> · Language".
+   - `server.ts`: the code in the `--locale` usage lines.
+   - Tests: the language's entries in the per-language tables of
+     `src/dictionary.test.ts` (labels from live thread screens, exact keys
+     over templates), the catalog in `src/messages.test.ts`, the browser tags
+     in `src/locale.test.ts`.
+4. **A script the plugin has not seen yet** (today: Latin, Cyrillic, Han).
+   - `TRANSLATED_SCRIPT` in `src/translate.ts`, so the collection of missing
+     strings skips text in that script.
+   - Full-width marks after a value (`ENDS_IN_HAN` in `src/translate.ts`) and
+     the same matching in `tools/livecheck.mjs`, if the language writes them.
+   - A font: locally `fc-list :lang=<code>` must list one; in CI the job
+     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn`.
+     Add the new language to that check.
+5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
+   on their own; there is no list to edit. Run `npm run livecheck` locally
+   (it alone sees the agent-thread screens), fix every clipped label, and put
+   the coverage from `report.md` into the pull request. `main` has no
+   coverage for the new language yet, so its first pull request is not
+   compared; after the merge a drop of more than two points fails CI.
+6. **Marketplace screenshot.** Add a shot of the language to
+   `marketplaceShots` in `tools/livecheck.mjs`, generate it with
+   `npm run livecheck -- --shots screenshots`, check it for private data, and
+   list it under `bbMarketplace.screenshots` in `package.json`.
+7. **Language lists.**
+   - `package.json`: `description`, `bb.description`, `keywords`.
+   - `PLUGIN_OVERVIEW.md`: "What you get", the languages of the switch, and
+     "Things to know" (awaiting a native speaker's review).
+   - `README.md`: the language table at the top, with "awaiting a native
+     speaker's review".
+   - `docs/RELEASE.md`: the `--todo` commands, the form of address per
+     language, the commit message example.
+8. **Version.** A new language raises the minor version in `package.json`
+   and adds a `CHANGELOG.md` section (see [docs/RELEASE.md](docs/RELEASE.md),
+   step 4).
+9. **Review sheet** (planned in
+   [#52](https://github.com/arzner/bb-plugin-i18n/issues/52)). Once
+   `npm run dict` generates the per-language review sheet, it is committed
+   with the dictionary and linked from the native-review issue. Until then
+   the issue links `dict/<code>/`.
+10. **Native-speaker review issue.** Open "<code>: native speaker review"
+    together with the pull request, like
+    [#34](https://github.com/arzner/bb-plugin-i18n/issues/34) for zh-CN: the
+    glossary decisions worth a second look, the review sheet, and when it is
+    done (the "awaiting a native speaker's review" notes are gone). The pull
+    request links it but does not close it. It needs a person: an agent
+    never closes it.
+
+A language appears in the settings once its dictionary has strings.
 
 ## Commands
 
