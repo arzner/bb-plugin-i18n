@@ -92,8 +92,8 @@ boxes. Coverage is still right, but the screenshots are unreadable and the
 clipped-label check measures boxes instead of glyphs. Check with
 `fc-list :lang=zh-cn`; if it lists nothing, install `fonts-noto-cjk` or point
 `FONTCONFIG_FILE` at a fontconfig file that adds a directory with Noto Sans SC.
-CI installs `fonts-noto-cjk` in the live check job of every language whose
-dictionary has Han, kana or Hangul (`tools/livecheck-report.mjs matrix`).
+CI installs `fonts-noto-cjk` in the live check job of every language: the
+language menu names each language in its own script.
 
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. Find the cause

@@ -5,10 +5,8 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { evaluate } from "./livecheck-gate.mjs";
+import { evaluate, readReports } from "./livecheck-gate.mjs";
 import {
-  fontPackages,
-  matrixEntries,
   mergeReports,
   registryLocales,
   renderMarkdown,
@@ -74,22 +72,6 @@ describe("selectLocales", () => {
   });
 });
 
-describe("matrix", () => {
-  it("asks for a CJK font for Chinese, Japanese and Korean only", () => {
-    expect(fontPackages(["Einstellungen", "Настройки"])).toEqual([]);
-    expect(fontPackages(["设置"])).toEqual(["fonts-noto-cjk"]);
-    expect(fontPackages(["設定", "せってい"])).toEqual(["fonts-noto-cjk"]);
-    expect(fontPackages(["설정"])).toEqual(["fonts-noto-cjk"]);
-  });
-
-  it("has one entry per language", () => {
-    expect(matrixEntries({ de: { Settings: "Einstellungen" }, "zh-CN": { Settings: "设置" } })).toEqual([
-      { locale: "de", fonts: "" },
-      { locale: "zh-CN", fonts: "fonts-noto-cjk" },
-    ]);
-  });
-});
-
 describe("mergeReports", () => {
   it("merges single-language reports in the expected order", () => {
     const merged = mergeReports([one("ru"), one("de"), one("zh-CN")], ["de", "ru", "zh-CN"]);
@@ -116,6 +98,19 @@ describe("mergeReports", () => {
     );
     expect(merged.complete).toBe(false);
     expect(merged.problems).toEqual(["ru settings@1500: no translated label appeared", "ru: aborted: boom"]);
+  });
+
+  it("fails an unreadable report and keeps the other languages", () => {
+    const merged = mergeReports([one("de")], ["de", "ru"], [{ locale: "ru", error: "Unexpected end of JSON input" }]);
+    expect(merged.complete).toBe(false);
+    expect(merged.problems).toEqual(["ru: report.json unreadable (Unexpected end of JSON input)"]);
+    expect(Object.keys(merged.locales)).toEqual(["de"]);
+  });
+
+  it("reports every expected language when no report arrived", () => {
+    const merged = mergeReports([], ["de", "ru"]);
+    expect(merged.complete).toBe(false);
+    expect(merged.problems).toHaveLength(2);
   });
 
   it("flags reports from different bb versions", () => {
@@ -167,6 +162,21 @@ describe("gate with --reports", () => {
   let dir;
   afterEach(() => dir && rmSync(dir, { recursive: true, force: true }));
 
+  it("reads each artifact on its own and names the language of a broken one", () => {
+    dir = mkdtempSync(join(tmpdir(), "livecheck-gate-"));
+    const write = (name, text) => {
+      mkdirSync(join(dir, name), { recursive: true });
+      if (text !== undefined) writeFileSync(join(dir, name, "report.json"), text);
+    };
+    write("livecheck-de", JSON.stringify(one("de")));
+    write("livecheck-ru", '{"bbApp": "0.51');
+    write("livecheck-zh-CN");
+    write("livecheck-ja", "[]");
+    const { reports, broken } = readReports(dir);
+    expect(reports.map((report) => Object.keys(report.locales))).toEqual([["de"]]);
+    expect(broken.map(({ locale }) => locale)).toEqual(["ja", "ru", "zh-CN"]);
+  });
+
   it("merges the matrix reports and writes the merged report", () => {
     dir = mkdtempSync(join(tmpdir(), "livecheck-gate-"));
     for (const code of ["de", "ru"]) {
@@ -185,15 +195,21 @@ describe("gate with --reports", () => {
     expect(comment).toContain("✅ Live check passed");
     expect(comment).toContain("| de | 90.0 % | 1 | 0 |");
 
+    writeFileSync(join(dir, "reports", "livecheck-ru", "report.json"), "{");
     let status = 0;
     try {
-      execFileSync(process.execPath, [gate, "--reports", join(dir, "reports"), "--expect", "de,ru,zh-CN"], {
-        env,
-        stdio: "ignore",
-      });
+      execFileSync(process.execPath, [
+        gate, "--reports", join(dir, "reports"), "--expect", "de,ru,zh-CN",
+        "--comment", join(dir, "failed.md"),
+      ], { env, stdio: "ignore" });
     } catch (error) {
       status = error.status;
     }
     expect(status).toBe(1);
+    const failed = readFileSync(join(dir, "failed.md"), "utf8");
+    expect(failed).toContain("❌ Live check failed");
+    expect(failed).toContain("| de | 90 % |");
+    expect(failed).toContain("- ru: report.json unreadable");
+    expect(failed).toContain("- zh-CN: no report");
   });
 });

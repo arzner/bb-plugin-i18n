@@ -31,7 +31,9 @@ jobs:
       - run: npm run typecheck
       - name: Languages for the live check
         id: locales
-        run: node tools/livecheck-report.mjs matrix | tee -a "$GITHUB_OUTPUT"
+        run: |
+          node tools/livecheck-report.mjs matrix >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
       - name: Install the bb version the dictionaries target
         id: bb
         uses: ./.github/actions/bb-app
@@ -58,7 +60,8 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+      matrix:
+        locale: ${{ fromJSON(needs.check.outputs.matrix) }}
     permissions:
       contents: read
     steps:
@@ -69,18 +72,13 @@ jobs:
           cache: npm
       - run: npm ci
       # The runner has no CJK font: without it Chinese, Japanese and Korean
-      # screenshots show boxes. `fonts` comes from tools/livecheck-report.mjs.
-      - name: Install fonts (${{ matrix.fonts }})
-        if: matrix.fonts != ''
-        env:
-          FONTS: ${{ matrix.fonts }}
-          LOCALE: ${{ matrix.locale }}
+      # text shows boxes, in those languages and in the language menu of every
+      # other one (it names each language in its own script).
+      - name: Install a CJK font
         run: |
           sudo apt-get update -qq
-          # shellcheck disable=SC2086
-          sudo apt-get install -y -qq --no-install-recommends $FONTS
-          lang=$(echo "$LOCALE" | tr '[:upper:]' '[:lower:]')
-          test -n "$(fc-list ":lang=$lang" family)" || { echo "::error::no font for $LOCALE"; exit 1; }
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no CJK font"; exit 1; }
       - name: Install the bb version the dictionaries target
         id: bb
         uses: ./.github/actions/bb-app

@@ -8,14 +8,12 @@
  *   node tools/livecheck-report.mjs matrix
  *
  * prints two lines for $GITHUB_OUTPUT: `locales=de,ru,…` and
- * `matrix={"include":[{"locale":"de","fonts":""},…]}`, one entry per language
- * of the registry in src/dictionaries/. `fonts` names the Debian packages
- * Chrome needs to render that language (a CJK font for Chinese, Japanese,
- * Korean), so adding a language never needs a workflow edit.
+ * `matrix=["de","ru",…]`, the languages of the registry in src/dictionaries/,
+ * so adding a language never needs a workflow edit.
  */
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,23 +45,6 @@ export function selectLocales(value, known) {
   const repeated = list.find((code, index) => list.indexOf(code) !== index);
   if (repeated) throw new Error(`--locale: "${repeated}" given twice`);
   return list;
-}
-
-/** Scripts the default fonts of an Ubuntu runner do not cover. */
-const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-
-/** Debian font packages needed to render a dictionary's values. */
-export function fontPackages(values) {
-  for (const value of values) if (CJK.test(value)) return ["fonts-noto-cjk"];
-  return [];
-}
-
-/** One matrix entry per language: `{ locale, fonts }` (fonts space-separated). */
-export function matrixEntries(dictionaries) {
-  return Object.entries(dictionaries).map(([locale, dictionary]) => ({
-    locale,
-    fonts: fontPackages(Object.values(dictionary)).join(" "),
-  }));
 }
 
 const share = (data) => (100 * data.translatedNodes) / (data.translatedNodes + data.englishNodes || 1);
@@ -109,9 +90,11 @@ export function renderMarkdown(report) {
 /**
  * One report.json from the reports of single-language runs (the CI matrix).
  * `expected` lists the languages that must be there; a missing one is a
- * problem, so the merged report is incomplete and the gate fails.
+ * problem, so the merged report is incomplete and the gate fails. `broken`
+ * lists `{ locale, error }` of reports that could not be read: a problem of
+ * that language, while the others are still reported.
  */
-export function mergeReports(reports, expected = []) {
+export function mergeReports(reports, expected = [], broken = []) {
   const merged = {
     bbApp: reports[0]?.bbApp ?? "?",
     complete: true,
@@ -122,6 +105,9 @@ export function mergeReports(reports, expected = []) {
     locales: {},
   };
   const seen = new Set();
+  for (const { locale, error } of broken) {
+    merged.problems.push(`${locale}: report.json unreadable (${error})`);
+  }
   for (const report of reports) {
     const codes = Object.keys(report.locales ?? {});
     const tag = codes.join(", ") || "?";
@@ -144,7 +130,8 @@ export function mergeReports(reports, expected = []) {
     }
   }
   for (const code of expected) {
-    if (!merged.locales[code]) merged.problems.push(`${code}: no report (the live check of this language did not finish)`);
+    if (merged.locales[code] || broken.some(({ locale }) => locale === code)) continue;
+    merged.problems.push(`${code}: no report (the live check of this language did not finish)`);
   }
   if (merged.problems.length) merged.complete = false;
   const order = [...expected, ...Object.keys(merged.locales).sort()];
@@ -154,7 +141,7 @@ export function mergeReports(reports, expected = []) {
   return merged;
 }
 
-async function main() {
+function main() {
   const [command] = process.argv.slice(2);
   if (command !== "matrix") {
     console.error("usage: node tools/livecheck-report.mjs matrix");
@@ -162,13 +149,8 @@ async function main() {
   }
   const locales = registryLocales();
   if (!locales.length) throw new Error("no dictionaries in src/dictionaries/");
-  const dictionaries = {};
-  for (const code of locales) {
-    const module = await import(pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href);
-    dictionaries[code] = module.default;
-  }
   console.log(`locales=${locales.join(",")}`);
-  console.log(`matrix=${JSON.stringify({ include: matrixEntries(dictionaries) })}`);
+  console.log(`matrix=${JSON.stringify(locales)}`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

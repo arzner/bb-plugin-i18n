@@ -116,15 +116,33 @@ function readReport(dir) {
   return file && existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 }
 
-/** report.json of every subdirectory of `dir`, by subdirectory name. */
-function readReports(dir) {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true })
+/**
+ * report.json of every subdirectory of `dir` (artifact `livecheck-<lang>`).
+ * A report that cannot be read is listed under `broken` with the language of
+ * its directory, so it fails that language without hiding the others.
+ */
+export function readReports(dir) {
+  const reports = [];
+  const broken = [];
+  if (!existsSync(dir)) return { reports, broken };
+  const names = readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort()
-    .map((name) => readReport(join(dir, name)))
-    .filter(Boolean);
+    .sort();
+  for (const name of names) {
+    const locale = name.replace(/^livecheck-/, "");
+    try {
+      const report = readReport(join(dir, name));
+      if (!report) throw new Error("missing");
+      if (typeof report !== "object" || typeof report.locales !== "object" || !report.locales) {
+        throw new Error("no locales");
+      }
+      reports.push(report);
+    } catch (error) {
+      broken.push({ locale, error: String(error?.message ?? error).split("\n")[0].slice(0, 120) });
+    }
+  }
+  return { reports, broken };
 }
 
 /** The report to judge and its report.md: one run (--report) or the merged matrix (--reports). */
@@ -137,9 +155,9 @@ function loadReport(values) {
     };
   }
   const expected = (values.expect ?? "").split(",").map((code) => code.trim()).filter(Boolean);
-  const reports = readReports(values.reports);
-  if (!reports.length) return { report: null, markdown: "" };
-  const report = mergeReports(reports, expected);
+  const { reports, broken } = readReports(values.reports);
+  if (!reports.length && !broken.length && !expected.length) return { report: null, markdown: "" };
+  const report = mergeReports(reports, expected, broken);
   const markdown = renderMarkdown(report);
   if (values.merged) {
     mkdirSync(values.merged, { recursive: true });
