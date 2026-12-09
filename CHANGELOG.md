@@ -5,7 +5,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.6.0 (bb 0.51.0)
 
-- New language: Japanese (`ja`, 日本語), about 3,900 strings and all 44
+- New language: Japanese (`ja`, 日本語), about 3,900 strings and all 45
   templates, awaiting a native speaker's review. It covers bb 0.51.0's
   interface and built-in plugins; the developer plugins (Plugin API docs,
   UI kit, Browser lab) and strings of older bb versions stay English for now.
