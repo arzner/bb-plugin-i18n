@@ -213,11 +213,11 @@ jobs:
   # artifact `livecheck`: numbers per language and phone row, no screenshots)
   # as a commit on the branch $BASELINE_BRANCH, the baseline pull requests
   # compare with. A branch, unlike an artifact, does not expire. Runs only when
-  # every other check of the commit passed; never replaces the baseline of a
-  # newer commit of main (a re-run of an old run), and retries when another
-  # run published first.
+  # every other job of the run passed (a green run, as the artifact baseline
+  # was); never replaces the baseline of a newer commit of main (a re-run of an
+  # old run), and retries when another run published first.
   livecheck-baseline:
-    needs: [check, livecheck-smoke, livecheck-language, livecheck]
+    needs: [check, livecheck-smoke, livecheck-language, livecheck, release]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -248,11 +248,16 @@ jobs:
             status=0
             git ls-remote --exit-code origin "$ref" >/dev/null || status=$?
             if [ "$status" = 0 ]; then
+              # main as it is now: the baseline may be of a commit pushed
+              # after this run started.
+              git fetch --quiet --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
               git fetch --quiet --no-tags origin "$ref"
               parent=$(git rev-parse FETCH_HEAD)
               published=$(git show "$parent:baseline.json" 2>/dev/null |
                 node -e 'try { console.log(JSON.parse(require("fs").readFileSync(0, "utf8")).commit ?? "") } catch {}')
+              # A commit that is not on main (any more) is replaced.
               if [ -n "$published" ] && git cat-file -e "$published^{commit}" 2>/dev/null &&
+                 git merge-base --is-ancestor "$published" origin/main &&
                  ! git merge-base --is-ancestor "$published" "$GITHUB_SHA"; then
                 echo "$BASELINE_BRANCH has the baseline of $published, newer than $GITHUB_SHA; left as it is"
                 exit 0

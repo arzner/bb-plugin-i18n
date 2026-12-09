@@ -15,7 +15,8 @@
  *   --merged <dir>     with --reports: write the merged report.json and report.md
  *                      here (the `livecheck` artifact)
  *   --baseline <file>  the coverage baseline of main: baseline.json from the
- *                      branch `livecheck-baseline` (see --summary). When the file
+ *                      branch `livecheck-baseline` (see --summary); a directory
+ *                      is read as a report directory. When the file
  *                      is missing or unreadable the coverage is not compared,
  *                      and the comment opens with a warning that says so;
  *                      without --baseline it is not compared either, quietly
@@ -32,7 +33,7 @@
  * than --max-drop points against the baseline. The phone layout
  * (`report.compact`) counts as a language of its own, `<code>@<width>`.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -180,6 +181,32 @@ function checkTable(table, where) {
   }
 }
 
+/**
+ * Throws unless `data` is a baseline the gate can compare every row with:
+ * the format version, a percentage for every language, and the phone layout
+ * with exactly the same languages (the gate requires a phone row for each,
+ * so a baseline without one would skip that row silently).
+ */
+export function checkBaseline(data) {
+  if (!isObject(data)) throw new Error("not an object");
+  if (data.schema !== BASELINE_SCHEMA) {
+    throw new Error(`format ${JSON.stringify(data.schema)}, expected ${BASELINE_SCHEMA}`);
+  }
+  checkTable(data.locales, "locales");
+  const codes = Object.keys(data.locales);
+  if (!codes.length) throw new Error("no languages");
+  if (!isObject(data.compact) || !Number.isInteger(data.compact.width) || data.compact.width <= 0) {
+    throw new Error("compact.width is not a width");
+  }
+  checkTable(data.compact.locales, "compact.locales");
+  const phone = Object.keys(data.compact.locales);
+  const missing = codes.filter((code) => !phone.includes(code));
+  const extra = phone.filter((code) => !codes.includes(code));
+  if (missing.length) throw new Error(`no phone row for ${missing.join(", ")}`);
+  if (extra.length) throw new Error(`phone row without its language: ${extra.join(", ")}`);
+  return data;
+}
+
 /** baseline.json text → the baseline; throws on anything the gate could misread. */
 export function parseBaseline(text) {
   let data;
@@ -188,33 +215,38 @@ export function parseBaseline(text) {
   } catch (error) {
     throw new Error(`not JSON: ${String(error?.message ?? error).split("\n")[0].slice(0, 80)}`);
   }
-  if (!isObject(data)) throw new Error("not an object");
-  if (data.schema !== BASELINE_SCHEMA) {
-    throw new Error(`format ${JSON.stringify(data.schema)}, expected ${BASELINE_SCHEMA}`);
-  }
-  checkTable(data.locales, "locales");
-  if (!Object.keys(data.locales).length) throw new Error("no languages");
-  if (data.compact !== undefined) {
-    if (!isObject(data.compact) || !Number.isInteger(data.compact.width) || data.compact.width <= 0) {
-      throw new Error("compact.width is not a width");
-    }
-    checkTable(data.compact.locales, "compact.locales");
-  }
-  return data;
+  return checkBaseline(data);
 }
 
 /**
- * The baseline file of --baseline: `{ baseline }`, or `{ problem }` with the
- * sentence the warning shows when it is missing or unreadable.
+ * The baseline of --baseline: `{ baseline }`, or `{ problem }` with the
+ * sentence the warning shows when it is missing or unreadable. A directory
+ * is read as before baseline.json existed: its report.json (a `livecheck`
+ * artifact), or its baseline.json when there is one.
  */
-export function readBaseline(file) {
-  if (!existsSync(file)) return { baseline: null, problem: "there is no coverage baseline from `main`." };
-  try {
-    return { baseline: parseBaseline(readFileSync(file, "utf8")), problem: undefined };
-  } catch (error) {
-    const reason = String(error?.message ?? error).replace(/`/g, "'");
-    return { baseline: null, problem: `the coverage baseline from \`main\` is unreadable (${reason}).` };
+export function readBaseline(path) {
+  if (existsSync(path) && statSync(path).isDirectory()) {
+    if (!existsSync(join(path, "baseline.json"))) {
+      try {
+        const report = readReport(path);
+        if (report) return { baseline: report, problem: undefined };
+      } catch (error) {
+        return { baseline: null, problem: unreadable(error) };
+      }
+    }
+    path = join(path, "baseline.json");
   }
+  if (!existsSync(path)) return { baseline: null, problem: "there is no coverage baseline from `main`." };
+  try {
+    return { baseline: parseBaseline(readFileSync(path, "utf8")), problem: undefined };
+  } catch (error) {
+    return { baseline: null, problem: unreadable(error) };
+  }
+}
+
+function unreadable(error) {
+  const reason = String(error?.message ?? error).split("\n")[0].slice(0, 120).replace(/`/g, "'");
+  return `the coverage baseline from \`main\` is unreadable (${reason}).`;
 }
 
 const signed = (value) => (value > 0 ? `+${value}` : String(value));
@@ -333,7 +365,14 @@ function main() {
       run: process.env.GITHUB_RUN_ID ? Number(process.env.GITHUB_RUN_ID) : null,
       date: new Date().toISOString(),
     });
-    writeFileSync(values.summary, JSON.stringify(summary, null, 1) + "\n");
+    // The same check as reading it: a summary the next pull request would
+    // refuse fails this run instead of becoming the baseline.
+    try {
+      checkBaseline(summary);
+      writeFileSync(values.summary, JSON.stringify(summary, null, 1) + "\n");
+    } catch (error) {
+      result.failures.push(`the coverage summary is not a valid baseline (${error.message})`);
+    }
   }
   const runUrl = process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
