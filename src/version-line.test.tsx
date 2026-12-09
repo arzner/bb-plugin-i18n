@@ -276,9 +276,14 @@ describe("VersionLine", () => {
     bb.checked = [{ ...current, outcome: "unavailable" }];
     fireEvent.click(updateButton()!);
     fireEvent.click(screen.getByRole("button", { name: "Update" }));
-    await waitFor(() => expect(line()).toContain(t.updateRolledBack("Health check failed.")), {
-      timeout: 4000,
-    });
+    // After bb's next check: no release offered any more, the rollback still shown.
+    await waitFor(
+      () => {
+        expect(line()).not.toContain("0.4.1 available");
+        expect(line()).toContain(t.updateRolledBack("Health check failed."));
+      },
+      { timeout: 4000 },
+    );
   });
 
   it("ties a rollback without bb's target to the release the user confirmed", async () => {
