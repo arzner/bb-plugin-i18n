@@ -11,7 +11,7 @@ env:
   # The durable coverage baseline of main: baseline.json on this branch. The job
   # `livecheck-baseline` writes it on every green push to main, the job
   # `livecheck` of a pull request compares with it.
-  BASELINE_BRANCH: livecheck-baseline-dry-run # DRY RUN, reverted before merge
+  BASELINE_BRANCH: livecheck-baseline
 
 jobs:
   check:
@@ -217,8 +217,8 @@ jobs:
   # was); never replaces the baseline of a newer commit of main (a re-run of an
   # old run), and retries when another run published first.
   livecheck-baseline:
-    needs: [check, livecheck-smoke, livecheck-language, livecheck] # DRY RUN
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') # DRY RUN
+    needs: [check, livecheck-smoke, livecheck-language, livecheck, release]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
