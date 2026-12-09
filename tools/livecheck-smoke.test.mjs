@@ -1,0 +1,170 @@
+import { describe, expect, it } from "vitest";
+
+import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
+import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
+import { slug } from "./livecheck-screens.mjs";
+import {
+  NO_PAGE_ROUTES,
+  PORT,
+  SCREEN,
+  WIDTHS,
+  noPageErrors,
+  portTakenErrors,
+  screenErrors,
+  shapeErrors,
+} from "./livecheck-smoke.mjs";
+
+// The reports below come from the same functions tools/livecheck.mjs writes
+// report.json with, so the smoke's expectations follow the real shape.
+const report = ({ problems = [], results = {}, routes = 1 } = {}) =>
+  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results });
+
+const asRun = (json, code, files = []) => ({
+  code,
+  timedOut: false,
+  files,
+  report: JSON.parse(JSON.stringify(json)),
+  markdown: renderMarkdown(json),
+});
+
+function screenRun() {
+  const result = newLocaleResult();
+  noteScan(result, slug(SCREEN), { translated: 42, left: ["Hello"], clipped: [] });
+  return asRun(report({ results: { de: result } }), 0, ["de/settings_appearance.png", "report.json", "report.md"]);
+}
+
+const portTakenRun = () =>
+  asRun(
+    report({
+      problems: [
+        `aborted: Error: port ${PORT} or ${PORT + 1} is in use (a bb left over from an earlier run?); ` +
+          "stop it or pass another --port     at startBb (file:///work/plugin/tools/livecheck.mjs:268:11)",
+      ],
+    }),
+    1,
+  );
+
+function noPageRun() {
+  const problems = [];
+  for (const width of WIDTHS) {
+    problems.push(`de blank@${width}: no translated label appeared`);
+    problems.push(`de drop@${width}: Error: page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:39890/drop`);
+  }
+  return asRun(report({ problems, routes: 2, results: { de: newLocaleResult() } }), 1, ["de/blank.png"]);
+}
+
+describe("shapeErrors", () => {
+  it("accepts what tools/livecheck.mjs writes", () => {
+    expect(shapeErrors(screenRun().report)).toEqual([]);
+    expect(shapeErrors(portTakenRun().report)).toEqual([]);
+    expect(shapeErrors(noPageRun().report)).toEqual([]);
+  });
+
+  it("names what is wrong", () => {
+    expect(shapeErrors(null)).toEqual(["report.json is not an object"]);
+    expect(shapeErrors([])).toEqual(["report.json is not an object"]);
+    const broken = screenRun().report;
+    broken.complete = false;
+    broken.locales.de.coverage = "75";
+    delete broken.locales.de.clipped;
+    expect(shapeErrors(broken)).toEqual([
+      "complete does not match problems",
+      "locales.de: coverage is not a percentage",
+      "locales.de: clipped is not a list of labels",
+    ]);
+  });
+});
+
+describe("screen scenario", () => {
+  it("passes a complete run of the one screen", () => {
+    expect(screenErrors(screenRun(), { locale: "de", bbApp: "0.51.0" })).toEqual([]);
+  });
+
+  it("fails a crash: exit code without a report", () => {
+    const errors = screenErrors({ code: 1, timedOut: false, reportError: "missing" }, { locale: "de", bbApp: "0.51.0" });
+    expect(errors).toEqual(["exit code 1, expected 0", "no readable report.json (missing)"]);
+  });
+
+  it("fails a run that did not finish", () => {
+    const run = { ...screenRun(), timedOut: true, code: "SIGTERM" };
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual(["the check did not finish in time"]);
+  });
+
+  it("fails an incomplete run, a missing screenshot and the wrong version", () => {
+    const run = screenRun();
+    run.report.complete = false;
+    run.report.problems = ["de settings_appearance@1100: no translated label appeared"];
+    run.files = [];
+    expect(screenErrors(run, { locale: "de", bbApp: "0.52.0" })).toEqual([
+      expect.stringMatching(/^not complete/),
+      "bbApp 0.51.0, expected 0.52.0",
+      "report.md does not start with its heading",
+      "no screenshot of the screen",
+    ]);
+  });
+
+  it("fails a run that counted nothing", () => {
+    const run = asRun(report({ results: { de: newLocaleResult() } }), 0, ["de/settings_appearance.png"]);
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "screens are not just settings_appearance",
+      "no translated label counted",
+    ]);
+  });
+});
+
+describe("port-taken scenario", () => {
+  it("passes a report whose only problem is the port", () => {
+    expect(portTakenErrors(portTakenRun(), { port: PORT })).toEqual([]);
+  });
+
+  it("fails a crash instead of a report", () => {
+    expect(portTakenErrors({ code: 1, timedOut: false, reportError: "missing" }, { port: PORT })).toEqual([
+      "no readable report.json (missing)",
+    ]);
+  });
+
+  it("fails when the check went on as if the port were free", () => {
+    const run = asRun(report({ problems: ["aborted: bb exited during start (1)"] }), 1);
+    expect(portTakenErrors(run, { port: PORT })).toEqual([
+      expect.stringMatching(/^problems are not just the port in use/),
+      "report.md does not list the port",
+    ]);
+  });
+});
+
+describe("no-page scenario", () => {
+  it("has a blank page and a dropped connection", () => {
+    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "drop"]);
+  });
+
+  it("passes one Not checked entry per page and window size", () => {
+    expect(noPageErrors(noPageRun(), { locale: "de" })).toEqual([]);
+  });
+
+  it("fails an abort instead of entries per page", () => {
+    const run = asRun(report({ problems: ["aborted: TypeError: x is not a function"] }), 1);
+    const errors = noPageErrors(run, { locale: "de" });
+    expect(errors).toContain("0 problems for de blank@1500:, expected 1");
+    expect(errors).toContain("the check aborted");
+  });
+
+  it("fails a page that counted as checked", () => {
+    const run = noPageRun();
+    run.report.problems = run.report.problems.filter((item) => !item.startsWith("de drop@1100"));
+    run.code = 1;
+    expect(noPageErrors(run, { locale: "de" })).toEqual([
+      "0 problems for de drop@1100:, expected 1",
+      expect.stringMatching(/^3 problems, expected 4/),
+    ]);
+  });
+});
+
+describe("the container run", () => {
+  it("tells the entrypoint to run the smoke, behind the same isolation", () => {
+    const planned = plan(["--locale", "de", "--out", "/tmp/smoke"], { meta: { bbApp: "0.51.0" } });
+    const args = runArgs(planned, { uid: 1, gid: 1, block: ["10.0.0.1"], name: "x", script: SMOKE_SCRIPT });
+    expect(args).toContain(`LIVECHECK_SCRIPT=${SMOKE_SCRIPT}`);
+    expect(args).toContain("NET_ADMIN");
+    expect(runArgs(planned, { uid: 1, gid: 1, block: [], name: "x" }).join(" ")).not.toContain("LIVECHECK_SCRIPT");
+  });
+});

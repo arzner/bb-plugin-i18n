@@ -381,6 +381,19 @@ later runs reuse it, and a new bb version only adds its own layers.
   sandbox. Rootless Docker is handled (the report then belongs to the
   host user too) but untested.
 
+`npm run livecheck:smoke` tests the live check itself, so that a broken tool
+does not read as a broken translation. In the same image and isolation as
+`livecheck:docker` it runs the check three times: one screen in one language
+(it must pass, with a report of the documented shape and a screenshot), with
+something already answering on the throwaway bb's port, and against a stand-in
+server with a page that shows no translation and one whose connection drops.
+The last two must end in "Not checked" entries of the report, not in a crash.
+Reports and logs go to `livecheck-report-smoke/`. CI runs it on every pull
+request (job `livecheck-smoke`). It is not part of `npm test` (it needs Docker
+and the network); the pure parts of the check
+(screens, template regexes, the in-page matching and clipped-label test,
+coverage and report.json) are unit-tested there instead.
+
 The images of this page, `docs/hero.png` and the social preview
 `docs/social-preview.png` (1280×640, uploaded under the repository's
 Settings → Social preview), come from the same throwaway bb:

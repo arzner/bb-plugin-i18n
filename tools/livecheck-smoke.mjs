@@ -1,0 +1,390 @@
+#!/usr/bin/env node
+/**
+ * Smoke test of the live check itself (tools/livecheck.mjs), so that a broken
+ * tool does not read as a broken translation.
+ *
+ * Builds and runs the image of `npm run livecheck:docker` (same isolation:
+ * the bb you work in cannot be reached) and, inside it, runs the check three
+ * times:
+ *
+ *   screen       one screen in one language on a throwaway bb: exit code 0,
+ *                a complete report.json of the documented shape, report.md
+ *                and the screenshot;
+ *   port-taken   something already answers on the port of the throwaway bb:
+ *                the check does not crash but writes a report whose only
+ *                problem ("Not checked") is the port in use, exit code 1;
+ *   no-page      against a server (--base) with a page that shows no
+ *                translated label and one whose connection drops: one "Not
+ *                checked" entry per page and window size, exit code 1.
+ *
+ * Usage:
+ *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
+ *                                  [--out <dir>] [--rebuild]
+ *
+ *   --locale <l>       the language to check (default de)
+ *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
+ *   --out <dir>        reports and logs of the three runs (default
+ *                      livecheck-report-smoke)
+ *   --rebuild          build the image from scratch
+ *
+ * Exit code 0: every scenario passed. 1: a scenario failed (its log is in
+ * --out). 2: a wrong option, Docker not usable or the image did not build.
+ *
+ * Needs Docker for the current user, so run it outside a command sandbox. Not
+ * part of `npm test`: it downloads the image's parts and bb-app.
+ */
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { createServer } from "node:http";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
+import { slug } from "./livecheck-screens.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** The screen of the `screen` scenario: small, and translated in every language. */
+export const SCREEN = "/settings/appearance";
+/** Port of the throwaway bb in the container (the check's default). */
+export const PORT = 39886;
+/** Port of the server that stands in for a bb in the `no-page` scenario. */
+export const FAKE_PORT = 39890;
+/** The window sizes the check opens every screen in (tools/livecheck.mjs). */
+export const WIDTHS = [1500, 1100];
+/** Pages of the stand-in server: what each one does. */
+export const NO_PAGE_ROUTES = { "/blank": "no translated label", "/drop": "connection dropped" };
+
+const isCount = (value) => Number.isInteger(value) && value >= 0;
+const isText = (value) => typeof value === "string" && value.length > 0;
+
+/** What is wrong with the shape of a report.json of tools/livecheck.mjs; empty when nothing. */
+export function shapeErrors(report) {
+  if (!report || typeof report !== "object" || Array.isArray(report)) return ["report.json is not an object"];
+  const errors = [];
+  const check = (ok, text) => ok || errors.push(text);
+  check(isText(report.bbApp), "bbApp is not a version");
+  check(typeof report.complete === "boolean", "complete is not a boolean");
+  check(Array.isArray(report.problems) && report.problems.every(isText), "problems is not a list of texts");
+  if (Array.isArray(report.problems)) {
+    check(report.complete === (report.problems.length === 0), "complete does not match problems");
+  }
+  check(isCount(report.routes), "routes is not a count");
+  check(isCount(report.threadsPlanned), "threadsPlanned is not a count");
+  check(
+    Array.isArray(report.threads) && report.threads.every((thread) => isText(thread?.id) && isText(thread?.provider)),
+    "threads is not a list of threads",
+  );
+  if (!report.locales || typeof report.locales !== "object" || Array.isArray(report.locales)) {
+    errors.push("locales is not an object");
+    return errors;
+  }
+  for (const [code, data] of Object.entries(report.locales)) {
+    const at = (text) => `locales.${code}: ${text}`;
+    check(typeof data?.coverage === "number" && data.coverage >= 0 && data.coverage <= 100, at("coverage is not a percentage"));
+    check(isCount(data?.translatedNodes) && isCount(data?.englishNodes), at("node counts are not counts"));
+    check(
+      Array.isArray(data?.screens) &&
+        data.screens.every((item) => isText(item?.screen) && isCount(item.translated) && isCount(item.english)),
+      at("screens is not a list of screens"),
+    );
+    check(
+      Array.isArray(data?.english) &&
+        data.english.every((item) => isText(item?.text) && item.count > 0 && Array.isArray(item.screens)),
+      at("english is not a list of strings with counts"),
+    );
+    check(
+      Array.isArray(data?.clipped) &&
+        data.clipped.every((item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed)),
+      at("clipped is not a list of labels"),
+    );
+  }
+  return errors;
+}
+
+/** Errors common to every scenario: how the check ended and whether it wrote its report. */
+function runErrors(run, code) {
+  const errors = [];
+  if (run.timedOut) errors.push("the check did not finish in time");
+  else if (run.code !== code) errors.push(`exit code ${run.code}, expected ${code}`);
+  if (!run.report) {
+    errors.push(`no readable report.json${run.reportError ? ` (${run.reportError})` : ""}`);
+    return errors;
+  }
+  errors.push(...shapeErrors(run.report));
+  if (!run.markdown) errors.push("no report.md");
+  return errors;
+}
+
+/** The `screen` scenario: one screen, one language, everything checked. */
+export function screenErrors(run, { locale, bbApp }) {
+  const errors = runErrors(run, 0);
+  const { report, markdown = "" } = run;
+  if (!report) return errors;
+  const check = (ok, text) => ok || errors.push(text);
+  check(report.complete === true, `not complete: ${JSON.stringify(report.problems)}`);
+  check(report.bbApp === bbApp, `bbApp ${report.bbApp}, expected ${bbApp}`);
+  check(report.routes === 1 && report.threadsPlanned === 0 && report.threads?.length === 0, "not one route without threads");
+  check(JSON.stringify(Object.keys(report.locales ?? {})) === JSON.stringify([locale]), `languages are not just ${locale}`);
+  const data = report.locales?.[locale];
+  check(
+    JSON.stringify(data?.screens?.map(({ screen }) => screen)) === JSON.stringify([slug(SCREEN)]),
+    `screens are not just ${slug(SCREEN)}`,
+  );
+  check(data?.translatedNodes > 0, "no translated label counted");
+  check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
+  check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);
+  check(!markdown.includes("### Not checked"), "report.md lists something as not checked");
+  check(run.files?.includes(`${locale}/${slug(SCREEN)}.png`), "no screenshot of the screen");
+  return errors;
+}
+
+/** The `port-taken` scenario: a report with the port as its only problem. */
+export function portTakenErrors(run, { port }) {
+  const errors = runErrors(run, 1);
+  const { report, markdown = "" } = run;
+  if (!report) return errors;
+  const check = (ok, text) => ok || errors.push(text);
+  check(report.complete === false, "complete although the port was taken");
+  check(
+    report.problems?.length === 1 &&
+      report.problems[0].startsWith("aborted: ") &&
+      report.problems[0].includes(`port ${port} or ${port + 1} is in use`),
+    `problems are not just the port in use: ${JSON.stringify(report.problems)}`,
+  );
+  check(Object.keys(report.locales ?? {}).length === 0, "a language was checked although no bb started");
+  check(markdown.includes("### Not checked") && markdown.includes("is in use"), "report.md does not list the port");
+  return errors;
+}
+
+/** The `no-page` scenario: one problem per page and window size, no abort. */
+export function noPageErrors(run, { locale }) {
+  const errors = runErrors(run, 1);
+  const { report, markdown = "" } = run;
+  if (!report) return errors;
+  const check = (ok, text) => ok || errors.push(text);
+  check(report.complete === false, "complete although no page loaded");
+  const problems = report.problems ?? [];
+  const expected = [];
+  for (const width of WIDTHS) {
+    for (const route of Object.keys(NO_PAGE_ROUTES)) expected.push(`${locale} ${slug(route)}@${width}: `);
+  }
+  for (const prefix of expected) {
+    const found = problems.filter((item) => item.startsWith(prefix));
+    check(found.length === 1, `${found.length} problems for ${prefix.trim()}, expected 1`);
+  }
+  check(
+    problems.length === expected.length,
+    `${problems.length} problems, expected ${expected.length}: ${JSON.stringify(problems)}`,
+  );
+  for (const width of WIDTHS) {
+    check(
+      problems.includes(`${locale} blank@${width}: no translated label appeared`),
+      `blank@${width} is not reported as showing no translated label`,
+    );
+  }
+  check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
+  const data = report.locales?.[locale];
+  check(data?.screens?.length === 0 && data.translatedNodes === 0, "a screen was counted although none loaded");
+  check(markdown.includes("### Not checked"), "report.md lists nothing as not checked");
+  check(run.files?.includes(`${locale}/blank.png`), "no screenshot of the blank page");
+  return errors;
+}
+
+// ---------------------------------------------------------------------------
+// Inside the container
+// ---------------------------------------------------------------------------
+
+const log = (...parts) => console.log("[livecheck-smoke]", ...parts);
+
+function listFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(dir, join(entry.parentPath, entry.name)))
+    .sort();
+}
+
+/** Runs tools/livecheck.mjs with `args` and collects what it left in its own report directory. */
+async function runCheck(out, name, args, timeoutMs) {
+  const dir = join(out, name);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const logPath = join(out, `${name}.log`);
+  const logFile = openSync(logPath, "w");
+  const started = Date.now();
+  const child = spawn(process.execPath, [join(root, "tools", "livecheck.mjs"), ...args, "--out", dir], {
+    cwd: root,
+    stdio: ["ignore", logFile, logFile],
+  });
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    // The check stops its bb on SIGTERM; SIGKILL if it hangs anyway.
+    child.kill("SIGTERM");
+    setTimeout(() => child.kill("SIGKILL"), 60000).unref();
+  }, timeoutMs);
+  const code = await new Promise((done) => {
+    child.on("exit", (status, signal) => done(status ?? signal));
+    child.on("error", (error) => done(String(error)));
+  });
+  clearTimeout(timer);
+  const run = { code, timedOut, seconds: Math.round((Date.now() - started) / 1000), logPath, files: listFiles(dir) };
+  try {
+    run.report = JSON.parse(readFileSync(join(dir, "report.json"), "utf8"));
+  } catch (error) {
+    run.reportError = existsSync(join(dir, "report.json")) ? String(error.message).slice(0, 120) : "missing";
+  }
+  if (existsSync(join(dir, "report.md"))) run.markdown = readFileSync(join(dir, "report.md"), "utf8");
+  return run;
+}
+
+function listen(server, port) {
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", resolve);
+  });
+}
+
+const close = (server) => new Promise((resolve) => server.close(() => resolve()));
+
+async function inContainer(values) {
+  const { locale, out } = values;
+  const bbApp = values["bb-version"];
+  const common = ["--no-threads", "--bb-version", bbApp, "--locale", locale];
+  const scenarios = [
+    {
+      name: "port-taken",
+      async run() {
+        // Something that answers HTTP on the port, as a bb left over would.
+        const blocker = createServer((_, response) => response.end("taken"));
+        await listen(blocker, PORT);
+        try {
+          const run = await runCheck(out, "port-taken", [...common, "--port", String(PORT), SCREEN], 120000);
+          return { run, errors: portTakenErrors(run, { port: PORT }) };
+        } finally {
+          await close(blocker);
+        }
+      },
+    },
+    {
+      name: "no-page",
+      async run() {
+        const fake = createServer((request, response) => {
+          if (request.url === "/blank") {
+            response.setHeader("content-type", "text/html; charset=utf-8");
+            response.end("<!doctype html><html><body><p>Nothing to translate here</p></body></html>");
+          } else {
+            request.socket.destroy();
+          }
+        });
+        await listen(fake, FAKE_PORT);
+        try {
+          const base = `http://127.0.0.1:${FAKE_PORT}`;
+          const run = await runCheck(out, "no-page", [...common, "--base", base, ...Object.keys(NO_PAGE_ROUTES)], 240000);
+          return { run, errors: noPageErrors(run, { locale }) };
+        } finally {
+          fake.closeAllConnections();
+          await close(fake);
+        }
+      },
+    },
+    {
+      name: "screen",
+      async run() {
+        const run = await runCheck(out, "screen", [...common, SCREEN], 600000);
+        return { run, errors: screenErrors(run, { locale, bbApp }) };
+      },
+    },
+  ];
+
+  let failed = 0;
+  for (const scenario of scenarios) {
+    log(`${scenario.name}: running`);
+    let result;
+    try {
+      result = await scenario.run();
+    } catch (error) {
+      result = { errors: [`the smoke itself failed: ${error?.stack ?? error}`] };
+    }
+    const { run, errors } = result;
+    const took = run ? ` (${run.seconds}s)` : "";
+    if (!errors.length) {
+      log(`${scenario.name}: passed${took}`);
+      continue;
+    }
+    failed += 1;
+    log(`${scenario.name}: FAILED${took}`);
+    for (const error of errors) log(`  - ${error}`);
+    if (run?.logPath) {
+      const tail = readFileSync(run.logPath, "utf8").trimEnd().split("\n").slice(-25);
+      log(`  last lines of ${relative(out, run.logPath)}:`);
+      for (const line of tail) console.log(`    ${line}`);
+    }
+  }
+  log(failed ? `${failed} of ${scenarios.length} scenarios failed` : `all ${scenarios.length} scenarios passed`);
+  process.exit(failed ? 1 : 0);
+}
+
+// ---------------------------------------------------------------------------
+// On the host
+// ---------------------------------------------------------------------------
+
+async function onHost(values) {
+  const meta = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
+  let planned;
+  try {
+    if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(values.locale)) throw new Error(`invalid --locale: ${values.locale}`);
+    planned = plan(
+      [
+        "--locale", values.locale,
+        "--out", values.out,
+        ...(values["bb-version"] ? ["--bb-version", values["bb-version"]] : []),
+        ...(values.rebuild ? ["--rebuild"] : []),
+      ],
+      { meta },
+    );
+  } catch (error) {
+    console.error(`[livecheck-smoke] ${error.message}`);
+    process.exit(2);
+  }
+  requireDocker();
+  const image = buildImage(planned);
+  if (!image) process.exit(2);
+  const inside = { ...planned, args: [...planned.args, "--in-container"] };
+  process.exit(await runContainer(inside, image, { script: SMOKE_SCRIPT }));
+}
+
+async function main() {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      options: {
+        locale: { type: "string", default: "de" },
+        "bb-version": { type: "string" },
+        out: { type: "string", default: "livecheck-report-smoke" },
+        rebuild: { type: "boolean", default: false },
+        // Set by the host run for the run inside the container.
+        "in-container": { type: "boolean", default: false },
+        "no-threads": { type: "boolean", default: false },
+      },
+    });
+  } catch (error) {
+    console.error(`[livecheck-smoke] ${error.message}`);
+    process.exit(2);
+  }
+  const { values } = parsed;
+  if (values["in-container"]) {
+    // The scenarios start a bb on port 39886: never on the host, where that
+    // port belongs to a bare-host `npm run livecheck`.
+    if (process.env.LIVECHECK_SCRIPT !== SMOKE_SCRIPT) {
+      console.error("[livecheck-smoke] --in-container is for the run inside the live check image");
+      process.exit(2);
+    }
+    await inContainer(values);
+  }
+  else await onHost(values);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

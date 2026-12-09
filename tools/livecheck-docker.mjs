@@ -47,6 +47,9 @@ export const IMAGE = "bb-plugin-i18n-livecheck";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+const log = (...parts) => console.log("[livecheck-docker]", ...parts);
+const fail = (text) => console.error(`[livecheck-docker] ${text}`);
+
 /** Options of tools/livecheck.mjs, plus --rebuild. */
 const OPTIONS = {
   locale: { type: "string" },
@@ -123,8 +126,15 @@ export function hostAddresses(interfaces = networkInterfaces()) {
   return [...addresses];
 }
 
-/** The `docker run` arguments: no published port, the checkout read-only. */
-export function runArgs(planned, { image = planned.tag, uid, gid, block, memory = "3g", name }) {
+/** What the entrypoint may run instead of the check: `npm run livecheck:smoke`. */
+export const SMOKE_SCRIPT = "tools/livecheck-smoke.mjs";
+
+/**
+ * The `docker run` arguments: no published port, the checkout read-only.
+ * `script` makes the entrypoint run the smoke (SMOKE_SCRIPT) instead of
+ * tools/livecheck.mjs, behind the same isolation.
+ */
+export function runArgs(planned, { image = planned.tag, uid, gid, block, memory = "3g", name, script }) {
   const args = [
     "run", "--rm", "--init",
     "--name", name,
@@ -136,6 +146,7 @@ export function runArgs(planned, { image = planned.tag, uid, gid, block, memory 
     "--env", `LIVECHECK_BLOCK=${block.join(" ")}`,
     "--mount", `type=bind,source=${root},target=/src,readonly`,
   ];
+  if (script) args.push("--env", `LIVECHECK_SCRIPT=${script}`);
   for (const { source, target, readOnly } of planned.mounts) {
     args.push("--mount", `type=bind,source=${source},target=${target}${readOnly ? ",readonly" : ""}`);
   }
@@ -159,31 +170,23 @@ function containerUser() {
   return { uid: process.getuid(), gid: process.getgid() };
 }
 
-async function main() {
-  const log = (...parts) => console.log("[livecheck-docker]", ...parts);
-  const meta = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
-  let planned;
-  try {
-    planned = plan(process.argv.slice(2), { meta });
-  } catch (error) {
-    console.error(`[livecheck-docker] ${error.message}`);
-    process.exitCode = 2;
-    return;
-  }
-
+/** Exits with 2 when Docker cannot be used by this user. */
+export function requireDocker() {
   try {
     execFileSync("docker", ["version", "--format", "{{.Server.Version}}"], { stdio: "pipe" });
   } catch (error) {
-    console.error(
-      "[livecheck-docker] Docker is not usable for this user (inside a command sandbox it never is):\n" +
+    fail(
+      "Docker is not usable for this user (inside a command sandbox it never is):\n" +
         String(error.stderr ?? error).trim(),
     );
     process.exit(2);
   }
+}
 
+/** Builds the image of `planned` and returns its ID; null when the build failed. */
+export function buildImage(planned) {
   log(`image ${planned.tag}${planned.rebuild ? " (rebuilt from scratch)" : ""}`);
   const scratch = mkdtempSync(join(tmpdir(), "livecheck-docker-"));
-  let image;
   try {
     const iidfile = join(scratch, "image-id");
     docker([
@@ -195,15 +198,20 @@ async function main() {
       ...(planned.rebuild ? ["--pull", "--no-cache"] : []),
       root,
     ]);
-    image = readFileSync(iidfile, "utf8").trim();
+    return readFileSync(iidfile, "utf8").trim();
   } catch {
-    console.error(`[livecheck-docker] building ${planned.tag} failed; see the output above`);
-    process.exitCode = 2;
-    return;
+    fail(`building ${planned.tag} failed; see the output above`);
+    return null;
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
+}
 
+/**
+ * Runs the image (by ID) for `planned` and resolves with the exit code of
+ * what ran in it. Signals to this process go on to the container.
+ */
+export async function runContainer(planned, image, { script } = {}) {
   // Created here, so that they belong to the user and not to the daemon.
   mkdirSync(planned.out, { recursive: true });
   if (planned.shots) mkdirSync(planned.shots, { recursive: true });
@@ -215,8 +223,9 @@ async function main() {
     block: hostAddresses(),
     memory: process.env.LIVECHECK_DOCKER_MEMORY || "3g",
     name,
+    script,
   });
-  log(`running the check in ${name}; report in ${planned.out}`);
+  log(`running ${script ?? "the check"} in ${name}; report in ${planned.out}`);
   const child = spawn("docker", args, { stdio: "inherit" });
   // Passed on to `docker run`, which passes them to the check: it stops its bb
   // and exits, and the container goes with it. Also when only this process is
@@ -224,14 +233,32 @@ async function main() {
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
     process.on(signal, () => child.kill(signal));
   }
-  const code = await new Promise((done) => {
+  return new Promise((done) => {
     child.on("exit", (status, signal) => done(status ?? (signal ? 1 : 0)));
     child.on("error", (error) => {
-      console.error(`[livecheck-docker] ${error}`);
+      fail(String(error));
       done(2);
     });
   });
-  process.exit(code);
+}
+
+async function main() {
+  const meta = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
+  let planned;
+  try {
+    planned = plan(process.argv.slice(2), { meta });
+  } catch (error) {
+    fail(error.message);
+    process.exitCode = 2;
+    return;
+  }
+  requireDocker();
+  const image = buildImage(planned);
+  if (!image) {
+    process.exitCode = 2;
+    return;
+  }
+  process.exit(await runContainer(planned, image));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

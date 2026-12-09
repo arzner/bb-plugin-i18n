@@ -51,12 +51,15 @@ offline dictionaries. Read `README.md` for how it works.
 npm run dict && npm test && npm run typecheck && npm run build
 npm run livecheck            # translation on a throwaway bb, see docs/RELEASE.md
 npm run livecheck:docker     # the same without threads, in a container
+npm run livecheck:smoke      # the live check tool itself, in the container
 ```
 
 `livecheck` needs the network and Chrome: run it outside the command sandbox.
 `livecheck:docker` needs Docker, which the command sandbox cannot reach either;
 it is cut off from the host and can run next to a bare-host `livecheck`, but
 it does not replace it: only the bare-host run sees the agent-thread screens.
+`livecheck:smoke` needs Docker too; run it after changing `tools/livecheck*.mjs`
+or `docker/livecheck/`.
 
 CI is the gate: the live check runs without agent threads on every pull
 request, one job per language, and the job `livecheck` fails on a screen not checked, a clipped label, or a
