@@ -24,6 +24,11 @@ export interface Messages {
   autoFallsBack: string;
   dictionarySize: (count: number) => string;
   translatedNow: (labels: number, hints: number) => string;
+  /** Punctuation of the status line "<language>: <size>, <translated now>". */
+  colon: string;
+  comma: string;
+  /** Space between a sentence and the command after it; none after a full-width colon. */
+  codeGap: string;
   scopeNote: string;
   languageSet: (language: string) => string;
   translationOff: string;
@@ -47,6 +52,9 @@ const en: Messages = {
   translatedNow: (labels, hints) =>
     `translated right now: ${pluralize("en", labels, { one: "label", other: "labels" })} ` +
     `and ${pluralize("en", hints, { one: "hint", other: "hints" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Only bb's own labels are translated. Messages, code, diffs and input fields are never touched.",
   languageSet: (language) => `Interface language: ${language}`,
@@ -72,6 +80,9 @@ const ru: Messages = {
   translatedNow: (labels, hints) =>
     `сейчас переведено ${pluralize("ru", labels, { one: "подпись", few: "подписи", many: "подписей", other: "подписи" })} ` +
     `и ${pluralize("ru", hints, { one: "подсказка", few: "подсказки", many: "подсказок", other: "подсказки" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Переводятся только подписи самого bb. Переписка, код, диффы и поля ввода не затрагиваются.",
   languageSet: (language) => `Язык интерфейса: ${language}`,
@@ -97,6 +108,9 @@ const de: Messages = {
   translatedNow: (labels, hints) =>
     `aktuell übersetzt: ${pluralize("de", labels, { one: "Beschriftung", other: "Beschriftungen" })} ` +
     `und ${pluralize("de", hints, { one: "Hinweis", other: "Hinweise" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
   scopeNote:
     "Übersetzt werden nur die Beschriftungen von bb selbst. Nachrichten, Code, Diffs und Eingabefelder bleiben unverändert.",
   languageSet: (language) => `Sprache der Oberfläche: ${language}`,
@@ -109,7 +123,39 @@ const de: Messages = {
   nothingCollected: "Noch nichts gesammelt.",
 };
 
-const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de };
+/**
+ * Chinese puts a half-width space between Han characters and Latin text or
+ * digits ("浏览器语言为 Deutsch"), none before Han text ("为简体中文").
+ */
+function zhGap(text: string): string {
+  return /^[A-Za-z0-9]/.test(text) ? ` ${text}` : text;
+}
+
+const zhCN: Messages = {
+  languageWord: "语言",
+  languageLabel: "界面语言",
+  auto: "自动",
+  off: "English（原文）",
+  autoResolvesTo: (language) => `自动：浏览器语言为${zhGap(language)}。`,
+  autoFallsBack: "自动：浏览器语言暂无词典，因此 bb 保持英文。",
+  dictionarySize: (count) => `词典共 ${pluralize("zh-CN", count, { other: "条字符串" })}`,
+  translatedNow: (labels, hints) =>
+    `当前已翻译 ${pluralize("zh-CN", labels, { other: "个标签" })}和 ` +
+    `${pluralize("zh-CN", hints, { other: "条提示" })}`,
+  colon: "：",
+  comma: "，",
+  codeGap: "",
+  scopeNote: "仅翻译 bb 自身的界面文字。消息、代码、差异和输入框不会被改动。",
+  languageSet: (language) => `界面语言：${language}`,
+  translationOff: "界面为英文",
+  missingButton: "未翻译的字符串",
+  clearButton: "清空",
+  cleared: (count) => `已清空 ${pluralize("zh-CN", count, { other: "条字符串" })}`,
+  collectingOff: "未开启未翻译字符串的收集。开启方法：",
+  nothingCollected: "尚未收集到任何内容。",
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN };
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];

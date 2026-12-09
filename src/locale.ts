@@ -13,7 +13,7 @@ import { DICTIONARY_SIZES, type DictionaryLocale } from "./dictionaries/index.js
 export type Locale = DictionaryLocale;
 
 /** Every language with a dictionary directory, in the order the UI lists them. */
-const ALL_LOCALES: readonly Locale[] = ["ru", "de"];
+const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN"];
 
 /**
  * Languages offered to the user: only those whose dictionary has strings. A
@@ -32,6 +32,7 @@ export const DEFAULT_PREFERENCE: LanguagePreference = "auto";
 export const NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   ru: "Русский",
   de: "Deutsch",
+  "zh-CN": "简体中文",
 };
 
 export function isLocale(value: unknown): value is Locale {
@@ -42,9 +43,51 @@ export function isPreference(value: unknown): value is LanguagePreference {
   return value === "auto" || value === "off" || isLocale(value);
 }
 
-/** `de-AT` → `de`, `ru_RU` → `ru`. */
+/** `de-AT` → `de`, `ru_RU` → `ru`, `zh-CN` → `zh`. */
 function primarySubtag(tag: string): string {
   return tag.trim().toLowerCase().split(/[-_]/)[0] ?? "";
+}
+
+/** Regions whose Chinese is written in Simplified characters. */
+const SIMPLIFIED_REGIONS = new Set(["cn", "sg", "my"]);
+
+/**
+ * Whether a browser tag asks for Simplified Chinese. An explicit script wins
+ * (`zh-Hans-HK` yes, `zh-Hant-CN` no); without one the region decides:
+ * mainland China, Singapore and Malaysia write Simplified, `zh-TW`, `zh-HK`
+ * and `zh-MO` read Traditional and stay English rather than get the wrong
+ * script. A bare `zh` is Simplified, as browsers in mainland China send it.
+ * Extensions (`zh-CN-u-nu-hanidec`) do not change the script.
+ */
+function asksSimplifiedChinese(subtags: readonly string[]): boolean {
+  if (subtags[0] !== "zh") return false;
+  let script: string | undefined;
+  let region: string | undefined;
+  for (const subtag of subtags.slice(1)) {
+    if (subtag.length === 1) break; // extension or private use
+    if (script === undefined && region === undefined && /^[a-z]{4}$/.test(subtag)) {
+      script = subtag;
+    } else if (region === undefined && /^(?:[a-z]{2}|\d{3})$/.test(subtag)) {
+      region = subtag;
+    }
+  }
+  if (script !== undefined) return script === "hans";
+  return region === undefined || SIMPLIFIED_REGIONS.has(region);
+}
+
+/** Codes with a region decide by script rather than by the tag's prefix. */
+const SERVED_TAGS: Readonly<Record<string, (subtags: readonly string[]) => boolean>> = {
+  "zh-CN": asksSimplifiedChinese,
+};
+
+/** Whether a browser language tag (`de-AT`, `zh_CN`) is served by `code`. */
+function serves(code: Locale, tag: string): boolean {
+  const normalized = tag.trim().toLowerCase().replace(/_/g, "-");
+  const served = SERVED_TAGS[code];
+  if (served !== undefined) return served(normalized.split("-"));
+  if (!code.includes("-")) return primarySubtag(tag) === code;
+  const own = code.toLowerCase();
+  return normalized === own || normalized.startsWith(`${own}-`);
 }
 
 /**
@@ -64,7 +107,7 @@ export function resolveLocale(
     const primary = primarySubtag(tag);
     // English first in the list means the user reads bb as it is.
     if (primary === "en") return null;
-    const match = available.find((code) => code === primary);
+    const match = available.find((code) => serves(code, tag));
     if (match !== undefined) return match;
   }
   return null;

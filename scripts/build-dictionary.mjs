@@ -45,8 +45,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dictDir = join(root, "dict");
 const outDir = join(root, "src", "dictionaries");
 
-/** A language directory name is a lowercase BCP 47 primary subtag. */
-const LANG = /^[a-z]{2,3}$/;
+/**
+ * A language directory name is a BCP 47 tag: a lowercase primary subtag,
+ * optionally with a region (`zh-CN`) when the language needs one.
+ */
+const LANG = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
+
+/** `zh-CN` → `zhCN`: the import binding of a language in index.ts. */
+const binding = (lang) => lang.replace(/-/g, "");
+/** The object key of a language in index.ts: `ru`, `"zh-CN"`. */
+const property = (lang) => (binding(lang) === lang ? lang : JSON.stringify(lang));
 
 /**
  * Strings were extracted from JSX, so they carry HTML entities
@@ -225,7 +233,10 @@ ${templateBody}
 }
 
 const imports = languages
-  .map((lang) => `import ${lang}, { patterns as ${lang}Patterns } from "./${lang}.js";`)
+  .map(
+    (lang) =>
+      `import ${binding(lang)}, { patterns as ${binding(lang)}Patterns } from "./${lang}.js";`,
+  )
   .join("\n");
 
 writeFileSync(
@@ -238,18 +249,20 @@ import type { PatternEntry } from "../patterns.js";
 ${imports}
 
 export const DICTIONARIES = {
-${languages.map((lang) => `  ${lang},`).join("\n")}
+${languages
+  .map((lang) => (binding(lang) === lang ? `  ${lang},` : `  ${property(lang)}: ${binding(lang)},`))
+  .join("\n")}
 } as const satisfies Record<string, Readonly<Record<string, string>>>;
 
 export type DictionaryLocale = keyof typeof DICTIONARIES;
 
 /** Templates with numbers and names, per language (dict/<lang>/patterns.json). */
 export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]>> = {
-${languages.map((lang) => `  ${lang}: ${lang}Patterns,`).join("\n")}
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join("\n")}
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-${languages.map((lang) => `  ${lang}: ${sizes[lang]},`).join("\n")}
+${languages.map((lang) => `  ${property(lang)}: ${sizes[lang]},`).join("\n")}
 };
 `,
   "utf8",

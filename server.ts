@@ -17,7 +17,7 @@ const MAX_TEXT_LENGTH = 200;
 /** Upper bound per language, so the collection cannot grow forever. */
 const MAX_ROWS = 5000;
 
-const locale = z.string().regex(/^[a-z]{2,3}$/);
+const locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/);
 
 const missingRow = z.object({
   locale: z.string(),
@@ -173,12 +173,12 @@ export default async function plugin(bb: BbPluginApi) {
       {
         name: "missing",
         summary: "The most frequent untranslated strings",
-        usage: "bb i18n missing [--locale ru|de] [--limit N] [--json]",
+        usage: "bb i18n missing [--locale ru|de|zh-CN] [--limit N] [--json]",
       },
       {
         name: "clear",
         summary: "Clear the collected strings",
-        usage: "bb i18n clear [--locale ru|de]",
+        usage: "bb i18n clear [--locale ru|de|zh-CN]",
       },
     ],
     async run(argv) {

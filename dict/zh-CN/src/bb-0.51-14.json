@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Failed to unarchive thread.",
+  "zh-CN": "无法取消归档对话。"
+ },
+ {
+  "en": "Forks",
+  "zh-CN": "分叉"
+ },
+ {
+  "en": "Loading threads…",
+  "zh-CN": "正在加载对话…"
+ },
+ {
+  "en": "Never",
+  "zh-CN": "从不"
+ },
+ {
+  "en": "New thread in environment",
+  "zh-CN": "在环境中新建对话"
+ },
+ {
+  "en": "No files match search.",
+  "zh-CN": "没有符合搜索的文件。"
+ },
+ {
+  "en": "No matching threads.",
+  "zh-CN": "没有匹配的对话。"
+ },
+ {
+  "en": "Not created",
+  "zh-CN": "未创建"
+ },
+ {
+  "en": "Notify parent",
+  "zh-CN": "通知父对话"
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "zh-CN": "仅失败、中断和阻塞"
+ },
+ {
+  "en": "Open file in tab",
+  "zh-CN": "在标签页中打开文件"
+ },
+ {
+  "en": "Parent",
+  "zh-CN": "父级"
+ },
+ {
+  "en": "Parent thread",
+  "zh-CN": "父对话"
+ },
+ {
+  "en": "Project",
+  "zh-CN": "项目"
+ },
+ {
+  "en": "Search parent threads",
+  "zh-CN": "搜索父对话"
+ },
+ {
+  "en": "Search threads…",
+  "zh-CN": "搜索对话…"
+ },
+ {
+  "en": "When stuck",
+  "zh-CN": "卡住时"
+ },
+ {
+  "en": "Agent messages",
+  "zh-CN": "智能体消息"
+ },
+ {
+  "en": "File attachment",
+  "zh-CN": "文件附件"
+ },
+ {
+  "en": "Image attachment",
+  "zh-CN": "图片附件"
+ },
+ {
+  "en": "Message",
+  "zh-CN": "消息"
+ },
+ {
+  "en": "Thread table of contents",
+  "zh-CN": "对话目录"
+ },
+ {
+  "en": "Your messages",
+  "zh-CN": "你的消息"
+ },
+ {
+  "en": "Active",
+  "zh-CN": "活跃"
+ },
+ {
+  "en": "All",
+  "zh-CN": "全部"
+ },
+ {
+  "en": "Couldn’t load threads",
+  "zh-CN": "无法加载对话"
+ },
+ {
+  "en": "Created at",
+  "zh-CN": "创建时间"
+ },
+ {
+  "en": "Filter",
+  "zh-CN": "筛选"
+ },
+ {
+  "en": "Filter and sort",
+  "zh-CN": "筛选和排序"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "zh-CN": "请至少保留一个筛选条件"
+ },
+ {
+  "en": "Loading threads",
+  "zh-CN": "正在加载对话"
+ },
+ {
+  "en": "No matching threads",
+  "zh-CN": "没有匹配的对话"
+ },
+ {
+  "en": "No threads",
+  "zh-CN": "没有对话"
+ },
+ {
+  "en": "Open in split",
+  "zh-CN": "在分屏中打开"
+ },
+ {
+  "en": "Relevance",
+  "zh-CN": "相关性"
+ },
+ {
+  "en": "Searching threads",
+  "zh-CN": "正在搜索对话"
+ },
+ {
+  "en": "Show more",
+  "zh-CN": "显示更多"
+ },
+ {
+  "en": "Show more archived threads",
+  "zh-CN": "显示更多已归档的对话"
+ },
+ {
+  "en": "Show more threads",
+  "zh-CN": "显示更多对话"
+ },
+ {
+  "en": "Sort by",
+  "zh-CN": "排序方式"
+ },
+ {
+  "en": "Type at least 2 characters",
+  "zh-CN": "请至少输入 2 个字符"
+ },
+ {
+  "en": "Updated at",
+  "zh-CN": "更新时间"
+ },
+ {
+  "en": "Use Escape to return to commands.",
+  "zh-CN": "按 Esc 返回命令列表。"
+ },
+ {
+  "en": "A sidebar group's active tab must belong to that group",
+  "zh-CN": "侧边栏分组的活动标签页必须属于该分组"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "zh-CN": "侧边栏分屏最多支持 8 个窗格"
+ },
+ {
+  "en": "Close other tabs",
+  "zh-CN": "关闭其他标签页"
+ },
+ {
+  "en": "Close tab",
+  "zh-CN": "关闭标签页"
+ },
+ {
+  "en": "Close tabs to the right",
+  "zh-CN": "关闭右侧标签页"
+ },
+ {
+  "en": "Each sidebar pane must reference one unique tab group",
+  "zh-CN": "每个侧边栏窗格必须引用一个唯一的标签页分组"
+ },
+ {
+  "en": "Group tab here",
+  "zh-CN": "在此分组标签页"
+ },
+ {
+  "en": "Next tab",
+  "zh-CN": "下一个标签页"
+ },
+ {
+  "en": "No file preview content provided.",
+  "zh-CN": "未提供文件预览内容。"
+ },
+ {
+  "en": "Open new tab",
+  "zh-CN": "打开新标签页"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "zh-CN": "在此窗格中打开新标签页"
+ },
+ {
+  "en": "Panel tab",
+  "zh-CN": "面板标签页"
+ },
+ {
+  "en": "Previous tab",
+  "zh-CN": "上一个标签页"
+ },
+ {
+  "en": "Remove split",
+  "zh-CN": "移除分屏"
+ },
+ {
+  "en": "Resize right panel panes",
+  "zh-CN": "调整右侧面板窗格大小"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "zh-CN": "调整右侧面板堆叠窗格的大小"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "zh-CN": "调整对话和右侧面板的大小"
+ },
+ {
+  "en": "Right panel views",
+  "zh-CN": "右侧面板视图"
+ },
+ {
+  "en": "Scroll tabs left",
+  "zh-CN": "向左滚动标签页"
+ },
+ {
+  "en": "Scroll tabs right",
+  "zh-CN": "向右滚动标签页"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "zh-CN": "侧边栏窗格 ID 必须唯一"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "zh-CN": "侧边栏分屏尺寸必须已归一化"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "zh-CN": "侧边栏标签页分组的键必须与其 ID 一致"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "zh-CN": "侧边栏标签页分组必须与窗格一一对应"
+ },
+ {
+  "en": "The focused sidebar pane must exist",
+  "zh-CN": "获得焦点的侧边栏窗格必须存在"
+ },
+ {
+  "en": "This panel view is unavailable.",
+  "zh-CN": "此面板视图不可用。"
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "zh-CN": "主机文件预览目标不完整"
+ },
+ {
+  "en": "Couldn't start terminal",
+  "zh-CN": "无法启动终端"
+ },
+ {
+  "en": "Failed to load terminals.",
+  "zh-CN": "无法加载终端。"
+ },
+ {
+  "en": "Starting terminal",
+  "zh-CN": "正在启动终端"
+ },
+ {
+  "en": "Starting terminal…",
+  "zh-CN": "正在启动终端…"
+ },
+ {
+  "en": "Terminal exited",
+  "zh-CN": "终端已退出"
+ },
+ {
+  "en": "Arrow down",
+  "zh-CN": "下箭头"
+ },
+ {
+  "en": "Arrow left",
+  "zh-CN": "左箭头"
+ },
+ {
+  "en": "Arrow right",
+  "zh-CN": "右箭头"
+ },
+ {
+  "en": "Arrow up",
+  "zh-CN": "上箭头"
+ },
+ {
+  "en": "Close terminal find",
+  "zh-CN": "关闭终端查找"
+ },
+ {
+  "en": "Control for next key",
+  "zh-CN": "下一个键使用 Control"
+ },
+ {
+  "en": "Copy Link",
+  "zh-CN": "复制链接"
+ },
+ {
+  "en": "End of input (Control D)",
+  "zh-CN": "输入结束（Control D）"
+ },
+ {
+  "en": "Failed to copy",
+  "zh-CN": "复制失败"
+ },
+ {
+  "en": "Failed to copy selection",
+  "zh-CN": "无法复制所选内容"
+ },
+ {
+  "en": "Find in terminal",
+  "zh-CN": "在终端中查找"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "zh-CN": "中断（Control C）"
+ },
+ {
+  "en": "Link target",
+  "zh-CN": "链接目标"
+ },
+ {
+  "en": "Match case",
+  "zh-CN": "区分大小写"
+ },
+ {
+  "en": "More terminal keys",
+  "zh-CN": "更多终端按键"
+ },
+ {
+  "en": "No results",
+  "zh-CN": "无结果"
+ },
+ {
+  "en": "Open Link",
+  "zh-CN": "打开链接"
+ },
+ {
+  "en": "Open terminal link?",
+  "zh-CN": "打开终端中的链接？"
+ },
+ {
+  "en": "Paste",
+  "zh-CN": "粘贴"
+ },
+ {
+  "en": "Reconnected",
+  "zh-CN": "已重新连接"
+ },
+ {
+  "en": "Reconnecting…",
+  "zh-CN": "正在重新连接…"
+ },
+ {
+  "en": "Selection copied",
+  "zh-CN": "已复制所选内容"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "zh-CN": "显示或隐藏键盘"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "zh-CN": "重新连接后，部分终端输出不可用"
+ },
+ {
+  "en": "Terminal disconnected",
+  "zh-CN": "终端已断开连接"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "zh-CN": "终端键盘控制"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "zh-CN": "终端输出可能会伪装链接的目标。打开前请检查地址。"
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "zh-CN": "终端收到了无效的服务器消息"
+ },
+ {
+  "en": "Unable to read clipboard. Use your keyboard’s Paste action.",
+  "zh-CN": "无法读取剪贴板。请使用键盘的粘贴操作。"
+ },
+ {
+  "en": "Collapse",
+  "zh-CN": "收起"
+ },
+ {
+  "en": "Couldn't load surrounding context.",
+  "zh-CN": "无法加载周围的上下文。"
+ },
+ {
+  "en": "Expand",
+  "zh-CN": "展开"
+ },
+ {
+  "en": "Expand context",
+  "zh-CN": "展开上下文"
+ },
+ {
+  "en": "Load diff",
+  "zh-CN": "加载差异"
+ },
+ {
+  "en": "Loading context…",
+  "zh-CN": "正在加载上下文…"
+ },
+ {
+  "en": "New",
+  "zh-CN": "新"
+ },
+ {
+  "en": "No diff available.",
+  "zh-CN": "没有可用的差异。"
+ },
+ {
+  "en": "No preview available for this image.",
+  "zh-CN": "此图片没有可用的预览。"
+ },
+ {
+  "en": "Old",
+  "zh-CN": "旧"
+ },
+ {
+  "en": "This file was deleted.",
+  "zh-CN": "此文件已被删除。"
+ },
+ {
+  "en": "→ compare side by side",
+  "zh-CN": "→ 并排比较"
+ },
+ {
+  "en": "→ fix thread opened",
+  "zh-CN": "→ 已打开修复对话"
+ },
+ {
+  "en": "→ rendering first cut",
+  "zh-CN": "→ 正在渲染初剪"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "zh-CN": "1 个插件未运行"
+ },
+ {
+  "en": "12 running",
+  "zh-CN": "12 个运行中"
+ },
+ {
+  "en": "2 prototypes ready",
+  "zh-CN": "2 个原型已就绪"
+ },
+ {
+  "en": "3 prototypes",
+  "zh-CN": "3 个原型"
+ },
+ {
+  "en": "9 open",
+  "zh-CN": "9 个未完成"
+ },
+ {
+  "en": "Add plugin",
+  "zh-CN": "添加插件"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "zh-CN": "添加一个由插件自行打开的页面，不在导航中。"
+ },
+ {
+  "en": "Adds a page to the app sidebar.",
+  "zh-CN": "在应用侧边栏中添加一个页面。"
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "zh-CN": "在对话上下文卡片中添加一行。"
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "zh-CN": "在对话的“信息”标签页中添加一行。"
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "zh-CN": "在对话标题栏下方添加一行。"
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "zh-CN": "在对话上下文卡片中添加一个分区。"
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "zh-CN": "在对话的“信息”标签页中添加一个分区。"
+ },
+ {
+  "en": "Adds an action beside the thread composer.",
+  "zh-CN": "在对话输入框旁添加一个操作。"
+ },
+ {
+  "en": "Adds an action that opens a panel beside a thread.",
+  "zh-CN": "添加一个在对话旁打开面板的操作。"
+ },
+ {
+  "en": "Adds an action that opens a panel beside the New thread screen.",
+  "zh-CN": "添加一个在“新建对话”界面旁打开面板的操作。"
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "zh-CN": "在浏览器标签页的工具栏中添加一个操作。"
+ },
+ {
+  "en": "Adds an action to messages in threads.",
+  "zh-CN": "为对话中的消息添加一个操作。"
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "zh-CN": "在应用侧边栏底部添加一个操作。"
+ },
+ {
+  "en": "Adds an action to thread headers.",
+  "zh-CN": "在对话标题栏中添加一个操作。"
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "zh-CN": "在对话菜单中添加一个操作。"
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "zh-CN": "在侧边栏的每个对话行中添加一个项目。"
+ },
+ {
+  "en": "Adds an item to the composer’s add menu.",
+  "zh-CN": "在输入框的添加菜单中添加一个项目。"
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "zh-CN": "在对话旁的侧轨中添加一个项目。"
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "zh-CN": "添加从应用侧边栏底部展开的内容。"
+ },
+ {
+  "en": "Adds content to the Home page.",
+  "zh-CN": "在主页中添加内容。"
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "zh-CN": "在对话输入框旁添加上下文。"
+ },
+ {
+  "en": "Adds rich-text behavior while composing a message.",
+  "zh-CN": "在撰写消息时添加富文本功能。"
+ },
+ {
+  "en": "All categories",
+  "zh-CN": "所有类别"
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "zh-CN": "另一个插件正在使用此 ID"
+ },
+ {
+  "en": "Audio",
+  "zh-CN": "音频"
+ },
+ {
+  "en": "Author not found.",
+  "zh-CN": "未找到作者。"
+ },
+ {
+  "en": "Available",
+  "zh-CN": "可用"
+ },
+ {
+  "en": "Background service",
+  "zh-CN": "后台服务"
+ },
+ {
+  "en": "Background services",
+  "zh-CN": "后台服务"
+ },
+ {
+  "en": "bb · project",
+  "zh-CN": "bb · 项目"
+ },
+ {
+  "en": "bb · user",
+  "zh-CN": "bb · 用户"
+ },
+ {
+  "en": "bb couldn’t activate",
+  "zh-CN": "bb 无法激活"
+ },
+ {
+  "en": "Browse plugins",
+  "zh-CN": "浏览插件"
+ },
+ {
+  "en": "Built-in",
+  "zh-CN": "内置"
+ },
+ {
+  "en": "Built-in skill",
+  "zh-CN": "内置技能"
+ },
+ {
+  "en": "Bundled with plugin",
+  "zh-CN": "随插件附带"
+ },
+ {
+  "en": "Can draw the sidebar navigation; configured in Appearance.",
+  "zh-CN": "可以绘制侧边栏导航；在“外观”中配置。"
+ },
+ {
+  "en": "Can replace the sidebar thread list; configured in Appearance.",
+  "zh-CN": "可以替换侧边栏对话列表；在“外观”中配置。"
+ },
+ {
+  "en": "Can replace the thread composer; configured in Appearance.",
+  "zh-CN": "可以替换对话输入框；在“外观”中配置。"
+ },
+ {
+  "en": "Capabilities",
+  "zh-CN": "功能"
+ },
+ {
+  "en": "Captions",
+  "zh-CN": "字幕"
+ },
+ {
+  "en": "captions and music added",
+  "zh-CN": "已添加字幕和音乐"
+ },
+ {
+  "en": "Category",
+  "zh-CN": "类别"
+ },
+ {
+  "en": "Checking skill source",
+  "zh-CN": "正在检查技能来源"
+ },
+ {
+  "en": "Checkout flow",
+  "zh-CN": "结账流程"
+ },
+ {
+  "en": "Chief of staff",
+  "zh-CN": "幕僚长"
+ },
+ {
+  "en": "CI pass",
+  "zh-CN": "CI 通过"
+ },
+ {
+  "en": "Clear filter",
+  "zh-CN": "清除筛选"
+ },
+ {
+  "en": "CLI command",
+  "zh-CN": "CLI 命令"
+ },
+ {
+  "en": "collects logs, recent deploys, and failing checks before proposing the smallest fix",
+  "zh-CN": "先收集日志、最近的部署和失败的检查，再提出最小的修复方案"
+ },
+ {
+  "en": "Compatible with your bb and plugin SDK",
+  "zh-CN": "与你的 bb 和插件 SDK 兼容"
+ },
+ {
+  "en": "Copy marketplace link",
+  "zh-CN": "复制插件市场链接"
+ },
+ {
+  "en": "Copy path",
+  "zh-CN": "复制路径"
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "zh-CN": "无法加载插件设置。"
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "zh-CN": "无法打开插件指南"
+ },
+ {
+  "en": "Could not save this setting",
+  "zh-CN": "无法保存此设置"
+ },
+ {
+  "en": "Couldn't load more from skills.sh.",
+  "zh-CN": "无法从 skills.sh 加载更多内容。"
+ },
+ {
+  "en": "Couldn't load plugin.",
+  "zh-CN": "无法加载插件。"
+ },
+ {
+  "en": "Couldn't load plugins.",
+  "zh-CN": "无法加载插件。"
+ },
+ {
+  "en": "Couldn't load skill.",
+  "zh-CN": "无法加载技能。"
+ },
+ {
+  "en": "Couldn't load skills.",
+  "zh-CN": "无法加载技能。"
+ },
+ {
+  "en": "Couldn't load skills.sh.",
+  "zh-CN": "无法加载 skills.sh。"
+ },
+ {
+  "en": "Couldn't load the installed plugin.",
+  "zh-CN": "无法加载已安装的插件。"
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "zh-CN": "无法刷新插件。"
+ },
+ {
+  "en": "Delegate your backlog and get briefed on only what needs you.",
+  "zh-CN": "委派你的待办事项，只听取需要你处理的简报。"
+ },
+ {
+  "en": "Delete skill",
+  "zh-CN": "删除技能"
+ },
+ {
+  "en": "Delete skill?",
+  "zh-CN": "删除技能？"
+ },
+ {
+  "en": "Delivery",
+  "zh-CN": "交付"
+ },
+ {
+  "en": "Deploys",
+  "zh-CN": "部署"
+ },
+ {
+  "en": "Describe a product flow and compare working prototypes side by side.",
+  "zh-CN": "描述一个产品流程，并排比较可运行的原型。"
+ },
+ {
+  "en": "Describe the plugin you want to build…",
+  "zh-CN": "描述你想构建的插件…"
+ },
+ {
+  "en": "Details",
+  "zh-CN": "详情"
+ },
+ {
+  "en": "Details — source, versions",
+  "zh-CN": "详情——来源、版本"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "zh-CN": "详情——来源、版本、范围"
+ },
+ {
+  "en": "Direct install",
+  "zh-CN": "直接安装"
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "zh-CN": "发现适用于 bb 的插件。安装一个，或描述你自己的插件并通过提示词构建它。"
+ },
+ {
+  "en": "Discovered from",
+  "zh-CN": "发现自"
+ },
+ {
+  "en": "Drop in raw clips and let agents assemble a polished first cut.",
+  "zh-CN": "放入原始素材，让智能体剪出精致的初剪。"
+ },
+ {
+  "en": "Enable this plugin to edit its settings.",
+  "zh-CN": "启用此插件后才能编辑其设置。"
+ },
+ {
+  "en": "Enter a finite number",
+  "zh-CN": "请输入一个有限的数字"
+ },
+ {
+  "en": "Examples",
+  "zh-CN": "示例"
+ },
+ {
+  "en": "Explore plugin capabilities",
+  "zh-CN": "探索插件功能"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "zh-CN": "无法复制插件市场链接。"
+ },
+ {
+  "en": "Failed to copy path.",
+  "zh-CN": "无法复制路径。"
+ },
+ {
+  "en": "Failed to delete skill.",
+  "zh-CN": "无法删除技能。"
+ },
+ {
+  "en": "Failed to reload plugin",
+  "zh-CN": "无法重新加载插件"
+ },
+ {
+  "en": "Fewest first",
+  "zh-CN": "最少的在前"
+ },
+ {
+  "en": "File opener",
+  "zh-CN": "文件打开方式"
+ },
+ {
+  "en": "Filter & sort",
+  "zh-CN": "筛选和排序"
+ },
+ {
+  "en": "Filter plugins by category",
+  "zh-CN": "按类别筛选插件"
+ },
+ {
+  "en": "first cut · 00:42",
+  "zh-CN": "初剪 · 00:42"
+ },
+ {
+  "en": "Folder",
+  "zh-CN": "文件夹"
+ },
+ {
+  "en": "Fork",
+  "zh-CN": "分叉"
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "zh-CN": "GitHub 仓库 URL · npm:package[@version] · ./local/path"
+ },
+ {
+  "en": "Homepage section",
+  "zh-CN": "主页分区"
+ },
+ {
+  "en": "Imported",
+  "zh-CN": "已导入"
+ },
+ {
+  "en": "Inbox",
+  "zh-CN": "收件箱"
+ },
+ {
+  "en": "Incident debug",
+  "zh-CN": "事故调试"
+ },
+ {
+  "en": "Included",
+  "zh-CN": "已包含"
+ },
+ {
+  "en": "Included in plugin",
+  "zh-CN": "包含在插件中"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "zh-CN": "内含的插件无法卸载。"
+ },
+ {
+  "en": "Included with",
+  "zh-CN": "包含于"
+ },
+ {
+  "en": "Included with BB",
+  "zh-CN": "随 BB 提供"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "zh-CN": "随 BB 提供；请改为停用此插件。"
+ },
+ {
+  "en": "Install date unavailable",
+  "zh-CN": "安装日期不可用"
+ },
+ {
+  "en": "Install from",
+  "zh-CN": "安装来源"
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "zh-CN": "从 npm、Git 仓库或本地路径安装。"
+ },
+ {
+  "en": "Install from source",
+  "zh-CN": "从来源安装"
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "zh-CN": "安装这个随 BB 附带的插件。"
+ },
+ {
+  "en": "Installs",
+  "zh-CN": "安装量"
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "zh-CN": "来源无效。请检查插件市场中的条目。"
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "zh-CN": "它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。"
+ },
+ {
+  "en": "Kanban board",
+  "zh-CN": "看板"
+ },
+ {
+  "en": "Keep using",
+  "zh-CN": "继续使用"
+ },
+ {
+  "en": "Launch video",
+  "zh-CN": "观看视频"
+ },
+ {
+  "en": "Listed",
+  "zh-CN": "已列出"
+ },
+ {
+  "en": "Listed by",
+  "zh-CN": "上架者"
+ },
+ {
+  "en": "Live dashboard",
+  "zh-CN": "实时仪表板"
+ },
+ {
+  "en": "Loading author",
+  "zh-CN": "正在加载作者"
+ },
+ {
+  "en": "Loading plugin",
+  "zh-CN": "正在加载插件"
+ },
+ {
+  "en": "Loading plugin settings…",
+  "zh-CN": "正在加载插件设置…"
+ },
+ {
+  "en": "Loading plugins",
+  "zh-CN": "正在加载插件"
+ },
+ {
+  "en": "Loading registry skill",
+  "zh-CN": "正在加载注册表技能"
+ },
+ {
+  "en": "Loading skill",
+  "zh-CN": "正在加载技能"
+ },
+ {
+  "en": "Loading skills",
+  "zh-CN": "正在加载技能"
+ },
+ {
+  "en": "Loading skills.sh skills",
+  "zh-CN": "正在加载 skills.sh 技能"
+ },
+ {
+  "en": "Local",
+  "zh-CN": "本地"
+ },
+ {
+  "en": "Marketplace",
+  "zh-CN": "插件市场"
+ },
+ {
+  "en": "Marketplace link copied",
+  "zh-CN": "已复制插件市场链接"
+ },
+ {
+  "en": "More from this author",
+  "zh-CN": "该作者的更多插件"
+ },
+ {
+  "en": "Most first",
+  "zh-CN": "最多的在前"
+ },
+ {
+  "en": "needs you",
+  "zh-CN": "需要你处理"
+ },
+ {
+  "en": "New bb skill",
+  "zh-CN": "新建 bb 技能"
+ },
+ {
+  "en": "New plugin",
+  "zh-CN": "新建插件"
+ },
+ {
+  "en": "Newest first",
+  "zh-CN": "最新的在前"
+ },
+ {
+  "en": "Next slide",
+  "zh-CN": "下一张幻灯片"
+ },
+ {
+  "en": "No categories are available.",
+  "zh-CN": "没有可用的类别。"
+ },
+ {
+  "en": "No editor configured",
+  "zh-CN": "未配置编辑器"
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "zh-CN": "没有符合这些类别筛选条件的插件。"
+ },
+ {
+  "en": "No plugins match these filters.",
+  "zh-CN": "没有符合这些筛选条件的插件。"
+ },
+ {
+  "en": "No plugins match this search.",
+  "zh-CN": "没有符合此搜索的插件。"
+ },
+ {
+  "en": "No skills in your library.",
+  "zh-CN": "你的库中没有技能。"
+ },
+ {
+  "en": "No skills match these filters.",
+  "zh-CN": "没有符合这些筛选条件的技能。"
+ },
+ {
+  "en": "No skills.sh resources available.",
+  "zh-CN": "没有可用的 skills.sh 资源。"
+ },
+ {
+  "en": "Not now",
+  "zh-CN": "暂不"
+ },
+ {
+  "en": "not resolved",
+  "zh-CN": "未解析"
+ },
+ {
+  "en": "not running",
+  "zh-CN": "未运行"
+ },
+ {
+  "en": "npm package",
+  "zh-CN": "npm 包"
+ },
+ {
+  "en": "Oldest first",
+  "zh-CN": "最早的在前"
+ },
+ {
+  "en": "Only SKILL.md can be edited",
+  "zh-CN": "只能编辑 SKILL.md"
+ },
+ {
+  "en": "Open on skills.sh",
+  "zh-CN": "在 skills.sh 上打开"
+ },
+ {
+  "en": "Open PRs",
+  "zh-CN": "未合并的 PR"
+ },
+ {
+  "en": "Open settings",
+  "zh-CN": "打开设置"
+ },
+ {
+  "en": "Open source",
+  "zh-CN": "打开源文件"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "zh-CN": "在插件提供的查看器中打开插件显示的文件。"
+ },
+ {
+  "en": "Opens in a new tab",
+  "zh-CN": "在新标签页中打开"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "zh-CN": "在输入框旁打开插件内容，位置与提及菜单相同。"
+ },
+ {
+  "en": "Opens supported files in a plugin-provided viewer.",
+  "zh-CN": "在插件提供的查看器中打开受支持的文件。"
+ },
+ {
+  "en": "Opens these files in a plugin-provided viewer:",
+  "zh-CN": "在插件提供的查看器中打开以下文件："
+ },
+ {
+  "en": "Opens this plugin's configuration.",
+  "zh-CN": "打开此插件的配置。"
+ },
+ {
+  "en": "Other requirements",
+  "zh-CN": "其他要求"
+ },
+ {
+  "en": "Overview",
+  "zh-CN": "概览"
+ },
+ {
+  "en": "Panel",
+  "zh-CN": "面板"
+ },
+ {
+  "en": "Plugin",
+  "zh-CN": "插件"
+ },
+ {
+  "en": "Plugin categories",
+  "zh-CN": "插件类别"
+ },
+ {
+  "en": "Plugin details",
+  "zh-CN": "插件详情"
+ },
+ {
+  "en": "Plugin examples",
+  "zh-CN": "插件示例"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "zh-CN": "目录中没有“插件指南”。"
+ },
+ {
+  "en": "Plugin not found.",
+  "zh-CN": "未找到插件。"
+ },
+ {
+  "en": "Plugin removal failed",
+  "zh-CN": "移除插件失败"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "zh-CN": "已从 bb 中移除插件"
+ },
+ {
+  "en": "Plugin source",
+  "zh-CN": "插件来源"
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "zh-CN": "卸载插件失败"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "zh-CN": "已卸载插件"
+ },
+ {
+  "en": "Plugin update failed",
+  "zh-CN": "插件更新失败"
+ },
+ {
+  "en": "PR review",
+  "zh-CN": "PR 审阅"
+ },
+ {
+  "en": "Previous slide",
+  "zh-CN": "上一张幻灯片"
+ },
+ {
+  "en": "Prompt mentions",
+  "zh-CN": "提示词提及"
+ },
+ {
+  "en": "Prototyping lab",
+  "zh-CN": "原型实验室"
+ },
+ {
+  "en": "Published",
+  "zh-CN": "发布时间"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "zh-CN": "把团队真正关注的数据放到 bb 主页上。"
+ },
+ {
+  "en": "Queued",
+  "zh-CN": "已排队"
+ },
+ {
+  "en": "Read-only shared skill",
+  "zh-CN": "只读的共享技能"
+ },
+ {
+  "en": "Release notes",
+  "zh-CN": "发布说明"
+ },
+ {
+  "en": "Reloading…",
+  "zh-CN": "正在重新加载…"
+ },
+ {
+  "en": "Remove from bb",
+  "zh-CN": "从 bb 中移除"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "zh-CN": "从 bb 中移除插件？"
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "zh-CN": "在对话中呈现自定义交互。"
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "zh-CN": "呈现应用级的浮动界面内容。"
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "zh-CN": "在对话消息中呈现插件提供的内容。"
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "zh-CN": "在助手消息中呈现这些围栏代码块。"
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "zh-CN": "替换应用中所有位置的差异显示方式。"
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "zh-CN": "替换应用中所有位置的源代码显示方式。"
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "zh-CN": "替换对话旁的对话大纲。"
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "zh-CN": "替换对话标题栏中的对话标题。"
+ },
+ {
+  "en": "reply drafted",
+  "zh-CN": "已起草回复"
+ },
+ {
+  "en": "resolves to commit",
+  "zh-CN": "解析为提交"
+ },
+ {
+  "en": "resolves to tag",
+  "zh-CN": "解析为标签"
+ },
+ {
+  "en": "Resolving the listed source…",
+  "zh-CN": "正在解析列出的来源…"
+ },
+ {
+  "en": "Review",
+  "zh-CN": "审阅"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "zh-CN": "审阅后即可更改范围并更新。"
+ },
+ {
+  "en": "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first",
+  "zh-CN": "审阅 GitHub PR，检查更改的文件，运行针对性测试，并优先返回阻塞性问题"
+ },
+ {
+  "en": "Running",
+  "zh-CN": "运行中"
+ },
+ {
+  "en": "Scheduled",
+  "zh-CN": "已计划"
+ },
+ {
+  "en": "Scheduled jobs",
+  "zh-CN": "计划任务"
+ },
+ {
+  "en": "Search installed plugins",
+  "zh-CN": "搜索已安装的插件"
+ },
+ {
+  "en": "Search plugins",
+  "zh-CN": "搜索插件"
+ },
+ {
+  "en": "Search plugins...",
+  "zh-CN": "搜索插件…"
+ },
+ {
+  "en": "Search skills",
+  "zh-CN": "搜索技能"
+ },
+ {
+  "en": "Select a project…",
+  "zh-CN": "选择项目…"
+ },
+ {
+  "en": "Select…",
+  "zh-CN": "选择…"
+ },
+ {
+  "en": "semver range",
+  "zh-CN": "semver 范围"
+ },
+ {
+  "en": "Service",
+  "zh-CN": "服务"
+ },
+ {
+  "en": "Shared",
+  "zh-CN": "共享"
+ },
+ {
+  "en": "Shared · project",
+  "zh-CN": "共享 · 项目"
+ },
+ {
+  "en": "Shared · user",
+  "zh-CN": "共享 · 用户"
+ },
+ {
+  "en": "Shelf not found.",
+  "zh-CN": "未找到书架。"
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "zh-CN": "打造一个看板，让智能体在工作时移动卡片。"
+ },
+ {
+  "en": "Ships with bb",
+  "zh-CN": "随 bb 提供"
+ },
+ {
+  "en": "Show full description",
+  "zh-CN": "显示完整描述"
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "zh-CN": "在对话输入框上方显示信息。"
+ },
+ {
+  "en": "Skill name",
+  "zh-CN": "技能名称"
+ },
+ {
+  "en": "Skill not found.",
+  "zh-CN": "未找到技能。"
+ },
+ {
+  "en": "Sort",
+  "zh-CN": "排序"
+ },
+ {
+  "en": "Source",
+  "zh-CN": "来源"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "zh-CN": "无权访问来源。请检查仓库权限。"
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "zh-CN": "未找到来源。请检查插件市场中的条目。"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "zh-CN": "来源不可用，请重试。"
+ },
+ {
+  "en": "Start from an example",
+  "zh-CN": "从示例开始"
+ },
+ {
+  "en": "Status",
+  "zh-CN": "状态"
+ },
+ {
+  "en": "Stopped",
+  "zh-CN": "已停止"
+ },
+ {
+  "en": "Succeeded",
+  "zh-CN": "成功"
+ },
+ {
+  "en": "Support inbox",
+  "zh-CN": "支持收件箱"
+ },
+ {
+  "en": "Technical details",
+  "zh-CN": "技术详情"
+ },
+ {
+  "en": "The author catalog is not available.",
+  "zh-CN": "作者目录不可用。"
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "zh-CN": "最近一次搜索失败。页面显示的是已保存的目录结果。"
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "zh-CN": "插件目录不可用。"
+ },
+ {
+  "en": "The plugin search is not available.",
+  "zh-CN": "插件搜索不可用。"
+ },
+ {
+  "en": "The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details.",
+  "zh-CN": "此 bb 主机上安装的插件。可以开启或关闭插件、应用更新，或打开插件查看设置和详情。"
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "zh-CN": "恢复的版本可以继续运行。有兼容的更新时请再试一次。"
+ },
+ {
+  "en": "The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb.",
+  "zh-CN": "此 bb 主机上的技能——你的、提供商的，以及插件附带的。它们适用于你在 bb 中使用的每个智能体。"
+ },
+ {
+  "en": "The source does not include SKILL.md content.",
+  "zh-CN": "来源中不包含 SKILL.md 内容。"
+ },
+ {
+  "en": "The update couldn’t be completed.",
+  "zh-CN": "更新无法完成。"
+ },
+ {
+  "en": "This plugin does not describe itself.",
+  "zh-CN": "此插件没有提供描述。"
+ },
+ {
+  "en": "This plugin is not installed.",
+  "zh-CN": "此插件未安装。"
+ },
+ {
+  "en": "This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed.",
+  "zh-CN": "此插件未运行，因此无法列出其命令、设置、智能体工具、应用界面和对话集成。"
+ },
+ {
+  "en": "This registry skill could not be loaded.",
+  "zh-CN": "无法加载此注册表技能。"
+ },
+ {
+  "en": "This registry skill is no longer available from its source.",
+  "zh-CN": "此注册表技能在其来源中已不可用。"
+ },
+ {
+  "en": "Throughput",
+  "zh-CN": "吞吐量"
+ },
+ {
+  "en": "Todo",
+  "zh-CN": "待办"
+ },
+ {
+  "en": "Trending agent skills from",
+  "zh-CN": "热门智能体技能，来自"
+ },
+ {
+  "en": "Triage user reports into fixes without leaving bb.",
+  "zh-CN": "不离开 bb 就能将用户反馈分拣并修复。"
+ },
+ {
+  "en": "turns merged PRs into concise customer-facing release notes with links and risk notes",
+  "zh-CN": "将已合并的 PR 整理成简洁的面向客户的发布说明，附带链接和风险提示"
+ },
+ {
+  "en": "Type",
+  "zh-CN": "类型"
+ },
+ {
+  "en": "Unavailable for this version of BB.",
+  "zh-CN": "不适用于此版本的 BB。"
+ },
+ {
+  "en": "Uninstall",
+  "zh-CN": "卸载"
+ },
+ {
+  "en": "Uninstall plugin?",
+  "zh-CN": "卸载插件？"
+ },
+ {
+  "en": "Update bb to install this plugin",
+  "zh-CN": "更新 bb 后才能安装此插件"
+ },
+ {
+  "en": "Update blocked",
+  "zh-CN": "更新被阻止"
+ },
+ {
+  "en": "Update failed",
+  "zh-CN": "更新失败"
+ },
+ {
+  "en": "Update needs attention",
+  "zh-CN": "更新需要处理"
+ },
+ {
+  "en": "Update outside the version range",
+  "zh-CN": "更新超出版本范围"
+ },
+ {
+  "en": "Update to",
+  "zh-CN": "更新到"
+ },
+ {
+  "en": "Updates with bb",
+  "zh-CN": "随 bb 更新"
+ },
+ {
+  "en": "User",
+  "zh-CN": "用户"
+ },
+ {
+  "en": "Video",
+  "zh-CN": "视频"
+ },
+ {
+  "en": "Video editor",
+  "zh-CN": "视频编辑器"
+ },
+ {
+  "en": "View all",
+  "zh-CN": "查看全部"
+ },
+ {
+  "en": "View installed plugin",
+  "zh-CN": "查看已安装的插件"
+ },
+ {
+  "en": "View listing",
+  "zh-CN": "查看条目"
+ },
+ {
+  "en": "Waiting for another install to finish. Click to cancel.",
+  "zh-CN": "正在等待另一项安装完成。点击取消。"
+ },
+ {
+  "en": "What you can build with bb plugins",
+  "zh-CN": "你可以用 bb 插件构建什么"
+ },
+ {
+  "en": "Working for you",
+  "zh-CN": "为你工作"
+ },
+ {
+  "en": "Downloaded",
+  "zh-CN": "已下载"
+ },
+ {
+  "en": "Latest unknown",
+  "zh-CN": "最新版本未知"
+ },
+ {
+  "en": "Update in terminal",
+  "zh-CN": "在终端中更新"
+ }
+]

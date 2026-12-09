@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.4.0 (bb 0.51.0)
+
+- New language: Simplified Chinese (`zh-CN`, 简体中文), a full dictionary of
+  about 5,600 strings and all 43 templates, awaiting a native speaker's
+  review. The glossary (`dict/zh-CN/GLOSSARY.md`) fixes the terms, the form
+  of address (你), full-width punctuation and the spacing between Chinese and
+  Latin text.
+- Language codes may carry a region. `zh-CN` serves the Simplified Chinese
+  browser tags (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`); Traditional Chinese
+  (`zh-TW`, `zh-HK`, `zh-Hant`) stays English.
+- A sentence mark the dictionary value lacks is carried over full-width after
+  Chinese text (`。`, `：`, `？`, `！`, `…`).
+- The missing-string collector ignores Chinese text, as it ignores Russian.
+
 ## 0.3.1 (bb 0.51.0)
 
 - German: the dictionary has been reviewed by a native speaker; the

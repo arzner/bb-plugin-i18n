@@ -55,7 +55,7 @@ const locales = [...new Set([values.hero, ...pair])];
 const dictionaries = {};
 const names = {};
 for (const code of locales) {
-  if (!/^[a-z]{2,3}$/.test(code)) throw new Error(`invalid locale: ${code}`);
+  if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(code)) throw new Error(`invalid locale: ${code}`);
   const { default: dictionary } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
@@ -65,7 +65,7 @@ for (const code of locales) {
 // its own imports use .js specifiers for the bundler).
 const localeSource = readFileSync(join(root, "src", "locale.ts"), "utf8");
 for (const code of locales) {
-  names[code] = new RegExp(`^\\s*${code}: "([^"]+)",`, "m").exec(localeSource)?.[1] ?? code;
+  names[code] = new RegExp(`^\\s*"?${code}"?: "([^"]+)",`, "m").exec(localeSource)?.[1] ?? code;
 }
 
 mkdirSync(values.out, { recursive: true });

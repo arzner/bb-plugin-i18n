@@ -17,6 +17,7 @@ you type are never touched.
 |---|---|
 | Русский | full dictionary, ~5650 strings |
 | Deutsch | full dictionary, ~5500 strings |
+| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -39,7 +40,8 @@ bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
 
 Nothing else to set up. By default the language follows your browser
 (`auto`). Change it under **Settings → Plugins → Interface Language**, section
-**Language** (in Russian «Язык · Language», in German „Sprache · Language“):
+**Language** (in Russian «Язык · Language», in German „Sprache · Language“,
+in Chinese “语言 · Language”):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
@@ -180,7 +182,8 @@ placeholders:
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
-  language's categories: Russian `one|few|many`, German `one|other`. The form
+  language's categories: Russian `one|few|many`, German `one|other`; Chinese
+  has only `other`, so a Chinese translation is a single form. The form
   is chosen by `Intl.PluralRules` for the last number in the English text (the
   one the noun follows). A category without its own form uses the last form;
   a single form means no plural.
@@ -202,6 +205,10 @@ alone gives a half-English sentence, so it stays English.
 ### Adding a language
 
 1. Create `dict/<code>/core.json` (`[]` to start) and `dict/<code>/GLOSSARY.md`.
+   The code is a language subtag, with a region when the script matters
+   (`zh-CN`). A regional code serves the browser tags listed for it in
+   `SERVED_TAGS` in `src/locale.ts`: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
+   `zh-Hans`, not Traditional Chinese.
 2. Add the code and its native name to `src/locale.ts` and a message catalog to
    `src/messages.ts`. The catalog's `languageWord` (the word for "Language")
    also titles the settings section, as "<word> · Language"; nothing else

@@ -22,6 +22,17 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["ru_RU"], BOTH)).toBe("ru");
   });
 
+  it("serves Simplified Chinese to Simplified tags only", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN"];
+    for (const tag of ["zh-CN", "zh_CN", "zh", "zh-SG", "zh-Hans", "zh-Hans-CN", "zh-Hans-HK", "zh-CN-u-nu-hanidec"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("zh-CN");
+    }
+    for (const tag of ["zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW", "zh-Hant-CN", "zh-TW-u-nu-hanidec"]) {
+      expect(resolveLocale("auto", [tag, "de"], all), tag).toBe("de");
+    }
+    expect(resolveLocale("auto", ["zh-TW", "en"], all)).toBeNull();
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

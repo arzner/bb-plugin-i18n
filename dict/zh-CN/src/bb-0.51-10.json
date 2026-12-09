@@ -1,0 +1,1598 @@
+[
+ {
+  "en": "Created task",
+  "zh-CN": "已创建任务"
+ },
+ {
+  "en": "Creating task",
+  "zh-CN": "正在创建任务"
+ },
+ {
+  "en": "Edited notebook",
+  "zh-CN": "已编辑笔记本"
+ },
+ {
+  "en": "Editing notebook",
+  "zh-CN": "正在编辑笔记本"
+ },
+ {
+  "en": "Entered plan mode",
+  "zh-CN": "已进入计划模式"
+ },
+ {
+  "en": "Entered worktree",
+  "zh-CN": "已进入工作树"
+ },
+ {
+  "en": "Entering plan mode",
+  "zh-CN": "正在进入计划模式"
+ },
+ {
+  "en": "Entering worktree",
+  "zh-CN": "正在进入工作树"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "zh-CN": "执行设置已更改；已重建 Claude 会话以应用这些设置。"
+ },
+ {
+  "en": "Launched subagent",
+  "zh-CN": "已启动子智能体"
+ },
+ {
+  "en": "Launching subagent",
+  "zh-CN": "正在启动子智能体"
+ },
+ {
+  "en": "Leaving worktree",
+  "zh-CN": "正在离开工作树"
+ },
+ {
+  "en": "Left worktree",
+  "zh-CN": "已离开工作树"
+ },
+ {
+  "en": "Listed agents",
+  "zh-CN": "已列出智能体"
+ },
+ {
+  "en": "Listed directory",
+  "zh-CN": "已列出目录"
+ },
+ {
+  "en": "Listed tasks",
+  "zh-CN": "已列出任务"
+ },
+ {
+  "en": "Listing agents",
+  "zh-CN": "正在列出智能体"
+ },
+ {
+  "en": "Listing directory",
+  "zh-CN": "正在列出目录"
+ },
+ {
+  "en": "Listing tasks",
+  "zh-CN": "正在列出任务"
+ },
+ {
+  "en": "Loaded skill",
+  "zh-CN": "已加载技能"
+ },
+ {
+  "en": "Messaged agent",
+  "zh-CN": "已向智能体发送消息"
+ },
+ {
+  "en": "Messaging agent",
+  "zh-CN": "正在向智能体发送消息"
+ },
+ {
+  "en": "Monitored",
+  "zh-CN": "已监控"
+ },
+ {
+  "en": "Monitoring",
+  "zh-CN": "正在监控"
+ },
+ {
+  "en": "Outside of sandbox",
+  "zh-CN": "在沙箱之外"
+ },
+ {
+  "en": "Presented plan",
+  "zh-CN": "已提交计划"
+ },
+ {
+  "en": "Presenting plan",
+  "zh-CN": "正在提交计划"
+ },
+ {
+  "en": "Ran skill",
+  "zh-CN": "已运行技能"
+ },
+ {
+  "en": "Read shell output",
+  "zh-CN": "已读取 shell 输出"
+ },
+ {
+  "en": "Read task",
+  "zh-CN": "已读取任务"
+ },
+ {
+  "en": "Read task output",
+  "zh-CN": "已读取任务输出"
+ },
+ {
+  "en": "Read todos",
+  "zh-CN": "已读取待办事项"
+ },
+ {
+  "en": "Reading shell output",
+  "zh-CN": "正在读取 shell 输出"
+ },
+ {
+  "en": "Reading task",
+  "zh-CN": "正在读取任务"
+ },
+ {
+  "en": "Reading task output",
+  "zh-CN": "正在读取任务输出"
+ },
+ {
+  "en": "Reading todos",
+  "zh-CN": "正在读取待办事项"
+ },
+ {
+  "en": "Returned structured output",
+  "zh-CN": "已返回结构化输出"
+ },
+ {
+  "en": "Returning structured output",
+  "zh-CN": "正在返回结构化输出"
+ },
+ {
+  "en": "Running background agent",
+  "zh-CN": "正在运行后台智能体"
+ },
+ {
+  "en": "Running background command",
+  "zh-CN": "正在运行后台命令"
+ },
+ {
+  "en": "Running skill",
+  "zh-CN": "正在运行技能"
+ },
+ {
+  "en": "Running workflow",
+  "zh-CN": "正在运行工作流"
+ },
+ {
+  "en": "Scheduled wake-up",
+  "zh-CN": "已安排唤醒"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "zh-CN": "正在安排唤醒"
+ },
+ {
+  "en": "Searched the web",
+  "zh-CN": "已搜索网页"
+ },
+ {
+  "en": "Searched tools",
+  "zh-CN": "已搜索工具"
+ },
+ {
+  "en": "Searching the web",
+  "zh-CN": "正在搜索网页"
+ },
+ {
+  "en": "Searching tools",
+  "zh-CN": "正在搜索工具"
+ },
+ {
+  "en": "Started background command",
+  "zh-CN": "已启动后台命令"
+ },
+ {
+  "en": "Started workflow",
+  "zh-CN": "已启动工作流"
+ },
+ {
+  "en": "Starting background command",
+  "zh-CN": "正在启动后台命令"
+ },
+ {
+  "en": "Starting workflow",
+  "zh-CN": "正在启动工作流"
+ },
+ {
+  "en": "Stopped shell",
+  "zh-CN": "已停止 shell"
+ },
+ {
+  "en": "Stopped task",
+  "zh-CN": "已停止任务"
+ },
+ {
+  "en": "Stopping shell",
+  "zh-CN": "正在停止 shell"
+ },
+ {
+  "en": "Stopping task",
+  "zh-CN": "正在停止任务"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "zh-CN": "此表单使用了 BB 无法显示的字段或约束。"
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "zh-CN": "此链接不是有效的 HTTP 或 HTTPS URL，或缺少其请求标识符。"
+ },
+ {
+  "en": "Updated task",
+  "zh-CN": "已更新任务"
+ },
+ {
+  "en": "Updated todos",
+  "zh-CN": "已更新待办事项"
+ },
+ {
+  "en": "Updating task",
+  "zh-CN": "正在更新任务"
+ },
+ {
+  "en": "Updating todos",
+  "zh-CN": "正在更新待办事项"
+ },
+ {
+  "en": "Value",
+  "zh-CN": "值"
+ },
+ {
+  "en": "Workflow finished",
+  "zh-CN": "工作流已完成"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "zh-CN": "允许 Claude Code 为 bb 对话读写其原生自动记忆。"
+ },
+ {
+  "en": "Approvals in Full Access",
+  "zh-CN": "完全访问下的批准"
+ },
+ {
+  "en": "Claude Artifacts",
+  "zh-CN": "Claude Artifacts"
+ },
+ {
+  "en": "Claude Code memory",
+  "zh-CN": "Claude Code 记忆"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "zh-CN": "Claude Code 沙箱"
+ },
+ {
+  "en": "Claude in Chrome",
+  "zh-CN": "Claude in Chrome"
+ },
+ {
+  "en": "Command descriptions",
+  "zh-CN": "命令描述"
+ },
+ {
+  "en": "Disable 1M context",
+  "zh-CN": "停用 1M 上下文"
+ },
+ {
+  "en": "Disable provider subagents",
+  "zh-CN": "停用提供商子智能体"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "zh-CN": "为 Claude Code 对话停用 1M token 上下文窗口。从下一轮次开始生效。"
+ },
+ {
+  "en": "Disable Workflow tool",
+  "zh-CN": "停用 Workflow 工具"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "zh-CN": "超高推理强度，外加常驻的工作流编排。"
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "zh-CN": "在受支持的 Opus 模型上更快响应，每 token 成本更高。"
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "zh-CN": "为 Claude Code 提供 Artifact 工具，用于读取、发布和编辑 claude.ai 产物。Claude 可能会在不询问的情况下将私有页面发布到 claude.ai。需要在主机上登录 claude.ai。从下一轮次开始生效。"
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "zh-CN": "隐藏 Claude Code 原生的子智能体工具，使智能体通过 bb 进行委派。更改会在下一轮次前重启 Claude，并保留对话内容。"
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "zh-CN": "为 bb 对话隐藏 Claude Code 原生的 Workflow 工具。"
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "zh-CN": "在“接受编辑”和“替我批准”模式下，在 Claude Code 的沙箱中运行 Bash 命令。关闭后将改用 Claude Code 自身的命令批准和沙箱设置。"
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "zh-CN": "在“完全访问”中显示 Claude Code 自身的批准提示：permissions.ask 规则、回答 ask 的 PreToolUse 钩子，以及 Claude Code 内置的安全检查。关闭则批准所有请求，无人值守的对话永远不会等待。从下一轮次开始生效。"
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "zh-CN": "启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。"
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "zh-CN": "用 Claude 对命令的简短描述（而不是命令本身）作为 Bash 命令行的标题。批准提示仍会显示命令。从每个对话的下一条消息开始生效；现有行保留其标题。"
+ },
+ {
+  "en": "Allow",
+  "zh-CN": "允许"
+ },
+ {
+  "en": "Allow for this session",
+  "zh-CN": "本次会话内允许"
+ },
+ {
+  "en": "Clear active Goal",
+  "zh-CN": "清除当前目标"
+ },
+ {
+  "en": "Clear Goal",
+  "zh-CN": "清除目标"
+ },
+ {
+  "en": "Failed to clear Goal.",
+  "zh-CN": "无法清除目标。"
+ },
+ {
+  "en": "Goal blocked",
+  "zh-CN": "目标受阻"
+ },
+ {
+  "en": "Goal paused",
+  "zh-CN": "目标已暂停"
+ },
+ {
+  "en": "Goal usage limited",
+  "zh-CN": "目标受用量限制"
+ },
+ {
+  "en": "High risk",
+  "zh-CN": "高风险"
+ },
+ {
+  "en": "MCP server · tool call approval",
+  "zh-CN": "MCP 服务器 · 工具调用批准"
+ },
+ {
+  "en": "No arguments",
+  "zh-CN": "无参数"
+ },
+ {
+  "en": "No goal objective.",
+  "zh-CN": "未设定目标。"
+ },
+ {
+  "en": "not shown",
+  "zh-CN": "未显示"
+ },
+ {
+  "en": "Requested by MCP server",
+  "zh-CN": "由 MCP 服务器请求"
+ },
+ {
+  "en": "Tool arguments",
+  "zh-CN": "工具参数"
+ },
+ {
+  "en": "Agent finished",
+  "zh-CN": "智能体已完成"
+ },
+ {
+  "en": "Closed agent",
+  "zh-CN": "已关闭智能体"
+ },
+ {
+  "en": "Closing agent",
+  "zh-CN": "正在关闭智能体"
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "zh-CN": "Codex 使用 API 密钥进行身份验证，没有订阅用量限额。"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "zh-CN": "Codex 提供商路由已更改；对话历史已保留。"
+ },
+ {
+  "en": "Generated image",
+  "zh-CN": "已生成图片"
+ },
+ {
+  "en": "Generating image",
+  "zh-CN": "正在生成图片"
+ },
+ {
+  "en": "Ran JavaScript",
+  "zh-CN": "已运行 JavaScript"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "zh-CN": "已请求 macOS 权限"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "zh-CN": "正在请求 macOS 权限"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "zh-CN": "已重置 JavaScript 会话"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "zh-CN": "正在重置 JavaScript 会话"
+ },
+ {
+  "en": "Responded",
+  "zh-CN": "已回复"
+ },
+ {
+  "en": "Responding",
+  "zh-CN": "正在回复"
+ },
+ {
+  "en": "Resumed agent",
+  "zh-CN": "已恢复智能体"
+ },
+ {
+  "en": "Resuming agent",
+  "zh-CN": "正在恢复智能体"
+ },
+ {
+  "en": "Running agent",
+  "zh-CN": "智能体运行中"
+ },
+ {
+  "en": "Running JavaScript",
+  "zh-CN": "正在运行 JavaScript"
+ },
+ {
+  "en": "Spawned agent",
+  "zh-CN": "已创建智能体"
+ },
+ {
+  "en": "Spawning agent",
+  "zh-CN": "正在创建智能体"
+ },
+ {
+  "en": "Spend control",
+  "zh-CN": "支出控制"
+ },
+ {
+  "en": "Waited for agents",
+  "zh-CN": "已等待智能体"
+ },
+ {
+  "en": "Waiting for agents",
+  "zh-CN": "正在等待智能体"
+ },
+ {
+  "en": "Weekly limit",
+  "zh-CN": "每周限额"
+ },
+ {
+  "en": "Writing plan",
+  "zh-CN": "正在编写计划"
+ },
+ {
+  "en": "Wrote plan",
+  "zh-CN": "已编写计划"
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "zh-CN": "允许 Codex 调取已有记忆，并从 bb 对话中生成新记忆。"
+ },
+ {
+  "en": "Answered",
+  "zh-CN": "已回答"
+ },
+ {
+  "en": "Codex memory",
+  "zh-CN": "Codex 记忆"
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "zh-CN": "最高推理强度，外加自动任务委派。"
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "zh-CN": "阻止 Codex 启动自带的子智能体，让智能体通过 bb 委派任务。"
+ },
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "zh-CN": "如果订阅限额的重置时间比这更远，就不安排重试。"
+ },
+ {
+  "en": "Maximum automatic wait",
+  "zh-CN": "最长自动等待时间"
+ },
+ {
+  "en": "Provider overloaded",
+  "zh-CN": "提供商过载"
+ },
+ {
+  "en": "Provider unavailable",
+  "zh-CN": "提供商不可用"
+ },
+ {
+  "en": "Rate limited",
+  "zh-CN": "已触发速率限制"
+ },
+ {
+  "en": "All accounts",
+  "zh-CN": "所有账号"
+ },
+ {
+  "en": "Collapse provider usage",
+  "zh-CN": "收起提供商用量"
+ },
+ {
+  "en": "Couldn’t load usage.",
+  "zh-CN": "无法加载用量。"
+ },
+ {
+  "en": "Couldn’t refresh usage.",
+  "zh-CN": "无法刷新用量。"
+ },
+ {
+  "en": "Couldn’t refresh. Showing last update.",
+  "zh-CN": "刷新失败，显示上次更新的数据。"
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "zh-CN": "自上次更新以来限额已重置。"
+ },
+ {
+  "en": "Loading usage…",
+  "zh-CN": "正在加载用量…"
+ },
+ {
+  "en": "No accounts report usage yet. Configure accounts in the source plugin’s settings.",
+  "zh-CN": "还没有账号报告用量。请在来源插件的设置中配置账号。"
+ },
+ {
+  "en": "No providers report usage limits on this machine.",
+  "zh-CN": "这台机器上没有提供商报告用量限额。"
+ },
+ {
+  "en": "No usage limits reported for this plan.",
+  "zh-CN": "此套餐未报告用量限额。"
+ },
+ {
+  "en": "No usage sources available.",
+  "zh-CN": "没有可用的用量来源。"
+ },
+ {
+  "en": "Provider usage could not be loaded.",
+  "zh-CN": "无法加载提供商用量。"
+ },
+ {
+  "en": "Provider usage refresh failed",
+  "zh-CN": "刷新提供商用量失败"
+ },
+ {
+  "en": "Reload provider usage",
+  "zh-CN": "重新加载提供商用量"
+ },
+ {
+  "en": "Reload usage data",
+  "zh-CN": "重新加载用量数据"
+ },
+ {
+  "en": "Reloading usage data",
+  "zh-CN": "正在重新加载用量数据"
+ },
+ {
+  "en": "Reset time not reported",
+  "zh-CN": "未报告重置时间"
+ },
+ {
+  "en": "Reset time not reported.",
+  "zh-CN": "未报告重置时间。"
+ },
+ {
+  "en": "Resetting now",
+  "zh-CN": "正在重置"
+ },
+ {
+  "en": "Usage",
+  "zh-CN": "用量"
+ },
+ {
+  "en": "Usage limits",
+  "zh-CN": "用量限额"
+ },
+ {
+  "en": "Usage machine",
+  "zh-CN": "用量所在机器"
+ },
+ {
+  "en": "Usage machine:",
+  "zh-CN": "用量所在机器："
+ },
+ {
+  "en": "Usage not provided.",
+  "zh-CN": "未提供用量。"
+ },
+ {
+  "en": "Usage not reported.",
+  "zh-CN": "未报告用量。"
+ },
+ {
+  "en": "Usage provider",
+  "zh-CN": "用量提供商"
+ },
+ {
+  "en": "Usage source",
+  "zh-CN": "用量来源"
+ },
+ {
+  "en": "Usage unavailable.",
+  "zh-CN": "用量不可用。"
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "zh-CN": "你的提供商订阅用量。"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "zh-CN": "无法收集用量。"
+ },
+ {
+  "en": "All activity",
+  "zh-CN": "所有动态"
+ },
+ {
+  "en": "Allow notifications",
+  "zh-CN": "允许通知"
+ },
+ {
+  "en": "Allow notifications on this device to receive thread updates.",
+  "zh-CN": "允许此设备接收通知，以获取对话更新。"
+ },
+ {
+  "en": "Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread.",
+  "zh-CN": "频道设置适用于此 bb 服务器。每个浏览器都需要授权。点击通知即可打开对应对话。"
+ },
+ {
+  "en": "Failed to update notifications",
+  "zh-CN": "无法更新通知"
+ },
+ {
+  "en": "Limited by a parent thread",
+  "zh-CN": "受父对话限制"
+ },
+ {
+  "en": "Limited by an ancestor thread",
+  "zh-CN": "受上级对话限制"
+ },
+ {
+  "en": "Muted",
+  "zh-CN": "静音"
+ },
+ {
+  "en": "Needs input only",
+  "zh-CN": "仅在需要输入时"
+ },
+ {
+  "en": "Notifications allowed. Your system notification settings also apply.",
+  "zh-CN": "已允许通知。系统通知设置同样生效。"
+ },
+ {
+  "en": "Notifications are blocked. Allow them in your browser or system notification settings, then return here.",
+  "zh-CN": "通知已被阻止。请在浏览器或系统的通知设置中允许，然后返回此处。"
+ },
+ {
+  "en": "Notifications unavailable",
+  "zh-CN": "通知不可用"
+ },
+ {
+  "en": "Same as default",
+  "zh-CN": "与默认相同"
+ },
+ {
+  "en": "Send test notification",
+  "zh-CN": "发送测试通知"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "zh-CN": "部分对话受父对话限制"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "zh-CN": "此处无法使用系统通知。请通过 HTTPS 或 localhost 使用受支持的浏览器。"
+ },
+ {
+  "en": "This browser",
+  "zh-CN": "此浏览器"
+ },
+ {
+  "en": "This desktop app",
+  "zh-CN": "此桌面应用"
+ },
+ {
+  "en": "bb notifications are working",
+  "zh-CN": "bb 通知工作正常"
+ },
+ {
+  "en": "Child thread notifications",
+  "zh-CN": "子对话通知"
+ },
+ {
+  "en": "Default notifications",
+  "zh-CN": "默认通知"
+ },
+ {
+  "en": "Desktop notifications",
+  "zh-CN": "桌面通知"
+ },
+ {
+  "en": "Expo push relay URL",
+  "zh-CN": "Expo 推送中继 URL"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "zh-CN": "用于你未单独设置的子对话。对话的级别也会限制其子对话。"
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "zh-CN": "用于你未单独设置的对话。“仅在需要输入时”会跳过已完成的轮次。"
+ },
+ {
+  "en": "Mobile notifications",
+  "zh-CN": "移动端通知"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "zh-CN": "优先通知你正在使用的设备"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "zh-CN": "向你已注册的手机和平板发送推送消息。"
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "zh-CN": "在浏览器中打开 bb 时显示系统通知。每个浏览器都需要通知权限。"
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "zh-CN": "在 bb 桌面应用运行时显示系统通知。"
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "zh-CN": "用于移动端推送的 Expo 推送中继端点。"
+ },
+ {
+  "en": "Web notifications",
+  "zh-CN": "网页通知"
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "zh-CN": "当你在手机、浏览器或桌面应用中使用 bb 时，该类设备会立即收到通知，其他设备在 90 秒后收到，且仅在对话仍未读时才会通知。"
+ },
+ {
+  "en": "Choose when this thread should start. It will use the model and environment selected in the composer.",
+  "zh-CN": "选择此对话的开始时间。它将使用输入框中选定的模型和环境。"
+ },
+ {
+  "en": "Nothing to schedule",
+  "zh-CN": "没有可定时发送的内容"
+ },
+ {
+  "en": "Schedule send",
+  "zh-CN": "定时发送"
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "zh-CN": "将当前草稿安排在你选择的时间发送。"
+ },
+ {
+  "en": "Scheduling…",
+  "zh-CN": "正在安排…"
+ },
+ {
+  "en": "Send later…",
+  "zh-CN": "稍后发送…"
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "zh-CN": "该时间刚刚已过，请另选一个。"
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "zh-CN": "请先输入消息，再选择“稍后发送”。"
+ },
+ {
+  "en": "A secret value cannot be represented safely in a single dotenv assignment.",
+  "zh-CN": "某个机密值无法安全地表示为单个 dotenv 赋值。"
+ },
+ {
+  "en": "Add secrets",
+  "zh-CN": "添加机密"
+ },
+ {
+  "en": "Dotenv files with multiline quoted values cannot be reconciled safely.",
+  "zh-CN": "含多行带引号值的 dotenv 文件无法安全地进行合并。"
+ },
+ {
+  "en": "Every secret must be a non-empty single-line value no larger than 16 KiB.",
+  "zh-CN": "每个机密都必须是非空的单行值，且不超过 16 KiB。"
+ },
+ {
+  "en": "One value cannot be represented safely in a dotenv assignment.",
+  "zh-CN": "有一个值无法安全地表示为 dotenv 赋值。"
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "zh-CN": "机密将直接写入"
+ },
+ {
+  "en": "This secret request is invalid.",
+  "zh-CN": "此机密请求无效。"
+ },
+ {
+  "en": "Add server…",
+  "zh-CN": "添加服务器…"
+ },
+ {
+  "en": "Current server",
+  "zh-CN": "当前服务器"
+ },
+ {
+  "en": "Loading servers",
+  "zh-CN": "正在加载服务器"
+ },
+ {
+  "en": "Plugin returned an unexpected createSideChat response.",
+  "zh-CN": "插件返回了意外的 createSideChat 响应。"
+ },
+ {
+  "en": "Reply in side chat",
+  "zh-CN": "在侧边对话中回复"
+ },
+ {
+  "en": "Replying to",
+  "zh-CN": "回复"
+ },
+ {
+  "en": "Send to main thread",
+  "zh-CN": "发送到主对话"
+ },
+ {
+  "en": "Sent to main thread",
+  "zh-CN": "已发送到主对话"
+ },
+ {
+  "en": "Show full message",
+  "zh-CN": "显示完整消息"
+ },
+ {
+  "en": "Start side chat",
+  "zh-CN": "开始侧边对话"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "zh-CN": "此侧边对话标签页缺少对应对话的引用。"
+ },
+ {
+  "en": "(archived)",
+  "zh-CN": "（已归档）"
+ },
+ {
+  "en": "1 day",
+  "zh-CN": "1 天"
+ },
+ {
+  "en": "1 week",
+  "zh-CN": "1 周"
+ },
+ {
+  "en": "1 year",
+  "zh-CN": "1 年"
+ },
+ {
+  "en": "A BB environment now uses this worktree",
+  "zh-CN": "现在有一个 BB 环境正在使用此工作树"
+ },
+ {
+  "en": "A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately.",
+  "zh-CN": "供智能体存放不属于仓库内容的地方，例如计划、报告以及你不想提交的草稿文件。清空会永久删除这些文件。对话历史和上传的附件单独保存。"
+ },
+ {
+  "en": "Add a persistent machine in Settings → Machines to inspect its storage.",
+  "zh-CN": "在“设置 → 机器”中添加一台常驻机器，即可查看其存储。"
+ },
+ {
+  "en": "After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data.",
+  "zh-CN": "扫描后，删除工作副本已不存在的 ~/.bb-dev 文件夹并停止其服务器。每小时检查一次，已有的开发数据也包括在内。"
+ },
+ {
+  "en": "After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above.",
+  "zh-CN": "在归档中达到此时长后，将其从 bb 的数据库移到由此插件保存的文件中。可在上方的“冷存储”中恢复。"
+ },
+ {
+  "en": "After this long with no activity.",
+  "zh-CN": "无活动达到此时长后。"
+ },
+ {
+  "en": "All files in archived threads",
+  "zh-CN": "已归档对话中的所有文件"
+ },
+ {
+  "en": "All machines",
+  "zh-CN": "所有机器"
+ },
+ {
+  "en": "All online machines",
+  "zh-CN": "所有在线机器"
+ },
+ {
+  "en": "All storage",
+  "zh-CN": "全部存储"
+ },
+ {
+  "en": "Also linked to",
+  "zh-CN": "也关联到"
+ },
+ {
+  "en": "Any time",
+  "zh-CN": "任何时间"
+ },
+ {
+  "en": "Archive inactive threads",
+  "zh-CN": "归档不活跃的对话"
+ },
+ {
+  "en": "Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically.",
+  "zh-CN": "在所有项目中归档、移入冷存储或删除不活跃的对话。更改会自动保存。"
+ },
+ {
+  "en": "Archived thread files deleted",
+  "zh-CN": "已删除已归档对话的文件"
+ },
+ {
+  "en": "Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history.",
+  "zh-CN": "已从 bb 数据库移到文件中的归档对话。恢复后，对话会带着完整历史回到归档中。"
+ },
+ {
+  "en": "Archived-file cleanup started in the background.",
+  "zh-CN": "已在后台开始清理归档文件。"
+ },
+ {
+  "en": "Automatic retention",
+  "zh-CN": "自动保留"
+ },
+ {
+  "en": "Automation targets aren’t protected on their own, so pin the ones you want to keep.",
+  "zh-CN": "自动化的目标对话不会单独受到保护，请将要保留的对话置顶。"
+ },
+ {
+  "en": "Awaiting cleanup",
+  "zh-CN": "等待清理"
+ },
+ {
+  "en": "BB development",
+  "zh-CN": "BB 开发"
+ },
+ {
+  "en": "BB development storage",
+  "zh-CN": "BB 开发存储"
+ },
+ {
+  "en": "BB is retrying the cleanup",
+  "zh-CN": "BB 正在重试清理"
+ },
+ {
+  "en": "BB worktrees",
+  "zh-CN": "BB 工作树"
+ },
+ {
+  "en": "BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files.",
+  "zh-CN": "BB 工作树是 BB 跟踪的受管工作副本。其他工作树是在 BB 之外添加到同一仓库的，例如智能体运行 git worktree add 添加的。在此有来源的项目即使没有工作树也会列出。这些计数与对话文件分开统计。"
+ },
+ {
+  "en": "Checkout cleanup started.",
+  "zh-CN": "已开始清理工作副本。"
+ },
+ {
+  "en": "Checkout no longer exists",
+  "zh-CN": "工作副本已不存在"
+ },
+ {
+  "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",
+  "zh-CN": "BB 尚未删除的已归档对话的工作副本。BB 会持续重试；对于中断的工作副本，当其中没有程序运行且没有未提交的更改时就会删除。"
+ },
+ {
+  "en": "Checks hourly",
+  "zh-CN": "每小时检查"
+ },
+ {
+  "en": "Clean up",
+  "zh-CN": "清理"
+ },
+ {
+  "en": "Cleanup was interrupted. BB removes it once nothing is running in it and it has no uncommitted changes",
+  "zh-CN": "清理被中断。当其中没有程序运行且没有未提交的更改时，BB 会将其删除"
+ },
+ {
+  "en": "Clear all archived thread files?",
+  "zh-CN": "清空所有已归档对话的文件？"
+ },
+ {
+  "en": "Clear archived files",
+  "zh-CN": "清空归档文件"
+ },
+ {
+  "en": "Clear files",
+  "zh-CN": "清空文件"
+ },
+ {
+  "en": "Clear files permanently removes a stopped thread’s stored files, including small files. Conversation history is kept.",
+  "zh-CN": "“清空文件”会永久删除已停止对话所存储的文件，包括小文件。对话历史会保留。"
+ },
+ {
+  "en": "Clear selection",
+  "zh-CN": "清除选择"
+ },
+ {
+  "en": "Cold storage",
+  "zh-CN": "冷存储"
+ },
+ {
+  "en": "Cold storage moves archived threads out of bb’s database into compressed files.",
+  "zh-CN": "冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。"
+ },
+ {
+  "en": "Confirm cleanup",
+  "zh-CN": "确认清理"
+ },
+ {
+  "en": "Copy dev data path",
+  "zh-CN": "复制开发数据路径"
+ },
+ {
+  "en": "Copy source checkout path",
+  "zh-CN": "复制源工作副本路径"
+ },
+ {
+  "en": "Could not check whether the checkout exists",
+  "zh-CN": "无法检查工作副本是否存在"
+ },
+ {
+  "en": "Couldn’t clean up leftover worktrees",
+  "zh-CN": "无法清理残留的工作树"
+ },
+ {
+  "en": "Couldn’t delete archived thread files",
+  "zh-CN": "无法删除已归档对话的文件"
+ },
+ {
+  "en": "Couldn’t delete development data",
+  "zh-CN": "无法删除开发数据"
+ },
+ {
+  "en": "Couldn’t delete large archived files",
+  "zh-CN": "无法删除大型归档文件"
+ },
+ {
+  "en": "Couldn’t delete orphaned files",
+  "zh-CN": "无法删除孤立文件"
+ },
+ {
+  "en": "Couldn’t delete thread files",
+  "zh-CN": "无法删除对话文件"
+ },
+ {
+  "en": "Couldn’t delete thread from cold storage",
+  "zh-CN": "无法从冷存储中删除对话"
+ },
+ {
+  "en": "Couldn’t load cold storage",
+  "zh-CN": "无法加载冷存储"
+ },
+ {
+  "en": "Couldn’t refresh retention settings",
+  "zh-CN": "无法刷新保留设置"
+ },
+ {
+  "en": "Couldn’t remove worktree",
+  "zh-CN": "无法删除工作树"
+ },
+ {
+  "en": "Couldn’t remove worktrees",
+  "zh-CN": "无法删除工作树"
+ },
+ {
+  "en": "Couldn’t restore thread",
+  "zh-CN": "无法恢复对话"
+ },
+ {
+  "en": "Couldn’t save setting",
+  "zh-CN": "无法保存设置"
+ },
+ {
+  "en": "Couldn’t start storage scan",
+  "zh-CN": "无法开始存储扫描"
+ },
+ {
+  "en": "Count",
+  "zh-CN": "数量"
+ },
+ {
+  "en": "Databases, logs, and thread files from local development instances in ~/.bb-dev.",
+  "zh-CN": "~/.bb-dev 中本地开发实例的数据库、日志和对话文件。"
+ },
+ {
+  "en": "Delete archived threads",
+  "zh-CN": "删除已归档的对话"
+ },
+ {
+  "en": "Delete development data when its checkout is removed",
+  "zh-CN": "在工作副本被删除时删除开发数据"
+ },
+ {
+  "en": "Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone.",
+  "zh-CN": "删除不再关联任何对话的文件夹。现有对话及其文件会保留。此操作无法撤销。"
+ },
+ {
+  "en": "Delete large files",
+  "zh-CN": "删除大文件"
+ },
+ {
+  "en": "Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone.",
+  "zh-CN": "删除源工作副本已不存在的开发实例的数据库、日志和对话文件。仍从这些工作副本运行的开发服务器会先被停止。此操作无法撤销。"
+ },
+ {
+  "en": "Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository.",
+  "zh-CN": "删除这些工作副本，包括依赖、构建输出和本地 env 文件等被忽略的文件。分支以及分支上的提交会保留在仓库中。"
+ },
+ {
+  "en": "Delete thread storage on archive",
+  "zh-CN": "归档时删除对话存储"
+ },
+ {
+  "en": "Dev data path",
+  "zh-CN": "开发数据路径"
+ },
+ {
+  "en": "Dev server running at last scan",
+  "zh-CN": "上次扫描时开发服务器正在运行"
+ },
+ {
+  "en": "Development data deleted",
+  "zh-CN": "已删除开发数据"
+ },
+ {
+  "en": "Development instances without a checkout",
+  "zh-CN": "没有工作副本的开发实例"
+ },
+ {
+  "en": "Development storage cleanup started in the background.",
+  "zh-CN": "已在后台开始清理开发存储。"
+ },
+ {
+  "en": "Every linked thread is archived",
+  "zh-CN": "所有关联的对话都已归档"
+ },
+ {
+  "en": "Files left behind by deleted threads. BB cleans these up automatically while idle.",
+  "zh-CN": "已删除的对话遗留的文件。BB 会在空闲时自动清理。"
+ },
+ {
+  "en": "Filter development storage",
+  "zh-CN": "筛选开发存储"
+ },
+ {
+  "en": "Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches.",
+  "zh-CN": "项目中并非由 BB 创建的 Git 工作树，例如智能体用 git worktree add 添加的。删除它们会保留其分支。"
+ },
+ {
+  "en": "It is locked, which usually means a tool or agent still relies on it.",
+  "zh-CN": "它已被锁定，通常表示仍有工具或智能体依赖它。"
+ },
+ {
+  "en": "It is no longer a worktree of this repository",
+  "zh-CN": "它已不再是此仓库的工作树"
+ },
+ {
+  "en": "Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.",
+  "zh-CN": "它上面不属于任何分支或标签的提交将变得不可达，git 会在之后的清理中删除它们。"
+ },
+ {
+  "en": "Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone.",
+  "zh-CN": "其开发服务器正在运行。BB 会先停止它，然后删除其数据库、日志和对话文件。源工作副本会保留。此操作无法撤销。"
+ },
+ {
+  "en": "Its uncommitted and untracked changes are deleted.",
+  "zh-CN": "其未提交和未跟踪的更改将被删除。"
+ },
+ {
+  "en": "Kept because a program is still running in this folder",
+  "zh-CN": "已保留，因为此文件夹中仍有程序在运行"
+ },
+ {
+  "en": "Kept because this machine’s BB can’t check for running programs yet; update BB on this machine",
+  "zh-CN": "已保留，因为这台机器上的 BB 还无法检查运行中的程序；请更新这台机器上的 BB"
+ },
+ {
+  "en": "Large archived files deleted",
+  "zh-CN": "已删除大型归档文件"
+ },
+ {
+  "en": "Large files in archived threads",
+  "zh-CN": "已归档对话中的大文件"
+ },
+ {
+  "en": "Large-file cleanup started in the background.",
+  "zh-CN": "已在后台开始清理大文件。"
+ },
+ {
+  "en": "Left over from a BB environment that was removed",
+  "zh-CN": "已删除的 BB 环境遗留下来的"
+ },
+ {
+  "en": "Leftover worktree cleanup finished",
+  "zh-CN": "残留工作树清理完成"
+ },
+ {
+  "en": "Leftover worktrees",
+  "zh-CN": "残留的工作树"
+ },
+ {
+  "en": "Linked threads",
+  "zh-CN": "关联的对话"
+ },
+ {
+  "en": "Loading storage",
+  "zh-CN": "正在加载存储"
+ },
+ {
+  "en": "Machine storage",
+  "zh-CN": "机器存储"
+ },
+ {
+  "en": "Make sure no agent is still working in them. This can’t be undone.",
+  "zh-CN": "请确保没有智能体仍在其中工作。此操作无法撤销。"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "zh-CN": "将已归档的对话移入冷存储"
+ },
+ {
+  "en": "Moving…",
+  "zh-CN": "正在移动…"
+ },
+ {
+  "en": "No entries in this category.",
+  "zh-CN": "此类别中没有条目。"
+ },
+ {
+  "en": "No machines connected yet",
+  "zh-CN": "尚未连接任何机器"
+ },
+ {
+  "en": "No matching thread in this BB",
+  "zh-CN": "此 BB 中没有匹配的对话"
+ },
+ {
+  "en": "No projects with sources or managed worktrees on this machine.",
+  "zh-CN": "这台机器上没有带来源或受管工作树的项目。"
+ },
+ {
+  "en": "No thread files found in the last scan.",
+  "zh-CN": "上次扫描未发现对话文件。"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "zh-CN": "冷存储中还没有内容。由冷存储策略或 bb storage cold-store 移入的对话会显示在这里。"
+ },
+ {
+  "en": "Nothing moved yet",
+  "zh-CN": "尚未移动任何内容"
+ },
+ {
+  "en": "Online machines",
+  "zh-CN": "在线机器"
+ },
+ {
+  "en": "Open thread",
+  "zh-CN": "打开对话"
+ },
+ {
+  "en": "Orphan cleanup started in the background.",
+  "zh-CN": "已在后台开始清理孤立文件。"
+ },
+ {
+  "en": "Orphaned",
+  "zh-CN": "孤立"
+ },
+ {
+  "en": "Orphaned files deleted",
+  "zh-CN": "已删除孤立文件"
+ },
+ {
+  "en": "Orphaned storage",
+  "zh-CN": "孤立存储"
+ },
+ {
+  "en": "Other instances",
+  "zh-CN": "其他实例"
+ },
+ {
+  "en": "Other worktrees",
+  "zh-CN": "其他工作树"
+ },
+ {
+  "en": "Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped.",
+  "zh-CN": "归档后永久删除文件，已归档的对话也包括在内。对话内容和上传的附件会保留。已置顶的对话会被跳过。"
+ },
+ {
+  "en": "Permanently, after this long in the archive.",
+  "zh-CN": "在归档中达到此时长后永久删除。"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "zh-CN": "已置顶的对话永远不会被归档、移入冷存储或删除。"
+ },
+ {
+  "en": "Project worktree counts on this machine",
+  "zh-CN": "这台机器上各项目的工作树数量"
+ },
+ {
+  "en": "Remove all",
+  "zh-CN": "全部删除"
+ },
+ {
+  "en": "Remove instance",
+  "zh-CN": "删除实例"
+ },
+ {
+  "en": "Remove instances",
+  "zh-CN": "删除实例"
+ },
+ {
+  "en": "Remove orphans",
+  "zh-CN": "删除孤立文件"
+ },
+ {
+  "en": "Remove selected",
+  "zh-CN": "删除所选"
+ },
+ {
+  "en": "Remove worktree",
+  "zh-CN": "删除工作树"
+ },
+ {
+  "en": "Remove worktrees",
+  "zh-CN": "删除工作树"
+ },
+ {
+  "en": "Rescan",
+  "zh-CN": "重新扫描"
+ },
+ {
+  "en": "Rescan machine",
+  "zh-CN": "重新扫描机器"
+ },
+ {
+  "en": "Restore",
+  "zh-CN": "恢复"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "zh-CN": "查看已存储的文件，释放这台机器上的空间。"
+ },
+ {
+  "en": "Scan",
+  "zh-CN": "扫描"
+ },
+ {
+  "en": "Scan all",
+  "zh-CN": "全部扫描"
+ },
+ {
+  "en": "Scan failed:",
+  "zh-CN": "扫描失败："
+ },
+ {
+  "en": "Scan machine",
+  "zh-CN": "扫描机器"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "zh-CN": "扫描这台机器以统计对话文件大小，并找出可以清理的存储。扫描期间不会删除任何内容。"
+ },
+ {
+  "en": "Scanned",
+  "zh-CN": "已扫描"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "zh-CN": "正在后台扫描。较大的目录可能需要几分钟。"
+ },
+ {
+  "en": "Scanning this machine",
+  "zh-CN": "正在扫描这台机器"
+ },
+ {
+  "en": "Scanning…",
+  "zh-CN": "正在扫描…"
+ },
+ {
+  "en": "Search cold storage",
+  "zh-CN": "搜索冷存储"
+ },
+ {
+  "en": "Search titles",
+  "zh-CN": "搜索标题"
+ },
+ {
+  "en": "See what’s taking up space",
+  "zh-CN": "查看占用空间的内容"
+ },
+ {
+  "en": "Show fewer",
+  "zh-CN": "收起"
+ },
+ {
+  "en": "Size",
+  "zh-CN": "大小"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "zh-CN": "无法确定源工作副本"
+ },
+ {
+  "en": "Source checkout path",
+  "zh-CN": "源工作副本路径"
+ },
+ {
+  "en": "Stop and remove",
+  "zh-CN": "停止并删除"
+ },
+ {
+  "en": "Storage & retention",
+  "zh-CN": "存储与保留"
+ },
+ {
+  "en": "Storage breakdown",
+  "zh-CN": "存储明细"
+ },
+ {
+  "en": "Storage by category",
+  "zh-CN": "按类别划分的存储"
+ },
+ {
+  "en": "Storage scan completed",
+  "zh-CN": "存储扫描完成"
+ },
+ {
+  "en": "Storage scan failed",
+  "zh-CN": "存储扫描失败"
+ },
+ {
+  "en": "Storage scan started",
+  "zh-CN": "已开始存储扫描"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "zh-CN": "清理完成前存储已重启。请扫描机器以查看删除了哪些内容"
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "zh-CN": "这样即使历史不断增长，bb 也能保持快速。移出的对话会从归档和搜索中消失；恢复后会带着完整历史回来。"
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "zh-CN": "工作副本将被删除，包括被忽略的文件。其分支会保留。此操作无法撤销。"
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "zh-CN": "首次检查会在一小时内运行。"
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "zh-CN": "此工作树有不在任何分支上的提交"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "zh-CN": "此工作树有未提交的更改"
+ },
+ {
+  "en": "The worktree is locked",
+  "zh-CN": "此工作树已被锁定"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "zh-CN": "当前 BB 正从此实例运行"
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "zh-CN": "这台机器已离线。重新连接后即可扫描和清理。"
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "zh-CN": "已从冷存储中删除对话"
+ },
+ {
+  "en": "Thread files deleted",
+  "zh-CN": "已删除对话文件"
+ },
+ {
+  "en": "Thread restored",
+  "zh-CN": "已恢复对话"
+ },
+ {
+  "en": "Threads using the most storage",
+  "zh-CN": "占用存储最多的对话"
+ },
+ {
+  "en": "Total",
+  "zh-CN": "总计"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "zh-CN": "意外的清理结果"
+ },
+ {
+  "en": "Unidentified sources",
+  "zh-CN": "无法识别的来源"
+ },
+ {
+  "en": "What is thread storage?",
+  "zh-CN": "什么是对话存储？"
+ },
+ {
+  "en": "Worktree removal started.",
+  "zh-CN": "已开始删除工作树。"
+ },
+ {
+  "en": "Worktree removed",
+  "zh-CN": "已删除工作树"
+ },
+ {
+  "en": "Worktrees by project",
+  "zh-CN": "按项目划分的工作树"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "zh-CN": "在 BB 之外创建的工作树"
+ },
+ {
+  "en": "Worktrees removed",
+  "zh-CN": "已删除工作树"
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "zh-CN": "归档多少天后移入冷存储，或 never 表示从不"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "zh-CN": "将冷存储中的对话恢复到 bb"
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "zh-CN": "列出此对话 ID（上一页的最后一个）之后的对话"
+ }
+]

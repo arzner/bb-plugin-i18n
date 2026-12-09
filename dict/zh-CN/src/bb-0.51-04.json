@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Queued message not found",
+  "zh-CN": "未找到排队消息"
+ },
+ {
+  "en": "Quota switch threshold",
+  "zh-CN": "配额切换阈值"
+ },
+ {
+  "en": "Ran ...",
+  "zh-CN": "已运行 …"
+ },
+ {
+  "en": "Ran 12 tests",
+  "zh-CN": "已运行 12 个测试"
+ },
+ {
+  "en": "Ran 48 tests",
+  "zh-CN": "已运行 48 个测试"
+ },
+ {
+  "en": "Ran advisor_review",
+  "zh-CN": "已运行 advisor_review"
+ },
+ {
+  "en": "Ran bb status --json",
+  "zh-CN": "已运行 bb status --json"
+ },
+ {
+  "en": "Ran headroom_status",
+  "zh-CN": "已运行 headroom_status"
+ },
+ {
+  "en": "Ran progressive_skill_used",
+  "zh-CN": "已运行 progressive_skill_used"
+ },
+ {
+  "en": "Ran security_scan",
+  "zh-CN": "已运行 security_scan"
+ },
+ {
+  "en": "Ran tool manage_task",
+  "zh-CN": "已运行工具 manage_task"
+ },
+ {
+  "en": "Ran tool read_file",
+  "zh-CN": "已运行工具 read_file"
+ },
+ {
+  "en": "Ran tool run_command",
+  "zh-CN": "已运行工具 run_command"
+ },
+ {
+  "en": "Ran tool search_web",
+  "zh-CN": "已运行工具 search_web"
+ },
+ {
+  "en": "Ran tool view_file",
+  "zh-CN": "已运行工具 view_file"
+ },
+ {
+  "en": "Re-checked the stack trace",
+  "zh-CN": "已重新检查堆栈跟踪"
+ },
+ {
+  "en": "Re-pair",
+  "zh-CN": "重新配对"
+ },
+ {
+  "en": "Reach this bb at its next address (beta)",
+  "zh-CN": "通过 next 地址访问此 bb（Beta）"
+ },
+ {
+  "en": "Read aloud",
+  "zh-CN": "朗读"
+ },
+ {
+  "en": "Read applyPromo.ts",
+  "zh-CN": "已读取 applyPromo.ts"
+ },
+ {
+  "en": "Read from",
+  "zh-CN": "读取自"
+ },
+ {
+  "en": "Read from a command — never stored by bb",
+  "zh-CN": "从命令读取 — bb 从不存储"
+ },
+ {
+  "en": "Read from a file — never stored by bb",
+  "zh-CN": "从文件读取 — bb 从不存储"
+ },
+ {
+  "en": "Read LIN-482",
+  "zh-CN": "已读取 LIN-482"
+ },
+ {
+  "en": "Read shell",
+  "zh-CN": "读取 shell"
+ },
+ {
+  "en": "Read x",
+  "zh-CN": "已读取 x"
+ },
+ {
+  "en": "Ready to connect devices.",
+  "zh-CN": "已准备好连接设备。"
+ },
+ {
+  "en": "Record shortcut for Archive thread, current shortcut unassigned",
+  "zh-CN": "为“归档对话”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Close focused chat pane, current shortcut Ctrl + Shift + X",
+  "zh-CN": "为“关闭当前聊天窗格”录制快捷键，当前为 Ctrl + Shift + X"
+ },
+ {
+  "en": "Record shortcut for Close panel tab, current shortcut Ctrl + W",
+  "zh-CN": "为“关闭面板标签页”录制快捷键，当前为 Ctrl + W"
+ },
+ {
+  "en": "Record shortcut for Cycle model backward, current shortcut Alt + Shift + M",
+  "zh-CN": "为“上一个模型”录制快捷键，当前为 Alt + Shift + M"
+ },
+ {
+  "en": "Record shortcut for Cycle model forward, current shortcut Alt + M",
+  "zh-CN": "为“下一个模型”录制快捷键，当前为 Alt + M"
+ },
+ {
+  "en": "Record shortcut for Cycle provider backward, current shortcut Alt + Shift + P",
+  "zh-CN": "为“上一个提供商”录制快捷键，当前为 Alt + Shift + P"
+ },
+ {
+  "en": "Record shortcut for Cycle provider forward, current shortcut Alt + P",
+  "zh-CN": "为“下一个提供商”录制快捷键，当前为 Alt + P"
+ },
+ {
+  "en": "Record shortcut for Cycle reasoning effort backward, current shortcut Alt + Shift + T",
+  "zh-CN": "为“降低推理强度”录制快捷键，当前为 Alt + Shift + T"
+ },
+ {
+  "en": "Record shortcut for Cycle reasoning effort forward, current shortcut Alt + T",
+  "zh-CN": "为“提高推理强度”录制快捷键，当前为 Alt + T"
+ },
+ {
+  "en": "Record shortcut for Focus composer, current shortcut Ctrl + Shift + C",
+  "zh-CN": "为“聚焦输入框”录制快捷键，当前为 Ctrl + Shift + C"
+ },
+ {
+  "en": "Record shortcut for Focus location, current shortcut unassigned",
+  "zh-CN": "为“聚焦地址栏”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Focus next chat pane, current shortcut unassigned",
+  "zh-CN": "为“聚焦下一个聊天窗格”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Focus previous chat pane, current shortcut unassigned",
+  "zh-CN": "为“聚焦上一个聊天窗格”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for New panel tab, current shortcut Ctrl + T",
+  "zh-CN": "为“新建面板标签页”录制快捷键，当前为 Ctrl + T"
+ },
+ {
+  "en": "Record shortcut for New thread, current shortcut Ctrl + Shift + O",
+  "zh-CN": "为“新对话”录制快捷键，当前为 Ctrl + Shift + O"
+ },
+ {
+  "en": "Record shortcut for New window, current shortcut unassigned",
+  "zh-CN": "为“新建窗口”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Next thread, current shortcut Ctrl + Shift + ]",
+  "zh-CN": "为“下一个对话”录制快捷键，当前为 Ctrl + Shift + ]"
+ },
+ {
+  "en": "Record shortcut for Open in preferred app, current shortcut Ctrl + O",
+  "zh-CN": "为“在首选应用中打开”录制快捷键，当前为 Ctrl + O"
+ },
+ {
+  "en": "Record shortcut for Open server settings, current shortcut unassigned",
+  "zh-CN": "为“打开服务器设置”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Open settings, current shortcut Ctrl + ,",
+  "zh-CN": "为“打开设置”录制快捷键，当前为 Ctrl + ,"
+ },
+ {
+  "en": "Record shortcut for Open terminal, current shortcut Ctrl + Shift + Enter",
+  "zh-CN": "为“打开终端”录制快捷键，当前为 Ctrl + Shift + Enter"
+ },
+ {
+  "en": "Record shortcut for Previous thread, current shortcut Ctrl + Shift + [",
+  "zh-CN": "为“上一个对话”录制快捷键，当前为 Ctrl + Shift + ["
+ },
+ {
+  "en": "Record shortcut for Quick open file, current shortcut Ctrl + P",
+  "zh-CN": "为“快速打开文件”录制快捷键，当前为 Ctrl + P"
+ },
+ {
+  "en": "Record shortcut for Reload page, current shortcut unassigned",
+  "zh-CN": "为“重新加载页面”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Rename thread, current shortcut unassigned",
+  "zh-CN": "为“重命名对话”录制快捷键，当前未分配"
+ },
+ {
+  "en": "Record shortcut for Search threads, current shortcut Ctrl + K",
+  "zh-CN": "为“搜索对话”录制快捷键，当前为 Ctrl + K"
+ },
+ {
+  "en": "Record shortcut for Toggle diff, current shortcut Ctrl + D",
+  "zh-CN": "为“切换差异视图”录制快捷键，当前为 Ctrl + D"
+ },
+ {
+  "en": "Record shortcut for Toggle focused chat pane size, current shortcut Ctrl + Shift + E",
+  "zh-CN": "为“切换当前聊天窗格大小”录制快捷键，当前为 Ctrl + Shift + E"
+ },
+ {
+  "en": "Record shortcut for Toggle model picker, current shortcut Ctrl + Shift + M",
+  "zh-CN": "为“切换模型选择器”录制快捷键，当前为 Ctrl + Shift + M"
+ },
+ {
+  "en": "Record shortcut for Toggle panel, current shortcut Ctrl + J",
+  "zh-CN": "为“切换面板”录制快捷键，当前为 Ctrl + J"
+ },
+ {
+  "en": "Refactor the auth flow",
+  "zh-CN": "重构认证流程"
+ },
+ {
+  "en": "Refactor the timeline cache",
+  "zh-CN": "重构时间线缓存"
+ },
+ {
+  "en": "Refactor the timeline cache to drop the duplicate fetch.",
+  "zh-CN": "重构时间线缓存以去除重复请求。"
+ },
+ {
+  "en": "Refresh agent usage",
+  "zh-CN": "刷新智能体用量"
+ },
+ {
+  "en": "Refresh BB Community",
+  "zh-CN": "刷新 BB Community"
+ },
+ {
+  "en": "Refresh models",
+  "zh-CN": "刷新模型"
+ },
+ {
+  "en": "Refresh usage",
+  "zh-CN": "刷新用量"
+ },
+ {
+  "en": "Refreshing agent usage",
+  "zh-CN": "正在刷新智能体用量"
+ },
+ {
+  "en": "Refreshing overwrites the edits made outside bb.",
+  "zh-CN": "刷新会覆盖在 bb 之外所做的编辑。"
+ },
+ {
+  "en": "refreshing usage…",
+  "zh-CN": "正在刷新用量…"
+ },
+ {
+  "en": "registered panel + bb tasks CLI",
+  "zh-CN": "已注册面板 + bb tasks CLI"
+ },
+ {
+  "en": "Release",
+  "zh-CN": "发布"
+ },
+ {
+  "en": "Release readiness",
+  "zh-CN": "发布就绪情况"
+ },
+ {
+  "en": "Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes.",
+  "zh-CN": "空闲 30 分钟后释放可恢复的提供商会话。更改最多可能需要五分钟生效。"
+ },
+ {
+  "en": "Reliability",
+  "zh-CN": "可靠性"
+ },
+ {
+  "en": "Reload the plugin. If it still fails, remove it and install it again.",
+  "zh-CN": "重新加载插件。如果仍然失败，请移除后重新安装。"
+ },
+ {
+  "en": "Reload the plugin. If it still fails, restart bb.",
+  "zh-CN": "重新加载插件。如果仍然失败，请重启 bb。"
+ },
+ {
+  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+  "zh-CN": "记住当前语言的词典中尚未收录的界面文字。运行 `bb i18n missing` 查看。"
+ },
+ {
+  "en": "Remote access is off",
+  "zh-CN": "远程访问已关闭"
+ },
+ {
+  "en": "Remote access isn't ready yet.",
+  "zh-CN": "远程访问尚未就绪。"
+ },
+ {
+  "en": "Remote access plugin details",
+  "zh-CN": "“远程访问”插件详情"
+ },
+ {
+  "en": "Remote access turned off",
+  "zh-CN": "远程访问已关闭"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "zh-CN": "远程访问使用你的 bb 账号。登录后，此 bb 会获得一个私有 URL，例如"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "zh-CN": "远程设备当前无法访问此 bb，本地访问不受影响。"
+ },
+ {
+  "en": "Remove bb CLI",
+  "zh-CN": "移除 bb CLI"
+ },
+ {
+  "en": "Remove image.png",
+  "zh-CN": "移除 image.png"
+ },
+ {
+  "en": "Remove Provider usage from footer",
+  "zh-CN": "从页脚移除“提供商用量”"
+ },
+ {
+  "en": "Remove Servers from footer",
+  "zh-CN": "从页脚移除“服务器”"
+ },
+ {
+  "en": "Remove Settings from footer",
+  "zh-CN": "从页脚移除“设置”"
+ },
+ {
+  "en": "Remove the plugin, then install it again from its source.",
+  "zh-CN": "移除插件，然后从其来源重新安装。"
+ },
+ {
+  "en": "Remove this address?",
+  "zh-CN": "移除此地址？"
+ },
+ {
+  "en": "Remove…",
+  "zh-CN": "移除…"
+ },
+ {
+  "en": "Rename section",
+  "zh-CN": "重命名分区"
+ },
+ {
+  "en": "Render workspace HTML visualizations inline in assistant messages.",
+  "zh-CN": "在助手消息中内联渲染工作区的 HTML 可视化内容。"
+ },
+ {
+  "en": "Reopen",
+  "zh-CN": "重新打开"
+ },
+ {
+  "en": "Reorder Mobile apps",
+  "zh-CN": "调整“移动应用”的顺序"
+ },
+ {
+  "en": "Reorder Provider usage",
+  "zh-CN": "调整“提供商用量”的顺序"
+ },
+ {
+  "en": "Reorder Report a bug",
+  "zh-CN": "调整“报告错误”的顺序"
+ },
+ {
+  "en": "Reorder Servers",
+  "zh-CN": "调整“服务器”的顺序"
+ },
+ {
+  "en": "Reorder Settings",
+  "zh-CN": "调整“设置”的顺序"
+ },
+ {
+  "en": "Replace",
+  "zh-CN": "替换"
+ },
+ {
+  "en": "Reply…",
+  "zh-CN": "回复…"
+ },
+ {
+  "en": "Replying to side chat",
+  "zh-CN": "回复侧边对话"
+ },
+ {
+  "en": "Reproduce the null cart",
+  "zh-CN": "复现空购物车问题"
+ },
+ {
+  "en": "Reproduce the null cart in applyPromo.",
+  "zh-CN": "在 applyPromo 中复现 null 购物车问题。"
+ },
+ {
+  "en": "Request user-supplied credentials securely into a dotenv file without exposing their values to the agent.",
+  "zh-CN": "将用户提供的凭据安全地写入 dotenv 文件，而不向智能体暴露其值。"
+ },
+ {
+  "en": "Requested by",
+  "zh-CN": "请求者"
+ },
+ {
+  "en": "Required settings are incomplete.",
+  "zh-CN": "必填设置不完整。"
+ },
+ {
+  "en": "Reset filters",
+  "zh-CN": "重置筛选"
+ },
+ {
+  "en": "Reset shortcut for Archive thread",
+  "zh-CN": "重置“归档对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Close focused chat pane",
+  "zh-CN": "重置“关闭当前聊天窗格”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Close panel tab",
+  "zh-CN": "重置“关闭面板标签页”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle model backward",
+  "zh-CN": "重置“上一个模型”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle model forward",
+  "zh-CN": "重置“下一个模型”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider backward",
+  "zh-CN": "重置“上一个提供商”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider forward",
+  "zh-CN": "重置“下一个提供商”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort backward",
+  "zh-CN": "重置“降低推理强度”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort forward",
+  "zh-CN": "重置“提高推理强度”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Focus composer",
+  "zh-CN": "重置“聚焦输入框”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Focus location",
+  "zh-CN": "重置“聚焦地址栏”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Focus next chat pane",
+  "zh-CN": "重置“聚焦下一个聊天窗格”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Focus previous chat pane",
+  "zh-CN": "重置“聚焦上一个聊天窗格”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for New panel tab",
+  "zh-CN": "重置“新建面板标签页”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for New thread",
+  "zh-CN": "重置“新对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for New window",
+  "zh-CN": "重置“新建窗口”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Next thread",
+  "zh-CN": "重置“下一个对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Open in preferred app",
+  "zh-CN": "重置“在首选应用中打开”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Open server settings",
+  "zh-CN": "重置“打开服务器设置”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Open settings",
+  "zh-CN": "重置“打开设置”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Open terminal",
+  "zh-CN": "重置“打开终端”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Previous thread",
+  "zh-CN": "重置“上一个对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Quick open file",
+  "zh-CN": "重置“快速打开文件”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Reload page",
+  "zh-CN": "重置“重新加载页面”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Rename thread",
+  "zh-CN": "重置“重命名对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Search threads",
+  "zh-CN": "重置“搜索对话”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Toggle diff",
+  "zh-CN": "重置“切换差异视图”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Toggle focused chat pane size",
+  "zh-CN": "重置“切换当前聊天窗格大小”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Toggle model picker",
+  "zh-CN": "重置“切换模型选择器”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Toggle panel",
+  "zh-CN": "重置“切换面板”的快捷键"
+ },
+ {
+  "en": "Reset shortcut for Toggle sidebar",
+  "zh-CN": "重置“切换侧边栏”的快捷键"
+ },
+ {
+  "en": "Restart bb. If the files are still missing, reinstall bb.",
+  "zh-CN": "重启 bb。如果文件仍然缺失，请重新安装 bb。"
+ },
+ {
+  "en": "Restart now",
+  "zh-CN": "立即重启"
+ },
+ {
+  "en": "Results pagination",
+  "zh-CN": "结果分页"
+ },
+ {
+  "en": "Resume automation",
+  "zh-CN": "恢复自动化"
+ },
+ {
+  "en": "Resume company logos",
+  "zh-CN": "恢复公司 Logo 动画"
+ },
+ {
+  "en": "Retrieve relevant durable BB memories or save verified knowledge useful to future threads.",
+  "zh-CN": "检索相关的持久 BB 记忆，或保存对以后的对话有用且经过验证的知识。"
+ },
+ {
+  "en": "Retry loading threads",
+  "zh-CN": "重新加载对话"
+ },
+ {
+  "en": "Reuse environment",
+  "zh-CN": "复用环境"
+ },
+ {
+  "en": "Reuse existing worktree",
+  "zh-CN": "复用现有工作树"
+ },
+ {
+  "en": "Reuse worktree",
+  "zh-CN": "复用工作树"
+ },
+ {
+  "en": "Reusing existing worktree",
+  "zh-CN": "正在复用现有工作树"
+ },
+ {
+  "en": "Review now",
+  "zh-CN": "立即审阅"
+ },
+ {
+  "en": "Review pending",
+  "zh-CN": "审阅待处理"
+ },
+ {
+  "en": "Review requested permissions",
+  "zh-CN": "审阅请求的权限"
+ },
+ {
+  "en": "Review unavailable",
+  "zh-CN": "审阅不可用"
+ },
+ {
+  "en": "Reviewing…",
+  "zh-CN": "正在审阅…"
+ },
+ {
+  "en": "Revoke",
+  "zh-CN": "撤销"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "zh-CN": "撤销不再使用的设备"
+ },
+ {
+  "en": "Ring color",
+  "zh-CN": "圆环颜色"
+ },
+ {
+  "en": "Root threads",
+  "zh-CN": "顶层对话"
+ },
+ {
+  "en": "Rotate",
+  "zh-CN": "轮换"
+ },
+ {
+  "en": "Route Claude Code through CLI-style traffic.",
+  "zh-CN": "让 Claude Code 通过 CLI 风格的流量路由。"
+ },
+ {
+  "en": "rules, hooks that answer \"ask\", and Claude Code's own safety checks.",
+  "zh-CN": "规则、回答“ask”的钩子，以及 Claude Code 自身的安全检查。"
+ },
+ {
+  "en": "Run `claude` on the machine to sign in.",
+  "zh-CN": "在机器上运行 `claude` 登录。"
+ },
+ {
+  "en": "Run `codex` on the machine to sign in.",
+  "zh-CN": "在机器上运行 `codex` 登录。"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Cursor, opencode, omp and more).",
+  "zh-CN": "使用 ACP 智能体运行 bb 对话（支持 Cursor、opencode、omp 等）。"
+ },
+ {
+  "en": "Run bb threads with agy, the Antigravity CLI.",
+  "zh-CN": "使用 Antigravity CLI agy 运行 bb 对话。"
+ },
+ {
+  "en": "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
+  "zh-CN": "将 CLIProxyAPI 作为常驻的 macOS 或 Linux 服务运行，包含 OAuth 账号、提供商、用量和智能体接入。"
+ },
+ {
+  "en": "Run now",
+  "zh-CN": "立即运行"
+ },
+ {
+  "en": "Run once, at startup",
+  "zh-CN": "启动时运行一次"
+ },
+ {
+  "en": "Run started",
+  "zh-CN": "运行已开始"
+ },
+ {
+  "en": "Running advisor_review",
+  "zh-CN": "正在运行 advisor_review"
+ },
+ {
+  "en": "Running bash",
+  "zh-CN": "正在运行 bash"
+ },
+ {
+  "en": "Running tool Read shell",
+  "zh-CN": "正在运行工具 Read shell"
+ },
+ {
+  "en": "Running tool: run_command",
+  "zh-CN": "正在运行工具：run_command"
+ },
+ {
+  "en": "Running tool: schedule",
+  "zh-CN": "正在运行工具：schedule"
+ },
+ {
+  "en": "Running tool: search_web",
+  "zh-CN": "正在运行工具：search_web"
+ },
+ {
+  "en": "Runs",
+  "zh-CN": "运行记录"
+ },
+ {
+  "en": "Runs unavailable.",
+  "zh-CN": "运行记录不可用。"
+ },
+ {
+  "en": "Safer files and updates:",
+  "zh-CN": "更安全的文件和更新："
+ },
+ {
+  "en": "Save anyway",
+  "zh-CN": "仍然保存"
+ },
+ {
+  "en": "Save drafts.",
+  "zh-CN": "保存草稿。"
+ },
+ {
+  "en": "Save multiple servers.",
+  "zh-CN": "保存多个服务器。"
+ },
+ {
+  "en": "Save Prompt",
+  "zh-CN": "保存提示词"
+ },
+ {
+  "en": "Save settings",
+  "zh-CN": "保存设置"
+ },
+ {
+  "en": "Saved as",
+  "zh-CN": "已保存为"
+ },
+ {
+  "en": "Saved prompt",
+  "zh-CN": "已保存的提示词"
+ },
+ {
+  "en": "Saving overwrites the edits made outside bb.",
+  "zh-CN": "保存会覆盖在 bb 之外所做的编辑。"
+ },
+ {
+  "en": "Saving plugin settings failed",
+  "zh-CN": "保存插件设置失败"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "zh-CN": "扫描或输入代码。"
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "zh-CN": "使用 bb 移动应用扫描，或手动输入代码。"
+ },
+ {
+  "en": "scan to open on another device",
+  "zh-CN": "扫描以在其他设备上打开"
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "zh-CN": "使用手机相机扫描。"
+ },
+ {
+  "en": "Schedule",
+  "zh-CN": "计划"
+ },
+ {
+  "en": "Schedule or manage recurring and one-shot BB agent or script automations.",
+  "zh-CN": "计划或管理周期性和一次性的 BB 智能体或脚本自动化。"
+ },
+ {
+  "en": "Script",
+  "zh-CN": "脚本"
+ },
+ {
+  "en": "Script content unavailable.",
+  "zh-CN": "脚本内容不可用。"
+ },
+ {
+  "en": "Script contents",
+  "zh-CN": "脚本内容"
+ },
+ {
+  "en": "Search automations",
+  "zh-CN": "搜索自动化"
+ },
+ {
+  "en": "Search filenames",
+  "zh-CN": "搜索文件名"
+ },
+ {
+  "en": "Search my home directory (max depth 3) for git repositories touched in the last 30 days and import only those projects into bb using the cli",
+  "zh-CN": "在我的主目录中（最大深度 3）搜索过去 30 天内改动过的 Git 仓库，并使用 CLI 仅将这些项目导入 bb"
+ },
+ {
+  "en": "Search threads (Ctrl + K)",
+  "zh-CN": "搜索对话（Ctrl + K）"
+ },
+ {
+  "en": "Search threads options",
+  "zh-CN": "对话搜索选项"
+ },
+ {
+  "en": "Searched for ^[+-]",
+  "zh-CN": "已搜索 ^[+-]"
+ },
+ {
+  "en": "Searched for src=\"[\"^]+",
+  "zh-CN": "已搜索 src=\"[\"^]+"
+ },
+ {
+  "en": "Searched for test",
+  "zh-CN": "已搜索 test"
+ },
+ {
+  "en": "Searched for y",
+  "zh-CN": "已搜索 y"
+ },
+ {
+  "en": "Searching threads...",
+  "zh-CN": "正在搜索对话…"
+ },
+ {
+  "en": "Secondary limit",
+  "zh-CN": "次要限额"
+ },
+ {
+  "en": "Secrets plugin details",
+  "zh-CN": "“机密”插件详情"
+ },
+ {
+  "en": "Security Guidance",
+  "zh-CN": "Security Guidance"
+ },
+ {
+  "en": "Security Guidance plugin details",
+  "zh-CN": "Security Guidance 插件详情"
+ },
+ {
+  "en": "Security Guidance settings",
+  "zh-CN": "Security Guidance 设置"
+ },
+ {
+  "en": "See all",
+  "zh-CN": "查看全部"
+ },
+ {
+  "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
+  "zh-CN": "查看 bb 服务器主机上占用磁盘空间的内容，可按目录逐层查看。"
+ },
+ {
+  "en": "Select all free",
+  "zh-CN": "全选免费"
+ },
+ {
+  "en": "Select all listed",
+  "zh-CN": "全选列出项"
+ },
+ {
+  "en": "Select multiple sidebar threads",
+  "zh-CN": "选择多个侧边栏对话"
+ },
+ {
+  "en": "Select multiple sidebar threads:",
+  "zh-CN": "选择多个侧边栏对话："
+ },
+ {
+  "en": "Selected microphone is unavailable.",
+  "zh-CN": "所选麦克风不可用。"
+ },
+ {
+  "en": "Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update.",
+  "zh-CN": "通过实时连接发送已打开对话的时间线变更，而不是每次更新后重新加载最新窗口。"
+ },
+ {
+  "en": "Sent to Agent",
+  "zh-CN": "已发送给智能体"
+ },
+ {
+  "en": "Sent to the agent just now",
+  "zh-CN": "刚刚发送给智能体"
+ },
+ {
+  "en": "Sentry triage is re-running tests; LIN-482 is verifying.",
+  "zh-CN": "Sentry 分诊正在重新运行测试；LIN-482 正在验证。"
+ },
+ {
+  "en": "Server profiles",
+  "zh-CN": "服务器配置"
+ },
+ {
+  "en": "Server Switcher",
+  "zh-CN": "服务器切换器"
+ },
+ {
+  "en": "Service URL",
+  "zh-CN": "服务 URL"
+ },
+ {
+  "en": "Session Mode: build",
+  "zh-CN": "会话模式：build"
+ },
+ {
+  "en": "Session Mode: Bypass Permissions",
+  "zh-CN": "会话模式：绕过权限"
+ },
+ {
+  "en": "Session Mode: Code",
+  "zh-CN": "会话模式：Code"
+ },
+ {
+  "en": "Set a goal — keep working until the condition is met",
+  "zh-CN": "设定目标 — 持续工作直到满足条件"
+ },
+ {
+  "en": "Set priority…",
+  "zh-CN": "设置优先级…"
+ },
+ {
+  "en": "Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins.",
+  "zh-CN": "设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。"
+ },
+ {
+  "en": "Set up a project on it →",
+  "zh-CN": "在其上设置项目 →"
+ },
+ {
+  "en": "Set up remote access",
+  "zh-CN": "设置远程访问"
+ },
+ {
+  "en": "Set up remote access first, then come back here to get a pairing command that works from anywhere.",
+  "zh-CN": "请先设置远程访问，然后回到这里获取可在任何地方使用的配对命令。"
+ },
+ {
+  "en": "Settings (⌘ ,)",
+  "zh-CN": "设置（⌘ ,）"
+ },
+ {
+  "en": "Settings (Ctrl + ,)",
+  "zh-CN": "设置（Ctrl + ,）"
+ },
+ {
+  "en": "Shared diff and syntax-highlighting code loads only for plugins that use it.",
+  "zh-CN": "共享的差异和语法高亮代码只会为使用它的插件加载。"
+ },
+ {
+  "en": "Shared in-flight promise",
+  "zh-CN": "共享进行中的 Promise"
+ },
+ {
+  "en": "Shared ports",
+  "zh-CN": "共享的端口"
+ },
+ {
+  "en": "Shared ports on the next address",
+  "zh-CN": "next 地址上共享的端口"
+ },
+ {
+  "en": "Ship task delegation",
+  "zh-CN": "发布任务委派功能"
+ },
+ {
+  "en": "Ship the release",
+  "zh-CN": "发布版本"
+ },
+ {
+  "en": "Short TTL cache",
+  "zh-CN": "短 TTL 缓存"
+ },
+ {
+  "en": "Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine.",
+  "zh-CN": "短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。"
+ },
+ {
+  "en": "Should fix",
+  "zh-CN": "建议修复"
+ },
+ {
+  "en": "Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript.",
+  "zh-CN": "在每个对话窗格右上角的卡片中（而不是输入框上方）显示对话的更改、Pull Request 以及父对话和子对话。标题栏按钮可打开或固定它；宽窗格会将其显示在对话记录旁边。"
+ },
+ {
+  "en": "Show again",
+  "zh-CN": "再次显示"
+ },
+ {
+  "en": "Show changes",
+  "zh-CN": "显示更改"
+ },
+ {
+  "en": "Show current context usage",
+  "zh-CN": "显示当前上下文用量"
+ },
+ {
+  "en": "Show diff panel",
+  "zh-CN": "显示差异面板"
+ },
+ {
+  "en": "Show diff panel (⌘ D)",
+  "zh-CN": "显示差异面板（⌘ D）"
+ },
+ {
+  "en": "Show diff panel (Ctrl + D)",
+  "zh-CN": "显示差异面板（Ctrl + D）"
+ },
+ {
+  "en": "Show full diff",
+  "zh-CN": "显示完整差异"
+ },
+ {
+  "en": "Show in sidebar",
+  "zh-CN": "在侧边栏中显示"
+ },
+ {
+  "en": "Show N more",
+  "zh-CN": "再显示 N 个"
+ },
+ {
+  "en": "Show pairing code",
+  "zh-CN": "显示配对码"
+ },
+ {
+  "en": "Show QR for phone",
+  "zh-CN": "显示手机二维码"
+ },
+ {
+  "en": "Show queued messages",
+  "zh-CN": "显示排队消息"
+ },
+ {
+  "en": "Show raw provider events bb does not recognize. Development builds always show these events.",
+  "zh-CN": "显示 bb 无法识别的原始提供商事件。开发版本始终显示这些事件。"
+ },
+ {
+  "en": "Show right panel (⌘ J)",
+  "zh-CN": "显示右侧面板（⌘ J）"
+ },
+ {
+  "en": "Show right panel (Ctrl + J)",
+  "zh-CN": "显示右侧面板（Ctrl + J）"
+ },
+ {
+  "en": "Show session cost, plan usage, and what's contributing to your limits",
+  "zh-CN": "显示会话费用、套餐用量以及占用你限额的内容"
+ },
+ {
+  "en": "Show the branch's GitHub pull request in the Info tab",
+  "zh-CN": "在“信息”标签页中显示该分支的 GitHub Pull Request"
+ },
+ {
+  "en": "Show the chat count next to a project",
+  "zh-CN": "在项目旁显示对话数量"
+ },
+ {
+  "en": "Show the git branch in a row",
+  "zh-CN": "在一行中显示 Git 分支"
+ },
+ {
+  "en": "Show the latest release notes as a compact preview on the Updates page.",
+  "zh-CN": "在“更新”页面以紧凑预览形式显示最新的发布说明。"
+ },
+ {
+  "en": "Show the reviewer's work",
+  "zh-CN": "显示审阅者的工作"
+ },
+ {
+  "en": "Show thread info panel",
+  "zh-CN": "显示对话信息面板"
+ },
+ {
+  "en": "Show unhandled provider events",
+  "zh-CN": "显示未处理的提供商事件"
+ },
+ {
+  "en": "Show which loaded skills are unused and costing context",
+  "zh-CN": "显示哪些已加载的技能未被使用并占用上下文"
+ },
+ {
+  "en": "Showing cached catalog results because the latest search failed.",
+  "zh-CN": "最近一次搜索失败，显示的是缓存的目录结果。"
+ },
+ {
+  "en": "Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer.",
+  "zh-CN": "侧边对话和插件对话的聊天与主对话视图一致：交互、编辑和分叉消息、上下文用量，以及输入框上方的卡片。"
+ },
+ {
+  "en": "Side chat of",
+  "zh-CN": "侧边对话："
+ },
+ {
+  "en": "Side chat of …",
+  "zh-CN": "侧边对话：…"
+ },
+ {
+  "en": "Side chat plugin details",
+  "zh-CN": "“侧边对话”插件详情"
+ },
+ {
+  "en": "Sidebar Collapse",
+  "zh-CN": "Sidebar Collapse"
+ },
+ {
+  "en": "Sidebar Collapse settings",
+  "zh-CN": "Sidebar Collapse 设置"
+ },
+ {
+  "en": "Sidebar display options",
+  "zh-CN": "侧边栏显示选项"
+ },
+ {
+  "en": "Sidebar plugin crashed",
+  "zh-CN": "侧边栏插件崩溃"
+ },
+ {
+  "en": "Sign in again",
+  "zh-CN": "重新登录"
+ },
+ {
+  "en": "Sign in again…",
+  "zh-CN": "重新登录…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "zh-CN": "在 claude.ai 登录，然后粘贴最后一页上的代码。"
+ },
+ {
+  "en": "Sign in to Claude",
+  "zh-CN": "登录 Claude"
+ },
+ {
+  "en": "Sign in to Codex",
+  "zh-CN": "登录 Codex"
+ },
+ {
+  "en": "Sign in to your bb account to use bb connect",
+  "zh-CN": "登录你的 bb 账号以使用 bb connect"
+ },
+ {
+  "en": "Sign in with email",
+  "zh-CN": "使用电子邮件登录"
+ },
+ {
+  "en": "Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use.",
+  "zh-CN": "使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。"
+ },
+ {
+  "en": "Sign-in code copied",
+  "zh-CN": "登录代码已复制"
+ },
+ {
+  "en": "Signed in again to",
+  "zh-CN": "已重新登录到"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "zh-CN": "已登录，正在启动远程访问…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "zh-CN": "已登录，正在开启 bb connect…"
+ },
+ {
+  "en": "Singleton context-management group has no message",
+  "zh-CN": "单例上下文管理组没有消息"
+ },
+ {
+  "en": "Skills options",
+  "zh-CN": "技能选项"
+ },
+ {
+  "en": "Skip notifications for the thread you're viewing",
+  "zh-CN": "正在查看的对话不发送通知"
+ },
+ {
+  "en": "Smart skill index compaction — usage-ranked, budget-capped skill lists.",
+  "zh-CN": "智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。"
+ },
+ {
+  "en": "Snappier UI:",
+  "zh-CN": "更灵敏的界面："
+ },
+ {
+  "en": "Some ticked models are in no catalogue seen here. They will be saved by name only.",
+  "zh-CN": "部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。"
+ },
+ {
+  "en": "Something went wrong. Try again.",
+  "zh-CN": "出了点问题，请重试。"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "zh-CN": "Sonnet 7 天"
+ },
+ {
+  "en": "Sort: Automation name, ascending",
+  "zh-CN": "排序：自动化名称，升序"
+ },
+ {
+  "en": "Sort: Plugin name, ascending",
+  "zh-CN": "排序：插件名称，升序"
+ },
+ {
+  "en": "Source actions",
+  "zh-CN": "源操作"
+ },
+ {
+  "en": "spawn a thread to fix the failing CI on main",
+  "zh-CN": "启动一个对话来修复 main 上失败的 CI"
+ },
+ {
+  "en": "Spawned 1 worker",
+  "zh-CN": "已启动 1 个工作者"
+ },
+ {
+  "en": "Spawned 2 workers",
+  "zh-CN": "已启动 2 个工作者"
+ },
+ {
+  "en": "Spawned a subagent:",
+  "zh-CN": "已启动子智能体："
+ },
+ {
+  "en": "Speak settings",
+  "zh-CN": "朗读设置"
+ },
+ {
+  "en": "Special Case Handling",
+  "zh-CN": "特殊情况处理"
+ },
+ {
+  "en": "Split diff view",
+  "zh-CN": "并排差异视图"
+ },
+ {
+  "en": "Squash merge completed",
+  "zh-CN": "Squash 合并已完成"
+ },
+ {
+  "en": "Squash merge failed",
+  "zh-CN": "Squash 合并失败"
+ },
+ {
+  "en": "Squash merge queued",
+  "zh-CN": "Squash 合并已排队"
+ },
+ {
+  "en": "Squash merge requires a local target branch.",
+  "zh-CN": "Squash 合并需要本地目标分支。"
+ },
+ {
+  "en": "Squash merge requires an existing local target branch.",
+  "zh-CN": "Squash 合并需要已存在的本地目标分支。"
+ },
+ {
+  "en": "Squash merge this branch into the selected merge base.",
+  "zh-CN": "将此分支 Squash 合并到所选的合并基准。"
+ },
+ {
+  "en": "Squash merging",
+  "zh-CN": "正在 Squash 合并"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "zh-CN": "Squash 合并检查不完整；计数可能包含已合并的提交。"
+ },
+ {
+  "en": "Stacked diff view",
+  "zh-CN": "堆叠差异视图"
+ },
+ {
+  "en": "Stale worktrees",
+  "zh-CN": "过时的工作树"
+ },
+ {
+  "en": "Start a corrective turn now, or it will be shared with the agent on your next message.",
+  "zh-CN": "立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。"
+ },
+ {
+  "en": "Start a new conversation",
+  "zh-CN": "开始新对话"
+ },
+ {
+  "en": "Start a new thread",
+  "zh-CN": "开始新对话"
+ },
+ {
+  "en": "Start again",
+  "zh-CN": "重新开始"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "zh-CN": "在此对话中开始全新的上下文"
+ },
+ {
+  "en": "Start on LIN-482",
+  "zh-CN": "开始处理 LIN-482"
+ },
+ {
+  "en": "Starting sign-in…",
+  "zh-CN": "正在开始登录…"
+ },
+ {
+  "en": "Starting terminal...",
+  "zh-CN": "正在启动终端…"
+ },
+ {
+  "en": "Stay in the loop.",
+  "zh-CN": "随时了解最新动态。"
+ },
+ {
+  "en": "Steer current run (Enter)",
+  "zh-CN": "引导当前运行（Enter）"
+ },
+ {
+  "en": "Steer running threads on Enter",
+  "zh-CN": "按 Enter 引导正在运行的对话"
+ },
+ {
+  "en": "Stop and transcribe recording",
+  "zh-CN": "停止并转写录音"
+ },
+ {
+  "en": "Stop. That last message did not land: re-pitch it.",
+  "zh-CN": "停。上一条消息没说到点上：重新阐述一下。"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "zh-CN": "已停止 — 主机守护进程已重启"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "zh-CN": "已停止 — 提供商轮次已停止响应"
+ },
+ {
+  "en": "Stopped manually",
+  "zh-CN": "已手动停止"
+ },
+ {
+  "en": "Stopping run...",
+  "zh-CN": "正在停止运行…"
+ },
+ {
+  "en": "Stopping thread...",
+  "zh-CN": "正在停止对话…"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "zh-CN": "结构化输出重试次数已用尽"
+ },
+ {
+  "en": "Swept 4 active threads",
+  "zh-CN": "已检查 4 个活跃对话"
+ },
+ {
+  "en": "Switch changed files bucket",
+  "zh-CN": "切换已更改文件分组"
+ },
+ {
+  "en": "Switch server",
+  "zh-CN": "切换服务器"
+ },
+ {
+  "en": "Switch to",
+  "zh-CN": "切换到"
+ },
+ {
+  "en": "System error",
+  "zh-CN": "系统错误"
+ },
+ {
+  "en": "System prompt",
+  "zh-CN": "系统提示词"
+ },
+ {
+  "en": "Tasks panel options",
+  "zh-CN": "任务面板选项"
+ },
+ {
+  "en": "Tasks plugin details",
+  "zh-CN": "“任务”插件详情"
+ },
+ {
+  "en": "Tasks Pro",
+  "zh-CN": "Tasks Pro"
+ },
+ {
+  "en": "Tasks Pro panel options",
+  "zh-CN": "Tasks Pro 面板选项"
+ },
+ {
+  "en": "Teach bb to …",
+  "zh-CN": "教 bb …"
+ },
+ {
+  "en": "Teach the user a new skill or concept, within this workspace.",
+  "zh-CN": "在此工作区内教用户一项新技能或新概念。"
+ },
+ {
+  "en": "Team",
+  "zh-CN": "团队"
+ },
+ {
+  "en": "Terminal connection lost; reconnecting...",
+  "zh-CN": "终端连接已断开，正在重新连接…"
+ },
+ {
+  "en": "Terminal reconnected",
+  "zh-CN": "终端已重新连接"
+ },
+ {
+  "en": "Terminal running",
+  "zh-CN": "终端运行中"
+ },
+ {
+  "en": "Terminal starting",
+  "zh-CN": "终端正在启动"
+ },
+ {
+  "en": "Terminals unavailable.",
+  "zh-CN": "终端不可用。"
+ },
+ {
+  "en": "Test & add",
+  "zh-CN": "测试并添加"
+ },
+ {
+  "en": "Texting the Crunch bot, which spawns a bb thread",
+  "zh-CN": "给 Crunch 机器人发消息，它会启动一个 bb 对话"
+ },
+ {
+  "en": "Thank you to",
+  "zh-CN": "感谢"
+ },
+ {
+  "en": "Thank you to the contributors and co-authors outside the core team:",
+  "zh-CN": "感谢核心团队以外的贡献者和共同作者："
+ },
+ {
+  "en": "Thank you to the contributors outside the core team:",
+  "zh-CN": "感谢核心团队以外的贡献者："
+ },
+ {
+  "en": "Thank you to the fourteen contributors and co-authors outside the core team:",
+  "zh-CN": "感谢核心团队以外的十四位贡献者和共同作者："
+ },
+ {
+  "en": "Thanks",
+  "zh-CN": "致谢"
+ },
+ {
+  "en": "That address is already taken. Pick another.",
+  "zh-CN": "该地址已被占用，请换一个。"
+ },
+ {
+  "en": "That code has expired.",
+  "zh-CN": "该代码已过期。"
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "zh-CN": "该代码无效或已过期。"
+ },
+ {
+  "en": "That code was already used.",
+  "zh-CN": "该代码已被使用。"
+ },
+ {
+  "en": "That name is reserved. Pick another.",
+  "zh-CN": "该名称已被保留，请换一个。"
+ },
+ {
+  "en": "The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it.",
+  "zh-CN": "让你保持 GitHub 登录状态的访问令牌，以及你的 bb 登录会话。会话记录包含创建它的 IP 地址和浏览器用户代理。"
+ },
+ {
+  "en": "The advisor found a real problem worth fixing, but not a blocking one.",
+  "zh-CN": "Advisor 发现了一个值得修复的真实问题，但不阻塞。"
+ },
+ {
+  "en": "The advisor found something it thinks must be fixed before this work is finished.",
+  "zh-CN": "Advisor 发现了它认为在完成这项工作前必须修复的问题。"
+ },
+ {
+  "en": "The advisor reviewed this turn and found nothing actionable.",
+  "zh-CN": "Advisor 审阅了本轮，未发现需要处理的问题。"
+ },
+ {
+  "en": "The agent was told this before and did not resolve it.",
+  "zh-CN": "之前已告知过智能体这一点，但它没有解决。"
+ },
+ {
+  "en": "The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us.",
+  "zh-CN": "只有在你附加图片或口述提示词时，应用才会请求相机、麦克风和照片图库权限。这些内容会发送到你的 bb 服务器，不会发送给我们。"
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "zh-CN": "bb account 插件已关闭。"
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "zh-CN": "bb account 插件已关闭。请在“插件”中开启它，然后重试。"
+ },
+ {
+  "en": "The bb apps",
+  "zh-CN": "bb 应用"
+ },
+ {
+  "en": "The Commit button is hidden by default.",
+  "zh-CN": "“提交”按钮默认隐藏。"
+ },
+ {
+  "en": "The composer is ready sooner:",
+  "zh-CN": "输入框更快就绪："
+ },
+ {
+  "en": "The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere.",
+  "zh-CN": "Connect 插件已停用，因此远程访问已关闭。请启用它，然后回到这里获取可在任何地方使用的配对命令。"
+ },
+ {
+  "en": "The gang's all here",
+  "zh-CN": "大家都到齐了"
+ },
+ {
+  "en": "The gate refused this bb's credential",
+  "zh-CN": "网关拒绝了此 bb 的凭据"
+ },
+ {
+  "en": "The IDE that builds itself",
+  "zh-CN": "能构建自身的 IDE"
+ },
+ {
+  "en": "The iOS app keeps this on the device:",
+  "zh-CN": "iOS 应用会在设备上保存以下内容："
+ },
+ {
+  "en": "The iOS app sends no analytics, no telemetry, and no crash reports to us.",
+  "zh-CN": "iOS 应用不会向我们发送任何分析数据、遥测数据或崩溃报告。"
+ },
+ {
+  "en": "The new version",
+  "zh-CN": "新版本"
+ },
+ {
+  "en": "The plugin is marked &ldquo;Update failed&rdquo; in the installed list until an update succeeds.",
+  "zh-CN": "在更新成功之前，该插件在已安装列表中会被标记为“更新失败”。"
+ },
+ {
+  "en": "The plugin, its installed files, and its settings, secrets, and schedules are removed from this BB host.",
+  "zh-CN": "该插件、其已安装的文件，以及其设置、机密和计划将从此 BB 主机中移除。"
+ },
+ {
+  "en": "The plugin's files are missing.",
+  "zh-CN": "插件的文件缺失。"
+ },
+ {
+  "en": "The review did not run, so nothing was checked. This is not an approval.",
+  "zh-CN": "审阅未运行，因此未检查任何内容。这不算批准。"
+ },
+ {
+  "en": "The reviewer thread for this review is no longer available.",
+  "zh-CN": "此审阅的审阅者对话已不可用。"
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "zh-CN": "无法读取已存储的自动化配置。"
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "zh-CN": "无法读取已存储的配置。"
+ },
+ {
+  "en": "The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a `bb ayu` colour lookup.",
+  "zh-CN": "三款 ayu 主题（Light、Dark、Mirage），附带配色浏览面板和 `bb ayu` 颜色查询。"
+ },
+ {
+  "en": "The timeline stays at the bottom:",
+  "zh-CN": "时间线保持在底部："
+ },
+ {
+  "en": "The user overruled or accepted the latest finding. Advisor did not verify a fix.",
+  "zh-CN": "用户否决或接受了最新的发现。Advisor 未验证修复。"
+ },
+ {
+  "en": "These are on for early adopters. Turn on",
+  "zh-CN": "这些已为早期用户开启。开启"
+ },
+ {
+  "en": "Thinking...",
+  "zh-CN": "思考中…"
+ },
+ {
+  "en": "third-party marketplace",
+  "zh-CN": "第三方市场"
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "zh-CN": "此 bb 已退出你的 bb 账号，因此无法配对手机。"
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "zh-CN": "此 bb 已退出登录。打开“管理”进行登录，然后重试。"
+ }
+]

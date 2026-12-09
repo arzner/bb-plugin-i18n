@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "List threads in cold storage, newest first",
+  "zh-CN": "列出冷存储中的对话，最新的在前"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "zh-CN": "将已归档的对话移入冷存储：写入文件并从 bb 的数据库中删除"
+ },
+ {
+  "en": "Only this project ID",
+  "zh-CN": "仅限此项目 ID"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "zh-CN": "仅限标题包含此文本的对话"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "zh-CN": "永久删除冷存储中的对话"
+ },
+ {
+  "en": "· forwards to",
+  "zh-CN": "· 转发到"
+ },
+ {
+  "en": "Approve this machine",
+  "zh-CN": "批准这台机器"
+ },
+ {
+  "en": "Checking the address…",
+  "zh-CN": "正在检查地址…"
+ },
+ {
+  "en": "Connect Tailscale",
+  "zh-CN": "连接 Tailscale"
+ },
+ {
+  "en": "Copy address",
+  "zh-CN": "复制地址"
+ },
+ {
+  "en": "Couldn't read Tailscale",
+  "zh-CN": "无法读取 Tailscale"
+ },
+ {
+  "en": "Couldn't remove the Tailscale Serve mapping",
+  "zh-CN": "无法删除 Tailscale Serve 映射"
+ },
+ {
+  "en": "Couldn't set up Tailscale Serve",
+  "zh-CN": "无法设置 Tailscale Serve"
+ },
+ {
+  "en": "Download Tailscale",
+  "zh-CN": "下载 Tailscale"
+ },
+ {
+  "en": "Failed to load Tailscale status:",
+  "zh-CN": "无法加载 Tailscale 状态："
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "zh-CN": "为 bb 提供你 tailnet 中的私有 HTTPS 地址。"
+ },
+ {
+  "en": "Install Tailscale",
+  "zh-CN": "安装 Tailscale"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "zh-CN": "在运行此 bb 服务器的机器上安装 Tailscale，然后登录。"
+ },
+ {
+  "en": "Not set up",
+  "zh-CN": "未设置"
+ },
+ {
+  "en": "Open DNS settings",
+  "zh-CN": "打开 DNS 设置"
+ },
+ {
+  "en": "Open machines",
+  "zh-CN": "打开机器列表"
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "zh-CN": "在互联网上公开（Funnel 已开启）"
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "zh-CN": "可在你的 tailnet 中访问"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "zh-CN": "指向另一个 bb 服务器"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "zh-CN": "正在删除 bb 的 Tailscale Serve 映射…"
+ },
+ {
+  "en": "Serve ports are in use",
+  "zh-CN": "Serve 端口已被占用"
+ },
+ {
+  "en": "Set up by bb",
+  "zh-CN": "由 bb 设置"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "zh-CN": "在 bb 之外设置，因此 bb 不会删除它"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "zh-CN": "已设置，但尚未响应"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "zh-CN": "正在设置 Tailscale Serve…"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "zh-CN": "登录 Tailscale"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "zh-CN": "在运行此 bb 服务器的机器上登录 Tailscale。"
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "zh-CN": "bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "zh-CN": "Tailscale 需要 HTTPS 证书才能通过 https:// 地址提供 bb。证书在同一 DNS 设置中开启。"
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "zh-CN": "Tailscale 需要 MagicDNS 才能为这台机器分配 ts.net 名称。"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "zh-CN": "Tailscale Serve 已设置，但该地址尚未响应"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "zh-CN": "Tailscale Serve 已设置，但该地址指向另一个 bb 服务器"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "zh-CN": "已删除 Tailscale Serve 映射"
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "zh-CN": "这台机器正在等待你的 tailnet 批准。"
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "zh-CN": "开启 HTTPS 证书"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "zh-CN": "开启 MagicDNS"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "zh-CN": "意外的状态数据。"
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "zh-CN": "在此服务器所在的机器上安装 Tailscale，即可通过 tailnet 访问 bb"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "zh-CN": "删除 bb 创建的 Tailscale Serve 映射"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "zh-CN": "在“设置 → Tailscale”中为 bb 设置 Tailscale Serve，或运行 bb tailscale setup"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "zh-CN": "为此 bb 设置 Tailscale Serve（端口 443；若 443 被占用则使用 bb 自己的端口）"
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "zh-CN": "显示 Tailscale Serve 是否能访问此 bb 及其地址"
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "zh-CN": "使用此服务器的私有 tailnet 地址（Tailscale Serve）。各机器必须在同一个 tailnet 中。"
+ },
+ {
+  "en": "· attached",
+  "zh-CN": "· 已关联"
+ },
+ {
+  "en": "(current)",
+  "zh-CN": "（当前）"
+ },
+ {
+  "en": "(unavailable)",
+  "zh-CN": "（不可用）"
+ },
+ {
+  "en": "1 open task",
+  "zh-CN": "1 个未完成任务"
+ },
+ {
+  "en": "Activity",
+  "zh-CN": "动态"
+ },
+ {
+  "en": "Add a description… rich text: headings, lists, code, checkboxes, @mentions",
+  "zh-CN": "添加描述… 富文本：标题、列表、代码、复选框、@提及"
+ },
+ {
+  "en": "Add a preset…",
+  "zh-CN": "添加预设…"
+ },
+ {
+  "en": "Add label",
+  "zh-CN": "添加标签"
+ },
+ {
+  "en": "Add labels…",
+  "zh-CN": "添加标签…"
+ },
+ {
+  "en": "Add reaction",
+  "zh-CN": "添加回应"
+ },
+ {
+  "en": "Add sub-task",
+  "zh-CN": "添加子任务"
+ },
+ {
+  "en": "Agent presets",
+  "zh-CN": "智能体预设"
+ },
+ {
+  "en": "Agent starting",
+  "zh-CN": "智能体启动中"
+ },
+ {
+  "en": "Agent threads",
+  "zh-CN": "智能体对话"
+ },
+ {
+  "en": "Agent working",
+  "zh-CN": "智能体工作中"
+ },
+ {
+  "en": "All tasks",
+  "zh-CN": "所有任务"
+ },
+ {
+  "en": "Attach file",
+  "zh-CN": "附加文件"
+ },
+ {
+  "en": "Attachment counts and starting or working agent threads of top-level tasks, in one project or all projects. Tasks with neither are omitted.",
+  "zh-CN": "顶层任务的附件数量，以及正在启动或工作中的智能体对话，范围为一个项目或所有项目。两者都没有的任务会被省略。"
+ },
+ {
+  "en": "Back (Esc)",
+  "zh-CN": "返回（Esc）"
+ },
+ {
+  "en": "Backlog",
+  "zh-CN": "待规划"
+ },
+ {
+  "en": "Base branch",
+  "zh-CN": "基准分支"
+ },
+ {
+  "en": "Board",
+  "zh-CN": "看板"
+ },
+ {
+  "en": "Bold",
+  "zh-CN": "粗体"
+ },
+ {
+  "en": "Bullet list",
+  "zh-CN": "项目符号列表"
+ },
+ {
+  "en": "Canceled",
+  "zh-CN": "已取消"
+ },
+ {
+  "en": "Change status",
+  "zh-CN": "更改状态"
+ },
+ {
+  "en": "Change status…",
+  "zh-CN": "更改状态…"
+ },
+ {
+  "en": "Checking what the folder contains…",
+  "zh-CN": "正在检查文件夹内容…"
+ },
+ {
+  "en": "Checklist",
+  "zh-CN": "清单"
+ },
+ {
+  "en": "Choose dispatch preset",
+  "zh-CN": "选择派发预设"
+ },
+ {
+  "en": "Clear filters",
+  "zh-CN": "清除筛选"
+ },
+ {
+  "en": "Code block",
+  "zh-CN": "代码块"
+ },
+ {
+  "en": "Color",
+  "zh-CN": "颜色"
+ },
+ {
+  "en": "Comment body cannot be empty",
+  "zh-CN": "评论内容不能为空"
+ },
+ {
+  "en": "Couldn't check this thread's pull request",
+  "zh-CN": "无法检查此对话的 Pull Request"
+ },
+ {
+  "en": "Couldn't load tasks",
+  "zh-CN": "无法加载任务"
+ },
+ {
+  "en": "Couldn't load this task",
+  "zh-CN": "无法加载此任务"
+ },
+ {
+  "en": "Create “",
+  "zh-CN": "创建“"
+ },
+ {
+  "en": "Create a project first — labels are project-scoped.",
+  "zh-CN": "请先创建项目——标签按项目划分。"
+ },
+ {
+  "en": "Create a project to start tracking tasks and dispatching work to agents.",
+  "zh-CN": "创建项目，开始跟踪任务并将工作派发给智能体。"
+ },
+ {
+  "en": "Create a task with a title, description, attributes, and attachments.",
+  "zh-CN": "创建包含标题、描述、属性和附件的任务。"
+ },
+ {
+  "en": "Create more",
+  "zh-CN": "继续创建"
+ },
+ {
+  "en": "Create preset",
+  "zh-CN": "创建预设"
+ },
+ {
+  "en": "Create project",
+  "zh-CN": "创建项目"
+ },
+ {
+  "en": "Create task",
+  "zh-CN": "创建任务"
+ },
+ {
+  "en": "Create the first task to start tracking work.",
+  "zh-CN": "创建第一个任务，开始跟踪工作。"
+ },
+ {
+  "en": "Default machine",
+  "zh-CN": "默认机器"
+ },
+ {
+  "en": "Delete folder",
+  "zh-CN": "删除文件夹"
+ },
+ {
+  "en": "Delete label",
+  "zh-CN": "删除标签"
+ },
+ {
+  "en": "Description — rich text, round-trips as markdown for agents",
+  "zh-CN": "描述——富文本，以 Markdown 形式传给智能体"
+ },
+ {
+  "en": "Detach",
+  "zh-CN": "解除关联"
+ },
+ {
+  "en": "Detach from task",
+  "zh-CN": "从任务解除关联"
+ },
+ {
+  "en": "Detach thread?",
+  "zh-CN": "解除对话关联？"
+ },
+ {
+  "en": "Discard draft",
+  "zh-CN": "放弃草稿"
+ },
+ {
+  "en": "Dispatch a task to an agent preset and it will show up here while it runs.",
+  "zh-CN": "用智能体预设派发任务后，它在运行期间会显示在这里。"
+ },
+ {
+  "en": "Dispatch target",
+  "zh-CN": "派发目标"
+ },
+ {
+  "en": "Dispatch with preset",
+  "zh-CN": "使用预设派发"
+ },
+ {
+  "en": "Dispatching…",
+  "zh-CN": "正在派发…"
+ },
+ {
+  "en": "Due date",
+  "zh-CN": "截止日期"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "zh-CN": "例如 Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "zh-CN": "例如 Tasks Plugin"
+ },
+ {
+  "en": "Each project's labels, keyed by project id. Unknown projects have no labels.",
+  "zh-CN": "各项目的标签，按项目 ID 索引。未知项目没有标签。"
+ },
+ {
+  "en": "Edit dispatch target",
+  "zh-CN": "编辑派发目标"
+ },
+ {
+  "en": "Edit labels",
+  "zh-CN": "编辑标签"
+ },
+ {
+  "en": "Edit preset",
+  "zh-CN": "编辑预设"
+ },
+ {
+  "en": "Every task matching the filters, unpaged, for views that show a whole project or filter.",
+  "zh-CN": "符合筛选条件的所有任务（不分页），用于显示整个项目或筛选结果的视图。"
+ },
+ {
+  "en": "Execution environment",
+  "zh-CN": "执行环境"
+ },
+ {
+  "en": "Extra instructions prepended to dispatched threads",
+  "zh-CN": "添加到派发对话开头的额外指令"
+ },
+ {
+  "en": "Failed to load the board:",
+  "zh-CN": "无法加载看板："
+ },
+ {
+  "en": "Formatting",
+  "zh-CN": "格式"
+ },
+ {
+  "en": "Gray",
+  "zh-CN": "灰色"
+ },
+ {
+  "en": "Heading",
+  "zh-CN": "标题"
+ },
+ {
+  "en": "Idle",
+  "zh-CN": "空闲"
+ },
+ {
+  "en": "In Progress",
+  "zh-CN": "进行中"
+ },
+ {
+  "en": "In Review",
+  "zh-CN": "审核中"
+ },
+ {
+  "en": "Indigo",
+  "zh-CN": "靛蓝"
+ },
+ {
+  "en": "Inline code",
+  "zh-CN": "行内代码"
+ },
+ {
+  "en": "Instructions",
+  "zh-CN": "指令"
+ },
+ {
+  "en": "Invalid task link. Expected a task key like TSK-4.",
+  "zh-CN": "任务链接无效。应为 TSK-4 这样的任务编号。"
+ },
+ {
+  "en": "Italic",
+  "zh-CN": "斜体"
+ },
+ {
+  "en": "Label name",
+  "zh-CN": "标签名称"
+ },
+ {
+  "en": "Labels, agent presets, and folders.",
+  "zh-CN": "标签、智能体预设和文件夹。"
+ },
+ {
+  "en": "Latest responding agent can’t be notified",
+  "zh-CN": "无法通知最近回复的智能体"
+ },
+ {
+  "en": "Leave a comment… @-mention tasks and threads to link them",
+  "zh-CN": "发表评论… 用 @ 提及任务和对话即可关联"
+ },
+ {
+  "en": "Link a bb project…",
+  "zh-CN": "关联 bb 项目…"
+ },
+ {
+  "en": "Linked bb project",
+  "zh-CN": "关联的 bb 项目"
+ },
+ {
+  "en": "List",
+  "zh-CN": "列表"
+ },
+ {
+  "en": "Manage",
+  "zh-CN": "管理"
+ },
+ {
+  "en": "Mention a task or thread",
+  "zh-CN": "提及任务或对话"
+ },
+ {
+  "en": "Move to project",
+  "zh-CN": "移到项目"
+ },
+ {
+  "en": "Move to project…",
+  "zh-CN": "移到项目…"
+ },
+ {
+  "en": "New folder…",
+  "zh-CN": "新建文件夹…"
+ },
+ {
+  "en": "New label",
+  "zh-CN": "新建标签"
+ },
+ {
+  "en": "New preset",
+  "zh-CN": "新建预设"
+ },
+ {
+  "en": "New task",
+  "zh-CN": "新建任务"
+ },
+ {
+  "en": "Next task",
+  "zh-CN": "下一个任务"
+ },
+ {
+  "en": "Next week",
+  "zh-CN": "下周"
+ },
+ {
+  "en": "No activity yet.",
+  "zh-CN": "暂无动态。"
+ },
+ {
+  "en": "No agents working right now",
+  "zh-CN": "目前没有智能体在工作"
+ },
+ {
+  "en": "No due date",
+  "zh-CN": "无截止日期"
+ },
+ {
+  "en": "No folder",
+  "zh-CN": "无文件夹"
+ },
+ {
+  "en": "No folders yet — create one from the New project dialog.",
+  "zh-CN": "还没有文件夹——请在“新建项目”对话框中创建。"
+ },
+ {
+  "en": "No labels in this project.",
+  "zh-CN": "此项目中没有标签。"
+ },
+ {
+  "en": "No labels yet.",
+  "zh-CN": "还没有标签。"
+ },
+ {
+  "en": "No matching options.",
+  "zh-CN": "没有匹配的选项。"
+ },
+ {
+  "en": "No matching projects.",
+  "zh-CN": "没有匹配的项目。"
+ },
+ {
+  "en": "No presets yet.",
+  "zh-CN": "还没有预设。"
+ },
+ {
+  "en": "No prior agent reply to notify",
+  "zh-CN": "没有可通知的智能体回复"
+ },
+ {
+  "en": "No priority",
+  "zh-CN": "无优先级"
+ },
+ {
+  "en": "No projects yet",
+  "zh-CN": "还没有项目"
+ },
+ {
+  "en": "No tasks match these filters",
+  "zh-CN": "没有符合这些筛选条件的任务"
+ },
+ {
+  "en": "No tasks yet",
+  "zh-CN": "还没有任务"
+ },
+ {
+  "en": "none active",
+  "zh-CN": "无活跃项"
+ },
+ {
+  "en": "Not linked",
+  "zh-CN": "未关联"
+ },
+ {
+  "en": "notified the last responding agent",
+  "zh-CN": "已通知最近回复的智能体"
+ },
+ {
+  "en": "Open a task card from a message to view it here.",
+  "zh-CN": "从消息中打开任务卡片即可在此查看。"
+ },
+ {
+  "en": "Open Tasks",
+  "zh-CN": "打开任务"
+ },
+ {
+  "en": "Optional. Linking a bb project enables dispatching to agents.",
+  "zh-CN": "可选。关联 bb 项目后即可将任务派发给智能体。"
+ },
+ {
+  "en": "Permissions",
+  "zh-CN": "权限"
+ },
+ {
+  "en": "PR unavailable",
+  "zh-CN": "PR 不可用"
+ },
+ {
+  "en": "Prefix",
+  "zh-CN": "前缀"
+ },
+ {
+  "en": "Presets",
+  "zh-CN": "预设"
+ },
+ {
+  "en": "Presets available when dispatching a task to an agent.",
+  "zh-CN": "将任务派发给智能体时可用的预设。"
+ },
+ {
+  "en": "Presets pick the provider, model, and guardrails for dispatched threads.",
+  "zh-CN": "预设决定派发对话所用的提供商、模型和防护规则。"
+ },
+ {
+  "en": "Previous task",
+  "zh-CN": "上一个任务"
+ },
+ {
+  "en": "Priority",
+  "zh-CN": "优先级"
+ },
+ {
+  "en": "Project default",
+  "zh-CN": "项目默认"
+ },
+ {
+  "en": "project default base — leave empty",
+  "zh-CN": "项目默认基准——留空即可"
+ },
+ {
+  "en": "Projects group tasks under a shared key prefix.",
+  "zh-CN": "项目将任务归入同一个编号前缀下。"
+ },
+ {
+  "en": "Properties",
+  "zh-CN": "属性"
+ },
+ {
+  "en": "Provider, model, and reasoning",
+  "zh-CN": "提供商、模型和推理"
+ },
+ {
+  "en": "Quote",
+  "zh-CN": "引用"
+ },
+ {
+  "en": "Reactions coming soon",
+  "zh-CN": "回应功能即将推出"
+ },
+ {
+  "en": "Refresh tasks",
+  "zh-CN": "刷新任务"
+ },
+ {
+  "en": "Remove attachment?",
+  "zh-CN": "删除附件？"
+ },
+ {
+  "en": "Remove attachments over the 25 MB limit before creating the task.",
+  "zh-CN": "创建任务前，请删除超过 25 MB 限制的附件。"
+ },
+ {
+  "en": "Remove due date",
+  "zh-CN": "移除截止日期"
+ },
+ {
+  "en": "Retry the uploads below, remove a file to skip it, or skip them all and open the task.",
+  "zh-CN": "重试下面的上传、删除文件以跳过它，或全部跳过并打开任务。"
+ },
+ {
+  "en": "Save preset",
+  "zh-CN": "保存预设"
+ },
+ {
+  "en": "Search tasks",
+  "zh-CN": "搜索任务"
+ },
+ {
+  "en": "Set due date",
+  "zh-CN": "设置截止日期"
+ },
+ {
+  "en": "Set priority",
+  "zh-CN": "设置优先级"
+ },
+ {
+  "en": "Set priority to…",
+  "zh-CN": "将优先级设为…"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "zh-CN": "跳过附件并打开任务"
+ },
+ {
+  "en": "Sort tasks",
+  "zh-CN": "排序任务"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "zh-CN": "新建一个工作树"
+ },
+ {
+  "en": "Sub-task of",
+  "zh-CN": "父任务："
+ },
+ {
+  "en": "Sub-tasks completed",
+  "zh-CN": "已完成的子任务"
+ },
+ {
+  "en": "Task",
+  "zh-CN": "任务"
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "zh-CN": "任务编号使用此前缀，例如 TSK-12。须为大写且唯一。"
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "zh-CN": "未找到任务——可能已删除或编号已更改"
+ },
+ {
+  "en": "Task title",
+  "zh-CN": "任务标题"
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "zh-CN": "该前缀已被其他项目使用。"
+ },
+ {
+  "en": "The folder is empty.",
+  "zh-CN": "文件夹为空。"
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "zh-CN": "没有任务使用此标签。"
+ },
+ {
+  "en": "Tier",
+  "zh-CN": "级别"
+ },
+ {
+  "en": "Tomorrow",
+  "zh-CN": "明天"
+ },
+ {
+  "en": "Top level",
+  "zh-CN": "顶层"
+ },
+ {
+  "en": "Unlink",
+  "zh-CN": "取消关联"
+ },
+ {
+  "en": "Urgent",
+  "zh-CN": "紧急"
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "zh-CN": "使用 1–10 个大写字母和数字，并以字母开头。"
+ },
+ {
+  "en": "Working",
+  "zh-CN": "工作中"
+ },
+ {
+  "en": "You",
+  "zh-CN": "你"
+ },
+ {
+  "en": "Split",
+  "zh-CN": "分栏"
+ },
+ {
+  "en": "Add to list",
+  "zh-CN": "添加到列表"
+ },
+ {
+  "en": "Add to sidebar",
+  "zh-CN": "添加到侧边栏"
+ },
+ {
+  "en": "Alphabetical",
+  "zh-CN": "按字母顺序"
+ },
+ {
+  "en": "Always",
+  "zh-CN": "始终"
+ },
+ {
+  "en": "Archived threads unavailable",
+  "zh-CN": "已归档的对话不可用"
+ },
+ {
+  "en": "Backward",
+  "zh-CN": "向后"
+ },
+ {
+  "en": "Built-in sections (pinned, threads) that are collapsed.",
+  "zh-CN": "已折叠的内置分区（置顶、对话）。"
+ },
+ {
+  "en": "By environment",
+  "zh-CN": "按环境"
+ },
+ {
+  "en": "By machine",
+  "zh-CN": "按机器"
+ },
+ {
+  "en": "By project",
+  "zh-CN": "按项目"
+ },
+ {
+  "en": "By read status",
+  "zh-CN": "按阅读状态"
+ },
+ {
+  "en": "Create a section for threads.",
+  "zh-CN": "为对话创建分区。"
+ },
+ {
+  "en": "Create section",
+  "zh-CN": "创建分区"
+ },
+ {
+  "en": "Custom section ids that are collapsed.",
+  "zh-CN": "已折叠的自定义分区 ID。"
+ },
+ {
+  "en": "Customize actions",
+  "zh-CN": "自定义操作"
+ },
+ {
+  "en": "Customize list",
+  "zh-CN": "自定义列表"
+ },
+ {
+  "en": "Empty",
+  "zh-CN": "空"
+ },
+ {
+  "en": "Empty projects",
+  "zh-CN": "空项目"
+ },
+ {
+  "en": "Environment actions",
+  "zh-CN": "环境操作"
+ },
+ {
+  "en": "Environment ids whose rows are collapsed.",
+  "zh-CN": "已折叠行的环境 ID。"
+ },
+ {
+  "en": "Environment name",
+  "zh-CN": "环境名称"
+ },
+ {
+  "en": "Failed to create section.",
+  "zh-CN": "创建分区失败。"
+ },
+ {
+  "en": "Failed to move thread.",
+  "zh-CN": "移动对话失败。"
+ },
+ {
+  "en": "Failed to move threads.",
+  "zh-CN": "移动对话失败。"
+ },
+ {
+  "en": "Failed to remove section.",
+  "zh-CN": "删除分区失败。"
+ },
+ {
+  "en": "Failed to reorder pinned thread.",
+  "zh-CN": "调整置顶对话顺序失败。"
+ },
+ {
+  "en": "Failed to unpin and move thread.",
+  "zh-CN": "取消置顶并移动对话失败。"
+ },
+ {
+  "en": "Forward",
+  "zh-CN": "向前"
+ },
+ {
+  "en": "Groups",
+  "zh-CN": "分组"
+ },
+ {
+  "en": "Hide from list",
+  "zh-CN": "从列表中隐藏"
+ },
+ {
+  "en": "Hide from sidebar",
+  "zh-CN": "从侧边栏隐藏"
+ },
+ {
+  "en": "How the list groups threads: by project, chronologically with custom sections, or by machine.",
+  "zh-CN": "列表如何对对话分组：按项目、按时间顺序配合自定义分区，或按机器。"
+ },
+ {
+  "en": "In another project",
+  "zh-CN": "在其他项目中"
+ },
+ {
+  "en": "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.",
+  "zh-CN": "将带未读圆点的对话排在其余对话之上，各组内保持所选的排序。当前打开的对话保持原位，直到打开另一个对话。"
+ },
+ {
+  "en": "Load more archived threads",
+  "zh-CN": "加载更多已归档的对话"
+ },
+ {
+  "en": "Machine ids whose rows are collapsed.",
+  "zh-CN": "已折叠行的机器 ID。"
+ },
+ {
+  "en": "Metadata",
+  "zh-CN": "元数据"
+ },
+ {
+  "en": "Move to section",
+  "zh-CN": "移到分区"
+ },
+ {
+  "en": "New section",
+  "zh-CN": "新建分区"
+ },
+ {
+  "en": "No machine",
+  "zh-CN": "无机器"
+ },
+ {
+  "en": "Organize",
+  "zh-CN": "整理方式"
+ },
+ {
+  "en": "Pinned threads, custom sections, projects, machines, and nested threads.",
+  "zh-CN": "置顶对话、自定义分区、项目、机器和嵌套对话。"
+ },
+ {
+  "en": "Project ids whose rows are collapsed.",
+  "zh-CN": "已折叠行的项目 ID。"
+ },
+ {
+  "en": "Project name",
+  "zh-CN": "项目名称"
+ },
+ {
+  "en": "Provider icons",
+  "zh-CN": "提供商图标"
+ },
+ {
+  "en": "Remove section",
+  "zh-CN": "删除分区"
+ },
+ {
+  "en": "Remove section?",
+  "zh-CN": "删除分区？"
+ },
+ {
+  "en": "Retry loading",
+  "zh-CN": "重新加载"
+ },
+ {
+  "en": "Row actions",
+  "zh-CN": "行操作"
+ },
+ {
+  "en": "Rows",
+  "zh-CN": "行"
+ },
+ {
+  "en": "Section name",
+  "zh-CN": "分区名称"
+ },
+ {
+  "en": "Section name already exists.",
+  "zh-CN": "分区名称已存在。"
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "zh-CN": "分区名称不能为空。"
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "zh-CN": "在每个对话标题前显示其智能体提供商的图标。"
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "zh-CN": "在每个对话行上显示插件元数据，例如 Pull Request 状态。"
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "zh-CN": "按项目整理时，显示没有可见对话的项目分组。"
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "zh-CN": "按时间顺序整理时使用的排序字段。"
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "zh-CN": "项目及其对话将从 bb 中删除。此操作无法撤销。"
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "zh-CN": "已折叠子对话的对话 ID。"
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "zh-CN": "列表中显示的对话状态：活跃、已归档或两者。至少选择一种。"
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "zh-CN": "此分区中的对话将移回“对话”。"
+ },
+ {
+  "en": "Threads unavailable",
+  "zh-CN": "对话不可用"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "zh-CN": "按空格键拿起可拖动的项目。拖动时用方向键移动，再按空格键放到新位置，或按 Esc 取消。"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "zh-CN": "按机器整理时的顶层顺序。"
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "zh-CN": "按项目整理时的顶层顺序。"
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "zh-CN": "按时间顺序整理时的顶层顺序。"
+ },
+ {
+  "en": "Unknown machine",
+  "zh-CN": "未知机器"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "zh-CN": "共享同一工作树的同级对话是否合并为一行。auto 在除时间顺序外的所有整理方式中分组。"
+ },
+ {
+  "en": "Worktree group",
+  "zh-CN": "工作树分组"
+ },
+ {
+  "en": "Active workflows",
+  "zh-CN": "活跃的工作流"
+ },
+ {
+  "en": "Agent calls",
+  "zh-CN": "智能体调用"
+ },
+ {
+  "en": "Cache hits",
+  "zh-CN": "缓存命中"
+ },
+ {
+  "en": "Could not refresh:",
+  "zh-CN": "刷新失败："
+ },
+ {
+  "en": "No workflow runs were found for this thread.",
+  "zh-CN": "未找到此对话的工作流运行记录。"
+ },
+ {
+  "en": "Not started",
+  "zh-CN": "未开始"
+ },
+ {
+  "en": "Open in right panel",
+  "zh-CN": "在右侧面板中打开"
+ },
+ {
+  "en": "Other work",
+  "zh-CN": "其他工作"
+ },
+ {
+  "en": "Phases",
+  "zh-CN": "阶段"
+ },
+ {
+  "en": "Result",
+  "zh-CN": "结果"
+ },
+ {
+  "en": "Run details",
+  "zh-CN": "运行详情"
+ },
+ {
+  "en": "Started",
+  "zh-CN": "已开始"
+ },
+ {
+  "en": "Stop workflow",
+  "zh-CN": "停止工作流"
+ },
+ {
+  "en": "Stopping…",
+  "zh-CN": "正在停止…"
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "zh-CN": "此工作流面板的运行参数无效。"
+ },
+ {
+  "en": "Workflow run",
+  "zh-CN": "工作流运行"
+ },
+ {
+  "en": "Workflow run not found.",
+  "zh-CN": "未找到工作流运行记录。"
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "zh-CN": "一次工作流运行中允许的智能体调用次数（1–1000）。"
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "zh-CN": "一个工作流可同时运行的智能体调用数（1–64）。"
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "zh-CN": "整个插件中可同时进行的工作流运行数（1–32）。"
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "zh-CN": "已完成工作流数据的保留天数（1–3650）。"
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "zh-CN": "工作流总时长超过此毫秒数即判为失败（60000–604800000）。"
+ },
+ {
+  "en": "Maximum active runs",
+  "zh-CN": "最大活跃运行数"
+ },
+ {
+  "en": "Maximum agent calls",
+  "zh-CN": "最大智能体调用数"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "zh-CN": "通知最大字节数"
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "zh-CN": "完成通知的最大 UTF-8 大小（1024–262144）。"
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "zh-CN": "每次运行的智能体并发数"
+ },
+ {
+  "en": "Retention (days)",
+  "zh-CN": "保留期（天）"
+ },
+ {
+  "en": "Retention days",
+  "zh-CN": "保留天数"
+ },
+ {
+  "en": "Returned structured result",
+  "zh-CN": "已返回结构化结果"
+ },
+ {
+  "en": "Returning structured result",
+  "zh-CN": "正在返回结构化结果"
+ },
+ {
+  "en": "Total run timeout",
+  "zh-CN": "运行总超时"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "zh-CN": "运行总超时（毫秒）"
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "zh-CN": "由你的消息组成的侧轨，可跳转到每条消息。"
+ },
+ {
+  "en": "Automatic",
+  "zh-CN": "自动"
+ },
+ {
+  "en": "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+  "zh-CN": "自动使用匹配的插件，或为每种文件类型选择查看器。右键点击文件链接可单次选择。"
+ },
+ {
+  "en": "bb's code block.",
+  "zh-CN": "bb 的代码块。"
+ },
+ {
+  "en": "bb's file preview.",
+  "zh-CN": "bb 的文件预览。"
+ },
+ {
+  "en": "Built-in preview",
+  "zh-CN": "内置预览"
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "zh-CN": "选择 Markdown 中代码块和指令块的呈现方式。"
+ },
+ {
+  "en": "Composer",
+  "zh-CN": "输入框"
+ },
+ {
+  "en": "Diffs",
+  "zh-CN": "差异"
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "zh-CN": "对话、差异面板和插件视图中的文件差异。"
+ },
+ {
+  "en": "Navigation",
+  "zh-CN": "导航"
+ },
+ {
+  "en": "Not chosen",
+  "zh-CN": "未选择"
+ },
+ {
+  "en": "Show as text",
+  "zh-CN": "显示为文本"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "zh-CN": "在消息中显示插件选择器和指令块文本，直到你选择插件。"
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "zh-CN": "显示指令块的源文本。"
+ },
+ {
+  "en": "Sidebar thread list",
+  "zh-CN": "侧边栏对话列表"
+ },
+ {
+  "en": "Source code",
+  "zh-CN": "源代码"
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "zh-CN": "文件预览和插件视图中的源文件。"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "zh-CN": "来自 bb 代码主题的语法高亮和边栏。"
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "zh-CN": "对话旁的消息大纲。"
+ },
+ {
+  "en": "The prompt box in threads, the New thread screen, and message editors.",
+  "zh-CN": "对话、“新建对话”界面以及消息编辑器中的输入框。"
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "zh-CN": "对话顶部的对话标题。"
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "zh-CN": "对话名称，可就地重命名。"
+ },
+ {
+  "en": "Thread header title",
+  "zh-CN": "对话标题栏"
+ },
+ {
+  "en": "Thread outline",
+  "zh-CN": "对话大纲"
+ },
+ {
+  "en": "Unified and split diffs from the bb code theme.",
+  "zh-CN": "来自 bb 代码主题的统一视图和分栏视图差异。"
+ },
+ {
+  "en": "What draws New thread, Plugins, Skills, and plugin pages in the sidebar.",
+  "zh-CN": "侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。"
+ },
+ {
+  "en": "Which plugin draws your threads in the sidebar.",
+  "zh-CN": "由哪个插件在侧边栏中绘制你的对话。"
+ },
+ {
+  "en": "Hide right panel",
+  "zh-CN": "隐藏右侧面板"
+ },
+ {
+  "en": "Machine",
+  "zh-CN": "机器"
+ },
+ {
+  "en": "No machines",
+  "zh-CN": "没有机器"
+ },
+ {
+  "en": "Right panel",
+  "zh-CN": "右侧面板"
+ },
+ {
+  "en": "Show right panel",
+  "zh-CN": "显示右侧面板"
+ },
+ {
+  "en": "This thread is no longer available.",
+  "zh-CN": "此对话已不可用。"
+ },
+ {
+  "en": "Remove project",
+  "zh-CN": "删除项目"
+ },
+ {
+  "en": "Remove project?",
+  "zh-CN": "删除项目？"
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "zh-CN": "项目至少需要一个工作副本。"
+ },
+ {
+  "en": "Add folder",
+  "zh-CN": "添加文件夹"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "zh-CN": "添加文件夹（机器离线）"
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "zh-CN": "让这台机器上线后才能更改其文件夹。"
+ },
+ {
+  "en": "Change folder",
+  "zh-CN": "更改文件夹"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "zh-CN": "无法加载文件夹。"
+ },
+ {
+  "en": "Couldn't load this project.",
+  "zh-CN": "无法加载此项目。"
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "zh-CN": "无法加载对话默认设置。"
+ },
+ {
+  "en": "Created",
+  "zh-CN": "已创建"
+ },
+ {
+  "en": "Delete project",
+  "zh-CN": "删除项目"
+ },
+ {
+  "en": "Folders",
+  "zh-CN": "文件夹"
+ },
+ {
+  "en": "Git remote",
+  "zh-CN": "Git 远程仓库"
+ },
+ {
+  "en": "needs setup",
+  "zh-CN": "需要设置"
+ },
+ {
+  "en": "No git remote",
+  "zh-CN": "无 Git 远程仓库"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "zh-CN": "还没有配对的机器。"
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "zh-CN": "这里还没有运行过对话。第一个对话的选项将成为默认设置。"
+ },
+ {
+  "en": "None detected",
+  "zh-CN": "未检测到"
+ },
+ {
+  "en": "Not found on this machine.",
+  "zh-CN": "在这台机器上未找到。"
+ },
+ {
+  "en": "Not set up on this machine",
+  "zh-CN": "未在这台机器上设置"
+ },
+ {
+  "en": "Permission mode",
+  "zh-CN": "权限模式"
+ },
+ {
+  "en": "Project ID",
+  "zh-CN": "项目 ID"
+ },
+ {
+  "en": "Project information",
+  "zh-CN": "项目信息"
+ },
+ {
+  "en": "Provider",
+  "zh-CN": "提供商"
+ },
+ {
+  "en": "Remove checkout",
+  "zh-CN": "删除工作副本"
+ },
+ {
+  "en": "Remove folder",
+  "zh-CN": "删除文件夹"
+ },
+ {
+  "en": "Remove source",
+  "zh-CN": "删除来源"
+ },
+ {
+  "en": "Remove source?",
+  "zh-CN": "删除来源？"
+ },
+ {
+  "en": "Show all machines",
+  "zh-CN": "显示所有机器"
+ },
+ {
+  "en": "Show fewer machines",
+  "zh-CN": "显示较少机器"
+ },
+ {
+  "en": "This project no longer exists.",
+  "zh-CN": "此项目已不存在。"
+ },
+ {
+  "en": "Thread defaults",
+  "zh-CN": "对话默认设置"
+ },
+ {
+  "en": "What new threads in this project start with. bb remembers the last options you used here.",
+  "zh-CN": "此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。"
+ },
+ {
+  "en": "Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn.",
+  "zh-CN": "此项目在每台机器上的位置，以及其对话在该机器上还可以读写的其他文件夹。机器需要先有主文件夹，才能为此项目运行对话。文件夹更改从每个对话的下一轮开始生效。"
+ },
+ {
+  "en": "Add project",
+  "zh-CN": "添加项目"
+ },
+ {
+  "en": "Add project source",
+  "zh-CN": "添加项目来源"
+ },
+ {
+  "en": "Add source",
+  "zh-CN": "添加来源"
+ },
+ {
+  "en": "Choose a folder.",
+  "zh-CN": "请选择一个文件夹。"
+ },
+ {
+  "en": "Choose a project folder.",
+  "zh-CN": "请选择项目文件夹。"
+ },
+ {
+  "en": "Could not derive a project name from that path.",
+  "zh-CN": "无法从该路径推导出项目名称。"
+ },
+ {
+  "en": "Every machine is offline. Bring one online to browse its folders.",
+  "zh-CN": "所有机器都已离线。请让一台机器上线以浏览其文件夹。"
+ },
+ {
+  "en": "No machine is online. Start one to choose a project folder.",
+  "zh-CN": "没有在线的机器。请启动一台机器以选择项目文件夹。"
+ },
+ {
+  "en": "Project name:",
+  "zh-CN": "项目名称："
+ },
+ {
+  "en": "Project path",
+  "zh-CN": "项目路径"
+ },
+ {
+  "en": "Save folder",
+  "zh-CN": "保存文件夹"
+ },
+ {
+  "en": "Save path",
+  "zh-CN": "保存路径"
+ },
+ {
+  "en": "Select a machine",
+  "zh-CN": "选择机器"
+ },
+ {
+  "en": "Update project path",
+  "zh-CN": "更新项目路径"
+ },
+ {
+  "en": "1 machine",
+  "zh-CN": "1 台机器"
+ },
+ {
+  "en": "Add a project",
+  "zh-CN": "添加项目"
+ },
+ {
+  "en": "Add variable",
+  "zh-CN": "添加变量"
+ }
+]

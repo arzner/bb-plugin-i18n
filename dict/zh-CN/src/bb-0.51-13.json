@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Show messages from before a context clear",
+  "zh-CN": "显示上下文清空前的消息"
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "zh-CN": "在侧边栏中显示提供商 CLI 更新"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "zh-CN": "显示提供商的环境解析和未处理的提供商事件，用于排查问题。"
+ },
+ {
+  "en": "Show setup guide",
+  "zh-CN": "显示设置指南"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "zh-CN": "为读取、列出或搜索文件的命令显示简短摘要。关闭后会显示命令文本，并可展开每条命令查看其输出。"
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "zh-CN": "按住 Command 或 Control 后显示快捷键徽标。"
+ },
+ {
+  "en": "Sidebar footer",
+  "zh-CN": "侧边栏底部"
+ },
+ {
+  "en": "Skills",
+  "zh-CN": "技能"
+ },
+ {
+  "en": "Skip this version",
+  "zh-CN": "跳过此版本"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "zh-CN": "已跳过，直到有更新的版本"
+ },
+ {
+  "en": "Source checkout",
+  "zh-CN": "源工作副本"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "zh-CN": "bb 项目的源代码、Issue 和发布。"
+ },
+ {
+  "en": "Source profile",
+  "zh-CN": "源配置文件"
+ },
+ {
+  "en": "Splits for everyone",
+  "zh-CN": "人人可用的分屏"
+ },
+ {
+  "en": "Steer",
+  "zh-CN": "引导"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "zh-CN": "停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。"
+ },
+ {
+  "en": "Streamer mode",
+  "zh-CN": "主播模式"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "zh-CN": "子目录（可选）"
+ },
+ {
+  "en": "Summarize shell commands",
+  "zh-CN": "概括 Shell 命令"
+ },
+ {
+  "en": "System",
+  "zh-CN": "系统"
+ },
+ {
+  "en": "Teal",
+  "zh-CN": "青色"
+ },
+ {
+  "en": "Terminals",
+  "zh-CN": "终端"
+ },
+ {
+  "en": "Test",
+  "zh-CN": "测试"
+ },
+ {
+  "en": "Testing…",
+  "zh-CN": "正在测试…"
+ },
+ {
+  "en": "The changelog has no releases",
+  "zh-CN": "更新日志中没有发布"
+ },
+ {
+  "en": "The request failed",
+  "zh-CN": "请求失败"
+ },
+ {
+  "en": "The update check did not complete.",
+  "zh-CN": "更新检查未完成。"
+ },
+ {
+  "en": "Theme",
+  "zh-CN": "主题"
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "zh-CN": "此应用不报告其构建号。请下载最新的 APK 以检查更新。"
+ },
+ {
+  "en": "This browser does not expose microphone devices.",
+  "zh-CN": "此浏览器未提供麦克风设备。"
+ },
+ {
+  "en": "This build includes changes since",
+  "zh-CN": "此构建包含自以下版本以来的更改："
+ },
+ {
+  "en": "this machine",
+  "zh-CN": "这台机器"
+ },
+ {
+  "en": "This only takes a moment.",
+  "zh-CN": "只需片刻。"
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "zh-CN": "此前缀无法作为有效 git 分支名称的开头。"
+ },
+ {
+  "en": "Thread archive confirmation",
+  "zh-CN": "归档对话确认"
+ },
+ {
+  "en": "Thread titles",
+  "zh-CN": "对话标题"
+ },
+ {
+  "en": "Threads & editing",
+  "zh-CN": "对话与编辑"
+ },
+ {
+  "en": "Tint browser tabs to tell instances apart.",
+  "zh-CN": "为浏览器标签页着色以区分实例。"
+ },
+ {
+  "en": "Titles use the start of the prompt.",
+  "zh-CN": "标题使用提示词的开头。"
+ },
+ {
+  "en": "To change which machine runs the server, open the ⋯ menu on another machine below and choose",
+  "zh-CN": "要更改运行服务器的机器，请打开下方另一台机器的 ⋯ 菜单并选择"
+ },
+ {
+  "en": "Transcribes the microphone in the composer.",
+  "zh-CN": "转写输入框中的麦克风输入。"
+ },
+ {
+  "en": "Try again.",
+  "zh-CN": "请重试。"
+ },
+ {
+  "en": "Turn this off if your agent CLIs are updated outside bb. This page still lists their updates.",
+  "zh-CN": "如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。"
+ },
+ {
+  "en": "Turn this off to use the default service tier for all new turns, including those from queued messages and automations.",
+  "zh-CN": "关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。"
+ },
+ {
+  "en": "Unable to check for updates. You can still download the latest APK.",
+  "zh-CN": "无法检查更新。你仍然可以下载最新的 APK。"
+ },
+ {
+  "en": "Unassigned",
+  "zh-CN": "未分配"
+ },
+ {
+  "en": "Unavailable plugin",
+  "zh-CN": "不可用的插件"
+ },
+ {
+  "en": "Unknown error",
+  "zh-CN": "未知错误"
+ },
+ {
+  "en": "Unknown project",
+  "zh-CN": "未知项目"
+ },
+ {
+  "en": "Unsupported",
+  "zh-CN": "不受支持"
+ },
+ {
+  "en": "Update all",
+  "zh-CN": "全部更新"
+ },
+ {
+  "en": "Update available",
+  "zh-CN": "有可用更新"
+ },
+ {
+  "en": "Update bb",
+  "zh-CN": "更新 bb"
+ },
+ {
+  "en": "Update check failed",
+  "zh-CN": "更新检查失败"
+ },
+ {
+  "en": "Update didn't finish",
+  "zh-CN": "更新未完成"
+ },
+ {
+  "en": "Update now",
+  "zh-CN": "立即更新"
+ },
+ {
+  "en": "Update preferences",
+  "zh-CN": "更新偏好设置"
+ },
+ {
+  "en": "Update retry failed",
+  "zh-CN": "重试更新失败"
+ },
+ {
+  "en": "Update this app to reconnect",
+  "zh-CN": "请更新此应用以重新连接"
+ },
+ {
+  "en": "Updated",
+  "zh-CN": "已更新"
+ },
+ {
+  "en": "Updating",
+  "zh-CN": "正在更新"
+ },
+ {
+  "en": "Updating bb",
+  "zh-CN": "正在更新 bb"
+ },
+ {
+  "en": "Upgrade command copied",
+  "zh-CN": "已复制升级命令"
+ },
+ {
+  "en": "Use bb from your phone",
+  "zh-CN": "在手机上使用 bb"
+ },
+ {
+  "en": "Use Command, Control, or Alt with a key.",
+  "zh-CN": "请将 Command、Control 或 Alt 与一个按键组合使用。"
+ },
+ {
+  "en": "Used for prompt voice input.",
+  "zh-CN": "用于提示词的语音输入。"
+ },
+ {
+  "en": "Version",
+  "zh-CN": "版本"
+ },
+ {
+  "en": "View details",
+  "zh-CN": "查看详情"
+ },
+ {
+  "en": "View log",
+  "zh-CN": "查看日志"
+ },
+ {
+  "en": "View on GitHub",
+  "zh-CN": "在 GitHub 上查看"
+ },
+ {
+  "en": "View the failed bb update",
+  "zh-CN": "查看失败的 bb 更新"
+ },
+ {
+  "en": "Voice input",
+  "zh-CN": "语音输入"
+ },
+ {
+  "en": "Voice Input",
+  "zh-CN": "语音输入"
+ },
+ {
+  "en": "Walk through connecting an agent, adding projects, plugins, and devices again.",
+  "zh-CN": "重新走一遍连接智能体、添加项目、插件和设备的流程。"
+ },
+ {
+  "en": "Warm worktrees, multi-folder projects, and new agents",
+  "zh-CN": "预热工作树、多文件夹项目和新的智能体"
+ },
+ {
+  "en": "Web",
+  "zh-CN": "网页"
+ },
+ {
+  "en": "What Enter does in the prompt box while the thread runs.",
+  "zh-CN": "对话运行时在输入框中按 Enter 的作用。"
+ },
+ {
+  "en": "What's new in bb",
+  "zh-CN": "bb 新功能"
+ },
+ {
+  "en": "When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible.",
+  "zh-CN": "轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。"
+ },
+ {
+  "en": "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi).",
+  "zh-CN": "当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。"
+ },
+ {
+  "en": "Which profile's cookies should be copied into the BB browser?",
+  "zh-CN": "要将哪个配置文件的 Cookie 复制到 BB 浏览器？"
+ },
+ {
+  "en": "Written when you use the Commit action.",
+  "zh-CN": "在你使用“提交”操作时生成。"
+ },
+ {
+  "en": "Yellow",
+  "zh-CN": "黄色"
+ },
+ {
+  "en": "You’re running a newer build than the latest published release",
+  "zh-CN": "你正在运行的构建比最新发布的版本更新"
+ },
+ {
+  "en": "You’re up to date",
+  "zh-CN": "已是最新版本"
+ },
+ {
+  "en": "Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb.",
+  "zh-CN": "浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。"
+ },
+ {
+  "en": "Footer icons",
+  "zh-CN": "底部图标"
+ },
+ {
+  "en": "More menu",
+  "zh-CN": "“更多”菜单"
+ },
+ {
+  "en": "More menu items",
+  "zh-CN": "“更多”菜单项"
+ },
+ {
+  "en": "exit code",
+  "zh-CN": "退出码"
+ },
+ {
+  "en": "Couldn’t sync tabs",
+  "zh-CN": "无法同步标签页"
+ },
+ {
+  "en": "Failed to close terminal.",
+  "zh-CN": "无法关闭终端。"
+ },
+ {
+  "en": "Failed to create thread.",
+  "zh-CN": "无法创建对话。"
+ },
+ {
+  "en": "Failed to delete queued message.",
+  "zh-CN": "无法删除排队的消息。"
+ },
+ {
+  "en": "Failed to edit the message.",
+  "zh-CN": "无法编辑消息。"
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "zh-CN": "无法将排队的消息分组。"
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "zh-CN": "无法重命名终端。"
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "zh-CN": "无法调整排队消息的顺序。"
+ },
+ {
+  "en": "Failed to send message.",
+  "zh-CN": "无法发送消息。"
+ },
+ {
+  "en": "Failed to send queued message.",
+  "zh-CN": "无法发送排队的消息。"
+ },
+ {
+  "en": "Failed to start terminal.",
+  "zh-CN": "无法启动终端。"
+ },
+ {
+  "en": "Failed to stop background task.",
+  "zh-CN": "无法停止后台任务。"
+ },
+ {
+  "en": "Failed to stop thread.",
+  "zh-CN": "无法停止对话。"
+ },
+ {
+  "en": "Failed to update queued message.",
+  "zh-CN": "无法更新排队的消息。"
+ },
+ {
+  "en": "New tab",
+  "zh-CN": "新标签页"
+ },
+ {
+  "en": "No terminals",
+  "zh-CN": "没有终端"
+ },
+ {
+  "en": "Please try again.",
+  "zh-CN": "请重试。"
+ },
+ {
+  "en": "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+  "zh-CN": "此文件打开方式不可用。插件可能仍在加载，或已被停用或删除——请重新打开文件以使用内置预览。"
+ },
+ {
+  "en": "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.",
+  "zh-CN": "此插件标签页不可用。插件可能仍在加载，或已被停用或删除。"
+ },
+ {
+  "en": "% left",
+  "zh-CN": "% 剩余"
+ },
+ {
+  "en": "% used",
+  "zh-CN": "% 已用"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "zh-CN": "已有一条消息正在提交。"
+ },
+ {
+  "en": "Active child threads",
+  "zh-CN": "活跃的子对话"
+ },
+ {
+  "en": "Allow for session",
+  "zh-CN": "本次会话允许"
+ },
+ {
+  "en": "Allow once",
+  "zh-CN": "允许一次"
+ },
+ {
+  "en": "Approval needed",
+  "zh-CN": "需要批准"
+ },
+ {
+  "en": "Approve plan",
+  "zh-CN": "批准计划"
+ },
+ {
+  "en": "Ask a follow-up",
+  "zh-CN": "追问"
+ },
+ {
+  "en": "Ask for a follow-up. @ to mention files, folders, sections, or threads",
+  "zh-CN": "继续追问。输入 @ 可提及文件、文件夹、分区或对话"
+ },
+ {
+  "en": "Assistant",
+  "zh-CN": "助手"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "zh-CN": "仅附件（1 个文件）"
+ },
+ {
+  "en": "Automation",
+  "zh-CN": "自动化"
+ },
+ {
+  "en": "Available on demand",
+  "zh-CN": "按需可用"
+ },
+ {
+  "en": "Back to active child threads",
+  "zh-CN": "返回活跃的子对话"
+ },
+ {
+  "en": "Background activity",
+  "zh-CN": "后台活动"
+ },
+ {
+  "en": "Background agent",
+  "zh-CN": "后台智能体"
+ },
+ {
+  "en": "Background agent failed:",
+  "zh-CN": "后台智能体失败："
+ },
+ {
+  "en": "Background agent interrupted:",
+  "zh-CN": "后台智能体被中断："
+ },
+ {
+  "en": "Background agents",
+  "zh-CN": "后台智能体"
+ },
+ {
+  "en": "Background command",
+  "zh-CN": "后台命令"
+ },
+ {
+  "en": "Background command failed:",
+  "zh-CN": "后台命令失败："
+ },
+ {
+  "en": "Background command interrupted:",
+  "zh-CN": "后台命令被中断："
+ },
+ {
+  "en": "Background commands",
+  "zh-CN": "后台命令"
+ },
+ {
+  "en": "bb CLI skills",
+  "zh-CN": "bb CLI 技能"
+ },
+ {
+  "en": "Cannot summarize an empty timeline activity run",
+  "zh-CN": "无法概括空的时间线活动记录"
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "zh-CN": "一个环境和目标的已更改文件及每个文件的行数，小文件附带补丁。"
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "zh-CN": "更改、Pull Request 和相关对话会显示在这里。"
+ },
+ {
+  "en": "Choose another app",
+  "zh-CN": "选择其他应用"
+ },
+ {
+  "en": "Choose another app to open workspace",
+  "zh-CN": "选择其他应用打开工作区"
+ },
+ {
+  "en": "Choose plugin",
+  "zh-CN": "选择插件"
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "zh-CN": "清除某个文件的“已查看”标记，或清除该目标的所有标记。"
+ },
+ {
+  "en": "Click to collapse",
+  "zh-CN": "点击折叠"
+ },
+ {
+  "en": "Close pane",
+  "zh-CN": "关闭窗格"
+ },
+ {
+  "en": "Collapse machine status",
+  "zh-CN": "收起机器状态"
+ },
+ {
+  "en": "Collapse parent thread",
+  "zh-CN": "收起父对话"
+ },
+ {
+  "en": "Collapse to-do list",
+  "zh-CN": "收起待办清单"
+ },
+ {
+  "en": "Command:",
+  "zh-CN": "命令："
+ },
+ {
+  "en": "Compact first",
+  "zh-CN": "先压缩"
+ },
+ {
+  "en": "Compare an environment against a branch, or null for its default.",
+  "zh-CN": "将环境与某个分支比较，为 null 时与其默认分支比较。"
+ },
+ {
+  "en": "Context window",
+  "zh-CN": "上下文窗口"
+ },
+ {
+  "en": "Continued in",
+  "zh-CN": "续接于"
+ },
+ {
+  "en": "Copy Mermaid source",
+  "zh-CN": "复制 Mermaid 源码"
+ },
+ {
+  "en": "Copy message",
+  "zh-CN": "复制消息"
+ },
+ {
+  "en": "Could not resume the machine.",
+  "zh-CN": "无法恢复机器。"
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "zh-CN": "创建新对话（Enter）"
+ },
+ {
+  "en": "Creating",
+  "zh-CN": "正在创建"
+ },
+ {
+  "en": "Default App",
+  "zh-CN": "默认应用"
+ },
+ {
+  "en": "Deleting",
+  "zh-CN": "正在删除"
+ },
+ {
+  "en": "Delivered",
+  "zh-CN": "已送达"
+ },
+ {
+  "en": "Delivering answer",
+  "zh-CN": "正在送达回答"
+ },
+ {
+  "en": "Delivering answers to",
+  "zh-CN": "正在将回答送达"
+ },
+ {
+  "en": "Delivering permission",
+  "zh-CN": "正在送达权限"
+ },
+ {
+  "en": "Delivering permissions",
+  "zh-CN": "正在送达权限"
+ },
+ {
+  "en": "Deny",
+  "zh-CN": "拒绝"
+ },
+ {
+  "en": "Dismiss model fallback",
+  "zh-CN": "关闭备用模型提示"
+ },
+ {
+  "en": "Do you want to grant this permission?",
+  "zh-CN": "要授予此权限吗？"
+ },
+ {
+  "en": "Do you want to make these changes?",
+  "zh-CN": "要进行这些更改吗？"
+ },
+ {
+  "en": "Do you want to run this command?",
+  "zh-CN": "要运行此命令吗？"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "zh-CN": "丢弃环境缓存的 git 读取结果并刷新所有相关视图，例如在提交之后。"
+ },
+ {
+  "en": "Edit message",
+  "zh-CN": "编辑消息"
+ },
+ {
+  "en": "Edited",
+  "zh-CN": "已编辑"
+ },
+ {
+  "en": "Editing",
+  "zh-CN": "正在编辑"
+ },
+ {
+  "en": "Editing message",
+  "zh-CN": "正在编辑消息"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "zh-CN": "环境不可用。你仍然可以查看此对话的历史。"
+ },
+ {
+  "en": "Error",
+  "zh-CN": "错误"
+ },
+ {
+  "en": "Estimated context",
+  "zh-CN": "估计上下文"
+ },
+ {
+  "en": "Exit plan mode",
+  "zh-CN": "退出计划模式"
+ },
+ {
+  "en": "Expanded image",
+  "zh-CN": "放大的图片"
+ },
+ {
+  "en": "Expanded image preview",
+  "zh-CN": "放大的图片预览"
+ },
+ {
+  "en": "Expanded Mermaid diagram preview with zoom and pan controls.",
+  "zh-CN": "放大的 Mermaid 图表预览，带缩放和平移控件。"
+ },
+ {
+  "en": "Failed subagent:",
+  "zh-CN": "子智能体失败："
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "zh-CN": "无法更改智能体选项。"
+ },
+ {
+  "en": "Failed to copy message link",
+  "zh-CN": "无法复制消息链接"
+ },
+ {
+  "en": "Failed to delete queued message",
+  "zh-CN": "无法删除排队的消息"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "zh-CN": "无法编辑排队的消息"
+ },
+ {
+  "en": "Failed to edit the message",
+  "zh-CN": "无法编辑消息"
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "zh-CN": "无法退出计划模式。"
+ },
+ {
+  "en": "Failed to fork thread.",
+  "zh-CN": "无法分叉对话。"
+ },
+ {
+  "en": "Failed to load details.",
+  "zh-CN": "无法加载详情。"
+ },
+ {
+  "en": "Failed to load message",
+  "zh-CN": "无法加载消息"
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "zh-CN": "无法加载子智能体活动。"
+ },
+ {
+  "en": "Failed to load thread.",
+  "zh-CN": "无法加载对话。"
+ },
+ {
+  "en": "Failed to load timeline",
+  "zh-CN": "无法加载时间线"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "zh-CN": "无法加载轮次详情。"
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "zh-CN": "无法处理待处理的交互"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "zh-CN": "无法处理待处理的交互。"
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "zh-CN": "无法完成计划审阅"
+ },
+ {
+  "en": "Failed to submit answer",
+  "zh-CN": "无法提交回答"
+ },
+ {
+  "en": "Failed workflow:",
+  "zh-CN": "工作流失败："
+ },
+ {
+  "en": "Fetched:",
+  "zh-CN": "已获取："
+ },
+ {
+  "en": "Fetching:",
+  "zh-CN": "正在获取："
+ },
+ {
+  "en": "File changes pending approval",
+  "zh-CN": "文件更改等待批准"
+ },
+ {
+  "en": "File Manager",
+  "zh-CN": "文件管理器"
+ },
+ {
+  "en": "File openers",
+  "zh-CN": "文件打开方式"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "zh-CN": "环境和差异目标中标记为“已查看”的文件。"
+ },
+ {
+  "en": "Footnotes",
+  "zh-CN": "脚注"
+ },
+ {
+  "en": "Fork into new thread",
+  "zh-CN": "分叉到新对话"
+ },
+ {
+  "en": "Forked from",
+  "zh-CN": "分叉自"
+ },
+ {
+  "en": "Generated",
+  "zh-CN": "已生成"
+ },
+ {
+  "en": "Generating",
+  "zh-CN": "正在生成"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "zh-CN": "环境的 Git 仓库：主文件夹、额外文件夹以及其中找到的仓库。没有时为空。"
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "zh-CN": "各环境工作区的 Git 状态，按环境 ID 索引。分支比较使用环境的合并基准。"
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "zh-CN": "一个环境工作区的 Git 状态，如提供了 mergeBaseBranch 则与之比较。"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "zh-CN": "交接到新对话"
+ },
+ {
+  "en": "Image generation failed",
+  "zh-CN": "图片生成失败"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "zh-CN": "图片预览不可用。"
+ },
+ {
+  "en": "In context",
+  "zh-CN": "在上下文中"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "zh-CN": "获取被中断："
+ },
+ {
+  "en": "Interrupted image generation",
+  "zh-CN": "图片生成被中断"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "zh-CN": "子智能体被中断："
+ },
+ {
+  "en": "Interrupted web search:",
+  "zh-CN": "网页搜索被中断："
+ },
+ {
+  "en": "Interrupted workflow:",
+  "zh-CN": "工作流被中断："
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "zh-CN": "它可能已被编辑删除，或因清空上下文而被隐藏。"
+ },
+ {
+  "en": "Keep full history",
+  "zh-CN": "保留完整历史"
+ },
+ {
+  "en": "Keep history",
+  "zh-CN": "保留历史"
+ },
+ {
+  "en": "Keep planning",
+  "zh-CN": "继续规划"
+ },
+ {
+  "en": "List files",
+  "zh-CN": "列出文件"
+ },
+ {
+  "en": "Listing",
+  "zh-CN": "正在列出"
+ },
+ {
+  "en": "Load earlier activity",
+  "zh-CN": "加载更早的活动"
+ },
+ {
+  "en": "Load older messages",
+  "zh-CN": "加载更早的消息"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "zh-CN": "需要时加载，不计入当前用量。"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "zh-CN": "正在加载更早的活动…"
+ },
+ {
+  "en": "Loading embedded HTML",
+  "zh-CN": "正在加载嵌入的 HTML"
+ },
+ {
+  "en": "Loading latest messages…",
+  "zh-CN": "正在加载最新消息…"
+ },
+ {
+  "en": "Loading older messages...",
+  "zh-CN": "正在加载更早的消息…"
+ },
+ {
+  "en": "Loading older messages…",
+  "zh-CN": "正在加载更早的消息…"
+ },
+ {
+  "en": "Loading queued messages",
+  "zh-CN": "正在加载排队的消息"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "zh-CN": "正在加载子智能体活动…"
+ },
+ {
+  "en": "Loading turn details...",
+  "zh-CN": "正在加载轮次详情…"
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "zh-CN": "可与环境进行比较的本地和远程分支。"
+ },
+ {
+  "en": "Machine status",
+  "zh-CN": "机器状态"
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "zh-CN": "按 files 返回的修订版本将文件标记为“已查看”。"
+ },
+ {
+  "en": "Mermaid diagram",
+  "zh-CN": "Mermaid 图表"
+ },
+ {
+  "en": "Message from",
+  "zh-CN": "消息来自"
+ },
+ {
+  "en": "Message link copied",
+  "zh-CN": "已复制消息链接"
+ },
+ {
+  "en": "Message not found",
+  "zh-CN": "未找到消息"
+ },
+ {
+  "en": "Model fallback",
+  "zh-CN": "备用模型"
+ },
+ {
+  "en": "Needs input",
+  "zh-CN": "需要输入"
+ },
+ {
+  "en": "Network access",
+  "zh-CN": "网络访问"
+ },
+ {
+  "en": "New messages",
+  "zh-CN": "新消息"
+ },
+ {
+  "en": "New thread in this environment",
+  "zh-CN": "在此环境中新建对话"
+ },
+ {
+  "en": "No answer",
+  "zh-CN": "无回答"
+ },
+ {
+  "en": "No prompt text.",
+  "zh-CN": "没有提示词文本。"
+ },
+ {
+  "en": "Not found",
+  "zh-CN": "未找到"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "zh-CN": "未发送 · 之后已发送了更新的消息"
+ },
+ {
+  "en": "Nothing to show yet",
+  "zh-CN": "暂无内容"
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "zh-CN": "每个键对应一个文件的补丁。使用约定中的 gitPatchKey，根据 files 条目的路径和修订版本生成键。"
+ },
+ {
+  "en": "Open Mermaid diagram",
+  "zh-CN": "打开 Mermaid 图表"
+ },
+ {
+  "en": "Open with built-in preview",
+  "zh-CN": "用内置预览打开"
+ },
+ {
+  "en": "Open Workspace",
+  "zh-CN": "打开工作区"
+ },
+ {
+  "en": "Permission denied",
+  "zh-CN": "权限被拒绝"
+ },
+ {
+  "en": "Permission denied:",
+  "zh-CN": "权限被拒绝："
+ },
+ {
+  "en": "Permission grant interrupted",
+  "zh-CN": "权限授予被中断"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "zh-CN": "权限授予被中断："
+ },
+ {
+  "en": "Permission granted",
+  "zh-CN": "已授予权限"
+ },
+ {
+  "en": "Permission granted:",
+  "zh-CN": "已授予权限："
+ },
+ {
+  "en": "Permission request",
+  "zh-CN": "权限请求"
+ },
+ {
+  "en": "Pin thread context",
+  "zh-CN": "固定对话上下文"
+ },
+ {
+  "en": "Plan ready for review",
+  "zh-CN": "计划已可审阅"
+ },
+ {
+  "en": "Plan review",
+  "zh-CN": "计划审阅"
+ },
+ {
+  "en": "Please try opening the link again.",
+  "zh-CN": "请再次尝试打开链接。"
+ },
+ {
+  "en": "Prompt cache expired",
+  "zh-CN": "提示词缓存已过期"
+ },
+ {
+  "en": "Question",
+  "zh-CN": "问题"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "zh-CN": "将消息排队，待主机重新连接后发送"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "zh-CN": "将消息排队，在停止后运行"
+ },
+ {
+  "en": "Queue for after the stop",
+  "zh-CN": "排队到停止后"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "zh-CN": "排队到停止后（Enter）"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "zh-CN": "排队到主机恢复后"
+ },
+ {
+  "en": "Queued message",
+  "zh-CN": "排队的消息"
+ },
+ {
+  "en": "Ran",
+  "zh-CN": "已运行"
+ },
+ {
+  "en": "Ran an automation",
+  "zh-CN": "已运行一个自动化"
+ },
+ {
+  "en": "Ran background agent:",
+  "zh-CN": "已运行后台智能体："
+ },
+ {
+  "en": "Ran background command:",
+  "zh-CN": "已运行后台命令："
+ },
+ {
+  "en": "Ran subagent:",
+  "zh-CN": "已运行子智能体："
+ },
+ {
+  "en": "Ran web search:",
+  "zh-CN": "已运行网页搜索："
+ },
+ {
+  "en": "Ran workflow:",
+  "zh-CN": "已运行工作流："
+ },
+ {
+  "en": "Read",
+  "zh-CN": "已读取"
+ },
+ {
+  "en": "Read 1 path",
+  "zh-CN": "已读取 1 个路径"
+ },
+ {
+  "en": "Reading",
+  "zh-CN": "正在读取"
+ },
+ {
+  "en": "Ready to code?",
+  "zh-CN": "准备好开始编码了吗？"
+ },
+ {
+  "en": "Renaming",
+  "zh-CN": "正在重命名"
+ },
+ {
+  "en": "Rendering diagram...",
+  "zh-CN": "正在渲染图表…"
+ },
+ {
+  "en": "Researched",
+  "zh-CN": "已调研"
+ },
+ {
+  "en": "Researching",
+  "zh-CN": "正在调研"
+ },
+ {
+  "en": "Reset view",
+  "zh-CN": "重置视图"
+ },
+ {
+  "en": "Restore workspace",
+  "zh-CN": "恢复工作区"
+ },
+ {
+  "en": "Restoring...",
+  "zh-CN": "正在恢复…"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "zh-CN": "发送一条追问以重试"
+ },
+ {
+  "en": "Running background agent:",
+  "zh-CN": "正在运行后台智能体："
+ },
+ {
+  "en": "Running background command:",
+  "zh-CN": "正在运行后台命令："
+ },
+ {
+  "en": "Running subagent:",
+  "zh-CN": "正在运行子智能体："
+ },
+ {
+  "en": "Running tool:",
+  "zh-CN": "正在运行工具："
+ },
+ {
+  "en": "Running web search:",
+  "zh-CN": "正在运行网页搜索："
+ },
+ {
+  "en": "Running workflow:",
+  "zh-CN": "正在运行工作流："
+ },
+ {
+  "en": "Scroll to latest event",
+  "zh-CN": "滚动到最新事件"
+ },
+ {
+  "en": "Selection actions",
+  "zh-CN": "选区操作"
+ },
+ {
+  "en": "Send a follow-up",
+  "zh-CN": "发送追问"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "zh-CN": "将在 bb 重启更新后发送"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "zh-CN": "将在对话停止时发送"
+ },
+ {
+  "en": "Sent",
+  "zh-CN": "已发送"
+ },
+ {
+  "en": "Sent a BB system message",
+  "zh-CN": "已发送一条 BB 系统消息"
+ },
+ {
+  "en": "Sent an agent message",
+  "zh-CN": "已发送一条智能体消息"
+ },
+ {
+  "en": "Sent attachments",
+  "zh-CN": "已发送的附件"
+ },
+ {
+  "en": "Session cost",
+  "zh-CN": "会话费用"
+ },
+ {
+  "en": "Session grant",
+  "zh-CN": "会话授权"
+ },
+ {
+  "en": "Setting up workspace...",
+  "zh-CN": "正在设置工作区…"
+ },
+ {
+  "en": "Setting up...",
+  "zh-CN": "正在设置…"
+ },
+ {
+  "en": "Settings…",
+  "zh-CN": "设置…"
+ },
+ {
+  "en": "Show 1 more line",
+  "zh-CN": "再显示 1 行"
+ },
+ {
+  "en": "Show Mermaid source",
+  "zh-CN": "显示 Mermaid 源码"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "zh-CN": "在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。"
+ },
+ {
+  "en": "Starting...",
+  "zh-CN": "正在启动…"
+ },
+ {
+  "en": "Steer failed",
+  "zh-CN": "引导失败"
+ },
+ {
+  "en": "Steer pending",
+  "zh-CN": "引导待处理"
+ },
+ {
+  "en": "Stop editing sent message",
+  "zh-CN": "停止编辑已发送的消息"
+ },
+ {
+  "en": "Stop requested",
+  "zh-CN": "已请求停止"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "zh-CN": "提交编辑（Enter）"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "zh-CN": "先概括历史，然后发送。"
+ },
+ {
+  "en": "System Message",
+  "zh-CN": "系统消息"
+ },
+ {
+  "en": "The message being edited is no longer available.",
+  "zh-CN": "正在编辑的消息已不可用。"
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "zh-CN": "在编辑保存之前，消息已离开队列。"
+ },
+ {
+  "en": "The next queued message changed.",
+  "zh-CN": "下一条排队的消息已更改。"
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "zh-CN": "某个已更改文件的旧版或新版内容，用于展开差异上下文。"
+ },
+ {
+  "en": "The plugin form crashed.",
+  "zh-CN": "插件表单崩溃了。"
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "zh-CN": "插件表单不可用。"
+ },
+ {
+  "en": "The selected model is still loading.",
+  "zh-CN": "所选模型仍在加载。"
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "zh-CN": "一个环境和目标的统一差异、文件列表和 shortstat。"
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "zh-CN": "没有可安排或可附加数据的新消息。"
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "zh-CN": "目前没有可发送的内容。"
+ },
+ {
+  "en": "Thinking…",
+  "zh-CN": "思考中…"
+ },
+ {
+  "en": "This thread is a child of",
+  "zh-CN": "此对话是以下对话的子对话："
+ },
+ {
+  "en": "This thread was forked from",
+  "zh-CN": "此对话分叉自"
+ },
+ {
+  "en": "This thread's model options are still loading.",
+  "zh-CN": "此对话的模型选项仍在加载。"
+ },
+ {
+  "en": "Thread context",
+  "zh-CN": "对话上下文"
+ },
+ {
+  "en": "Thread context before sending",
+  "zh-CN": "发送前的对话上下文"
+ },
+ {
+  "en": "Thread details",
+  "zh-CN": "对话详情"
+ },
+ {
+  "en": "Thread file links are only available when the thread has an environment.",
+  "zh-CN": "只有当对话有环境时，对话中的文件链接才可用。"
+ },
+ {
+  "en": "Thread file links must use absolute file paths.",
+  "zh-CN": "对话中的文件链接必须使用绝对文件路径。"
+ },
+ {
+  "en": "Thread history",
+  "zh-CN": "对话历史"
+ },
+ {
+  "en": "Thread is archived",
+  "zh-CN": "对话已归档"
+ },
+ {
+  "en": "Thread timeline renderer context is missing",
+  "zh-CN": "缺少对话时间线渲染器的上下文"
+ },
+ {
+  "en": "Thread timeline turn-state context is missing",
+  "zh-CN": "缺少对话时间线轮次状态的上下文"
+ },
+ {
+  "en": "Timeline image preview",
+  "zh-CN": "时间线图片预览"
+ },
+ {
+  "en": "To-do list",
+  "zh-CN": "待办清单"
+ },
+ {
+  "en": "Tool:",
+  "zh-CN": "工具："
+ },
+ {
+  "en": "Turn didn't start · sends on the next turn",
+  "zh-CN": "轮次未开始 · 将在下一轮发送"
+ },
+ {
+  "en": "Type a message before submitting it.",
+  "zh-CN": "请先输入消息再提交。"
+ },
+ {
+  "en": "Unarchiving...",
+  "zh-CN": "正在取消归档…"
+ },
+ {
+  "en": "Unpin thread context",
+  "zh-CN": "取消固定对话上下文"
+ },
+ {
+  "en": "User answer requested",
+  "zh-CN": "已请求用户回答"
+ },
+ {
+  "en": "Viewed",
+  "zh-CN": "已查看"
+ },
+ {
+  "en": "Viewed image",
+  "zh-CN": "已查看图片"
+ },
+ {
+  "en": "Viewing",
+  "zh-CN": "正在查看"
+ },
+ {
+  "en": "Viewing image",
+  "zh-CN": "正在查看图片"
+ },
+ {
+  "en": "Waiting for answer",
+  "zh-CN": "正在等待回答"
+ },
+ {
+  "en": "Waiting for answers to",
+  "zh-CN": "正在等待以下问题的回答："
+ },
+ {
+  "en": "Waiting for approval",
+  "zh-CN": "正在等待批准"
+ },
+ {
+  "en": "Waiting for approval to edit",
+  "zh-CN": "正在等待编辑批准"
+ },
+ {
+  "en": "Waiting for permission",
+  "zh-CN": "正在等待权限"
+ },
+ {
+  "en": "Waiting for permissions",
+  "zh-CN": "正在等待权限"
+ },
+ {
+  "en": "Waiting for turn to start",
+  "zh-CN": "正在等待轮次开始"
+ },
+ {
+  "en": "Waiting for workspace",
+  "zh-CN": "正在等待工作区"
+ },
+ {
+  "en": "Waiting for your reply",
+  "zh-CN": "等待你的回复"
+ },
+ {
+  "en": "Worked",
+  "zh-CN": "已工作"
+ },
+ {
+  "en": "Worked for",
+  "zh-CN": "已工作"
+ },
+ {
+  "en": "Working...",
+  "zh-CN": "正在工作…"
+ },
+ {
+  "en": "Wrap lines",
+  "zh-CN": "自动换行"
+ },
+ {
+  "en": "Write 1 path",
+  "zh-CN": "写入 1 个路径"
+ },
+ {
+  "en": "Your message edit is in the composer",
+  "zh-CN": "你对消息的编辑已在输入框中"
+ },
+ {
+  "en": "Your queued message edit is in the composer",
+  "zh-CN": "你对排队消息的编辑已在输入框中"
+ },
+ {
+  "en": "Restoring…",
+  "zh-CN": "正在恢复…"
+ },
+ {
+  "en": "Unarchive thread",
+  "zh-CN": "取消归档对话"
+ },
+ {
+  "en": "Archive",
+  "zh-CN": "归档"
+ },
+ {
+  "en": "Archive thread?",
+  "zh-CN": "归档对话？"
+ },
+ {
+  "en": "This will stop current work.",
+  "zh-CN": "这将停止当前的工作。"
+ },
+ {
+  "en": "This action cannot be undone.",
+  "zh-CN": "此操作无法撤销。"
+ },
+ {
+  "en": "· provisioning failed",
+  "zh-CN": "· 预配失败"
+ },
+ {
+  "en": "(offline)",
+  "zh-CN": "（离线）"
+ },
+ {
+  "en": "Assign parent thread",
+  "zh-CN": "指定父对话"
+ },
+ {
+  "en": "Auto",
+  "zh-CN": "自动"
+ },
+ {
+  "en": "Clear parent thread",
+  "zh-CN": "清除父对话"
+ },
+ {
+  "en": "Close search",
+  "zh-CN": "关闭搜索"
+ },
+ {
+  "en": "Copy directory",
+  "zh-CN": "复制目录"
+ },
+ {
+  "en": "Directory",
+  "zh-CN": "目录"
+ },
+ {
+  "en": "Directory copied",
+  "zh-CN": "已复制目录"
+ },
+ {
+  "en": "Environment",
+  "zh-CN": "环境"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "zh-CN": "每个已完成的轮次、失败和阻塞"
+ },
+ {
+  "en": "Failed to assign parent thread.",
+  "zh-CN": "无法指定父对话。"
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "zh-CN": "无法更改父对话通知。"
+ },
+ {
+  "en": "Failed to copy directory",
+  "zh-CN": "无法复制目录"
+ }
+]

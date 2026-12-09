@@ -154,6 +154,24 @@ function scanLimit(dictionary: Readonly<Record<string, string>>): number {
 }
 
 export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
+
+/**
+ * Chinese text takes full-width marks: "设置：", not "设置:". The mark that
+ * follows a dictionary value is converted when the value ends in a Han
+ * character; Latin values (Russian, German, or "Git" in Chinese) keep it.
+ */
+const FULL_WIDTH: Readonly<Record<string, string>> = {
+  ".": "。",
+  ":": "：",
+  "!": "！",
+  "?": "？",
+  "...": "…",
+};
+const ENDS_IN_HAN = /\p{Script=Han}$/u;
+
+function trailingMark(base: string, mark: string): string {
+  return ENDS_IN_HAN.test(base) ? (FULL_WIDTH[mark] ?? mark) : mark;
+}
 const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 
 /** What `translateValue` can match a string against besides exact keys. */
@@ -191,7 +209,7 @@ export function translateValue(
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     if (punctuation) {
       const base = lookup(dictionary, punctuation[1]!);
-      if (base !== undefined && base.length > 0) hit = base + punctuation[2];
+      if (base !== undefined && base.length > 0) hit = base + trailingMark(base, punctuation[2]!);
     }
   }
 
@@ -210,7 +228,8 @@ export function translateValue(
  * list of misses.
  */
 const DYNAMIC_MARKERS = /[0-9·%]/;
-const CYRILLIC = /[А-Яа-яЁё]/;
+/** Cyrillic or Han: already translated, or someone else's text. */
+const TRANSLATED_SCRIPT = /[А-Яа-яЁё\p{Script=Han}]/u;
 /** Paths and file names. */
 const PATH_LIKE = /[/\\]/;
 /**
@@ -236,8 +255,8 @@ export function missingKey(
   // Meaningful labels only: at least two letters, not a lone symbol.
   if (!/[A-Za-z]{2}/.test(key)) return null;
   if (DYNAMIC_MARKERS.test(key)) return null;
-  // Cyrillic inside means either already translated or someone else's text.
-  if (CYRILLIC.test(key)) return null;
+  // Cyrillic or Chinese inside means either already translated or someone else's text.
+  if (TRANSLATED_SCRIPT.test(key)) return null;
   if (PATH_LIKE.test(key)) return null;
   if (IDENTIFIER.test(key)) return null;
   if (LONE_LOWERCASE.test(key)) return null;

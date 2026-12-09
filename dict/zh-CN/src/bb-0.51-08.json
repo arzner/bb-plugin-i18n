@@ -1,0 +1,1598 @@
+[
+ {
+  "en": "Full",
+  "zh-CN": "完整"
+ },
+ {
+  "en": "Full Access",
+  "zh-CN": "完全访问"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "zh-CN": "请在“系统设置 → 隐私与安全性”中为 BB 授予完全磁盘访问权限，然后重试。"
+ },
+ {
+  "en": "Handoff to new thread",
+  "zh-CN": "交接到新对话"
+ },
+ {
+  "en": "High",
+  "zh-CN": "高"
+ },
+ {
+  "en": "Host is offline",
+  "zh-CN": "主机已离线"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "zh-CN": "此平台不支持从该浏览器导入。"
+ },
+ {
+  "en": "Invalid root directory.",
+  "zh-CN": "根目录无效。"
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "zh-CN": "它已保存在其输入框中，你可以重试。"
+ },
+ {
+  "en": "Loading branches...",
+  "zh-CN": "正在加载分支…"
+ },
+ {
+  "en": "Loading branches…",
+  "zh-CN": "正在加载分支…"
+ },
+ {
+  "en": "Loading conversation",
+  "zh-CN": "正在加载对话"
+ },
+ {
+  "en": "Loading environments",
+  "zh-CN": "正在加载环境"
+ },
+ {
+  "en": "Loading image",
+  "zh-CN": "正在加载图片"
+ },
+ {
+  "en": "Loading image…",
+  "zh-CN": "正在加载图片…"
+ },
+ {
+  "en": "Loading model picker",
+  "zh-CN": "正在加载模型选择器"
+ },
+ {
+  "en": "Loading models from the selected machine...",
+  "zh-CN": "正在从所选机器加载模型…"
+ },
+ {
+  "en": "Loading models...",
+  "zh-CN": "正在加载模型…"
+ },
+ {
+  "en": "Loading projects…",
+  "zh-CN": "正在加载项目…"
+ },
+ {
+  "en": "Loading the project's execution defaults...",
+  "zh-CN": "正在加载项目的执行默认值…"
+ },
+ {
+  "en": "Loading...",
+  "zh-CN": "正在加载…"
+ },
+ {
+  "en": "Local host daemon is unavailable.",
+  "zh-CN": "本地主机守护进程不可用。"
+ },
+ {
+  "en": "Low",
+  "zh-CN": "低"
+ },
+ {
+  "en": "Machine cleanup failed",
+  "zh-CN": "机器清理失败"
+ },
+ {
+  "en": "Machine removal in progress",
+  "zh-CN": "正在移除机器"
+ },
+ {
+  "en": "Machine removed",
+  "zh-CN": "机器已移除"
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "zh-CN": "机器还无法访问此 bb"
+ },
+ {
+  "en": "Main",
+  "zh-CN": "主要"
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "zh-CN": "将环境中的草稿 Pull Request 标记为可供审阅。"
+ },
+ {
+  "en": "Max",
+  "zh-CN": "最大"
+ },
+ {
+  "en": "Medium",
+  "zh-CN": "中"
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "zh-CN": "使用指定方式合并环境的 Pull Request。"
+ },
+ {
+  "en": "Microphone devices unavailable",
+  "zh-CN": "麦克风设备不可用"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "zh-CN": "录音期间麦克风断开连接。请选择其他麦克风。"
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "zh-CN": "麦克风已断开，正在切换到可用的麦克风…"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "zh-CN": "麦克风没有输出声音。请检查麦克风或选择其他麦克风。"
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "zh-CN": "麦克风不可用或已被占用"
+ },
+ {
+  "en": "Microphone permission denied",
+  "zh-CN": "麦克风权限被拒绝"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "zh-CN": "麦克风警告：打开语音偏好设置"
+ },
+ {
+  "en": "More actions",
+  "zh-CN": "更多操作"
+ },
+ {
+  "en": "More plugin actions",
+  "zh-CN": "更多插件操作"
+ },
+ {
+  "en": "Moving attachments to the selected project...",
+  "zh-CN": "正在将附件移至所选项目…"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "zh-CN": "需要其插件的控件"
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "zh-CN": "需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。"
+ },
+ {
+  "en": "New project",
+  "zh-CN": "新建项目"
+ },
+ {
+  "en": "Next image",
+  "zh-CN": "下一张图片"
+ },
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "zh-CN": "未检测到声音。请检查麦克风或选择其他麦克风。"
+ },
+ {
+  "en": "No audio was captured",
+  "zh-CN": "未录到任何声音"
+ },
+ {
+  "en": "No branches found.",
+  "zh-CN": "未找到分支。"
+ },
+ {
+  "en": "No environments match.",
+  "zh-CN": "没有匹配的环境。"
+ },
+ {
+  "en": "No host",
+  "zh-CN": "无主机"
+ },
+ {
+  "en": "No host connected",
+  "zh-CN": "未连接主机"
+ },
+ {
+  "en": "No machines found",
+  "zh-CN": "未找到机器"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "zh-CN": "在钥匙串中未找到匹配的加密密钥。请打开源浏览器并登录，然后重试。使用自定义密钥名称的浏览器可能需要额外支持。"
+ },
+ {
+  "en": "No microphone was found",
+  "zh-CN": "未找到麦克风"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "zh-CN": "没有可用的麦克风。请连接麦克风或检查麦克风访问权限。"
+ },
+ {
+  "en": "No microphones found",
+  "zh-CN": "未找到麦克风"
+ },
+ {
+  "en": "No project",
+  "zh-CN": "无项目"
+ },
+ {
+  "en": "No projects found",
+  "zh-CN": "未找到项目"
+ },
+ {
+  "en": "No sandbox and no approvals — the agent can run anything on your machine.",
+  "zh-CN": "无沙箱、无需批准 — 智能体可以在你的机器上运行任何内容。"
+ },
+ {
+  "en": "Not installed on this machine.",
+  "zh-CN": "此机器上未安装。"
+ },
+ {
+  "en": "Not set up for this project",
+  "zh-CN": "未为此项目设置"
+ },
+ {
+  "en": "Not signed in",
+  "zh-CN": "未登录"
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "zh-CN": "暂无可复用的内容。"
+ },
+ {
+  "en": "On",
+  "zh-CN": "开"
+ },
+ {
+  "en": "Pick a time in the future.",
+  "zh-CN": "请选择未来的时间。"
+ },
+ {
+  "en": "Pick an environment",
+  "zh-CN": "选择环境"
+ },
+ {
+  "en": "Plan",
+  "zh-CN": "计划"
+ },
+ {
+  "en": "Plan Mode",
+  "zh-CN": "计划模式"
+ },
+ {
+  "en": "Plan mode active",
+  "zh-CN": "计划模式已启用"
+ },
+ {
+  "en": "Plugin action failed",
+  "zh-CN": "插件操作失败"
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "zh-CN": "插件 RPC 请求失败"
+ },
+ {
+  "en": "Previous image",
+  "zh-CN": "上一张图片"
+ },
+ {
+  "en": "Project commands",
+  "zh-CN": "项目命令"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "zh-CN": "提供商插件加载失败"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "zh-CN": "提供商、模型和推理"
+ },
+ {
+  "en": "Provisioning",
+  "zh-CN": "正在初始化"
+ },
+ {
+  "en": "Queued message failed to send",
+  "zh-CN": "排队消息发送失败"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "zh-CN": "请先退出浏览器，以便读取其 Cookie 数据库。"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "zh-CN": "立即在 GitHub 上重新检查环境的 Pull Request（无论已保存记录有多旧），记录更新后完成。"
+ },
+ {
+  "en": "Recording",
+  "zh-CN": "正在录音"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "zh-CN": "录音太短（至少 1 秒）"
+ },
+ {
+  "en": "Remote",
+  "zh-CN": "远程"
+ },
+ {
+  "en": "Reuse",
+  "zh-CN": "复用"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "zh-CN": "复用现有环境"
+ },
+ {
+  "en": "Reuse existing",
+  "zh-CN": "复用现有"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "zh-CN": "右键单击或按 Shift+F10 打开语音偏好设置"
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "zh-CN": "同样的工作区沙箱，请求会被自动审核。高风险操作仍可能交由你决定。"
+ },
+ {
+  "en": "Search branches",
+  "zh-CN": "搜索分支"
+ },
+ {
+  "en": "Search environments",
+  "zh-CN": "搜索环境"
+ },
+ {
+  "en": "Search machines",
+  "zh-CN": "搜索机器"
+ },
+ {
+  "en": "Search models",
+  "zh-CN": "搜索模型"
+ },
+ {
+  "en": "Search projects",
+  "zh-CN": "搜索项目"
+ },
+ {
+  "en": "Sections",
+  "zh-CN": "分区"
+ },
+ {
+  "en": "Select",
+  "zh-CN": "选择"
+ },
+ {
+  "en": "Select a model.",
+  "zh-CN": "请选择模型。"
+ },
+ {
+  "en": "Select a provider.",
+  "zh-CN": "请选择提供商。"
+ },
+ {
+  "en": "Select an environment.",
+  "zh-CN": "请选择环境。"
+ },
+ {
+  "en": "Select branch",
+  "zh-CN": "选择分支"
+ },
+ {
+  "en": "Select model",
+  "zh-CN": "选择模型"
+ },
+ {
+  "en": "Selected microphone was not found",
+  "zh-CN": "未找到所选麦克风"
+ },
+ {
+  "en": "Send",
+  "zh-CN": "发送"
+ },
+ {
+  "en": "Send voice input",
+  "zh-CN": "发送语音输入"
+ },
+ {
+  "en": "Start voice input",
+  "zh-CN": "开始语音输入"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "zh-CN": "开始语音输入 · 右键单击打开语音偏好设置"
+ },
+ {
+  "en": "Starting thread...",
+  "zh-CN": "正在启动对话…"
+ },
+ {
+  "en": "Stop and add text",
+  "zh-CN": "停止并添加文本"
+ },
+ {
+  "en": "Stop and add to draft",
+  "zh-CN": "停止并添加到草稿"
+ },
+ {
+  "en": "Submit (Enter)",
+  "zh-CN": "提交（Enter）"
+ },
+ {
+  "en": "Submitting...",
+  "zh-CN": "正在提交…"
+ },
+ {
+  "en": "Suggestions",
+  "zh-CN": "建议"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "zh-CN": "已无法从该浏览器导入。"
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "zh-CN": "该浏览器配置文件已不存在。"
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "zh-CN": "无法读取浏览器的 Cookie 数据库。"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "zh-CN": "每个环境当前分支的 GitHub Pull Request，以环境 ID 为键。"
+ },
+ {
+  "en": "The response contains fields that were not requested.",
+  "zh-CN": "响应中包含未请求的字段。"
+ },
+ {
+  "en": "The selection is not valid.",
+  "zh-CN": "所选内容无效。"
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "zh-CN": "无法访问系统密钥环。请确认它正在运行且已解锁，然后重试。"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "zh-CN": "此输入框当前无法提交。"
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "zh-CN": "此输入框无法以编程方式提交。"
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "zh-CN": "此输入框没有可设置的选择器。"
+ },
+ {
+  "en": "This composer is no longer available.",
+  "zh-CN": "此输入框已不可用。"
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "zh-CN": "此输入框尚未准备好提交。"
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "zh-CN": "此输入框尚未就绪。"
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "zh-CN": "此输入框不在屏幕上。"
+ },
+ {
+  "en": "This field is required.",
+  "zh-CN": "此字段为必填项。"
+ },
+ {
+  "en": "This thread is unavailable while its machine is being removed. Its history will be preserved.",
+  "zh-CN": "在移除其所在机器期间，此对话不可用。其历史记录将被保留。"
+ },
+ {
+  "en": "This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone.",
+  "zh-CN": "在机器清理完成之前，此对话不可用。请在机器设置中重试清理；如果机器已不存在，可以不清理直接移除。"
+ },
+ {
+  "en": "This thread’s machine was removed. You can still view its history.",
+  "zh-CN": "此对话所在的机器已被移除。你仍然可以查看其历史记录。"
+ },
+ {
+  "en": "Thread actions",
+  "zh-CN": "对话操作"
+ },
+ {
+  "en": "Thread has a message waiting to send",
+  "zh-CN": "对话中有等待发送的消息"
+ },
+ {
+  "en": "Thread has unsubmitted draft",
+  "zh-CN": "对话中有未提交的草稿"
+ },
+ {
+  "en": "Thread needs user input",
+  "zh-CN": "对话需要用户输入"
+ },
+ {
+  "en": "Thread working",
+  "zh-CN": "对话进行中"
+ },
+ {
+  "en": "Thread working with unsubmitted draft",
+  "zh-CN": "对话进行中，有未提交的草稿"
+ },
+ {
+  "en": "Timed out",
+  "zh-CN": "已超时"
+ },
+ {
+  "en": "Transcribing",
+  "zh-CN": "正在转写"
+ },
+ {
+  "en": "Transcribing and sending",
+  "zh-CN": "正在转写并发送"
+ },
+ {
+  "en": "Transcribing voice input",
+  "zh-CN": "正在转写语音输入"
+ },
+ {
+  "en": "Transcription did not finish",
+  "zh-CN": "转写未完成"
+ },
+ {
+  "en": "Type a message first.",
+  "zh-CN": "请先输入消息。"
+ },
+ {
+  "en": "Ultra",
+  "zh-CN": "Ultra"
+ },
+ {
+  "en": "Unavailable — machine removed",
+  "zh-CN": "不可用 — 机器已移除"
+ },
+ {
+  "en": "Unread thread failed",
+  "zh-CN": "未读对话：失败"
+ },
+ {
+  "en": "Unread thread succeeded",
+  "zh-CN": "未读对话：成功"
+ },
+ {
+  "en": "Uploading attachments...",
+  "zh-CN": "正在上传附件…"
+ },
+ {
+  "en": "User commands",
+  "zh-CN": "用户命令"
+ },
+ {
+  "en": "Voice capture was aborted",
+  "zh-CN": "语音录制已中止"
+ },
+ {
+  "en": "Voice input failed",
+  "zh-CN": "语音输入失败"
+ },
+ {
+  "en": "Voice input is not supported in this browser",
+  "zh-CN": "此浏览器不支持语音输入"
+ },
+ {
+  "en": "Voice input needs an HTTPS connection to this server",
+  "zh-CN": "语音输入需要与此服务器建立 HTTPS 连接"
+ },
+ {
+  "en": "Voice preferences",
+  "zh-CN": "语音偏好设置"
+ },
+ {
+  "en": "Voice recording failed",
+  "zh-CN": "语音录制失败"
+ },
+ {
+  "en": "Work in a project",
+  "zh-CN": "在项目中工作"
+ },
+ {
+  "en": "Workflow",
+  "zh-CN": "工作流"
+ },
+ {
+  "en": "Workflow running",
+  "zh-CN": "工作流运行中"
+ },
+ {
+  "en": "Working locally",
+  "zh-CN": "本地"
+ },
+ {
+  "en": "Working remotely",
+  "zh-CN": "远程"
+ },
+ {
+  "en": "Built in",
+  "zh-CN": "内置"
+ },
+ {
+  "en": "Experimental",
+  "zh-CN": "实验性"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "zh-CN": "插件以完全受信任的代码运行，可以访问你的计算机。请只从你信任的来源安装。"
+ },
+ {
+  "en": "Account Pooler",
+  "zh-CN": "Account Pooler"
+ },
+ {
+  "en": "Claude account",
+  "zh-CN": "Claude 账号"
+ },
+ {
+  "en": "Claude API key",
+  "zh-CN": "Claude API 密钥"
+ },
+ {
+  "en": "Claude Code",
+  "zh-CN": "Claude Code"
+ },
+ {
+  "en": "Code expired, start again.",
+  "zh-CN": "代码已过期，请重新开始。"
+ },
+ {
+  "en": "Codex",
+  "zh-CN": "Codex"
+ },
+ {
+  "en": "Codex account",
+  "zh-CN": "Codex 账号"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "zh-CN": "无法保存 Codex 账号，请重新开始。"
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "zh-CN": "Codex 授权返回了无效响应，请重新开始。"
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "zh-CN": "Codex 授权被拒绝，请重新开始。"
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "zh-CN": "Codex 令牌交换返回了无效响应，请重新开始。"
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "zh-CN": "未找到登录会话，请重新开始。"
+ },
+ {
+  "en": "Proxied",
+  "zh-CN": "已代理"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "zh-CN": "通过 Account Pooler 中心路由"
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "zh-CN": "当前的 Account Pooler 账号暂时受到速率限制。"
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "zh-CN": "之前的令牌在十分钟内仍然有效。令牌永远不会被打印出来。"
+ },
+ {
+  "en": "Add to prompt",
+  "zh-CN": "添加到提示词"
+ },
+ {
+  "en": "Agent annotations",
+  "zh-CN": "智能体批注"
+ },
+ {
+  "en": "Annotate elements",
+  "zh-CN": "批注元素"
+ },
+ {
+  "en": "Annotate elements is available in the desktop app",
+  "zh-CN": "“批注元素”仅在桌面应用中可用"
+ },
+ {
+  "en": "Annotation comment",
+  "zh-CN": "批注评论"
+ },
+ {
+  "en": "New annotation",
+  "zh-CN": "新建批注"
+ },
+ {
+  "en": "Stop annotating",
+  "zh-CN": "停止批注"
+ },
+ {
+  "en": "What should change?",
+  "zh-CN": "需要改什么？"
+ },
+ {
+  "en": "Browser annotations",
+  "zh-CN": "浏览器批注"
+ },
+ {
+  "en": "Next",
+  "zh-CN": "下一步"
+ },
+ {
+  "en": "Optional",
+  "zh-CN": "可选"
+ },
+ {
+  "en": "Other…",
+  "zh-CN": "其他…"
+ },
+ {
+  "en": "Submit",
+  "zh-CN": "提交"
+ },
+ {
+  "en": "Submit answer",
+  "zh-CN": "提交答案"
+ },
+ {
+  "en": "This question could not be displayed.",
+  "zh-CN": "无法显示此问题。"
+ },
+ {
+  "en": "Type your own answer…",
+  "zh-CN": "输入你自己的答案…"
+ },
+ {
+  "en": "Asked",
+  "zh-CN": "已提问"
+ },
+ {
+  "en": "Asked a question",
+  "zh-CN": "提了一个问题"
+ },
+ {
+  "en": "Asking a question",
+  "zh-CN": "正在提问"
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "zh-CN": "问题卡片等待你回答时保持打开的时长。"
+ },
+ {
+  "en": "Question timeout",
+  "zh-CN": "问题超时"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one. Check the account above.",
+  "zh-CN": "另一次登录或退出登录已替换了本次登录。请查看上方的账号。"
+ },
+ {
+  "en": "Apex origin, e.g. https://getbb.app",
+  "zh-CN": "顶级源，例如 https://getbb.app"
+ },
+ {
+  "en": "Approve this bb on getbb.app. You sign in with GitHub there.",
+  "zh-CN": "在 getbb.app 上批准此 bb。你需要在那里使用 GitHub 登录。"
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "zh-CN": "bb 已保存配对，但 getbb.app 尚未返回你的账号。bb 会继续重试。"
+ },
+ {
+  "en": "Confirm this code on",
+  "zh-CN": "在以下位置确认此代码："
+ },
+ {
+  "en": "Couldn't reach getbb.app. Check your connection, then try again.",
+  "zh-CN": "无法连接 getbb.app。请检查网络连接，然后重试。"
+ },
+ {
+  "en": "Failed to load your bb account:",
+  "zh-CN": "无法加载你的 bb 账号："
+ },
+ {
+  "en": "From a terminal:",
+  "zh-CN": "在终端中："
+ },
+ {
+  "en": "Get a new code",
+  "zh-CN": "获取新代码"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "zh-CN": "getbb.app 当前无法处理该请求，请一分钟后重试。"
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "zh-CN": "getbb.app 将忘记此 bb。在你重新登录之前，远程访问和托管服务将停止。"
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "zh-CN": "getbb.app 拒绝了新的配对，请重试。"
+ },
+ {
+  "en": "Getting a sign-in code…",
+  "zh-CN": "正在获取登录代码…"
+ },
+ {
+  "en": "Have a pairing code?",
+  "zh-CN": "有配对码？"
+ },
+ {
+  "en": "Not claimed yet",
+  "zh-CN": "尚未认领"
+ },
+ {
+  "en": "Open getbb.app",
+  "zh-CN": "打开 getbb.app"
+ },
+ {
+  "en": "Pair",
+  "zh-CN": "配对"
+ },
+ {
+  "en": "Pairing code",
+  "zh-CN": "配对码"
+ },
+ {
+  "en": "Remote access and hosted services start once it does.",
+  "zh-CN": "完成后，远程访问和托管服务即会启动。"
+ },
+ {
+  "en": "Remote access and hosted services use this account.",
+  "zh-CN": "远程访问和托管服务使用此账号。"
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "zh-CN": "登录以将此 bb 关联到你的 getbb.app 账号。远程访问以及生成标题和提交信息等托管服务都会使用它。"
+ },
+ {
+  "en": "Sign in to your bb account",
+  "zh-CN": "登录你的 bb 账号"
+ },
+ {
+  "en": "Sign out",
+  "zh-CN": "退出登录"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "zh-CN": "退出你的 bb 账号？"
+ },
+ {
+  "en": "Sign-in code",
+  "zh-CN": "登录代码"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "zh-CN": "登录未完成。"
+ },
+ {
+  "en": "Signing out…",
+  "zh-CN": "正在退出登录…"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "zh-CN": "该代码已过期。请从 getbb.app 仪表板获取新代码。"
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "zh-CN": "该代码无效或已过期。请从 getbb.app 仪表板获取新代码。"
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "zh-CN": "该代码已被使用。请从 getbb.app 仪表板获取新代码。"
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "zh-CN": "此 bb 登录的 getbb.app 账号。"
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "zh-CN": "此 bb 已与 getbb.app 配对，但尚未加载你的账号，它会继续重试。"
+ },
+ {
+  "en": "This server",
+  "zh-CN": "此服务器"
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "zh-CN": "来自此网络的登录尝试过多。请等待一分钟后重试。"
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "zh-CN": "正在等待你批准，你可以在任意设备上批准。"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "zh-CN": "bb cloud 为已登录的 bb 账号撰写对话标题和提交信息，并转写语音输入。它默认开启；可通过 `bb ai off` 关闭。使用 `bb settings ai-services set` 选择哪些任务使用它。"
+ },
+ {
+  "en": "BB CLI skill",
+  "zh-CN": "BB CLI 技能"
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "zh-CN": "创建和修改 BB 插件及 SDK 扩展。"
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "zh-CN": "创建和改进 BB 技能。"
+ },
+ {
+  "en": "Enable bundled skills",
+  "zh-CN": "启用内置技能"
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "zh-CN": "通过 CLI 检查和管理 BB。"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "zh-CN": "在公共市场上架 BB 插件。"
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "zh-CN": "让所选的 BB guide 技能对智能体可用。"
+ },
+ {
+  "en": "Plugin authoring skill",
+  "zh-CN": "插件编写技能"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "zh-CN": "插件发布技能"
+ },
+ {
+  "en": "Send BB introduction",
+  "zh-CN": "发送 BB 介绍"
+ },
+ {
+  "en": "Skill creator skill",
+  "zh-CN": "技能创建技能"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "zh-CN": "向智能体介绍 BB CLI、对话和可点击链接。适用于新的智能体会话。"
+ },
+ {
+  "en": "Browser preview",
+  "zh-CN": "浏览器预览"
+ },
+ {
+  "en": "Connecting",
+  "zh-CN": "正在连接"
+ },
+ {
+  "en": "Ended",
+  "zh-CN": "已结束"
+ },
+ {
+  "en": "Expand browser preview",
+  "zh-CN": "展开浏览器预览"
+ },
+ {
+  "en": "Headless browser",
+  "zh-CN": "无头浏览器"
+ },
+ {
+  "en": "Live",
+  "zh-CN": "实时"
+ },
+ {
+  "en": "Loading browser preview",
+  "zh-CN": "正在加载浏览器预览"
+ },
+ {
+  "en": "Attach files",
+  "zh-CN": "附加文件"
+ },
+ {
+  "en": "Attached image",
+  "zh-CN": "已附加的图片"
+ },
+ {
+  "en": "Attached media preview",
+  "zh-CN": "已附加的媒体预览"
+ },
+ {
+  "en": "Attachments",
+  "zh-CN": "附件"
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "zh-CN": "bb 的输入框：富文本、@ 提及、斜杠命令、语音和附件。"
+ },
+ {
+  "en": "child thread",
+  "zh-CN": "子对话"
+ },
+ {
+  "en": "Close suggestions",
+  "zh-CN": "关闭建议"
+ },
+ {
+  "en": "Collapse prompt box",
+  "zh-CN": "收起提示词框"
+ },
+ {
+  "en": "Failed to load commands",
+  "zh-CN": "无法加载命令"
+ },
+ {
+  "en": "Failed to load suggestions",
+  "zh-CN": "无法加载建议"
+ },
+ {
+  "en": "Goal",
+  "zh-CN": "目标"
+ },
+ {
+  "en": "Insert",
+  "zh-CN": "插入"
+ },
+ {
+  "en": "No matching mentions",
+  "zh-CN": "没有匹配的提及项"
+ },
+ {
+  "en": "Prompt actions",
+  "zh-CN": "提示词操作"
+ },
+ {
+  "en": "same environment",
+  "zh-CN": "同一环境"
+ },
+ {
+  "en": "same parent",
+  "zh-CN": "同一父级"
+ },
+ {
+  "en": "Searching commands…",
+  "zh-CN": "正在搜索命令…"
+ },
+ {
+  "en": "Searching mentions…",
+  "zh-CN": "正在搜索提及项…"
+ },
+ {
+  "en": "Send options",
+  "zh-CN": "发送选项"
+ },
+ {
+  "en": "Stop run",
+  "zh-CN": "停止运行"
+ },
+ {
+  "en": "Text",
+  "zh-CN": "文本"
+ },
+ {
+  "en": "The copied image could not be attached",
+  "zh-CN": "无法附加复制的图片"
+ },
+ {
+  "en": "Type to search mentions",
+  "zh-CN": "输入以搜索提及项"
+ },
+ {
+  "en": "Untitled thread",
+  "zh-CN": "未命名对话"
+ },
+ {
+  "en": "Updating results",
+  "zh-CN": "正在更新结果"
+ },
+ {
+  "en": "Uploading",
+  "zh-CN": "正在上传"
+ },
+ {
+  "en": "Write something …",
+  "zh-CN": "写点什么…"
+ },
+ {
+  "en": "Auto allows one thread per available processor.",
+  "zh-CN": "“自动”为每个可用处理器允许一个对话。"
+ },
+ {
+  "en": "Detecting processors…",
+  "zh-CN": "正在检测处理器…"
+ },
+ {
+  "en": "Host limits",
+  "zh-CN": "主机上限"
+ },
+ {
+  "en": "Leave blank for no overall limit. Use 0 to pause new work.",
+  "zh-CN": "留空表示不设总上限。设为 0 可暂停新的工作。"
+ },
+ {
+  "en": "Loading limits…",
+  "zh-CN": "正在加载上限…"
+ },
+ {
+  "en": "No hosts available.",
+  "zh-CN": "没有可用的主机。"
+ },
+ {
+  "en": "Overall limit",
+  "zh-CN": "总上限"
+ },
+ {
+  "en": "Overall thread limit",
+  "zh-CN": "对话总上限"
+ },
+ {
+  "en": "Saved",
+  "zh-CN": "已保存"
+ },
+ {
+  "en": "Unlimited",
+  "zh-CN": "不限"
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "zh-CN": "设置上限后，新的轮次会排队等待，直到某个正在运行的对话空闲下来。自动主机上限为每个可用处理器一个对话。"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "zh-CN": "在任何地方、任何设备上使用此 bb — 由 getbb.app 提供支持。"
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "zh-CN": "在此 bb 登录你的 bb 账号期间，保持可通过其 getbb.app 地址访问。关闭后账号仍保持登录。"
+ },
+ {
+  "en": "Remote access",
+  "zh-CN": "远程访问"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "zh-CN": "向智能体介绍远程访问"
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "zh-CN": "使用私有的 getbb.app 地址。"
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "zh-CN": "远程使用 BB 时，告诉智能体通过 Connect 共享服务器。适用于新的智能体会话。"
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "zh-CN": "为此 bb 主机上的任务向智能体提供额外的指令和上下文。"
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "zh-CN": "这段文本会追加到 bb 已为此主机上每个智能体提供的指令之后。"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "zh-CN": "— 使用标签页的“打开方式”菜单选择其他查看器。"
+ },
+ {
+  "en": "Accept",
+  "zh-CN": "接受"
+ },
+ {
+  "en": "Add this file to a Docs vault before uploading images",
+  "zh-CN": "上传图片前，请先将此文件添加到 Docs 保管库"
+ },
+ {
+  "en": "Add vault",
+  "zh-CN": "添加保管库"
+ },
+ {
+  "en": "Ask for changes",
+  "zh-CN": "请求修改"
+ },
+ {
+  "en": "Choose a document to open.",
+  "zh-CN": "选择要打开的文档。"
+ },
+ {
+  "en": "Could not copy the document",
+  "zh-CN": "无法复制文档"
+ },
+ {
+  "en": "Could not load vaults:",
+  "zh-CN": "无法加载保管库："
+ },
+ {
+  "en": "Could not read image",
+  "zh-CN": "无法读取图片"
+ },
+ {
+  "en": "Create it",
+  "zh-CN": "创建"
+ },
+ {
+  "en": "Document",
+  "zh-CN": "文档"
+ },
+ {
+  "en": "Document actions",
+  "zh-CN": "文档操作"
+ },
+ {
+  "en": "Document content",
+  "zh-CN": "文档内容"
+ },
+ {
+  "en": "Document copied",
+  "zh-CN": "文档已复制"
+ },
+ {
+  "en": "Document metadata",
+  "zh-CN": "文档元数据"
+ },
+ {
+  "en": "Folder path",
+  "zh-CN": "文件夹路径"
+ },
+ {
+  "en": "Host",
+  "zh-CN": "主机"
+ },
+ {
+  "en": "Host unavailable",
+  "zh-CN": "主机不可用"
+ },
+ {
+  "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+  "zh-CN": "无效的 Docs 链接。应包含保管库以及 Markdown 或 HTML 路径。"
+ },
+ {
+  "en": "Keep mine",
+  "zh-CN": "保留我的版本"
+ },
+ {
+  "en": "Loading document",
+  "zh-CN": "正在加载文档"
+ },
+ {
+  "en": "Loading vaults…",
+  "zh-CN": "正在加载保管库…"
+ },
+ {
+  "en": "Move to top level",
+  "zh-CN": "移到顶层"
+ },
+ {
+  "en": "Name",
+  "zh-CN": "名称"
+ },
+ {
+  "en": "New note",
+  "zh-CN": "新建笔记"
+ },
+ {
+  "en": "Notes",
+  "zh-CN": "笔记"
+ },
+ {
+  "en": "Notes sidebar actions",
+  "zh-CN": "笔记侧边栏操作"
+ },
+ {
+  "en": "Open a notes folder from this machine or a connected host.",
+  "zh-CN": "打开此机器或已连接主机上的笔记文件夹。"
+ },
+ {
+  "en": "Open file externally",
+  "zh-CN": "在外部打开文件"
+ },
+ {
+  "en": "Open in Docs",
+  "zh-CN": "在 Docs 中打开"
+ },
+ {
+  "en": "Open in tab",
+  "zh-CN": "在标签页中打开"
+ },
+ {
+  "en": "Personal",
+  "zh-CN": "个人"
+ },
+ {
+  "en": "Proposed deletion",
+  "zh-CN": "建议删除"
+ },
+ {
+  "en": "Redo",
+  "zh-CN": "重做"
+ },
+ {
+  "en": "Reject",
+  "zh-CN": "拒绝"
+ },
+ {
+  "en": "Save a copy",
+  "zh-CN": "保存副本"
+ },
+ {
+  "en": "Search notes",
+  "zh-CN": "搜索笔记"
+ },
+ {
+  "en": "Search this vault",
+  "zh-CN": "搜索此保管库"
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "zh-CN": "选择一篇笔记或一个 HTML 页面。"
+ },
+ {
+  "en": "Server machine",
+  "zh-CN": "服务器所在机器"
+ },
+ {
+  "en": "Start writing…",
+  "zh-CN": "开始写作…"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "zh-CN": "在你编辑期间，此文档已在其他地方被修改。"
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "zh-CN": "此文档已在其他地方被修改。"
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "zh-CN": "此文档已更改。接受之前请先请求更新后的提议。"
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "zh-CN": "此文档已在其他地方被移动或删除。"
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "zh-CN": "此文档已被移动或删除。"
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "zh-CN": "目录树已在 5,000 项处截断。"
+ },
+ {
+  "en": "Updating document…",
+  "zh-CN": "正在更新文档…"
+ },
+ {
+  "en": "Use theirs",
+  "zh-CN": "使用对方的版本"
+ },
+ {
+  "en": "Vault",
+  "zh-CN": "保管库"
+ },
+ {
+  "en": "Vault host",
+  "zh-CN": "保管库主机"
+ },
+ {
+  "en": "Draft saved",
+  "zh-CN": "草稿已保存"
+ },
+ {
+  "en": "Keep this message in the queue until you send it manually.",
+  "zh-CN": "将此消息保留在队列中，直到你手动发送。"
+ },
+ {
+  "en": "Nothing to save",
+  "zh-CN": "没有可保存的内容"
+ },
+ {
+  "en": "Save draft…",
+  "zh-CN": "保存草稿…"
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "zh-CN": "请先输入消息，然后将其保存为草稿。"
+ },
+ {
+  "en": "Draft",
+  "zh-CN": "草稿"
+ },
+ {
+  "en": "· locked",
+  "zh-CN": "· 已锁定"
+ },
+ {
+  "en": "· prunable",
+  "zh-CN": "· 可清理"
+ },
+ {
+  "en": "Context",
+  "zh-CN": "上下文"
+ },
+ {
+  "en": "Could not load worktrees. Select Existing worktree to retry.",
+  "zh-CN": "无法加载工作树。选择“现有工作树”以重试。"
+ },
+ {
+  "en": "Create a worktree for this thread",
+  "zh-CN": "为此对话创建工作树"
+ },
+ {
+  "en": "Default branch",
+  "zh-CN": "默认分支"
+ },
+ {
+  "en": "Detached HEAD",
+  "zh-CN": "分离的 HEAD"
+ },
+ {
+  "en": "Existing worktree",
+  "zh-CN": "现有工作树"
+ },
+ {
+  "en": "Existing worktree:",
+  "zh-CN": "现有工作树："
+ },
+ {
+  "en": "Folder worktrees",
+  "zh-CN": "文件夹工作树"
+ },
+ {
+  "en": "Folder worktrees:",
+  "zh-CN": "文件夹工作树："
+ },
+ {
+  "en": "Loading worktrees...",
+  "zh-CN": "正在加载工作树…"
+ },
+ {
+  "en": "New worktree",
+  "zh-CN": "新建工作树"
+ },
+ {
+  "en": "No existing worktrees found.",
+  "zh-CN": "未找到现有工作树。"
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "zh-CN": "在此机器上已不再是 Git 项目文件夹；取消勾选即可不再为其创建工作树"
+ },
+ {
+  "en": "No matching worktrees found.",
+  "zh-CN": "未找到匹配的工作树。"
+ },
+ {
+  "en": "No projects yet.",
+  "zh-CN": "还没有项目。"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "zh-CN": "打开工作树设置，例如预热工作树"
+ },
+ {
+  "en": "Reuse:",
+  "zh-CN": "复用："
+ },
+ {
+  "en": "Search worktrees",
+  "zh-CN": "搜索工作树"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "zh-CN": "选择“现有工作树”以加载工作树。"
+ },
+ {
+  "en": "Use a worktree you already have",
+  "zh-CN": "使用你已有的工作树"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "zh-CN": "使用仓库的默认分支"
+ },
+ {
+  "en": "warm",
+  "zh-CN": "已就绪"
+ },
+ {
+  "en": "Warm worktrees",
+  "zh-CN": "预热工作树"
+ },
+ {
+  "en": "Work in:",
+  "zh-CN": "工作位置："
+ },
+ {
+  "en": "Worktree settings",
+  "zh-CN": "工作树设置"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "zh-CN": "预先设置好的工作树，让默认分支上的新对话立即开始。除非你为某台机器单独设置，否则每台机器都沿用项目的数量。"
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "zh-CN": "启用预热工作树的项目会在每台有工作副本的机器上保留相应数量的工作树，它们处于默认基准且已完成设置，因此在默认基准上新建工作树对话时无需等待 Git 或设置脚本。机器可以使用自己的数量来代替项目的数量。"
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "zh-CN": "为你的更改创建一个隔离的 Git 工作树。"
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "zh-CN": "为新对话保持预热工作树就绪"
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "zh-CN": "要设置其工作副本的机器，使用 `bb host list` 输出的 ID；项目只有一个工作副本时可省略"
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "zh-CN": "项目 ID，与 `bb project list` 输出的一致"
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "zh-CN": "设置项目保留多少个预热工作树"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "zh-CN": "仅为某台机器的工作副本设置数量，使用 `bb host list` 输出的 ID"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "zh-CN": "设置在机器的预热工作树中哪些项目文件夹会获得工作树"
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "zh-CN": "显示保留预热工作树的项目"
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "zh-CN": "项目在某台机器上的预热工作树还会为该机器上列出的每个项目文件夹创建一个已完成设置的工作树，并且只会交给恰好分支这些文件夹的新对话。文件夹按机器设置，因为每台机器的工作副本都有自己的文件夹路径。不列出任何文件夹即可停止分支文件夹。用其他文件夹创建的成员会被替换。"
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "zh-CN": "被移除的工作树没有检出任何分支，因此没有可用于恢复的分支。"
+ },
+ {
+  "en": "Add image",
+  "zh-CN": "添加镜像"
+ },
+ {
+  "en": "Add preset",
+  "zh-CN": "添加预设"
+ },
+ {
+  "en": "Default is bundled and always first; several add a picker to the composer.",
+  "zh-CN": "默认预设为内置且始终排在第一位；有多个预设时会在输入框中添加选择器。"
+ },
+ {
+  "en": "Image",
+  "zh-CN": "图片"
+ }
+]

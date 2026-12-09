@@ -91,7 +91,7 @@ const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
 
 const locales = (
   values.locale?.split(",") ??
-  readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}$/.test(name))
+  readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
 ).map((code) => code.trim());
 
 /**
@@ -123,7 +123,7 @@ function templateSources(patterns) {
 const dictionaries = {};
 const templates = {};
 for (const code of locales) {
-  if (!/^[a-z]{2,3}$/.test(code)) throw new Error(`invalid locale: ${code}`);
+  if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(code)) throw new Error(`invalid locale: ${code}`);
   const { default: dictionary, patterns = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
@@ -451,6 +451,8 @@ async function prepareContext(context, code) {
     ({ list, punctuation, sources }) => {
       const set = new Set(list);
       const rule = new RegExp(punctuation);
+      // After Chinese text the plugin carries the mark over full-width ("错误：").
+      const wide = /^(.*?[^\s。：！？…])([。：！？…])$/;
       const patterns = sources.map((source) => new RegExp(source));
       // Same matching as the plugin: "Settings:" is "Settings" plus a mark,
       // "12 Projekte" comes from a template.
@@ -458,6 +460,8 @@ async function prepareContext(context, code) {
         if (set.has(text)) return true;
         const match = rule.exec(text);
         if (match && set.has(match[1])) return true;
+        const wideMatch = wide.exec(text);
+        if (wideMatch && set.has(wideMatch[1])) return true;
         return patterns.some((pattern) => pattern.test(text));
       };
     },
@@ -505,11 +509,12 @@ function scan(page) {
       if (!parent || parent.closest(protectedSelector)) continue;
       if (!parent.offsetParent && parent.tagName !== "BODY") continue;
       const text = node.data.replace(/\s+/g, " ").trim();
-      if (text.length < 2) continue;
+      // Translations may be one character ("关", "是"); English needs two.
       if (window.__i18nTranslated(text)) {
         translated += 1;
         continue;
       }
+      if (text.length < 2) continue;
       if (!/[A-Za-z]{2}/.test(text)) continue;
       if (/[/\\]/.test(text)) continue;
       if (/^[a-z0-9.+-]+$/.test(text)) continue;
