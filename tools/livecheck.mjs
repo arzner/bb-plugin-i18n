@@ -426,17 +426,22 @@ async function finishOnboarding(browser) {
         })
         .catch(() => {});
     }
-    // The guide is finished once bb stored it: a fresh load shows the app,
-    // its sidebar and no guide. bb may still be reloading after the guide
-    // (plugins turned on): up to three loads.
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      if (await openApp(page).then(() => true, () => false)) break;
+    // After its last step bb closes the guide and shows the app. It must stay
+    // finished: a fresh load shows the app with its sidebar, not the guide.
+    // bb may still be storing it or reloading (plugins turned on), and the
+    // guide fades in: up to three loads, each given a moment to settle.
+    const sidebar = page.locator(SIDEBAR).first();
+    await sidebar.waitFor({ state: "visible", timeout: 60000 }).catch(() => {});
+    let left = null;
+    let shown = false;
+    for (let attempt = 0; attempt < 3 && !shown; attempt += 1) {
+      await openApp(page).catch(() => {});
+      await page.waitForTimeout(2000);
+      left = await guideStep(page);
+      shown = !left && (await sidebar.isVisible());
     }
-    const left = await guideStep(page);
     if (left) throw new Error(`the first-run guide did not finish: ${left} is still open`);
-    if (!(await page.locator(SIDEBAR).first().isVisible())) {
-      throw new Error("bb shows neither the first-run guide nor its sidebar after the guide");
-    }
+    if (!shown) throw new Error("bb shows neither the first-run guide nor its sidebar after the guide");
     log("first-run guide: finished");
     // The demo project comes later: any project now was imported by the guide,
     // and its threads and names would be on the screens.
