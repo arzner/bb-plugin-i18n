@@ -721,6 +721,7 @@ async function marketplaceShots(browser, threads) {
   const shots = [
     { code: "ru", route: "/settings/plugins/i18n", file: "settings-plugin-ru.png" },
     { code: "de", route: "/settings/appearance", file: "settings-appearance-de.png" },
+    { code: "ja", route: "/extensions/plugins", file: "plugins-ja.png" },
     ...threads.slice(0, 1).map(({ id }) => ({ code: "de", route: `/threads/${id}`, file: "thread-de.png" })),
   ].filter((shot) => dictionaries[shot.code]);
   for (const shot of shots) {

@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Retry turns after transient provider errors and when subscription limits reset.",
+  "ja": "プロバイダーの一時的なエラーの後や、サブスクリプションの上限がリセットされたときにターンを再試行します。"
+ },
+ {
+  "en": "Reuse:",
+  "ja": "再利用："
+ },
+ {
+  "en": "Revert",
+  "ja": "元に戻す"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "ja": "プロバイダーに依存しないグローバルとプロジェクトのメモリを確認・管理します。"
+ },
+ {
+  "en": "Review requested",
+  "ja": "レビュー依頼済み"
+ },
+ {
+  "en": "Review required",
+  "ja": "レビューが必要"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "ja": "保存されているファイルを確認し、このマシンの空き容量を増やします。"
+ },
+ {
+  "en": "Review with agent",
+  "ja": "エージェントでレビュー"
+ },
+ {
+  "en": "Reviewers",
+  "ja": "レビュアー"
+ },
+ {
+  "en": "Routes Claude and Codex API traffic across provider account pools.",
+  "ja": "Claude と Codex の API トラフィックを、プロバイダーのアカウントプール間で振り分けます。"
+ },
+ {
+  "en": "Row actions",
+  "ja": "行の操作"
+ },
+ {
+  "en": "Rows",
+  "ja": "行"
+ },
+ {
+  "en": "Run a thread in a fresh git worktree on an enrolled machine",
+  "ja": "登録済みのマシン上の新しい Git ワークツリーでスレッドを実行します"
+ },
+ {
+  "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
+  "ja": "登録済みのマシン上のプロジェクト自体の作業コピーで、選んだブランチでスレッドを実行します"
+ },
+ {
+  "en": "Run bb threads in on-demand, isolated sandboxes",
+  "ja": "オンデマンドの隔離されたサンドボックスで bb のスレッドを実行します"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "ja": "ACP エージェントで bb のスレッドを実行します（Grok Build、opencode、omp などに対応）。"
+ },
+ {
+  "en": "Run bb threads with Claude Code.",
+  "ja": "Claude Code で bb のスレッドを実行します。"
+ },
+ {
+  "en": "Run bb threads with Codex.",
+  "ja": "Codex で bb のスレッドを実行します。"
+ },
+ {
+  "en": "Run bb threads with Pi.",
+  "ja": "Pi で bb のスレッドを実行します。"
+ },
+ {
+  "en": "Run details",
+  "ja": "実行の詳細"
+ },
+ {
+  "en": "Run durable, provider-independent agent workflows.",
+  "ja": "プロバイダーに依存しない、永続的なエージェントのワークフローを実行します。"
+ },
+ {
+  "en": "Same as default",
+  "ja": "デフォルトと同じ"
+ },
+ {
+  "en": "Sandbox sizes",
+  "ja": "サンドボックスのサイズ"
+ },
+ {
+  "en": "Save a composer draft as a manually sent queued message.",
+  "ja": "入力欄の下書きを、手動で送信するキュー内のメッセージとして保存します。"
+ },
+ {
+  "en": "Save a copy",
+  "ja": "コピーを保存"
+ },
+ {
+  "en": "Save changes",
+  "ja": "変更を保存"
+ },
+ {
+  "en": "Save draft…",
+  "ja": "下書きを保存…"
+ },
+ {
+  "en": "Save failed",
+  "ja": "保存に失敗しました"
+ },
+ {
+  "en": "Save my edits",
+  "ja": "自分の編集を保存"
+ },
+ {
+  "en": "Save preset",
+  "ja": "プリセットを保存"
+ },
+ {
+  "en": "Save title",
+  "ja": "タイトルを保存"
+ },
+ {
+  "en": "Saved",
+  "ja": "保存済み"
+ },
+ {
+  "en": "Scan",
+  "ja": "スキャン"
+ },
+ {
+  "en": "Scan all",
+  "ja": "すべてスキャン"
+ },
+ {
+  "en": "Scan failed:",
+  "ja": "スキャンに失敗しました："
+ },
+ {
+  "en": "Scan machine",
+  "ja": "マシンをスキャン"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "ja": "このマシンをスキャンして、スレッドのファイルのサイズを測り、クリーンアップできるストレージを見つけます。スキャン中に削除されるものはありません。"
+ },
+ {
+  "en": "Scanned",
+  "ja": "スキャン済み"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "ja": "バックグラウンドでスキャンしています。大きなディレクトリでは数分かかる場合があります。"
+ },
+ {
+  "en": "Scanning this machine",
+  "ja": "このマシンをスキャンしています"
+ },
+ {
+  "en": "Scanning…",
+  "ja": "スキャンしています…"
+ },
+ {
+  "en": "Schedule recurring and one-shot agent or script work.",
+  "ja": "定期的または1回限りのエージェントやスクリプトの作業をスケジュールします。"
+ },
+ {
+  "en": "Schedule send",
+  "ja": "予約送信"
+ },
+ {
+  "en": "Schedule the current composer draft to send at a later time.",
+  "ja": "現在の入力欄の下書きを、後で送信するよう予約します。"
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "ja": "現在の下書きを、選んだ時刻に送信するよう予約します。"
+ },
+ {
+  "en": "Scheduling…",
+  "ja": "予約しています…"
+ },
+ {
+  "en": "Search agents",
+  "ja": "エージェントを検索"
+ },
+ {
+  "en": "Search cold storage",
+  "ja": "コールドストレージを検索"
+ },
+ {
+  "en": "Search notes",
+  "ja": "メモを検索"
+ },
+ {
+  "en": "Search previous prompts, star favorites, and insert them into the composer.",
+  "ja": "以前のプロンプトを検索し、お気に入りにスターを付けて、入力欄に挿入します。"
+ },
+ {
+  "en": "Search prompts",
+  "ja": "プロンプトを検索"
+ },
+ {
+  "en": "Search scope",
+  "ja": "検索範囲"
+ },
+ {
+  "en": "Search tasks",
+  "ja": "タスクを検索"
+ },
+ {
+  "en": "Search this vault",
+  "ja": "この保管庫を検索"
+ },
+ {
+  "en": "Search titles",
+  "ja": "タイトルを検索"
+ },
+ {
+  "en": "Search worktrees",
+  "ja": "ワークツリーを検索"
+ },
+ {
+  "en": "Searching commands…",
+  "ja": "コマンドを検索中…"
+ },
+ {
+  "en": "Searching mentions…",
+  "ja": "メンション候補を検索中…"
+ },
+ {
+  "en": "Searching prompts",
+  "ja": "プロンプトを検索中"
+ },
+ {
+  "en": "Secrets",
+  "ja": "シークレット"
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "ja": "シークレットの書き込み先："
+ },
+ {
+  "en": "Section name",
+  "ja": "セクション名"
+ },
+ {
+  "en": "Section name already exists.",
+  "ja": "このセクション名はすでに存在します。"
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "ja": "セクション名を空にすることはできません。"
+ },
+ {
+  "en": "Securely request credentials from a user and reconcile them into dotenv files.",
+  "ja": "ユーザーに認証情報を安全に要求し、dotenv ファイルに反映します。"
+ },
+ {
+  "en": "Security",
+  "ja": "セキュリティ"
+ },
+ {
+  "en": "See what’s taking up space",
+  "ja": "容量を使っているものを確認"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "ja": "ワークツリーを読み込むには「既存のワークツリー」を選んでください。"
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "ja": "メモまたは HTML ページを選んでください。"
+ },
+ {
+  "en": "Select elements in a Browser tab, comment on them, and add them to the prompt.",
+  "ja": "ブラウザータブで要素を選択し、コメントを付けて、プロンプトに追加します。"
+ },
+ {
+  "en": "Send agent",
+  "ja": "エージェントに送る"
+ },
+ {
+  "en": "Send later",
+  "ja": "後で送信"
+ },
+ {
+  "en": "Send later…",
+  "ja": "後で送信…"
+ },
+ {
+  "en": "Send options",
+  "ja": "送信オプション"
+ },
+ {
+  "en": "Send test notification",
+  "ja": "テスト通知を送信"
+ },
+ {
+  "en": "Send to main thread",
+  "ja": "メインのスレッドに送信"
+ },
+ {
+  "en": "Sending response…",
+  "ja": "応答を送信しています…"
+ },
+ {
+  "en": "Sent to main thread",
+  "ja": "メインのスレッドに送信しました"
+ },
+ {
+  "en": "Serve ports are in use",
+  "ja": "Serve のポートが使用中です"
+ },
+ {
+  "en": "Server machine",
+  "ja": "サーバーのマシン"
+ },
+ {
+  "en": "Server switcher",
+  "ja": "サーバー切り替え"
+ },
+ {
+  "en": "Set due date",
+  "ja": "期日を設定"
+ },
+ {
+  "en": "Set priority",
+  "ja": "優先度を設定"
+ },
+ {
+  "en": "Set priority to…",
+  "ja": "優先度を設定…"
+ },
+ {
+  "en": "Set up by bb",
+  "ja": "bb が設定"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "ja": "bb の外で設定されているため、bb は削除しません"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "ja": "設定済みですが、まだ応答がありません"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "ja": "Tailscale Serve を設定しています…"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "ja": "ダウンロード可能なバイナリとしてのみ提供されています。自分でインストールしてから、「カスタムエージェント」にコマンドとともに追加してください。"
+ },
+ {
+  "en": "Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file.",
+  "ja": "返信内のフェンス付きブロックで書かれた、またはワークスペースやスレッドのストレージのファイルから読み込んだ HTML の可視化と、ファイルの Markdown ドキュメントを、アシスタントのメッセージ内にインライン表示します。"
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "ja": "各スレッドのタイトルの前に、エージェントのプロバイダーのアイコンを表示します。"
+ },
+ {
+  "en": "Show fewer",
+  "ja": "表示を減らす"
+ },
+ {
+  "en": "Show full message",
+  "ja": "メッセージ全体を表示"
+ },
+ {
+  "en": "Show in files",
+  "ja": "ファイル一覧で表示"
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "ja": "プルリクエストのステータスなど、プラグインのメタデータを各スレッドの行に表示します。"
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "ja": "プロジェクト別に整理するとき、表示されるスレッドがないプロジェクトのグループも表示します。"
+ },
+ {
+  "en": "Show source",
+  "ja": "ソースを表示"
+ },
+ {
+  "en": "Side chat",
+  "ja": "サイドチャット"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "ja": "Tailscale にサインイン"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "ja": "この bb サーバーを実行しているマシンで Tailscale にサインインしてください。"
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "ja": "サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。"
+ },
+ {
+  "en": "Sign in to your bb account",
+  "ja": "bb アカウントにサインイン"
+ },
+ {
+  "en": "Sign out",
+  "ja": "サインアウト"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "ja": "bb アカウントからサインアウトしますか？"
+ },
+ {
+  "en": "Sign-in code",
+  "ja": "サインインコード"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "ja": "サインインが完了しませんでした。"
+ },
+ {
+  "en": "Signing out…",
+  "ja": "サインアウトしています…"
+ },
+ {
+  "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
+  "ja": "この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。"
+ },
+ {
+  "en": "Size",
+  "ja": "サイズ"
+ },
+ {
+  "en": "Size preset",
+  "ja": "サイズのプリセット"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "ja": "添付ファイルをスキップしてタスクを開く"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "ja": "一部のスレッドは親スレッドによって制限されています"
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "ja": "時系列で整理するときの並べ替えの項目。"
+ },
+ {
+  "en": "Sort tasks",
+  "ja": "タスクを並べ替え"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "ja": "ソースの作業コピーを特定できませんでした"
+ },
+ {
+  "en": "Source checkout path",
+  "ja": "ソースの作業コピーのパス"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "ja": "新しいワークツリーを作成"
+ },
+ {
+  "en": "Specific hosts",
+  "ja": "特定のホスト"
+ },
+ {
+  "en": "Squash merge",
+  "ja": "スカッシュマージ"
+ },
+ {
+  "en": "Squash merging pull request",
+  "ja": "プルリクエストをスカッシュマージしています"
+ },
+ {
+  "en": "Star",
+  "ja": "スター"
+ },
+ {
+  "en": "Star current draft",
+  "ja": "現在の下書きにスターを付ける"
+ },
+ {
+  "en": "Star draft",
+  "ja": "下書きにスターを付ける"
+ },
+ {
+  "en": "Star on GitHub",
+  "ja": "GitHub でスターを付ける"
+ },
+ {
+  "en": "Star prompt",
+  "ja": "プロンプトにスターを付ける"
+ },
+ {
+  "en": "Starred",
+  "ja": "スター付き"
+ },
+ {
+  "en": "Start",
+  "ja": "開始"
+ },
+ {
+  "en": "Start from:",
+  "ja": "起点："
+ },
+ {
+  "en": "Start side chat",
+  "ja": "サイドチャットを開始"
+ },
+ {
+  "en": "Start writing…",
+  "ja": "書き始める…"
+ },
+ {
+  "en": "Started",
+  "ja": "開始済み"
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "ja": "bb が停止しても、このプラグインをオフにしてもオンのままです。「削除」でオフになります。"
+ },
+ {
+  "en": "Stop and remove",
+  "ja": "停止して削除"
+ },
+ {
+  "en": "Stop annotating",
+  "ja": "注釈を終了"
+ },
+ {
+  "en": "Stop run",
+  "ja": "実行を停止"
+ },
+ {
+  "en": "Stop workflow",
+  "ja": "ワークフローを停止"
+ },
+ {
+  "en": "Stopping…",
+  "ja": "停止しています…"
+ },
+ {
+  "en": "Storage & retention",
+  "ja": "ストレージと保持"
+ },
+ {
+  "en": "Storage & retention [Experimental]",
+  "ja": "ストレージと保持 [試験運用]"
+ },
+ {
+  "en": "Storage breakdown",
+  "ja": "ストレージの内訳"
+ },
+ {
+  "en": "Storage by category",
+  "ja": "カテゴリ別のストレージ"
+ },
+ {
+  "en": "Storage scan completed",
+  "ja": "ストレージのスキャンが完了しました"
+ },
+ {
+  "en": "Storage scan failed",
+  "ja": "ストレージのスキャンに失敗しました"
+ },
+ {
+  "en": "Storage scan started",
+  "ja": "ストレージのスキャンを開始しました"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "ja": "このクリーンアップが完了する前にストレージが再起動されました。何が削除されたかは、マシンをスキャンして確認してください"
+ },
+ {
+  "en": "Sub-task of",
+  "ja": "親タスク："
+ },
+ {
+  "en": "Sub-tasks completed",
+  "ja": "完了したサブタスク"
+ },
+ {
+  "en": "Submit response",
+  "ja": "応答を送信"
+ },
+ {
+  "en": "Summary",
+  "ja": "要約"
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "ja": "bb のデスクトップ版とモバイルアプリのサイドバーのフッターから、サーバーの切り替え・追加や bb Connect へのサインインができます。"
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "ja": "同期に失敗しました — `gh auth status` を確認してください"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "ja": "GitHub のデータを同期しています"
+ },
+ {
+  "en": "Syncing…",
+  "ja": "同期しています…"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "ja": "ここではシステム通知を利用できません。対応しているブラウザーで HTTPS または localhost を使ってください。"
+ },
+ {
+  "en": "Tags",
+  "ja": "タグ"
+ },
+ {
+  "en": "Tailscale",
+  "ja": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "ja": "Tailscale Serve は設定済みですが、アドレスがまだ応答しません"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "ja": "Tailscale Serve は設定済みですが、アドレスが別の bb サーバーにつながっています"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "ja": "Tailscale Serve のマッピングを削除しました"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "ja": "https:// のアドレスで bb を提供するには、Tailscale に HTTPS 証明書が必要です。同じ DNS 設定にあります。"
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "ja": "このマシンに ts.net の名前を付けるには、Tailscale で MagicDNS が必要です。"
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "ja": "タスクキーはこのプレフィックスを使います（例：TSK-12）。英大文字で、重複不可です。"
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "ja": "タスクが見つかりません — 削除されたか、キーが変更されました"
+ },
+ {
+  "en": "Task title",
+  "ja": "タスクのタイトル"
+ },
+ {
+  "en": "Tasks",
+  "ja": "タスク"
+ },
+ {
+  "en": "Tasks & Workflows",
+  "ja": "タスクとワークフロー"
+ },
+ {
+  "en": "Text",
+  "ja": "テキスト"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "ja": "そのコードは期限切れです。getbb.app のダッシュボードで新しいコードを取得してください。"
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "ja": "そのコードは無効か期限切れです。getbb.app のダッシュボードで新しいコードを取得してください。"
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "ja": "そのコードはすでに使用されています。getbb.app のダッシュボードで新しいコードを取得してください。"
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "ja": "履歴が増えても bb を高速に保てます。移されたスレッドはアーカイブと検索から外れます。復元すると、完全な履歴とともに戻ります。"
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "ja": "そのプレフィックスは別のプロジェクトですでに使われています。"
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "ja": "その時刻はちょうど過ぎました。別の時刻を選んでください。"
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "ja": "ブラウザーで PDF ビューアーを開けませんでした。"
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "ja": "作業コピーは、無視されたファイルも含めて削除されます。ブランチは残ります。この操作は元に戻せません。"
+ },
+ {
+  "en": "The copied image could not be attached",
+  "ja": "コピーした画像を添付できませんでした"
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "ja": "ファイルの応答が PDF ではありませんでした。"
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "ja": "最初の確認は1時間以内に実行されます。"
+ },
+ {
+  "en": "The folder is empty.",
+  "ja": "フォルダーは空です。"
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "ja": "この bb がサインインしている getbb.app のアカウント。"
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "ja": "プロジェクトとそのスレッドは bb から削除されます。この操作は元に戻せません。"
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "ja": "このワークツリーには、どのブランチにも含まれないコミットがあります"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "ja": "このワークツリーにはコミットされていない変更があります"
+ },
+ {
+  "en": "The worktree is locked",
+  "ja": "このワークツリーはロックされています"
+ },
+ {
+  "en": "Themes & Appearance",
+  "ja": "テーマと外観"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "ja": "この BB はこのインスタンスから実行されています"
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "ja": "この bb は getbb.app とペアリング済みですが、まだアカウントを読み込めていません。再試行を続けています。"
+ },
+ {
+  "en": "This browser",
+  "ja": "このブラウザー"
+ },
+ {
+  "en": "This desktop app",
+  "ja": "このデスクトップアプリ"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "ja": "編集中に、このドキュメントがほかの場所で変更されました。"
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "ja": "このドキュメントはほかの場所で変更されました。"
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "ja": "このドキュメントは変更されました。承認する前に、更新された提案を依頼してください。"
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "ja": "このドキュメントはほかの場所で移動または削除されました。"
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "ja": "このドキュメントは移動または削除されました。"
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "ja": "このラベルはどのタスクにも使われていません。"
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "ja": "このマシンはオフラインです。再接続すると、スキャンとクリーンアップができるようになります。"
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "ja": "このマシンは tailnet での承認を待っています。"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "ja": "このプラグインはプロバイダー間でメモリを共有します。重複や競合を避けるため、「設定 → プラグイン → Claude Code プロバイダー」と「Codex プロバイダー」でプロバイダー独自のメモリを無効にすることをおすすめします。"
+ },
+ {
+  "en": "This question could not be displayed.",
+  "ja": "この質問を表示できませんでした。"
+ },
+ {
+  "en": "This request could not be displayed.",
+  "ja": "このリクエストを表示できませんでした。"
+ },
+ {
+  "en": "This secret request is invalid.",
+  "ja": "このシークレットのリクエストは無効です。"
+ },
+ {
+  "en": "This server",
+  "ja": "このサーバー"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "ja": "このサイドチャットのタブには、スレッドへの参照がありません。"
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "ja": "このワークフローパネルの実行パラメーターが無効です。"
+ },
+ {
+  "en": "Thread Content",
+  "ja": "スレッドのコンテンツ"
+ },
+ {
+  "en": "Thread Management",
+  "ja": "スレッドの管理"
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "ja": "コールドストレージからスレッドを削除しました"
+ },
+ {
+  "en": "Thread files deleted",
+  "ja": "スレッドのファイルを削除しました"
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "ja": "子スレッドが折りたたまれているスレッドの ID。"
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "ja": "一覧に表示するスレッドの状態：アクティブ、アーカイブ済み、またはその両方。少なくとも1つが必要です。"
+ },
+ {
+  "en": "Thread restored",
+  "ja": "スレッドを復元しました"
+ },
+ {
+  "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
+  "ja": "bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。"
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "ja": "このセクションのスレッドは「スレッド」に戻ります。"
+ },
+ {
+  "en": "Threads unavailable",
+  "ja": "スレッドを利用できません"
+ },
+ {
+  "en": "Threads using the most storage",
+  "ja": "ストレージを最も多く使っているスレッド"
+ },
+ {
+  "en": "Tier",
+  "ja": "ティア"
+ },
+ {
+  "en": "Title",
+  "ja": "タイトル"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "ja": "ドラッグできる項目を持ち上げるにはスペースキーを押します。ドラッグ中は矢印キーで項目を移動します。もう一度スペースキーを押すと新しい位置に置かれ、Esc キーでキャンセルします。"
+ },
+ {
+  "en": "Toggle diff",
+  "ja": "差分表示を切り替え"
+ },
+ {
+  "en": "Token Usage & Limits",
+  "ja": "トークンの使用量と上限"
+ },
+ {
+  "en": "Tomorrow",
+  "ja": "明日"
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "ja": "このネットワークからのサインインの試行が多すぎます。1分待ってから、もう一度お試しください。"
+ },
+ {
+  "en": "Tool arguments",
+  "ja": "ツールの引数"
+ },
+ {
+  "en": "Top level",
+  "ja": "最上位"
+ },
+ {
+  "en": "Top list",
+  "ja": "トップリスト"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "ja": "マシン別に整理するときの最上位の順序。"
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "ja": "プロジェクト別に整理するときの最上位の順序。"
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "ja": "時系列で整理するときの最上位の順序。"
+ },
+ {
+  "en": "Total",
+  "ja": "合計"
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "ja": "ツリーは5,000件で打ち切られています。"
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "ja": "HTTPS 証明書をオンにする"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "ja": "MagicDNS をオンにする"
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "ja": "先にメッセージを入力してから、「後で送信」を選んでください。"
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "ja": "先にメッセージを入力してから、下書きとして保存してください。"
+ },
+ {
+  "en": "Type to search mentions",
+  "ja": "入力してメンション候補を検索"
+ },
+ {
+  "en": "Unassign me",
+  "ja": "自分の割り当てを解除"
+ },
+ {
+  "en": "Uncommitted files",
+  "ja": "コミットされていないファイル"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "ja": "予期しないクリーンアップの結果"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "ja": "予期しないステータスのデータです。"
+ },
+ {
+  "en": "Unidentified sources",
+  "ja": "特定できないソース"
+ },
+ {
+  "en": "Unknown",
+  "ja": "不明"
+ },
+ {
+  "en": "Unknown checkout",
+  "ja": "不明な作業コピー"
+ },
+ {
+  "en": "Unknown machine",
+  "ja": "不明なマシン"
+ },
+ {
+  "en": "Unlimited",
+  "ja": "無制限"
+ },
+ {
+  "en": "Unlink",
+  "ja": "関連付けを解除"
+ },
+ {
+  "en": "Unsaved changes",
+  "ja": "未保存の変更"
+ },
+ {
+  "en": "Unstar",
+  "ja": "スターを外す"
+ },
+ {
+  "en": "Untitled thread",
+  "ja": "無題のスレッド"
+ },
+ {
+  "en": "Updating document…",
+  "ja": "ドキュメントを更新しています…"
+ },
+ {
+  "en": "Updating results",
+  "ja": "結果を更新中"
+ },
+ {
+  "en": "Uploading",
+  "ja": "アップロード中"
+ },
+ {
+  "en": "Urgent",
+  "ja": "緊急"
+ },
+ {
+  "en": "Usage",
+  "ja": "使用量"
+ },
+ {
+  "en": "Usage limits",
+  "ja": "使用量の上限"
+ },
+ {
+  "en": "Usage machine",
+  "ja": "使用量を取得するマシン"
+ },
+ {
+  "en": "Usage machine:",
+  "ja": "使用量を取得するマシン："
+ },
+ {
+  "en": "Usage not provided.",
+  "ja": "使用量は提供されていません。"
+ },
+ {
+  "en": "Usage not reported.",
+  "ja": "使用量は報告されていません。"
+ },
+ {
+  "en": "Usage provider",
+  "ja": "使用量のプロバイダー"
+ },
+ {
+  "en": "Usage source",
+  "ja": "使用量のソース"
+ },
+ {
+  "en": "Usage unavailable.",
+  "ja": "使用量を取得できません。"
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "ja": "英大文字と数字を1〜10文字で使い、英字で始めてください。"
+ },
+ {
+  "en": "Use a worktree you already have",
+  "ja": "既存のワークツリーを使う"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "ja": "リポジトリのデフォルトブランチを使う"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "ja": "リポジトリのデフォルトブランチを使う"
+ },
+ {
+  "en": "Use theirs",
+  "ja": "相手の版を使う"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "ja": "どのデバイスからでも、どこからでもこの bb を使えます — getbb.app によるサービスです。"
+ },
+ {
+  "en": "Utilities",
+  "ja": "ユーティリティ"
+ },
+ {
+  "en": "Vault",
+  "ja": "保管庫"
+ },
+ {
+  "en": "Vault host",
+  "ja": "保管庫のホスト"
+ },
+ {
+  "en": "View provider usage in plugin settings and an optional sidebar footer card.",
+  "ja": "プラグインの設定と、任意のサイドバーのフッターカードで、プロバイダーの使用量を確認します。"
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "ja": "承認を待っています。承認はどのデバイスからでもできます。"
+ },
+ {
+  "en": "Warm worktrees",
+  "ja": "準備済みワークツリー"
+ },
+ {
+  "en": "What is thread storage?",
+  "ja": "スレッドのストレージとは？"
+ },
+ {
+  "en": "What should change?",
+  "ja": "何を変更しますか？"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "ja": "ワークツリーを共有する兄弟スレッドを1行にまとめるかどうか。auto は時系列以外のすべての整理方法でまとめます。"
+ },
+ {
+  "en": "Work in:",
+  "ja": "作業場所："
+ },
+ {
+  "en": "Workflow run",
+  "ja": "ワークフローの実行"
+ },
+ {
+  "en": "Workflow run not found.",
+  "ja": "ワークフローの実行が見つかりません。"
+ },
+ {
+  "en": "Worktree",
+  "ja": "ワークツリー"
+ },
+ {
+  "en": "Worktree group",
+  "ja": "ワークツリーのグループ"
+ },
+ {
+  "en": "Worktree removal started.",
+  "ja": "ワークツリーの削除を開始しました。"
+ },
+ {
+  "en": "Worktree removed",
+  "ja": "ワークツリーを削除しました"
+ },
+ {
+  "en": "Worktree settings",
+  "ja": "ワークツリーの設定"
+ },
+ {
+  "en": "Worktrees by project",
+  "ja": "プロジェクト別のワークツリー"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "ja": "BB の外で作成されたワークツリー"
+ },
+ {
+  "en": "Worktrees removed",
+  "ja": "ワークツリーを削除しました"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "ja": "事前に準備されたワークツリーで、デフォルトブランチの新しいスレッドをすぐに開始できます。マシンごとに数を設定しない限り、各マシンはプロジェクトの数に従います。"
+ },
+ {
+  "en": "Write something …",
+  "ja": "何か書いてください…"
+ },
+ {
+  "en": "Writing visualization…",
+  "ja": "可視化を作成しています…"
+ },
+ {
+  "en": "You",
+  "ja": "自分"
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "ja": "プロバイダーのサブスクリプションの使用量。"
+ },
+ {
+  "en": "bb account login",
+  "ja": ""
+ },
+ {
+  "en": "bb connect",
+  "ja": ""
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "ja": "bb はペアリングを保存しましたが、getbb.app からまだアカウントが返されていません。bb は再試行を続けます。"
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "ja": "bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイル。"
+ },
+ {
+  "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
+  "ja": "bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイルに対応したプロンプト入力欄。"
+ },
+ {
+  "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
+  "ja": "bb のサイドバーのナビゲーション：新規スレッド、プラグイン、スキル、オートメーション、プラグインのパネルのための「レール」と「トップリスト」のレイアウト。"
+ },
+ {
+  "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
+  "ja": "bb のサイドバーのスレッド一覧：ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。"
+ },
+ {
+  "en": "changes requested",
+  "ja": "変更依頼あり"
+ },
+ {
+  "en": "checks failing",
+  "ja": "チェック失敗"
+ },
+ {
+  "en": "checks passing",
+  "ja": "チェック成功"
+ },
+ {
+  "en": "checks running",
+  "ja": "チェック実行中"
+ },
+ {
+  "en": "child thread",
+  "ja": "子スレッド"
+ },
+ {
+  "en": "comma, separated",
+  "ja": "カンマ区切り"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "ja": "例：Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "ja": "例：Tasks Plugin"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "ja": "getbb.app は現在そのリクエストを処理できません。1分後にもう一度お試しください。"
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "ja": "getbb.app はこの bb を登録解除します。再度サインインするまで、リモートアクセスとホスト型サービスは停止します。"
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "ja": "getbb.app が新しいペアリングを拒否しました。もう一度お試しください。"
+ },
+ {
+  "en": "none active",
+  "ja": "アクティブなものはありません"
+ },
+ {
+  "en": "not shown",
+  "ja": "非表示"
+ },
+ {
+  "en": "notified the last responding agent",
+  "ja": "最後に応答したエージェントに通知しました"
+ },
+ {
+  "en": "project default base — leave empty",
+  "ja": "プロジェクトのデフォルトのベース — 空欄のままにします"
+ },
+ {
+  "en": "requested changes",
+  "ja": "変更を依頼しました"
+ },
+ {
+  "en": "review requested",
+  "ja": "レビュー依頼済み"
+ },
+ {
+  "en": "review required",
+  "ja": "レビューが必要"
+ },
+ {
+  "en": "same environment",
+  "ja": "同じ環境"
+ },
+ {
+  "en": "same parent",
+  "ja": "同じ親"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "ja": "GitHub で見る ↗"
+ },
+ {
+  "en": "warm",
+  "ja": "準備済み"
+ },
+ {
+  "en": "· attached",
+  "ja": "· 関連付け済み"
+ },
+ {
+  "en": "· forwards to",
+  "ja": "· 転送先："
+ },
+ {
+  "en": "· locked",
+  "ja": "· ロック済み"
+ },
+ {
+  "en": "· prunable",
+  "ja": "· 削除可能"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "ja": "— 別のビューアーを選ぶには、タブの「アプリで開く」メニューを使ってください。"
+ },
+ {
+  "en": "← Issues",
+  "ja": "← Issue"
+ },
+ {
+  "en": "5 hour",
+  "ja": "5時間"
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "ja": "上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサ1つにつき1スレッドです。"
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "ja": "準備済みワークツリーを使うプロジェクトでは、作業コピーのある各マシンに、デフォルトのベースでセットアップを済ませたワークツリーをその数だけ用意しておきます。これにより、デフォルトのベースで新しいワークツリーのスレッドを開始するとき、Git やセットアップスクリプトを待たずに始められます。マシンはプロジェクトの数の代わりに独自の数を設定できます。"
+ },
+ {
+  "en": "Account Pooler",
+  "ja": ""
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "ja": "1回のワークフロー実行で許可するエージェント呼び出しの数（1〜1000）。"
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "ja": "1つのワークフローで同時に実行できるエージェント呼び出しの数（1〜64）。"
+ },
+ {
+  "en": "Agent finished",
+  "ja": "エージェントが完了しました"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "ja": "bb のスレッドで、Claude Code が独自の自動メモリを読み書きできるようにします。"
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "ja": "bb のスレッドで、Codex が既存のメモリを参照し、新しいメモリを生成できるようにします。"
+ },
+ {
+  "en": "Approvals in Full Access",
+  "ja": "フルアクセス時の承認"
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "ja": "アーカイブ後にコールドストレージに移すまでの日数、または never"
+ },
+ {
+  "en": "Asked a question",
+  "ja": "質問しました"
+ },
+ {
+  "en": "Asking a question",
+  "ja": "質問中"
+ },
+ {
+  "en": "BB CLI skill",
+  "ja": "BB CLI スキル"
+ },
+ {
+  "en": "Background agent finished",
+  "ja": "バックグラウンドエージェントが完了しました"
+ },
+ {
+  "en": "Background command finished",
+  "ja": "バックグラウンドコマンドが完了しました"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "ja": "コールドストレージのスレッドを bb に戻す"
+ },
+ {
+  "en": "Browser annotations",
+  "ja": "ブラウザーの注釈"
+ },
+ {
+  "en": "Child thread notifications",
+  "ja": "子スレッドの通知"
+ },
+ {
+  "en": "Claude API key",
+  "ja": "Claude API キー"
+ },
+ {
+  "en": "Claude Artifacts",
+  "ja": ""
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "ja": "Claude Artifacts の設定が変更されました"
+ },
+ {
+  "en": "Claude Code",
+  "ja": ""
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "ja": "Claude Code の 1M コンテキストの設定が変更されました"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "ja": "Claude Code はこのアカウントのプランの使用量を読み取れませんでした。"
+ },
+ {
+  "en": "Claude Code memory",
+  "ja": "Claude Code のメモリ"
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "ja": "Claude Code の権限が変更されました"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "ja": "Claude Code のサンドボックス"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "ja": "Claude Code のサブエージェントの設定が変更されました"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "ja": "Claude Code の書き込み可能なフォルダーが変更されました"
+ },
+ {
+  "en": "Claude account",
+  "ja": "Claude アカウント"
+ },
+ {
+  "en": "Claude in Chrome",
+  "ja": ""
+ },
+ {
+  "en": "Closed agent",
+  "ja": "エージェントを閉じました"
+ },
+ {
+  "en": "Closing agent",
+  "ja": "エージェントを閉じています"
+ },
+ {
+  "en": "Code expired, start again.",
+  "ja": "コードの期限が切れました。最初からやり直してください。"
+ },
+ {
+  "en": "Codex",
+  "ja": ""
+ },
+ {
+  "en": "Codex account",
+  "ja": "Codex アカウント"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "ja": "Codex アカウントを保存できませんでした。最初からやり直してください。"
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "ja": "Codex の認可から無効な応答が返されました。最初からやり直してください。"
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "ja": "Codex の認可が拒否されました。最初からやり直してください。"
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "ja": "Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。"
+ },
+ {
+  "en": "Codex memory",
+  "ja": "Codex のメモリ"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "ja": "Codex プロバイダーのルーティングが変更されました。会話の履歴は保持されています。"
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "ja": "Codex のトークン交換から無効な応答が返されました。最初からやり直してください。"
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "ja": "BB のプロジェクトから検出されたリポジトリに加えて追跡する、カンマ区切りの「owner/repo」のリスト。"
+ },
+ {
+  "en": "Command descriptions",
+  "ja": "コマンドの説明"
+ },
+ {
+  "en": "Compacted context",
+  "ja": "コンテキストを圧縮しました"
+ },
+ {
+  "en": "Compacting context",
+  "ja": "コンテキストを圧縮中"
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "ja": "プラグイン全体で同時に実行できるワークフローの数（1〜32）。"
+ },
+ {
+  "en": "Context compaction failed",
+  "ja": "コンテキストの圧縮に失敗しました"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "ja": "コンテキストの圧縮が中断されました"
+ },
+ {
+  "en": "Context compaction skipped",
+  "ja": "コンテキストの圧縮をスキップしました"
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "ja": "プロジェクトに属さない個人用のディレクトリを作成します。"
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "ja": "Modal アカウントにサンドボックスを作成します。"
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "ja": "変更用に、隔離された Git ワークツリーを作成します。"
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "ja": "BB のプラグインと SDK の拡張機能を作成・変更します。"
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "ja": "BB のスキルを作成・改善します。"
+ },
+ {
+  "en": "Created task",
+  "ja": "タスクを作成しました"
+ },
+ {
+  "en": "Creating task",
+  "ja": "タスクを作成中"
+ },
+ {
+  "en": "Custom agents",
+  "ja": "カスタムエージェント"
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "ja": "完了したワークフローのデータを保持する日数（1〜3650）。"
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "ja": "デバッグ用サンドボックスは一時的なものです。保存されたイメージを30分間実行し、マシンのシークレットは持ちません。"
+ },
+ {
+  "en": "Default BB project",
+  "ja": "デフォルトの BB プロジェクト"
+ },
+ {
+  "en": "Default notifications",
+  "ja": "デフォルトの通知"
+ },
+ {
+  "en": "Deleted file",
+  "ja": "ファイルを削除しました"
+ },
+ {
+  "en": "Deleted files",
+  "ja": "ファイルを削除しました"
+ },
+ {
+  "en": "Deleting file",
+  "ja": "ファイルを削除中"
+ },
+ {
+  "en": "Deleting files",
+  "ja": "ファイルを削除中"
+ },
+ {
+  "en": "Desktop notifications",
+  "ja": "デスクトップ通知"
+ },
+ {
+  "en": "Disable 1M context",
+  "ja": "1M コンテキストを無効にする"
+ },
+ {
+  "en": "Disable Workflow tool",
+  "ja": "Workflow ツールを無効にする"
+ },
+ {
+  "en": "Disable provider subagents",
+  "ja": "プロバイダーのサブエージェントを無効にする"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "ja": "Claude Code のスレッドで 1M トークンのコンテキストウィンドウを無効にします。次のターンから適用されます。"
+ }
+]

@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Reload bb",
+  "ja": "bb を再読み込み"
+ },
+ {
+  "en": "Reload page",
+  "ja": "ページを再読み込み"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "ja": "アクティブな埋め込みブラウザーのページを再読み込みします。"
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "ja": "キャッシュを使わずに、現在の bb デスクトップウィンドウを再読み込みします。"
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "ja": "現在の bb デスクトップウィンドウを再読み込みします。"
+ },
+ {
+  "en": "Reload window",
+  "ja": "ウィンドウを再読み込み"
+ },
+ {
+  "en": "Reloading…",
+  "ja": "再読み込みしています…"
+ },
+ {
+  "en": "Remote",
+  "ja": "リモート"
+ },
+ {
+  "en": "Remove",
+  "ja": "削除"
+ },
+ {
+  "en": "Remove anyway",
+  "ja": "それでも削除"
+ },
+ {
+  "en": "Remove checkout",
+  "ja": "作業コピーを削除"
+ },
+ {
+  "en": "Remove folder",
+  "ja": "フォルダーを外す"
+ },
+ {
+  "en": "Remove from bb",
+  "ja": "bb から削除"
+ },
+ {
+  "en": "Remove machine",
+  "ja": "マシンを削除"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "ja": "プラグインを bb から削除しますか？"
+ },
+ {
+  "en": "Remove project",
+  "ja": "プロジェクトを削除"
+ },
+ {
+  "en": "Remove project?",
+  "ja": "プロジェクトを削除しますか？"
+ },
+ {
+  "en": "Remove send time",
+  "ja": "送信時刻を削除"
+ },
+ {
+  "en": "Remove source",
+  "ja": "ソースを削除"
+ },
+ {
+  "en": "Remove source?",
+  "ja": "ソースを削除しますか？"
+ },
+ {
+  "en": "Remove split",
+  "ja": "分割を解除"
+ },
+ {
+  "en": "Removing",
+  "ja": "削除中"
+ },
+ {
+  "en": "Removing the marketplace failed",
+  "ja": "マーケットプレイスを削除できませんでした"
+ },
+ {
+  "en": "Removing…",
+  "ja": "削除しています…"
+ },
+ {
+  "en": "Rename",
+  "ja": "名前を変更"
+ },
+ {
+  "en": "Rename machine",
+  "ja": "マシンの名前を変更"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "ja": "フォーカス中のスレッドの名前を変更します。"
+ },
+ {
+  "en": "Rename thread",
+  "ja": "スレッドの名前を変更"
+ },
+ {
+  "en": "Renamed",
+  "ja": "名前を変更済み"
+ },
+ {
+  "en": "Renaming",
+  "ja": "名前を変更中"
+ },
+ {
+  "en": "Rendering diagram...",
+  "ja": "図を描画しています…"
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "ja": "スレッド内にカスタムの操作 UI を描画します。"
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "ja": "アプリ全体に表示されるフローティング UI を描画します。"
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "ja": "スレッドのメッセージ内にプラグインのコンテンツを描画します。"
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "ja": "アシスタントのメッセージ内で、これらのフェンス付きコードブロックを描画します。"
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "ja": "閉じたパネルタブを開き直す"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "ja": "最後に閉じたサブパネルのタブを開き直します。"
+ },
+ {
+  "en": "Replace binding",
+  "ja": "キー割り当てを置き換え"
+ },
+ {
+  "en": "Replace this chat",
+  "ja": "このチャットを置き換え"
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "ja": "アプリ全体で差分の表示方法を置き換えます。"
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "ja": "アプリ全体でソースコードの表示方法を置き換えます。"
+ },
+ {
+  "en": "Replaces the global value; remove it to inherit again.",
+  "ja": "グローバルの値を置き換えます。削除するとグローバルの値に戻ります。"
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "ja": "会話の横のスレッドのアウトラインを置き換えます。"
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "ja": "スレッドのヘッダーのスレッドタイトルを置き換えます。"
+ },
+ {
+  "en": "Report a bug",
+  "ja": "バグを報告"
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "ja": "bb が作業できるリポジトリです。ドラッグしてサイドバーでのプロジェクトの表示順を変更できます。"
+ },
+ {
+  "en": "Request failed",
+  "ja": "リクエストに失敗しました"
+ },
+ {
+  "en": "Request failed.",
+  "ja": "リクエストに失敗しました。"
+ },
+ {
+  "en": "Researched",
+  "ja": "調査済み"
+ },
+ {
+  "en": "Researching",
+  "ja": "調査中"
+ },
+ {
+  "en": "Reset",
+  "ja": "リセット"
+ },
+ {
+  "en": "Reset all",
+  "ja": "すべてリセット"
+ },
+ {
+  "en": "Reset view",
+  "ja": "ビューをリセット"
+ },
+ {
+  "en": "Reset zoom",
+  "ja": "ズームをリセット"
+ },
+ {
+  "en": "Resize right panel",
+  "ja": "右パネルのサイズを変更"
+ },
+ {
+  "en": "Resize right panel panes",
+  "ja": "右パネルのペインのサイズを変更"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "ja": "積み重ねた右パネルのペインのサイズを変更"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "ja": "スレッドと右パネルのサイズを変更"
+ },
+ {
+  "en": "Resolving the listed source…",
+  "ja": "掲載されているソースを解決しています…"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "ja": "bb を自動で再起動してアップデート"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "ja": "サーバーを自動で再起動してアップデート"
+ },
+ {
+  "en": "Restart bb now",
+  "ja": "今すぐ bb を再起動"
+ },
+ {
+  "en": "Restart into the update without waiting for threads",
+  "ja": "スレッドを待たずに再起動してアップデート"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "ja": "セーフモードの前に有効だったプラグインを再起動します。"
+ },
+ {
+  "en": "Restarting",
+  "ja": "再起動中"
+ },
+ {
+  "en": "Restarting into the update…",
+  "ja": "更新を適用して再起動しています…"
+ },
+ {
+  "en": "Restore split",
+  "ja": "分割を元に戻す"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "ja": "フォルダーを復元してから再読み込みしてください。"
+ },
+ {
+  "en": "Restore workspace",
+  "ja": "ワークスペースを復元"
+ },
+ {
+  "en": "Restoring...",
+  "ja": "復元中…"
+ },
+ {
+  "en": "Restoring…",
+  "ja": "復元中…"
+ },
+ {
+  "en": "Resume",
+  "ja": "再開"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "ja": "再起動後に中断されたスレッドを再開"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "ja": "アップデート・クラッシュ・再起動で中断されたスレッドを再開し、中断内容をエージェントに伝えます。キュー内のメッセージはその後に送信されます。"
+ },
+ {
+  "en": "Resuming",
+  "ja": "再開中"
+ },
+ {
+  "en": "Retry",
+  "ja": "再試行"
+ },
+ {
+  "en": "Retry all",
+  "ja": "すべて再試行"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "ja": "フォローアップのメッセージを送って再試行"
+ },
+ {
+  "en": "Retry cleanup",
+  "ja": "クリーンアップを再試行"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "ja": "デスクトップ版のリリース確認を再試行"
+ },
+ {
+  "en": "Retry the download",
+  "ja": "ダウンロードを再試行"
+ },
+ {
+  "en": "Retry the release check",
+  "ja": "リリースの確認を再試行"
+ },
+ {
+  "en": "Retry update",
+  "ja": "アップデートを再試行"
+ },
+ {
+  "en": "Retrying update…",
+  "ja": "アップデートを再試行しています…"
+ },
+ {
+  "en": "Retrying…",
+  "ja": "再試行しています…"
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "ja": "設定、プラグイン、スキル、または独自のサイドバーを持つプラグインページからアプリに戻ります。"
+ },
+ {
+  "en": "Return to commands",
+  "ja": "コマンドに戻る"
+ },
+ {
+  "en": "Reuse",
+  "ja": "再利用"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "ja": "既存の環境を再利用"
+ },
+ {
+  "en": "Reuse existing",
+  "ja": "既存を再利用"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "ja": "bb のデータディレクトリをシステムのファイルマネージャーで表示します。"
+ },
+ {
+  "en": "Review",
+  "ja": "レビュー"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "ja": "確認すると、範囲を変更して更新できます。"
+ },
+ {
+  "en": "Rewrite localhost links",
+  "ja": "localhost リンクを自動書き換え"
+ },
+ {
+  "en": "Right panel",
+  "ja": "右パネル"
+ },
+ {
+  "en": "Right panel views",
+  "ja": "右パネルのビュー"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "ja": "右クリックするか Shift+F10 を押すと音声設定が開きます"
+ },
+ {
+  "en": "Routes",
+  "ja": "ルート"
+ },
+ {
+  "en": "Routes to add",
+  "ja": "追加するルート"
+ },
+ {
+  "en": "Run in PowerShell",
+  "ja": "PowerShell で実行"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "ja": "追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。"
+ },
+ {
+  "en": "Running",
+  "ja": "実行中"
+ },
+ {
+  "en": "Running background agent:",
+  "ja": "バックグラウンドエージェントを実行中："
+ },
+ {
+  "en": "Running background command:",
+  "ja": "バックグラウンドコマンドを実行中："
+ },
+ {
+  "en": "Running subagent:",
+  "ja": "サブエージェントを実行中："
+ },
+ {
+  "en": "Running tool:",
+  "ja": "ツールを実行中："
+ },
+ {
+  "en": "Running web search:",
+  "ja": "Web 検索を実行中："
+ },
+ {
+  "en": "Running workflow:",
+  "ja": "ワークフローを実行中："
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "ja": "同じワークスペースのサンドボックスで、リクエストは自動で審査されます。リスクの高い操作は確認を求められることがあります。"
+ },
+ {
+  "en": "Save",
+  "ja": "保存"
+ },
+ {
+  "en": "Save folder",
+  "ja": "フォルダーを保存"
+ },
+ {
+  "en": "Save path",
+  "ja": "パスを保存"
+ },
+ {
+  "en": "Save variables",
+  "ja": "変数を保存"
+ },
+ {
+  "en": "Saved drafts, browser annotations, and live browser previews",
+  "ja": "保存された下書き、ブラウザーの注釈、ブラウザーのライブプレビュー"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "ja": "保存済みのシークレット · 入力すると置き換え"
+ },
+ {
+  "en": "Saving name",
+  "ja": "名前を保存中"
+ },
+ {
+  "en": "Saving…",
+  "ja": "保存しています…"
+ },
+ {
+  "en": "Scan again",
+  "ja": "再スキャン"
+ },
+ {
+  "en": "Scheduled",
+  "ja": "スケジュール済み"
+ },
+ {
+  "en": "Scheduled jobs",
+  "ja": "スケジュールされたジョブ"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "ja": "予約送信、同時実行数の上限、作り直したモバイルアプリ"
+ },
+ {
+  "en": "Scope",
+  "ja": "範囲"
+ },
+ {
+  "en": "Scroll tabs left",
+  "ja": "タブを左にスクロール"
+ },
+ {
+  "en": "Scroll tabs right",
+  "ja": "タブを右にスクロール"
+ },
+ {
+  "en": "Scroll to latest event",
+  "ja": "最新のイベントへスクロール"
+ },
+ {
+  "en": "Scroll to top",
+  "ja": "一番上までスクロール"
+ },
+ {
+  "en": "Search",
+  "ja": "検索"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "ja": "キーボードから bb のコマンドを検索・実行します。"
+ },
+ {
+  "en": "Search archived threads",
+  "ja": "アーカイブ済みスレッドを検索"
+ },
+ {
+  "en": "Search archived threads…",
+  "ja": "アーカイブ済みのスレッドを検索…"
+ },
+ {
+  "en": "Search branches",
+  "ja": "ブランチを検索"
+ },
+ {
+  "en": "Search commands",
+  "ja": "コマンドを検索"
+ },
+ {
+  "en": "Search commands…",
+  "ja": "コマンドを検索…"
+ },
+ {
+  "en": "Search environments",
+  "ja": "環境を検索"
+ },
+ {
+  "en": "Search failed.",
+  "ja": "検索に失敗しました。"
+ },
+ {
+  "en": "Search files",
+  "ja": "ファイルを検索"
+ },
+ {
+  "en": "Search files and actions",
+  "ja": "ファイルと操作を検索"
+ },
+ {
+  "en": "Search installed plugins",
+  "ja": "インストール済みプラグインを検索"
+ },
+ {
+  "en": "Search keyboard shortcuts",
+  "ja": "キーボードショートカットを検索"
+ },
+ {
+  "en": "Search machines",
+  "ja": "マシンを検索"
+ },
+ {
+  "en": "Search models",
+  "ja": "モデルを検索"
+ },
+ {
+  "en": "Search parent threads",
+  "ja": "親スレッドを検索"
+ },
+ {
+  "en": "Search plugins",
+  "ja": "プラグインを検索"
+ },
+ {
+  "en": "Search plugins...",
+  "ja": "プラグインを検索…"
+ },
+ {
+  "en": "Search projects",
+  "ja": "プロジェクトを検索"
+ },
+ {
+  "en": "Search results",
+  "ja": "検索結果"
+ },
+ {
+  "en": "Search settings",
+  "ja": "設定を検索"
+ },
+ {
+  "en": "Search shortcuts",
+  "ja": "ショートカットを検索"
+ },
+ {
+  "en": "Search skills",
+  "ja": "スキルを検索"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "ja": "フォーカス中のターミナルのスクロールバックを検索します。"
+ },
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "ja": "現在の bb デスクトップウィンドウに表示されているテキストを検索します。"
+ },
+ {
+  "en": "Search threads",
+  "ja": "スレッドを検索"
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "ja": "クイックパレットでスレッドを検索します。"
+ },
+ {
+  "en": "Search threads…",
+  "ja": "スレッドを検索…"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "ja": "タイトル、プロジェクト、メッセージを検索…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "ja": "新しいパネルタブでワークスペース内のファイルを検索します。"
+ },
+ {
+  "en": "Searched",
+  "ja": "検索しました"
+ },
+ {
+  "en": "Searching",
+  "ja": "検索中"
+ },
+ {
+  "en": "Searching files...",
+  "ja": "ファイルを検索中…"
+ },
+ {
+  "en": "Searching threads",
+  "ja": "スレッドを検索中"
+ },
+ {
+  "en": "Section",
+  "ja": "セクション"
+ },
+ {
+  "en": "Sections",
+  "ja": "セクション"
+ },
+ {
+  "en": "Secure connection",
+  "ja": "安全な接続"
+ },
+ {
+  "en": "Select",
+  "ja": "選択"
+ },
+ {
+  "en": "Select a machine",
+  "ja": "マシンを選択"
+ },
+ {
+  "en": "Select a model.",
+  "ja": "モデルを選んでください。"
+ },
+ {
+  "en": "Select a project…",
+  "ja": "プロジェクトを選択…"
+ },
+ {
+  "en": "Select a provider.",
+  "ja": "プロバイダーを選んでください。"
+ },
+ {
+  "en": "Select all",
+  "ja": "すべて選択"
+ },
+ {
+  "en": "Select all projects",
+  "ja": "すべてのプロジェクトを選択"
+ },
+ {
+  "en": "Select an environment.",
+  "ja": "環境を選んでください。"
+ },
+ {
+  "en": "Select branch",
+  "ja": "ブランチを選択"
+ },
+ {
+  "en": "Select model",
+  "ja": "モデルを選択"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "ja": "対応している推論レベルのうち、1つ上を選択します。最高の次は最低に戻ります。"
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "ja": "対応している推論レベルのうち、1つ下を選択します。最低の次は最高に戻ります。"
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "ja": "入力欄のプロバイダーの次のモデルを選択します。最後の次は最初に戻ります。"
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "ja": "入力欄の次のプロバイダーを選択します。最後の次は最初に戻ります。"
+ },
+ {
+  "en": "Select the next visible right-panel tab, wrapping across panel splits.",
+  "ja": "右パネルで表示されている次のタブを選択します。分割をまたいで循環します。"
+ },
+ {
+  "en": "Select the previous model of the composer's provider, wrapping at the beginning.",
+  "ja": "入力欄のプロバイダーの前のモデルを選択します。最初の前は最後に戻ります。"
+ },
+ {
+  "en": "Select the previous provider for the composer, wrapping at the beginning.",
+  "ja": "入力欄の前のプロバイダーを選択します。最初の前は最後に戻ります。"
+ },
+ {
+  "en": "Select the previous visible right-panel tab, wrapping across panel splits.",
+  "ja": "右パネルで表示されている前のタブを選択します。分割をまたいで循環します。"
+ },
+ {
+  "en": "Selected microphone was not found",
+  "ja": "選択したマイクが見つかりませんでした"
+ },
+ {
+  "en": "Selection actions",
+  "ja": "選択範囲の操作"
+ },
+ {
+  "en": "Selection copied",
+  "ja": "選択範囲をコピーしました"
+ },
+ {
+  "en": "Select…",
+  "ja": "選択…"
+ },
+ {
+  "en": "Send",
+  "ja": "送信"
+ },
+ {
+  "en": "Send a follow-up",
+  "ja": "フォローアップを送信"
+ },
+ {
+  "en": "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.",
+  "ja": "bb の改善のため、アプリの起動、セットアップの進み具合、機能の利用状況などの匿名の利用データを送信します。オフにすると、このサーバーではすぐに反映されます。"
+ },
+ {
+  "en": "Send now",
+  "ja": "今すぐ送信"
+ },
+ {
+  "en": "Send time removed",
+  "ja": "送信時刻を削除しました"
+ },
+ {
+  "en": "Send voice input",
+  "ja": "音声入力を送信"
+ },
+ {
+  "en": "Sender thread unavailable",
+  "ja": "送信元スレッドを利用できません"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "ja": "bb がアップデートのために再起動した後に送信"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "ja": "スレッドの停止時に送信"
+ },
+ {
+  "en": "Sending…",
+  "ja": "送信しています…"
+ },
+ {
+  "en": "Sends",
+  "ja": "送信予定："
+ },
+ {
+  "en": "Sent",
+  "ja": "送信済み"
+ },
+ {
+  "en": "Sent a BB system message",
+  "ja": "BB のシステムメッセージを送信しました"
+ },
+ {
+  "en": "Sent an agent message",
+  "ja": "エージェントのメッセージを送信しました"
+ },
+ {
+  "en": "Sent attachments",
+  "ja": "送信した添付ファイル"
+ },
+ {
+  "en": "Server",
+  "ja": "サーバー"
+ },
+ {
+  "en": "Server address",
+  "ja": "サーバーアドレス"
+ },
+ {
+  "en": "Server move",
+  "ja": "サーバー移行"
+ },
+ {
+  "en": "Server move abandoned",
+  "ja": "サーバー移行を中止しました"
+ },
+ {
+  "en": "Server move cancelled",
+  "ja": "サーバー移行をキャンセルしました"
+ },
+ {
+  "en": "Server move stopped",
+  "ja": "サーバー移行が停止しました"
+ },
+ {
+  "en": "Server not reachable",
+  "ja": "サーバーに接続できません"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "ja": "サーバーのパフォーマンス診断"
+ },
+ {
+  "en": "Servers",
+  "ja": "サーバー"
+ },
+ {
+  "en": "Service",
+  "ja": "サービス"
+ },
+ {
+  "en": "Session cost",
+  "ja": "セッションの費用"
+ },
+ {
+  "en": "Session grant",
+  "ja": "セッション単位の許可"
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "ja": "リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。"
+ },
+ {
+  "en": "Set up",
+  "ja": "セットアップ"
+ },
+ {
+  "en": "Set up machine access",
+  "ja": "マシンへのアクセスを設定"
+ },
+ {
+  "en": "Setting up workspace...",
+  "ja": "ワークスペースをセットアップしています…"
+ },
+ {
+  "en": "Setting up...",
+  "ja": "セットアップしています…"
+ },
+ {
+  "en": "Settings",
+  "ja": "設定"
+ },
+ {
+  "en": "Settings search results",
+  "ja": "設定の検索結果"
+ },
+ {
+  "en": "Settings…",
+  "ja": "設定…"
+ },
+ {
+  "en": "Setup guide",
+  "ja": "セットアップガイド"
+ },
+ {
+  "en": "Setup method",
+  "ja": "セットアップ方法"
+ },
+ {
+  "en": "Setup steps",
+  "ja": "セットアップ手順"
+ },
+ {
+  "en": "Share anonymous usage data",
+  "ja": "匿名の利用データを共有"
+ },
+ {
+  "en": "Shared",
+  "ja": "共有"
+ },
+ {
+  "en": "Shared · project",
+  "ja": "共有 · プロジェクト"
+ },
+ {
+  "en": "Shared · user",
+  "ja": "共有 · ユーザー"
+ },
+ {
+  "en": "Shelf not found.",
+  "ja": "シェルフが見つかりません。"
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "ja": "作業中のエージェントがカードを動かすボードを用意しましょう。"
+ },
+ {
+  "en": "Ships with bb",
+  "ja": "bb に同梱"
+ },
+ {
+  "en": "Shortcut already used by",
+  "ja": "このショートカットは次で使用中："
+ },
+ {
+  "en": "Show",
+  "ja": "表示"
+ },
+ {
+  "en": "Show 1 more line",
+  "ja": "あと1行を表示"
+ },
+ {
+  "en": "Show Mermaid source",
+  "ja": "Mermaid ソースを表示"
+ },
+ {
+  "en": "Show all",
+  "ja": "すべて表示"
+ },
+ {
+  "en": "Show all machines",
+  "ja": "すべてのマシンを表示"
+ },
+ {
+  "en": "Show all notifications",
+  "ja": "すべての通知を表示"
+ },
+ {
+  "en": "Show as text",
+  "ja": "テキストとして表示"
+ },
+ {
+  "en": "Show details",
+  "ja": "詳細を表示"
+ },
+ {
+  "en": "Show diagnostic events",
+  "ja": "診断イベントを表示"
+ },
+ {
+  "en": "Show fewer machines",
+  "ja": "表示するマシンを減らす"
+ },
+ {
+  "en": "Show footer",
+  "ja": "フッターを表示"
+ },
+ {
+  "en": "Show full description",
+  "ja": "説明をすべて表示"
+ },
+ {
+  "en": "Show keyboard hints when holding CMD / Control",
+  "ja": "CMD / Control 長押しでショートカットヒントを表示"
+ },
+ {
+  "en": "Show less",
+  "ja": "折りたたむ"
+ },
+ {
+  "en": "Show machines",
+  "ja": "マシンを表示"
+ },
+ {
+  "en": "Show messages from before a context clear",
+  "ja": "コンテキストクリア前のメッセージを表示"
+ },
+ {
+  "en": "Show more",
+  "ja": "もっと見る"
+ },
+ {
+  "en": "Show more archived threads",
+  "ja": "アーカイブ済みのスレッドをさらに表示"
+ },
+ {
+  "en": "Show more threads",
+  "ja": "スレッドをさらに表示"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "ja": "キーボードの表示／非表示"
+ },
+ {
+  "en": "Show or hide the app sidebar.",
+  "ja": "アプリのサイドバーを表示／非表示にします。"
+ },
+ {
+  "en": "Show or hide the secondary panel.",
+  "ja": "サブパネルを表示／非表示にします。"
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "ja": "サイドバーにプロバイダー CLI の更新を表示"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "ja": "トラブルシューティング用にプロバイダー環境解決や未処理イベントを表示します。"
+ },
+ {
+  "en": "Show right panel",
+  "ja": "右パネルを表示"
+ },
+ {
+  "en": "Show setup guide",
+  "ja": "セットアップガイドを表示"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "ja": "ファイルを読み取り・一覧表示・検索するコマンドを短い要約で表示します。オフにするとコマンドのテキストを表示し、各コマンドを展開して出力を確認できます。"
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "ja": "Command または Control を長押しするとショートカットのバッジを表示します。"
+ },
+ {
+  "en": "Show terminal",
+  "ja": "ターミナルを表示"
+ },
+ {
+  "en": "Show the next question without submitting.",
+  "ja": "送信せずに次の質問を表示します。"
+ },
+ {
+  "en": "Show the previous question on a card with several questions.",
+  "ja": "複数の質問があるカードで前の質問を表示します。"
+ },
+ {
+  "en": "Showing variables for",
+  "ja": "表示中の変数："
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "ja": "プラグインを選ぶまで、メッセージ内にディレクティブのテキストとプラグインの選択肢を表示します。"
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "ja": "スレッドの入力欄の上に情報を表示します。"
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "ja": "ディレクティブのソーステキストを表示します。"
+ },
+ {
+  "en": "Sidebar",
+  "ja": "サイドバー"
+ },
+ {
+  "en": "Sidebar footer",
+  "ja": "サイドバーフッター"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "ja": "サイドバーのフッターの操作は「その他」メニューに移動しました。"
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "ja": "サイドバーのヘッダーのプラグインがクラッシュしました"
+ },
+ {
+  "en": "Sidebar navigation",
+  "ja": "サイドバーナビゲーション"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "ja": "サイドバーのナビゲーションのプラグインがクラッシュしました"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "ja": "サイドバーのペイン ID は重複できません"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "ja": "サイドバーの分割サイズは正規化されている必要があります"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "ja": "サイドバーのタブグループのキーは ID と一致する必要があります"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "ja": "サイドバーのタブグループはペインと1対1で対応する必要があります"
+ },
+ {
+  "en": "Sidebar thread list",
+  "ja": "サイドバーのスレッド一覧"
+ },
+ {
+  "en": "Sign in",
+  "ja": "サインイン"
+ },
+ {
+  "en": "Sign in to",
+  "ja": "サインイン先："
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "ja": "bb Connect に再度サインイン…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "ja": "bb Connect にサインイン…"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "ja": "サインインが完了しませんでした · 再試行"
+ },
+ {
+  "en": "Skill",
+  "ja": "スキル"
+ },
+ {
+  "en": "Skill install did not finish",
+  "ja": "スキルのインストールが完了しませんでした"
+ },
+ {
+  "en": "Skill name",
+  "ja": "スキル名"
+ },
+ {
+  "en": "Skill not found.",
+  "ja": "スキルが見つかりません。"
+ },
+ {
+  "en": "Skills",
+  "ja": "スキル"
+ },
+ {
+  "en": "Skip",
+  "ja": "スキップ"
+ },
+ {
+  "en": "Skip this version",
+  "ja": "このバージョンをスキップ"
+ },
+ {
+  "en": "Skipped",
+  "ja": "スキップ済み"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "ja": "新しいバージョンまでスキップ"
+ },
+ {
+  "en": "Some changes could not be saved. Your edits are retained; try saving again.",
+  "ja": "一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。"
+ },
+ {
+  "en": "Some plugins did not start",
+  "ja": "一部のプラグインが起動しませんでした"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "ja": "再接続後、ターミナルの出力の一部を取得できませんでした"
+ },
+ {
+  "en": "Something went wrong. Please close this window and try again.",
+  "ja": "問題が発生しました。このウィンドウを閉じて、もう一度お試しください。"
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "ja": "やさしいパステル — ライトは Latte、ダークは Mocha"
+ },
+ {
+  "en": "Sort",
+  "ja": "並べ替え"
+ },
+ {
+  "en": "Sort by",
+  "ja": "並べ替え"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "ja": "サイドバーを時系列で整理するときの並び順。"
+ },
+ {
+  "en": "Source",
+  "ja": "ソース"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "ja": "ソースへのアクセスが拒否されました。リポジトリの権限を確認してください。"
+ },
+ {
+  "en": "Source checkout",
+  "ja": "ソースの作業コピー"
+ },
+ {
+  "en": "Source code",
+  "ja": "ソースコード"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "ja": "bb プロジェクトのソースコード、Issue、リリース。"
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "ja": "ファイルプレビューとプラグインのビューに表示されるソースファイル。"
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "ja": "ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。"
+ },
+ {
+  "en": "Source profile",
+  "ja": "取り込み元のプロファイル"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "ja": "ソースを利用できません。もう一度お試しください。"
+ },
+ {
+  "en": "Speak to check your microphone.",
+  "ja": "話してマイクを確認してください。"
+ },
+ {
+  "en": "Speed",
+  "ja": "速度"
+ },
+ {
+  "en": "Split sizes must match its child count",
+  "ja": "分割サイズの数は子の数と一致する必要があります"
+ },
+ {
+  "en": "Split sizes must sum to 1",
+  "ja": "分割サイズの合計は1である必要があります"
+ },
+ {
+  "en": "Splits for everyone",
+  "ja": "すべての人に分割表示を"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "ja": "環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。"
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "ja": "デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。"
+ },
+ {
+  "en": "Start a thread in the active project.",
+  "ja": "現在のプロジェクトでスレッドを開始します。"
+ },
+ {
+  "en": "Start from an example",
+  "ja": "例から始める"
+ },
+ {
+  "en": "Start terminal",
+  "ja": "ターミナルを起動"
+ },
+ {
+  "en": "Start using bb",
+  "ja": "bb を使い始める"
+ },
+ {
+  "en": "Start voice input",
+  "ja": "音声入力を開始"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "ja": "音声入力を開始 · 右クリックで音声設定"
+ },
+ {
+  "en": "Starting",
+  "ja": "起動中"
+ },
+ {
+  "en": "Starting sign in…",
+  "ja": "サインインを開始しています…"
+ },
+ {
+  "en": "Starting terminal",
+  "ja": "ターミナルを起動中"
+ },
+ {
+  "en": "Starting terminal…",
+  "ja": "ターミナルを起動しています…"
+ },
+ {
+  "en": "Starting the new server",
+  "ja": "新しいサーバーを起動しています"
+ },
+ {
+  "en": "Starting thread...",
+  "ja": "スレッドを開始しています…"
+ },
+ {
+  "en": "Starting...",
+  "ja": "開始しています…"
+ },
+ {
+  "en": "Starting…",
+  "ja": "起動しています…"
+ },
+ {
+  "en": "Status",
+  "ja": "ステータス"
+ },
+ {
+  "en": "Status unavailable",
+  "ja": "ステータスを取得できません"
+ },
+ {
+  "en": "Steer",
+  "ja": "割り込み送信"
+ },
+ {
+  "en": "Steer failed",
+  "ja": "割り込みに失敗しました"
+ },
+ {
+  "en": "Steer pending",
+  "ja": "割り込み待ち"
+ },
+ {
+  "en": "Steer when ready",
+  "ja": "準備ができたら割り込み"
+ },
+ {
+  "en": "Stop",
+  "ja": "停止"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "ja": "この時間アイドル状態が続いたエージェントを停止してメモリを解放します。スレッドの履歴は保持され、次のメッセージで再開します。5分ごとに確認します。"
+ },
+ {
+  "en": "Stop all and move",
+  "ja": "すべて停止して移行"
+ },
+ {
+  "en": "Stop and add text",
+  "ja": "停止してテキストを追加"
+ },
+ {
+  "en": "Stop and add to draft",
+  "ja": "停止して下書きに追加"
+ },
+ {
+  "en": "Stop editing queued message",
+  "ja": "キュー内のメッセージの編集をやめる"
+ },
+ {
+  "en": "Stop editing sent message",
+  "ja": "送信済みメッセージの編集をやめる"
+ },
+ {
+  "en": "Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running.",
+  "ja": "インストールしたすべてのプラグインを、有効化の設定を保ったまま停止します。bb に同梱のプラグインは実行を続けます。"
+ },
+ {
+  "en": "Stop loading",
+  "ja": "読み込みを停止"
+ },
+ {
+  "en": "Stop requested",
+  "ja": "停止を要求しました"
+ },
+ {
+  "en": "Stop turn",
+  "ja": "ターンを停止"
+ },
+ {
+  "en": "Stopped",
+  "ja": "停止済み"
+ },
+ {
+  "en": "Stopping running work",
+  "ja": "実行中の作業を停止しています"
+ },
+ {
+  "en": "Storage",
+  "ja": "ストレージ"
+ },
+ {
+  "en": "Streamer mode",
+  "ja": "配信者モード"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "ja": "サブディレクトリ（任意）"
+ },
+ {
+  "en": "Sublime Text",
+  "ja": ""
+ },
+ {
+  "en": "Submit",
+  "ja": "送信"
+ },
+ {
+  "en": "Submit (Enter)",
+  "ja": "送信（Enter）"
+ },
+ {
+  "en": "Submit answer",
+  "ja": "回答を送信"
+ },
+ {
+  "en": "Submit answers or go to the next question",
+  "ja": "回答を送信するか次の質問へ進む"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "ja": "編集を送信（Enter）"
+ },
+ {
+  "en": "Submitting...",
+  "ja": "送信しています…"
+ },
+ {
+  "en": "Succeeded",
+  "ja": "成功"
+ },
+ {
+  "en": "Suggestions",
+  "ja": "候補"
+ },
+ {
+  "en": "Summarize shell commands",
+  "ja": "シェルコマンドを要約表示"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "ja": "履歴を要約してから送信します。"
+ },
+ {
+  "en": "Support inbox",
+  "ja": "サポートの受信トレイ"
+ },
+ {
+  "en": "Suspend",
+  "ja": "一時停止"
+ },
+ {
+  "en": "Swap chats",
+  "ja": "チャットを入れ替え"
+ },
+ {
+  "en": "Switch",
+  "ja": "切り替え"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "ja": "閲覧を続けるには、そのウィンドウに切り替えてください。"
+ },
+ {
+  "en": "Switching machines over",
+  "ja": "マシンを切り替えています"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "ja": "bb のコードテーマによるシンタックスハイライトとガター。"
+ },
+ {
+  "en": "System",
+  "ja": "システム"
+ },
+ {
+  "en": "System Message",
+  "ja": "システムメッセージ"
+ },
+ {
+  "en": "System default",
+  "ja": "システムに従う"
+ },
+ {
+  "en": "Take over",
+  "ja": "引き継ぐ"
+ },
+ {
+  "en": "Target",
+  "ja": "対象"
+ },
+ {
+  "en": "Task",
+  "ja": "タスク"
+ },
+ {
+  "en": "Teal",
+  "ja": "ティール"
+ },
+ {
+  "en": "Technical details",
+  "ja": "技術的な詳細"
+ },
+ {
+  "en": "Terminal",
+  "ja": "ターミナル"
+ },
+ {
+  "en": "Terminal disconnected",
+  "ja": "ターミナルが切断されました"
+ },
+ {
+  "en": "Terminal exited",
+  "ja": "ターミナルが終了しました"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "ja": "ターミナルのキーボードコントロール"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "ja": "ターミナル出力ではリンク先を偽装できる場合があります。開く前にアドレスを確認してください。"
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "ja": "ターミナルが無効なサーバーメッセージを受信しました"
+ },
+ {
+  "en": "Terminals",
+  "ja": "ターミナル"
+ },
+ {
+  "en": "Test",
+  "ja": "テスト"
+ },
+ {
+  "en": "Testing…",
+  "ja": "テストしています…"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "ja": "そのブラウザーからはもうインポートできません。"
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "ja": "そのブラウザーのプロファイルはもう存在しません。"
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "ja": "その時刻は過ぎています。別の時刻を選んでください。"
+ },
+ {
+  "en": "That parent thread no longer exists.",
+  "ja": "その親スレッドはもう存在しません。"
+ },
+ {
+  "en": "That parent thread was deleted.",
+  "ja": "その親スレッドは削除されました。"
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "ja": "「GitHub PR ステータス」プラグインからプルリクエストが返されませんでした"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "ja": "各環境の現在のブランチの GitHub プルリクエスト（環境 ID ごと）。"
+ },
+ {
+  "en": "The active",
+  "ja": ""
+ },
+ {
+  "en": "The author catalog is not available.",
+  "ja": "作者のカタログを利用できません。"
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "ja": "ブラウザーがクリップボードの画像を変換できません"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "ja": "ブラウザーがクリップボードの画像をエンコードできません"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "ja": "ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。"
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "ja": "ブラウザーの Cookie データベースを読み取れませんでした。"
+ },
+ {
+  "en": "The changelog has no releases",
+  "ja": "変更履歴にリリースがありません"
+ }
+]

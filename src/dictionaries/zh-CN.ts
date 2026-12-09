@@ -5188,7 +5188,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb away from this computer": "离开这台电脑也能使用 bb",
   "Use bb from your phone": "在手机上使用 bb",
   "Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语或德语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
-  "Use bb in Russian, German or Simplified Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语、德语或简体中文使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
+  "Use bb in Russian, German, Simplified Chinese or Japanese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语、德语、简体中文或日语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
   "Use branch name": "使用分支名",
   "Use folder & continue": "使用文件夹并继续",
   "Use template": "使用模板",

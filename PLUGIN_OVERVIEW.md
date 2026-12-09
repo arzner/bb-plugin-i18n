@@ -1,12 +1,12 @@
 ## What you get
 
-- **Russian, German and Simplified Chinese** across bb: the sidebar,
-  settings, dialogs, menus, tooltips and the built-in plugins. About 5,600
-  strings in each language.
+- **Russian, German, Simplified Chinese and Japanese** across bb: the
+  sidebar, settings, dialogs, menus, tooltips and the built-in plugins. About
+  5,600 strings in Russian, German and Chinese, about 3,900 in Japanese.
 - **Your content stays as it is.** Messages from you and the agents, code,
   diffs, terminal output and everything you type are never translated.
 - **Switch in place.** Pick Automatic (follows the browser), Русский, Deutsch,
-  简体中文 or English under Settings → Plugins → Interface Language. The interface changes
+  简体中文, 日本語 or English under Settings → Plugins → Interface Language. The interface changes
   without a reload, and English comes back exactly as it was.
 
 ## How it works
@@ -25,7 +25,8 @@ every screen.
   into a sentence) can stay partly English.
 - The German translation is complete and reviewed by a native speaker. The
   Simplified Chinese translation is complete and awaits a native speaker's
-  review. Corrections are welcome as issues or pull requests.
+  review. The Japanese translation covers bb's interface and built-in plugins
+  except the developer plugins and awaits a native speaker's review. Corrections are welcome as issues or pull requests.
 
 ## Links
 

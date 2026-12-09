@@ -173,12 +173,12 @@ export default async function plugin(bb: BbPluginApi) {
       {
         name: "missing",
         summary: "The most frequent untranslated strings",
-        usage: "bb i18n missing [--locale ru|de|zh-CN] [--limit N] [--json]",
+        usage: "bb i18n missing [--locale ru|de|zh-CN|ja] [--limit N] [--json]",
       },
       {
         name: "clear",
         summary: "Clear the collected strings",
-        usage: "bb i18n clear [--locale ru|de|zh-CN]",
+        usage: "bb i18n clear [--locale ru|de|zh-CN|ja]",
       },
     ],
     async run(argv) {

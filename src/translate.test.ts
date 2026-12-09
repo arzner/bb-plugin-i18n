@@ -68,6 +68,14 @@ describe("translateValue", () => {
     expect(translateValue(zh, "Open:")).toBe("打开 GitHub:");
   });
 
+  it("turns the carried mark full-width after Japanese kana", () => {
+    const ja = { Loading: "読み込み中", Folder: "フォルダー", Retry: "再試行しますか", Open: "GitHub を開く" };
+    expect(translateValue(ja, "Loading...")).toBe("読み込み中…");
+    expect(translateValue(ja, "Folder:")).toBe("フォルダー：");
+    expect(translateValue(ja, "Retry?")).toBe("再試行しますか？");
+    expect(translateValue(ja, "Open:")).toBe("GitHub を開く：");
+  });
+
   it("returns null for what the dictionary lacks", () => {
     expect(translateValue(DICT, "Unknown label")).toBeNull();
     // A phrase a person wrote, not a button label: no exact match.
@@ -95,6 +103,11 @@ describe("missingKey", () => {
 
   it("does not collect Chinese text", () => {
     expect(missingKey(DICT, "打开 Settings")).toBeNull();
+  });
+
+  it("does not collect Japanese text", () => {
+    expect(missingKey(DICT, "Settings を開く")).toBeNull();
+    expect(missingKey(DICT, "Open ワークツリー")).toBeNull();
   });
 
   it("does not collect single characters and digits", () => {

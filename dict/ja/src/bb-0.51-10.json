@@ -1,0 +1,946 @@
+[
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "ja": "サブスクリプションの上限のリセットがこれより先の場合は、再試行を予約しません。"
+ },
+ {
+  "en": "Edited file",
+  "ja": "ファイルを編集しました"
+ },
+ {
+  "en": "Edited files",
+  "ja": "ファイルを編集しました"
+ },
+ {
+  "en": "Edited notebook",
+  "ja": "ノートブックを編集しました"
+ },
+ {
+  "en": "Editing file",
+  "ja": "ファイルを編集中"
+ },
+ {
+  "en": "Editing files",
+  "ja": "ファイルを編集中"
+ },
+ {
+  "en": "Editing notebook",
+  "ja": "ノートブックを編集中"
+ },
+ {
+  "en": "Enable bundled skills",
+  "ja": "同梱のスキルを有効にする"
+ },
+ {
+  "en": "Entered plan mode",
+  "ja": "プランモードに入りました"
+ },
+ {
+  "en": "Entered worktree",
+  "ja": "ワークツリーに入りました"
+ },
+ {
+  "en": "Entering plan mode",
+  "ja": "プランモードに入っています"
+ },
+ {
+  "en": "Entering worktree",
+  "ja": "ワークツリーに入っています"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "ja": "実行設定が変更されたため、反映のために Claude のセッションを作り直しました。"
+ },
+ {
+  "en": "Expo push relay URL",
+  "ja": "Expo プッシュリレー URL"
+ },
+ {
+  "en": "Extra repositories",
+  "ja": "追加のリポジトリ"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "ja": "最高の推論レベルに加え、常設のワークフローオーケストレーション。"
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "ja": "合計実行時間がこのミリ秒数を超えたら、ワークフローを失敗にします（60000〜604800000）。"
+ },
+ {
+  "en": "Fast",
+  "ja": "高速"
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "ja": "対応している Opus モデルで、トークンあたりの費用が高くなる代わりに応答が速くなります。"
+ },
+ {
+  "en": "Fetched",
+  "ja": "取得しました"
+ },
+ {
+  "en": "Fetched page",
+  "ja": "ページを取得しました"
+ },
+ {
+  "en": "Fetching",
+  "ja": "取得中"
+ },
+ {
+  "en": "Fetching page",
+  "ja": "ページを取得中"
+ },
+ {
+  "en": "Finding files",
+  "ja": "ファイルを検索中"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "ja": "個別に設定していない子スレッドに適用されます。スレッドのレベルは、その子スレッドの上限にもなります。"
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "ja": "個別に設定していないスレッドに適用されます。「入力待ちのみ」では、完了したターンは通知されません。"
+ },
+ {
+  "en": "Found files",
+  "ja": "ファイルを見つけました"
+ },
+ {
+  "en": "GitHub issues",
+  "ja": "GitHub の Issue"
+ },
+ {
+  "en": "GitHub pull requests",
+  "ja": "GitHub のプルリクエスト"
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "ja": "claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。"
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "ja": "この bb ホストのタスクについて、エージェントに追加の指示とコンテキストを与えます。"
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "ja": "アイドル後に休止するまでの時間（分）"
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "ja": "bb のスレッドで Claude Code 独自の Workflow ツールを隠します。"
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "ja": "Claude Code 独自のサブエージェントのツールを隠し、エージェントが bb を使って委任するようにします。変更すると、次のターンの前に会話を保ったまま Claude を再起動します。"
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "ja": "質問カードが回答を待って開いたままになる時間。"
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "ja": "CLI で BB を確認・管理します。"
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "ja": "tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください"
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "ja": "「スリープ防止」は、bb の実行中、選択したすべての macOS または Windows のホストがアイドル時にスリープしないようにします。"
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "ja": "bb アカウントにサインインしている間、この bb に getbb.app のアドレスで接続できるようにします。オフにしてもアカウントはサインインしたままです。"
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "ja": "新しいスレッド用に準備済みワークツリーを用意しておく"
+ },
+ {
+  "en": "Launched subagent",
+  "ja": "サブエージェントを起動しました"
+ },
+ {
+  "en": "Launching subagent",
+  "ja": "サブエージェントを起動中"
+ },
+ {
+  "en": "Leaving worktree",
+  "ja": "ワークツリーから出ています"
+ },
+ {
+  "en": "Left worktree",
+  "ja": "ワークツリーから出ました"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "ja": "BB のプラグインを公開マーケットプレイスに掲載します。"
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "ja": "このスレッド ID（前のページの最後のもの）より後のスレッドを一覧表示"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "ja": "コールドストレージのスレッドを新しい順に一覧表示"
+ },
+ {
+  "en": "Listed agents",
+  "ja": "エージェントを一覧表示しました"
+ },
+ {
+  "en": "Listed directory",
+  "ja": "ディレクトリを一覧表示しました"
+ },
+ {
+  "en": "Listed tasks",
+  "ja": "タスクを一覧表示しました"
+ },
+ {
+  "en": "Listing agents",
+  "ja": "エージェントを一覧表示中"
+ },
+ {
+  "en": "Listing directory",
+  "ja": "ディレクトリを一覧表示中"
+ },
+ {
+  "en": "Listing tasks",
+  "ja": "タスクを一覧表示中"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "ja": "Agent Client Protocol のレジストリにあるエージェントを一覧表示し、bb にプロバイダーとして追加します。追加したエージェントは、スレッドをホストするマシン上で npx または uvx を通じて実行されます。"
+ },
+ {
+  "en": "Loaded skill",
+  "ja": "スキルを読み込みました"
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "ja": "ログインセッションが見つかりません。最初からやり直してください。"
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "ja": "作業コピーを設定するマシン（`bb host list` が表示する ID）。プロジェクトの作業コピーが1つだけなら省略できます"
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "ja": "選択した BB guide のスキルをエージェントが使えるようにします。"
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "ja": "最大の推論レベルに加え、タスクの自動委任。"
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "ja": "完了通知の最大 UTF-8 サイズ（1024〜262144）。"
+ },
+ {
+  "en": "Maximum active runs",
+  "ja": "最大同時実行数"
+ },
+ {
+  "en": "Maximum agent calls",
+  "ja": "最大エージェント呼び出し数"
+ },
+ {
+  "en": "Maximum automatic wait",
+  "ja": "自動待機の最大時間"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "ja": "最大通知バイト数"
+ },
+ {
+  "en": "Messaged agent",
+  "ja": "エージェントにメッセージを送りました"
+ },
+ {
+  "en": "Messaging agent",
+  "ja": "エージェントにメッセージを送信中"
+ },
+ {
+  "en": "Method not allowed.",
+  "ja": "許可されていないメソッドです。"
+ },
+ {
+  "en": "Mobile notifications",
+  "ja": "モバイル通知"
+ },
+ {
+  "en": "Modal app name",
+  "ja": "Modal のアプリ名"
+ },
+ {
+  "en": "Modal token id",
+  "ja": "Modal のトークン ID"
+ },
+ {
+  "en": "Modal token secret",
+  "ja": "Modal のトークンシークレット"
+ },
+ {
+  "en": "Monitored",
+  "ja": "監視しました"
+ },
+ {
+  "en": "Monitoring",
+  "ja": "監視中"
+ },
+ {
+  "en": "Monthly",
+  "ja": "月間"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "ja": "アーカイブ済みのスレッドをコールドストレージに移します：ファイルに書き出し、bb のデータベースから削除します"
+ },
+ {
+  "en": "Moved file",
+  "ja": "ファイルを移動しました"
+ },
+ {
+  "en": "Moving file",
+  "ja": "ファイルを移動中"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "ja": "使用中のデバイスに優先して通知"
+ },
+ {
+  "en": "Only this project ID",
+  "ja": "このプロジェクト ID のみ"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "ja": "タイトルにこのテキストを含むスレッドのみ"
+ },
+ {
+  "en": "Other",
+  "ja": "その他"
+ },
+ {
+  "en": "Outside of sandbox",
+  "ja": "サンドボックスの外"
+ },
+ {
+  "en": "Pay as you go",
+  "ja": "従量課金"
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "ja": "実行あたりのエージェント同時実行数"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "ja": "コールドストレージのスレッドを完全に削除"
+ },
+ {
+  "en": "Plan usage",
+  "ja": "プランの使用量"
+ },
+ {
+  "en": "Plugin authoring skill",
+  "ja": "プラグイン作成のスキル"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "ja": "プラグイン公開のスキル"
+ },
+ {
+  "en": "Presented plan",
+  "ja": "プランを提示しました"
+ },
+ {
+  "en": "Presenting plan",
+  "ja": "プランを提示中"
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "ja": "Codex が独自のサブエージェントを起動しないようにし、エージェントが bb を使って委任するようにします。"
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "ja": "プロジェクト ID（`bb project list` が表示するもの）"
+ },
+ {
+  "en": "Provider error",
+  "ja": "プロバイダーのエラー"
+ },
+ {
+  "en": "Provider overloaded",
+  "ja": "プロバイダーが過負荷です"
+ },
+ {
+  "en": "Provider unavailable",
+  "ja": "プロバイダーを利用できません"
+ },
+ {
+  "en": "Proxied",
+  "ja": "プロキシ経由"
+ },
+ {
+  "en": "Question timeout",
+  "ja": "質問のタイムアウト"
+ },
+ {
+  "en": "Ran JavaScript",
+  "ja": "JavaScript を実行しました"
+ },
+ {
+  "en": "Ran command",
+  "ja": "コマンドを実行しました"
+ },
+ {
+  "en": "Ran skill",
+  "ja": "スキルを実行しました"
+ },
+ {
+  "en": "Rate limited",
+  "ja": "レート制限中"
+ },
+ {
+  "en": "Read file",
+  "ja": "ファイルを読み取りました"
+ },
+ {
+  "en": "Read shell output",
+  "ja": "シェルの出力を読み取りました"
+ },
+ {
+  "en": "Read task",
+  "ja": "タスクを読み取りました"
+ },
+ {
+  "en": "Read task output",
+  "ja": "タスクの出力を読み取りました"
+ },
+ {
+  "en": "Read todos",
+  "ja": "ToDo を読み取りました"
+ },
+ {
+  "en": "Reading file",
+  "ja": "ファイルを読み取り中"
+ },
+ {
+  "en": "Reading shell output",
+  "ja": "シェルの出力を読み取り中"
+ },
+ {
+  "en": "Reading task",
+  "ja": "タスクを読み取り中"
+ },
+ {
+  "en": "Reading task output",
+  "ja": "タスクの出力を読み取り中"
+ },
+ {
+  "en": "Reading todos",
+  "ja": "ToDo を読み取り中"
+ },
+ {
+  "en": "Remote access",
+  "ja": "リモートアクセス"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "ja": "bb が作成した Tailscale Serve のマッピングを削除"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "ja": "macOS の権限を要求しました"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "ja": "macOS の権限を要求中"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "ja": "JavaScript のセッションをリセットしました"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "ja": "JavaScript のセッションをリセット中"
+ },
+ {
+  "en": "Responded",
+  "ja": "応答しました"
+ },
+ {
+  "en": "Responding",
+  "ja": "応答中"
+ },
+ {
+  "en": "Resumed agent",
+  "ja": "エージェントを再開しました"
+ },
+ {
+  "en": "Resuming agent",
+  "ja": "エージェントを再開中"
+ },
+ {
+  "en": "Retention (days)",
+  "ja": "データ保持期間（日）"
+ },
+ {
+  "en": "Retention days",
+  "ja": "保持日数"
+ },
+ {
+  "en": "Returned structured output",
+  "ja": "構造化された出力を返しました"
+ },
+ {
+  "en": "Returned structured result",
+  "ja": "構造化された結果を返しました"
+ },
+ {
+  "en": "Returning structured output",
+  "ja": "構造化された出力を返しています"
+ },
+ {
+  "en": "Returning structured result",
+  "ja": "構造化された結果を返しています"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "ja": "Account Pooler のハブ経由で振り分け"
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "ja": "「編集を自動承認」と「代理で承認」のモードで、Bash コマンドを Claude Code のサンドボックス内で実行します。オフにすると、代わりに Claude Code 独自のコマンド承認とサンドボックスの設定を使います。"
+ },
+ {
+  "en": "Running JavaScript",
+  "ja": "JavaScript を実行中"
+ },
+ {
+  "en": "Running agent",
+  "ja": "エージェント実行中"
+ },
+ {
+  "en": "Running background agent",
+  "ja": "バックグラウンドエージェントを実行中"
+ },
+ {
+  "en": "Running background command",
+  "ja": "バックグラウンドコマンドを実行中"
+ },
+ {
+  "en": "Running command",
+  "ja": "コマンドを実行中"
+ },
+ {
+  "en": "Running skill",
+  "ja": "スキルを実行中"
+ },
+ {
+  "en": "Running subagent",
+  "ja": "サブエージェントを実行中"
+ },
+ {
+  "en": "Running tool",
+  "ja": "ツールを実行中"
+ },
+ {
+  "en": "Running workflow",
+  "ja": "ワークフローを実行中"
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "ja": "環境のマシンで Git を実行します。「差分」タブと同じように、ファイルを確認済みにします。"
+ },
+ {
+  "en": "Scheduled wake-up",
+  "ja": "ウェイクアップを予約しました"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "ja": "ウェイクアップを予約中"
+ },
+ {
+  "en": "Searched files",
+  "ja": "ファイルを検索しました"
+ },
+ {
+  "en": "Searched the web",
+  "ja": "Web を検索しました"
+ },
+ {
+  "en": "Searched tools",
+  "ja": "ツールを検索しました"
+ },
+ {
+  "en": "Searching files",
+  "ja": "ファイルを検索中"
+ },
+ {
+  "en": "Searching the web",
+  "ja": "Web を検索中"
+ },
+ {
+  "en": "Searching tools",
+  "ja": "ツールを検索中"
+ },
+ {
+  "en": "Send BB introduction",
+  "ja": "BB の紹介を送る"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "ja": "登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。"
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "ja": "プロジェクトが用意しておく準備済みワークツリーの数を設定"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "ja": "1台のマシンの作業コピーだけに数を設定（`bb host list` が表示する ID）"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "ja": "「設定 → Tailscale」で bb の Tailscale Serve を設定するか、bb tailscale setup を実行してください"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "ja": "この bb の Tailscale Serve を設定（ポート 443、443 が使用中なら bb 自身のポート）"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "ja": "マシンの準備済みワークツリーで、どのプロジェクトフォルダーにワークツリーを用意するかを設定"
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "ja": "フルアクセスでも Claude Code 独自の承認プロンプト（permissions.ask のルール、ask と応答する PreToolUse フック、Claude Code 組み込みの安全チェック）を表示します。オフにするとすべてのリクエストを承認するため、無人のスレッドが待たされることはありません。次のターンから適用されます。"
+ },
+ {
+  "en": "Show Commit button",
+  "ja": "「コミット」ボタンを表示"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "ja": "スレッドヘッダーとアクションメニューに「コミット」を表示します。"
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "ja": "入力欄の上に Git の変更を表示"
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "ja": "入力欄の上に、変更されたファイルとマージベースを表示します。"
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "ja": "準備済みワークツリーを用意しているプロジェクトを表示"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "ja": "入力欄の上にプルリクエストを表示"
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "ja": "ブラウザーで bb を開いている間、システム通知を表示します。ブラウザーごとに通知の許可が必要です。"
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "ja": "bb のデスクトップアプリの実行中に、システム通知を表示します。"
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "ja": "入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。"
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "ja": "Tailscale Serve がこの bb に届いているかと、そのアドレスを表示"
+ },
+ {
+  "en": "Skill creator skill",
+  "ja": "スキル作成のスキル"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "ja": "アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。"
+ },
+ {
+  "en": "Spawned agent",
+  "ja": "エージェントを起動しました"
+ },
+ {
+  "en": "Spawning agent",
+  "ja": "エージェントを起動中"
+ },
+ {
+  "en": "Spend control",
+  "ja": "支出の管理"
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "ja": "Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。"
+ },
+ {
+  "en": "Started background command",
+  "ja": "バックグラウンドコマンドを開始しました"
+ },
+ {
+  "en": "Started workflow",
+  "ja": "ワークフローを開始しました"
+ },
+ {
+  "en": "Starting background command",
+  "ja": "バックグラウンドコマンドを開始中"
+ },
+ {
+  "en": "Starting workflow",
+  "ja": "ワークフローを開始中"
+ },
+ {
+  "en": "Stopped shell",
+  "ja": "シェルを停止しました"
+ },
+ {
+  "en": "Stopped task",
+  "ja": "タスクを停止しました"
+ },
+ {
+  "en": "Stopping shell",
+  "ja": "シェルを停止中"
+ },
+ {
+  "en": "Stopping task",
+  "ja": "タスクを停止中"
+ },
+ {
+  "en": "Subagent finished",
+  "ja": "サブエージェントが完了しました"
+ },
+ {
+  "en": "Switched mode",
+  "ja": "モードを切り替えました"
+ },
+ {
+  "en": "Switching mode",
+  "ja": "モードを切り替え中"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "ja": "エージェントにリモートアクセスについて伝える"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "ja": "BB CLI、スレッド、クリック可能なリンクについてエージェントに伝えます。新しいエージェントのセッションに適用されます。"
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "ja": "セッションの復元中に ACP エージェントが終了しました。続行する前にセッションを復元しました。"
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "ja": "モバイルへの配信に使う Expo のプッシュリレーのエンドポイント。"
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "ja": "サンドボックスを作成する Modal のアプリ。"
+ },
+ {
+  "en": "The app name must not be blank.",
+  "ja": "アプリ名を空にすることはできません。"
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "ja": "現在の Account Pooler のアカウントは、一時的にレート制限されています。"
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "ja": "以前のトークンは10分間使えます。トークンが表示されることはありません。"
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "ja": "マシン上のプロジェクトの準備済みワークツリーには、そのマシンで指定した各プロジェクトフォルダーのワークツリーもセットアップ済みで含まれ、それらのフォルダーをちょうど分岐する新しいスレッドにだけ渡されます。マシンごとの作業コピーでフォルダーのパスが異なるため、フォルダーはマシンごとに設定します。何も指定しなければフォルダーの分岐を止めます。ほかのフォルダーで作られたものは置き換えられます。"
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "ja": "削除されたワークスペースではブランチがチェックアウトされていなかったため、復元先のブランチがありません。"
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "ja": "削除されたワークツリーではブランチがチェックアウトされていなかったため、復元先のブランチがありません。"
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "ja": "このテキストは、bb がこのホストのすべてのエージェントにすでに与えている指示の後に追加されます。"
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "ja": "Modal API トークンのトークン ID 部分（modal token new で ~/.modal.toml に書き込まれます）。"
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "ja": "同じ Modal API トークンのトークンシークレット部分。"
+ },
+ {
+  "en": "Thinking",
+  "ja": "思考中"
+ },
+ {
+  "en": "This file is not text",
+  "ja": "このファイルはテキストではありません"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "ja": "このフォームは、BB が表示できないフィールドや制約を使っています。"
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "ja": "このリンクは有効な HTTP または HTTPS の URL ではないか、リクエスト ID がありません。"
+ },
+ {
+  "en": "This side of the file is not available",
+  "ja": "ファイルのこちら側は利用できません"
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "ja": "Bash コマンドの行のタイトルに、コマンドそのものではなく Claude によるコマンドの短い説明を表示します。承認プロンプトには引き続きコマンドが表示されます。各スレッドの次のメッセージから適用され、既存の行のタイトルはそのままです。"
+ },
+ {
+  "en": "Total run timeout",
+  "ja": "実行全体のタイムアウト"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "ja": "合計実行タイムアウト（ミリ秒）"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "ja": "追跡するリポジトリは、関連付けたプロジェクトの GitHub リモートと extraRepos の設定から取得されます。"
+ },
+ {
+  "en": "Ultrafast",
+  "ja": ""
+ },
+ {
+  "en": "Updated task",
+  "ja": "タスクを更新しました"
+ },
+ {
+  "en": "Updated todos",
+  "ja": "ToDo を更新しました"
+ },
+ {
+  "en": "Updating task",
+  "ja": "タスクを更新中"
+ },
+ {
+  "en": "Updating todos",
+  "ja": "ToDo を更新中"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "ja": "使用量を収集できませんでした。"
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "ja": "プライベートな getbb.app のアドレスを使います。"
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "ja": "このサーバーのプライベートな tailnet アドレス（Tailscale Serve）を使います。マシンは同じ tailnet 上にある必要があります。"
+ },
+ {
+  "en": "Waited for agents",
+  "ja": "エージェントを待ちました"
+ },
+ {
+  "en": "Waiting for agents",
+  "ja": "エージェントを待っています"
+ },
+ {
+  "en": "Web notifications",
+  "ja": "Web 通知"
+ },
+ {
+  "en": "Weekly",
+  "ja": "週間"
+ },
+ {
+  "en": "Weekly limit",
+  "ja": "週間上限"
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "ja": "BB をリモートで使うとき、Connect を通じてサーバーを共有するようエージェントに伝えます。新しいエージェントのセッションに適用されます。"
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "ja": "BB のプロジェクトに関連付けられていないリポジトリについて、エージェントのスレッドを起動する場所。"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "ja": "このプラグインが有効な間、bb は Model Context Protocol のエンドポイントを提供します。リモートのアプリは bb アカウントでサインインし、bb connect のアドレスで接続します。このマシン上のアプリはローカルのアドレスを直接使えます。"
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "ja": "スマートフォン、ブラウザー、デスクトップアプリのいずれかで bb を使っている間は、その種類のデバイスにすぐ通知し、ほかのデバイスにはスレッドがまだ未読の場合に限り90秒後に通知します。"
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "ja": "このマシン上のプロジェクトの作業コピーで作業します。"
+ },
+ {
+  "en": "Workflow finished",
+  "ja": "ワークフローが完了しました"
+ },
+ {
+  "en": "Writing file",
+  "ja": "ファイルに書き込み中"
+ },
+ {
+  "en": "Writing files",
+  "ja": "ファイルに書き込み中"
+ },
+ {
+  "en": "Writing plan",
+  "ja": "プランを作成中"
+ },
+ {
+  "en": "Wrote file",
+  "ja": "ファイルに書き込みました"
+ },
+ {
+  "en": "Wrote files",
+  "ja": "ファイルに書き込みました"
+ },
+ {
+  "en": "Wrote plan",
+  "ja": "プランを作成しました"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "ja": "bb cloud は、サインイン済みの bb アカウントについて、スレッドのタイトルとコミットメッセージを作成し、音声入力を文字起こしします。デフォルトでオンです。`bb ai off` でオフにできます。どの作業に使うかは `bb settings ai-services set` で選べます。"
+ },
+ {
+  "en": "bb notifications are working",
+  "ja": "bb の通知は正常に動作しています"
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "ja": "grok usage が予期しない結果を出力しました。"
+ },
+ {
+  "en": "only the connect plugin can read the server credential",
+  "ja": ""
+ },
+ {
+  "en": "the interaction failed",
+  "ja": ""
+ },
+ {
+  "en": "the worktree has no commit",
+  "ja": ""
+ }
+]

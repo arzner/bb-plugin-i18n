@@ -229,7 +229,54 @@ const zhCN: Messages = {
   updateLost: "bb 未返回更新状态，更新可能仍在进行。请重新打开此页面查看结果。",
 };
 
-const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN };
+/**
+ * Japanese puts a half-width space around words in another script
+ * ("ブラウザーの言語は Deutsch です"), none around Japanese text ("は日本語です")
+ * and none between a number and its counter ("3836件").
+ */
+function jaGap(text: string): string {
+  return /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? text : ` ${text} `;
+}
+
+const ja: Messages = {
+  languageWord: "言語",
+  languageLabel: "表示言語",
+  auto: "自動",
+  off: "English（原文）",
+  autoResolvesTo: (language) => `自動：ブラウザーの言語は${jaGap(language)}です。`,
+  autoFallsBack: "自動：ブラウザーの言語の辞書はまだないため、bb は英語のままです。",
+  dictionarySize: (count) => `辞書の文字列：${count}件`,
+  translatedNow: (labels, hints) => `現在の翻訳：ラベル${labels}件、ヒント${hints}件`,
+  colon: "：",
+  comma: "、",
+  codeGap: "",
+  scopeNote:
+    "翻訳されるのは bb 自体の表示テキストだけです。メッセージ、コード、差分、入力欄は変更されません。",
+  languageSet: (language) => `表示言語：${language}`,
+  translationOff: "表示は英語です",
+  missingButton: "未翻訳の文字列",
+  clearButton: "クリア",
+  cleared: (count) => `${count}件の文字列をクリアしました`,
+  collectingOff: "未翻訳の文字列の収集はオフです。オンにするには：",
+  nothingCollected: "まだ何も収集されていません。",
+  version: (version) => `バージョン ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} が利用可能`,
+  updateOutsideRange: (version) => `${version} が利用可能（バージョン範囲外）`,
+  updateButton: "更新",
+  updating: "更新しています…",
+  updateFailed: (error) => `更新に失敗しました：${error}`,
+  // No space after a full-width stop.
+  updateRolledBack: (detail) =>
+    `更新はロールバックされ、このバージョンが引き続き動作しています。${detail ?? ""}`,
+  updatesLink: "設定 → アップデート",
+  confirmUpdate: (version) => `${version} に更新しますか？`,
+  notNow: "後で",
+  updateLost:
+    "更新について bb から応答がありません。まだ実行中の可能性があります。結果を確認するには、このページを開き直してください。",
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja };
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];

@@ -1,0 +1,338 @@
+[
+ {
+  "en": "Agent Annotations",
+  "ja": "エージェント注釈"
+ },
+ {
+  "en": "Browser Automation",
+  "ja": "ブラウザー自動操作"
+ },
+ {
+  "en": "GitHub PR Status",
+  "ja": "GitHub PR ステータス"
+ },
+ {
+  "en": "GitHub pull request status and actions for each environment's branch",
+  "ja": "各環境のブランチの GitHub プルリクエストのステータスと操作"
+ },
+ {
+  "en": "Modal Sandbox [Experimental]",
+  "ja": "Modal Sandbox [試験運用]"
+ },
+ {
+  "en": "PDF preview",
+  "ja": "PDF プレビュー"
+ },
+ {
+  "en": "Plugin API Tester",
+  "ja": "プラグイン API テスター"
+ },
+ {
+  "en": "Theme Preview",
+  "ja": "テーマプレビュー"
+ },
+ {
+  "en": "Disable Keep Awake",
+  "ja": "「スリープ防止」を無効にする"
+ },
+ {
+  "en": "Enable Keep Awake",
+  "ja": "「スリープ防止」を有効にする"
+ },
+ {
+  "en": "Show or replace the Keep Awake host selection",
+  "ja": "「スリープ防止」のホスト選択を表示または置き換えます"
+ },
+ {
+  "en": "Show whether Keep Awake is enabled and which hosts it uses",
+  "ja": "「スリープ防止」が有効かどうかと、使用するホストを表示します"
+ },
+ {
+  "en": "Even with main",
+  "ja": "main と同期済み"
+ },
+ {
+  "en": "Provisioned thread",
+  "ja": "準備済みスレッド"
+ },
+ {
+  "en": "inline-vis code blocks",
+  "ja": "inline-vis コードブロック"
+ },
+ {
+  "en": "Open thread 1",
+  "ja": "スレッド1を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 1.",
+  "ja": "サイドバーに表示されている1番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 2",
+  "ja": "スレッド2を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 2.",
+  "ja": "サイドバーに表示されている2番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 3",
+  "ja": "スレッド3を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 3.",
+  "ja": "サイドバーに表示されている3番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 4",
+  "ja": "スレッド4を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 4.",
+  "ja": "サイドバーに表示されている4番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 5",
+  "ja": "スレッド5を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 5.",
+  "ja": "サイドバーに表示されている5番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 6",
+  "ja": "スレッド6を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 6.",
+  "ja": "サイドバーに表示されている6番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 7",
+  "ja": "スレッド7を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 7.",
+  "ja": "サイドバーに表示されている7番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 8",
+  "ja": "スレッド8を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 8.",
+  "ja": "サイドバーに表示されている8番目のスレッドを開きます。"
+ },
+ {
+  "en": "Open thread 9",
+  "ja": "スレッド9を開く"
+ },
+ {
+  "en": "Open visible sidebar thread 9.",
+  "ja": "サイドバーに表示されている9番目のスレッドを開きます。"
+ },
+ {
+  "en": "Focus chat pane 1",
+  "ja": "チャットペイン1にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 1 in reading order.",
+  "ja": "読む順で1番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 2",
+  "ja": "チャットペイン2にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 2 in reading order.",
+  "ja": "読む順で2番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 3",
+  "ja": "チャットペイン3にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 3 in reading order.",
+  "ja": "読む順で3番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 4",
+  "ja": "チャットペイン4にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 4 in reading order.",
+  "ja": "読む順で4番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 5",
+  "ja": "チャットペイン5にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 5 in reading order.",
+  "ja": "読む順で5番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 6",
+  "ja": "チャットペイン6にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 6 in reading order.",
+  "ja": "読む順で6番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 7",
+  "ja": "チャットペイン7にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 7 in reading order.",
+  "ja": "読む順で7番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus chat pane 8",
+  "ja": "チャットペイン8にフォーカス"
+ },
+ {
+  "en": "Focus chat pane 8 in reading order.",
+  "ja": "読む順で8番目のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Choose answer 1",
+  "ja": "回答1を選択"
+ },
+ {
+  "en": "Choose visible answer 1 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている1番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 2",
+  "ja": "回答2を選択"
+ },
+ {
+  "en": "Choose visible answer 2 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている2番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 3",
+  "ja": "回答3を選択"
+ },
+ {
+  "en": "Choose visible answer 3 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている3番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 4",
+  "ja": "回答4を選択"
+ },
+ {
+  "en": "Choose visible answer 4 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている4番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 5",
+  "ja": "回答5を選択"
+ },
+ {
+  "en": "Choose visible answer 5 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている5番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 6",
+  "ja": "回答6を選択"
+ },
+ {
+  "en": "Choose visible answer 6 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている6番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 7",
+  "ja": "回答7を選択"
+ },
+ {
+  "en": "Choose visible answer 7 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている7番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 8",
+  "ja": "回答8を選択"
+ },
+ {
+  "en": "Choose visible answer 8 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている8番目の回答を選択します。"
+ },
+ {
+  "en": "Choose answer 9",
+  "ja": "回答9を選択"
+ },
+ {
+  "en": "Choose visible answer 9 when bb asks a question.",
+  "ja": "bb が質問したときに、表示されている9番目の回答を選択します。"
+ },
+ {
+  "en": ".pdf files",
+  "ja": ".pdf ファイル"
+ },
+ {
+  "en": "30 minutes",
+  "ja": "30分"
+ },
+ {
+  "en": "Collect untranslated strings",
+  "ja": "未翻訳の文字列を収集"
+ },
+ {
+  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+  "ja": "現在の言語の辞書にまだない表示テキストを記録します。確認するには `bb i18n missing` を実行してください。"
+ },
+ {
+  "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+  "ja": "bb の表示テキストを翻訳します。ウィンドウを再読み込みせずにその場で切り替わります。"
+ },
+ {
+  "en": "Guided",
+  "ja": "ガイド付き"
+ },
+ {
+  "en": "One page",
+  "ja": "1ページ"
+ },
+ {
+  "en": "A persistent second-model reviewer for bb coding threads.",
+  "ja": "bb のコーディングスレッドを常駐の別モデルがレビューします。"
+ },
+ {
+  "en": "Calm, configurable sounds for AI turns and attention events.",
+  "ja": "AI のターンや対応が必要なイベントを、落ち着いた設定可能なサウンドで知らせます。"
+ },
+ {
+  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
+  "ja": "対応が必要なスレッドをホームに表示します：エラー、入力待ち、未読の完了したターン。"
+ },
+ {
+  "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
+  "ja": "プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。"
+ },
+ {
+  "en": "New automation",
+  "ja": "新しいオートメーション"
+ },
+ {
+  "en": "No automations installed.",
+  "ja": "インストールされているオートメーションはありません。"
+ },
+ {
+  "en": "Uncommitted",
+  "ja": "未コミット"
+ },
+ {
+  "en": "Run `codex` on the machine to sign in.",
+  "ja": "サインインするには、マシンで `codex` を実行してください。"
+ },
+ {
+  "en": "Run `claude` on the machine to sign in.",
+  "ja": "サインインするには、マシンで `claude` を実行してください。"
+ },
+ {
+  "en": "Sign in to your bb account to use bb connect",
+  "ja": "bb connect を使うには bb アカウントにサインインしてください"
+ }
+]

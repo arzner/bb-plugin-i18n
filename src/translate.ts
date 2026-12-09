@@ -156,9 +156,10 @@ function scanLimit(dictionary: Readonly<Record<string, string>>): number {
 export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
 
 /**
- * Chinese text takes full-width marks: "设置：", not "设置:". The mark that
- * follows a dictionary value is converted when the value ends in a Han
- * character; Latin values (Russian, German, or "Git" in Chinese) keep it.
+ * Chinese and Japanese text takes full-width marks: "设置：", "設定：", not
+ * "设置:". The mark that follows a dictionary value is converted when the
+ * value ends in a Han or kana character (or the long-vowel mark "ー"); Latin
+ * values (Russian, German, or "Git" in Chinese) keep it.
  */
 const FULL_WIDTH: Readonly<Record<string, string>> = {
   ".": "。",
@@ -167,10 +168,10 @@ const FULL_WIDTH: Readonly<Record<string, string>> = {
   "?": "？",
   "...": "…",
 };
-const ENDS_IN_HAN = /\p{Script=Han}$/u;
+const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
 
 function trailingMark(base: string, mark: string): string {
-  return ENDS_IN_HAN.test(base) ? (FULL_WIDTH[mark] ?? mark) : mark;
+  return ENDS_IN_CJK.test(base) ? (FULL_WIDTH[mark] ?? mark) : mark;
 }
 const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 
@@ -228,8 +229,8 @@ export function translateValue(
  * list of misses.
  */
 const DYNAMIC_MARKERS = /[0-9·%]/;
-/** Cyrillic or Han: already translated, or someone else's text. */
-const TRANSLATED_SCRIPT = /[А-Яа-яЁё\p{Script=Han}]/u;
+/** Cyrillic, Han or kana: already translated, or someone else's text. */
+const TRANSLATED_SCRIPT = /[А-Яа-яЁё\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Paths and file names. */
 const PATH_LIKE = /[/\\]/;
 /**
@@ -255,7 +256,7 @@ export function missingKey(
   // Meaningful labels only: at least two letters, not a lone symbol.
   if (!/[A-Za-z]{2}/.test(key)) return null;
   if (DYNAMIC_MARKERS.test(key)) return null;
-  // Cyrillic or Chinese inside means either already translated or someone else's text.
+  // Cyrillic, Chinese or Japanese inside means either already translated or someone else's text.
   if (TRANSLATED_SCRIPT.test(key)) return null;
   if (PATH_LIKE.test(key)) return null;
   if (IDENTIFIER.test(key)) return null;
