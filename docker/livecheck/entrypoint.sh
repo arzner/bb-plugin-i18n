@@ -9,8 +9,10 @@
 #   LIVECHECK_UID/GID    the host user (0 with rootless Docker, where container
 #                        root is the host user); files in /out belong to them
 #   LIVECHECK_BLOCK      the host's addresses, separated by spaces
+#   LIVECHECK_SCRIPT     what to run: tools/livecheck.mjs (default) or
+#                        tools/livecheck-smoke.mjs (npm run livecheck:smoke)
 #
-# Arguments go to tools/livecheck.mjs.
+# Arguments go to that script.
 set -euo pipefail
 
 say() { echo "[livecheck-docker] $*" >&2; }
@@ -19,6 +21,11 @@ fail() { say "$*"; exit 1; }
 [ "$(id -u)" = 0 ] || fail "the entrypoint must start as root"
 uid="${LIVECHECK_UID:?}"
 gid="${LIVECHECK_GID:?}"
+script="${LIVECHECK_SCRIPT:-tools/livecheck.mjs}"
+case "$script" in
+  tools/livecheck.mjs | tools/livecheck-smoke.mjs) ;;
+  *) fail "LIVECHECK_SCRIPT: $script is not a script of the live check" ;;
+esac
 
 # 1. No way to the host. A port that is not published is still reachable at
 #    any of the host's own addresses (the bb you work in may listen on more
@@ -123,4 +130,4 @@ cd /work/plugin
 # `exec` needs a program, not the function: the same command spelled out.
 exec setpriv --reuid="$uid" --regid="$gid" --clear-groups \
   --inh-caps=-all --bounding-set=-all --no-new-privs \
-  env HOME=/tmp/home node tools/livecheck.mjs "$@"
+  env HOME=/tmp/home node "$script" "$@"

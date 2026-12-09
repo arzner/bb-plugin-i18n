@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Pieces of the live check that need no browser: which languages there are,
- * the CI matrix, report.md from report.json, and merging the reports of
- * single-language runs into one.
+ * which ports a run may use, the CI matrix, counting a language's screens,
+ * report.json and report.md, and merging the reports of single-language runs
+ * into one.
  *
  * Usage (CI):
  *   node tools/livecheck-report.mjs matrix
@@ -47,7 +48,92 @@ export function selectLocales(value, known) {
   return list;
 }
 
-const share = (data) => (100 * data.translatedNodes) / (data.translatedNodes + data.englishNodes || 1);
+/** The bb you work in. Nothing in the live check may talk to it. */
+export const LIVE_PORT = 38886;
+
+/**
+ * The server port of the throwaway bb (`--port`; its host daemon gets the
+ * next one) and the origin of `--base`. Refuses an invalid port and any
+ * target that is the bb you work in.
+ */
+export function resolveTarget({ port: portValue, base: baseValue }) {
+  const port = Number(portValue);
+  if (!Number.isInteger(port) || port < 1024 || port > 65534) {
+    throw new Error(`invalid --port: ${portValue}`);
+  }
+  const base = baseValue ? new URL(baseValue).origin : undefined;
+  const basePort = base
+    ? Number(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80))
+    : port;
+  if ([port, port + 1, basePort].includes(LIVE_PORT)) {
+    throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
+  }
+  return { port, base };
+}
+
+/** Share of translated text nodes in percent; 0 when there is no text at all. */
+export const coverage = (translated, english) => (100 * translated) / (translated + english || 1);
+
+/** What tools/livecheck.mjs collects for one language before the report. */
+export function newLocaleResult() {
+  return { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
+}
+
+/** Adds clipped labels; the first screen a label was clipped on is the one reported. */
+export function noteClipped(result, screen, clipped) {
+  for (const item of clipped) {
+    if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen });
+  }
+}
+
+/**
+ * Adds the scan of a screen (`{ translated, left, clipped }`): its counts, the
+ * English strings left with up to three screens each, and its clipped labels.
+ */
+export function noteScan(result, screen, scanned) {
+  result.translated += scanned.translated;
+  result.english += scanned.left.length;
+  for (const text of scanned.left) {
+    const entry = result.left.get(text) ?? { count: 0, screens: [] };
+    entry.count += 1;
+    if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
+    result.left.set(text, entry);
+  }
+  noteClipped(result, screen, scanned.clipped);
+  result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
+}
+
+/**
+ * report.json: `results` maps each checked language to its `newLocaleResult`;
+ * the run is complete when nothing landed in `problems`.
+ */
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results }) {
+  const json = {
+    bbApp,
+    complete: problems.length === 0,
+    problems,
+    routes,
+    threadsPlanned,
+    threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
+    locales: {},
+  };
+  for (const [code, result] of Object.entries(results)) {
+    const share = coverage(result.translated, result.english);
+    json.locales[code] = {
+      coverage: Number(share.toFixed(1)),
+      translatedNodes: result.translated,
+      englishNodes: result.english,
+      screens: result.screens,
+      english: [...result.left]
+        .sort((a, b) => b[1].count - a[1].count)
+        .map(([text, entry]) => ({ text, ...entry })),
+      clipped: [...result.clipped.values()],
+    };
+  }
+  return json;
+}
+
+const share = (data) => coverage(data.translatedNodes, data.englishNodes);
 
 /** report.md (the summary for a pull request) from report.json. */
 export function renderMarkdown(report) {

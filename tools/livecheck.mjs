@@ -54,7 +54,18 @@ import { parseArgs } from "node:util";
 
 import { chromium } from "playwright-core";
 
-import { registryLocales, renderMarkdown, selectLocales } from "./livecheck-report.mjs";
+import {
+  buildReport,
+  coverage,
+  newLocaleResult,
+  noteClipped,
+  noteScan,
+  registryLocales,
+  renderMarkdown,
+  resolveTarget,
+  selectLocales,
+} from "./livecheck-report.mjs";
+import { pageScript, screenRoutes, slug, templateSources } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -73,51 +84,15 @@ const { values, positionals } = parseArgs({
   },
 });
 
-/** The bb you work in. Nothing here may talk to it. */
-const LIVE_PORT = 38886;
-const port = Number(values.port);
-if (!Number.isInteger(port) || port < 1024 || port > 65534) {
-  throw new Error(`invalid --port: ${values.port}`);
-}
-let base = values.base ? new URL(values.base).origin : undefined;
-const basePort = base
-  ? Number(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80))
-  : port;
-if ([port, port + 1, basePort].includes(LIVE_PORT)) {
-  throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
-}
+const target = resolveTarget(values);
+const { port } = target;
+let { base } = target;
 
 const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
 const locales = selectLocales(values.locale, registryLocales());
-
-/**
- * A label translated by a template ("12 Projekte") is not a dictionary value,
- * so every plural form of every template becomes an anchored regex, with the
- * same number and name slots as src/patterns.ts.
- */
-function templateSources(patterns) {
-  return patterns.flatMap(({ text }) =>
-    text.split("|").map(
-      (form) =>
-        "^" +
-        form
-          .trim()
-          .split(/(\{[a-z][a-z0-9]*\})/)
-          .map((part) =>
-            /^\{n\d*\}$/.test(part)
-              ? String.raw`[\d.,]+`
-              : /^\{name\d*\}$/.test(part)
-                ? String.raw`\S(?:.{0,62}\S)?`
-                : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-          )
-          .join("") +
-        "$",
-    ),
-  );
-}
 
 const dictionaries = {};
 const templates = {};
@@ -133,31 +108,7 @@ const bbVersion =
   values["bb-version"] ??
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
 
-/** bb's own routes plus catalogs; catalog text comes from the server. */
-const ROUTES = positionals.length
-  ? positionals
-  : [
-      "/",
-      "/settings",
-      "/settings/appearance",
-      "/settings/keyboard",
-      "/settings/files",
-      "/settings/machines",
-      "/settings/updates",
-      "/settings/providers",
-      "/settings/experiments",
-      "/settings/archived",
-      "/settings/usage",
-      "/settings/marketplaces",
-      "/settings/community",
-      "/settings/plugins/i18n",
-      "/settings/plugins/memory",
-      "/settings/plugins/tasks",
-      "/extensions/plugins",
-      "/extensions/plugins?view=installed",
-      "/extensions/skills",
-      "/automations",
-    ];
+const ROUTES = screenRoutes(positionals);
 
 const THREADS = [
   {
@@ -445,30 +396,13 @@ async function createThreads() {
 /** Sets the language and gives the page what it needs to tell translated text. */
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
-  await context.addInitScript(
-    ({ list, punctuation, sources }) => {
-      const set = new Set(list);
-      const rule = new RegExp(punctuation);
-      // After Chinese text the plugin carries the mark over full-width ("错误：").
-      const wide = /^(.*?[^\s。：！？…])([。：！？…])$/;
-      const patterns = sources.map((source) => new RegExp(source));
-      // Same matching as the plugin: "Settings:" is "Settings" plus a mark,
-      // "12 Projekte" comes from a template.
-      window.__i18nTranslated = (text) => {
-        if (set.has(text)) return true;
-        const match = rule.exec(text);
-        if (match && set.has(match[1])) return true;
-        const wideMatch = wide.exec(text);
-        if (wideMatch && set.has(wideMatch[1])) return true;
-        return patterns.some((pattern) => pattern.test(text));
-      };
-    },
-    {
+  await context.addInitScript({
+    content: pageScript({
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
-    },
-  );
+    }),
+  });
 }
 
 /** Waits until the translated node count stops changing; false if it never starts. */
@@ -507,16 +441,11 @@ function scan(page) {
       if (!parent || parent.closest(protectedSelector)) continue;
       if (!parent.offsetParent && parent.tagName !== "BODY") continue;
       const text = node.data.replace(/\s+/g, " ").trim();
-      // Translations may be one character ("关", "是"); English needs two.
       if (window.__i18nTranslated(text)) {
         translated += 1;
         continue;
       }
-      if (text.length < 2) continue;
-      if (!/[A-Za-z]{2}/.test(text)) continue;
-      if (/[/\\]/.test(text)) continue;
-      if (/^[a-z0-9.+-]+$/.test(text)) continue;
-      left.push(text);
+      if (window.__i18nEnglish(text)) left.push(text);
     }
     const clipped = [];
     for (const element of document.querySelectorAll("body *")) {
@@ -530,13 +459,16 @@ function scan(page) {
         .trim();
       if (!own || !window.__i18nTranslated(own)) continue;
       const style = getComputedStyle(element);
-      const overflowX =
-        element.scrollWidth > element.clientWidth + 1 &&
-        (style.overflow !== "visible" || style.textOverflow === "ellipsis");
-      const overflowY =
-        element.scrollHeight > element.clientHeight + 1 &&
-        !["visible", "auto", "scroll"].includes(style.overflowY);
-      if (overflowX || overflowY) {
+      const box = {
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        clientHeight: element.clientHeight,
+        scrollHeight: element.scrollHeight,
+        overflow: style.overflow,
+        textOverflow: style.textOverflow,
+        overflowY: style.overflowY,
+      };
+      if (window.__i18nClipped(box)) {
         clipped.push({ text: own, width: element.clientWidth, needed: element.scrollWidth });
       }
     }
@@ -544,26 +476,13 @@ function scan(page) {
   }, PROTECTED_SELECTOR);
 }
 
-const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "") || "home";
-
 async function checkLocale(browser, code, threads) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
-  const result = { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
+  const result = newLocaleResult();
   const note = (screen, scanned) => {
-    result.translated += scanned.translated;
-    result.english += scanned.left.length;
-    for (const text of scanned.left) {
-      const entry = result.left.get(text) ?? { count: 0, screens: [] };
-      entry.count += 1;
-      if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
-      result.left.set(text, entry);
-    }
-    for (const item of scanned.clipped) {
-      if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen });
-    }
-    const share = (100 * scanned.translated) / (scanned.translated + scanned.left.length || 1);
-    result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
+    noteScan(result, screen, scanned);
+    const share = coverage(scanned.translated, scanned.left.length);
     log(`${code} ${screen.padEnd(48)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
   };
 
@@ -585,9 +504,7 @@ async function checkLocale(browser, code, threads) {
         if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
         const scanned = await scan(page);
         if (main) note(name, scanned);
-        else for (const item of scanned.clipped) {
-          if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen: `${name}@${width}` });
-        }
+        else noteClipped(result, `${name}@${width}`, scanned.clipped);
         return true;
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
@@ -638,28 +555,14 @@ async function marketplaceShots(browser, threads) {
 // ---------------------------------------------------------------------------
 
 function writeReport(results, threads) {
-  const json = {
+  const json = buildReport({
     bbApp: bbVersion,
-    complete: problems.length === 0,
     problems,
     routes: ROUTES.length,
     threadsPlanned: values["no-threads"] ? 0 : THREADS.length,
-    threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
-    locales: {},
-  };
-  for (const [code, result] of Object.entries(results)) {
-    const share = (100 * result.translated) / (result.translated + result.english || 1);
-    json.locales[code] = {
-      coverage: Number(share.toFixed(1)),
-      translatedNodes: result.translated,
-      englishNodes: result.english,
-      screens: result.screens,
-      english: [...result.left]
-        .sort((a, b) => b[1].count - a[1].count)
-        .map(([text, entry]) => ({ text, ...entry })),
-      clipped: [...result.clipped.values()],
-    };
-  }
+    threads,
+    results,
+  });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
   writeFileSync(join(values.out, "report.json"), JSON.stringify(json, null, 1));

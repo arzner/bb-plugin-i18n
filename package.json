@@ -52,7 +52,8 @@
     "dict": "node scripts/build-dictionary.mjs",
     "strings": "node tools/extract-strings.mjs",
     "livecheck": "node tools/livecheck.mjs",
-    "livecheck:docker": "node tools/livecheck-docker.mjs"
+    "livecheck:docker": "node tools/livecheck-docker.mjs",
+    "livecheck:smoke": "node tools/livecheck-smoke.mjs"
   },
   "dependencies": {
     "@get-bb/plugin-sdk": "0.6.216",

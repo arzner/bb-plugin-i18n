@@ -3,3 +3,4 @@ node_modules/
 coverage-report*.json
 livecheck-report/
 livecheck-report-docker/
+livecheck-report-smoke/

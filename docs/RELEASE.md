@@ -106,6 +106,11 @@ a container with Google Chrome and the CJK font CI uses, cut off from the
 host (see the README, "Development"). It has no port conflict with a
 bare-host `npm run livecheck`, so both can run at the same time. It does not
 replace the run above: only the bare-host run sees the agent-thread screens.
+Where Docker is available, also run `npm run livecheck:smoke -- --bb-version
+X.Y.Z`: it tests the live check tool itself on the new bb in the same
+container, so that a tool broken by the release does not read as a broken
+translation. CI runs it on every pull request and on `main`, and the release
+job waits for it.
 
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. Find the cause

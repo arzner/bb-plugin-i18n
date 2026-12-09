@@ -7,9 +7,16 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { evaluate, readReports } from "./livecheck-gate.mjs";
 import {
+  LIVE_PORT,
+  buildReport,
+  coverage,
   mergeReports,
+  newLocaleResult,
+  noteClipped,
+  noteScan,
   registryLocales,
   renderMarkdown,
+  resolveTarget,
   selectLocales,
 } from "./livecheck-report.mjs";
 
@@ -69,6 +76,146 @@ describe("selectLocales", () => {
   it("rejects an empty or repeated list", () => {
     expect(() => selectLocales("", known)).toThrow(/no language/);
     expect(() => selectLocales("ru,ru", known)).toThrow(/twice/);
+  });
+});
+
+describe("resolveTarget", () => {
+  it("takes the default port and no base", () => {
+    expect(resolveTarget({ port: "39886" })).toEqual({ port: 39886, base: undefined });
+  });
+
+  it("keeps only the origin of --base", () => {
+    expect(resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/settings?x=1" }).base).toBe(
+      "http://127.0.0.1:40000",
+    );
+  });
+
+  it("refuses a port that is not one, or one a user process may not take", () => {
+    for (const port of ["abc", "39886.5", "80", "65535", ""]) {
+      expect(() => resolveTarget({ port }), port).toThrow(/invalid --port/);
+    }
+  });
+
+  it("refuses every way to reach the bb you work in", () => {
+    expect(LIVE_PORT).toBe(38886);
+    expect(() => resolveTarget({ port: "38886" })).toThrow(/bb you work in/);
+    // Its host daemon would take 38886.
+    expect(() => resolveTarget({ port: "38885" })).toThrow(/bb you work in/);
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:38886/" })).toThrow(/bb you work in/);
+    expect(() => resolveTarget({ port: "39886", base: "http://localhost:38886" })).toThrow(/bb you work in/);
+  });
+});
+
+describe("coverage", () => {
+  it("is the share of translated text nodes in percent", () => {
+    expect(coverage(90, 10)).toBe(90);
+    expect(coverage(1, 2)).toBeCloseTo(33.333, 3);
+    expect(coverage(5, 0)).toBe(100);
+  });
+
+  it("is 0 for a screen without text, not NaN", () => {
+    expect(coverage(0, 0)).toBe(0);
+  });
+});
+
+describe("collecting a language", () => {
+  const scanned = (translated, left, clipped = []) => ({ translated, left, clipped });
+
+  it("adds up the screens and counts every English string where it was seen", () => {
+    const result = newLocaleResult();
+    noteScan(result, "home", scanned(10, ["Hello", "World", "Hello"]));
+    noteScan(result, "settings", scanned(20, ["Hello"]));
+    expect(result).toMatchObject({ translated: 30, english: 4 });
+    expect(result.screens).toEqual([
+      { screen: "home", translated: 10, english: 3 },
+      { screen: "settings", translated: 20, english: 1 },
+    ]);
+    expect(result.left.get("Hello")).toEqual({ count: 3, screens: ["home", "settings"] });
+    expect(result.left.get("World")).toEqual({ count: 1, screens: ["home"] });
+  });
+
+  it("names at most three screens of an English string", () => {
+    const result = newLocaleResult();
+    for (const screen of ["a", "b", "c", "d"]) noteScan(result, screen, scanned(1, ["Hello"]));
+    expect(result.left.get("Hello")).toEqual({ count: 4, screens: ["a", "b", "c"] });
+  });
+
+  it("keeps the first screen a label was clipped on", () => {
+    const result = newLocaleResult();
+    const label = { text: "Einstellungen", width: 40, needed: 80 };
+    noteScan(result, "settings", scanned(1, [], [label]));
+    noteClipped(result, "settings@1100", [{ ...label, width: 30 }, { text: "Ordner", width: 20, needed: 30 }]);
+    expect([...result.clipped.values()]).toEqual([
+      { text: "Einstellungen", width: 40, needed: 80, screen: "settings" },
+      { text: "Ordner", width: 20, needed: 30, screen: "settings@1100" },
+    ]);
+    // Clipped labels of the narrow window are not a screen of their own.
+    expect(result.screens).toHaveLength(1);
+  });
+});
+
+describe("buildReport", () => {
+  const collected = () => {
+    const result = newLocaleResult();
+    noteScan(result, "home", { translated: 9, left: ["Hello", "World", "World"], clipped: [] });
+    noteClipped(result, "home@1100", [{ text: "Start", width: 10, needed: 20 }]);
+    return result;
+  };
+
+  it("writes the report the gate and report.md read", () => {
+    const report = buildReport({
+      bbApp: "0.51.0",
+      problems: [],
+      routes: 1,
+      threadsPlanned: 3,
+      threads: [{ id: "thr_1", provider: "codex", title: "Plan only", state: "idle", args: ["--plan"], prompt: "x" }],
+      results: { de: collected() },
+    });
+    expect(report).toEqual({
+      bbApp: "0.51.0",
+      complete: true,
+      problems: [],
+      routes: 1,
+      threadsPlanned: 3,
+      threads: [{ id: "thr_1", provider: "codex", title: "Plan only", state: "idle" }],
+      locales: {
+        de: {
+          coverage: 75,
+          translatedNodes: 9,
+          englishNodes: 3,
+          screens: [{ screen: "home", translated: 9, english: 3 }],
+          english: [
+            { text: "World", count: 2, screens: ["home"] },
+            { text: "Hello", count: 1, screens: ["home"] },
+          ],
+          clipped: [{ text: "Start", width: 10, needed: 20, screen: "home@1100" }],
+        },
+      },
+    });
+    expect(JSON.parse(JSON.stringify(report))).toEqual(report);
+    expect(renderMarkdown(report)).toContain("| de | 75.0 % | 2 | 1 |");
+    expect(evaluate(report, null).failures).toEqual(["de: 1 clipped label(s)"]);
+  });
+
+  it("rounds the coverage to one decimal", () => {
+    const result = newLocaleResult();
+    noteScan(result, "home", { translated: 2, left: ["Hello"], clipped: [] });
+    const report = buildReport({ bbApp: "x", problems: [], routes: 1, threadsPlanned: 0, threads: [], results: { de: result } });
+    expect(report.locales.de.coverage).toBe(66.7);
+  });
+
+  it("is incomplete with a problem, also when no language was checked", () => {
+    const report = buildReport({
+      bbApp: "0.51.0",
+      problems: ["aborted: Error: port 39886 or 39887 is in use"],
+      routes: 20,
+      threadsPlanned: 0,
+      threads: [],
+      results: {},
+    });
+    expect(report).toMatchObject({ complete: false, locales: {} });
+    expect(renderMarkdown(report)).toContain("### Not checked\n\nThe numbers above are incomplete:\n\n- aborted:");
+    expect(evaluate(report, null).failures.join(" ")).toMatch(/could not be checked \(1 problems/);
   });
 });
 

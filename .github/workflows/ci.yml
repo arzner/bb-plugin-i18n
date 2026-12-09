@@ -48,6 +48,30 @@ jobs:
             echo "bb $VERSION has no 'bb plugin publish --check'; skipped"
           fi
 
+  # Tests the live check tool itself (tools/livecheck-smoke.mjs) in the image
+  # of `npm run livecheck:docker`: one screen in one language, a port already
+  # in use and pages that do not load must end in a report, not a crash. Needs
+  # no npm ci on the runner: the image has the dependencies.
+  livecheck-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Smoke test of the live check
+        run: npm run livecheck:smoke -- --out livecheck-report-smoke
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          # Not livecheck-*: the job `livecheck` reads those as languages.
+          name: smoke-diagnostics
+          path: livecheck-report-smoke/
+          if-no-files-found: ignore
+
   # Checks the translation in a running bb (tools/livecheck.mjs) without agent
   # threads (CI has no Claude Code or Codex login), one job per language of
   # src/dictionaries/: a new language joins the matrix without a workflow edit.
@@ -164,10 +188,11 @@ jobs:
 
   # Tags every new package.json version that reaches main and publishes a
   # GitHub release; the bb marketplace lists the plugin from these vX.Y.Z tags.
-  # Runs only after the checks of the same commit passed, and can be re-run:
+  # Runs only after the checks and the smoke test of the live check of the
+  # same commit passed, and can be re-run:
   # it creates whatever of tag and release is missing.
   release:
-    needs: check
+    needs: [check, livecheck-smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
