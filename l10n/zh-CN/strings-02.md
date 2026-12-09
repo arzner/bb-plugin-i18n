@@ -360,7 +360,9 @@
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | 删除源工作副本已不存在的开发实例的数据库、日志和对话文件。仍从这些工作副本运行的开发服务器会先被停止。此操作无法撤销。 | plugin storage-retention (detail) | `src/bb-0.51-10.json` |
 | Delete the old server copy? | 删除旧的服务器副本？ | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | 删除这些工作副本，包括依赖、构建输出和本地 env 文件等被忽略的文件。分支以及分支上的提交会保留在仓库中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Delete thread | 删除对话 |  | `core.json` |
 | Delete thread storage on archive | 归档时删除对话存储 | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-10.json` |
+| Delete thread? | 删除对话？ |  | `core.json` |
 | Deleted | 已删除 | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-09.json` |
 | Deleted file | 已删除文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Deleted files | 已删除文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Fork wayfinder into a new bb skill | 将 wayfinder 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Fork wizard into a new bb skill | 将 wizard 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Forked from | 分叉自 | thread-detail (verb) | `src/bb-0.51-13.json` |
-| Forked from … | 分叉自 … |  | `src/bb-0.51-02.json` |
-| Forks | 分叉 | ThreadInfoEntries (label) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

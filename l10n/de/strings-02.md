@@ -379,7 +379,9 @@
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Datenbanken, Protokolle und Thread-Dateien von Entwicklungsinstanzen löschen, deren Quell-Checkout nicht mehr existiert. Noch laufende Entwicklungsserver aus diesen Checkouts werden zuerst gestoppt. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |
 | Delete the old server copy? | Die alte Serverkopie löschen? | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Diese Checkouts löschen, einschließlich ignorierter Dateien wie Abhängigkeiten, Build-Ausgaben und lokaler env-Dateien. Branches und Commits auf Branches bleiben im Repository. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Delete thread | Thread löschen |  | `core.json` |
 | Delete thread storage on archive | Thread-Speicher beim Archivieren löschen | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.50-33.json` |
+| Delete thread? | Thread löschen? |  | `core.json` |
 | Deleted | Gelöscht | plugin git, thread-detail (deleted, label, text) | `src/bb-0.50-18.json` |
 | Deleted file | Datei gelöscht | plugin provider-acp (completed) | `src/bb-0.50-35.json` |
 | Deleted files | Gelöschte Dateien | plugin provider-acp (completed) | `src/bb-0.50-30.json` |
@@ -1004,7 +1006,5 @@
 | Focus the sidebar thread search. | Die Thread-Suche in der Seitenleiste fokussieren. |  | `src/bb-0.50-08.json` |
 | Folder | Ordner | ToolsView, index, plugin-frontend +2 (aria-label, label, text) | `src/bb-0.50-26.json` |
 | Folder name | Ordnername | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.50-19.json` |
-| Folder names can't contain slashes. | Ordnernamen dürfen keine Schrägstriche enthalten. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
-| Folder path | Ordnerpfad | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5525 |
+| translated | 5527 |
 | kept in English on purpose | 25 |
 | same as English | 126 |
 | not used: sentence fragment | 1 |
@@ -59,11 +59,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Confirm cleanup |
-| [2](strings-02.md) | Confirm delete | Folder path |
-| [3](strings-03.md) | Folder worktrees | No reviewers |
-| [4](strings-04.md) | No runs yet. | Reset shortcut for Reload page |
-| [5](strings-05.md) | Reset shortcut for Rename thread | This environment is being archived. |
-| [6](strings-06.md) | This evening | 🧠 Extended |
+| [2](strings-02.md) | Confirm delete | Folder name |
+| [3](strings-03.md) | Folder names can't contain slashes. | No review |
+| [4](strings-04.md) | No review ran | Reset shortcut for Previous thread |
+| [5](strings-05.md) | Reset shortcut for Quick open file | This document was moved or deleted. |
+| [6](strings-06.md) | This environment has been archived. | 🧠 Extended |
 
 ## Templates
 

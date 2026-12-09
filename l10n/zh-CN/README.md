@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5583 |
+| translated | 5585 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -59,11 +59,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Connecting… |
-| [2](strings-02.md) | Connection | Forks |
-| [3](strings-03.md) | Form fields | Not found on this machine. |
-| [4](strings-04.md) | Not installed | Resuming |
-| [5](strings-05.md) | Resuming agent | This thread was forked from |
-| [6](strings-06.md) | This thread's model options are still lo… | 🧠 Extended |
+| [2](strings-02.md) | Connection | Forked from |
+| [3](strings-03.md) | Forked from … | Not created |
+| [4](strings-04.md) | Not found | Resume threads interrupted by an update,… |
+| [5](strings-05.md) | Resumed agent | This thread is unavailable while machine… |
+| [6](strings-06.md) | This thread was deleted. | 🧠 Extended |
 
 ## Templates
 
@@ -92,7 +92,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Collapse `{n}` threads | 收起 `{n}` 个对话 |
 | Archive `{n}` threads? | 归档 `{n}` 个对话？ |
 | Delete `{n}` threads? | 删除 `{n}` 个对话？ |
-| Delete `{n}` threads | 删除 `{n}` 个对话 |
+| Delete `{n}` thread<br>Delete `{n}` threads | 删除 `{n}` 个对话 |
 | Mention `{n}` threads | 提及 `{n}` 个对话 |
 | `{n}` threads updated | 已更新 `{n}` 个对话 |
 | Show `{n}` more | 再显示 `{n}` 个 |

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Resumed agent | 已恢复智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Resuming | 正在恢复 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Resuming agent | 正在恢复智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Retention (days) | 保留期（天） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | 保留天数 | plugin workflows (label) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | This thread is no longer available. | 此对话已不可用。 | PluginThreadChat (text) | `src/bb-0.51-11.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | 在移除其所在机器期间，此对话不可用。其历史记录将被保留。 | plugin-frontend (removing) | `src/bb-0.51-08.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在机器清理完成之前，此对话不可用。请在机器设置中重试清理；如果机器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-08.json` |
-| This thread was deleted. | 此对话已被删除。 | index (body) | `src/bb-0.51-06.json` |
-| This thread was forked from | 此对话分叉自 | thread-detail (bodyLead) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

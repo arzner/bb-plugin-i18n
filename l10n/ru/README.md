@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5652 |
+| translated | 5654 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
@@ -59,11 +59,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit messages |
-| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish signing in on |
-| [3](strings-03.md) | Finish voice input first. | No archived threads match your search. |
-| [4](strings-04.md) | No arguments | Release, capabilities, and health live o… |
-| [5](strings-05.md) | released from | Tell agents about remote access |
-| [6](strings-06.md) | Tell agents about the BB CLI, threads, a… | 🧠 Extended |
+| [2](strings-02.md) | Commit or stash the uncommitted changes… | Find, identify, organize, or archive thr… |
+| [3](strings-03.md) | Finding files | No apps are always allowed. |
+| [4](strings-04.md) | No archived threads match these filters. | Release readiness |
+| [5](strings-05.md) | Release restorable provider sessions aft… | Team |
+| [6](strings-06.md) | Technical details | 🧠 Extended |
 
 ## Templates
 

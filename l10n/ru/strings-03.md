@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Finding files | Ищет файлы | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Finish signing in on | Заверши вход на |  | `src/bb-0.50-plugins.json` |
 | Finish voice input first. | Сначала заверши голосовой ввод. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Finishing sign-in… | Завершение входа… | OnboardingFlow (text) | `src/bb-0.50.json` |
 | first cut · 00:42 | черновой монтаж · 00:42 | ToolsView (text) | `src/batch4.json` |
@@ -1004,7 +1006,5 @@
 | No agents working right now | Сейчас не работает ни один агент | plugin tasks (title) | `src/bb-0.50-plugins.json` |
 | No answer | Нет ответа | thread-detail (text) | `src/batch3.json` |
 | No apps are always allowed. | Ни одному приложению не разрешено всегда. | SettingsView (text) | `src/wave5.json` |
-| No archived threads match these filters. | Нет архивных тредов, соответствующих этим фильтрам. | SettingsView (text) | `src/wave2-03.json` |
-| No archived threads match your search. | Нет архивных тредов, соответствующих поиску. | SettingsView (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
