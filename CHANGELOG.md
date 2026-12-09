@@ -3,6 +3,19 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.7.3 (bb 0.51.0)
+
+- `bb i18n translate "<text>" [--locale L] [--json]` shows what the plugin
+  does with one exact string: the translation and the entry that decides it,
+  your own (the user dictionary), the shipped dictionary with its file
+  (`core.json` or a batch in `src/`), a template from `patterns.json` named
+  as written there, or no entry. An entry that keeps a label English says so,
+  and a language without a dictionary is "no entry". Without `--locale` it
+  uses the language of the bb window used last: windows now report it when
+  they load in focus, on a switch and on focus.
+- An agent skill (`skills/i18n/SKILL.md`) describes `stats`, `missing`,
+  `clear` and `translate`, so an agent thread can inspect the translation.
+
 ## 0.7.2 (bb 0.51.0)
 
 - The marketplace listing shows Simplified Chinese too: a screenshot of the

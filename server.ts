@@ -10,13 +10,23 @@
  * It also keeps the user dictionary (the setting `userDictionary`), so it can
  * be edited with `bb plugin config i18n` as well as in the settings section,
  * and reaches every window of the user.
+ *
+ * `bb i18n translate` explains what the translator does with one string. The
+ * language is a choice of the browser, so every window reports the one it
+ * shows (on load, on a switch, on focus), and the server keeps the last.
  */
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
+import { REGISTRY } from "./src/engine.js";
+import { explain, formatExplanation } from "./src/explain.js";
 import { describeProblem, messagesFor } from "./src/messages.js";
 import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
-import { parseUserDictionary, USER_DICTIONARY_MAX_LENGTH } from "./src/user-dictionary.js";
+import {
+  overridesFor,
+  parseUserDictionary,
+  USER_DICTIONARY_MAX_LENGTH,
+} from "./src/user-dictionary.js";
 
 /** Larger batches are refused. */
 const MAX_BATCH = 200;
@@ -99,6 +109,14 @@ export const rpcContract = defineRpcContract({
       .strict(),
     output: z.object({ rows: z.array(missingRow), total: z.number().int() }).strict(),
   },
+  /**
+   * The language a window shows, `null` for English; the newest report is
+   * what `bb i18n translate` uses without `--locale`.
+   */
+  reportLocale: {
+    input: z.object({ locale: locale.nullable() }).strict(),
+    output: z.object({ saved: z.boolean() }).strict(),
+  },
   /** Turns the setting `collectMissing` on or off from the settings section. */
   setCollecting: {
     input: z.object({ collecting: z.boolean() }).strict(),
@@ -151,6 +169,48 @@ function defineUserDictionary(bb: BbPluginApi) {
   }
 }
 
+const TRANSLATE_USAGE = `bb i18n translate "<text>" [--locale ${REGISTRY.join("|")}] [--json]`;
+
+interface TranslateArgs {
+  readonly text: string;
+  readonly locale?: string;
+  readonly json: boolean;
+}
+
+/**
+ * The arguments of `bb i18n translate`, in one pass: `--locale L` or
+ * `--locale=L`, `--json`, and the text, its words joined by a space and
+ * everything after "--" as it is. An unknown option or a `--locale` without
+ * a value is an error rather than text or a silent default.
+ */
+function parseTranslateArgs(argv: readonly string[]): TranslateArgs | { error: string } {
+  const words: string[] = [];
+  let code: string | undefined;
+  let json = false;
+  for (let index = 0; index < argv.length; index += 1) {
+    const word = argv[index]!;
+    if (word === "--") {
+      words.push(...argv.slice(index + 1));
+      break;
+    }
+    if (word === "--json") {
+      json = true;
+    } else if (word === "--locale" || word.startsWith("--locale=")) {
+      const value = word === "--locale" ? argv[index + 1] : word.slice("--locale=".length);
+      if (word === "--locale") index += 1;
+      if (value === undefined || value.length === 0) return { error: "--locale needs a language code" };
+      if (!locale.safeParse(value).success) return { error: `invalid --locale: ${value}` };
+      code = value;
+    } else if (word.startsWith("--")) {
+      return { error: `unknown option: ${word} (text that starts with -- goes after --)` };
+    } else {
+      words.push(word);
+    }
+  }
+  if (words.length === 0) return { error: "missing text" };
+  return { text: words.join(" "), json, ...(code === undefined ? {} : { locale: code }) };
+}
+
 interface MissingRow {
   locale: string;
   text: string;
@@ -182,6 +242,10 @@ export default async function plugin(bb: BbPluginApi) {
        last_seen_at TEXT NOT NULL,
        PRIMARY KEY (locale, text)
      )`,
+    `CREATE TABLE IF NOT EXISTS state (
+       key TEXT PRIMARY KEY,
+       value TEXT
+     )`,
   ]);
 
   const upsert = db.prepare<[string, string, string, string]>(
@@ -208,6 +272,16 @@ export default async function plugin(bb: BbPluginApi) {
   );
   const deleteAll = db.prepare(`DELETE FROM missing_strings`);
   const deleteLocale = db.prepare<[string]>(`DELETE FROM missing_strings WHERE locale = ?`);
+
+  const readState = db.prepare<[string]>(`SELECT value FROM state WHERE key = ?`);
+  const writeState = db.prepare<[string, string | null]>(
+    `INSERT INTO state (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+  );
+
+  /** The language windows reported last: `null` English, `undefined` none yet. */
+  const activeLocale = (): string | null | undefined =>
+    (readState.get("activeLocale") as { value: string | null } | undefined)?.value;
 
   const total = (code?: string): number =>
     ((code === undefined ? countAll.get() : countLocale.get(code)) as
@@ -316,6 +390,10 @@ export default async function plugin(bb: BbPluginApi) {
     listMissing({ locale: code, limit }) {
       return { rows: top(code, limit), total: total(code) };
     },
+    reportLocale({ locale: code }) {
+      writeState.run("activeLocale", code);
+      return { saved: true };
+    },
     async setCollecting({ collecting }) {
       try {
         const error = await writeSettings(settings, { collectMissing: collecting });
@@ -328,6 +406,39 @@ export default async function plugin(bb: BbPluginApi) {
       return { removed: clear(input?.locale) };
     },
   });
+
+  const translate = async (
+    argv: readonly string[],
+  ): Promise<{ exitCode: number; stdout?: string; stderr?: string }> => {
+    const args = parseTranslateArgs(argv);
+    if ("error" in args) {
+      return { exitCode: 1, stderr: `${args.error}\nusage: ${TRANSLATE_USAGE}\n` };
+    }
+    const { text, json, locale: localeRaw } = args;
+    let code = localeRaw;
+    if (code === undefined) {
+      const active = activeLocale();
+      if (active === undefined) {
+        return {
+          exitCode: 1,
+          stderr: `no bb window has reported its language yet; pass --locale ${REGISTRY.join("|")}\n`,
+        };
+      }
+      // English has no dictionary: every string is "no entry".
+      code = active ?? "en";
+    }
+    const parsed = parseUserDictionary(await readUserDictionary());
+    const userDictionaryIgnored = parsed.problems.length > 0;
+    const explanation = explain(code, text, overridesFor(parsed.overrides, code));
+    const active = localeRaw === undefined;
+    if (json) {
+      return {
+        exitCode: 0,
+        stdout: JSON.stringify({ ...explanation, active, userDictionaryIgnored }),
+      };
+    }
+    return { exitCode: 0, stdout: formatExplanation(explanation, { active, userDictionaryIgnored }) };
+  };
 
   bb.cli.register({
     name: "i18n",
@@ -344,9 +455,16 @@ export default async function plugin(bb: BbPluginApi) {
         summary: "Clear the collected strings",
         usage: "bb i18n clear [--locale ru|de|zh-CN|ja|uk]",
       },
+      {
+        name: "translate",
+        summary: "What the translation does with one string, and which entry it uses",
+        usage: TRANSLATE_USAGE,
+      },
     ],
     async run(argv) {
       const [command = "stats"] = argv;
+      // `translate` parses its own arguments: they include free text.
+      if (command === "translate") return translate(argv.slice(1));
       const json = argv.includes("--json");
       const flag = (name: string): string | undefined => {
         const index = argv.indexOf(name);
@@ -411,7 +529,7 @@ export default async function plugin(bb: BbPluginApi) {
 
       return {
         exitCode: 1,
-        stderr: `unknown command: ${command}\navailable: stats, missing, clear\n`,
+        stderr: `unknown command: ${command}\navailable: stats, missing, clear, translate\n`,
       };
     },
   });

@@ -403,9 +403,33 @@ A language appears in the settings once its dictionary has strings.
 bb i18n stats [--locale L]               collecting state and collection size
 bb i18n missing [--locale L] [--limit N] untranslated strings, most frequent first
 bb i18n clear [--locale L]               clear the collection
+bb i18n translate "<text>" [--locale L]  the translation of one string and its entry
 ```
 
 All commands accept `--json`.
+
+`translate` shows what the plugin does with that exact string and which
+entry decides: your own (the user dictionary), the shipped dictionary with
+its file (`core` for `dict/<code>/core.json`, `src` for a batch in
+`dict/<code>/src/`), a template from `dict/<code>/patterns.json`, or no
+entry. A text with a trailing mark names the key without it, and an entry
+that keeps a label English says so. Without `--locale` it uses the language
+the bb window used last (a window reports its language when it loads in
+focus, on a switch and when it gets focus again); in English every string
+is "no entry", and before any window has reported it asks for `--locale`.
+`--locale=L` works too. Text starting with `--` goes after `--`, except
+`--help` and `-h`, which bb itself takes:
+
+```sh
+$ bb i18n translate "Settings:" --locale de
+text:        Settings:
+locale:      de
+translation: Einstellungen:
+source:      src, key "Settings" (dict/de/src/bb-0.50-01.json)
+```
+
+The plugin also ships an agent skill (`skills/i18n/SKILL.md`), so an agent
+thread knows these commands.
 
 ## Development
 

@@ -30,16 +30,27 @@ export interface PatternEntry {
   readonly text: string;
 }
 
+/** A template that matched a key, and what it made of it. */
+export interface PatternMatch {
+  /** The entry's English as written in patterns.json, alternatives included. */
+  readonly template: string;
+  readonly text: string;
+}
+
 export interface PatternMatcher {
   /** How many compiled English alternatives there are. */
   readonly size: number;
   /** The translation of a normalized key, or `null` if no template matches. */
   translate(key: string): string | null;
+  /** Like `translate`, and names the template that matched. */
+  match(key: string): PatternMatch | null;
 }
 
 type SlotKind = "number" | "name";
 
 interface CompiledPattern {
+  /** The entry's English, all alternatives. */
+  readonly template: string;
   readonly regex: RegExp;
   readonly slots: readonly string[];
   /** Longest literal piece: a cheap `includes` check before the regex. */
@@ -90,6 +101,7 @@ export function pluralCategories(locale: string): Intl.LDMLPluralRule[] {
 }
 
 function compileAlternative(
+  template: string,
   en: string,
   forms: readonly string[],
 ): CompiledPattern {
@@ -146,6 +158,7 @@ function compileAlternative(
   const pluralSlot = numbers[numbers.length - 1] ?? null;
 
   return {
+    template,
     regex: new RegExp(source),
     slots,
     anchor: anchor.trim(),
@@ -184,7 +197,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(alternative, forms);
+      const pattern = compileAlternative(entry.en, alternative, forms);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }
@@ -204,22 +217,26 @@ export function compilePatterns(
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
+  const match = (key: string): PatternMatch | null => {
+    for (const pattern of compiled) {
+      if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
+      const found = pattern.regex.exec(key);
+      if (found === null) continue;
+      const values = new Map<string, string>();
+      pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
+      const text = pick(pattern, values).replace(
+        PLACEHOLDER,
+        (whole, name: string) => values.get(name) ?? whole,
+      );
+      return { template: pattern.template, text };
+    }
+    return null;
+  };
+
   return {
     size: compiled.length,
-    translate(key: string): string | null {
-      for (const pattern of compiled) {
-        if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
-        const match = pattern.regex.exec(key);
-        if (match === null) continue;
-        const values = new Map<string, string>();
-        pattern.slots.forEach((name, index) => values.set(name, match[index + 1]!));
-        return pick(pattern, values).replace(
-          PLACEHOLDER,
-          (whole, name: string) => values.get(name) ?? whole,
-        );
-      }
-      return null;
-    },
+    translate: (key: string): string | null => match(key)?.text ?? null,
+    match,
   };
 }
 
@@ -227,4 +244,5 @@ export function compilePatterns(
 export const NO_PATTERNS: PatternMatcher = {
   size: 0,
   translate: () => null,
+  match: () => null,
 };

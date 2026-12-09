@@ -84,6 +84,15 @@ describe("templates with names", () => {
     expect(DE.translate("3 projects ago")).toBeNull();
     expect(RU.translate("I have 3 projects")).toBeNull();
   });
+
+  it("name the entry that matched, all alternatives", () => {
+    expect(RU.match("5 projects")).toEqual({
+      template: "{n} project|{n} projects",
+      text: "5 проектов",
+    });
+    expect(DE.match("On studio")).toEqual({ template: "On {name}", text: "Auf studio" });
+    expect(DE.match("Settings")).toBeNull();
+  });
 });
 
 describe("compiling templates", () => {

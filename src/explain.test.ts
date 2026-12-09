@@ -1,0 +1,170 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+import { DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
+import { SOURCES } from "./dictionaries/sources.js";
+import { patternsFor, REGISTRY } from "./engine.js";
+import { explain, formatExplanation, shippedFile } from "./explain.js";
+import { SECTION_TITLE, sectionTitle } from "./messages.js";
+import { normalizeKey, translateValue } from "./translate.js";
+
+const MISS = "Qzxv nothing like a label";
+
+/** Entries of `dict/<lang>/core.json` that ship as they are written. */
+function coreEntries(locale: DictionaryLocale): [string, string][] {
+  const path = new URL(`../dict/${locale}/core.json`, import.meta.url);
+  const entries = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  return entries
+    .map((entry): [string, string] => [normalizeKey(entry.en ?? ""), (entry[locale] ?? "").trim()])
+    .filter(([en, text]) => text.length > 0 && text !== en && DICTIONARIES[locale][en] === text);
+}
+
+/** A shipped key from a batch in `dict/<lang>/src/`. */
+function srcKey(locale: DictionaryLocale): string {
+  const key = Object.keys(DICTIONARIES[locale]).find(
+    (candidate) =>
+      shippedFile(locale, candidate)?.startsWith("src/") === true &&
+      /^[A-Z][A-Za-z ]+$/.test(candidate) &&
+      candidate !== SECTION_TITLE,
+  );
+  if (key === undefined) throw new Error(`${locale}: no plain key from src/`);
+  return key;
+}
+
+/** An English text one of the language's templates matches, and that template. */
+function templateCase(locale: DictionaryLocale): { text: string; template: string } {
+  for (const { en } of PATTERNS[locale]) {
+    const text = en
+      .split("|")[0]!
+      .replace(/\{n\d*\}/g, "3")
+      .replace(/\{name\d*\}/g, "studio");
+    if (patternsFor(locale).match(text)?.template === en) return { text, template: en };
+  }
+  throw new Error(`${locale}: no template matches its own English`);
+}
+
+describe("the language registry", () => {
+  it("is every dictionary, and sources.ts covers each of them", () => {
+    expect(REGISTRY).toEqual(Object.keys(DICTIONARIES).sort());
+    for (const locale of REGISTRY) {
+      expect(SOURCES[locale].index).toHaveLength(Object.keys(DICTIONARIES[locale]).length);
+    }
+  });
+});
+
+describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
+  it("names the batch file of a src key", () => {
+    const key = srcKey(locale);
+    const result = explain(locale, key);
+    expect(result).toMatchObject({
+      locale,
+      text: key,
+      translation: DICTIONARIES[locale][key],
+      source: "src",
+      key,
+      keptEnglish: false,
+    });
+    expect(result.file).toMatch(new RegExp(`^dict/${locale}/src/.+\\.json$`));
+  });
+
+  it("names core.json for every core entry", () => {
+    // A new language may start with an empty core.json: then there is nothing to check.
+    for (const [en, text] of coreEntries(locale)) {
+      if (en === SECTION_TITLE) continue;
+      expect(explain(locale, en)).toMatchObject({
+        translation: text,
+        source: "core",
+        key: en,
+        file: `dict/${locale}/core.json`,
+      });
+    }
+  });
+
+  it("matches a key without the trailing mark, as the translator does", () => {
+    const key = srcKey(locale);
+    const result = explain(locale, ` ${key}: `);
+    expect(result).toMatchObject({ source: "src", key });
+    expect(result.translation).toBe(translateValue(DICTIONARIES[locale], ` ${key}: `));
+  });
+
+  it("names the template that matched", () => {
+    const { text, template } = templateCase(locale);
+    expect(explain(locale, text)).toMatchObject({
+      source: "template",
+      template,
+      file: `dict/${locale}/patterns.json`,
+      translation: patternsFor(locale).translate(text),
+      keptEnglish: false,
+    });
+  });
+
+  it("shows a user dictionary entry over the shipped one", () => {
+    const key = srcKey(locale);
+    expect(explain(locale, key, { [key]: "Mine" })).toEqual({
+      locale,
+      text: key,
+      translation: "Mine",
+      source: "user",
+      key,
+      keptEnglish: false,
+    });
+  });
+
+  it("shows a user entry equal to its key as kept English", () => {
+    const key = srcKey(locale);
+    const result = explain(locale, key, { [key]: key });
+    expect(result).toMatchObject({ translation: null, source: "user", key, keptEnglish: true });
+    expect(formatExplanation(result, { active: false, userDictionaryIgnored: false })).toContain(
+      "keeps it English",
+    );
+  });
+
+  it("names the plugin's own strings", () => {
+    expect(explain(locale, SECTION_TITLE)).toMatchObject({
+      source: "plugin",
+      translation: sectionTitle(locale),
+      file: "src/messages.ts",
+    });
+  });
+
+  it("says no entry for a string nothing knows", () => {
+    const result = explain(locale, MISS);
+    expect(result).toEqual({
+      locale,
+      text: MISS,
+      translation: null,
+      source: null,
+      keptEnglish: false,
+    });
+    expect(formatExplanation(result, { active: true, userDictionaryIgnored: false })).toBe(
+      `text:        ${MISS}\nlocale:      ${locale} (active)\n` +
+        "translation: no entry, bb shows the text unchanged\nsource:      none\n",
+    );
+  });
+});
+
+describe("explain", () => {
+  it("says no entry for a language without a dictionary", () => {
+    const result = explain("fr", "Settings");
+    expect(result).toMatchObject({ translation: null, source: null, reason: "no-dictionary" });
+    const text = formatExplanation(result, { active: false, userDictionaryIgnored: false });
+    expect(text).toContain(`no entry: there is no dictionary for "fr" (languages: ${REGISTRY.join(", ")})`);
+    expect(text).not.toContain("source:");
+  });
+
+  it("says why a blank text is not looked up", () => {
+    expect(explain(REGISTRY[0]!, "   ")).toMatchObject({ source: null, reason: "blank" });
+  });
+
+  it("formats a hit with its source and a note on an ignored user dictionary", () => {
+    const locale = REGISTRY[0]!;
+    const key = srcKey(locale);
+    const result = explain(locale, key);
+    expect(formatExplanation(result, { active: false, userDictionaryIgnored: true })).toBe(
+      `text:        ${key}\nlocale:      ${locale}\n` +
+        `translation: ${DICTIONARIES[locale][key]}\n` +
+        `source:      src, key ${JSON.stringify(key)} (${result.file})\n` +
+        "note:        the user dictionary has problems and is ignored; see Settings > Language\n",
+    );
+  });
+});

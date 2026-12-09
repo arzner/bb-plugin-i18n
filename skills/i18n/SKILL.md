@@ -1,0 +1,52 @@
+---
+name: i18n
+description: "Inspect bb's interface translation (Interface Language plugin): how a label is translated and by which entry, and the untranslated strings collected per language."
+---
+
+# Interface translation
+
+The Interface Language plugin translates bb's interface with offline
+dictionaries, one per language (`ru`, `de`, `zh-CN`, `ja`, `uk`, …). The
+`bb i18n` commands show its state. They only read, except `clear`. Add
+`--json` when the output drives code.
+
+## Translate one string
+
+```sh
+bb i18n translate "Settings"                 # in the language bb shows
+bb i18n translate "3 projects" --locale de   # in another language
+bb i18n translate --locale ru -- "--force"   # text that starts with --
+```
+
+Prints what bb shows instead of that exact string and where the entry
+lives:
+
+- `user dictionary`: the user's own entry (setting `userDictionary`); it wins
+  over the shipped one;
+- `core` or `src`: the shipped dictionary, with its file
+  (`dict/<lang>/core.json` or a batch in `dict/<lang>/src/`) and the key that
+  matched ("Settings:" matches the key "Settings");
+- `template`: a template with numbers or names from
+  `dict/<lang>/patterns.json`, named as written there;
+- `the plugin's own strings`: the plugin's labels in `src/messages.ts`;
+- `none`: no entry, bb shows the text unchanged.
+
+An entry whose value equals its key keeps the label English on purpose. A
+language without a dictionary, English included, is "no entry" as well.
+Without `--locale` the command uses the language of the bb window used last,
+and asks for `--locale` when no window has reported one. bb itself takes
+`--help` and `-h`, even after `--`.
+
+## Untranslated strings
+
+The plugin collects labels its dictionary lacks while the setting
+`collectMissing` is on (off by default; the user turns it on in Settings >
+Language or with `bb plugin config i18n set collectMissing true`).
+
+```sh
+bb i18n stats                                # collecting on or off, how many strings
+bb i18n missing --locale de --limit 50       # most frequent untranslated strings
+bb i18n clear --locale de                    # clear a language's collection
+```
+
+`clear` deletes the user's collection: run it only when asked.
