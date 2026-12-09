@@ -527,7 +527,7 @@ async function prepareContext(context, code) {
           if (after === base + match[2] || after === base + wideMark) return true;
         }
         // A template keeps the numbers of its text.
-        const numbers = (text) => (text.match(/\d[\d.,]*/g) ?? []).join(" ");
+        const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).join(" ");
         return (
           numbers(before) === numbers(after) &&
           templatesBoth.some(([en, text]) => en.test(before) && text.test(after))
