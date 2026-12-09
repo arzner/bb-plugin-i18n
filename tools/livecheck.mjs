@@ -382,6 +382,49 @@ async function clearProjectSelection(page) {
 }
 
 /**
+ * Goes through the guide's steps on `page` until it closes. Each step gets a
+ * moment to settle first: a click on a step that is still coming in (or a
+ * finish clicked too early) can leave the guide unfinished in bb.
+ */
+async function walkGuide(page) {
+  let waited = 0;
+  for (let step = 0; step < 40; step += 1) {
+    await page.waitForTimeout(2000);
+    const current = await guideStep(page);
+    if (!current) return;
+    // The selection is cleared only after the scan: bb preselects what it finds.
+    await page
+      .getByText(SCANNING)
+      .first()
+      .waitFor({ state: "hidden", timeout: 60000 })
+      .catch(() => {
+        throw new Error(`the first-run guide is still looking for repositories at ${current} after 60s`);
+      });
+    await clearProjectSelection(page);
+    const clicked = await clickGuideButton(page);
+    if (!clicked) {
+      // A step may enable its button late (an agent check); give it a while.
+      waited += 1;
+      if (waited > 10) {
+        const buttons = await page.getByRole("button").allInnerTexts();
+        const shown = buttons.map((text) => text.trim()).filter(Boolean).slice(-4).join(", ");
+        throw new Error(`the first-run guide offers no way on at ${current} (buttons: ${shown})`);
+      }
+      continue;
+    }
+    waited = 0;
+    log(`${current}: ${clicked}`);
+    // The next step, or the app once the guide is finished.
+    await page
+      .waitForFunction(`(${coveringOverlay})(${JSON.stringify(GUIDE)}) !== ${JSON.stringify(current)}`, undefined, {
+        timeout: 15000,
+        polling: 300,
+      })
+      .catch(() => {});
+  }
+}
+
+/**
  * Clicks through the first-run guide without importing any project and makes
  * sure it is gone: a guide left open covers every screen, so the run stops.
  */
@@ -391,50 +434,17 @@ async function finishOnboarding(browser) {
   const page = await context.newPage();
   try {
     await openApp(page);
-    let waited = 0;
-    for (let step = 0; step < 40; step += 1) {
-      const current = await guideStep(page);
-      if (!current) break;
-      // The selection is cleared only after the scan: bb preselects what it finds.
-      await page
-        .getByText(SCANNING)
-        .first()
-        .waitFor({ state: "hidden", timeout: 60000 })
-        .catch(() => {
-          throw new Error(`the first-run guide is still looking for repositories at ${current} after 60s`);
-        });
-      await clearProjectSelection(page);
-      const clicked = await clickGuideButton(page);
-      if (!clicked) {
-        // A step may enable its button late (an agent check); give it a while.
-        waited += 1;
-        if (waited > 20) {
-          const buttons = await page.getByRole("button").allInnerTexts();
-          const shown = buttons.map((text) => text.trim()).filter(Boolean).slice(-4).join(", ");
-          throw new Error(`the first-run guide offers no way on at ${current} (buttons: ${shown})`);
-        }
-        await page.waitForTimeout(1000);
-        continue;
-      }
-      waited = 0;
-      log(`${current}: ${clicked}`);
-      // The next step, or the app once the guide is finished.
-      await page
-        .waitForFunction(`(${coveringOverlay})(${JSON.stringify(GUIDE)}) !== ${JSON.stringify(current)}`, undefined, {
-          timeout: 15000,
-          polling: 300,
-        })
-        .catch(() => {});
-    }
     // After its last step bb closes the guide and shows the app. It must stay
     // finished: a fresh load shows the app with its sidebar, not the guide.
-    // bb may still be storing it or reloading (plugins turned on), and the
-    // guide fades in: up to three loads, each given a moment to settle.
+    // The guide fades in, so a load gets a moment to settle; a guide that
+    // comes back is gone through once more.
     const sidebar = page.locator(SIDEBAR).first();
-    await sidebar.waitFor({ state: "visible", timeout: 60000 }).catch(() => {});
     let left = null;
     let shown = false;
-    for (let attempt = 0; attempt < 3 && !shown; attempt += 1) {
+    for (let pass = 0; pass < 2 && !shown; pass += 1) {
+      if (pass) log(`first-run guide: back after a reload (${left}); once more`);
+      await walkGuide(page);
+      await sidebar.waitFor({ state: "visible", timeout: 60000 }).catch(() => {});
       await openApp(page).catch(() => {});
       await page.waitForTimeout(2000);
       left = await guideStep(page);
