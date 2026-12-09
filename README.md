@@ -359,7 +359,8 @@ its own layers. `--rebuild` builds from scratch with a fresh Chrome.
   The throwaway bb uses port 39886 in the container's own network: the
   container run has no port conflict with a bare-host `npm run livecheck`
   and both can run at the same time.
-- Memory is capped at 4 GB (`LIVECHECK_DOCKER_MEMORY` to change it).
+- Memory is capped at 3 GB (a full run peaks near 2.3 GB;
+  `LIVECHECK_DOCKER_MEMORY` changes it).
 - Images of old bb versions stay until removed:
   `docker image rm bb-plugin-i18n-livecheck:bb-<version>`.
 - It needs Docker for the current user and Chrome's Linux build (x86-64

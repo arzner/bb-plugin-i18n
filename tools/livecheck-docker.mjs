@@ -16,8 +16,8 @@
  *   you work in (port 38886) cannot be reached from inside;
  * - the throwaway bb listens on 39886 in the container's own network, so a
  *   bare-host `npm run livecheck` can run at the same time;
- * - memory is capped (LIVECHECK_DOCKER_MEMORY, default 4g): a runaway Chrome
- *   is killed in the container, not on the host.
+ * - memory is capped (LIVECHECK_DOCKER_MEMORY, default 3g; a full run peaks
+ *   near 2.3 GB): a runaway Chrome is killed in the container, not on the host.
  *
  * Usage:
  *   node tools/livecheck-docker.mjs [--rebuild] [livecheck options] [route…]
@@ -111,7 +111,7 @@ export function hostAddresses(interfaces = networkInterfaces()) {
 }
 
 /** The `docker run` arguments: no published port, the checkout read-only. */
-export function runArgs(planned, { uid, gid, block, memory = "4g", name }) {
+export function runArgs(planned, { uid, gid, block, memory = "3g", name }) {
   const args = [
     "run", "--rm", "--init",
     "--name", name,
@@ -173,7 +173,7 @@ async function main() {
     uid: process.getuid(),
     gid: process.getgid(),
     block: hostAddresses(),
-    memory: process.env.LIVECHECK_DOCKER_MEMORY || "4g",
+    memory: process.env.LIVECHECK_DOCKER_MEMORY || "3g",
     name,
   });
   log(`running the check in ${name}; report in ${planned.out}`);
