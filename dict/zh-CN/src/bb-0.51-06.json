@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Close focused chat pane",
+  "zh-CN": "关闭当前聊天窗格"
+ },
+ {
+  "en": "Close panel tab",
+  "zh-CN": "关闭面板标签页"
+ },
+ {
+  "en": "Close the active panel tab or terminal.",
+  "zh-CN": "关闭活动的面板标签页或终端。"
+ },
+ {
+  "en": "Close the focused chat pane when more than one is open.",
+  "zh-CN": "当打开多个聊天窗格时，关闭当前聚焦的窗格。"
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "zh-CN": "代码主题 JSON 必须包含非空名称"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "zh-CN": "代码主题名称可使用字母、数字、“.”、“_”、“:”和“-”，且不能以“.”开头"
+ },
+ {
+  "en": "Command",
+  "zh-CN": "命令"
+ },
+ {
+  "en": "Command finished without reporting success.",
+  "zh-CN": "命令已结束，但未报告成功。"
+ },
+ {
+  "en": "Complete the required settings.",
+  "zh-CN": "请完成必填设置。"
+ },
+ {
+  "en": "Composer and models",
+  "zh-CN": "输入框与模型"
+ },
+ {
+  "en": "Configured folder unavailable.",
+  "zh-CN": "配置的文件夹不可用。"
+ },
+ {
+  "en": "Connect a coding agent",
+  "zh-CN": "连接编程智能体"
+ },
+ {
+  "en": "Connection lost during update",
+  "zh-CN": "更新期间连接断开"
+ },
+ {
+  "en": "Continue",
+  "zh-CN": "继续"
+ },
+ {
+  "en": "Control durable knowledge or standing context available to agents.",
+  "zh-CN": "管理智能体可用的持久知识或常驻上下文。"
+ },
+ {
+  "en": "Cool, muted arctic blues",
+  "zh-CN": "冷峻柔和的极地蓝"
+ },
+ {
+  "en": "Copied image exceeds 35 MB",
+  "zh-CN": "复制的图片超过 35 MB"
+ },
+ {
+  "en": "Copied image is empty",
+  "zh-CN": "复制的图片为空"
+ },
+ {
+  "en": "Copied image unavailable",
+  "zh-CN": "复制的图片不可用"
+ },
+ {
+  "en": "Copied text; image could not be copied",
+  "zh-CN": "已复制文本；无法复制图片"
+ },
+ {
+  "en": "Copy notification",
+  "zh-CN": "复制通知"
+ },
+ {
+  "en": "Copy setup log",
+  "zh-CN": "复制设置日志"
+ },
+ {
+  "en": "Copy to clipboard",
+  "zh-CN": "复制到剪贴板"
+ },
+ {
+  "en": "Copy update log",
+  "zh-CN": "复制更新日志"
+ },
+ {
+  "en": "Could not load.",
+  "zh-CN": "无法加载。"
+ },
+ {
+  "en": "Could not reach the server. Check that it is running and try again.",
+  "zh-CN": "无法连接服务器。请确认服务器正在运行，然后重试。"
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "zh-CN": "无法保存名称，请重试。"
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "zh-CN": "无法取消迁移。"
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "zh-CN": "无法取消计划的 bb 更新。"
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "zh-CN": "无法更改 bb 自动更新设置。"
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "zh-CN": "无法关闭更新结果"
+ },
+ {
+  "en": "Couldn't load agent",
+  "zh-CN": "无法加载智能体"
+ },
+ {
+  "en": "Couldn't load agents",
+  "zh-CN": "无法加载智能体"
+ },
+ {
+  "en": "Couldn't open application link",
+  "zh-CN": "无法打开应用链接"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "zh-CN": "无法开始 bb 更新。"
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "zh-CN": "无法同步界面偏好设置"
+ },
+ {
+  "en": "Create a new, distinct bb skill using the skills.sh entry below as a reference.",
+  "zh-CN": "以下方的 skills.sh 条目为参考，创建一个全新的、独立的 bb 技能。"
+ },
+ {
+  "en": "Create a plugin",
+  "zh-CN": "创建插件"
+ },
+ {
+  "en": "Create and manage the places where threads run.",
+  "zh-CN": "创建和管理对话运行的位置。"
+ },
+ {
+  "en": "Create and manage where threads run, locally or in the cloud.",
+  "zh-CN": "创建和管理对话的运行位置，本地或云端。"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "zh-CN": "自定义主题名称与内置配色 ID 冲突"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "zh-CN": "自定义主题名称可使用字母、数字、“.”、“_”和“-”，且不能以“.”开头"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "zh-CN": "使用插件定制 bb 的几乎一切。先开启几个，随时可以更改。"
+ },
+ {
+  "en": "Customize footer",
+  "zh-CN": "自定义页脚"
+ },
+ {
+  "en": "Customize navigation",
+  "zh-CN": "自定义导航"
+ },
+ {
+  "en": "Cycle model backward",
+  "zh-CN": "上一个模型"
+ },
+ {
+  "en": "Cycle model forward",
+  "zh-CN": "下一个模型"
+ },
+ {
+  "en": "Cycle provider backward",
+  "zh-CN": "上一个提供商"
+ },
+ {
+  "en": "Cycle provider forward",
+  "zh-CN": "下一个提供商"
+ },
+ {
+  "en": "Cycle reasoning effort backward",
+  "zh-CN": "降低推理强度"
+ },
+ {
+  "en": "Cycle reasoning effort forward",
+  "zh-CN": "提高推理强度"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "zh-CN": "深色高对比度的紫色与粉色"
+ },
+ {
+  "en": "Degraded",
+  "zh-CN": "降级"
+ },
+ {
+  "en": "Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.",
+  "zh-CN": "删除没有任何已安装插件使用的缓存插件版本，例如早期 bb 版本遗留的版本。"
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "zh-CN": "删除旧副本未完成"
+ },
+ {
+  "en": "Desired changes: [Replace this with how the new skill should differ from the reference.]",
+  "zh-CN": "期望的更改：[在此说明新技能应与参考有何不同。]"
+ },
+ {
+  "en": "Devices",
+  "zh-CN": "设备"
+ },
+ {
+  "en": "Didn't respond in time.",
+  "zh-CN": "未及时响应。"
+ },
+ {
+  "en": "Dismiss",
+  "zh-CN": "关闭"
+ },
+ {
+  "en": "Dismiss notification",
+  "zh-CN": "关闭通知"
+ },
+ {
+  "en": "Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files.",
+  "zh-CN": "不要安装、修改或覆盖参考技能，也不要逐字复制其内容。请创建一个拥有自己名称和文件的独立技能。"
+ },
+ {
+  "en": "Environment not found",
+  "zh-CN": "未找到环境"
+ },
+ {
+  "en": "Environment unavailable",
+  "zh-CN": "环境不可用"
+ },
+ {
+  "en": "Error details",
+  "zh-CN": "错误详情"
+ },
+ {
+  "en": "Expand the right panel over the conversation, or restore the conversation.",
+  "zh-CN": "将右侧面板展开覆盖对话，或恢复对话。"
+ },
+ {
+  "en": "Exporting server data",
+  "zh-CN": "正在导出服务器数据"
+ },
+ {
+  "en": "Failed · try again",
+  "zh-CN": "失败 · 重试"
+ },
+ {
+  "en": "Failed to add folder.",
+  "zh-CN": "无法添加文件夹。"
+ },
+ {
+  "en": "Failed to add local source.",
+  "zh-CN": "无法添加本地源。"
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "zh-CN": "无法归档环境中的对话"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "zh-CN": "部分对话无法归档"
+ },
+ {
+  "en": "Failed to archive thread",
+  "zh-CN": "无法归档对话"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "zh-CN": "无法归档对话及其子对话。"
+ },
+ {
+  "en": "Failed to archive thread.",
+  "zh-CN": "无法归档对话。"
+ },
+ {
+  "en": "Failed to archive threads.",
+  "zh-CN": "无法归档对话。"
+ },
+ {
+  "en": "Failed to change folder.",
+  "zh-CN": "无法更改文件夹。"
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "zh-CN": "部分对话无法更改父级通知。"
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "zh-CN": "无法更改 bb CLI 安装。"
+ },
+ {
+  "en": "Failed to check thread state",
+  "zh-CN": "无法检查对话状态"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "zh-CN": "无法清理插件缓存"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "zh-CN": "无法复制对话链接"
+ },
+ {
+  "en": "Failed to create project.",
+  "zh-CN": "无法创建项目。"
+ },
+ {
+  "en": "Failed to create thread",
+  "zh-CN": "无法创建对话"
+ },
+ {
+  "en": "Failed to delete thread.",
+  "zh-CN": "无法删除对话。"
+ },
+ {
+  "en": "Failed to delete threads.",
+  "zh-CN": "无法删除对话。"
+ },
+ {
+  "en": "Failed to edit message",
+  "zh-CN": "无法编辑消息"
+ },
+ {
+  "en": "Failed to group queued messages",
+  "zh-CN": "无法对排队消息分组"
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "zh-CN": "无法安装 bb CLI 技能。"
+ },
+ {
+  "en": "Failed to load diff",
+  "zh-CN": "无法加载差异"
+ },
+ {
+  "en": "Failed to load thread storage",
+  "zh-CN": "无法加载对话存储"
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "zh-CN": "无法加载轮次摘要详情。"
+ },
+ {
+  "en": "Failed to mark thread read",
+  "zh-CN": "无法将对话标记为已读"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "zh-CN": "无法将对话标记为已读。"
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "zh-CN": "无法将对话标记为未读"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "zh-CN": "无法将对话标记为未读。"
+ },
+ {
+  "en": "Failed to mark threads read",
+  "zh-CN": "无法将对话标记为已读"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "zh-CN": "无法将对话标记为未读"
+ },
+ {
+  "en": "Failed to open terminal",
+  "zh-CN": "无法打开终端"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "zh-CN": "无法置顶对话。"
+ },
+ {
+  "en": "Failed to pin threads.",
+  "zh-CN": "无法置顶对话。"
+ },
+ {
+  "en": "Failed to queue message",
+  "zh-CN": "无法将消息加入队列"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "zh-CN": "无法重新生成标题。"
+ },
+ {
+  "en": "Failed to remove folder.",
+  "zh-CN": "无法移除文件夹。"
+ },
+ {
+  "en": "Failed to remove project.",
+  "zh-CN": "无法移除项目。"
+ },
+ {
+  "en": "Failed to remove source.",
+  "zh-CN": "无法移除源。"
+ },
+ {
+  "en": "Failed to rename thread.",
+  "zh-CN": "无法重命名对话。"
+ },
+ {
+  "en": "Failed to reorder project.",
+  "zh-CN": "无法重新排序项目。"
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "zh-CN": "无法重新排序排队消息"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "zh-CN": "无法恢复已归档的对话"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "zh-CN": "无法恢复工作区。"
+ },
+ {
+  "en": "Failed to send message",
+  "zh-CN": "无法发送消息"
+ },
+ {
+  "en": "Failed to send queued message",
+  "zh-CN": "无法发送排队消息"
+ },
+ {
+  "en": "Failed to stop thread",
+  "zh-CN": "无法停止对话"
+ },
+ {
+  "en": "Failed to submit response",
+  "zh-CN": "无法提交回复"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "zh-CN": "无法关闭插件安全模式"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "zh-CN": "无法开启插件安全模式"
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "zh-CN": "无法取消归档对话。"
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "zh-CN": "无法取消置顶对话。"
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "zh-CN": "无法取消置顶对话。"
+ },
+ {
+  "en": "Failed to update appearance.",
+  "zh-CN": "无法更新外观。"
+ },
+ {
+  "en": "Failed to update experiments.",
+  "zh-CN": "无法更新实验功能。"
+ },
+ {
+  "en": "Failed to update general settings.",
+  "zh-CN": "无法更新常规设置。"
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "zh-CN": "无法更新键盘快捷键。"
+ },
+ {
+  "en": "Failed to update local source.",
+  "zh-CN": "无法更新本地源。"
+ },
+ {
+  "en": "Failed to update merge base",
+  "zh-CN": "无法更新合并基准"
+ },
+ {
+  "en": "Failed to update project.",
+  "zh-CN": "无法更新项目。"
+ },
+ {
+  "en": "Failed to update queued message",
+  "zh-CN": "无法更新排队消息"
+ },
+ {
+  "en": "Failed to update thread.",
+  "zh-CN": "无法更新对话。"
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "zh-CN": "无法上传附件。"
+ },
+ {
+  "en": "Find in window",
+  "zh-CN": "在窗口中查找"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "zh-CN": "查找、识别、整理或归档对话。"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "zh-CN": "修复插件，然后重新加载。"
+ },
+ {
+  "en": "Focus chat pane down",
+  "zh-CN": "聚焦下方聊天窗格"
+ },
+ {
+  "en": "Focus chat pane left",
+  "zh-CN": "聚焦左侧聊天窗格"
+ },
+ {
+  "en": "Focus chat pane right",
+  "zh-CN": "聚焦右侧聊天窗格"
+ },
+ {
+  "en": "Focus chat pane up",
+  "zh-CN": "聚焦上方聊天窗格"
+ },
+ {
+  "en": "Focus composer",
+  "zh-CN": "聚焦输入框"
+ },
+ {
+  "en": "Focus location",
+  "zh-CN": "聚焦地址栏"
+ },
+ {
+  "en": "Focus next chat pane",
+  "zh-CN": "聚焦下一个聊天窗格"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "zh-CN": "聚焦上一个聊天窗格"
+ },
+ {
+  "en": "Focus split",
+  "zh-CN": "聚焦分屏"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "zh-CN": "聚焦活动输入框并将光标移到末尾。"
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "zh-CN": "聚焦当前窗格上方的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "zh-CN": "聚焦当前窗格下方的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "zh-CN": "聚焦当前窗格左侧的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "zh-CN": "聚焦当前窗格右侧的聊天窗格。"
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "zh-CN": "聚焦内嵌浏览器的地址栏。"
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "zh-CN": "按阅读顺序聚焦下一个聊天窗格。"
+ },
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "zh-CN": "在所选的新标签页上聚焦下一个搜索、操作或最近项目。"
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "zh-CN": "按阅读顺序聚焦上一个聊天窗格。"
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "zh-CN": "在所选的新标签页上聚焦上一个搜索、操作或最近项目。"
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "zh-CN": "聚焦设置页面上的搜索框。"
+ },
+ {
+  "en": "Force reload window",
+  "zh-CN": "强制重新加载窗口"
+ },
+ {
+  "en": "General",
+  "zh-CN": "常规"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "zh-CN": "常规设置尚未加载。"
+ },
+ {
+  "en": "Go back in this window's history.",
+  "zh-CN": "在此窗口的历史记录中后退。"
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "zh-CN": "在此窗口的历史记录中前进。"
+ },
+ {
+  "en": "Hide footer",
+  "zh-CN": "隐藏页脚"
+ },
+ {
+  "en": "Hide from footer",
+  "zh-CN": "从页脚隐藏"
+ },
+ {
+  "en": "Hide notifications",
+  "zh-CN": "隐藏通知"
+ },
+ {
+  "en": "Host is offline.",
+  "zh-CN": "主机已离线。"
+ },
+ {
+  "en": "Host is paused.",
+  "zh-CN": "主机已暂停。"
+ },
+ {
+  "en": "Host offline",
+  "zh-CN": "主机离线"
+ },
+ {
+  "en": "Host paused",
+  "zh-CN": "主机已暂停"
+ },
+ {
+  "en": "Host removed",
+  "zh-CN": "主机已移除"
+ },
+ {
+  "en": "Host was removed.",
+  "zh-CN": "主机已被移除。"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "zh-CN": "已忽略无效的实时消息"
+ },
+ {
+  "en": "Incompatible",
+  "zh-CN": "不兼容"
+ },
+ {
+  "en": "Info",
+  "zh-CN": "信息"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "zh-CN": "查看或控制运行 bb 的计算机。"
+ },
+ {
+  "en": "Install a compatible version.",
+  "zh-CN": "请安装兼容的版本。"
+ },
+ {
+  "en": "Installed plugins",
+  "zh-CN": "已安装的插件"
+ },
+ {
+  "en": "Installed version unknown",
+  "zh-CN": "已安装版本未知"
+ },
+ {
+  "en": "Installing plugin…",
+  "zh-CN": "正在安装插件…"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "zh-CN": "在你空闲时自动安装"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "zh-CN": "在 bb 重启时安装"
+ },
+ {
+  "en": "Invalid custom theme name",
+  "zh-CN": "自定义主题名称无效"
+ },
+ {
+  "en": "Invalid diff target",
+  "zh-CN": "差异目标无效"
+ },
+ {
+  "en": "Invalid git branch name",
+  "zh-CN": "Git 分支名称无效"
+ },
+ {
+  "en": "Keyboard",
+  "zh-CN": "键盘"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "zh-CN": "了解工作何时完成、失败或需要关注。"
+ },
+ {
+  "en": "Loading commands",
+  "zh-CN": "正在加载命令"
+ },
+ {
+  "en": "Loading composer",
+  "zh-CN": "正在加载输入框"
+ },
+ {
+  "en": "Loading footer customization",
+  "zh-CN": "正在加载页脚自定义"
+ },
+ {
+  "en": "Loading more…",
+  "zh-CN": "正在加载更多…"
+ },
+ {
+  "en": "Loading page",
+  "zh-CN": "正在加载页面"
+ },
+ {
+  "en": "Loading settings navigation",
+  "zh-CN": "正在加载设置导航"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "zh-CN": "正在加载侧边栏自定义"
+ },
+ {
+  "en": "Loading sidebar navigation",
+  "zh-CN": "正在加载侧边栏导航"
+ },
+ {
+  "en": "Loading thread",
+  "zh-CN": "正在加载对话"
+ },
+ {
+  "en": "Loading thread info",
+  "zh-CN": "正在加载对话信息"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "zh-CN": "机器创建已取消"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "zh-CN": "机器环境变量名称必须唯一"
+ },
+ {
+  "en": "Machines offline",
+  "zh-CN": "机器离线"
+ },
+ {
+  "en": "Make bb yours",
+  "zh-CN": "打造属于你的 bb"
+ },
+ {
+  "en": "Mark read",
+  "zh-CN": "标记为已读"
+ },
+ {
+  "en": "Mark read / unread",
+  "zh-CN": "标记为已读 / 未读"
+ },
+ {
+  "en": "Mark the focused thread read or unread.",
+  "zh-CN": "将当前聚焦的对话标记为已读或未读。"
+ },
+ {
+  "en": "Mark thread read or unread",
+  "zh-CN": "将对话标记为已读或未读"
+ },
+ {
+  "en": "Mark unread",
+  "zh-CN": "标记为未读"
+ },
+ {
+  "en": "Maximize the focused chat pane or restore its split layout.",
+  "zh-CN": "最大化当前聊天窗格，或恢复其分屏布局。"
+ },
+ {
+  "en": "Mention thread",
+  "zh-CN": "提及对话"
+ },
+ {
+  "en": "Menu",
+  "zh-CN": "菜单"
+ },
+ {
+  "en": "Missing",
+  "zh-CN": "缺失"
+ },
+ {
+  "en": "Mixed",
+  "zh-CN": "混合"
+ },
+ {
+  "en": "Mobile",
+  "zh-CN": "移动端"
+ },
+ {
+  "en": "More",
+  "zh-CN": "更多"
+ },
+ {
+  "en": "More footer actions",
+  "zh-CN": "更多页脚操作"
+ },
+ {
+  "en": "More plugins",
+  "zh-CN": "更多插件"
+ },
+ {
+  "en": "My skills",
+  "zh-CN": "我的技能"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "zh-CN": "名称不能为空。"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "zh-CN": "无法加载导航。"
+ },
+ {
+  "en": "Needs attention",
+  "zh-CN": "需要关注"
+ },
+ {
+  "en": "Needs configuration",
+  "zh-CN": "需要配置"
+ },
+ {
+  "en": "New panel tab",
+  "zh-CN": "新建面板标签页"
+ },
+ {
+  "en": "New thread",
+  "zh-CN": "新对话"
+ },
+ {
+  "en": "New window",
+  "zh-CN": "新建窗口"
+ },
+ {
+  "en": "Next New tab item",
+  "zh-CN": "下一个新标签页项目"
+ },
+ {
+  "en": "Next panel tab",
+  "zh-CN": "下一个面板标签页"
+ },
+ {
+  "en": "Next question",
+  "zh-CN": "下一个问题"
+ },
+ {
+  "en": "Next thread",
+  "zh-CN": "下一个对话"
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "zh-CN": "未启用任何输入框插件。"
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "zh-CN": "没有已安装的插件遗留未使用的版本。"
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "zh-CN": "未启用任何导航插件。"
+ },
+ {
+  "en": "No notifications yet.",
+  "zh-CN": "还没有通知。"
+ },
+ {
+  "en": "No thread details available.",
+  "zh-CN": "没有可用的对话详情。"
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "zh-CN": "未启用任何对话列表插件。"
+ },
+ {
+  "en": "Notifications",
+  "zh-CN": "通知"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "zh-CN": "仅运行 bb 自带的插件。"
+ },
+ {
+  "en": "Open a tab in the secondary panel.",
+  "zh-CN": "在副面板中打开一个标签页。"
+ },
+ {
+  "en": "Open a terminal in the secondary panel.",
+  "zh-CN": "在副面板中打开终端。"
+ },
+ {
+  "en": "Open another bb desktop window.",
+  "zh-CN": "打开另一个 bb 桌面窗口。"
+ },
+ {
+  "en": "Open bb settings.",
+  "zh-CN": "打开 bb 设置。"
+ },
+ {
+  "en": "Open data directory",
+  "zh-CN": "打开数据目录"
+ },
+ {
+  "en": "Open in preferred app",
+  "zh-CN": "在首选应用中打开"
+ },
+ {
+  "en": "Open local desktop, server, and host daemon logs.",
+  "zh-CN": "打开本地的桌面端、服务器和主机守护进程日志。"
+ },
+ {
+  "en": "Open local logs",
+  "zh-CN": "打开本地日志"
+ },
+ {
+  "en": "Open or close the focused composer's model picker.",
+  "zh-CN": "打开或关闭当前输入框的模型选择器。"
+ },
+ {
+  "en": "Open plugin",
+  "zh-CN": "打开插件"
+ },
+ {
+  "en": "Open quick palette",
+  "zh-CN": "打开快捷面板"
+ },
+ {
+  "en": "Open server settings",
+  "zh-CN": "打开服务器设置"
+ },
+ {
+  "en": "Open settings to add or manage bb servers.",
+  "zh-CN": "打开设置以添加或管理 bb 服务器。"
+ },
+ {
+  "en": "Open terminal",
+  "zh-CN": "打开终端"
+ },
+ {
+  "en": "Open the find bar for the active embedded browser page.",
+  "zh-CN": "为活动的内嵌浏览器页面打开查找栏。"
+ },
+ {
+  "en": "Open the next visible sidebar thread.",
+  "zh-CN": "打开侧边栏中下一个可见的对话。"
+ },
+ {
+  "en": "Open the notification center to read and clear past notifications.",
+  "zh-CN": "打开通知中心，查看和清除以往的通知。"
+ },
+ {
+  "en": "Open the previous visible sidebar thread.",
+  "zh-CN": "打开侧边栏中上一个可见的对话。"
+ },
+ {
+  "en": "Open the workspace in the preferred editor or terminal.",
+  "zh-CN": "在首选编辑器或终端中打开工作区。"
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "zh-CN": "侧边栏页脚中内置操作和插件操作的顺序。"
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "zh-CN": "侧边栏导航目标的顺序。"
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "zh-CN": "窗格 ID 必须唯一"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "zh-CN": "父对话不可用"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "zh-CN": "个性化 bb 的外观和使用感受。"
+ },
+ {
+  "en": "Pin",
+  "zh-CN": "置顶"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "zh-CN": "置顶或取消置顶当前聚焦的对话。"
+ },
+ {
+  "en": "Pin or unpin thread",
+  "zh-CN": "置顶或取消置顶对话"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "zh-CN": "规划、跟踪、分派、安排或自动化工作。"
+ },
+ {
+  "en": "Please try again",
+  "zh-CN": "请重试"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "zh-CN": "插件缓存已经是干净的"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "zh-CN": "插件分派钩子失败"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "zh-CN": "插件文件缺失。"
+ },
+ {
+  "en": "Plugin install cancelled",
+  "zh-CN": "插件安装已取消"
+ },
+ {
+  "en": "Plugin installation failed",
+  "zh-CN": "插件安装失败"
+ },
+ {
+  "en": "Plugin installation queued",
+  "zh-CN": "插件安装已排队"
+ },
+ {
+  "en": "Plugin installed",
+  "zh-CN": "插件已安装"
+ },
+ {
+  "en": "Plugin is up to date",
+  "zh-CN": "插件已是最新"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "zh-CN": "插件安全模式已关闭"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "zh-CN": "插件安全模式已开启"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "zh-CN": "绘制输入框的插件：插件键，例如 bb--composer/composer，或 __automatic__（优先使用你安装的插件中的第一个输入框，其次是内置的 Composer 插件）。如果插件键对应的插件已停用或已卸载，则按 __automatic__ 处理。如果未启用任何输入框插件，则不显示输入框。"
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "zh-CN": "渲染侧边栏对话列表的插件，或 __automatic__（使用内置 thread-list/thread-list 以外第一个已安装的对话列表插件，否则回退到它）。旧值 __builtin__ 会解析为 thread-list/thread-list。如果插件键对应的插件已停用或已卸载，则按 __automatic__ 处理。"
+ },
+ {
+  "en": "Plugin update queued",
+  "zh-CN": "插件更新已排队"
+ },
+ {
+  "en": "Plugin updated",
+  "zh-CN": "插件已更新"
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "zh-CN": "前缀必须是有效 Git 分支名称的开头"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "zh-CN": "按下问题卡片的“取消”按钮。"
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "zh-CN": "按下问题卡片的“下一步”或“提交”按钮。"
+ },
+ {
+  "en": "Previous New tab item",
+  "zh-CN": "上一个新标签页项目"
+ },
+ {
+  "en": "Previous panel tab",
+  "zh-CN": "上一个面板标签页"
+ },
+ {
+  "en": "Previous question",
+  "zh-CN": "上一个问题"
+ },
+ {
+  "en": "Previous thread",
+  "zh-CN": "上一个对话"
+ },
+ {
+  "en": "Project deleted",
+  "zh-CN": "项目已删除"
+ },
+ {
+  "en": "Project deletion in progress",
+  "zh-CN": "项目正在删除"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "zh-CN": "项目路径必须是绝对路径。"
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "zh-CN": "项目路径必须指向项目目录，而不是文件系统根目录。"
+ },
+ {
+  "en": "Project settings",
+  "zh-CN": "项目设置"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "zh-CN": "保护凭据或防止不安全的代码。"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "zh-CN": "提供商 CLI 安装未完成"
+ },
+ {
+  "en": "Questions",
+  "zh-CN": "问题"
+ },
+ {
+  "en": "Quick open file",
+  "zh-CN": "快速打开文件"
+ },
+ {
+  "en": "Quick palette",
+  "zh-CN": "快捷面板"
+ },
+ {
+  "en": "Regenerate title",
+  "zh-CN": "重新生成标题"
+ },
+ {
+  "en": "Regenerating title",
+  "zh-CN": "正在重新生成标题"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "zh-CN": "从其来源重新安装。"
+ },
+ {
+  "en": "Reload bb",
+  "zh-CN": "重新加载 bb"
+ },
+ {
+  "en": "Reload page",
+  "zh-CN": "重新加载页面"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "zh-CN": "重新加载活动的内嵌浏览器页面。"
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "zh-CN": "绕过缓存重新加载当前 bb 桌面窗口。"
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "zh-CN": "重新加载当前 bb 桌面窗口。"
+ },
+ {
+  "en": "Reload window",
+  "zh-CN": "重新加载窗口"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "zh-CN": "重命名当前聚焦的对话。"
+ },
+ {
+  "en": "Rename thread",
+  "zh-CN": "重命名对话"
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "zh-CN": "重新打开已关闭的面板标签页"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "zh-CN": "重新打开最近关闭的副面板标签页。"
+ },
+ {
+  "en": "Replace this chat",
+  "zh-CN": "替换此对话"
+ },
+ {
+  "en": "Report a bug",
+  "zh-CN": "报告错误"
+ },
+ {
+  "en": "Request failed",
+  "zh-CN": "请求失败"
+ },
+ {
+  "en": "Request failed.",
+  "zh-CN": "请求失败。"
+ },
+ {
+  "en": "Reset",
+  "zh-CN": "重置"
+ },
+ {
+  "en": "Reset zoom",
+  "zh-CN": "重置缩放"
+ },
+ {
+  "en": "Restart bb now",
+  "zh-CN": "立即重启 bb"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "zh-CN": "重启在安全模式之前已启用的插件。"
+ },
+ {
+  "en": "Restarting into the update…",
+  "zh-CN": "正在重启以应用更新…"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "zh-CN": "恢复文件夹，然后重新加载。"
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "zh-CN": "从设置、插件、技能或带有自己侧边栏的插件页面返回应用。"
+ },
+ {
+  "en": "Return to commands",
+  "zh-CN": "返回命令"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "zh-CN": "在系统文件管理器中显示 bb 数据目录。"
+ },
+ {
+  "en": "Scroll to top",
+  "zh-CN": "滚动到顶部"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "zh-CN": "通过键盘搜索并运行 bb 命令。"
+ },
+ {
+  "en": "Search commands",
+  "zh-CN": "搜索命令"
+ },
+ {
+  "en": "Search commands…",
+  "zh-CN": "搜索命令…"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "zh-CN": "搜索当前终端的回滚内容。"
+ },
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "zh-CN": "搜索当前 bb 桌面窗口中显示的文本。"
+ },
+ {
+  "en": "Search threads",
+  "zh-CN": "搜索对话"
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "zh-CN": "在快捷面板中搜索对话。"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "zh-CN": "搜索标题、项目或消息…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "zh-CN": "在新的面板标签页中搜索工作区文件。"
+ },
+ {
+  "en": "Section",
+  "zh-CN": "分区"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "zh-CN": "选择下一个更高的受支持推理强度，到最高后循环。"
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "zh-CN": "选择下一个更低的受支持推理强度，到最低后循环。"
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "zh-CN": "选择输入框所用提供商的下一个模型，到末尾后循环。"
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "zh-CN": "为输入框选择下一个提供商，到末尾后循环。"
+ },
+ {
+  "en": "Select the next visible right-panel tab, wrapping across panel splits.",
+  "zh-CN": "选择右侧面板中下一个可见的标签页，跨分屏循环。"
+ },
+ {
+  "en": "Select the previous model of the composer's provider, wrapping at the beginning.",
+  "zh-CN": "选择输入框所用提供商的上一个模型，到开头后循环。"
+ },
+ {
+  "en": "Select the previous provider for the composer, wrapping at the beginning.",
+  "zh-CN": "为输入框选择上一个提供商，到开头后循环。"
+ },
+ {
+  "en": "Select the previous visible right-panel tab, wrapping across panel splits.",
+  "zh-CN": "选择右侧面板中上一个可见的标签页，跨分屏循环。"
+ },
+ {
+  "en": "Sender thread unavailable",
+  "zh-CN": "发送方对话不可用"
+ },
+ {
+  "en": "Show all notifications",
+  "zh-CN": "显示所有通知"
+ },
+ {
+  "en": "Show footer",
+  "zh-CN": "显示页脚"
+ },
+ {
+  "en": "Show or hide the app sidebar.",
+  "zh-CN": "显示或隐藏应用侧边栏。"
+ },
+ {
+  "en": "Show or hide the secondary panel.",
+  "zh-CN": "显示或隐藏副面板。"
+ },
+ {
+  "en": "Show the next question without submitting.",
+  "zh-CN": "显示下一个问题，但不提交。"
+ },
+ {
+  "en": "Show the previous question on a card with several questions.",
+  "zh-CN": "在包含多个问题的卡片上显示上一个问题。"
+ },
+ {
+  "en": "Sidebar",
+  "zh-CN": "侧边栏"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "zh-CN": "侧边栏页脚操作已移至“更多”菜单。"
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "zh-CN": "侧边栏标题插件崩溃"
+ },
+ {
+  "en": "Sidebar navigation",
+  "zh-CN": "侧边栏导航"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "zh-CN": "侧边栏导航插件崩溃"
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "zh-CN": "重新登录 bb Connect…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "zh-CN": "登录 bb Connect…"
+ },
+ {
+  "en": "Skill",
+  "zh-CN": "技能"
+ },
+ {
+  "en": "Skill install did not finish",
+  "zh-CN": "技能安装未完成"
+ },
+ {
+  "en": "Skip",
+  "zh-CN": "跳过"
+ },
+ {
+  "en": "Some plugins did not start",
+  "zh-CN": "部分插件未能启动"
+ },
+ {
+  "en": "Something went wrong. Please close this window and try again.",
+  "zh-CN": "出了点问题。请关闭此窗口后重试。"
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "zh-CN": "舒缓的柔和色调 — Latte 浅色，Mocha 深色"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "zh-CN": "侧边栏按时间整理时的排序方式。"
+ },
+ {
+  "en": "Split sizes must match its child count",
+  "zh-CN": "分屏尺寸数量必须与其子项数量一致"
+ },
+ {
+  "en": "Split sizes must sum to 1",
+  "zh-CN": "分屏尺寸之和必须为 1"
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "zh-CN": "在办公桌前开始任务，然后随时随地查看进度。稍后可在设置中更改。"
+ },
+ {
+  "en": "Start a thread in the active project.",
+  "zh-CN": "在活动项目中开始一个对话。"
+ },
+ {
+  "en": "Start using bb",
+  "zh-CN": "开始使用 bb"
+ },
+ {
+  "en": "Starting",
+  "zh-CN": "正在启动"
+ },
+ {
+  "en": "Starting the new server",
+  "zh-CN": "正在启动新服务器"
+ },
+ {
+  "en": "Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running.",
+  "zh-CN": "停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。"
+ },
+ {
+  "en": "Stopping running work",
+  "zh-CN": "正在停止运行中的工作"
+ },
+ {
+  "en": "Storage",
+  "zh-CN": "存储"
+ },
+ {
+  "en": "Submit answers or go to the next question",
+  "zh-CN": "提交答案或转到下一个问题"
+ },
+ {
+  "en": "Swap chats",
+  "zh-CN": "交换对话"
+ },
+ {
+  "en": "Switching machines over",
+  "zh-CN": "正在切换机器"
+ },
+ {
+  "en": "Target",
+  "zh-CN": "目标"
+ },
+ {
+  "en": "That parent thread no longer exists.",
+  "zh-CN": "该父对话已不存在。"
+ },
+ {
+  "en": "That parent thread was deleted.",
+  "zh-CN": "该父对话已被删除。"
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "zh-CN": "浏览器无法转换剪贴板中的图片"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "zh-CN": "浏览器无法编码剪贴板中的图片"
+ },
+ {
+  "en": "The composer couldn't load.",
+  "zh-CN": "无法加载输入框。"
+ },
+ {
+  "en": "The focused pane must exist",
+  "zh-CN": "当前聚焦的窗格必须存在"
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "zh-CN": "“GitHub PR 状态”插件未返回 Pull Request"
+ },
+ {
+  "en": "The plugin couldn't start.",
+  "zh-CN": "插件无法启动。"
+ },
+ {
+  "en": "The plugin is starting.",
+  "zh-CN": "插件正在启动。"
+ },
+ {
+  "en": "The sender thread is archived.",
+  "zh-CN": "发送方对话已归档。"
+ },
+ {
+  "en": "The sender thread no longer exists.",
+  "zh-CN": "发送方对话已不存在。"
+ },
+ {
+  "en": "The sender thread was deleted.",
+  "zh-CN": "发送方对话已被删除。"
+ },
+ {
+  "en": "The standard bb look",
+  "zh-CN": "标准的 bb 外观"
+ },
+ {
+  "en": "The thread is already running.",
+  "zh-CN": "对话已在运行。"
+ },
+ {
+  "en": "The thread is not running.",
+  "zh-CN": "对话未在运行。"
+ },
+ {
+  "en": "The thread is still starting.",
+  "zh-CN": "对话仍在启动中。"
+ },
+ {
+  "en": "The thread is stopping.",
+  "zh-CN": "对话正在停止。"
+ },
+ {
+  "en": "Then reload.",
+  "zh-CN": "然后重新加载。"
+ },
+ {
+  "en": "This application link is blocked or invalid.",
+  "zh-CN": "此应用链接已被阻止或无效。"
+ },
+ {
+  "en": "This item no longer exists.",
+  "zh-CN": "此项目已不存在。"
+ },
+ {
+  "en": "This project is being deleted.",
+  "zh-CN": "此项目正在删除。"
+ },
+ {
+  "en": "This project was deleted.",
+  "zh-CN": "此项目已被删除。"
+ },
+ {
+  "en": "This thread failed and cannot continue.",
+  "zh-CN": "此对话已失败，无法继续。"
+ },
+ {
+  "en": "This thread was deleted.",
+  "zh-CN": "此对话已被删除。"
+ },
+ {
+  "en": "This version is incompatible with bb.",
+  "zh-CN": "此版本与 bb 不兼容。"
+ },
+ {
+  "en": "Thread",
+  "zh-CN": "对话"
+ },
+ {
+  "en": "Thread already running",
+  "zh-CN": "对话已在运行"
+ },
+ {
+  "en": "Thread archived",
+  "zh-CN": "对话已归档"
+ },
+ {
+  "en": "Thread deleted",
+  "zh-CN": "对话已删除"
+ },
+ {
+  "en": "Thread failed",
+  "zh-CN": "对话失败"
+ },
+ {
+  "en": "Thread info",
+  "zh-CN": "对话信息"
+ }
+]

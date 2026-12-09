@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Images",
+  "zh-CN": "镜像"
+ },
+ {
+  "en": "Large",
+  "zh-CN": "大"
+ },
+ {
+  "en": "Loading launch options…",
+  "zh-CN": "正在加载启动选项…"
+ },
+ {
+  "en": "Memory (MiB)",
+  "zh-CN": "内存（MiB）"
+ },
+ {
+  "en": "Modal image ID",
+  "zh-CN": "Modal 镜像 ID"
+ },
+ {
+  "en": "Modal sandbox options",
+  "zh-CN": "Modal 沙箱选项"
+ },
+ {
+  "en": "One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB.",
+  "zh-CN": "一个预设会成为默认值；有多个预设时会在输入框中添加选择器。如果没有预设，新沙箱将预留 1 个 CPU 和 2 GiB。"
+ },
+ {
+  "en": "Preset",
+  "zh-CN": "预设"
+ },
+ {
+  "en": "Sandbox sizes",
+  "zh-CN": "沙箱规格"
+ },
+ {
+  "en": "Save changes",
+  "zh-CN": "保存更改"
+ },
+ {
+  "en": "Size preset",
+  "zh-CN": "规格预设"
+ },
+ {
+  "en": "Unsaved changes",
+  "zh-CN": "未保存的更改"
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "zh-CN": "在你的 Modal 账号中创建沙箱。"
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "zh-CN": "调试沙箱是临时的：它们会运行已保存的镜像 30 分钟，且不携带任何机器机密。"
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "zh-CN": "空闲后休眠（分钟）"
+ },
+ {
+  "en": "Modal app name",
+  "zh-CN": "Modal 应用名称"
+ },
+ {
+  "en": "Modal token id",
+  "zh-CN": "Modal 令牌 ID"
+ },
+ {
+  "en": "Modal token secret",
+  "zh-CN": "Modal 令牌密钥"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "zh-CN": "沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。"
+ },
+ {
+  "en": "The app name must not be blank.",
+  "zh-CN": "应用名称不能为空。"
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "zh-CN": "用于创建沙箱的 Modal 应用。"
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "zh-CN": "Modal API 令牌中的令牌 ID 部分（modal token new 会将其写入 ~/.modal.toml）。"
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "zh-CN": "同一 Modal API 令牌中的令牌密钥部分。"
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "zh-CN": "创建一个不属于任何项目的个人目录。"
+ },
+ {
+  "en": "Attach HEAD to a branch in this checkout to create or switch branches here.",
+  "zh-CN": "将此工作副本中的 HEAD 关联到某个分支，即可在此创建或切换分支。"
+ },
+ {
+  "en": "Branch changes are unavailable because this checkout could not be inspected.",
+  "zh-CN": "无法检查此工作副本，因此无法更改分支。"
+ },
+ {
+  "en": "Checking checkout",
+  "zh-CN": "正在检查工作副本"
+ },
+ {
+  "en": "Checking checkout state",
+  "zh-CN": "正在检查工作副本状态"
+ },
+ {
+  "en": "Checking whether branch changes are available…",
+  "zh-CN": "正在检查是否可以更改分支…"
+ },
+ {
+  "en": "Checkout",
+  "zh-CN": "检出"
+ },
+ {
+  "en": "Checkout an existing branch",
+  "zh-CN": "检出现有分支"
+ },
+ {
+  "en": "Checkout blocked before the first commit",
+  "zh-CN": "在第一次提交之前无法检出"
+ },
+ {
+  "en": "Checkout blocked by uncommitted changes",
+  "zh-CN": "未提交的更改阻止了检出"
+ },
+ {
+  "en": "Checkout blocked by unresolved conflicts",
+  "zh-CN": "未解决的冲突阻止了检出"
+ },
+ {
+  "en": "Checkout blocked while HEAD is detached",
+  "zh-CN": "HEAD 处于分离状态时无法检出"
+ },
+ {
+  "en": "Checkout state is unavailable",
+  "zh-CN": "工作副本状态不可用"
+ },
+ {
+  "en": "Checkout:",
+  "zh-CN": "工作副本："
+ },
+ {
+  "en": "Commit or stash the uncommitted changes in this checkout to create or switch branches.",
+  "zh-CN": "请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。"
+ },
+ {
+  "en": "Conflicts",
+  "zh-CN": "冲突"
+ },
+ {
+  "en": "Create the first commit in this checkout to create or switch branches.",
+  "zh-CN": "在此工作副本中创建第一个提交，以创建或切换分支。"
+ },
+ {
+  "en": "Current",
+  "zh-CN": "当前"
+ },
+ {
+  "en": "Current (",
+  "zh-CN": "当前（"
+ },
+ {
+  "en": "Current (detached)",
+  "zh-CN": "当前（分离）"
+ },
+ {
+  "en": "Current (empty repo)",
+  "zh-CN": "当前（空仓库）"
+ },
+ {
+  "en": "Current:",
+  "zh-CN": "当前："
+ },
+ {
+  "en": "Detached",
+  "zh-CN": "已分离"
+ },
+ {
+  "en": "Dirty",
+  "zh-CN": "有改动"
+ },
+ {
+  "en": "Empty repo",
+  "zh-CN": "空仓库"
+ },
+ {
+  "en": "Merge",
+  "zh-CN": "合并"
+ },
+ {
+  "en": "New branch",
+  "zh-CN": "新分支"
+ },
+ {
+  "en": "New branch from:",
+  "zh-CN": "新分支来源："
+ },
+ {
+  "en": "No local branches found.",
+  "zh-CN": "未找到本地分支。"
+ },
+ {
+  "en": "Operation",
+  "zh-CN": "操作"
+ },
+ {
+  "en": "Rebase",
+  "zh-CN": "变基"
+ },
+ {
+  "en": "Resolve the conflicts and finish or abort the Git operation to change branches.",
+  "zh-CN": "请解决冲突并完成或中止 Git 操作，以切换分支。"
+ },
+ {
+  "en": "Revert",
+  "zh-CN": "还原"
+ },
+ {
+  "en": "Start from:",
+  "zh-CN": "起点："
+ },
+ {
+  "en": "Unknown",
+  "zh-CN": "未知"
+ },
+ {
+  "en": "Unknown checkout",
+  "zh-CN": "未知工作副本"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "zh-CN": "使用仓库的默认分支"
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "zh-CN": "被移除的工作区没有检出任何分支，因此没有可用于恢复的分支。"
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "zh-CN": "在此机器上的项目工作副本中工作。"
+ },
+ {
+  "en": "Added",
+  "zh-CN": "已添加"
+ },
+ {
+  "en": "Branch name copied",
+  "zh-CN": "分支名称已复制"
+ },
+ {
+  "en": "Changed files",
+  "zh-CN": "已更改的文件"
+ },
+ {
+  "en": "Changes",
+  "zh-CN": "更改"
+ },
+ {
+  "en": "Collapse changed files",
+  "zh-CN": "折叠已更改的文件"
+ },
+ {
+  "en": "Commit",
+  "zh-CN": "提交"
+ },
+ {
+  "en": "Commit SHA copied",
+  "zh-CN": "提交 SHA 已复制"
+ },
+ {
+  "en": "Commits",
+  "zh-CN": "提交"
+ },
+ {
+  "en": "Conflict",
+  "zh-CN": "冲突"
+ },
+ {
+  "en": "Copy branch name",
+  "zh-CN": "复制分支名"
+ },
+ {
+  "en": "Copy checkout value",
+  "zh-CN": "复制工作副本值"
+ },
+ {
+  "en": "Copy commit SHA",
+  "zh-CN": "复制提交 SHA"
+ },
+ {
+  "en": "Deleted",
+  "zh-CN": "已删除"
+ },
+ {
+  "en": "detached HEAD",
+  "zh-CN": "分离的 HEAD"
+ },
+ {
+  "en": "Diff",
+  "zh-CN": "差异"
+ },
+ {
+  "en": "empty repo",
+  "zh-CN": "空仓库"
+ },
+ {
+  "en": "Empty repository",
+  "zh-CN": "空仓库"
+ },
+ {
+  "en": "Failed to copy branch name",
+  "zh-CN": "无法复制分支名"
+ },
+ {
+  "en": "Failed to copy commit SHA",
+  "zh-CN": "无法复制提交 SHA"
+ },
+ {
+  "en": "Failed to copy value",
+  "zh-CN": "无法复制值"
+ },
+ {
+  "en": "Files changed",
+  "zh-CN": "已更改的文件"
+ },
+ {
+  "en": "Git status",
+  "zh-CN": "Git 状态"
+ },
+ {
+  "en": "Merge base",
+  "zh-CN": "合并基准"
+ },
+ {
+  "en": "Modified",
+  "zh-CN": "已修改"
+ },
+ {
+  "en": "Open diff",
+  "zh-CN": "打开差异"
+ },
+ {
+  "en": "Renamed",
+  "zh-CN": "已重命名"
+ },
+ {
+  "en": "Toggle diff",
+  "zh-CN": "切换差异视图"
+ },
+ {
+  "en": "Uncommitted files",
+  "zh-CN": "未提交的文件"
+ },
+ {
+  "en": "unknown checkout",
+  "zh-CN": "未知工作副本"
+ },
+ {
+  "en": "Value copied",
+  "zh-CN": "值已复制"
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "zh-CN": "在环境所在的机器上运行 git。像“差异”标签页那样将文件标记为已查看。"
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "zh-CN": "在输入框上方显示已更改的文件和合并基准。"
+ },
+ {
+  "en": "Show Commit button",
+  "zh-CN": "显示“提交”按钮"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "zh-CN": "在对话标题栏和操作菜单中显示“提交”。"
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "zh-CN": "在输入框上方显示 Git 更改"
+ },
+ {
+  "en": "This side of the file is not available",
+  "zh-CN": "文件的这一侧不可用"
+ },
+ {
+  "en": "Workspace status unavailable.",
+  "zh-CN": "工作区状态不可用。"
+ },
+ {
+  "en": "Auto-merge",
+  "zh-CN": "自动合并"
+ },
+ {
+  "en": "Auto-merge on",
+  "zh-CN": "自动合并已开启"
+ },
+ {
+  "en": "Blocked by rules",
+  "zh-CN": "被规则阻止"
+ },
+ {
+  "en": "Changes requested",
+  "zh-CN": "已请求更改"
+ },
+ {
+  "en": "checks failing",
+  "zh-CN": "检查失败"
+ },
+ {
+  "en": "Checks failing",
+  "zh-CN": "检查失败"
+ },
+ {
+  "en": "checks passing",
+  "zh-CN": "检查通过"
+ },
+ {
+  "en": "Checks passing",
+  "zh-CN": "检查通过"
+ },
+ {
+  "en": "checks running",
+  "zh-CN": "检查运行中"
+ },
+ {
+  "en": "Checks running",
+  "zh-CN": "检查运行中"
+ },
+ {
+  "en": "Checks unknown",
+  "zh-CN": "检查状态未知"
+ },
+ {
+  "en": "Choose pull request merge method",
+  "zh-CN": "选择 Pull Request 合并方式"
+ },
+ {
+  "en": "Closed",
+  "zh-CN": "已关闭"
+ },
+ {
+  "en": "Convert to draft",
+  "zh-CN": "转为草稿"
+ },
+ {
+  "en": "Converting pull request to draft",
+  "zh-CN": "正在将 Pull Request 转为草稿"
+ },
+ {
+  "en": "Failed to merge pull request",
+  "zh-CN": "无法合并 Pull Request"
+ },
+ {
+  "en": "Failed to update pull request",
+  "zh-CN": "无法更新 Pull Request"
+ },
+ {
+  "en": "Mark ready",
+  "zh-CN": "标记为就绪"
+ },
+ {
+  "en": "Mark ready for review",
+  "zh-CN": "标记为可供审阅"
+ },
+ {
+  "en": "Marking pull request ready",
+  "zh-CN": "正在将 Pull Request 标记为就绪"
+ },
+ {
+  "en": "Marking...",
+  "zh-CN": "正在标记…"
+ },
+ {
+  "en": "Merge pull request",
+  "zh-CN": "合并 Pull Request"
+ },
+ {
+  "en": "Merged",
+  "zh-CN": "已合并"
+ },
+ {
+  "en": "Merging pull request",
+  "zh-CN": "正在合并 Pull Request"
+ },
+ {
+  "en": "No checks",
+  "zh-CN": "无检查"
+ },
+ {
+  "en": "Open on GitHub",
+  "zh-CN": "在 GitHub 上打开"
+ },
+ {
+  "en": "Pull request",
+  "zh-CN": "Pull Request"
+ },
+ {
+  "en": "Pull request actions",
+  "zh-CN": "Pull Request 操作"
+ },
+ {
+  "en": "Pull request was not merged",
+  "zh-CN": "Pull Request 未合并"
+ },
+ {
+  "en": "Pull request was not updated",
+  "zh-CN": "Pull Request 未更新"
+ },
+ {
+  "en": "Queued to merge",
+  "zh-CN": "已排队等待合并"
+ },
+ {
+  "en": "Ready to merge",
+  "zh-CN": "可以合并"
+ },
+ {
+  "en": "Rebase and merge",
+  "zh-CN": "变基并合并"
+ },
+ {
+  "en": "Rebase merging pull request",
+  "zh-CN": "正在变基合并 Pull Request"
+ },
+ {
+  "en": "Review requested",
+  "zh-CN": "已请求审阅"
+ },
+ {
+  "en": "Review required",
+  "zh-CN": "需要审阅"
+ },
+ {
+  "en": "Squash merge",
+  "zh-CN": "Squash 合并"
+ },
+ {
+  "en": "Squash merging pull request",
+  "zh-CN": "正在 Squash 合并 Pull Request"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "zh-CN": "在输入框上方显示 Pull Request"
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "zh-CN": "在输入框上方显示 Pull Request 的状态、“标记为就绪”和合并操作。"
+ },
+ {
+  "en": "A star on GitHub helps bb grow.",
+  "zh-CN": "在 GitHub 上点个星标，帮助 bb 成长。"
+ },
+ {
+  "en": "Enjoying bb?",
+  "zh-CN": "喜欢 bb 吗？"
+ },
+ {
+  "en": "Star on GitHub",
+  "zh-CN": "在 GitHub 上加星标"
+ },
+ {
+  "en": "(no description)",
+  "zh-CN": "（无描述）"
+ },
+ {
+  "en": "(you)",
+  "zh-CN": "（你）"
+ },
+ {
+  "en": "← Issues",
+  "zh-CN": "← Issue"
+ },
+ {
+  "en": "Agents",
+  "zh-CN": "智能体"
+ },
+ {
+  "en": "All PRs",
+  "zh-CN": "所有 PR"
+ },
+ {
+  "en": "All repositories",
+  "zh-CN": "所有仓库"
+ },
+ {
+  "en": "Assign to me",
+  "zh-CN": "分配给我"
+ },
+ {
+  "en": "Assignee",
+  "zh-CN": "负责人"
+ },
+ {
+  "en": "Assignees",
+  "zh-CN": "负责人"
+ },
+ {
+  "en": "changes requested",
+  "zh-CN": "已请求更改"
+ },
+ {
+  "en": "Checks",
+  "zh-CN": "检查"
+ },
+ {
+  "en": "Close issue",
+  "zh-CN": "关闭 Issue"
+ },
+ {
+  "en": "CLOSED",
+  "zh-CN": "已关闭"
+ },
+ {
+  "en": "Comment",
+  "zh-CN": "评论"
+ },
+ {
+  "en": "Could not copy the link",
+  "zh-CN": "无法复制链接"
+ },
+ {
+  "en": "Create issue",
+  "zh-CN": "创建 Issue"
+ },
+ {
+  "en": "Creating…",
+  "zh-CN": "正在创建…"
+ },
+ {
+  "en": "Description (markdown)",
+  "zh-CN": "描述（Markdown）"
+ },
+ {
+  "en": "Diff too large to inline —",
+  "zh-CN": "差异过大，无法内联显示 —"
+ },
+ {
+  "en": "Filter — is:open assignee:@me label:bug, or plain text",
+  "zh-CN": "筛选 — is:open assignee:@me label:bug，或纯文本"
+ },
+ {
+  "en": "GitHub CLI not authenticated",
+  "zh-CN": "GitHub CLI 未认证"
+ },
+ {
+  "en": "GitHub CLI unavailable — retrying",
+  "zh-CN": "GitHub CLI 不可用 — 正在重试"
+ },
+ {
+  "en": "Issue created",
+  "zh-CN": "Issue 已创建"
+ },
+ {
+  "en": "Issues",
+  "zh-CN": "Issue"
+ },
+ {
+  "en": "Labels",
+  "zh-CN": "标签"
+ },
+ {
+  "en": "Leave a comment…",
+  "zh-CN": "发表评论…"
+ },
+ {
+  "en": "MERGED",
+  "zh-CN": "已合并"
+ },
+ {
+  "en": "New issue",
+  "zh-CN": "新建 Issue"
+ },
+ {
+  "en": "No assignable users",
+  "zh-CN": "没有可分配的用户"
+ },
+ {
+  "en": "No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting.",
+  "zh-CN": "尚未跟踪任何 GitHub 仓库。创建一个工作副本带有 GitHub origin 远程的 BB 项目，或通过 extraRepos 插件设置添加仓库。"
+ },
+ {
+  "en": "No labels in repo",
+  "zh-CN": "仓库中没有标签"
+ },
+ {
+  "en": "No one assigned",
+  "zh-CN": "未分配"
+ },
+ {
+  "en": "No pull request is linked to this thread yet — pick one:",
+  "zh-CN": "此对话尚未关联 Pull Request — 请选择一个："
+ },
+ {
+  "en": "No reviewers",
+  "zh-CN": "无审阅者"
+ },
+ {
+  "en": "None yet",
+  "zh-CN": "暂无"
+ },
+ {
+  "en": "OPEN",
+  "zh-CN": "打开"
+ },
+ {
+  "en": "Open on GitHub ↗",
+  "zh-CN": "在 GitHub 上打开 ↗"
+ },
+ {
+  "en": "Posting…",
+  "zh-CN": "正在发布…"
+ },
+ {
+  "en": "Pull requests",
+  "zh-CN": "Pull Request"
+ },
+ {
+  "en": "Refresh GitHub data",
+  "zh-CN": "刷新 GitHub 数据"
+ },
+ {
+  "en": "Reopen issue",
+  "zh-CN": "重新打开 Issue"
+ },
+ {
+  "en": "Repository",
+  "zh-CN": "仓库"
+ },
+ {
+  "en": "requested changes",
+  "zh-CN": "请求了更改"
+ },
+ {
+  "en": "review requested",
+  "zh-CN": "已请求审阅"
+ },
+ {
+  "en": "review required",
+  "zh-CN": "需要审阅"
+ },
+ {
+  "en": "Review with agent",
+  "zh-CN": "使用智能体审阅"
+ },
+ {
+  "en": "Reviewers",
+  "zh-CN": "审阅者"
+ },
+ {
+  "en": "Send agent",
+  "zh-CN": "派出智能体"
+ },
+ {
+  "en": "Start",
+  "zh-CN": "开始"
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "zh-CN": "同步失败 — 请检查 `gh auth status`"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "zh-CN": "正在同步 GitHub 数据"
+ },
+ {
+  "en": "Syncing…",
+  "zh-CN": "正在同步…"
+ },
+ {
+  "en": "Title",
+  "zh-CN": "标题"
+ },
+ {
+  "en": "Unassign me",
+  "zh-CN": "取消分配给我"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "zh-CN": "在 GitHub 上查看 ↗"
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "zh-CN": "以逗号分隔的“owner/repo”列表，作为从 BB 项目中发现的仓库之外的额外跟踪仓库。"
+ },
+ {
+  "en": "Default BB project",
+  "zh-CN": "默认 BB 项目"
+ },
+ {
+  "en": "Extra repositories",
+  "zh-CN": "额外仓库"
+ },
+ {
+  "en": "GitHub issues",
+  "zh-CN": "GitHub Issue"
+ },
+ {
+  "en": "GitHub pull requests",
+  "zh-CN": "GitHub Pull Request"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "zh-CN": "跟踪的仓库来自已关联项目的 GitHub 远程以及 extraRepos 设置。"
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "zh-CN": "对于未关联到 BB 项目的仓库，智能体对话在何处启动。"
+ },
+ {
+  "en": "Copy Markdown",
+  "zh-CN": "复制 Markdown"
+ },
+ {
+  "en": "Failed to load",
+  "zh-CN": "加载失败"
+ },
+ {
+  "en": "Hide source",
+  "zh-CN": "隐藏源代码"
+ },
+ {
+  "en": "Inline visualization page",
+  "zh-CN": "内联可视化页面"
+ },
+ {
+  "en": "Open in sidebar",
+  "zh-CN": "在侧边栏中打开"
+ },
+ {
+  "en": "Show source",
+  "zh-CN": "显示源代码"
+ },
+ {
+  "en": "Writing visualization…",
+  "zh-CN": "正在编写可视化内容…"
+ },
+ {
+  "en": "All hosts",
+  "zh-CN": "所有主机"
+ },
+ {
+  "en": "Choose individual Macs below.",
+  "zh-CN": "在下方选择具体的 Mac。"
+ },
+ {
+  "en": "Choose which Macs to keep awake.",
+  "zh-CN": "选择要保持唤醒的 Mac。"
+ },
+ {
+  "en": "Connected",
+  "zh-CN": "已连接"
+ },
+ {
+  "en": "Hosts",
+  "zh-CN": "主机"
+ },
+ {
+  "en": "Include hosts added in the future. Only macOS and Windows hosts are supported.",
+  "zh-CN": "包括将来添加的主机。仅支持 macOS 和 Windows 主机。"
+ },
+ {
+  "en": "Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac.",
+  "zh-CN": "在 bb 运行期间使所选的 Mac 保持唤醒。合上盖子或选择“睡眠”仍会让 Mac 进入睡眠。"
+ },
+ {
+  "en": "Loading hosts…",
+  "zh-CN": "正在加载主机…"
+ },
+ {
+  "en": "Prevent idle sleep",
+  "zh-CN": "防止空闲睡眠"
+ },
+ {
+  "en": "Specific hosts",
+  "zh-CN": "指定主机"
+ },
+ {
+  "en": "Switch",
+  "zh-CN": "切换"
+ },
+ {
+  "en": "Disable Keep Awake",
+  "zh-CN": "停用“保持唤醒”"
+ },
+ {
+  "en": "Enable Keep Awake",
+  "zh-CN": "启用“保持唤醒”"
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "zh-CN": "在 bb 运行期间，“保持唤醒”会阻止每台所选的 macOS 或 Windows 主机进入空闲睡眠。"
+ },
+ {
+  "en": "Show or replace the Keep Awake host selection",
+  "zh-CN": "显示或替换“保持唤醒”的主机选择"
+ },
+ {
+  "en": "Show whether Keep Awake is enabled and which hosts it uses",
+  "zh-CN": "显示“保持唤醒”是否已启用及其使用哪些主机"
+ },
+ {
+  "en": "Method not allowed.",
+  "zh-CN": "不允许的方法。"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "zh-CN": "启用此插件后，bb 会提供一个 Model Context Protocol 端点。远程应用通过你的 bb 账号登录，并通过你的 bb connect 地址访问它；此机器上的应用可以直接使用本地地址。"
+ },
+ {
+  "en": "comma, separated",
+  "zh-CN": "逗号，分隔"
+ },
+ {
+  "en": "Importance",
+  "zh-CN": "重要性"
+ },
+ {
+  "en": "Kind",
+  "zh-CN": "类型"
+ },
+ {
+  "en": "Loading memories…",
+  "zh-CN": "正在加载记忆…"
+ },
+ {
+  "en": "Memory details",
+  "zh-CN": "记忆详情"
+ },
+ {
+  "en": "Memory importance",
+  "zh-CN": "记忆重要性"
+ },
+ {
+  "en": "Memory kind",
+  "zh-CN": "记忆类型"
+ },
+ {
+  "en": "Memory summary",
+  "zh-CN": "记忆摘要"
+ },
+ {
+  "en": "Memory tags",
+  "zh-CN": "记忆标签"
+ },
+ {
+  "en": "No memories stored yet.",
+  "zh-CN": "尚未存储任何记忆。"
+ },
+ {
+  "en": "Pinned",
+  "zh-CN": "已置顶"
+ },
+ {
+  "en": "Pinned memory",
+  "zh-CN": "置顶的记忆"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "zh-CN": "查看和管理与提供商无关的全局记忆和项目记忆。"
+ },
+ {
+  "en": "Summary",
+  "zh-CN": "摘要"
+ },
+ {
+  "en": "Tags",
+  "zh-CN": "标签"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "zh-CN": "此插件会在提供商之间共享记忆。建议在“设置 → 插件 → Claude Code 提供商”和“Codex 提供商”中停用提供商自带的记忆，以免出现重复或冲突的存储。"
+ },
+ {
+  "en": "Absolute path copied",
+  "zh-CN": "绝对路径已复制"
+ },
+ {
+  "en": "Copy absolute path",
+  "zh-CN": "复制绝对路径"
+ },
+ {
+  "en": "Copy filename",
+  "zh-CN": "复制文件名"
+ },
+ {
+  "en": "Copy relative path",
+  "zh-CN": "复制相对路径"
+ },
+ {
+  "en": "Could not list files",
+  "zh-CN": "无法列出文件"
+ },
+ {
+  "en": "Could not open this file",
+  "zh-CN": "无法打开此文件"
+ },
+ {
+  "en": "Could not save — unsaved changes",
+  "zh-CN": "无法保存 — 有未保存的更改"
+ },
+ {
+  "en": "Discard",
+  "zh-CN": "丢弃"
+ },
+ {
+  "en": "Discard and open",
+  "zh-CN": "丢弃并打开"
+ },
+ {
+  "en": "Discard your edits and load the latest saved file",
+  "zh-CN": "丢弃你的编辑并加载最近保存的文件"
+ },
+ {
+  "en": "Disk version loaded.",
+  "zh-CN": "已加载磁盘上的版本。"
+ },
+ {
+  "en": "File changed on disk, edits not saved.",
+  "zh-CN": "磁盘上的文件已更改，编辑未保存。"
+ },
+ {
+  "en": "Filename copied",
+  "zh-CN": "文件名已复制"
+ },
+ {
+  "en": "Filter files",
+  "zh-CN": "筛选文件"
+ },
+ {
+  "en": "Filter files…",
+  "zh-CN": "筛选文件…"
+ },
+ {
+  "en": "Hide files",
+  "zh-CN": "隐藏文件"
+ },
+ {
+  "en": "Keep disk version",
+  "zh-CN": "保留磁盘上的版本"
+ },
+ {
+  "en": "Loading files…",
+  "zh-CN": "正在加载文件…"
+ },
+ {
+  "en": "No files",
+  "zh-CN": "没有文件"
+ },
+ {
+  "en": "Relative path copied",
+  "zh-CN": "相对路径已复制"
+ },
+ {
+  "en": "Reload failed",
+  "zh-CN": "重新加载失败"
+ },
+ {
+  "en": "Reload from disk",
+  "zh-CN": "从磁盘重新加载"
+ },
+ {
+  "en": "Reload from disk and discard your unsaved changes?",
+  "zh-CN": "从磁盘重新加载并丢弃未保存的更改？"
+ },
+ {
+  "en": "Reloading file",
+  "zh-CN": "正在重新加载文件"
+ },
+ {
+  "en": "Replace the saved file with your edits",
+  "zh-CN": "用你的编辑替换已保存的文件"
+ },
+ {
+  "en": "Resize the file tree",
+  "zh-CN": "调整文件树大小"
+ },
+ {
+  "en": "Resolve the file conflict below",
+  "zh-CN": "请解决下方的文件冲突"
+ },
+ {
+  "en": "Save failed",
+  "zh-CN": "保存失败"
+ },
+ {
+  "en": "Save my edits",
+  "zh-CN": "保存我的编辑"
+ },
+ {
+  "en": "Show in files",
+  "zh-CN": "在文件中显示"
+ },
+ {
+  "en": "This file is not text",
+  "zh-CN": "此文件不是文本文件"
+ },
+ {
+  "en": "Hide from",
+  "zh-CN": "隐藏自"
+ },
+ {
+  "en": "Icons on the left edge",
+  "zh-CN": "左边缘的图标"
+ },
+ {
+  "en": "Labeled rows above the thread list",
+  "zh-CN": "对话列表上方的带标签行"
+ },
+ {
+  "en": "Rail",
+  "zh-CN": "侧轨"
+ },
+ {
+  "en": "Top list",
+  "zh-CN": "顶部列表"
+ },
+ {
+  "en": "Failed to load PDF:",
+  "zh-CN": "无法加载 PDF："
+ },
+ {
+  "en": "Loading PDF…",
+  "zh-CN": "正在加载 PDF…"
+ },
+ {
+  "en": "PDF viewer",
+  "zh-CN": "PDF 查看器"
+ },
+ {
+  "en": "Rendering PDF…",
+  "zh-CN": "正在渲染 PDF…"
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "zh-CN": "浏览器无法打开 PDF 查看器。"
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "zh-CN": "文件响应不是 PDF。"
+ },
+ {
+  "en": "Add to chat",
+  "zh-CN": "添加到聊天"
+ },
+ {
+  "en": "API key",
+  "zh-CN": "API 密钥"
+ },
+ {
+  "en": "Completed",
+  "zh-CN": "已完成"
+ },
+ {
+  "en": "Message actions",
+  "zh-CN": "消息操作"
+ },
+ {
+  "en": "Message metadata",
+  "zh-CN": "消息元数据"
+ },
+ {
+  "en": "Previous",
+  "zh-CN": "上一页"
+ },
+ {
+  "en": "Thread context card",
+  "zh-CN": "对话上下文卡片"
+ },
+ {
+  "en": "Thread row metadata",
+  "zh-CN": "对话行元数据"
+ },
+ {
+  "en": "Uncommitted",
+  "zh-CN": "未提交"
+ },
+ {
+  "en": "Plugin API Tester is active",
+  "zh-CN": "插件 API 测试器已启用"
+ },
+ {
+  "en": "Add title",
+  "zh-CN": "添加标题"
+ },
+ {
+  "en": "Edit title",
+  "zh-CN": "编辑标题"
+ },
+ {
+  "en": "Loading prompts timed out. Try again.",
+  "zh-CN": "加载提示词超时，请重试。"
+ },
+ {
+  "en": "No prompts found",
+  "zh-CN": "未找到提示词"
+ },
+ {
+  "en": "Prompt preview",
+  "zh-CN": "提示词预览"
+ },
+ {
+  "en": "Prompt title",
+  "zh-CN": "提示词标题"
+ },
+ {
+  "en": "Prompts",
+  "zh-CN": "提示词"
+ },
+ {
+  "en": "Prompts…",
+  "zh-CN": "提示词…"
+ },
+ {
+  "en": "Save title",
+  "zh-CN": "保存标题"
+ },
+ {
+  "en": "Search prompts",
+  "zh-CN": "搜索提示词"
+ },
+ {
+  "en": "Search scope",
+  "zh-CN": "搜索范围"
+ },
+ {
+  "en": "Searching prompts",
+  "zh-CN": "正在搜索提示词"
+ },
+ {
+  "en": "Star",
+  "zh-CN": "收藏"
+ },
+ {
+  "en": "Star current draft",
+  "zh-CN": "收藏当前草稿"
+ },
+ {
+  "en": "Star draft",
+  "zh-CN": "收藏草稿"
+ },
+ {
+  "en": "Star prompt",
+  "zh-CN": "收藏提示词"
+ },
+ {
+  "en": "Starred",
+  "zh-CN": "已收藏"
+ },
+ {
+  "en": "Unstar",
+  "zh-CN": "取消收藏"
+ },
+ {
+  "en": "Agent registry",
+  "zh-CN": "智能体注册表"
+ },
+ {
+  "en": "Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread.",
+  "zh-CN": "来自官方 ACP 注册表的智能体。添加后，它会成为对话输入框中的一个提供商；它在承载对话的机器上通过 npx 或 uvx 运行。"
+ },
+ {
+  "en": "Loading the registry…",
+  "zh-CN": "正在加载注册表…"
+ },
+ {
+  "en": "Manual install",
+  "zh-CN": "手动安装"
+ },
+ {
+  "en": "No agent matches that search.",
+  "zh-CN": "没有符合该搜索条件的智能体。"
+ },
+ {
+  "en": "No agents to show.",
+  "zh-CN": "没有可显示的智能体。"
+ },
+ {
+  "en": "Refreshing…",
+  "zh-CN": "正在刷新…"
+ },
+ {
+  "en": "Search agents",
+  "zh-CN": "搜索智能体"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "zh-CN": "仅以可下载的二进制文件形式提供。请自行安装，然后在“自定义智能体”中连同其命令一起添加。"
+ },
+ {
+  "en": "5 hour",
+  "zh-CN": "5 小时"
+ },
+ {
+  "en": "Compacted context",
+  "zh-CN": "已压缩上下文"
+ },
+ {
+  "en": "Compacting context",
+  "zh-CN": "正在压缩上下文"
+ },
+ {
+  "en": "Context compaction failed",
+  "zh-CN": "上下文压缩失败"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "zh-CN": "上下文压缩被中断"
+ },
+ {
+  "en": "Context compaction skipped",
+  "zh-CN": "已跳过上下文压缩"
+ },
+ {
+  "en": "Decline",
+  "zh-CN": "拒绝"
+ },
+ {
+  "en": "Deleted file",
+  "zh-CN": "已删除文件"
+ },
+ {
+  "en": "Deleted files",
+  "zh-CN": "已删除文件"
+ },
+ {
+  "en": "Deleting file",
+  "zh-CN": "正在删除文件"
+ },
+ {
+  "en": "Deleting files",
+  "zh-CN": "正在删除文件"
+ },
+ {
+  "en": "Edited file",
+  "zh-CN": "已编辑文件"
+ },
+ {
+  "en": "Edited files",
+  "zh-CN": "已编辑文件"
+ },
+ {
+  "en": "Editing file",
+  "zh-CN": "正在编辑文件"
+ },
+ {
+  "en": "Editing files",
+  "zh-CN": "正在编辑文件"
+ },
+ {
+  "en": "Fetched",
+  "zh-CN": "已获取"
+ },
+ {
+  "en": "Fetched page",
+  "zh-CN": "已获取页面"
+ },
+ {
+  "en": "Fetching",
+  "zh-CN": "正在获取"
+ },
+ {
+  "en": "Fetching page",
+  "zh-CN": "正在获取页面"
+ },
+ {
+  "en": "Finding files",
+  "zh-CN": "正在查找文件"
+ },
+ {
+  "en": "Found files",
+  "zh-CN": "已找到文件"
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "zh-CN": "grok usage 输出了意外的结果。"
+ },
+ {
+  "en": "Monthly",
+  "zh-CN": "每月"
+ },
+ {
+  "en": "Moved file",
+  "zh-CN": "已移动文件"
+ },
+ {
+  "en": "Moving file",
+  "zh-CN": "正在移动文件"
+ },
+ {
+  "en": "No",
+  "zh-CN": "否"
+ },
+ {
+  "en": "Other",
+  "zh-CN": "其他"
+ },
+ {
+  "en": "Pay as you go",
+  "zh-CN": "按量付费"
+ },
+ {
+  "en": "Plan usage",
+  "zh-CN": "套餐用量"
+ },
+ {
+  "en": "Provider error",
+  "zh-CN": "提供商错误"
+ },
+ {
+  "en": "Ran command",
+  "zh-CN": "已运行命令"
+ },
+ {
+  "en": "Ran tool",
+  "zh-CN": "已运行工具"
+ },
+ {
+  "en": "Read file",
+  "zh-CN": "已读取文件"
+ },
+ {
+  "en": "Reading file",
+  "zh-CN": "正在读取文件"
+ },
+ {
+  "en": "Running command",
+  "zh-CN": "正在运行命令"
+ },
+ {
+  "en": "Running subagent",
+  "zh-CN": "正在运行子智能体"
+ },
+ {
+  "en": "Running tool",
+  "zh-CN": "正在运行工具"
+ },
+ {
+  "en": "Searched",
+  "zh-CN": "已搜索"
+ },
+ {
+  "en": "Searched files",
+  "zh-CN": "已搜索文件"
+ },
+ {
+  "en": "Searching",
+  "zh-CN": "正在搜索"
+ },
+ {
+  "en": "Searching files",
+  "zh-CN": "正在搜索文件"
+ },
+ {
+  "en": "Subagent finished",
+  "zh-CN": "子智能体已完成"
+ },
+ {
+  "en": "Switched mode",
+  "zh-CN": "已切换模式"
+ },
+ {
+  "en": "Switching mode",
+  "zh-CN": "正在切换模式"
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "zh-CN": "ACP 智能体在恢复会话期间退出；会话已在继续之前恢复。"
+ },
+ {
+  "en": "Thinking",
+  "zh-CN": "思考中"
+ },
+ {
+  "en": "Thought",
+  "zh-CN": "已思考"
+ },
+ {
+  "en": "Updated plan",
+  "zh-CN": "已更新计划"
+ },
+ {
+  "en": "Updating plan",
+  "zh-CN": "正在更新计划"
+ },
+ {
+  "en": "Weekly",
+  "zh-CN": "每周"
+ },
+ {
+  "en": "Writing file",
+  "zh-CN": "正在写入文件"
+ },
+ {
+  "en": "Writing files",
+  "zh-CN": "正在写入文件"
+ },
+ {
+  "en": "Wrote file",
+  "zh-CN": "已写入文件"
+ },
+ {
+  "en": "Wrote files",
+  "zh-CN": "已写入文件"
+ },
+ {
+  "en": "Yes",
+  "zh-CN": "是"
+ },
+ {
+  "en": "Custom agents",
+  "zh-CN": "自定义智能体"
+ },
+ {
+  "en": "Fast",
+  "zh-CN": "快速"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "zh-CN": "列出 Agent Client Protocol 注册表中的智能体，并将其作为提供商添加到 bb。添加的智能体在承载对话的机器上通过 npx 或 uvx 运行。"
+ },
+ {
+  "en": "Could not open this link. Try again or decline the request.",
+  "zh-CN": "无法打开此链接。请重试或拒绝该请求。"
+ },
+ {
+  "en": "Could not send this response. Try again or stop the turn.",
+  "zh-CN": "无法发送此回复。请重试或停止本轮次。"
+ },
+ {
+  "en": "Could not stop this turn. Try again.",
+  "zh-CN": "无法停止本轮次，请重试。"
+ },
+ {
+  "en": "Form fields",
+  "zh-CN": "表单字段"
+ },
+ {
+  "en": "Open link again",
+  "zh-CN": "重新打开链接"
+ },
+ {
+  "en": "Retry response",
+  "zh-CN": "重试回复"
+ },
+ {
+  "en": "Sending response…",
+  "zh-CN": "正在发送回复…"
+ },
+ {
+  "en": "Stop turn",
+  "zh-CN": "停止轮次"
+ },
+ {
+  "en": "Submit response",
+  "zh-CN": "提交回复"
+ },
+ {
+  "en": "This request could not be displayed.",
+  "zh-CN": "无法显示此请求。"
+ },
+ {
+  "en": "Background agent finished",
+  "zh-CN": "后台智能体已完成"
+ },
+ {
+  "en": "Background command finished",
+  "zh-CN": "后台命令已完成"
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "zh-CN": "Claude Artifacts 设置已更改"
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "zh-CN": "Claude Code 1M 上下文设置已更改"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "zh-CN": "Claude Code 无法读取此账号的套餐用量。"
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "zh-CN": "Claude Code 权限已更改"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "zh-CN": "Claude Code 子智能体设置已更改"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "zh-CN": "Claude Code 可写文件夹已更改"
+ }
+]

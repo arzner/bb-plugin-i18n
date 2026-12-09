@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "zh-CN": "此 bb 已保存配对，但 getbb.app 尚未返回你的账号。"
+ },
+ {
+  "en": "This bb stays signed in to your bb account. Turn remote access on to reach it again",
+  "zh-CN": "此 bb 仍登录着你的 bb 账号。开启远程访问即可再次访问它"
+ },
+ {
+  "en": "This bb will live at",
+  "zh-CN": "此 bb 的地址将是"
+ },
+ {
+  "en": "This becomes your bb&rsquo;s permanent URL. Lowercase letters, numbers, and dashes.",
+  "zh-CN": "这将成为你的 bb 的永久 URL。仅限小写字母、数字和短横线。"
+ },
+ {
+  "en": "This code works once.",
+  "zh-CN": "此代码只能使用一次。"
+ },
+ {
+  "en": "This connection method is not installed. Choose another method above.",
+  "zh-CN": "此连接方式未安装，请在上方选择其他方式。"
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "zh-CN": "这会删除该账号的机密文件。当池中没有其他可用账号时，对话将回退到其机器的登录。"
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "zh-CN": "此差异因显示需要已被截断。"
+ },
+ {
+  "en": "This environment has been archived.",
+  "zh-CN": "此环境已归档。"
+ },
+ {
+  "en": "This environment is being archived.",
+  "zh-CN": "此环境正在归档。"
+ },
+ {
+  "en": "This finding is no longer open.",
+  "zh-CN": "此发现已不再待处理。"
+ },
+ {
+  "en": "This key is written in models.json. Replace it with a reference?",
+  "zh-CN": "此密钥直接写在 models.json 中。要替换为引用吗？"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers to avoid duplicate or conflicting stores.",
+  "zh-CN": "此插件会在提供商之间共享记忆。建议在“设置 → 提供商”中停用提供商自带的记忆，以免出现重复或冲突的存储。"
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers.",
+  "zh-CN": "此插件会在提供商之间共享记忆。建议在“设置 → 提供商”中停用提供商自带的记忆。"
+ },
+ {
+  "en": "This plugin version isn't compatible with your version of bb.",
+  "zh-CN": "此插件版本与你的 bb 版本不兼容。"
+ },
+ {
+  "en": "This policy covers three separate things. You can use the first one alone.",
+  "zh-CN": "本政策涵盖三件不同的事，你可以只使用第一项。"
+ },
+ {
+  "en": "This thread is a side chat of",
+  "zh-CN": "此对话是以下对话的侧边对话："
+ },
+ {
+  "en": "This website",
+  "zh-CN": "本网站"
+ },
+ {
+  "en": "Thread Archived",
+  "zh-CN": "对话已归档"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "zh-CN": "对话详情：项目工作副本"
+ },
+ {
+  "en": "Thread integration",
+  "zh-CN": "对话集成"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "zh-CN": "对话已中断，因为主机守护进程已断开"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected (error)",
+  "zh-CN": "对话已中断，因为主机守护进程已断开（error）"
+ },
+ {
+  "en": "Thread list plugin crashed",
+  "zh-CN": "对话列表插件崩溃"
+ },
+ {
+  "en": "Thread rollback failed",
+  "zh-CN": "对话回滚失败"
+ },
+ {
+  "en": "Thread search results",
+  "zh-CN": "对话搜索结果"
+ },
+ {
+  "en": "Thread storage file tree",
+  "zh-CN": "对话存储文件树"
+ },
+ {
+  "en": "Thread storage path is not available yet.",
+  "zh-CN": "对话存储路径暂不可用。"
+ },
+ {
+  "en": "Thread timeline sender metadata context is missing",
+  "zh-CN": "缺少对话时间线发送者元数据上下文"
+ },
+ {
+  "en": "Threads in this section will move back to Unorganized.",
+  "zh-CN": "此分区中的对话将移回“未整理”。"
+ },
+ {
+  "en": "Tick at least one model",
+  "zh-CN": "请至少勾选一个模型"
+ },
+ {
+  "en": "Timeline windowing",
+  "zh-CN": "时间线窗口化"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "zh-CN": "工具执行被中断"
+ },
+ {
+  "en": "Top list (built-in)",
+  "zh-CN": "顶部列表（内置）"
+ },
+ {
+  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
+  "zh-CN": "在主页上显示最需要你处理的对话：错误、待输入、未读的已完成轮次。"
+ },
+ {
+  "en": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
+  "zh-CN": "使用精心整理的离线词典将 bb 界面翻译为俄语和德语。消息、代码和输入框保持不变。"
+ },
+ {
+  "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+  "zh-CN": "bb 界面文字的翻译。原地切换，无需重新加载窗口。"
+ },
+ {
+  "en": "Triage flaky integration tests",
+  "zh-CN": "分诊不稳定的集成测试"
+ },
+ {
+  "en": "Triage the Sentry spike",
+  "zh-CN": "分诊 Sentry 激增"
+ },
+ {
+  "en": "Triage the Sentry spike on checkout.",
+  "zh-CN": "分诊 checkout 上的 Sentry 激增。"
+ },
+ {
+  "en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+  "zh-CN": "把一个你无法完全回答的决策变成一份问卷，交给别人填写。"
+ },
+ {
+  "en": "Turn bb into …",
+  "zh-CN": "把 bb 变成 …"
+ },
+ {
+  "en": "Turn finished — reply needed",
+  "zh-CN": "轮次已结束 — 需要回复"
+ },
+ {
+  "en": "Turn is not steerable",
+  "zh-CN": "此轮次无法引导"
+ },
+ {
+  "en": "Turn off remote access?",
+  "zh-CN": "关闭远程访问？"
+ },
+ {
+  "en": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+  "zh-CN": "将当前对话整理成规格说明并发布到项目的问题跟踪器：不做访谈，只综合你们已讨论的内容。"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "zh-CN": "关闭后，此 bb 仍保持登录你的 bb 账号。"
+ },
+ {
+  "en": "Turning off…",
+  "zh-CN": "正在关闭…"
+ },
+ {
+  "en": "Two more inputs could reuse this. Noted it on LIN-482.",
+  "zh-CN": "另外两个输入也可以复用它，已在 LIN-482 中记录。"
+ },
+ {
+  "en": "Type to search threads.",
+  "zh-CN": "输入以搜索对话。"
+ },
+ {
+  "en": "Unavailable method",
+  "zh-CN": "不可用的方式"
+ },
+ {
+  "en": "Unavailable microphone",
+  "zh-CN": "不可用的麦克风"
+ },
+ {
+  "en": "Uncommitted changes",
+  "zh-CN": "未提交的更改"
+ },
+ {
+  "en": "Unified",
+  "zh-CN": "统一"
+ },
+ {
+  "en": "Uninstall ACP providers",
+  "zh-CN": "卸载 ACP 提供商"
+ },
+ {
+  "en": "Uninstall Advisor",
+  "zh-CN": "卸载 Advisor"
+ },
+ {
+  "en": "Uninstall Agent Proxy",
+  "zh-CN": "卸载 Agent Proxy"
+ },
+ {
+  "en": "Uninstall Ask User Question",
+  "zh-CN": "卸载“向用户提问”"
+ },
+ {
+  "en": "Uninstall Automations",
+  "zh-CN": "卸载“自动化”"
+ },
+ {
+  "en": "Uninstall Claude Code provider",
+  "zh-CN": "卸载“Claude Code 提供商”"
+ },
+ {
+  "en": "Uninstall Codex provider",
+  "zh-CN": "卸载“Codex 提供商”"
+ },
+ {
+  "en": "Uninstall Custom instructions",
+  "zh-CN": "卸载“自定义指令”"
+ },
+ {
+  "en": "Uninstall Dispatch",
+  "zh-CN": "卸载 Dispatch"
+ },
+ {
+  "en": "Uninstall Handoff",
+  "zh-CN": "卸载“交接”"
+ },
+ {
+  "en": "Uninstall Headroom",
+  "zh-CN": "卸载 Headroom"
+ },
+ {
+  "en": "Uninstall Inline visualizations",
+  "zh-CN": "卸载“内联可视化”"
+ },
+ {
+  "en": "Uninstall Keep Awake",
+  "zh-CN": "卸载“保持唤醒”"
+ },
+ {
+  "en": "Uninstall Lanes",
+  "zh-CN": "卸载 Lanes"
+ },
+ {
+  "en": "Uninstall Memory",
+  "zh-CN": "卸载“记忆”"
+ },
+ {
+  "en": "Uninstall Pi provider",
+  "zh-CN": "卸载“Pi 提供商”"
+ },
+ {
+  "en": "Uninstall Provider retry",
+  "zh-CN": "卸载“提供商重试”"
+ },
+ {
+  "en": "Uninstall Remote access",
+  "zh-CN": "卸载“远程访问”"
+ },
+ {
+  "en": "Uninstall Secrets",
+  "zh-CN": "卸载“机密”"
+ },
+ {
+  "en": "Uninstall Side chat",
+  "zh-CN": "卸载“侧边对话”"
+ },
+ {
+  "en": "Uninstall Tasks",
+  "zh-CN": "卸载“任务”"
+ },
+ {
+  "en": "Uninstall Workflows",
+  "zh-CN": "卸载“工作流”"
+ },
+ {
+  "en": "unknown reason",
+  "zh-CN": "未知原因"
+ },
+ {
+  "en": "Unread",
+  "zh-CN": "未读"
+ },
+ {
+  "en": "Untracked",
+  "zh-CN": "未跟踪"
+ },
+ {
+  "en": "Update bb to load a compatible bundled plugin.",
+  "zh-CN": "请更新 bb 以加载兼容的内置插件。"
+ },
+ {
+  "en": "Update check incomplete",
+  "zh-CN": "更新检查不完整"
+ },
+ {
+  "en": "Update x.y.z",
+  "zh-CN": "更新到 x.y.z"
+ },
+ {
+  "en": "Updates settings",
+  "zh-CN": "更新设置"
+ },
+ {
+  "en": "Uploading image.png",
+  "zh-CN": "正在上传 image.png"
+ },
+ {
+  "en": "Usability",
+  "zh-CN": "易用性"
+ },
+ {
+  "en": "Usage limit",
+  "zh-CN": "用量限额"
+ },
+ {
+  "en": "Usage limits machine",
+  "zh-CN": "用量限额所用机器"
+ },
+ {
+  "en": "Usage refreshed",
+  "zh-CN": "用量已刷新"
+ },
+ {
+  "en": "Usage Tracker plugin details",
+  "zh-CN": "Usage Tracker 插件详情"
+ },
+ {
+  "en": "Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
+  "zh-CN": "以俄语或德语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。"
+ },
+ {
+  "en": "Use branch name",
+  "zh-CN": "使用分支名"
+ },
+ {
+  "en": "Use Command, Control, or Alt with a key, or a function key",
+  "zh-CN": "使用 Command、Control 或 Alt 加一个按键，或使用功能键"
+ },
+ {
+  "en": "Use Enter to steer the current run and Command+Enter to queue a follow-up.",
+  "zh-CN": "按 Enter 引导当前运行，按 Command+Enter 排队追问。"
+ },
+ {
+  "en": "Use template",
+  "zh-CN": "使用模板"
+ },
+ {
+  "en": "Use the collapsed sidebar list",
+  "zh-CN": "使用折叠的侧边栏列表"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "zh-CN": "使用父级 Account Pooler"
+ },
+ {
+  "en": "Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work.",
+  "zh-CN": "使用你自己的域名或共享网络中的地址。你的设备必须能够访问此地址；localhost 无法使用。"
+ },
+ {
+  "en": "Used by builders at",
+  "zh-CN": "使用者来自"
+ },
+ {
+  "en": "User decided",
+  "zh-CN": "用户已决定"
+ },
+ {
+  "en": "User messages",
+  "zh-CN": "用户消息"
+ },
+ {
+  "en": "using a terminal?",
+  "zh-CN": "想用终端？"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "zh-CN": "正在使用父级 Account Pooler"
+ },
+ {
+  "en": "Variable",
+  "zh-CN": "变量"
+ },
+ {
+  "en": "Verifying the debounce once more.",
+  "zh-CN": "再次验证防抖。"
+ },
+ {
+  "en": "View details for grilling",
+  "zh-CN": "查看 grilling 的详情"
+ },
+ {
+  "en": "View details for handoff",
+  "zh-CN": "查看 handoff 的详情"
+ },
+ {
+  "en": "View details for implement",
+  "zh-CN": "查看 implement 的详情"
+ },
+ {
+  "en": "View details for prototype",
+  "zh-CN": "查看 prototype 的详情"
+ },
+ {
+  "en": "View details for research",
+  "zh-CN": "查看 research 的详情"
+ },
+ {
+  "en": "View details for tdd",
+  "zh-CN": "查看 tdd 的详情"
+ },
+ {
+  "en": "View details for teach",
+  "zh-CN": "查看 teach 的详情"
+ },
+ {
+  "en": "View details for triage",
+  "zh-CN": "查看 triage 的详情"
+ },
+ {
+  "en": "View details for wayfinder",
+  "zh-CN": "查看 wayfinder 的详情"
+ },
+ {
+  "en": "View details for wizard",
+  "zh-CN": "查看 wizard 的详情"
+ },
+ {
+  "en": "View on X",
+  "zh-CN": "在 X 上查看"
+ },
+ {
+  "en": "View review",
+  "zh-CN": "查看审阅"
+ },
+ {
+  "en": "View the source →",
+  "zh-CN": "查看源代码 →"
+ },
+ {
+  "en": "Viewed files",
+  "zh-CN": "已查看的文件"
+ },
+ {
+  "en": "Viewed image:",
+  "zh-CN": "已查看图片："
+ },
+ {
+  "en": "Viewing image:",
+  "zh-CN": "正在查看图片："
+ },
+ {
+  "en": "Voice transcription returned an empty result.",
+  "zh-CN": "语音转写返回了空结果。"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "zh-CN": "语音转写已取消"
+ },
+ {
+  "en": "Wait a moment, then reload the plugin.",
+  "zh-CN": "请稍候，然后重新加载插件。"
+ },
+ {
+  "en": "Waiting for a bb account sign-in",
+  "zh-CN": "正在等待登录 bb 账号"
+ },
+ {
+  "en": "Waiting for completed turn",
+  "zh-CN": "正在等待轮次完成"
+ },
+ {
+  "en": "Waiting for host to reconnect...",
+  "zh-CN": "正在等待主机重新连接…"
+ },
+ {
+  "en": "Waiting for it to connect… this dialog closes itself.",
+  "zh-CN": "正在等待连接… 此对话框会自动关闭。"
+ },
+ {
+  "en": "Waiting for it to connect… this page updates automatically.",
+  "zh-CN": "正在等待连接… 此页面会自动更新。"
+ },
+ {
+  "en": "Waiting for reconnection",
+  "zh-CN": "正在等待重新连接"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "zh-CN": "正在等待你授权… 剩余有效期"
+ },
+ {
+  "en": "Walk through agent detection and adding projects again.",
+  "zh-CN": "重新进行智能体检测和项目添加。"
+ },
+ {
+  "en": "We do not read, store, or train on your prompts, your code, or your agent conversations.",
+  "zh-CN": "我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。"
+ },
+ {
+  "en": "We do not sell your data.",
+  "zh-CN": "我们不会出售你的数据。"
+ },
+ {
+  "en": "We do not share it with advertisers.",
+  "zh-CN": "我们不会与广告商共享这些数据。"
+ },
+ {
+  "en": "We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository.",
+  "zh-CN": "产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。"
+ },
+ {
+  "en": "We'll show the next bb release here.",
+  "zh-CN": "下一个 bb 版本将显示在这里。"
+ },
+ {
+  "en": "Web Push Notify",
+  "zh-CN": "Web Push Notify"
+ },
+ {
+  "en": "Web Push Notify settings",
+  "zh-CN": "Web Push Notify 设置"
+ },
+ {
+  "en": "What bb collects, what stays on your own machines, and what bb connect can see.",
+  "zh-CN": "bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。"
+ },
+ {
+  "en": "What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects.",
+  "zh-CN": "bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。"
+ },
+ {
+  "en": "What the relay can see.",
+  "zh-CN": "中继能看到什么。"
+ },
+ {
+  "en": "What we do not do",
+  "zh-CN": "我们不做的事"
+ },
+ {
+  "en": "What's new",
+  "zh-CN": "新功能"
+ },
+ {
+  "en": "When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop.",
+  "zh-CN": "当机器与服务器的连接中断不到 30 秒时，它会从中断处继续，而不是从头重新连接，因此其终端和正在进行的请求会继续运行。从下一次中断开始生效。"
+ },
+ {
+  "en": "When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible.",
+  "zh-CN": "轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。"
+ },
+ {
+  "en": "When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider.",
+  "zh-CN": "打开一个在你离开期间已完成轮次的对话时，将“新”分隔线放在该轮次最终助手消息（或结束该轮次的错误）之前，而不是第一个工具调用之前。该轮次的工作内容保留在分隔线上方。"
+ },
+ {
+  "en": "When you sign in to bb connect, we store:",
+  "zh-CN": "当你登录 bb connect 时，我们会存储："
+ },
+ {
+  "en": "Where the API key lives",
+  "zh-CN": "API 密钥存放位置"
+ },
+ {
+  "en": "Where the key should live from now on",
+  "zh-CN": "今后密钥应存放的位置"
+ },
+ {
+  "en": "Where this project lives on each machine. A machine needs a checkout before it can run threads for this project.",
+  "zh-CN": "此项目在每台机器上的位置。机器需要有工作副本才能运行此项目的对话。"
+ },
+ {
+  "en": "Windows (via WSL), Linux & remote machines",
+  "zh-CN": "Windows（通过 WSL）、Linux 和远程机器"
+ },
+ {
+  "en": "Wire up the tasks CLI",
+  "zh-CN": "接入 tasks CLI"
+ },
+ {
+  "en": "Won't fix",
+  "zh-CN": "不予修复"
+ },
+ {
+  "en": "Work › Q3",
+  "zh-CN": "工作 › Q3"
+ },
+ {
+  "en": "Work in checkout",
+  "zh-CN": "在工作副本中工作"
+ },
+ {
+  "en": "Work locally",
+  "zh-CN": "本地工作"
+ },
+ {
+  "en": "Work on host",
+  "zh-CN": "在主机上工作"
+ },
+ {
+  "en": "Work remotely",
+  "zh-CN": "远程工作"
+ },
+ {
+  "en": "Worked for …",
+  "zh-CN": "已工作 …"
+ },
+ {
+  "en": "Worked for (8m 14s)",
+  "zh-CN": "已工作（8m 14s）"
+ },
+ {
+  "en": "Worked for...",
+  "zh-CN": "已工作…"
+ },
+ {
+  "en": "Worker thread",
+  "zh-CN": "工作对话"
+ },
+ {
+  "en": "Workflows settings",
+  "zh-CN": "“工作流”设置"
+ },
+ {
+  "en": "Working directory unavailable",
+  "zh-CN": "工作目录不可用"
+ },
+ {
+  "en": "Working tree",
+  "zh-CN": "工作目录"
+ },
+ {
+  "en": "Working with agents",
+  "zh-CN": "与智能体协作"
+ },
+ {
+  "en": "Works with",
+  "zh-CN": "兼容"
+ },
+ {
+  "en": "Workspace and navigation",
+  "zh-CN": "工作区与导航"
+ },
+ {
+  "en": "Workspace cleaning up",
+  "zh-CN": "工作区正在清理"
+ },
+ {
+  "en": "Workspace is being cleaned up.",
+  "zh-CN": "工作区正在清理。"
+ },
+ {
+  "en": "Workspace not found.",
+  "zh-CN": "未找到工作区。"
+ },
+ {
+  "en": "Worktree actions",
+  "zh-CN": "工作树操作"
+ },
+ {
+  "en": "Worktree Setup",
+  "zh-CN": "Worktree Setup"
+ },
+ {
+  "en": "Worktree Setup settings",
+  "zh-CN": "Worktree Setup 设置"
+ },
+ {
+  "en": "Wrap diff lines",
+  "zh-CN": "差异自动换行"
+ },
+ {
+  "en": "Wrap long lines",
+  "zh-CN": "长行自动换行"
+ },
+ {
+  "en": "Write it back",
+  "zh-CN": "写回"
+ },
+ {
+  "en": "Write release notes",
+  "zh-CN": "撰写发布说明"
+ },
+ {
+  "en": "Write to",
+  "zh-CN": "写入到"
+ },
+ {
+  "en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+  "zh-CN": "为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。"
+ },
+ {
+  "en": "Written in models.json",
+  "zh-CN": "写在 models.json 中"
+ },
+ {
+  "en": "Wrote",
+  "zh-CN": "已写入"
+ },
+ {
+  "en": "Wrote a failing test",
+  "zh-CN": "已编写一个失败的测试"
+ },
+ {
+  "en": "wrote plugin: tasks",
+  "zh-CN": "已编写插件：tasks"
+ },
+ {
+  "en": "You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately.",
+  "zh-CN": "你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。"
+ },
+ {
+  "en": "You decided not to fix it",
+  "zh-CN": "你决定不修复"
+ },
+ {
+  "en": "You dismissed it",
+  "zh-CN": "你已忽略"
+ },
+ {
+  "en": "You marked it fixed",
+  "zh-CN": "你已标记为已修复"
+ },
+ {
+  "en": "You said it isn't an issue",
+  "zh-CN": "你表示这不是问题"
+ },
+ {
+  "en": "You're all caught up",
+  "zh-CN": "你已处理完所有事项"
+ },
+ {
+  "en": "You've already claimed an address on this account.",
+  "zh-CN": "你已在此账号上认领了一个地址。"
+ },
+ {
+  "en": "You&rsquo;re on the list. We&rsquo;ll be in touch.",
+  "zh-CN": "你已加入名单，我们会与你联系。"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "zh-CN": "你的 bb 将可以再次通过以下地址访问："
+ },
+ {
+  "en": "Your bb will live at",
+  "zh-CN": "你的 bb 的地址将是"
+ },
+ {
+  "en": "Your bb, reachable anywhere",
+  "zh-CN": "你的 bb，随处可达"
+ },
+ {
+  "en": "Your bbs",
+  "zh-CN": "你的 bb"
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "zh-CN": "你的浏览器阻止了复制。代码已选中，请手动复制。"
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "zh-CN": "你的浏览器阻止了复制。URL 已选中，请手动复制。"
+ },
+ {
+  "en": "Your GitHub account details: name, email address, GitHub login, and avatar URL.",
+  "zh-CN": "你的 GitHub 账号信息：姓名、电子邮件地址、GitHub 登录名和头像 URL。"
+ },
+ {
+  "en": "Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself.",
+  "zh-CN": "你的用户名，以及你注册的每台机器和服务器的记录：名称、子域名和凭据的哈希值。我们不会存储凭据本身。"
+ },
+ {
+  "en": "Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page.",
+  "zh-CN": "在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "zh-CN": "新机器需要通过网络访问此服务器。请为它至少设置一条路由。"
+ },
+ {
+  "en": "Add",
+  "zh-CN": "添加"
+ },
+ {
+  "en": "Add a machine",
+  "zh-CN": "添加机器"
+ },
+ {
+  "en": "Add a route",
+  "zh-CN": "添加路由"
+ },
+ {
+  "en": "Add address",
+  "zh-CN": "添加地址"
+ },
+ {
+  "en": "Address copied",
+  "zh-CN": "地址已复制"
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "zh-CN": "此网络中的任何人都可以使用 bb；请只在你信任的网络中添加。"
+ },
+ {
+  "en": "Cancel",
+  "zh-CN": "取消"
+ },
+ {
+  "en": "Change routes",
+  "zh-CN": "更改路由"
+ },
+ {
+  "en": "Check",
+  "zh-CN": "检查"
+ },
+ {
+  "en": "Checking machine access…",
+  "zh-CN": "正在检查机器访问…"
+ },
+ {
+  "en": "Command expired",
+  "zh-CN": "命令已过期"
+ },
+ {
+  "en": "Command expires in",
+  "zh-CN": "命令过期时间"
+ },
+ {
+  "en": "Command used",
+  "zh-CN": "已使用的命令"
+ },
+ {
+  "en": "Complete",
+  "zh-CN": "完成"
+ },
+ {
+  "en": "Connect your phone",
+  "zh-CN": "连接你的手机"
+ },
+ {
+  "en": "Copied",
+  "zh-CN": "已复制"
+ },
+ {
+  "en": "Copy",
+  "zh-CN": "复制"
+ },
+ {
+  "en": "Copy code",
+  "zh-CN": "复制代码"
+ },
+ {
+  "en": "Copy command",
+  "zh-CN": "复制命令"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "zh-CN": "无法检查机器是否能访问此服务器。"
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "zh-CN": "无法准备注册命令。"
+ },
+ {
+  "en": "Couldn't save the address.",
+  "zh-CN": "无法保存地址。"
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "zh-CN": "设备会从上到下依次尝试。拖动以重新排序。"
+ },
+ {
+  "en": "Edit address",
+  "zh-CN": "编辑地址"
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "zh-CN": "请输入不含凭据的有效 HTTP 或 HTTPS URL"
+ },
+ {
+  "en": "Expires in",
+  "zh-CN": "过期时间"
+ },
+ {
+  "en": "Fix",
+  "zh-CN": "修复"
+ },
+ {
+  "en": "Generate a new command",
+  "zh-CN": "生成新命令"
+ },
+ {
+  "en": "Get a new command",
+  "zh-CN": "获取新命令"
+ },
+ {
+  "en": "How devices reach this server",
+  "zh-CN": "设备如何访问此服务器"
+ },
+ {
+  "en": "Loading connection settings…",
+  "zh-CN": "正在加载连接设置…"
+ },
+ {
+  "en": "Machine operating system",
+  "zh-CN": "机器操作系统"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "zh-CN": "机器设置已取消"
+ },
+ {
+  "en": "Machine setup closed",
+  "zh-CN": "机器设置已关闭"
+ },
+ {
+  "en": "macOS or Linux",
+  "zh-CN": "macOS 或 Linux"
+ },
+ {
+  "en": "Manual",
+  "zh-CN": "手动"
+ },
+ {
+  "en": "New manual address",
+  "zh-CN": "新的手动地址"
+ },
+ {
+  "en": "On the other machine, run:",
+  "zh-CN": "在另一台机器上运行："
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "zh-CN": "目前只有这台计算机可以访问 bb。添加一条路由，让其他机器和你的手机可以连接。"
+ },
+ {
+  "en": "Open machine",
+  "zh-CN": "打开机器"
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "zh-CN": "其他机器和你的手机通过这些路由连接到 bb。"
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "zh-CN": "其他机器无法访问 localhost。请使用域名或共享网络地址。"
+ },
+ {
+  "en": "Paste the code here",
+  "zh-CN": "在此粘贴代码"
+ },
+ {
+  "en": "Preparing a command…",
+  "zh-CN": "正在准备命令…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "zh-CN": "正在准备注册命令…"
+ },
+ {
+  "en": "Ready routes",
+  "zh-CN": "可用路由"
+ },
+ {
+  "en": "Routes",
+  "zh-CN": "路由"
+ },
+ {
+  "en": "Routes to add",
+  "zh-CN": "要添加的路由"
+ },
+ {
+  "en": "Run in PowerShell",
+  "zh-CN": "在 PowerShell 中运行"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "zh-CN": "在要添加的机器上运行此命令。它会安装 bb 并使该机器保持与此服务器的连接。"
+ },
+ {
+  "en": "Save",
+  "zh-CN": "保存"
+ },
+ {
+  "en": "Saving…",
+  "zh-CN": "正在保存…"
+ },
+ {
+  "en": "Server address",
+  "zh-CN": "服务器地址"
+ },
+ {
+  "en": "Set up",
+  "zh-CN": "设置"
+ },
+ {
+  "en": "Set up machine access",
+  "zh-CN": "设置机器访问"
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "zh-CN": "新机器将连接到你的 bb 服务器。请保持服务器所在机器开机，以便新机器持续工作。"
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "zh-CN": "此服务器已在所有网络上监听，因此这里的设备现在就可以访问它。"
+ },
+ {
+  "en": "Try again",
+  "zh-CN": "重试"
+ },
+ {
+  "en": "Waiting for it to connect…",
+  "zh-CN": "正在等待连接…"
+ },
+ {
+  "en": "Waiting for the machine to connect…",
+  "zh-CN": "正在等待机器连接…"
+ },
+ {
+  "en": "Your devices must be able to reach this address; localhost won’t work.",
+  "zh-CN": "你的设备必须能够访问此地址；localhost 无法使用。"
+ },
+ {
+  "en": "Your phone reaches bb over the same routes as your machines.",
+  "zh-CN": "你的手机通过与机器相同的路由访问 bb。"
+ },
+ {
+  "en": "Failed to open file externally",
+  "zh-CN": "无法在外部打开文件"
+ },
+ {
+  "en": "The file target is not available on its declared host.",
+  "zh-CN": "文件目标在其声明的主机上不可用。"
+ },
+ {
+  "en": "Always allow",
+  "zh-CN": "始终允许"
+ },
+ {
+  "en": "Open",
+  "zh-CN": "打开"
+ },
+ {
+  "en": "This will open an application on this device.",
+  "zh-CN": "这将在此设备上打开一个应用程序。"
+ },
+ {
+  "en": "Load full file",
+  "zh-CN": "加载完整文件"
+ },
+ {
+  "en": "Address and search bar",
+  "zh-CN": "地址和搜索栏"
+ },
+ {
+  "en": "bb couldn't reconnect. Try again in a moment.",
+  "zh-CN": "bb 无法重新连接，请稍后重试。"
+ },
+ {
+  "en": "Browser navigation",
+  "zh-CN": "浏览器导航"
+ },
+ {
+  "en": "Browser tabs need the desktop app",
+  "zh-CN": "浏览器标签页需要桌面应用"
+ },
+ {
+  "en": "Can't reach this tab",
+  "zh-CN": "无法访问此标签页"
+ },
+ {
+  "en": "Clear",
+  "zh-CN": "清除"
+ },
+ {
+  "en": "Clear recently visited",
+  "zh-CN": "清除最近访问"
+ },
+ {
+  "en": "Close find bar",
+  "zh-CN": "关闭查找栏"
+ },
+ {
+  "en": "Connection not secure",
+  "zh-CN": "连接不安全"
+ },
+ {
+  "en": "Copy link",
+  "zh-CN": "复制链接"
+ },
+ {
+  "en": "Enter a URL",
+  "zh-CN": "输入 URL"
+ },
+ {
+  "en": "Find in page",
+  "zh-CN": "在页面中查找"
+ },
+ {
+  "en": "Go back",
+  "zh-CN": "后退"
+ },
+ {
+  "en": "Go forward",
+  "zh-CN": "前进"
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "zh-CN": "它是在另一台计算机上的 bb 中打开的。"
+ },
+ {
+  "en": "Link copied",
+  "zh-CN": "链接已复制"
+ },
+ {
+  "en": "Next match",
+  "zh-CN": "下一个匹配项"
+ },
+ {
+  "en": "Open externally",
+  "zh-CN": "在外部打开"
+ },
+ {
+  "en": "Open in browser",
+  "zh-CN": "在浏览器中打开"
+ },
+ {
+  "en": "Open in external browser",
+  "zh-CN": "在外部浏览器中打开"
+ },
+ {
+  "en": "Page blocked",
+  "zh-CN": "页面已被阻止"
+ },
+ {
+  "en": "Page unavailable",
+  "zh-CN": "页面不可用"
+ },
+ {
+  "en": "Previous match",
+  "zh-CN": "上一个匹配项"
+ },
+ {
+  "en": "Recently visited",
+  "zh-CN": "最近访问"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "zh-CN": "正在重新连接此标签页"
+ },
+ {
+  "en": "Reload",
+  "zh-CN": "重新加载"
+ },
+ {
+  "en": "Secure connection",
+  "zh-CN": "安全连接"
+ },
+ {
+  "en": "Server not reachable",
+  "zh-CN": "无法访问服务器"
+ },
+ {
+  "en": "Stop",
+  "zh-CN": "停止"
+ },
+ {
+  "en": "Stop loading",
+  "zh-CN": "停止加载"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "zh-CN": "切换到该窗口以继续浏览。"
+ },
+ {
+  "en": "Take over",
+  "zh-CN": "接管"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "zh-CN": "浏览器无法加载此页面。请尝试重新加载或在外部打开。"
+ },
+ {
+  "en": "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+  "zh-CN": "应用内网页浏览器在 bb 桌面应用中运行。请在桌面应用中打开此对话以浏览网页。"
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "zh-CN": "bb 重新连接后，此标签页会再次打开。"
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "zh-CN": "此标签页已在另一个 bb 窗口中打开"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "zh-CN": "此标签页已在 bb 桌面应用中打开。"
+ },
+ {
+  "en": "This tab is open on another computer",
+  "zh-CN": "此标签页已在另一台计算机上打开"
+ },
+ {
+  "en": "Actions",
+  "zh-CN": "操作"
+ },
+ {
+  "en": "Commands",
+  "zh-CN": "命令"
+ },
+ {
+  "en": "No matching commands",
+  "zh-CN": "没有匹配的命令"
+ },
+ {
+  "en": "Opens a search view",
+  "zh-CN": "打开搜索视图"
+ },
+ {
+  "en": "Plugin pages",
+  "zh-CN": "插件页面"
+ },
+ {
+  "en": "Plugin settings",
+  "zh-CN": "插件设置"
+ },
+ {
+  "en": "Plugins",
+  "zh-CN": "插件"
+ },
+ {
+  "en": "Servers",
+  "zh-CN": "服务器"
+ },
+ {
+  "en": "Settings",
+  "zh-CN": "设置"
+ },
+ {
+  "en": "Threads",
+  "zh-CN": "对话"
+ },
+ {
+  "en": "BB preview",
+  "zh-CN": "BB 预览"
+ },
+ {
+  "en": "Copy file name",
+  "zh-CN": "复制文件名"
+ },
+ {
+  "en": "Copy file path",
+  "zh-CN": "复制文件路径"
+ },
+ {
+  "en": "Failed to copy file name",
+  "zh-CN": "无法复制文件名"
+ },
+ {
+  "en": "Failed to copy file path",
+  "zh-CN": "无法复制文件路径"
+ },
+ {
+  "en": "File name copied",
+  "zh-CN": "文件名已复制"
+ },
+ {
+  "en": "File path copied",
+  "zh-CN": "文件路径已复制"
+ },
+ {
+  "en": "Open in",
+  "zh-CN": "打开方式"
+ },
+ {
+  "en": "Open preview",
+  "zh-CN": "打开预览"
+ },
+ {
+  "en": "Open with",
+  "zh-CN": "打开方式"
+ },
+ {
+  "en": "Copied to clipboard",
+  "zh-CN": "已复制到剪贴板"
+ },
+ {
+  "en": "Copy CSV",
+  "zh-CN": "复制 CSV"
+ },
+ {
+  "en": "Copy file contents",
+  "zh-CN": "复制文件内容"
+ },
+ {
+  "en": "Copy HTML source",
+  "zh-CN": "复制 HTML 源代码"
+ },
+ {
+  "en": "Copy markdown",
+  "zh-CN": "复制 Markdown"
+ },
+ {
+  "en": "CSV view mode",
+  "zh-CN": "CSV 视图模式"
+ },
+ {
+  "en": "Download",
+  "zh-CN": "下载"
+ },
+ {
+  "en": "Empty file.",
+  "zh-CN": "空文件。"
+ },
+ {
+  "en": "Failed to copy file contents",
+  "zh-CN": "无法复制文件内容"
+ },
+ {
+  "en": "Failed to load file",
+  "zh-CN": "无法加载文件"
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "zh-CN": "无法加载 HTML 预览。"
+ },
+ {
+  "en": "File",
+  "zh-CN": "文件"
+ },
+ {
+  "en": "File actions",
+  "zh-CN": "文件操作"
+ },
+ {
+  "en": "File not found.",
+  "zh-CN": "未找到文件。"
+ },
+ {
+  "en": "HTML view mode",
+  "zh-CN": "HTML 视图模式"
+ },
+ {
+  "en": "Loading preview…",
+  "zh-CN": "正在加载预览…"
+ },
+ {
+  "en": "Markdown view mode",
+  "zh-CN": "Markdown 视图模式"
+ },
+ {
+  "en": "Open in editor",
+  "zh-CN": "在编辑器中打开"
+ },
+ {
+  "en": "Preview",
+  "zh-CN": "预览"
+ },
+ {
+  "en": "Raw",
+  "zh-CN": "原始"
+ },
+ {
+  "en": "Refresh file",
+  "zh-CN": "刷新文件"
+ },
+ {
+  "en": "Refreshing file",
+  "zh-CN": "正在刷新文件"
+ },
+ {
+  "en": "This file is too large to preview.",
+  "zh-CN": "此文件太大，无法预览。"
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "zh-CN": "无法预览此文件类型。"
+ },
+ {
+  "en": "Image preview",
+  "zh-CN": "图片预览"
+ },
+ {
+  "en": "1 second",
+  "zh-CN": "1 秒"
+ },
+ {
+  "en": "1 thread",
+  "zh-CN": "1 个对话"
+ },
+ {
+  "en": "1 update available",
+  "zh-CN": "1 个可用更新"
+ },
+ {
+  "en": "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+  "zh-CN": "重新加载是安全的。你的对话保存在服务器上，未发送的草稿会保留在本地。如果再次出现，请打开浏览器控制台，将下面的信息发送给我们。"
+ },
+ {
+  "en": "A section with this name already exists.",
+  "zh-CN": "已存在同名分区。"
+ },
+ {
+  "en": "A service is still stopping.",
+  "zh-CN": "仍有服务正在停止。"
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "zh-CN": "分屏布局最多支持 8 个窗格"
+ },
+ {
+  "en": "A thread cannot be its own parent.",
+  "zh-CN": "对话不能成为自己的父对话。"
+ },
+ {
+  "en": "ACP provider",
+  "zh-CN": "ACP 提供商"
+ },
+ {
+  "en": "Add local path",
+  "zh-CN": "添加本地路径"
+ },
+ {
+  "en": "Add your projects",
+  "zh-CN": "添加你的项目"
+ },
+ {
+  "en": "Add, choose, configure, route, or coordinate who runs a thread.",
+  "zh-CN": "添加、选择、配置、路由或协调由谁运行对话。"
+ },
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "zh-CN": "智能体在你的机器上运行。bb 需要至少安装并登录一个智能体。"
+ },
+ {
+  "en": "All threads are idle; updating shortly",
+  "zh-CN": "所有对话都处于空闲状态；即将更新"
+ },
+ {
+  "en": "Already open — focus pane",
+  "zh-CN": "已打开 — 聚焦窗格"
+ },
+ {
+  "en": "Archive the focused thread.",
+  "zh-CN": "归档当前聚焦的对话。"
+ },
+ {
+  "en": "Archive thread",
+  "zh-CN": "归档对话"
+ },
+ {
+  "en": "Attachment",
+  "zh-CN": "附件"
+ },
+ {
+  "en": "Authentication completed",
+  "zh-CN": "身份验证完成"
+ },
+ {
+  "en": "Authentication failed",
+  "zh-CN": "身份验证失败"
+ },
+ {
+  "en": "Automations",
+  "zh-CN": "自动化"
+ },
+ {
+  "en": "Back to app",
+  "zh-CN": "返回应用"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "zh-CN": "均衡的浅色与深色（Schoonover 配色）"
+ },
+ {
+  "en": "bb hit an error and stopped",
+  "zh-CN": "bb 遇到错误并已停止"
+ },
+ {
+  "en": "bb kept running the version it had before.",
+  "zh-CN": "bb 继续运行之前的版本。"
+ },
+ {
+  "en": "bb update",
+  "zh-CN": "bb 更新"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "zh-CN": "被插件阻止"
+ },
+ {
+  "en": "Breadcrumb",
+  "zh-CN": "面包屑导航"
+ },
+ {
+  "en": "Browse",
+  "zh-CN": "浏览"
+ },
+ {
+  "en": "Browse skills",
+  "zh-CN": "浏览技能"
+ },
+ {
+  "en": "Browse, open, preview, or edit files and document vaults.",
+  "zh-CN": "浏览、打开、预览或编辑文件和文档保管库。"
+ },
+ {
+  "en": "Browser",
+  "zh-CN": "浏览器"
+ },
+ {
+  "en": "Cancel question",
+  "zh-CN": "取消问题"
+ },
+ {
+  "en": "Cancelling installation…",
+  "zh-CN": "正在取消安装…"
+ },
+ {
+  "en": "Canvas 2D context unavailable",
+  "zh-CN": "Canvas 2D 上下文不可用"
+ },
+ {
+  "en": "Change what people see or do inside an open thread.",
+  "zh-CN": "更改用户在打开的对话中看到或能做的内容。"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "zh-CN": "更改仅保留在此设备上。"
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "zh-CN": "请检查目标应用是否已安装。"
+ },
+ {
+  "en": "Check the path, then reload.",
+  "zh-CN": "检查路径，然后重新加载。"
+ },
+ {
+  "en": "Checking the new address",
+  "zh-CN": "正在检查新地址"
+ },
+ {
+  "en": "Choose a thread that is not a child of this thread.",
+  "zh-CN": "请选择一个不是此对话子对话的对话。"
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "zh-CN": "选择过去 30 天内使用过的本地 Git 仓库。"
+ },
+ {
+  "en": "Clean up plugin cache",
+  "zh-CN": "清理插件缓存"
+ },
+ {
+  "en": "Clear all",
+  "zh-CN": "全部清除"
+ },
+ {
+  "en": "Clear custom name",
+  "zh-CN": "清除自定义名称"
+ },
+ {
+  "en": "CLIs and plugins",
+  "zh-CN": "CLI 和插件"
+ },
+ {
+  "en": "Clock",
+  "zh-CN": "时钟"
+ }
+]

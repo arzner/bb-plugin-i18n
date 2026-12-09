@@ -1,0 +1,70 @@
+[
+ {
+  "en": "Exit Full Screen",
+  "zh-CN": "退出全屏"
+ },
+ {
+  "en": "Full Screen",
+  "zh-CN": "全屏"
+ },
+ {
+  "en": "Loading file preview",
+  "zh-CN": "正在加载文件预览"
+ },
+ {
+  "en": "Loading new tab",
+  "zh-CN": "正在加载新标签页"
+ },
+ {
+  "en": "Loading terminal",
+  "zh-CN": "正在加载终端"
+ },
+ {
+  "en": "Maximize pane",
+  "zh-CN": "最大化窗格"
+ },
+ {
+  "en": "Move",
+  "zh-CN": "移动"
+ },
+ {
+  "en": "Move bottom",
+  "zh-CN": "移到底部"
+ },
+ {
+  "en": "Move left",
+  "zh-CN": "移到左侧"
+ },
+ {
+  "en": "Move pane",
+  "zh-CN": "移动窗格"
+ },
+ {
+  "en": "Move right",
+  "zh-CN": "移到右侧"
+ },
+ {
+  "en": "Move top",
+  "zh-CN": "移到顶部"
+ },
+ {
+  "en": "Pane arrangement",
+  "zh-CN": "窗格排列"
+ },
+ {
+  "en": "Resize right panel",
+  "zh-CN": "调整右侧面板大小"
+ },
+ {
+  "en": "Restore split",
+  "zh-CN": "恢复分屏"
+ },
+ {
+  "en": "This pane has no right panel.",
+  "zh-CN": "此窗格没有右侧面板。"
+ },
+ {
+  "en": "This plugin panel is not available. The plugin may have been disabled or removed.",
+  "zh-CN": "此插件面板不可用。插件可能已被停用或移除。"
+ }
+]

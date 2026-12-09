@@ -103,6 +103,14 @@ describe("templates from live thread screens", () => {
       "1d ago": "vor 1 Tag",
       "Import 2 projects": "2 Projekte importieren",
     },
+    "zh-CN": {
+      "2 files": "2 个文件",
+      "1 tool": "1 个工具",
+      "5 commands": "5 条命令",
+      "11h ago": "11 小时前",
+      "1d ago": "1 天前",
+      "Import 2 projects": "导入 2 个项目",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {

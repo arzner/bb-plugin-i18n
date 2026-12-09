@@ -91,7 +91,7 @@ const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
 
 const locales = (
   values.locale?.split(",") ??
-  readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}$/.test(name))
+  readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
 ).map((code) => code.trim());
 
 /**
@@ -123,7 +123,7 @@ function templateSources(patterns) {
 const dictionaries = {};
 const templates = {};
 for (const code of locales) {
-  if (!/^[a-z]{2,3}$/.test(code)) throw new Error(`invalid locale: ${code}`);
+  if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(code)) throw new Error(`invalid locale: ${code}`);
   const { default: dictionary, patterns = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );

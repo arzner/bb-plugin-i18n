@@ -1,0 +1,275 @@
+# Simplified Chinese glossary for bb
+
+> Terminology decisions are listed under "Decisions" at the end. The
+> dictionary awaits a review by a native speaker.
+
+Fixed terminology: one English term = one Chinese equivalent across the whole
+interface. Language code `zh-CN` (directory `dict/zh-CN/`, dictionary field
+`"zh-CN"`). Browsers sending `zh`, `zh-CN`, `zh-SG`, `zh-MY` or `zh-Hans` get
+this dictionary on Automatic; `zh-TW`, `zh-HK`, `zh-MO` and `zh-Hant` stay
+English rather than get the wrong script.
+
+## Core terms
+
+| English | Chinese | Note |
+|---|---|---|
+| thread | 对话 | an agent conversation; “线程” is a programming thread and wrong here |
+| new thread | 新对话 | |
+| child thread / parent thread | 子对话 / 父对话 | the bare key "Parent" is 父级 |
+| conversation | 对话 | same thing as a thread in bb |
+| side chat | 侧边对话 | also the plugin name |
+| turn | 轮次 | "this turn" → 本轮 |
+| session (a provider session) | 会话 | |
+| project | 项目 | |
+| environment | 环境 | |
+| worktree | 工作树 | as in the Chinese Git documentation and VS Code |
+| workspace | 工作区 | |
+| checkout (noun: a project's copy on a machine) | 工作副本 | |
+| machine | 机器 | |
+| host | 主机 | |
+| server | 服务器 | |
+| provider | 提供商 | Claude Code, Codex, Pi |
+| model | 模型 | |
+| reasoning | 推理 | |
+| effort (reasoning effort) | 推理强度 | bare "Effort" → 强度 |
+| thinking (indicator) | 思考中… | |
+| plugin | 插件 | |
+| marketplace | 市场 | the plugin marketplace: 插件市场 |
+| skill | 技能 | |
+| prompt | 提示词 | |
+| tool | 工具 | |
+| agent | 智能体 | the mainland term for AI agents; “代理” also means a network proxy |
+| proxy | 代理 | |
+| settings | 设置 | |
+| automation | 自动化 | |
+| workflow | 工作流 | |
+| memory (agent memory) | 记忆 | |
+| memory (RAM) | 内存 | |
+| terminal | 终端 | |
+| panel | 面板 | |
+| pane | 窗格 | |
+| sidebar | 侧边栏 | |
+| composer | 输入框 | |
+| timeline | 时间线 | |
+| attachment | 附件 | |
+| goal | 目标 | |
+| plan | 计划 | |
+| permission mode | 权限模式 | |
+| usage | 用量 | |
+| limit (quota) | 限额 | "usage limits" → 用量限额 |
+| limit (a configured maximum) | 上限 | "Concurrency limit" → 并发上限 |
+| steer (a running turn) | 引导 | |
+| follow-up | 追问 | |
+| handoff | 交接 | |
+| queue / queued message | 队列 / 排队消息 | |
+| toast | 通知 | |
+| notification | 通知 | |
+| archive / unarchive | 归档 / 取消归档 | |
+| pin / unpin | 置顶 / 取消置顶 | |
+| server move | 服务器迁移 | |
+| desktop app | 桌面应用 | |
+| safe mode (plugins) | 安全模式 | |
+| Default (an option) | 默认 | |
+| System default | 跟随系统 | |
+| Automatic (…) (a file viewer option) | 自动（…） | |
+| preset | 预设 | |
+| remote access | 远程访问 | |
+| pairing / pair | 配对 | |
+| approve / approval | 批准 | |
+| compact (context) | 压缩 | |
+| sandbox | 沙箱 | |
+| secret | 机密 | |
+| vault (Docs plugin) | 保管库 | |
+| route (how machines reach the server) | 路由 | |
+| warm worktrees (set up ahead of time) | 预热工作树 | the badge "3 warm" → 3 个已就绪 |
+| cold storage (archived threads moved to files) | 冷存储 | |
+| thread outline | 对话大纲 | |
+| rail (strip beside the conversation) | 侧轨 | |
+| directive (Markdown) | 指令块 | "instructions" is 指令 |
+| instructions | 指令 | "Custom instructions" → 自定义指令 |
+| tailnet | tailnet | |
+| account | 账号 | |
+| sign in / sign out | 登录 / 退出登录 | |
+| repository | 仓库 | |
+| phone | 手机 | |
+
+## Permission modes
+
+| English | Chinese |
+|---|---|
+| Default | 默认 |
+| Plan | 计划 |
+| Accept Edits | 接受编辑 |
+| Approve for me | 替我批准 |
+| Full Access | 完全访问 |
+| Bypass Permissions | 绕过权限 |
+
+## Git
+
+Git terms follow the Chinese edition of Pro Git and the Chinese VS Code;
+"pull request" stays English, as Chinese developers say it.
+
+| English | Chinese |
+|---|---|
+| commit (noun and verb) | 提交 |
+| branch | 分支 |
+| merge (noun and verb) | 合并 |
+| merge base | 合并基准 |
+| diff | 差异 |
+| pull request | Pull Request (short: PR) |
+| fork | 分叉 |
+| stash | 贮藏 |
+| rebase | 变基 |
+| checkout (verb) | 检出 |
+| staged / unstaged | 已暂存 / 未暂存 |
+| remote | 远程 |
+| upstream | 上游 |
+| push / pull | 推送 / 拉取 |
+
+## Actions (buttons: a verb, no period)
+
+| English | Chinese |
+|---|---|
+| Send | 发送 |
+| Stop | 停止 |
+| Retry | 重试 |
+| Cancel | 取消 |
+| Close | 关闭 |
+| Delete | 删除 |
+| Remove | 移除 |
+| Rename | 重命名 |
+| Edit | 编辑 |
+| Copy | 复制 |
+| Save | 保存 |
+| Open | 打开 |
+| Create | 创建 |
+| Add | 添加 |
+| Update | 更新 |
+| Install | 安装 |
+| Uninstall | 卸载 |
+| Enable | 启用 |
+| Disable | 停用 |
+| Archive | 归档 |
+| Unarchive | 取消归档 |
+| Pin | 置顶 |
+| Unpin | 取消置顶 |
+| Search | 搜索 |
+| Loading… | 正在加载… |
+| Done | 完成 |
+| Failed | 失败 |
+| Running | 运行中 |
+| Idle | 空闲 |
+| Unread | 未读 |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in Chinese quotes: 卸载“记忆”.
+
+| English | Chinese |
+|---|---|
+| ACP providers | ACP 提供商 |
+| Agent Annotations | 智能体批注 |
+| Ask User Question | 向用户提问 |
+| Automations | 自动化 |
+| Browser Automation | 浏览器自动化 |
+| Claude Code provider | Claude Code 提供商 |
+| Codex provider | Codex 提供商 |
+| Concurrency limit | 并发上限 |
+| Custom instructions | 自定义指令 |
+| Drafts | 草稿 |
+| GitHub PR Status | GitHub PR 状态 |
+| GitHub Star | GitHub 星标 |
+| Inline visualizations | 内联可视化 |
+| Interface Language (this plugin) | 界面语言 |
+| Keep Awake | 保持唤醒 |
+| Memory | 记忆 |
+| PDF preview | PDF 预览 |
+| Pi provider | Pi 提供商 |
+| Plugin API Tester | 插件 API 测试器 |
+| Prompt Library | 提示词库 |
+| Provider retry | 提供商重试 |
+| Provider usage | 提供商用量 |
+| Remote access | 远程访问 |
+| Secrets | 机密 |
+| Server switcher | 服务器切换器 |
+| Side chat | 侧边对话 |
+| Tasks | 任务 |
+| Theme Preview | 主题预览 |
+| Workflows | 工作流 |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: "Modal Sandbox [实验性]". Third-party plugin names stay as they
+are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: "语言 · Language" (`languageWord` in `src/messages.ts`).
+
+## Typography
+
+1. **Full-width punctuation in Chinese text:** ，。：；！？（）“”、. Half-width
+   marks only inside code, paths, identifiers and English product names.
+2. **A half-width space between Han characters and Latin letters or digits:**
+   "打开 GitHub", "3 个项目", "Claude Code 提供商". No space next to a
+   full-width mark: "（PDF）", "设置：Git".
+3. **Parentheses** are full-width in Chinese text, also around Latin content:
+   "自动（PDF 查看器）".
+4. **Ellipsis:** keep the single `…` of the original ("正在加载…"); "……" is
+   for prose and too wide for a label.
+5. **Trailing marks the dictionary lacks** ("Settings:" when only "Settings"
+   is a key) are added by the engine; after a Han character it writes the
+   full-width mark ("设置：").
+6. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: "在机器上运行 `codex` 登录。"
+7. **No sentence-final period in headings, buttons and menu items.** Full
+   sentences keep a 。 when the original has a period.
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP, ACP,
+   API, CLI, SSH, URL.
+2. **Buttons and menu items are short verbs** ("删除", "新建对话"), not nouns
+   ("删除操作").
+3. **Form of address: 你, never 您.** Prefer phrasing without a pronoun
+   ("选择项目", "无法删除"); where a subject is needed, use 你 / 你的. Most
+   modern Chinese developer tools address the user with 你, and it matches
+   the informal Russian «ты» and German „du“.
+4. **Short.** Chinese is usually shorter than English; keep it that way in
+   buttons, tabs and the sidebar. Prefer two- to four-character verbs.
+5. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+6. **Do not guess:** if a string is a code fragment, an identifier, or unclear
+   without context, leave `zh-CN` empty. Empty is safe: the string stays
+   English.
+7. **Status words** read as states: 运行中, 已完成, 已连接, 已停用.
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/zh-CN/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **One form only.** Chinese has a single plural category (`other`), so a
+   translation never has `|`: `{"en": "{n} file|{n} files", "zh-CN": "{n} 个文件"}`.
+2. **Measure words** go between the number and the noun: 个项目, 台机器,
+   条消息, 个文件; a space separates the number from the Han text.
+3. **Relative times:** "11h ago" → "11 小时前", "1d ago" → "1 天前".
+4. **`{name}` is someone's data** (a machine, a version): build the phrase
+   around it with spaces against Latin text ("在 {name} 上").
+
+## Decisions
+
+1. thread: **对话**. Not kept in English (unlike the prior community package
+   `bb-plugin-zh-cn`, which keeps thread, project, plugin, agent and provider
+   in English): a Chinese interface should be readable without knowing bb's
+   English vocabulary, and 对话 is what Chinese AI chat products call a
+   conversation.
+2. agent: **智能体** (not 代理, which is a network proxy, nor "Agent").
+3. provider: **提供商**.
+4. worktree: **工作树**.
+5. Form of address: **你**.
+6. pull request: stays **Pull Request** / **PR**.

@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "zh-CN": "— bb 会持续重试，成功后远程访问即会启动。"
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "zh-CN": "— 请在 bb account 中查看此 bb 使用的是哪个账号。"
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "zh-CN": "— 请检查网络连接，然后重试。"
+ },
+ {
+  "en": "— each code works once.",
+  "zh-CN": "— 每个代码只能使用一次。"
+ },
+ {
+  "en": "— nothing was checked, so this is not an approval.",
+  "zh-CN": "— 未进行任何检查，因此这不算批准。"
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "zh-CN": "— 有效期仅 10 分钟。"
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "zh-CN": "— 请在“插件”中开启 bb account，然后重试。"
+ },
+ {
+  "en": ", and",
+  "zh-CN": "，以及"
+ },
+ {
+  "en": ", and bb's own processes use your shell's proxy settings and the system's certificates.",
+  "zh-CN": "，并且 bb 自身的进程会使用你的 shell 代理设置和系统证书。"
+ },
+ {
+  "en": ", and header thread actions replace",
+  "zh-CN": "，且标题栏中的对话操作将替换"
+ },
+ {
+  "en": ", and Ratul Sarna.",
+  "zh-CN": "，以及 Ratul Sarna。"
+ },
+ {
+  "en": ", and removes worktrees in the background.",
+  "zh-CN": "，并在后台移除工作树。"
+ },
+ {
+  "en": ", as it did before 0.47.0. Turn on the new",
+  "zh-CN": "，与 0.47.0 之前一样。开启新的"
+ },
+ {
+  "en": ": Loading models...",
+  "zh-CN": "：正在加载模型…"
+ },
+ {
+  "en": ". SDK RPC calls also accept an abort signal.",
+  "zh-CN": "。SDK RPC 调用也接受中止信号。"
+ },
+ {
+  "en": ". The old \"Show Git changes and Commit button\" setting is now",
+  "zh-CN": "。旧的“Show Git changes and Commit button”设置现在是"
+ },
+ {
+  "en": ". The old members keep working, and the plugin build warns with the replacement.",
+  "zh-CN": "。旧成员仍可使用，插件构建时会提示替代项。"
+ },
+ {
+  "en": ".markdown files",
+  "zh-CN": ".markdown 文件"
+ },
+ {
+  "en": ".md files",
+  "zh-CN": ".md 文件"
+ },
+ {
+  "en": ".mdx files",
+  "zh-CN": ".mdx 文件"
+ },
+ {
+  "en": ".pdf files",
+  "zh-CN": ".pdf 文件"
+ },
+ {
+  "en": "· refreshing…",
+  "zh-CN": "· 正在刷新…"
+ },
+ {
+  "en": "(empty message)",
+  "zh-CN": "（空消息）"
+ },
+ {
+  "en": "(Git) and",
+  "zh-CN": "（Git）和"
+ },
+ {
+  "en": "(GitHub PR Status), and your saved choice carries over to both.",
+  "zh-CN": "（GitHub PR 状态），你保存的选择会同时应用于两者。"
+ },
+ {
+  "en": ") replaces",
+  "zh-CN": "）替换"
+ },
+ {
+  "en": "🧠 Extended",
+  "zh-CN": "🧠 扩展"
+ },
+ {
+  "en": "1 machine, all in sync",
+  "zh-CN": "1 台机器，全部已同步"
+ },
+ {
+  "en": "1 project",
+  "zh-CN": "1 个项目"
+ },
+ {
+  "en": "1–10 of 13",
+  "zh-CN": "第 1–10 项，共 13 项"
+ },
+ {
+  "en": "13 projects",
+  "zh-CN": "13 个项目"
+ },
+ {
+  "en": "14 user-facing commits since yesterday. Grouped them by area.",
+  "zh-CN": "自昨天以来有 14 个面向用户的提交，已按领域分组。"
+ },
+ {
+  "en": "20 min past the hour",
+  "zh-CN": "每小时的第 20 分钟"
+ },
+ {
+  "en": "20 min past the hour, every 2 hours",
+  "zh-CN": "每 2 小时的第 20 分钟"
+ },
+ {
+  "en": "30 minutes",
+  "zh-CN": "30 分钟"
+ },
+ {
+  "en": "40 min past the hour",
+  "zh-CN": "每小时的第 40 分钟"
+ },
+ {
+  "en": "7 day",
+  "zh-CN": "7 天"
+ },
+ {
+  "en": "A changed service URL must be tested before it can be saved.",
+  "zh-CN": "更改后的服务 URL 必须先测试才能保存。"
+ },
+ {
+  "en": "A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal.",
+  "zh-CN": "一套适用于 bb 的深色 Monokai 系配色：每种色相一种含义、单一文本层级，并配有相应的终端配色。"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Choose the address it should use.",
+  "zh-CN": "新机器需要通过网络访问此服务器。请选择它应使用的地址。"
+ },
+ {
+  "en": "A persistent second-model reviewer for bb coding threads.",
+  "zh-CN": "为 bb 编程对话提供的常驻第二模型审阅者。"
+ },
+ {
+  "en": "A persistent telemetry opt-out is available in settings.",
+  "zh-CN": "可在设置中永久关闭遥测。"
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "zh-CN": "为你的 bb 服务器提供一个私有网址（如 me.getbb.app），可在任意浏览器或手机上使用 bb。你的项目和文件仍保留在你的机器上。"
+ },
+ {
+  "en": "A quality and performance release: bb loads faster, sends far less over the wire, uses less CPU and memory on your machines, and fixes a long list of rough edges.",
+  "zh-CN": "一次质量与性能更新：bb 加载更快、网络传输大幅减少、在你的机器上占用更少的 CPU 和内存，并修复了一长串细节问题。"
+ },
+ {
+  "en": "A review is already running.",
+  "zh-CN": "审阅已在进行中。"
+ },
+ {
+  "en": "A review is running right now. Nothing has been checked yet.",
+  "zh-CN": "审阅正在进行，目前尚未检查任何内容。"
+ },
+ {
+  "en": "A searchable picker separates machine selection from environment selection for projects with several machines.",
+  "zh-CN": "对于有多台机器的项目，可搜索的选择器将机器选择与环境选择分开。"
+ },
+ {
+  "en": "A small suggestion. Safe to ignore.",
+  "zh-CN": "一个小建议，可以忽略。"
+ },
+ {
+  "en": "About",
+  "zh-CN": "关于"
+ },
+ {
+  "en": "Accessing bb from your phone",
+  "zh-CN": "从手机访问 bb"
+ },
+ {
+  "en": "Account id",
+  "zh-CN": "账号 ID"
+ },
+ {
+  "en": "Account priority",
+  "zh-CN": "账号优先级"
+ },
+ {
+  "en": "Accounts and usage.",
+  "zh-CN": "账号与用量。"
+ },
+ {
+  "en": "ACP providers plugin details",
+  "zh-CN": "ACP 提供商插件详情"
+ },
+ {
+  "en": "ACP providers settings",
+  "zh-CN": "ACP 提供商设置"
+ },
+ {
+  "en": "Active child thread:",
+  "zh-CN": "活动子对话："
+ },
+ {
+  "en": "Adaptive",
+  "zh-CN": "自适应"
+ },
+ {
+  "en": "Add a bb",
+  "zh-CN": "添加 bb"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "zh-CN": "添加 Claude 或 Codex 账号后，每台机器上的对话都会通过它运行。在此之前，机器自身的登录仍然有效。"
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "zh-CN": "修改此自动化前请先添加提示词"
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "zh-CN": "修改此自动化前请先添加提示词。"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "zh-CN": "运行此自动化前请先添加提示词。"
+ },
+ {
+  "en": "Add a task management system",
+  "zh-CN": "添加任务管理系统"
+ },
+ {
+  "en": "Add account",
+  "zh-CN": "添加账号"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "zh-CN": "添加 Anthropic API 密钥"
+ },
+ {
+  "en": "Add another",
+  "zh-CN": "再添加一个"
+ },
+ {
+  "en": "Add API key",
+  "zh-CN": "添加 API 密钥"
+ },
+ {
+  "en": "Add API key…",
+  "zh-CN": "添加 API 密钥…"
+ },
+ {
+  "en": "Add integration tests",
+  "zh-CN": "添加集成测试"
+ },
+ {
+  "en": "Add label filters",
+  "zh-CN": "添加标签筛选"
+ },
+ {
+  "en": "Add machine",
+  "zh-CN": "添加机器"
+ },
+ {
+  "en": "Add machines from bb Settings → Machines.",
+  "zh-CN": "在 bb 设置 → 机器中添加机器。"
+ },
+ {
+  "en": "Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title.",
+  "zh-CN": "在内置对话列表的“整理 → 行”菜单中添加“元数据”。勾选后，插件可在对话标题下方第二行显示详细信息，例如对话的 Pull Request。"
+ },
+ {
+  "en": "Add Mobile apps to footer",
+  "zh-CN": "在页脚添加“移动应用”"
+ },
+ {
+  "en": "Add mobile device",
+  "zh-CN": "添加移动设备"
+ },
+ {
+  "en": "Add on a machine",
+  "zh-CN": "在机器上添加"
+ },
+ {
+  "en": "Add provider",
+  "zh-CN": "添加提供商"
+ },
+ {
+  "en": "Add Report a bug to footer",
+  "zh-CN": "在页脚添加“报告错误”"
+ },
+ {
+  "en": "Add the required configuration, then reload the plugin.",
+  "zh-CN": "添加所需配置，然后重新加载插件。"
+ },
+ {
+  "en": "Add to chat inserts a quote here",
+  "zh-CN": "“添加到聊天”会在此处插入引用"
+ },
+ {
+  "en": "Added a case for an empty cart with an active promo.",
+  "zh-CN": "为带有有效优惠码的空购物车添加了一个用例。"
+ },
+ {
+  "en": "Added the debounce and a test. Verifying.",
+  "zh-CN": "已添加防抖和一个测试，正在验证。"
+ },
+ {
+  "en": "Address",
+  "zh-CN": "地址"
+ },
+ {
+  "en": "Adds an action to the app sidebar.",
+  "zh-CN": "在应用侧边栏中添加一个操作。"
+ },
+ {
+  "en": "Adopt agent session",
+  "zh-CN": "接管智能体会话"
+ },
+ {
+  "en": "Advanced",
+  "zh-CN": "高级"
+ },
+ {
+  "en": "Advisor actions",
+  "zh-CN": "Advisor 操作"
+ },
+ {
+  "en": "Advisor model by machine",
+  "zh-CN": "按机器设置 Advisor 模型"
+ },
+ {
+  "en": "Advisor plugin details",
+  "zh-CN": "Advisor 插件详情"
+ },
+ {
+  "en": "Advisor reviewed your last turn",
+  "zh-CN": "Advisor 已审阅你的上一轮"
+ },
+ {
+  "en": "Advisor status unavailable — any pending review will still be sent to the agent. (",
+  "zh-CN": "Advisor 状态不可用 — 待处理的审阅仍会发送给智能体。（"
+ },
+ {
+  "en": "Advisor verdict",
+  "zh-CN": "Advisor 结论"
+ },
+ {
+  "en": "Advisor will review when the current agent turn has a completed answer.",
+  "zh-CN": "当前智能体轮次得出完整回答后，Advisor 将进行审阅。"
+ },
+ {
+  "en": "Advisor will review when this agent turn completes.",
+  "zh-CN": "此智能体轮次完成后，Advisor 将进行审阅。"
+ },
+ {
+  "en": "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
+  "zh-CN": "Advisor：没有问题。none Advisor 审阅了本轮，未发现需要处理的问题。"
+ },
+ {
+  "en": "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
+  "zh-CN": "Advisor：建议修复。侧边栏警告和破坏性计数器现在与成功计数器无法区分。Advisor 发现了一个值得修复的真实问题，但不阻塞。"
+ },
+ {
+  "en": "Agent Proxy plugin details",
+  "zh-CN": "Agent Proxy 插件详情"
+ },
+ {
+  "en": "Agent tool",
+  "zh-CN": "智能体工具"
+ },
+ {
+  "en": "Agent usage limits",
+  "zh-CN": "智能体用量限额"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "zh-CN": "智能体也可以公开其开发服务器 — 查看时需要同一所有者登录。"
+ },
+ {
+  "en": "Agents:",
+  "zh-CN": "智能体："
+ },
+ {
+  "en": "Ahead",
+  "zh-CN": "领先"
+ },
+ {
+  "en": "Alerts",
+  "zh-CN": "警报"
+ },
+ {
+  "en": "All changes",
+  "zh-CN": "所有更改"
+ },
+ {
+  "en": "All plugins are up to date",
+  "zh-CN": "所有插件均为最新"
+ },
+ {
+  "en": "All Threads",
+  "zh-CN": "所有对话"
+ },
+ {
+  "en": "All types",
+  "zh-CN": "所有类型"
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "zh-CN": "已运行过。编辑以重新安排。"
+ },
+ {
+  "en": "Already registered?",
+  "zh-CN": "已经注册？"
+ },
+ {
+  "en": "Always show chats waiting for you",
+  "zh-CN": "始终显示等待你的对话"
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "zh-CN": "生成表达式描述时出错。请检查 cron 表达式语法。"
+ },
+ {
+  "en": "Another machine cannot use this address.",
+  "zh-CN": "其他机器无法使用此地址。"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "zh-CN": "另一次登录或退出登录已替换了本次登录。"
+ },
+ {
+  "en": "Another supported API endpoint.",
+  "zh-CN": "其他受支持的 API 端点。"
+ },
+ {
+  "en": "Anthropic API key",
+  "zh-CN": "Anthropic API 密钥"
+ },
+ {
+  "en": "Anthropic upstream base URL",
+  "zh-CN": "Anthropic 上游基础 URL"
+ },
+ {
+  "en": "Antigravity (agy): Loading models...",
+  "zh-CN": "Antigravity (agy)：正在加载模型…"
+ },
+ {
+  "en": "Antigravity provider",
+  "zh-CN": "Antigravity 提供商"
+ },
+ {
+  "en": "Antigravity provider settings",
+  "zh-CN": "Antigravity 提供商设置"
+ },
+ {
+  "en": "Anything can kick off work.",
+  "zh-CN": "任何事情都可以启动工作。"
+ },
+ {
+  "en": "Anything need me?",
+  "zh-CN": "有需要我处理的吗？"
+ },
+ {
+  "en": "API format",
+  "zh-CN": "API 格式"
+ },
+ {
+  "en": "App",
+  "zh-CN": "应用"
+ },
+ {
+  "en": "App links:",
+  "zh-CN": "应用链接："
+ },
+ {
+  "en": "App surface",
+  "zh-CN": "应用界面"
+ },
+ {
+  "en": "Applies to file diffs in threads, the diff panel, and plugin views.",
+  "zh-CN": "适用于对话中的文件差异、差异面板和插件视图。"
+ },
+ {
+  "en": "Approved",
+  "zh-CN": "已批准"
+ },
+ {
+  "en": "April",
+  "zh-CN": "四月"
+ },
+ {
+  "en": "Archive or delete inactive threads across all projects. Changes save automatically.",
+  "zh-CN": "归档或删除所有项目中不活跃的对话。更改会自动保存。"
+ },
+ {
+  "en": "Archive worktree",
+  "zh-CN": "归档工作树"
+ },
+ {
+  "en": "Archived 1 thread",
+  "zh-CN": "已归档 1 个对话"
+ },
+ {
+  "en": "Archived threads settings",
+  "zh-CN": "已归档对话设置"
+ },
+ {
+  "en": "Archiving environment...",
+  "zh-CN": "正在归档环境…"
+ },
+ {
+  "en": "Ask anything. @ to mention files or folders",
+  "zh-CN": "随便问。输入 @ 提及文件或文件夹"
+ },
+ {
+  "en": "Ask User Question plugin details",
+  "zh-CN": "“向用户提问”插件详情"
+ },
+ {
+  "en": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+  "zh-CN": "询问哪个技能或流程适合你的情况。这是本仓库技能的导航。"
+ },
+ {
+  "en": "assigned to you",
+  "zh-CN": "分配给你"
+ },
+ {
+  "en": "Assistant messages",
+  "zh-CN": "助手消息"
+ },
+ {
+  "en": "At",
+  "zh-CN": "于"
+ },
+ {
+  "en": "At least 3 characters.",
+  "zh-CN": "至少 3 个字符。"
+ },
+ {
+  "en": "At most 30 characters.",
+  "zh-CN": "最多 30 个字符。"
+ },
+ {
+  "en": "Attached image preview",
+  "zh-CN": "附加图片预览"
+ },
+ {
+  "en": "August",
+  "zh-CN": "八月"
+ },
+ {
+  "en": "August 20, 2026",
+  "zh-CN": "2026 年 8 月 20 日"
+ },
+ {
+  "en": "August 3, 2026",
+  "zh-CN": "2026 年 8 月 3 日"
+ },
+ {
+  "en": "Author or run durable BB workflows when the user requests workflow execution or multi-agent orchestration.",
+  "zh-CN": "当用户请求执行工作流或多智能体编排时，编写或运行持久的 BB 工作流。"
+ },
+ {
+  "en": "Authorization URL copied",
+  "zh-CN": "授权 URL 已复制"
+ },
+ {
+  "en": "Auto Free",
+  "zh-CN": "Auto（免费）"
+ },
+ {
+  "en": "Autocompact buffer",
+  "zh-CN": "自动压缩缓冲区"
+ },
+ {
+  "en": "Automatic (Markdown PRO)",
+  "zh-CN": "自动（Markdown PRO）"
+ },
+ {
+  "en": "Automatic (Markdown)",
+  "zh-CN": "自动（Markdown）"
+ },
+ {
+  "en": "Automatic (PDF viewer)",
+  "zh-CN": "自动（PDF 查看器）"
+ },
+ {
+  "en": "Automatically import my projects",
+  "zh-CN": "自动导入我的项目"
+ },
+ {
+  "en": "Automation deleted",
+  "zh-CN": "自动化已删除"
+ },
+ {
+  "en": "Automation name",
+  "zh-CN": "自动化名称"
+ },
+ {
+  "en": "Automation prompt",
+  "zh-CN": "自动化提示词"
+ },
+ {
+  "en": "Automation route required",
+  "zh-CN": "需要自动化路由"
+ },
+ {
+  "en": "Automation updated",
+  "zh-CN": "自动化已更新"
+ },
+ {
+  "en": "Automations panel options",
+  "zh-CN": "自动化面板选项"
+ },
+ {
+  "en": "Automations plugin details",
+  "zh-CN": "“自动化”插件详情"
+ },
+ {
+  "en": "Background database checkpoints",
+  "zh-CN": "后台数据库检查点"
+ },
+ {
+  "en": "Background work running",
+  "zh-CN": "后台任务运行中"
+ },
+ {
+  "en": "Base branch selection is unavailable right now.",
+  "zh-CN": "当前无法选择基础分支。"
+ },
+ {
+  "en": "Bash was denied automatically",
+  "zh-CN": "Bash 已被自动拒绝"
+ },
+ {
+  "en": "bb (built-in)",
+  "zh-CN": "bb（内置）"
+ },
+ {
+  "en": "BB actions",
+  "zh-CN": "BB 操作"
+ },
+ {
+  "en": "bb advisor",
+  "zh-CN": "bb advisor"
+ },
+ {
+  "en": "bb can control, customize, and automate itself, laying the groundwork for your own software factory.",
+  "zh-CN": "bb 可以控制、定制和自动化自身，为你自己的软件工厂打下基础。"
+ },
+ {
+  "en": "BB Community",
+  "zh-CN": "BB Community"
+ },
+ {
+  "en": "bb connect is on",
+  "zh-CN": "bb connect 已开启"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "zh-CN": "bb connect 正在重新连接…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "zh-CN": "bb connect 正在启动…"
+ },
+ {
+  "en": "bb daemon",
+  "zh-CN": "bb 守护进程"
+ },
+ {
+  "en": "bb finds your tools:",
+  "zh-CN": "bb 找到了你的工具："
+ },
+ {
+  "en": "bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data.",
+  "zh-CN": "bb 是一款开发者工具，不面向 13 岁以下儿童，我们不会有意收集他们的数据。"
+ },
+ {
+  "en": "bb is free and open source (MIT)",
+  "zh-CN": "bb 免费且开源（MIT）"
+ },
+ {
+  "en": "bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs plugin code.",
+  "zh-CN": "bb 从这些市场读取插件目录。添加市场时会验证并缓存其目录，绝不会安装插件代码。"
+ },
+ {
+  "en": "bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us.",
+  "zh-CN": "bb 运行在你自己的机器上。你的提示词、代码和文件会发送到你运行的 bb 服务器，再从那里发送到你选择的 AI 提供商，不会发送给我们。"
+ },
+ {
+  "en": "bb sidebar grouped by machine, with threads running on two computers",
+  "zh-CN": "按机器分组的 bb 侧边栏，在两台电脑上运行对话"
+ },
+ {
+  "en": "bb spawns and manages a worker thread for each provider",
+  "zh-CN": "bb 为每个提供商启动并管理一个工作线程"
+ },
+ {
+  "en": "bb update available",
+  "zh-CN": "有可用的 bb 更新"
+ },
+ {
+  "en": "bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents.",
+  "zh-CN": "bb 只监视你正在查看的对话，而不是所有对话的文件，因此在运行大量智能体的机器上，macOS 文件监视也能保持安静。"
+ },
+ {
+  "en": "Behind",
+  "zh-CN": "落后"
+ },
+ {
+  "en": "Beta",
+  "zh-CN": "Beta"
+ },
+ {
+  "en": "Beta: also reach this bb at https://<label>.next.<your bb account's domain> through bb's Fly gate, next to bb connect.",
+  "zh-CN": "Beta：除 bb connect 外，还可通过 bb 的 Fly 网关在 https://<label>.next.<你的 bb 账号域名> 访问此 bb。"
+ },
+ {
+  "en": "Binary file.",
+  "zh-CN": "二进制文件。"
+ },
+ {
+  "en": "Blocked by hooks",
+  "zh-CN": "被钩子阻止"
+ },
+ {
+  "en": "Blog",
+  "zh-CN": "博客"
+ },
+ {
+  "en": "Blog — bb",
+  "zh-CN": "博客 — bb"
+ },
+ {
+  "en": "Branch checkout is unavailable right now.",
+  "zh-CN": "当前无法检出分支。"
+ },
+ {
+  "en": "Branch from: default",
+  "zh-CN": "分支来源：默认"
+ },
+ {
+  "en": "Branch has diverged.",
+  "zh-CN": "分支已分叉。"
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "zh-CN": "分支落后于其合并基准。"
+ },
+ {
+  "en": "Branch selection is unavailable right now.",
+  "zh-CN": "当前无法选择分支。"
+ },
+ {
+  "en": "Browser extensions — experimental.",
+  "zh-CN": "浏览器扩展 — 实验性。"
+ },
+ {
+  "en": "Browser tools",
+  "zh-CN": "浏览器工具"
+ },
+ {
+  "en": "Bug fixes",
+  "zh-CN": "错误修复"
+ },
+ {
+  "en": "Build a tasks plugin",
+  "zh-CN": "构建一个任务插件"
+ },
+ {
+  "en": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
+  "zh-CN": "构建并完善项目的领域模型。在讨论代码库术语、编写或编辑 CONTEXT.md，或记录、编辑 ADR 时使用。"
+ },
+ {
+  "en": "Built an empty-cart fixture",
+  "zh-CN": "已构建空购物车测试夹具"
+ },
+ {
+  "en": "built-in",
+  "zh-CN": "内置"
+ },
+ {
+  "en": "By:",
+  "zh-CN": "作者："
+ },
+ {
+  "en": "Bypass Permissions",
+  "zh-CN": "绕过权限"
+ },
+ {
+  "en": "Cache the result for a few seconds, then refetch.",
+  "zh-CN": "将结果缓存几秒钟，然后重新获取。"
+ },
+ {
+  "en": "Calendar",
+  "zh-CN": "日历"
+ },
+ {
+  "en": "Calm, configurable sounds for AI turns and attention events.",
+  "zh-CN": "为 AI 轮次和需要关注的事件提供平和、可配置的提示音。"
+ },
+ {
+  "en": "can't be null at the call site.",
+  "zh-CN": "在调用处不能为 null。"
+ },
+ {
+  "en": "Can't reach the gate",
+  "zh-CN": "无法连接到网关"
+ },
+ {
+  "en": "Cancel fork",
+  "zh-CN": "取消分叉"
+ },
+ {
+  "en": "Cancelling the timer on unmount so there's no leak.",
+  "zh-CN": "在卸载时取消计时器，避免泄漏。"
+ },
+ {
+  "en": "Cannot build timeline bounds from an empty message list",
+  "zh-CN": "无法从空消息列表构建时间线范围"
+ },
+ {
+  "en": "Cannot derive summary message bounds from no messages",
+  "zh-CN": "没有消息，无法推导摘要消息范围"
+ },
+ {
+  "en": "Change",
+  "zh-CN": "更改"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "zh-CN": "更改状态，当前为“待办”"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "zh-CN": "更改状态，当前为“已取消”"
+ },
+ {
+  "en": "Change status, currently Done",
+  "zh-CN": "更改状态，当前为“已完成”"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "zh-CN": "更改状态，当前为“进行中”"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "zh-CN": "更改状态，当前为“审阅中”"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "zh-CN": "更改状态，当前为“待处理”"
+ },
+ {
+  "en": "Changelog — bb",
+  "zh-CN": "更新日志 — bb"
+ },
+ {
+  "en": "Changelog preview",
+  "zh-CN": "更新日志预览"
+ },
+ {
+  "en": "Chats shown per project",
+  "zh-CN": "每个项目显示的对话数"
+ },
+ {
+  "en": "Check for updates",
+  "zh-CN": "检查更新"
+ },
+ {
+  "en": "Checked for blockers",
+  "zh-CN": "已检查阻塞项"
+ },
+ {
+  "en": "Checked just now",
+  "zh-CN": "刚刚检查过"
+ },
+ {
+  "en": "Checked Sentry for new events",
+  "zh-CN": "已检查 Sentry 新事件"
+ },
+ {
+  "en": "Checked the other call sites",
+  "zh-CN": "已检查其他调用处"
+ },
+ {
+  "en": "Checking for plugin updates failed",
+  "zh-CN": "检查插件更新失败"
+ },
+ {
+  "en": "Checking Git support…",
+  "zh-CN": "正在检查 Git 支持…"
+ },
+ {
+  "en": "Checking pending interactions...",
+  "zh-CN": "正在检查待处理的交互…"
+ },
+ {
+  "en": "Checking target branch",
+  "zh-CN": "正在检查目标分支"
+ },
+ {
+  "en": "Checkouts",
+  "zh-CN": "工作副本"
+ },
+ {
+  "en": "Checks pending",
+  "zh-CN": "检查待完成"
+ },
+ {
+  "en": "Chief",
+  "zh-CN": "主管"
+ },
+ {
+  "en": "Child threads will be deleted.",
+  "zh-CN": "子对话将被删除。"
+ },
+ {
+  "en": "Children",
+  "zh-CN": "子对话"
+ },
+ {
+  "en": "Choose a new name for this section.",
+  "zh-CN": "为此分区选择一个新名称。"
+ },
+ {
+  "en": "Choose answer 1",
+  "zh-CN": "选择答案 1"
+ },
+ {
+  "en": "Choose answer 2",
+  "zh-CN": "选择答案 2"
+ },
+ {
+  "en": "Choose answer 3",
+  "zh-CN": "选择答案 3"
+ },
+ {
+  "en": "Choose answer 4",
+  "zh-CN": "选择答案 4"
+ },
+ {
+  "en": "Choose answer 5",
+  "zh-CN": "选择答案 5"
+ },
+ {
+  "en": "Choose answer 6",
+  "zh-CN": "选择答案 6"
+ },
+ {
+  "en": "Choose answer 7",
+  "zh-CN": "选择答案 7"
+ },
+ {
+  "en": "Choose answer 8",
+  "zh-CN": "选择答案 8"
+ },
+ {
+  "en": "Choose answer 9",
+  "zh-CN": "选择答案 9"
+ },
+ {
+  "en": "Choose automatic activation, BB's list, or a specific plugin on this device.",
+  "zh-CN": "在此设备上选择自动启用、BB 的列表或特定插件。"
+ },
+ {
+  "en": "Choose automatic activation, BB's viewer, or a specific plugin on this device.",
+  "zh-CN": "在此设备上选择自动启用、BB 的查看器或特定插件。"
+ },
+ {
+  "en": "Choose how your devices reach this bb server.",
+  "zh-CN": "选择你的设备如何访问此 bb 服务器。"
+ },
+ {
+  "en": "Choose local fonts and tune typography independently of your BB theme.",
+  "zh-CN": "选择本地字体，并独立于 BB 主题调整排版。"
+ },
+ {
+  "en": "Choose models",
+  "zh-CN": "选择模型"
+ },
+ {
+  "en": "Choose visible answer 1 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 1 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 2 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 2 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 3 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 3 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 4 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 4 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 5 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 5 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 6 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 6 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 7 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 7 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 8 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 8 个可见答案。"
+ },
+ {
+  "en": "Choose visible answer 9 when bb asks a question.",
+  "zh-CN": "bb 提问时选择第 9 个可见答案。"
+ },
+ {
+  "en": "chosen automatically so it cannot clash",
+  "zh-CN": "自动选择，不会冲突"
+ },
+ {
+  "en": "CI failure triage",
+  "zh-CN": "CI 失败分诊"
+ },
+ {
+  "en": "Claim your account address first.",
+  "zh-CN": "请先认领你的账号地址。"
+ },
+ {
+  "en": "Claim your address",
+  "zh-CN": "认领你的地址"
+ },
+ {
+  "en": "Claude authorization code",
+  "zh-CN": "Claude 授权码"
+ },
+ {
+  "en": "Claude Code and Codex updates available",
+  "zh-CN": "Claude Code 和 Codex 有可用更新"
+ },
+ {
+  "en": "Claude Code and Pi updates available",
+  "zh-CN": "Claude Code 和 Pi 有可用更新"
+ },
+ {
+  "en": "Claude Code provider plugin details",
+  "zh-CN": "Claude Code 提供商插件详情"
+ },
+ {
+  "en": "Claude Code provider settings",
+  "zh-CN": "Claude Code 提供商设置"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "zh-CN": "每台机器上的 Claude Code 对话都通过这些账号运行。"
+ },
+ {
+  "en": "Claude Code update available",
+  "zh-CN": "Claude Code 有可用更新"
+ },
+ {
+  "en": "Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread.",
+  "zh-CN": "Claude Code、Codex、Cursor、Pi、OpenCode、Grok、omp 和 Hermes 都在 bb 中。把任务交给最合适的那个，还可以让一个智能体启动和管理另一个，各自在自己的对话中运行。"
+ },
+ {
+  "en": "Claude Code: Loading models...",
+  "zh-CN": "Claude Code：正在加载模型…"
+ },
+ {
+  "en": "Claude Code's Full Access approves everything again",
+  "zh-CN": "Claude Code 的“完全访问”再次批准所有操作"
+ },
+ {
+  "en": "Claude usage is rate limited right now. Try again shortly.",
+  "zh-CN": "Claude 用量当前受到速率限制，请稍后重试。"
+ },
+ {
+  "en": "Clear and close search",
+  "zh-CN": "清除并关闭搜索"
+ },
+ {
+  "en": "Clear file filter",
+  "zh-CN": "清除文件筛选"
+ },
+ {
+  "en": "Clear shortcut for Archive thread",
+  "zh-CN": "清除“归档对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Close focused chat pane",
+  "zh-CN": "清除“关闭当前聊天窗格”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Close panel tab",
+  "zh-CN": "清除“关闭面板标签页”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle model backward",
+  "zh-CN": "清除“上一个模型”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle model forward",
+  "zh-CN": "清除“下一个模型”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider backward",
+  "zh-CN": "清除“上一个提供商”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider forward",
+  "zh-CN": "清除“下一个提供商”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort backward",
+  "zh-CN": "清除“降低推理强度”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort forward",
+  "zh-CN": "清除“提高推理强度”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Focus composer",
+  "zh-CN": "清除“聚焦输入框”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Focus location",
+  "zh-CN": "清除“聚焦地址栏”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Focus next chat pane",
+  "zh-CN": "清除“聚焦下一个聊天窗格”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Focus previous chat pane",
+  "zh-CN": "清除“聚焦上一个聊天窗格”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for New panel tab",
+  "zh-CN": "清除“新建面板标签页”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for New thread",
+  "zh-CN": "清除“新对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for New window",
+  "zh-CN": "清除“新建窗口”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Next thread",
+  "zh-CN": "清除“下一个对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Open in preferred app",
+  "zh-CN": "清除“在首选应用中打开”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Open server settings",
+  "zh-CN": "清除“打开服务器设置”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Open settings",
+  "zh-CN": "清除“打开设置”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Open terminal",
+  "zh-CN": "清除“打开终端”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Previous thread",
+  "zh-CN": "清除“上一个对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Quick open file",
+  "zh-CN": "清除“快速打开文件”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Reload page",
+  "zh-CN": "清除“重新加载页面”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Rename thread",
+  "zh-CN": "清除“重命名对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Search threads",
+  "zh-CN": "清除“搜索对话”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Toggle diff",
+  "zh-CN": "清除“切换差异视图”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Toggle focused chat pane size",
+  "zh-CN": "清除“切换当前聊天窗格大小”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Toggle model picker",
+  "zh-CN": "清除“切换模型选择器”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Toggle panel",
+  "zh-CN": "清除“切换面板”的快捷键"
+ },
+ {
+  "en": "Clear shortcut for Toggle sidebar",
+  "zh-CN": "清除“切换侧边栏”的快捷键"
+ },
+ {
+  "en": "Close Advisor",
+  "zh-CN": "关闭 Advisor"
+ },
+ {
+  "en": "Close filename search",
+  "zh-CN": "关闭文件名搜索"
+ },
+ {
+  "en": "Close Hand off",
+  "zh-CN": "关闭交接"
+ },
+ {
+  "en": "Closed Pull Request",
+  "zh-CN": "已关闭的 Pull Request"
+ },
+ {
+  "en": "Code expired",
+  "zh-CN": "代码已过期"
+ },
+ {
+  "en": "Code expires in",
+  "zh-CN": "代码过期时间"
+ },
+ {
+  "en": "Codex and Claude Code updates available",
+  "zh-CN": "Codex 和 Claude Code 有可用更新"
+ },
+ {
+  "en": "Codex Parent",
+  "zh-CN": "Codex 父级"
+ },
+ {
+  "en": "Codex provider plugin details",
+  "zh-CN": "Codex 提供商插件详情"
+ },
+ {
+  "en": "Codex provider settings",
+  "zh-CN": "Codex 提供商设置"
+ },
+ {
+  "en": "Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon.",
+  "zh-CN": "Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "zh-CN": "Codex 对话通过这些 ChatGPT 账号运行。"
+ },
+ {
+  "en": "Codex update available",
+  "zh-CN": "Codex 有可用更新"
+ },
+ {
+  "en": "Codex upstream base URL",
+  "zh-CN": "Codex 上游基础 URL"
+ },
+ {
+  "en": "Codex user code",
+  "zh-CN": "Codex 用户代码"
+ },
+ {
+  "en": "Codex, Claude Code and Pi updates available",
+  "zh-CN": "Codex、Claude Code 和 Pi 有可用更新"
+ },
+ {
+  "en": "Codex: Loading models...",
+  "zh-CN": "Codex：正在加载模型…"
+ },
+ {
+  "en": "Collapse all files",
+  "zh-CN": "折叠所有文件"
+ },
+ {
+  "en": "Collapsed thread list",
+  "zh-CN": "已折叠的对话列表"
+ },
+ {
+  "en": "Collect untranslated strings",
+  "zh-CN": "收集未翻译的字符串"
+ },
+ {
+  "en": "Commands and shortcuts.",
+  "zh-CN": "命令与快捷键。"
+ },
+ {
+  "en": "Commands without the wait:",
+  "zh-CN": "无需等待的命令："
+ },
+ {
+  "en": "Commit + squash merge",
+  "zh-CN": "提交 + Squash 合并"
+ },
+ {
+  "en": "Commit and squash merge",
+  "zh-CN": "提交并 Squash 合并"
+ },
+ {
+  "en": "Commit changes",
+  "zh-CN": "提交更改"
+ },
+ {
+  "en": "Commit created",
+  "zh-CN": "提交已创建"
+ },
+ {
+  "en": "Commit failed",
+  "zh-CN": "提交失败"
+ },
+ {
+  "en": "Commit queued",
+  "zh-CN": "提交已排队"
+ },
+ {
+  "en": "Commit the current workspace changes, then squash merge this branch.",
+  "zh-CN": "提交当前工作区的更改，然后 Squash 合并此分支。"
+ },
+ {
+  "en": "Committed",
+  "zh-CN": "已提交"
+ },
+ {
+  "en": "Committed changes",
+  "zh-CN": "已提交的更改"
+ },
+ {
+  "en": "Compact Codex and Claude usage limits in the sidebar footer.",
+  "zh-CN": "在侧边栏页脚紧凑显示 Codex 和 Claude 的用量限额。"
+ },
+ {
+  "en": "Compact context",
+  "zh-CN": "压缩上下文"
+ },
+ {
+  "en": "Complete the Configuration section; bb reloads the plugin after you save.",
+  "zh-CN": "请填写“配置”部分；保存后 bb 会重新加载插件。"
+ },
+ {
+  "en": "Composer controls — experimental.",
+  "zh-CN": "输入框控件 — 实验性。"
+ },
+ {
+  "en": "Composer plugin crashed",
+  "zh-CN": "输入框插件崩溃"
+ },
+ {
+  "en": "Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects.",
+  "zh-CN": "压缩实时连接上的大型消息（如时间线更新），远程访问时可将其体积缩小约 4 倍。在应用重新连接时生效。"
+ },
+ {
+  "en": "Compressed live updates",
+  "zh-CN": "压缩的实时更新"
+ },
+ {
+  "en": "Compressed live updates:",
+  "zh-CN": "压缩的实时更新："
+ },
+ {
+  "en": "Computers that can run your tasks. Pair a machine to run projects and threads on it.",
+  "zh-CN": "可以运行你的任务的计算机。配对一台机器，即可在其上运行项目和对话。"
+ },
+ {
+  "en": "Concurrency limit settings",
+  "zh-CN": "并发上限设置"
+ },
+ {
+  "en": "Configuration warning",
+  "zh-CN": "配置警告"
+ },
+ {
+  "en": "Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool.",
+  "zh-CN": "通过 bb pool 配置或诊断 Account Pooler 的账号、身份验证、配额路由和故障转移。"
+ },
+ {
+  "en": "Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB.",
+  "zh-CN": "在 BB 中配置 ACP 智能体发现、自定义模型、技能和压缩，或排查相关问题。"
+ },
+ {
+  "en": "Configure or troubleshoot BB-specific Claude Code provider settings and session behavior.",
+  "zh-CN": "配置 BB 特有的 Claude Code 提供商设置和会话行为，或排查相关问题。"
+ },
+ {
+  "en": "Configure usage credits or request them from your admin when you hit a limit",
+  "zh-CN": "配置用量额度，或在达到限额时向管理员申请"
+ },
+ {
+  "en": "Confirm",
+  "zh-CN": "确认"
+ },
+ {
+  "en": "Confirm delete",
+  "zh-CN": "确认删除"
+ },
+ {
+  "en": "Connect another bb",
+  "zh-CN": "连接另一个 bb"
+ },
+ {
+  "en": "Connect this machine",
+  "zh-CN": "连接此机器"
+ },
+ {
+  "en": "Connected machines follow the server version automatically.",
+  "zh-CN": "已连接的机器会自动跟随服务器版本。"
+ },
+ {
+  "en": "Connection",
+  "zh-CN": "连接"
+ },
+ {
+  "en": "Connection method",
+  "zh-CN": "连接方式"
+ },
+ {
+  "en": "Connections recover:",
+  "zh-CN": "连接可自动恢复："
+ },
+ {
+  "en": "Consulted advisor",
+  "zh-CN": "已咨询 Advisor"
+ },
+ {
+  "en": "Consulting advisor",
+  "zh-CN": "正在咨询 Advisor"
+ },
+ {
+  "en": "Contact",
+  "zh-CN": "联系方式"
+ },
+ {
+  "en": "Context budget monitoring — token headroom for BB agent threads.",
+  "zh-CN": "上下文预算监控 — BB 智能体对话的 token 余量。"
+ },
+ {
+  "en": "Context clear interrupted",
+  "zh-CN": "清除上下文被中断"
+ },
+ {
+  "en": "Context cleared",
+  "zh-CN": "上下文已清除"
+ },
+ {
+  "en": "Context compacted",
+  "zh-CN": "上下文已压缩"
+ },
+ {
+  "en": "Context Meter",
+  "zh-CN": "Context Meter"
+ },
+ {
+  "en": "Context window exceeded",
+  "zh-CN": "超出上下文窗口"
+ },
+ {
+  "en": "Continue a session from another agent — Claude Code, Codex, Gemini CLI, OpenCode…",
+  "zh-CN": "继续另一个智能体的会话 — Claude Code、Codex、Gemini CLI、OpenCode…"
+ },
+ {
+  "en": "Continue turns after Codex and Claude Code subscription limits reset.",
+  "zh-CN": "在 Codex 和 Claude Code 订阅限额重置后继续轮次。"
+ },
+ {
+  "en": "Continue with GitHub",
+  "zh-CN": "使用 GitHub 继续"
+ },
+ {
+  "en": "Control finished turns.",
+  "zh-CN": "控制已完成的轮次。"
+ },
+ {
+  "en": "Copy branch name: master",
+  "zh-CN": "复制分支名：master"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "zh-CN": "复制 Codex 登录代码"
+ },
+ {
+  "en": "Copy install link",
+  "zh-CN": "复制安装链接"
+ },
+ {
+  "en": "Copy pairing code",
+  "zh-CN": "复制配对码"
+ },
+ {
+  "en": "Copy recent writes into bb's database files on a background thread instead of during a save, so heavy writing doesn't pause the server. Applies immediately.",
+  "zh-CN": "在后台线程而非保存时将最近的写入复制到 bb 的数据库文件中，避免大量写入使服务器暂停。立即生效。"
+ },
+ {
+  "en": "Copy thread link",
+  "zh-CN": "复制对话链接"
+ },
+ {
+  "en": "Copy URL",
+  "zh-CN": "复制 URL"
+ },
+ {
+  "en": "Corrective follow-up started just now",
+  "zh-CN": "刚刚开始了纠正性追问"
+ },
+ {
+  "en": "Could not add you to the list.",
+  "zh-CN": "无法将你加入列表。"
+ },
+ {
+  "en": "Could not authenticate",
+  "zh-CN": "无法进行身份验证"
+ },
+ {
+  "en": "Could not claim that address. Try another.",
+  "zh-CN": "无法认领该地址，请换一个。"
+ },
+ {
+  "en": "Could not determine whether this workspace uses Git.",
+  "zh-CN": "无法确定此工作区是否使用 Git。"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "zh-CN": "无法加载手机配对："
+ },
+ {
+  "en": "Could not reach the authentication service",
+  "zh-CN": "无法连接身份验证服务"
+ },
+ {
+  "en": "Could not reach the server. Try again.",
+  "zh-CN": "无法连接服务器，请重试。"
+ },
+ {
+  "en": "Could not reach the signup service.",
+  "zh-CN": "无法连接注册服务。"
+ },
+ {
+  "en": "Could not start bb",
+  "zh-CN": "无法启动 bb"
+ },
+ {
+  "en": "Couldn't create a join code.",
+  "zh-CN": "无法创建加入码。"
+ },
+ {
+  "en": "Couldn't load automations.",
+  "zh-CN": "无法加载自动化。"
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "zh-CN": "无法加载 bb connect："
+ },
+ {
+  "en": "Couldn't load providers or usage right now.",
+  "zh-CN": "当前无法加载提供商或用量。"
+ },
+ {
+  "en": "Couldn't load usage right now. Make sure the selected machine is connected, then reload usage.",
+  "zh-CN": "当前无法加载用量。请确认所选机器已连接，然后重新加载用量。"
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "zh-CN": "无法连接 getbb.app 获取配对码，bb 会继续尝试。"
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "zh-CN": "无法连接 getbb.app 开始登录。请检查网络连接，然后重试。"
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "zh-CN": "无法连接 getbb.app。"
+ }
+]

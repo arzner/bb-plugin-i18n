@@ -58,6 +58,16 @@ describe("translateValue", () => {
     expect(translateValue(DICT, "Loading...")).toBe("Загрузка...");
   });
 
+  it("turns the carried mark full-width after Chinese text", () => {
+    const zh = { Settings: "设置", Loading: "正在加载", Open: "打开 GitHub" };
+    expect(translateValue(zh, "Settings:")).toBe("设置：");
+    expect(translateValue(zh, "Settings?")).toBe("设置？");
+    expect(translateValue(zh, "Loading...")).toBe("正在加载…");
+    expect(translateValue(zh, "Loading…")).toBe("正在加载…");
+    // A value ending in Latin text keeps the ASCII mark.
+    expect(translateValue(zh, "Open:")).toBe("打开 GitHub:");
+  });
+
   it("returns null for what the dictionary lacks", () => {
     expect(translateValue(DICT, "Unknown label")).toBeNull();
     // A phrase a person wrote, not a button label: no exact match.
@@ -81,6 +91,10 @@ describe("missingKey", () => {
 
   it("does not count already translated text as missing", () => {
     expect(missingKey(DICT, "Settings")).toBeNull();
+  });
+
+  it("does not collect Chinese text", () => {
+    expect(missingKey(DICT, "打开 Settings")).toBeNull();
   });
 
   it("does not collect single characters and digits", () => {
