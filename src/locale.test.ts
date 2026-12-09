@@ -50,6 +50,16 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["ru-RU", "uk-UA"], all)).toBe("ru");
   });
 
+  it("serves Spanish to every region by its primary subtag", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es"];
+    for (const tag of ["es", "es-ES", "es-MX", "es-419", "es_AR", "ES-us"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("es");
+    }
+    expect(resolveLocale("auto", ["es-419", "en-US"], all)).toBe("es");
+    expect(resolveLocale("auto", ["en-US", "es-ES"], all)).toBeNull();
+    expect(resolveLocale("auto", ["eu-ES"], all)).toBeNull();
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

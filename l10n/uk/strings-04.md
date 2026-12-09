@@ -751,6 +751,7 @@
 | Use bb away from this computer | Користуйся bb не лише за цим комп’ютером | index (title) | `src/bb-0.51-07.json` |
 | Use bb from your phone | Користуйся bb з телефона | SettingsView (text) | `src/bb-0.51-07.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською або українською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською, українською або іспанською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
 | Use Command, Control, or Alt with a key. | Використовуй Command, Control або Alt разом із клавішею. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Use Escape to close the command palette. | Натисни Escape, щоб закрити палітру команд. | index (description) | `src/bb-0.51-07.json` |
 | Use Escape to return to commands. | Натисни Escape, щоб повернутися до команд. | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |

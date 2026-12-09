@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "A secret value cannot be represented safely in a single dotenv assignment.",
+  "es": "Un valor secreto no se puede representar de forma segura en una sola asignación de dotenv."
+ },
+ {
+  "en": "A star on GitHub helps bb grow.",
+  "es": "Una estrella en GitHub ayuda a que bb crezca."
+ },
+ {
+  "en": "ACP providers",
+  "es": "Proveedores ACP"
+ },
+ {
+  "en": "Absolute path copied",
+  "es": "Ruta absoluta copiada"
+ },
+ {
+  "en": "Accept",
+  "es": "Aceptar"
+ },
+ {
+  "en": "Account Pooler [Experimental]",
+  "es": "Account Pooler [Experimental]"
+ },
+ {
+  "en": "Active workflows",
+  "es": "Flujos de trabajo activos"
+ },
+ {
+  "en": "Activity",
+  "es": "Actividad"
+ },
+ {
+  "en": "Add a description… rich text: headings, lists, code, checkboxes, @mentions",
+  "es": "Añade una descripción… texto enriquecido: títulos, listas, código, casillas, @menciones"
+ },
+ {
+  "en": "Add a persistent machine in Settings → Machines to inspect its storage.",
+  "es": "Añade una máquina persistente en Ajustes → Máquinas para inspeccionar su almacenamiento."
+ },
+ {
+  "en": "Add a preset…",
+  "es": "Añadir un preajuste…"
+ },
+ {
+  "en": "Add image",
+  "es": "Añadir imagen"
+ },
+ {
+  "en": "Add label",
+  "es": "Añadir etiqueta"
+ },
+ {
+  "en": "Add labels…",
+  "es": "Añadir etiquetas…"
+ },
+ {
+  "en": "Add persistent custom instructions to agent tasks on this bb host.",
+  "es": "Añade instrucciones propias persistentes a las tareas de los agentes en este host de bb."
+ },
+ {
+  "en": "Add preset",
+  "es": "Añadir preajuste"
+ },
+ {
+  "en": "Add reaction",
+  "es": "Añadir reacción"
+ },
+ {
+  "en": "Add secrets",
+  "es": "Añadir secretos"
+ },
+ {
+  "en": "Add server…",
+  "es": "Añadir servidor…"
+ },
+ {
+  "en": "Add sub-task",
+  "es": "Añadir subtarea"
+ },
+ {
+  "en": "Add this file to a Docs vault before uploading images",
+  "es": "Añade este archivo a una bóveda de Documentos antes de subir imágenes"
+ },
+ {
+  "en": "Add title",
+  "es": "Añadir título"
+ },
+ {
+  "en": "Add to list",
+  "es": "Añadir a la lista"
+ },
+ {
+  "en": "Add to prompt",
+  "es": "Añadir al prompt"
+ },
+ {
+  "en": "Add to sidebar",
+  "es": "Añadir a la barra lateral"
+ },
+ {
+  "en": "Add vault",
+  "es": "Añadir bóveda"
+ },
+ {
+  "en": "Added",
+  "es": "Añadido"
+ },
+ {
+  "en": "After",
+  "es": ""
+ },
+ {
+  "en": "After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data.",
+  "es": "Tras los análisis, elimina las carpetas ~/.bb-dev cuyas copias de trabajo faltan y detiene sus servidores. Se comprueba cada hora, también para los datos de desarrollo existentes."
+ },
+ {
+  "en": "After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above.",
+  "es": "Tras este tiempo en el archivo, sácalos de la base de datos de bb a archivos que guarda este plugin. Restáuralos desde Almacenamiento en frío, arriba."
+ },
+ {
+  "en": "After this long with no activity.",
+  "es": "Tras este tiempo sin actividad."
+ },
+ {
+  "en": "Agent annotations",
+  "es": "Anotaciones del agente"
+ },
+ {
+  "en": "Agent calls",
+  "es": "Llamadas a agentes"
+ },
+ {
+  "en": "Agent presets",
+  "es": "Preajustes de agentes"
+ },
+ {
+  "en": "Agent registry",
+  "es": "Registro de agentes"
+ },
+ {
+  "en": "Agent starting",
+  "es": "Agente iniciándose"
+ },
+ {
+  "en": "Agent threads",
+  "es": "Hilos de agentes"
+ },
+ {
+  "en": "Agent working",
+  "es": "Agente trabajando"
+ },
+ {
+  "en": "Agents",
+  "es": "Agentes"
+ },
+ {
+  "en": "Agents & Providers",
+  "es": "Agentes y proveedores"
+ },
+ {
+  "en": "Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread.",
+  "es": "Agentes del registro oficial de ACP. Al añadir uno pasa a ser un proveedor en el cuadro de mensaje del hilo; se ejecuta con npx o uvx en la máquina que aloja el hilo."
+ },
+ {
+  "en": "All PRs",
+  "es": "Todas las PR"
+ },
+ {
+  "en": "All accounts",
+  "es": "Todas las cuentas"
+ },
+ {
+  "en": "All activity",
+  "es": "Toda la actividad"
+ },
+ {
+  "en": "All files in archived threads",
+  "es": "Todos los archivos de hilos archivados"
+ },
+ {
+  "en": "All hosts",
+  "es": "Todos los hosts"
+ },
+ {
+  "en": "All machines",
+  "es": "Todas las máquinas"
+ },
+ {
+  "en": "All online machines",
+  "es": "Todas las máquinas conectadas"
+ },
+ {
+  "en": "All repositories",
+  "es": "Todos los repositorios"
+ },
+ {
+  "en": "All storage",
+  "es": "Todo el almacenamiento"
+ },
+ {
+  "en": "All tasks",
+  "es": "Todas las tareas"
+ },
+ {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ {
+  "en": "Allow for this session",
+  "es": "Permitir en esta sesión"
+ },
+ {
+  "en": "Allow notifications",
+  "es": "Permitir notificaciones"
+ },
+ {
+  "en": "Allow notifications on this device to receive thread updates.",
+  "es": "Permite las notificaciones en este dispositivo para recibir novedades de los hilos."
+ },
+ {
+  "en": "Alphabetical",
+  "es": "Alfabético"
+ },
+ {
+  "en": "Also linked to",
+  "es": "También vinculado a"
+ },
+ {
+  "en": "Always",
+  "es": "Siempre"
+ },
+ {
+  "en": "Annotate elements",
+  "es": "Anotar elementos"
+ },
+ {
+  "en": "Annotate elements is available in the desktop app",
+  "es": "Anotar elementos está disponible en la app de escritorio"
+ },
+ {
+  "en": "Annotation comment",
+  "es": "Comentario de anotación"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one. Check the account above.",
+  "es": "Otro inicio o cierre de sesión sustituyó a este. Revisa la cuenta de arriba."
+ },
+ {
+  "en": "Any time",
+  "es": "Cuando sea"
+ },
+ {
+  "en": "Apex origin, e.g. https://getbb.app",
+  "es": "Origen principal, p. ej., https://getbb.app"
+ },
+ {
+  "en": "Approve this bb on getbb.app. You sign in with GitHub there.",
+  "es": "Aprueba este bb en getbb.app. Allí inicias sesión con GitHub."
+ },
+ {
+  "en": "Approve this machine",
+  "es": "Aprueba esta máquina"
+ },
+ {
+  "en": "Archive inactive threads",
+  "es": "Archivar hilos inactivos"
+ },
+ {
+  "en": "Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically.",
+  "es": "Archiva, mueve al almacenamiento en frío o elimina hilos inactivos de todos los proyectos. Los cambios se guardan automáticamente."
+ },
+ {
+  "en": "Archived thread files deleted",
+  "es": "Archivos de hilos archivados eliminados"
+ },
+ {
+  "en": "Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history.",
+  "es": "Hilos archivados sacados de la base de datos de bb a archivos. Al restaurar uno vuelve al archivo con todo su historial."
+ },
+ {
+  "en": "Archived threads unavailable",
+  "es": "Hilos archivados no disponibles"
+ },
+ {
+  "en": "Archived-file cleanup started in the background.",
+  "es": "La limpieza de archivos archivados empezó en segundo plano."
+ },
+ {
+  "en": "Ask User Question",
+  "es": "Preguntar al usuario"
+ },
+ {
+  "en": "Ask for changes",
+  "es": "Pedir cambios"
+ },
+ {
+  "en": "Asks once for a GitHub star after you have sent a few prompts.",
+  "es": "Pide una vez una estrella en GitHub después de que hayas enviado unos cuantos prompts."
+ },
+ {
+  "en": "Assign to me",
+  "es": "Asignarme"
+ },
+ {
+  "en": "Assignee",
+  "es": "Responsable"
+ },
+ {
+  "en": "Assignees",
+  "es": "Responsables"
+ },
+ {
+  "en": "Attach HEAD to a branch in this checkout to create or switch branches here.",
+  "es": "Asocia HEAD a una rama en esta copia de trabajo para crear o cambiar de rama aquí."
+ },
+ {
+  "en": "Attach file",
+  "es": "Adjuntar archivo"
+ },
+ {
+  "en": "Attach files",
+  "es": "Adjuntar archivos"
+ },
+ {
+  "en": "Attachment counts and starting or working agent threads of top-level tasks, in one project or all projects. Tasks with neither are omitted.",
+  "es": "Recuento de adjuntos e hilos de agentes iniciándose o trabajando de las tareas de nivel superior, en un proyecto o en todos. Se omiten las tareas que no tienen ninguno de los dos."
+ },
+ {
+  "en": "Attachments",
+  "es": "Adjuntos"
+ },
+ {
+  "en": "Auto allows one thread per available processor.",
+  "es": "Auto permite un hilo por procesador disponible."
+ },
+ {
+  "en": "Auto-merge",
+  "es": "Fusión automática"
+ },
+ {
+  "en": "Auto-merge on",
+  "es": "Fusión automática activada"
+ },
+ {
+  "en": "Automatic retention",
+  "es": "Retención automática"
+ },
+ {
+  "en": "Automation targets aren’t protected on their own, so pin the ones you want to keep.",
+  "es": "Los destinos de las automatizaciones no están protegidos por sí solos, así que fija los que quieras conservar."
+ },
+ {
+  "en": "Awaiting cleanup",
+  "es": "Pendiente de limpieza"
+ },
+ {
+  "en": "BB development",
+  "es": "Desarrollo de BB"
+ },
+ {
+  "en": "BB development storage",
+  "es": "Almacenamiento de desarrollo de BB"
+ },
+ {
+  "en": "BB is retrying the cleanup",
+  "es": "BB está reintentando la limpieza"
+ },
+ {
+  "en": "BB worktrees",
+  "es": "Worktrees de BB"
+ },
+ {
+  "en": "BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files.",
+  "es": "Los worktrees de BB son las copias de trabajo gestionadas que BB sigue. Otros worktrees se añadieron a los mismos repositorios fuera de BB, por ejemplo por agentes que ejecutan git worktree add. Los proyectos con un origen aquí se incluyen aunque no tengan worktrees. Estos recuentos son independientes de los archivos de los hilos."
+ },
+ {
+  "en": "Back (Esc)",
+  "es": "Atrás (Esc)"
+ },
+ {
+  "en": "Backlog",
+  "es": "Pendientes"
+ },
+ {
+  "en": "Backward",
+  "es": "Hacia atrás"
+ },
+ {
+  "en": "Base branch",
+  "es": "Rama base"
+ },
+ {
+  "en": "Blocked by rules",
+  "es": "Bloqueado por reglas"
+ },
+ {
+  "en": "Board",
+  "es": "Tablero"
+ },
+ {
+  "en": "Bold",
+  "es": "Negrita"
+ },
+ {
+  "en": "Branch changes are unavailable because this checkout could not be inspected.",
+  "es": "Los cambios de rama no están disponibles porque no se pudo inspeccionar esta copia de trabajo."
+ },
+ {
+  "en": "Browse GitHub issues and pull requests in BB, then send them to agents.",
+  "es": "Explora incidencias y pull requests de GitHub en BB y envíalas a los agentes."
+ },
+ {
+  "en": "Browse the bb plugin API as an annotated map of the product.",
+  "es": "Explora la API de plugins de bb como un mapa anotado del producto."
+ },
+ {
+  "en": "Browser preview",
+  "es": "Vista previa del navegador"
+ },
+ {
+  "en": "Built-in sections (pinned, threads) that are collapsed.",
+  "es": "Secciones integradas (fijados, hilos) que están contraídas."
+ },
+ {
+  "en": "Bullet list",
+  "es": "Lista con viñetas"
+ },
+ {
+  "en": "By environment",
+  "es": "Por entorno"
+ },
+ {
+  "en": "By machine",
+  "es": "Por máquina"
+ },
+ {
+  "en": "By project",
+  "es": "Por proyecto"
+ },
+ {
+  "en": "By read status",
+  "es": "Por estado de lectura"
+ },
+ {
+  "en": "CLOSED",
+  "es": "CERRADA"
+ },
+ {
+  "en": "Cache hits",
+  "es": "Aciertos de caché"
+ },
+ {
+  "en": "Canceled",
+  "es": "Cancelada"
+ },
+ {
+  "en": "Change status",
+  "es": "Cambiar estado"
+ },
+ {
+  "en": "Change status…",
+  "es": "Cambiar estado…"
+ },
+ {
+  "en": "Changed files",
+  "es": "Archivos cambiados"
+ },
+ {
+  "en": "Changes",
+  "es": "Cambios"
+ },
+ {
+  "en": "Changes requested",
+  "es": "Cambios solicitados"
+ },
+ {
+  "en": "Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread.",
+  "es": "Los ajustes del canal se aplican a este servidor de bb. Cada navegador necesita permiso. Haz clic en una notificación para abrir su hilo."
+ },
+ {
+  "en": "Checking checkout",
+  "es": "Comprobando copia de trabajo"
+ },
+ {
+  "en": "Checking checkout state",
+  "es": "Comprobando el estado de la copia de trabajo"
+ },
+ {
+  "en": "Checking the address…",
+  "es": "Comprobando la dirección…"
+ },
+ {
+  "en": "Checking what the folder contains…",
+  "es": "Comprobando qué contiene la carpeta…"
+ },
+ {
+  "en": "Checking whether branch changes are available…",
+  "es": "Comprobando si los cambios de rama están disponibles…"
+ },
+ {
+  "en": "Checklist",
+  "es": "Lista de comprobación"
+ },
+ {
+  "en": "Checkout an existing branch",
+  "es": "Cambiar a una rama existente"
+ },
+ {
+  "en": "Checkout blocked before the first commit",
+  "es": "Cambio de rama bloqueado antes del primer commit"
+ },
+ {
+  "en": "Checkout blocked by uncommitted changes",
+  "es": "Cambio de rama bloqueado por cambios sin commit"
+ },
+ {
+  "en": "Checkout blocked by unresolved conflicts",
+  "es": "Cambio de rama bloqueado por conflictos sin resolver"
+ },
+ {
+  "en": "Checkout blocked while HEAD is detached",
+  "es": "Cambio de rama bloqueado con HEAD separado"
+ },
+ {
+  "en": "Checkout cleanup started.",
+  "es": "La limpieza de copias de trabajo empezó."
+ },
+ {
+  "en": "Checkout no longer exists",
+  "es": "La copia de trabajo ya no existe"
+ },
+ {
+  "en": "Checkout state is unavailable",
+  "es": "El estado de la copia de trabajo no está disponible"
+ },
+ {
+  "en": "Checkout:",
+  "es": "Copia de trabajo:"
+ },
+ {
+  "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",
+  "es": "Copias de trabajo de hilos archivados que BB aún no ha eliminado. BB sigue reintentando y elimina las interrumpidas cuando nada se ejecuta en ellas y no tienen cambios sin commit."
+ },
+ {
+  "en": "Checks",
+  "es": "Comprobaciones"
+ },
+ {
+  "en": "Checks failing",
+  "es": "Comprobaciones fallidas"
+ },
+ {
+  "en": "Checks hourly",
+  "es": "Se comprueba cada hora"
+ },
+ {
+  "en": "Checks passing",
+  "es": "Comprobaciones superadas"
+ },
+ {
+  "en": "Checks running",
+  "es": "Comprobaciones en curso"
+ },
+ {
+  "en": "Checks unknown",
+  "es": "Comprobaciones desconocidas"
+ },
+ {
+  "en": "Choose a document to open.",
+  "es": "Elige un documento para abrir."
+ },
+ {
+  "en": "Choose dispatch preset",
+  "es": "Elegir preajuste de envío"
+ },
+ {
+  "en": "Choose individual Macs below.",
+  "es": "Elige Macs concretos abajo."
+ },
+ {
+  "en": "Choose pull request merge method",
+  "es": "Elegir método de fusión de la pull request"
+ },
+ {
+  "en": "Choose when this thread should start. It will use the model and environment selected in the composer.",
+  "es": "Elige cuándo debe empezar este hilo. Usará el modelo y el entorno elegidos en el cuadro de mensaje."
+ },
+ {
+  "en": "Choose which Macs to keep awake.",
+  "es": "Elige qué Macs mantener despiertos."
+ },
+ {
+  "en": "Claude Code provider",
+  "es": "Proveedor Claude Code"
+ },
+ {
+  "en": "Clean up",
+  "es": "Limpiar"
+ },
+ {
+  "en": "Cleanup was interrupted. BB removes it once nothing is running in it and it has no uncommitted changes",
+  "es": "La limpieza se interrumpió. BB lo elimina cuando nada se ejecute en él y no tenga cambios sin commit"
+ },
+ {
+  "en": "Clear Goal",
+  "es": "Borrar objetivo"
+ },
+ {
+  "en": "Clear active Goal",
+  "es": "Borrar objetivo activo"
+ },
+ {
+  "en": "Clear all archived thread files?",
+  "es": "¿Borrar todos los archivos de hilos archivados?"
+ },
+ {
+  "en": "Clear archived files",
+  "es": "Borrar archivos archivados"
+ },
+ {
+  "en": "Clear files",
+  "es": "Borrar archivos"
+ },
+ {
+  "en": "Clear files permanently removes a stopped thread’s stored files, including small files. Conversation history is kept.",
+  "es": "Borrar archivos elimina para siempre los archivos guardados de un hilo detenido, incluidos los pequeños. El historial de la conversación se conserva."
+ },
+ {
+  "en": "Clear filters",
+  "es": "Borrar filtros"
+ },
+ {
+  "en": "Clear selection",
+  "es": "Borrar selección"
+ },
+ {
+  "en": "Close issue",
+  "es": "Cerrar incidencia"
+ },
+ {
+  "en": "Close suggestions",
+  "es": "Cerrar sugerencias"
+ },
+ {
+  "en": "Closed",
+  "es": "Cerrada"
+ },
+ {
+  "en": "Code & Reviews",
+  "es": "Código y revisiones"
+ },
+ {
+  "en": "Code block",
+  "es": "Bloque de código"
+ },
+ {
+  "en": "Codex provider",
+  "es": "Proveedor Codex"
+ },
+ {
+  "en": "Cold storage",
+  "es": "Almacenamiento en frío"
+ },
+ {
+  "en": "Cold storage moves archived threads out of bb’s database into compressed files.",
+  "es": "El almacenamiento en frío saca los hilos archivados de la base de datos de bb a archivos comprimidos."
+ },
+ {
+  "en": "Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes.",
+  "es": "Colabora con agentes para editar documentos Markdown en línea. Edita directamente dentro de los hilos, aprueba o rechaza las propuestas de un agente y deshaz o rehaz cambios."
+ },
+ {
+  "en": "Collapse changed files",
+  "es": "Contraer archivos cambiados"
+ },
+ {
+  "en": "Collapse prompt box",
+  "es": "Contraer cuadro del prompt"
+ },
+ {
+  "en": "Collapse provider usage",
+  "es": "Contraer uso de proveedores"
+ },
+ {
+  "en": "Color",
+  "es": "Color"
+ },
+ {
+  "en": "Command Line",
+  "es": "Línea de comandos"
+ },
+ {
+  "en": "Comment",
+  "es": "Comentar"
+ },
+ {
+  "en": "Comment body cannot be empty",
+  "es": "El comentario no puede estar vacío"
+ },
+ {
+  "en": "Commit",
+  "es": "Commit"
+ },
+ {
+  "en": "Commit or stash the uncommitted changes in this checkout to create or switch branches.",
+  "es": "Haz commit o stash de los cambios sin commit de esta copia de trabajo para crear o cambiar de rama."
+ },
+ {
+  "en": "Commits",
+  "es": "Commits"
+ },
+ {
+  "en": "Completed",
+  "es": "Completado"
+ },
+ {
+  "en": "Concurrency limit",
+  "es": "Límite de concurrencia"
+ },
+ {
+  "en": "Confirm cleanup",
+  "es": "Confirmar limpieza"
+ },
+ {
+  "en": "Confirm this code on",
+  "es": "Confirma este código en"
+ },
+ {
+  "en": "Conflict",
+  "es": "Conflicto"
+ },
+ {
+  "en": "Conflicts",
+  "es": "Conflictos"
+ },
+ {
+  "en": "Connect Tailscale",
+  "es": "Conectar Tailscale"
+ },
+ {
+  "en": "Connected",
+  "es": "Conectado"
+ },
+ {
+  "en": "Connecting",
+  "es": "Conectando"
+ },
+ {
+  "en": "Context",
+  "es": "Contexto"
+ },
+ {
+  "en": "Control bb from ChatGPT, Claude and other MCP clients.",
+  "es": "Controla bb desde ChatGPT, Claude y otros clientes MCP."
+ },
+ {
+  "en": "Control the BB introduction and bundled agent skills.",
+  "es": "Controla la introducción a BB y las habilidades de agente incluidas."
+ },
+ {
+  "en": "Control the number of concurrent threads that are running in bb",
+  "es": "Controla el número de hilos que se ejecutan a la vez en bb"
+ },
+ {
+  "en": "Convert to draft",
+  "es": "Convertir en borrador"
+ },
+ {
+  "en": "Converting pull request to draft",
+  "es": "Convirtiendo la pull request en borrador"
+ },
+ {
+  "en": "Copy Markdown",
+  "es": "Copiar Markdown"
+ },
+ {
+  "en": "Copy absolute path",
+  "es": "Copiar ruta absoluta"
+ },
+ {
+  "en": "Copy address",
+  "es": "Copiar dirección"
+ },
+ {
+  "en": "Copy checkout value",
+  "es": "Copiar valor de la copia de trabajo"
+ },
+ {
+  "en": "Copy dev data path",
+  "es": "Copiar ruta de datos de desarrollo"
+ },
+ {
+  "en": "Copy filename",
+  "es": "Copiar nombre de archivo"
+ },
+ {
+  "en": "Copy relative path",
+  "es": "Copiar ruta relativa"
+ },
+ {
+  "en": "Copy source checkout path",
+  "es": "Copiar ruta de la copia del código fuente"
+ },
+ {
+  "en": "Could not check whether the checkout exists",
+  "es": "No se pudo comprobar si existe la copia de trabajo"
+ },
+ {
+  "en": "Could not copy the document",
+  "es": "No se pudo copiar el documento"
+ },
+ {
+  "en": "Could not copy the link",
+  "es": "No se pudo copiar el enlace"
+ },
+ {
+  "en": "Could not list files",
+  "es": "No se pudieron listar los archivos"
+ },
+ {
+  "en": "Could not load vaults:",
+  "es": "No se pudieron cargar las bóvedas:"
+ },
+ {
+  "en": "Could not load worktrees. Select Existing worktree to retry.",
+  "es": "No se pudieron cargar los worktrees. Elige Worktree existente para reintentar."
+ },
+ {
+  "en": "Could not open this file",
+  "es": "No se pudo abrir este archivo"
+ },
+ {
+  "en": "Could not open this link. Try again or decline the request.",
+  "es": "No se pudo abrir este enlace. Inténtalo de nuevo o rechaza la solicitud."
+ },
+ {
+  "en": "Could not read image",
+  "es": "No se pudo leer la imagen"
+ },
+ {
+  "en": "Could not refresh:",
+  "es": "No se pudo actualizar:"
+ },
+ {
+  "en": "Could not save — unsaved changes",
+  "es": "No se pudo guardar: hay cambios sin guardar"
+ },
+ {
+  "en": "Could not send this response. Try again or stop the turn.",
+  "es": "No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno."
+ },
+ {
+  "en": "Could not stop this turn. Try again.",
+  "es": "No se pudo detener este turno. Inténtalo de nuevo."
+ },
+ {
+  "en": "Couldn't check this thread's pull request",
+  "es": "No se pudo comprobar la pull request de este hilo"
+ },
+ {
+  "en": "Couldn't load tasks",
+  "es": "No se pudieron cargar las tareas"
+ },
+ {
+  "en": "Couldn't load this task",
+  "es": "No se pudo cargar esta tarea"
+ },
+ {
+  "en": "Couldn't reach getbb.app. Check your connection, then try again.",
+  "es": "No se pudo contactar con getbb.app. Comprueba tu conexión y vuelve a intentarlo."
+ },
+ {
+  "en": "Couldn't read Tailscale",
+  "es": "No se pudo leer Tailscale"
+ },
+ {
+  "en": "Couldn't remove the Tailscale Serve mapping",
+  "es": "No se pudo quitar la asignación de Tailscale Serve"
+ },
+ {
+  "en": "Couldn't set up Tailscale Serve",
+  "es": "No se pudo configurar Tailscale Serve"
+ },
+ {
+  "en": "Couldn’t clean up leftover worktrees",
+  "es": "No se pudieron limpiar los worktrees sobrantes"
+ },
+ {
+  "en": "Couldn’t delete archived thread files",
+  "es": "No se pudieron eliminar los archivos de hilos archivados"
+ },
+ {
+  "en": "Couldn’t delete development data",
+  "es": "No se pudieron eliminar los datos de desarrollo"
+ },
+ {
+  "en": "Couldn’t delete large archived files",
+  "es": "No se pudieron eliminar los archivos archivados grandes"
+ },
+ {
+  "en": "Couldn’t delete orphaned files",
+  "es": "No se pudieron eliminar los archivos huérfanos"
+ },
+ {
+  "en": "Couldn’t delete thread files",
+  "es": "No se pudieron eliminar los archivos del hilo"
+ },
+ {
+  "en": "Couldn’t delete thread from cold storage",
+  "es": "No se pudo eliminar el hilo del almacenamiento en frío"
+ },
+ {
+  "en": "Couldn’t load cold storage",
+  "es": "No se pudo cargar el almacenamiento en frío"
+ },
+ {
+  "en": "Couldn’t load usage.",
+  "es": "No se pudo cargar el uso."
+ },
+ {
+  "en": "Couldn’t refresh retention settings",
+  "es": "No se pudieron actualizar los ajustes de retención"
+ },
+ {
+  "en": "Couldn’t refresh usage.",
+  "es": "No se pudo actualizar el uso."
+ },
+ {
+  "en": "Couldn’t refresh. Showing last update.",
+  "es": "No se pudo actualizar. Se muestra la última actualización."
+ },
+ {
+  "en": "Couldn’t remove worktree",
+  "es": "No se pudo quitar el worktree"
+ },
+ {
+  "en": "Couldn’t remove worktrees",
+  "es": "No se pudieron quitar los worktrees"
+ },
+ {
+  "en": "Couldn’t restore thread",
+  "es": "No se pudo restaurar el hilo"
+ },
+ {
+  "en": "Couldn’t save setting",
+  "es": "No se pudo guardar el ajuste"
+ },
+ {
+  "en": "Couldn’t start storage scan",
+  "es": "No se pudo iniciar el análisis del almacenamiento"
+ },
+ {
+  "en": "Count",
+  "es": "Cantidad"
+ },
+ {
+  "en": "Create a project first — labels are project-scoped.",
+  "es": "Crea antes un proyecto: las etiquetas son por proyecto."
+ },
+ {
+  "en": "Create a project to start tracking tasks and dispatching work to agents.",
+  "es": "Crea un proyecto para empezar a seguir tareas y enviar trabajo a los agentes."
+ },
+ {
+  "en": "Create a section for threads.",
+  "es": "Crea una sección para hilos."
+ },
+ {
+  "en": "Create a task with a title, description, attributes, and attachments.",
+  "es": "Crea una tarea con título, descripción, atributos y adjuntos."
+ },
+ {
+  "en": "Create a worktree for this thread",
+  "es": "Crear un worktree para este hilo"
+ },
+ {
+  "en": "Create issue",
+  "es": "Crear incidencia"
+ },
+ {
+  "en": "Create it",
+  "es": "Crearlo"
+ },
+ {
+  "en": "Create more",
+  "es": "Crear más"
+ },
+ {
+  "en": "Create preset",
+  "es": "Crear preajuste"
+ },
+ {
+  "en": "Create project",
+  "es": "Crear proyecto"
+ },
+ {
+  "en": "Create section",
+  "es": "Crear sección"
+ },
+ {
+  "en": "Create task",
+  "es": "Crear tarea"
+ },
+ {
+  "en": "Create the first commit in this checkout to create or switch branches.",
+  "es": "Crea el primer commit en esta copia de trabajo para crear o cambiar de rama."
+ },
+ {
+  "en": "Create the first task to start tracking work.",
+  "es": "Crea la primera tarea para empezar a seguir el trabajo."
+ },
+ {
+  "en": "Create “",
+  "es": "Crear “"
+ },
+ {
+  "en": "Creating…",
+  "es": "Creando…"
+ },
+ {
+  "en": "Current",
+  "es": "Actual"
+ },
+ {
+  "en": "Current (",
+  "es": "Actual ("
+ },
+ {
+  "en": "Current (detached)",
+  "es": "Actual (separado)"
+ },
+ {
+  "en": "Current (empty repo)",
+  "es": "Actual (repo vacío)"
+ },
+ {
+  "en": "Current server",
+  "es": "Servidor actual"
+ },
+ {
+  "en": "Current:",
+  "es": "Actual:"
+ },
+ {
+  "en": "Custom instructions",
+  "es": "Instrucciones propias"
+ },
+ {
+  "en": "Custom section ids that are collapsed.",
+  "es": "IDs de secciones personalizadas contraídas."
+ },
+ {
+  "en": "Customize actions",
+  "es": "Personalizar acciones"
+ },
+ {
+  "en": "Customize list",
+  "es": "Personalizar lista"
+ },
+ {
+  "en": "Databases, logs, and thread files from local development instances in ~/.bb-dev.",
+  "es": "Bases de datos, registros y archivos de hilos de las instancias de desarrollo locales en ~/.bb-dev."
+ },
+ {
+  "en": "Decline",
+  "es": "Rechazar"
+ },
+ {
+  "en": "Default branch",
+  "es": "Rama predeterminada"
+ },
+ {
+  "en": "Default is bundled and always first; several add a picker to the composer.",
+  "es": "El predeterminado viene incluido y siempre va primero; varios añaden un selector al cuadro de mensaje."
+ },
+ {
+  "en": "Default machine",
+  "es": "Máquina por defecto"
+ },
+ {
+  "en": "Delete archived threads",
+  "es": "Eliminar hilos archivados"
+ },
+ {
+  "en": "Delete development data when its checkout is removed",
+  "es": "Eliminar los datos de desarrollo cuando se quite su copia de trabajo"
+ },
+ {
+  "en": "Delete folder",
+  "es": "Eliminar carpeta"
+ },
+ {
+  "en": "Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone.",
+  "es": "Elimina las carpetas que ya no están vinculadas a un hilo. Los hilos existentes y sus archivos se conservan. No se puede deshacer."
+ },
+ {
+  "en": "Delete label",
+  "es": "Eliminar etiqueta"
+ },
+ {
+  "en": "Delete large files",
+  "es": "Eliminar archivos grandes"
+ },
+ {
+  "en": "Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone.",
+  "es": "Elimina las bases de datos, los registros y los archivos de hilos de las instancias de desarrollo cuya copia del código fuente ya no existe. Los servidores de desarrollo que aún se ejecutan desde esas copias se detienen antes. No se puede deshacer."
+ },
+ {
+  "en": "Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository.",
+  "es": "Elimina estas copias de trabajo, incluidos los archivos ignorados como dependencias, resultados de compilación y archivos env locales. Las ramas y los commits de las ramas se quedan en el repositorio."
+ },
+ {
+  "en": "Delete thread storage on archive",
+  "es": "Eliminar el almacenamiento del hilo al archivarlo"
+ },
+ {
+  "en": "Description (markdown)",
+  "es": "Descripción (Markdown)"
+ },
+ {
+  "en": "Description — rich text, round-trips as markdown for agents",
+  "es": "Descripción: texto enriquecido, se guarda como Markdown para los agentes"
+ },
+ {
+  "en": "Detach",
+  "es": "Desvincular"
+ },
+ {
+  "en": "Detach from task",
+  "es": "Desvincular de la tarea"
+ },
+ {
+  "en": "Detach thread?",
+  "es": "¿Desvincular hilo?"
+ },
+ {
+  "en": "Detached",
+  "es": "Separado"
+ },
+ {
+  "en": "Detecting processors…",
+  "es": "Detectando procesadores…"
+ },
+ {
+  "en": "Dev data path",
+  "es": "Ruta de datos de desarrollo"
+ },
+ {
+  "en": "Dev server running at last scan",
+  "es": "Servidor de desarrollo en ejecución en el último análisis"
+ },
+ {
+  "en": "Development data deleted",
+  "es": "Datos de desarrollo eliminados"
+ },
+ {
+  "en": "Development instances without a checkout",
+  "es": "Instancias de desarrollo sin copia de trabajo"
+ },
+ {
+  "en": "Development storage cleanup started in the background.",
+  "es": "La limpieza del almacenamiento de desarrollo empezó en segundo plano."
+ },
+ {
+  "en": "Diff",
+  "es": "Diff"
+ },
+ {
+  "en": "Diff too large to inline —",
+  "es": "Diff demasiado grande para mostrarlo aquí —"
+ },
+ {
+  "en": "Dirty",
+  "es": "Con cambios"
+ },
+ {
+  "en": "Discard",
+  "es": "Descartar"
+ },
+ {
+  "en": "Discard and open",
+  "es": "Descartar y abrir"
+ },
+ {
+  "en": "Discard draft",
+  "es": "Descartar borrador"
+ },
+ {
+  "en": "Discard your edits and load the latest saved file",
+  "es": "Descarta tus ediciones y carga el último archivo guardado"
+ },
+ {
+  "en": "Disk space:",
+  "es": ""
+ },
+ {
+  "en": "Disk version loaded.",
+  "es": "Versión del disco cargada."
+ },
+ {
+  "en": "Dispatch",
+  "es": ""
+ },
+ {
+  "en": "Dispatch a task to an agent preset and it will show up here while it runs.",
+  "es": "Envía una tarea a un preajuste de agente y aparecerá aquí mientras se ejecuta."
+ },
+ {
+  "en": "Dispatch target",
+  "es": "Destino del envío"
+ },
+ {
+  "en": "Dispatch with preset",
+  "es": "Enviar con preajuste"
+ },
+ {
+  "en": "Dispatching…",
+  "es": "Enviando…"
+ },
+ {
+  "en": "Docs",
+  "es": "Documentos"
+ },
+ {
+  "en": "Document",
+  "es": "Documento"
+ },
+ {
+  "en": "Document actions",
+  "es": "Acciones del documento"
+ },
+ {
+  "en": "Document content",
+  "es": "Contenido del documento"
+ },
+ {
+  "en": "Document copied",
+  "es": "Documento copiado"
+ },
+ {
+  "en": "Document metadata",
+  "es": "Metadatos del documento"
+ },
+ {
+  "en": "Dotenv files with multiline quoted values cannot be reconciled safely.",
+  "es": "Los archivos dotenv con valores multilínea entre comillas no se pueden conciliar de forma segura."
+ },
+ {
+  "en": "Download Tailscale",
+  "es": "Descargar Tailscale"
+ },
+ {
+  "en": "Draft",
+  "es": "Borrador"
+ },
+ {
+  "en": "Draft saved",
+  "es": "Borrador guardado"
+ },
+ {
+  "en": "Drafts",
+  "es": "Borradores"
+ },
+ {
+  "en": "Due date",
+  "es": "Fecha límite"
+ },
+ {
+  "en": "Each project's labels, keyed by project id. Unknown projects have no labels.",
+  "es": "Las etiquetas de cada proyecto, por id de proyecto. Los proyectos desconocidos no tienen etiquetas."
+ },
+ {
+  "en": "Edit dispatch target",
+  "es": "Editar destino del envío"
+ },
+ {
+  "en": "Edit files in BB with the Monaco editor instead of the read-only preview.",
+  "es": "Edita archivos en BB con el editor Monaco en lugar de la vista previa de solo lectura."
+ },
+ {
+  "en": "Edit labels",
+  "es": "Editar etiquetas"
+ },
+ {
+  "en": "Edit preset",
+  "es": "Editar preajuste"
+ },
+ {
+  "en": "Edit title",
+  "es": "Editar título"
+ },
+ {
+  "en": "Empty",
+  "es": "Vacío"
+ },
+ {
+  "en": "Empty projects",
+  "es": "Proyectos vacíos"
+ },
+ {
+  "en": "Empty repo",
+  "es": "Repo vacío"
+ },
+ {
+  "en": "Ended",
+  "es": "Finalizada"
+ },
+ {
+  "en": "Enjoying bb?",
+  "es": "¿Te gusta bb?"
+ },
+ {
+  "en": "Environment actions",
+  "es": "Acciones del entorno"
+ },
+ {
+  "en": "Environment ids whose rows are collapsed.",
+  "es": "IDs de entornos cuyas filas están contraídas."
+ },
+ {
+  "en": "Environment name",
+  "es": "Nombre del entorno"
+ },
+ {
+  "en": "Environments",
+  "es": "Entornos"
+ },
+ {
+  "en": "Environments & Cloud",
+  "es": "Entornos y nube"
+ },
+ {
+  "en": "Every linked thread is archived",
+  "es": "Todos los hilos vinculados están archivados"
+ },
+ {
+  "en": "Every secret must be a non-empty single-line value no larger than 16 KiB.",
+  "es": "Cada secreto debe ser un valor de una sola línea, no vacío y de 16 KiB como máximo."
+ },
+ {
+  "en": "Every task matching the filters, unpaged, for views that show a whole project or filter.",
+  "es": "Todas las tareas que coinciden con los filtros, sin paginar, para vistas que muestran un proyecto o filtro completo."
+ },
+ {
+  "en": "Execution environment",
+  "es": "Entorno de ejecución"
+ },
+ {
+  "en": "Exercise and inspect bb plugin API surfaces during development.",
+  "es": "Prueba e inspecciona las superficies de la API de plugins de bb durante el desarrollo."
+ },
+ {
+  "en": "Existing worktree",
+  "es": "Worktree existente"
+ },
+ {
+  "en": "Existing worktree:",
+  "es": "Worktree existente:"
+ },
+ {
+  "en": "Expand browser preview",
+  "es": "Ampliar vista previa del navegador"
+ },
+ {
+  "en": "Extra instructions prepended to dispatched threads",
+  "es": "Instrucciones extra que se anteponen a los hilos enviados"
+ },
+ {
+  "en": "Failed to clear Goal.",
+  "es": "No se pudo borrar el objetivo."
+ },
+ {
+  "en": "Failed to create section.",
+  "es": "No se pudo crear la sección."
+ },
+ {
+  "en": "Failed to load",
+  "es": "No se pudo cargar"
+ },
+ {
+  "en": "Failed to load PDF:",
+  "es": "No se pudo cargar el PDF:"
+ },
+ {
+  "en": "Failed to load Tailscale status:",
+  "es": "No se pudo cargar el estado de Tailscale:"
+ },
+ {
+  "en": "Failed to load commands",
+  "es": "No se pudieron cargar los comandos"
+ },
+ {
+  "en": "Failed to load suggestions",
+  "es": "No se pudieron cargar las sugerencias"
+ },
+ {
+  "en": "Failed to load the board:",
+  "es": "No se pudo cargar el tablero:"
+ }
+]

@@ -5116,6 +5116,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb away from this computer": "Nutze bb auch abseits dieses Computers",
   "Use bb from your phone": "Nutze bb vom Handy aus",
   "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert.",
+  "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert.",
   "Use branch name": "Branch-Namen verwenden",
   "Use folder & continue": "Ordner verwenden & weiter",
   "Use template": "Vorlage verwenden",

@@ -20,6 +20,7 @@ you type are never touched.
 | 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
 | 日本語 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
 | Українська | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
+| Español | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -57,7 +58,7 @@ Nothing else to set up. By default the language follows your browser
 (`auto`). Change it under **Settings → Plugins → Interface Language**, section
 **Language** (in Russian «Язык · Language», in German „Sprache · Language“,
 in Chinese “语言 · Language”, in Japanese “言語 · Language”, in Ukrainian
-«Мова · Language»):
+«Мова · Language», in Spanish «Idioma · Language»):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
@@ -281,7 +282,8 @@ placeholders:
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
   language's categories: Russian `one|few|many`, Ukrainian
-  `one|few|many|other` (`other` only for fractions), German `one|other`; Chinese
+  `one|few|many|other` (`other` only for fractions), German `one|other`,
+  Spanish `one|many|other` (`many` only for round millions); Chinese
   and Japanese have only `other`, so their translations are a single form. The form
   is chosen by `Intl.PluralRules` for the last number in the English text (the
   one the noun follows). A category without its own form uses the last form;
@@ -306,14 +308,16 @@ alone gives a half-English sentence, so it stays English.
 A native speaker reviews a language from its review sheet in
 [`l10n/`](l10n/README.md) ([Русский](l10n/ru/README.md),
 [Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md),
-[日本語](l10n/ja/README.md), [Українська](l10n/uk/README.md)): every string
+[日本語](l10n/ja/README.md), [Українська](l10n/uk/README.md),
+[Español](l10n/es/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, and the
 templates with their plural forms. No JSON to read. Corrections go into the
 language's native review issue (Simplified Chinese:
 [#34](https://github.com/arzner/bb-plugin-i18n/issues/34), Japanese:
 [#77](https://github.com/arzner/bb-plugin-i18n/issues/77), Ukrainian:
-[#82](https://github.com/arzner/bb-plugin-i18n/issues/82)) or a new issue.
+[#82](https://github.com/arzner/bb-plugin-i18n/issues/82), Spanish:
+[#87](https://github.com/arzner/bb-plugin-i18n/issues/87)) or a new issue.
 
 `npm run dict` writes the sheets of every language in `dict/` (generator:
 `scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
@@ -329,7 +333,7 @@ item is done in that pull request unless it says otherwise.
    Write `dict/<code>/GLOSSARY.md` first: the core terms (thread, agent,
    worktree, provider, …), the rule for plugin names, and the form of
    address (Russian «ты» or impersonal, German „du“, Chinese 你, Japanese
-   polite です・ます, Ukrainian «ти» or impersonal). Translate from the English source strings; another
+   polite です・ます, Ukrainian «ти» or impersonal, Spanish «tú» or impersonal). Translate from the English source strings; another
    language's dictionary is reference only.
 2. **Dictionary sources and generated output.**
    - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.

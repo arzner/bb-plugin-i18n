@@ -14,6 +14,7 @@ describe("settings section title", () => {
     expect(sectionTitle("zh-CN")).toBe("语言 · Language");
     expect(sectionTitle("ja")).toBe("言語 · Language");
     expect(sectionTitle("uk")).toBe("Мова · Language");
+    expect(sectionTitle("es")).toBe("Idioma · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -61,5 +62,27 @@ describe("Ukrainian messages", () => {
     expect(uk.dictionarySize(1.5)).toBe("у словнику 1.5 рядка");
     expect(uk.translatedNow(21, 2)).toBe("зараз перекладено 21 підпис і 2 підказки");
     expect(uk.cleared(5)).toBe("Очищено: 5 рядків");
+  });
+});
+
+describe("Spanish messages", () => {
+  const es = messagesFor("es");
+
+  it("agrees nouns with the count", () => {
+    expect(es.dictionarySize(1)).toBe("1 cadena en el diccionario");
+    expect(es.dictionarySize(3900)).toBe("3900 cadenas en el diccionario");
+    expect(es.dictionarySize(0)).toBe("0 cadenas en el diccionario");
+    expect(es.dictionarySize(1000000)).toBe("1000000 cadenas en el diccionario");
+    expect(es.translatedNow(1, 2)).toBe("traducidas ahora: 1 etiqueta y 2 pistas");
+    expect(es.cleared(5)).toBe("5 cadenas borradas");
+    expect(es.cleared(1)).toBe("1 cadena borrada");
+    expect(es.copied(1)).toBe("1 cadena copiada como JSON");
+    expect(es.missingSummary(3, 3)).toBe("3 cadenas, las más frecuentes primero");
+    expect(es.missingSummary(50, 120)).toBe("Las 50 más frecuentes de 120 cadenas");
+    expect(es.ownInUse(1, "Español")).toBe("En uso (Español): 1 entrada");
+  });
+
+  it("opens questions with an inverted mark", () => {
+    expect(es.confirmUpdate("0.8.0")).toBe("¿Actualizar a 0.8.0?");
   });
 });

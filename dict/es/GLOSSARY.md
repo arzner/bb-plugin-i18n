@@ -1,0 +1,342 @@
+# Spanish glossary for bb
+
+Fixed terminology: one English term = one Spanish equivalent across the whole
+interface. Language code `es` (directory `dict/es/`, dictionary field `"es"`).
+Browsers sending `es` or any regional tag (`es-ES`, `es-MX`, `es-419`, `es-AR`,
+…) get this dictionary on Automatic.
+
+Translated from the English source strings. The other dictionaries were read
+only to see where and how a string is used; Spanish terms and word order are
+this glossary's own. Terminology decisions are listed under "Decisions" at the
+end. The dictionary awaits a review by a native speaker.
+
+## Variant
+
+**Neutral international Spanish**, readable in Spain and Latin America alike:
+
+- no «vosotros» and no «ustedes» forms: bb talks to one person (see the form
+  of address below);
+- no regional words: «archivo» (not «fichero»), «máquina» or «equipo» (not
+  «ordenador» or «computadora»), «teléfono» (not «móvil» or «celular»),
+  «app» (not «aplicación» where space is short; both are correct);
+- «Añadir» for "Add" (shorter than «Agregar» and understood everywhere).
+
+## Core terms
+
+| English | Spanish | Note |
+|---|---|---|
+| thread | hilo | el hilo, los hilos; see Decisions |
+| new thread | nuevo hilo | the button "New thread" → «Nuevo hilo» |
+| child thread / parent thread | hilo hijo / hilo padre | the bare key "Parent" is «Padre» |
+| conversation | conversación | |
+| side chat | chat lateral | also the plugin name |
+| turn | turno | «este turno», «turno del agente» |
+| session (a provider session) | sesión | |
+| project | proyecto | |
+| environment | entorno | |
+| worktree | worktree | masculine: «el worktree», «los worktrees»; see Decisions |
+| workspace | espacio de trabajo | |
+| checkout (noun: a project's copy on a machine) | copia de trabajo | the Git verb is «cambiar a» |
+| machine | máquina | |
+| host | host | |
+| server | servidor | |
+| provider | proveedor | Claude Code, Codex, Pi |
+| model | modelo | |
+| reasoning | razonamiento | |
+| effort (reasoning effort) | esfuerzo | «nivel de esfuerzo» where there is room |
+| thinking (indicator) | Pensando | |
+| plugin | plugin | el plugin, los plugins |
+| marketplace | marketplace | el marketplace |
+| skill | habilidad | as in Claude's Spanish UI |
+| prompt | prompt | el prompt |
+| tool | herramienta | |
+| agent | agente | |
+| subagent | subagente | |
+| proxy | proxy | |
+| settings | Ajustes | as on phones and macOS; shorter than «Configuración» |
+| automation | automatización | a scheduled agent or script run |
+| workflow | flujo de trabajo | plugin name «Flujos de trabajo»; «flujos» alone in a tight label |
+| memory (agent memory) | memoria | RAM is also «memoria» |
+| terminal | terminal | la terminal |
+| panel / pane | panel | |
+| sidebar | barra lateral | |
+| composer | cuadro de mensaje | the message box |
+| timeline | historial | |
+| attachment | adjunto | |
+| goal | objetivo | |
+| plan | plan | the permission mode and a plan the agent writes |
+| permission mode | modo de permisos | |
+| usage | uso | "usage limits" → «límites de uso» |
+| limit | límite | |
+| steer (a running turn) | guiar | the button "Steer" → «Guiar» |
+| follow-up | seguimiento | |
+| handoff | traspaso | |
+| queue / queued message | cola / mensaje en cola | |
+| toast / notification | notificación | |
+| archive / unarchive | archivar / desarchivar | |
+| pin / unpin | fijar / desfijar | |
+| server move | traslado del servidor | |
+| desktop app | app de escritorio | |
+| safe mode (plugins) | modo seguro | |
+| Default (an option) | Por defecto | the adjective is «predeterminado/a»: «rama predeterminada» |
+| System default | Del sistema | |
+| Automatic (…) (a file viewer option) | Auto (…) | |
+| preset | preajuste | |
+| remote access | acceso remoto | |
+| pairing / pair | vinculación / vincular | |
+| approve / approval | aprobar / aprobación | |
+| compact (context) | compactar | |
+| sandbox | sandbox | el sandbox |
+| secret | secreto | |
+| vault (Docs plugin) | bóveda | |
+| route (how machines reach the server) | ruta | |
+| warm worktrees (set up ahead of time) | worktrees listos | the separate badge suffix "warm" after a number → «en reserva», the same for one and many |
+| cold storage (archived threads moved to files) | almacenamiento en frío | |
+| thread outline | índice del hilo | |
+| rail (strip beside the conversation) | franja | |
+| directive (Markdown) | directiva | |
+| instructions | instrucciones | "Custom instructions" → «Instrucciones propias» |
+| tailnet | tailnet | |
+| account | cuenta | |
+| sign in / sign out | iniciar sesión / cerrar sesión | «Entrar» / «Salir» only where space is short |
+| repository | repositorio | |
+| phone | teléfono | |
+| folder / directory | carpeta / directorio | |
+| browser | navegador | |
+| editor | editor | |
+| file | archivo | |
+| app | app | la app, las apps |
+
+## Permission modes
+
+| English | Spanish |
+|---|---|
+| Default | Por defecto |
+| Plan | Plan |
+| Accept Edits | Aceptar ediciones |
+| Approve for me | Aprueba por mí |
+| Full Access | Acceso total |
+| Bypass Permissions | Omitir permisos |
+
+## Git and VCS
+
+Git's own nouns stay English, as Spanish-speaking developers say them; the
+everyday words are Spanish.
+
+| English | Spanish |
+|---|---|
+| commit (noun) | commit (el commit, los commits) |
+| commit (verb) | hacer commit |
+| branch | rama |
+| merge (noun) | fusión |
+| merge (verb) | fusionar |
+| merge base | base de fusión |
+| diff | diff (in running text often «cambios») |
+| pull request | pull request (la pull request; short: PR) |
+| fork (verb) | hacer fork |
+| stash | stash |
+| rebase | rebase |
+| checkout (verb) | cambiar a |
+| staged / unstaged | preparados / sin preparar |
+| remote | remoto |
+| upstream | upstream |
+| push / pull | push / pull (hacer push, hacer pull) |
+| uncommitted | sin commit |
+
+## Actions (buttons: infinitive, no period)
+
+Buttons and menu items use the infinitive, as Windows, macOS and the Spanish
+editions of Office and VS Code do: «Eliminar», «Crear hilo».
+
+| English | Spanish |
+|---|---|
+| Send | Enviar |
+| Stop | Detener |
+| Retry | Reintentar |
+| Cancel | Cancelar |
+| Discard (changes) | Descartar; never «Cancelar», which is Cancel in the same dialog |
+| Close | Cerrar |
+| Delete | Eliminar |
+| Remove | Quitar (from a list) |
+| Rename | Renombrar |
+| Edit | Editar |
+| Copy | Copiar |
+| Save | Guardar |
+| Open | Abrir |
+| Create | Crear |
+| Add | Añadir |
+| Update | Actualizar |
+| Install | Instalar |
+| Uninstall | Desinstalar |
+| Enable | Activar |
+| Disable | Desactivar |
+| Archive | Archivar |
+| Unarchive | Desarchivar |
+| Pin | Fijar |
+| Unpin | Desfijar |
+| Search | Buscar |
+| Loading… | Cargando… |
+| Done | Listo |
+| Failed | Error |
+| Running | En curso |
+| Idle | Inactivo |
+| Unread | No leídos |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in «» quotes, so it is not read as a common noun: «Eliminar «Memoria»».
+A sentence uses exactly the name the plugin itself shows.
+
+| English | Spanish |
+|---|---|
+| ACP providers | Proveedores ACP |
+| Agent Annotations | Anotaciones del agente |
+| Ask User Question | Preguntar al usuario |
+| Automations | Automatizaciones |
+| Browser Automation | Automatización del navegador |
+| Claude Code provider | Proveedor Claude Code |
+| Codex provider | Proveedor Codex |
+| Concurrency limit | Límite de concurrencia |
+| Custom instructions | Instrucciones propias |
+| Docs | Documentos |
+| Drafts | Borradores |
+| File Editor | Editor de archivos |
+| GitHub PR Status | Estado de PR en GitHub |
+| GitHub Star | Estrella de GitHub |
+| Inline visualizations | Visualizaciones integradas |
+| Interface Language (this plugin) | Idioma de la interfaz |
+| Keep Awake | Mantener despierto |
+| Memory | Memoria |
+| PDF preview | Vista previa de PDF |
+| Personal workspace | Espacio personal |
+| Pi provider | Proveedor Pi |
+| Plugin API Tester | Probador de la API de plugins |
+| Project checkout | Copia del proyecto |
+| Prompt Library | Biblioteca de prompts |
+| Provider retry | Reintento del proveedor |
+| Provider usage | Uso de proveedores |
+| Remote access | Acceso remoto |
+| Secrets | Secretos |
+| Server switcher | Selector de servidor |
+| Side chat | Chat lateral |
+| Storage & retention | Almacenamiento y retención |
+| Tasks | Tareas |
+| Theme Preview | Vista previa del tema |
+| Workflows | Flujos de trabajo |
+| Worktree | Worktree |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: «Modal Sandbox [Experimental]». Third-party plugin names stay as
+they are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: «Idioma · Language» (`languageWord` in `src/messages.ts`).
+
+## Status lines
+
+Tool activity in the timeline ("Loaded skill", "Viewed image") reports what
+happened, so it is a short participle phrase: «Habilidad cargada», «Imagen
+vista», «Agentes esperados».
+
+## Typography
+
+1. **Inverted marks** open every question and exclamation: «¿Eliminar
+   hilo?», «¡Listo!». A template keeps them too: «¿Eliminar {n} hilos?».
+2. **Quotes** are «», nested “”: «Eliminar «Memoria»».
+3. **Accents** are always written, on capitals too: «Él», «Área».
+4. **Numbers:** the plugin never formats numbers itself; a decimal comma or a
+   thousands separator is bb's business.
+5. **Ellipsis:** keep the single `…` of the original («Cargando…»).
+6. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: «Ejecuta `codex login` en la máquina.»
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP,
+   ACP, API, CLI, SSH, URL.
+2. **Sentence case:** capitalize the first word only («Nuevo hilo», not
+   «Nuevo Hilo»), as Spanish writes titles.
+3. **Buttons and menu items use the infinitive** («Eliminar»), not a noun
+   («Eliminación»). Headings and section names are nouns.
+4. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows;
+   add the opening `¿` or `¡`.
+5. **Headings have no trailing period.** Full-sentence hints keep the period
+   if the original has one.
+6. **Shorter than the original or about the same.** Spanish runs about 20–30 %
+   longer than English, and a string lives in a narrow button, sidebar row or
+   the 390px phone layout. Drop words the context makes obvious («Crear»
+   rather than «Crear nuevo hilo» inside the thread menu), drop articles in
+   labels («Eliminar hilo», not «Eliminar el hilo») and prefer the shorter
+   synonym («Ajustes», «app», «Renombrar»).
+7. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+8. **Do not guess:** if a string is a code fragment, an icon name, a file
+   path, a technical identifier, or its meaning is unclear without context,
+   leave `es` empty. An empty value is safe: the string stays English. A
+   word that is the same in Spanish (Plan, Terminal, Error, Total) is written
+   as is; the build leaves it out of the dictionary and the review sheet
+   marks it *same as English*.
+9. **Informal «tú», or impersonal.** Prefer impersonal phrasing («No se pudo
+   eliminar», «Hay que iniciar sesión») and the reflexive passive («Se
+   actualizará al reiniciar»). When the original is an imperative addressed
+   to the user, use the informal singular: «Elige un proyecto», «Ejecuta
+   `claude` en la máquina». Never «usted», never «vosotros».
+10. **Plugin names:** descriptive names of built-in plugins are translated,
+    product names are not (see "Plugin names").
+11. **Gender agreement** follows the noun: «Hilo archivado», «Máquina sin
+    conexión», «Plugin desactivado». Loanwords are masculine (el plugin, el
+    worktree, el commit, el prompt) except «la pull request» and «la app».
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/es/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **Plural forms in the CLDR order one|many|other:** `{n} hilo|{n} hilos`.
+   `many` is the category of round millions («1 000 000 de hilos»); with two
+   forms it takes the second one, like `other`, which reads well for every
+   count bb shows. No template needs a third form.
+2. **Avoid agreement where it gets awkward.** A label with a colon or
+   parentheses needs one form: «Máquinas sin conexión: {n}», «Contraer hilos
+   ({n})».
+3. **With two numbers** the form agrees with the last one, as in English
+   («Instalado en {n} de {n2} máquina|…máquinas»).
+4. **Relative times:** "5m ago" → «hace {n} min», "11h ago" → «hace {n} h»,
+   "1d ago" → «hace {n} d», "2w ago" → «hace {n} sem».
+5. **`{name}` is someone's data** (a machine, a version): never inflect it,
+   build the phrase around it («En {name}», «bb actualizado a {name}»).
+
+## Decisions
+
+1. thread: **hilo**, the word Spanish chat and mail apps use for a thread of
+   messages («hilo de conversación»). It is short, and «conversación» stays
+   free for "conversation".
+2. Form of address: **informal «tú», impersonal by default**, matching the
+   Russian, German and Ukrainian dictionaries. bb's English voice is casual;
+   «usted» would sound stiff next to it, and impersonal phrasing covers most
+   strings without choosing.
+3. worktree: **worktree**, kept English like in the German dictionary. It is
+   a Git command name (`git worktree`), Spanish-speaking developers use it
+   as is, and «árbol de trabajo» is the different, older Git notion of a
+   working tree and would not fit a sidebar row.
+4. Git nouns (commit, diff, stash, rebase, push, pull, pull request) stay
+   English; branch and merge are Spanish («rama», «fusionar»), as in most
+   Spanish Git writing.
+5. settings: **Ajustes**, not «Configuración»: shorter, and the word on
+   phones and macOS.
+6. Default (an option): **Por defecto**. «Predeterminado» is the adjective
+   («rama predeterminada»); as a lone option label it is twice the English
+   length.
+7. skill: **habilidad**, as in Claude's Spanish interface.
+8. plugin, prompt, marketplace, sandbox and proxy stay as loanwords: they are
+   what Spanish developer tools say, and the Spanish alternatives
+   («complemento», «instrucción», «entorno aislado») are longer or ambiguous.
+9. composer: **cuadro de mensaje**.
+10. timeline: **historial**, short and clear; «línea de tiempo» does not fit.
+11. Variant: neutral international Spanish (see "Variant").
