@@ -23,7 +23,8 @@
  *
  * Fails (exit code 1) when the report is missing, some screen could not be
  * checked, a label is clipped, or the coverage of a language dropped by more
- * than --max-drop points against the baseline.
+ * than --max-drop points against the baseline. The phone layout
+ * (`report.compact`) counts as a language of its own, `<code>@<width>`.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -35,6 +36,20 @@ import { mergeReports, renderMarkdown } from "./livecheck-report.mjs";
 /** Marks the pull request comment so the workflow can update it instead of adding one. */
 export const COMMENT_MARKER = "<!-- bb-plugin-i18n:livecheck -->";
 const MAX_COMMENT = 65000;
+
+/**
+ * Every checked layout of a report, keyed `<code>` (desktop) and
+ * `<code>@<width>` (phone layout, `report.compact`).
+ * @returns {Map<string, object>}
+ */
+export function layouts(report) {
+  const result = new Map(Object.entries(report?.locales ?? {}));
+  const compact = report?.compact;
+  for (const [code, data] of Object.entries(compact?.locales ?? {})) {
+    result.set(`${code}@${compact.width}`, data);
+  }
+  return result;
+}
 
 /**
  * @param {object | null} report  report.json of this run (null: missing)
@@ -60,8 +75,10 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = 
       `\`main\` was checked on bb ${baseline.bbApp}, this pull request on bb ${report.bbApp}.`,
     );
   }
-  for (const [code, data] of Object.entries(report.locales ?? {})) {
-    const before = baseline?.locales?.[code]?.coverage;
+  const baseLayouts = layouts(baseline);
+  const checked = layouts(report);
+  for (const [code, data] of checked) {
+    const before = baseLayouts.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
     rows.push({ code, coverage: data.coverage, before, delta, clipped: data.clipped?.length ?? 0 });
     if (data.clipped?.length) {
@@ -73,10 +90,17 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = 
       else failures.push(`${text}; more than ${maxDrop} points needs the \`coverage-drop-ok\` label`);
     }
   }
-  if (baseline) {
-    for (const code of Object.keys(baseline.locales ?? {})) {
-      if (!report.locales?.[code]) failures.push(`${code}: checked on main, missing here`);
+  // Every language needs its phone row, whatever main had.
+  const width = report.compact?.width;
+  for (const code of Object.keys(report.locales ?? {})) {
+    if (!width) {
+      failures.push(`${code}: the phone layout was not checked`);
+    } else if (!report.compact.locales?.[code]) {
+      failures.push(`${code}@${width}: not checked`);
     }
+  }
+  for (const code of baseLayouts.keys()) {
+    if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
   }
   return { failures, notes, rows };
 }

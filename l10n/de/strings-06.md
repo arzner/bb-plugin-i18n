@@ -439,7 +439,7 @@
 | View on GitHub | Auf GitHub ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
 | view on GitHub ↗ | auf GitHub ansehen ↗ | plugin github (text) | `src/bb-0.50-31.json` |
 | View on X | Auf X ansehen |  | `src/bb-0.50-14.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Zeigt die Nutzung des Anbieters in den Plugin-Einstellungen und optional als Karte in der Fußzeile der Seitenleiste. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.50-27.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Nutzung der Anbieter in den Plugin-Einstellungen, optional in der Seitenleiste. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.50-27.json` |
 | View review | Review ansehen |  | `src/bb-0.50-14.json` |
 | View the failed bb update | Das fehlgeschlagene bb-Update ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
 | View the source → | Quellcode ansehen → |  | `src/bb-0.50-14.json` |

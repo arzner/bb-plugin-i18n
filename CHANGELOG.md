@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.5.2 (bb 0.51.0)
+
+- Shorter Russian and German labels where the phone layout of bb cut them:
+  the Provider usage plugin description (ru, de), «Просмотр и правка» for
+  "File Viewers & Editors", and the Russian name of the Custom instructions
+  plugin is now «Свои инструкции».
+- The live check also covers the compact phone layout of the bb mobile apps
+  (390×844, the sidebar drawer and a thread's long-press menu), reported as
+  `<language>@390` and gated in CI like the desktop layout. A label counts as
+  clipped only where its English text would have fitted; the phone page
+  header, which bb cuts with an ellipsis by design, is not checked for it.
+- New template for ru, de and zh-CN: "Open workspace in {name}" (the
+  workspace menu of a thread on the phone).
+
 ## 0.5.1 (bb 0.51.0)
 
 - The delete dialog for a single thread is translated: title and button

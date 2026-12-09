@@ -339,9 +339,9 @@
 | Custom endpoint | Свой адрес |  | `src/pi-gateways.json` |
 | Custom endpoint… | Свой адрес… |  | `src/pi-gateways.json` |
 | Custom environments, machine plugins, and browser control | Свои окружения, плагины машин и управление браузером | SettingsView (headline) | `src/bb-0.50.json` |
-| Custom instructions | Пользовательские инструкции | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
-| Custom instructions plugin details | Сведения о плагине «Пользовательские инструкции» |  | `src/wave2-02.json` |
-| Custom instructions settings | Настройки «Пользовательские инструкции» |  | `src/wave5.json` |
+| Custom instructions | Свои инструкции | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
+| Custom instructions plugin details | Сведения о плагине «Свои инструкции» |  | `src/wave2-02.json` |
+| Custom instructions settings | Настройки «Свои инструкции» |  | `src/wave5.json` |
 | Custom schedule | Своё расписание |  | `src/bb-0.50-plugins.json` |
 | Custom section ids that are collapsed. | Свёрнутые свои разделы (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Custom theme name collides with a built-in palette id | Имя своей темы совпадает с id встроенной палитры | index (text) | `src/bb-0.50.json` |
@@ -978,7 +978,7 @@
 | File preferences | Настройки файлов | SettingsView, thread-detail (title) | `src/wave5.json` |
 | file saves on machines are atomic, so a crash or full disk can't leave a half-written file, and updates and plugin downloads are checksum-verified. | сохранение файлов на машинах атомарно, так что сбой или переполненный диск не оставят наполовину записанный файл, а обновления и загрузки плагинов проверяются по контрольным суммам. |  | `src/wave5.json` |
 | File search results | Результаты поиска файлов |  | `src/batch1.json` |
-| File Viewers \& Editors | Просмотр и редактирование файлов | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| File Viewers \& Editors | Просмотр и правка | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | file.path === scrollToPath); if (index | *same as English* |  | `src/wave2-12.json` |
 | Filename copied | Имя файла скопировано | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | fileRead | *same as English* |  | `src/wave2-12.json` |

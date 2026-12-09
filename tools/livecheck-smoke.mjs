@@ -15,7 +15,8 @@
  *                problem ("Not checked") is the port in use, exit code 1;
  *   no-page      against a server (--base) with a page that shows no
  *                translated label and one whose connection drops: one "Not
- *                checked" entry per page and window size, exit code 1.
+ *                checked" entry per page and window size, and one for the
+ *                phone's drawer, exit code 1.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -42,7 +43,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
-import { slug } from "./livecheck-screens.mjs";
+import { LAYOUTS, PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -53,7 +54,9 @@ export const PORT = 39886;
 /** Port of the server that stands in for a bb in the `no-page` scenario. */
 export const FAKE_PORT = 39890;
 /** The window sizes the check opens every screen in (tools/livecheck.mjs). */
-export const WIDTHS = [1500, 1100];
+export const WIDTHS = LAYOUTS.map(({ viewport }) => viewport.width);
+/** Phone-only screens after the routes: the drawer and a thread's long-press menu. */
+export const PHONE_SCREENS = ["drawer", "thread-menu"];
 /** Pages of the stand-in server: what each one does. */
 export const NO_PAGE_ROUTES = { "/blank": "no translated label", "/drop": "connection dropped" };
 
@@ -81,8 +84,17 @@ export function shapeErrors(report) {
     errors.push("locales is not an object");
     return errors;
   }
-  for (const [code, data] of Object.entries(report.locales)) {
-    const at = (text) => `locales.${code}: ${text}`;
+  const layouts = Object.entries(report.locales).map(([code, data]) => [`locales.${code}`, data]);
+  if (report.compact !== undefined) {
+    const { compact } = report;
+    if (!compact || !isCount(compact.width) || !compact.locales || typeof compact.locales !== "object") {
+      errors.push("compact is not a phone layout with a width and locales");
+    } else {
+      for (const [code, data] of Object.entries(compact.locales)) layouts.push([`compact.${code}`, data]);
+    }
+  }
+  for (const [name, data] of layouts) {
+    const at = (text) => `${name}: ${text}`;
     check(typeof data?.coverage === "number" && data.coverage >= 0 && data.coverage <= 100, at("coverage is not a percentage"));
     check(isCount(data?.translatedNodes) && isCount(data?.englishNodes), at("node counts are not counts"));
     check(
@@ -146,10 +158,25 @@ export function screenErrors(run, { locale, bbApp }) {
     `screens are not just ${slug(SCREEN)}`,
   );
   check(data?.translatedNodes > 0, "no translated label counted");
+  const phone = report.compact?.locales?.[locale];
+  check(
+    JSON.stringify(phone?.screens?.map(({ screen }) => screen)) ===
+      JSON.stringify([slug(SCREEN), ...PHONE_SCREENS].map((name) => `${name}@${PHONE_WIDTH}`)),
+    `phone screens are not ${slug(SCREEN)}, ${PHONE_SCREENS.join(", ")}`,
+  );
+  const untranslated = (Array.isArray(phone?.screens) ? phone.screens : [])
+    .filter(({ translated }) => !(translated > 0))
+    .map(({ screen }) => screen);
+  check(phone?.translatedNodes > 0 && !untranslated.length, `no translated label counted on the phone${untranslated.length ? `: ${untranslated.join(", ")}` : ""}`);
+  check(markdown.includes(`\n| ${locale}@${PHONE_WIDTH} | `), `report.md has no row for ${locale}@${PHONE_WIDTH}`);
   check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
   check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);
   check(!markdown.includes("### Not checked"), "report.md lists something as not checked");
   check(run.files?.includes(`${locale}/${slug(SCREEN)}.png`), "no screenshot of the screen");
+  const phoneShots = [slug(SCREEN), ...PHONE_SCREENS].filter(
+    (name) => !run.files?.includes(`${locale}/${name}@${PHONE_WIDTH}.png`),
+  );
+  check(!phoneShots.length, `no phone screenshot of ${phoneShots.join(", ")}`);
   return errors;
 }
 
@@ -183,6 +210,8 @@ export function noPageErrors(run, { locale }) {
   for (const width of WIDTHS) {
     for (const route of Object.keys(NO_PAGE_ROUTES)) expected.push(`${locale} ${slug(route)}@${width}: `);
   }
+  // Without a bb there is no drawer to open on the phone.
+  expected.push(`${locale} drawer@${PHONE_WIDTH}: `);
   for (const prefix of expected) {
     const found = problems.filter((item) => item.startsWith(prefix));
     check(found.length === 1, `${found.length} problems for ${prefix.trim()}, expected 1`);

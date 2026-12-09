@@ -103,11 +103,29 @@ export function noteScan(result, screen, scanned) {
   result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
 }
 
+/** report.json entry of one language in one layout. */
+function localeEntry(result) {
+  const share = coverage(result.translated, result.english);
+  return {
+    coverage: Number(share.toFixed(1)),
+    translatedNodes: result.translated,
+    englishNodes: result.english,
+    screens: result.screens,
+    english: [...result.left]
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([text, entry]) => ({ text, ...entry })),
+    clipped: [...result.clipped.values()],
+  };
+}
+
 /**
  * report.json: `results` maps each checked language to its `newLocaleResult`;
- * the run is complete when nothing landed in `problems`.
+ * the run is complete when nothing landed in `problems`. A result with a
+ * `compact` result (the phone layout, `phoneWidth` wide) adds the section
+ * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
+ * `<code>@<width>`.
  */
-export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results }) {
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth }) {
   const json = {
     bbApp,
     complete: problems.length === 0,
@@ -118,29 +136,41 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
     locales: {},
   };
   for (const [code, result] of Object.entries(results)) {
-    const share = coverage(result.translated, result.english);
-    json.locales[code] = {
-      coverage: Number(share.toFixed(1)),
-      translatedNodes: result.translated,
-      englishNodes: result.english,
-      screens: result.screens,
-      english: [...result.left]
-        .sort((a, b) => b[1].count - a[1].count)
-        .map(([text, entry]) => ({ text, ...entry })),
-      clipped: [...result.clipped.values()],
-    };
+    json.locales[code] = localeEntry(result);
+    if (result.compact) {
+      json.compact ??= { width: phoneWidth, locales: {} };
+      json.compact.locales[code] = localeEntry(result.compact);
+    }
   }
   return json;
+}
+
+/** Every layout of a report as [label, entry]: `ru`, then `ru@390`. */
+function sections(report) {
+  const list = [];
+  for (const [code, data] of Object.entries(report.locales ?? {})) {
+    list.push([code, data]);
+    const phone = report.compact?.locales?.[code];
+    if (phone) list.push([`${code}@${report.compact.width}`, phone]);
+  }
+  return list;
 }
 
 const share = (data) => coverage(data.translatedNodes, data.englishNodes);
 
 /** report.md (the summary for a pull request) from report.json. */
 export function renderMarkdown(report) {
-  const locales = Object.entries(report.locales ?? {});
+  const locales = sections(report);
   const lines = [`## Live check on bb ${report.bbApp}`, ""];
-  const counts = [...new Set(locales.map(([, data]) => data.screens?.length ?? 0))].sort((a, b) => a - b);
-  const screens = counts.length > 1 ? `${counts[0]}–${counts.at(-1)}` : String(counts[0] ?? 0);
+  const range = (entries) => {
+    const counts = [...new Set(entries.map((data) => data.screens?.length ?? 0))].sort((a, b) => a - b);
+    return counts.length > 1 ? `${counts[0]}–${counts.at(-1)}` : String(counts[0] ?? 0);
+  };
+  const desktop = range(Object.values(report.locales ?? {}));
+  const screens = report.compact
+    ? `${desktop} desktop and ${range(Object.values(report.compact.locales ?? {}))} phone ` +
+      `(${report.compact.width}px)`
+    : desktop;
   lines.push(
     `Checked ${screens} screens per language (${report.routes ?? "?"} routes planned, ` +
       `${report.threads?.length ?? 0} of ${report.threadsPlanned ?? 0} agent threads).`,
@@ -214,6 +244,23 @@ export function mergeReports(reports, expected = [], broken = []) {
       if (merged.locales[code]) merged.problems.push(`${code}: reported twice`);
       merged.locales[code] = report.locales[code];
     }
+    if (report.compact) {
+      merged.compact ??= { width: report.compact.width, locales: {} };
+      if (report.compact.width !== merged.compact.width) {
+        merged.problems.push(`${tag}: phone checked at ${report.compact.width}px, not ${merged.compact.width}px`);
+      }
+      for (const [code, result] of Object.entries(report.compact.locales ?? {})) {
+        if (!codes.includes(code)) {
+          merged.problems.push(`${tag}: phone row ${code}@${merged.compact.width} without its language`);
+          continue;
+        }
+        if (merged.compact.locales[code]) {
+          merged.problems.push(`${code}@${merged.compact.width}: reported twice`);
+          continue;
+        }
+        merged.compact.locales[code] = result;
+      }
+    }
   }
   for (const code of expected) {
     if (merged.locales[code] || broken.some(({ locale }) => locale === code)) continue;
@@ -221,9 +268,10 @@ export function mergeReports(reports, expected = [], broken = []) {
   }
   if (merged.problems.length) merged.complete = false;
   const order = [...expected, ...Object.keys(merged.locales).sort()];
-  merged.locales = Object.fromEntries(
-    [...new Set(order)].filter((code) => merged.locales[code]).map((code) => [code, merged.locales[code]]),
-  );
+  const ordered = (table) =>
+    Object.fromEntries([...new Set(order)].filter((code) => table[code]).map((code) => [code, table[code]]));
+  merged.locales = ordered(merged.locales);
+  if (merged.compact) merged.compact.locales = ordered(merged.compact.locales);
   return merged;
 }
 

@@ -33,6 +33,36 @@ export const DEFAULT_ROUTES = Object.freeze([
   "/automations",
 ]);
 
+/**
+ * Layouts every language is checked in. "full": coverage, screenshots, thread
+ * screens. "clip": clipped labels only, counted with the desktop layout.
+ * "phone": the compact layout of narrow screens and the bb mobile apps, with
+ * the same screens plus the drawer and a thread's long-press menu, reported
+ * apart as `<code>@<width>`.
+ */
+export const LAYOUTS = Object.freeze([
+  { kind: "full", viewport: { width: 1500, height: 1000 } },
+  { kind: "clip", viewport: { width: 1100, height: 800 } },
+  {
+    kind: "phone",
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 3,
+  },
+]);
+
+/** Width of the phone layout: the `@390` of its screens and report rows. */
+export const PHONE_WIDTH = LAYOUTS.find((layout) => layout.kind === "phone").viewport.width;
+
+/**
+ * The page header of the phone layout: bb fits the breadcrumb ("Automations
+ * / Installed") into what the header buttons leave and cuts each part with an
+ * ellipsis by design. Page names there are not held to the English length,
+ * so the phone layout does not check this header for clipping.
+ */
+export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"]';
+
 /** The routes to check: the ones given on the command line, or every default one. */
 export function screenRoutes(positionals) {
   return positionals.length ? positionals : [...DEFAULT_ROUTES];
@@ -89,6 +119,67 @@ export function translatedMatcher({ list, punctuation, sources }) {
   };
 }
 
+/** [English regex, translated regex] of every template, all plural forms each. */
+export function templatePairSources(patterns) {
+  const anyForm = (sources) => sources.map((source) => `(?:${source})`).join("|");
+  return patterns.map(({ en, text }) => [
+    anyForm(templateSources([{ text: en }])),
+    anyForm(templateSources([{ text }])),
+  ]);
+}
+
+/**
+ * In the page: whether the plugin turns the English `before` into `after`.
+ * `entries` are the dictionary's [English, translation] pairs. A dictionary
+ * entry; an entry plus its trailing mark, kept or carried over full-width
+ * after Chinese; or both sides of one template with the same numbers.
+ */
+export function translationMatcher({ entries, punctuation, templatePairs }) {
+  const dictionary = new Map(entries);
+  const rule = new RegExp(punctuation);
+  const pairs = templatePairs.map(([en, text]) => [new RegExp(en), new RegExp(text)]);
+  const wide = { ".": "。", ":": "：", "!": "！", "?": "？", "...": "…", "…": "…" };
+  const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).join(" ");
+  return (before, after) => {
+    if (dictionary.get(before) === after) return true;
+    const match = rule.exec(before);
+    const base = match && dictionary.get(match[1]);
+    if (base && (after === base + match[2] || after === base + wide[match[2]])) return true;
+    return (
+      numbers(before) === numbers(after) &&
+      pairs.some(([en, text]) => en.test(before) && text.test(after))
+    );
+  };
+}
+
+/**
+ * In the page: the English text of every node the plugin translates, with
+ * what the plugin wrote over it (`{ original, written }` per text node). The
+ * clipped-label check puts the English back to measure it. A record holds
+ * only while the node still shows that translation; the app writing other
+ * text into the node ends it. `isTranslation` is a `translationMatcher`.
+ */
+export function recordOriginals(isTranslation) {
+  const originals = new WeakMap();
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined") return originals;
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  new MutationObserver((records) => {
+    for (const record of records) {
+      const node = record.target;
+      if (record.type !== "characterData" || record.oldValue === null) continue;
+      const before = squeeze(record.oldValue);
+      const after = squeeze(node.data);
+      if (before === after) continue;
+      if (before && isTranslation(before, after)) {
+        originals.set(node, { original: record.oldValue, written: node.data });
+      } else if (originals.get(node)?.written !== node.data) {
+        originals.delete(node);
+      }
+    }
+  }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
+  return originals;
+}
+
 /**
  * In the page: whether a visible text that is not a translation counts as an
  * English string left. Translations may be one character ("关", "是");
@@ -109,20 +200,24 @@ export function countsAsEnglish(text) {
  * (overflow other than visible) or cuts it with an ellipsis; taller content
  * clips when the element neither shows nor scrolls it. One pixel is rounding.
  */
-export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight, overflow, textOverflow, overflowY }) {
-  const overflowX = scrollWidth > clientWidth + 1 && (overflow !== "visible" || textOverflow === "ellipsis");
-  const overflowYClipped = scrollHeight > clientHeight + 1 && !["visible", "auto", "scroll"].includes(overflowY);
-  return overflowX || overflowYClipped;
+export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight, overflowX, textOverflow, overflowY }) {
+  // A label the user can scroll to the end (overflow-x: auto or scroll) is not cut.
+  const clippedX = scrollWidth > clientWidth + 1 && (["hidden", "clip"].includes(overflowX) || textOverflow === "ellipsis");
+  const clippedY = scrollHeight > clientHeight + 1 && !["visible", "auto", "scroll"].includes(overflowY);
+  return clippedX || clippedY;
 }
 
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
- * `window.__i18nEnglish` and `window.__i18nClipped` from the functions above.
+ * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`
+ * and `window.__i18nOriginals` from the functions above.
  */
-export function pageScript({ list, punctuation, sources }) {
+export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [] }) {
   return [
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
+    `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs })});`,
+    `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
   ].join("\n");
 }

@@ -5161,7 +5161,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "View log": "Protokoll ansehen",
   "View on GitHub": "Auf GitHub ansehen",
   "View on X": "Auf X ansehen",
-  "View provider usage in plugin settings and an optional sidebar footer card.": "Zeigt die Nutzung des Anbieters in den Plugin-Einstellungen und optional als Karte in der Fußzeile der Seitenleiste.",
+  "View provider usage in plugin settings and an optional sidebar footer card.": "Nutzung der Anbieter in den Plugin-Einstellungen, optional in der Seitenleiste.",
   "View review": "Review ansehen",
   "View the failed bb update": "Das fehlgeschlagene bb-Update ansehen",
   "View the source →": "Quellcode ansehen →",
@@ -5583,4 +5583,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Restart into bb {name} now", text: "Jetzt in bb {name} neu starten" },
   { en: "::{name} directives", text: "Direktiven ::{name}" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." },
+  { en: "Open workspace in {name}", text: "Arbeitsbereich in {name} öffnen" },
 ];

@@ -5641,4 +5641,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Restart into bb {name} now", text: "立即重启到 bb {name}" },
   { en: "::{name} directives", text: "::{name} 指令块" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "使用仓库的默认分支。{n} 个预热工作树已就绪，对话会立即开始。" },
+  { en: "Open workspace in {name}", text: "在 {name} 中打开工作区" },
 ];

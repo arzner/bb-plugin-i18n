@@ -282,7 +282,7 @@
 | Open Create custom light palette | Открыть создание светлой палитры |  | `src/wave2-03.json` |
 | Open Create custom light palette (unsubmitted draft) | Открыть создание светлой палитры (неотправленный черновик) |  | `src/wave2-03.json` |
 | Open Create custom light palette — Thread working | Открыть «Создать пользовательскую светлую палитру» — тред работает |  | `src/wave2-09.json` |
-| Open Custom instructions details | Сведения о плагине «Пользовательские инструкции» |  | `src/wave2-03.json` |
+| Open Custom instructions details | Сведения о плагине «Свои инструкции» |  | `src/wave2-03.json` |
 | Open data directory | Открыть каталог данных | index (text) | `src/wave5.json` |
 | Open Dependabot details | Сведения о плагине Dependabot |  | `src/wave2-03.json` |
 | Open diff | Открыть дифф | plugin git (label) | `src/wave5.json` |

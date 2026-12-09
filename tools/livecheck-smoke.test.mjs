@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
 import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
-import { slug } from "./livecheck-screens.mjs";
+import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import {
   NO_PAGE_ROUTES,
+  PHONE_SCREENS,
   PORT,
   SCREEN,
   WIDTHS,
@@ -17,7 +18,10 @@ import {
 // The reports below come from the same functions tools/livecheck.mjs writes
 // report.json with, so the smoke's expectations follow the real shape.
 const report = ({ problems = [], results = {}, routes = 1 } = {}) =>
-  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results });
+  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results, phoneWidth: PHONE_WIDTH });
+
+/** A language result with its phone result, as tools/livecheck.mjs collects it. */
+const withPhone = (result, phone = newLocaleResult()) => ({ ...result, compact: phone });
 
 const asRun = (json, code, files = []) => ({
   code,
@@ -30,7 +34,16 @@ const asRun = (json, code, files = []) => ({
 function screenRun() {
   const result = newLocaleResult();
   noteScan(result, slug(SCREEN), { translated: 42, left: ["Hello"], clipped: [] });
-  return asRun(report({ results: { de: result } }), 0, ["de/settings_appearance.png", "report.json", "report.md"]);
+  const phone = newLocaleResult();
+  for (const name of [slug(SCREEN), ...PHONE_SCREENS]) {
+    noteScan(phone, `${name}@${PHONE_WIDTH}`, { translated: 30, left: [], clipped: [] });
+  }
+  return asRun(report({ results: { de: withPhone(result, phone) } }), 0, [
+    "de/settings_appearance.png",
+    ...[slug(SCREEN), ...PHONE_SCREENS].map((name) => `de/${name}@${PHONE_WIDTH}.png`),
+    "report.json",
+    "report.md",
+  ]);
 }
 
 const portTakenRun = () =>
@@ -50,7 +63,8 @@ function noPageRun() {
     problems.push(`de blank@${width}: no translated label appeared`);
     problems.push(`de drop@${width}: Error: page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:39890/drop`);
   }
-  return asRun(report({ problems, routes: 2, results: { de: newLocaleResult() } }), 1, ["de/blank.png"]);
+  problems.push(`de drawer@${PHONE_WIDTH}: TimeoutError: locator.click: Timeout 5000ms exceeded.`);
+  return asRun(report({ problems, routes: 2, results: { de: withPhone(newLocaleResult()) } }), 1, ["de/blank.png"]);
 }
 
 describe("shapeErrors", () => {
@@ -58,6 +72,14 @@ describe("shapeErrors", () => {
     expect(shapeErrors(screenRun().report)).toEqual([]);
     expect(shapeErrors(portTakenRun().report)).toEqual([]);
     expect(shapeErrors(noPageRun().report)).toEqual([]);
+  });
+
+  it("checks the phone section like a language", () => {
+    const broken = screenRun().report;
+    broken.compact.locales.de.coverage = "75";
+    expect(shapeErrors(broken)).toEqual(["compact.de: coverage is not a percentage"]);
+    broken.compact = { locales: {} };
+    expect(shapeErrors(broken)).toEqual(["compact is not a phone layout with a width and locales"]);
   });
 
   it("names what is wrong", () => {
@@ -102,6 +124,7 @@ describe("screen scenario", () => {
       "bbApp 0.51.0, expected 0.52.0",
       "report.md does not start with its heading",
       "no screenshot of the screen",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
     ]);
   });
 
@@ -114,10 +137,44 @@ describe("screen scenario", () => {
   });
 
   it("fails a run that counted nothing", () => {
-    const run = asRun(report({ results: { de: newLocaleResult() } }), 0, ["de/settings_appearance.png"]);
+    const run = asRun(report({ results: { de: withPhone(newLocaleResult()) } }), 0, ["de/settings_appearance.png"]);
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "screens are not just settings_appearance",
       "no translated label counted",
+      "phone screens are not settings_appearance, drawer, thread-menu",
+      "no translated label counted on the phone",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
+    ]);
+  });
+
+  it("fails a run without phone translations or phone screenshots", () => {
+    const run = screenRun();
+    run.report.compact.locales.de.translatedNodes = 0;
+    run.files = run.files.filter((file) => !file.includes("@"));
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "no translated label counted on the phone",
+      "no phone screenshot of settings_appearance, drawer, thread-menu",
+    ]);
+  });
+
+  it("fails a run whose phone menus counted nothing", () => {
+    const run = screenRun();
+    for (const entry of run.report.compact.locales.de.screens) {
+      if (entry.screen !== `${slug(SCREEN)}@${PHONE_WIDTH}`) entry.translated = 0;
+    }
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "no translated label counted on the phone: drawer@390, thread-menu@390",
+    ]);
+  });
+
+  it("fails a run without the phone layout", () => {
+    const run = screenRun();
+    delete run.report.compact;
+    run.markdown = renderMarkdown(run.report);
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "phone screens are not settings_appearance, drawer, thread-menu",
+      "no translated label counted on the phone",
+      "report.md has no row for de@390",
     ]);
   });
 });
@@ -164,6 +221,7 @@ describe("no-page scenario", () => {
     expect(noPageErrors(asRun(json, 1, run.files), { locale: "de" })).toEqual([
       "drop@1500 is not reported as a failed navigation",
       "drop@1100 is not reported as a failed navigation",
+      "drop@390 is not reported as a failed navigation",
     ]);
   });
 
@@ -181,7 +239,7 @@ describe("no-page scenario", () => {
     run.code = 1;
     expect(noPageErrors(run, { locale: "de" })).toEqual([
       "0 problems for de drop@1100:, expected 1",
-      expect.stringMatching(/^3 problems, expected 4/),
+      expect.stringMatching(/^6 problems, expected 7/),
       "drop@1100 is not reported as a failed navigation",
     ]);
   });

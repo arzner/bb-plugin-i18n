@@ -8,6 +8,11 @@
  * a few agent threads, and then, for every language, opens bb's routes and the
  * thread screens in a headless Chrome. It never touches the bb you work in.
  *
+ * Every language is checked at desktop widths and in the compact phone layout
+ * of the bb mobile apps (390×844, touch), where it also opens the sidebar
+ * drawer and the long-press menu of a thread row. The phone numbers are
+ * reported apart (`compact` in report.json, `<code>@390` in report.md).
+ *
  * Usage:
  *   node tools/livecheck.mjs [options] [route…]
  *
@@ -25,7 +30,7 @@
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
- * <locale>/*.png screenshots.
+ * <locale>/*.png screenshots (phone screens as <screen>@390.png).
  *
  * Exit code 0: every screen and scenario was checked. 1: something could not
  * be checked (a screen did not load, translation did not start, a thread
@@ -65,7 +70,16 @@ import {
   resolveTarget,
   selectLocales,
 } from "./livecheck-report.mjs";
-import { pageScript, screenRoutes, slug, templateSources } from "./livecheck-screens.mjs";
+import {
+  LAYOUTS,
+  PHONE_HEADER_SELECTOR,
+  PHONE_WIDTH,
+  pageScript,
+  screenRoutes,
+  slug,
+  templatePairSources,
+  templateSources,
+} from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -96,12 +110,14 @@ const locales = selectLocales(values.locale, registryLocales());
 
 const dictionaries = {};
 const templates = {};
+const templatePairs = {};
 for (const code of locales) {
   const { default: dictionary, patterns = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
   templates[code] = templateSources(patterns);
+  templatePairs[code] = templatePairSources(patterns);
 }
 
 const bbVersion =
@@ -304,12 +320,17 @@ async function finishOnboarding(browser) {
   for (let step = 0; step < 10; step += 1) {
     await page.waitForTimeout(3000);
     // Never import projects found on this machine into the test bb.
+    // bb 0.51 preselects some rows ("Select all" is then mixed): untick each
+    // checked row, from the last one, so the guide offers to go on without any.
     if (await page.getByText(/^(Select all|Alle auswählen|Выбрать все)$/).count()) {
-      const box = page.getByRole("checkbox").first();
-      if (await box.isChecked().catch(() => false)) {
-        await box.click().catch(() => {});
-        await page.waitForTimeout(800);
+      const boxes = page.getByRole("checkbox");
+      for (let i = (await boxes.count()) - 1; i >= 0; i -= 1) {
+        if ((await boxes.nth(i).getAttribute("aria-checked").catch(() => null)) === "true") {
+          await boxes.nth(i).click().catch(() => {});
+          await page.waitForTimeout(300);
+        }
       }
+      await page.waitForTimeout(500);
     }
     const button = page
       .getByRole("button", {
@@ -336,18 +357,50 @@ function threadState(id) {
   }
 }
 
-async function createThreads() {
-  const demo = join(work ?? mkdtempSync(join(tmpdir(), "bb-livecheck-")), "demo");
-  mkdirSync(demo, { recursive: true });
-  const git = (...args) => execFileSync("git", args, { cwd: demo, stdio: "ignore" });
+let demo = null;
+
+/** A demo git repository registered as project "demo" in the test bb. */
+function demoProject() {
+  if (demo) return demo;
+  const root = join(work ?? mkdtempSync(join(tmpdir(), "bb-livecheck-")), "demo");
+  mkdirSync(root, { recursive: true });
+  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "ignore" });
   git("init", "-q");
-  writeFileSync(join(demo, "README.md"), "# Demo\n\nA tiny test project.\n");
+  writeFileSync(join(root, "README.md"), "# Demo\n\nA tiny test project.\n");
   git("add", ".");
   git("-c", "commit.gpgsign=false", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-qm", "init");
 
   const machines = bbJson(["machine", "list"]);
   const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
-  const project = bbJson(["project", "create", "--name", "demo", "--root", demo, "--machine", machine]).id;
+  const project = bbJson(["project", "create", "--name", "demo", "--root", root, "--machine", machine]).id;
+  demo = { project, machine };
+  return demo;
+}
+
+/**
+ * A thread row for the phone's long-press menu when no agent thread exists
+ * (--no-threads, CI without provider logins). bb resolves a default model
+ * only for a provider that is ready, so an explicit model lets the thread be
+ * created anyway; it fails at once, which is fine: only its row is used.
+ */
+function placeholderThread() {
+  try {
+    const { project, machine } = demoProject();
+    const created = bbJson([
+      "thread", "create", "--project", project, "--machine", machine,
+      "--provider", "pi", "--model", "livecheck-placeholder", "--title", "Menu thread",
+      "--prompt", "Reply with OK.",
+    ]);
+    log(`thread ${created.id}: placeholder for the long-press menu`);
+    return { id: created.id, title: "Menu thread" };
+  } catch (error) {
+    problem(`placeholder thread for the long-press menu not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    return null;
+  }
+}
+
+async function createThreads() {
+  const { project, machine } = demoProject();
   try {
     bbCli(["plugin", "enable", "ask-user-question"], { stdio: "ignore" });
   } catch {}
@@ -401,6 +454,8 @@ async function prepareContext(context, code) {
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
+      entries: Object.entries(dictionaries[code]).filter(([english, text]) => text && text !== english),
+      templatePairs: templatePairs[code],
     }),
   });
 }
@@ -429,9 +484,18 @@ async function settle(page) {
   return settled;
 }
 
-/** Counts translated and English text nodes and finds clipped translations. */
-function scan(page) {
-  return page.evaluate((protectedSelector) => {
+/**
+ * Counts translated and English text nodes and finds clipped translations,
+ * except inside `unclipped` (a selector, or null).
+ *
+ * bb itself cuts some labels; a label counts as clipped only when the English
+ * it replaced fits: the English goes back into every translated text node of
+ * the element (window.__i18nOriginals) for one synchronous layout, then the
+ * translation is restored. Only an element's own text is checked: labels
+ * whose words sit in child elements are not yet (issue #72).
+ */
+function scan(page, unclipped = null) {
+  return page.evaluate(([protectedSelector, unclipped]) => {
     const left = [];
     let translated = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -447,64 +511,92 @@ function scan(page) {
       }
       if (window.__i18nEnglish(text)) left.push(text);
     }
+    const clippedBox = (element, style) =>
+      window.__i18nClipped({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        clientHeight: element.clientHeight,
+        scrollHeight: element.scrollHeight,
+        overflowX: style.overflowX,
+        textOverflow: style.textOverflow,
+        overflowY: style.overflowY,
+      });
+    const originalOf = (textNode) => {
+      const record = window.__i18nOriginals.get(textNode);
+      return record && record.written === textNode.data ? record.original : undefined;
+    };
+    const englishFits = (element, style) => {
+      const swaps = [];
+      const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = inner.nextNode())) {
+        const original = originalOf(textNode);
+        if (original !== undefined) swaps.push([textNode, textNode.data, original]);
+      }
+      if (!swaps.length) return false;
+      try {
+        for (const [textNode, , original] of swaps) textNode.data = original;
+        return !clippedBox(element, style);
+      } finally {
+        for (const [textNode, saved] of swaps) if (textNode.data !== saved) textNode.data = saved;
+      }
+    };
     const clipped = [];
     for (const element of document.querySelectorAll("body *")) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
       if (!element.offsetParent || element.clientWidth < 4) continue;
       if (element.closest(protectedSelector)) continue;
-      const own = [...element.childNodes]
-        .filter((child) => child.nodeType === 3)
+      if (unclipped && element.closest(unclipped)) continue;
+      const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
+      const own = nodes
         .map((child) => child.data.trim())
         .join(" ")
         .trim();
-      if (!own || !window.__i18nTranslated(own)) continue;
+      if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
       const style = getComputedStyle(element);
-      const box = {
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        overflow: style.overflow,
-        textOverflow: style.textOverflow,
-        overflowY: style.overflowY,
-      };
-      if (window.__i18nClipped(box)) {
-        clipped.push({ text: own, width: element.clientWidth, needed: element.scrollWidth });
-      }
+      if (!clippedBox(element, style)) continue;
+      const width = element.clientWidth;
+      const needed = element.scrollWidth;
+      if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     return { left, translated, clipped };
-  }, PROTECTED_SELECTOR);
+  }, [PROTECTED_SELECTOR, unclipped]);
 }
 
-async function checkLocale(browser, code, threads) {
+async function checkLocale(browser, code, threads, menuThread) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
-  const result = newLocaleResult();
-  const note = (screen, scanned) => {
-    noteScan(result, screen, scanned);
+  const result = { ...newLocaleResult(), compact: newLocaleResult() };
+  const note = (target, screen, scanned) => {
+    noteScan(target, screen, scanned);
     const share = coverage(scanned.translated, scanned.left.length);
-    log(`${code} ${screen.padEnd(48)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
+    log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
   };
 
-  for (const [width, height, main] of [
-    [1500, 1000, true],
-    [1100, 800, false],
-  ]) {
-    const context = await browser.newContext({ viewport: { width, height } });
+  for (const { kind, ...options } of LAYOUTS) {
+    const { width } = options.viewport;
+    const phone = kind === "phone";
+    const target = phone ? result.compact : result;
+    const suffix = phone ? `@${width}` : "";
+    const shots = kind !== "clip";
+    const context = await browser.newContext(options);
     await prepareContext(context, code);
     const page = await context.newPage();
+    const record = async (name) => {
+      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
+      if (shots) note(target, `${name}${suffix}`, scanned);
+      else noteClipped(target, `${name}@${width}`, scanned.clipped);
+    };
     const visit = async (route, name) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
-          if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
+          if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
           return false;
         }
-        if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
-        const scanned = await scan(page);
-        if (main) note(name, scanned);
-        else noteClipped(result, `${name}@${width}`, scanned.clipped);
+        await record(name);
         return true;
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
@@ -512,23 +604,116 @@ async function checkLocale(browser, code, threads) {
       }
     };
     for (const route of ROUTES) await visit(route, slug(route));
-    if (main) {
+    if (shots) {
       for (const { id } of threads) {
         if (!(await visit(`/threads/${id}`, `thread-${id}`))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
-        await page.mouse.move(700, 500);
-        for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
-        const toggles = page.locator('button[aria-expanded="false"]');
-        const count = Math.min(await toggles.count(), 12);
-        for (let i = 0; i < count; i += 1) await toggles.nth(i).click({ timeout: 1000 }).catch(() => {});
+        if (phone) {
+          await page.evaluate(() => {
+            for (const element of document.querySelectorAll("*")) {
+              if (element.scrollHeight > element.clientHeight + 1) element.scrollTop = element.scrollHeight;
+            }
+          });
+        } else {
+          await page.mouse.move(700, 500);
+          for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
+        }
+        // Look the toggles up again after every click (opening one group can
+        // shift or re-mount the others), each tried once and clicked through
+        // its handle. Best effort: a toggle may stay collapsed on purpose.
+        let stuck = 0;
+        for (let i = 0; i < 12; i += 1) {
+          const toggle = await page
+            .locator('button[aria-expanded="false"]:not([data-livecheck-tried])')
+            .filter({ visible: true })
+            .first()
+            .elementHandle({ timeout: 1000 })
+            .catch(() => null);
+          if (!toggle) break;
+          await toggle.evaluate((element) => (element.dataset.livecheckTried = ""));
+          await toggle.click({ timeout: 2000 }).catch(() => {});
+          await page.waitForTimeout(300);
+          const opened = await toggle
+            .evaluate((element) => !element.isConnected || element.getAttribute("aria-expanded") !== "false")
+            .catch(() => true);
+          if (!opened) stuck += 1;
+        }
+        if (stuck) log(`${code} thread-${id}-expanded${suffix}: ${stuck} toggle(s) stayed collapsed`);
         await page.waitForTimeout(1500);
-        await page.screenshot({ path: join(dir, `thread-${id}-expanded.png`) });
-        note(`thread-${id}-expanded`, await scan(page));
+        await record(`thread-${id}-expanded`);
       }
     }
+    if (phone) await checkPhoneMenus(page, code, menuThread, record);
     await context.close();
   }
   return result;
+}
+
+/** Presses and holds like a finger: bb opens the thread menu on a long press. */
+async function longPress(page, locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error("not visible");
+  const point = { x: box.x + Math.min(box.width / 2, 120), y: box.y + box.height / 2 };
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+  await page.waitForTimeout(900);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach().catch(() => {});
+}
+
+/**
+ * Phone-only screens: the sidebar drawer and the long-press menu of a thread
+ * row in it (the given thread's row, else the first one in the drawer).
+ */
+async function checkPhoneMenus(page, code, menuThread, record) {
+  const width = page.viewportSize().width;
+  const sidebar = page.locator('[role="dialog"] [data-sidebar="sidebar"]');
+  try {
+    // Home was recorded already; only open it again.
+    await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    if (!(await settle(page))) {
+      problem(`${code} drawer@${width}: no translated label appeared`);
+      return;
+    }
+    await page.locator('[data-sidebar="trigger"]').first().click({ timeout: 5000 });
+    await sidebar.first().waitFor({ state: "visible", timeout: 5000 });
+    await page.waitForTimeout(1000);
+    await record("drawer");
+  } catch (error) {
+    problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+    return;
+  }
+  try {
+    const titles = sidebar.locator(".bb-thread-title");
+    const row = menuThread
+      ? titles.and(page.locator(`[title="${menuThread.title.replace(/["\\]/g, "\\$&")}"]`)).first()
+      : titles.first();
+    await row.waitFor({ state: "attached", timeout: 10000 });
+    await row.scrollIntoViewIfNeeded({ timeout: 5000 });
+    // The thread menu is a dialog that opens now (marked: the ones already
+    // there) and offers the thread's "Copy link" action.
+    await page.evaluate(() => {
+      for (const dialog of document.querySelectorAll('[role="dialog"]')) dialog.dataset.livecheckSeen = "";
+    });
+    await longPress(page, row);
+    const copyLink = [dictionaries[code]["Copy link"], "Copy link"].filter(Boolean);
+    await page.waitForFunction(
+      (labels) =>
+        [...document.querySelectorAll('[role="dialog"]:not([data-livecheck-seen])')].some(
+          (dialog) =>
+            dialog.getClientRects().length > 0 &&
+            [...dialog.querySelectorAll('button, [role="menuitem"]')].some((item) =>
+              labels.some((label) => item.textContent.includes(label)),
+            ),
+        ),
+      copyLink,
+      { timeout: 5000 },
+    );
+    await page.waitForTimeout(1000);
+    await record("thread-menu");
+  } catch (error) {
+    problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+  }
 }
 
 async function marketplaceShots(browser, threads) {
@@ -562,12 +747,13 @@ function writeReport(results, threads) {
     threadsPlanned: values["no-threads"] ? 0 : THREADS.length,
     threads,
     results,
+    phoneWidth: PHONE_WIDTH,
   });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
   writeFileSync(join(values.out, "report.json"), JSON.stringify(json, null, 1));
   writeFileSync(join(values.out, "report.md"), markdown);
-  console.log("\n" + markdown.split("\n").slice(0, 6 + Object.keys(results).length).join("\n"));
+  console.log("\n" + markdown.split("\n").slice(0, 6 + 2 * Object.keys(results).length).join("\n"));
   log(`report: ${join(values.out, "report.md")}`);
 }
 
@@ -597,7 +783,10 @@ try {
   );
   if (bb) await finishOnboarding(browser);
   threads = values["no-threads"] ? [] : await createThreads();
-  for (const code of locales) results[code] = await checkLocale(browser, code, threads);
+  // The phone's long-press menu needs a thread row; any thread does. A running
+  // --base instance is not changed: the first row in its drawer is used.
+  const menuThread = threads[0] ?? (bb ? placeholderThread() : null);
+  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread);
   if (values.shots) await marketplaceShots(browser, threads);
 } catch (error) {
   failed = true;

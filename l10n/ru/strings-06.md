@@ -474,7 +474,7 @@
 | Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
 | Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
 | Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
-| Uninstall Custom instructions | Удалить «Пользовательские инструкции» |  | `src/wave2-04.json` |
+| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
 | Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
@@ -645,7 +645,7 @@
 | View on GitHub | Посмотреть на GitHub | SettingsView (openLabel) | `src/wave2-07.json` |
 | view on GitHub ↗ | открыть на GitHub ↗ | plugin github (text) | `src/bb-0.50-plugins.json` |
 | View on X | Посмотреть в X |  | `src/wave2-11.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Просмотр расхода провайдера в настройках плагина и опциональная карточка в подвале боковой панели. | marketplace, plugin provider-usage (description, manifest.description) | `src/wave5.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Расход провайдера в настройках плагина и, по желанию, внизу боковой панели. | marketplace, plugin provider-usage (description, manifest.description) | `src/wave5.json` |
 | View review | Показать ревью |  | `core.json` |
 | View the failed bb update | Открыть неудавшееся обновление bb | SettingsView (openLabel) | `src/bb-0.50.json` |
 | View the source → | Посмотреть исходный код → |  | `src/wave2-11.json` |

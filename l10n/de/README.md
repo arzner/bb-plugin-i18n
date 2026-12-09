@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 126 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 44 |
+| templates | 45 |
 
 ## Strings
 
@@ -120,3 +120,4 @@ examples of the numbers it is used for.
 | Restart into bb `{name}` now | Jetzt in bb `{name}` neu starten |
 | ::`{name}` directives | Direktiven ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: `{n}`, der Thread startet sofort. |
+| Open workspace in `{name}` | Arbeitsbereich in `{name}` öffnen |

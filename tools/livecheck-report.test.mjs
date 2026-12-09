@@ -20,24 +20,26 @@ import {
   selectLocales,
 } from "./livecheck-report.mjs";
 
-const one = (code, extra = {}, locale = {}) => ({
+const entry = (locale = {}) => ({
+  coverage: 90,
+  translatedNodes: 90,
+  englishNodes: 10,
+  screens: Array.from({ length: 20 }, (_, i) => ({ screen: `s${i}`, translated: 1, english: 0 })),
+  english: [{ text: "Hello", count: 3, screens: ["home"] }],
+  clipped: [],
+  ...locale,
+});
+
+/** A single-language report as tools/livecheck.mjs writes it: desktop and phone. */
+const one = (code, extra = {}, locale = {}, phone = {}) => ({
   bbApp: "0.51.0",
   complete: true,
   problems: [],
   routes: 20,
   threadsPlanned: 0,
   threads: [],
-  locales: {
-    [code]: {
-      coverage: 90,
-      translatedNodes: 90,
-      englishNodes: 10,
-      screens: Array.from({ length: 20 }, (_, i) => ({ screen: `s${i}`, translated: 1, english: 0 })),
-      english: [{ text: "Hello", count: 3, screens: ["home"] }],
-      clipped: [],
-      ...locale,
-    },
-  },
+  locales: { [code]: entry(locale) },
+  compact: { width: 390, locales: { [code]: entry(phone) } },
   ...extra,
 });
 
@@ -162,6 +164,12 @@ describe("buildReport", () => {
     return result;
   };
 
+  const phone = () => {
+    const result = newLocaleResult();
+    noteScan(result, "home@390", { translated: 4, left: ["Hello"], clipped: [] });
+    return result;
+  };
+
   it("writes the report the gate and report.md read", () => {
     const report = buildReport({
       bbApp: "0.51.0",
@@ -169,7 +177,8 @@ describe("buildReport", () => {
       routes: 1,
       threadsPlanned: 3,
       threads: [{ id: "thr_1", provider: "codex", title: "Plan only", state: "idle", args: ["--plan"], prompt: "x" }],
-      results: { de: collected() },
+      results: { de: { ...collected(), compact: phone() } },
+      phoneWidth: 390,
     });
     expect(report).toEqual({
       bbApp: "0.51.0",
@@ -191,10 +200,30 @@ describe("buildReport", () => {
           clipped: [{ text: "Start", width: 10, needed: 20, screen: "home@1100" }],
         },
       },
+      compact: {
+        width: 390,
+        locales: {
+          de: {
+            coverage: 80,
+            translatedNodes: 4,
+            englishNodes: 1,
+            screens: [{ screen: "home@390", translated: 4, english: 1 }],
+            english: [{ text: "Hello", count: 1, screens: ["home@390"] }],
+            clipped: [],
+          },
+        },
+      },
     });
     expect(JSON.parse(JSON.stringify(report))).toEqual(report);
     expect(renderMarkdown(report)).toContain("| de | 75.0 % | 2 | 1 |");
+    expect(renderMarkdown(report)).toContain("| de@390 | 80.0 % | 1 | 0 |");
     expect(evaluate(report, null).failures).toEqual(["de: 1 clipped label(s)"]);
+  });
+
+  it("has no phone section when no language has a phone result", () => {
+    const report = buildReport({ bbApp: "x", problems: [], routes: 1, threadsPlanned: 0, threads: [], results: { de: collected() } });
+    expect(report.compact).toBeUndefined();
+    expect(evaluate(report, null).failures).toContain("de: the phone layout was not checked");
   });
 
   it("rounds the coverage to one decimal", () => {
@@ -226,6 +255,47 @@ describe("mergeReports", () => {
     expect(merged.problems).toEqual([]);
     expect(Object.keys(merged.locales)).toEqual(["de", "ru", "zh-CN"]);
     expect(merged).toMatchObject({ bbApp: "0.51.0", routes: 20, threadsPlanned: 0 });
+    expect(merged.compact.width).toBe(390);
+    expect(Object.keys(merged.compact.locales)).toEqual(["de", "ru", "zh-CN"]);
+  });
+
+  it("gates the phone row of every language after merging", () => {
+    const merged = mergeReports(
+      [one("de", {}, {}, { clipped: [{ text: "Einstellungen", screen: "settings@390", width: 40, needed: 80 }] }), one("ru")],
+      ["de", "ru"],
+    );
+    expect(evaluate(merged, null).failures).toEqual(["de@390: 1 clipped label(s)"]);
+    const noPhone = one("ru");
+    delete noPhone.compact;
+    expect(evaluate(mergeReports([one("de"), noPhone], ["de", "ru"]), null).failures).toEqual(["ru@390: not checked"]);
+  });
+
+  it("flags phone layouts of different widths", () => {
+    const merged = mergeReports([one("de"), one("ru", { compact: { width: 375, locales: { ru: entry() } } })]);
+    expect(merged.problems).toEqual(["ru: phone checked at 375px, not 390px"]);
+  });
+
+  it("does not let one job's phone row replace another's", () => {
+    const clipped = [{ text: "Einstellungen", screens: ["home@390"] }];
+    const stray = one("ru", { compact: { width: 390, locales: { ru: entry(), de: entry() } } });
+    const merged = mergeReports([one("de", {}, {}, { clipped }), stray]);
+    expect(merged.compact.locales.de.clipped).toEqual(clipped);
+    expect(merged.problems).toEqual(["ru: phone row de@390 without its language"]);
+    expect(evaluate(merged, null).failures.length).toBeGreaterThan(0);
+  });
+
+  it("does not let another job's phone row stand in for a missing one", () => {
+    const de = one("de");
+    delete de.compact;
+    const stray = one("ru", { compact: { width: 390, locales: { ru: entry(), de: entry() } } });
+    const merged = mergeReports([de, stray]);
+    expect(merged.compact.locales.de).toBeUndefined();
+    expect(evaluate(merged, null).failures.join(" ")).toMatch(/de@390: not checked/);
+  });
+
+  it("flags a language reported twice on the phone", () => {
+    const merged = mergeReports([one("de"), one("de")]);
+    expect(merged.problems).toEqual(["de: reported twice", "de@390: reported twice"]);
   });
 
   it("marks a missing language as a problem", () => {
@@ -285,9 +355,10 @@ describe("renderMarkdown", () => {
     );
     const text = renderMarkdown(merged);
     expect(text).toContain("## Live check on bb 0.51.0");
-    expect(text).toContain("Checked 20 screens per language (20 routes planned, 0 of 0 agent threads).");
-    expect(text).toContain("| de | 90.0 % | 1 | 1 |");
-    expect(text).toContain("| ru | 90.0 % | 1 | 0 |");
+    expect(text).toContain(
+      "Checked 20 desktop and 20 phone (390px) screens per language (20 routes planned, 0 of 0 agent threads).",
+    );
+    expect(text).toContain("| de | 90.0 % | 1 | 1 |\n| de@390 | 90.0 % | 1 | 0 |\n| ru | 90.0 % | 1 | 0 |");
     expect(text).toContain('- "Einstellungen" on settings (40px, needs 80px)');
     expect(text).toContain("- 3× Hello");
     expect(text).not.toContain("Not checked");
@@ -295,7 +366,10 @@ describe("renderMarkdown", () => {
 
   it("shows a range when languages checked a different number of screens", () => {
     const merged = mergeReports([one("de"), one("ru", {}, { screens: [] })]);
-    expect(renderMarkdown(merged)).toContain("Checked 0–20 screens per language");
+    expect(renderMarkdown(merged)).toContain("Checked 0–20 desktop and 20 phone (390px) screens per language");
+    const desktopOnly = one("de");
+    delete desktopOnly.compact;
+    expect(renderMarkdown(mergeReports([desktopOnly]))).toContain("Checked 20 screens per language");
   });
 
   it("lists what could not be checked", () => {

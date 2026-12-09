@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 44 |
+| templates | 45 |
 
 ## Strings
 
@@ -118,3 +118,4 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Restart into bb `{name}` now | 立即重启到 bb `{name}` |
 | ::`{name}` directives | ::`{name}` 指令块 |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | 使用仓库的默认分支。`{n}` 个预热工作树已就绪，对话会立即开始。 |
+| Open workspace in `{name}` | 在 `{name}` 中打开工作区 |

@@ -358,10 +358,13 @@ npm run build
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
-strings left and the translated labels that get clipped, with screenshots. It
-never touches the bb you work in. `--base <url>` uses a running test bb
-instead, `--no-threads` skips the agent threads. See the header of
-`tools/livecheck.mjs` for all options.
+strings left and the translated labels that get clipped where the English
+text would have fitted, with screenshots. It looks at desktop widths and at
+the compact phone layout of the bb mobile apps (390×844, with the drawer and a
+thread's long-press menu open); the phone numbers are reported apart as
+`<language>@390`. It never touches the bb you work in. `--base <url>` uses a
+running test bb instead, `--no-threads` skips the agent threads. See the
+header of `tools/livecheck.mjs` for all options.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
@@ -424,8 +427,9 @@ CI runs the same check without agent threads on every pull request and on
 `main`, one job per language of `src/dictionaries/` (`livecheck (<language>)`
 in `.github/workflows/ci.yml`; a new language needs no workflow edit). The job
 `livecheck` merges their reports and is the verdict: it fails when a screen
-could not be checked, a label is clipped, or the coverage of a language drops
-by more than two points against the latest green run on `main`; the label
+could not be checked, a label is clipped, or the coverage of a language (on
+desktop, or on the phone as `<language>@390`) drops by more than two points
+against the latest green run on `main`; the label
 `coverage-drop-ok` allows a drop. The verdict is kept up to date in one pull
 request comment. The screenshots of a language are the workflow artifact
 `livecheck-<language>`, the merged report is the artifact `livecheck`.

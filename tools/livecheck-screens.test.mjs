@@ -6,8 +6,13 @@ import { TRAILING_PUNCTUATION } from "../src/translate.ts";
 import {
   DEFAULT_ROUTES,
   countsAsEnglish,
+  LAYOUTS,
+  PHONE_WIDTH,
   isClipped,
   pageScript,
+  recordOriginals,
+  templatePairSources,
+  translationMatcher,
   screenRoutes,
   slug,
   templateSources,
@@ -113,7 +118,7 @@ describe("isClipped", () => {
     scrollWidth: 100,
     clientHeight: 20,
     scrollHeight: 20,
-    overflow: "hidden",
+    overflowX: "hidden",
     textOverflow: "clip",
     overflowY: "hidden",
     ...extra,
@@ -126,11 +131,18 @@ describe("isClipped", () => {
 
   it("finds a label cut on the right", () => {
     expect(isClipped(box({ scrollWidth: 102 }))).toBe(true);
-    expect(isClipped(box({ scrollWidth: 140, overflow: "visible", textOverflow: "ellipsis" }))).toBe(true);
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "visible", textOverflow: "ellipsis" }))).toBe(true);
   });
 
   it("does not count wider content that stays visible", () => {
-    expect(isClipped(box({ scrollWidth: 140, overflow: "visible" }))).toBe(false);
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "visible" }))).toBe(false);
+  });
+
+  it("does not count a label the user can scroll sideways", () => {
+    for (const overflowX of ["auto", "scroll"]) {
+      expect(isClipped(box({ scrollWidth: 140, overflowX })), overflowX).toBe(false);
+    }
+    expect(isClipped(box({ scrollWidth: 140, overflowX: "clip" }))).toBe(true);
   });
 
   it("finds a label cut at the bottom unless it shows or scrolls", () => {
@@ -138,6 +150,42 @@ describe("isClipped", () => {
     for (const overflowY of ["visible", "auto", "scroll"]) {
       expect(isClipped(box({ scrollHeight: 40, overflowY })), overflowY).toBe(false);
     }
+  });
+});
+
+describe("layouts", () => {
+  it("checks desktop, a narrow desktop for clipping, and a touch phone", () => {
+    expect(LAYOUTS.map(({ kind }) => kind)).toEqual(["full", "clip", "phone"]);
+    expect(LAYOUTS[2]).toMatchObject({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+    expect(PHONE_WIDTH).toBe(390);
+  });
+});
+
+describe("translationMatcher", () => {
+  const isTranslation = translationMatcher({
+    entries: [["Settings", "Einstellungen"], ["Error", "错误"]],
+    punctuation: TRAILING_PUNCTUATION.source,
+    templatePairs: templatePairSources([{ en: "{n} thread|{n} threads", text: "{n} Thread|{n} Threads" }]),
+  });
+
+  it("accepts what the plugin writes", () => {
+    expect(isTranslation("Settings", "Einstellungen")).toBe(true);
+    expect(isTranslation("Settings:", "Einstellungen:")).toBe(true);
+    expect(isTranslation("Error:", "错误：")).toBe(true);
+    expect(isTranslation("1 thread", "1 Thread")).toBe(true);
+    expect(isTranslation("12 threads", "12 Threads")).toBe(true);
+  });
+
+  it("rejects other text that only looks like a translation", () => {
+    expect(isTranslation("Settings:", "Einstellungen?")).toBe(false);
+    expect(isTranslation("1 thread", "999 Threads")).toBe(false);
+    expect(isTranslation("Git", "Einstellungen")).toBe(false);
+  });
+});
+
+describe("recordOriginals", () => {
+  it("does nothing outside a page", () => {
+    expect(recordOriginals(() => true)).toBeInstanceOf(WeakMap);
   });
 });
 
@@ -157,8 +205,26 @@ describe("pageScript", () => {
     expect(window.__i18nTranslated("Settings")).toBe(false);
     expect(window.__i18nEnglish("Settings")).toBe(true);
     expect(window.__i18nEnglish("v1.2.3")).toBe(false);
-    const box = { clientWidth: 50, scrollWidth: 80, clientHeight: 20, scrollHeight: 20, overflow: "hidden" };
+    const box = { clientWidth: 50, scrollWidth: 80, clientHeight: 20, scrollHeight: 20, overflowX: "hidden" };
     expect(window.__i18nClipped({ ...box, textOverflow: "clip", overflowY: "hidden" })).toBe(true);
+    expect(window.__i18nTranslation("Settings", "Einstellungen")).toBe(false);
+    expect(typeof window.__i18nOriginals.get).toBe("function");
+  });
+
+  it("installs the translation check with the dictionary pairs", () => {
+    const window = {};
+    runInNewContext(
+      pageScript({
+        list: ["Einstellungen"],
+        punctuation: TRAILING_PUNCTUATION.source,
+        sources: [],
+        entries: [["Settings", "Einstellungen"]],
+        templatePairs: [],
+      }),
+      { window, WeakMap },
+    );
+    expect(window.__i18nTranslation("Settings:", "Einstellungen:")).toBe(true);
+    expect(window.__i18nTranslation("Settings", "Einstellung")).toBe(false);
   });
 
   it("keeps quotes, backslashes and line separators in dictionary values intact", () => {

@@ -361,7 +361,7 @@
  },
  {
   "en": "Custom instructions settings",
-  "ru": "Настройки «Пользовательские инструкции»"
+  "ru": "Настройки «Свои инструкции»"
  },
  {
   "en": "Default thread followup behavior",
@@ -1681,7 +1681,7 @@
  },
  {
   "en": "View provider usage in plugin settings and an optional sidebar footer card.",
-  "ru": "Просмотр расхода провайдера в настройках плагина и опциональная карточка в подвале боковой панели."
+  "ru": "Расход провайдера в настройках плагина и, по желанию, внизу боковой панели."
  },
  {
   "en": "Walk through connecting an agent, adding projects, plugins, and devices again.",
