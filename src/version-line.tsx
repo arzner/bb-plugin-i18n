@@ -46,10 +46,13 @@ type UpdateState =
   | { kind: "updating" }
   | { kind: "failed"; error: string }
   /**
-   * `triedVersion`: bb's id of the release that was rolled back; the message
-   * shows only while that release is offered, not next to a newer one.
+   * `triedVersion`: bb's id of the release that was rolled back, if known.
+   * `live`: this section saw the job settle (it started or followed it); the
+   * result then stays even when bb cannot say what is available, and only
+   * gives way to a different release. A rollback restored after a reload
+   * shows only next to the release it tried.
    */
-  | { kind: "rolled-back"; detail?: string; triedVersion?: string }
+  | { kind: "rolled-back"; detail?: string; triedVersion?: string; live: boolean }
   | { kind: "lost" };
 
 /**
@@ -81,7 +84,7 @@ export function VersionLine({ t }: { t: Messages }) {
   const mounted = useRef<AbortController | null>(null);
   const following = useRef<string | null>(null);
 
-  const settle = useCallback((outcome: UpdateOutcome) => {
+  const settle = useCallback((outcome: UpdateOutcome, confirmedVersion?: string) => {
     switch (outcome.kind) {
       case "aborted":
         return;
@@ -89,7 +92,12 @@ export function VersionLine({ t }: { t: Messages }) {
         setState({ kind: "failed", error: outcome.error });
         break;
       case "rolled-back":
-        setState({ kind: "rolled-back", detail: outcome.detail, triedVersion: outcome.version });
+        setState({
+          kind: "rolled-back",
+          detail: outcome.detail,
+          triedVersion: outcome.version ?? confirmedVersion,
+          live: true,
+        });
         break;
       case "lost":
         setState({ kind: "lost" });
@@ -101,14 +109,14 @@ export function VersionLine({ t }: { t: Messages }) {
   }, []);
 
   const follow = useCallback(
-    (job: UpdateJob) => {
+    (job: UpdateJob, confirmedVersion?: string) => {
       const signal = mounted.current?.signal;
       if (signal === undefined || signal.aborted || following.current === job.id) return;
       following.current = job.id;
       setState({ kind: "updating" });
       void followUpdateJob(api.current, job, signal).then((outcome) => {
         if (following.current === job.id) following.current = null;
-        settle(outcome);
+        settle(outcome, confirmedVersion);
       });
     },
     [settle],
@@ -131,7 +139,12 @@ export function VersionLine({ t }: { t: Messages }) {
           // is restored.
           const outcome = outcomeOf(job);
           if (outcome?.kind === "rolled-back" && outcome.version !== undefined) {
-            setState({ kind: "rolled-back", detail: outcome.detail, triedVersion: outcome.version });
+            setState({
+              kind: "rolled-back",
+              detail: outcome.detail,
+              triedVersion: outcome.version,
+              live: false,
+            });
           }
         }
       } catch {
@@ -194,17 +207,19 @@ export function VersionLine({ t }: { t: Messages }) {
     notice.candidateVersion === state.candidateVersion
       ? state
       : null;
+  const offered = notice?.kind === "available" ? notice.candidateVersion : undefined;
   const showRollback =
     state.kind === "rolled-back" &&
-    (state.triedVersion === undefined ||
-      (notice?.kind === "available" && notice.candidateVersion === state.triedVersion));
+    (state.live
+      ? offered === undefined || (state.triedVersion !== undefined && offered === state.triedVersion)
+      : offered !== undefined && offered === state.triedVersion);
 
   const update = async (candidateVersion: string) => {
     setState({ kind: "updating" });
     const started = await startUpdate(api.current, pluginId, candidateVersion);
     if (mounted.current?.signal.aborted) return;
     if ("error" in started) settle({ kind: "failed", error: started.error });
-    else follow(started.job);
+    else follow(started.job, candidateVersion);
   };
 
   const toUpdates = canNavigate ? (

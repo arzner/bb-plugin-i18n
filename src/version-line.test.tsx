@@ -261,6 +261,45 @@ describe("VersionLine", () => {
     expect(line()).not.toContain("rolled back");
   });
 
+  it("keeps the result of its own update when bb cannot tell what is available", async () => {
+    bb.checked = [available];
+    bb.reads = [
+      {
+        id: "job-1",
+        pluginId: "i18n",
+        state: "completed",
+        result: { outcome: "rolled-back", detail: "Health check failed.", to: { version: "bbb", label: "0.4.1" } },
+      },
+    ];
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
+    bb.checked = [{ ...current, outcome: "unavailable" }];
+    fireEvent.click(updateButton()!);
+    fireEvent.click(screen.getByRole("button", { name: "Update" }));
+    await waitFor(() => expect(line()).toContain(t.updateRolledBack("Health check failed.")), {
+      timeout: 4000,
+    });
+  });
+
+  it("ties a rollback without bb's target to the release the user confirmed", async () => {
+    bb.checked = [available];
+    bb.reads = [
+      {
+        id: "job-1",
+        pluginId: "i18n",
+        state: "completed",
+        result: { outcome: "rolled-back", detail: "Health check failed." },
+      },
+    ];
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
+    bb.checked = [{ ...available, candidate: { version: "ccc", label: "0.4.2" } }];
+    fireEvent.click(updateButton()!);
+    fireEvent.click(screen.getByRole("button", { name: "Update" }));
+    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: 4000 });
+    expect(line()).not.toContain("rolled back");
+  });
+
   it("reports a rollback of the update it started", async () => {
     bb.checked = [available];
     bb.reads = [
