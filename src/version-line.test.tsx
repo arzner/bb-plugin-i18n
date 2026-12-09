@@ -14,6 +14,10 @@ const bb = {
   started: [] as unknown[],
   checks: [] as unknown[],
   settings: [] as unknown[],
+  /** bb's app config; null: never answers. */
+  config: { experiments: { pluginUpdates: false } } as { experiments: Record<string, boolean> } | null,
+  /** False: a bb before 0.51 without experimental_toSettings. */
+  navigable: true,
 };
 
 const plugins = {
@@ -32,12 +36,16 @@ const plugins = {
   },
 };
 
+const system = {
+  config: vi.fn(() => (bb.config === null ? new Promise(() => {}) : Promise.resolve(bb.config))),
+};
 
 vi.mock("@get-bb/plugin-sdk/app", () => ({
-  useSdk: () => ({ plugins }),
+  useSdk: () => ({ plugins, system }),
   experimental_usePluginId: () => "i18n",
   experimental_useExperiment: () => bb.experiment,
-  useBbNavigate: () => ({ experimental_toSettings: (target: unknown) => bb.settings.push(target) }),
+  useBbNavigate: () =>
+    bb.navigable ? { experimental_toSettings: (target: unknown) => bb.settings.push(target) } : {},
 }));
 
 const { VersionLine, HAS_UPDATE_API } = await import("./version-line.js");
@@ -72,6 +80,8 @@ beforeEach(() => {
     started: [],
     checks: [],
     settings: [],
+    config: { experiments: { pluginUpdates: false } },
+    navigable: true,
   });
   vi.clearAllMocks();
 });
@@ -123,6 +133,7 @@ describe("VersionLine", () => {
 
   it("drops the button for a link to Settings → Updates while bb lists plugin updates", async () => {
     bb.experiment = true;
+    bb.config = { experiments: { pluginUpdates: true } };
     bb.checked = [available];
     render(<VersionLine t={t} />);
     await waitFor(() => expect(line()).toContain("Version 0.4.0 · 0.4.1 available · Settings → Updates"));
@@ -134,6 +145,7 @@ describe("VersionLine", () => {
   it("only points to Settings → Updates for a release outside the range", async () => {
     for (const experiment of [false, true]) {
       bb.experiment = experiment;
+      bb.config = { experiments: { pluginUpdates: experiment } };
       bb.checked = [outsideOnly];
       render(<VersionLine t={t} />);
       await waitFor(() =>
@@ -147,17 +159,66 @@ describe("VersionLine", () => {
     }
   });
 
-  it("shows an earlier failed update while it is still offered, not after", async () => {
-    bb.jobs = Promise.resolve([{ id: "job-0", pluginId: "i18n", state: "failed", error: "no network" }]);
+  it("shows no button before bb has said it does not list plugin updates", async () => {
+    bb.config = null;
     bb.checked = [available];
     render(<VersionLine t={t} />);
-    await waitFor(() => expect(line()).toContain("Update failed: no network"));
+    await waitFor(() => expect(line()).toContain("Version 0.4.0 · 0.4.1 available · Settings → Updates"));
+    expect(updateButton()).toBeNull();
+  });
+
+  it("shows no button on a bb without the checked update contract, and plain text for the pointer", async () => {
+    bb.navigable = false;
+    bb.checked = [outsideOnly];
+    render(<VersionLine t={t} />);
+    await waitFor(() =>
+      expect(line()).toContain("Version 0.4.0 · 0.5.0 available outside the version range · Settings → Updates"),
+    );
+    expect(screen.queryByRole("button")).toBeNull();
     cleanup();
 
-    bb.checked = [current];
+    bb.checked = [available];
     render(<VersionLine t={t} />);
-    await waitFor(() => expect(line()).toContain("Version 0.4.0"));
-    expect(line()).not.toContain("Update failed");
+    await waitFor(() => expect(line()).toContain("0.4.1 available · Settings → Updates"));
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("closes the question when bb offers a different release meanwhile", async () => {
+    const later = deferred<UpdateEntry[]>();
+    bb.saved = [available];
+    plugins.checkUpdates.mockImplementationOnce(() => later.promise);
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
+    fireEvent.click(updateButton()!);
+    expect(line()).toContain("Update to 0.4.1?");
+
+    await act(async () =>
+      later.resolve([{ ...available, candidate: { version: "ccc", label: "0.4.2" } }]),
+    );
+    expect(line()).not.toContain("Update to 0.4.1?");
+    expect(line()).toContain("0.4.2 available · Update");
+    expect(bb.started).toEqual([]);
+  });
+
+  it("shows an earlier rollback only next to the release it tried", async () => {
+    const rolledBack: UpdateJob = {
+      id: "job-0",
+      pluginId: "i18n",
+      state: "completed",
+      result: { outcome: "rolled-back", detail: "Health check failed.", to: { version: "bbb", label: "0.4.1" } },
+    };
+    bb.jobs = Promise.resolve([rolledBack]);
+    bb.checked = [available];
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(line()).toContain("rolled back"));
+    expect(line()).toContain("Health check failed.");
+    cleanup();
+
+    bb.jobs = Promise.resolve([rolledBack]);
+    bb.checked = [{ ...available, candidate: { version: "ccc", label: "0.4.2" } }];
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(line()).toContain("0.4.2 available"));
+    expect(line()).not.toContain("rolled back");
   });
 
   it("reports a rollback of the update it started", async () => {
@@ -174,7 +235,8 @@ describe("VersionLine", () => {
     await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
     fireEvent.click(updateButton()!);
     fireEvent.click(screen.getByRole("button", { name: "Update" }));
-    await waitFor(() => expect(line()).toContain(t.updateRolledBack), { timeout: 4000 });
-    expect(line()).toContain("Health check failed.");
+    await waitFor(() => expect(line()).toContain(t.updateRolledBack("Health check failed.")), {
+      timeout: 4000,
+    });
   });
 });

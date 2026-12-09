@@ -29,34 +29,39 @@ export type UpdateNotice =
       available: string;
       /** bb's identifier of the release, passed back as `expectedVersion`. */
       candidateVersion: string;
-      /** False when bb lists plugin updates itself: then the line points there. */
+      /** False: the line points to Settings → Updates instead of a button. */
       canUpdate: boolean;
     }
   /** Only a release outside the saved range: bb may call it breaking. */
   | { kind: "outsideRange"; installed: string; available: string };
 
 /**
- * The line for the plugin's own entry. `bbListsPluginUpdates` is true when bb
- * shows plugin updates on Settings → Updates (today the `pluginUpdates`
- * experiment); the line then leaves updating to bb and drops its button.
+ * The line for the plugin's own entry. `buttonAllowed` is false when bb lists
+ * plugin updates itself on Settings → Updates (today the `pluginUpdates`
+ * experiment), while that is not known yet, or on a bb whose update contract
+ * the button was not checked against; the line then points to Settings →
+ * Updates instead. An entry without version labels (bb before 0.49) shows
+ * nothing rather than a raw commit id.
  */
 export function updateNotice(
   entry: UpdateEntry | undefined,
-  bbListsPluginUpdates: boolean,
+  buttonAllowed: boolean,
 ): UpdateNotice | null {
-  if (entry === undefined) return null;
+  if (entry === undefined || typeof entry.installed?.label !== "string") return null;
   const installed = entry.installed.label;
-  if (entry.outcome === "update-available" && entry.candidate !== undefined) {
+  const candidate = entry.candidate;
+  if (entry.outcome === "update-available" && typeof candidate?.label === "string") {
     return {
       kind: "available",
       installed,
-      available: entry.candidate.label,
-      candidateVersion: entry.candidate.version,
-      canUpdate: !bbListsPluginUpdates,
+      available: candidate.label,
+      candidateVersion: candidate.version,
+      canUpdate: buttonAllowed,
     };
   }
-  if (entry.rangeUpgrade !== undefined) {
-    return { kind: "outsideRange", installed, available: entry.rangeUpgrade.candidate.label };
+  const outside = entry.rangeUpgrade?.candidate;
+  if (typeof outside?.label === "string") {
+    return { kind: "outsideRange", installed, available: outside.label };
   }
   return { kind: "version", installed };
 }
@@ -68,7 +73,11 @@ export type UpdateJob =
       id: string;
       pluginId: string;
       state: "completed";
-      result: { outcome: "current" | "updated" | "rolled-back"; detail?: string };
+      result: {
+        outcome: "current" | "updated" | "rolled-back";
+        detail?: string;
+        to?: { version: string; label: string };
+      };
     }
   | { id: string; pluginId: string; state: "failed"; error: string };
 

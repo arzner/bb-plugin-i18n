@@ -29,7 +29,7 @@ describe("updateNotice", () => {
 
   it("offers an update within the saved range through bb's job", () => {
     const entry: UpdateEntry = { ...current, outcome: "update-available", candidate: inRange };
-    expect(updateNotice(entry, false)).toEqual({
+    expect(updateNotice(entry, true)).toEqual({
       kind: "available",
       installed: "0.4.0",
       available: "0.4.1",
@@ -38,9 +38,9 @@ describe("updateNotice", () => {
     });
   });
 
-  it("drops the button once bb lists plugin updates itself", () => {
+  it("drops the button when it is not allowed", () => {
     const entry: UpdateEntry = { ...current, outcome: "update-available", candidate: inRange };
-    expect(updateNotice(entry, true)).toMatchObject({ kind: "available", canUpdate: false });
+    expect(updateNotice(entry, false)).toMatchObject({ kind: "available", canUpdate: false });
   });
 
   it("prefers the release within the range over one outside it", () => {
@@ -62,6 +62,11 @@ describe("updateNotice", () => {
         available: "0.5.0",
       });
     }
+  });
+
+  it("shows nothing on a bb whose entries carry no version labels", () => {
+    const old = { id: "i18n", outcome: "update-available", installed: { version: "aaa" }, candidate: { version: "bbb" } };
+    expect(updateNotice(old as unknown as UpdateEntry, true)).toBeNull();
   });
 
   it("shows just the version when bb cannot tell", () => {
@@ -203,7 +208,8 @@ describe("version line messages", () => {
       expect(t.updateOutsideRange("0.5.0")).toContain("0.5.0");
       expect(t.updateFailed("no network")).toContain("no network");
       expect(t.confirmUpdate("0.4.1")).toContain("0.4.1");
-      for (const text of [t.updateButton, t.updating, t.updateRolledBack, t.updatesLink, t.notNow, t.updateLost]) {
+      expect(t.updateRolledBack("Health check failed.")).toContain("Health check failed.");
+      for (const text of [t.updateButton, t.updating, t.updateRolledBack(), t.updatesLink, t.notNow, t.updateLost]) {
         expect(text.trim()).not.toBe("");
       }
     }
@@ -226,5 +232,15 @@ describe("version line messages", () => {
     expect(zh.version("0.4.0")).toBe("版本 0.4.0");
     expect(zh.updateAvailable("0.4.1")).toBe("可更新至 0.4.1");
     expect(zh.updateOutsideRange("0.5.0")).toBe("0.5.0 已发布，超出版本范围");
+  });
+
+  it("puts no space after a full-width stop, one after a Latin stop", () => {
+    expect(messagesFor("zh-CN").updateRolledBack("Health check failed.")).toBe(
+      "更新已回滚，原版本继续运行。Health check failed.",
+    );
+    expect(messagesFor(null).updateRolledBack("Health check failed.")).toBe(
+      "The update was rolled back; this version keeps running. Health check failed.",
+    );
+    expect(messagesFor("ru").updateRolledBack()).toBe("Обновление откачено, работает прежняя версия.");
   });
 });

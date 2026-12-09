@@ -47,7 +47,8 @@ export interface Messages {
   updateButton: string;
   updating: string;
   updateFailed: (error: string) => string;
-  updateRolledBack: string;
+  /** bb rolled the update back; `detail` is bb's reason (English), if any. */
+  updateRolledBack: (detail?: string) => string;
   /** Link to bb's Settings → Updates, named as bb's sidebar names it. */
   updatesLink: string;
   /** The step before bb's update starts, as bb's own update asks. */
@@ -90,7 +91,8 @@ const en: Messages = {
   updateButton: "Update",
   updating: "Updating…",
   updateFailed: (error) => `Update failed: ${error}`,
-  updateRolledBack: "The update was rolled back; this version keeps running.",
+  updateRolledBack: (detail) =>
+    `The update was rolled back; this version keeps running.${detail === undefined ? "" : ` ${detail}`}`,
   updatesLink: "Settings → Updates",
   confirmUpdate: (version) => `Update to ${version}?`,
   notNow: "Not now",
@@ -131,7 +133,8 @@ const ru: Messages = {
   updateButton: "Обновить",
   updating: "Обновление…",
   updateFailed: (error) => `Обновление не удалось: ${error}`,
-  updateRolledBack: "Обновление откачено, работает прежняя версия.",
+  updateRolledBack: (detail) =>
+    `Обновление откачено, работает прежняя версия.${detail === undefined ? "" : ` ${detail}`}`,
   updatesLink: "Настройки → Обновления",
   confirmUpdate: (version) => `Обновить до ${version}?`,
   notNow: "Не сейчас",
@@ -172,7 +175,8 @@ const de: Messages = {
   updateButton: "Aktualisieren",
   updating: "Wird aktualisiert…",
   updateFailed: (error) => `Update fehlgeschlagen: ${error}`,
-  updateRolledBack: "Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.",
+  updateRolledBack: (detail) =>
+    `Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.${detail === undefined ? "" : ` ${detail}`}`,
   updatesLink: "Einstellungen → Updates",
   confirmUpdate: (version) => `Auf ${version} aktualisieren?`,
   notNow: "Nicht jetzt",
@@ -217,7 +221,8 @@ const zhCN: Messages = {
   updateButton: "更新",
   updating: "正在更新…",
   updateFailed: (error) => `更新失败：${error}`,
-  updateRolledBack: "更新已回滚，原版本继续运行。",
+  // No space after a full-width stop.
+  updateRolledBack: (detail) => `更新已回滚，原版本继续运行。${detail ?? ""}`,
   updatesLink: "设置 → 更新",
   confirmUpdate: (version) => `更新至 ${version}？`,
   notNow: "暂不",

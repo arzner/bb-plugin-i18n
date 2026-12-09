@@ -41,11 +41,15 @@ export const HAS_UPDATE_API = [useSdk, experimental_usePluginId, experimental_us
 
 type UpdateState =
   | { kind: "idle" }
-  | { kind: "confirm" }
+  /** The release the user is asked about; a different one closes the question. */
+  | { kind: "confirm"; candidateVersion: string; available: string }
   | { kind: "updating" }
-  /** `restored`: the result of an earlier attempt, read from bb's job list. */
-  | { kind: "failed"; error: string; restored: boolean }
-  | { kind: "rolled-back"; detail?: string; restored: boolean }
+  | { kind: "failed"; error: string }
+  /**
+   * `restoredFor`: bb's id of the release an earlier attempt (read from bb's
+   * job list after a reload) tried; shown only while that release is offered.
+   */
+  | { kind: "rolled-back"; detail?: string; restoredFor?: string }
   | { kind: "lost" };
 
 /**
@@ -58,6 +62,8 @@ export function VersionLine({ t }: { t: Messages }) {
   const sdk = useSdk();
   const api = useRef(sdk.plugins);
   api.current = sdk.plugins;
+  const system = useRef(sdk.system);
+  system.current = sdk.system;
   const pluginId = experimental_usePluginId();
   const navigate = useBbNavigate();
   const bbListsPluginUpdates = experimental_useExperiment(PLUGIN_UPDATES_EXPERIMENT);
@@ -67,6 +73,9 @@ export function VersionLine({ t }: { t: Messages }) {
   // next to one that is already running.
   const [jobsRead, setJobsRead] = useState(false);
   const [revision, setRevision] = useState(0);
+  // The hook reads false while bb loads its config, so the button also waits
+  // for bb's own answer that it does not list plugin updates.
+  const [bbAnswered, setBbAnswered] = useState(false);
   // Aborted on unmount: once an update activates, bb swaps this frontend for
   // the new version's, and the new section takes over from bb's state.
   const mounted = useRef<AbortController | null>(null);
@@ -77,10 +86,10 @@ export function VersionLine({ t }: { t: Messages }) {
       case "aborted":
         return;
       case "failed":
-        setState({ kind: "failed", error: outcome.error, restored: false });
+        setState({ kind: "failed", error: outcome.error });
         break;
       case "rolled-back":
-        setState({ kind: "rolled-back", detail: outcome.detail, restored: false });
+        setState({ kind: "rolled-back", detail: outcome.detail });
         break;
       case "lost":
         setState({ kind: "lost" });
@@ -117,11 +126,11 @@ export function VersionLine({ t }: { t: Messages }) {
         const job = latestJob(jobs, pluginId);
         if (job !== undefined && isActive(job)) {
           follow(job);
-        } else if (job !== undefined) {
+        } else if (job?.state === "completed" && job.result.to !== undefined) {
+          // A failed job names no release, so only a rollback is restored.
           const outcome = outcomeOf(job);
-          if (outcome?.kind === "failed") setState({ kind: "failed", error: outcome.error, restored: true });
           if (outcome?.kind === "rolled-back") {
-            setState({ kind: "rolled-back", detail: outcome.detail, restored: true });
+            setState({ kind: "rolled-back", detail: outcome.detail, restoredFor: job.result.to.version });
           }
         }
       } catch {
@@ -135,6 +144,19 @@ export function VersionLine({ t }: { t: Messages }) {
       following.current = null;
     };
   }, [pluginId, follow]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.resolve()
+      .then(() => system.current.config({ signal: controller.signal }))
+      .then((config) => {
+        if (!controller.signal.aborted) {
+          setBbAnswered(config.experiments?.[PLUGIN_UPDATES_EXPERIMENT] !== true);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   // bb's saved answer first, so the line shows at once, then bb's fresh check.
   useEffect(() => {
@@ -155,10 +177,22 @@ export function VersionLine({ t }: { t: Messages }) {
     return () => controller.abort();
   }, [pluginId, revision]);
 
-  const notice = updateNotice(entry, bbListsPluginUpdates);
-  // An earlier attempt's failure only matters while that update is still offered.
-  const showStatus =
-    !("restored" in state) || !state.restored || notice?.kind === "available";
+  const canNavigate = typeof navigate.experimental_toSettings === "function";
+  // experimental_toSettings came with bb 0.51, the first bb this button was
+  // checked against (it keeps the release the user confirmed, expectedVersion).
+  const buttonAllowed = canNavigate && bbAnswered && !bbListsPluginUpdates;
+  const notice = updateNotice(entry, buttonAllowed);
+  const confirming =
+    state.kind === "confirm" &&
+    notice?.kind === "available" &&
+    notice.canUpdate &&
+    notice.candidateVersion === state.candidateVersion
+      ? state
+      : null;
+  const showRollback =
+    state.kind === "rolled-back" &&
+    (state.restoredFor === undefined ||
+      (notice?.kind === "available" && notice.candidateVersion === state.restoredFor));
 
   const update = async (candidateVersion: string) => {
     setState({ kind: "updating" });
@@ -168,16 +202,17 @@ export function VersionLine({ t }: { t: Messages }) {
     else follow(started.job);
   };
 
-  const toUpdates =
-    typeof navigate.experimental_toSettings === "function" ? (
-      <button
-        type="button"
-        className="underline underline-offset-4 hover:text-foreground"
-        onClick={() => navigate.experimental_toSettings({ section: "updates" })}
-      >
-        {t.updatesLink}
-      </button>
-    ) : null;
+  const toUpdates = canNavigate ? (
+    <button
+      type="button"
+      className="underline underline-offset-4 hover:text-foreground"
+      onClick={() => navigate.experimental_toSettings({ section: "updates" })}
+    >
+      {t.updatesLink}
+    </button>
+  ) : (
+    <span>{t.updatesLink}</span>
+  );
   const separator = <span className="whitespace-pre">{t.separator}</span>;
 
   return (
@@ -189,7 +224,7 @@ export function VersionLine({ t }: { t: Messages }) {
             <>
               {separator}
               <span>{t.updateAvailable(notice.available)}</span>
-              {notice.canUpdate && state.kind !== "confirm" ? (
+              {notice.canUpdate && confirming === null ? (
                 <>
                   {separator}
                   <Button
@@ -197,13 +232,19 @@ export function VersionLine({ t }: { t: Messages }) {
                     variant="outline"
                     className="h-6 px-2"
                     disabled={!jobsRead || state.kind === "updating"}
-                    onClick={() => setState({ kind: "confirm" })}
+                    onClick={() =>
+                      setState({
+                        kind: "confirm",
+                        candidateVersion: notice.candidateVersion,
+                        available: notice.available,
+                      })
+                    }
                   >
                     {state.kind === "updating" ? t.updating : t.updateButton}
                   </Button>
                 </>
               ) : null}
-              {!notice.canUpdate && toUpdates !== null ? (
+              {!notice.canUpdate ? (
                 <>
                   {separator}
                   {toUpdates}
@@ -215,23 +256,19 @@ export function VersionLine({ t }: { t: Messages }) {
             <>
               {separator}
               <span>{t.updateOutsideRange(notice.available)}</span>
-              {toUpdates === null ? null : (
-                <>
-                  {separator}
-                  {toUpdates}
-                </>
-              )}
+              {separator}
+              {toUpdates}
             </>
           ) : null}
         </p>
       )}
-      {state.kind === "confirm" && notice?.kind === "available" && notice.canUpdate ? (
+      {confirming !== null ? (
         <p className="flex flex-wrap items-center gap-2">
-          <span>{t.confirmUpdate(notice.available)}</span>
+          <span>{t.confirmUpdate(confirming.available)}</span>
           <Button
             size="sm"
             className="h-6 px-2"
-            onClick={() => void update(notice.candidateVersion)}
+            onClick={() => void update(confirming.candidateVersion)}
           >
             {t.updateButton}
           </Button>
@@ -245,15 +282,10 @@ export function VersionLine({ t }: { t: Messages }) {
           </Button>
         </p>
       ) : null}
-      {showStatus && state.kind === "failed" ? (
+      {state.kind === "failed" ? (
         <p className="text-destructive">{t.updateFailed(state.error)}</p>
       ) : null}
-      {showStatus && state.kind === "rolled-back" ? (
-        <p>
-          {t.updateRolledBack}
-          {state.detail === undefined ? null : ` ${state.detail}`}
-        </p>
-      ) : null}
+      {showRollback && state.kind === "rolled-back" ? <p>{t.updateRolledBack(state.detail)}</p> : null}
       {state.kind === "lost" ? <p>{t.updateLost}</p> : null}
     </div>
   );
