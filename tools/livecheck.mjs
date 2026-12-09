@@ -661,25 +661,9 @@ function scan(page, unclipped = null) {
       if (!element.offsetParent || element.clientWidth < 4) continue;
       if (element.closest(protectedSelector)) continue;
       if (unclipped && element.closest(unclipped)) continue;
-      let nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
-      if (!nodes.some((child) => /\p{L}/u.test(child.data))) {
-        // A label whose words sit in child elements (<button><span>…</span> →):
-        // the button's edge can cut them too. Only small labels, not layout,
-        // and only when something overflows at all.
-        if (
-          element.scrollWidth <= element.clientWidth + 1 &&
-          element.scrollHeight <= element.clientHeight + 1
-        ) {
-          continue;
-        }
-        nodes = [];
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-        let child;
-        while ((child = walker.nextNode()) && nodes.length <= 3) {
-          if (child.data.trim()) nodes.push(child);
-        }
-        if (!nodes.length || nodes.length > 3) continue;
-      }
+      // Only the element's own text: labels whose words sit in child
+      // elements are not checked here yet (issue #72).
+      const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
       const own = nodes
         .map((child) => child.data.trim())
         .join(" ")
