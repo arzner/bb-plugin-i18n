@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Folder names can't contain slashes. | Ordnernamen dürfen keine Schrägstriche enthalten. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
+| Folder path | Ordnerpfad | plugin docs (text) | `src/bb-0.50-29.json` |
 | Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
@@ -1004,7 +1006,5 @@
 | No results | Keine Ergebnisse | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | No results match your search. | Keine Ergebnisse passen zu deiner Suche. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | No review | Kein Review |  | `src/bb-0.50-10.json` |
-| No review ran | Kein Review ausgeführt |  | `src/bb-0.50-10.json` |
-| No reviewers | Keine Reviewer | plugin github (text) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

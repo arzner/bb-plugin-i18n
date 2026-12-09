@@ -17,7 +17,7 @@
   { "en": "Collapse {n} threads", "zh-CN": "收起 {n} 个对话" },
   { "en": "Archive {n} threads?", "zh-CN": "归档 {n} 个对话？" },
   { "en": "Delete {n} threads?", "zh-CN": "删除 {n} 个对话？" },
-  { "en": "Delete {n} threads", "zh-CN": "删除 {n} 个对话" },
+  { "en": "Delete {n} thread|Delete {n} threads", "zh-CN": "删除 {n} 个对话" },
   { "en": "Mention {n} threads", "zh-CN": "提及 {n} 个对话" },
   { "en": "{n} threads updated", "zh-CN": "已更新 {n} 个对话" },
   { "en": "Show {n} more", "zh-CN": "再显示 {n} 个" },

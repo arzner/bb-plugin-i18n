@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This environment has been archived. | Diese Umgebung wurde archiviert. |  | `src/bb-0.50-14.json` |
+| This environment is being archived. | Diese Umgebung wird archiviert. |  | `src/bb-0.50-14.json` |
 | This evening | Heute Abend | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 | This field is required. | Dieses Feld ist erforderlich. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | This file is not text | Diese Datei ist keine Textdatei | plugin monaco-editor (reason) | `src/bb-0.50-35.json` |
