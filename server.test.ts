@@ -201,10 +201,12 @@ describe("user dictionary setting", () => {
 
   it("saves valid text and unsets blank text", async () => {
     const { harness } = await load();
-    expect(await harness.behavior.callRpc("saveUserDictionary", { text })).toEqual({ saved: true });
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text, base: "" })).toEqual({
+      saved: true,
+    });
     expect(await stored(harness)).toBe(text);
 
-    expect(await harness.behavior.callRpc("saveUserDictionary", { text: "  " })).toEqual({
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text: "  ", base: text })).toEqual({
       saved: true,
     });
     expect(await stored(harness)).toBe("");
@@ -214,10 +216,30 @@ describe("user dictionary setting", () => {
     const { harness } = await load({ userDictionary: text });
     const result = (await harness.behavior.callRpc("saveUserDictionary", {
       text: `{"de": {"Settings": ""}}`,
+      base: text,
     })) as { saved: boolean; error?: string };
     expect(result.saved).toBe(false);
     expect(result.error).toContain("non-empty string");
     expect(await stored(harness)).toBe(text);
+  });
+
+  it("refuses a save whose base is no longer what is saved", async () => {
+    const { harness } = await load({ userDictionary: text });
+    const result = await harness.behavior.callRpc("saveUserDictionary", {
+      text: `{"ru": {"Settings": "Опции"}}`,
+      base: "",
+    });
+    expect(result).toMatchObject({ saved: false, conflict: true });
+    expect(await stored(harness)).toBe(text);
+  });
+
+  it("lets only one of two saves from the same base through", async () => {
+    const { harness } = await load();
+    const results = (await Promise.all([
+      harness.behavior.callRpc("saveUserDictionary", { text: `{"de": {"Settings": "A"}}`, base: "" }),
+      harness.behavior.callRpc("saveUserDictionary", { text: `{"de": {"Settings": "B"}}`, base: "" }),
+    ])) as { saved: boolean }[];
+    expect(results.filter((result) => result.saved)).toHaveLength(1);
   });
 
   it("refuses broken JSON written with bb plugin config, saying why", async () => {
@@ -256,10 +278,12 @@ describe("user dictionary on an older bb", () => {
   it("still loads, and keeps the user dictionary as a plain setting", async () => {
     const { harness } = await loadOnOlderBb();
     const text = `{"ru": {"Settings": "Опции"}}`;
-    expect(await harness.behavior.callRpc("saveUserDictionary", { text })).toEqual({ saved: true });
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text, base: "" })).toEqual({
+      saved: true,
+    });
     expect(await harness.behavior.callRpc("status", null)).toMatchObject({ userDictionary: text });
     // Without a schema bb takes anything; the plugin's own check still refuses it.
-    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "{" })) as {
+    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "{", base: text })) as {
       saved: boolean;
     };
     expect(result.saved).toBe(false);
@@ -272,7 +296,7 @@ describe("user dictionary on an older bb", () => {
       missingCount: 0,
       userDictionary: "",
     });
-    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "" })) as {
+    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "", base: "" })) as {
       saved: boolean;
       error?: string;
     };

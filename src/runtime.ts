@@ -14,7 +14,7 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
-import { SECTION_TITLE, sectionTitle } from "./messages.js";
+import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 import {
@@ -42,6 +42,11 @@ const compiledPatterns = new Map<Locale, PatternMatcher>();
 let userDictionaryText = "";
 /** Bumped by every save, so an older server answer cannot undo it. */
 let userDictionarySaves = 0;
+/** Status reads started, and the newest one applied: older answers are dropped. */
+let statusReads = 0;
+let statusApplied = 0;
+/** Whether the server has reported the saved text yet (this module's lifetime). */
+let userDictionaryLoaded = false;
 let userDictionary: ParsedUserDictionary = parseUserDictionary("");
 
 /** A language's templates, compiled on first use and kept for later switches. */
@@ -127,13 +132,21 @@ async function callRpc<T>(method: string, input: unknown): Promise<T | null> {
 }
 
 /**
- * The bundled dictionary plus the title of the plugin's own settings section,
- * which comes from the message catalog rather than from the bb dictionaries,
+ * The bundled dictionary plus the plugin's own strings that bb renders (the
+ * settings section title, bb's form field of the user dictionary setting),
+ * which come from the message catalog rather than from the bb dictionaries,
  * with the user's own entries for `locale` on top.
  */
 export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> {
+  const en = messagesFor(null);
+  const t = messagesFor(locale);
   return withOverrides(
-    { ...DICTIONARIES[locale], [SECTION_TITLE]: sectionTitle(locale) },
+    {
+      ...DICTIONARIES[locale],
+      [SECTION_TITLE]: sectionTitle(locale),
+      [en.ownLabel]: t.ownLabel,
+      [en.ownSettingDescription]: t.ownSettingDescription,
+    },
     overridesFor(userDictionary.overrides, locale),
   );
 }
@@ -141,11 +154,13 @@ export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> 
 /**
  * Puts the translator in line with the preference: reverts the old language
  * (if any) and applies the new one. Switching never needs a window reload.
- * `force` rebuilds the translator of the same language, for a dictionary that
- * changed under it.
  */
-function apply(preference: LanguagePreference, force = false): void {
-  const next = resolveLocale(preference, browserLanguages());
+function apply(preference: LanguagePreference): void {
+  switchTo(resolveLocale(preference, browserLanguages()));
+}
+
+/** `force`: rebuild even when `next` is already active. */
+function switchTo(next: Locale | null, force = false): void {
   if (!force && next === activeLocale && (next === null || translator !== null)) return;
 
   translator?.stop();
@@ -216,8 +231,10 @@ function applyUserDictionary(text: string): void {
   userDictionaryText = text;
   userDictionary = parseUserDictionary(text);
   cacheUserDictionary(text);
+  // The active language, not the stored preference: without localStorage the
+  // preference reads "auto" and would switch the language under the user.
   if (mounted && activeLocale !== null && !sameOverrides(previous, userDictionary, activeLocale)) {
-    apply(getPreference(), true);
+    switchTo(activeLocale, true);
   }
   notify();
 }
@@ -232,38 +249,67 @@ export function getUserDictionary(): ParsedUserDictionary {
   return userDictionary;
 }
 
+/** Whether the server has reported the saved text yet; the editor waits for it. */
+export function isUserDictionaryLoaded(): boolean {
+  return userDictionaryLoaded;
+}
+
+export type SaveOutcome =
+  | { ok: true }
+  /** `conflict`: the saved text is no longer `base`; nothing was written. */
+  | { ok: false; conflict: boolean; error: string };
+
 /**
- * Saves the user dictionary on the server and applies it at once. Resolves to
- * `null` when saved, or to the reason it was not.
+ * Saves the user dictionary on the server if the saved text is still `base`
+ * (what the edit started from), and applies it at once.
  */
-export async function saveUserDictionary(text: string): Promise<string | null> {
-  const result = await callRpc<{ saved: boolean; error?: string }>("saveUserDictionary", {
-    text,
-  });
-  if (result === null) return "no answer from the plugin server";
-  if (!result.saved) return result.error ?? "not saved";
+export async function saveUserDictionary(text: string, base: string): Promise<SaveOutcome> {
+  const result = await callRpc<{ saved: boolean; conflict?: boolean; error?: string }>(
+    "saveUserDictionary",
+    { text, base },
+  );
+  if (result === null) return { ok: false, conflict: false, error: "no answer from the plugin server" };
+  if (!result.saved) {
+    const conflict = result.conflict === true;
+    // Show what was saved elsewhere.
+    if (conflict) void refreshStatus();
+    return { ok: false, conflict, error: result.error ?? "not saved" };
+  }
   userDictionarySaves += 1;
+  userDictionaryLoaded = true;
   applyUserDictionary(text.trim().length === 0 ? "" : text);
-  return null;
+  return { ok: true };
 }
 
 /**
  * Reads the collecting switch and the user dictionary from the server. Runs on
- * mount and when the settings section opens, so a change made with
- * `bb plugin config i18n` shows up there without a reload.
+ * mount, when the window gets focus back and while the settings section is
+ * open, so a change made in another window, in bb's own form field or with
+ * `bb plugin config i18n` shows up without a reload. An answer older than one
+ * already applied, or from before a save, is dropped.
  */
 export async function refreshStatus(): Promise<void> {
   const saves = userDictionarySaves;
+  const read = ++statusReads;
   const status = await callRpc<{
     collecting: boolean;
     missingCount: number;
     userDictionary?: string;
   }>("status", null);
-  if (status === null) return;
+  if (status === null || read < statusApplied) return;
+  statusApplied = read;
   applyCollecting(status.collecting);
   if (typeof status.userDictionary === "string" && saves === userDictionarySaves) {
+    const first = !userDictionaryLoaded;
+    userDictionaryLoaded = true;
     applyUserDictionary(status.userDictionary);
+    if (first) notify();
   }
+}
+
+/** Another window or tab may have saved meanwhile. */
+function onFocus(): void {
+  if (document.visibilityState !== "hidden") void refreshStatus();
 }
 
 /** Creates the translator and applies the saved language right away. */
@@ -276,12 +322,16 @@ export function mount(): () => void {
   }
 
   void refreshStatus();
+  window.addEventListener("focus", onFocus);
+  document.addEventListener("visibilitychange", onFocus);
 
   apply(getPreference());
   notify();
 
   return () => {
     mounted = false;
+    window.removeEventListener("focus", onFocus);
+    document.removeEventListener("visibilitychange", onFocus);
     translator?.stop();
     translator = null;
     activeLocale = null;

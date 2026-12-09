@@ -21,6 +21,7 @@ import {
   getPreference,
   getUserDictionaryText,
   isCollecting,
+  isUserDictionaryLoaded,
   mount,
   refreshStatus,
   saveUserDictionary,
@@ -49,6 +50,9 @@ function useTranslatorState(): void {
   }, []);
 }
 
+/** How often the open settings section reads the saved user dictionary. */
+const USER_DICTIONARY_POLL_MS = 5000;
+
 const PREFERENCES: readonly LanguagePreference[] = ["auto", ...LOCALES, "off"];
 
 function SettingsSection() {
@@ -64,9 +68,12 @@ function SettingsSection() {
   // Rows belong to one language; a switch makes them stale.
   useEffect(() => setRows(null), [active]);
 
-  // The user dictionary may have been changed with `bb plugin config`.
+  // The user dictionary may change elsewhere: bb's own form field of the
+  // setting on this page, `bb plugin config`, another window.
   useEffect(() => {
     void refreshStatus();
+    const timer = setInterval(() => void refreshStatus(), USER_DICTIONARY_POLL_MS);
+    return () => clearInterval(timer);
   }, []);
 
   const label = (option: LanguagePreference): string =>
@@ -128,10 +135,14 @@ function SettingsSection() {
         t={t}
         active={active}
         saved={getUserDictionaryText()}
-        onSave={async (text) => {
-          const reason = await saveUserDictionary(text);
-          if (reason === null) toast.success(messagesFor(getActiveLocale()).ownSaved);
-          return reason;
+        loaded={isUserDictionaryLoaded()}
+        onSave={async (text, base) => {
+          const outcome = await saveUserDictionary(text, base);
+          if (outcome.ok) {
+            toast.success(messagesFor(getActiveLocale()).ownSaved);
+            return null;
+          }
+          return { conflict: outcome.conflict, error: outcome.error };
         }}
       />
 

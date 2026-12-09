@@ -228,10 +228,14 @@ translated exactly as shipped. The shipped entries' rules hold: whole labels
 only, never inside [protected areas](#what-is-never-translated), always
 written as text. The editor lists problems as you type (broken JSON, an empty
 translation, a key that is not a language code) and does not save such text;
-stored anyway, none of it applies.
+stored anyway, none of it applies. A save is refused when the saved text
+changed elsewhere since you started editing, so a stale window never wipes
+entries saved in another one.
 
-The entries are the plugin setting `userDictionary`, so a script can set
-them too; a window picks that up when it loads or its settings section opens:
+The entries are the plugin setting `userDictionary` (bb also shows it as a
+plain field among the plugin's settings), so a script can set them too; a
+window picks a change up when it loads, gets focus back, or while its settings
+section is open:
 
 ```sh
 bb plugin config i18n set userDictionary '{"de": {"Settings": "Optionen"}}'

@@ -2,6 +2,12 @@
  * The editor of the user dictionary in the settings section: a JSON textarea,
  * checked as the user types, saved with a button. Problems are listed inline
  * and block saving; the engine would ignore such text anyway.
+ *
+ * A save names the text the edit started from (`base`), and the server
+ * refuses it when the saved text has changed since, so a stale draft never
+ * wipes entries saved in another window. The field stays read-only until the
+ * saved text has arrived, so an edit never starts from a blank it mistook for
+ * "nothing saved".
  */
 import { useMemo, useState } from "react";
 import { Button } from "../components/ui/button";
@@ -12,23 +18,31 @@ import { overridesFor, parseUserDictionary } from "./user-dictionary";
 /** More problems than this are cut off: the first ones are what to fix. */
 const SHOWN_PROBLEMS = 8;
 
+/** `null`: saved. `conflict`: the saved text is no longer the edit's base. */
+export type SaveFailure = { conflict: boolean; error: string } | null;
+
 export interface UserDictionaryEditorProps {
   t: Messages;
   /** The language bb is shown in, or `null` for English. */
   active: Locale | null;
   /** The text as saved. */
   saved: string;
-  /** Saves the text; resolves to `null` or to the reason it was not saved. */
-  onSave: (text: string) => Promise<string | null>;
+  /** Whether `saved` has come from the server yet. */
+  loaded: boolean;
+  /** Saves `text` if the saved text is still `base`. */
+  onSave: (text: string, base: string) => Promise<SaveFailure>;
 }
 
 function placeholderFor(active: Locale | null): string {
   return `{\n  "${active ?? "de"}": {\n    "English text": "…"\n  }\n}`;
 }
 
-export function UserDictionaryEditor({ t, active, saved, onSave }: UserDictionaryEditorProps) {
+export function UserDictionaryEditor({ t, active, saved, loaded, onSave }: UserDictionaryEditorProps) {
   // `null`: not edited, the textarea follows the saved text.
   const [draft, setDraft] = useState<string | null>(null);
+  // The saved text the draft started from; `null` follows `saved` (after a
+  // conflict, saving again deliberately replaces what is saved now).
+  const [base, setBase] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,13 +56,28 @@ export function UserDictionaryEditor({ t, active, saved, onSave }: UserDictionar
 
   const save = () => {
     if (draft === null) return;
+    const sent = draft;
     setSaving(true);
     setError(null);
-    void onSave(draft).then((reason) => {
+    void onSave(sent, base ?? saved).then((failure) => {
       setSaving(false);
-      if (reason === null) setDraft(null);
-      else setError(t.ownSaveFailed(reason));
+      if (failure === null) {
+        // Text typed while the save was on its way stays, based on what was saved.
+        setDraft((current) => (current === sent ? null : current));
+        setBase(sent.trim().length === 0 ? "" : sent);
+      } else if (failure.conflict) {
+        setBase(null);
+        setError(t.ownConflict);
+      } else {
+        setError(t.ownSaveFailed(failure.error));
+      }
     });
+  };
+
+  const discard = () => {
+    setDraft(null);
+    setBase(null);
+    setError(null);
   };
 
   return (
@@ -63,7 +92,9 @@ export function UserDictionaryEditor({ t, active, saved, onSave }: UserDictionar
         autoComplete="off"
         placeholder={placeholderFor(active)}
         value={text}
+        readOnly={!loaded}
         onChange={(event) => {
+          if (draft === null) setBase(saved);
           setDraft(event.target.value);
           setError(null);
         }}
@@ -87,11 +118,16 @@ export function UserDictionaryEditor({ t, active, saved, onSave }: UserDictionar
         <Button
           size="sm"
           variant="outline"
-          disabled={!dirty || saving || parsed.problems.length > 0}
+          disabled={!loaded || !dirty || saving || parsed.problems.length > 0}
           onClick={save}
         >
           {t.ownSave}
         </Button>
+        {dirty ? (
+          <Button size="sm" variant="ghost" disabled={saving} onClick={discard}>
+            {t.ownDiscard}
+          </Button>
+        ) : null}
         {active !== null && inUse !== undefined ? (
           <span className="text-muted-foreground">
             {t.ownInUse(Object.keys(inUse).length, NATIVE_NAMES[active])}

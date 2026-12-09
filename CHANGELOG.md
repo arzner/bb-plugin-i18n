@@ -10,8 +10,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   text → translation), also available as the plugin setting
   `userDictionary`. Your entries win over the shipped dictionary and apply
   without a reload; a translation equal to its English text keeps that label
-  English. Text with problems is reported in the editor and never applied.
-  See "Your own translations" in the README.
+  English. Text with problems is reported in the editor and never applied;
+  a save from a stale editor is refused instead of overwriting entries saved
+  elsewhere. See "Your own translations" in the README.
 
 ## 0.6.0 (bb 0.51.0)
 

@@ -67,12 +67,21 @@ export const rpcContract = defineRpcContract({
       .strict(),
   },
   /**
-   * Saves the user dictionary's text. `error` says why it was not saved: the
-   * text has problems, or this bb cannot write plugin settings from a plugin.
+   * Saves the user dictionary's text if the saved one is still `base`, the
+   * text the editor started from; otherwise `conflict` is set and nothing is
+   * written, so a stale draft never wipes entries saved elsewhere meanwhile.
+   * `error` says why it was not saved.
    */
   saveUserDictionary: {
-    input: z.object({ text: z.string().max(USER_DICTIONARY_MAX_LENGTH) }).strict(),
-    output: z.object({ saved: z.boolean(), error: z.string().optional() }).strict(),
+    input: z
+      .object({
+        text: z.string().max(USER_DICTIONARY_MAX_LENGTH),
+        base: z.string().max(USER_DICTIONARY_MAX_LENGTH),
+      })
+      .strict(),
+    output: z
+      .object({ saved: z.boolean(), conflict: z.boolean().optional(), error: z.string().optional() })
+      .strict(),
   },
   /** The most frequent untranslated strings, of one language or of all. */
   listMissing: {
@@ -87,9 +96,9 @@ export const rpcContract = defineRpcContract({
   },
 });
 
-const USER_DICTIONARY_LABEL = "Your own translations";
-const USER_DICTIONARY_DESCRIPTION =
-  'JSON by language code, English text → your translation, e.g. {"de": {"Settings": "Optionen"}}. Your entries win over the dictionary; a translation equal to the English text keeps that label English. Easier to edit in the Language section of the settings.';
+/** English, and the runtime dictionary translates bb's form field with them. */
+const USER_DICTIONARY_LABEL = messagesFor(null).ownLabel;
+const USER_DICTIONARY_DESCRIPTION = messagesFor(null).ownSettingDescription;
 
 /**
  * The `userDictionary` setting, defined on its own: bb validates descriptors
@@ -218,6 +227,45 @@ export default async function plugin(bb: BbPluginApi) {
     return accepted;
   });
 
+  const readUserDictionary = async (): Promise<string> =>
+    (await userDictionarySetting?.get())?.userDictionary ?? "";
+
+  /** bb 0.39 has no `experimental_set`; its SDK writes plugin settings. */
+  const writeUserDictionary = async (text: string): Promise<string | null> => {
+    if (userDictionarySetting === null) return "this bb does not support the setting; update bb";
+    if (typeof userDictionarySetting.experimental_set === "function") {
+      await userDictionarySetting.experimental_set({ userDictionary: text });
+      return null;
+    }
+    if (typeof bb.sdk?.plugins?.updateSettings === "function") {
+      await bb.sdk.plugins.updateSettings({ pluginId: bb.pluginId, values: { userDictionary: text } });
+      return null;
+    }
+    return "this bb cannot save plugin settings from a plugin; use bb plugin config i18n set userDictionary";
+  };
+
+  let savingUserDictionary: Promise<void> = Promise.resolve();
+
+  const saveUserDictionary = async (
+    text: string,
+    base: string,
+  ): Promise<{ saved: boolean; conflict?: boolean; error?: string }> => {
+    const problems = parseUserDictionary(text).problems;
+    if (problems.length > 0) {
+      return { saved: false, error: describeProblem(messagesFor(null), problems[0]!) };
+    }
+    try {
+      if ((await readUserDictionary()) !== base) {
+        return { saved: false, conflict: true, error: "the saved text changed meanwhile" };
+      }
+      // Blank text is stored as the default, "".
+      const error = await writeUserDictionary(text.trim().length === 0 ? "" : text);
+      return error === null ? { saved: true } : { saved: false, error };
+    } catch (error) {
+      return { saved: false, error: error instanceof Error ? error.message : String(error) };
+    }
+  };
+
   bb.rpc.register(rpcContract, {
     async reportMissing({ locale: code, strings }) {
       const { collectMissing } = await settings.get();
@@ -228,33 +276,17 @@ export default async function plugin(bb: BbPluginApi) {
     },
     async status() {
       const { collectMissing } = await settings.get();
-      const userDictionary = (await userDictionarySetting?.get())?.userDictionary ?? "";
-      return { collecting: collectMissing, missingCount: total(), userDictionary };
+      return { collecting: collectMissing, missingCount: total(), userDictionary: await readUserDictionary() };
     },
-    async saveUserDictionary({ text }) {
-      const problems = parseUserDictionary(text).problems;
-      if (problems.length > 0) {
-        return { saved: false, error: describeProblem(messagesFor(null), problems[0]!) };
-      }
-      // bb before the settings write API: the CLI is the way there.
-      if (userDictionarySetting === null) {
-        return { saved: false, error: "this bb does not support the setting; update bb" };
-      }
-      if (typeof userDictionarySetting.experimental_set !== "function") {
-        return {
-          saved: false,
-          error: "this bb cannot save plugin settings from a plugin; use bb plugin config i18n set userDictionary",
-        };
-      }
-      try {
-        // Blank text unsets the value, so the default applies again.
-        await userDictionarySetting.experimental_set({
-          userDictionary: text.trim().length === 0 ? null : text,
-        });
-        return { saved: true };
-      } catch (error) {
-        return { saved: false, error: error instanceof Error ? error.message : String(error) };
-      }
+    saveUserDictionary({ text, base }) {
+      // One save at a time: the check against `base` and the write must not
+      // interleave with another window's save.
+      const run = savingUserDictionary.then(() => saveUserDictionary(text, base));
+      savingUserDictionary = run.then(
+        () => undefined,
+        () => undefined,
+      );
+      return run;
     },
     listMissing({ locale: code, limit }) {
       return { rows: top(code, limit) };
