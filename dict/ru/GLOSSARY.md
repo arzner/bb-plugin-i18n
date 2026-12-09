@@ -132,7 +132,7 @@ plugin itself shows (Settings → Plugins → «Провайдер Claude Code»
 | Claude Code provider | Провайдер Claude Code |
 | Codex provider | Провайдер Codex |
 | Concurrency limit | Лимит параллелизма |
-| Custom instructions | Пользовательские инструкции |
+| Custom instructions | Свои инструкции |
 | Drafts | Черновики |
 | GitHub PR Status | Статус PR на GitHub |
 | GitHub Star | Звезда GitHub |

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COMMENT_MARKER, comment, evaluate } from "./livecheck-gate.mjs";
+import { COMMENT_MARKER, comment, evaluate, layouts } from "./livecheck-gate.mjs";
 
 const report = (locales, extra = {}) => ({
   bbApp: "0.50.1",
@@ -60,6 +60,42 @@ describe("evaluate", () => {
     const result = evaluate(report({ ru: 90, fr: 50 }), report({ ru: 90 }));
     expect(result.failures).toEqual([]);
     expect(result.rows[1]).toMatchObject({ code: "fr", delta: null });
+  });
+});
+
+const withPhone = (locales, phone, extra) => {
+  const result = report(locales, extra);
+  result.compact = { width: 390, locales: report(phone).locales };
+  return result;
+};
+
+describe("phone layout", () => {
+  it("lists the phone layout as <code>@<width>", () => {
+    expect([...layouts(withPhone({ ru: 90 }, { ru: 80 })).keys()]).toEqual(["ru", "ru@390"]);
+    expect(layouts(null).size).toBe(0);
+  });
+
+  it("fails on a label clipped only on the phone", () => {
+    const clipped = withPhone({ ru: 90 }, { ru: 80 });
+    clipped.compact.locales.ru.clipped = [{ text: "Einstellungen", width: 40, needed: 80 }];
+    expect(evaluate(clipped, null).failures).toEqual(["ru@390: 1 clipped label(s)"]);
+  });
+
+  it("compares the phone coverage with the phone coverage on main", () => {
+    const result = evaluate(withPhone({ ru: 90 }, { ru: 77 }), withPhone({ ru: 90 }, { ru: 80 }));
+    expect(result.failures.join(" ")).toMatch(/ru@390: coverage dropped by 3 points/);
+    expect(result.rows[1]).toMatchObject({ code: "ru@390", before: 80, delta: -3 });
+  });
+
+  it("does not compare the phone with a main that had no phone check", () => {
+    const result = evaluate(withPhone({ ru: 90 }, { ru: 50 }), report({ ru: 90 }));
+    expect(result.failures).toEqual([]);
+    expect(result.rows[1]).toMatchObject({ code: "ru@390", delta: null });
+  });
+
+  it("fails when the phone layout checked on main is missing", () => {
+    const result = evaluate(report({ ru: 90 }), withPhone({ ru: 90 }, { ru: 80 }));
+    expect(result.failures).toEqual(["ru@390: checked on main, missing here"]);
   });
 });
 

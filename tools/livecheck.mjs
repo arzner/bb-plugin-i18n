@@ -8,6 +8,11 @@
  * a few agent threads, and then, for every language, opens bb's routes and the
  * thread screens in a headless Chrome. It never touches the bb you work in.
  *
+ * Every language is checked at desktop widths and in the compact phone layout
+ * of the bb mobile apps (390×844, touch), where it also opens the sidebar
+ * drawer and the long-press menu of a thread row. The phone numbers are
+ * reported apart (`compact` in report.json, `<code>@390` in report.md).
+ *
  * Usage:
  *   node tools/livecheck.mjs [options] [route…]
  *
@@ -24,7 +29,7 @@
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
- * <locale>/*.png screenshots.
+ * <locale>/*.png screenshots (phone screens as <screen>@390.png).
  *
  * Exit code 0: every screen and scenario was checked. 1: something could not
  * be checked (a screen did not load, translation did not start, a thread
@@ -355,12 +360,17 @@ async function finishOnboarding(browser) {
   for (let step = 0; step < 10; step += 1) {
     await page.waitForTimeout(3000);
     // Never import projects found on this machine into the test bb.
+    // bb 0.51 preselects some rows ("Select all" is then mixed): untick each
+    // checked row, from the last one, so the guide offers to go on without any.
     if (await page.getByText(/^(Select all|Alle auswählen|Выбрать все)$/).count()) {
-      const box = page.getByRole("checkbox").first();
-      if (await box.isChecked().catch(() => false)) {
-        await box.click().catch(() => {});
-        await page.waitForTimeout(800);
+      const boxes = page.getByRole("checkbox");
+      for (let i = (await boxes.count()) - 1; i >= 0; i -= 1) {
+        if ((await boxes.nth(i).getAttribute("aria-checked").catch(() => null)) === "true") {
+          await boxes.nth(i).click().catch(() => {});
+          await page.waitForTimeout(300);
+        }
       }
+      await page.waitForTimeout(500);
     }
     const button = page
       .getByRole("button", {
@@ -387,18 +397,50 @@ function threadState(id) {
   }
 }
 
-async function createThreads() {
-  const demo = join(work ?? mkdtempSync(join(tmpdir(), "bb-livecheck-")), "demo");
-  mkdirSync(demo, { recursive: true });
-  const git = (...args) => execFileSync("git", args, { cwd: demo, stdio: "ignore" });
+let demo = null;
+
+/** A demo git repository registered as project "demo" in the test bb. */
+function demoProject() {
+  if (demo) return demo;
+  const root = join(work ?? mkdtempSync(join(tmpdir(), "bb-livecheck-")), "demo");
+  mkdirSync(root, { recursive: true });
+  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "ignore" });
   git("init", "-q");
-  writeFileSync(join(demo, "README.md"), "# Demo\n\nA tiny test project.\n");
+  writeFileSync(join(root, "README.md"), "# Demo\n\nA tiny test project.\n");
   git("add", ".");
   git("-c", "commit.gpgsign=false", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-qm", "init");
 
   const machines = bbJson(["machine", "list"]);
   const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
-  const project = bbJson(["project", "create", "--name", "demo", "--root", demo, "--machine", machine]).id;
+  const project = bbJson(["project", "create", "--name", "demo", "--root", root, "--machine", machine]).id;
+  demo = { project, machine };
+  return demo;
+}
+
+/**
+ * A thread row for the phone's long-press menu when no agent thread exists
+ * (--no-threads, CI without provider logins). bb resolves a default model
+ * only for a provider that is ready, so an explicit model lets the thread be
+ * created anyway; it fails at once, which is fine: only its row is used.
+ */
+function placeholderThread() {
+  const { project, machine } = demoProject();
+  try {
+    const created = bbJson([
+      "thread", "create", "--project", project, "--machine", machine,
+      "--provider", "pi", "--model", "livecheck-placeholder", "--title", "Menu thread",
+      "--prompt", "Reply with OK.",
+    ]);
+    log(`thread ${created.id}: placeholder for the long-press menu`);
+    return { id: created.id, title: "Menu thread" };
+  } catch (error) {
+    problem(`placeholder thread for the long-press menu not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    return null;
+  }
+}
+
+async function createThreads() {
+  const { project, machine } = demoProject();
   try {
     bbCli(["plugin", "enable", "ask-user-question"], { stdio: "ignore" });
   } catch {}
@@ -444,12 +486,24 @@ async function createThreads() {
 // Scanning a screen
 // ---------------------------------------------------------------------------
 
+/** [translation, shortest English source] for every translated string. */
+function originalPairs(dictionary) {
+  const originals = new Map();
+  for (const [english, translation] of Object.entries(dictionary)) {
+    if (!translation || translation === english) continue;
+    const known = originals.get(translation);
+    if (known === undefined || english.length < known.length) originals.set(translation, english);
+  }
+  return [...originals];
+}
+
 /** Sets the language and gives the page what it needs to tell translated text. */
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript(
-    ({ list, punctuation, sources }) => {
+    ({ list, pairs, punctuation, sources }) => {
       const set = new Set(list);
+      const originals = new Map(pairs);
       const rule = new RegExp(punctuation);
       // After Chinese text the plugin carries the mark over full-width ("错误：").
       const wide = /^(.*?[^\s。：！？…])([。：！？…])$/;
@@ -464,9 +518,19 @@ async function prepareContext(context, code) {
         if (wideMatch && set.has(wideMatch[1])) return true;
         return patterns.some((pattern) => pattern.test(text));
       };
+      // The English text a translation came from (the shortest, if several),
+      // with the same trailing mark; null for templates.
+      window.__i18nOriginal = (text) => {
+        if (originals.has(text)) return originals.get(text);
+        for (const match of [rule.exec(text), wide.exec(text)]) {
+          if (match && originals.has(match[1])) return originals.get(match[1]) + match[2];
+        }
+        return null;
+      };
     },
     {
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
+      pairs: originalPairs(dictionaries[code]),
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
     },
@@ -521,6 +585,27 @@ function scan(page) {
       left.push(text);
     }
     const clipped = [];
+    const canvas = document.createElement("canvas").getContext("2d");
+    const textWidth = (text, style) => {
+      canvas.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      return canvas.measureText(text).width;
+    };
+    // bb itself cuts some labels on narrow screens (the phone header). A label
+    // counts as clipped only when the English it replaces would have fitted:
+    // the same box with the English text width instead of the translated one.
+    // Without a known original (a template) the label counts as clipped.
+    const englishFits = (element, style, own, overflowX) => {
+      const original = window.__i18nOriginal(own);
+      if (original === null) return true;
+      const translatedWidth = textWidth(own, style);
+      const englishWidth = textWidth(original, style);
+      if (!translatedWidth) return true;
+      if (overflowX) {
+        return element.scrollWidth - translatedWidth + englishWidth <= element.clientWidth + 1;
+      }
+      // Wrapped text: the height grows with the text width.
+      return (element.scrollHeight * englishWidth) / translatedWidth <= element.clientHeight + 1;
+    };
     for (const element of document.querySelectorAll("body *")) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
       if (!element.offsetParent || element.clientWidth < 4) continue;
@@ -538,7 +623,7 @@ function scan(page) {
       const overflowY =
         element.scrollHeight > element.clientHeight + 1 &&
         !["visible", "auto", "scroll"].includes(style.overflowY);
-      if (overflowX || overflowY) {
+      if ((overflowX || overflowY) && englishFits(element, style, own, overflowX)) {
         clipped.push({ text: own, width: element.clientWidth, needed: element.scrollWidth });
       }
     }
@@ -548,48 +633,75 @@ function scan(page) {
 
 const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "") || "home";
 
-async function checkLocale(browser, code, threads) {
+/**
+ * Layouts every language is checked in. "full": coverage, screenshots, thread
+ * screens. "clip": clipped labels only, counted with the desktop layout.
+ * "phone": the compact layout of narrow screens and the bb mobile apps, with
+ * the same screens plus the drawer and a thread's long-press menu; reported
+ * apart as `<screen>@<width>`.
+ */
+const LAYOUTS = [
+  { kind: "full", viewport: { width: 1500, height: 1000 } },
+  { kind: "clip", viewport: { width: 1100, height: 800 } },
+  {
+    kind: "phone",
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 3,
+  },
+];
+const PHONE_WIDTH = LAYOUTS.find((layout) => layout.kind === "phone").viewport.width;
+
+const emptyResult = () => ({ translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] });
+
+async function checkLocale(browser, code, threads, menuThread) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
-  const result = { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
-  const note = (screen, scanned) => {
-    result.translated += scanned.translated;
-    result.english += scanned.left.length;
+  const result = { ...emptyResult(), compact: emptyResult() };
+  const note = (target, screen, scanned) => {
+    target.translated += scanned.translated;
+    target.english += scanned.left.length;
     for (const text of scanned.left) {
-      const entry = result.left.get(text) ?? { count: 0, screens: [] };
+      const entry = target.left.get(text) ?? { count: 0, screens: [] };
       entry.count += 1;
       if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
-      result.left.set(text, entry);
+      target.left.set(text, entry);
     }
     for (const item of scanned.clipped) {
-      if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen });
+      if (!target.clipped.has(item.text)) target.clipped.set(item.text, { ...item, screen });
     }
     const share = (100 * scanned.translated) / (scanned.translated + scanned.left.length || 1);
-    result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
-    log(`${code} ${screen.padEnd(48)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
+    target.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
+    log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
   };
 
-  for (const [width, height, main] of [
-    [1500, 1000, true],
-    [1100, 800, false],
-  ]) {
-    const context = await browser.newContext({ viewport: { width, height } });
+  for (const { kind, ...options } of LAYOUTS) {
+    const { width } = options.viewport;
+    const phone = kind === "phone";
+    const target = phone ? result.compact : result;
+    const suffix = phone ? `@${width}` : "";
+    const shots = kind !== "clip";
+    const context = await browser.newContext(options);
     await prepareContext(context, code);
     const page = await context.newPage();
+    const record = async (name) => {
+      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+      const scanned = await scan(page);
+      if (shots) note(target, `${name}${suffix}`, scanned);
+      else for (const item of scanned.clipped) {
+        if (!target.clipped.has(item.text)) target.clipped.set(item.text, { ...item, screen: `${name}@${width}` });
+      }
+    };
     const visit = async (route, name) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
-          if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
+          if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
           return false;
         }
-        if (main) await page.screenshot({ path: join(dir, `${name}.png`) });
-        const scanned = await scan(page);
-        if (main) note(name, scanned);
-        else for (const item of scanned.clipped) {
-          if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen: `${name}@${width}` });
-        }
+        await record(name);
         return true;
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
@@ -597,23 +709,82 @@ async function checkLocale(browser, code, threads) {
       }
     };
     for (const route of ROUTES) await visit(route, slug(route));
-    if (main) {
+    if (shots) {
       for (const { id } of threads) {
         if (!(await visit(`/threads/${id}`, `thread-${id}`))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
-        await page.mouse.move(700, 500);
-        for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
+        if (phone) {
+          await page.evaluate(() => {
+            for (const element of document.querySelectorAll("*")) {
+              if (element.scrollHeight > element.clientHeight + 1) element.scrollTop = element.scrollHeight;
+            }
+          });
+        } else {
+          await page.mouse.move(700, 500);
+          for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
+        }
         const toggles = page.locator('button[aria-expanded="false"]');
         const count = Math.min(await toggles.count(), 12);
         for (let i = 0; i < count; i += 1) await toggles.nth(i).click({ timeout: 1000 }).catch(() => {});
         await page.waitForTimeout(1500);
-        await page.screenshot({ path: join(dir, `thread-${id}-expanded.png`) });
-        note(`thread-${id}-expanded`, await scan(page));
+        await record(`thread-${id}-expanded`);
       }
     }
+    if (phone) await checkPhoneMenus(page, code, menuThread, record);
     await context.close();
   }
   return result;
+}
+
+/** Presses and holds like a finger: bb opens the thread menu on a long press. */
+async function longPress(page, locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error("not visible");
+  const point = { x: box.x + Math.min(box.width / 2, 120), y: box.y + box.height / 2 };
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+  await page.waitForTimeout(900);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach().catch(() => {});
+}
+
+/**
+ * Phone-only screens: the sidebar drawer and the long-press menu of a thread
+ * row in it.
+ */
+async function checkPhoneMenus(page, code, menuThread, record) {
+  const width = page.viewportSize().width;
+  const sidebar = page.locator('[role="dialog"] [data-sidebar="sidebar"]');
+  try {
+    // Home was recorded already; only open it again.
+    await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await settle(page);
+    await page.locator('[data-sidebar="trigger"]').first().click({ timeout: 5000 });
+    await sidebar.first().waitFor({ state: "visible", timeout: 5000 });
+    await page.waitForTimeout(1000);
+    await record("drawer");
+  } catch (error) {
+    problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+    return;
+  }
+  if (!menuThread) return;
+  try {
+    const row = sidebar
+      .locator(`.bb-thread-title[title="${menuThread.title.replace(/["\\]/g, "\\$&")}"]`)
+      .first();
+    await row.waitFor({ state: "visible", timeout: 10000 });
+    const menu = page.locator('[role="dialog"]').filter({ has: page.locator('[role="menuitem"], button') });
+    const before = await page.locator('[role="dialog"]').count();
+    await longPress(page, row);
+    await page.waitForFunction((count) => document.querySelectorAll('[role="dialog"]').length > count, before, {
+      timeout: 5000,
+    });
+    await menu.last().waitFor({ state: "visible", timeout: 5000 });
+    await page.waitForTimeout(1000);
+    await record("thread-menu");
+  } catch (error) {
+    problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+  }
 }
 
 async function marketplaceShots(browser, threads) {
@@ -639,6 +810,21 @@ async function marketplaceShots(browser, threads) {
 // Report
 // ---------------------------------------------------------------------------
 
+/** report.json entry of one language in one layout. */
+function summary(result) {
+  const share = (100 * result.translated) / (result.translated + result.english || 1);
+  return {
+    coverage: Number(share.toFixed(1)),
+    translatedNodes: result.translated,
+    englishNodes: result.english,
+    screens: result.screens,
+    english: [...result.left]
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([text, entry]) => ({ text, ...entry })),
+    clipped: [...result.clipped.values()],
+  };
+}
+
 function writeReport(results, threads) {
   const json = {
     bbApp: bbVersion,
@@ -646,35 +832,33 @@ function writeReport(results, threads) {
     problems,
     threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
     locales: {},
+    // The phone layout; tools/livecheck-gate.mjs reports it as `<code>@<width>`.
+    compact: { width: PHONE_WIDTH, locales: {} },
   };
   const lines = [`## Live check on bb ${bbVersion}`, ""];
-  const screens = Object.values(results)[0]?.screens.length ?? 0;
+  const first = Object.values(results)[0];
   lines.push(
-    `Checked ${screens} screens per language (${ROUTES.length} routes planned, ` +
+    `Checked ${first?.screens.length ?? 0} desktop and ${first?.compact.screens.length ?? 0} phone ` +
+      `(${PHONE_WIDTH}px) screens per language (${ROUTES.length} routes planned, ` +
       `${threads.length} of ${values["no-threads"] ? 0 : THREADS.length} agent threads).`,
     "",
   );
   lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels |");
   lines.push("|---|---|---|---|");
+  const sections = [];
   for (const [code, result] of Object.entries(results)) {
-    const share = (100 * result.translated) / (result.translated + result.english || 1);
-    lines.push(`| ${code} | ${share.toFixed(1)} % | ${result.left.size} | ${result.clipped.size} |`);
-    json.locales[code] = {
-      coverage: Number(share.toFixed(1)),
-      translatedNodes: result.translated,
-      englishNodes: result.english,
-      screens: result.screens,
-      english: [...result.left]
-        .sort((a, b) => b[1].count - a[1].count)
-        .map(([text, entry]) => ({ text, ...entry })),
-      clipped: [...result.clipped.values()],
-    };
+    json.locales[code] = summary(result);
+    json.compact.locales[code] = summary(result.compact);
+    sections.push([code, json.locales[code]], [`${code}@${PHONE_WIDTH}`, json.compact.locales[code]]);
+  }
+  for (const [label, data] of sections) {
+    lines.push(`| ${label} | ${data.coverage.toFixed(1)} % | ${data.english.length} | ${data.clipped.length} |`);
   }
   if (problems.length) {
     lines.push("", "### Not checked", "", "The numbers above are incomplete:", "");
     for (const item of problems) lines.push(`- ${item}`);
   }
-  for (const [code, data] of Object.entries(json.locales)) {
+  for (const [code, data] of sections) {
     if (data.clipped.length) {
       lines.push("", `### ${code}: clipped labels`, "");
       for (const item of data.clipped) {
@@ -690,7 +874,7 @@ function writeReport(results, threads) {
   mkdirSync(values.out, { recursive: true });
   writeFileSync(join(values.out, "report.json"), JSON.stringify(json, null, 1));
   writeFileSync(join(values.out, "report.md"), lines.join("\n") + "\n");
-  console.log("\n" + lines.slice(0, 6 + Object.keys(results).length).join("\n"));
+  console.log("\n" + lines.slice(0, 6 + sections.length).join("\n"));
   log(`report: ${join(values.out, "report.md")}`);
 }
 
@@ -720,7 +904,9 @@ try {
   );
   if (bb) await finishOnboarding(browser);
   threads = values["no-threads"] ? [] : await createThreads();
-  for (const code of locales) results[code] = await checkLocale(browser, code, threads);
+  // The phone's long-press menu needs a thread row; any thread does.
+  const menuThread = threads[0] ?? placeholderThread();
+  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread);
   if (values.shots) await marketplaceShots(browser, threads);
 } catch (error) {
   failed = true;
