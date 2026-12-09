@@ -35,8 +35,19 @@ sent to a translation service, and the plugin works offline.
 **From a terminal:**
 
 ```sh
-bb plugin install git:https://github.com/arzner/bb-plugin-i18n.git
+bb plugin install i18n@bb-community
 ```
+
+This is the same marketplace entry. To install straight from GitHub instead,
+give a version range so that bb follows releases:
+
+```sh
+bb plugin install 'git:https://github.com/arzner/bb-plugin-i18n.git@semver:>=0.2.0'
+```
+
+Without a range (`git:https://github.com/arzner/bb-plugin-i18n.git`) bb
+follows the `main` branch: every merged commit is offered as an update,
+released or not, and the version shows as `HEAD`.
 
 Nothing else to set up. By default the language follows your browser
 (`auto`). Change it under **Settings → Plugins → Interface Language**, section
@@ -44,6 +55,28 @@ Nothing else to set up. By default the language follows your browser
 in Chinese “语言 · Language”):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
+
+### Updates
+
+Each release is a tag; both commands above follow release tags, so 0.3.1 →
+0.4.0 is an ordinary update. bb checks for updates every six hours and never
+applies them on its own. Install one with `bb plugin outdated` and
+`bb plugin update i18n`, or under **Settings → Updates**, which lists plugin
+updates once the "Plugin updates" experiment is on (**Settings → Experiments**,
+or "Become an early adopter").
+
+Installed with the older command without a range? bb cannot change the range
+of a branch install (`bb plugin update i18n --range` refuses it), so remove the
+plugin and install it again:
+
+```sh
+bb plugin remove i18n
+bb plugin install i18n@bb-community
+```
+
+`bb plugin remove` deletes the plugin's settings and the collected
+untranslated strings. The language choice is kept: it is stored in the
+browser.
 
 ## How it works
 
