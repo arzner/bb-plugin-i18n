@@ -568,7 +568,7 @@
 | In Progress | En curso | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | En curso | ServerMoveOverlayView, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | In Review | En revisión | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
-| Inbox | Bandeja de entrada | ToolsView (text) | `src/bb-0.51-03.json` |
+| Inbox | Bandeja | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Depuración de incidentes | ToolsView (label) | `src/bb-0.51-03.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluye los hosts que se añadan en el futuro. Solo se admiten hosts de macOS y Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Incluido | ToolsView (label) | `src/bb-0.51-03.json` |

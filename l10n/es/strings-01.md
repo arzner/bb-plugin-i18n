@@ -221,7 +221,7 @@
 | Archive | Archivar | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Archivar hilos inactivos | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
 | Archive the existing bb data at | Archivar los datos de bb existentes en | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
-| Archive the focused thread. | Archivar el hilo enfocado. | index (text) | `src/bb-0.51-01.json` |
+| Archive the focused thread. | Archiva el hilo enfocado. | index (text) | `src/bb-0.51-01.json` |
 | Archive thread | Archivar hilo | index (text) | `src/bb-0.51-01.json` |
 | Archive thread? | ¿Archivar hilo? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |
 | Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically. | Archiva, mueve al almacenamiento en frío o elimina hilos inactivos de todos los proyectos. Los cambios se guardan automáticamente. | plugin storage-retention (description) | `src/bb-0.51-08.json` |

@@ -1185,7 +1185,7 @@
  },
  {
   "en": "Unstar",
-  "es": "Quitar de destacados"
+  "es": "Quitar destacado"
  },
  {
   "en": "Untitled thread",
@@ -1309,11 +1309,11 @@
  },
  {
   "en": "Workflow run",
-  "es": "Ejecución del flujo de trabajo"
+  "es": "Ejecución del flujo"
  },
  {
   "en": "Workflow run not found.",
-  "es": "Ejecución del flujo de trabajo no encontrada."
+  "es": "Ejecución del flujo no encontrada."
  },
  {
   "en": "Worktree",

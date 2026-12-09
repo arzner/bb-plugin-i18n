@@ -316,7 +316,7 @@
 | Task title | Título de la tarea | plugin tasks (aria-label, description, placeholder) | `src/bb-0.51-10.json` |
 | Tasks | Tareas | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-10.json` |
 | Tasks \& Workflows | Tareas y flujos | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Teal | Verde azulado | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-06.json` |
+| Teal | Turquesa | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-06.json` |
 | Technical details | Detalles técnicos | ToolsView (summary) | `src/bb-0.51-06.json` |
 | Tell agents about remote access | Informar a los agentes del acceso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 | Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions. | Informa a los agentes sobre la CLI de BB, los hilos y los enlaces en los que se puede hacer clic. Se aplica a las sesiones de agente nuevas. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -682,7 +682,7 @@
 | Unread thread failed | Hilo no leído con error | plugin-frontend (unread-error) | `src/bb-0.51-07.json` |
 | Unread thread succeeded | Hilo no leído terminado con éxito | plugin-frontend (unread-success) | `src/bb-0.51-07.json` |
 | Unsaved changes | Cambios sin guardar | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Unstar | Quitar de destacados | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Unstar | Quitar destacado | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
 | Unsupported | No compatible | SettingsView (text) | `src/bb-0.51-07.json` |
 | Untitled thread | Hilo sin título | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-10.json` |
 | Up to date | Actualizado | MachineSettingsView, update-state (label, text) | `src/bb-0.51-07.json` |
@@ -862,8 +862,8 @@
 | Worked for | Trabajó durante | thread-detail (text) | `src/bb-0.51-07.json` |
 | Workflow | Flujo de trabajo | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-07.json` |
 | Workflow finished | Flujo de trabajo terminado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Workflow run | Ejecución del flujo de trabajo | plugin workflows (title) | `src/bb-0.51-10.json` |
-| Workflow run not found. | Ejecución del flujo de trabajo no encontrada. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Workflow run | Ejecución del flujo | plugin workflows (title) | `src/bb-0.51-10.json` |
+| Workflow run not found. | Ejecución del flujo no encontrada. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Workflow running | Flujo de trabajo en curso | plugin-frontend (workflow) | `src/bb-0.51-07.json` |
 | Workflows | Flujos de trabajo | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
 | Working | Trabajando | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-07.json` |

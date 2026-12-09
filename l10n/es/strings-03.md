@@ -518,7 +518,7 @@
 | Properties | Propiedades | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Proposed deletion | Eliminación propuesta | plugin docs (text) | `src/bb-0.51-09.json` |
 | Protect credentials or prevent unsafe code. | Protege credenciales o evita código inseguro. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Prototyping lab | Laboratorio de prototipos | ToolsView (title) | `src/bb-0.51-05.json` |
+| Prototyping lab | Prototipos | ToolsView (title) | `src/bb-0.51-05.json` |
 | Provider | Proveedor | ProjectDetailSettingsView, ToolsView, index +14 (text, label) | `src/bb-0.51-05.json` |
 | Provider CLI install did not finish | La instalación de la CLI del proveedor no terminó | index (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI de proveedores | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
@@ -580,7 +580,7 @@
 | Ran tool | Herramienta ejecutada | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-05.json` |
 | Ran web search: | Búsqueda web realizada: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Ran workflow: | Flujo de trabajo ejecutado: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Rate limited | Límite de solicitudes alcanzado | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
+| Rate limited | Límite alcanzado | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
 | Raw | Sin formato | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Vuelve a comprobar ahora en GitHub la pull request del entorno, sea cual sea la antigüedad de la fila guardada, y termina cuando la fila esté al día. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
 | Reach machines over several routes | Llegar a las máquinas por varias rutas | SettingsView (label) | `src/bb-0.51-05.json` |
