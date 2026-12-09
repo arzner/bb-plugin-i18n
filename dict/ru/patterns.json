@@ -17,6 +17,7 @@
   { "en": "Collapse {n} threads", "ru": "Свернуть треды ({n})" },
   { "en": "Archive {n} threads?", "ru": "Перенести треды в архив ({n})?" },
   { "en": "Delete {n} threads?", "ru": "Удалить треды ({n})?" },
+  { "en": "Delete {n} thread|Delete {n} threads", "ru": "Удалить треды ({n})" },
   { "en": "Mention {n} threads", "ru": "Упомянуть треды ({n})" },
   { "en": "{n} threads updated", "ru": "Обновлено тредов: {n}" },
   { "en": "Show {n} more", "ru": "Показать ещё {n}" },

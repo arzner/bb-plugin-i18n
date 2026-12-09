@@ -23,7 +23,7 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 5524,
-  ru: 5651,
+  de: 5525,
+  ru: 5652,
   "zh-CN": 5583,
 };
