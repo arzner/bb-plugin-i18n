@@ -41,5 +41,6 @@
   { "en": "Update {n} plugin|Update {n} plugins", "de": "{n} Plugin aktualisieren|{n} Plugins aktualisieren" },
   { "en": "Restart into bb {name} now", "de": "Jetzt in bb {name} neu starten" },
   { "en": "::{name} directives", "de": "Direktiven ::{name}" },
-  { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "de": "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." }
+  { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "de": "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." },
+  { "en": "Open workspace in {name}", "de": "Arbeitsbereich in {name} öffnen" }
 ]

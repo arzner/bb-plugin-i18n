@@ -558,9 +558,19 @@ async function settle(page) {
   return settled;
 }
 
-/** Counts translated and English text nodes and finds clipped translations. */
-function scan(page) {
-  return page.evaluate((protectedSelector) => {
+/**
+ * The page header of the phone layout: bb fits the breadcrumb ("Automations
+ * / Installed") into what the header buttons leave and cuts each part with
+ * an ellipsis by design. Page names there are not held to the English length.
+ */
+const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"]';
+
+/**
+ * Counts translated and English text nodes and finds clipped translations,
+ * except inside `unclipped` (a selector, or null).
+ */
+function scan(page, unclipped = null) {
+  return page.evaluate(([protectedSelector, unclipped]) => {
     const left = [];
     let translated = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -620,6 +630,7 @@ function scan(page) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
       if (!element.offsetParent || element.clientWidth < 4) continue;
       if (element.closest(protectedSelector)) continue;
+      if (unclipped && element.closest(unclipped)) continue;
       const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
       const own = nodes
         .map((child) => child.data.trim())
@@ -636,7 +647,7 @@ function scan(page) {
       }
     }
     return { left, translated, clipped };
-  }, PROTECTED_SELECTOR);
+  }, [PROTECTED_SELECTOR, unclipped]);
 }
 
 const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "") || "home";
@@ -695,7 +706,7 @@ async function checkLocale(browser, code, threads, menuThread) {
     const page = await context.newPage();
     const record = async (name) => {
       if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
-      const scanned = await scan(page);
+      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
       if (shots) note(target, `${name}${suffix}`, scanned);
       else for (const item of scanned.clipped) {
         if (!target.clipped.has(item.text)) target.clipped.set(item.text, { ...item, screen: `${name}@${width}` });

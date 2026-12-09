@@ -41,5 +41,6 @@
   { "en": "Update {n} plugin|Update {n} plugins", "ru": "Обновить плагины ({n})" },
   { "en": "Restart into bb {name} now", "ru": "Перезапустить bb {name} сейчас" },
   { "en": "::{name} directives", "ru": "Директивы ::{name}" },
-  { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "ru": "Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: {n}, тред стартует сразу." }
+  { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "ru": "Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: {n}, тред стартует сразу." },
+  { "en": "Open workspace in {name}", "ru": "Открыть рабочую область в {name}" }
 ]

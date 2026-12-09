@@ -5579,4 +5579,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Restart into bb {name} now", text: "Jetzt in bb {name} neu starten" },
   { en: "::{name} directives", text: "Direktiven ::{name}" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." },
+  { en: "Open workspace in {name}", text: "Arbeitsbereich in {name} öffnen" },
 ];

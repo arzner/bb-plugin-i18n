@@ -99,8 +99,9 @@ of the bb mobile apps (`ru@390`, screenshots `<screen>@390.png`, including the
 drawer and a thread's long-press menu). Both follow the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
-  label counts as clipped only where its English text would have fitted;
-  what bb cuts in English too (the narrow phone header) is not listed.
+  label counts as clipped only where its English text would have fitted. The
+  page header of the phone layout is not checked for clipping: bb cuts its
+  breadcrumb with an ellipsis by design.
 - **English strings left**: translate what is a whole interface string in the
   snapshot. Templates with numbers or names ("2 files", "8:40 PM") and pieces
   of split sentences cannot be fixed in a dictionary: list them in the pull

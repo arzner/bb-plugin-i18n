@@ -12,7 +12,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - The live check also covers the compact phone layout of the bb mobile apps
   (390×844, the sidebar drawer and a thread's long-press menu), reported as
   `<language>@390` and gated in CI like the desktop layout. A label counts as
-  clipped only where its English text would have fitted.
+  clipped only where its English text would have fitted; the phone page
+  header, which bb cuts with an ellipsis by design, is not checked for it.
+- New template for ru, de and zh-CN: "Open workspace in {name}" (the
+  workspace menu of a thread on the phone).
 
 ## 0.4.0 (bb 0.51.0)
 
