@@ -3,6 +3,11 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.7.2 (bb 0.51.0)
+
+- The marketplace listing shows Simplified Chinese too: a screenshot of the
+  provider settings in zh-CN.
+
 ## 0.7.1 (bb 0.51.0)
 
 - The Language section of the settings shows the collected untranslated
