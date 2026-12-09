@@ -89,7 +89,7 @@ const en: Messages = {
   updateFailed: (error) => `Update failed: ${error}`,
   updateRolledBack: "The update was rolled back; this version keeps running.",
   updatesLink: "Settings → Updates",
-  reviewOutsideRange: "review it with",
+  reviewOutsideRange: "Review it with",
 };
 
 const ru: Messages = {
@@ -127,7 +127,7 @@ const ru: Messages = {
   updateFailed: (error) => `Обновление не удалось: ${error}`,
   updateRolledBack: "Обновление откачено, работает прежняя версия.",
   updatesLink: "Настройки → Обновления",
-  reviewOutsideRange: "проверить и обновить:",
+  reviewOutsideRange: "Проверить и обновить:",
 };
 
 const de: Messages = {
@@ -165,7 +165,7 @@ const de: Messages = {
   updateFailed: (error) => `Update fehlgeschlagen: ${error}`,
   updateRolledBack: "Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.",
   updatesLink: "Einstellungen → Updates",
-  reviewOutsideRange: "prüfen und aktualisieren mit",
+  reviewOutsideRange: "Prüfen und aktualisieren mit",
 };
 
 /**
