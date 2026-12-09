@@ -1,10 +1,34 @@
-import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-import { COMMENT_MARKER, comment, evaluate, layouts } from "./livecheck-gate.mjs";
+import { afterEach, describe, expect, it } from "vitest";
+
+import {
+  BASELINE_SCHEMA,
+  COMMENT_MARKER,
+  comment,
+  evaluate,
+  layouts,
+  parseBaseline,
+  readBaseline,
+  summarize,
+} from "./livecheck-gate.mjs";
 
 const entries = (locales) =>
   Object.fromEntries(
-    Object.entries(locales).map(([code, coverage]) => [code, { coverage, clipped: [] }]),
+    Object.entries(locales).map(([code, coverage]) => [
+      code,
+      {
+        coverage,
+        translatedNodes: coverage * 10,
+        englishNodes: (100 - coverage) * 10,
+        screens: [{ screen: "home" }, { screen: "settings" }],
+        english: [{ text: "Settings", count: 3, screens: ["home"] }],
+        clipped: [],
+      },
+    ]),
   );
 
 /** A report with every language on the phone at the desktop coverage. */
@@ -145,5 +169,215 @@ describe("comment size", () => {
     const text = comment(evaluate(report({ ru: 90 }), null), "x".repeat(100000), undefined);
     expect(text.length).toBeLessThan(65536);
     expect(text).toContain("… (cut;");
+  });
+});
+
+const source = { commit: "0123456789abcdef0123456789abcdef01234567", run: 42, date: "2026-12-09T00:00:00.000Z" };
+
+describe("coverage baseline", () => {
+  it("keeps only the numbers, per language and per phone row", () => {
+    const summary = summarize(withPhone({ ru: 90, de: 88 }, { ru: 80, de: 70 }), source);
+    expect(summary).toEqual({
+      schema: BASELINE_SCHEMA,
+      ...source,
+      bbApp: "0.50.1",
+      locales: {
+        ru: { coverage: 90, translatedNodes: 900, englishNodes: 100, screens: 2, clipped: 0 },
+        de: { coverage: 88, translatedNodes: 880, englishNodes: 120, screens: 2, clipped: 0 },
+      },
+      compact: {
+        width: 390,
+        locales: {
+          ru: { coverage: 80, translatedNodes: 800, englishNodes: 200, screens: 2, clipped: 0 },
+          de: { coverage: 70, translatedNodes: 700, englishNodes: 300, screens: 2, clipped: 0 },
+        },
+      },
+    });
+    expect(JSON.stringify(summary)).not.toContain("Settings");
+  });
+
+  it("has no phone section when the report had none", () => {
+    expect(summarize(desktopOnly({ ru: 90 })).compact).toBeUndefined();
+  });
+
+  it("reads back what it wrote", () => {
+    const summary = summarize(withPhone({ ru: 90 }, { ru: 80 }), source);
+    expect(parseBaseline(JSON.stringify(summary))).toEqual(summary);
+    expect([...layouts(summary).keys()]).toEqual(["ru", "ru@390"]);
+  });
+
+  it("is compared per language and per phone row", () => {
+    const baseline = summarize(withPhone({ ru: 90, de: 88 }, { ru: 80, de: 70 }), source);
+    const result = evaluate(withPhone({ ru: 90, de: 88 }, { ru: 80, de: 66 }), baseline);
+    expect(result.failures).toEqual([
+      "de@390: coverage dropped by 4 points (70 % → 66 %); more than 2 points needs the `coverage-drop-ok` label",
+    ]);
+    expect(result.rows.map(({ code, before }) => [code, before])).toEqual([
+      ["ru", 90],
+      ["de", 88],
+      ["ru@390", 80],
+      ["de@390", 70],
+    ]);
+    expect(result.warnings).toEqual([]);
+    expect(result.notes).toContain("Coverage compared with `main` at 0123456.");
+  });
+
+  it("keeps the coverage-drop-ok label semantics", () => {
+    const baseline = summarize(report({ ru: 90 }), source);
+    const result = evaluate(report({ ru: 80 }), baseline, { allowDrop: true });
+    expect(result.failures).toEqual([]);
+    expect(result.notes.join(" ")).toMatch(/ru: coverage dropped by 10 points .*allowed by the `coverage-drop-ok` label/);
+  });
+
+  it("fails a row of the baseline that is missing here", () => {
+    const baseline = summarize(withPhone({ ru: 90, de: 88 }, { ru: 80, de: 70 }), source);
+    expect(evaluate(report({ ru: 90 }), baseline).failures).toEqual([
+      "de: checked on main, missing here",
+      "de@390: checked on main, missing here",
+    ]);
+  });
+
+  it.each([
+    ["{", /not JSON/],
+    ["[]", /not an object/],
+    ["null", /not an object/],
+    [JSON.stringify({ locales: { ru: { coverage: 90 } } }), /format undefined, expected 1/],
+    [JSON.stringify({ schema: 2, locales: { ru: { coverage: 90 } } }), /format 2/],
+    [JSON.stringify({ schema: 1 }), /locales is not an object/],
+    [JSON.stringify({ schema: 1, locales: {} }), /no languages/],
+    [JSON.stringify({ schema: 1, locales: { ru: { coverage: "90" } } }), /locales.ru.coverage/],
+    [JSON.stringify({ schema: 1, locales: { ru: { coverage: 101 } } }), /locales.ru.coverage/],
+    [JSON.stringify({ schema: 1, locales: { ru: {} } }), /locales.ru.coverage/],
+    [
+      JSON.stringify({ schema: 1, locales: { ru: { coverage: 90 } }, compact: { locales: {} } }),
+      /compact.width/,
+    ],
+    [
+      JSON.stringify({ schema: 1, locales: { ru: { coverage: 90 } }, compact: { width: 390, locales: { ru: null } } }),
+      /compact.locales.ru.coverage/,
+    ],
+  ])("refuses the baseline %s", (text, error) => {
+    expect(() => parseBaseline(text)).toThrow(error);
+  });
+});
+
+describe("missing baseline", () => {
+  let dir;
+  afterEach(() => dir && rmSync(dir, { recursive: true, force: true }));
+
+  it("reads a missing, a broken and a good baseline file", () => {
+    dir = mkdtempSync(join(tmpdir(), "livecheck-baseline-"));
+    expect(readBaseline(join(dir, "baseline.json"))).toEqual({
+      baseline: null,
+      problem: "there is no coverage baseline from `main`.",
+    });
+    writeFileSync(join(dir, "broken.json"), JSON.stringify({ schema: 1, locales: [] }));
+    expect(readBaseline(join(dir, "broken.json")).problem).toBe(
+      "the coverage baseline from `main` is unreadable (locales is not an object).",
+    );
+    const summary = summarize(report({ ru: 90 }), source);
+    writeFileSync(join(dir, "good.json"), JSON.stringify(summary));
+    expect(readBaseline(join(dir, "good.json"))).toEqual({ baseline: summary, problem: undefined });
+  });
+
+  it("warns loudly at the top of the comment and still passes", () => {
+    const result = evaluate(report({ ru: 90 }), null, { baselineProblem: "there is no coverage baseline from `main`." });
+    expect(result.failures).toEqual([]);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.notes).toEqual([]);
+    const text = comment(result, "## Live check\n", undefined);
+    const lines = text.split("\n");
+    expect(lines.slice(2, 5)).toEqual([
+      "### ✅ Live check passed",
+      "",
+      "> [!WARNING]",
+    ]);
+    expect(lines[5]).toMatch(/^> \*\*Coverage not compared:\*\* there is no coverage baseline from `main`\. A coverage drop cannot fail this check\./);
+    expect(lines[5]).toContain("`livecheck-baseline`");
+    expect(text.indexOf("[!WARNING]")).toBeLessThan(text.indexOf("| Language |"));
+  });
+
+  it("does not let the warning hide failures", () => {
+    const clipped = report({ ru: 90 });
+    clipped.locales.ru.clipped = [{ text: "Einstellungen", width: 40, needed: 80 }];
+    const result = evaluate(clipped, null, { baselineProblem: "x." });
+    expect(result.failures).toEqual(["ru: 1 clipped label(s)"]);
+    expect(comment(result, "", undefined)).toMatch(/❌ Live check failed\n\n> \[!WARNING\]/);
+  });
+
+  it("stays quiet when no baseline was asked for", () => {
+    const result = evaluate(report({ ru: 90 }), null);
+    expect(result.warnings).toEqual([]);
+    expect(comment(result, "", undefined)).not.toContain("[!WARNING]");
+  });
+});
+
+describe("gate with --baseline and --summary", () => {
+  let dir;
+  afterEach(() => dir && rmSync(dir, { recursive: true, force: true }));
+
+  const gate = join(import.meta.dirname, "livecheck-gate.mjs");
+  const env = {
+    ...process.env,
+    GITHUB_RUN_ID: "",
+    GITHUB_STEP_SUMMARY: "",
+    GITHUB_SHA: "fedcba9876543210fedcba9876543210fedcba98",
+  };
+  const run = (args) => {
+    try {
+      return { status: 0, stdout: execFileSync(process.execPath, [gate, ...args], { env, encoding: "utf8" }) };
+    } catch (error) {
+      return { status: error.status, stdout: error.stdout };
+    }
+  };
+  const setUp = (current) => {
+    dir = mkdtempSync(join(tmpdir(), "livecheck-gate-"));
+    mkdirSync(join(dir, "report"));
+    writeFileSync(join(dir, "report", "report.json"), JSON.stringify(current));
+  };
+
+  it("says loudly in the comment that a missing baseline file means no comparison", () => {
+    setUp(withPhone({ ru: 90 }, { ru: 80 }));
+    const result = run([
+      "--report", join(dir, "report"), "--baseline", join(dir, "main", "baseline.json"),
+      "--comment", join(dir, "comment.md"),
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/::warning::\*\*Coverage not compared:\*\* there is no coverage baseline/);
+    const text = readFileSync(join(dir, "comment.md"), "utf8");
+    expect(text).toContain("> [!WARNING]");
+    expect(text).toContain("| ru@390 | 80 % | – | – | 0 |");
+  });
+
+  it("compares with the baseline file per row and writes the summary of a passing run", () => {
+    setUp(withPhone({ ru: 91 }, { ru: 79 }));
+    mkdirSync(join(dir, "main"));
+    writeFileSync(join(dir, "main", "baseline.json"), JSON.stringify(summarize(withPhone({ ru: 90 }, { ru: 80 }), source)));
+    const result = run([
+      "--report", join(dir, "report"), "--baseline", join(dir, "main", "baseline.json"),
+      "--comment", join(dir, "comment.md"), "--summary", join(dir, "summary.json"),
+    ]);
+    expect(result.status).toBe(0);
+    const text = readFileSync(join(dir, "comment.md"), "utf8");
+    expect(text).not.toContain("[!WARNING]");
+    expect(text).toContain("| ru | 91 % | 90 % | +1 | 0 |");
+    expect(text).toContain("| ru@390 | 79 % | 80 % | -1 | 0 |");
+    const summary = parseBaseline(readFileSync(join(dir, "summary.json"), "utf8"));
+    expect(summary).toMatchObject({ commit: env.GITHUB_SHA, run: null, locales: { ru: { coverage: 91 } } });
+    expect(summary.compact.locales.ru.coverage).toBe(79);
+  });
+
+  it("warns about an unreadable baseline file and writes no summary of a failing run", () => {
+    setUp(withPhone({ ru: 90 }, { ru: 80 }, { complete: false, problems: ["ru: home did not load"] }));
+    mkdirSync(join(dir, "main"));
+    writeFileSync(join(dir, "main", "baseline.json"), "<html>");
+    const result = run([
+      "--report", join(dir, "report"), "--baseline", join(dir, "main", "baseline.json"),
+      "--comment", join(dir, "comment.md"), "--summary", join(dir, "summary.json"),
+    ]);
+    expect(result.status).toBe(1);
+    const text = readFileSync(join(dir, "comment.md"), "utf8");
+    expect(text).toMatch(/> \*\*Coverage not compared:\*\* the coverage baseline from `main` is unreadable \(not JSON/);
+    expect(existsSync(join(dir, "summary.json"))).toBe(false);
   });
 });
