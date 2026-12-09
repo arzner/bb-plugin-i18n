@@ -94,6 +94,9 @@ describe("templates from live thread screens", () => {
       "5 commands": "5 команд",
       "11h ago": "11 ч назад",
       "Import 2 projects": "Импортировать 2 проекта",
+      "Delete 3 threads?": "Удалить треды (3)?",
+      "Delete 3 threads": "Удалить треды (3)",
+      "Delete 1 thread": "Удалить треды (1)",
     },
     de: {
       "2 files": "2 Dateien",
@@ -102,6 +105,9 @@ describe("templates from live thread screens", () => {
       "11h ago": "vor 11 Std.",
       "1d ago": "vor 1 Tag",
       "Import 2 projects": "2 Projekte importieren",
+      "Delete 3 threads?": "3 Threads löschen?",
+      "Delete 3 threads": "3 Threads löschen",
+      "Delete 1 thread": "1 Thread löschen",
     },
     "zh-CN": {
       "2 files": "2 个文件",
@@ -118,6 +124,23 @@ describe("templates from live thread screens", () => {
       for (const [english, translated] of Object.entries(expected)) {
         expect(matcher.translate(english), english).toBe(translated);
       }
+    });
+  }
+});
+
+describe("exact keys over templates", () => {
+  // "On this page" also matches the "On {name}" template, which would give a
+  // half-English heading ("На this page"); the exact key has to win.
+  const expected: Record<string, string> = {
+    ru: "На этой странице",
+    de: "Auf dieser Seite",
+    "zh-CN": "本页内容",
+  };
+  for (const [locale, translated] of Object.entries(expected)) {
+    it(`translates "On this page" in ${locale}`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      expect(translateValue(DICTIONARIES[key], "On this page", matcher)).toBe(translated);
     });
   }
 });

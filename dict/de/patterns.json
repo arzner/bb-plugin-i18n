@@ -17,6 +17,7 @@
   { "en": "Collapse {n} threads", "de": "{n} Threads einklappen" },
   { "en": "Archive {n} threads?", "de": "{n} Threads archivieren?" },
   { "en": "Delete {n} threads?", "de": "{n} Threads löschen?" },
+  { "en": "Delete {n} thread|Delete {n} threads", "de": "{n} Thread löschen|{n} Threads löschen" },
   { "en": "Mention {n} threads", "de": "{n} Threads erwähnen" },
   { "en": "{n} threads updated", "de": "{n} Threads aktualisiert" },
   { "en": "Show {n} more", "de": "{n} weitere anzeigen" },
