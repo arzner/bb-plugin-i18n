@@ -81,6 +81,15 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false } = 
       else failures.push(`${text}; more than ${maxDrop} points needs the \`coverage-drop-ok\` label`);
     }
   }
+  // Every language needs its phone row, whatever main had.
+  const width = report.compact?.width;
+  for (const code of Object.keys(report.locales ?? {})) {
+    if (!width) {
+      failures.push(`${code}: the phone layout was not checked`);
+    } else if (!report.compact.locales?.[code]) {
+      failures.push(`${code}@${width}: not checked`);
+    }
+  }
   for (const code of baseLayouts.keys()) {
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
   }

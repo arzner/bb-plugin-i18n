@@ -6,7 +6,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.4.1 (bb 0.51.0)
 
 - Shorter Russian and German labels where the phone layout of bb cut them:
-  the Provider usage plugin description (ru, de), «Редакторы файлов» for
+  the Provider usage plugin description (ru, de), «Просмотр и правка» for
   "File Viewers & Editors", and the Russian name of the Custom instructions
   plugin is now «Свои инструкции».
 - The live check also covers the compact phone layout of the bb mobile apps

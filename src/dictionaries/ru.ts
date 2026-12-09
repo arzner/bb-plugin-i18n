@@ -1824,7 +1824,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "File Editor, quick palette, and agent providers": "Редактор файлов, быстрая палитра и провайдеры агентов",
   "File Manager": "Файловый менеджер",
   "File Preferences": "Параметры файлов",
-  "File Viewers & Editors": "Редакторы файлов",
+  "File Viewers & Editors": "Просмотр и правка",
   "File actions": "Действия с файлом",
   "File attachment": "Вложение файла",
   "File changed on disk, edits not saved.": "Файл изменился на диске, правки не сохранены.",

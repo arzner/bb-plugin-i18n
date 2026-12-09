@@ -486,24 +486,12 @@ async function createThreads() {
 // Scanning a screen
 // ---------------------------------------------------------------------------
 
-/** [translation, shortest English source] for every translated string. */
-function originalPairs(dictionary) {
-  const originals = new Map();
-  for (const [english, translation] of Object.entries(dictionary)) {
-    if (!translation || translation === english) continue;
-    const known = originals.get(translation);
-    if (known === undefined || english.length < known.length) originals.set(translation, english);
-  }
-  return [...originals];
-}
-
 /** Sets the language and gives the page what it needs to tell translated text. */
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript(
-    ({ list, pairs, punctuation, sources }) => {
+    ({ list, punctuation, sources }) => {
       const set = new Set(list);
-      const originals = new Map(pairs);
       const rule = new RegExp(punctuation);
       // After Chinese text the plugin carries the mark over full-width ("错误：").
       const wide = /^(.*?[^\s。：！？…])([。：！？…])$/;
@@ -518,19 +506,24 @@ async function prepareContext(context, code) {
         if (wideMatch && set.has(wideMatch[1])) return true;
         return patterns.some((pattern) => pattern.test(text));
       };
-      // The English text a translation came from (the shortest, if several),
-      // with the same trailing mark; null for templates.
-      window.__i18nOriginal = (text) => {
-        if (originals.has(text)) return originals.get(text);
-        for (const match of [rule.exec(text), wide.exec(text)]) {
-          if (match && originals.has(match[1])) return originals.get(match[1]) + match[2];
+      // The English text of every node the plugin translated, as it was
+      // before: the clipped-label check puts it back to measure it.
+      window.__i18nOriginals = new WeakMap();
+      new MutationObserver((records) => {
+        for (const record of records) {
+          const node = record.target;
+          if (record.type !== "characterData" || record.oldValue === null) continue;
+          const before = record.oldValue.replace(/\s+/g, " ").trim();
+          const after = node.data.replace(/\s+/g, " ").trim();
+          if (before === after || !before) continue;
+          if (window.__i18nTranslated(after) && !window.__i18nTranslated(before)) {
+            window.__i18nOriginals.set(node, record.oldValue);
+          }
         }
-        return null;
-      };
+      }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
     },
     {
       list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
-      pairs: originalPairs(dictionaries[code]),
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
     },
@@ -585,46 +578,52 @@ function scan(page) {
       left.push(text);
     }
     const clipped = [];
-    const canvas = document.createElement("canvas").getContext("2d");
-    const textWidth = (text, style) => {
-      canvas.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      return canvas.measureText(text).width;
-    };
-    // bb itself cuts some labels on narrow screens (the phone header). A label
-    // counts as clipped only when the English it replaces would have fitted:
-    // the same box with the English text width instead of the translated one.
-    // Without a known original (a template) the label counts as clipped.
-    const englishFits = (element, style, own, overflowX) => {
-      const original = window.__i18nOriginal(own);
-      if (original === null) return true;
-      const translatedWidth = textWidth(own, style);
-      const englishWidth = textWidth(original, style);
-      if (!translatedWidth) return true;
-      if (overflowX) {
-        return element.scrollWidth - translatedWidth + englishWidth <= element.clientWidth + 1;
-      }
-      // Wrapped text: the height grows with the text width.
-      return (element.scrollHeight * englishWidth) / translatedWidth <= element.clientHeight + 1;
-    };
-    for (const element of document.querySelectorAll("body *")) {
-      // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
-      if (!element.offsetParent || element.clientWidth < 4) continue;
-      if (element.closest(protectedSelector)) continue;
-      const own = [...element.childNodes]
-        .filter((child) => child.nodeType === 3)
-        .map((child) => child.data.trim())
-        .join(" ")
-        .trim();
-      if (!own || !window.__i18nTranslated(own)) continue;
-      const style = getComputedStyle(element);
+    const overflows = (element, style) => {
       const overflowX =
         element.scrollWidth > element.clientWidth + 1 &&
         (style.overflow !== "visible" || style.textOverflow === "ellipsis");
       const overflowY =
         element.scrollHeight > element.clientHeight + 1 &&
         !["visible", "auto", "scroll"].includes(style.overflowY);
-      if ((overflowX || overflowY) && englishFits(element, style, own, overflowX)) {
-        clipped.push({ text: own, width: element.clientWidth, needed: element.scrollWidth });
+      return overflowX || overflowY;
+    };
+    // bb itself cuts some labels on narrow screens (the phone header). A label
+    // counts as clipped only when the English it replaced fits: the original
+    // text goes back into the same nodes for one synchronous layout, then the
+    // translation is restored. A node without a recorded original counts as
+    // clipped.
+    const englishFits = (element, style, nodes) => {
+      const saved = nodes.map((node) => node.data);
+      const shown = saved.map((text) => window.__i18nTranslated(text.replace(/\s+/g, " ").trim()));
+      const originals = nodes.map((node, i) => (shown[i] ? window.__i18nOriginals.get(node) : undefined));
+      if (originals.some((original, i) => shown[i] && original === undefined)) return true;
+      try {
+        nodes.forEach((node, i) => {
+          if (originals[i] !== undefined) node.data = originals[i];
+        });
+        return !overflows(element, style);
+      } finally {
+        nodes.forEach((node, i) => {
+          if (node.data !== saved[i]) node.data = saved[i];
+        });
+      }
+    };
+    for (const element of document.querySelectorAll("body *")) {
+      // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
+      if (!element.offsetParent || element.clientWidth < 4) continue;
+      if (element.closest(protectedSelector)) continue;
+      const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
+      const own = nodes
+        .map((child) => child.data.trim())
+        .join(" ")
+        .trim();
+      if (!own || !window.__i18nTranslated(own)) continue;
+      const style = getComputedStyle(element);
+      if (!overflows(element, style)) continue;
+      const width = element.clientWidth;
+      const needed = element.scrollWidth;
+      if (englishFits(element, style, nodes)) {
+        clipped.push({ text: own, width, needed });
       }
     }
     return { left, translated, clipped };
@@ -723,9 +722,10 @@ async function checkLocale(browser, code, threads, menuThread) {
           await page.mouse.move(700, 500);
           for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, 3000);
         }
-        const toggles = page.locator('button[aria-expanded="false"]');
-        const count = Math.min(await toggles.count(), 12);
-        for (let i = 0; i < count; i += 1) await toggles.nth(i).click({ timeout: 1000 }).catch(() => {});
+        // Handles, not nth(i): an expanded toggle leaves the selector and would
+        // shift the indexes past the next collapsed one.
+        const toggles = await page.locator('button[aria-expanded="false"]').elementHandles();
+        for (const toggle of toggles.slice(0, 12)) await toggle.click({ timeout: 1000 }).catch(() => {});
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`);
       }
@@ -750,7 +750,7 @@ async function longPress(page, locator) {
 
 /**
  * Phone-only screens: the sidebar drawer and the long-press menu of a thread
- * row in it.
+ * row in it (the given thread's row, else the first one in the drawer).
  */
 async function checkPhoneMenus(page, code, menuThread, record) {
   const width = page.viewportSize().width;
@@ -767,19 +767,32 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
     return;
   }
-  if (!menuThread) return;
   try {
-    const row = sidebar
-      .locator(`.bb-thread-title[title="${menuThread.title.replace(/["\\]/g, "\\$&")}"]`)
-      .first();
-    await row.waitFor({ state: "visible", timeout: 10000 });
-    const menu = page.locator('[role="dialog"]').filter({ has: page.locator('[role="menuitem"], button') });
-    const before = await page.locator('[role="dialog"]').count();
+    const titles = sidebar.locator(".bb-thread-title");
+    const row = menuThread
+      ? titles.and(page.locator(`[title="${menuThread.title.replace(/["\\]/g, "\\$&")}"]`)).first()
+      : titles.first();
+    await row.waitFor({ state: "attached", timeout: 10000 });
+    await row.scrollIntoViewIfNeeded({ timeout: 5000 });
+    const dialogs = page.locator('[role="dialog"]');
+    const before = await dialogs.count();
     await longPress(page, row);
-    await page.waitForFunction((count) => document.querySelectorAll('[role="dialog"]').length > count, before, {
-      timeout: 5000,
-    });
-    await menu.last().waitFor({ state: "visible", timeout: 5000 });
+    // The thread menu is a new sheet, not the drawer, with a list of actions.
+    await page.waitForFunction(
+      (count) => {
+        const sheets = [...document.querySelectorAll('[role="dialog"]')];
+        return (
+          sheets.length > count &&
+          sheets.some(
+            (sheet) =>
+              !sheet.querySelector("[data-sidebar]") &&
+              sheet.querySelectorAll('button, [role="menuitem"]').length >= 4,
+          )
+        );
+      },
+      before,
+      { timeout: 5000 },
+    );
     await page.waitForTimeout(1000);
     await record("thread-menu");
   } catch (error) {
@@ -904,8 +917,9 @@ try {
   );
   if (bb) await finishOnboarding(browser);
   threads = values["no-threads"] ? [] : await createThreads();
-  // The phone's long-press menu needs a thread row; any thread does.
-  const menuThread = threads[0] ?? placeholderThread();
+  // The phone's long-press menu needs a thread row; any thread does. A running
+  // --base instance is not changed: the first row in its drawer is used.
+  const menuThread = threads[0] ?? (bb ? placeholderThread() : null);
   for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread);
   if (values.shots) await marketplaceShots(browser, threads);
 } catch (error) {
