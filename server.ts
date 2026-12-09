@@ -14,6 +14,7 @@
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 import { describeProblem, messagesFor } from "./src/messages.js";
+import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
 import { parseUserDictionary, USER_DICTIONARY_MAX_LENGTH } from "./src/user-dictionary.js";
 
@@ -26,7 +27,7 @@ const MAX_BATCH = 200;
  */
 const MAX_TEXT_LENGTH = MAX_STRING_LENGTH;
 /** Upper bound per language, so the collection cannot grow forever. */
-const MAX_ROWS = 5000;
+const MAX_ROWS = MAX_COLLECTED_PER_LOCALE;
 
 const locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/);
 
@@ -94,7 +95,7 @@ export const rpcContract = defineRpcContract({
    */
   listMissing: {
     input: z
-      .object({ locale: locale.optional(), limit: z.number().int().min(1).max(500) })
+      .object({ locale: locale.optional(), limit: z.number().int().min(1).max(MAX_ROWS) })
       .strict(),
     output: z.object({ rows: z.array(missingRow), total: z.number().int() }).strict(),
   },

@@ -48,6 +48,10 @@ export interface Messages {
   copyJson: string;
   copied: (count: number) => string;
   copyFailed: string;
+  /** The plugin server did not answer a read of the collection. */
+  loadFailed: string;
+  /** The plugin server did not confirm clearing. */
+  clearFailed: string;
   /** Opens a prefilled GitHub issue. */
   reportIssue: string;
   /** Only the `count` most frequent strings fit into the issue link. */
@@ -138,6 +142,8 @@ const en: Messages = {
   copied: (count) =>
     `Copied ${pluralize("en", count, { one: "string", other: "strings" })} as JSON`,
   copyFailed: "Could not copy to the clipboard",
+  loadFailed: "Could not read the collected strings: the plugin server did not answer",
+  clearFailed: "Not cleared: the plugin server did not answer",
   reportIssue: "Report on GitHub",
   reportPartial: (count) =>
     `Only the most frequent fit into the GitHub link: ${pluralize("en", count, { one: "string", other: "strings" })}. Paste the copied JSON for the rest.`,
@@ -219,6 +225,8 @@ const ru: Messages = {
   copied: (count) =>
     `Скопировано как JSON: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
   copyFailed: "Не удалось скопировать в буфер обмена",
+  loadFailed: "Не удалось прочитать собранные строки: сервер плагина не ответил",
+  clearFailed: "Не очищено: сервер плагина не ответил",
   reportIssue: "Сообщить на GitHub",
   reportPartial: (count) =>
     `В ссылку на GitHub вошли только самые частые: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}. Остальное вставь из скопированного JSON.`,
@@ -300,6 +308,8 @@ const de: Messages = {
   copied: (count) =>
     `Als JSON kopiert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
   copyFailed: "Kopieren in die Zwischenablage fehlgeschlagen",
+  loadFailed: "Gesammelte Texte nicht gelesen: Der Plugin-Server hat nicht geantwortet",
+  clearFailed: "Nicht geleert: Der Plugin-Server hat nicht geantwortet",
   reportIssue: "Auf GitHub melden",
   reportPartial: (count) =>
     `In den GitHub-Link passen nur die häufigsten: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}. Füge den Rest aus dem kopierten JSON ein.`,
@@ -386,6 +396,8 @@ const zhCN: Messages = {
   copyJson: "复制为 JSON",
   copied: (count) => `已将 ${count} 条字符串复制为 JSON`,
   copyFailed: "无法复制到剪贴板",
+  loadFailed: "无法读取已收集的字符串：插件服务器没有响应",
+  clearFailed: "未清空：插件服务器没有响应",
   reportIssue: "在 GitHub 上报告",
   reportPartial: (count) => `GitHub 链接只容纳最常见的 ${count} 条，其余请粘贴复制的 JSON。`,
   version: (version) => `版本 ${version}`,
@@ -464,6 +476,8 @@ const ja: Messages = {
   copyJson: "JSON としてコピー",
   copied: (count) => `${count}件の文字列を JSON としてコピーしました`,
   copyFailed: "クリップボードにコピーできませんでした",
+  loadFailed: "収集した文字列を読み込めませんでした：プラグインサーバーが応答しません",
+  clearFailed: "クリアできませんでした：プラグインサーバーが応答しません",
   reportIssue: "GitHub で報告",
   reportPartial: (count) =>
     `GitHub のリンクに入るのは多い順に${count}件までです。残りはコピーした JSON を貼り付けてください。`,
@@ -532,8 +546,23 @@ const uk: Messages = {
   clearButton: "Очистити",
   cleared: (count) =>
     `Очищено: ${pluralize("uk", count, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}`,
-  collectingOff: "Збирання неперекладених рядків вимкнено. Увімкнути:",
+  collectLabel: "Збирати неперекладені рядки",
+  collectingOff: "Увімкни й користуйся bb: підписи, яких немає в словнику, з’являться тут. З термінала:",
+  collectFailed: (error) => `Не вдалося перемкнути: ${error}`,
   nothingCollected: "Поки нічого не зібрано.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `${shown} найчастіших із ${pluralize("uk", total, { one: "рядка", few: "рядків", many: "рядків", other: "рядка" })}`
+      : `${pluralize("uk", total, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}, спершу найчастіші`,
+  copyJson: "Копіювати як JSON",
+  copied: (count) =>
+    `Скопійовано як JSON: ${pluralize("uk", count, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}`,
+  copyFailed: "Не вдалося скопіювати в буфер обміну",
+  loadFailed: "Не вдалося прочитати зібрані рядки: сервер плагіна не відповів",
+  clearFailed: "Не очищено: сервер плагіна не відповів",
+  reportIssue: "Повідомити на GitHub",
+  reportPartial: (count) =>
+    `У посилання на GitHub увійшли лише найчастіші: ${pluralize("uk", count, { one: "рядок", few: "рядки", many: "рядків", other: "рядка" })}. Решту встав зі скопійованого JSON.`,
   version: (version) => `Версія ${version}`,
   separator: " · ",
   updateAvailable: (version) => `доступна ${version}`,

@@ -9,6 +9,12 @@
 import type { Locale } from "./locale.js";
 
 /**
+ * How many strings the server keeps per language; "Copy as JSON" asks for up
+ * to this many, so it always copies the whole collection.
+ */
+export const MAX_COLLECTED_PER_LOCALE = 5000;
+
+/**
  * Longest new-issue link handed out. GitHub answers 414 a little above 8000
  * characters; the margin leaves room for browsers and proxies.
  */
@@ -92,10 +98,14 @@ export function issueUrl(
   const title = issueTitle(report.locale);
   const build = (included: number) => newIssueUrl(repositoryUrl, title, issueBody(report, included));
 
-  // The length grows with every string, so the largest count that fits is
-  // found by bisection.
+  const all = build(report.texts.length);
+  if (all.length <= maxLength) return { url: all, included: report.texts.length };
+
+  // A cut list carries a note, so it is searched for apart from the full one.
+  // The length grows with every string: the largest count that fits is found
+  // by bisection.
   let low = 0;
-  let high = report.texts.length;
+  let high = report.texts.length - 1;
   while (low < high) {
     const middle = Math.ceil((low + high) / 2);
     if (build(middle).length <= maxLength) low = middle;

@@ -188,15 +188,17 @@ settings, use bb in that language for a while, and the section lists what was
 collected for the active language, most frequent first. Two buttons hand the
 list on:
 
-- **Copy as JSON** copies it as `core.json` entries with an empty
-  translation, `[{"en": "…", "ru": ""}]`, ready to fill in.
+- **Copy as JSON** copies the whole collection (not only the 500 strings
+  shown) as `core.json` entries with an empty translation,
+  `[{"en": "…", "ru": ""}]`, ready to fill in.
 - **Report on GitHub** opens a new issue in this repository prefilled with
   the same template, the bb and plugin versions and the language. A link has
   a length limit: when the list does not fit, the issue gets the most
   frequent strings and says how many are left out; paste the copied JSON for
   the rest.
 
-The same from a terminal:
+While collecting is off, strings collected earlier stay listed, to copy or
+clear. The same from a terminal:
 
 ```sh
 bb plugin config i18n set collectMissing true

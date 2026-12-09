@@ -45,6 +45,8 @@ let userDictionarySaves = 0;
 /** Status reads started, and the newest one applied: older answers are dropped. */
 let statusReads = 0;
 let statusApplied = 0;
+/** Bumped by every switch of collecting from this window; older answers about it are dropped. */
+let collectingWrites = 0;
 /** Whether the server has reported the saved text yet (this module's lifetime). */
 let userDictionaryLoaded = false;
 let userDictionary: ParsedUserDictionary = parseUserDictionary("");
@@ -174,11 +176,12 @@ function switchTo(next: Locale | null, force = false): void {
       templates: patternsFor(locale),
       collectMissing: collecting,
       onMissing: (keys) => {
+        const writes = collectingWrites;
         void callRpc<{ accepted: number; collecting: boolean }>("reportMissing", {
           locale,
           strings: [...keys].slice(0, 200),
         }).then((result) => {
-          if (result === null) return;
+          if (result === null || writes !== collectingWrites) return;
           // The server owns the collecting switch: turned off there, we stop.
           applyCollecting(result.collecting);
         });
@@ -362,13 +365,16 @@ export interface MissingRow {
   lastSeenAt: string;
 }
 
-/** The most frequent of `locale`'s collected strings, and how many there are. */
+/**
+ * The most frequent of `locale`'s collected strings, and how many there are;
+ * `null` when the plugin server did not answer.
+ */
 export function fetchMissing(
   locale: Locale,
   limit: number,
-): Promise<{ rows: MissingRow[]; total: number }> {
+): Promise<{ rows: MissingRow[]; total: number } | null> {
   return callRpc<{ rows: MissingRow[]; total?: number }>("listMissing", { locale, limit }).then(
-    (result) => ({ rows: result?.rows ?? [], total: result?.total ?? result?.rows.length ?? 0 }),
+    (result) => (result === null ? null : { rows: result.rows, total: result.total ?? result.rows.length }),
   );
 }
 
@@ -380,14 +386,17 @@ export async function setCollecting(next: boolean): Promise<string | null> {
   const result = await callRpc<{ saved: boolean; error?: string }>("setCollecting", { collecting: next });
   if (result === null) return "no answer from the plugin server";
   if (!result.saved) return result.error ?? "not saved";
-  // Status reads still under way may predate the write: drop their answers.
+  // Status reads and batch reports still under way may predate the write:
+  // drop their answers about collecting.
   statusApplied = statusReads + 1;
+  collectingWrites += 1;
   applyCollecting(next);
   return null;
 }
 
-export function clearMissing(locale: Locale): Promise<number> {
+/** How many strings were removed; `null` when the plugin server did not answer. */
+export function clearMissing(locale: Locale): Promise<number | null> {
   return callRpc<{ removed: number }>("clearMissing", { locale }).then(
-    (result) => result?.removed ?? 0,
+    (result) => result?.removed ?? null,
   );
 }

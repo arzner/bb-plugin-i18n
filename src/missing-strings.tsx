@@ -1,7 +1,7 @@
 /**
  * The untranslated strings in the settings section: the switch of the setting
- * `collectMissing`, and while it is on, what was collected for the active
- * language, most frequent first, the way `bb i18n missing --locale <code>`
+ * `collectMissing`, and what was collected for the active language (read
+ * again while collecting), most frequent first, the way `bb i18n missing --locale <code>`
  * lists it (same server query, nothing filtered again here). The strings go
  * out as a `core.json` template on the clipboard or in a prefilled GitHub
  * issue.
@@ -11,11 +11,11 @@ import { toast } from "sonner";
 import { Button } from "../components/ui/button";
 import type { Locale } from "./locale";
 import type { Messages } from "./messages";
-import { issueUrl, missingTemplate } from "./missing-report";
+import { issueUrl, MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./missing-report";
 import { PLUGIN_VERSION, REPOSITORY_URL } from "./plugin-info";
 import type { MissingRow } from "./runtime";
 
-/** The most rows the server hands out at once (`listMissing`'s limit). */
+/** How many of the most frequent strings the list shows. */
 export const MISSING_LIMIT = 500;
 /** How often the open list reads the collection again while collecting. */
 export const MISSING_POLL_MS = 5000;
@@ -60,8 +60,10 @@ export interface MissingStringsProps {
   collecting: boolean;
   /** bb's version for the issue, `null` while unknown. */
   bbVersion: string | null;
-  load: (locale: Locale, limit: number) => Promise<{ rows: MissingRow[]; total: number }>;
-  clear: (locale: Locale) => Promise<number>;
+  /** `null`: the plugin server did not answer. */
+  load: (locale: Locale, limit: number) => Promise<{ rows: MissingRow[]; total: number } | null>;
+  /** How many were removed; `null`: the plugin server did not answer. */
+  clear: (locale: Locale) => Promise<number | null>;
   /** Writes the setting; returns why it failed, or `null`. */
   setCollecting: (next: boolean) => Promise<string | null>;
   copy?: (text: string, container?: HTMLElement) => Promise<boolean>;
@@ -84,27 +86,38 @@ export function MissingStrings({
   copy = copyText,
 }: MissingStringsProps) {
   const [collected, setCollected] = useState<Collected | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [switching, setSwitching] = useState(false);
-  // Answers of older reads, or for another language, are dropped.
+  // Answers of reads started before a newer read or a clear are dropped.
   const reads = useRef(0);
 
-  const refresh = useCallback(() => {
-    const read = ++reads.current;
-    void load(active, MISSING_LIMIT).then(({ rows, total }) => {
-      if (read === reads.current) setCollected({ locale: active, rows, total });
-    });
+  const read = useCallback(async () => {
+    const id = ++reads.current;
+    const result = await load(active, MISSING_LIMIT);
+    if (id !== reads.current) return;
+    // A failed read keeps what was shown.
+    setLoadFailed(result === null);
+    if (result !== null) setCollected({ locale: active, ...result });
   }, [active, load]);
 
+  // Read once, and again after each answer while collecting: a slow server
+  // never has its answers overtaken by the next read. While collecting is off
+  // what was collected earlier stays visible, to copy or clear.
   useEffect(() => {
-    if (!collecting) {
-      reads.current += 1;
-      setCollected(null);
-      return;
-    }
-    refresh();
-    const timer = setInterval(refresh, MISSING_POLL_MS);
-    return () => clearInterval(timer);
-  }, [collecting, refresh]);
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    setLoadFailed(false);
+    const tick = () => {
+      void read().finally(() => {
+        if (!stopped && collecting) timer = setTimeout(tick, MISSING_POLL_MS);
+      });
+    };
+    tick();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, [collecting, read]);
 
   const shown = collected !== null && collected.locale === active ? collected : null;
   const texts = useMemo(() => shown?.rows.map((row) => row.text) ?? [], [shown]);
@@ -132,9 +145,19 @@ export function MissingStrings({
   };
 
   const copyJson = (event: MouseEvent<HTMLButtonElement>) => {
-    const count = texts.length;
-    void copy(missingTemplate(active, texts), event.currentTarget.parentElement ?? undefined).then((ok) => {
-      if (ok) toast.success(t.copied(count));
+    if (shown === null) return;
+    const container = event.currentTarget.parentElement ?? undefined;
+    // The list shows the most frequent; the copy takes the whole collection.
+    const all: Promise<readonly string[] | null> =
+      shown.rows.length >= shown.total
+        ? Promise.resolve(texts)
+        : load(active, MAX_COLLECTED_PER_LOCALE).then((result) => result?.rows.map((row) => row.text) ?? null);
+    void all.then(async (list) => {
+      if (list === null) {
+        toast.error(t.loadFailed);
+        return;
+      }
+      if (await copy(missingTemplate(active, list), container)) toast.success(t.copied(list.length));
       else toast.error(t.copyFailed);
     });
   };
@@ -142,6 +165,10 @@ export function MissingStrings({
   const clearAll = () => {
     reads.current += 1;
     void clear(active).then((removed) => {
+      if (removed === null) {
+        toast.error(t.clearFailed);
+        return;
+      }
       setCollected({ locale: active, rows: [], total: 0 });
       toast.success(t.cleared(removed));
     });
@@ -159,14 +186,21 @@ export function MissingStrings({
         />
         <span>{t.collectLabel}</span>
       </label>
-      {!collecting ? (
+      {collecting ? null : (
         <p className="text-muted-foreground">
           {t.collectingOff}
           {t.codeGap}
           <span className="font-mono text-xs">{ENABLE_COMMAND}</span>
         </p>
-      ) : shown === null ? null : shown.rows.length === 0 ? (
-        <p className="text-muted-foreground">{t.nothingCollected}</p>
+      )}
+      {shown === null ? (
+        loadFailed ? (
+          <p className="text-muted-foreground">{t.loadFailed}</p>
+        ) : null
+      ) : shown.rows.length === 0 ? (
+        collecting ? (
+          <p className="text-muted-foreground">{t.nothingCollected}</p>
+        ) : null
       ) : (
         <>
           <p className="text-muted-foreground">{t.missingSummary(shown.rows.length, shown.total)}</p>

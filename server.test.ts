@@ -2,6 +2,7 @@ import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
 import { describe, expect, it } from "vitest";
 
 import plugin from "./server.js";
+import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
 
 async function load(settings: Record<string, boolean | string> = {}) {
@@ -96,6 +97,17 @@ describe("collection of untranslated strings", () => {
     await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["G h"] });
     expect(await harness.behavior.callRpc("listMissing", { locale: "ru", limit: 2 })).toMatchObject({ total: 3 });
     expect(await harness.behavior.callRpc("listMissing", { limit: 1 })).toMatchObject({ total: 4 });
+  });
+
+  it("hands out the whole collection of a language at once, for the copy", async () => {
+    const { harness } = await load({ collectMissing: true });
+    await expect(harness.behavior.callRpc("listMissing", { locale: "ru", limit: MAX_COLLECTED_PER_LOCALE })).resolves.toMatchObject({
+      rows: [],
+      total: 0,
+    });
+    await expect(
+      harness.behavior.callRpc("listMissing", { locale: "ru", limit: MAX_COLLECTED_PER_LOCALE + 1 }),
+    ).rejects.toThrow();
   });
 
   it("is switched on and off from the settings section", async () => {

@@ -103,6 +103,15 @@ describe.each(LOCALES)("the report of untranslated strings in %s", (locale) => {
     );
   });
 
+  it("keeps every string when the whole list fits, even if a cut one with its note would not", () => {
+    const many = Array.from({ length: 60 }, (_, index) => `Untranslated label ${index}`);
+    const full = issueUrl(REPO, report({ texts: many, total: many.length }), 100_000);
+    expect(full.included).toBe(many.length);
+    const exact = issueUrl(REPO, report({ texts: many, total: many.length }), full.url.length);
+    expect(exact.included).toBe(many.length);
+    expect(exact.url).toBe(full.url);
+  });
+
   it("counts strings beyond the fetched ones as left out", () => {
     const { url, included } = issueUrl(REPO, report({ total: 4 }));
     expect(included).toBe(texts.length);
