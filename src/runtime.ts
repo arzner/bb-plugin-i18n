@@ -17,8 +17,20 @@ import {
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { Translator, type TranslatorStats } from "./translator.js";
+import {
+  overridesFor,
+  parseUserDictionary,
+  withOverrides,
+  type ParsedUserDictionary,
+} from "./user-dictionary.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
+/**
+ * The last user dictionary text the server reported. The setting lives on the
+ * server; this copy lets a new window translate with the user's entries from
+ * the first pass instead of flashing the shipped ones until the server answers.
+ */
+const USER_DICTIONARY_KEY = "bb-plugin-i18n:user-dictionary";
 const RPC_BASE = "/api/v1/plugins/i18n/rpc";
 
 let mounted = false;
@@ -27,6 +39,10 @@ let activeLocale: Locale | null = null;
 let collecting = false;
 const listeners = new Set<() => void>();
 const compiledPatterns = new Map<Locale, PatternMatcher>();
+let userDictionaryText = "";
+/** Bumped by every save, so an older server answer cannot undo it. */
+let userDictionarySaves = 0;
+let userDictionary: ParsedUserDictionary = parseUserDictionary("");
 
 /** A language's templates, compiled on first use and kept for later switches. */
 export function patternsFor(locale: Locale): PatternMatcher {
@@ -112,19 +128,25 @@ async function callRpc<T>(method: string, input: unknown): Promise<T | null> {
 
 /**
  * The bundled dictionary plus the title of the plugin's own settings section,
- * which comes from the message catalog rather than from the bb dictionaries.
+ * which comes from the message catalog rather than from the bb dictionaries,
+ * with the user's own entries for `locale` on top.
  */
 export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> {
-  return { ...DICTIONARIES[locale], [SECTION_TITLE]: sectionTitle(locale) };
+  return withOverrides(
+    { ...DICTIONARIES[locale], [SECTION_TITLE]: sectionTitle(locale) },
+    overridesFor(userDictionary.overrides, locale),
+  );
 }
 
 /**
  * Puts the translator in line with the preference: reverts the old language
  * (if any) and applies the new one. Switching never needs a window reload.
+ * `force` rebuilds the translator of the same language, for a dictionary that
+ * changed under it.
  */
-function apply(preference: LanguagePreference): void {
+function apply(preference: LanguagePreference, force = false): void {
   const next = resolveLocale(preference, browserLanguages());
-  if (next === activeLocale && (next === null || translator !== null)) return;
+  if (!force && next === activeLocale && (next === null || translator !== null)) return;
 
   translator?.stop();
   translator = null;
@@ -151,15 +173,109 @@ function apply(preference: LanguagePreference): void {
   }
 }
 
+function readCachedUserDictionary(): string {
+  try {
+    return window.localStorage.getItem(USER_DICTIONARY_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function cacheUserDictionary(text: string): void {
+  try {
+    if (text.length === 0) window.localStorage.removeItem(USER_DICTIONARY_KEY);
+    else window.localStorage.setItem(USER_DICTIONARY_KEY, text);
+  } catch {
+    // Without localStorage a new window waits for the server's answer.
+  }
+}
+
+/** Same entries for `locale` in both parses: the translator can stay. */
+function sameOverrides(
+  left: ParsedUserDictionary,
+  right: ParsedUserDictionary,
+  locale: Locale,
+): boolean {
+  const a = overridesFor(left.overrides, locale) ?? {};
+  const b = overridesFor(right.overrides, locale) ?? {};
+  const keys = Object.keys(a);
+  if (keys.length !== Object.keys(b).length) return false;
+  return keys.every(
+    (key) => Object.prototype.hasOwnProperty.call(b, key) && a[key] === b[key],
+  );
+}
+
+/**
+ * Takes a new user dictionary text. When the active language's entries
+ * change, the translator is rebuilt in place, the way a language switch
+ * rebuilds it: the old labels are reverted, the new dictionary applied.
+ */
+function applyUserDictionary(text: string): void {
+  if (text === userDictionaryText) return;
+  const previous = userDictionary;
+  userDictionaryText = text;
+  userDictionary = parseUserDictionary(text);
+  cacheUserDictionary(text);
+  if (mounted && activeLocale !== null && !sameOverrides(previous, userDictionary, activeLocale)) {
+    apply(getPreference(), true);
+  }
+  notify();
+}
+
+/** The user dictionary's text as saved (or last reported by the server). */
+export function getUserDictionaryText(): string {
+  return userDictionaryText;
+}
+
+/** The parsed user dictionary the translator uses. */
+export function getUserDictionary(): ParsedUserDictionary {
+  return userDictionary;
+}
+
+/**
+ * Saves the user dictionary on the server and applies it at once. Resolves to
+ * `null` when saved, or to the reason it was not.
+ */
+export async function saveUserDictionary(text: string): Promise<string | null> {
+  const result = await callRpc<{ saved: boolean; error?: string }>("saveUserDictionary", {
+    text,
+  });
+  if (result === null) return "no answer from the plugin server";
+  if (!result.saved) return result.error ?? "not saved";
+  userDictionarySaves += 1;
+  applyUserDictionary(text.trim().length === 0 ? "" : text);
+  return null;
+}
+
+/**
+ * Reads the collecting switch and the user dictionary from the server. Runs on
+ * mount and when the settings section opens, so a change made with
+ * `bb plugin config i18n` shows up there without a reload.
+ */
+export async function refreshStatus(): Promise<void> {
+  const saves = userDictionarySaves;
+  const status = await callRpc<{
+    collecting: boolean;
+    missingCount: number;
+    userDictionary?: string;
+  }>("status", null);
+  if (status === null) return;
+  applyCollecting(status.collecting);
+  if (typeof status.userDictionary === "string" && saves === userDictionarySaves) {
+    applyUserDictionary(status.userDictionary);
+  }
+}
+
 /** Creates the translator and applies the saved language right away. */
 export function mount(): () => void {
   mounted = true;
+  if (userDictionaryText.length === 0) {
+    const cached = readCachedUserDictionary();
+    userDictionaryText = cached;
+    userDictionary = parseUserDictionary(cached);
+  }
 
-  void callRpc<{ collecting: boolean; missingCount: number }>("status", null).then(
-    (status) => {
-      if (status !== null) applyCollecting(status.collecting);
-    },
-  );
+  void refreshStatus();
 
   apply(getPreference());
   notify();

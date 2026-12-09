@@ -8,6 +8,8 @@
 - **Switch in place.** Pick Automatic (follows the browser), Русский, Deutsch,
   简体中文, 日本語 or English under Settings → Plugins → Interface Language. The interface changes
   without a reload, and English comes back exactly as it was.
+- **Your own translations.** Change a translation you dislike or add a
+  missing label in the same settings section; it applies right away.
 
 ## How it works
 

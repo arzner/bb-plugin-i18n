@@ -206,6 +206,37 @@ are worse than the English original.
 An empty translation means "keep English on purpose". It marks strings whose
 meaning is unclear without context.
 
+### Your own translations
+
+To change a translation or add a missing label without waiting for a
+release, use the editor under "Your own translations" in the Language
+section of the settings: JSON keyed by language code, English text → your
+translation.
+
+```json
+{
+  "ru": { "Settings": "Опции", "Worktree": "Worktree" },
+  "de": { "Merge base": "Merge-Basis" }
+}
+```
+
+Your entries win over the shipped dictionary and its templates and apply
+without a reload. A translation equal to its English text (`"Worktree"`
+above) keeps that label English, like an empty translation in the shipped
+dictionaries. Each language keeps its own entries; a language without any is
+translated exactly as shipped. The shipped entries' rules hold: whole labels
+only, never inside [protected areas](#what-is-never-translated), always
+written as text. The editor lists problems as you type (broken JSON, an empty
+translation, a key that is not a language code) and does not save such text;
+stored anyway, none of it applies.
+
+The entries are the plugin setting `userDictionary`, so a script can set
+them too; a window picks that up when it loads or its settings section opens:
+
+```sh
+bb plugin config i18n set userDictionary '{"de": {"Settings": "Optionen"}}'
+```
+
 ### Templates with numbers and names
 
 `dict/<lang>/patterns.json` holds labels bb builds at runtime. Same format, with

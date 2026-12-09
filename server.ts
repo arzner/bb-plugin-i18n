@@ -6,9 +6,15 @@
  * dictionaries grow: a per-language collection of strings the dictionary does
  * not know yet. The frontend reports them in batches, and `bb i18n missing`
  * shows the most frequent ones, which is the work list for the next pass.
+ *
+ * It also keeps the user dictionary (the setting `userDictionary`), so it can
+ * be edited with `bb plugin config i18n` as well as in the settings section,
+ * and reaches every window of the user.
  */
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
+import { describeProblem, messagesFor } from "./src/messages.js";
+import { parseUserDictionary, USER_DICTIONARY_MAX_LENGTH } from "./src/user-dictionary.js";
 
 /** Larger batches are refused. */
 const MAX_BATCH = 200;
@@ -18,6 +24,18 @@ const MAX_TEXT_LENGTH = 200;
 const MAX_ROWS = 5000;
 
 const locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/);
+
+/**
+ * The user dictionary's text: blank, or JSON that `parseUserDictionary`
+ * accepts. bb applies it to every settings write (`bb plugin config`, the
+ * section's save), so broken text is refused with the reason in English. The
+ * frontend parses again anyway and ignores what it cannot use.
+ */
+const userDictionaryText = z.string().superRefine((text, context) => {
+  for (const problem of parseUserDictionary(text).problems) {
+    context.addIssue({ code: "custom", message: describeProblem(messagesFor(null), problem) });
+  }
+});
 
 const missingRow = z.object({
   locale: z.string(),
@@ -37,12 +55,24 @@ export const rpcContract = defineRpcContract({
       .object({ accepted: z.number().int(), collecting: z.boolean() })
       .strict(),
   },
-  /** State of the collection for the settings page. */
+  /** State of the collection and the user dictionary's text, read on mount. */
   status: {
     input: z.null(),
     output: z
-      .object({ collecting: z.boolean(), missingCount: z.number().int() })
+      .object({
+        collecting: z.boolean(),
+        missingCount: z.number().int(),
+        userDictionary: z.string(),
+      })
       .strict(),
+  },
+  /**
+   * Saves the user dictionary's text. `error` says why it was not saved: the
+   * text has problems, or this bb cannot write plugin settings from a plugin.
+   */
+  saveUserDictionary: {
+    input: z.object({ text: z.string().max(USER_DICTIONARY_MAX_LENGTH) }).strict(),
+    output: z.object({ saved: z.boolean(), error: z.string().optional() }).strict(),
   },
   /** The most frequent untranslated strings, of one language or of all. */
   listMissing: {
@@ -56,6 +86,47 @@ export const rpcContract = defineRpcContract({
     output: z.object({ removed: z.number().int() }).strict(),
   },
 });
+
+const USER_DICTIONARY_LABEL = "Your own translations";
+const USER_DICTIONARY_DESCRIPTION =
+  'JSON by language code, English text → your translation, e.g. {"de": {"Settings": "Optionen"}}. Your entries win over the dictionary; a translation equal to the English text keeps that label English. Easier to edit in the Language section of the settings.';
+
+/**
+ * The `userDictionary` setting, defined on its own: bb validates descriptors
+ * strictly, and a bb that predates the multi-line field or setting schemas
+ * would refuse the whole `define`. Such a bb gets a plain string setting (the
+ * frontend still ignores text it cannot use), and one without string settings
+ * at all gets none, while the rest of the plugin keeps working.
+ */
+function defineUserDictionary(bb: BbPluginApi) {
+  try {
+    return bb.settings.define({
+      userDictionary: {
+        type: "string",
+        label: USER_DICTIONARY_LABEL,
+        description: USER_DICTIONARY_DESCRIPTION,
+        experimental_multiline: true,
+        experimental_schema: userDictionaryText,
+        default: "",
+      },
+    });
+  } catch {
+    // Fall through to the plain descriptor.
+  }
+  try {
+    return bb.settings.define({
+      userDictionary: {
+        type: "string",
+        label: USER_DICTIONARY_LABEL,
+        description: USER_DICTIONARY_DESCRIPTION,
+        default: "",
+      },
+    });
+  } catch (error) {
+    bb.log.warn(`user dictionary setting unavailable: ${error instanceof Error ? error.message : String(error)}`);
+    return null;
+  }
+}
 
 interface MissingRow {
   locale: string;
@@ -75,6 +146,8 @@ export default async function plugin(bb: BbPluginApi) {
       default: false,
     },
   });
+
+  const userDictionarySetting = defineUserDictionary(bb);
 
   const db = bb.storage.database();
   bb.storage.migrate(db, [
@@ -155,7 +228,33 @@ export default async function plugin(bb: BbPluginApi) {
     },
     async status() {
       const { collectMissing } = await settings.get();
-      return { collecting: collectMissing, missingCount: total() };
+      const userDictionary = (await userDictionarySetting?.get())?.userDictionary ?? "";
+      return { collecting: collectMissing, missingCount: total(), userDictionary };
+    },
+    async saveUserDictionary({ text }) {
+      const problems = parseUserDictionary(text).problems;
+      if (problems.length > 0) {
+        return { saved: false, error: describeProblem(messagesFor(null), problems[0]!) };
+      }
+      // bb before the settings write API: the CLI is the way there.
+      if (userDictionarySetting === null) {
+        return { saved: false, error: "this bb does not support the setting; update bb" };
+      }
+      if (typeof userDictionarySetting.experimental_set !== "function") {
+        return {
+          saved: false,
+          error: "this bb cannot save plugin settings from a plugin; use bb plugin config i18n set userDictionary",
+        };
+      }
+      try {
+        // Blank text unsets the value, so the default applies again.
+        await userDictionarySetting.experimental_set({
+          userDictionary: text.trim().length === 0 ? null : text,
+        });
+        return { saved: true };
+      } catch (error) {
+        return { saved: false, error: error instanceof Error ? error.message : String(error) };
+      }
     },
     listMissing({ locale: code, limit }) {
       return { rows: top(code, limit) };

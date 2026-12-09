@@ -2,8 +2,9 @@
  * Frontend of the plugin.
  *
  * The content script mounts the translator into the app shell; the settings
- * section picks the language and shows the untranslated strings. React and the
- * SDK come from bb itself; `bb plugin build` bundles this file into dist/app.js.
+ * section picks the language, edits the user's own translations and shows the
+ * untranslated strings. React and the SDK come from bb itself;
+ * `bb plugin build` bundles this file into dist/app.js.
  */
 import { useCallback, useEffect, useState } from "react";
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
@@ -18,13 +19,17 @@ import {
   fetchMissing,
   getActiveLocale,
   getPreference,
+  getUserDictionaryText,
   isCollecting,
   mount,
+  refreshStatus,
+  saveUserDictionary,
   setPreference,
   stats,
   subscribe,
   type MissingRow,
 } from "./src/runtime";
+import { UserDictionaryEditor } from "./src/user-dictionary-editor";
 import { HAS_UPDATE_API, VersionLine } from "./src/version-line";
 
 /**
@@ -58,6 +63,11 @@ function SettingsSection() {
 
   // Rows belong to one language; a switch makes them stale.
   useEffect(() => setRows(null), [active]);
+
+  // The user dictionary may have been changed with `bb plugin config`.
+  useEffect(() => {
+    void refreshStatus();
+  }, []);
 
   const label = (option: LanguagePreference): string =>
     option === "auto" ? t.auto : option === "off" ? t.off : NATIVE_NAMES[option];
@@ -113,6 +123,17 @@ function SettingsSection() {
       <p className="text-muted-foreground">{t.scopeNote}</p>
 
       {HAS_UPDATE_API ? <VersionLine t={t} /> : null}
+
+      <UserDictionaryEditor
+        t={t}
+        active={active}
+        saved={getUserDictionaryText()}
+        onSave={async (text) => {
+          const reason = await saveUserDictionary(text);
+          if (reason === null) toast.success(messagesFor(getActiveLocale()).ownSaved);
+          return reason;
+        }}
+      />
 
       {active === null ? null : (
         <div className="space-y-2">

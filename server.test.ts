@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import plugin from "./server.js";
 
-async function load(settings: Record<string, boolean> = {}) {
+async function load(settings: Record<string, boolean | string> = {}) {
   const host = createFakePluginHost({ pluginId: "i18n", settings });
   await plugin(host.bb);
   return host;
@@ -21,7 +21,7 @@ describe("collection of untranslated strings", () => {
     expect(result).toEqual({ accepted: 0, collecting: false });
 
     const status = await harness.behavior.callRpc("status", null);
-    expect(status).toEqual({ collecting: false, missingCount: 0 });
+    expect(status).toEqual({ collecting: false, missingCount: 0, userDictionary: "" });
   });
 
   it("accumulates strings and counts repeats", async () => {
@@ -96,12 +96,12 @@ describe("collection of untranslated strings", () => {
     expect(await harness.behavior.callRpc("clearMissing", { locale: "de" })).toEqual({
       removed: 1,
     });
-    expect(await harness.behavior.callRpc("status", null)).toEqual({
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({
       collecting: true,
       missingCount: 1,
     });
     expect(await harness.behavior.callRpc("clearMissing", null)).toEqual({ removed: 1 });
-    expect(await harness.behavior.callRpc("status", null)).toEqual({
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({
       collecting: true,
       missingCount: 0,
     });
@@ -185,5 +185,98 @@ describe("bb i18n", () => {
     const result = await harness.behavior.runCli(["nonsense"]);
     expect(result.exitCode).toBe(1);
     expect(result.stderr).toContain("unknown command");
+  });
+});
+
+describe("user dictionary setting", () => {
+  const text = `{"de": {"Settings": "Optionen"}}`;
+  const stored = async (harness: Awaited<ReturnType<typeof load>>["harness"]) =>
+    ((await harness.behavior.callRpc("status", null)) as { userDictionary: string })
+      .userDictionary;
+
+  it("reports the saved text in status", async () => {
+    const { harness } = await load({ userDictionary: text });
+    expect(await stored(harness)).toBe(text);
+  });
+
+  it("saves valid text and unsets blank text", async () => {
+    const { harness } = await load();
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text })).toEqual({ saved: true });
+    expect(await stored(harness)).toBe(text);
+
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text: "  " })).toEqual({
+      saved: true,
+    });
+    expect(await stored(harness)).toBe("");
+  });
+
+  it("refuses text with problems and keeps what was saved", async () => {
+    const { harness } = await load({ userDictionary: text });
+    const result = (await harness.behavior.callRpc("saveUserDictionary", {
+      text: `{"de": {"Settings": ""}}`,
+    })) as { saved: boolean; error?: string };
+    expect(result.saved).toBe(false);
+    expect(result.error).toContain("non-empty string");
+    expect(await stored(harness)).toBe(text);
+  });
+
+  it("refuses broken JSON written with bb plugin config, saying why", async () => {
+    const { harness } = await load();
+    await expect(
+      harness.behavior.setSettings({ userDictionary: `{"de": {"Settings": "Optionen",}}` }),
+    ).rejects.toThrow(/Not valid JSON/);
+    await expect(harness.behavior.setSettings({ userDictionary: `{"Settings": "Optionen"}` })).rejects.toThrow(
+      /not a language code/,
+    );
+    await harness.behavior.setSettings({ userDictionary: text });
+    expect(await stored(harness)).toBe(text);
+  });
+});
+
+describe("user dictionary on an older bb", () => {
+  /** A bb whose settings know neither multi-line fields nor setting schemas. */
+  async function loadOnOlderBb(refuseAllStrings = false) {
+    const host = createFakePluginHost({ pluginId: "i18n" });
+    const define = host.bb.settings.define.bind(host.bb.settings);
+    const settings = {
+      define: ((descriptors: Record<string, Record<string, unknown>>) => {
+        for (const descriptor of Object.values(descriptors)) {
+          if (refuseAllStrings && descriptor.type === "string") throw new Error("unknown type");
+          if ("experimental_schema" in descriptor || "experimental_multiline" in descriptor) {
+            throw new Error("unrecognized key");
+          }
+        }
+        return define(descriptors as never);
+      }) as typeof host.bb.settings.define,
+    };
+    await plugin(Object.assign(Object.create(host.bb) as typeof host.bb, { settings }));
+    return host;
+  }
+
+  it("still loads, and keeps the user dictionary as a plain setting", async () => {
+    const { harness } = await loadOnOlderBb();
+    const text = `{"ru": {"Settings": "Опции"}}`;
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text })).toEqual({ saved: true });
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({ userDictionary: text });
+    // Without a schema bb takes anything; the plugin's own check still refuses it.
+    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "{" })) as {
+      saved: boolean;
+    };
+    expect(result.saved).toBe(false);
+  });
+
+  it("still loads without the setting at all", async () => {
+    const { harness } = await loadOnOlderBb(true);
+    expect(await harness.behavior.callRpc("status", null)).toEqual({
+      collecting: false,
+      missingCount: 0,
+      userDictionary: "",
+    });
+    const result = (await harness.behavior.callRpc("saveUserDictionary", { text: "" })) as {
+      saved: boolean;
+      error?: string;
+    };
+    expect(result.saved).toBe(false);
+    expect(result.error).toContain("update bb");
   });
 });

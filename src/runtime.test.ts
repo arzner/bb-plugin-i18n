@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DICTIONARIES } from "./dictionaries/index.js";
+import { LOCALES } from "./locale.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
 
@@ -150,5 +152,188 @@ describe("runtime", () => {
     expect(title()).toBe("Sprache · Language");
     runtime.setPreference("off");
     expect(title()).toBe("Language");
+  });
+});
+
+const USER_DICTIONARY_KEY = "bb-plugin-i18n:user-dictionary";
+
+/**
+ * The plugin server as the runtime sees it: `status` answers with `stored`,
+ * `saveUserDictionary` stores what it gets (or refuses with `refuse`).
+ */
+function fakeServer(initial: string) {
+  const server = {
+    stored: initial,
+    refuse: null as string | null,
+    /** Unresolved until `answer()`: the window's first pass runs before it. */
+    gate: null as Promise<void> | null,
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init: { body: string }) => {
+      const method = url.split("/").pop();
+      const input = JSON.parse(init.body) as { text?: string };
+      if (method === "status") {
+        await server.gate;
+        return {
+          json: async () => ({
+            ok: true,
+            result: { collecting: false, missingCount: 0, userDictionary: server.stored },
+          }),
+        };
+      }
+      if (method === "saveUserDictionary") {
+        if (server.refuse !== null) {
+          return { json: async () => ({ ok: true, result: { saved: false, error: server.refuse } }) };
+        }
+        server.stored = input.text ?? "";
+        return { json: async () => ({ ok: true, result: { saved: true } }) };
+      }
+      return { json: async () => ({ ok: false, error: "unknown" }) };
+    }),
+  );
+  return server;
+}
+
+/** Lets the pending fetch promises settle. */
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("user dictionary", () => {
+  it("applies the server's entries per language and keeps the languages apart", async () => {
+    const entries = Object.fromEntries(
+      LOCALES.map((code) => [code, { Settings: `Mine (${code})` }]),
+    );
+    fakeServer(JSON.stringify(entries));
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    for (const code of LOCALES) {
+      runtime.setPreference(code);
+      expect(label()).toBe(`Mine (${code})`);
+    }
+    runtime.setPreference("off");
+    expect(label()).toBe("Settings");
+  });
+
+  it("leaves a language without entries exactly as shipped", async () => {
+    const [first, ...rest] = LOCALES;
+    fakeServer(JSON.stringify({ [first!]: { Settings: "Mine" } }));
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    for (const code of rest) {
+      runtime.setPreference(code);
+      expect(label()).toBe(DICTIONARIES[code].Settings);
+      expect(runtime.dictionaryFor(code)).toEqual({
+        ...DICTIONARIES[code],
+        Language: runtime.dictionaryFor(code).Language,
+      });
+    }
+  });
+
+  it("applies a saved change in place, without a reload", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(label()).toBe("Настройки");
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Опции"}}`)).toBeNull();
+    expect(label()).toBe("Опции");
+    expect(server.stored).toBe(`{"ru": {"Settings": "Опции"}}`);
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Settings"}}`)).toBeNull();
+    expect(label()).toBe("Settings");
+
+    expect(await runtime.saveUserDictionary("")).toBeNull();
+    expect(label()).toBe("Настройки");
+    expect(window.localStorage.getItem(USER_DICTIONARY_KEY)).toBeNull();
+  });
+
+  it("keeps the dictionary when the server refuses to save", async () => {
+    const server = fakeServer("");
+    server.refuse = "nope";
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Опции"}}`)).toBe("nope");
+    expect(label()).toBe("Настройки");
+    expect(runtime.getUserDictionaryText()).toBe("");
+  });
+
+  it("ignores broken text from the server and keeps translating", async () => {
+    fakeServer(`{"ru": {"Settings": "Опции",}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+
+    expect(label()).toBe("Настройки");
+    expect(runtime.getUserDictionary().problems).toHaveLength(1);
+    expect(runtime.getUserDictionary().overrides).toEqual({});
+  });
+
+  it("translates with the cached entries before the server answers", async () => {
+    const server = fakeServer(`{"ru": {"Settings": "Опции 2"}}`);
+    let answer!: () => void;
+    server.gate = new Promise((resolve) => (answer = resolve));
+    window.localStorage.setItem(USER_DICTIONARY_KEY, `{"ru": {"Settings": "Опции"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(label()).toBe("Опции");
+
+    answer();
+    await settle();
+    expect(label()).toBe("Опции 2");
+    expect(window.localStorage.getItem(USER_DICTIONARY_KEY)).toBe(`{"ru": {"Settings": "Опции 2"}}`);
+  });
+
+  it("picks up a change made with bb plugin config when the section refreshes", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "de");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(label()).toBe("Einstellungen");
+
+    server.stored = `{"de": {"Settings": "Optionen"}}`;
+    await runtime.refreshStatus();
+    expect(label()).toBe("Optionen");
+  });
+
+  it("restores the English originals on unmount", async () => {
+    fakeServer(`{"ru": {"Settings": "Опции"}}`);
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    const runtime = await loadRuntime();
+    const stop = runtime.mount();
+    await settle();
+    expect(label()).toBe("Опции");
+    stop();
+    expect(label()).toBe("Settings");
+  });
+});
+
+describe("user dictionary and a late server answer", () => {
+  it("does not let a status read from before a save undo it", async () => {
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, "ru");
+    let answer!: () => void;
+    server.gate = new Promise((resolve) => (answer = resolve));
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+
+    expect(await runtime.saveUserDictionary(`{"ru": {"Settings": "Опции"}}`)).toBeNull();
+    expect(label()).toBe("Опции");
+    // The status read started on mount answers only now, with the text before the save.
+    server.stored = "";
+    answer();
+    await settle();
+    expect(label()).toBe("Опции");
   });
 });
