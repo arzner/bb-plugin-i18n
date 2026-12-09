@@ -39,7 +39,8 @@ offline dictionaries. Read `README.md` for how it works.
 
 - Sources: `dict/<lang>/src/*.json` and `dict/<lang>/core.json` (core wins),
   shared exclusions in `dict/exclude.json`. `npm run dict` generates
-  `src/dictionaries/`; commit the generated files too.
+  `src/dictionaries/` and the review sheets in `l10n/`; commit the generated
+  files too.
 - `dict/<lang>/GLOSSARY.md` is binding: terms, plugin names, form of address.
   A new recurring term goes into the glossary in the same pull request.
 - `dict/source/bb-app.jsonl` is the snapshot of bb's strings, `meta.json` its

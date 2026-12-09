@@ -1,0 +1,1010 @@
+<!-- GENERATED FILE, do not edit by hand. Source: dict/ru/, build: npm run dict -->
+
+# ru review sheet: page 1 of 6
+
+[Index](README.md) · [Page 2 →](strings-02.md)
+
+| English | Translation | Where in bb | File |
+|---|---|---|---|
+| % left | % осталось | thread-detail (text) | `src/bb-0.50.json` |
+| % used | % использовано | thread-detail (text) | `src/bb-0.50.json` |
+| (archived) | (в архиве) | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| (current) | (текущий) | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| (default) | (по умолчанию) | SettingsView (text) | `src/bb-0.50.json` |
+| (empty message) | (пустое сообщение) |  | `src/wave6.json` |
+| (Git) and | (Git) и |  | `src/wave5.json` |
+| (GitHub PR Status), and your saved choice carries over to both. | («Статус PR на GitHub»), и твой сохранённый выбор переносится на обе. |  | `src/wave5.json` |
+| (no description) | (без описания) | plugin github (text) | `src/bb-0.50-plugins.json` |
+| (offline) | (не в сети) | ThreadInfoEntries (text) | `src/bb-0.50.json` |
+| (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| (you) | (ты) | plugin github (text) | `src/bb-0.50-plugins.json` |
+| ) replaces | ) заменяет |  | `src/wave5.json` |
+| , and | , и |  | `src/wave5.json` |
+| , and bb's own processes use your shell's proxy settings and the system's certificates. | , а собственные процессы bb используют настройки прокси твоего шелла и системные сертификаты. |  | `src/wave5.json` |
+| , and header thread actions replace | , а действия треда в заголовке заменяют |  | `src/wave5.json` |
+| , and Ratul Sarna. | , и Ratul Sarna. |  | `src/wave5.json` |
+| , and removes worktrees in the background. | , и удаляет рабочие деревья в фоне. |  | `src/wave5.json` |
+| , as it did before 0.47.0. Turn on the new | , как было до 0.47.0. Включи новую |  | `src/wave5.json` |
+| . Install one and every agent you use in bb can run it. | . Установи один из них, и любой используемый в bb агент сможет его запускать.<br>*not used: sentence fragment* | ToolsView (text) | `src/wave2-04.json` |
+| . SDK RPC calls also accept an abort signal. | . RPC-вызовы SDK также принимают сигнал прерывания. |  | `src/wave5.json` |
+| . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
+| . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
+| .markdown files | файлы .markdown |  | `core.json` |
+| .md files | файлы .md |  | `core.json` |
+| .mdx files | файлы .mdx |  | `core.json` |
+| .not.toThrow(); | *kept in English on purpose* |  | `src/wave2-07.json` |
+| .pdf files | файлы .pdf |  | `src/wave5.json` |
+| .toBeCloseTo(8.99); | *kept in English on purpose* |  | `src/wave2-07.json` |
+| 1 attachment | 1 вложение | QueuedMessagesList (aria-label) | `src/bb-0.50.json` |
+| 1 day | 1 день | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| 1 machine | 1 машина | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| 1 machine, all in sync | 1 машина, всё синхронизировано |  | `src/wave3.json` |
+| 1 open task | 1 открытая задача | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| 1 other machine has nothing to update | На 1 другой машине нечего обновлять | SettingsView (text) | `src/wave5.json` |
+| 1 plugin isn’t running | 1 плагин не запущен | ToolsView (text) | `src/bb-0.50.json` |
+| 1 project | 1 проект |  | `src/wave5.json` |
+| 1 second | 1 секунда | index (text) | `src/bb-0.50.json` |
+| 1 thread | 1 тред | index, plugin-frontend (text) | `src/bb-0.50.json` |
+| 1 unarchived thread on this machine: | 1 неархивированный тред на этой машине: | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| 1 update available | Доступно 1 обновление | index (text) | `src/bb-0.50.json` |
+| 1 week | 1 неделя | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| 1 year | 1 год | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| 12 running | 12 выполняются | ToolsView (text) | `src/bb-0.50.json` |
+| 13 projects | 13 проектов |  | `src/wave5.json` |
+| 14 user-facing commits since yesterday. Grouped them by area. | 14 пользовательских коммитов со вчерашнего дня. Сгруппированы по разделам. |  | `src/wave3.json` |
+| 1–10 of 13 | 1–10 из 13 |  | `src/wave5.json` |
+| 2 prototypes ready | 2 прототипа готовы | ToolsView (text) | `src/bb-0.50.json` |
+| 20 min past the hour | на 20-й минуте часа |  | `src/wave5.json` |
+| 20 min past the hour, every 2 hours | на 20-й минуте, каждые 2 часа |  | `src/wave5.json` |
+| 3 prototypes | 3 прототипа | ToolsView (text) | `src/bb-0.50.json` |
+| 30 minutes | 30 минут |  | `src/wave5.json` |
+| 40 min past the hour | на 40-й минуте часа |  | `src/wave5.json` |
+| 5 hour | 5 часов | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
+| 7 day | 7 дней |  | `src/bb-0.50-plugins.json` |
+| 9 open | 9 открыто | ToolsView (text) | `src/bb-0.50.json` |
+| : Loading models... | : Загрузка моделей... |  | `src/wave2-04.json` |
+| A BB environment now uses this worktree | Это рабочее дерево теперь использует окружение BB | plugin storage-retention (inUseByBb) | `src/bb-0.50-plugins.json` |
+| A changed service URL must be tested before it can be saved. | Изменённый адрес сервиса нужно проверить, прежде чем сохранять. |  | `src/pi-gateways.json` |
+| A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Тёмная палитра семейства Monokai для bb: один смысл на оттенок, единая шкала текста и подходящий терминал. |  | `core.json` |
+| a kanban board | канбан-доска<br>*not used: sentence fragment* | ToolsView (noun) | `core.json` |
+| A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | Лимит держит новые ходы в очереди, пока выполняющийся тред не освободится. Автоматический лимит хоста — один тред на каждый доступный процессор. | plugin concurrency-limit (description) | `src/bb-0.50-plugins.json` |
+| a live dashboard | интерактивная панель мониторинга<br>*not used: sentence fragment* | ToolsView (noun) | `src/wave2-04.json` |
+| A message is already being submitted. | Сообщение уже отправляется. | thread-detail (text) | `src/bb-0.50.json` |
+| A more reliable bb | Более надёжный bb | SettingsView (headline) | `src/bb-0.50.json` |
+| A much faster mobile app | Гораздо более быстрое мобильное приложение | SettingsView (headline) | `src/bb-0.50.json` |
+| A new machine has to reach this server over the network. Choose the address it should use. | Новая машина должна достучаться до этого сервера по сети. Выбери адрес, который она будет использовать. |  | `src/bb-0.50.json` |
+| A new machine has to reach this server over the network. Set up at least one route for it to get here. | Новая машина должна достучаться до этого сервера по сети. Настрой хотя бы один маршрут к нему. | AddMachineDialog (text) | `src/bb-0.51.json` |
+| A newer version is required. | Нужна более новая версия. | root-compose (text) | `src/bb-0.50.json` |
+| A persistent second-model reviewer for bb coding threads. | Постоянный ревьюер на базе второй модели для тредов кодинга bb. |  | `src/wave3.json` |
+| A persistent telemetry opt-out is available in settings. | В настройках доступно постоянное отключение телеметрии. |  | `src/wave6.json` |
+| A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Место, где агент хранит то, чему не место в репозитории: планы, отчёты и черновые файлы, которые не нужно коммитить. Очистка удаляет эти файлы навсегда. История разговора и загруженные вложения хранятся отдельно. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Личный веб-адрес твоего сервера bb, например me.getbb.app, чтобы пользоваться bb из любого браузера или с телефона. Твои проекты и файлы остаются на твоих машинах. |  | `src/bb-0.50-plugins.json` |
+| A project needs at least one checkout. | Проекту нужна хотя бы одна рабочая копия. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
+| A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's. | Проект с готовыми рабочими деревьями держит столько рабочих деревьев на каждой машине с рабочей копией — на базе по умолчанию, с завершённой настройкой, — чтобы новый тред в рабочем дереве на базе по умолчанию стартовал без ожидания git или скрипта настройки. Машина может держать своё число вместо проектного. | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| A quality and performance release: bb loads faster, sends far less over the wire, uses less CPU and memory on your machines, and fixes a long list of rough edges. | Релиз качества и производительности: bb загружается быстрее, передаёт гораздо меньше по сети, использует меньше CPU и памяти на твоих машинах и исправляет длинный список шероховатостей. |  | `src/wave5.json` |
+| A rail of your messages that jumps to each one. | Полоса твоих сообщений с переходом к каждому. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below. | Перезагрузка безопасна. Твои треды хранятся на сервере, а неотправленный черновик сохранён локально. Если это повторится, открой консоль браузера и отправь нам сообщение ниже. | index (text) | `src/wave2-07.json` |
+| A review is already running. | Проверка уже выполняется. |  | `core.json` |
+| A review is running right now. Nothing has been checked yet. | Проверка выполняется прямо сейчас. Пока ничего не проверено. |  | `core.json` |
+| A searchable picker separates machine selection from environment selection for projects with several machines. | Поисковый селектор разделяет выбор машины и выбор окружения для проектов с несколькими машинами. |  | `src/wave6.json` |
+| A secret value cannot be represented safely in a single dotenv assignment. | Секретное значение нельзя безопасно записать в одно присваивание dotenv. | plugin secrets (text) | `src/bb-0.50-plugins.json` |
+| A section with this name already exists. | Раздел с таким названием уже существует. | index, plugin thread-list (error) | `src/bb-0.50.json` |
+| A service is still stopping. | Сервис ещё останавливается. | index (text) | `src/bb-0.50.json` |
+| A sidebar group's active tab must belong to that group | Активная вкладка группы боковой панели должна принадлежать этой группе | ThreadSecondaryPanel (message) | `src/wave2-07.json` |
+| A sidebar split supports at most 8 panes | В боковой панели помещается не больше 8 областей | ThreadSecondaryPanel (message) | `src/bb-0.50.json` |
+| A small suggestion. Safe to ignore. | Небольшое предложение. Можно игнорировать. |  | `core.json` |
+| A split layout supports at most 8 panes | В раскладке помещается не больше 8 областей | index (message) | `src/bb-0.50.json` |
+| A star on GitHub helps bb grow. | Звезда на GitHub помогает bb развиваться. | plugin github-star (text) | `src/wave6.json` |
+| A thread cannot be its own parent. | Тред не может быть родителем самого себя. | index (body) | `src/wave2-04.json` |
+| Abandon move | Прервать перенос | ServerMoveOverlayView (text) | `src/bb-0.50.json` |
+| Abandon move… | Прервать перенос… | ServerMoveOverlayView (text) | `src/bb-0.50.json` |
+| Abandoning… | Прерывание… | ServerMoveOverlayView (text) | `src/bb-0.50.json` |
+| About | О программе |  | `src/batch1.json` |
+| About the bb server | О сервере bb | SettingsView (aria-label) | `src/bb-0.50.json` |
+| Above the selected machine's permission limit. Change it in Settings → Machines. | Превышает лимит прав выбранной машины. Измени его в «Настройки» → «Машины». | plugin-frontend (text) | `src/wave2-07.json` |
+| Absolute path copied | Абсолютный путь скопирован | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Accept | Принять | plugin docs, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.50-plugins.json` |
+| Accept Edits | Принятие правок | plugin-frontend, plugin tasks (accept-edits, label) | `src/wave5.json` |
+| Accessing bb from your phone | Доступ к bb с телефона |  | `src/bb-0.50.json` |
+| Account id | ID аккаунта |  | `src/bb-0.50-plugins.json` |
+| Account Pooler | *same as English* | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Account Pooler \[Experimental\] | Account Pooler \[Экспериментально\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
+| Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-уведомления и новый каталог плагинов | SettingsView (headline) | `src/bb-0.50.json` |
+| Account priority | Приоритет аккаунта |  | `src/bb-0.50-plugins.json` |
+| Accounts and usage. | Аккаунты и расход. |  | `src/wave6.json` |
+| ACP provider | ACP-провайдер | index (ariaLabel) | `src/bb-0.50.json` |
+| ACP providers | Провайдеры ACP | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `core.json` |
+| ACP providers plugin details | Сведения о плагине «Провайдеры ACP» |  | `src/wave2-01.json` |
+| ACP providers settings | Настройки провайдеров ACP |  | `src/wave6.json` |
+| action.kind === "copy" ? ( onCopied ? ( | *same as English* |  | `src/wave2-11.json` |
+| action.method === selectedMethod, ) ?? PULL\_REQUEST\_MERGE\_ACTIONS\[0\]; return ( | *same as English* |  | `src/wave2-11.json` |
+| Actions | Действия | CommandPaletteBody, NewTabPage, index +4 (actions, bucket, text +1) | `src/wave5.json` |
+| Active | Активные | ThreadSearchPaletteMode, plugin tasks, plugin thread-list (text, label) | `src/bb-0.50.json` |
+| Active child thread: | Активный дочерний тред: |  | `src/wave2-01.json` |
+| Active child threads | Активные дочерние треды | thread-detail (text) | `src/bb-0.50.json` |
+| Active workflows | Активные воркфлоу | plugin workflows (aria-label) | `src/bb-0.50-plugins.json` |
+| Activity | Активность | plugin tasks (aria-label, text) | `src/bb-0.50-plugins.json` |
+| Adaptive | Адаптивный |  | `src/wave6.json` |
+| Add | Добавить | AddMachineDialog, SettingsView, plugin provider-acp (text) | `core.json` |
+| Add a bb | Добавить bb |  | `src/wave2-07.json` |
+| Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then. | Добавь аккаунт Claude или Codex, и треды на всех машинах будут идти через него. До тех пор продолжает работать собственный вход машины. |  | `src/bb-0.50-plugins.json` |
+| Add a description… rich text: headings, lists, code, checkboxes, @mentions | Добавь описание… форматированный текст: заголовки, списки, код, чекбоксы, @упоминания | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Add a folder that isn't listed | Добавить папку, которой нет в списке | OnboardingFlow (text) | `src/bb-0.50.json` |
+| Add a machine | Добавить машину | AddMachineDialog, OnboardingFlow, SettingsView (text) | `src/batch1.json` |
+| Add a persistent machine in Settings → Machines to inspect its storage. | Добавь постоянную машину в «Настройки» → «Машины», чтобы посмотреть её хранилище. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Add a preset… | Добавить пресет… | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Add a project | Добавить проект | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Add a prompt before changing this automation | Добавь промпт, прежде чем менять эту автоматизацию |  | `src/bb-0.50-plugins.json` |
+| Add a prompt before changing this automation. | Добавь промпт, прежде чем менять эту автоматизацию. |  | `src/bb-0.50-plugins.json` |
+| Add a prompt before running this automation. | Добавь промпт, прежде чем запускать эту автоматизацию. |  | `src/bb-0.50-plugins.json` |
+| Add a route | Добавить маршрут | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Add a task management system | Добавить систему управления задачами |  | `src/wave2-02.json` |
+| Add account | Добавить аккаунт |  | `src/bb-0.50-plugins.json` |
+| Add address | Добавить адрес | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Add an Anthropic API key | Добавить API-ключ Anthropic |  | `src/bb-0.50-plugins.json` |
+| Add another | Добавить ещё |  | `src/bb-0.50-plugins.json` |
+| Add another machine | Добавить другую машину | OnboardingFlow (title) | `src/wave6.json` |
+| Add API key | Добавить API-ключ |  | `src/bb-0.50-plugins.json` |
+| Add API key… | Добавить API-ключ… |  | `src/bb-0.50-plugins.json` |
+| Add folder | Добавить папку | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51.json` |
+| Add folder (machine offline) | Добавить папку (машина не в сети) | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
+| Add image | Добавить образ | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Add integration tests | Добавить интеграционные тесты |  | `src/wave2-07.json` |
+| Add label | Добавить метку | plugin tasks (submitLabel) | `src/bb-0.50-plugins.json` |
+| Add label filters | Добавить фильтры по меткам |  | `src/wave2-04.json` |
+| Add labels… | Добавить метки… | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Add local path | Добавить локальный путь | index (text) | `src/batch1.json` |
+| Add machine | Добавить машину |  | `src/wave2-02.json` |
+| Add machines from bb Settings → Machines. | Добавляй машины в bb в меню «Настройки» → «Машины». |  | `src/wave2-07.json` |
+| Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title. | Добавляет «Метаданные» в меню «Упорядочить» → «Строки» встроенного списка тредов. Когда пункт отмечен, плагины могут показывать детали вроде пул-реквеста треда на второй строке под его заголовком. |  | `src/wave5.json` |
+| Add Mobile apps to footer | Добавить «Мобильные приложения» в подвал |  | `src/wave6.json` |
+| Add mobile device | Добавить мобильное устройство |  | `src/bb-0.50-plugins.json` |
+| Add on a machine | Добавить на машину |  | `src/batch2.json` |
+| Add persistent custom instructions to agent tasks on this bb host. | Добавляет постоянные пользовательские инструкции к задачам агентов на этом хосте bb. | marketplace, plugin custom-instructions (description, manifest.description) | `core.json` |
+| Add plugin | Добавить плагин | ToolsView (text) | `src/wave2-07.json` |
+| Add preset | Добавить пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Add project | Добавить проект | ProjectPathDialog (text) | `src/wave2-01.json` |
+| Add project source | Добавить источник проекта | ProjectPathDialog (text) | `src/wave2-07.json` |
+| Add provider | Добавить провайдера |  | `src/pi-gateways.json` |
+| Add reaction | Добавить реакцию | plugin tasks (aria-label) | `src/wave5.json` |
+| Add Report a bug to footer | Добавить «Сообщить об ошибке» в подвал |  | `src/wave6.json` |
+| Add secrets | Добавить секреты | plugin secrets (text, title) | `src/wave5.json` |
+| Add server… | Добавить сервер… | plugin server-switcher (text) | `src/bb-0.51.json` |
+| Add source | Добавить источник | ProjectPathDialog (text) | `src/wave2-04.json` |
+| Add sub-task | Добавить подзадачу | plugin tasks (text) | `src/wave5.json` |
+| Add the required configuration, then reload the plugin. | Добавь необходимые настройки, затем перезагрузи плагин. |  | `src/wave2-04.json` |
+| Add this file to a Docs vault before uploading images | Добавь этот файл в хранилище Docs, прежде чем загружать изображения | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Add title | Добавить название | plugin prompt-library (text, placeholder) | `src/bb-0.50-plugins.json` |
+| Add to chat | Добавить в чат | plugin plugin-api-docs, thread-detail (text, label, title) | `core.json` |
+| Add to chat inserts a quote here | «В чат» вставляет цитату сюда |  | `src/batch2.json` |
+| Add to draft | Добавить в черновик | plugin-frontend (text) | `src/bb-0.50.json` |
+| Add to list | Добавить в список | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| Add to prompt | Добавить в промпт | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
+| Add to sidebar | Добавить в боковую панель | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Add variable | Добавить переменную | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Add vault | Добавить хранилище | plugin docs (aria-label, text) | `src/bb-0.50-plugins.json` |
+| Add your projects | Добавь свои проекты | index (title) | `src/bb-0.50.json` |
+| Add, choose, configure, route, or coordinate who runs a thread. | Добавляй, выбирай, настраивай, маршрутизируй и координируй тех, кто выполняет тред. | index, marketplace (description) | `src/bb-0.50.json` |
+| Added | Добавлено | plugin git, plugin provider-acp (added, label) | `src/wave5.json` |
+| Added a case for an empty cart with an active promo. | Добавлена обработка пустой корзины с активной промоакцией. |  | `src/wave2-04.json` |
+| Added the debounce and a test. Verifying. | Добавил дебаунс и тест. Проверяю. |  | `src/wave2-04.json` |
+| Adding the marketplace failed | Не удалось добавить маркетплейс | SettingsView (text) | `src/wave2-07.json` |
+| Adding… | Добавление… | SettingsView (text) | `src/bb-0.50.json` |
+| additionalMention.start | *same as English* |  | `src/wave2-11.json` |
+| addPermissionModeCompactLabels(options), \[options\], ); if ( !supported \|\| value === undefined \|\| (!showWhenSingleOption \&\& options.length | *same as English* |  | `src/wave2-11.json` |
+| Address | Адрес |  | `src/wave2-04.json` |
+| Address and search bar | Адресная строка и поиск | BrowserTabDeck (text) | `src/wave2-02.json` |
+| Address copied | Адрес скопирован | AddMachineDialog (successMessage) | `src/bb-0.51.json` |
+| Adds a page the plugin opens itself, outside navigation. | Добавляет страницу, которую плагин открывает сам, вне навигации. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds a page to the app sidebar. | Добавляет страницу на боковую панель приложения. | ToolsView (text) | `src/wave2-04.json` |
+| Adds a row to the thread context card. | Добавляет строку в карточку контекста треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds a row to the thread Info tab. | Добавляет строку во вкладку «Инфо» треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds a row under the thread header. | Добавляет строку под заголовком треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds a section to the thread context card. | Добавляет раздел в карточку контекста треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds a section to the thread Info tab. | Добавляет раздел во вкладку «Инфо» треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds an action beside the thread composer. | Добавляет действие рядом с полем ввода треда. | ToolsView (text) | `src/wave2-04.json` |
+| Adds an action that opens a panel beside a thread. | Добавляет действие, которое открывает панель рядом с тредом. | ToolsView (text) | `core.json` |
+| Adds an action that opens a panel beside the New thread screen. | Добавляет действие, открывающее панель рядом с экраном нового треда. | ToolsView (text) | `src/wave2-07.json` |
+| Adds an action to Browser tab toolbars. | Добавляет действие на панель вкладок браузера. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds an action to messages in threads. | Добавляет действие к сообщениям в тредах. | ToolsView (text) | `src/wave2-07.json` |
+| Adds an action to the app sidebar footer. | Добавляет действие в нижнюю часть боковой панели. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds an action to the app sidebar. | Добавляет кнопку в боковую панель приложения. |  | `core.json` |
+| Adds an action to thread headers. | Добавляет действие в заголовки тредов. | ToolsView (text) | `src/wave2-04.json` |
+| Adds an action to thread menus. | Добавляет действие в меню треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds an item to each thread row in the sidebar. | Добавляет элемент в каждую строку треда в боковой панели. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds an item to the composer’s add menu. | Добавляет пункт в меню добавления поля ввода. | ToolsView (text) | `src/wave2-07.json` |
+| Adds an item to the rail beside the conversation. | Добавляет пункт на полосу рядом с разговором. | ToolsView (text) | `src/bb-0.51.json` |
+| Adds content revealed from the app sidebar footer. | Добавляет содержимое, раскрывающееся из нижней части боковой панели. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds content to the Home page. | Добавляет содержимое на главную страницу. | ToolsView (text) | `src/wave2-07.json` |
+| Adds context beside a thread's composer. | Добавляет контекст рядом с полем ввода треда. | ToolsView (text) | `src/bb-0.50.json` |
+| Adds rich-text behavior while composing a message. | Добавляет форматирование текста при наборе сообщения. | ToolsView (text) | `src/wave3.json` |
+| Adopt agent session | Перенять сессию агента |  | `core.json` |
+| Advanced | Дополнительно |  | `src/pi-gateways.json` |
+| Advisor | *kept in English on purpose* |  | `src/wave4-plugins.json` |
+| Advisor actions | Действия советника |  | `src/wave2-07.json` |
+| Advisor model by machine | Модель Advisor по машинам |  | `core.json` |
+| Advisor plugin details | Сведения о плагине Advisor |  | `src/wave2-01.json` |
+| Advisor reviewed your last turn | Advisor проверил последний ход |  | `core.json` |
+| Advisor status unavailable — any pending review will still be sent to the agent. ( | Статус Advisor недоступен — ожидающее ревью всё равно будет отправлено агенту. ( |  | `src/wave5.json` |
+| Advisor verdict | Вердикт Advisor |  | `src/wave2-04.json` |
+| Advisor will review when the current agent turn has a completed answer. | Advisor проверит, когда у текущего хода агента появится готовый ответ. |  | `core.json` |
+| Advisor will review when this agent turn completes. | Advisor проверит, когда этот ход агента завершится. |  | `core.json` |
+| Advisor: No issues. none The advisor reviewed this turn and found nothing actionable. | Советник: без замечаний. none Советник проверил этот ход и не нашел ничего требующего действий. |  | `src/wave2-07.json` |
+| Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one. | Advisor: Стоит исправить. Теперь предупреждение на боковой панели и счётчики разрушительных действий неотличимы от счётчиков успеха. Advisor обнаружил реальную проблему, которую стоит исправить, но она не блокирует работу. |  | `src/wave2-04.json` |
+| advisor\_review | *same as English* |  | `src/wave2-11.json` |
+| After | После | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| After scans, remove \~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data. | После сканирования удалять папки \~/.bb-dev с отсутствующими рабочими копиями и останавливать их серверы. Проверка идёт каждый час, в том числе для уже существующих данных разработки. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above. | Через столько времени в архиве переносить их из базы данных bb в файлы этого плагина. Восстановить их можно в «Холодном хранилище» выше. | plugin storage-retention (description) | `src/bb-0.51.json` |
+| After this long with no activity. | Через столько времени без активности. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
+| Agent | Агент | QueuedMessagesList, ThreadOutline, index +4 (aria-label, text, label +1) | `src/bb-0.50.json` |
+| Agent Annotations | Аннотации агента | marketplace, plugin agent-annotations, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
+| Agent annotations | Аннотации агента | plugin agent-annotations (title) | `src/bb-0.50-plugins.json` |
+| Agent calls | Вызовы агентов | plugin workflows (text) | `src/bb-0.50-plugins.json` |
+| Agent calls allowed during one workflow run (1-1000). | Число вызовов агентов за один запуск воркфлоу (1–1000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
+| Agent calls that one workflow may run concurrently (1-64). | Число вызовов агентов, которые один воркфлоу может выполнять одновременно (1–64). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
+| Agent finished | Агент завершил работу | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
+| Agent messages | Сообщения агента | ThreadOutline (label) | `src/batch2.json` |
+| Agent options | Опции агента | plugin-frontend (text) | `src/wave5.json` |
+| Agent presets | Пресеты агентов | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Agent Proxy | *kept in English on purpose* |  | `src/wave4-plugins.json` |
+| Agent Proxy plugin details | Сведения о плагине Agent Proxy |  | `src/wave2-01.json` |
+| Agent registry | Реестр агентов | plugin provider-acp (title) | `src/bb-0.50-plugins.json` |
+| Agent starting | Агент запускается | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Agent threads | Треды агентов | plugin tasks (text) | `src/wave6.json` |
+| Agent tool | Инструмент агента |  | `src/wave2-04.json` |
+| Agent usage limits | Лимиты расхода агентов |  | `core.json` |
+| Agent working | Агент работает | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Agents | Агенты | plugin github, plugin provider-acp, plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Agents \& Providers | Агенты и провайдеры | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Agents can expose their dev servers too — same owner sign-in required to view. | Агенты тоже могут открывать доступ к своим dev-серверам — для просмотра нужен тот же вход владельца. |  | `src/bb-0.50-plugins.json` |
+| Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | Агенты из официального реестра ACP. Добавленный агент становится провайдером в поле ввода треда; он запускается через npx или uvx на машине, где работает тред. | plugin provider-acp (description) | `src/bb-0.50-plugins.json` |
+| Agents run on your machine. bb needs one installed and signed in. | Агенты работают на твоей машине. bb нужен хотя бы один установленный агент с выполненным входом. | index (description) | `src/bb-0.50.json` |
+| Agents: | Агенты: |  | `src/wave5.json` |
+| Ahead | Впереди |  | `src/bb-0.50-plugins.json` |
+| AI services | ИИ-сервисы | SettingsView, index, plugin plugin-api-docs (label, title) | `src/wave6.json` |
+| Alerts | Оповещения |  | `src/wave6.json` |
+| All | Все | ThreadSearchPaletteMode, ToolsView, plugin prompt-library +2 (text, global, summary) | `src/bb-0.50.json` |
+| All accounts | Все аккаунты | plugin provider-usage (aria-label, title) | `src/bb-0.50-plugins.json` |
+| All activity | Вся активность | plugin push-notifications (all) | `src/wave5.json` |
+| All categories | Все категории | ToolsView (text) | `src/bb-0.50.json` |
+| All changes | Все изменения |  | `src/wave2-01.json` |
+| All files in archived threads | Все файлы в тредах из архива | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| All green. The null | Все тесты пройдены. Значение null |  | `src/wave2-07.json` |
+| All hosts | Все хосты | plugin keep-awake (aria-label, text) | `src/bb-0.50-plugins.json` |
+| All machines | Все машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| All online machines | Все машины в сети | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| All plugins are up to date | Все плагины обновлены |  | `src/wave2-07.json` |
+| All projects | Все проекты | ProjectsSettingsSection, plugin-frontend (text, label) | `src/batch2.json` |
+| All PRs | Все PR | plugin github (backLabel) | `src/bb-0.50-plugins.json` |
+| All repositories | Все репозитории | plugin github (text) | `src/bb-0.51.json` |
+| All storage | Всё хранилище | plugin storage-retention (text) | `src/bb-0.51.json` |
+| All tasks | Все задачи | plugin tasks (text) | `src/wave5.json` |
+| All Threads | Все треды |  | `src/wave2-04.json` |
+| All threads | Все треды | SettingsView (label, text) | `src/batch2.json` |
+| All threads are idle; updating shortly | Все треды простаивают; скоро обновление | index (text) | `src/bb-0.50-plugins.json` |
+| All types | Все типы |  | `src/bb-0.50-plugins.json` |
+| All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server. | Все твои машины подключаются к одному центральному серверу bb, где хранятся твои треды и настройки. Выбери машину, которая может не спать и быть в сети, чтобы запустить сервер. | SettingsView (text) | `src/wave5.json` |
+| Allow | Разрешить | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
+| Allow Claude Code to read and write its native auto-memory for bb threads. | Разрешить Claude Code читать и записывать собственную автопамять для тредов bb. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
+| Allow Codex to recall existing memories and generate new memories from bb threads. | Разрешить Codex вспоминать существующие воспоминания и создавать новые из тредов bb. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
+| Allow faster service tiers | Разрешать более быстрые сервисные уровни | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Allow for session | Разрешить на сессию | thread-detail (text) | `src/wave2-02.json` |
+| Allow for this session | Разрешить на эту сессию | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
+| Allow mic access in your settings. | Разреши доступ к микрофону в настройках. | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| Allow notifications | Разрешить уведомления | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
+| Allow notifications on this device to receive thread updates. | Разреши уведомления на этом устройстве, чтобы получать обновления тредов. | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
+| Allow once | Разрешить один раз | thread-detail (text) | `src/wave2-02.json` |
+| Alphabetical | По алфавиту | plugin thread-list (label) | `src/batch2.json` |
+| Already added | Уже добавлено | OnboardingFlow (text) | `src/batch2.json` |
+| Already open — focus pane | Уже открыто — переключиться на область | index (label) | `src/wave2-01.json` |
+| Already ran. Edit to reschedule. | Уже выполнено. Измени, чтобы перепланировать. |  | `src/bb-0.50-plugins.json` |
+| Already registered? | Уже зарегистрирован? |  | `src/wave2-07.json` |
+| Also from the CLI: | Также из CLI: | SettingsView (text) | `src/bb-0.50.json` |
+| Also linked to | Также связано с | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Also used by | Также используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Always | Всегда | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Always allow | Всегда разрешать | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.50.json` |
+| Always allowed | Всегда разрешены | SettingsView (text) | `src/bb-0.50.json` |
+| Always show chats waiting for you | Всегда показывать чаты, ждущие тебя |  | `src/wave5.json` |
+| An active promo on an empty | Активная акция на пустую |  | `src/wave2-07.json` |
+| An error occurred when generating the expression description. Check the cron expression syntax. | Не удалось сформировать описание выражения. Проверь синтаксис cron-выражения. |  | `src/bb-0.50-plugins.json` |
+| An https manifest URL, | URL-адрес манифеста https,<br>*not used: sentence fragment* | SettingsView (text) | `src/batch2.json` |
+| and opened PR #418. | и открыл пул-реквест #418.<br>*not used: sentence fragment* |  | `src/wave2-11.json` |
+| Andrew Chan | *kept in English on purpose* |  | `src/wave2-04.json` |
+| Android Studio | *same as English* | thread-detail (android-studio) | `src/wave2-07.json` |
+| Annotate elements | Аннотировать элементы | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
+| Annotate elements is available in the desktop app | Аннотирование элементов доступно в приложении для ПК | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
+| Annotation comment | Комментарий к аннотации | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
+| Another machine cannot use this address. | Другая машина не может использовать этот адрес. |  | `src/batch2.json` |
+| Another plugin uses this ID | Другой плагин использует этот ID | ToolsView (title) | `src/bb-0.50.json` |
+| Another sign-in or a sign-out replaced this one. | Этот вход заменён другим входом или выходом. |  | `src/bb-0.50-plugins.json` |
+| Another sign-in or a sign-out replaced this one. Check the account above. | Этот вход заменён другим входом или выходом. Проверь аккаунт выше. | plugin bb-account (superseded) | `src/bb-0.50-plugins.json` |
+| Another supported API endpoint. | Другой поддерживаемый адрес API. |  | `src/pi-gateways.json` |
+| Answered | Отвечено | plugin provider-codex, thread-detail (text, title) | `src/wave5.json` |
+| Anthropic API key | API-ключ Anthropic |  | `src/bb-0.50-plugins.json` |
+| Anthropic upstream base URL | Базовый URL Anthropic upstream |  | `src/bb-0.50-plugins.json` |
+| Antigravity | *same as English* | thread-detail (antigravity) | `src/wave2-07.json` |
+| Antigravity (agy): Loading models... | Antigravity (agy): Загрузка моделей... |  | `src/wave6.json` |
+| Antigravity provider | Провайдер Antigravity |  | `src/wave6.json` |
+| Antigravity provider settings | Настройки провайдера Antigravity |  | `src/wave6.json` |
+| Any time | В любое время | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Anyone on this network can use bb; only add it on a network you trust. | Любой в этой сети сможет пользоваться bb. Добавляй этот маршрут только в доверенной сети. | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Anything can kick off work. | Работу может запустить что угодно. |  | `src/wave2-04.json` |
+| Anything need me? | Нужна моя помощь? |  | `src/wave2-04.json` |
+| Apex origin, e.g. https://getbb.app | Корневой origin, например https://getbb.app | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
+| API format | Формат API |  | `src/pi-gateways.json` |
+| API key | Ключ API | plugin plugin-api-docs (text) | `src/pi-gateways.json` |
+| App | Приложение |  | `src/bb-0.50-plugins.json` |
+| App links | Ссылки приложений | SettingsView, thread-detail (label, title) | `src/wave5.json` |
+| App links: | Ссылки приложений: |  | `src/wave5.json` |
+| App surface | Поверхность приложения |  | `src/wave2-02.json` |
+| Appearance | Внешний вид | SettingsView, index, plugin theme-preview (text, label, title) | `src/batch1.json` |
+| Applies edits inside the workspace automatically. Anything beyond the workspace asks you first. | Применяет правки внутри рабочего пространства автоматически. Для действий вне его спрашивает подтверждение. | plugin-frontend (description) | `src/wave6.json` |
+| Applies to file diffs in threads, the diff panel, and plugin views. | Применяется к диффам файлов в тредах, панели диффов и представлениях плагинов. |  | `src/wave2-04.json` |
+| applyPromo | *same as English* |  | `src/wave2-11.json` |
+| Approval needed | Нужно подтверждение | thread-detail (label) | `src/bb-0.50.json` |
+| Approvals in Full Access | Одобрения в Full Access | plugin provider-claude-code (label) | `src/wave5.json` |
+| Approve for me | Одобряй за меня | plugin-frontend, plugin tasks (auto, label) | `src/wave5.json` |
+| Approve plan | Одобрить план | thread-detail (text) | `src/wave2-02.json` |
+| Approve this bb on getbb.app. You sign in with GitHub there. | Подтверди этот bb на getbb.app. Там вход выполняется через GitHub. | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
+| Approve this machine | Одобри эту машину | plugin tailscale (title) | `src/bb-0.51.json` |
+| Approved | Одобрено |  | `src/wave2-07.json` |
+| April | Апрель |  | `src/bb-0.50-plugins.json` |
+| Archive | В архив | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `core.json` |
+| Archive inactive threads | Архивировать неактивные треды | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.50-plugins.json` |
+| Archive or delete inactive threads across all projects. Changes save automatically. | Архивируй или удаляй неактивные треды во всех проектах. Изменения сохраняются автоматически. |  | `src/bb-0.50-plugins.json` |
+| Archive the existing bb data at | Перенести в архив существующие данные bb в | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Archive the focused thread. | Отправить тред в фокусе в архив. | index (text) | `src/wave2-02.json` |
+| Archive thread | В архив | index (text) | `src/wave2-01.json` |
+| Archive thread? | Перенести тред в архив? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.50.json` |
+| Archive worktree | Рабочее дерево в архив |  | `core.json` |
+| Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically. | Архивировать, переносить в холодное хранилище или удалять неактивные треды во всех проектах. Изменения сохраняются автоматически. | plugin storage-retention (description) | `src/bb-0.51.json` |
+| Archived | В архиве | SettingsSidebar, SettingsView, ThreadInfoEntries +3 (text, label) | `core.json` |
+| Archived 1 thread | 1 тред перемещён в архив |  | `src/wave2-07.json` |
+| Archived days before moving to cold storage, or never | Дней в архиве до переноса в холодное хранилище (never — не переносить) | plugin storage-retention (description) | `src/bb-0.51.json` |
+| Archived thread | Тред в архиве | plugin-frontend (aria-label) | `src/bb-0.50.json` |
+| Archived thread files deleted | Файлы тредов из архива удалены | plugin storage-retention (archivedFileCleanup) | `src/bb-0.50-plugins.json` |
+| Archived threads | Архив тредов | SettingsView, index, plugin storage-retention (text, label, title) | `src/batch1.json` |
+| Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history. | Архивные треды, перенесённые из базы данных bb в файлы. Восстановленный тред возвращается в архив со всей историей. | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Archived threads settings | Настройки архивных тредов |  | `src/wave6.json` |
+| Archived threads unavailable | Треды из архива недоступны | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Archived-file cleanup started in the background. | Очистка файлов из архива запущена в фоне. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Archiving environment... | Перемещение окружения в архив... |  | `src/batch2.json` |
+| Arrow down | Стрелка вниз | ThreadTerminalView (label) | `src/bb-0.50.json` |
+| Arrow left | Стрелка влево | ThreadTerminalView (label) | `src/bb-0.50.json` |
+| Arrow right | Стрелка вправо | ThreadTerminalView (label) | `src/bb-0.50.json` |
+| Arrow up | Стрелка вверх | ThreadTerminalView (label) | `src/bb-0.50.json` |
+| as they happen, and editing a note's heading no longer renames its file. | по мере появления, а правка заголовка заметки больше не переименовывает её файл. |  | `src/wave5.json` |
+| Ask a follow-up | Задать уточняющий вопрос | thread-detail (text) | `src/wave3.json` |
+| Ask anything. | Спроси о чём угодно. | plugin-frontend (text) | `core.json` |
+| Ask anything. @ to mention files or folders | Спроси о чем угодно. Введи @ для упоминания файлов или папок |  | `src/wave2-07.json` |
+| Ask anything. @ to mention files, folders, or sections | Спроси о чём угодно. @ — упомянуть файлы, папки или разделы | plugin-frontend, plugin composer, plugin plugin-api-docs (text) | `core.json` |
+| Ask before archiving a thread with unarchived child threads. | Спрашивать перед архивированием треда с незаархивированными дочерними тредами. | SettingsView (description) | `src/wave5.json` |
+| Ask before quitting | Спрашивать перед выходом | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51.json` |
+| Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | Спрашивать, если выход из приложения для ПК остановит агентов, работающих на сервере bb этого компьютера. Показывается, только пока это окно использует этот сервер. | SettingsView (description) | `src/bb-0.51.json` |
+| Ask for a follow-up. @ to mention files, folders, sections, or threads | Задай уточняющий вопрос. @ — упомянуть файлы, папки, разделы или треды | thread-detail (text) | `core.json` |
+| Ask for changes | Попросить изменения | plugin docs (label) | `src/bb-0.50-plugins.json` |
+| Ask User Question | Вопрос пользователю | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
+| Ask User Question plugin details | Сведения о плагине «Вопрос пользователю» |  | `src/wave2-01.json` |
+| Ask which skill or flow fits your situation. A router over the skills in this repo. | Спроси, какой навык или сценарий подходит для твоей ситуации. Это маршрутизатор по навыкам в этом репозитории. |  | `src/wave2-04.json` |
+| Asked | Спросил | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50.json` |
+| Asked a question | Задан вопрос | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-plugins.json` |
+| Asking a question | Задаёт вопрос | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.50-plugins.json` |
+| Asks once for a GitHub star after you have sent a few prompts. | Спрашивает один раз о звезде на GitHub после нескольких отправленных промптов. | marketplace, plugin github-star (description, manifest.description) | `src/wave6.json` |
+| Assign parent thread | Назначить родительский тред | ThreadInfoEntries (mobileTitle) | `src/batch2.json` |
+| Assign to me | Назначить на меня | plugin github (text) | `src/bb-0.50-plugins.json` |
+| assigned to | назначено | thread-detail (assign) | `src/wave2-11.json` |
+| assigned to you | назначено тебе |  | `src/wave6.json` |
+| Assignee | Исполнитель | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Assignees | Исполнители | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Assistant | Ассистент | thread-detail (text) | `src/bb-0.50.json` |
+| Assistant messages | Сообщения ассистента |  | `src/wave6.json` |
+| At | В |  | `src/bb-0.50-plugins.json` |
+| At least 3 characters. | Не менее 3 символов. |  | `src/wave2-07.json` |
+| At most 30 characters. | Не более 30 символов. |  | `src/wave2-07.json` |
+| atomWithStorage | *kept in English on purpose* |  | `src/wave2-01.json` |
+| Attach file | Прикрепить файл | plugin tasks (aria-label, title) | `src/bb-0.50-plugins.json` |
+| Attach files | Прикрепить файлы | plugin composer, plugin plugin-api-docs, plugin tasks (aria-label, text, title) | `src/batch2.json` |
+| Attach HEAD to a branch in this checkout to create or switch branches here. | Привяжи HEAD к ветке в этой рабочей копии, чтобы создавать ветки или переключаться на них здесь. | plugin environment-project-checkout (guidance) | `src/bb-0.50-plugins.json` |
+| Attached image | Прикреплённое изображение | plugin composer, thread-detail (imageAlt, text) | `src/wave2-04.json` |
+| Attached image preview | Превью прикреплённого изображения |  | `core.json` |
+| Attached media preview | Предпросмотр прикреплённого медиа | plugin composer, thread-detail (title) | `src/wave6.json` |
+| Attachment | Вложение | index, thread-detail (text) | `src/bb-0.50.json` |
+| Attachment counts and starting or working agent threads of top-level tasks, in one project or all projects. Tasks with neither are omitted. | Число вложений и запускающиеся или работающие треды агентов у задач верхнего уровня, в одном проекте или во всех. Задачи без того и другого не выводятся. | plugin tasks (experimental\_description) | `src/bb-0.50-plugins.json` |
+| Attachment only (1 file) | Только вложение (1 файл) | thread-detail (text) | `src/bb-0.50.json` |
+| Attachment upload failed | Не удалось загрузить вложение | plugin-frontend (fallbackMessage) | `src/wave2-07.json` |
+| Attachments | Вложения | plugin composer (label) | `src/wave5.json` |
+| Attachments could not be moved to the selected project | Не удалось переместить вложения в выбранный проект | plugin-frontend (fallbackMessage) | `src/wave2-07.json` |
+| Audio | Аудио | ToolsView (label) | `src/batch2.json` |
+| August | Август |  | `src/bb-0.50-plugins.json` |
+| August 11, 2026 | 11 августа 2026 года | SettingsView (date) | `src/wave2-04.json` |
+| August 15, 2026 | 15 августа 2026 года | SettingsView (date) | `src/wave2-04.json` |
+| August 19, 2026 | 19 августа 2026 года | SettingsView (date) | `src/wave2-04.json` |
+| August 20, 2026 | 20 августа 2026 г. |  | `src/wave2-07.json` |
+| August 3, 2026 | 3 августа 2026 г. |  | `src/wave2-07.json` |
+| August 4, 2026 | 4 августа 2026 года | SettingsView (date) | `src/wave2-04.json` |
+| August 8, 2026 | 8 августа 2026 года | SettingsView (date) | `src/wave2-04.json` |
+| Authentication completed | Аутентификация завершена | index (title) | `src/batch2.json` |
+| Authentication failed | Ошибка аутентификации | index (message, title) | `src/batch2.json` |
+| Author not found. | Автор не найден. | ToolsView (message) | `src/bb-0.50.json` |
+| Author or run durable BB workflows when the user requests workflow execution or multi-agent orchestration. | Создание и запуск долговременных воркфлоу BB для выполнения процессов или оркестрации нескольких агентов. |  | `src/wave6.json` |
+| Authorization URL copied | URL авторизации скопирован |  | `src/bb-0.50-plugins.json` |
+| Auto | Авто | ThreadInfoEntries, index, plugin-frontend (auto, label, text) | `src/wave6.json` |
+| Auto allows one thread per available processor. | «Авто» разрешает по одному треду на каждый доступный процессор. | plugin concurrency-limit (description) | `src/bb-0.50-plugins.json` |
+| Auto Free | Авто (бесплатно) |  | `src/wave6.json` |
+| Auto-merge | Автослияние | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Auto-merge on | Автослияние включено | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Autocompact buffer | Буфер автосжатия |  | `src/wave6.json` |
+| Automatic | Автоматически | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/batch1.json` |
+| Automatic (Markdown PRO) | Авто (Markdown PRO) |  | `src/wave5.json` |
+| Automatic (Markdown) | Авто (Markdown) |  | `core.json` |
+| Automatic (PDF viewer) | Авто (просмотр PDF) |  | `src/wave5.json` |
+| Automatic GH\_TOKEN | Автоматический GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
+| Automatic GH\_TOKEN value | Значение автоматического GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
+| Automatic retention | Автоматическое хранение | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| Automatic updates, steadier turns, and a faster app | Автоматические обновления, более стабильные ходы и более быстрое приложение | SettingsView (headline) | `src/bb-0.50.json` |
+| Automatic variable name | Имя автоматической переменной | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
+| Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently. | Автоматически копировать выделенный текст терминала и показывать уведомление. Не влияет на текст в других частях приложения. Вставка средней кнопкой в Linux использует первичное выделение независимо. | SettingsView (description) | `src/wave5.json` |
+| Automatically import my projects | Автоматически импортировать мои проекты |  | `src/batch2.json` |
+| Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice. | Автоматически использовать подходящие плагины или выбрать просмотрщик для каждого типа файлов. Кликни правой кнопкой по ссылке на файл для разового выбора. | PluginChoiceSettings (description) | `src/wave3.json` |
+| Automation | Автоматизация | thread-detail (text, sourceName) | `src/batch2.json` |
+| Automation deleted | Автоматизация удалена |  | `src/bb-0.50-plugins.json` |
+| Automation name | Название автоматизации |  | `src/bb-0.50-plugins.json` |
+| Automation prompt | Промпт автоматизации |  | `src/bb-0.50-plugins.json` |
+| Automation route required | Нужен маршрут автоматизации |  | `src/bb-0.50-plugins.json` |
+| Automation targets aren’t protected on their own, so pin the ones you want to keep. | Цели автоматизаций сами по себе не защищены, поэтому закрепи те, которые хочешь сохранить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Automation updated | Автоматизация обновлена |  | `src/bb-0.50-plugins.json` |
+| Automations | Автоматизации | index, marketplace, plugin automations +1 (anchor, text, displayName +3) | `core.json` |
+| Automations panel options | Параметры панели автоматизаций |  | `src/wave2-07.json` |
+| Automations plugin details | Сведения о плагине «Автоматизации» |  | `src/wave2-01.json` |
+| Available | Доступно | ToolsView, plugin workflows (text) | `src/batch2.json` |
+| Available on demand | Доступно по запросу | thread-detail (text) | `src/wave6.json` |
+| Available through TestFlight | Доступно через TestFlight | SettingsView (description) | `src/bb-0.50.json` |
+| Awaiting cleanup | Ожидает очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Back | Назад | OnboardingFlow, plugin-frontend, plugin ask-user-question +5 (text) | `src/batch2.json` |
+| Back (Esc) | Назад (Esc) | plugin tasks (aria-label) | `src/wave5.json` |
+| Back to active child threads | Назад к активным дочерним тредам | thread-detail (aria-label) | `src/bb-0.50.json` |
+| Back to app | Назад в приложение | index (label, text) | `core.json` |
+| Background activity | Фоновая активность | thread-detail (text) | `src/wave2-07.json` |
+| Background agent | Фоновый агент | thread-detail (label) | `src/batch2.json` |
+| Background agent failed: | Фоновый агент завершился с ошибкой: | thread-detail (text) | `src/wave2-04.json` |
+| Background agent finished | Фоновый агент завершил работу | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Background agent interrupted: | Работа фонового агента прервана: | thread-detail (text) | `src/wave2-04.json` |
+| Background agent running | Работает фоновый агент | plugin-frontend (background-agent) | `src/bb-0.50.json` |
+| Background agents | Фоновые агенты | thread-detail (text) | `src/wave2-07.json` |
+| Background command | Фоновая команда | thread-detail (label) | `src/batch2.json` |
+| Background command failed: | Фоновая команда завершилась с ошибкой: | thread-detail (text) | `src/wave2-04.json` |
+| Background command finished | Фоновая команда завершилась | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
+| Background command interrupted: | Выполнение фоновой команды прервано: | thread-detail (text) | `src/wave2-04.json` |
+| Background command running | Фоновая команда выполняется | plugin-frontend (background-command) | `src/wave5.json` |
+| Background commands | Фоновые команды | thread-detail (text) | `src/wave2-02.json` |
+| Background database checkpoints | Фоновые контрольные точки базы данных |  | `src/bb-0.50.json` |
+| Background service | Фоновый сервис | ToolsView (label) | `src/wave2-04.json` |
+| Background services | Фоновые службы | ToolsView (aria-label, label) | `src/batch1.json` |
+| Background work running | Выполняется фоновая работа |  | `src/wave2-01.json` |
+| Backlog | Бэклог | plugin tasks (backlog) | `src/wave6.json` |
+| Backward | Назад | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Balanced light and dark (Schoonover palette) | Сбалансированные светлая и тёмная (палитра Schoonover) | index (description) | `src/bb-0.50.json` |
+| Base branch | Базовая ветка | plugin tasks (aria-label, label) | `src/bb-0.50-plugins.json` |
+| Base branch selection is unavailable right now. | Выбор базовой ветки сейчас недоступен. |  | `src/wave2-07.json` |
+| Bash was denied automatically | Bash был автоматически отклонён |  | `src/wave6.json` |
+| BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/wave2-02.json` |
+| bb (built-in) | bb (встроенный) |  | `src/batch2.json` |
+| bb account login | Вход в аккаунт bb | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
+| BB actions | Действия BB |  | `core.json` |
+| bb advisor | советник bb |  | `src/wave2-11.json` |
+| BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB спрашивает перед открытием ссылок вроде linear:// в другом приложении. Разрешения хранятся на этом устройстве и не синхронизируются. | SettingsView (description) | `src/bb-0.50.json` |
+| bb can control, customize, and automate itself, laying the groundwork for your own software factory. | bb может управлять собой, настраивать и автоматизировать себя, создавая основу для твоей собственной фабрики ПО. |  | `src/wave2-11.json` |
+| BB CLI skill | Навык BB CLI | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
+| bb CLI skills | Навыки bb CLI | thread-detail (title) | `src/wave2-07.json` |
+| bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with \`bb ai off\`. Choose which tasks use it with \`bb settings ai-services set\`. | bb cloud пишет названия тредов и сообщения коммитов и расшифровывает голосовой ввод для аккаунтов bb с выполненным входом. Он включён по умолчанию; выключить можно командой \`bb ai off\`. Какие задачи его используют, выбирается через \`bb settings ai-services set\`. | plugin bb-ai (description) | `src/bb-0.50-plugins.json` |
+| BB Community | Сообщество BB |  | `core.json` |
+| bb connect | *kept in English on purpose* | marketplace, plugin connect, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave2-04.json` |
+| bb connect is on | bb connect включён |  | `src/bb-0.50-plugins.json` |
+| bb connect is reconnecting… | bb connect переподключается… |  | `src/bb-0.50-plugins.json` |
+| bb connect is starting… | bb connect запускается… |  | `src/bb-0.50-plugins.json` |
+| bb couldn't reconnect. Try again in a moment. | bb не удалось переподключиться. Попробуй снова через минуту. | BrowserTabDeck (body) | `src/bb-0.50.json` |
+| bb couldn't scan this computer for git repos. | bb не удалось просканировать этот компьютер в поисках git-репозиториев. | OnboardingFlow (message) | `src/bb-0.50.json` |
+| bb couldn’t activate | bb не удалось активировать | ToolsView (text) | `src/bb-0.50.json` |
+| bb daemon | Демон bb |  | `src/batch4.json` |
+| BB development | Разработка BB | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
+| BB development storage | Хранилище разработки BB | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| bb finds your tools: | bb находит твои инструменты: |  | `src/wave5.json` |
+| bb hit an error and stopped | bb столкнулся с ошибкой и остановился | index (text) | `src/batch4.json` |
+| bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb — инструмент для разработчиков. Он не предназначен для детей младше 13 лет, и мы сознательно не собираем их данные. |  | `src/wave2-11.json` |
+| bb is free and open source (MIT) | bb бесплатен и имеет открытый исходный код (MIT) |  | `src/wave2-11.json` |
+| BB is retrying the cleanup | BB повторяет очистку | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| bb kept running the version it had before. | bb продолжил работать на прежней версии. | index (text) | `src/bb-0.50.json` |
+| bb notifications are working | Уведомления bb работают | plugin push-notifications (title) | `src/bb-0.50-plugins.json` |
+| BB Official | *same as English* | OnboardingFlow, ToolsView, marketplace +2 (text, displayName, label +1) | `core.json` |
+| BB preview | Предпросмотр BB | ExperimentalFileLinkMenu (text) | `src/batch2.json` |
+| bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs plugin code. | bb читает каталоги плагинов из этих маркетплейсов. Добавление проверяет и кэширует каталог, но не устанавливает код плагина. |  | `core.json` |
+| bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb считывает каталоги плагинов из этих маркетплейсов. При добавлении маркетплейса его каталог проверяется и кэшируется; код плагинов при этом никогда не устанавливается, не обновляется и не запускается. | SettingsView (description) | `src/wave2-11.json` |
+| bb ru | *same as English* |  | `src/wave2-11.json` |
+| bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb работает на твоих машинах. Твои промпты, код и файлы отправляются на запущенный тобой сервер bb, а оттуда — выбранному тобой провайдеру ИИ. К нам они не поступают. |  | `src/wave2-11.json` |
+| bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb сохранил сопряжение, но getbb.app ещё не вернул твой аккаунт. bb продолжает попытки. | plugin bb-account (profile\_unavailable) | `src/bb-0.50-plugins.json` |
+| bb sidebar grouped by machine, with threads running on two computers | Боковая панель bb с группировкой по машинам и тредами на двух компьютерах |  | `src/wave2-07.json` |
+| bb spawn "fix CI on main" | *same as English* |  | `src/wave2-11.json` |
+| bb spawns and manages a worker thread for each provider | bb запускает рабочий тред для каждого провайдера и управляет им |  | `src/wave2-07.json` |
+| bb status --json | *same as English* |  | `src/wave2-11.json` |
+| bb tasks | *same as English* |  | `src/wave2-11.json` |
+| BB Team | *kept in English on purpose* |  | `src/wave2-02.json` |
+| bb update | Обновление bb | index (aria-label) | `src/bb-0.50.json` |
+| bb update available | Доступно обновление bb |  | `src/wave5.json` |
+| bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents. | bb следит только за просматриваемыми тредами вместо файлов каждого треда, так что файловое наблюдение macOS остаётся тихим на машинах со множеством агентов. |  | `src/wave5.json` |
+| BB worktrees | Рабочие деревья BB | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | Рабочие деревья BB — это управляемые рабочие копии, которые отслеживает BB. Другие рабочие деревья добавлены в те же репозитории вне BB, например агентами через git worktree add. Проекты с источником здесь учитываются, даже если у них нет рабочих деревьев. Эти счётчики не включают файлы тредов. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
+| bb · project | bb · проект | ToolsView (bb-project) | `src/bb-0.50.json` |
+| bb · user | bb · пользователь | ToolsView (bb-user) | `src/bb-0.50.json` |
+| bb — | *same as English* | ToolsView (frameTitlePrefix) | `src/wave2-11.json` |
+| bb's code block. | Блок кода bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| bb's composer: rich text, @-mentions, slash commands, voice and attachments. | Поле ввода bb: форматированный текст, @-упоминания, слэш-команды, голос и вложения. | plugin composer (description) | `src/bb-0.50-plugins.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Поле ввода bb: поле промпта с rich-текстом, @-упоминаниями, слэш-командами, голосом и вложениями. | marketplace, plugin composer (description, manifest.description) | `src/wave5.json` |
+| bb's file preview. | Предпросмотр файлов bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | Навигация в боковой панели bb: раскладки «Полоса» и «Верхний список» для нового треда, плагинов, навыков, автоматизаций и панелей плагинов. | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Список тредов в боковой панели bb: закреплённые треды, свои разделы, проекты, машины и вложенные треды. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Become an early adopter | Стать ранним последователем | SettingsView (text) | `src/wave5.json` |
+| Before you move | Перед переносом | MachineRenameDialog (heading) | `src/bb-0.50.json` |
+| Behind | Позади |  | `src/bb-0.50-plugins.json` |
+| Beta | Бета |  | `src/wave2-07.json` |
+| Beta: also reach this bb at https://\<label\>.next.\<your bb account's domain\> through bb's Fly gate, next to bb connect. | Бета: доступ к этому bb также по адресу https://\<label\>.next.\<домен твоего аккаунта bb\> через шлюз Fly в bb, рядом с bb connect. |  | `src/bb-0.50-plugins.json` |
+| Binary file. | Двоичный файл. |  | `src/wave2-02.json` |
+| block.kind === "list" ? ( | *kept in English on purpose* |  | `src/wave2-07.json` |
+| block.kind === "paragraph" ? ( | *same as English* |  | `src/wave2-11.json` |
+| Blocked | Заблокирован | SettingsView (text) | `src/wave2-04.json` |
+| Blocked by a plugin | Заблокировано плагином | index (title) | `src/bb-0.50.json` |
+| Blocked by hooks | Заблокировано хуками |  | `src/wave6.json` |
+| Blocked by rules | Заблокировано правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Blog | Блог |  | `src/wave2-01.json` |
+| Blog — bb | Блог — bb |  | `src/wave2-02.json` |
+| Blue | Синий | SettingsView, plugin tasks (blue, label) | `core.json` |
+| Board | Доска | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Bold | Жирный | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| boolean, ): ResolvedReplacement | *same as English* |  | `src/wave2-11.json` |
+| boolean; const PluginThreadPanelNavigationContext = createContext | *same as English* |  | `src/wave2-11.json` |
+| boolean; selectedThreadId?: string; status: ConnectionAwareQueryStatus; threads: ThreadListEntry\[\]; threadsSection: Omit | *kept in English on purpose* |  | `src/wave2-07.json` |
+| boolean; state: AssistantStreamProjectionState; visibleKeys: Set | *same as English* |  | `src/wave2-11.json` |
+| boolean; type MarkdownAnchorEvent = ReactMouseEvent | *same as English* |  | `src/wave2-11.json` |
+| Branch | Ветка | plugin-frontend, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `core.json` |
+| Branch changes are unavailable because this checkout could not be inspected. | Изменения ветки недоступны: не удалось проверить эту рабочую копию. | plugin environment-project-checkout (guidance) | `src/bb-0.50-plugins.json` |
+| Branch checkout is unavailable right now. | Переключение ветки сейчас недоступно. |  | `src/wave2-07.json` |
+| Branch from: | Ветка-источник: | plugin-frontend, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/batch2.json` |
+| Branch from: default | Ветка-источник: по умолчанию |  | `src/wave2-01.json` |
+| Branch has diverged. | Ветка разошлась. |  | `src/wave2-04.json` |
+| Branch is behind its merge base. | Ветка отстаёт от базы слияния. |  | `src/wave2-04.json` |
+| Branch name copied | Имя ветки скопировано | plugin git, thread-detail (copySuccessMessage) | `src/wave2-07.json` |
+| Branch names follow the title. | Названия веток следуют за названием треда. | SettingsView (hint) | `src/bb-0.50.json` |
+| Branch selection is unavailable right now. | Выбор ветки сейчас недоступен. |  | `src/wave2-07.json` |
+| Branches | Ветки | plugin-frontend, plugin git (label, text) | `src/bb-0.50.json` |
+| Breadcrumb | Навигация | index (aria-label) | `src/batch1.json` |
+| Brian Lovin | *kept in English on purpose* |  | `src/wave2-04.json` |
+| Bring a thread in cold storage back into bb | Вернуть тред из холодного хранилища в bb | plugin storage-retention (summary) | `src/bb-0.51.json` |
+| Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in. | Перенести сессии с выполненным входом из браузера на этой машине в браузер BB, чтобы превью и вкладки агентов открывались уже авторизованными. | SettingsView (description) | `src/bb-0.50.json` |
+| Bring this machine online to change its folder. | Подключи эту машину к сети, чтобы сменить её папку. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
+| Browse | Обзор | index, plugin automations, root-compose (text, label, title) | `src/batch2.json` |
+| Browse GitHub issues and pull requests in BB, then send them to agents. | Просматривай issues и пул-реквесты GitHub в BB и отправляй их агентам. | marketplace, plugin github (description, manifest.description) | `src/wave2-02.json` |
+| Browse plugins | Каталог плагинов | ToolsView, index (text, label) | `core.json` |
+| Browse skills | Каталог навыков | index (label) | `core.json` |
+| Browse the bb plugin API as an annotated map of the product. | Просматривай API плагинов bb как аннотированную карту продукта. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Browse, open, preview, or edit files and document vaults. | Просматривай, открывай, смотри и редактируй файлы и хранилища документов. | index, marketplace (description) | `src/bb-0.50.json` |
+| Browser | Браузер | index, plugin plugin-api-docs, thread-and-compose (text, label) | `src/wave2-01.json` |
+| Browser annotations | Аннотации браузера | plugin agent-annotations (label) | `src/bb-0.50-plugins.json` |
+| Browser Automation | Автоматизация браузера | marketplace, plugin browser-automation, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
+| Browser extensions — experimental. | Расширения браузера — экспериментально. |  | `src/wave6.json` |
+| Browser navigation | Навигация в браузере | BrowserTabDeck (aria-label) | `src/batch1.json` |
+| Browser preview | Превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
+| Browser tabs need the desktop app | Для вкладок браузера нужно приложение для ПК | BrowserTabDeck (text, title) | `src/batch2.json` |
+| Browser tools | Инструменты браузера |  | `src/wave6.json` |
+| Browsers | Браузеры | SettingsView (title) | `src/bb-0.50.json` |
+| browserTabs.length === 0 ? null : ( | *same as English* |  | `src/wave2-12.json` |
+| Bug fixes | Исправления ошибок |  | `src/wave5.json` |
+| Build a tasks plugin | Создать плагин задач |  | `src/wave2-04.json` |
+| Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | Строй и уточняй доменную модель проекта. Используй при обсуждении терминологии кодовой базы, написании или правке CONTEXT.md, а также фиксации или правке ADR. |  | `src/wave2-02.json` |
+| buildDiffFileTarget(target, mergeBaseRef), \[target, mergeBaseRef\], ); return useMemo | *same as English* |  | `src/wave2-12.json` |
+| buildMessageDirectiveRegistry(messageDirectiveSlots), \[messageDirectiveSlots\], ); const resolveSegmentLinkHref = useMemo | *same as English* |  | `src/wave2-12.json` |
+| buildQueuedMessagePreviewText(queuedMessage.content), \[queuedMessage.content\], ); return ( | *same as English* |  | `src/wave2-12.json` |
+| buildRenderedFileChange(change), \[change\], ); const renderablePatch = renderedChange.renderablePatch; const cardPresentation = useMemo | *same as English* |  | `src/wave2-12.json` |
+| Built an empty-cart fixture | Собрана фикстура пустой корзины |  | `src/wave3.json` |
+| Built in | Встроенный | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.50.json` |
+| Built-in | Встроенный | ToolsView (bb-builtin) | `src/bb-0.50.json` |
+| built-in | встроенный |  | `src/pi-gateways.json` |
+| Built-in preview | Встроенный предпросмотр | PluginChoiceSettings (title) | `src/wave2-07.json` |
+| Built-in sections (pinned, threads) that are collapsed. | Свёрнутые встроенные разделы (закреплённые, треды). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Built-in skill | Встроенный навык | ToolsView (text) | `src/wave2-07.json` |
+| Built-in updater | Встроенный механизм обновления | SettingsView (text) | `src/bb-0.50.json` |
+| Bulk plugin update actions | Массовые действия с обновлениями плагинов | SettingsView (aria-label) | `src/bb-0.50.json` |
+| Bulk update actions | Действия массового обновления | SettingsView (aria-label) | `core.json` |
+| BULK\_RETRY\_THRESHOLD ? ( | *kept in English on purpose* |  | `src/wave2-07.json` |
+| Bullet list | Маркированный список | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Bundled with plugin | Поставляется с плагином | ToolsView (text) | `src/wave2-07.json` |
+| By environment | По окружению | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| By machine | По машинам | plugin thread-list (label) | `src/batch1.json` |
+| By project | По проектам | plugin thread-list (label) | `src/batch1.json` |
+| By read status | По статусу прочтения | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| By: | Автор: |  | `core.json` |
+| Bypass Permissions | Обход разрешений |  | `src/wave6.json` |
+| Cache hits | Попадания в кеш | plugin workflows (text) | `src/bb-0.50-plugins.json` |
+| Cache the result for a few seconds, then refetch. | Кэшировать результат несколько секунд, затем запросить заново. |  | `src/wave2-04.json` |
+| Calendar | Календарь |  | `src/bb-0.50-plugins.json` |
+| Calm, configurable sounds for AI turns and attention events. | Спокойные настраиваемые звуки для ходов агента и событий, требующих внимания. |  | `core.json` |
+| Can draw the sidebar navigation; configured in Appearance. | Может рисовать навигацию в боковой панели; настраивается во «Внешнем виде». | ToolsView (text) | `src/bb-0.50-plugins.json` |
+| Can replace the sidebar thread list; configured in Appearance. | Может заменять список тредов боковой панели; настраивается во «Внешнем виде». | ToolsView (text) | `src/wave2-07.json` |
+| Can replace the thread composer; configured in Appearance. | Может заменять поле ввода треда; настраивается во «Внешнем виде». | ToolsView (text) | `src/bb-0.50-plugins.json` |
+| can't be null at the call site. | не может быть null в точке вызова. |  | `src/wave2-12.json` |
+| Can't open this mic. Choose another. | Не удаётся открыть этот микрофон. Выбери другой. | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| Can't reach the gate | Нет связи со шлюзом |  | `src/bb-0.50-plugins.json` |
+| Can't reach this tab | Не удаётся открыть эту вкладку | BrowserTabDeck (title) | `src/bb-0.50.json` |
+| Cancel | Отмена | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +27 (text, label, tooltip) | `core.json` |
+| Cancel fork | Отменить форк |  | `src/batch1.json` |
+| Cancel move | Отменить перенос | ServerMoveOverlayView (text) | `src/bb-0.50.json` |
+| Cancel new folder | Отменить создание папки | RemotePathBrowser (aria-label) | `src/batch1.json` |
+| Cancel question | Отменить вопрос | index (text) | `src/wave5.json` |
+| Cancel recording | Отменить запись | plugin-frontend (aria-label, text) | `src/wave2-01.json` |
+| Cancel transcription | Отменить транскрипцию | plugin-frontend (aria-label, text) | `src/wave2-01.json` |
+| Canceled | Отменено | plugin tasks (canceled) | `src/bb-0.50-plugins.json` |
+| Cancelled | Отменено | plugin-frontend, plugin workflows (label, text) | `src/bb-0.50.json` |
+| Cancelling installation… | Отмена установки… | index (text) | `src/bb-0.50.json` |
+| Cancelling the timer on unmount so there's no leak. | Отменяю таймер при размонтировании, чтобы не было утечки. |  | `src/wave2-04.json` |
+| Cancelling… | Отмена… | ServerMoveOverlayView, ToolsView (cancelling, text) | `src/bb-0.50.json` |
+| candidate.chrome.pluginId === content.pluginId \&\& candidate.chrome.path === content.panelPath, ); const panel = panelEntry?.panel ?? undefined; const panelChrome = panelEntry?.chrome; const body = ( | *same as English* |  | `src/wave2-12.json` |
+| candidate.id === providerId, ); const ProviderIcon = getProviderIconInfo( providerId, providerInfo ?? null, )?.icon; return ( | *same as English* |  | `src/wave2-12.json` |
+| Cannot build timeline bounds from an empty message list | Невозможно построить границы ленты из пустого списка сообщений |  | `src/wave2-07.json` |
+| Cannot derive summary message bounds from no messages | Невозможно сформировать границы сводного сообщения без сообщений |  | `src/wave2-07.json` |
+| Cannot summarize an empty timeline activity run | Невозможно сформировать сводку для пустого запуска активности в ленте | thread-detail (text) | `src/wave2-07.json` |
+| Canvas 2D context unavailable | Контекст Canvas 2D недоступен | index (text) | `src/wave2-07.json` |
+| Capabilities | Возможности | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/batch1.json` |
+| Captions | Субтитры | ToolsView (label) | `src/batch2.json` |
+| captions and music added | субтитры и музыка добавлены | ToolsView (text) | `src/batch4.json` |
+| Category | Категория | ToolsView, plugin storage-retention (text, label) | `src/batch2.json` |
+| Change | Изменить |  | `src/pi-gateways.json` |
+| Change folder | Сменить папку | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.50.json` |
+| Change routes | Изменить маршруты | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Change send time | Изменить время отправки | QueuedMessagesList (text) | `src/bb-0.50.json` |
+| Change status | Изменить статус | plugin tasks (mobileTitle) | `src/bb-0.50-plugins.json` |
+| Change status, currently Backlog | Изменить статус, сейчас: Бэклог |  | `src/wave6.json` |
+| Change status, currently Canceled | Изменить статус, сейчас: Отменено |  | `src/wave6.json` |
+| Change status, currently Done | Изменить статус, сейчас: Готово |  | `src/wave6.json` |
+| Change status, currently In Progress | Изменить статус, сейчас: В работе |  | `src/wave6.json` |
+| Change status, currently In Review | Изменить статус, сейчас: На ревью |  | `src/wave6.json` |
+| Change status, currently Todo | Изменить статус, сейчас: К выполнению |  | `src/wave6.json` |
+| Change status… | Изменить статус… | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Change what people see or do inside an open thread. | Меняй то, что видно и что можно делать внутри открытого треда. | index, marketplace (description) | `src/bb-0.50.json` |
+| Changed files | Изменённые файлы | plugin git, plugin plugin-api-docs (anchor, text, title) | `src/wave5.json` |
+| Changed files with per-file line counts for one environment and target, with patches for small files. | Изменённые файлы с числом строк по каждому файлу для одного окружения и цели, с патчами для небольших файлов. | thread-detail (experimental\_description) | `src/bb-0.50.json` |
+| Changelog | Журнал изменений | SettingsView (text) | `src/wave2-02.json` |
+| Changelog preview | Предпросмотр журнала изменений |  | `src/wave2-04.json` |
+| Changelog — bb | Журнал изменений — bb |  | `src/wave2-07.json` |
+| CHANGELOG.md | *same as English* |  | `src/wave2-07.json` |
+| Changes | Изменения | plugin git, plugin plugin-api-docs (text, label) | `src/wave2-01.json` |
+| Changes requested | Запрошены изменения | plugin github-pr-status (text) | `src/wave2-04.json` |
+| changes requested | запрошены изменения | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Changes stay on this device. | Изменения остаются на этом устройстве. | index (fallbackMessage) | `src/bb-0.50.json` |
+| Changes, pull requests, and related threads show up here. | Здесь появляются изменения, пул-реквесты и связанные треды. | thread-detail (text) | `src/bb-0.50.json` |
+| Changing the AI service failed | Не удалось сменить ИИ-сервис | SettingsView (text) | `src/bb-0.50.json` |
+| Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Настройки каналов применяются к этому серверу bb. Каждому браузеру нужно разрешение. Нажми на уведомление, чтобы открыть его тред. | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
+| Chat with other bb users and follow development on GitHub. | Общайся с другими пользователями bb и следи за разработкой на GitHub. | SettingsView (description) | `core.json` |
+| Chats shown per project | Чатов на проект |  | `src/wave5.json` |
+| Check | Проверить | AddMachineDialog, OnboardingFlow, SettingsView +3 (buttonLabel, completed, text) | `src/bb-0.50.json` |
+| Check address | Проверить адрес | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Check again | Проверить снова | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.50.json` |
+| Check for desktop releases | Проверить релизы приложения для ПК | SettingsView (actionLabel) | `src/bb-0.50.json` |
+| Check for updates | Проверить обновления |  | `src/wave2-02.json` |
+| Check microphone access | Проверить доступ к микрофону | SettingsView (text) | `src/wave5.json` |
+| Check that the destination app is installed. | Проверь, что приложение назначения установлено. | index (description) | `src/bb-0.50.json` |
+| Check the path, then reload. | Проверь путь и перезагрузи. | index (text) | `src/bb-0.50.json` |
+| Checked for blockers | Проверил наличие блокеров |  | `src/wave2-04.json` |
+| Checked just now | Проверено только что |  | `core.json` |
+| Checked Sentry for new events | Проверил новые события в Sentry |  | `src/wave2-04.json` |
+| Checked the other call sites | Проверил остальные места вызова |  | `src/wave2-04.json` |
+| Checking | Проверка | MachineRenameDialog, plugin environment-project-checkout (text, label) | `src/wave2-08.json` |
+| Checking checkout | Проверка переключения | plugin environment-project-checkout (text) | `core.json` |
+| Checking checkout state | Проверка состояния рабочей копии | plugin environment-project-checkout (reason) | `src/wave2-04.json` |
+| Checking for a newer desktop release… | Проверка нового релиза приложения для ПК… | SettingsView (text) | `src/bb-0.50.json` |
+| Checking for plugin updates failed | Не удалось проверить обновления плагинов |  | `src/wave2-08.json` |
+| Checking for updates… | Проверка обновлений… | SettingsView (text, message) | `src/wave2-08.json` |
+| Checking Git support… | Проверка поддержки Git… |  | `src/wave2-04.json` |
+| Checking machine access… | Проверка доступа к машине… | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Checking npm for a newer release… | Проверка нового релиза в npm… | SettingsView (text) | `src/bb-0.50.json` |
+| Checking pending interactions... | Проверка ожидающих взаимодействий... |  | `src/wave2-08.json` |
+| Checking skill source | Проверка источника навыка | ToolsView (message) | `src/wave2-08.json` |
+| Checking target branch | Проверка целевой ветки |  | `src/wave2-08.json` |
+| Checking the address… | Проверка адреса… | plugin tailscale (title) | `src/bb-0.51.json` |
+| Checking the latest release… | Проверка последнего релиза… | SettingsView (text) | `src/bb-0.50.json` |
+| Checking the new address | Проверка нового адреса | index (text) | `src/bb-0.50.json` |
+| Checking the server’s GitHub login… | Проверка входа сервера в GitHub… | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Checking what the folder contains… | Проверка содержимого папки… | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Checking whether branch changes are available… | Проверка, доступны ли изменения ветки… | plugin environment-project-checkout (guidance) | `src/bb-0.50-plugins.json` |
+| Checking… | Проверка… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/batch2.json` |
+| Checklist | Чек-лист | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Checkout | Переключиться | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/batch2.json` |
+| Checkout an existing branch | Переключиться на существующую ветку | plugin environment-project-checkout (title) | `src/wave2-08.json` |
+| Checkout blocked before the first commit | Переключение заблокировано до первого коммита | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout blocked by uncommitted changes | Переключение заблокировано незакоммиченными изменениями | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout blocked by unresolved conflicts | Переключение заблокировано неразрешенными конфликтами | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout blocked while HEAD is detached | Переключение заблокировано при отделенном HEAD | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout cleanup started. | Очистка рабочих копий запущена. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Checkout flow | Оформление заказа | ToolsView (text) | `src/batch2.json` |
+| Checkout no longer exists | Рабочая копия больше не существует | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Checkout state is unavailable | Состояние рабочей копии недоступно | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout: | Рабочая копия: | plugin environment-project-checkout (label, text) | `src/bb-0.50-plugins.json` |
+| Checkouts | Рабочие копии |  | `src/bb-0.50.json` |
+| Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Рабочие копии тредов из архива, которые BB ещё не удалил. BB продолжает попытки и удаляет прерванные, как только в них ничего не выполняется и нет незакоммиченных изменений. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
+| Checks | Проверки | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Проверяет каждый час и перезапускает bb в новой версии, когда ни один тред не выполнялся 15 минут. | SettingsView (description) | `src/bb-0.50.json` |
+| Checks failing | Проверки не пройдены | plugin github-pr-status (label) | `src/wave2-04.json` |
+| checks failing | проверки падают | plugin github-pr-status (failure) | `src/bb-0.50-plugins.json` |
+| Checks hourly | Проверка каждый час | plugin storage-retention (badge) | `src/bb-0.50-plugins.json` |
+| Checks passing | Проверки пройдены | plugin github-pr-status (text) | `src/wave2-04.json` |
+| checks passing | проверки проходят | plugin github-pr-status (success) | `src/bb-0.50-plugins.json` |
+| Checks pending | Проверки выполняются |  | `src/wave2-01.json` |
+| Checks running | Идут проверки | plugin github-pr-status (label) | `src/bb-0.50-plugins.json` |
+| checks running | проверки идут | plugin github-pr-status (pending) | `src/bb-0.50-plugins.json` |
+| Checks unknown | Статус проверок неизвестен | plugin github-pr-status (text) | `src/wave2-04.json` |
+| Chief | Руководитель |  | `src/wave2-04.json` |
+| Chief of staff | Помощник | ToolsView (title) | `core.json` |
+| child thread | дочерний тред | plugin composer (child) | `src/wave5.json` |
+| Child thread notifications | Уведомления дочерних тредов | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
+| Child threads | Дочерние треды | SettingsView, ThreadInfoEntries, thread-detail (ariaLabel, label, title) | `src/batch2.json` |
+| Child threads will be deleted. | Дочерние треды будут удалены. |  | `src/wave2-08.json` |
+| Children | Дети |  | `src/wave2-08.json` |
+| Choose a date. | Выбери дату. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
+| Choose a document to open. | Выбери документ, чтобы открыть. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Choose a folder | Выбрать папку | OnboardingFlow (text) | `src/bb-0.50.json` |
+| Choose a folder. | Выбери папку. | ProjectPathDialog, root-compose (text) | `src/wave2-08.json` |
+| Choose a future time. | Выбери время в будущем. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
+| Choose a new name for | Выбери новое имя для | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Choose a new name for this section. | Выбери новое имя для этого раздела. |  | `src/wave2-04.json` |
+| Choose a project folder. | Выбери папку проекта. | ProjectPathDialog (text) | `src/wave2-08.json` |
+| Choose a provider and sign in below. | Выбери провайдера и войди ниже. | OnboardingFlow (text) | `src/wave6.json` |
+| Choose a real date and time. | Выбери настоящие дату и время. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
+| Choose a thread that is not a child of this thread. | Выбери тред, который не является дочерним для этого треда. | index (body) | `src/wave2-01.json` |
+| Choose a time. | Выбери время. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
+| Choose another app | Выбрать другое приложение | thread-detail (triggerTooltip) | `src/wave2-01.json` |
+| Choose another app to open workspace | Выбрать другое приложение для рабочей области | thread-detail (triggerLabel) | `core.json` |
+| Choose answer 1 | Выбрать вариант 1 |  | `src/wave3.json` |
+| Choose answer 2 | Выбрать вариант 2 |  | `src/wave3.json` |
+| Choose answer 3 | Выбрать вариант 3 |  | `src/wave3.json` |
+| Choose answer 4 | Выбрать вариант 4 |  | `src/wave3.json` |
+| Choose answer 5 | Выбрать вариант 5 |  | `src/wave3.json` |
+| Choose answer 6 | Выбрать вариант 6 |  | `src/wave3.json` |
+| Choose answer 7 | Выбрать вариант 7 |  | `src/wave3.json` |
+| Choose answer 8 | Выбрать вариант 8 |  | `src/wave3.json` |
+| Choose answer 9 | Выбрать вариант 9 |  | `src/wave3.json` |
+| Choose automatic activation, BB's list, or a specific plugin on this device. | Выбери автоматическую активацию, список BB или конкретный плагин на этом устройстве. |  | `src/wave2-04.json` |
+| Choose automatic activation, BB's viewer, or a specific plugin on this device. | Выбери автоматическую активацию, встроенный просмотрщик BB или конкретный плагин на этом устройстве. |  | `src/wave2-04.json` |
+| Choose dispatch preset | Выбрать пресет dispatch | plugin tasks (aria-label) | `src/wave5.json` |
+| Choose each option only once. | Выбери каждый вариант только один раз. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
+| Choose environment | Выбрать окружение | plugin-frontend (compactModeLabel, modeLabel) | `src/bb-0.51.json` |
+| Choose from the offered options. | Выбери из предложенных вариантов. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
+| Choose how code blocks and directives are rendered in Markdown. | Выбери, как отображаются блоки кода и директивы в Markdown. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| Choose how your devices reach this bb server. | Выбери, как твои устройства подключаются к этому серверу bb. |  | `src/wave5.json` |
+| Choose individual Macs below. | Выбери отдельные Mac ниже. | plugin keep-awake (description) | `src/bb-0.50-plugins.json` |
+| Choose local fonts and tune typography independently of your BB theme. | Выбирает локальные шрифты и настраивает типографику независимо от темы BB. |  | `core.json` |
+| Choose local Git repos used in the last 30 days. | Выбери локальные Git-репозитории, которые использовались за последние 30 дней. | index (description) | `src/bb-0.50.json` |
+| Choose models | Выбрать модели |  | `src/pi-gateways.json` |
+| Choose one of the offered options. | Выбери один из предложенных вариантов. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
+| Choose plugin | Выбрать плагин | thread-detail (text) | `src/bb-0.51.json` |
+| Choose pull request merge method | Выбери способ слияния пул-реквеста | plugin github-pr-status (aria-label) | `src/batch1.json` |
+| Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | Выбери сервисы для названий тредов, сообщений коммитов и голосового ввода. «Автоматически» сначала выбирает bb cloud, затем другие доступные сервисы. Выбранный сервис остаётся выбранным. | SettingsView (description) | `src/bb-0.50.json` |
+| Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | Выбери машины, на которые их установить. Каждая получит навыки в \~/.agents/skills и \~/.claude/skills, заменив уже имеющиеся копии. | SettingsView (text) | `src/bb-0.50.json` |
+| Choose visible answer 1 when bb asks a question. | Выбрать видимый вариант ответа 1, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 2 when bb asks a question. | Выбрать видимый вариант ответа 2, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 3 when bb asks a question. | Выбрать видимый вариант ответа 3, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 4 when bb asks a question. | Выбрать видимый вариант ответа 4, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 5 when bb asks a question. | Выбрать видимый вариант ответа 5, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 6 when bb asks a question. | Выбрать видимый вариант ответа 6, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 7 when bb asks a question. | Выбрать видимый вариант ответа 7, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 8 when bb asks a question. | Выбрать видимый вариант ответа 8, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose visible answer 9 when bb asks a question. | Выбрать видимый вариант ответа 9, когда bb задает вопрос. |  | `src/wave3.json` |
+| Choose when this message should send. | Выбери, когда отправить это сообщение. | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
+| Choose when this thread should start. It will use the model and environment selected in the composer. | Выбери, когда этот тред должен начаться. Он будет использовать модель и окружение, выбранные в поле ввода. | plugin scheduled-send (text) | `src/bb-0.50-plugins.json` |
+| Choose which agents you use in BB. Drag to reorder them in provider pickers. | Выбери, каких агентов использовать в BB. Перетаскивай, чтобы менять порядок в переключателях провайдеров. | SettingsView (description) | `src/wave5.json` |
+| Choose which Macs to keep awake. | Выбери, какие Mac не давать усыплять. | plugin keep-awake (description) | `src/bb-0.50-plugins.json` |
+| Choose Yes or No. | Выбери «Да» или «Нет». | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
+| chosen automatically so it cannot clash | выбирается автоматически, чтобы не совпало с чужим |  | `src/pi-gateways.json` |
+| CI failure triage | Разбор падений CI |  | `src/bb-0.50-plugins.json` |
+| CI pass | CI пройден | ToolsView (label) | `src/batch2.json` |
+| CircleCheck | *kept in English on purpose* |  | `src/wave2-08.json` |
+| CircleX | *kept in English on purpose* | thread-detail (text) | `src/wave2-08.json` |
+| Claim your account address first. | Сначала займи адрес аккаунта. |  | `src/wave2-08.json` |
+| Claim your address | Занять адрес |  | `src/wave2-08.json` |
+| clampRange(range, text.length)) .filter((range): range is NonNullable | *same as English* |  | `src/wave2-12.json` |
+| Claude | *same as English* |  | `src/wave2-01.json` |
+| Claude account | Аккаунт Claude | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Claude API key | API-ключ Claude | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Claude Artifacts | *same as English* | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Claude Artifacts setting changed | Изменилась настройка Claude Artifacts | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
+| Claude authorization code | Код авторизации Claude |  | `src/bb-0.50-plugins.json` |
+| Claude Code | *same as English* | plugin account-pool, plugin provider-claude-code (label, title) | `src/wave2-01.json` |
+| Claude Code 1M context setting changed | Изменилась настройка контекста 1M в Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
+| Claude Code and Codex updates available | Доступны обновления Claude Code и Codex |  | `src/wave5.json` |
+| Claude Code and Pi updates available | Доступны обновления Claude Code и Pi |  | `src/wave6.json` |
+| Claude Code could not read this account's plan usage. | Claude Code не смог прочитать расход по тарифу этого аккаунта. | plugin provider-claude-code (message) | `src/bb-0.50-plugins.json` |
+| Claude Code memory | Память Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Claude Code permissions changed | Изменились разрешения Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
+| Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `core.json` |
+| Claude Code provider plugin details | Сведения о плагине «Провайдер Claude Code» |  | `src/wave2-01.json` |
+| Claude Code provider settings | Настройки провайдера Claude Code |  | `src/wave6.json` |
+| Claude Code sandbox | Песочница Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Claude Code subagent setting changed | Изменилась настройка субагентов Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
+| Claude Code threads on every machine route through these accounts. | Треды Claude Code на всех машинах идут через эти аккаунты. |  | `src/bb-0.50-plugins.json` |
+| Claude Code update available | Доступно обновление Claude Code |  | `src/wave5.json` |
+| Claude Code writable folders changed | Папки, доступные Claude Code для записи, изменились | plugin provider-claude-code (reason) | `src/bb-0.51.json` |
+| Claude Code's Full Access approves everything again | Full Access в Claude Code снова одобряет всё |  | `src/wave5.json` |
+| Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread. | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp и Hermes живут прямо в bb. Дай задачу тому, кто больше подходит, и позволь одному агенту создавать и вести другого — каждый в своём треде. |  | `src/wave2-08.json` |
+| Claude Code: Loading models... | Claude Code: Загрузка моделей... |  | `src/wave6.json` |
+| Claude in Chrome | Claude в Chrome | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Claude usage is rate limited right now. Try again shortly. | Расход Claude сейчас ограничен. Попробуй чуть позже. |  | `core.json` |
+| Clean up | Очистить | plugin storage-retention (action, title) | `src/bb-0.50-plugins.json` |
+| Clean up plugin cache | Очистить кэш плагинов | index (text) | `src/wave5.json` |
+| Cleanup failed | Очистка не удалась | MachineRenameDialog, SettingsView (text) | `src/bb-0.50.json` |
+| Cleanup was interrupted. BB removes it once nothing is running in it and it has no uncommitted changes | Очистка была прервана. BB удалит его, как только в нём ничего не будет выполняться и не будет незакоммиченных изменений | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Clear | Очистить | BrowserTabDeck, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/batch2.json` |
+| Clear active Goal | Очистить активную цель | plugin provider-codex (label) | `src/batch1.json` |
+| Clear all | Очистить всё | index (label) | `src/bb-0.50.json` |
+| Clear all archived thread files? | Очистить все файлы тредов из архива? | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| Clear and close search | Очистить и закрыть поиск |  | `src/wave2-02.json` |
+| Clear archived files | Очистить файлы из архива | plugin storage-retention (action) | `src/bb-0.50-plugins.json` |
+| Clear custom name | Сбросить своё название | index, inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
+| Clear file filter | Сбросить фильтр файлов |  | `src/bb-0.50-plugins.json` |
+| Clear files | Очистить файлы | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
+| Clear files permanently removes a stopped thread’s stored files, including small files. Conversation history is kept. | Очистка файлов безвозвратно удаляет сохранённые файлы остановленного треда, включая небольшие файлы. История разговора сохраняется. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
+| Clear filter | Сбросить фильтр | ToolsView, plugin github, resource-list (aria-label, text) | `src/bb-0.50.json` |
+| Clear filters | Сбросить фильтры | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Clear Goal | Сбросить цель | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Clear one file's Viewed mark, or every mark for the target. | Снять отметку «Просмотрено» с одного файла или все отметки для цели. | thread-detail (experimental\_description) | `src/bb-0.50.json` |
+| Clear parent thread | Очистить родительский тред | ThreadInfoEntries (aria-label) | `src/batch1.json` |
+| Clear project selection | Сбросить выбор проектов | OnboardingFlow (text) | `src/bb-0.50.json` |
+| Clear recently visited | Очистить недавно открытые | BrowserTabDeck (aria-label) | `src/batch1.json` |
+| Clear search | Очистить поиск | resource-list (aria-label, text) | `src/bb-0.50.json` |
+| Clear selection | Снять выделение | plugin storage-retention, plugin thread-list (text, label) | `src/bb-0.50-plugins.json` |
+| Clear settings search | Очистить поиск в настройках | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
+| Clear shortcut for Archive thread | Очистить сочетание клавиш для «В архив» |  | `src/wave2-04.json` |
+| Clear shortcut for Close focused chat pane | Очистить сочетание клавиш для «Закрыть область чата в фокусе» |  | `src/wave2-04.json` |
+| Clear shortcut for Close panel tab | Очистить горячую клавишу для «Закрыть вкладку панели» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle model backward | Очистить горячую клавишу для «Предыдущая модель» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle model forward | Очистить горячую клавишу для «Следующая модель» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle provider backward | Очистить горячую клавишу для «Предыдущий провайдер» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle provider forward | Очистить горячую клавишу для «Следующий провайдер» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle reasoning effort backward | Очистить горячую клавишу для «Уменьшить уровень рассуждения» |  | `src/wave2-05.json` |
+| Clear shortcut for Cycle reasoning effort forward | Очистить горячую клавишу для «Увеличить уровень рассуждения» |  | `src/wave2-05.json` |
+| Clear shortcut for Focus composer | Очистить горячую клавишу для «Фокус на поле ввода» |  | `src/wave2-05.json` |
+| Clear shortcut for Focus location | Очистить горячую клавишу для «Фокус на строке расположения» |  | `src/wave2-05.json` |
+| Clear shortcut for Focus next chat pane | Очистить горячую клавишу для «Фокус на следующей области чата» |  | `src/wave2-05.json` |
+| Clear shortcut for Focus previous chat pane | Очистить горячую клавишу для «Фокус на предыдущей области чата» |  | `src/wave2-05.json` |
+| Clear shortcut for New panel tab | Очистить горячую клавишу для «Новая вкладка панели» |  | `src/wave2-05.json` |
+| Clear shortcut for New thread | Очистить горячую клавишу для «Новый тред» |  | `src/wave2-05.json` |
+| Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
+| Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
+| Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
+| Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
+| Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
+| Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Quick open file | Очистить горячую клавишу для «Быстрое открытие файла» |  | `src/wave2-05.json` |
+| Clear shortcut for Reload page | Очистить горячую клавишу для «Перезагрузить страницу» |  | `src/wave2-05.json` |
+| Clear shortcut for Rename thread | Очистить горячую клавишу для «Переименовать тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Search threads | Очистить горячую клавишу для «Поиск по тредам» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle diff | Очистить горячую клавишу для «Показать/скрыть дифф» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle focused chat pane size | Очистить горячую клавишу для «Развернуть/свернуть текущую область чата» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle model picker | Очистить горячую клавишу для «Показать/скрыть выбор модели» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
+| Clear sort | Сбросить сортировку | resource-list (text) | `src/bb-0.50.json` |
+| clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
+| CLI command | Команда CLI | ToolsView (label) | `src/wave2-07.json` |
+| CLI not found | CLI не найден | plugin-frontend (text) | `src/bb-0.50.json` |
+| Click a shortcut, then press its new keys. Changes sync to every bb window. | Нажми на горячую клавишу, затем нажми новую комбинацию. Изменения синхронизируются во всех окнах bb. | SettingsView (description) | `src/wave2-01.json` |
+| Click to collapse | Нажми, чтобы свернуть | thread-detail (text) | `src/wave2-08.json` |
+| Click to open voice preferences. | Нажми, чтобы открыть настройки голоса. | plugin-frontend (text) | `src/bb-0.50.json` |
+| CLIs and plugins | CLI и плагины | index (text) | `src/bb-0.51.json` |
+| Clock | Часы | index, plugin-frontend (queued-waiting, text) | `src/wave2-02.json` |
+| Clone \& continue | Клонировать и продолжить | root-compose (text) | `src/wave2-01.json` |
+| Clone destination | Папка назначения для клонирования | root-compose (aria-label) | `src/batch1.json` |
+| Clone from the project remote | Клонировать из удалённого репозитория проекта | root-compose (title) | `src/batch2.json` |
+| Cloning onto | Клонирование на | root-compose (text) | `src/bb-0.50.json` |
+| Close | Закрыть | OnboardingFlow, ServerMoveOverlayView, SettingsView +11 (aria-label, text, tooltip) | `core.json` |
+| Close adding a machine | Закрыть добавление машины | OnboardingFlow (label) | `src/bb-0.50.json` |
+| Close Advisor | Закрыть Advisor |  | `src/wave5.json` |
+| Close filename search | Закрыть поиск по имени файла |  | `src/bb-0.50-plugins.json` |
+| Close find bar | Закрыть строку поиска | BrowserTabDeck (label) | `src/batch2.json` |
+| Close focused chat pane | Закрыть текущую область чата | index (text) | `src/wave2-01.json` |
+| Close Hand off | Закрыть передачу |  | `src/wave6.json` |
+| Close image preview | Закрыть превью изображения | plugin-frontend (text) | `src/batch1.json` |
+| Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Close other tabs | Закрыть другие вкладки | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
+| Close panel tab | Закрыть вкладку панели | index (text) | `src/wave2-02.json` |
+| Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
+| Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
+| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
+| Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | index (text) | `src/wave2-02.json` |
+| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | index (text) | `src/wave2-02.json` |
+| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close video preview | Закрыть превью видео | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
+| CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
+| Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
+| Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
+| Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
+| Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Code | *kept in English on purpose* | index, thread-and-compose (text) | `src/wave2-08.json` |
+| Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Code expired | Срок действия кода истёк |  | `src/batch2.json` |
+| Code expired, start again. | Код истёк, начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Code expires in | Код истекает через |  | `src/bb-0.50-plugins.json` |
+| Code theme JSON must include a non-empty name | JSON темы кода должен содержать непустое имя | index (message) | `src/bb-0.50.json` |
+| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
+| Codex | *same as English* | plugin account-pool (label) | `src/wave2-01.json` |
+| Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
+| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
+| Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Codex Parent | Родительский Codex |  | `src/wave2-01.json` |
+| Codex provider | Провайдер Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `core.json` |
+| Codex provider plugin details | Сведения о плагине «Провайдер Codex» |  | `src/wave2-02.json` |
+| Codex provider routing changed; conversation history was preserved. | Маршрутизация провайдера Codex изменилась; история разговора сохранена. | plugin provider-codex (reason) | `src/bb-0.51.json` |
+| Codex provider settings | Настройки провайдера Codex |  | `src/wave6.json` |
+| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex получает выбранные тобой навыки как навыки, ACP-агенты получают дополнительные записываемые папки, модели omp и opencode показывают, какой сервис их запускает, а уровень Ultrafast у Codex получил собственную иконку. |  | `src/wave5.json` |
+| Codex threads route through these ChatGPT accounts. | Треды Codex идут через эти аккаунты ChatGPT. |  | `src/bb-0.50-plugins.json` |
+| Codex token exchange returned an invalid response. Start again. | Обмен токеном Codex вернул недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex update available | Доступно обновление Codex |  | `src/wave6.json` |
+| Codex upstream base URL | Базовый URL Codex upstream |  | `src/bb-0.50-plugins.json` |
+| Codex user code | Пользовательский код Codex |  | `src/bb-0.50-plugins.json` |
+| Codex, Claude Code and Pi updates available | Доступны обновления Codex, Claude Code и Pi |  | `src/wave6.json` |
+| Codex: Loading models... | Codex: загрузка моделей... |  | `src/wave2-08.json` |
+| Cold storage | Холодное хранилище | plugin storage-retention (text, title) | `src/bb-0.51.json` |
+| Cold storage moves archived threads out of bb’s database into compressed files. | Холодное хранилище переносит архивные треды из базы данных bb в сжатые файлы. | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Работай с агентами над Markdown-документами прямо в тексте. Редактируй прямо в тредах, принимай или отклоняй предложения агента, отменяй и повторяй изменения. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Collapse | Свернуть | TimelineFileDiffBlock, plugin github, plugin side-chat +1 (text, title) | `src/bb-0.50.json` |
+| Collapse all files | Свернуть все файлы |  | `src/wave2-08.json` |
+| Collapse changed files | Свернуть изменённые файлы | plugin git (collapseLabel) | `src/wave5.json` |
+| Collapse finished turns | Сворачивать завершённые ходы | SettingsView (text) | `src/wave5.json` |
+| Collapse machine status | Свернуть статус машины | thread-detail (collapseLabel) | `src/bb-0.50.json` |
+| Collapse parent thread | Свернуть родительский тред | thread-detail (collapseLabel) | `src/bb-0.50.json` |
+| Collapse prompt box | Свернуть поле ввода | plugin composer (aria-label) | `src/batch1.json` |
+| Collapse provider usage | Свернуть расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
+| Collapse queued messages | Свернуть сообщения в очереди | QueuedMessagesList (label) | `src/wave2-01.json` |
+| Collapse to-do list | Свернуть список задач | thread-detail (collapseLabel) | `src/bb-0.50.json` |
+| Collapsed thread list | Свёрнутый список тредов |  | `src/wave5.json` |
+| collapsedSplitIndicator.miniMap ? ( | *same as English* |  | `src/wave2-12.json` |
+| collapsing a tool call, resizing, restoring a thread, or an idle scroll no longer leaves you just above the latest message with the jump-to-bottom button showing. | сворачивание вызова инструмента, изменение размера, восстановление треда или пустой скролл больше не оставляют тебя чуть выше последнего сообщения с показанной кнопкой перехода вниз. |  | `src/wave5.json` |
+| Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Собирать CPU-профили и подробные журналы производительности, пока сервер запущен с --perf-diagnostics. Выключение останавливает сбор; сохранённые профили остаются. | SettingsView (description) | `src/bb-0.50-plugins.json` |
+| Collect untranslated strings | Собирать непереведённые строки |  | `core.json` |
+| collects logs, recent deploys, and failing checks before proposing the smallest fix | собирает логи, недавние деплои и упавшие проверки перед тем, как предложить минимальное исправление | ToolsView (description) | `src/batch4.json` |
+| Color | Цвет | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-plugins.json` |
+| comma, separated | через запятую | plugin memory (placeholder) | `src/bb-0.50-plugins.json` |
+| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Список «owner/repo» через запятую, который нужно отслеживать в дополнение к репозиториям из проектов BB. | plugin github (description) | `src/bb-0.50-plugins.json` |
+| Command | Команда | index (text) | `src/wave2-05.json` |
+| Command descriptions | Описания команд | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Command expired | Срок действия команды истёк | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Command expires in | Команда истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Command finished without reporting success. | Команда завершилась, не сообщив об успехе. | index (text) | `src/wave2-08.json` |
+| Command Line | Командная строка | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Command line | Командная строка | SettingsView (title) | `src/wave5.json` |
+| Command used | Использованная команда | AddMachineDialog (text) | `src/bb-0.50.json` |
+| command, and a skill that teaches every agent to use it. | команду, а также навык, который научит каждого агента им пользоваться. |  | `src/wave2-12.json` |
+| Command: | Команда: | thread-detail (text) | `src/wave2-08.json` |
+| Commands | Команды | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/batch1.json` |
+| Commands and shortcuts. | Команды и горячие клавиши. |  | `src/wave6.json` |
+| Commands without the wait: | Команды без ожидания: |  | `src/wave5.json` |
+| Comment | Комментарий | plugin github, plugin tasks (aria-label, text) | `src/bb-0.50-plugins.json` |
+| Comment body cannot be empty | Комментарий не может быть пустым | plugin tasks (message) | `src/bb-0.50-plugins.json` |
+| Comments and blank lines are ignored. | Комментарии и пустые строки игнорируются. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Commit | Коммит | plugin git (label, title) | `core.json` |
+| Commit + squash merge | Коммит + squash-слияние |  | `src/wave2-08.json` |
+| Commit and squash merge | Закоммитить и влить со сквошем |  | `src/batch2.json` |
+| Commit changes | Закоммитить изменения |  | `src/batch2.json` |
+| Commit created | Коммит создан |  | `src/wave2-02.json` |
+| Commit failed | Не удалось создать коммит |  | `src/wave2-02.json` |
+| Commit messages | Сообщения коммитов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
+
+[Index](README.md) · [Page 2 →](strings-02.md)

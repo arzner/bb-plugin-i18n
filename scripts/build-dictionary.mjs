@@ -24,9 +24,11 @@
  * sentences that bb splits with a link or inline code. Translating such a piece
  * on its own gives a half-English sentence, so it stays English everywhere.
  *
- * Output: src/dictionaries/<lang>.ts and src/dictionaries/index.ts.
- * Run with `npm run dict`. The output is committed, because a Git install of
- * the plugin only runs `bb plugin build`.
+ * Output: src/dictionaries/<lang>.ts and src/dictionaries/index.ts, and a
+ * review sheet per language for native speakers in l10n/<lang>/ (see
+ * scripts/review-sheet.mjs). Run with `npm run dict`. The output is committed:
+ * a Git install of the plugin only runs `bb plugin build`, and a reviewer reads
+ * the sheets on GitHub.
  */
 
 import {
@@ -38,12 +40,15 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dictDir = join(root, "dict");
 const outDir = join(root, "src", "dictionaries");
+const sheetDir = join(root, "l10n");
 
 /**
  * A language directory name is a BCP 47 tag: a lowercase primary subtag,
@@ -128,8 +133,30 @@ function readPatterns(path, lang) {
       }
     }
   }
-  return entries.filter(({ en, text }) => en.length > 0 && text.length > 0);
+  return entries.filter(({ en }) => en.length > 0);
 }
+
+/**
+ * Where bb shows each string, from the snapshot of its strings
+ * (dict/source/bb-app.jsonl): for the "Where in bb" column of the sheets.
+ */
+function readContexts() {
+  const contexts = new Map();
+  const lines = readFileSync(join(dictDir, "source", "bb-app.jsonl"), "utf8").split("\n");
+  for (const line of lines) {
+    if (line.trim().length === 0) continue;
+    const { en, where = [], as = [] } = JSON.parse(line);
+    const key = normalizeKey(en);
+    const context = contexts.get(key) ?? { where: [], as: [] };
+    context.where.push(...where);
+    context.as.push(...as);
+    contexts.set(key, context);
+  }
+  return contexts;
+}
+
+const contexts = readContexts();
+const bbVersion = JSON.parse(readFileSync(join(dictDir, "source", "meta.json"), "utf8")).bbApp;
 
 const excluded = new Set(
   JSON.parse(readFileSync(join(dictDir, "exclude.json"), "utf8")).map((entry) =>
@@ -145,6 +172,7 @@ if (languages.length === 0) throw new Error("dict/: no language directories");
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+rmSync(sheetDir, { recursive: true, force: true });
 
 const sizes = {};
 
@@ -160,33 +188,21 @@ for (const lang of languages) {
   const core = join(langDir, "core.json");
   if (!existsSync(core)) throw new Error(`${langDir}: core.json is missing`);
 
-  const merged = new Map();
-  let skippedEmpty = 0;
-  let skippedIdentical = 0;
-  let skippedExcluded = 0;
-
-  for (const source of [...sources, core]) {
-    for (const { en, text } of readEntries(source, lang)) {
-      if (en.length === 0) continue;
+  const files = [...sources, core].map((source) => {
+    const entries = readEntries(source, lang);
+    for (const { en } of entries) {
       const stray = placeholders(en).find((name) => KNOWN_PLACEHOLDER.test(name));
       if (stray !== undefined) {
         throw new Error(`${source}: "${en}" has {${stray}}; templates go to patterns.json`);
       }
-      if (text.length === 0) {
-        skippedEmpty += 1;
-        continue;
-      }
-      if (text === en) {
-        skippedIdentical += 1;
-        continue;
-      }
-      if (excluded.has(en)) {
-        skippedExcluded += 1;
-        continue;
-      }
-      merged.set(en, text);
     }
-  }
+    return { file: relative(langDir, source).split(sep).join("/"), entries };
+  });
+  const rows = collectRows(files, excluded);
+  const count = (status) => rows.filter((row) => row.status === status).length;
+  const merged = new Map(
+    rows.filter((row) => row.status === "translated").map((row) => [row.en, row.text]),
+  );
 
   const keys = [...merged.keys()].sort((left, right) =>
     left < right ? -1 : left > right ? 1 : 0,
@@ -195,7 +211,8 @@ for (const lang of languages) {
     .map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(merged.get(key))},`)
     .join("\n");
 
-  const templates = readPatterns(join(langDir, "patterns.json"), lang);
+  const allTemplates = readPatterns(join(langDir, "patterns.json"), lang);
+  const templates = allTemplates.filter(({ text }) => text.length > 0);
   const templateBody = templates
     .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
     .join("\n");
@@ -223,14 +240,33 @@ ${templateBody}
     "utf8",
   );
 
+  const sheet = renderReviewSheet({
+    lang,
+    rows,
+    templates: allTemplates,
+    contexts,
+    bbVersion,
+    hasGlossary: existsSync(join(langDir, "GLOSSARY.md")),
+  });
+  mkdirSync(join(sheetDir, lang), { recursive: true });
+  for (const { path, content } of sheet) {
+    writeFileSync(join(sheetDir, lang, path), content, "utf8");
+  }
+
   sizes[lang] = keys.length;
   console.log(
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
       `from ${sources.length + 1} files ` +
-      `(no translation: ${skippedEmpty}, same as English: ${skippedIdentical}, ` +
-      `excluded fragments: ${skippedExcluded})`,
+      `(no translation: ${count("empty")}, same as English: ${count("same")}, ` +
+      `excluded fragments: ${count("excluded")}); review sheet: ${sheet.length} files`,
   );
 }
+
+writeFileSync(
+  join(sheetDir, "README.md"),
+  renderSheetIndex(languages.map((lang) => ({ lang, strings: sizes[lang] }))),
+  "utf8",
+);
 
 const imports = languages
   .map(

@@ -17,7 +17,7 @@ you type are never touched.
 |---|---|
 | Русский | full dictionary, ~5650 strings |
 | Deutsch | full dictionary, ~5500 strings |
-| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review |
+| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -193,7 +193,7 @@ identifiers, strings over 240 characters and labels with counters
 Then:
 
 1. Add pairs to `dict/<lang>/core.json`, e.g. `{"en": "…", "ru": "…"}`.
-2. `npm run dict` rebuilds `src/dictionaries/`.
+2. `npm run dict` rebuilds `src/dictionaries/` and the review sheets in `l10n/`.
 3. `npm run build && bb plugin reload i18n`.
 
 Each language has its terminology fixed in `dict/<lang>/GLOSSARY.md`
@@ -243,6 +243,21 @@ choice.
 sentences that bb splits with a link or inline code: translating such a piece
 alone gives a half-English sentence, so it stays English.
 
+### Reviewing a translation
+
+A native speaker reviews a language from its review sheet in
+[`l10n/`](l10n/README.md) ([Русский](l10n/ru/README.md),
+[Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md)): every string
+of the dictionary next to its English original, where bb shows it and the
+dictionary file it comes from, strings kept in English marked as such, and the
+templates with their plural forms. No JSON to read. Corrections go into the
+language's native review issue (Simplified Chinese:
+[#34](https://github.com/arzner/bb-plugin-i18n/issues/34)) or a new issue.
+
+`npm run dict` writes the sheets of every language in `dict/` (generator:
+`scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
+CI fails when they are out of date.
+
 ### Adding a language
 
 A pull request that adds a language is measured against this list. Every
@@ -262,7 +277,8 @@ item is done in that pull request unless it says otherwise.
    - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
    - `dict/<code>/patterns.json`: every template of the other languages, with
      the plural forms in the CLDR order of the new language.
-   - `npm run dict`, then commit `src/dictionaries/` with the sources.
+   - `npm run dict`, then commit `src/dictionaries/` and the review sheet in
+     `l10n/<code>/` with the sources.
 3. **Code.**
    - `src/locale.ts`: the code in `ALL_LOCALES` and its native name in
      `NATIVE_NAMES`. A code with a region serves only the browser tags that
@@ -305,11 +321,9 @@ item is done in that pull request unless it says otherwise.
 8. **Version.** A new language raises the minor version in `package.json`
    and adds a `CHANGELOG.md` section (see [docs/RELEASE.md](docs/RELEASE.md),
    step 4).
-9. **Review sheet** (planned in
-   [#52](https://github.com/arzner/bb-plugin-i18n/issues/52)). Once
-   `npm run dict` generates the per-language review sheet, it is committed
-   with the dictionary and linked from the native-review issue. Until then
-   the issue links `dict/<code>/`.
+9. **Review sheet.** `npm run dict` generates `l10n/<code>/` (see
+   [Reviewing a translation](#reviewing-a-translation)); it is committed with
+   the dictionary and linked from the native-review issue.
 10. **Native-speaker review issue.** Open "<code>: native speaker review"
     together with the pull request, like
     [#34](https://github.com/arzner/bb-plugin-i18n/issues/34) for zh-CN: the
@@ -336,7 +350,7 @@ All commands accept `--json`.
 npm install
 npm test          # pure logic, DOM in jsdom, backend on the SDK harness
 npm run typecheck
-npm run dict      # rebuild src/dictionaries/ from dict/
+npm run dict      # rebuild src/dictionaries/ and l10n/ from dict/
 npm run build
 ```
 
