@@ -315,7 +315,7 @@
 | Task not found — deleted, or its key changed | Завдання не знайдено — видалено або його ключ змінився | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Task title | Назва завдання | plugin tasks (aria-label, description, placeholder) | `src/bb-0.51-10.json` |
 | Tasks | Завдання | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-10.json` |
-| Tasks \& Workflows | Завдання й робочі процеси | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Tasks \& Workflows | Завдання й процеси | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Teal | Бірюзовий | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-06.json` |
 | Technical details | Технічні подробиці | ToolsView (summary) | `src/bb-0.51-06.json` |
 | Tell agents about remote access | Розповідати агентам про віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
@@ -589,7 +589,7 @@
 | Toggle queued messages | Показати/приховати повідомлення в черзі | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
 | Toggle Sidebar | Показати/приховати бічну панель | index (text) | `src/bb-0.51-07.json` |
 | Toggle sidebar | Показати/приховати бічну панель | index (text) | `src/bb-0.51-07.json` |
-| Token Usage \& Limits | Використання токенів і ліміти | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Token Usage \& Limits | Токени й ліміти | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Tomorrow | Завтра | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Tomorrow morning | Завтра вранці | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account (rate\_limited) | `src/bb-0.51-10.json` |
@@ -782,7 +782,7 @@
 | View log | Переглянути журнал | SettingsView, index (label, openTooltip) | `src/bb-0.51-07.json` |
 | View on GitHub | Переглянути на GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | view on GitHub ↗ | переглянути на GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Переглядай використання провайдерів у налаштуваннях плагіна й у необов’язковій картці внизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 | View the failed bb update | Переглянути невдале оновлення bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | Viewed | Переглянуто | thread-detail (text) | `src/bb-0.51-07.json` |
 | Viewed image | Зображення переглянуто | thread-detail (completed) | `src/bb-0.51-07.json` |

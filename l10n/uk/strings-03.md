@@ -518,7 +518,7 @@
 | Properties | Властивості | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Proposed deletion | Запропоноване видалення | plugin docs (text) | `src/bb-0.51-09.json` |
 | Protect credentials or prevent unsafe code. | Захищай облікові дані або запобігай небезпечному коду. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Prototyping lab | Лабораторія прототипів | ToolsView (title) | `src/bb-0.51-05.json` |
+| Prototyping lab | Прототипування | ToolsView (title) | `src/bb-0.51-05.json` |
 | Provider | Провайдер | ProjectDetailSettingsView, ToolsView, index +14 (text, label) | `src/bb-0.51-05.json` |
 | Provider CLI install did not finish | Встановлення CLI провайдера не завершилося | index (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI провайдерів | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |

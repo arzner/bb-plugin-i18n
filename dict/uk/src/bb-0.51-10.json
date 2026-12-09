@@ -861,7 +861,7 @@
  },
  {
   "en": "Tasks & Workflows",
-  "uk": "Завдання й робочі процеси"
+  "uk": "Завдання й процеси"
  },
  {
   "en": "Text",
@@ -1077,7 +1077,7 @@
  },
  {
   "en": "Token Usage & Limits",
-  "uk": "Використання токенів і ліміти"
+  "uk": "Токени й ліміти"
  },
  {
   "en": "Tomorrow",
@@ -1281,7 +1281,7 @@
  },
  {
   "en": "View provider usage in plugin settings and an optional sidebar footer card.",
-  "uk": "Переглядай використання провайдерів у налаштуваннях плагіна й у необов’язковій картці внизу бічної панелі."
+  "uk": "Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі."
  },
  {
   "en": "Waiting for you to approve it. You can approve from any device.",

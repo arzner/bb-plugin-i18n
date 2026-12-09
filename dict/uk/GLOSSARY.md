@@ -43,7 +43,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | proxy | проксі | |
 | settings | налаштування | |
 | automation | автоматизація | a scheduled agent or script run |
-| workflow | робочий процес | plugin name «Робочі процеси» |
+| workflow | робочий процес | plugin name «Робочі процеси»; «процеси» alone in a tight category label («Завдання й процеси») |
 | memory (agent memory) | пам’ять | RAM is also пам’ять |
 | terminal | термінал | |
 | panel | панель | |
