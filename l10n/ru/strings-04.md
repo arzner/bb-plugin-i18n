@@ -1005,6 +1005,6 @@
 | Release notes | Примечания к релизу | ToolsView (label) | `src/batch4.json` |
 | Release readiness | Готовность к релизу |  | `src/bb-0.50-plugins.json` |
 | Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | Освобождать восстановимые сессии провайдеров после 30 минут простоя. Изменение может занять до пяти минут. |  | `src/wave2-06.json` |
-| Release, capabilities, and health live on | *kept in English on purpose* |  | `src/wave3.json` |
+| Release, capabilities, and health live on | *not used: sentence fragment* |  | `src/wave3.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

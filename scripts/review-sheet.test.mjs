@@ -68,10 +68,12 @@ describe("collectRows", () => {
 });
 
 describe("statusOf", () => {
-  it("checks empty, then identical, then excluded", () => {
-    expect(statusOf("A", "")).toBe("empty");
-    expect(statusOf("A", "A", new Set(["A"]))).toBe("same");
+  it("checks excluded first: a fragment is never translated, whatever its value", () => {
+    expect(statusOf("A", "", new Set(["A"]))).toBe("excluded");
+    expect(statusOf("A", "A", new Set(["A"]))).toBe("excluded");
     expect(statusOf("A", "Б", new Set(["A"]))).toBe("excluded");
+    expect(statusOf("A", "")).toBe("empty");
+    expect(statusOf("A", "A")).toBe("same");
     expect(statusOf("A", "Б")).toBe("translated");
   });
 });
@@ -92,10 +94,17 @@ describe("compareKeys", () => {
 describe("escapeCell", () => {
   it("escapes what Markdown or a table would interpret", () => {
     expect(escapeCell("a | b")).toBe("a \\| b");
-    expect(escapeCell("*bold* _x_ `code` [link](u) <b> ~s~ $1 &amp; \\")).toBe(
-      "\\*bold\\* \\_x\\_ \\`code\\` \\[link\\](u) \\<b\\> \\~s\\~ \\$1 \\&amp; \\\\",
+    expect(escapeCell("*bold* _x_ `code` [link](u) <b> ~s~ &amp; \\")).toBe(
+      "\\*bold\\* \\_x\\_ \\`code\\` \\[link\\](u) \\<b\\> \\~s\\~ \\&amp; \\\\",
     );
     expect(escapeCell("one\ntwo")).toBe("one<br>two");
+  });
+
+  it("turns what GitHub rewrites despite escapes (math, emoji) into code", () => {
+    expect(escapeCell("costs $x$")).toBe("`costs $x$`");
+    expect(escapeCell("Careful :warning: | `x`")).toBe("`` Careful :warning: \\| `x` ``");
+    expect(escapeCell("`$`")).toBe("`` `$` ``");
+    expect(escapeCell("Time: 10:30")).toBe("Time: 10:30");
   });
 
   it("leaves plain text and other scripts alone", () => {
@@ -151,6 +160,18 @@ describe("renderForms", () => {
     expect(rest).toMatch(/^\*\*0, 5, 6, [\d.]+:\*\* `\{n\}` проектов$/);
   });
 
+  it("renders a template whose translation equals the English text, which still ships", () => {
+    const sheet = renderReviewSheet({
+      lang: "fr",
+      rows: [],
+      templates: [{ en: "{n} plugin|{n} plugins", text: "{n} plugin|{n} plugins" }],
+      contexts: new Map(),
+      bbVersion: "1.0.0",
+      hasGlossary: false,
+    });
+    expect(sheet[0].content).toMatch(/\| \*\*0, 1:\*\* `\{n\}` plugin<br>/);
+  });
+
   it("shows a single form as it is", () => {
     expect(renderForms("zh-CN", "{n} 个项目")).toBe("`{n}` 个项目");
     expect(renderForms("de", "Auf {name}")).toBe("Auf `{name}`");
@@ -182,6 +203,7 @@ describe("renderReviewSheet", () => {
     pageSize: 2,
   });
   const byPath = new Map(sheet.map(({ path, content }) => [path, content]));
+  const pages = sheet.slice(1).map(({ content }) => content).join("\n");
 
   it("splits the strings into pages of the given size, sorted, plus an index", () => {
     expect([...byPath.keys()]).toEqual([
@@ -216,7 +238,6 @@ describe("renderReviewSheet", () => {
   });
 
   it("shows translation, status, context and file per row", () => {
-    const pages = sheet.slice(1).map(({ content }) => content).join("\n");
     expect(pages).toContain("| b | бэ | SettingsView (label) | `src/x.json` |");
     expect(pages).toContain("| c | *kept in English on purpose* |  | `src/x.json` |");
     expect(pages).toContain("| D | *same as English* |  | `src/x.json` |");
@@ -230,11 +251,39 @@ describe("renderReviewSheet", () => {
     expect(readme).toContain("| kept in English on purpose | 1 |");
     expect(readme).toContain("| same as English | 1 |");
     expect(readme).toContain("| not used: sentence fragment | 1 |");
+    expect(readme).toContain("| no translation of its own, but shown through a related entry or a template | 0 |");
     expect(readme).toContain("| templates | 2 |");
     expect(readme).toContain("| On `{name}` | *kept in English on purpose* |");
     expect(readme).toContain("Lines of the translation are its plural forms");
     expect(readme).toContain("bb 9.9.9");
     expect(readme).not.toContain("GLOSSARY.md");
+  });
+
+  it("shows what bb displays for a key without its own translation", () => {
+    const asked = [];
+    const files = renderReviewSheet({
+      lang: "de",
+      rows: [
+        { en: "Checkout", text: "Auschecken", file: "core.json", status: "translated" },
+        { en: "Checkout:", text: "Checkout:", file: "core.json", status: "same" },
+        { en: "Dispatch", text: "", file: "core.json", status: "empty" },
+      ],
+      templates: [],
+      contexts: new Map(),
+      bbVersion: "1.0.0",
+      hasGlossary: false,
+      translate: (en) => {
+        asked.push(en);
+        return en === "Checkout:" ? "Auschecken:" : null;
+      },
+    });
+    expect(asked.sort()).toEqual(["Checkout:", "Dispatch"]);
+    const text = files.map(({ content }) => content).join("\n");
+    expect(text).toContain(
+      "| Checkout: | Auschecken:<br>*same as English*; *shown through a related entry or a template* |",
+    );
+    expect(text).toContain("| Dispatch | *kept in English on purpose* |");
+    expect(text).toContain("| no translation of its own, but shown through a related entry or a template | 1 |");
   });
 
   it("links the glossary when the language has one", () => {
@@ -277,10 +326,10 @@ describe("renderReviewSheet", () => {
 describe("renderSheetIndex", () => {
   it("links every language", () => {
     const index = renderSheetIndex([
-      { lang: "de", strings: 3 },
-      { lang: "zh-CN", strings: 5 },
+      { lang: "de", rows: 4, translated: 3 },
+      { lang: "zh-CN", rows: 5, translated: 5 },
     ]);
-    expect(index).toContain("| [de](de/README.md) | 3 |");
-    expect(index).toContain("| [zh-CN](zh-CN/README.md) | 5 |");
+    expect(index).toContain("| [de](de/README.md) | 4 | 3 |");
+    expect(index).toContain("| [zh-CN](zh-CN/README.md) | 5 | 5 |");
   });
 });

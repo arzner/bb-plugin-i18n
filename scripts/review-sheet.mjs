@@ -14,13 +14,16 @@
 export const PAGE_SIZE = 1000;
 
 /**
- * What became of a dictionary key:
+ * What became of a dictionary key's own entry:
  * - `translated`: the translation bb shows;
+ * - `excluded`: a piece of a sentence bb splits (dict/exclude.json), a
+ *   translation is never used;
  * - `empty`: every file leaves it empty, English is kept on purpose;
- * - `same`: the translation equals the English text;
- * - `excluded`: a piece of a sentence bb splits (dict/exclude.json), the
- *   translation is not used.
- * @typedef {"translated" | "empty" | "same" | "excluded"} Status
+ * - `same`: the translation equals the English text.
+ * A key without a translated entry can still be translated at runtime through
+ * another entry ("Checkout:" through "Checkout") or a template; the sheet
+ * shows that separately (`translate` of renderReviewSheet).
+ * @typedef {"translated" | "excluded" | "empty" | "same"} Status
  */
 
 /**
@@ -39,25 +42,18 @@ export const PAGE_SIZE = 1000;
  * @returns {Row[]} one row per key, in order of first appearance
  */
 export function collectRows(files, excluded) {
-  /** @type {Map<string, Row>} */
-  const translated = new Map();
-  /** @type {Map<string, Row>} */
-  const other = new Map();
-  /** @type {string[]} */
-  const order = [];
+  /** @type {Map<string, Row>} keeps the order of first appearance */
+  const rows = new Map();
   for (const { file, entries } of files) {
     for (const { en, text } of entries) {
       if (en.length === 0) continue;
-      if (!translated.has(en) && !other.has(en)) order.push(en);
       const status = statusOf(en, text, excluded);
-      if (status === "translated") {
-        translated.set(en, { en, text, file, status });
-      } else {
-        other.set(en, { en, text, file, status });
+      if (status === "translated" || rows.get(en)?.status !== "translated") {
+        rows.set(en, { en, text, file, status });
       }
     }
   }
-  return order.map((en) => translated.get(en) ?? /** @type {Row} */ (other.get(en)));
+  return [...rows.values()];
 }
 
 /**
@@ -67,9 +63,9 @@ export function collectRows(files, excluded) {
  * @returns {Status}
  */
 export function statusOf(en, text, excluded = new Set()) {
+  if (excluded.has(en)) return "excluded";
   if (text.length === 0) return "empty";
   if (text === en) return "same";
-  if (excluded.has(en)) return "excluded";
   return "translated";
 }
 
@@ -85,24 +81,36 @@ export function compareKeys(left, right) {
 }
 
 /**
- * Text for a GitHub Markdown table cell: characters with a meaning in
- * Markdown (or GitHub's `$…$` math) are escaped, so the cell shows the
- * string exactly as bb does.
+ * GitHub turns `$…$` into math and `:name:` into an emoji even when the
+ * Markdown is escaped; only code keeps them literal.
+ */
+const GITHUB_REWRITES = /\$|:[a-z0-9_+-]+:/i;
+
+/** A code span for a table cell: a fence longer than any backtick run inside. */
+function codeSpan(value) {
+  const longest = Math.max(0, ...(value.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(longest + 1);
+  const body = value.replace(/\r?\n/g, " ").replace(/\|/g, "\\|");
+  const pad = body.startsWith("`") || body.endsWith("`") ? " " : "";
+  return `${fence}${pad}${body}${pad}${fence}`;
+}
+
+/**
+ * Text for a GitHub Markdown table cell that renders as the string bb shows:
+ * characters with a meaning in Markdown are escaped, and a string GitHub would
+ * rewrite anyway (math, emoji) becomes code.
  */
 export function escapeCell(value) {
+  if (GITHUB_REWRITES.test(value)) return codeSpan(value);
   return value
-    .replace(/[\\`*_[\]<>|~$&]/g, (char) => `\\${char}`)
+    .replace(/[\\`*_[\]<>|~&]/g, (char) => `\\${char}`)
     .replace(/\r?\n/g, "<br>");
 }
 
-/** Placeholders stand out as code: `{n}`, `{name2}`. */
-function markPlaceholders(escaped) {
-  return escaped.replace(/\{((?:n|name)\d*)\}/g, "`{$1}`");
-}
-
-/** A string in a cell, placeholders marked. */
+/** A string in a cell; placeholders stand out as code: `{n}`, `{name2}`. */
 function cell(value) {
-  return markPlaceholders(escapeCell(value));
+  if (GITHUB_REWRITES.test(value)) return codeSpan(value);
+  return escapeCell(value).replace(/\{((?:n|name)\d*)\}/g, "`{$1}`");
 }
 
 const LIST_LIMIT = 3;
@@ -180,18 +188,33 @@ export function renderForms(lang, text) {
     .join("<br>");
 }
 
-/** The cell of a row's translation, with its status spelled out. */
-function translationCell(lang, row, template) {
-  switch (row.status) {
-    case "empty":
-      return "*kept in English on purpose*";
-    case "same":
-      return "*same as English*";
-    case "excluded":
-      return `${cell(row.text)}<br>*not used: sentence fragment*`;
-    default:
-      return template ? renderForms(lang, row.text) : cell(row.text);
-  }
+const NOTES = {
+  excluded: "not used: sentence fragment",
+  empty: "kept in English on purpose",
+  same: "same as English",
+};
+
+const DERIVED = "shown through a related entry or a template";
+
+/**
+ * The cell of a row's translation. A key without a translation of its own
+ * names the reason in italics, and shows what bb displays instead when
+ * another entry or a template still translates it.
+ *
+ * @param {Row} row
+ * @param {string | null} shown what bb shows for the English text
+ */
+function translationCell(row, shown) {
+  if (row.status === "translated") return cell(row.text);
+  const note = `*${NOTES[row.status]}*`;
+  if (shown !== null) return `${cell(shown)}<br>${note}; *${DERIVED}*`;
+  if (row.status === "excluded" && row.text.length > 0) return `${cell(row.text)}<br>${note}`;
+  return note;
+}
+
+/** The cell of a template's translation: its plural forms, or why it has none. */
+function templateCell(lang, { text }) {
+  return text.length === 0 ? `*${NOTES.empty}*` : renderForms(lang, text);
 }
 
 const GENERATED = (lang) =>
@@ -223,6 +246,9 @@ const COUNTED = [
  * @param {ReadonlyMap<string, Context>} options.contexts snapshot context per English key
  * @param {string} options.bbVersion bb version of the snapshot
  * @param {boolean} options.hasGlossary whether dict/<lang>/GLOSSARY.md exists
+ * @param {(en: string) => string | null} [options.translate] what bb shows for
+ *   an English text, through every entry and template of the language (the
+ *   runtime's translateValue); asked for keys without a translation of their own
  * @param {number} [options.pageSize]
  * @returns {{ path: string, content: string }[]} files relative to l10n/<lang>/
  */
@@ -233,9 +259,13 @@ export function renderReviewSheet({
   contexts,
   bbVersion,
   hasGlossary,
+  translate = () => null,
   pageSize = PAGE_SIZE,
 }) {
   const sorted = [...rows].sort((left, right) => compareKeys(left.en, right.en));
+  const shown = new Map(
+    rows.filter((row) => row.status !== "translated").map((row) => [row.en, translate(row.en)]),
+  );
   const pages = [];
   for (let start = 0; start < sorted.length; start += pageSize) {
     pages.push(sorted.slice(start, start + pageSize));
@@ -252,7 +282,7 @@ export function renderReviewSheet({
       .join(" · ");
     const lines = page.map(
       (row) =>
-        `| ${cell(row.en)} | ${translationCell(lang, row, false)} | ` +
+        `| ${cell(row.en)} | ${translationCell(row, shown.get(row.en) ?? null)} | ` +
         `${escapeCell(describeWhere(contexts.get(row.en)))} | \`${row.file}\` |`,
     );
     return {
@@ -276,6 +306,7 @@ ${nav}
     const count = rows.filter((row) => row.status === status).length;
     return `| ${label} | ${count} |`;
   });
+  const derived = [...shown.values()].filter((value) => value !== null).length;
 
   const index = pages.map(
     (page, number) =>
@@ -285,12 +316,11 @@ ${nav}
 
   const plural = pluralExamples(lang);
   const templateRows = templates.map((template) => {
-    const row = { ...template, file: "patterns.json", status: statusOf(template.en, template.text) };
     const english = template.en
       .split("|")
       .map((alternative) => cell(alternative.trim()))
       .join("<br>");
-    return `| ${english} | ${translationCell(lang, row, true)} |`;
+    return `| ${english} | ${templateCell(lang, template)} |`;
   });
 
   const glossary = hasGlossary
@@ -322,15 +352,19 @@ generated from the dictionary files named in the column File by
 ## How to read a row
 
 - **English**: the text bb shows in English.
-- **Translation**: what the plugin shows instead. In italics when nothing is
-  shown instead:
+- **Translation**: what the plugin shows instead. In italics when the string
+  has no translation of its own:
+  - *not used: sentence fragment*: bb splits the sentence with a link or a
+    piece of code, and a piece translated alone would read wrong, so the
+    whole sentence stays English (\`dict/exclude.json\`);
   - *kept in English on purpose*: the string stays English, usually because
     its meaning is unclear without context;
   - *same as English*: the translation is the English text (a name, a term
-    that is not translated);
-  - *not used: sentence fragment*: bb splits the sentence with a link or a
-    piece of code, and a piece translated alone would read wrong, so the
-    whole sentence stays English (\`dict/exclude.json\`).
+    that is not translated).
+
+  Such a string can still be translated through a related entry ("Checkout:"
+  through "Checkout") or a template; then the row shows that text and says
+  *${DERIVED}*.
 - **Where in bb**: the parts of bb ${bbVersion} that contain the string, from
   the string snapshot \`dict/source/bb-app.jsonl\`: a part of the app
   (\`SettingsView\`, \`thread-detail\`, \`index\` for the main bundle) or
@@ -346,6 +380,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 ${counts.join("\n")}
+| no translation of its own, but ${DERIVED} | ${derived} |
 | templates | ${templates.length} |
 
 ## Strings
@@ -374,7 +409,8 @@ ${templateRows.join("\n")}
 /**
  * l10n/README.md: the list of sheets.
  *
- * @param {{ lang: string, strings: number }[]} sheets
+ * @param {{ lang: string, rows: number, translated: number }[]} sheets
+ *   rows: strings on the sheet; translated: of these, with a translation
  */
 export function renderSheetIndex(sheets) {
   return `<!-- GENERATED FILE, do not edit by hand. Build: npm run dict -->
@@ -384,8 +420,10 @@ export function renderSheetIndex(sheets) {
 One sheet per language: every string of its dictionary next to the English
 original, for a review by a native speaker. Generated by \`npm run dict\`.
 
-| Language | Strings |
-|---|---|
-${sheets.map(({ lang, strings }) => `| [${lang}](${lang}/README.md) | ${strings} |`).join("\n")}
+| Language | Strings on the sheet | Translated |
+|---|---|---|
+${sheets
+  .map(({ lang, rows, translated }) => `| [${lang}](${lang}/README.md) | ${rows} | ${translated} |`)
+  .join("\n")}
 `;
 }

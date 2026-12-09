@@ -687,7 +687,7 @@
 | Checkout flow | Checkout-Ablauf | ToolsView (text) | `src/bb-0.50-25.json` |
 | Checkout no longer exists | Checkout existiert nicht mehr | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Checkout state is unavailable | Zustand des Checkouts ist nicht verfügbar | plugin environment-project-checkout (reason) | `src/bb-0.50-30.json` |
-| Checkout: | *same as English* | plugin environment-project-checkout (label, text) | `src/bb-0.50-30.json` |
+| Checkout: | Auschecken:<br>*same as English*; *shown through a related entry or a template* | plugin environment-project-checkout (label, text) | `src/bb-0.50-30.json` |
 | Checkouts | *same as English* |  | `src/bb-0.50-18.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Checkouts archivierter Threads, die BB noch nicht entfernt hat. BB versucht es weiter und entfernt unterbrochene, sobald darin nichts mehr läuft und sie keine nicht committeten Änderungen haben. | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | Checks | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |

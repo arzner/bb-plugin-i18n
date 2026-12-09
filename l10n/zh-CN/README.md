@@ -18,15 +18,19 @@ generated from the dictionary files named in the column File by
 ## How to read a row
 
 - **English**: the text bb shows in English.
-- **Translation**: what the plugin shows instead. In italics when nothing is
-  shown instead:
+- **Translation**: what the plugin shows instead. In italics when the string
+  has no translation of its own:
+  - *not used: sentence fragment*: bb splits the sentence with a link or a
+    piece of code, and a piece translated alone would read wrong, so the
+    whole sentence stays English (`dict/exclude.json`);
   - *kept in English on purpose*: the string stays English, usually because
     its meaning is unclear without context;
   - *same as English*: the translation is the English text (a name, a term
-    that is not translated);
-  - *not used: sentence fragment*: bb splits the sentence with a link or a
-    piece of code, and a piece translated alone would read wrong, so the
-    whole sentence stays English (`dict/exclude.json`).
+    that is not translated).
+
+  Such a string can still be translated through a related entry ("Checkout:"
+  through "Checkout") or a template; then the row shows that text and says
+  *shown through a related entry or a template*.
 - **Where in bb**: the parts of bb 0.51.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
@@ -45,6 +49,7 @@ generated from the dictionary files named in the column File by
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
+| no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 44 |
 
 ## Strings

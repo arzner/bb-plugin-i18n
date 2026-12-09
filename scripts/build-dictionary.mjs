@@ -43,6 +43,8 @@ import {
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { compilePatterns } from "../src/patterns.ts";
+import { translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -175,6 +177,7 @@ mkdirSync(outDir, { recursive: true });
 rmSync(sheetDir, { recursive: true, force: true });
 
 const sizes = {};
+const sheets = [];
 
 for (const lang of languages) {
   const langDir = join(dictDir, lang);
@@ -240,6 +243,8 @@ ${templateBody}
     "utf8",
   );
 
+  const shipped = Object.fromEntries(merged);
+  const matcher = compilePatterns(lang, templates);
   const sheet = renderReviewSheet({
     lang,
     rows,
@@ -247,6 +252,8 @@ ${templateBody}
     contexts,
     bbVersion,
     hasGlossary: existsSync(join(langDir, "GLOSSARY.md")),
+    // The runtime itself: what bb shows for a key without its own translation.
+    translate: (en) => translateValue(shipped, en, matcher),
   });
   mkdirSync(join(sheetDir, lang), { recursive: true });
   for (const { path, content } of sheet) {
@@ -254,6 +261,7 @@ ${templateBody}
   }
 
   sizes[lang] = keys.length;
+  sheets.push({ lang, rows: rows.length, translated: keys.length });
   console.log(
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
       `from ${sources.length + 1} files ` +
@@ -264,7 +272,7 @@ ${templateBody}
 
 writeFileSync(
   join(sheetDir, "README.md"),
-  renderSheetIndex(languages.map((lang) => ({ lang, strings: sizes[lang] }))),
+  renderSheetIndex(sheets),
   "utf8",
 );
 
