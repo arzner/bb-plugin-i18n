@@ -414,9 +414,11 @@ its file (`core` for `dict/<code>/core.json`, `src` for a batch in
 `dict/<code>/src/`), a template from `dict/<code>/patterns.json`, or no
 entry. A text with a trailing mark names the key without it, and an entry
 that keeps a label English says so. Without `--locale` it uses the language
-a bb window showed last (every window reports its language on load, on a
-switch and when it gets focus); in English, or before any window has
-reported, it asks for `--locale`. Text starting with `--` goes after `--`:
+the bb window used last (a window reports its language when it loads in
+focus, on a switch and when it gets focus again); in English every string
+is "no entry", and before any window has reported it asks for `--locale`.
+`--locale=L` works too. Text starting with `--` goes after `--`, except
+`--help` and `-h`, which bb itself takes:
 
 ```sh
 $ bb i18n translate "Settings:" --locale de

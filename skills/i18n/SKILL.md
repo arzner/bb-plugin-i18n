@@ -32,9 +32,10 @@ lives:
 - `none`: no entry, bb shows the text unchanged.
 
 An entry whose value equals its key keeps the label English on purpose. A
-language without a dictionary is "no entry" as well. Without `--locale` the
-command uses the language a bb window reported last, and asks for `--locale`
-when none has or bb is in English.
+language without a dictionary, English included, is "no entry" as well.
+Without `--locale` the command uses the language of the bb window used last,
+and asks for `--locale` when no window has reported one. bb itself takes
+`--help` and `-h`, even after `--`.
 
 ## Untranslated strings
 

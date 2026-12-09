@@ -171,25 +171,44 @@ function defineUserDictionary(bb: BbPluginApi) {
 
 const TRANSLATE_USAGE = `bb i18n translate "<text>" [--locale ${REGISTRY.join("|")}] [--json]`;
 
-/** Options of `translate` that take a value; everything else is a flag. */
-const VALUE_OPTIONS = new Set(["--locale", "--limit"]);
+interface TranslateArgs {
+  readonly text: string;
+  readonly locale?: string;
+  readonly json: boolean;
+}
 
 /**
- * The text of `bb i18n translate`: its words that are not options, joined by
- * a space, and everything after "--" as it is. `null` when there is none.
+ * The arguments of `bb i18n translate`, in one pass: `--locale L` or
+ * `--locale=L`, `--json`, and the text, its words joined by a space and
+ * everything after "--" as it is. An unknown option or a `--locale` without
+ * a value is an error rather than text or a silent default.
  */
-function translateText(argv: readonly string[]): string | null {
+function parseTranslateArgs(argv: readonly string[]): TranslateArgs | { error: string } {
   const words: string[] = [];
+  let code: string | undefined;
+  let json = false;
   for (let index = 0; index < argv.length; index += 1) {
     const word = argv[index]!;
     if (word === "--") {
       words.push(...argv.slice(index + 1));
       break;
     }
-    if (VALUE_OPTIONS.has(word)) index += 1;
-    else if (!word.startsWith("--")) words.push(word);
+    if (word === "--json") {
+      json = true;
+    } else if (word === "--locale" || word.startsWith("--locale=")) {
+      const value = word === "--locale" ? argv[index + 1] : word.slice("--locale=".length);
+      if (word === "--locale") index += 1;
+      if (value === undefined || value.length === 0) return { error: "--locale needs a language code" };
+      if (!locale.safeParse(value).success) return { error: `invalid --locale: ${value}` };
+      code = value;
+    } else if (word.startsWith("--")) {
+      return { error: `unknown option: ${word} (text that starts with -- goes after --)` };
+    } else {
+      words.push(word);
+    }
   }
-  return words.length === 0 ? null : words.join(" ");
+  if (words.length === 0) return { error: "missing text" };
+  return { text: words.join(" "), json, ...(code === undefined ? {} : { locale: code }) };
 }
 
 interface MissingRow {
@@ -390,24 +409,23 @@ export default async function plugin(bb: BbPluginApi) {
 
   const translate = async (
     argv: readonly string[],
-    localeRaw: string | undefined,
-    json: boolean,
   ): Promise<{ exitCode: number; stdout?: string; stderr?: string }> => {
-    const text = translateText(argv);
-    if (text === null) {
-      return { exitCode: 1, stderr: `missing text\nusage: ${TRANSLATE_USAGE}\n` };
+    const args = parseTranslateArgs(argv);
+    if ("error" in args) {
+      return { exitCode: 1, stderr: `${args.error}\nusage: ${TRANSLATE_USAGE}\n` };
     }
+    const { text, json, locale: localeRaw } = args;
     let code = localeRaw;
     if (code === undefined) {
       const active = activeLocale();
-      if (active === undefined || active === null) {
-        const why =
-          active === undefined
-            ? "no bb window has reported its language yet"
-            : "bb is shown in English";
-        return { exitCode: 1, stderr: `${why}; pass --locale ${REGISTRY.join("|")}\n` };
+      if (active === undefined) {
+        return {
+          exitCode: 1,
+          stderr: `no bb window has reported its language yet; pass --locale ${REGISTRY.join("|")}\n`,
+        };
       }
-      code = active;
+      // English has no dictionary: every string is "no entry".
+      code = active ?? "en";
     }
     const parsed = parseUserDictionary(await readUserDictionary());
     const userDictionaryIgnored = parsed.problems.length > 0;
@@ -445,13 +463,12 @@ export default async function plugin(bb: BbPluginApi) {
     ],
     async run(argv) {
       const [command = "stats"] = argv;
-      // Options end at "--": what follows is text, even "--json".
-      const end = argv.indexOf("--");
-      const options = end === -1 ? argv : argv.slice(0, end);
-      const json = options.includes("--json");
+      // `translate` parses its own arguments: they include free text.
+      if (command === "translate") return translate(argv.slice(1));
+      const json = argv.includes("--json");
       const flag = (name: string): string | undefined => {
-        const index = options.indexOf(name);
-        return index === -1 ? undefined : options[index + 1];
+        const index = argv.indexOf(name);
+        return index === -1 ? undefined : argv[index + 1];
       };
       const limitRaw = flag("--limit") === undefined ? undefined : Number(flag("--limit"));
       const limit =
@@ -509,8 +526,6 @@ export default async function plugin(bb: BbPluginApi) {
         const removed = clear(localeRaw);
         return { exitCode: 0, stdout: `removed: ${removed}\n` };
       }
-
-      if (command === "translate") return translate(argv.slice(1), localeRaw, json);
 
       return {
         exitCode: 1,

@@ -135,12 +135,13 @@ describe("runtime", () => {
     expect(span()).toBe("5 projects");
   });
 
-  it("reports the language it shows on load, on a switch and on focus", async () => {
+  it("reports the language it shows when it loads in focus, on a switch and on focus", async () => {
     const reported = () =>
       vi
         .mocked(fetch)
         .mock.calls.filter(([url]) => String(url).endsWith("/reportLocale"))
         .map(([, init]) => JSON.parse(String((init as RequestInit).body)) as unknown);
+    const focus = vi.spyOn(document, "hasFocus").mockReturnValue(true);
     window.localStorage.setItem(PREFERENCE_KEY, "de");
     const runtime = await loadRuntime();
     unmount = runtime.mount();
@@ -152,6 +153,18 @@ describe("runtime", () => {
     runtime.setPreference("ru");
     window.dispatchEvent(new Event("focus"));
     expect(reported().slice(2)).toEqual([{ locale: "ru" }, { locale: "ru" }]);
+    focus.mockRestore();
+  });
+
+  it("does not report from a window that loads in the background", async () => {
+    const focus = vi.spyOn(document, "hasFocus").mockReturnValue(false);
+    window.localStorage.setItem(PREFERENCE_KEY, "de");
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    const calls = vi.mocked(fetch).mock.calls.filter(([url]) => String(url).endsWith("/reportLocale"));
+    expect(calls).toHaveLength(0);
+    expect(runtime.getActiveLocale()).toBe("de");
+    focus.mockRestore();
   });
 
   it("compiles a language's templates once", async () => {

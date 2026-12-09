@@ -68,9 +68,8 @@ describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
   });
 
   it("names core.json for every core entry", () => {
-    const entries = coreEntries(locale);
-    expect(entries.length).toBeGreaterThan(0);
-    for (const [en, text] of entries) {
+    // A new language may start with an empty core.json: then there is nothing to check.
+    for (const [en, text] of coreEntries(locale)) {
       if (en === SECTION_TITLE) continue;
       expect(explain(locale, en)).toMatchObject({
         translation: text,

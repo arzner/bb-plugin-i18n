@@ -249,12 +249,47 @@ describe("bb i18n translate", () => {
     expect(result.stderr).toContain(`--locale ${REGISTRY.join("|")}`);
   });
 
-  it("asks for --locale while bb is shown in English", async () => {
+  it("says no entry while bb is shown in English, in JSON too", async () => {
     const { harness } = await load();
     await harness.behavior.callRpc("reportLocale", { locale: null });
     const result = await harness.behavior.runCli(["translate", key]);
-    expect(result.exitCode).toBe(1);
-    expect(result.stderr).toContain("bb is shown in English");
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain("locale:      en (active)");
+    expect(result.stdout).toContain("translation: no entry: bb is shown in English");
+
+    const json = await harness.behavior.runCli(["translate", key, "--json"]);
+    expect(json.exitCode).toBe(0);
+    expect(JSON.parse(json.stdout ?? "")).toMatchObject({
+      locale: "en",
+      active: true,
+      translation: null,
+      source: null,
+      reason: "no-dictionary",
+    });
+  });
+
+  it("takes --locale=L and refuses a --locale without a value or an unknown option", async () => {
+    const { harness } = await load();
+    await harness.behavior.callRpc("reportLocale", { locale: REGISTRY[1]! });
+    const equals = await harness.behavior.runCli(["translate", key, `--locale=${locale}`, "--json"]);
+    expect(JSON.parse(equals.stdout ?? "")).toMatchObject({ locale, active: false, translation: value });
+
+    for (const argv of [
+      ["translate", key, "--locale"],
+      ["translate", key, "--locale="],
+    ]) {
+      const result = await harness.behavior.runCli(argv);
+      expect(result.exitCode).toBe(1);
+      expect(result.stderr).toContain("--locale needs a language code");
+    }
+
+    const invalid = await harness.behavior.runCli(["translate", key, "--locale=Russian"]);
+    expect(invalid.exitCode).toBe(1);
+    expect(invalid.stderr).toContain("invalid --locale: Russian");
+
+    const unknown = await harness.behavior.runCli(["translate", "--force"]);
+    expect(unknown.exitCode).toBe(1);
+    expect(unknown.stderr).toContain("unknown option: --force");
   });
 
   it("prefers --locale and prints JSON on request", async () => {
@@ -317,6 +352,14 @@ describe("bb i18n translate", () => {
     const result = await harness.behavior.runCli(["translate", "--locale", locale]);
     expect(result.exitCode).toBe(1);
     expect(result.stderr).toContain("missing text");
+  });
+
+  it("leaves -- to translate: clear after -- still reads its options", async () => {
+    const { harness } = await load({ collectMissing: true });
+    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
+    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["Worktree"] });
+    const result = await harness.behavior.runCli(["clear", "--", "--locale", "ru"]);
+    expect(result.stdout).toContain("removed: 1");
   });
 
   it("refuses a malformed reported language", async () => {

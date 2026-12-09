@@ -134,7 +134,9 @@ const REGISTRY_LIST = REGISTRY.join(", ");
 
 const REASONS: Readonly<Record<NonNullable<Explanation["reason"]>, (locale: string) => string>> = {
   "no-dictionary": (locale) =>
-    `no entry: there is no dictionary for "${locale}" (languages: ${REGISTRY_LIST})`,
+    locale === "en"
+      ? "no entry: bb is shown in English"
+      : `no entry: there is no dictionary for "${locale}" (languages: ${REGISTRY_LIST})`,
   blank: () => "no entry: the text is blank",
   "too-long": () => "no entry: the text is longer than any dictionary key",
 };

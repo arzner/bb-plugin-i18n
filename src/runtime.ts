@@ -130,13 +130,13 @@ export function dictionaryFor(locale: Locale): Readonly<Record<string, string>> 
  */
 function apply(preference: LanguagePreference): void {
   switchTo(resolveLocale(preference, browserLanguages()));
-  reportLocale();
 }
 
 /**
  * Tells the server which language this window shows, so `bb i18n translate`
- * without `--locale` explains the language the user looks at. Sent on load,
- * on a switch and on focus: the window used last wins.
+ * without `--locale` explains the language the user looks at. Sent when the
+ * window loads with focus, on a switch and on focus: the window used last
+ * wins, and a tab restored in the background does not.
  */
 function reportLocale(): void {
   void callRpc<{ saved: boolean }>("reportLocale", { locale: activeLocale });
@@ -312,6 +312,7 @@ export function mount(): () => void {
   document.addEventListener("visibilitychange", onFocus);
 
   apply(getPreference());
+  if (document.hasFocus()) reportLocale();
   notify();
 
   return () => {
@@ -328,7 +329,10 @@ export function mount(): () => void {
 /** Changes the language immediately, without reloading the window. */
 export function setPreference(preference: LanguagePreference): void {
   persist(preference);
-  if (mounted) apply(preference);
+  if (mounted) {
+    apply(preference);
+    reportLocale();
+  }
   notify();
 }
 
