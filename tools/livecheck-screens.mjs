@@ -63,6 +63,48 @@ export const PHONE_WIDTH = LAYOUTS.find((layout) => layout.kind === "phone").vie
  */
 export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"]';
 
+/**
+ * What may cover a screen so that scoring it would count the wrong labels.
+ * `always`: checked on every screen; otherwise only right after a route is
+ * opened, before the check itself opens a menu or the drawer.
+ *
+ * The first-run guide replaces the whole app until it is finished. Its
+ * stepper ("Agent / Projects / Plugins / Devices") marks the current step
+ * with `aria-current="step"`; the selector does not depend on the language
+ * (the plugin translates the nav's aria-label). A dialog open on a route that
+ * was just opened is something bb showed on its own (a prompt, a notice) and
+ * covers the route as well.
+ */
+export const OVERLAYS = Object.freeze([
+  { name: "the first-run guide", selector: 'nav button[aria-current="step"]', always: true },
+  { name: "a dialog", selector: '[role="dialog"], [role="alertdialog"]', always: false },
+]);
+
+/** The overlays to look for on a screen: every one, or only the `always` ones. */
+export const overlaysFor = (justOpened) => OVERLAYS.filter(({ always }) => justOpened || always);
+
+/**
+ * In the page (also passed to `page.evaluate` as is): the first overlay of
+ * `overlays` that is rendered in `root`, as "<name>" or "<name> (<label>)",
+ * or null when the screen is free. Uses nothing outside its arguments.
+ */
+export function coveringOverlay(overlays, root = document) {
+  for (const { name, selector } of overlays) {
+    const element = [...root.querySelectorAll(selector)].find((node) => node.getClientRects().length > 0);
+    if (!element) continue;
+    const label = (
+      element.getAttribute("aria-label") ||
+      element.querySelector("h1, h2, h3, [id$='title']")?.textContent ||
+      ""
+    )
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 60);
+    return label ? `${name} (${label})` : name;
+  }
+  return null;
+}
+
 /** The routes to check: the ones given on the command line, or every default one. */
 export function screenRoutes(positionals) {
   return positionals.length ? positionals : [...DEFAULT_ROUTES];

@@ -14,9 +14,11 @@
  *                the check does not crash but writes a report whose only
  *                problem ("Not checked") is the port in use, exit code 1;
  *   no-page      against a server (--base) with a page that shows no
- *                translated label and one whose connection drops: one "Not
- *                checked" entry per page and window size, and one for the
- *                phone's drawer, exit code 1.
+ *                translated label, one whose connection drops, and two
+ *                translated pages covered by the first-run guide's stepper
+ *                and by a dialog: one "Not checked" entry per page and
+ *                window size, and one for the phone's drawer, exit code 1;
+ *                no covered page is scored.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -39,7 +41,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
@@ -58,7 +60,38 @@ export const WIDTHS = LAYOUTS.map(({ viewport }) => viewport.width);
 /** Phone-only screens after the routes: the drawer and a thread's long-press menu. */
 export const PHONE_SCREENS = ["drawer", "thread-menu"];
 /** Pages of the stand-in server: what each one does. */
-export const NO_PAGE_ROUTES = { "/blank": "no translated label", "/drop": "connection dropped" };
+export const NO_PAGE_ROUTES = {
+  "/blank": "no translated label",
+  "/drop": "connection dropped",
+  "/guide": "translated, under the first-run guide",
+  "/dialog": "translated, under a dialog",
+};
+/** What the check reports for a covered page of the stand-in server. */
+export const COVERED = {
+  "/guide": "the first-run guide (Projects) covers the screen",
+  "/dialog": "a dialog (Smoke notice) covers the screen",
+};
+
+const escapeHtml = (text) =>
+  text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+
+/**
+ * The HTML of a page of the stand-in server, null for the dropped
+ * connection. `label` is a translation of the checked language, so that the
+ * covered pages pass the wait for a translated label and reach the scoring.
+ * The guide's stepper is the one of bb 0.51 (tools/livecheck-screens.mjs).
+ */
+export function fakePage(route, label) {
+  const text = escapeHtml(label);
+  const body = {
+    "/blank": "<p>Nothing to translate here</p>",
+    "/guide":
+      '<header><nav aria-label="Setup steps"><button type="button" aria-label="Agent">1</button>' +
+      `<button type="button" aria-current="step" aria-label="Projects">2</button></nav></header><h1>${text}</h1>`,
+    "/dialog": `<main><p>${text}</p></main><div role="dialog" aria-label="Smoke notice"><p>${text}</p></div>`,
+  }[route];
+  return body === undefined ? null : `<!doctype html><html><body>${body}</body></html>`;
+}
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
 const isText = (value) => typeof value === "string" && value.length > 0;
@@ -225,6 +258,12 @@ export function noPageErrors(run, { locale }) {
       problems.includes(`${locale} blank@${width}: no translated label appeared`),
       `blank@${width} is not reported as showing no translated label`,
     );
+    for (const [route, text] of Object.entries(COVERED)) {
+      check(
+        problems.includes(`${locale} ${slug(route)}@${width}: ${text}`),
+        `${slug(route)}@${width} is not reported as covered`,
+      );
+    }
     // The dropped connection must fail the navigation itself, not the wait
     // for a translated label.
     check(
@@ -234,9 +273,13 @@ export function noPageErrors(run, { locale }) {
   }
   check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
   const data = report.locales?.[locale];
-  check(data?.screens?.length === 0 && data.translatedNodes === 0, "a screen was counted although none loaded");
+  check(data?.screens?.length === 0 && data.translatedNodes === 0, "a screen was counted although none loaded or was free");
+  const phone = report.compact?.locales?.[locale];
+  check(phone?.screens?.length === 0 && phone.translatedNodes === 0, "a phone screen was counted although none loaded or was free");
   check(markdown.includes("### Not checked"), "report.md lists nothing as not checked");
-  check(run.files?.includes(`${locale}/blank.png`), "no screenshot of the blank page");
+  for (const name of ["blank", ...Object.keys(COVERED).map(slug)]) {
+    check(run.files?.includes(`${locale}/${name}.png`), `no screenshot of ${name}`);
+  }
   return errors;
 }
 
@@ -321,13 +364,17 @@ async function inContainer(values) {
     {
       name: "no-page",
       async run() {
+        const { default: dictionary } = await import(
+          pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
+        );
         const fake = createServer((request, response) => {
-          if (request.url === "/blank") {
-            response.setHeader("content-type", "text/html; charset=utf-8");
-            response.end("<!doctype html><html><body><p>Nothing to translate here</p></body></html>");
-          } else {
+          const html = fakePage(request.url, dictionary.Settings);
+          if (html === null) {
             request.socket.destroy();
+            return;
           }
+          response.setHeader("content-type", "text/html; charset=utf-8");
+          response.end(html);
         });
         await listen(fake, FAKE_PORT);
         try {

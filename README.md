@@ -403,8 +403,10 @@ does not read as a broken translation. In the same image and isolation as
 `livecheck:docker` it runs the check three times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot), with
 something already answering on the throwaway bb's port, and against a stand-in
-server with a page that shows no translation and one whose connection drops.
-The last two must end in "Not checked" entries of the report, not in a crash.
+server with a page that shows no translation, one whose connection drops, and
+two translated pages covered by bb's first-run guide and by a dialog. The last
+two runs must end in "Not checked" entries of the report, not in a crash, and
+no covered page may be scored.
 Each run writes its reports and logs to a new `smoke-XXXXXX` directory in
 `livecheck-report-smoke/` (or `--out`). CI runs it on every pull request and
 on `main` (job `livecheck-smoke`; the release waits for it). It is not part of `npm test` (it needs Docker

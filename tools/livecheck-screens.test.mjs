@@ -1,5 +1,6 @@
 import { runInNewContext } from "node:vm";
 
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
 import { TRAILING_PUNCTUATION } from "../src/translate.ts";
@@ -7,8 +8,11 @@ import {
   DEFAULT_ROUTES,
   countsAsEnglish,
   LAYOUTS,
+  OVERLAYS,
   PHONE_WIDTH,
+  coveringOverlay,
   isClipped,
+  overlaysFor,
   pageScript,
   recordOriginals,
   templatePairSources,
@@ -232,5 +236,52 @@ describe("pageScript", () => {
     const tricky = ['Sag "Hallo"', "C:\\Pfad", "a\u2028b", "</script>"];
     runInNewContext(pageScript({ list: tricky, punctuation: "^$", sources: [] }), { window });
     for (const text of tricky) expect(window.__i18nTranslated(text), text).toBe(true);
+  });
+});
+
+describe("coveringOverlay", () => {
+  // jsdom has no layout: an element counts as rendered when it says so.
+  function page(html) {
+    const { document } = new JSDOM(`<!doctype html><body>${html}</body>`).window;
+    for (const element of document.querySelectorAll("*")) {
+      element.getClientRects = () => (element.closest("[data-hidden]") ? [] : [{ width: 10, height: 10 }]);
+    }
+    return document;
+  }
+
+  // The stepper of bb 0.51's first-run guide, as the plugin leaves it in German.
+  const guide = `
+    <header><nav aria-label="Einrichtungsschritte">
+      <button type="button" aria-label="Agent">1</button>
+      <button type="button" aria-current="step" aria-label="Projekte">2</button>
+      <button type="button" disabled aria-label="Plugins">3</button>
+    </nav></header>
+    <h1>Projekte hinzufügen</h1>`;
+  const dialog = `<div role="dialog" aria-labelledby="t"><h2 id="t">Neue Version verfügbar</h2></div>`;
+  const app = `<nav><button aria-current="page">Einstellungen</button></nav><main>Einstellungen</main>`;
+
+  it("finds the first-run guide on every screen, in any language, with its step", () => {
+    expect(coveringOverlay(overlaysFor(false), page(guide))).toBe("the first-run guide (Projekte)");
+    expect(coveringOverlay(overlaysFor(true), page(guide + dialog))).toBe("the first-run guide (Projekte)");
+  });
+
+  it("finds a dialog only on a route that was just opened", () => {
+    expect(coveringOverlay(overlaysFor(true), page(app + dialog))).toBe("a dialog (Neue Version verfügbar)");
+    expect(coveringOverlay(overlaysFor(true), page(app + '<div role="alertdialog"></div>'))).toBe("a dialog");
+    // The drawer and the thread menu are dialogs the check opens itself.
+    expect(coveringOverlay(overlaysFor(false), page(app + dialog))).toBeNull();
+  });
+
+  it("leaves the app alone, and overlays that are not rendered", () => {
+    expect(coveringOverlay(overlaysFor(true), page(app))).toBeNull();
+    expect(coveringOverlay(overlaysFor(true), page(`${app}<div data-hidden>${guide}${dialog}</div>`))).toBeNull();
+  });
+
+  it("keeps the guide checked on every screen and runs in the page without this module", () => {
+    expect(OVERLAYS.filter(({ always }) => always).map(({ name }) => name)).toEqual(["the first-run guide"]);
+    const document = page(guide);
+    // page.evaluate gets the function's source and runs it in the page.
+    const inPage = runInNewContext(`(${coveringOverlay})`, { document });
+    expect(inPage(overlaysFor(false))).toBe("the first-run guide (Projekte)");
   });
 });

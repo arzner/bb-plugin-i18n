@@ -33,8 +33,9 @@
  * <locale>/*.png screenshots (phone screens as <screen>@390.png).
  *
  * Exit code 0: every screen and scenario was checked. 1: something could not
- * be checked (a screen did not load, translation did not start, a thread
- * failed); the report is still written and lists the problems.
+ * be checked (a screen did not load, translation did not start, the
+ * first-run guide or a dialog covered a screen, a thread failed); the report
+ * is still written and lists the problems. A covered screen is not scored.
  *
  * Needs `playwright-core` (a dev dependency), Google Chrome (or CHROME_PATH),
  * npm for downloading bb-app, and for the threads: Claude Code and Codex
@@ -73,6 +74,8 @@ import {
 import {
   LAYOUTS,
   PHONE_HEADER_SELECTOR,
+  coveringOverlay,
+  overlaysFor,
   PHONE_WIDTH,
   pageScript,
   screenRoutes,
@@ -312,40 +315,96 @@ async function stopBb() {
 // First-run guide, demo project and threads
 // ---------------------------------------------------------------------------
 
+/** The first-run guide's checkbox over the repositories it found, by state. */
+const SELECT_ALL = /^(Select all projects|Clear project selection)$/;
+/** Buttons that go on in the first-run guide without changing anything. */
+const GUIDE_BUTTON = /^(Continue|Next|Skip|Done|Finish|Start using bb|Get started|Later|Not now)/;
+const GUIDE = overlaysFor(false);
+/** A checkbox that is ticked or mixed ("Select all" over some rows). */
+const TICKED = '[role="checkbox"][aria-checked="true"], [role="checkbox"][aria-checked="mixed"]';
+
+/** The current step of the first-run guide ("Projects"), or null when it is not open. */
+const guideStep = (page) => page.evaluate(coveringOverlay, GUIDE);
+
+/** Opens bb and waits until it shows either the first-run guide or its sidebar. */
+async function openApp(page) {
+  await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+  await page
+    .locator(`${GUIDE[0].selector}, [data-sidebar="sidebar"]`)
+    .first()
+    .waitFor({ state: "visible", timeout: 30000 })
+    .catch(() => {});
+}
+
+/**
+ * Clears the guide's selection of the repositories it found on this machine:
+ * they must never be imported into the test bb. bb 0.51 preselects recent
+ * ones; a click on the mixed "Select all" selects every row, the next one
+ * clears them all. Rows still ticked after that are cleared one by one.
+ */
+async function clearProjectSelection(page) {
+  const selectAll = page.getByRole("checkbox", { name: SELECT_ALL }).first();
+  if (!(await selectAll.count())) return;
+  const ticked = page.locator(TICKED);
+  const allOrSome = async () => (await selectAll.getAttribute("aria-checked")) !== "false";
+  const rows = (await ticked.count()) - ((await allOrSome()) ? 1 : 0);
+  if (rows > 0) log(`first-run guide: clearing ${rows} preselected project(s) of this machine`);
+  for (let i = 0; i < 3 && (await allOrSome()); i += 1) {
+    await selectAll.click({ timeout: 5000 });
+    await page.waitForTimeout(400);
+  }
+  for (let i = 0; i < 50 && (await ticked.count()); i += 1) {
+    await ticked.last().click({ timeout: 5000 });
+    await page.waitForTimeout(200);
+  }
+  const left = await ticked.count();
+  if (left) throw new Error(`the first-run guide still selects ${left} project(s) of this machine; not importing them`);
+}
+
+/**
+ * Clicks through the first-run guide without importing any project and makes
+ * sure it is gone: a guide left open covers every screen, so the run stops.
+ */
 async function finishOnboarding(browser) {
   const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
   await context.addInitScript(() => localStorage.setItem("bb-plugin-i18n:language", "en"));
   const page = await context.newPage();
-  await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
-  for (let step = 0; step < 10; step += 1) {
-    await page.waitForTimeout(3000);
-    // Never import projects found on this machine into the test bb.
-    // bb 0.51 preselects some rows ("Select all" is then mixed): untick each
-    // checked row, from the last one, so the guide offers to go on without any.
-    if (await page.getByText(/^(Select all|Alle auswählen|Выбрать все)$/).count()) {
-      const boxes = page.getByRole("checkbox");
-      for (let i = (await boxes.count()) - 1; i >= 0; i -= 1) {
-        if ((await boxes.nth(i).getAttribute("aria-checked").catch(() => null)) === "true") {
-          await boxes.nth(i).click().catch(() => {});
-          await page.waitForTimeout(300);
-        }
+  try {
+    await openApp(page);
+    for (let step = 0; step < 12; step += 1) {
+      const current = await guideStep(page);
+      if (!current) break;
+      await clearProjectSelection(page);
+      const button = page.getByRole("button", { name: GUIDE_BUTTON }).last();
+      if (!(await button.count())) {
+        const buttons = await page.getByRole("button").allInnerTexts();
+        const shown = buttons.map((text) => text.trim()).filter(Boolean).slice(-4).join(", ");
+        throw new Error(`the first-run guide offers no way on at ${current} (buttons: ${shown})`);
       }
-      await page.waitForTimeout(500);
+      log(`${current}: ${(await button.innerText()).trim()}`);
+      await button.click({ timeout: 5000 }).catch(() => {});
+      // The next step, or the app once the guide is finished.
+      await page
+        .waitForFunction(`(${coveringOverlay})(${JSON.stringify(GUIDE)}) !== ${JSON.stringify(current)}`, undefined, {
+          timeout: 15000,
+          polling: 300,
+        })
+        .catch(() => {});
     }
-    const button = page
-      .getByRole("button", {
-        name: /^(Continue|Next|Skip|Done|Finish|Start using bb|Get started|Later|Not now)/,
-      })
-      .last();
-    if (!(await button.count())) break;
-    log("first-run guide:", (await button.innerText()).trim());
-    await button.click().catch(() => {});
+    // The guide is finished once bb stored it: a fresh load shows the app.
+    await openApp(page);
+    const left = await guideStep(page);
+    if (left) throw new Error(`the first-run guide did not finish: ${left} is still open`);
+    log("first-run guide: finished");
+    // The demo project comes later: any project now was imported by the guide.
+    const projects = bbJson(["project", "list"]);
+    if (!Array.isArray(projects) || projects.length) {
+      const names = Array.isArray(projects) ? projects.map(({ name }) => name).join(", ") : JSON.stringify(projects).slice(0, 120);
+      problem(`the first-run guide imported projects of this machine into the test bb: ${names}`);
+    }
+  } finally {
+    await context.close();
   }
-  await page.waitForTimeout(2000);
-  if (await page.getByRole("button", { name: /^(Continue|Start using bb)/ }).count()) {
-    problem("the first-run guide is still open; screens show it instead of bb");
-  }
-  await context.close();
 }
 
 function threadState(id) {
@@ -582,11 +641,22 @@ async function checkLocale(browser, code, threads, menuThread) {
     const context = await browser.newContext(options);
     await prepareContext(context, code);
     const page = await context.newPage();
-    const record = async (name) => {
+    /**
+     * Scores the screen, unless something covers it (`justOpened`: a route
+     * was just opened, so an open dialog covers it too): such a screen is not
+     * checked, its labels are not the screen's. False when not scored.
+     */
+    const record = async (name, justOpened = false) => {
       if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+      const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened));
+      if (overlay) {
+        problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
+        return false;
+      }
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
       if (shots) note(target, `${name}${suffix}`, scanned);
       else noteClipped(target, `${name}@${width}`, scanned.clipped);
+      return true;
     };
     const visit = async (route, name) => {
       try {
@@ -596,8 +666,7 @@ async function checkLocale(browser, code, threads, menuThread) {
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
           return false;
         }
-        await record(name);
-        return true;
+        return await record(name, true);
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
@@ -678,7 +747,7 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     await page.locator('[data-sidebar="trigger"]').first().click({ timeout: 5000 });
     await sidebar.first().waitFor({ state: "visible", timeout: 5000 });
     await page.waitForTimeout(1000);
-    await record("drawer");
+    if (!(await record("drawer"))) return;
   } catch (error) {
     problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
     return;

@@ -4,11 +4,13 @@ import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
 import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import {
+  COVERED,
   NO_PAGE_ROUTES,
   PHONE_SCREENS,
   PORT,
   SCREEN,
   WIDTHS,
+  fakePage,
   noPageErrors,
   portTakenErrors,
   screenErrors,
@@ -62,9 +64,12 @@ function noPageRun() {
   for (const width of WIDTHS) {
     problems.push(`de blank@${width}: no translated label appeared`);
     problems.push(`de drop@${width}: Error: page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:39890/drop`);
+    problems.push(`de guide@${width}: the first-run guide (Projects) covers the screen`);
+    problems.push(`de dialog@${width}: a dialog (Smoke notice) covers the screen`);
   }
   problems.push(`de drawer@${PHONE_WIDTH}: TimeoutError: locator.click: Timeout 5000ms exceeded.`);
-  return asRun(report({ problems, routes: 2, results: { de: withPhone(newLocaleResult()) } }), 1, ["de/blank.png"]);
+  const files = ["blank", "guide", "dialog"].flatMap((name) => [`de/${name}.png`, `de/${name}@${PHONE_WIDTH}.png`]);
+  return asRun(report({ problems, routes: 4, results: { de: withPhone(newLocaleResult()) } }), 1, files);
 }
 
 describe("shapeErrors", () => {
@@ -200,8 +205,18 @@ describe("port-taken scenario", () => {
 });
 
 describe("no-page scenario", () => {
-  it("has a blank page and a dropped connection", () => {
-    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "drop"]);
+  it("has a blank page, a dropped connection and two covered pages", () => {
+    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "drop", "guide", "dialog"]);
+    expect(Object.keys(COVERED)).toEqual(["/guide", "/dialog"]);
+  });
+
+  it("serves the covered pages with a translated label, the page the check reports as covered", () => {
+    expect(fakePage("/drop", "Einstellungen")).toBeNull();
+    expect(fakePage("/blank", "Einstellungen")).not.toContain("Einstellungen");
+    const guide = fakePage("/guide", "Einstellungen & <Co>");
+    expect(guide).toContain("<h1>Einstellungen &amp; &lt;Co&gt;</h1>");
+    expect(guide).toContain('aria-current="step" aria-label="Projects"');
+    expect(fakePage("/dialog", "Einstellungen")).toContain('<div role="dialog" aria-label="Smoke notice"><p>Einstellungen</p>');
   });
 
   it("passes one Not checked entry per page and window size", () => {
@@ -233,13 +248,30 @@ describe("no-page scenario", () => {
     ]);
   });
 
+  it("fails a covered page that was scored instead of reported", () => {
+    const run = noPageRun();
+    run.report.problems = run.report.problems.filter((item) => !item.startsWith("de guide@"));
+    run.report.compact.locales.de.screens = [{ screen: `guide@${PHONE_WIDTH}`, translated: 3, english: 0 }];
+    run.report.compact.locales.de.translatedNodes = 3;
+    expect(noPageErrors(run, { locale: "de" })).toEqual([
+      "0 problems for de guide@1500:, expected 1",
+      "0 problems for de guide@1100:, expected 1",
+      "0 problems for de guide@390:, expected 1",
+      expect.stringMatching(/^10 problems, expected 13/),
+      "guide@1500 is not reported as covered",
+      "guide@1100 is not reported as covered",
+      "guide@390 is not reported as covered",
+      "a phone screen was counted although none loaded or was free",
+    ]);
+  });
+
   it("fails a page that counted as checked", () => {
     const run = noPageRun();
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de drop@1100"));
     run.code = 1;
     expect(noPageErrors(run, { locale: "de" })).toEqual([
       "0 problems for de drop@1100:, expected 1",
-      expect.stringMatching(/^6 problems, expected 7/),
+      expect.stringMatching(/^12 problems, expected 13/),
       "drop@1100 is not reported as a failed navigation",
     ]);
   });
