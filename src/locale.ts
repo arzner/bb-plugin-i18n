@@ -13,7 +13,7 @@ import { DICTIONARY_SIZES, type DictionaryLocale } from "./dictionaries/index.js
 export type Locale = DictionaryLocale;
 
 /** Every language with a dictionary directory, in the order the UI lists them. */
-const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja"];
+const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk"];
 
 /**
  * Languages offered to the user: only those whose dictionary has strings. A
@@ -34,6 +34,7 @@ export const NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   de: "Deutsch",
   "zh-CN": "简体中文",
   ja: "日本語",
+  uk: "Українська",
 };
 
 export function isLocale(value: unknown): value is Locale {

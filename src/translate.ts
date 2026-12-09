@@ -229,8 +229,11 @@ export function translateValue(
  * list of misses.
  */
 const DYNAMIC_MARKERS = /[0-9·%]/;
-/** Cyrillic, Han or kana: already translated, or someone else's text. */
-const TRANSLATED_SCRIPT = /[А-Яа-яЁё\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/**
+ * Cyrillic (Russian and Ukrainian letters alike: «і», «ї», «є», «ґ» lie
+ * outside А-я), Han or kana: already translated, or someone else's text.
+ */
+const TRANSLATED_SCRIPT = /[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Paths and file names. */
 const PATH_LIKE = /[/\\]/;
 /**

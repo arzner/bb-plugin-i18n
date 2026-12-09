@@ -382,7 +382,7 @@
 | Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
 | Use bb away from this computer | Nutze bb auch abseits dieses Computers | index (title) | `src/bb-0.50-04.json` |
 | Use bb from your phone | Nutze bb vom Handy aus | SettingsView (text) | `src/bb-0.50-21.json` |
-| Use bb in Russian, German, Simplified Chinese or Japanese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch oder Japanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
 | Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
 | Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
 | Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |

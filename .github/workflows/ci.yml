@@ -103,7 +103,8 @@ jobs:
       - run: npm ci
       # The runner has no CJK font: without it Chinese, Japanese and Korean
       # text shows boxes, in those languages and in the language menu of every
-      # other one (it names each language in its own script).
+      # other one (it names each language in its own script). Cyrillic (ru,
+      # uk) and Latin need no extra font.
       - name: Install a CJK font
         run: |
           sudo apt-get update -qq

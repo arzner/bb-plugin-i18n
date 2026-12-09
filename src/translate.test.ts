@@ -110,6 +110,12 @@ describe("missingKey", () => {
     expect(missingKey(DICT, "Open ワークツリー")).toBeNull();
   });
 
+  it("does not collect Ukrainian text, also with letters outside А-я", () => {
+    expect(missingKey(DICT, "Open Її")).toBeNull();
+    expect(missingKey(DICT, "Git ґанок")).toBeNull();
+    expect(missingKey(DICT, "Open євро")).toBeNull();
+  });
+
   it("does not collect single characters and digits", () => {
     expect(missingKey(DICT, "7")).toBeNull();
     expect(missingKey(DICT, "· x")).toBeNull();

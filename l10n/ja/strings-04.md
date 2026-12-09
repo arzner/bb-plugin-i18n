@@ -750,7 +750,7 @@
 | Use a worktree you already have | 既存のワークツリーを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | Use bb away from this computer | このコンピューターから離れても bb を使う | index (title) | `src/bb-0.51-06.json` |
 | Use bb from your phone | スマートフォンで bb を使う | SettingsView (text) | `src/bb-0.51-06.json` |
-| Use bb in Russian, German, Simplified Chinese or Japanese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
 | Use Command, Control, or Alt with a key. | Command、Control、Alt のいずれかとキーを組み合わせてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Use Escape to close the command palette. | Escape でコマンドパレットを閉じます。 | index (description) | `src/bb-0.51-06.json` |
 | Use Escape to return to commands. | Esc でコマンドに戻ります。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-06.json` |

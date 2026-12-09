@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Loading microphones",
+  "uk": "Завантаження мікрофонів"
+ },
+ {
+  "en": "Loading microphones.",
+  "uk": "Завантаження мікрофонів."
+ },
+ {
+  "en": "Loading model picker",
+  "uk": "Завантаження вибору моделі"
+ },
+ {
+  "en": "Loading models",
+  "uk": "Завантаження моделей"
+ },
+ {
+  "en": "Loading models from the selected machine...",
+  "uk": "Завантаження моделей з вибраної машини..."
+ },
+ {
+  "en": "Loading models...",
+  "uk": "Завантаження моделей..."
+ },
+ {
+  "en": "Loading more…",
+  "uk": "Завантаження ще…"
+ },
+ {
+  "en": "Loading new tab",
+  "uk": "Завантаження нової вкладки"
+ },
+ {
+  "en": "Loading older messages...",
+  "uk": "Завантаження старіших повідомлень..."
+ },
+ {
+  "en": "Loading older messages…",
+  "uk": "Завантаження старіших повідомлень…"
+ },
+ {
+  "en": "Loading page",
+  "uk": "Завантаження сторінки"
+ },
+ {
+  "en": "Loading plugin",
+  "uk": "Завантаження плагіна"
+ },
+ {
+  "en": "Loading plugin settings…",
+  "uk": "Завантаження налаштувань плагіна…"
+ },
+ {
+  "en": "Loading plugins",
+  "uk": "Завантаження плагінів"
+ },
+ {
+  "en": "Loading preview…",
+  "uk": "Завантаження перегляду…"
+ },
+ {
+  "en": "Loading projects…",
+  "uk": "Завантаження проєктів…"
+ },
+ {
+  "en": "Loading providers…",
+  "uk": "Завантаження провайдерів…"
+ },
+ {
+  "en": "Loading queued messages",
+  "uk": "Завантаження повідомлень у черзі"
+ },
+ {
+  "en": "Loading reasoning levels",
+  "uk": "Завантаження рівнів міркування"
+ },
+ {
+  "en": "Loading registry skill",
+  "uk": "Завантаження навички з реєстру"
+ },
+ {
+  "en": "Loading settings navigation",
+  "uk": "Завантаження навігації налаштувань"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "uk": "Завантаження налаштувань бічної панелі"
+ },
+ {
+  "en": "Loading sidebar navigation",
+  "uk": "Завантаження навігації бічної панелі"
+ },
+ {
+  "en": "Loading skill",
+  "uk": "Завантаження навички"
+ },
+ {
+  "en": "Loading skills",
+  "uk": "Завантаження навичок"
+ },
+ {
+  "en": "Loading skills.sh skills",
+  "uk": "Завантаження навичок skills.sh"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "uk": "Завантаження активності субагента..."
+ },
+ {
+  "en": "Loading terminal",
+  "uk": "Завантаження термінала"
+ },
+ {
+  "en": "Loading the changelog…",
+  "uk": "Завантаження журналу змін…"
+ },
+ {
+  "en": "Loading the project's execution defaults...",
+  "uk": "Завантаження типових параметрів виконання проєкту..."
+ },
+ {
+  "en": "Loading thread",
+  "uk": "Завантаження треду"
+ },
+ {
+  "en": "Loading thread info",
+  "uk": "Завантаження відомостей про тред"
+ },
+ {
+  "en": "Loading threads",
+  "uk": "Завантаження тредів"
+ },
+ {
+  "en": "Loading threads…",
+  "uk": "Завантаження тредів…"
+ },
+ {
+  "en": "Loading turn details...",
+  "uk": "Завантаження подробиць ходу..."
+ },
+ {
+  "en": "Loading...",
+  "uk": "Завантаження..."
+ },
+ {
+  "en": "Loading…",
+  "uk": "Завантаження…"
+ },
+ {
+  "en": "Local",
+  "uk": "Локально"
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "uk": "Локальні й віддалені гілки для порівняння із середовищем."
+ },
+ {
+  "en": "Local editor integration",
+  "uk": "Інтеграція з локальним редактором"
+ },
+ {
+  "en": "Local host daemon is unavailable.",
+  "uk": "Демон локального хоста недоступний."
+ },
+ {
+  "en": "Looking for git repos you've touched recently…",
+  "uk": "Пошук Git-репозиторіїв, з якими ти нещодавно працював…"
+ },
+ {
+  "en": "Low",
+  "uk": "Низький"
+ },
+ {
+  "en": "MB",
+  "uk": ""
+ },
+ {
+  "en": "MCP server, bb CLI install, and Settings search",
+  "uk": "MCP-сервер, встановлення bb CLI і пошук у налаштуваннях"
+ },
+ {
+  "en": "Machine",
+  "uk": "Машина"
+ },
+ {
+  "en": "Machine cleanup failed",
+  "uk": "Не вдалося очистити машину"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "uk": "Створення машини скасовано"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "uk": "Назви змінних середовища машини мають бути унікальними"
+ },
+ {
+  "en": "Machine information",
+  "uk": "Відомості про машину"
+ },
+ {
+  "en": "Machine is no longer paired.",
+  "uk": "Машину більше не сполучено."
+ },
+ {
+  "en": "Machine maintenance",
+  "uk": "Обслуговування машини"
+ },
+ {
+  "en": "Machine name",
+  "uk": "Назва машини"
+ },
+ {
+  "en": "Machine operating system",
+  "uk": "Операційна система машини"
+ },
+ {
+  "en": "Machine removal in progress",
+  "uk": "Машина видаляється"
+ },
+ {
+  "en": "Machine removed",
+  "uk": "Машину видалено"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "uk": "Налаштування машини скасовано"
+ },
+ {
+  "en": "Machine setup closed",
+  "uk": "Налаштування машини закрито"
+ },
+ {
+  "en": "Machine status",
+  "uk": "Статус машини"
+ },
+ {
+  "en": "Machines",
+  "uk": "Машини"
+ },
+ {
+  "en": "Machines and apps use this address to reach the server on",
+  "uk": "Машини й застосунки використовують цю адресу, щоб дістатися до сервера на"
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "uk": "Машини поки не можуть дістатися до цього bb"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects.",
+  "uk": "Машини дізнаються всі маршрути з Налаштування → Машини (як-от bb connect, Tailscale, локальна мережа чи власна адреса) і під’єднуються найвищим у твоєму порядку, який відповідає, переходячи до наступного, коли він перестає працювати. Дає змогу додати маршрут «Локальна мережа». Застосовується під час наступного під’єднання кожної машини."
+ },
+ {
+  "en": "Machines offline",
+  "uk": "Машини не в мережі"
+ },
+ {
+  "en": "Main",
+  "uk": "Основне"
+ },
+ {
+  "en": "Make bb yours",
+  "uk": "Налаштуй bb під себе"
+ },
+ {
+  "en": "Managed in",
+  "uk": "Керується в"
+ },
+ {
+  "en": "Manual",
+  "uk": "Вручну"
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "uk": "Позначити файл як переглянутий на ревізії, яку повернув files."
+ },
+ {
+  "en": "Mark read",
+  "uk": "Позначити прочитаним"
+ },
+ {
+  "en": "Mark read / unread",
+  "uk": "Позначити прочитаним / непрочитаним"
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "uk": "Позначити чернетку пул-реквесту середовища як готову до рев’ю."
+ },
+ {
+  "en": "Mark the focused thread read or unread.",
+  "uk": "Позначити тред у фокусі прочитаним або непрочитаним."
+ },
+ {
+  "en": "Mark thread read or unread",
+  "uk": "Позначити тред прочитаним або непрочитаним"
+ },
+ {
+  "en": "Mark unread",
+  "uk": "Позначити непрочитаним"
+ },
+ {
+  "en": "Markdown view mode",
+  "uk": "Режим перегляду Markdown"
+ },
+ {
+  "en": "Marketplace",
+  "uk": "Маркетплейс"
+ },
+ {
+  "en": "Marketplace link copied",
+  "uk": "Посилання на маркетплейс скопійовано"
+ },
+ {
+  "en": "Marketplace refreshed",
+  "uk": "Маркетплейс оновлено"
+ },
+ {
+  "en": "Marketplace removed",
+  "uk": "Маркетплейс видалено"
+ },
+ {
+  "en": "Marketplace source",
+  "uk": "Джерело маркетплейсу"
+ },
+ {
+  "en": "Marketplace subdirectory",
+  "uk": "Підкаталог маркетплейсу"
+ },
+ {
+  "en": "Match case",
+  "uk": "Враховувати регістр"
+ },
+ {
+  "en": "Max",
+  "uk": "Максимальний"
+ },
+ {
+  "en": "Maximize pane",
+  "uk": "Розгорнути область"
+ },
+ {
+  "en": "Maximize the focused chat pane or restore its split layout.",
+  "uk": "Розгорнути область чату у фокусі або відновити розкладку."
+ },
+ {
+  "en": "Med",
+  "uk": "Сер."
+ },
+ {
+  "en": "Medium",
+  "uk": "Середній"
+ },
+ {
+  "en": "Mention thread",
+  "uk": "Згадати тред"
+ },
+ {
+  "en": "Menu",
+  "uk": "Меню"
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "uk": "Злити пул-реквест середовища вказаним способом."
+ },
+ {
+  "en": "Mermaid diagram",
+  "uk": "Діаграма Mermaid"
+ },
+ {
+  "en": "Message",
+  "uk": "Повідомлення"
+ },
+ {
+  "en": "Message actions",
+  "uk": "Дії з повідомленням"
+ },
+ {
+  "en": "Message from",
+  "uk": "Повідомлення від"
+ },
+ {
+  "en": "Message link copied",
+  "uk": "Посилання на повідомлення скопійовано"
+ },
+ {
+  "en": "Message metadata",
+  "uk": "Метадані повідомлення"
+ },
+ {
+  "en": "Message not found",
+  "uk": "Повідомлення не знайдено"
+ },
+ {
+  "en": "Messages above send together",
+  "uk": "Повідомлення вище надсилаються разом"
+ },
+ {
+  "en": "Microphone",
+  "uk": "Мікрофон"
+ },
+ {
+  "en": "Microphone devices unavailable",
+  "uk": "Мікрофони недоступні"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "uk": "Мікрофон від’єднався під час запису. Вибери інший мікрофон."
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "uk": "Мікрофон від’єднано. Перемикання на доступний мікрофон…"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "uk": "Мікрофон не передає звук. Перевір мікрофон або вибери інший."
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "uk": "Мікрофон недоступний або вже використовується"
+ },
+ {
+  "en": "Microphone permission denied",
+  "uk": "Доступ до мікрофона заборонено"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "uk": "Попередження про мікрофон: відкрити налаштування голосу"
+ },
+ {
+  "en": "Missing",
+  "uk": "Відсутній"
+ },
+ {
+  "en": "Missing core segment parent-thread",
+  "uk": ""
+ },
+ {
+  "en": "Mixed",
+  "uk": "Змішаний"
+ },
+ {
+  "en": "Mobile",
+  "uk": "Мобільні"
+ },
+ {
+  "en": "Mobile app downloads",
+  "uk": "Завантаження мобільних застосунків"
+ },
+ {
+  "en": "Mobile apps",
+  "uk": "Мобільні застосунки"
+ },
+ {
+  "en": "Model",
+  "uk": "Модель"
+ },
+ {
+  "en": "Model fallback",
+  "uk": "Резервна модель"
+ },
+ {
+  "en": "Models",
+  "uk": "Моделі"
+ },
+ {
+  "en": "More",
+  "uk": "Ще"
+ },
+ {
+  "en": "More actions",
+  "uk": "Інші дії"
+ },
+ {
+  "en": "More agents, more models, redesigned Settings",
+  "uk": "Більше агентів, більше моделей, оновлені налаштування"
+ },
+ {
+  "en": "More footer actions",
+  "uk": "Інші дії нижньої панелі"
+ },
+ {
+  "en": "More from this author",
+  "uk": "Ще від цього автора"
+ },
+ {
+  "en": "More menu",
+  "uk": "Меню «Ще»"
+ },
+ {
+  "en": "More menu items",
+  "uk": "Пункти меню «Ще»"
+ },
+ {
+  "en": "More models",
+  "uk": "Більше моделей"
+ },
+ {
+  "en": "More plugin actions",
+  "uk": "Інші дії плагіна"
+ },
+ {
+  "en": "More plugins",
+  "uk": "Інші плагіни"
+ },
+ {
+  "en": "More terminal keys",
+  "uk": "Інші клавіші термінала"
+ },
+ {
+  "en": "More update options",
+  "uk": "Інші параметри оновлення"
+ },
+ {
+  "en": "Most first",
+  "uk": "Спершу найбільше"
+ },
+ {
+  "en": "Move",
+  "uk": "Перемістити"
+ },
+ {
+  "en": "Move bottom",
+  "uk": "Униз"
+ },
+ {
+  "en": "Move left",
+  "uk": "Ліворуч"
+ },
+ {
+  "en": "Move pane",
+  "uk": "Перемістити область"
+ },
+ {
+  "en": "Move right",
+  "uk": "Праворуч"
+ },
+ {
+  "en": "Move server here",
+  "uk": "Перенести сервер сюди"
+ },
+ {
+  "en": "Move steps",
+  "uk": "Кроки перенесення"
+ },
+ {
+  "en": "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server.",
+  "uk": "Переносити сервер bb на іншу машину з Налаштування → Машини та експортувати чи імпортувати дані сервера за допомогою bb server."
+ },
+ {
+  "en": "Move the server to",
+  "uk": "Перенести сервер на"
+ },
+ {
+  "en": "Move top",
+  "uk": "Угору"
+ },
+ {
+  "en": "Moving attachments to the selected project...",
+  "uk": "Перенесення вкладень до вибраного проєкту..."
+ },
+ {
+  "en": "Moving stops every running turn and pauses scheduled automations.",
+  "uk": "Перенесення зупиняє всі поточні ходи й призупиняє заплановані автоматизації."
+ },
+ {
+  "en": "Multi-machine workflows and bb Connect",
+  "uk": "Робочі процеси на кількох машинах і bb Connect"
+ },
+ {
+  "en": "My skills",
+  "uk": "Мої навички"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "uk": "Назва не може бути порожньою."
+ },
+ {
+  "en": "Native Windows support, service tiers, and faster conversations",
+  "uk": "Нативна підтримка Windows, рівні сервісу й швидші розмови"
+ },
+ {
+  "en": "Navigate to threads on creation",
+  "uk": "Переходити до тредів після створення"
+ },
+ {
+  "en": "Navigation",
+  "uk": "Навігація"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "uk": "Не вдалося завантажити навігацію."
+ },
+ {
+  "en": "Navigation rail, reusable prompts, and notification controls",
+  "uk": "Смуга навігації, повторно використовувані промпти й керування сповіщеннями"
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "uk": "Потрібен доступ до Keychain, щоб прочитати ключ шифрування cookie. Схвали запит і спробуй ще раз."
+ },
+ {
+  "en": "Needs attention",
+  "uk": "Потребує уваги"
+ },
+ {
+  "en": "Needs configuration",
+  "uk": "Потребує налаштування"
+ },
+ {
+  "en": "Needs input",
+  "uk": "Потрібне введення"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "uk": "Потрібен елемент керування його плагіна"
+ },
+ {
+  "en": "Network access",
+  "uk": "Доступ до мережі"
+ },
+ {
+  "en": "Never",
+  "uk": "Ніколи"
+ },
+ {
+  "en": "Never refreshed",
+  "uk": "Ще не оновлювався"
+ },
+ {
+  "en": "New",
+  "uk": "Нове"
+ },
+ {
+  "en": "New bb skill",
+  "uk": "Нова навичка bb"
+ },
+ {
+  "en": "New branch prefix",
+  "uk": "Префікс нової гілки"
+ },
+ {
+  "en": "New folder",
+  "uk": "Нова тека"
+ },
+ {
+  "en": "New folder name",
+  "uk": "Назва нової теки"
+ },
+ {
+  "en": "New manual address",
+  "uk": "Нова адреса вручну"
+ },
+ {
+  "en": "New messages",
+  "uk": "Нові повідомлення"
+ },
+ {
+  "en": "New panel tab",
+  "uk": "Нова вкладка панелі"
+ },
+ {
+  "en": "New plugin",
+  "uk": "Новий плагін"
+ },
+ {
+  "en": "New project",
+  "uk": "Новий проєкт"
+ },
+ {
+  "en": "New server address",
+  "uk": "Нова адреса сервера"
+ },
+ {
+  "en": "New tab",
+  "uk": "Нова вкладка"
+ },
+ {
+  "en": "New thread",
+  "uk": "Новий тред"
+ },
+ {
+  "en": "New thread in environment",
+  "uk": "Новий тред у середовищі"
+ },
+ {
+  "en": "New thread in this environment",
+  "uk": "Новий тред у цьому середовищі"
+ },
+ {
+  "en": "New window",
+  "uk": "Нове вікно"
+ },
+ {
+  "en": "Newest first",
+  "uk": "Спершу нові"
+ },
+ {
+  "en": "Next",
+  "uk": "Далі"
+ },
+ {
+  "en": "Next New tab item",
+  "uk": "Наступний елемент нової вкладки"
+ },
+ {
+  "en": "Next image",
+  "uk": "Наступне зображення"
+ },
+ {
+  "en": "Next match",
+  "uk": "Наступний збіг"
+ },
+ {
+  "en": "Next panel tab",
+  "uk": "Наступна вкладка панелі"
+ },
+ {
+  "en": "Next question",
+  "uk": "Наступне запитання"
+ },
+ {
+  "en": "Next slide",
+  "uk": "Наступний слайд"
+ },
+ {
+  "en": "Next tab",
+  "uk": "Наступна вкладка"
+ },
+ {
+  "en": "Next thread",
+  "uk": "Наступний тред"
+ },
+ {
+  "en": "No",
+  "uk": "Ні"
+ },
+ {
+  "en": "No answer",
+  "uk": "Немає відповіді"
+ },
+ {
+  "en": "No apps are always allowed.",
+  "uk": "Жодному застосунку не дозволено завжди."
+ },
+ {
+  "en": "No archived threads match these filters.",
+  "uk": "Немає архівованих тредів, що відповідають цим фільтрам."
+ },
+ {
+  "en": "No archived threads match your search.",
+  "uk": "Немає архівованих тредів, що відповідають пошуку."
+ },
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "uk": "Звук не виявлено. Перевір мікрофон або вибери інший."
+ },
+ {
+  "en": "No audio detected. Try another mic.",
+  "uk": "Звук не виявлено. Спробуй інший мікрофон."
+ },
+ {
+  "en": "No audio was captured",
+  "uk": "Звук не записано"
+ },
+ {
+  "en": "No branches found.",
+  "uk": "Гілок не знайдено."
+ },
+ {
+  "en": "No categories are available.",
+  "uk": "Немає доступних категорій."
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "uk": "Не ввімкнено жодного плагіна поля введення."
+ },
+ {
+  "en": "No diff available.",
+  "uk": "Диф недоступний."
+ },
+ {
+  "en": "No editor configured",
+  "uk": "Редактор не налаштовано"
+ },
+ {
+  "en": "No environments match.",
+  "uk": "Немає відповідних середовищ."
+ },
+ {
+  "en": "No file preview content provided.",
+  "uk": "Немає вмісту для перегляду файлу."
+ },
+ {
+  "en": "No files match search.",
+  "uk": "Немає файлів, що відповідають пошуку."
+ },
+ {
+  "en": "No files match your search.",
+  "uk": "Немає файлів, що відповідають пошуку."
+ },
+ {
+  "en": "No git remote",
+  "uk": "Немає віддаленого git"
+ },
+ {
+  "en": "No host",
+  "uk": "Немає хоста"
+ },
+ {
+  "en": "No host connected",
+  "uk": "Хост не під’єднано"
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "uk": "Жоден встановлений плагін не залишив невикористаних версій."
+ },
+ {
+  "en": "No installed plugins track updates.",
+  "uk": "Жоден встановлений плагін не відстежує оновлення."
+ },
+ {
+  "en": "No local app can open directories.",
+  "uk": "Немає локального застосунку для відкриття каталогів."
+ },
+ {
+  "en": "No local app can open files.",
+  "uk": "Немає локального застосунку для відкриття файлів."
+ },
+ {
+  "en": "No machine is online. Start one to choose a project folder.",
+  "uk": "Жодна машина не в мережі. Запусти одну, щоб вибрати теку проєкту."
+ },
+ {
+  "en": "No machines",
+  "uk": "Немає машин"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "uk": "Поки немає сполучених машин."
+ },
+ {
+  "en": "No machines available.",
+  "uk": "Немає доступних машин."
+ },
+ {
+  "en": "No machines found",
+  "uk": "Машин не знайдено"
+ },
+ {
+  "en": "No machines yet.",
+  "uk": "Машин поки немає."
+ },
+ {
+  "en": "No matching commands",
+  "uk": "Команд не знайдено"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "uk": "У Keychain не знайдено відповідного ключа шифрування. Відкрий браузер-джерело й увійди в ньому, а потім спробуй ще раз. Браузерам із власними назвами ключів може знадобитися додаткова підтримка."
+ },
+ {
+  "en": "No matching threads",
+  "uk": "Тредів не знайдено"
+ },
+ {
+  "en": "No matching threads.",
+  "uk": "Немає відповідних тредів."
+ },
+ {
+  "en": "No microphone was found",
+  "uk": "Мікрофон не знайдено"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "uk": "Немає доступних мікрофонів. Під’єднай мікрофон або перевір доступ до мікрофона."
+ },
+ {
+  "en": "No microphones found",
+  "uk": "Мікрофонів не знайдено"
+ },
+ {
+  "en": "No models available",
+  "uk": "Немає доступних моделей"
+ },
+ {
+  "en": "No models match your search",
+  "uk": "Моделей за запитом не знайдено"
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "uk": "Не ввімкнено жодного плагіна навігації."
+ },
+ {
+  "en": "No notifications yet.",
+  "uk": "Сповіщень поки немає."
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "uk": "Немає плагінів у цих категоріях."
+ },
+ {
+  "en": "No plugins match these filters.",
+  "uk": "Жоден плагін не відповідає цим фільтрам."
+ },
+ {
+  "en": "No plugins match this search.",
+  "uk": "Плагінів не знайдено."
+ },
+ {
+  "en": "No prefix",
+  "uk": "Без префікса"
+ },
+ {
+  "en": "No preview available for this image.",
+  "uk": "Перегляд цього зображення недоступний."
+ },
+ {
+  "en": "No project",
+  "uk": "Без проєкту"
+ },
+ {
+  "en": "No projects found",
+  "uk": "Проєктів не знайдено"
+ },
+ {
+  "en": "No projects yet. Add a project to start running threads in a repository.",
+  "uk": "Проєктів поки немає. Додай проєкт, щоб запускати треди в репозиторії."
+ },
+ {
+  "en": "No prompt text.",
+  "uk": "Немає тексту промпту."
+ },
+ {
+  "en": "No providers available. Install a provider plugin in Settings → Plugins.",
+  "uk": "Немає доступних провайдерів. Встанови плагін провайдера в Налаштування → Плагіни."
+ },
+ {
+  "en": "No results",
+  "uk": "Немає результатів"
+ },
+ {
+  "en": "No results match your search.",
+  "uk": "За цим запитом нічого не знайдено."
+ },
+ {
+  "en": "No sandbox and no approvals — the agent can run anything on your machine.",
+  "uk": "Без пісочниці й без схвалень — агент може запускати на твоїй машині будь-що."
+ },
+ {
+  "en": "No searchable source",
+  "uk": "Немає джерела для пошуку"
+ },
+ {
+  "en": "No searchable source is available.",
+  "uk": "Немає доступного джерела для пошуку."
+ },
+ {
+  "en": "No settings found",
+  "uk": "Налаштувань не знайдено"
+ },
+ {
+  "en": "No shortcuts match “",
+  "uk": "Немає сполучень, що відповідають «"
+ },
+ {
+  "en": "No skills in your library.",
+  "uk": "У твоїй бібліотеці немає навичок."
+ },
+ {
+  "en": "No skills match these filters.",
+  "uk": "Жодна навичка не відповідає цим фільтрам."
+ },
+ {
+  "en": "No skills.sh resources available.",
+  "uk": "Ресурси skills.sh недоступні."
+ },
+ {
+  "en": "No supported browsers were found on this machine.",
+  "uk": "На цій машині не знайдено підтримуваних браузерів."
+ },
+ {
+  "en": "No terminals",
+  "uk": "Немає терміналів"
+ },
+ {
+  "en": "No thread details available.",
+  "uk": "Відомості про тред недоступні."
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "uk": "Не ввімкнено жодного плагіна списку тредів."
+ },
+ {
+  "en": "No threads",
+  "uk": "Немає тредів"
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "uk": "Тут ще не запускали тредів. Параметри першого треду стануть типовими."
+ },
+ {
+  "en": "None",
+  "uk": "Немає"
+ },
+ {
+  "en": "None detected",
+  "uk": "Не виявлено"
+ },
+ {
+  "en": "None installed",
+  "uk": "Нічого не встановлено"
+ },
+ {
+  "en": "Not available",
+  "uk": "Недоступно"
+ },
+ {
+  "en": "Not available on this server.",
+  "uk": "Недоступно на цьому сервері."
+ },
+ {
+  "en": "Not chosen",
+  "uk": "Не вибрано"
+ },
+ {
+  "en": "Not created",
+  "uk": "Не створено"
+ },
+ {
+  "en": "Not found",
+  "uk": "Не знайдено"
+ },
+ {
+  "en": "Not found on this machine.",
+  "uk": "Не знайдено на цій машині."
+ },
+ {
+  "en": "Not installed",
+  "uk": "Не встановлено"
+ },
+ {
+  "en": "Not installed on this machine.",
+  "uk": "Не встановлено на цій машині."
+ },
+ {
+  "en": "Not now",
+  "uk": "Не зараз"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "uk": "Не надіслано · після нього надіслали новіше повідомлення"
+ },
+ {
+  "en": "Not set up for this project",
+  "uk": "Не налаштовано для цього проєкту"
+ },
+ {
+  "en": "Not set up on any machine",
+  "uk": "Не налаштовано на жодній машині"
+ },
+ {
+  "en": "Not set up on this machine",
+  "uk": "Не налаштовано на цій машині"
+ },
+ {
+  "en": "Not signed in",
+  "uk": "Вхід не виконано"
+ },
+ {
+  "en": "Nothing bb ships is ready right now.",
+  "uk": "Нічого з того, що постачається з bb, зараз не готове."
+ },
+ {
+  "en": "Nothing is ready, so bb falls back.",
+  "uk": "Нічого не готове, тому bb використовує запасний варіант."
+ },
+ {
+  "en": "Nothing needs attention before the move.",
+  "uk": "Перед перенесенням ніщо не потребує уваги."
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "uk": "Поки нічого використати повторно."
+ },
+ {
+  "en": "Nothing to show yet",
+  "uk": "Поки нічого показати"
+ },
+ {
+  "en": "Nothing to update for 1 plugin.",
+  "uk": "Для 1 плагіна нічого оновлювати."
+ },
+ {
+  "en": "Notifications",
+  "uk": "Сповіщення"
+ },
+ {
+  "en": "Notify parent",
+  "uk": "Сповіщати батьківський тред"
+ },
+ {
+  "en": "Off",
+  "uk": "Вимк."
+ },
+ {
+  "en": "Official",
+  "uk": "Офіційні"
+ },
+ {
+  "en": "Offline",
+  "uk": "Не в мережі"
+ },
+ {
+  "en": "Old",
+  "uk": "Старе"
+ },
+ {
+  "en": "Old server copy",
+  "uk": "Стара копія сервера"
+ },
+ {
+  "en": "Oldest first",
+  "uk": "Спершу старі"
+ },
+ {
+  "en": "On",
+  "uk": "Увімк."
+ },
+ {
+  "en": "On the other machine, run:",
+  "uk": "На іншій машині виконай:"
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "uk": "Патч одного файлу на ключ. Ключі будуй за допомогою gitPatchKey контракту зі шляху й ревізії запису files."
+ },
+ {
+  "en": "Online",
+  "uk": "У мережі"
+ },
+ {
+  "en": "Only SKILL.md can be edited",
+  "uk": "Редагувати можна лише SKILL.md"
+ },
+ {
+  "en": "Only available in the BB desktop app.",
+  "uk": "Доступно лише в застосунку BB для ПК."
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "uk": "Лише збої, переривання й блокування"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "uk": "Запущено лише плагіни, що входять до bb."
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "uk": "Зараз лише цей комп’ютер може дістатися до bb. Додай маршрут, щоб інші машини й твій телефон могли під’єднатися."
+ },
+ {
+  "en": "Open",
+  "uk": "Відкрити"
+ },
+ {
+  "en": "Open Link",
+  "uk": "Відкрити посилання"
+ },
+ {
+  "en": "Open Mermaid diagram",
+  "uk": "Відкрити діаграму Mermaid"
+ },
+ {
+  "en": "Open PRs",
+  "uk": "Відкриті PR"
+ },
+ {
+  "en": "Open System Settings",
+  "uk": "Відкрити «Системні параметри»"
+ },
+ {
+  "en": "Open Workspace",
+  "uk": "Відкрити робочий простір"
+ },
+ {
+  "en": "Open a tab in the secondary panel.",
+  "uk": "Відкрити вкладку в додатковій панелі."
+ },
+ {
+  "en": "Open a terminal in the secondary panel.",
+  "uk": "Відкрити термінал у додатковій панелі."
+ },
+ {
+  "en": "Open another bb desktop window.",
+  "uk": "Відкрити ще одне вікно bb."
+ },
+ {
+  "en": "Open bb settings.",
+  "uk": "Відкрити налаштування bb."
+ },
+ {
+  "en": "Open browser",
+  "uk": "Відкрити браузер"
+ },
+ {
+  "en": "Open data directory",
+  "uk": "Відкрити каталог даних"
+ },
+ {
+  "en": "Open externally",
+  "uk": "Відкрити в зовнішній програмі"
+ },
+ {
+  "en": "Open file in tab",
+  "uk": "Відкрити файл у вкладці"
+ },
+ {
+  "en": "Open in",
+  "uk": "Відкрити в"
+ },
+ {
+  "en": "Open in browser",
+  "uk": "Відкрити в браузері"
+ },
+ {
+  "en": "Open in editor",
+  "uk": "Відкрити в редакторі"
+ },
+ {
+  "en": "Open in external browser",
+  "uk": "Відкрити в зовнішньому браузері"
+ },
+ {
+  "en": "Open in preferred app",
+  "uk": "Відкрити в бажаному застосунку"
+ },
+ {
+  "en": "Open in split",
+  "uk": "Відкрити поруч"
+ },
+ {
+  "en": "Open links in the in-app browser",
+  "uk": "Відкривати посилання у вбудованому браузері"
+ },
+ {
+  "en": "Open local desktop, server, and host daemon logs.",
+  "uk": "Відкрити локальні журнали застосунку, сервера й демона хоста."
+ },
+ {
+  "en": "Open local logs",
+  "uk": "Відкрити локальні журнали"
+ },
+ {
+  "en": "Open machine",
+  "uk": "Відкрити машину"
+ },
+ {
+  "en": "Open new tab",
+  "uk": "Нова вкладка"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "uk": "Відкрити нову вкладку в цій області"
+ },
+ {
+  "en": "Open on skills.sh",
+  "uk": "Відкрити на skills.sh"
+ },
+ {
+  "en": "Open or close the focused composer's model picker.",
+  "uk": "Відкрити або закрити вибір моделі в полі введення у фокусі."
+ },
+ {
+  "en": "Open plugin",
+  "uk": "Відкрити плагін"
+ },
+ {
+  "en": "Open preview",
+  "uk": "Відкрити перегляд"
+ },
+ {
+  "en": "Open quick palette",
+  "uk": "Відкрити швидку палітру"
+ },
+ {
+  "en": "Open server settings",
+  "uk": "Відкрити налаштування серверів"
+ },
+ {
+  "en": "Open settings",
+  "uk": "Відкрити налаштування"
+ },
+ {
+  "en": "Open settings to add or manage bb servers.",
+  "uk": "Відкрити налаштування, щоб додати сервери bb або керувати ними."
+ },
+ {
+  "en": "Open source",
+  "uk": "Вихідний код"
+ },
+ {
+  "en": "Open terminal",
+  "uk": "Відкрити термінал"
+ },
+ {
+  "en": "Open terminal link?",
+  "uk": "Відкрити посилання з термінала?"
+ },
+ {
+  "en": "Open the find bar for the active embedded browser page.",
+  "uk": "Відкрити рядок пошуку для активної сторінки вбудованого браузера."
+ },
+ {
+  "en": "Open the new address",
+  "uk": "Відкрити нову адресу"
+ },
+ {
+  "en": "Open the next visible sidebar thread.",
+  "uk": "Відкрити наступний видимий тред на бічній панелі."
+ },
+ {
+  "en": "Open the notification center to read and clear past notifications.",
+  "uk": "Відкрити центр сповіщень, щоб прочитати й очистити минулі сповіщення."
+ },
+ {
+  "en": "Open the previous visible sidebar thread.",
+  "uk": "Відкрити попередній видимий тред на бічній панелі."
+ },
+ {
+  "en": "Open the workspace in the preferred editor or terminal.",
+  "uk": "Відкрити робочий простір у бажаному редакторі чи терміналі."
+ },
+ {
+  "en": "Open web links inside bb.",
+  "uk": "Відкривати вебпосилання всередині bb."
+ },
+ {
+  "en": "Open with",
+  "uk": "Відкрити за допомогою"
+ },
+ {
+  "en": "Open with built-in preview",
+  "uk": "Відкрити у вбудованому перегляді"
+ },
+ {
+  "en": "Opens a search view",
+  "uk": "Відкриває пошук"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "uk": "Відкриває файли, які показує плагін, у переглядачі від плагіна."
+ },
+ {
+  "en": "Opens in a new tab",
+  "uk": "Відкривається в новій вкладці"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "uk": "Відкриває вміст плагіна поруч із полем введення там само, де меню згадок."
+ },
+ {
+  "en": "Opens supported files in a plugin-provided viewer.",
+  "uk": "Відкриває підтримувані файли в переглядачі від плагіна."
+ },
+ {
+  "en": "Opens these files in a plugin-provided viewer:",
+  "uk": "Відкриває ці файли в переглядачі від плагіна:"
+ },
+ {
+  "en": "Opens this plugin's configuration.",
+  "uk": "Відкриває налаштування цього плагіна."
+ },
+ {
+  "en": "Optional",
+  "uk": "Необов’язково"
+ },
+ {
+  "en": "Options",
+  "uk": "Параметри"
+ },
+ {
+  "en": "Orange",
+  "uk": "Помаранчевий"
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "uk": "Порядок вбудованих і плагінних дій у нижній частині бічної панелі."
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "uk": "Порядок пунктів навігації на бічній панелі."
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "uk": "Інші машини й твій телефон під’єднуються до bb цими маршрутами."
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "uk": "Інші машини не можуть дістатися до localhost. Використай домен або адресу в спільній мережі."
+ }
+]

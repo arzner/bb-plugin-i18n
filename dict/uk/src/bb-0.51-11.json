@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "checks failing",
+  "uk": "перевірки не пройдено"
+ },
+ {
+  "en": "checks passing",
+  "uk": "перевірки пройдено"
+ },
+ {
+  "en": "checks running",
+  "uk": "тривають перевірки"
+ },
+ {
+  "en": "child thread",
+  "uk": "дочірній тред"
+ },
+ {
+  "en": "comma, separated",
+  "uk": "через кому"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "uk": "напр. Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "uk": "напр. Tasks Plugin"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "uk": "getbb.app зараз не зміг обробити цей запит. Спробуй ще раз за хвилину."
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "uk": "getbb.app забуде цей bb. Віддалений доступ і хмарні сервіси зупиняться, доки ти знову не ввійдеш."
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "uk": "getbb.app відхилив нове сполучення. Спробуй ще раз."
+ },
+ {
+  "en": "none active",
+  "uk": "немає активних"
+ },
+ {
+  "en": "not shown",
+  "uk": "не показано"
+ },
+ {
+  "en": "notified the last responding agent",
+  "uk": "сповіщено агента, що відповів останнім"
+ },
+ {
+  "en": "project default base — leave empty",
+  "uk": "типова база проєкту — залиш порожнім"
+ },
+ {
+  "en": "requested changes",
+  "uk": "запитав зміни"
+ },
+ {
+  "en": "review requested",
+  "uk": "запитано рев’ю"
+ },
+ {
+  "en": "review required",
+  "uk": "потрібне рев’ю"
+ },
+ {
+  "en": "same environment",
+  "uk": "те саме середовище"
+ },
+ {
+  "en": "same parent",
+  "uk": "той самий батьківський тред"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "uk": "переглянути на GitHub ↗"
+ },
+ {
+  "en": "warm",
+  "uk": "готові"
+ },
+ {
+  "en": "· attached",
+  "uk": "· вкладено"
+ },
+ {
+  "en": "· forwards to",
+  "uk": "· переспрямовує на"
+ },
+ {
+  "en": "· locked",
+  "uk": "· заблоковано"
+ },
+ {
+  "en": "· prunable",
+  "uk": "· можна прибрати"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "uk": "— скористайся меню вкладки «Відкрити за допомогою», щоб вибрати інший переглядач."
+ },
+ {
+  "en": "← Issues",
+  "uk": "← Задачі"
+ },
+ {
+  "en": "5 hour",
+  "uk": "5 годин"
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "uk": "Ліміт тримає нові ходи в черзі, доки тред, що виконується, не почне простоювати. Автоматичний ліміт хоста — один тред на кожен доступний процесор."
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "uk": "Проєкт із готовими робочими деревами тримає стільки робочих дерев на кожній машині з робочою копією — на типовій базі й з завершеним налаштуванням, — щоб новий тред у робочому дереві на типовій базі запускався без очікування git чи скрипту налаштування. Машина може мати власну кількість замість кількості проєкту."
+ },
+ {
+  "en": "Account Pooler",
+  "uk": ""
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "uk": "Кількість викликів агентів, дозволених за один запуск робочого процесу (1–1000)."
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "uk": "Кількість викликів агентів, які один робочий процес може виконувати одночасно (1–64)."
+ },
+ {
+  "en": "Agent finished",
+  "uk": "Агент завершив роботу"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "uk": "Дозволити Claude Code читати й записувати його вбудовану автопам’ять для тредів bb."
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "uk": "Дозволити Codex пригадувати наявні спогади й створювати нові з тредів bb."
+ },
+ {
+  "en": "Approvals in Full Access",
+  "uk": "Схвалення в режимі «Повний доступ»"
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "uk": "Днів в архіві до перенесення в холодне сховище або ніколи"
+ },
+ {
+  "en": "Asked a question",
+  "uk": "Поставив запитання"
+ },
+ {
+  "en": "Asking a question",
+  "uk": "Ставить запитання"
+ },
+ {
+  "en": "BB CLI skill",
+  "uk": "Навичка BB CLI"
+ },
+ {
+  "en": "Background agent finished",
+  "uk": "Фоновий агент завершив роботу"
+ },
+ {
+  "en": "Background command finished",
+  "uk": "Фонова команда завершилася"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "uk": "Повернути тред із холодного сховища в bb"
+ },
+ {
+  "en": "Browser annotations",
+  "uk": "Анотації браузера"
+ },
+ {
+  "en": "Child thread notifications",
+  "uk": "Сповіщення дочірніх тредів"
+ },
+ {
+  "en": "Claude API key",
+  "uk": "API-ключ Claude"
+ },
+ {
+  "en": "Claude Artifacts",
+  "uk": ""
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "uk": "Налаштування Claude Artifacts змінилося"
+ },
+ {
+  "en": "Claude Code",
+  "uk": ""
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "uk": "Налаштування контексту 1M у Claude Code змінилося"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "uk": "Claude Code не зміг прочитати використання тарифу цього облікового запису."
+ },
+ {
+  "en": "Claude Code memory",
+  "uk": "Пам’ять Claude Code"
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "uk": "Дозволи Claude Code змінилися"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "uk": "Пісочниця Claude Code"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "uk": "Налаштування субагентів Claude Code змінилося"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "uk": "Теки, доступні Claude Code для запису, змінилися"
+ },
+ {
+  "en": "Claude account",
+  "uk": "Обліковий запис Claude"
+ },
+ {
+  "en": "Claude in Chrome",
+  "uk": ""
+ },
+ {
+  "en": "Closed agent",
+  "uk": "Агента закрито"
+ },
+ {
+  "en": "Closing agent",
+  "uk": "Закриває агента"
+ },
+ {
+  "en": "Code expired, start again.",
+  "uk": "Термін дії коду минув, почни знову."
+ },
+ {
+  "en": "Codex",
+  "uk": ""
+ },
+ {
+  "en": "Codex account",
+  "uk": "Обліковий запис Codex"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "uk": "Не вдалося зберегти обліковий запис Codex. Почни знову."
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "uk": "Авторизація Codex повернула некоректну відповідь. Почни знову."
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "uk": "Авторизацію Codex відхилено. Почни знову."
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "uk": "Codex автентифіковано ключем API, який не має лімітів використання підписки."
+ },
+ {
+  "en": "Codex memory",
+  "uk": "Пам’ять Codex"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "uk": "Маршрутизація провайдера Codex змінилася; історію розмови збережено."
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "uk": "Обмін токенами Codex повернув некоректну відповідь. Почни знову."
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "uk": "Список «owner/repo» через кому для відстеження на додачу до репозиторіїв, знайдених у проєктах BB."
+ },
+ {
+  "en": "Command descriptions",
+  "uk": "Описи команд"
+ },
+ {
+  "en": "Compacted context",
+  "uk": "Контекст стиснуто"
+ },
+ {
+  "en": "Compacting context",
+  "uk": "Стискає контекст"
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "uk": "Кількість одночасних запусків робочих процесів у всьому плагіні (1–32)."
+ },
+ {
+  "en": "Context compaction failed",
+  "uk": "Стиснення контексту не вдалося"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "uk": "Стиснення контексту перервано"
+ },
+ {
+  "en": "Context compaction skipped",
+  "uk": "Стиснення контексту пропущено"
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "uk": "Створити особистий каталог без проєкту."
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "uk": "Створити пісочницю у твоєму обліковому записі Modal."
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "uk": "Створити ізольоване робоче дерево Git для твоїх змін."
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "uk": "Створюй і змінюй плагіни BB та розширення SDK."
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "uk": "Створюй і покращуй навички BB."
+ },
+ {
+  "en": "Created task",
+  "uk": "Задачу створено"
+ },
+ {
+  "en": "Creating task",
+  "uk": "Створює задачу"
+ },
+ {
+  "en": "Custom agents",
+  "uk": "Власні агенти"
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "uk": "Скільки днів зберігати дані завершених робочих процесів (1–3650)."
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "uk": "Пісочниці для налагодження тимчасові: вони запускають збережений образ на 30 хвилин і не містять секретів машини."
+ },
+ {
+  "en": "Default BB project",
+  "uk": "Типовий проєкт BB"
+ },
+ {
+  "en": "Default notifications",
+  "uk": "Типові сповіщення"
+ },
+ {
+  "en": "Deleted file",
+  "uk": "Файл видалено"
+ },
+ {
+  "en": "Deleted files",
+  "uk": "Файли видалено"
+ },
+ {
+  "en": "Deleting file",
+  "uk": "Видаляє файл"
+ },
+ {
+  "en": "Deleting files",
+  "uk": "Видаляє файли"
+ },
+ {
+  "en": "Desktop notifications",
+  "uk": "Сповіщення на ПК"
+ },
+ {
+  "en": "Disable 1M context",
+  "uk": "Вимкнути контекст 1M"
+ },
+ {
+  "en": "Disable Workflow tool",
+  "uk": "Вимкнути інструмент Workflow"
+ },
+ {
+  "en": "Disable provider subagents",
+  "uk": "Вимкнути субагентів провайдера"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "uk": "Вимкнути вікно контексту на 1M токенів для тредів Claude Code. Діє з наступного ходу."
+ },
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "uk": "Не планувати повтор через ліміт підписки, якщо до його скидання далі, ніж цей час."
+ },
+ {
+  "en": "Edited file",
+  "uk": "Файл змінено"
+ },
+ {
+  "en": "Edited files",
+  "uk": "Файли змінено"
+ },
+ {
+  "en": "Edited notebook",
+  "uk": "Блокнот змінено"
+ },
+ {
+  "en": "Editing file",
+  "uk": "Змінює файл"
+ },
+ {
+  "en": "Editing files",
+  "uk": "Змінює файли"
+ },
+ {
+  "en": "Editing notebook",
+  "uk": "Змінює блокнот"
+ },
+ {
+  "en": "Enable bundled skills",
+  "uk": "Увімкнути вбудовані навички"
+ },
+ {
+  "en": "Entered plan mode",
+  "uk": "Увійшов у режим плану"
+ },
+ {
+  "en": "Entered worktree",
+  "uk": "Увійшов у робоче дерево"
+ },
+ {
+  "en": "Entering plan mode",
+  "uk": "Входить у режим плану"
+ },
+ {
+  "en": "Entering worktree",
+  "uk": "Входить у робоче дерево"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "uk": "Параметри виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх."
+ },
+ {
+  "en": "Expo push relay URL",
+  "uk": "URL ретранслятора push-сповіщень Expo"
+ },
+ {
+  "en": "Extra repositories",
+  "uk": "Додаткові репозиторії"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "uk": "Дуже високий рівень зусиль плюс постійна оркестрація робочих процесів."
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "uk": "Завершувати робочий процес помилкою після цієї загальної тривалості в мілісекундах (60000–604800000)."
+ },
+ {
+  "en": "Fast",
+  "uk": "Швидкий"
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "uk": "Швидші відповіді на підтримуваних моделях Opus за вищою ціною за токен."
+ },
+ {
+  "en": "Fetched",
+  "uk": "Отримано"
+ },
+ {
+  "en": "Fetched page",
+  "uk": "Сторінку отримано"
+ },
+ {
+  "en": "Fetching",
+  "uk": "Отримує"
+ },
+ {
+  "en": "Fetching page",
+  "uk": "Отримує сторінку"
+ },
+ {
+  "en": "Finding files",
+  "uk": "Шукає файли"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "uk": "Для дочірніх тредів, для яких ти нічого не задав. Рівень треду також обмежує його дочірні треди."
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "uk": "Для тредів, для яких ти нічого не задав. «Лише запити введення» пропускає завершені ходи."
+ },
+ {
+  "en": "Found files",
+  "uk": "Файли знайдено"
+ },
+ {
+  "en": "GitHub issues",
+  "uk": "Задачі GitHub"
+ },
+ {
+  "en": "GitHub pull requests",
+  "uk": "Пул-реквести GitHub"
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "uk": "Дати Claude Code інструменти Artifact для читання, публікації й редагування артефактів claude.ai. Claude може публікувати приватні сторінки на claude.ai без запиту. Потрібен вхід у claude.ai на хості. Діє з наступного ходу."
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "uk": "Давай агентам додаткові інструкції й контекст для завдань на цьому хості bb."
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "uk": "Гібернація після простою (хвилини)"
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "uk": "Приховати вбудований інструмент Workflow у Claude Code для тредів bb."
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "uk": "Приховати вбудовані інструменти субагентів Claude Code, щоб агенти делегували через bb. Зміни перезапускають Claude перед наступним ходом, зберігаючи розмову."
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "uk": "Як довго картка запитання лишається відкритою в очікуванні твоєї відповіді."
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "uk": "Досліджуй BB і керуй ним через CLI."
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "uk": "Встанови Tailscale на машині цього сервера, щоб дістатися до bb через tailnet"
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "uk": "«Не засинати» не дає кожному вибраному хосту macOS чи Windows засинати під час простою, поки працює bb."
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "uk": "Тримати цей bb доступним за адресою getbb.app, поки в ньому виконано вхід в обліковий запис bb. Вимкнення не виходить з облікового запису."
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "uk": "Тримати готові робочі дерева для нових тредів"
+ },
+ {
+  "en": "Launched subagent",
+  "uk": "Субагента запущено"
+ },
+ {
+  "en": "Launching subagent",
+  "uk": "Запускає субагента"
+ },
+ {
+  "en": "Leaving worktree",
+  "uk": "Виходить із робочого дерева"
+ },
+ {
+  "en": "Left worktree",
+  "uk": "Вийшов із робочого дерева"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "uk": "Розмістити плагін BB у публічному маркетплейсі."
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "uk": "Перелічити треди після цього ID треду — останнього на попередній сторінці"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "uk": "Перелічити треди в холодному сховищі, спершу нові"
+ },
+ {
+  "en": "Listed agents",
+  "uk": "Агентів перелічено"
+ },
+ {
+  "en": "Listed directory",
+  "uk": "Каталог переглянуто"
+ },
+ {
+  "en": "Listed tasks",
+  "uk": "Завдання перелічено"
+ },
+ {
+  "en": "Listing agents",
+  "uk": "Перелічує агентів"
+ },
+ {
+  "en": "Listing directory",
+  "uk": "Переглядає каталог"
+ },
+ {
+  "en": "Listing tasks",
+  "uk": "Перелічує завдання"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "uk": "Перелічує агентів із реєстру Agent Client Protocol і додає їх у bb як провайдерів. Додані агенти запускаються через npx або uvx на машині, яка хостить тред."
+ },
+ {
+  "en": "Loaded skill",
+  "uk": "Навичку завантажено"
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "uk": "Сеанс входу не знайдено. Почни знову."
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "uk": "Машина, робочу копію якої задати, з ID, як його виводить `bb host list`; необов’язково, якщо в проєкту одна робоча копія"
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "uk": "Зробити вибрані навички BB guide доступними агентам."
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "uk": "Максимальні зусилля плюс автоматичне делегування завдань."
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "uk": "Максимальний розмір сповіщення про завершення в UTF-8 (1024–262144)."
+ },
+ {
+  "en": "Maximum active runs",
+  "uk": "Максимум активних запусків"
+ },
+ {
+  "en": "Maximum agent calls",
+  "uk": "Максимум викликів агентів"
+ },
+ {
+  "en": "Maximum automatic wait",
+  "uk": "Максимальне автоматичне очікування"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "uk": "Максимум байтів у сповіщенні"
+ },
+ {
+  "en": "Messaged agent",
+  "uk": "Агентові надіслано повідомлення"
+ },
+ {
+  "en": "Messaging agent",
+  "uk": "Пише агентові"
+ },
+ {
+  "en": "Method not allowed.",
+  "uk": "Метод не дозволено."
+ },
+ {
+  "en": "Mobile notifications",
+  "uk": "Мобільні сповіщення"
+ },
+ {
+  "en": "Modal app name",
+  "uk": "Назва застосунку Modal"
+ },
+ {
+  "en": "Modal token id",
+  "uk": "ID токена Modal"
+ },
+ {
+  "en": "Modal token secret",
+  "uk": "Секрет токена Modal"
+ },
+ {
+  "en": "Monitored",
+  "uk": "Відстежено"
+ },
+ {
+  "en": "Monitoring",
+  "uk": "Відстежує"
+ },
+ {
+  "en": "Monthly",
+  "uk": "Щомісяця"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "uk": "Перенести архівований тред у холодне сховище: записати його у файл і видалити з бази даних bb"
+ },
+ {
+  "en": "Moved file",
+  "uk": "Файл переміщено"
+ },
+ {
+  "en": "Moving file",
+  "uk": "Переміщує файл"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "uk": "Спершу сповіщати пристрій, яким ти користуєшся"
+ },
+ {
+  "en": "Only this project ID",
+  "uk": "Лише цей ID проєкту"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "uk": "Лише треди, назва яких містить цей текст"
+ },
+ {
+  "en": "Other",
+  "uk": "Інше"
+ },
+ {
+  "en": "Outside of sandbox",
+  "uk": "Поза пісочницею"
+ },
+ {
+  "en": "Pay as you go",
+  "uk": "Оплата за використання"
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "uk": "Паралельність агентів на запуск"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "uk": "Остаточно видалити тред із холодного сховища"
+ },
+ {
+  "en": "Plan usage",
+  "uk": "Використання тарифу"
+ },
+ {
+  "en": "Plugin authoring skill",
+  "uk": "Навичка створення плагінів"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "uk": "Навичка публікації плагінів"
+ },
+ {
+  "en": "Presented plan",
+  "uk": "План представлено"
+ },
+ {
+  "en": "Presenting plan",
+  "uk": "Представляє план"
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "uk": "Не дозволяти Codex запускати вбудованих субагентів, щоб агенти делегували через bb."
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "uk": "ID проєкту, як його виводить `bb project list`"
+ },
+ {
+  "en": "Provider error",
+  "uk": "Помилка провайдера"
+ },
+ {
+  "en": "Provider overloaded",
+  "uk": "Провайдер перевантажений"
+ },
+ {
+  "en": "Provider unavailable",
+  "uk": "Провайдер недоступний"
+ },
+ {
+  "en": "Proxied",
+  "uk": "Через проксі"
+ },
+ {
+  "en": "Question timeout",
+  "uk": "Час очікування запитання"
+ },
+ {
+  "en": "Ran JavaScript",
+  "uk": "JavaScript виконано"
+ },
+ {
+  "en": "Ran command",
+  "uk": "Команду виконано"
+ },
+ {
+  "en": "Ran skill",
+  "uk": "Навичку виконано"
+ },
+ {
+  "en": "Rate limited",
+  "uk": "Ліміт запитів"
+ },
+ {
+  "en": "Read file",
+  "uk": "Файл прочитано"
+ },
+ {
+  "en": "Read shell output",
+  "uk": "Вивід оболонки прочитано"
+ },
+ {
+  "en": "Read task",
+  "uk": "Задачу прочитано"
+ },
+ {
+  "en": "Read task output",
+  "uk": "Вивід задачі прочитано"
+ },
+ {
+  "en": "Read todos",
+  "uk": "Список справ прочитано"
+ },
+ {
+  "en": "Reading file",
+  "uk": "Читає файл"
+ },
+ {
+  "en": "Reading shell output",
+  "uk": "Читає вивід оболонки"
+ },
+ {
+  "en": "Reading task",
+  "uk": "Читає задачу"
+ },
+ {
+  "en": "Reading task output",
+  "uk": "Читає вивід задачі"
+ },
+ {
+  "en": "Reading todos",
+  "uk": "Читає список справ"
+ },
+ {
+  "en": "Remote access",
+  "uk": "Віддалений доступ"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "uk": "Прибрати зіставлення Tailscale Serve, створене bb"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "uk": "Дозволи macOS запитано"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "uk": "Запитує дозволи macOS"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "uk": "Сеанс JavaScript скинуто"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "uk": "Скидає сеанс JavaScript"
+ },
+ {
+  "en": "Responded",
+  "uk": "Відповів"
+ },
+ {
+  "en": "Responding",
+  "uk": "Відповідає"
+ },
+ {
+  "en": "Resumed agent",
+  "uk": "Агента відновлено"
+ },
+ {
+  "en": "Resuming agent",
+  "uk": "Відновлює агента"
+ },
+ {
+  "en": "Retention (days)",
+  "uk": "Зберігання (дні)"
+ },
+ {
+  "en": "Retention days",
+  "uk": "Днів зберігання"
+ },
+ {
+  "en": "Returned structured output",
+  "uk": "Повернуто структурований вивід"
+ },
+ {
+  "en": "Returned structured result",
+  "uk": "Повернуто структурований результат"
+ },
+ {
+  "en": "Returning structured output",
+  "uk": "Повертає структурований вивід"
+ },
+ {
+  "en": "Returning structured result",
+  "uk": "Повертає структурований результат"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "uk": "Через хаб Account Pooler"
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "uk": "Виконувати команди Bash у пісочниці Claude Code в режимах «Приймати правки» й «Схвалюй за мене». Вимкни, щоб натомість використовувати власні схвалення команд і налаштування пісочниці Claude Code."
+ },
+ {
+  "en": "Running JavaScript",
+  "uk": "Виконує JavaScript"
+ },
+ {
+  "en": "Running agent",
+  "uk": "Агент працює"
+ },
+ {
+  "en": "Running background agent",
+  "uk": "Працює фоновий агент"
+ },
+ {
+  "en": "Running background command",
+  "uk": "Виконує фонову команду"
+ },
+ {
+  "en": "Running command",
+  "uk": "Виконує команду"
+ },
+ {
+  "en": "Running skill",
+  "uk": "Виконує навичку"
+ },
+ {
+  "en": "Running subagent",
+  "uk": "Працює субагент"
+ },
+ {
+  "en": "Running tool",
+  "uk": "Запускає інструмент"
+ },
+ {
+  "en": "Running workflow",
+  "uk": "Виконує робочий процес"
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "uk": "Запускає git на машині середовища. Позначає файли як переглянуті так само, як вкладка «Диф»."
+ },
+ {
+  "en": "Scheduled wake-up",
+  "uk": "Пробудження заплановано"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "uk": "Планує пробудження"
+ },
+ {
+  "en": "Searched files",
+  "uk": "Пошук у файлах виконано"
+ },
+ {
+  "en": "Searched the web",
+  "uk": "Пошук в інтернеті виконано"
+ },
+ {
+  "en": "Searched tools",
+  "uk": "Пошук інструментів виконано"
+ },
+ {
+  "en": "Searching files",
+  "uk": "Шукає у файлах"
+ },
+ {
+  "en": "Searching the web",
+  "uk": "Шукає в інтернеті"
+ },
+ {
+  "en": "Searching tools",
+  "uk": "Шукає інструменти"
+ },
+ {
+  "en": "Send BB introduction",
+  "uk": "Надсилати вступ до BB"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "uk": "Надсилай push-повідомлення на свої зареєстровані телефони й планшети."
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "uk": "Задати, скільки готових робочих дерев тримає проєкт"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "uk": "Задати кількість лише для робочої копії однієї машини, з ID, як його виводить `bb host list`"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "uk": "Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "uk": "Налаштувати Tailscale Serve для цього bb (порт 443 або власний порт bb, якщо 443 зайнятий)"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "uk": "Задати, для яких тек проєкту створюються робочі дерева серед готових робочих дерев машини"
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "uk": "Показувати власні запити схвалення Claude Code у режимі «Повний доступ»: правила permissions.ask, хуки PreToolUse, що відповідають ask, і вбудовані перевірки безпеки Claude Code. Вимкнення схвалює кожен запит, тож треди без нагляду ніколи не чекають. Діє з наступного ходу."
+ },
+ {
+  "en": "Show Commit button",
+  "uk": "Показувати кнопку коміту"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "uk": "Показувати «Коміт» у заголовку треду й меню дій."
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "uk": "Показувати зміни Git над полем введення"
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "uk": "Показувати змінені файли й базу злиття над полем введення."
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "uk": "Показати проєкти з готовими робочими деревами"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "uk": "Показувати пул-реквест над полем введення"
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "uk": "Показувати системні сповіщення, поки bb відкрито в браузері. Кожному браузеру потрібен дозвіл на сповіщення."
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "uk": "Показувати системні сповіщення, поки працює застосунок bb для ПК."
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "uk": "Показувати над полем введення статус пул-реквесту, «Позначити готовим» і злиття."
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "uk": "Показати, чи дістається Tailscale Serve до цього bb, і його адресу"
+ },
+ {
+  "en": "Skill creator skill",
+  "uk": "Навичка створення навичок"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "uk": "Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal."
+ },
+ {
+  "en": "Spawned agent",
+  "uk": "Агента запущено"
+ },
+ {
+  "en": "Spawning agent",
+  "uk": "Запускає агента"
+ },
+ {
+  "en": "Spend control",
+  "uk": "Контроль витрат"
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "uk": "Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості."
+ },
+ {
+  "en": "Started background command",
+  "uk": "Фонову команду запущено"
+ },
+ {
+  "en": "Started workflow",
+  "uk": "Робочий процес запущено"
+ },
+ {
+  "en": "Starting background command",
+  "uk": "Запускає фонову команду"
+ },
+ {
+  "en": "Starting workflow",
+  "uk": "Запускає робочий процес"
+ },
+ {
+  "en": "Stopped shell",
+  "uk": "Оболонку зупинено"
+ },
+ {
+  "en": "Stopped task",
+  "uk": "Задачу зупинено"
+ },
+ {
+  "en": "Stopping shell",
+  "uk": "Зупиняє оболонку"
+ },
+ {
+  "en": "Stopping task",
+  "uk": "Зупиняє задачу"
+ },
+ {
+  "en": "Subagent finished",
+  "uk": "Субагент завершив роботу"
+ },
+ {
+  "en": "Switched mode",
+  "uk": "Режим перемкнено"
+ },
+ {
+  "en": "Switching mode",
+  "uk": "Перемикає режим"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "uk": "Розповідати агентам про віддалений доступ"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "uk": "Розповідати агентам про BB CLI, треди й клікабельні посилання. Діє для нових сеансів агентів."
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "uk": "Агент ACP завершив роботу під час відновлення сеансу; сеанс відновлено перед продовженням."
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "uk": "Кінцева точка ретранслятора push-сповіщень Expo для доставки на мобільні."
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "uk": "Застосунок Modal, у якому створюються пісочниці."
+ },
+ {
+  "en": "The app name must not be blank.",
+  "uk": "Назва застосунку не може бути порожньою."
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "uk": "Поточний обліковий запис Account Pooler тимчасово обмежено лімітом запитів."
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "uk": "Попередній токен працює ще десять хвилин. Токени ніколи не виводяться."
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "uk": "Готові робочі дерева проєкту на машині також отримують робоче дерево кожної вказаної теки проєкту на цій машині з завершеним налаштуванням і передаються лише новим тредам, що відгалужують саме ці теки. Теки задаються для кожної машини окремо, бо робоча копія кожної машини має власні шляхи до тек. Не вказуй жодної, щоб не відгалужувати теки. Елементи, створені з іншими теками, замінюються."
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "uk": "На видаленому робочому просторі не було активної гілки, тож немає гілки, на якій його відновити."
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "uk": "На видаленому робочому дереві не було активної гілки, тож немає гілки, на якій його відновити."
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "uk": "Текст додається до інструкцій, які bb уже дає кожному агенту на цьому хості."
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "uk": "Частина «token id» токена API Modal (modal token new записує його в ~/.modal.toml)."
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "uk": "Частина «token secret» того самого токена API Modal."
+ },
+ {
+  "en": "Thinking",
+  "uk": "Думає"
+ },
+ {
+  "en": "This file is not text",
+  "uk": "Цей файл не текстовий"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "uk": "Ця форма використовує поля чи обмеження, які BB не може показати."
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "uk": "Це посилання не є дійсною URL-адресою HTTP чи HTTPS або в ньому бракує ідентифікатора запиту."
+ },
+ {
+  "en": "This side of the file is not available",
+  "uk": "Ця версія файлу недоступна"
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "uk": "Підписувати рядки команд Bash коротким описом команди від Claude замість самої команди. Запити схвалення все одно показують команду. Діє з наступного повідомлення кожного треду; наявні рядки зберігають свої назви."
+ },
+ {
+  "en": "Total run timeout",
+  "uk": "Загальний тайм-аут запуску"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "uk": "Загальний тайм-аут запуску (мілісекунди)"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "uk": "Відстежувані репозиторії беруться з віддалених GitHub прив’язаних проєктів і налаштування extraRepos."
+ },
+ {
+  "en": "Ultrafast",
+  "uk": ""
+ },
+ {
+  "en": "Updated task",
+  "uk": "Задачу оновлено"
+ },
+ {
+  "en": "Updated todos",
+  "uk": "Список справ оновлено"
+ },
+ {
+  "en": "Updating task",
+  "uk": "Оновлює задачу"
+ },
+ {
+  "en": "Updating todos",
+  "uk": "Оновлює список справ"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "uk": "Не вдалося зібрати дані про використання."
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "uk": "Використовувати приватну адресу getbb.app."
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "uk": "Використовувати приватну адресу цього сервера в tailnet (Tailscale Serve). Машини мають бути в тому самому tailnet."
+ },
+ {
+  "en": "Waited for agents",
+  "uk": "Дочекався агентів"
+ },
+ {
+  "en": "Waiting for agents",
+  "uk": "Чекає на агентів"
+ },
+ {
+  "en": "Web notifications",
+  "uk": "Вебсповіщення"
+ },
+ {
+  "en": "Weekly",
+  "uk": "Щотижня"
+ },
+ {
+  "en": "Weekly limit",
+  "uk": "Тижневий ліміт"
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "uk": "Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів."
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "uk": "Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB."
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "uk": "Поки цей плагін увімкнено, bb надає кінцеву точку Model Context Protocol. Віддалені застосунки входять через твій обліковий запис bb і звертаються до неї за адресою bb connect; застосунки на цій машині можуть використовувати локальну адресу напряму."
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "uk": "Поки ти користуєшся bb на телефоні, у браузері чи в застосунку для ПК, пристрій цього типу отримує сповіщення одразу, а інші — через 90 секунд і лише якщо тред досі непрочитаний."
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "uk": "Працювати в робочій копії проєкту на цій машині."
+ },
+ {
+  "en": "Workflow finished",
+  "uk": "Робочий процес завершено"
+ },
+ {
+  "en": "Writing file",
+  "uk": "Записує файл"
+ },
+ {
+  "en": "Writing files",
+  "uk": "Записує файли"
+ },
+ {
+  "en": "Writing plan",
+  "uk": "Пише план"
+ },
+ {
+  "en": "Wrote file",
+  "uk": "Файл записано"
+ },
+ {
+  "en": "Wrote files",
+  "uk": "Файли записано"
+ },
+ {
+  "en": "Wrote plan",
+  "uk": "План записано"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "uk": "bb cloud пише назви тредів і повідомлення комітів і розпізнає голосове введення для облікових записів bb із виконаним входом. Типово ввімкнено; вимкни командою `bb ai off`. Вибери, які завдання його використовують, командою `bb settings ai-services set`."
+ },
+ {
+  "en": "bb notifications are working",
+  "uk": "Сповіщення bb працюють"
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "uk": "grok usage повернув неочікувану відповідь."
+ },
+ {
+  "en": "only the connect plugin can read the server credential",
+  "uk": ""
+ },
+ {
+  "en": "the interaction failed",
+  "uk": ""
+ },
+ {
+  "en": "the worktree has no commit",
+  "uk": ""
+ },
+ {
+  "en": "Agent Annotations",
+  "uk": "Анотації агента"
+ },
+ {
+  "en": "Browser Automation",
+  "uk": "Автоматизація браузера"
+ },
+ {
+  "en": "GitHub PR Status",
+  "uk": "Статус PR на GitHub"
+ },
+ {
+  "en": "GitHub pull request status and actions for each environment's branch",
+  "uk": "Статус пул-реквесту GitHub і дії для гілки кожного середовища"
+ },
+ {
+  "en": "Modal Sandbox [Experimental]",
+  "uk": "Modal Sandbox [Експериментально]"
+ },
+ {
+  "en": "PDF preview",
+  "uk": "Перегляд PDF"
+ },
+ {
+  "en": "Plugin API Tester",
+  "uk": "Тестер API плагінів"
+ },
+ {
+  "en": "Theme Preview",
+  "uk": "Перегляд теми"
+ },
+ {
+  "en": "Disable Keep Awake",
+  "uk": "Вимкнути «Не засинати»"
+ },
+ {
+  "en": "Enable Keep Awake",
+  "uk": "Увімкнути «Не засинати»"
+ },
+ {
+  "en": "Show or replace the Keep Awake host selection",
+  "uk": "Показати або замінити вибір хостів для «Не засинати»"
+ },
+ {
+  "en": "Show whether Keep Awake is enabled and which hosts it uses",
+  "uk": "Показати, чи ввімкнено «Не засинати» і які хости він використовує"
+ },
+ {
+  "en": "Even with main",
+  "uk": "На рівні з main"
+ },
+ {
+  "en": "Provisioned thread",
+  "uk": "Підготовлений тред"
+ }
+]

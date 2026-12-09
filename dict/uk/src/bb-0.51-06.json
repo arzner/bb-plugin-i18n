@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "uk": "Пошук тексту, показаного в поточному вікні bb."
+ },
+ {
+  "en": "Search threads",
+  "uk": "Пошук тредів"
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "uk": "Шукати треди в швидкій палітрі."
+ },
+ {
+  "en": "Search threads…",
+  "uk": "Пошук тредів…"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "uk": "Пошук за назвою, проєктом або повідомленням…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "uk": "Шукати файли робочого простору в новій вкладці панелі."
+ },
+ {
+  "en": "Searched",
+  "uk": "Пошук виконано"
+ },
+ {
+  "en": "Searching",
+  "uk": "Шукає"
+ },
+ {
+  "en": "Searching files...",
+  "uk": "Пошук файлів..."
+ },
+ {
+  "en": "Searching threads",
+  "uk": "Пошук тредів"
+ },
+ {
+  "en": "Section",
+  "uk": "Розділ"
+ },
+ {
+  "en": "Sections",
+  "uk": "Розділи"
+ },
+ {
+  "en": "Secure connection",
+  "uk": "Захищене з’єднання"
+ },
+ {
+  "en": "Select",
+  "uk": "Вибрати"
+ },
+ {
+  "en": "Select a machine",
+  "uk": "Вибери машину"
+ },
+ {
+  "en": "Select a model.",
+  "uk": "Вибери модель."
+ },
+ {
+  "en": "Select a project…",
+  "uk": "Вибери проєкт…"
+ },
+ {
+  "en": "Select a provider.",
+  "uk": "Вибери провайдера."
+ },
+ {
+  "en": "Select all",
+  "uk": "Вибрати все"
+ },
+ {
+  "en": "Select all projects",
+  "uk": "Вибрати всі проєкти"
+ },
+ {
+  "en": "Select an environment.",
+  "uk": "Вибери середовище."
+ },
+ {
+  "en": "Select branch",
+  "uk": "Вибрати гілку"
+ },
+ {
+  "en": "Select model",
+  "uk": "Вибрати модель"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "uk": "Вибрати наступний вищий підтримуваний рівень міркування, після найвищого — по колу."
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "uk": "Вибрати наступний нижчий підтримуваний рівень міркування, перед найнижчим — по колу."
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "uk": "Вибрати наступну модель провайдера поля введення, у кінці — по колу."
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "uk": "Вибрати наступного провайдера для поля введення, у кінці — по колу."
+ },
+ {
+  "en": "Select the next visible right-panel tab, wrapping across panel splits.",
+  "uk": "Вибрати наступну видиму вкладку правої панелі, по колу через усі розділи панелі."
+ },
+ {
+  "en": "Select the previous model of the composer's provider, wrapping at the beginning.",
+  "uk": "Вибрати попередню модель провайдера поля введення, на початку — по колу."
+ },
+ {
+  "en": "Select the previous provider for the composer, wrapping at the beginning.",
+  "uk": "Вибрати попереднього провайдера для поля введення, на початку — по колу."
+ },
+ {
+  "en": "Select the previous visible right-panel tab, wrapping across panel splits.",
+  "uk": "Вибрати попередню видиму вкладку правої панелі, по колу через усі розділи панелі."
+ },
+ {
+  "en": "Selected microphone was not found",
+  "uk": "Вибраний мікрофон не знайдено"
+ },
+ {
+  "en": "Selection actions",
+  "uk": "Дії з виділеним"
+ },
+ {
+  "en": "Selection copied",
+  "uk": "Виділення скопійовано"
+ },
+ {
+  "en": "Select…",
+  "uk": "Вибрати…"
+ },
+ {
+  "en": "Send",
+  "uk": "Надіслати"
+ },
+ {
+  "en": "Send a follow-up",
+  "uk": "Надіслати уточнення"
+ },
+ {
+  "en": "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.",
+  "uk": "Надсилати анонімні дані про використання, як-от запуски застосунку, хід налаштування й використання функцій, щоб допомогти покращити bb. Вимкнення діє одразу для цього сервера."
+ },
+ {
+  "en": "Send now",
+  "uk": "Надіслати зараз"
+ },
+ {
+  "en": "Send time removed",
+  "uk": "Час надсилання прибрано"
+ },
+ {
+  "en": "Send voice input",
+  "uk": "Надіслати голосове введення"
+ },
+ {
+  "en": "Sender thread unavailable",
+  "uk": "Тред відправника недоступний"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "uk": "Надішлеться після перезапуску bb для оновлення"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "uk": "Надішлеться, коли тред зупиниться"
+ },
+ {
+  "en": "Sending…",
+  "uk": "Надсилання…"
+ },
+ {
+  "en": "Sends",
+  "uk": "Надсилання"
+ },
+ {
+  "en": "Sent",
+  "uk": "Надіслано"
+ },
+ {
+  "en": "Sent a BB system message",
+  "uk": "Надіслано системне повідомлення BB"
+ },
+ {
+  "en": "Sent an agent message",
+  "uk": "Надіслано повідомлення агента"
+ },
+ {
+  "en": "Sent attachments",
+  "uk": "Надіслані вкладення"
+ },
+ {
+  "en": "Server",
+  "uk": "Сервер"
+ },
+ {
+  "en": "Server address",
+  "uk": "Адреса сервера"
+ },
+ {
+  "en": "Server move",
+  "uk": "Перенесення сервера"
+ },
+ {
+  "en": "Server move abandoned",
+  "uk": "Перенесення сервера перервано"
+ },
+ {
+  "en": "Server move cancelled",
+  "uk": "Перенесення сервера скасовано"
+ },
+ {
+  "en": "Server move stopped",
+  "uk": "Перенесення сервера зупинено"
+ },
+ {
+  "en": "Server not reachable",
+  "uk": "Сервер недоступний"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "uk": "Діагностика продуктивності сервера"
+ },
+ {
+  "en": "Servers",
+  "uk": "Сервери"
+ },
+ {
+  "en": "Service",
+  "uk": "Служба"
+ },
+ {
+  "en": "Session cost",
+  "uk": "Вартість сеансу"
+ },
+ {
+  "en": "Session grant",
+  "uk": "Дозвіл на сеанс"
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "uk": "Вкажи підкаталог, якщо репозиторій зберігає marketplace.json не в корені."
+ },
+ {
+  "en": "Set up",
+  "uk": "Налаштувати"
+ },
+ {
+  "en": "Set up machine access",
+  "uk": "Налаштувати доступ машини"
+ },
+ {
+  "en": "Setting up workspace...",
+  "uk": "Налаштування робочого простору..."
+ },
+ {
+  "en": "Setting up...",
+  "uk": "Налаштування..."
+ },
+ {
+  "en": "Settings",
+  "uk": "Налаштування"
+ },
+ {
+  "en": "Settings search results",
+  "uk": "Результати пошуку в налаштуваннях"
+ },
+ {
+  "en": "Settings…",
+  "uk": "Налаштування…"
+ },
+ {
+  "en": "Setup guide",
+  "uk": "Посібник із налаштування"
+ },
+ {
+  "en": "Setup method",
+  "uk": "Спосіб налаштування"
+ },
+ {
+  "en": "Setup steps",
+  "uk": "Кроки налаштування"
+ },
+ {
+  "en": "Share anonymous usage data",
+  "uk": "Ділитися анонімними даними про використання"
+ },
+ {
+  "en": "Shared",
+  "uk": "Спільний"
+ },
+ {
+  "en": "Shared · project",
+  "uk": "Спільний · проєкт"
+ },
+ {
+  "en": "Shared · user",
+  "uk": "Спільний · користувач"
+ },
+ {
+  "en": "Shelf not found.",
+  "uk": "Полицю не знайдено."
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "uk": "Запусти дошку, на якій агенти пересувають картки, поки працюють."
+ },
+ {
+  "en": "Ships with bb",
+  "uk": "Постачається з bb"
+ },
+ {
+  "en": "Shortcut already used by",
+  "uk": "Сполучення вже використовує"
+ },
+ {
+  "en": "Show",
+  "uk": "Показати"
+ },
+ {
+  "en": "Show 1 more line",
+  "uk": "Показати ще 1 рядок"
+ },
+ {
+  "en": "Show Mermaid source",
+  "uk": "Показати вихідний код Mermaid"
+ },
+ {
+  "en": "Show all",
+  "uk": "Показати все"
+ },
+ {
+  "en": "Show all machines",
+  "uk": "Показати всі машини"
+ },
+ {
+  "en": "Show all notifications",
+  "uk": "Показати всі сповіщення"
+ },
+ {
+  "en": "Show as text",
+  "uk": "Показати як текст"
+ },
+ {
+  "en": "Show details",
+  "uk": "Показати подробиці"
+ },
+ {
+  "en": "Show diagnostic events",
+  "uk": "Показувати діагностичні події"
+ },
+ {
+  "en": "Show fewer machines",
+  "uk": "Показати менше машин"
+ },
+ {
+  "en": "Show footer",
+  "uk": "Показати нижню панель"
+ },
+ {
+  "en": "Show full description",
+  "uk": "Показати повний опис"
+ },
+ {
+  "en": "Show keyboard hints when holding CMD / Control",
+  "uk": "Показувати підказки клавіш, якщо утримувати CMD / Control"
+ },
+ {
+  "en": "Show less",
+  "uk": "Показати менше"
+ },
+ {
+  "en": "Show machines",
+  "uk": "Показати машини"
+ },
+ {
+  "en": "Show messages from before a context clear",
+  "uk": "Показувати повідомлення до очищення контексту"
+ },
+ {
+  "en": "Show more",
+  "uk": "Показати ще"
+ },
+ {
+  "en": "Show more archived threads",
+  "uk": "Показати більше архівованих тредів"
+ },
+ {
+  "en": "Show more threads",
+  "uk": "Показати більше тредів"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "uk": "Показати або приховати клавіатуру"
+ },
+ {
+  "en": "Show or hide the app sidebar.",
+  "uk": "Показати або приховати бічну панель застосунку."
+ },
+ {
+  "en": "Show or hide the secondary panel.",
+  "uk": "Показати або приховати додаткову панель."
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "uk": "Показувати оновлення CLI провайдерів на бічній панелі"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "uk": "Показувати визначення середовища провайдера й необроблені події провайдера для діагностики."
+ },
+ {
+  "en": "Show right panel",
+  "uk": "Показати праву панель"
+ },
+ {
+  "en": "Show setup guide",
+  "uk": "Показати посібник із налаштування"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "uk": "Показувати короткі підсумки команд, що читають, перелічують або шукають файли. Вимкни, щоб бачити текст команд і розгортати кожну, щоб переглянути її вивід."
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "uk": "Показувати значки сполучень клавіш, якщо утримувати Command або Control."
+ },
+ {
+  "en": "Show terminal",
+  "uk": "Показати термінал"
+ },
+ {
+  "en": "Show the next question without submitting.",
+  "uk": "Показати наступне запитання без надсилання."
+ },
+ {
+  "en": "Show the previous question on a card with several questions.",
+  "uk": "Показати попереднє запитання на картці з кількома запитаннями."
+ },
+ {
+  "en": "Showing variables for",
+  "uk": "Показано змінні для"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "uk": "Показує в повідомленні вибір плагіна з текстом директиви, доки ти не вибереш плагін."
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "uk": "Показує інформацію над полем введення треду."
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "uk": "Показує вихідний текст директиви."
+ },
+ {
+  "en": "Sidebar",
+  "uk": "Бічна панель"
+ },
+ {
+  "en": "Sidebar footer",
+  "uk": "Нижня частина бічної панелі"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "uk": "Дії нижньої частини бічної панелі перенесено в меню «Ще»."
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "uk": "Збій плагіна заголовка бічної панелі"
+ },
+ {
+  "en": "Sidebar navigation",
+  "uk": "Навігація бічної панелі"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "uk": "Збій плагіна навігації бічної панелі"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "uk": "ID областей бічної панелі мають бути унікальними"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "uk": "Розміри розділення бічної панелі мають бути нормалізовані"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "uk": "Ключі груп вкладок бічної панелі мають збігатися з їхніми ID"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "uk": "Групи вкладок бічної панелі мають відповідати областям один до одного"
+ },
+ {
+  "en": "Sidebar thread list",
+  "uk": "Список тредів на бічній панелі"
+ },
+ {
+  "en": "Sign in",
+  "uk": "Увійти"
+ },
+ {
+  "en": "Sign in to",
+  "uk": "Увійти в"
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "uk": "Знову увійти в bb Connect…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "uk": "Увійти в bb Connect…"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "uk": "Вхід не завершився · спробуй ще раз"
+ },
+ {
+  "en": "Skill",
+  "uk": "Навичка"
+ },
+ {
+  "en": "Skill install did not finish",
+  "uk": "Встановлення навички не завершилося"
+ },
+ {
+  "en": "Skill name",
+  "uk": "Назва навички"
+ },
+ {
+  "en": "Skill not found.",
+  "uk": "Навичку не знайдено."
+ },
+ {
+  "en": "Skills",
+  "uk": "Навички"
+ },
+ {
+  "en": "Skip",
+  "uk": "Пропустити"
+ },
+ {
+  "en": "Skip this version",
+  "uk": "Пропустити цю версію"
+ },
+ {
+  "en": "Skipped",
+  "uk": "Пропущено"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "uk": "Пропущено до новішої версії"
+ },
+ {
+  "en": "Some changes could not be saved. Your edits are retained; try saving again.",
+  "uk": "Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз."
+ },
+ {
+  "en": "Some plugins did not start",
+  "uk": "Деякі плагіни не запустилися"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "uk": "Частина виводу термінала була недоступна після повторного під’єднання"
+ },
+ {
+  "en": "Something went wrong. Please close this window and try again.",
+  "uk": "Щось пішло не так. Закрий це вікно й спробуй ще раз."
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "uk": "Заспокійлива пастель — Latte світла, Mocha темна"
+ },
+ {
+  "en": "Sort",
+  "uk": "Сортування"
+ },
+ {
+  "en": "Sort by",
+  "uk": "Сортування"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "uk": "Порядок сортування для хронологічної організації бічної панелі."
+ },
+ {
+  "en": "Source",
+  "uk": "Джерело"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "uk": "Доступ до джерела заборонено. Перевір дозволи репозиторію."
+ },
+ {
+  "en": "Source checkout",
+  "uk": "Робоча копія вихідного коду"
+ },
+ {
+  "en": "Source code",
+  "uk": "Вихідний код"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "uk": "Вихідний код, задачі й випуски проєкту bb."
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "uk": "Вихідні файли в перегляді файлів і поданнях плагінів."
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "uk": "Джерело не знайдено. Перевір запис у маркетплейсі."
+ },
+ {
+  "en": "Source profile",
+  "uk": "Профіль-джерело"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "uk": "Джерело недоступне. Спробуй ще раз."
+ },
+ {
+  "en": "Speak to check your microphone.",
+  "uk": "Скажи щось, щоб перевірити мікрофон."
+ },
+ {
+  "en": "Speed",
+  "uk": "Швидкість"
+ },
+ {
+  "en": "Split sizes must match its child count",
+  "uk": "Розміри розділення мають відповідати кількості дочірніх елементів"
+ },
+ {
+  "en": "Split sizes must sum to 1",
+  "uk": "Сума розмірів розділення має дорівнювати 1"
+ },
+ {
+  "en": "Splits for everyone",
+  "uk": "Розділення для всіх"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "uk": "Почати фонове отримання origin або єдиного віддаленого репозиторію, якщо origin немає, для репозиторію середовища, не частіше ніж раз на 30 секунд для кожного репозиторію. Оновлені гілки надходять через branches."
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "uk": "Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях."
+ },
+ {
+  "en": "Start a thread in the active project.",
+  "uk": "Почати тред в активному проєкті."
+ },
+ {
+  "en": "Start from an example",
+  "uk": "Почати з прикладу"
+ },
+ {
+  "en": "Start terminal",
+  "uk": "Запустити термінал"
+ },
+ {
+  "en": "Start using bb",
+  "uk": "Почати роботу з bb"
+ },
+ {
+  "en": "Start voice input",
+  "uk": "Почати голосове введення"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "uk": "Почати голосове введення · Клацни правою кнопкою для налаштувань голосу"
+ },
+ {
+  "en": "Starting",
+  "uk": "Запуск"
+ },
+ {
+  "en": "Starting sign in…",
+  "uk": "Початок входу…"
+ },
+ {
+  "en": "Starting terminal",
+  "uk": "Запуск термінала"
+ },
+ {
+  "en": "Starting terminal…",
+  "uk": "Запуск термінала…"
+ },
+ {
+  "en": "Starting the new server",
+  "uk": "Запуск нового сервера"
+ },
+ {
+  "en": "Starting thread...",
+  "uk": "Запуск треду..."
+ },
+ {
+  "en": "Starting...",
+  "uk": "Запуск..."
+ },
+ {
+  "en": "Starting…",
+  "uk": "Запуск…"
+ },
+ {
+  "en": "Status",
+  "uk": "Статус"
+ },
+ {
+  "en": "Status unavailable",
+  "uk": "Статус недоступний"
+ },
+ {
+  "en": "Steer",
+  "uk": "Скерувати"
+ },
+ {
+  "en": "Steer failed",
+  "uk": "Не вдалося скерувати"
+ },
+ {
+  "en": "Steer pending",
+  "uk": "Скерування очікує"
+ },
+ {
+  "en": "Steer when ready",
+  "uk": "Скерувати, коли буде готово"
+ },
+ {
+  "en": "Stop",
+  "uk": "Зупинити"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "uk": "Зупиняти агентів, що простоюють стільки часу, щоб звільнити пам’ять. Треди зберігають історію й продовжують з твого наступного повідомлення. Перевіряється кожні 5 хвилин."
+ },
+ {
+  "en": "Stop all and move",
+  "uk": "Зупинити все й перенести"
+ },
+ {
+  "en": "Stop and add text",
+  "uk": "Зупинити й додати текст"
+ },
+ {
+  "en": "Stop and add to draft",
+  "uk": "Зупинити й додати в чернетку"
+ },
+ {
+  "en": "Stop editing queued message",
+  "uk": "Завершити редагування повідомлення в черзі"
+ },
+ {
+  "en": "Stop editing sent message",
+  "uk": "Завершити редагування надісланого повідомлення"
+ },
+ {
+  "en": "Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running.",
+  "uk": "Зупинити всі встановлені тобою плагіни, зберігши налаштування ввімкнення кожного. Плагіни, що входять до bb, працюють далі."
+ },
+ {
+  "en": "Stop loading",
+  "uk": "Зупинити завантаження"
+ },
+ {
+  "en": "Stop requested",
+  "uk": "Запитано зупинку"
+ },
+ {
+  "en": "Stop turn",
+  "uk": "Зупинити хід"
+ },
+ {
+  "en": "Stopped",
+  "uk": "Зупинено"
+ },
+ {
+  "en": "Stopping running work",
+  "uk": "Зупинення поточної роботи"
+ },
+ {
+  "en": "Storage",
+  "uk": "Сховище"
+ },
+ {
+  "en": "Streamer mode",
+  "uk": "Режим стрімера"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "uk": "Підкаталог (необов’язково)"
+ },
+ {
+  "en": "Sublime Text",
+  "uk": ""
+ },
+ {
+  "en": "Submit",
+  "uk": "Надіслати"
+ },
+ {
+  "en": "Submit (Enter)",
+  "uk": "Надіслати (Enter)"
+ },
+ {
+  "en": "Submit answer",
+  "uk": "Надіслати відповідь"
+ },
+ {
+  "en": "Submit answers or go to the next question",
+  "uk": "Надіслати відповіді або перейти до наступного запитання"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "uk": "Надіслати правку (Enter)"
+ },
+ {
+  "en": "Submitting...",
+  "uk": "Надсилання..."
+ },
+ {
+  "en": "Succeeded",
+  "uk": "Успішно"
+ },
+ {
+  "en": "Suggestions",
+  "uk": "Пропозиції"
+ },
+ {
+  "en": "Summarize shell commands",
+  "uk": "Згортати команди shell"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "uk": "Стиснути історію, потім надіслати."
+ },
+ {
+  "en": "Support inbox",
+  "uk": "Скринька підтримки"
+ },
+ {
+  "en": "Suspend",
+  "uk": "Призупинити"
+ },
+ {
+  "en": "Swap chats",
+  "uk": "Поміняти чати місцями"
+ },
+ {
+  "en": "Switch",
+  "uk": "Перемкнути"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "uk": "Перейди в те вікно, щоб продовжити перегляд."
+ },
+ {
+  "en": "Switching machines over",
+  "uk": "Перемикання машин"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "uk": "Підсвічування синтаксису й поля з теми коду bb."
+ },
+ {
+  "en": "System",
+  "uk": "Системна"
+ },
+ {
+  "en": "System Message",
+  "uk": "Системне повідомлення"
+ },
+ {
+  "en": "System default",
+  "uk": "Як у системі"
+ },
+ {
+  "en": "Take over",
+  "uk": "Перехопити"
+ },
+ {
+  "en": "Target",
+  "uk": "Ціль"
+ },
+ {
+  "en": "Task",
+  "uk": "Завдання"
+ },
+ {
+  "en": "Teal",
+  "uk": "Бірюзовий"
+ },
+ {
+  "en": "Technical details",
+  "uk": "Технічні подробиці"
+ },
+ {
+  "en": "Terminal",
+  "uk": "Термінал"
+ },
+ {
+  "en": "Terminal disconnected",
+  "uk": "Термінал від’єднано"
+ },
+ {
+  "en": "Terminal exited",
+  "uk": "Термінал завершив роботу"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "uk": "Клавіші керування терміналом"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "uk": "Вивід термінала може маскувати справжню адресу посилання. Перевір адресу, перш ніж відкривати."
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "uk": "Термінал отримав некоректне повідомлення від сервера"
+ },
+ {
+  "en": "Terminals",
+  "uk": "Термінали"
+ },
+ {
+  "en": "Test",
+  "uk": "Перевірити"
+ },
+ {
+  "en": "Testing…",
+  "uk": "Перевірка…"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "uk": "Цей браузер більше недоступний для імпорту."
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "uk": "Цього профілю браузера більше не існує."
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "uk": "Цей варіант уже минув. Вибери інший час."
+ },
+ {
+  "en": "That parent thread no longer exists.",
+  "uk": "Цього батьківського треду більше не існує."
+ },
+ {
+  "en": "That parent thread was deleted.",
+  "uk": "Цей батьківський тред видалено."
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "uk": "Плагін «Статус PR на GitHub» не повернув пул-реквесту"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "uk": "Пул-реквест GitHub для поточної гілки кожного середовища за ID середовища."
+ },
+ {
+  "en": "The active",
+  "uk": ""
+ },
+ {
+  "en": "The author catalog is not available.",
+  "uk": "Каталог автора недоступний."
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "uk": "Браузер не може перетворити зображення з буфера обміну"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "uk": "Браузер не може закодувати зображення з буфера обміну"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "uk": "Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі."
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "uk": "Не вдалося прочитати базу cookie браузера."
+ },
+ {
+  "en": "The changelog has no releases",
+  "uk": "У журналі змін немає випусків"
+ },
+ {
+  "en": "The composer couldn't load.",
+  "uk": "Не вдалося завантажити поле введення."
+ },
+ {
+  "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
+  "uk": "Обчислювальний ресурс і його збережені знімки видаляються. Його середовища лишаються як історія лише для читання."
+ },
+ {
+  "en": "The file target is not available on its declared host.",
+  "uk": "Ціль-файл недоступна на заявленому хості."
+ },
+ {
+  "en": "The focused pane must exist",
+  "uk": "Область у фокусі має існувати"
+ },
+ {
+  "en": "The focused sidebar pane must exist",
+  "uk": "Область бічної панелі у фокусі має існувати"
+ },
+ {
+  "en": "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+  "uk": "Вбудований вебпереглядач працює в застосунку bb для ПК. Відкрий цей тред там, щоб переглядати веб."
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "uk": "Останній пошук не вдався. На сторінці показано збережені результати каталогу."
+ },
+ {
+  "en": "The message being edited is no longer available.",
+  "uk": "Повідомлення, яке редагувалося, більше недоступне."
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "uk": "Повідомлення покинуло чергу до збереження правки."
+ },
+ {
+  "en": "The move stopped before it finished.",
+  "uk": "Перенесення зупинилося, не завершившись."
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "uk": "Нова машина під’єднається до твого сервера bb. Тримай машину із сервером увімкненою, щоб нова машина могла працювати."
+ },
+ {
+  "en": "The next queued message changed.",
+  "uk": "Наступне повідомлення в черзі змінилося."
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "uk": "Стара або нова версія одного зміненого файлу для розгортання контексту дифу."
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "uk": "Зміст твоїх повідомлень поруч із тредом."
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "uk": "Каталог плагінів недоступний."
+ },
+ {
+  "en": "The plugin couldn't start.",
+  "uk": "Не вдалося запустити плагін."
+ },
+ {
+  "en": "The plugin form crashed.",
+  "uk": "Збій форми плагіна."
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "uk": "Форма плагіна недоступна."
+ },
+ {
+  "en": "The plugin is starting.",
+  "uk": "Плагін запускається."
+ },
+ {
+  "en": "The plugin search is not available.",
+  "uk": "Пошук плагінів недоступний."
+ },
+ {
+  "en": "The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details.",
+  "uk": "Плагіни, встановлені на цьому хості bb. Вмикай чи вимикай їх, застосовуй оновлення або відкривай для налаштувань і подробиць."
+ },
+ {
+  "en": "The prompt box in threads, the New thread screen, and message editors.",
+  "uk": "Поле промпту в тредах, на екрані «Новий тред» і в редакторах повідомлень."
+ },
+ {
+  "en": "The provider cleans up resources it owns. Its environments remain as read-only history.",
+  "uk": "Провайдер прибирає ресурси, якими володіє. Його середовища лишаються як історія лише для читання."
+ },
+ {
+  "en": "The request failed",
+  "uk": "Запит не вдався"
+ },
+ {
+  "en": "The response contains fields that were not requested.",
+  "uk": "Відповідь містить поля, яких не запитували."
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "uk": "Відновлена версія може працювати далі. Спробуй ще раз, коли з’явиться сумісне оновлення."
+ },
+ {
+  "en": "The scan ran out of time, so some repos may be missing.",
+  "uk": "Сканування вичерпало час, тому деяких репозиторіїв може бракувати."
+ },
+ {
+  "en": "The selected model is still loading.",
+  "uk": "Вибрана модель ще завантажується."
+ },
+ {
+  "en": "The selection is not valid.",
+  "uk": "Вибір недійсний."
+ },
+ {
+  "en": "The sender thread is archived.",
+  "uk": "Тред-відправник архівовано."
+ },
+ {
+  "en": "The sender thread no longer exists.",
+  "uk": "Треду-відправника більше не існує."
+ },
+ {
+  "en": "The sender thread was deleted.",
+  "uk": "Тред-відправник видалено."
+ },
+ {
+  "en": "The server keeps running where it was.",
+  "uk": "Сервер працює далі там, де був."
+ },
+ {
+  "en": "The server machine can't be removed.",
+  "uk": "Машину сервера не можна прибрати."
+ },
+ {
+  "en": "The server machine can't be removed. Move the server to another machine first.",
+  "uk": "Машину сервера не можна прибрати. Спершу перенеси сервер на іншу машину."
+ },
+ {
+  "en": "The server’s GitHub login will be used after saving.",
+  "uk": "Після збереження використовуватиметься вхід сервера в GitHub."
+ },
+ {
+  "en": "The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb.",
+  "uk": "Навички на цьому хості bb — твої, твоїх провайдерів і ті, що постачаються з плагінами. Вони працюють з усіма агентами, якими ти користуєшся в bb."
+ },
+ {
+  "en": "The source does not include SKILL.md content.",
+  "uk": "Джерело не містить вмісту SKILL.md."
+ },
+ {
+  "en": "The standard bb look",
+  "uk": "Стандартний вигляд bb"
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "uk": "Не вдалося звернутися до системного сховища ключів. Переконайся, що воно працює й розблоковане, і спробуй ще раз."
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "uk": "Вкладка відкриється знову, щойно bb під’єднається."
+ },
+ {
+  "en": "The thread is already running.",
+  "uk": "Тред уже виконується."
+ },
+ {
+  "en": "The thread is not running.",
+  "uk": "Тред не виконується."
+ },
+ {
+  "en": "The thread is still starting.",
+  "uk": "Тред ще запускається."
+ },
+ {
+  "en": "The thread is stopping.",
+  "uk": "Тред зупиняється."
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "uk": "Назва треду вгорі треду."
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "uk": "Назва треду з перейменуванням на місці."
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "uk": "Уніфікований диф, список файлів і shortstat для одного середовища й цілі."
+ },
+ {
+  "en": "The update check did not complete.",
+  "uk": "Перевірка оновлень не завершилася."
+ },
+ {
+  "en": "The update couldn’t be completed.",
+  "uk": "Не вдалося завершити оновлення."
+ },
+ {
+  "en": "Theme",
+  "uk": "Тема"
+ },
+ {
+  "en": "Then reload.",
+  "uk": "Потім перезавантаж."
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "uk": "Немає нового повідомлення, яке можна запланувати або до якого можна додати дані."
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "uk": "Зараз нічого надсилати."
+ },
+ {
+  "en": "Thinking…",
+  "uk": "Думає…"
+ },
+ {
+  "en": "This action cannot be undone.",
+  "uk": "Цю дію не можна скасувати."
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "uk": "Цей застосунок не повідомляє номер збірки. Завантаж останній APK, щоб перевірити оновлення."
+ },
+ {
+  "en": "This application link is blocked or invalid.",
+  "uk": "Це посилання застосунку заблоковане або недійсне."
+ },
+ {
+  "en": "This browser can't use a mic.",
+  "uk": "Цей браузер не може використовувати мікрофон."
+ },
+ {
+  "en": "This browser does not expose microphone devices.",
+  "uk": "Цей браузер не надає доступу до мікрофонів."
+ },
+ {
+  "en": "This build includes changes since",
+  "uk": "Ця збірка містить зміни від"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "uk": "Це поле введення зараз не може надіслати повідомлення."
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "uk": "Це поле введення не підтримує програмного надсилання."
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "uk": "У цьому полі введення немає параметрів для вибору."
+ },
+ {
+  "en": "This composer is no longer available.",
+  "uk": "Це поле введення більше недоступне."
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "uk": "Це поле введення ще не готове до надсилання."
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "uk": "Це поле введення ще не готове."
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "uk": "Цього поля введення немає на екрані."
+ },
+ {
+  "en": "This computer",
+  "uk": "Цей комп’ютер"
+ },
+ {
+  "en": "This device",
+  "uk": "Цей пристрій"
+ },
+ {
+  "en": "This evening",
+  "uk": "Сьогодні ввечері"
+ },
+ {
+  "en": "This field is required.",
+  "uk": "Це поле обов’язкове."
+ },
+ {
+  "en": "This file is too large to preview.",
+  "uk": "Файл завеликий для перегляду."
+ },
+ {
+  "en": "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+  "uk": "Цей спосіб відкриття файлів недоступний. Плагін може ще завантажуватися або його вимкнено чи видалено — відкрий файл знову, щоб скористатися вбудованим переглядом."
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "uk": "Цей тип файлів не можна переглянути."
+ },
+ {
+  "en": "This file was deleted.",
+  "uk": "Цей файл видалено."
+ },
+ {
+  "en": "This folder is empty.",
+  "uk": "Ця тека порожня."
+ },
+ {
+  "en": "This item no longer exists.",
+  "uk": "Цього елемента більше не існує."
+ },
+ {
+  "en": "This machine",
+  "uk": "Ця машина"
+ },
+ {
+  "en": "This only takes a moment.",
+  "uk": "Це займе лише мить."
+ },
+ {
+  "en": "This pane has no right panel.",
+  "uk": "У цій області немає правої панелі."
+ },
+ {
+  "en": "This panel view is unavailable.",
+  "uk": "Це подання панелі недоступне."
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "uk": "Це остаточно видалить базу даних, налаштування й дані плагінів"
+ },
+ {
+  "en": "This phone",
+  "uk": "Цей телефон"
+ },
+ {
+  "en": "This plugin does not describe itself.",
+  "uk": "Цей плагін не має опису."
+ },
+ {
+  "en": "This plugin is not installed.",
+  "uk": "Цей плагін не встановлено."
+ },
+ {
+  "en": "This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed.",
+  "uk": "Цей плагін не запущено, тому його команди, налаштування, інструменти агентів, поверхні застосунку й інтеграції з тредами не можна перелічити."
+ },
+ {
+  "en": "This plugin panel is not available. The plugin may have been disabled or removed.",
+  "uk": "Ця панель плагіна недоступна. Можливо, плагін вимкнено або видалено."
+ },
+ {
+  "en": "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.",
+  "uk": "Ця вкладка плагіна недоступна. Плагін може ще завантажуватися або його вимкнено чи видалено."
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "uk": "Цей префікс не може бути початком допустимої назви гілки git."
+ },
+ {
+  "en": "This project is being deleted.",
+  "uk": "Цей проєкт видаляється."
+ },
+ {
+  "en": "This project no longer exists.",
+  "uk": "Цього проєкту більше не існує."
+ },
+ {
+  "en": "This project was deleted.",
+  "uk": "Цей проєкт видалено."
+ },
+ {
+  "en": "This registry skill could not be loaded.",
+  "uk": "Не вдалося завантажити цю навичку з реєстру."
+ },
+ {
+  "en": "This registry skill is no longer available from its source.",
+  "uk": "Ця навичка з реєстру більше недоступна в її джерелі."
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "uk": "Цей сервер уже слухає в усіх мережах, тож пристрої тут можуть дістатися до нього вже зараз."
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "uk": "Ця вкладка відкрита в іншому вікні bb"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "uk": "Ця вкладка відкрита в застосунку bb для ПК."
+ },
+ {
+  "en": "This tab is open on another computer",
+  "uk": "Ця вкладка відкрита на іншому комп’ютері"
+ },
+ {
+  "en": "This thread failed and cannot continue.",
+  "uk": "Тред завершився з помилкою й не може продовжити."
+ }
+]

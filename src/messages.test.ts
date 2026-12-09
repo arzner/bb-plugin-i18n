@@ -13,6 +13,7 @@ describe("settings section title", () => {
     expect(sectionTitle("de")).toBe("Sprache · Language");
     expect(sectionTitle("zh-CN")).toBe("语言 · Language");
     expect(sectionTitle("ja")).toBe("言語 · Language");
+    expect(sectionTitle("uk")).toBe("Мова · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -47,5 +48,18 @@ describe("Japanese messages", () => {
     expect(ja.colon + ja.dictionarySize(3800) + ja.comma).toBe("：辞書の文字列：3800件、");
     expect(ja.translatedNow(1, 2)).toBe("現在の翻訳：ラベル1件、ヒント2件");
     expect(ja.cleared(4)).toBe("4件の文字列をクリアしました");
+  });
+});
+
+describe("Ukrainian messages", () => {
+  const uk = messagesFor("uk");
+
+  it("agrees nouns with the count in all four plural categories", () => {
+    expect(uk.dictionarySize(1)).toBe("у словнику 1 рядок");
+    expect(uk.dictionarySize(3)).toBe("у словнику 3 рядки");
+    expect(uk.dictionarySize(3900)).toBe("у словнику 3900 рядків");
+    expect(uk.dictionarySize(1.5)).toBe("у словнику 1.5 рядка");
+    expect(uk.translatedNow(21, 2)).toBe("зараз перекладено 21 підпис і 2 підказки");
+    expect(uk.cleared(5)).toBe("Очищено: 5 рядків");
   });
 });

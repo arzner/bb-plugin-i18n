@@ -5227,7 +5227,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use a worktree you already have": "Использовать уже существующее рабочее дерево",
   "Use bb away from this computer": "Пользуйся bb вдали от этого компьютера",
   "Use bb from your phone": "Пользуйся bb с телефона",
-  "Use bb in Russian, German, Simplified Chinese or Japanese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Интерфейс bb на русском, немецком, упрощённом китайском или японском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются.",
+  "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются.",
   "Use branch name": "Использовать имя ветки",
   "Use folder & continue": "Использовать папку и продолжить",
   "Use template": "Использовать шаблон",
