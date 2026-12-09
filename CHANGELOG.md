@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.5.1 (bb 0.51.0)
+## 0.5.2 (bb 0.51.0)
 
 - Shorter Russian and German labels where the phone layout of bb cut them:
   the Provider usage plugin description (ru, de), «Просмотр и правка» for
@@ -16,6 +16,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   header, which bb cuts with an ellipsis by design, is not checked for it.
 - New template for ru, de and zh-CN: "Open workspace in {name}" (the
   workspace menu of a thread on the phone).
+
+## 0.5.1 (bb 0.51.0)
+
+- The delete dialog for a single thread is translated: title and button
+  ("Delete thread?", "Delete thread") stayed English in every language.
+- Simplified Chinese: the label "Delete 1 thread" goes through the
+  same template as "Delete 3 threads", as in Russian and German.
 
 ## 0.5.0 (bb 0.51.0)
 

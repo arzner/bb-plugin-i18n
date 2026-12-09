@@ -116,6 +116,9 @@ describe("templates from live thread screens", () => {
       "11h ago": "11 小时前",
       "1d ago": "1 天前",
       "Import 2 projects": "导入 2 个项目",
+      "Delete 3 threads?": "删除 3 个对话？",
+      "Delete 3 threads": "删除 3 个对话",
+      "Delete 1 thread": "删除 1 个对话",
     },
   };
   for (const [locale, expected] of Object.entries(cases)) {
@@ -141,6 +144,26 @@ describe("exact keys over templates", () => {
       const key = locale as keyof typeof PATTERNS;
       const matcher = compilePatterns(locale, PATTERNS[key]);
       expect(translateValue(DICTIONARIES[key], "On this page", matcher)).toBe(translated);
+    });
+  }
+});
+
+describe("delete dialog for one thread", () => {
+  // bb builds the title and the button from a template literal
+  // (`Delete ${"thread" or "3 threads"}?`), so the snapshot never has the
+  // singular; the plural goes through the templates above.
+  const expected: Record<string, Record<string, string>> = {
+    ru: { "Delete thread?": "Удалить тред?", "Delete thread": "Удалить тред" },
+    de: { "Delete thread?": "Thread löschen?", "Delete thread": "Thread löschen" },
+    "zh-CN": { "Delete thread?": "删除对话？", "Delete thread": "删除对话" },
+  };
+  for (const [locale, labels] of Object.entries(expected)) {
+    it(`translates the title and the button in ${locale}`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      for (const [english, translated] of Object.entries(labels)) {
+        expect(translateValue(DICTIONARIES[key], english, matcher), english).toBe(translated);
+      }
     });
   }
 });

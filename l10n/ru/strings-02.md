@@ -431,7 +431,9 @@
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Удалить базы данных, журналы и файлы тредов экземпляров разработки, у которых больше нет рабочей копии исходников. Серверы разработки, ещё работающие из этих рабочих копий, сначала останавливаются. Это нельзя отменить. | plugin storage-retention (detail) | `src/bb-0.50-plugins.json` |
 | Delete the old server copy? | Удалить старую копию сервера? | MachineSettingsView (text) | `src/bb-0.50.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Удалить эти рабочие копии, включая игнорируемые файлы вроде зависимостей, результатов сборки и локальных env-файлов. Ветки и коммиты в ветках остаются в репозитории. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Delete thread | Удалить тред |  | `core.json` |
 | Delete thread storage on archive | Удалять хранилище треда при архивации | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.50-plugins.json` |
+| Delete thread? | Удалить тред? |  | `core.json` |
 | Deleted | Удалён | plugin git, thread-detail (deleted, label, text) | `src/bb-0.50.json` |
 | Deleted file | Файл удалён | plugin provider-acp (completed) | `src/bb-0.50-plugins.json` |
 | Deleted files | Удалённые файлы | plugin provider-acp (completed) | `src/bb-0.50-plugins.json` |
@@ -1004,7 +1006,5 @@
 | Find in window | Найти в окне | index (text) | `src/wave5.json` |
 | Find repos touched in the last 30 days | Найти репозитории, изменённые за последние 30 дней |  | `src/wave2-05.json` |
 | Find, identify, organize, or archive threads. | Находи, распознавай, упорядочивай и архивируй треды. | index, marketplace (description) | `src/bb-0.50.json` |
-| Finding files | Ищет файлы | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Finish signing in on | Заверши вход на |  | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
