@@ -1,0 +1,6 @@
+# Build context of docker/livecheck/Dockerfile (the repository root): only
+# what the image copies. The checkout itself is mounted at run time.
+*
+!package.json
+!package-lock.json
+!docker/livecheck/entrypoint.sh

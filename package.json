@@ -51,7 +51,8 @@
     "typecheck": "tsc --noEmit",
     "dict": "node scripts/build-dictionary.mjs",
     "strings": "node tools/extract-strings.mjs",
-    "livecheck": "node tools/livecheck.mjs"
+    "livecheck": "node tools/livecheck.mjs",
+    "livecheck:docker": "node tools/livecheck-docker.mjs"
   },
   "dependencies": {
     "@get-bb/plugin-sdk": "0.6.216",

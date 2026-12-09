@@ -341,6 +341,30 @@ never touches the bb you work in. `--base <url>` uses a running test bb
 instead, `--no-threads` skips the agent threads. See the header of
 `tools/livecheck.mjs` for all options.
 
+`npm run livecheck:docker` runs the same check in a container
+([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
+Chrome, the CJK font CI installs, and bb-app of the snapshot's version, one
+image tag per version). It takes the same options except `--base`, `--bb-app`
+and `--keep`, and writes the report to `--out` as usual. The first run builds
+the image (a few minutes); later runs reuse it, and a new bb version only adds
+its own layers. `--rebuild` builds from scratch with a fresh Chrome.
+
+- It always runs with `--no-threads`: no Claude Code or Codex credentials go
+  into the container, so the agent-thread screens still need the bare-host
+  run.
+- The checkout is mounted read-only; only the report directory (and
+  `--shots`) is writable.
+- No port is published, and every address of the host is unreachable from
+  inside (checked before each run), so the bb you work in cannot be touched.
+  The throwaway bb uses port 39886 in the container's own network: the
+  container run has no port conflict with a bare-host `npm run livecheck`
+  and both can run at the same time.
+- Memory is capped at 4 GB (`LIVECHECK_DOCKER_MEMORY` to change it).
+- Images of old bb versions stay until removed:
+  `docker image rm bb-plugin-i18n-livecheck:bb-<version>`.
+- It needs Docker for the current user and Chrome's Linux build (x86-64
+  only); like the bare-host run, start it outside a command sandbox.
+
 The images of this page, `docs/hero.png` and the social preview
 `docs/social-preview.png` (1280×640, uploaded under the repository's
 Settings → Social preview), come from the same throwaway bb:
