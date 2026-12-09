@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, configure, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { messagesFor } from "./messages.js";
 import type { UpdateEntry, UpdateJob } from "./update-notice.js";
@@ -49,6 +49,14 @@ vi.mock("@get-bb/plugin-sdk/app", () => ({
 }));
 
 const { VersionLine, HAS_UPDATE_API } = await import("./version-line.js");
+
+/**
+ * Following a job waits a real second between reads; a loaded machine (a live
+ * check running next to the tests) needs room beyond that.
+ */
+const WAIT = 10_000;
+vi.setConfig({ testTimeout: 30_000 });
+configure({ asyncUtilTimeout: WAIT });
 
 const t = messagesFor(null);
 const installed = { version: "aaa", label: "0.4.0" };
@@ -257,7 +265,7 @@ describe("VersionLine", () => {
       .mockImplementationOnce(async () => [available])
       .mockImplementationOnce(async () => [{ ...available, candidate: { version: "ccc", label: "0.4.2" } }]);
     render(<VersionLine t={t} />);
-    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: 4000 });
+    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: WAIT });
     expect(line()).not.toContain("rolled back");
   });
 
@@ -282,7 +290,7 @@ describe("VersionLine", () => {
         expect(line()).not.toContain("0.4.1 available");
         expect(line()).toContain(t.updateRolledBack("Health check failed."));
       },
-      { timeout: 4000 },
+      { timeout: WAIT },
     );
   });
 
@@ -301,7 +309,7 @@ describe("VersionLine", () => {
     bb.checked = [{ ...available, candidate: { version: "ccc", label: "0.4.2" } }];
     fireEvent.click(updateButton()!);
     fireEvent.click(screen.getByRole("button", { name: "Update" }));
-    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: 4000 });
+    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: WAIT });
     expect(line()).not.toContain("rolled back");
   });
 
@@ -319,8 +327,6 @@ describe("VersionLine", () => {
     await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
     fireEvent.click(updateButton()!);
     fireEvent.click(screen.getByRole("button", { name: "Update" }));
-    await waitFor(() => expect(line()).toContain(t.updateRolledBack("Health check failed.")), {
-      timeout: 4000,
-    });
+    await waitFor(() => expect(line()).toContain(t.updateRolledBack("Health check failed.")), { timeout: WAIT });
   });
 });
