@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "ja": "環境と差分の比較対象で「確認済み」にしたファイル。"
+ },
+ {
+  "en": "Filter",
+  "ja": "フィルター"
+ },
+ {
+  "en": "Filter & sort",
+  "ja": "フィルターと並べ替え"
+ },
+ {
+  "en": "Filter and sort",
+  "ja": "フィルターと並べ替え"
+ },
+ {
+  "en": "Filter plugins by category",
+  "ja": "カテゴリでプラグインを絞り込む"
+ },
+ {
+  "en": "Filters",
+  "ja": "フィルター"
+ },
+ {
+  "en": "Filters: All",
+  "ja": "フィルター：すべて"
+ },
+ {
+  "en": "Find and restore archived threads from across your projects.",
+  "ja": "すべてのプロジェクトからアーカイブ済みスレッドを検索・復元できます。"
+ },
+ {
+  "en": "Find in page",
+  "ja": "ページ内を検索"
+ },
+ {
+  "en": "Find in terminal",
+  "ja": "ターミナル内を検索"
+ },
+ {
+  "en": "Find in window",
+  "ja": "ウィンドウ内を検索"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "ja": "スレッドを検索・識別・整理・アーカイブします。"
+ },
+ {
+  "en": "Finish voice input first.",
+  "ja": "先に音声入力を終えてください。"
+ },
+ {
+  "en": "Finishing sign-in…",
+  "ja": "サインインを完了しています…"
+ },
+ {
+  "en": "Fit image to screen",
+  "ja": "画像を画面に合わせる"
+ },
+ {
+  "en": "Fix",
+  "ja": "修正"
+ },
+ {
+  "en": "Fix before moving",
+  "ja": "移行前に修正"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "ja": "プラグインを修正してから再読み込みしてください。"
+ },
+ {
+  "en": "Fixes and improvements",
+  "ja": "修正と改善"
+ },
+ {
+  "en": "Focus chat pane down",
+  "ja": "下のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus chat pane left",
+  "ja": "左のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus chat pane right",
+  "ja": "右のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus chat pane up",
+  "ja": "上のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus composer",
+  "ja": "入力欄にフォーカス"
+ },
+ {
+  "en": "Focus location",
+  "ja": "アドレスバーにフォーカス"
+ },
+ {
+  "en": "Focus next chat pane",
+  "ja": "次のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "ja": "前のチャットペインにフォーカス"
+ },
+ {
+  "en": "Focus split",
+  "ja": "分割ペインにフォーカス"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "ja": "アクティブな入力欄にフォーカスし、カーソルを末尾へ移動します。"
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "ja": "現在のペインの上のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "ja": "現在のペインの下のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "ja": "現在のペインの左のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "ja": "現在のペインの右のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "ja": "内蔵ブラウザーのアドレスバーにフォーカスします。"
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "ja": "読む順で次のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "ja": "選択中の新規タブページで、次の検索・操作・最近の項目にフォーカスします。"
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "ja": "読む順で前のチャットペインにフォーカスします。"
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "ja": "選択中の新規タブページで、前の検索・操作・最近の項目にフォーカスします。"
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "ja": "設定ページの検索欄にフォーカスします。"
+ },
+ {
+  "en": "Folder",
+  "ja": "フォルダー"
+ },
+ {
+  "en": "Folder name",
+  "ja": "フォルダー名"
+ },
+ {
+  "en": "Folder names can't contain slashes.",
+  "ja": "フォルダー名にスラッシュは使えません。"
+ },
+ {
+  "en": "Folders",
+  "ja": "フォルダー"
+ },
+ {
+  "en": "Footer icons",
+  "ja": "フッターアイコン"
+ },
+ {
+  "en": "Footnotes",
+  "ja": "脚注"
+ },
+ {
+  "en": "Force reload window",
+  "ja": "ウィンドウを強制的に再読み込み"
+ },
+ {
+  "en": "Fork",
+  "ja": "フォーク"
+ },
+ {
+  "en": "Fork into new thread",
+  "ja": "新しいスレッドにフォーク"
+ },
+ {
+  "en": "Forked from",
+  "ja": "フォーク元："
+ },
+ {
+  "en": "Forks",
+  "ja": "フォーク"
+ },
+ {
+  "en": "Form values must contain only the requested fields and supported values.",
+  "ja": "フォームの値には、要求されたフィールドと対応している値だけを含めてください。"
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "ja": "次の名前でほかのマシンに転送："
+ },
+ {
+  "en": "Fresher models, cross-provider questions",
+  "ja": "新しいモデル、プロバイダーをまたいだ質問"
+ },
+ {
+  "en": "From",
+  "ja": ""
+ },
+ {
+  "en": "Full",
+  "ja": "フル"
+ },
+ {
+  "en": "Full Access",
+  "ja": "フルアクセス"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "ja": "フルディスクアクセスはまだオフです。macOS では、許可を反映するために BB を終了して開き直す必要がある場合があります。"
+ },
+ {
+  "en": "Full Screen",
+  "ja": "全画面"
+ },
+ {
+  "en": "Full changelog",
+  "ja": "変更履歴の全文"
+ },
+ {
+  "en": "General",
+  "ja": "一般"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "ja": "一般設定はまだ読み込まれていません。"
+ },
+ {
+  "en": "Generate a new command",
+  "ja": "新しいコマンドを生成"
+ },
+ {
+  "en": "Generated",
+  "ja": "生成済み"
+ },
+ {
+  "en": "Generated image",
+  "ja": "生成された画像"
+ },
+ {
+  "en": "Generating",
+  "ja": "生成中"
+ },
+ {
+  "en": "Generating image",
+  "ja": "画像を生成中"
+ },
+ {
+  "en": "Get a new command",
+  "ja": "新しいコマンドを取得"
+ },
+ {
+  "en": "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.",
+  "ja": "新しい試験運用機能をいち早くデフォルトで有効にし、全員に公開される前の機能を試すことに協力できます。いつでもオフにできます。自分で切り替えた試験運用機能は、その選択が維持されます。"
+ },
+ {
+  "en": "Git remote",
+  "ja": "Git リモート"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "ja": "環境の Git リポジトリ：メインフォルダー、追加フォルダー、それらの中にあるリポジトリ。ない場合は空です。"
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "ja": "各環境のワークスペースの Git ステータス（環境 ID ごと）。ブランチの比較には環境のマージベースを使います。"
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "ja": "1つの環境のワークスペースの Git ステータス。mergeBaseBranch が指定されている場合はそれと比較します。"
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "ja": "GitHub リポジトリ URL · npm:package[@version] · ./local/path"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "ja": "「システム設定 → プライバシーとセキュリティ」で BB にフルディスクアクセスを許可してから、もう一度お試しください。"
+ },
+ {
+  "en": "Global",
+  "ja": "グローバル"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "ja": "グローバル変数は、接続されているすべてのマシンで BB が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。"
+ },
+ {
+  "en": "Go back",
+  "ja": "戻る"
+ },
+ {
+  "en": "Go back in this window's history.",
+  "ja": "このウィンドウの履歴で前に戻ります。"
+ },
+ {
+  "en": "Go forward",
+  "ja": "進む"
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "ja": "このウィンドウの履歴で次に進みます。"
+ },
+ {
+  "en": "Go to parent folder",
+  "ja": "親フォルダーに移動"
+ },
+ {
+  "en": "Go to path",
+  "ja": "パスに移動"
+ },
+ {
+  "en": "Good to know",
+  "ja": "知っておくこと"
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "ja": "Google Play での公開は審査中です。当面は、アップデートをここから入手してください。"
+ },
+ {
+  "en": "Grant access…",
+  "ja": "アクセスを許可…"
+ },
+ {
+  "en": "Green",
+  "ja": "緑"
+ },
+ {
+  "en": "Group tab here",
+  "ja": "ここにタブをグループ化"
+ },
+ {
+  "en": "HTML view mode",
+  "ja": "HTML の表示モード"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "ja": "新しいスレッドに引き継ぐ"
+ },
+ {
+  "en": "Hand off to new thread",
+  "ja": "新しいスレッドに引き継ぐ"
+ },
+ {
+  "en": "Handoff to new thread",
+  "ja": "新しいスレッドに引き継ぐ"
+ },
+ {
+  "en": "Hide",
+  "ja": "非表示"
+ },
+ {
+  "en": "Hide details",
+  "ja": "詳細を隠す"
+ },
+ {
+  "en": "Hide footer",
+  "ja": "フッターを隠す"
+ },
+ {
+  "en": "Hide from footer",
+  "ja": "フッターから隠す"
+ },
+ {
+  "en": "Hide machines",
+  "ja": "マシンを隠す"
+ },
+ {
+  "en": "Hide notifications",
+  "ja": "通知を隠す"
+ },
+ {
+  "en": "Hide right panel",
+  "ja": "右パネルを非表示"
+ },
+ {
+  "en": "Hide terminal",
+  "ja": "ターミナルを隠す"
+ },
+ {
+  "en": "Hide the custom models from config.json in every model picker, so a screen share does not show them.",
+  "ja": "config.json のカスタムモデルをすべてのモデル選択から隠し、画面共有で表示されないようにします。"
+ },
+ {
+  "en": "Hides the microphone.",
+  "ja": "マイクを非表示にします。"
+ },
+ {
+  "en": "High",
+  "ja": "高"
+ },
+ {
+  "en": "Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.",
+  "ja": "選択したマシン上のスレッドが使える最も高い権限モードです。これより高い権限を求めるスレッドはこのモードに引き下げられ、これほど低いモードに対応していないプロバイダーはここでは実行できません。"
+ },
+ {
+  "en": "Homepage section",
+  "ja": "ホームページのセクション"
+ },
+ {
+  "en": "Host",
+  "ja": "ホスト"
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "ja": "ホストのファイルプレビューの対象が不完全です"
+ },
+ {
+  "en": "Host is offline",
+  "ja": "ホストがオフラインです"
+ },
+ {
+  "en": "Host is offline.",
+  "ja": "ホストがオフラインです。"
+ },
+ {
+  "en": "Host is paused.",
+  "ja": "ホストは一時停止中です。"
+ },
+ {
+  "en": "Host offline",
+  "ja": "ホストがオフライン"
+ },
+ {
+  "en": "Host paused",
+  "ja": "ホストが一時停止中"
+ },
+ {
+  "en": "Host removed",
+  "ja": "ホストが削除されました"
+ },
+ {
+  "en": "Host was removed.",
+  "ja": "ホストは削除されました。"
+ },
+ {
+  "en": "How devices reach this server",
+  "ja": "デバイスがこのサーバーに到達する方法"
+ },
+ {
+  "en": "How machines connect",
+  "ja": "マシンの接続方法"
+ },
+ {
+  "en": "I've quit it",
+  "ja": "終了しました"
+ },
+ {
+  "en": "I've turned it on",
+  "ja": "オンにしました"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "ja": "無効なリアルタイムメッセージを無視しました"
+ },
+ {
+  "en": "Image",
+  "ja": "画像"
+ },
+ {
+  "en": "Image attachment",
+  "ja": "添付画像"
+ },
+ {
+  "en": "Image generation failed",
+  "ja": "画像を生成できませんでした"
+ },
+ {
+  "en": "Image preview",
+  "ja": "画像プレビュー"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "ja": "画像プレビューを利用できません。"
+ },
+ {
+  "en": "Import",
+  "ja": "インポート"
+ },
+ {
+  "en": "Import from .env",
+  "ja": ".env からインポート"
+ },
+ {
+  "en": "Imported",
+  "ja": "インポート済み"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "ja": "このプラットフォームでは、このブラウザーからインポートできません。"
+ },
+ {
+  "en": "Import…",
+  "ja": "インポート…"
+ },
+ {
+  "en": "In 1 hour",
+  "ja": "1時間後"
+ },
+ {
+  "en": "In 10 minutes",
+  "ja": "10分後"
+ },
+ {
+  "en": "In 2 hours",
+  "ja": "2時間後"
+ },
+ {
+  "en": "In 30 minutes",
+  "ja": "30分後"
+ },
+ {
+  "en": "In 5 minutes",
+  "ja": "5分後"
+ },
+ {
+  "en": "In context",
+  "ja": "コンテキスト内"
+ },
+ {
+  "en": "In progress",
+  "ja": "進行中"
+ },
+ {
+  "en": "Inbox",
+  "ja": "受信トレイ"
+ },
+ {
+  "en": "Incident debug",
+  "ja": "インシデントのデバッグ"
+ },
+ {
+  "en": "Included",
+  "ja": "同梱"
+ },
+ {
+  "en": "Included in plugin",
+  "ja": "プラグインに同梱"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "ja": "同梱のプラグインはアンインストールできません。"
+ },
+ {
+  "en": "Included with",
+  "ja": "同梱元："
+ },
+ {
+  "en": "Included with BB",
+  "ja": "BB に同梱"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "ja": "BB に同梱されています。代わりにこのプラグインを無効にしてください。"
+ },
+ {
+  "en": "Incompatible",
+  "ja": "互換性なし"
+ },
+ {
+  "en": "Info",
+  "ja": "情報"
+ },
+ {
+  "en": "Inherited from",
+  "ja": "継承元："
+ },
+ {
+  "en": "Input device",
+  "ja": "入力デバイス"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "ja": "bb が動作しているコンピューターを確認・操作します。"
+ },
+ {
+  "en": "Install",
+  "ja": "インストール"
+ },
+ {
+  "en": "Install a compatible version.",
+  "ja": "互換性のあるバージョンをインストールしてください。"
+ },
+ {
+  "en": "Install bb CLI skills",
+  "ja": "bb CLI スキルをインストール"
+ },
+ {
+  "en": "Install date unavailable",
+  "ja": "インストール日は不明です"
+ },
+ {
+  "en": "Install from",
+  "ja": "インストール元："
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "ja": "npm、Git リポジトリ、またはローカルパスからインストールします。"
+ },
+ {
+  "en": "Install from source",
+  "ja": "ソースからインストール"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "ja": "bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。"
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "ja": "~/.agents/skills と ~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。"
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "ja": "BB に同梱されているこのプラグインをインストールします。"
+ },
+ {
+  "en": "Installed",
+  "ja": "インストール済み"
+ },
+ {
+  "en": "Installed plugins",
+  "ja": "インストール済みプラグイン"
+ },
+ {
+  "en": "Installed version unknown",
+  "ja": "インストール済みのバージョンは不明です"
+ },
+ {
+  "en": "Installed:",
+  "ja": "インストール済み："
+ },
+ {
+  "en": "Installing",
+  "ja": "インストール中"
+ },
+ {
+  "en": "Installing plugin…",
+  "ja": "プラグインをインストールしています…"
+ },
+ {
+  "en": "Installing…",
+  "ja": "インストールしています…"
+ },
+ {
+  "en": "Installs",
+  "ja": "インストール数"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "ja": "操作がないときに自動でインストールされます"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "ja": "bb の再起動時にインストールされます"
+ },
+ {
+  "en": "IntelliJ IDEA",
+  "ja": ""
+ },
+ {
+  "en": "Inter, sans-serif",
+  "ja": ""
+ },
+ {
+  "en": "Interface",
+  "ja": "インターフェース"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "ja": "中断（Ctrl+C）"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "ja": "取得が中断されました："
+ },
+ {
+  "en": "Interrupted image generation",
+  "ja": "画像の生成が中断されました"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "ja": "サブエージェントが中断されました："
+ },
+ {
+  "en": "Interrupted web search:",
+  "ja": "Web 検索が中断されました："
+ },
+ {
+  "en": "Interrupted workflow:",
+  "ja": "ワークフローが中断されました："
+ },
+ {
+  "en": "Invalid custom theme name",
+  "ja": "カスタムテーマ名が無効です"
+ },
+ {
+  "en": "Invalid diff target",
+  "ja": "差分の比較対象が無効です"
+ },
+ {
+  "en": "Invalid git branch name",
+  "ja": "Git のブランチ名が無効です"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "ja": "親ディレクトリが無効です。"
+ },
+ {
+  "en": "Invalid root directory.",
+  "ja": "ルートディレクトリが無効です。"
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "ja": "ソースが無効です。マーケットプレイスの掲載情報を確認してください。"
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "ja": "編集で削除されたか、コンテキストクリアで非表示になった可能性があります。"
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "ja": "互換性のない変更が含まれている可能性があるため、確認するまで bb はインストールしません。"
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "ja": "別のコンピューターの bb で開かれたタブです。"
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "ja": "入力欄に保存されているので、再試行できます。"
+ },
+ {
+  "en": "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+  "ja": "カタログとキャッシュされたアイコンは削除されます。そこからインストールされたプラグインは直接インストールとして実行され続け、記録されたソースからの更新をチェックし続けます。"
+ },
+ {
+  "en": "Join Discord",
+  "ja": "Discord に参加"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "ja": "iOS TestFlight に参加"
+ },
+ {
+  "en": "Join the server for support, feedback, and announcements.",
+  "ja": "サーバーに参加して、サポート、フィードバック、お知らせを受け取りましょう。"
+ },
+ {
+  "en": "July 14, 2026",
+  "ja": "2026年7月14日"
+ },
+ {
+  "en": "July 17, 2026",
+  "ja": "2026年7月17日"
+ },
+ {
+  "en": "July 21, 2026",
+  "ja": "2026年7月21日"
+ },
+ {
+  "en": "July 28, 2026",
+  "ja": "2026年7月28日"
+ },
+ {
+  "en": "July 9, 2026",
+  "ja": "2026年7月9日"
+ },
+ {
+  "en": "Kanban board",
+  "ja": "カンバンボード"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "ja": "フィルターを少なくとも1つ選択したままにしてください"
+ },
+ {
+  "en": "Keep full history",
+  "ja": "履歴をすべて保持"
+ },
+ {
+  "en": "Keep history",
+  "ja": "履歴を保持"
+ },
+ {
+  "en": "Keep planning",
+  "ja": "プランの作成を続ける"
+ },
+ {
+  "en": "Keep using",
+  "ja": "使い続ける"
+ },
+ {
+  "en": "Keep waiting",
+  "ja": "待ち続ける"
+ },
+ {
+  "en": "Keyboard",
+  "ja": "キーボード"
+ },
+ {
+  "en": "Keyboard shortcuts",
+  "ja": "キーボードショートカット"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "ja": "作業の完了、失敗、対応が必要なタイミングを知らせます。"
+ },
+ {
+  "en": "Label",
+  "ja": "ラベル"
+ },
+ {
+  "en": "Last active",
+  "ja": "最終アクティブ"
+ },
+ {
+  "en": "Last update failed",
+  "ja": "前回のアップデートに失敗しました"
+ },
+ {
+  "en": "Latest unknown",
+  "ja": "最新版は不明"
+ },
+ {
+  "en": "Launch video",
+  "ja": "動画を再生"
+ },
+ {
+  "en": "Light",
+  "ja": "ライト"
+ },
+ {
+  "en": "Link copied",
+  "ja": "リンクをコピーしました"
+ },
+ {
+  "en": "Link target",
+  "ja": "リンク先"
+ },
+ {
+  "en": "Links",
+  "ja": "リンク"
+ },
+ {
+  "en": "List files",
+  "ja": "ファイルを一覧表示"
+ },
+ {
+  "en": "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
+  "ja": "アップデートのあるプラグインを「アップデート」ページに一覧表示し、個別またはまとめて更新できるようにして、サイドバーのアップデートバッジの件数に含めます。"
+ },
+ {
+  "en": "Listed",
+  "ja": "一覧表示しました"
+ },
+ {
+  "en": "Listed by",
+  "ja": "掲載者："
+ },
+ {
+  "en": "Listening",
+  "ja": "聞き取り中"
+ },
+ {
+  "en": "Listing",
+  "ja": "一覧表示中"
+ },
+ {
+  "en": "Live dashboard",
+  "ja": "ライブダッシュボード"
+ },
+ {
+  "en": "Live microphone preview",
+  "ja": "マイクのライブプレビュー"
+ },
+ {
+  "en": "Live preview",
+  "ja": "ライブプレビュー"
+ },
+ {
+  "en": "Load diff",
+  "ja": "差分を読み込む"
+ },
+ {
+  "en": "Load earlier activity",
+  "ja": "以前のアクティビティを読み込む"
+ },
+ {
+  "en": "Load full file",
+  "ja": "ファイル全体を読み込む"
+ },
+ {
+  "en": "Load microphones",
+  "ja": "マイクを読み込む"
+ },
+ {
+  "en": "Load more",
+  "ja": "さらに読み込む"
+ },
+ {
+  "en": "Load older messages",
+  "ja": "以前のメッセージを読み込む"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "ja": "必要なときに読み込まれます。現在の使用量には含まれません。"
+ },
+ {
+  "en": "Loading",
+  "ja": "読み込み中"
+ },
+ {
+  "en": "Loading archived threads…",
+  "ja": "アーカイブ済みのスレッドを読み込み中…"
+ },
+ {
+  "en": "Loading author",
+  "ja": "作成者を読み込み中"
+ },
+ {
+  "en": "Loading branches...",
+  "ja": "ブランチを読み込み中…"
+ },
+ {
+  "en": "Loading branches…",
+  "ja": "ブランチを読み込み中…"
+ },
+ {
+  "en": "Loading commands",
+  "ja": "コマンドを読み込み中"
+ },
+ {
+  "en": "Loading composer",
+  "ja": "入力欄を読み込み中"
+ },
+ {
+  "en": "Loading connection settings…",
+  "ja": "接続設定を読み込み中…"
+ },
+ {
+  "en": "Loading context…",
+  "ja": "コンテキストを読み込み中…"
+ },
+ {
+  "en": "Loading conversation",
+  "ja": "会話を読み込み中"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "ja": "以前のアクティビティを読み込み中…"
+ },
+ {
+  "en": "Loading embedded HTML",
+  "ja": "埋め込み HTML を読み込み中"
+ },
+ {
+  "en": "Loading environments",
+  "ja": "環境を読み込み中"
+ },
+ {
+  "en": "Loading file preview",
+  "ja": "ファイルプレビューを読み込み中"
+ },
+ {
+  "en": "Loading folders…",
+  "ja": "フォルダーを読み込み中…"
+ },
+ {
+  "en": "Loading footer customization",
+  "ja": "フッターのカスタマイズを読み込み中"
+ },
+ {
+  "en": "Loading image",
+  "ja": "画像を読み込み中"
+ },
+ {
+  "en": "Loading image…",
+  "ja": "画像を読み込み中…"
+ },
+ {
+  "en": "Loading latest messages…",
+  "ja": "最新のメッセージを読み込み中…"
+ },
+ {
+  "en": "Loading microphones",
+  "ja": "マイクを読み込み中"
+ },
+ {
+  "en": "Loading microphones.",
+  "ja": "マイクを読み込み中です。"
+ },
+ {
+  "en": "Loading model picker",
+  "ja": "モデル選択を読み込み中"
+ },
+ {
+  "en": "Loading models",
+  "ja": "モデルを読み込み中"
+ },
+ {
+  "en": "Loading models from the selected machine...",
+  "ja": "選択したマシンからモデルを読み込み中…"
+ },
+ {
+  "en": "Loading models...",
+  "ja": "モデルを読み込み中…"
+ },
+ {
+  "en": "Loading more…",
+  "ja": "さらに読み込み中…"
+ },
+ {
+  "en": "Loading new tab",
+  "ja": "新しいタブを読み込み中"
+ },
+ {
+  "en": "Loading older messages...",
+  "ja": "以前のメッセージを読み込み中…"
+ },
+ {
+  "en": "Loading older messages…",
+  "ja": "以前のメッセージを読み込み中…"
+ },
+ {
+  "en": "Loading page",
+  "ja": "ページを読み込み中"
+ },
+ {
+  "en": "Loading plugin",
+  "ja": "プラグインを読み込み中"
+ },
+ {
+  "en": "Loading plugin settings…",
+  "ja": "プラグイン設定を読み込み中…"
+ },
+ {
+  "en": "Loading plugins",
+  "ja": "プラグインを読み込み中"
+ },
+ {
+  "en": "Loading preview…",
+  "ja": "プレビューを読み込み中…"
+ },
+ {
+  "en": "Loading projects…",
+  "ja": "プロジェクトを読み込み中…"
+ },
+ {
+  "en": "Loading providers…",
+  "ja": "プロバイダーを読み込み中…"
+ },
+ {
+  "en": "Loading queued messages",
+  "ja": "キュー内のメッセージを読み込み中"
+ },
+ {
+  "en": "Loading reasoning levels",
+  "ja": "推論レベルを読み込み中"
+ },
+ {
+  "en": "Loading registry skill",
+  "ja": "レジストリのスキルを読み込み中"
+ },
+ {
+  "en": "Loading settings navigation",
+  "ja": "設定のナビゲーションを読み込み中"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "ja": "サイドバーのカスタマイズを読み込み中"
+ },
+ {
+  "en": "Loading sidebar navigation",
+  "ja": "サイドバーのナビゲーションを読み込み中"
+ },
+ {
+  "en": "Loading skill",
+  "ja": "スキルを読み込み中"
+ },
+ {
+  "en": "Loading skills",
+  "ja": "スキルを読み込み中"
+ },
+ {
+  "en": "Loading skills.sh skills",
+  "ja": "skills.sh のスキルを読み込み中"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "ja": "サブエージェントのアクティビティを読み込み中…"
+ },
+ {
+  "en": "Loading terminal",
+  "ja": "ターミナルを読み込み中"
+ },
+ {
+  "en": "Loading the changelog…",
+  "ja": "変更履歴を読み込み中…"
+ },
+ {
+  "en": "Loading the project's execution defaults...",
+  "ja": "プロジェクトの実行時のデフォルトを読み込み中…"
+ },
+ {
+  "en": "Loading thread",
+  "ja": "スレッドを読み込み中"
+ },
+ {
+  "en": "Loading thread info",
+  "ja": "スレッド情報を読み込み中"
+ },
+ {
+  "en": "Loading threads",
+  "ja": "スレッドを読み込み中"
+ },
+ {
+  "en": "Loading threads…",
+  "ja": "スレッドを読み込み中…"
+ },
+ {
+  "en": "Loading turn details...",
+  "ja": "ターンの詳細を読み込み中…"
+ },
+ {
+  "en": "Loading...",
+  "ja": "読み込み中…"
+ },
+ {
+  "en": "Loading…",
+  "ja": "読み込み中…"
+ },
+ {
+  "en": "Local",
+  "ja": "ローカル"
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "ja": "環境の比較対象にできるローカルブランチとリモートブランチ。"
+ },
+ {
+  "en": "Local editor integration",
+  "ja": "ローカルエディターとの連携"
+ },
+ {
+  "en": "Local host daemon is unavailable.",
+  "ja": "ローカルホストデーモンを利用できません。"
+ },
+ {
+  "en": "Looking for git repos you've touched recently…",
+  "ja": "最近使った Git リポジトリを探しています…"
+ },
+ {
+  "en": "Low",
+  "ja": "低"
+ },
+ {
+  "en": "MB",
+  "ja": ""
+ },
+ {
+  "en": "MCP server, bb CLI install, and Settings search",
+  "ja": "MCP サーバー、bb CLI のインストール、設定の検索"
+ },
+ {
+  "en": "Machine",
+  "ja": "マシン"
+ },
+ {
+  "en": "Machine cleanup failed",
+  "ja": "マシンのクリーンアップに失敗しました"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "ja": "マシンの作成をキャンセルしました"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "ja": "マシンの環境変数名は重複できません"
+ },
+ {
+  "en": "Machine information",
+  "ja": "マシン情報"
+ },
+ {
+  "en": "Machine is no longer paired.",
+  "ja": "マシンのペアリングは解除されています。"
+ },
+ {
+  "en": "Machine maintenance",
+  "ja": "マシンのメンテナンス"
+ },
+ {
+  "en": "Machine name",
+  "ja": "マシン名"
+ },
+ {
+  "en": "Machine operating system",
+  "ja": "マシンの OS"
+ },
+ {
+  "en": "Machine removal in progress",
+  "ja": "マシンを削除しています"
+ },
+ {
+  "en": "Machine removed",
+  "ja": "マシンを削除しました"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "ja": "マシンのセットアップをキャンセルしました"
+ },
+ {
+  "en": "Machine setup closed",
+  "ja": "マシンのセットアップを閉じました"
+ },
+ {
+  "en": "Machine status",
+  "ja": "マシンの状態"
+ },
+ {
+  "en": "Machines",
+  "ja": "マシン"
+ },
+ {
+  "en": "Machines and apps use this address to reach the server on",
+  "ja": "マシンとアプリは、このアドレスを使って次のマシン上のサーバーに接続します："
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "ja": "マシンはまだこの bb に接続できません"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects.",
+  "ja": "マシンは「設定 → マシン」のすべてのルート（bb connect、Tailscale、ローカルネットワーク、独自のアドレスなど）を受け取り、設定した順序で応答した最上位のルートで接続し、使えなくなると次のルートに切り替えます。ローカルネットワークのルートを追加できるようになります。各マシンが次に接続したときに適用されます。"
+ },
+ {
+  "en": "Machines offline",
+  "ja": "オフラインのマシン"
+ },
+ {
+  "en": "Main",
+  "ja": "メイン"
+ },
+ {
+  "en": "Make bb yours",
+  "ja": "bb を自分好みに"
+ },
+ {
+  "en": "Managed in",
+  "ja": "管理場所："
+ },
+ {
+  "en": "Manual",
+  "ja": "手動"
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "ja": "files が返したリビジョンの時点でファイルを「確認済み」にします。"
+ },
+ {
+  "en": "Mark read",
+  "ja": "既読にする"
+ },
+ {
+  "en": "Mark read / unread",
+  "ja": "既読／未読にする"
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "ja": "環境の下書きのプルリクエストをレビュー可能にします。"
+ },
+ {
+  "en": "Mark the focused thread read or unread.",
+  "ja": "フォーカス中のスレッドを既読または未読にします。"
+ },
+ {
+  "en": "Mark thread read or unread",
+  "ja": "スレッドを既読／未読にする"
+ },
+ {
+  "en": "Mark unread",
+  "ja": "未読にする"
+ },
+ {
+  "en": "Markdown view mode",
+  "ja": "Markdown の表示モード"
+ },
+ {
+  "en": "Marketplace",
+  "ja": "マーケットプレイス"
+ },
+ {
+  "en": "Marketplace link copied",
+  "ja": "マーケットプレイスのリンクをコピーしました"
+ },
+ {
+  "en": "Marketplace refreshed",
+  "ja": "マーケットプレイスを更新しました"
+ },
+ {
+  "en": "Marketplace removed",
+  "ja": "マーケットプレイスを削除しました"
+ },
+ {
+  "en": "Marketplace source",
+  "ja": "マーケットプレイスのソース"
+ },
+ {
+  "en": "Marketplace subdirectory",
+  "ja": "マーケットプレイスのサブディレクトリ"
+ },
+ {
+  "en": "Match case",
+  "ja": "大文字と小文字を区別"
+ },
+ {
+  "en": "Max",
+  "ja": "最大"
+ },
+ {
+  "en": "Maximize pane",
+  "ja": "ペインを最大化"
+ },
+ {
+  "en": "Maximize the focused chat pane or restore its split layout.",
+  "ja": "フォーカス中のチャットペインを最大化するか、分割レイアウトに戻します。"
+ },
+ {
+  "en": "Med",
+  "ja": "中"
+ },
+ {
+  "en": "Medium",
+  "ja": "中"
+ },
+ {
+  "en": "Mention thread",
+  "ja": "スレッドをメンション"
+ },
+ {
+  "en": "Menu",
+  "ja": "メニュー"
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "ja": "指定した方法で環境のプルリクエストをマージします。"
+ },
+ {
+  "en": "Mermaid diagram",
+  "ja": "Mermaid 図"
+ },
+ {
+  "en": "Message",
+  "ja": "メッセージ"
+ },
+ {
+  "en": "Message actions",
+  "ja": "メッセージの操作"
+ },
+ {
+  "en": "Message from",
+  "ja": "送信元："
+ },
+ {
+  "en": "Message link copied",
+  "ja": "メッセージのリンクをコピーしました"
+ },
+ {
+  "en": "Message metadata",
+  "ja": "メッセージのメタデータ"
+ },
+ {
+  "en": "Message not found",
+  "ja": "メッセージが見つかりません"
+ },
+ {
+  "en": "Messages above send together",
+  "ja": "上記のメッセージはまとめて送信されます"
+ },
+ {
+  "en": "Microphone",
+  "ja": "マイク"
+ },
+ {
+  "en": "Microphone devices unavailable",
+  "ja": "マイクデバイスを利用できません"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "ja": "録音中にマイクが切断されました。別のマイクを選んでください。"
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "ja": "マイクが切断されました。利用可能なマイクに切り替えています…"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "ja": "マイクから音声が入力されていません。マイクを確認するか、別のマイクを選んでください。"
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "ja": "マイクを利用できないか、すでに使用中です"
+ },
+ {
+  "en": "Microphone permission denied",
+  "ja": "マイクへのアクセスが拒否されました"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "ja": "マイクの警告：音声設定を開く"
+ },
+ {
+  "en": "Missing",
+  "ja": "不足"
+ },
+ {
+  "en": "Missing core segment parent-thread",
+  "ja": ""
+ },
+ {
+  "en": "Mixed",
+  "ja": "混在"
+ },
+ {
+  "en": "Mobile",
+  "ja": "モバイル"
+ },
+ {
+  "en": "Mobile app downloads",
+  "ja": "モバイルアプリのダウンロード"
+ },
+ {
+  "en": "Mobile apps",
+  "ja": "モバイルアプリ"
+ },
+ {
+  "en": "Model",
+  "ja": "モデル"
+ },
+ {
+  "en": "Model fallback",
+  "ja": "モデルのフォールバック"
+ },
+ {
+  "en": "Models",
+  "ja": "モデル"
+ },
+ {
+  "en": "More",
+  "ja": "その他"
+ },
+ {
+  "en": "More actions",
+  "ja": "その他の操作"
+ },
+ {
+  "en": "More agents, more models, redesigned Settings",
+  "ja": "エージェントとモデルの追加、設定画面の刷新"
+ },
+ {
+  "en": "More footer actions",
+  "ja": "フッターのその他の操作"
+ },
+ {
+  "en": "More from this author",
+  "ja": "この作成者のほかのプラグイン"
+ },
+ {
+  "en": "More menu",
+  "ja": "その他のメニュー"
+ },
+ {
+  "en": "More menu items",
+  "ja": "その他のメニュー項目"
+ },
+ {
+  "en": "More models",
+  "ja": "他のモデル"
+ },
+ {
+  "en": "More plugin actions",
+  "ja": "プラグインのその他の操作"
+ },
+ {
+  "en": "More plugins",
+  "ja": "その他のプラグイン"
+ },
+ {
+  "en": "More terminal keys",
+  "ja": "その他のターミナルキー"
+ },
+ {
+  "en": "More update options",
+  "ja": "その他の更新オプション"
+ },
+ {
+  "en": "Most first",
+  "ja": "多い順"
+ },
+ {
+  "en": "Move",
+  "ja": "移動"
+ },
+ {
+  "en": "Move bottom",
+  "ja": "最下部へ移動"
+ },
+ {
+  "en": "Move left",
+  "ja": "左へ移動"
+ },
+ {
+  "en": "Move pane",
+  "ja": "ペインを移動"
+ },
+ {
+  "en": "Move right",
+  "ja": "右へ移動"
+ },
+ {
+  "en": "Move server here",
+  "ja": "サーバーをここに移動"
+ },
+ {
+  "en": "Move steps",
+  "ja": "移行の手順"
+ },
+ {
+  "en": "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server.",
+  "ja": "「設定 → マシン」から bb サーバーを別のマシンに移行できます。サーバーデータのエクスポートとインポートは bb server で行います。"
+ },
+ {
+  "en": "Move the server to",
+  "ja": "サーバーの移行先："
+ },
+ {
+  "en": "Move top",
+  "ja": "最上部へ移動"
+ },
+ {
+  "en": "Moving attachments to the selected project...",
+  "ja": "添付ファイルを選択したプロジェクトに移動しています…"
+ },
+ {
+  "en": "Moving stops every running turn and pauses scheduled automations.",
+  "ja": "移行すると、実行中のすべてのターンが停止し、スケジュールされたオートメーションは一時停止します。"
+ },
+ {
+  "en": "Multi-machine workflows and bb Connect",
+  "ja": "複数マシンでのワークフローと bb Connect"
+ },
+ {
+  "en": "My skills",
+  "ja": "マイスキル"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "ja": "名前を空にすることはできません。"
+ },
+ {
+  "en": "Native Windows support, service tiers, and faster conversations",
+  "ja": "Windows のネイティブ対応、サービスティア、会話の高速化"
+ },
+ {
+  "en": "Navigate to threads on creation",
+  "ja": "作成時にスレッドへ移動"
+ },
+ {
+  "en": "Navigation",
+  "ja": "ナビゲーション"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "ja": "ナビゲーションを読み込めませんでした。"
+ },
+ {
+  "en": "Navigation rail, reusable prompts, and notification controls",
+  "ja": "ナビゲーションレール、再利用できるプロンプト、通知の管理"
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "ja": "Cookie の暗号化キーを読み取るにはキーチェーンへのアクセスが必要です。確認ダイアログで許可してから、もう一度お試しください。"
+ }
+]

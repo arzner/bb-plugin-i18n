@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Needs attention",
+  "ja": "対応が必要"
+ },
+ {
+  "en": "Needs configuration",
+  "ja": "設定が必要"
+ },
+ {
+  "en": "Needs input",
+  "ja": "入力が必要"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "ja": "プラグイン側の操作が必要"
+ },
+ {
+  "en": "Network access",
+  "ja": "ネットワークアクセス"
+ },
+ {
+  "en": "Never",
+  "ja": "なし"
+ },
+ {
+  "en": "Never refreshed",
+  "ja": "未更新"
+ },
+ {
+  "en": "New",
+  "ja": "新規"
+ },
+ {
+  "en": "New bb skill",
+  "ja": "新しい bb スキル"
+ },
+ {
+  "en": "New branch prefix",
+  "ja": "新規ブランチのプレフィックス"
+ },
+ {
+  "en": "New folder",
+  "ja": "新しいフォルダー"
+ },
+ {
+  "en": "New folder name",
+  "ja": "新しいフォルダー名"
+ },
+ {
+  "en": "New manual address",
+  "ja": "新しい手動アドレス"
+ },
+ {
+  "en": "New messages",
+  "ja": "新しいメッセージ"
+ },
+ {
+  "en": "New panel tab",
+  "ja": "新しいパネルタブ"
+ },
+ {
+  "en": "New plugin",
+  "ja": "新しいプラグイン"
+ },
+ {
+  "en": "New project",
+  "ja": "新しいプロジェクト"
+ },
+ {
+  "en": "New server address",
+  "ja": "新しいサーバーアドレス"
+ },
+ {
+  "en": "New tab",
+  "ja": "新しいタブ"
+ },
+ {
+  "en": "New thread",
+  "ja": "新しいスレッド"
+ },
+ {
+  "en": "New thread in environment",
+  "ja": "環境内に新しいスレッド"
+ },
+ {
+  "en": "New thread in this environment",
+  "ja": "この環境に新しいスレッド"
+ },
+ {
+  "en": "New window",
+  "ja": "新しいウィンドウ"
+ },
+ {
+  "en": "Newest first",
+  "ja": "新しい順"
+ },
+ {
+  "en": "Next",
+  "ja": "次へ"
+ },
+ {
+  "en": "Next New tab item",
+  "ja": "新規タブの次の項目"
+ },
+ {
+  "en": "Next image",
+  "ja": "次の画像"
+ },
+ {
+  "en": "Next match",
+  "ja": "次の一致"
+ },
+ {
+  "en": "Next panel tab",
+  "ja": "次のパネルタブ"
+ },
+ {
+  "en": "Next question",
+  "ja": "次の質問"
+ },
+ {
+  "en": "Next slide",
+  "ja": "次のスライド"
+ },
+ {
+  "en": "Next tab",
+  "ja": "次のタブ"
+ },
+ {
+  "en": "Next thread",
+  "ja": "次のスレッド"
+ },
+ {
+  "en": "No",
+  "ja": "いいえ"
+ },
+ {
+  "en": "No answer",
+  "ja": "回答なし"
+ },
+ {
+  "en": "No apps are always allowed.",
+  "ja": "常に許可されているアプリはありません。"
+ },
+ {
+  "en": "No archived threads match these filters.",
+  "ja": "これらのフィルターに一致するアーカイブ済みスレッドはありません。"
+ },
+ {
+  "en": "No archived threads match your search.",
+  "ja": "検索に一致するアーカイブ済みスレッドはありません。"
+ },
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "ja": "音声が検出されません。マイクを確認するか、別のマイクを選んでください。"
+ },
+ {
+  "en": "No audio detected. Try another mic.",
+  "ja": "音声が検出されません。別のマイクを試してください。"
+ },
+ {
+  "en": "No audio was captured",
+  "ja": "音声が録音されませんでした"
+ },
+ {
+  "en": "No branches found.",
+  "ja": "ブランチが見つかりません。"
+ },
+ {
+  "en": "No categories are available.",
+  "ja": "利用可能なカテゴリはありません。"
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "ja": "入力欄のプラグインが有効になっていません。"
+ },
+ {
+  "en": "No diff available.",
+  "ja": "利用可能な差分はありません。"
+ },
+ {
+  "en": "No editor configured",
+  "ja": "エディターが設定されていません"
+ },
+ {
+  "en": "No environments match.",
+  "ja": "一致する環境はありません。"
+ },
+ {
+  "en": "No file preview content provided.",
+  "ja": "ファイルプレビューの内容がありません。"
+ },
+ {
+  "en": "No files match search.",
+  "ja": "検索に一致するファイルはありません。"
+ },
+ {
+  "en": "No files match your search.",
+  "ja": "検索に一致するファイルはありません。"
+ },
+ {
+  "en": "No git remote",
+  "ja": "Git リモートなし"
+ },
+ {
+  "en": "No host",
+  "ja": "ホストなし"
+ },
+ {
+  "en": "No host connected",
+  "ja": "ホストが接続されていません"
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "ja": "未使用のバージョンが残っているインストール済みプラグインはありません。"
+ },
+ {
+  "en": "No installed plugins track updates.",
+  "ja": "アップデートを追跡しているインストール済みプラグインはありません。"
+ },
+ {
+  "en": "No local app can open directories.",
+  "ja": "ディレクトリを開けるローカルアプリがありません。"
+ },
+ {
+  "en": "No local app can open files.",
+  "ja": "ファイルを開けるローカルアプリがありません。"
+ },
+ {
+  "en": "No machine is online. Start one to choose a project folder.",
+  "ja": "オンラインのマシンがありません。プロジェクトのフォルダーを選ぶには、マシンを起動してください。"
+ },
+ {
+  "en": "No machines",
+  "ja": "マシンがありません"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "ja": "まだペアリングされているマシンはありません。"
+ },
+ {
+  "en": "No machines available.",
+  "ja": "利用可能なマシンはありません。"
+ },
+ {
+  "en": "No machines found",
+  "ja": "マシンが見つかりません"
+ },
+ {
+  "en": "No machines yet.",
+  "ja": "まだマシンはありません。"
+ },
+ {
+  "en": "No matching commands",
+  "ja": "一致するコマンドはありません"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "ja": "キーチェーンに一致する暗号化キーが見つかりませんでした。取り込み元のブラウザーを開いてサインインしてから、もう一度お試しください。独自のキー名を使うブラウザーには、追加の対応が必要な場合があります。"
+ },
+ {
+  "en": "No matching threads",
+  "ja": "一致するスレッドはありません"
+ },
+ {
+  "en": "No matching threads.",
+  "ja": "一致するスレッドはありません。"
+ },
+ {
+  "en": "No microphone was found",
+  "ja": "マイクが見つかりませんでした"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "ja": "利用できるマイクがありません。マイクを接続するか、マイクへのアクセスを確認してください。"
+ },
+ {
+  "en": "No microphones found",
+  "ja": "マイクが見つかりません"
+ },
+ {
+  "en": "No models available",
+  "ja": "利用できるモデルがありません"
+ },
+ {
+  "en": "No models match your search",
+  "ja": "検索に一致するモデルはありません"
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "ja": "ナビゲーションプラグインが有効になっていません。"
+ },
+ {
+  "en": "No notifications yet.",
+  "ja": "まだ通知はありません。"
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "ja": "これらのカテゴリフィルターに一致するプラグインはありません。"
+ },
+ {
+  "en": "No plugins match these filters.",
+  "ja": "これらのフィルターに一致するプラグインはありません。"
+ },
+ {
+  "en": "No plugins match this search.",
+  "ja": "この検索に一致するプラグインはありません。"
+ },
+ {
+  "en": "No prefix",
+  "ja": "プレフィックスなし"
+ },
+ {
+  "en": "No preview available for this image.",
+  "ja": "この画像のプレビューはありません。"
+ },
+ {
+  "en": "No project",
+  "ja": "プロジェクトなし"
+ },
+ {
+  "en": "No projects found",
+  "ja": "プロジェクトが見つかりません"
+ },
+ {
+  "en": "No projects yet. Add a project to start running threads in a repository.",
+  "ja": "まだプロジェクトはありません。プロジェクトを追加すると、リポジトリでスレッドを実行できます。"
+ },
+ {
+  "en": "No prompt text.",
+  "ja": "プロンプトのテキストがありません。"
+ },
+ {
+  "en": "No providers available. Install a provider plugin in Settings → Plugins.",
+  "ja": "利用できるプロバイダーがありません。「設定 → プラグイン」でプロバイダーのプラグインをインストールしてください。"
+ },
+ {
+  "en": "No results",
+  "ja": "結果がありません"
+ },
+ {
+  "en": "No results match your search.",
+  "ja": "検索に一致する結果はありません。"
+ },
+ {
+  "en": "No sandbox and no approvals — the agent can run anything on your machine.",
+  "ja": "サンドボックスも承認もありません — エージェントはマシン上で何でも実行できます。"
+ },
+ {
+  "en": "No searchable source",
+  "ja": "検索できるソースがありません"
+ },
+ {
+  "en": "No searchable source is available.",
+  "ja": "検索可能なソースがありません。"
+ },
+ {
+  "en": "No settings found",
+  "ja": "設定が見つかりません"
+ },
+ {
+  "en": "No shortcuts match “",
+  "ja": "一致するショートカットはありません：“"
+ },
+ {
+  "en": "No skills in your library.",
+  "ja": "ライブラリにスキルがありません。"
+ },
+ {
+  "en": "No skills match these filters.",
+  "ja": "これらのフィルターに一致するスキルはありません。"
+ },
+ {
+  "en": "No skills.sh resources available.",
+  "ja": "skills.sh のリソースがありません。"
+ },
+ {
+  "en": "No supported browsers were found on this machine.",
+  "ja": "このマシンには対応しているブラウザーが見つかりませんでした。"
+ },
+ {
+  "en": "No terminals",
+  "ja": "ターミナルがありません"
+ },
+ {
+  "en": "No thread details available.",
+  "ja": "スレッドの詳細はありません。"
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "ja": "スレッド一覧のプラグインが有効になっていません。"
+ },
+ {
+  "en": "No threads",
+  "ja": "スレッドがありません"
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "ja": "ここではまだスレッドが実行されていません。最初のスレッドのオプションがデフォルトになります。"
+ },
+ {
+  "en": "None",
+  "ja": "なし"
+ },
+ {
+  "en": "None detected",
+  "ja": "検出されませんでした"
+ },
+ {
+  "en": "None installed",
+  "ja": "インストールなし"
+ },
+ {
+  "en": "Not available",
+  "ja": "利用不可"
+ },
+ {
+  "en": "Not available on this server.",
+  "ja": "このサーバーでは利用できません。"
+ },
+ {
+  "en": "Not chosen",
+  "ja": "未選択"
+ },
+ {
+  "en": "Not created",
+  "ja": "未作成"
+ },
+ {
+  "en": "Not found",
+  "ja": "見つかりません"
+ },
+ {
+  "en": "Not found on this machine.",
+  "ja": "このマシンには見つかりません。"
+ },
+ {
+  "en": "Not installed",
+  "ja": "未インストール"
+ },
+ {
+  "en": "Not installed on this machine.",
+  "ja": "このマシンにはインストールされていません。"
+ },
+ {
+  "en": "Not now",
+  "ja": "後で"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "ja": "未送信 · この後に新しいメッセージが送信されました"
+ },
+ {
+  "en": "Not set up for this project",
+  "ja": "このプロジェクト用に設定されていません"
+ },
+ {
+  "en": "Not set up on any machine",
+  "ja": "どのマシンにも設定されていません"
+ },
+ {
+  "en": "Not set up on this machine",
+  "ja": "このマシンには設定されていません"
+ },
+ {
+  "en": "Not signed in",
+  "ja": "サインインしていません"
+ },
+ {
+  "en": "Nothing bb ships is ready right now.",
+  "ja": "bb に同梱のサービスはどれも現在利用できません。"
+ },
+ {
+  "en": "Nothing is ready, so bb falls back.",
+  "ja": "利用できるサービスがないため、bb は代替手段を使います。"
+ },
+ {
+  "en": "Nothing needs attention before the move.",
+  "ja": "移行前に対応が必要な項目はありません。"
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "ja": "まだ再利用できるものはありません。"
+ },
+ {
+  "en": "Nothing to show yet",
+  "ja": "まだ表示するものはありません"
+ },
+ {
+  "en": "Nothing to update for 1 plugin.",
+  "ja": "1個のプラグインには更新がありません。"
+ },
+ {
+  "en": "Notifications",
+  "ja": "通知"
+ },
+ {
+  "en": "Notify parent",
+  "ja": "親スレッドに通知"
+ },
+ {
+  "en": "Off",
+  "ja": "オフ"
+ },
+ {
+  "en": "Official",
+  "ja": "公式"
+ },
+ {
+  "en": "Offline",
+  "ja": "オフライン"
+ },
+ {
+  "en": "Old",
+  "ja": "旧"
+ },
+ {
+  "en": "Old server copy",
+  "ja": "古いサーバーのコピー"
+ },
+ {
+  "en": "Oldest first",
+  "ja": "古い順"
+ },
+ {
+  "en": "On",
+  "ja": "オン"
+ },
+ {
+  "en": "On the other machine, run:",
+  "ja": "もう一方のマシンで次を実行してください："
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "ja": "キーごとに1ファイルのパッチ。キーは、files エントリのパスとリビジョンから契約の gitPatchKey で作成します。"
+ },
+ {
+  "en": "Online",
+  "ja": "オンライン"
+ },
+ {
+  "en": "Only SKILL.md can be edited",
+  "ja": "編集できるのは SKILL.md だけです"
+ },
+ {
+  "en": "Only available in the BB desktop app.",
+  "ja": "BB デスクトップアプリでのみ利用できます。"
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "ja": "失敗、中断、ブロッカーのみ"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "ja": "bb に同梱のプラグインだけが実行中です。"
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "ja": "現在 bb に接続できるのはこのコンピューターだけです。ほかのマシンやスマートフォンから接続できるよう、ルートを追加してください。"
+ },
+ {
+  "en": "Open",
+  "ja": "開く"
+ },
+ {
+  "en": "Open Link",
+  "ja": "リンクを開く"
+ },
+ {
+  "en": "Open Mermaid diagram",
+  "ja": "Mermaid 図を開く"
+ },
+ {
+  "en": "Open PRs",
+  "ja": "オープンな PR"
+ },
+ {
+  "en": "Open System Settings",
+  "ja": "システム設定を開く"
+ },
+ {
+  "en": "Open Workspace",
+  "ja": "ワークスペースを開く"
+ },
+ {
+  "en": "Open a tab in the secondary panel.",
+  "ja": "サブパネルでタブを開きます。"
+ },
+ {
+  "en": "Open a terminal in the secondary panel.",
+  "ja": "サブパネルでターミナルを開きます。"
+ },
+ {
+  "en": "Open another bb desktop window.",
+  "ja": "bb のデスクトップウィンドウをもう1つ開きます。"
+ },
+ {
+  "en": "Open bb settings.",
+  "ja": "bb の設定を開きます。"
+ },
+ {
+  "en": "Open browser",
+  "ja": "ブラウザーを開く"
+ },
+ {
+  "en": "Open data directory",
+  "ja": "データディレクトリを開く"
+ },
+ {
+  "en": "Open externally",
+  "ja": "外部で開く"
+ },
+ {
+  "en": "Open file in tab",
+  "ja": "タブでファイルを開く"
+ },
+ {
+  "en": "Open in",
+  "ja": "アプリで開く"
+ },
+ {
+  "en": "Open in browser",
+  "ja": "ブラウザーで開く"
+ },
+ {
+  "en": "Open in editor",
+  "ja": "エディターで開く"
+ },
+ {
+  "en": "Open in external browser",
+  "ja": "外部ブラウザーで開く"
+ },
+ {
+  "en": "Open in preferred app",
+  "ja": "優先アプリで開く"
+ },
+ {
+  "en": "Open in split",
+  "ja": "分割で開く"
+ },
+ {
+  "en": "Open links in the in-app browser",
+  "ja": "リンクをアプリ内ブラウザーで開く"
+ },
+ {
+  "en": "Open local desktop, server, and host daemon logs.",
+  "ja": "ローカルのデスクトップ、サーバー、ホストデーモンのログを開きます。"
+ },
+ {
+  "en": "Open local logs",
+  "ja": "ローカルログを開く"
+ },
+ {
+  "en": "Open machine",
+  "ja": "マシンを開く"
+ },
+ {
+  "en": "Open new tab",
+  "ja": "新しいタブを開く"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "ja": "このペインで新しいタブを開く"
+ },
+ {
+  "en": "Open on skills.sh",
+  "ja": "skills.sh で開く"
+ },
+ {
+  "en": "Open or close the focused composer's model picker.",
+  "ja": "フォーカス中の入力欄のモデル選択を開閉します。"
+ },
+ {
+  "en": "Open plugin",
+  "ja": "プラグインを開く"
+ },
+ {
+  "en": "Open preview",
+  "ja": "プレビューを開く"
+ },
+ {
+  "en": "Open quick palette",
+  "ja": "クイックパレットを開く"
+ },
+ {
+  "en": "Open server settings",
+  "ja": "サーバー設定を開く"
+ },
+ {
+  "en": "Open settings",
+  "ja": "設定を開く"
+ },
+ {
+  "en": "Open settings to add or manage bb servers.",
+  "ja": "設定を開いて bb サーバーを追加・管理します。"
+ },
+ {
+  "en": "Open source",
+  "ja": "ソースを開く"
+ },
+ {
+  "en": "Open terminal",
+  "ja": "ターミナルを開く"
+ },
+ {
+  "en": "Open terminal link?",
+  "ja": "ターミナルのリンクを開きますか？"
+ },
+ {
+  "en": "Open the find bar for the active embedded browser page.",
+  "ja": "アクティブな埋め込みブラウザーのページで検索バーを開きます。"
+ },
+ {
+  "en": "Open the new address",
+  "ja": "新しいアドレスを開く"
+ },
+ {
+  "en": "Open the next visible sidebar thread.",
+  "ja": "サイドバーに表示されている次のスレッドを開きます。"
+ },
+ {
+  "en": "Open the notification center to read and clear past notifications.",
+  "ja": "通知センターを開き、過去の通知を確認・消去します。"
+ },
+ {
+  "en": "Open the previous visible sidebar thread.",
+  "ja": "サイドバーに表示されている前のスレッドを開きます。"
+ },
+ {
+  "en": "Open the workspace in the preferred editor or terminal.",
+  "ja": "優先するエディターまたはターミナルでワークスペースを開きます。"
+ },
+ {
+  "en": "Open web links inside bb.",
+  "ja": "bb 内で Web リンクを開きます。"
+ },
+ {
+  "en": "Open with",
+  "ja": "アプリで開く"
+ },
+ {
+  "en": "Open with built-in preview",
+  "ja": "組み込みプレビューで開く"
+ },
+ {
+  "en": "Opens a search view",
+  "ja": "検索ビューを開きます"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "ja": "プラグインが表示するファイルを、プラグインが提供するビューアーで開きます。"
+ },
+ {
+  "en": "Opens in a new tab",
+  "ja": "新しいタブで開きます"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "ja": "プラグインのコンテンツを入力欄の横、メンションメニューと同じ位置に開きます。"
+ },
+ {
+  "en": "Opens supported files in a plugin-provided viewer.",
+  "ja": "対応しているファイルを、プラグインが提供するビューアーで開きます。"
+ },
+ {
+  "en": "Opens these files in a plugin-provided viewer:",
+  "ja": "次のファイルを、プラグインが提供するビューアーで開きます："
+ },
+ {
+  "en": "Opens this plugin's configuration.",
+  "ja": "このプラグインの設定を開きます。"
+ },
+ {
+  "en": "Optional",
+  "ja": "任意"
+ },
+ {
+  "en": "Options",
+  "ja": "オプション"
+ },
+ {
+  "en": "Orange",
+  "ja": "オレンジ"
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "ja": "サイドバーのフッターにある組み込みとプラグインの操作の並び順。"
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "ja": "サイドバーのナビゲーション先の並び順。"
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "ja": "ほかのマシンやスマートフォンは、これらのルートで bb に接続します。"
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "ja": "ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。"
+ },
+ {
+  "en": "Other requirements",
+  "ja": "その他の要件"
+ },
+ {
+  "en": "Other…",
+  "ja": "その他…"
+ },
+ {
+  "en": "Out of date",
+  "ja": "古いバージョン"
+ },
+ {
+  "en": "Override",
+  "ja": "上書き"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "ja": "GH_TOKEN を上書き"
+ },
+ {
+  "en": "Overview",
+  "ja": "概要"
+ },
+ {
+  "en": "PR review",
+  "ja": "PR レビュー"
+ },
+ {
+  "en": "Page blocked",
+  "ja": "ページがブロックされました"
+ },
+ {
+  "en": "Page unavailable",
+  "ja": "ページを利用できません"
+ },
+ {
+  "en": "Palette",
+  "ja": "パレット"
+ },
+ {
+  "en": "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.",
+  "ja": "パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。"
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "ja": "ペインの ID は重複できません"
+ },
+ {
+  "en": "Pane arrangement",
+  "ja": "ペインの配置"
+ },
+ {
+  "en": "Panel",
+  "ja": "パネル"
+ },
+ {
+  "en": "Panel tab",
+  "ja": "パネルタブ"
+ },
+ {
+  "en": "Parent",
+  "ja": "親"
+ },
+ {
+  "en": "Parent thread",
+  "ja": "親スレッド"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "ja": "親スレッドを利用できません"
+ },
+ {
+  "en": "Paste",
+  "ja": "貼り付け"
+ },
+ {
+  "en": "Paste the code here",
+  "ja": "ここにコードを貼り付け"
+ },
+ {
+  "en": "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+  "ja": ".env ファイルの内容を貼り付けます。同じ名前の既存の変数は置き換えられます。セクションを保存するまでは何も保存されません。"
+ },
+ {
+  "en": "Paused",
+  "ja": "一時停止中"
+ },
+ {
+  "en": "Pausing",
+  "ja": "一時停止しています"
+ },
+ {
+  "en": "Permission denied",
+  "ja": "権限が拒否されました"
+ },
+ {
+  "en": "Permission denied:",
+  "ja": "権限が拒否されました："
+ },
+ {
+  "en": "Permission grant interrupted",
+  "ja": "権限の付与が中断されました"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "ja": "権限の付与が中断されました："
+ },
+ {
+  "en": "Permission granted",
+  "ja": "権限を付与しました"
+ },
+ {
+  "en": "Permission granted:",
+  "ja": "権限を付与しました："
+ },
+ {
+  "en": "Permission limit",
+  "ja": "権限の上限"
+ },
+ {
+  "en": "Permission mode",
+  "ja": "権限モード"
+ },
+ {
+  "en": "Permission request",
+  "ja": "権限のリクエスト"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "ja": "bb の見た目と使い心地をカスタマイズします。"
+ },
+ {
+  "en": "Pick a different destination, or use the existing-folder option to point at what's already there.",
+  "ja": "別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。"
+ },
+ {
+  "en": "Pick a time in the future.",
+  "ja": "未来の時刻を選んでください。"
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "ja": "1年以内の時刻を選んでください。"
+ },
+ {
+  "en": "Pick an environment",
+  "ja": "環境を選択"
+ },
+ {
+  "en": "Pin",
+  "ja": "ピン留め"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "ja": "フォーカス中のスレッドをピン留め、またはピン留めを解除します。"
+ },
+ {
+  "en": "Pin or unpin thread",
+  "ja": "スレッドのピン留めを切り替え"
+ },
+ {
+  "en": "Pin thread context",
+  "ja": "スレッドのコンテキストをピン留め"
+ },
+ {
+  "en": "Pink",
+  "ja": "ピンク"
+ },
+ {
+  "en": "Plan",
+  "ja": "プラン"
+ },
+ {
+  "en": "Plan Mode",
+  "ja": "プランモード"
+ },
+ {
+  "en": "Plan mode active",
+  "ja": "プランモード有効"
+ },
+ {
+  "en": "Plan ready for review",
+  "ja": "プランのレビュー待ち"
+ },
+ {
+  "en": "Plan review",
+  "ja": "プランのレビュー"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "ja": "作業を計画・追跡・振り分け・スケジュール・自動化します。"
+ },
+ {
+  "en": "Plans, mockups, and files you open will show up here.",
+  "ja": "開いたプラン、モックアップ、ファイルがここに表示されます。"
+ },
+ {
+  "en": "Please try again",
+  "ja": "もう一度お試しください"
+ },
+ {
+  "en": "Please try again.",
+  "ja": "もう一度お試しください。"
+ },
+ {
+  "en": "Please try opening the link again.",
+  "ja": "リンクをもう一度開いてみてください。"
+ },
+ {
+  "en": "Plugin",
+  "ja": "プラグイン"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "ja": "カタログにプラグインガイドがありません。"
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "ja": "プラグインの RPC リクエストに失敗しました"
+ },
+ {
+  "en": "Plugin action failed",
+  "ja": "プラグインの操作に失敗しました"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "ja": "プラグインのキャッシュはすでにクリーンです"
+ },
+ {
+  "en": "Plugin categories",
+  "ja": "プラグインのカテゴリ"
+ },
+ {
+  "en": "Plugin commands",
+  "ja": "プラグインコマンド"
+ },
+ {
+  "en": "Plugin details",
+  "ja": "プラグインの詳細"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "ja": "プラグインディスパッチフックに失敗しました"
+ },
+ {
+  "en": "Plugin examples",
+  "ja": "プラグインの例"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "ja": "プラグインのファイルが見つかりません。"
+ },
+ {
+  "en": "Plugin install cancelled",
+  "ja": "プラグインのインストールをキャンセルしました"
+ },
+ {
+  "en": "Plugin installation failed",
+  "ja": "プラグインのインストールに失敗しました"
+ },
+ {
+  "en": "Plugin installation queued",
+  "ja": "プラグインのインストールをキューに追加しました"
+ },
+ {
+  "en": "Plugin installed",
+  "ja": "プラグインをインストールしました"
+ },
+ {
+  "en": "Plugin is up to date",
+  "ja": "プラグインは最新です"
+ },
+ {
+  "en": "Plugin marketplaces",
+  "ja": "プラグインマーケットプレイス"
+ },
+ {
+  "en": "Plugin not found.",
+  "ja": "プラグインが見つかりません。"
+ },
+ {
+  "en": "Plugin pages",
+  "ja": "プラグインのページ"
+ },
+ {
+  "en": "Plugin removal failed",
+  "ja": "プラグインの削除に失敗しました"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "ja": "プラグインを bb から削除しました"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "ja": "プラグインのセーフモードはオフです"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "ja": "プラグインのセーフモードはオンです"
+ },
+ {
+  "en": "Plugin settings",
+  "ja": "プラグインの設定"
+ },
+ {
+  "en": "Plugin source",
+  "ja": "プラグインのソース"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "ja": "入力欄を描画するプラグイン：bb--composer/composer のようなプラグインキー、または __automatic__（インストールしたプラグインの最初の入力欄、次に同梱の Composer プラグインを使用）。プラグインキーのプラグインが無効またはアンインストール済みの場合は __automatic__ として扱われます。入力欄のプラグインが1つも有効でない場合、入力欄は表示されません。"
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "ja": "サイドバーのスレッド一覧を描画するプラグイン、または __automatic__（同梱の thread-list/thread-list 以外で最初にインストールされたスレッド一覧プラグイン。なければ同梱のもの）。旧値の __builtin__ は thread-list/thread-list として扱われます。プラグインキーのプラグインが無効またはアンインストール済みの場合は __automatic__ として扱われます。"
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "ja": "プラグインのアンインストールに失敗しました"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "ja": "プラグインをアンインストールしました"
+ },
+ {
+  "en": "Plugin update failed",
+  "ja": "プラグインの更新に失敗しました"
+ },
+ {
+  "en": "Plugin update queued",
+  "ja": "プラグインの更新をキューに追加しました"
+ },
+ {
+  "en": "Plugin updated",
+  "ja": "プラグインを更新しました"
+ },
+ {
+  "en": "Plugin updates",
+  "ja": "プラグインアップデート"
+ },
+ {
+  "en": "Plugins",
+  "ja": "プラグイン"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "ja": "プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。"
+ },
+ {
+  "en": "Plus",
+  "ja": ""
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "ja": "優先マイク（利用不可）"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "ja": "優先マイクが切断されました。再接続されるまで別の入力を使います。"
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "ja": "優先マイクを利用できません。戻るまで別の入力を使います。"
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "ja": "プレフィックスは有効な Git ブランチ名の先頭になる必要があります"
+ },
+ {
+  "en": "Preparing a command…",
+  "ja": "コマンドを準備しています…"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "ja": "再接続コマンドを準備しています…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "ja": "登録コマンドを準備しています…"
+ },
+ {
+  "en": "Press a non-modifier key.",
+  "ja": "修飾キー以外のキーを押してください。"
+ },
+ {
+  "en": "Press keys",
+  "ja": "キーを押す"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "ja": "質問カードの「キャンセル」ボタンを押します。"
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "ja": "質問カードの「次へ」または「送信」ボタンを押します。"
+ },
+ {
+  "en": "Preview",
+  "ja": "プレビュー"
+ },
+ {
+  "en": "Previous New tab item",
+  "ja": "新規タブの前の項目"
+ },
+ {
+  "en": "Previous image",
+  "ja": "前の画像"
+ },
+ {
+  "en": "Previous match",
+  "ja": "前の一致"
+ },
+ {
+  "en": "Previous panel tab",
+  "ja": "前のパネルタブ"
+ },
+ {
+  "en": "Previous question",
+  "ja": "前の質問"
+ },
+ {
+  "en": "Previous slide",
+  "ja": "前のスライド"
+ },
+ {
+  "en": "Previous tab",
+  "ja": "前のタブ"
+ },
+ {
+  "en": "Previous thread",
+  "ja": "前のスレッド"
+ },
+ {
+  "en": "Privacy & diagnostics",
+  "ja": "プライバシーと診断"
+ },
+ {
+  "en": "Project",
+  "ja": "プロジェクト"
+ },
+ {
+  "en": "Project ID",
+  "ja": "プロジェクト ID"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "ja": "プロジェクトの作業コピーはディスクに残りますが、環境は読み取り専用の履歴になり、再びペアリングするまで新しい作業は実行できません。"
+ },
+ {
+  "en": "Project commands",
+  "ja": "プロジェクトのコマンド"
+ },
+ {
+  "en": "Project deleted",
+  "ja": "プロジェクトを削除しました"
+ },
+ {
+  "en": "Project deletion in progress",
+  "ja": "プロジェクトを削除中"
+ },
+ {
+  "en": "Project information",
+  "ja": "プロジェクト情報"
+ },
+ {
+  "en": "Project name:",
+  "ja": "プロジェクト名："
+ },
+ {
+  "en": "Project path",
+  "ja": "プロジェクトのパス"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "ja": "プロジェクトのパスは絶対パスにしてください。"
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "ja": "プロジェクトのパスは、ファイルシステムのルートではなくプロジェクトのディレクトリを指す必要があります。"
+ },
+ {
+  "en": "Project settings",
+  "ja": "プロジェクト設定"
+ },
+ {
+  "en": "Projects",
+  "ja": "プロジェクト"
+ },
+ {
+  "en": "Prompt cache expired",
+  "ja": "プロンプトキャッシュの有効期限が切れました"
+ },
+ {
+  "en": "Prompt mentions",
+  "ja": "プロンプトのメンション"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "ja": "認証情報を保護し、安全でないコードを防ぎます。"
+ },
+ {
+  "en": "Prototyping lab",
+  "ja": "プロトタイピングラボ"
+ },
+ {
+  "en": "Provider",
+  "ja": "プロバイダー"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "ja": "プロバイダー CLI のインストールが完了しませんでした"
+ },
+ {
+  "en": "Provider CLIs",
+  "ja": "プロバイダー CLI"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "ja": "プロバイダーのプラグインを読み込めませんでした"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "ja": "プロバイダー、モデル、推論"
+ },
+ {
+  "en": "Providers",
+  "ja": "プロバイダー"
+ },
+ {
+  "en": "Provisioning",
+  "ja": "プロビジョニング中"
+ },
+ {
+  "en": "Published",
+  "ja": "公開日"
+ },
+ {
+  "en": "Purple",
+  "ja": "紫"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "ja": "チームが実際に確認している数値を bb のホームページに表示します。"
+ },
+ {
+  "en": "Question",
+  "ja": "質問"
+ },
+ {
+  "en": "Questions",
+  "ja": "質問"
+ },
+ {
+  "en": "Queue",
+  "ja": "キュー"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "ja": "ホストの再接続後に送るメッセージをキューに追加"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "ja": "停止後に実行するメッセージをキューに追加"
+ },
+ {
+  "en": "Queue for after the stop",
+  "ja": "停止後に実行するようキューに追加"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "ja": "停止後に実行するようキューに追加（Enter）"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "ja": "ホストの復帰後に送るようキューに追加"
+ },
+ {
+  "en": "Queued",
+  "ja": "キュー済み"
+ },
+ {
+  "en": "Queued message",
+  "ja": "キュー内のメッセージ"
+ },
+ {
+  "en": "Queued message failed to send",
+  "ja": "キュー内のメッセージを送信できませんでした"
+ },
+ {
+  "en": "Queued messages",
+  "ja": "キュー内のメッセージ"
+ },
+ {
+  "en": "Quick open file",
+  "ja": "ファイルをクイックオープン"
+ },
+ {
+  "en": "Quick palette",
+  "ja": "クイックパレット"
+ },
+ {
+  "en": "QuickCreateProjectProvider is required",
+  "ja": ""
+ },
+ {
+  "en": "Quieter updates and safer approvals",
+  "ja": "静かなアップデートとより安全な承認"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "ja": "Cookie のデータベースを読み取るため、先にブラウザーを終了してください。"
+ },
+ {
+  "en": "Quote",
+  "ja": "引用"
+ },
+ {
+  "en": "Ran",
+  "ja": "実行しました"
+ },
+ {
+  "en": "Ran an automation",
+  "ja": "オートメーションを実行しました"
+ },
+ {
+  "en": "Ran background agent:",
+  "ja": "バックグラウンドエージェントを実行："
+ },
+ {
+  "en": "Ran background command:",
+  "ja": "バックグラウンドコマンドを実行："
+ },
+ {
+  "en": "Ran subagent:",
+  "ja": "サブエージェントを実行："
+ },
+ {
+  "en": "Ran tool",
+  "ja": "ツールを実行しました"
+ },
+ {
+  "en": "Ran web search:",
+  "ja": "Web 検索を実行："
+ },
+ {
+  "en": "Ran workflow:",
+  "ja": "ワークフローを実行："
+ },
+ {
+  "en": "Raw",
+  "ja": "生データ"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "ja": "保存されている行の古さにかかわらず、環境のプルリクエストを GitHub で今すぐ確認し直し、行が最新になったら完了します。"
+ },
+ {
+  "en": "Reach machines over several routes",
+  "ja": "複数のルートでマシンに接続"
+ },
+ {
+  "en": "Read",
+  "ja": "読み取りました"
+ },
+ {
+  "en": "Read 1 path",
+  "ja": "1件のパスを読み取りました"
+ },
+ {
+  "en": "Read-only shared skill",
+  "ja": "読み取り専用の共有スキル"
+ },
+ {
+  "en": "Reading",
+  "ja": "読み取り中"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "ja": "Cookie を読み取って復号しています。macOS がキーチェーンへのアクセスを求める場合があります。"
+ },
+ {
+  "en": "Ready",
+  "ja": "準備完了"
+ },
+ {
+  "en": "Ready routes",
+  "ja": "利用可能なルート"
+ },
+ {
+  "en": "Ready to code?",
+  "ja": "コーディングを始めますか？"
+ },
+ {
+  "en": "Reasoning",
+  "ja": "推論"
+ },
+ {
+  "en": "Recent",
+  "ja": "最近"
+ },
+ {
+  "en": "Recently visited",
+  "ja": "最近のアクセス"
+ },
+ {
+  "en": "Recheck",
+  "ja": "再確認"
+ },
+ {
+  "en": "Reconnect",
+  "ja": "再接続"
+ },
+ {
+  "en": "Reconnect machine",
+  "ja": "マシンを再接続"
+ },
+ {
+  "en": "Reconnected",
+  "ja": "再接続しました"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "ja": "このタブに再接続中"
+ },
+ {
+  "en": "Reconnecting…",
+  "ja": "再接続しています…"
+ },
+ {
+  "en": "Recording",
+  "ja": "録音中"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "ja": "録音が短すぎます（最低1秒）"
+ },
+ {
+  "en": "Red",
+  "ja": "赤"
+ },
+ {
+  "en": "Refresh",
+  "ja": "更新"
+ },
+ {
+  "en": "Refresh file",
+  "ja": "ファイルを更新"
+ },
+ {
+  "en": "Refreshing file",
+  "ja": "ファイルを更新中"
+ },
+ {
+  "en": "Refreshing the marketplace failed",
+  "ja": "マーケットプレイスを更新できませんでした"
+ },
+ {
+  "en": "Regenerate title",
+  "ja": "タイトルを再生成"
+ },
+ {
+  "en": "Regenerating title",
+  "ja": "タイトルを再生成しています"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "ja": "ソースから再インストールしてください。"
+ },
+ {
+  "en": "Relaunch",
+  "ja": "再起動"
+ },
+ {
+  "en": "Relaunch bb to finish updating",
+  "ja": "bb を再起動してアップデートを完了"
+ },
+ {
+  "en": "Relaunch failed",
+  "ja": "再起動に失敗しました"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "ja": "リリースの詳細を取得できません。APK は引き続きダウンロードできます。"
+ },
+ {
+  "en": "Release idle agent sessions",
+  "ja": "アイドル状態のエージェントセッションを解放"
+ },
+ {
+  "en": "Release notes",
+  "ja": "リリースノート"
+ },
+ {
+  "en": "Relevance",
+  "ja": "関連度"
+ },
+ {
+  "en": "Reload",
+  "ja": "再読み込み"
+ }
+]

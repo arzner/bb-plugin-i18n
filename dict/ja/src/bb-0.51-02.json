@@ -1,0 +1,1602 @@
+[
+ {
+  "en": "Copy HTML source",
+  "ja": "HTML ソースをコピー"
+ },
+ {
+  "en": "Copy Link",
+  "ja": "リンクをコピー"
+ },
+ {
+  "en": "Copy Mermaid source",
+  "ja": "Mermaid ソースをコピー"
+ },
+ {
+  "en": "Copy branch name",
+  "ja": "ブランチ名をコピー"
+ },
+ {
+  "en": "Copy code",
+  "ja": "コードをコピー"
+ },
+ {
+  "en": "Copy command",
+  "ja": "コマンドをコピー"
+ },
+ {
+  "en": "Copy commit SHA",
+  "ja": "コミット SHA をコピー"
+ },
+ {
+  "en": "Copy directory",
+  "ja": "ディレクトリをコピー"
+ },
+ {
+  "en": "Copy file contents",
+  "ja": "ファイルの内容をコピー"
+ },
+ {
+  "en": "Copy file name",
+  "ja": "ファイル名をコピー"
+ },
+ {
+  "en": "Copy file path",
+  "ja": "ファイルパスをコピー"
+ },
+ {
+  "en": "Copy link",
+  "ja": "リンクをコピー"
+ },
+ {
+  "en": "Copy markdown",
+  "ja": "Markdown をコピー"
+ },
+ {
+  "en": "Copy marketplace link",
+  "ja": "マーケットプレイスのリンクをコピー"
+ },
+ {
+  "en": "Copy message",
+  "ja": "メッセージをコピー"
+ },
+ {
+  "en": "Copy notification",
+  "ja": "通知をコピー"
+ },
+ {
+  "en": "Copy on select",
+  "ja": "選択時にコピー"
+ },
+ {
+  "en": "Copy path",
+  "ja": "パスをコピー"
+ },
+ {
+  "en": "Copy setup log",
+  "ja": "セットアップログをコピー"
+ },
+ {
+  "en": "Copy the upgrade command",
+  "ja": "アップグレードコマンドをコピー"
+ },
+ {
+  "en": "Copy to clipboard",
+  "ja": "クリップボードにコピー"
+ },
+ {
+  "en": "Copy update log",
+  "ja": "更新ログをコピー"
+ },
+ {
+  "en": "Could not change provider availability.",
+  "ja": "プロバイダーの利用可否を変更できませんでした。"
+ },
+ {
+  "en": "Could not check installed browsers.",
+  "ja": "インストール済みのブラウザーを確認できませんでした。"
+ },
+ {
+  "en": "Could not derive a project name from that path.",
+  "ja": "そのパスからプロジェクト名を判別できませんでした。"
+ },
+ {
+  "en": "Could not load machine variables. Try refreshing this page.",
+  "ja": "マシンの変数を読み込めませんでした。このページを再読み込みしてみてください。"
+ },
+ {
+  "en": "Could not load models.",
+  "ja": "モデルを読み込めませんでした。"
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "ja": "プラグイン設定を読み込めませんでした。"
+ },
+ {
+  "en": "Could not load the project's execution defaults.",
+  "ja": "プロジェクトの実行時のデフォルトを読み込めませんでした。"
+ },
+ {
+  "en": "Could not load.",
+  "ja": "読み込めませんでした。"
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "ja": "プラグインガイドを開けませんでした"
+ },
+ {
+  "en": "Could not reach the server. Check that it is running and try again.",
+  "ja": "サーバーに接続できませんでした。サーバーが実行中か確認してから、もう一度お試しください。"
+ },
+ {
+  "en": "Could not resume the machine.",
+  "ja": "マシンを再開できませんでした。"
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "ja": "名前を保存できませんでした。もう一度お試しください。"
+ },
+ {
+  "en": "Could not save this setting",
+  "ja": "この設定を保存できませんでした"
+ },
+ {
+  "en": "Could not start the download.",
+  "ja": "ダウンロードを開始できませんでした。"
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "ja": "移行をキャンセルできませんでした。"
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "ja": "予定されていた bb のアップデートをキャンセルできませんでした。"
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "ja": "bb の自動アップデートの設定を変更できませんでした。"
+ },
+ {
+  "en": "Couldn't check for updates",
+  "ja": "アップデートを確認できませんでした"
+ },
+ {
+  "en": "Couldn't check npm for a newer release.",
+  "ja": "npm で新しいリリースを確認できませんでした。"
+ },
+ {
+  "en": "Couldn't check this agent",
+  "ja": "このエージェントを確認できませんでした"
+ },
+ {
+  "en": "Couldn't copy upgrade command",
+  "ja": "アップグレードコマンドをコピーできませんでした"
+ },
+ {
+  "en": "Couldn't create that folder.",
+  "ja": "そのフォルダーを作成できませんでした。"
+ },
+ {
+  "en": "Couldn't determine the latest desktop release.",
+  "ja": "デスクトップ版の最新リリースを特定できませんでした。"
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "ja": "アップデート結果を閉じられませんでした"
+ },
+ {
+  "en": "Couldn't install. Check your connection and retry.",
+  "ja": "インストールできませんでした。接続を確認してから再試行してください。"
+ },
+ {
+  "en": "Couldn't load agent",
+  "ja": "エージェントを読み込めませんでした"
+ },
+ {
+  "en": "Couldn't load agents",
+  "ja": "エージェントを読み込めませんでした"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "ja": "フォルダーを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load more from skills.sh.",
+  "ja": "skills.sh からこれ以上読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load plugin.",
+  "ja": "プラグインを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load plugins.",
+  "ja": "プラグインを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load projects.",
+  "ja": "プロジェクトを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load skill.",
+  "ja": "スキルを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load skills.",
+  "ja": "スキルを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load skills.sh.",
+  "ja": "skills.sh を読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load surrounding context.",
+  "ja": "前後のコンテキストを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load the changelog.",
+  "ja": "変更履歴を読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load the installed plugin.",
+  "ja": "インストール済みのプラグインを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load this project.",
+  "ja": "このプロジェクトを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "ja": "スレッドのデフォルトを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't open application link",
+  "ja": "アプリのリンクを開けませんでした"
+ },
+ {
+  "en": "Couldn't prepare a reconnect command.",
+  "ja": "再接続コマンドを用意できませんでした。"
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "ja": "登録コマンドを用意できませんでした。"
+ },
+ {
+  "en": "Couldn't read this folder.",
+  "ja": "このフォルダーを読み取れませんでした。"
+ },
+ {
+  "en": "Couldn't remove app link approval",
+  "ja": "アプリリンクの許可を削除できませんでした"
+ },
+ {
+  "en": "Couldn't rename the machine.",
+  "ja": "マシンの名前を変更できませんでした。"
+ },
+ {
+  "en": "Couldn't save the address.",
+  "ja": "アドレスを保存できませんでした。"
+ },
+ {
+  "en": "Couldn't send the code. Try again.",
+  "ja": "コードを送信できませんでした。もう一度お試しください。"
+ },
+ {
+  "en": "Couldn't start terminal",
+  "ja": "ターミナルを起動できませんでした"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "ja": "bb のアップデートを開始できませんでした。"
+ },
+ {
+  "en": "Couldn't start the move.",
+  "ja": "移行を開始できませんでした。"
+ },
+ {
+  "en": "Couldn't transcribe your recording",
+  "ja": "録音を文字起こしできませんでした"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "ja": "マシンがこのサーバーにアクセスできるかどうかを確認できませんでした。"
+ },
+ {
+  "en": "Couldn’t load threads",
+  "ja": "スレッドを読み込めませんでした"
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "ja": "プラグインを更新できませんでした。"
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "ja": "UI の設定を同期できませんでした"
+ },
+ {
+  "en": "Couldn’t sync tabs",
+  "ja": "タブを同期できませんでした"
+ },
+ {
+  "en": "Create",
+  "ja": "作成"
+ },
+ {
+  "en": "Create a new, distinct bb skill using the skills.sh entry below as a reference.",
+  "ja": "下の skills.sh のエントリを参考にして、別の新しい bb スキルを作成してください。"
+ },
+ {
+  "en": "Create a plugin",
+  "ja": "プラグインを作成"
+ },
+ {
+  "en": "Create and manage the places where threads run.",
+  "ja": "スレッドを実行する場所を作成・管理します。"
+ },
+ {
+  "en": "Create and manage where threads run, locally or in the cloud.",
+  "ja": "スレッドを実行する場所（ローカルまたはクラウド）を作成・管理します。"
+ },
+ {
+  "en": "Create folder",
+  "ja": "フォルダーを作成"
+ },
+ {
+  "en": "Create new folder",
+  "ja": "新しいフォルダーを作成"
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "ja": "新しいスレッドを作成（Enter）"
+ },
+ {
+  "en": "Created",
+  "ja": "作成日時"
+ },
+ {
+  "en": "Created at",
+  "ja": "作成日時"
+ },
+ {
+  "en": "Creating",
+  "ja": "作成中"
+ },
+ {
+  "en": "Creating thread",
+  "ja": "スレッドを作成中"
+ },
+ {
+  "en": "Creating...",
+  "ja": "作成しています…"
+ },
+ {
+  "en": "Cursor",
+  "ja": ""
+ },
+ {
+  "en": "Custom",
+  "ja": "カスタム"
+ },
+ {
+  "en": "Custom date and time",
+  "ja": "日時を指定"
+ },
+ {
+  "en": "Custom environments, machine plugins, and browser control",
+  "ja": "カスタム環境、マシンプラグイン、ブラウザー操作"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "ja": "カスタムテーマ名が組み込みパレットの ID と重複しています"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "ja": "カスタムテーマ名に使えるのは英字、数字、「.」「_」「-」で、「.」で始めることはできません"
+ },
+ {
+  "en": "Customizable navigation, new and improved ACP support, and diff review",
+  "ja": "カスタマイズ可能なナビゲーション、改良された ACP サポート、差分レビュー"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "ja": "bb のほぼすべてをプラグインでカスタマイズできます。いくつか有効にして、いつでも変更できます。"
+ },
+ {
+  "en": "Customize footer",
+  "ja": "フッターをカスタマイズ"
+ },
+ {
+  "en": "Customize navigation",
+  "ja": "ナビゲーションをカスタマイズ"
+ },
+ {
+  "en": "Cycle model backward",
+  "ja": "前のモデルに切り替え"
+ },
+ {
+  "en": "Cycle model forward",
+  "ja": "次のモデルに切り替え"
+ },
+ {
+  "en": "Cycle provider backward",
+  "ja": "前のプロバイダーに切り替え"
+ },
+ {
+  "en": "Cycle provider forward",
+  "ja": "次のプロバイダーに切り替え"
+ },
+ {
+  "en": "Cycle reasoning effort backward",
+  "ja": "推論レベルを下げる"
+ },
+ {
+  "en": "Cycle reasoning effort forward",
+  "ja": "推論レベルを上げる"
+ },
+ {
+  "en": "Danger zone",
+  "ja": "危険な操作"
+ },
+ {
+  "en": "Dark",
+  "ja": "ダーク"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "ja": "ダークでハイコントラストな紫とピンク"
+ },
+ {
+  "en": "Date",
+  "ja": "日付"
+ },
+ {
+  "en": "December 2, 2026",
+  "ja": "2026年12月2日"
+ },
+ {
+  "en": "Default",
+  "ja": "デフォルト"
+ },
+ {
+  "en": "Default App",
+  "ja": "デフォルトのアプリ"
+ },
+ {
+  "en": "Default shortcut",
+  "ja": "デフォルトのショートカット"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "ja": "デフォルトのショートカットは未割り当てです。次でも使用中："
+ },
+ {
+  "en": "Default shortcuts",
+  "ja": "デフォルトのショートカット"
+ },
+ {
+  "en": "Default thread followup behavior",
+  "ja": "スレッドのフォローアップのデフォルト動作"
+ },
+ {
+  "en": "Default:",
+  "ja": "デフォルト："
+ },
+ {
+  "en": "Defaults:",
+  "ja": "デフォルト："
+ },
+ {
+  "en": "Degraded",
+  "ja": "一部機能低下"
+ },
+ {
+  "en": "Delegate your backlog and get briefed on only what needs you.",
+  "ja": "バックログを任せて、対応が必要なことだけ報告を受けましょう。"
+ },
+ {
+  "en": "Delete",
+  "ja": "削除"
+ },
+ {
+  "en": "Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.",
+  "ja": "インストール済みのどのプラグインも使っていないキャッシュ済みのプラグインバージョン（以前の bb リリースが残したものなど）を削除します。"
+ },
+ {
+  "en": "Delete old copy",
+  "ja": "古いコピーを削除"
+ },
+ {
+  "en": "Delete project",
+  "ja": "プロジェクトを削除"
+ },
+ {
+  "en": "Delete skill",
+  "ja": "スキルを削除"
+ },
+ {
+  "en": "Delete skill?",
+  "ja": "スキルを削除しますか？"
+ },
+ {
+  "en": "Delete the old server copy?",
+  "ja": "古いサーバーのコピーを削除しますか？"
+ },
+ {
+  "en": "Deleted",
+  "ja": "削除済み"
+ },
+ {
+  "en": "Deleting",
+  "ja": "削除中"
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "ja": "古いコピーの削除が完了しませんでした"
+ },
+ {
+  "en": "Deleting…",
+  "ja": "削除しています…"
+ },
+ {
+  "en": "Delivered",
+  "ja": "配信済み"
+ },
+ {
+  "en": "Delivering answer",
+  "ja": "回答を送信中"
+ },
+ {
+  "en": "Delivering answers to",
+  "ja": "回答の送信先："
+ },
+ {
+  "en": "Delivering permission",
+  "ja": "権限を送信中"
+ },
+ {
+  "en": "Delivering permissions",
+  "ja": "権限を送信中"
+ },
+ {
+  "en": "Delivery",
+  "ja": "配信"
+ },
+ {
+  "en": "Deny",
+  "ja": "拒否"
+ },
+ {
+  "en": "Deploys",
+  "ja": "デプロイ"
+ },
+ {
+  "en": "Describe a product flow and compare working prototypes side by side.",
+  "ja": "プロダクトのフローを説明して、動作するプロトタイプを並べて比較します。"
+ },
+ {
+  "en": "Describe the plugin you want to build…",
+  "ja": "作りたいプラグインを説明してください…"
+ },
+ {
+  "en": "Desired changes: [Replace this with how the new skill should differ from the reference.]",
+  "ja": "変更したい点：[新しいスキルが参考スキルとどう違うべきかをここに書いてください。]"
+ },
+ {
+  "en": "Desktop",
+  "ja": "デスクトップ"
+ },
+ {
+  "en": "Desktop updates haven't been checked yet.",
+  "ja": "デスクトップ版のアップデートはまだ確認されていません。"
+ },
+ {
+  "en": "Detached HEAD",
+  "ja": "切り離された HEAD"
+ },
+ {
+  "en": "Details",
+  "ja": "詳細"
+ },
+ {
+  "en": "Details — source, versions",
+  "ja": "詳細 — ソース、バージョン"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "ja": "詳細 — ソース、バージョン、範囲"
+ },
+ {
+  "en": "Devices",
+  "ja": "デバイス"
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "ja": "デバイスは上から順に試します。ドラッグして並べ替えます。"
+ },
+ {
+  "en": "Devin Desktop",
+  "ja": ""
+ },
+ {
+  "en": "Didn't respond in time.",
+  "ja": "時間内に応答がありませんでした。"
+ },
+ {
+  "en": "Diff filtering, safer archiving, and plugin safe mode",
+  "ja": "差分のフィルター、より安全なアーカイブ、プラグインのセーフモード"
+ },
+ {
+  "en": "Diffs",
+  "ja": "差分"
+ },
+ {
+  "en": "Direct download for Android phones",
+  "ja": "Android スマートフォン向け直接ダウンロード"
+ },
+ {
+  "en": "Direct install",
+  "ja": "直接インストール"
+ },
+ {
+  "en": "Directory",
+  "ja": "ディレクトリ"
+ },
+ {
+  "en": "Directory copied",
+  "ja": "ディレクトリをコピーしました"
+ },
+ {
+  "en": "Directory default",
+  "ja": "ディレクトリのデフォルト"
+ },
+ {
+  "en": "Disable",
+  "ja": "無効にする"
+ },
+ {
+  "en": "Disabled",
+  "ja": "無効"
+ },
+ {
+  "en": "Disabled — no automatic GitHub credentials are sent to other machines.",
+  "ja": "無効 — GitHub の認証情報はほかのマシンに自動送信されません。"
+ },
+ {
+  "en": "Disabled. Not refreshed, and its plugins are hidden",
+  "ja": "無効。更新されず、プラグインは非表示になります"
+ },
+ {
+  "en": "Disabling the marketplace failed",
+  "ja": "マーケットプレイスを無効にできませんでした"
+ },
+ {
+  "en": "Discard changes",
+  "ja": "変更を破棄"
+ },
+ {
+  "en": "Discard recording",
+  "ja": "録音を破棄"
+ },
+ {
+  "en": "Disconnected",
+  "ja": "切断"
+ },
+ {
+  "en": "Discord",
+  "ja": ""
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "ja": "bb のプラグインを探しましょう。インストールするか、作りたいプラグインを説明してプロンプトから作成できます。"
+ },
+ {
+  "en": "Discovered from",
+  "ja": "検出元："
+ },
+ {
+  "en": "Dismiss",
+  "ja": "閉じる"
+ },
+ {
+  "en": "Dismiss model fallback",
+  "ja": "モデルのフォールバックを閉じる"
+ },
+ {
+  "en": "Dismiss notification",
+  "ja": "通知を閉じる"
+ },
+ {
+  "en": "Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files.",
+  "ja": "参考スキルをインストール、変更、上書きしないでください。また、その内容をそのままコピーしないでください。独自の名前とファイルを持つ別のスキルを作成してください。"
+ },
+ {
+  "en": "Do you want to grant this permission?",
+  "ja": "この権限を付与しますか？"
+ },
+ {
+  "en": "Do you want to make these changes?",
+  "ja": "これらの変更を適用しますか？"
+ },
+ {
+  "en": "Do you want to run this command?",
+  "ja": "このコマンドを実行しますか？"
+ },
+ {
+  "en": "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+  "ja": "エージェントが見つかりませんか？ほかの ACP エージェントもインストールすれば bb が自動で認識します。"
+ },
+ {
+  "en": "Don't work in a project",
+  "ja": "プロジェクトなしで作業"
+ },
+ {
+  "en": "Done",
+  "ja": "完了"
+ },
+ {
+  "en": "Download",
+  "ja": "ダウンロード"
+ },
+ {
+  "en": "Download Android APK",
+  "ja": "Android APK をダウンロード"
+ },
+ {
+  "en": "Download failed",
+  "ja": "ダウンロードに失敗しました"
+ },
+ {
+  "en": "Download size",
+  "ja": "ダウンロードサイズ"
+ },
+ {
+  "en": "Download the APK and open it on your phone to install. Allow installation from your browser if prompted.",
+  "ja": "APK をダウンロードしてスマートフォンで開いてインストールします。確認が出た場合はブラウザーからのインストールを許可してください。"
+ },
+ {
+  "en": "Download the update and restart bb",
+  "ja": "アップデートをダウンロードして bb を再起動"
+ },
+ {
+  "en": "Downloaded",
+  "ja": "ダウンロード済み"
+ },
+ {
+  "en": "Drag to reorder.",
+  "ja": "ドラッグして並べ替えます。"
+ },
+ {
+  "en": "Drive",
+  "ja": "ドライブ"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "ja": "環境の Git 読み取りキャッシュを破棄し、関連するすべての表示を更新します（コミット後など）。"
+ },
+ {
+  "en": "Drop in raw clips and let agents assemble a polished first cut.",
+  "ja": "素材をそのまま入れれば、エージェントが仕上がった初稿に編集します。"
+ },
+ {
+  "en": "Each sidebar pane must reference one unique tab group",
+  "ja": "サイドバーの各ペインは、固有のタブグループを1つ参照する必要があります"
+ },
+ {
+  "en": "Earlier messages stay in the thread for you to read. The agent doesn't see them.",
+  "ja": "以前のメッセージを閲覧用としてスレッドに残します。エージェントには見えません。"
+ },
+ {
+  "en": "Early adopter",
+  "ja": "アーリーアダプター"
+ },
+ {
+  "en": "Early features that are off by default. Opt in to try them.",
+  "ja": "デフォルトではオフになっている先行機能です。オプトインして試せます。"
+ },
+ {
+  "en": "Edit",
+  "ja": "編集"
+ },
+ {
+  "en": "Edit address",
+  "ja": "アドレスを編集"
+ },
+ {
+  "en": "Edit message",
+  "ja": "メッセージを編集"
+ },
+ {
+  "en": "Edit path",
+  "ja": "パスを編集"
+ },
+ {
+  "en": "Edited",
+  "ja": "編集済み"
+ },
+ {
+  "en": "Editing",
+  "ja": "編集中"
+ },
+ {
+  "en": "Editing message",
+  "ja": "メッセージを編集中"
+ },
+ {
+  "en": "Editing…",
+  "ja": "編集中…"
+ },
+ {
+  "en": "Empty file.",
+  "ja": "空のファイルです。"
+ },
+ {
+  "en": "Empty repository",
+  "ja": "空のリポジトリ"
+ },
+ {
+  "en": "Enable",
+  "ja": "有効にする"
+ },
+ {
+  "en": "Enable this plugin to edit its settings.",
+  "ja": "このプラグインを有効にすると設定を編集できます。"
+ },
+ {
+  "en": "Enabling the marketplace failed",
+  "ja": "マーケットプレイスを有効にできませんでした"
+ },
+ {
+  "en": "Enabling…",
+  "ja": "有効にしています…"
+ },
+ {
+  "en": "End of input (Control D)",
+  "ja": "入力終了（Ctrl+D）"
+ },
+ {
+  "en": "Enter a URL",
+  "ja": "URL を入力"
+ },
+ {
+  "en": "Enter a finite number",
+  "ja": "有限の数値を入力してください"
+ },
+ {
+  "en": "Enter a finite number.",
+  "ja": "有限の数値を入力してください。"
+ },
+ {
+  "en": "Enter a folder name.",
+  "ja": "フォルダー名を入力してください。"
+ },
+ {
+  "en": "Enter a prompt or attach a file.",
+  "ja": "プロンプトを入力するかファイルを添付してください。"
+ },
+ {
+  "en": "Enter a text value.",
+  "ja": "テキストを入力してください。"
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "ja": "認証情報を含まない有効な HTTP または HTTPS の URL を入力してください"
+ },
+ {
+  "en": "Enter a variable name.",
+  "ja": "変数名を入力してください。"
+ },
+ {
+  "en": "Enter a whole number.",
+  "ja": "整数を入力してください。"
+ },
+ {
+  "en": "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run.",
+  "ja": "Enter でフォローアップを追加し、エージェントが停止した後に実行します。Command+Enter（Windows と Linux では Ctrl+Enter）で実行中のターンに割り込みます。"
+ },
+ {
+  "en": "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later.",
+  "ja": "Enter で実行中のターンにすぐ割り込みます。Command+Enter（Windows と Linux では Ctrl+Enter）で後で実行するフォローアップを追加します。"
+ },
+ {
+  "en": "Enter this code",
+  "ja": "このコードを入力"
+ },
+ {
+  "en": "Environment",
+  "ja": "環境"
+ },
+ {
+  "en": "Environment file contents",
+  "ja": "環境ファイルの内容"
+ },
+ {
+  "en": "Environment not found",
+  "ja": "環境が見つかりません"
+ },
+ {
+  "en": "Environment unavailable",
+  "ja": "環境を利用できません"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "ja": "環境を利用できません。このスレッドの履歴は引き続き表示できます。"
+ },
+ {
+  "en": "Environment variables",
+  "ja": "環境変数"
+ },
+ {
+  "en": "Error",
+  "ja": "エラー"
+ },
+ {
+  "en": "Error details",
+  "ja": "エラーの詳細"
+ },
+ {
+  "en": "Estimated context",
+  "ja": "推定コンテキスト"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "ja": "完了したターン、失敗、ブロッカーのすべて"
+ },
+ {
+  "en": "Every machine is offline. Bring one online to browse its folders.",
+  "ja": "すべてのマシンがオフラインです。フォルダーを参照するには、いずれかのマシンをオンラインにしてください。"
+ },
+ {
+  "en": "Examples",
+  "ja": "例"
+ },
+ {
+  "en": "Exit Full Screen",
+  "ja": "全画面表示を終了"
+ },
+ {
+  "en": "Exit handoff",
+  "ja": "引き継ぎを終了"
+ },
+ {
+  "en": "Exit plan mode",
+  "ja": "プランモードを終了"
+ },
+ {
+  "en": "Expand",
+  "ja": "展開"
+ },
+ {
+  "en": "Expand context",
+  "ja": "コンテキストを展開"
+ },
+ {
+  "en": "Expand the right panel over the conversation, or restore the conversation.",
+  "ja": "右パネルを会話の上に広げるか、会話の表示に戻します。"
+ },
+ {
+  "en": "Expanded Mermaid diagram preview with zoom and pan controls.",
+  "ja": "ズームとパンの操作ができる、拡大した Mermaid 図のプレビュー。"
+ },
+ {
+  "en": "Expanded image",
+  "ja": "拡大画像"
+ },
+ {
+  "en": "Expanded image preview",
+  "ja": "拡大画像のプレビュー"
+ },
+ {
+  "en": "Experimental",
+  "ja": "試験運用"
+ },
+ {
+  "en": "Experiments",
+  "ja": "試験運用機能"
+ },
+ {
+  "en": "Expires in",
+  "ja": "有効期限まで"
+ },
+ {
+  "en": "Explore plugin capabilities",
+  "ja": "プラグインの機能を調べる"
+ },
+ {
+  "en": "Exporting server data",
+  "ja": "サーバーのデータをエクスポートしています"
+ },
+ {
+  "en": "Extensions Page and Plugin Marketplaces",
+  "ja": "拡張機能ページとプラグインマーケットプレイス"
+ },
+ {
+  "en": "Extra High",
+  "ja": "最高"
+ },
+ {
+  "en": "Fade inactive splits",
+  "ja": "非アクティブな分割ペインを薄く表示"
+ },
+ {
+  "en": "Fade out splits that do not have focus.",
+  "ja": "フォーカスされていない分割ペインを少し薄く表示します。"
+ },
+ {
+  "en": "Failed",
+  "ja": "失敗"
+ },
+ {
+  "en": "Failed subagent:",
+  "ja": "サブエージェントが失敗しました："
+ },
+ {
+  "en": "Failed to add folder.",
+  "ja": "フォルダーを追加できませんでした。"
+ },
+ {
+  "en": "Failed to add local source.",
+  "ja": "ローカルのソースを追加できませんでした。"
+ },
+ {
+  "en": "Failed to apply the code theme to the Pierre worker pool",
+  "ja": "コードテーマを Pierre のワーカープールに適用できませんでした"
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "ja": "環境のスレッドをアーカイブできませんでした"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "ja": "一部のスレッドをアーカイブできませんでした"
+ },
+ {
+  "en": "Failed to archive thread",
+  "ja": "スレッドをアーカイブできませんでした"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "ja": "スレッドとその子スレッドをアーカイブできませんでした。"
+ },
+ {
+  "en": "Failed to archive thread.",
+  "ja": "スレッドをアーカイブできませんでした。"
+ },
+ {
+  "en": "Failed to archive threads.",
+  "ja": "スレッドをアーカイブできませんでした。"
+ },
+ {
+  "en": "Failed to assign parent thread.",
+  "ja": "親スレッドを割り当てられませんでした。"
+ },
+ {
+  "en": "Failed to change folder.",
+  "ja": "フォルダーを変更できませんでした。"
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "ja": "一部のスレッドで親への通知を変更できませんでした。"
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "ja": "親への通知を変更できませんでした。"
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "ja": "エージェントのオプションを変更できませんでした。"
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "ja": "bb CLI のインストールを変更できませんでした。"
+ },
+ {
+  "en": "Failed to change when the queued message sends",
+  "ja": "キュー内のメッセージの送信タイミングを変更できませんでした"
+ },
+ {
+  "en": "Failed to check thread state",
+  "ja": "スレッドの状態を確認できませんでした"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "ja": "プラグインのキャッシュをクリーンアップできませんでした"
+ },
+ {
+  "en": "Failed to close terminal.",
+  "ja": "ターミナルを閉じられませんでした。"
+ },
+ {
+  "en": "Failed to connect to bb on this device",
+  "ja": "このデバイス上の bb に接続できませんでした"
+ },
+ {
+  "en": "Failed to copy",
+  "ja": "コピーできませんでした"
+ },
+ {
+  "en": "Failed to copy branch name",
+  "ja": "ブランチ名をコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy commit SHA",
+  "ja": "コミット SHA をコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy directory",
+  "ja": "ディレクトリをコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy file contents",
+  "ja": "ファイルの内容をコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy file name",
+  "ja": "ファイル名をコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy file path",
+  "ja": "ファイルパスをコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "ja": "マーケットプレイスのリンクをコピーできませんでした。"
+ },
+ {
+  "en": "Failed to copy message link",
+  "ja": "メッセージのリンクをコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy path.",
+  "ja": "パスをコピーできませんでした。"
+ },
+ {
+  "en": "Failed to copy selection",
+  "ja": "選択範囲をコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "ja": "スレッドのリンクをコピーできませんでした"
+ },
+ {
+  "en": "Failed to copy value",
+  "ja": "値をコピーできませんでした"
+ },
+ {
+  "en": "Failed to create project.",
+  "ja": "プロジェクトを作成できませんでした。"
+ },
+ {
+  "en": "Failed to create thread",
+  "ja": "スレッドを作成できませんでした"
+ },
+ {
+  "en": "Failed to create thread.",
+  "ja": "スレッドを作成できませんでした。"
+ },
+ {
+  "en": "Failed to delete queued message",
+  "ja": "キュー内のメッセージを削除できませんでした"
+ },
+ {
+  "en": "Failed to delete queued message.",
+  "ja": "キュー内のメッセージを削除できませんでした。"
+ },
+ {
+  "en": "Failed to delete skill.",
+  "ja": "スキルを削除できませんでした。"
+ },
+ {
+  "en": "Failed to delete thread.",
+  "ja": "スレッドを削除できませんでした。"
+ },
+ {
+  "en": "Failed to delete threads.",
+  "ja": "スレッドを削除できませんでした。"
+ },
+ {
+  "en": "Failed to edit message",
+  "ja": "メッセージを編集できませんでした"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "ja": "キュー内のメッセージを編集できませんでした"
+ },
+ {
+  "en": "Failed to edit the message",
+  "ja": "メッセージを編集できませんでした"
+ },
+ {
+  "en": "Failed to edit the message.",
+  "ja": "メッセージを編集できませんでした。"
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "ja": "プランモードを終了できませんでした。"
+ },
+ {
+  "en": "Failed to fork thread.",
+  "ja": "スレッドをフォークできませんでした。"
+ },
+ {
+  "en": "Failed to group queued messages",
+  "ja": "キュー内のメッセージをまとめられませんでした"
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "ja": "キュー内のメッセージをまとめられませんでした。"
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "ja": "bb CLI のスキルをインストールできませんでした。"
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "ja": "HTML プレビューを読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load details.",
+  "ja": "詳細を読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load diff",
+  "ja": "差分を読み込めませんでした"
+ },
+ {
+  "en": "Failed to load file",
+  "ja": "ファイルを読み込めませんでした"
+ },
+ {
+  "en": "Failed to load message",
+  "ja": "メッセージを読み込めませんでした"
+ },
+ {
+  "en": "Failed to load models",
+  "ja": "モデルを読み込めませんでした"
+ },
+ {
+  "en": "Failed to load projects.",
+  "ja": "プロジェクトを読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "ja": "サブエージェントのアクティビティを読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load terminals.",
+  "ja": "ターミナルを読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load thread storage",
+  "ja": "スレッドのストレージを読み込めませんでした"
+ },
+ {
+  "en": "Failed to load thread.",
+  "ja": "スレッドを読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load timeline",
+  "ja": "タイムラインを読み込めませんでした"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "ja": "ターンの詳細を読み込めませんでした。"
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "ja": "ターンの要約の詳細を読み込めませんでした。"
+ },
+ {
+  "en": "Failed to mark thread read",
+  "ja": "スレッドを既読にできませんでした"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "ja": "スレッドを既読にできませんでした。"
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "ja": "スレッドを未読にできませんでした"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "ja": "スレッドを未読にできませんでした。"
+ },
+ {
+  "en": "Failed to mark threads read",
+  "ja": "スレッドを既読にできませんでした"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "ja": "スレッドを未読にできませんでした"
+ },
+ {
+  "en": "Failed to open file externally",
+  "ja": "ファイルを外部で開けませんでした"
+ },
+ {
+  "en": "Failed to open file locally",
+  "ja": "ローカルでファイルを開けませんでした"
+ },
+ {
+  "en": "Failed to open terminal",
+  "ja": "ターミナルを開けませんでした"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "ja": "スレッドをピン留めできませんでした。"
+ },
+ {
+  "en": "Failed to pin threads.",
+  "ja": "スレッドをピン留めできませんでした。"
+ },
+ {
+  "en": "Failed to queue message",
+  "ja": "メッセージをキューに追加できませんでした"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "ja": "タイトルを再生成できませんでした。"
+ },
+ {
+  "en": "Failed to reload plugin",
+  "ja": "プラグインを再読み込みできませんでした"
+ },
+ {
+  "en": "Failed to remove folder.",
+  "ja": "フォルダーを削除できませんでした。"
+ },
+ {
+  "en": "Failed to remove project.",
+  "ja": "プロジェクトを削除できませんでした。"
+ },
+ {
+  "en": "Failed to remove source.",
+  "ja": "ソースを削除できませんでした。"
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "ja": "ターミナルの名前を変更できませんでした。"
+ },
+ {
+  "en": "Failed to rename thread.",
+  "ja": "スレッドの名前を変更できませんでした。"
+ },
+ {
+  "en": "Failed to reorder project.",
+  "ja": "プロジェクトを並べ替えられませんでした。"
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "ja": "キュー内のメッセージを並べ替えられませんでした"
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "ja": "キュー内のメッセージを並べ替えられませんでした。"
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "ja": "保留中の操作を処理できませんでした"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "ja": "保留中の操作を処理できませんでした。"
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "ja": "プランのレビューを完了できませんでした"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "ja": "アーカイブ済みのスレッドを復元できませんでした"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "ja": "ワークスペースを復元できませんでした。"
+ },
+ {
+  "en": "Failed to send message",
+  "ja": "メッセージを送信できませんでした"
+ },
+ {
+  "en": "Failed to send message.",
+  "ja": "メッセージを送信できませんでした。"
+ },
+ {
+  "en": "Failed to send queued message",
+  "ja": "キュー内のメッセージを送信できませんでした"
+ },
+ {
+  "en": "Failed to send queued message.",
+  "ja": "キュー内のメッセージを送信できませんでした。"
+ },
+ {
+  "en": "Failed to start terminal.",
+  "ja": "ターミナルを起動できませんでした。"
+ },
+ {
+  "en": "Failed to start voice recording",
+  "ja": "音声の録音を開始できませんでした"
+ },
+ {
+  "en": "Failed to stop background task.",
+  "ja": "バックグラウンドタスクを停止できませんでした。"
+ },
+ {
+  "en": "Failed to stop thread",
+  "ja": "スレッドを停止できませんでした"
+ },
+ {
+  "en": "Failed to stop thread.",
+  "ja": "スレッドを停止できませんでした。"
+ },
+ {
+  "en": "Failed to submit answer",
+  "ja": "回答を送信できませんでした"
+ },
+ {
+  "en": "Failed to submit response",
+  "ja": "応答を送信できませんでした"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "ja": "プラグインのセーフモードをオフにできませんでした"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "ja": "プラグインのセーフモードをオンにできませんでした"
+ },
+ {
+  "en": "Failed to unarchive thread.",
+  "ja": "スレッドのアーカイブを解除できませんでした。"
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "ja": "スレッドのアーカイブを解除できませんでした。"
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "ja": "スレッドのピン留めを解除できませんでした。"
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "ja": "スレッドのピン留めを解除できませんでした。"
+ },
+ {
+  "en": "Failed to update appearance.",
+  "ja": "外観を更新できませんでした。"
+ },
+ {
+  "en": "Failed to update experiments.",
+  "ja": "試験運用機能を更新できませんでした。"
+ },
+ {
+  "en": "Failed to update general settings.",
+  "ja": "一般設定を更新できませんでした。"
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "ja": "キーボードショートカットを更新できませんでした。"
+ },
+ {
+  "en": "Failed to update local source.",
+  "ja": "ローカルのソースを更新できませんでした。"
+ },
+ {
+  "en": "Failed to update merge base",
+  "ja": "マージベースを更新できませんでした"
+ },
+ {
+  "en": "Failed to update project.",
+  "ja": "プロジェクトを更新できませんでした。"
+ },
+ {
+  "en": "Failed to update queued message",
+  "ja": "キュー内のメッセージを更新できませんでした"
+ },
+ {
+  "en": "Failed to update queued message.",
+  "ja": "キュー内のメッセージを更新できませんでした。"
+ },
+ {
+  "en": "Failed to update thread.",
+  "ja": "スレッドを更新できませんでした。"
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "ja": "添付ファイルをアップロードできませんでした。"
+ },
+ {
+  "en": "Failed workflow:",
+  "ja": "ワークフローが失敗しました："
+ },
+ {
+  "en": "Failed · try again",
+  "ja": "失敗 · 再試行"
+ },
+ {
+  "en": "Faster large threads and a long list of fixes",
+  "ja": "大きなスレッドの高速化と多数の修正"
+ },
+ {
+  "en": "Faster loading, lighter live updates, and a long list of fixes",
+  "ja": "読み込みの高速化、軽量化したリアルタイム更新、多数の修正"
+ },
+ {
+  "en": "Favicon color",
+  "ja": "ファビコンの色"
+ },
+ {
+  "en": "Fetched:",
+  "ja": "取得済み："
+ },
+ {
+  "en": "Fetching:",
+  "ja": "取得中："
+ },
+ {
+  "en": "Fewer models",
+  "ja": "モデルを減らす"
+ },
+ {
+  "en": "Fewest first",
+  "ja": "少ない順"
+ },
+ {
+  "en": "File",
+  "ja": "ファイル"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "ja": "ファイルエディター、クイックパレット、エージェントプロバイダー"
+ },
+ {
+  "en": "File Manager",
+  "ja": "ファイルマネージャー"
+ },
+ {
+  "en": "File actions",
+  "ja": "ファイルの操作"
+ },
+ {
+  "en": "File attachment",
+  "ja": "添付ファイル"
+ },
+ {
+  "en": "File changes pending approval",
+  "ja": "承認待ちのファイル変更"
+ },
+ {
+  "en": "File default",
+  "ja": "ファイルのデフォルト"
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "ja": "スレッド、差分パネル、プラグインのビューに表示されるファイルの差分。"
+ },
+ {
+  "en": "File name copied",
+  "ja": "ファイル名をコピーしました"
+ },
+ {
+  "en": "File not found.",
+  "ja": "ファイルが見つかりません。"
+ },
+ {
+  "en": "File opener",
+  "ja": "ファイルオープナー"
+ },
+ {
+  "en": "File openers",
+  "ja": "ファイルオープナー"
+ },
+ {
+  "en": "File path copied",
+  "ja": "ファイルパスをコピーしました"
+ },
+ {
+  "en": "File preferences",
+  "ja": "ファイル設定"
+ },
+ {
+  "en": "Files",
+  "ja": "ファイル"
+ }
+]

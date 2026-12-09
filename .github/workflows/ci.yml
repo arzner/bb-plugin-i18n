@@ -103,6 +103,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
           test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no CJK font"; exit 1; }
+          test -n "$(fc-list :lang=ja family)" || { echo "::error::no Japanese font"; exit 1; }
       - name: Install the bb version the dictionaries target
         id: bb
         uses: ./.github/actions/bb-app

@@ -45,6 +45,7 @@ For every language:
 npm run strings -- --version X.Y.Z --todo ru --out "$WORK/todo-ru.json"
 npm run strings -- --version X.Y.Z --todo de --out "$WORK/todo-de.json"
 npm run strings -- --version X.Y.Z --todo zh-CN --out "$WORK/todo-zh-CN.json"
+npm run strings -- --version X.Y.Z --todo ja --out "$WORK/todo-ja.json"
 ```
 
 ## 2. Translate
@@ -62,7 +63,8 @@ npm run strings -- --version X.Y.Z --todo zh-CN --out "$WORK/todo-zh-CN.json"
 - Follow the glossary of each language strictly, including the plugin-name
   rule and the form of address (Russian: informal «ты» or impersonal;
   German: informal „du“, lowercase; Chinese: 你, full-width punctuation, a
-  space between Han and Latin text). A new term that recurs goes into the
+  space between Han and Latin text; Japanese: polite です・ます, no あなた,
+  full-width punctuation, a space between Japanese and Latin text). A new term that recurs goes into the
   glossary in the same pull request.
 - Keep labels short: buttons, tabs and table keys have little room. German
   runs about 30 % longer than English; prefer the shorter of two correct words.
@@ -92,11 +94,12 @@ installs the plugin from the worktree, creates three demo agent threads
 the network and Chrome, so run it outside the command sandbox. Never point it
 at the bb you work in (port 38886); the tool refuses to.
 
-For zh-CN Chrome needs a CJK font; without one, Han characters render as
-boxes. Coverage is still right, but the screenshots are unreadable and the
-clipped-label check measures boxes instead of glyphs. Check with
-`fc-list :lang=zh-cn`; if it lists nothing, install `fonts-noto-cjk` or point
-`FONTCONFIG_FILE` at a fontconfig file that adds a directory with Noto Sans SC.
+For zh-CN and ja Chrome needs a CJK font; without one, Han characters and
+kana render as boxes. Coverage is still right, but the screenshots are
+unreadable and the clipped-label check measures boxes instead of glyphs.
+Check with `fc-list :lang=zh-cn` and `fc-list :lang=ja`; if they list
+nothing, install `fonts-noto-cjk` or point `FONTCONFIG_FILE` at a fontconfig
+file that adds a directory with Noto Sans SC and Noto Sans JP.
 CI installs `fonts-noto-cjk` in the live check job of every language: the
 language menu names each language in its own script.
 
@@ -143,7 +146,9 @@ local run stays: it is faster, and only it sees the agent-thread screens.
 `--shots screenshots` refreshes the marketplace screenshots listed under
 `bbMarketplace.screenshots` in `package.json`. Look at them before committing:
 no e-mail addresses, home paths or other private data. Do not commit a
-screenshot that `package.json` does not reference.
+screenshot that `package.json` does not reference. A new language adds its
+own screenshot (an entry in `marketplaceShots` in `tools/livecheck.mjs` and
+in `package.json`) in the pull request that adds it.
 
 ## 4. Release notes and version
 
@@ -161,7 +166,7 @@ bb marketplace picks the tag up.
 
 ## 5. Pull request
 
-1. Commit with a message like `bb X.Y.Z: translations for ru, de and zh-CN`. No AI
+1. Commit with a message like `bb X.Y.Z: translations for ru, de, zh-CN and ja`. No AI
    attribution anywhere: no `Co-Authored-By`, no "Generated with" lines.
 2. `git push -u origin release/bb-X.Y.Z` and open the pull request against
    `main`. Body:

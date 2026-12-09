@@ -12,6 +12,7 @@ describe("settings section title", () => {
     expect(sectionTitle("ru")).toBe("Язык · Language");
     expect(sectionTitle("de")).toBe("Sprache · Language");
     expect(sectionTitle("zh-CN")).toBe("语言 · Language");
+    expect(sectionTitle("ja")).toBe("言語 · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -33,5 +34,18 @@ describe("Chinese messages", () => {
     expect(zh.dictionarySize(5600)).toBe("词典共 5600 条字符串");
     expect(zh.colon + zh.dictionarySize(5600) + zh.comma).toBe("：词典共 5600 条字符串，");
     expect(zh.translatedNow(1, 2)).toBe("当前已翻译 1 个标签和 2 条提示");
+  });
+});
+
+describe("Japanese messages", () => {
+  const ja = messagesFor("ja");
+
+  it("spaces other scripts off Japanese text and keeps counters attached", () => {
+    expect(ja.autoResolvesTo("Deutsch")).toBe("自動：ブラウザーの言語は Deutsch です。");
+    expect(ja.autoResolvesTo("Русский")).toBe("自動：ブラウザーの言語は Русский です。");
+    expect(ja.autoResolvesTo("日本語")).toBe("自動：ブラウザーの言語は日本語です。");
+    expect(ja.colon + ja.dictionarySize(3800) + ja.comma).toBe("：辞書の文字列：3800件、");
+    expect(ja.translatedNow(1, 2)).toBe("現在の翻訳：ラベル1件、ヒント2件");
+    expect(ja.cleared(4)).toBe("4件の文字列をクリアしました");
   });
 });

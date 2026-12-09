@@ -1,0 +1,314 @@
+# Japanese glossary for bb
+
+> **Sources.** This dictionary was curated with the help of two MIT-licensed
+> works: the Japanese app UI catalog of get-bb/bb pull request #8552 by
+> ozekimasaki (`apps/app/src/lib/ui-messages.ts`, branch
+> `ozekimasaki/bb@feat/ja-localization`), and the dictionary and glossary of
+> [hashi-yu/japanese](https://github.com/hashi-yu/japanese). Their entries
+> were read, checked against this glossary and rewritten where they
+> disagreed with it; nothing was copied unchecked.
+>
+> Terminology decisions are listed under "Decisions" at the end. The
+> dictionary awaits a review by a native speaker.
+
+Fixed terminology: one English term = one Japanese equivalent across the
+whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
+`"ja"`). Browsers sending `ja` or `ja-JP` get this dictionary on Automatic.
+
+## Core terms
+
+| English | Japanese | Note |
+|---|---|---|
+| thread | スレッド | an agent conversation; both sources and Japanese AI tools say スレッド |
+| new thread | 新しいスレッド | button: 新規スレッド where space is short |
+| child thread / parent thread | 子スレッド / 親スレッド | the bare key "Parent" is 親 |
+| conversation | 会話 | where English says conversation |
+| side chat | サイドチャット | also the plugin name |
+| turn | ターン | "this turn" → このターン |
+| session (a provider session) | セッション | |
+| project | プロジェクト | |
+| environment | 環境 | |
+| worktree | ワークツリー | as in the Japanese VS Code; hashi-yu keeps "Worktree" in English, see Decisions |
+| workspace | ワークスペース | |
+| checkout (noun: a project's copy on a machine) | 作業コピー | the Git verb is チェックアウト |
+| machine | マシン | |
+| host | ホスト | |
+| server | サーバー | |
+| provider | プロバイダー | Claude Code, Codex, Pi |
+| model | モデル | |
+| reasoning | 推論 | |
+| effort (reasoning effort) | 推論レベル | bare "Effort" → レベル only where the column says it |
+| thinking (indicator) | 思考中… | |
+| plugin | プラグイン | |
+| marketplace | マーケットプレイス | |
+| skill | スキル | |
+| prompt | プロンプト | |
+| tool | ツール | |
+| agent | エージェント | |
+| proxy | プロキシ | |
+| settings | 設定 | |
+| automation | オートメーション | a scheduled agent or script run; countable: 3件のオートメーション |
+| workflow | ワークフロー | |
+| memory (agent memory) | メモリ | RAM is also メモリ; context tells them apart |
+| terminal | ターミナル | |
+| panel | パネル | |
+| pane | ペイン | |
+| sidebar | サイドバー | |
+| composer | 入力欄 | the message box; "コンポーザー" is not everyday Japanese |
+| timeline | タイムライン | |
+| attachment | 添付ファイル | |
+| goal | 目標 | |
+| plan | プラン | the permission mode and a plan the agent writes |
+| permission mode | 権限モード | |
+| usage | 使用量 | |
+| limit (quota) | 上限 | "usage limits" → 使用量の上限 |
+| limit (a configured maximum) | 上限 | "Concurrency limit" → 同時実行数の上限 |
+| steer (a running turn) | 割り込み | the button "Steer" → 割り込み送信 |
+| follow-up | フォローアップ | |
+| handoff | 引き継ぎ | |
+| queue / queued message | キュー / キュー内のメッセージ | |
+| toast / notification | 通知 | |
+| archive / unarchive | アーカイブ / アーカイブ解除 | |
+| pin / unpin | ピン留め / ピン留めを解除 | |
+| server move | サーバー移行 | |
+| desktop app | デスクトップアプリ | |
+| safe mode (plugins) | セーフモード | |
+| Default (an option) | デフォルト | |
+| System default | システムに従う | |
+| preset | プリセット | |
+| remote access | リモートアクセス | |
+| pairing / pair | ペアリング | |
+| approve / approval | 承認 | |
+| compact (context) | 圧縮 | |
+| sandbox | サンドボックス | |
+| secret | シークレット | |
+| vault (Docs plugin) | 保管庫 | |
+| route (how machines reach the server) | ルート | |
+| warm worktrees (set up ahead of time) | 準備済みワークツリー | the badge "3 warm" → 3件準備済み |
+| cold storage (archived threads moved to files) | コールドストレージ | |
+| thread outline | スレッドのアウトライン | |
+| rail (strip beside the conversation) | レール | |
+| directive (Markdown) | ディレクティブ | "instructions" is 指示 |
+| instructions | 指示 | "Custom instructions" → カスタム指示 |
+| tailnet | tailnet | |
+| account | アカウント | |
+| sign in / sign out | サインイン / サインアウト | |
+| repository | リポジトリ | |
+| phone | スマートフォン | |
+| folder / directory | フォルダー / ディレクトリ | |
+| browser | ブラウザー | |
+| editor | エディター | |
+
+## Permission modes
+
+| English | Japanese |
+|---|---|
+| Default | デフォルト |
+| Plan | プラン |
+| Accept Edits | 編集を自動承認 |
+| Approve for me | 代理で承認 |
+| Full Access | フルアクセス |
+| Bypass Permissions | 権限をバイパス |
+
+## Git
+
+Git terms are katakana as in the Japanese edition of Pro Git and the
+Japanese VS Code. "PR" stays as it is.
+
+| English | Japanese |
+|---|---|
+| commit (noun and verb) | コミット |
+| branch | ブランチ |
+| merge (noun and verb) | マージ |
+| merge base | マージベース |
+| diff | 差分 |
+| pull request | プルリクエスト (short: PR) |
+| fork | フォーク |
+| stash | スタッシュ |
+| rebase | リベース |
+| checkout (verb) | チェックアウト |
+| staged / unstaged | ステージ済み / 未ステージ |
+| remote | リモート |
+| upstream | アップストリーム |
+| push / pull | プッシュ / プル |
+
+## Actions (buttons: no period)
+
+Buttons are a Sino-Japanese noun (削除, 保存) or a verb in the dictionary
+form (開く, 閉じる), as in Windows and macOS. With an object: 〜を削除,
+〜を追加.
+
+| English | Japanese |
+|---|---|
+| Send | 送信 |
+| Stop | 停止 |
+| Retry | 再試行 |
+| Cancel | キャンセル |
+| Close | 閉じる |
+| Delete | 削除 |
+| Remove | 削除 (from a list: 外す where "delete" would mislead) |
+| Rename | 名前を変更 |
+| Edit | 編集 |
+| Copy | コピー |
+| Save | 保存 |
+| Open | 開く |
+| Create | 作成 |
+| Add | 追加 |
+| Update | 更新 |
+| Install | インストール |
+| Uninstall | アンインストール |
+| Enable | 有効にする |
+| Disable | 無効にする |
+| Archive | アーカイブ |
+| Unarchive | アーカイブ解除 |
+| Pin | ピン留め |
+| Unpin | ピン留めを解除 |
+| Search | 検索 |
+| Loading… | 読み込み中… |
+| Done | 完了 |
+| Failed | 失敗 |
+| Running | 実行中 |
+| Idle | 待機中 |
+| Unread | 未読 |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label (the rule of the Russian, German and Chinese glossaries; hashi-yu keeps
+them in English). Product names stay English. Inside a sentence a translated
+plugin name goes in corner brackets: 「メモリ」をアンインストール.
+
+| English | Japanese |
+|---|---|
+| ACP providers | ACP プロバイダー |
+| Agent Annotations | エージェント注釈 |
+| Ask User Question | ユーザーへの質問 |
+| Automations | オートメーション |
+| Browser Automation | ブラウザー自動操作 |
+| Claude Code provider | Claude Code プロバイダー |
+| Codex provider | Codex プロバイダー |
+| Concurrency limit | 同時実行数の上限 |
+| Custom instructions | カスタム指示 |
+| Docs | ドキュメント |
+| Drafts | 下書き |
+| File Editor | ファイルエディター |
+| GitHub PR Status | GitHub PR ステータス |
+| GitHub Star | GitHub スター |
+| Inline visualizations | インライン可視化 |
+| Interface Language (this plugin) | 表示言語 |
+| Keep Awake | スリープ防止 |
+| Memory | メモリ |
+| PDF preview | PDF プレビュー |
+| Personal workspace | 個人ワークスペース |
+| Pi provider | Pi プロバイダー |
+| Plugin API Tester | プラグイン API テスター |
+| Project checkout | プロジェクトの作業コピー |
+| Prompt Library | プロンプトライブラリ |
+| Provider retry | プロバイダーの再試行 |
+| Provider usage | プロバイダーの使用量 |
+| Remote access | リモートアクセス |
+| Secrets | シークレット |
+| Server switcher | サーバー切り替え |
+| Side chat | サイドチャット |
+| Storage & retention | ストレージと保持 |
+| Tasks | タスク |
+| Theme Preview | テーマプレビュー |
+| Workflows | ワークフロー |
+| Worktree | ワークツリー |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: "Modal Sandbox [試験運用]". Third-party plugin names stay as they
+are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: "言語 · Language" (`languageWord` in `src/messages.ts`).
+
+## Typography
+
+1. **Full-width punctuation in Japanese text:** 、。：！？（）「」. Half-width
+   marks only inside code, paths, identifiers and English product names.
+   Quotation marks are 「」, nested 『』.
+2. **A half-width space between Japanese text and a Latin word:**
+   "GitHub で開く", "Claude Code プロバイダー", "bb を再起動". No space
+   next to a full-width mark: "（PDF）", "設定：Git".
+3. **No space between a number and its counter or unit:** "3件", "5分前",
+   "2台のマシン", "80%". A space only where the number stands next to a
+   Latin word: "Node 20".
+4. **Parentheses** are full-width in Japanese text, also around Latin
+   content: "自動（PDF ビューアー）".
+5. **Ellipsis:** keep the single `…` of the original ("読み込み中…").
+6. **Trailing marks the dictionary lacks** ("Settings:" when only "Settings"
+   is a key) are added by the engine; after a kana or kanji it writes the
+   full-width mark ("設定：").
+7. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: "マシンで `codex login` を実行してください。"
+8. **No sentence-final 。 in headings, buttons and menu items.** Full
+   sentences keep a 。 when the original has a period.
+9. **Long vowel mark (chōonpu):** katakana words from English -er, -or, -ar
+   take ー, as in the current Microsoft and JIS Z 8301 practice: サーバー,
+   ユーザー, フォルダー, ブラウザー, エディター, プロバイダー, フィルター,
+   パラメーター, マネージャー. Words ending in -y do not: メモリ, カテゴリ,
+   ディレクトリ, リポジトリ, エントリ, ライブラリ, クエリ.
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP, ACP,
+   API, CLI, SSH, URL.
+2. **Register: polite form (です・ます) in sentences.** Descriptions, hints,
+   errors and confirmations end in です / ます / してください. Labels,
+   buttons, menu items, column headers and status words are nouns or
+   dictionary-form verbs without です・ます ("スレッドを削除", "接続済み").
+   This is the register of Windows, macOS and the Japanese editions of
+   GitHub and VS Code.
+3. **No pronoun.** Japanese leaves the subject out: "プロジェクトを選択
+   してください", not "あなたはプロジェクトを…". Where English says "your",
+   drop it ("your machines" → マシン) or use ご〜 sparingly (ご利用の).
+   あなた is not used.
+4. **Short.** Japanese labels are denser than English but each character is
+   wider; keep buttons, tabs and the sidebar to the point. Prefer 削除 over
+   削除する, 新規スレッド over 新しいスレッドを作成.
+5. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+6. **Do not guess:** if a string is a code fragment, an identifier, or unclear
+   without context, leave `ja` empty. Empty is safe: the string stays
+   English.
+7. **Status words** read as states: 実行中, 完了, 接続済み, 無効.
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/ja/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **One form only.** Japanese has a single plural category (`other`), so a
+   translation never has `|`: `{"en": "{n} file|{n} files", "ja": "{n}個のファイル"}`.
+2. **Counters** follow the number without a space: 件 (threads, projects,
+   commands, searches, generic items), 台 (machines), 個 (files, tools,
+   plugins), 枚 (images), 回 (searches when they are attempts).
+3. **Relative times:** "11h ago" → "11時間前", "1d ago" → "1日前",
+   "5m ago" → "5分前", "2w ago" → "2週間前".
+4. **`{name}` is someone's data** (a machine, a version): build the phrase
+   around it with a space against Latin text ("{name} 上").
+
+## Decisions
+
+1. thread: **スレッド**, as in both source dictionaries and the Japanese UIs
+   of ChatGPT and Claude.
+2. worktree: **ワークツリー** (ozekimasaki) rather than English "Worktree"
+   (hashi-yu): a Japanese interface should not need bb's English
+   vocabulary, and the Japanese VS Code says ワークツリー.
+3. agent **エージェント**, provider **プロバイダー**, plugin **プラグイン**,
+   automation **オートメーション**.
+4. Form of address: **polite です・ます**, no pronoun.
+5. composer: **入力欄**, not コンポーザー.
+6. pull request: **プルリクエスト**, PR where space is short.
+7. Long vowels: Microsoft style (フォルダー, ブラウザー, エディター), unlike
+   hashi-yu (フォルダ, ブラウザ, エディタ).
+8. Spacing: a half-width space between Japanese and Latin words, none
+   between a number and its counter (hashi-yu's rule; ozekimasaki mixes both).
+9. "Listed" is one key for two places: the marketplace label and the
+   timeline prefix "Listed files in …". The timeline is on every thread, so
+   it reads **一覧表示しました**, like 検索しました for "Searched".

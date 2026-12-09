@@ -120,6 +120,17 @@ describe("templates from live thread screens", () => {
       "Delete 3 threads": "删除 3 个对话",
       "Delete 1 thread": "删除 1 个对话",
     },
+    ja: {
+      "2 files": "2個のファイル",
+      "1 tool": "1個のツール",
+      "5 commands": "5件のコマンド",
+      "11h ago": "11時間前",
+      "1d ago": "1日前",
+      "Import 2 projects": "2件のプロジェクトをインポート",
+      "Delete 3 threads?": "3件のスレッドを削除しますか？",
+      "Delete 3 threads": "3件のスレッドを削除",
+      "Delete 1 thread": "1件のスレッドを削除",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {
@@ -138,6 +149,7 @@ describe("exact keys over templates", () => {
     ru: "На этой странице",
     de: "Auf dieser Seite",
     "zh-CN": "本页内容",
+    ja: "このページの内容",
   };
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates "On this page" in ${locale}`, () => {
@@ -156,6 +168,7 @@ describe("delete dialog for one thread", () => {
     ru: { "Delete thread?": "Удалить тред?", "Delete thread": "Удалить тред" },
     de: { "Delete thread?": "Thread löschen?", "Delete thread": "Thread löschen" },
     "zh-CN": { "Delete thread?": "删除对话？", "Delete thread": "删除对话" },
+    ja: { "Delete thread?": "スレッドを削除しますか？", "Delete thread": "スレッドを削除" },
   };
   for (const [locale, labels] of Object.entries(expected)) {
     it(`translates the title and the button in ${locale}`, () => {

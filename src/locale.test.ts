@@ -33,6 +33,14 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["zh-TW", "en"], all)).toBeNull();
   });
 
+  it("serves Japanese by its primary subtag", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja"];
+    for (const tag of ["ja", "ja-JP", "ja_JP", "JA-jp"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("ja");
+    }
+    expect(resolveLocale("auto", ["jv", "de"], all)).toBe("de");
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

@@ -18,6 +18,7 @@ you type are never touched.
 | Русский | full dictionary, ~5650 strings |
 | Deutsch | full dictionary, ~5500 strings |
 | 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
+| 日本語 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -52,7 +53,7 @@ released or not, and the version shows as `HEAD`.
 Nothing else to set up. By default the language follows your browser
 (`auto`). Change it under **Settings → Plugins → Interface Language**, section
 **Language** (in Russian «Язык · Language», in German „Sprache · Language“,
-in Chinese “语言 · Language”):
+in Chinese “语言 · Language”, in Japanese “言語 · Language”):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
@@ -224,7 +225,7 @@ placeholders:
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
   language's categories: Russian `one|few|many`, German `one|other`; Chinese
-  has only `other`, so a Chinese translation is a single form. The form
+  and Japanese have only `other`, so their translations are a single form. The form
   is chosen by `Intl.PluralRules` for the last number in the English text (the
   one the noun follows). A category without its own form uses the last form;
   a single form means no plural.
@@ -247,7 +248,8 @@ alone gives a half-English sentence, so it stays English.
 
 A native speaker reviews a language from its review sheet in
 [`l10n/`](l10n/README.md) ([Русский](l10n/ru/README.md),
-[Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md)): every string
+[Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md),
+[日本語](l10n/ja/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, and the
 templates with their plural forms. No JSON to read. Corrections go into the
@@ -267,9 +269,9 @@ item is done in that pull request unless it says otherwise.
    with a region when the script or variant matters (`zh-CN`, `pt-BR`).
    Write `dict/<code>/GLOSSARY.md` first: the core terms (thread, agent,
    worktree, provider, …), the rule for plugin names, and the form of
-   address (Russian «ты» or impersonal, German „du“, Chinese 你). Translate
-   from the English source strings; another language's dictionary is
-   reference only.
+   address (Russian «ты» or impersonal, German „du“, Chinese 你, Japanese
+   polite です・ます). Translate from the English source strings; another
+   language's dictionary is reference only.
 2. **Dictionary sources and generated output.**
    - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
      `npm run strings -- --todo <code> --out todo.json` lists them by tier;
@@ -292,13 +294,15 @@ item is done in that pull request unless it says otherwise.
      `src/dictionary.test.ts` (labels from live thread screens, exact keys
      over templates), the catalog in `src/messages.test.ts`, the browser tags
      in `src/locale.test.ts`.
-4. **A script the plugin has not seen yet** (today: Latin, Cyrillic, Han).
+4. **A script the plugin has not seen yet** (today: Latin, Cyrillic, Han,
+   kana).
    - `TRANSLATED_SCRIPT` in `src/translate.ts`, so the collection of missing
      strings skips text in that script.
-   - Full-width marks after a value (`ENDS_IN_HAN` in `src/translate.ts`) and
+   - Full-width marks after a value (`ENDS_IN_CJK` in `src/translate.ts`) and
      the same matching in `tools/livecheck.mjs`, if the language writes them.
    - A font: locally `fc-list :lang=<code>` must list one; in CI the job
-     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn`.
+     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn` and
+     `fc-list :lang=ja`.
      Add the new language to that check.
 5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
    on their own; there is no list to edit. Run `npm run livecheck` locally

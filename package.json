@@ -1,7 +1,7 @@
 {
   "name": "bb-plugin-i18n",
-  "version": "0.5.2",
-  "description": "Offline translation of the bb interface into Russian, German and Simplified Chinese with curated dictionaries. Messages, code and input fields stay untouched.",
+  "version": "0.6.0",
+  "description": "Offline translation of the bb interface into Russian, German, Simplified Chinese and Japanese with curated dictionaries. Messages, code and input fields stay untouched.",
   "type": "module",
   "license": "MIT",
   "author": "Alexander Arzner",
@@ -23,6 +23,8 @@
     "deutsch",
     "chinese",
     "中文",
+    "japanese",
+    "日本語",
     "interface"
   ],
   "engines": {
@@ -31,7 +33,7 @@
   },
   "bb": {
     "name": "Interface Language",
-    "description": "Use bb in Russian, German or Simplified Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
+    "description": "Use bb in Russian, German, Simplified Chinese or Japanese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
     "branding": {
       "icon": "Globe"
     },
@@ -42,7 +44,8 @@
     "category": "themes-and-appearance",
     "screenshots": [
       "./screenshots/settings-plugin-ru.png",
-      "./screenshots/settings-appearance-de.png"
+      "./screenshots/settings-appearance-de.png",
+      "./screenshots/plugins-ja.png"
     ]
   },
   "scripts": {

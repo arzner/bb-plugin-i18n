@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.6.0 (bb 0.51.0)
+
+- New language: Japanese (`ja`, 日本語), about 3,900 strings and all 44
+  templates, awaiting a native speaker's review. It covers bb 0.51.0's
+  interface and built-in plugins; the developer plugins (Plugin API docs,
+  UI kit, Browser lab) and strings of older bb versions stay English for now.
+  The glossary (`dict/ja/GLOSSARY.md`) fixes the terms, the polite です・ます
+  register, full-width punctuation and the spacing between Japanese and Latin
+  text. It builds on two MIT-licensed sources: the Japanese messages of
+  get-bb/bb pull request #8552 by ozekimasaki and hashi-yu/japanese.
+- A sentence mark the dictionary value lacks is carried over full-width after
+  Japanese text too (Han, hiragana, katakana or ー).
+- The missing-string collector ignores Japanese text.
+
 ## 0.5.2 (bb 0.51.0)
 
 - Shorter Russian and German labels where the phone layout of bb cut them:
