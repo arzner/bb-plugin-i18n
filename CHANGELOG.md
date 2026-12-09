@@ -9,8 +9,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   check finds one, a release within the saved version range:
   "Version 0.4.0 · 0.4.1 available · Update". The button asks once more
   ("Update to 0.4.1?"), then runs bb's update job (bb's checks and rollback)
-  and follows it; a failure or rollback is shown in the section, also after a
-  reload. The plugin makes no requests of its own: it asks bb
+  and follows it; a failure or rollback is shown in the section, and a
+  rollback again after a reload while bb still offers the same release. The plugin makes no requests of its own: it asks bb
   (`plugins.checkUpdates`). With bb's "Plugin updates" experiment on,
   Settings → Updates lists the update and the button becomes a link there. A
   release outside the range is only named, with a link to Settings → Updates.

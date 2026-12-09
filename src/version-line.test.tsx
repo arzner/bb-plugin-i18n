@@ -221,6 +221,46 @@ describe("VersionLine", () => {
     expect(line()).not.toContain("rolled back");
   });
 
+  it("keeps the button away once bb no longer knows the experiment", async () => {
+    bb.config = { experiments: {} };
+    bb.checked = [available];
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(line()).toContain("0.4.1 available · Settings → Updates"));
+    expect(updateButton()).toBeNull();
+  });
+
+  it("brings the button back when the experiment is turned off elsewhere", async () => {
+    bb.experiment = true;
+    bb.config = { experiments: { pluginUpdates: true } };
+    bb.checked = [available];
+    const view = render(<VersionLine t={t} />);
+    await waitFor(() => expect(line()).toContain("0.4.1 available · Settings → Updates"));
+
+    bb.experiment = false;
+    bb.config = { experiments: { pluginUpdates: false } };
+    view.rerender(<VersionLine t={t} />);
+    await waitFor(() => expect(updateButton()?.hasAttribute("disabled")).toBe(false));
+  });
+
+  it("drops a rollback it followed once bb offers a newer release", async () => {
+    bb.jobs = Promise.resolve([{ id: "job-9", pluginId: "i18n", state: "running" }]);
+    bb.reads = [
+      {
+        id: "job-9",
+        pluginId: "i18n",
+        state: "completed",
+        result: { outcome: "rolled-back", detail: "Health check failed.", to: { version: "bbb", label: "0.4.1" } },
+      },
+    ];
+    bb.checked = [available];
+    plugins.checkUpdates
+      .mockImplementationOnce(async () => [available])
+      .mockImplementationOnce(async () => [{ ...available, candidate: { version: "ccc", label: "0.4.2" } }]);
+    render(<VersionLine t={t} />);
+    await waitFor(() => expect(line()).toContain("0.4.2 available"), { timeout: 4000 });
+    expect(line()).not.toContain("rolled back");
+  });
+
   it("reports a rollback of the update it started", async () => {
     bb.checked = [available];
     bb.reads = [

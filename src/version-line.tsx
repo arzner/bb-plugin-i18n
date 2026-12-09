@@ -46,10 +46,10 @@ type UpdateState =
   | { kind: "updating" }
   | { kind: "failed"; error: string }
   /**
-   * `restoredFor`: bb's id of the release an earlier attempt (read from bb's
-   * job list after a reload) tried; shown only while that release is offered.
+   * `triedVersion`: bb's id of the release that was rolled back; the message
+   * shows only while that release is offered, not next to a newer one.
    */
-  | { kind: "rolled-back"; detail?: string; restoredFor?: string }
+  | { kind: "rolled-back"; detail?: string; triedVersion?: string }
   | { kind: "lost" };
 
 /**
@@ -89,7 +89,7 @@ export function VersionLine({ t }: { t: Messages }) {
         setState({ kind: "failed", error: outcome.error });
         break;
       case "rolled-back":
-        setState({ kind: "rolled-back", detail: outcome.detail });
+        setState({ kind: "rolled-back", detail: outcome.detail, triedVersion: outcome.version });
         break;
       case "lost":
         setState({ kind: "lost" });
@@ -126,11 +126,12 @@ export function VersionLine({ t }: { t: Messages }) {
         const job = latestJob(jobs, pluginId);
         if (job !== undefined && isActive(job)) {
           follow(job);
-        } else if (job?.state === "completed" && job.result.to !== undefined) {
-          // A failed job names no release, so only a rollback is restored.
+        } else if (job !== undefined) {
+          // A failed job names no release, so only a rollback that names one
+          // is restored.
           const outcome = outcomeOf(job);
-          if (outcome?.kind === "rolled-back") {
-            setState({ kind: "rolled-back", detail: outcome.detail, restoredFor: job.result.to.version });
+          if (outcome?.kind === "rolled-back" && outcome.version !== undefined) {
+            setState({ kind: "rolled-back", detail: outcome.detail, triedVersion: outcome.version });
           }
         }
       } catch {
@@ -145,18 +146,22 @@ export function VersionLine({ t }: { t: Messages }) {
     };
   }, [pluginId, follow]);
 
+  // Read again whenever the experiment changes, so turning it off elsewhere
+  // brings the button back. Only an explicit false counts: once bb drops the
+  // experiment (plugin updates listed by default), the button stays away.
   useEffect(() => {
     const controller = new AbortController();
+    setBbAnswered(false);
     Promise.resolve()
       .then(() => system.current.config({ signal: controller.signal }))
       .then((config) => {
         if (!controller.signal.aborted) {
-          setBbAnswered(config.experiments?.[PLUGIN_UPDATES_EXPERIMENT] !== true);
+          setBbAnswered(config.experiments?.[PLUGIN_UPDATES_EXPERIMENT] === false);
         }
       })
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [bbListsPluginUpdates]);
 
   // bb's saved answer first, so the line shows at once, then bb's fresh check.
   useEffect(() => {
@@ -191,8 +196,8 @@ export function VersionLine({ t }: { t: Messages }) {
       : null;
   const showRollback =
     state.kind === "rolled-back" &&
-    (state.restoredFor === undefined ||
-      (notice?.kind === "available" && notice.candidateVersion === state.restoredFor));
+    (state.triedVersion === undefined ||
+      (notice?.kind === "available" && notice.candidateVersion === state.triedVersion));
 
   const update = async (candidateVersion: string) => {
     setState({ kind: "updating" });

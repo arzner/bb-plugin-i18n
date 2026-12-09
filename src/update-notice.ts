@@ -92,7 +92,8 @@ export interface UpdateApi {
 export type UpdateOutcome =
   | { kind: "updated" }
   | { kind: "current" }
-  | { kind: "rolled-back"; detail?: string }
+  /** `version`: bb's id of the release that was tried, when bb names it. */
+  | { kind: "rolled-back"; detail?: string; version?: string }
   /** bb's job failed, or bb refused to start it. */
   | { kind: "failed"; error: string }
   /** bb stopped answering about the job; it may still be running. */
@@ -107,9 +108,13 @@ export const isActive = (job: UpdateJob): boolean =>
 export function outcomeOf(job: UpdateJob): UpdateOutcome | null {
   if (job.state === "failed") return { kind: "failed", error: job.error };
   if (job.state !== "completed") return null;
-  const { outcome, detail } = job.result;
+  const { outcome, detail, to } = job.result;
   if (outcome === "rolled-back") {
-    return detail === undefined ? { kind: outcome } : { kind: outcome, detail };
+    return {
+      kind: outcome,
+      ...(detail === undefined ? {} : { detail }),
+      ...(to === undefined ? {} : { version: to.version }),
+    };
   }
   return { kind: outcome };
 }
