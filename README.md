@@ -254,7 +254,8 @@ of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, and the
 templates with their plural forms. No JSON to read. Corrections go into the
 language's native review issue (Simplified Chinese:
-[#34](https://github.com/arzner/bb-plugin-i18n/issues/34)) or a new issue.
+[#34](https://github.com/arzner/bb-plugin-i18n/issues/34), Japanese:
+[#77](https://github.com/arzner/bb-plugin-i18n/issues/77)) or a new issue.
 
 `npm run dict` writes the sheets of every language in `dict/` (generator:
 `scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
