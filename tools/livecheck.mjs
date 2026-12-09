@@ -11,7 +11,8 @@
  * Usage:
  *   node tools/livecheck.mjs [options] [route…]
  *
- *   --locale <l,l>       languages to check (default: every dictionary)
+ *   --locale <l,l>       languages to check (default: every dictionary in
+ *                        src/dictionaries/); CI runs one language per job
  *   --bb-version <v>     bb-app version to run (default: dict/source/meta.json)
  *   --bb-app <dir>       use this unpacked bb-app package instead of npm
  *   --base <url>         use an already running TEST bb; nothing is started
@@ -43,7 +44,6 @@ import {
   mkdtempSync,
   openSync,
   readFileSync,
-  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -53,6 +53,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { chromium } from "playwright-core";
+
+import { registryLocales, renderMarkdown, selectLocales } from "./livecheck-report.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -89,10 +91,7 @@ const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
-const locales = (
-  values.locale?.split(",") ??
-  readdirSync(join(root, "dict")).filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
-).map((code) => code.trim());
+const locales = selectLocales(values.locale, registryLocales());
 
 /**
  * A label translated by a template ("12 Projekte") is not a dictionary value,
@@ -123,7 +122,6 @@ function templateSources(patterns) {
 const dictionaries = {};
 const templates = {};
 for (const code of locales) {
-  if (!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(code)) throw new Error(`invalid locale: ${code}`);
   const { default: dictionary, patterns = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
@@ -644,21 +642,13 @@ function writeReport(results, threads) {
     bbApp: bbVersion,
     complete: problems.length === 0,
     problems,
+    routes: ROUTES.length,
+    threadsPlanned: values["no-threads"] ? 0 : THREADS.length,
     threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
     locales: {},
   };
-  const lines = [`## Live check on bb ${bbVersion}`, ""];
-  const screens = Object.values(results)[0]?.screens.length ?? 0;
-  lines.push(
-    `Checked ${screens} screens per language (${ROUTES.length} routes planned, ` +
-      `${threads.length} of ${values["no-threads"] ? 0 : THREADS.length} agent threads).`,
-    "",
-  );
-  lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels |");
-  lines.push("|---|---|---|---|");
   for (const [code, result] of Object.entries(results)) {
     const share = (100 * result.translated) / (result.translated + result.english || 1);
-    lines.push(`| ${code} | ${share.toFixed(1)} % | ${result.left.size} | ${result.clipped.size} |`);
     json.locales[code] = {
       coverage: Number(share.toFixed(1)),
       translatedNodes: result.translated,
@@ -670,27 +660,11 @@ function writeReport(results, threads) {
       clipped: [...result.clipped.values()],
     };
   }
-  if (problems.length) {
-    lines.push("", "### Not checked", "", "The numbers above are incomplete:", "");
-    for (const item of problems) lines.push(`- ${item}`);
-  }
-  for (const [code, data] of Object.entries(json.locales)) {
-    if (data.clipped.length) {
-      lines.push("", `### ${code}: clipped labels`, "");
-      for (const item of data.clipped) {
-        lines.push(`- "${item.text}" on ${item.screen} (${item.width}px, needs ${item.needed}px)`);
-      }
-    }
-    lines.push("", `<details><summary>${code}: most frequent English strings left</summary>`, "");
-    for (const item of data.english.slice(0, 40)) {
-      lines.push(`- ${item.count}× ${item.text.slice(0, 100).replace(/[|<>]/g, " ")}`);
-    }
-    lines.push("", "</details>");
-  }
+  const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
   writeFileSync(join(values.out, "report.json"), JSON.stringify(json, null, 1));
-  writeFileSync(join(values.out, "report.md"), lines.join("\n") + "\n");
-  console.log("\n" + lines.slice(0, 6 + Object.keys(results).length).join("\n"));
+  writeFileSync(join(values.out, "report.md"), markdown);
+  console.log("\n" + markdown.split("\n").slice(0, 6 + Object.keys(results).length).join("\n"));
   log(`report: ${join(values.out, "report.md")}`);
 }
 

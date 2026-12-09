@@ -5,8 +5,15 @@
  * Usage:
  *   node tools/livecheck-gate.mjs --report <dir> [--baseline <dir>] [--allow-drop]
  *                                 [--max-drop 2] [--comment <file>]
+ *   node tools/livecheck-gate.mjs --reports <dir> --expect <l,l> --merged <dir> …
  *
  *   --report <dir>     output directory of tools/livecheck.mjs (report.json, report.md)
+ *   --reports <dir>    instead of --report: a directory with one subdirectory per
+ *                      single-language run (the CI matrix); their report.json
+ *                      files are merged into one report
+ *   --expect <l,l>     with --reports: languages that must have a report
+ *   --merged <dir>     with --reports: write the merged report.json and report.md
+ *                      here (the `livecheck` artifact, the baseline of later runs)
  *   --baseline <dir>   the same directory from the latest run on main; without it
  *                      the coverage is not compared
  *   --allow-drop       a coverage drop does not fail (pull request label
@@ -18,10 +25,12 @@
  * checked, a label is clipped, or the coverage of a language dropped by more
  * than --max-drop points against the baseline.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+
+import { mergeReports, renderMarkdown } from "./livecheck-report.mjs";
 
 /** Marks the pull request comment so the workflow can update it instead of adding one. */
 export const COMMENT_MARKER = "<!-- bb-plugin-i18n:livecheck -->";
@@ -107,10 +116,46 @@ function readReport(dir) {
   return file && existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 }
 
+/** report.json of every subdirectory of `dir`, by subdirectory name. */
+function readReports(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort()
+    .map((name) => readReport(join(dir, name)))
+    .filter(Boolean);
+}
+
+/** The report to judge and its report.md: one run (--report) or the merged matrix (--reports). */
+function loadReport(values) {
+  if (!values.reports) {
+    const markdownPath = join(values.report, "report.md");
+    return {
+      report: readReport(values.report),
+      markdown: existsSync(markdownPath) ? readFileSync(markdownPath, "utf8") : "",
+    };
+  }
+  const expected = (values.expect ?? "").split(",").map((code) => code.trim()).filter(Boolean);
+  const reports = readReports(values.reports);
+  if (!reports.length) return { report: null, markdown: "" };
+  const report = mergeReports(reports, expected);
+  const markdown = renderMarkdown(report);
+  if (values.merged) {
+    mkdirSync(values.merged, { recursive: true });
+    writeFileSync(join(values.merged, "report.json"), JSON.stringify(report, null, 1));
+    writeFileSync(join(values.merged, "report.md"), markdown);
+  }
+  return { report, markdown };
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
       report: { type: "string", default: "livecheck-report" },
+      reports: { type: "string" },
+      expect: { type: "string" },
+      merged: { type: "string" },
       baseline: { type: "string" },
       "allow-drop": { type: "boolean", default: false },
       "max-drop": { type: "string", default: "2" },
@@ -119,12 +164,11 @@ function main() {
   });
   const maxDrop = Number(values["max-drop"]);
   if (!Number.isFinite(maxDrop) || maxDrop < 0) throw new Error(`invalid --max-drop: ${values["max-drop"]}`);
-  const result = evaluate(readReport(values.report), readReport(values.baseline), {
+  const { report, markdown } = loadReport(values);
+  const result = evaluate(report, readReport(values.baseline), {
     maxDrop,
     allowDrop: values["allow-drop"],
   });
-  const markdownPath = join(values.report, "report.md");
-  const markdown = existsSync(markdownPath) ? readFileSync(markdownPath, "utf8") : "";
   const runUrl = process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
     : undefined;

@@ -10,6 +10,10 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      # Languages of the registry in src/dictionaries/: the live check matrix.
+      locales: ${{ steps.locales.outputs.locales }}
+      matrix: ${{ steps.locales.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,21 +29,84 @@ jobs:
           test -z "$(git status --porcelain src/dictionaries)"
       - run: npm test
       - run: npm run typecheck
-      - name: Build with the bb version the dictionaries target
+      - name: Languages for the live check
+        id: locales
+        run: node tools/livecheck-report.mjs matrix | tee -a "$GITHUB_OUTPUT"
+      - name: Install the bb version the dictionaries target
+        id: bb
+        uses: ./.github/actions/bb-app
+      - run: npm run build
+      - name: bb plugin publish --check (bb 0.51 and later)
+        env:
+          VERSION: ${{ steps.bb.outputs.version }}
         run: |
-          npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
-          npm run build
+          if node -e 'const [a, b] = process.argv[1].split(".").map(Number); process.exit(a > 0 || b >= 51 ? 0 : 1)' "$VERSION"; then
+            bb plugin publish --check
+          else
+            echo "bb $VERSION has no 'bb plugin publish --check'; skipped"
+          fi
 
   # Checks the translation in a running bb (tools/livecheck.mjs) without agent
-  # threads: CI has no Claude Code or Codex login. Fails when a screen could not
-  # be checked, a label is clipped, or the coverage of a language dropped by
-  # more than two points against the latest green run on main (unless the pull
-  # request has the `coverage-drop-ok` label). On pull requests it keeps one
-  # comment with the result up to date.
-  livecheck:
+  # threads (CI has no Claude Code or Codex login), one job per language of
+  # src/dictionaries/: a new language joins the matrix without a workflow edit.
+  # Each job uploads its report and screenshots as the artifact
+  # `livecheck-<language>`; the job `livecheck` below judges them together.
+  livecheck-language:
+    name: livecheck (${{ matrix.locale }})
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The runner has no CJK font: without it Chinese, Japanese and Korean
+      # screenshots show boxes. `fonts` comes from tools/livecheck-report.mjs.
+      - name: Install fonts (${{ matrix.fonts }})
+        if: matrix.fonts != ''
+        env:
+          FONTS: ${{ matrix.fonts }}
+          LOCALE: ${{ matrix.locale }}
+        run: |
+          sudo apt-get update -qq
+          # shellcheck disable=SC2086
+          sudo apt-get install -y -qq --no-install-recommends $FONTS
+          lang=$(echo "$LOCALE" | tr '[:upper:]' '[:lower:]')
+          test -n "$(fc-list ":lang=$lang" family)" || { echo "::error::no font for $LOCALE"; exit 1; }
+      - name: Install the bb version the dictionaries target
+        id: bb
+        uses: ./.github/actions/bb-app
+      - name: Live check
+        env:
+          LOCALE: ${{ matrix.locale }}
+          BB_APP: ${{ steps.bb.outputs.dir }}
+        run: npm run livecheck -- --no-threads --locale "$LOCALE" --bb-app "$BB_APP" --out livecheck-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livecheck-${{ matrix.locale }}
+          path: livecheck-report/
+          if-no-files-found: ignore
+
+  # The verdict over all languages: fails when a screen could not be checked
+  # (or a language has no report), a label is clipped, or the coverage of a
+  # language dropped by more than two points against the latest green run on
+  # main (unless the pull request has the `coverage-drop-ok` label). Uploads the
+  # merged report as the artifact `livecheck`, the baseline of later runs. On
+  # pull requests it keeps one comment with the result up to date.
+  livecheck:
+    needs: [check, livecheck-language]
+    if: ${{ !cancelled() && needs.check.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: read
@@ -49,35 +116,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      # The runner has no CJK font: without it the zh-CN screenshots show boxes
-      # instead of Han characters.
-      - name: Install a CJK font
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
-          test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no font for zh-CN"; exit 1; }
-      - name: Install the bb version the dictionaries target
-        run: npm install -g "bb-app@$(node -p "require('./dict/source/meta.json').bbApp")" --no-audit --no-fund
-      - name: bb plugin publish --check (bb 0.51 and later)
-        run: |
-          version=$(node -p "require('./dict/source/meta.json').bbApp")
-          if node -e 'const [a, b] = process.argv[1].split(".").map(Number); process.exit(a > 0 || b >= 51 ? 0 : 1)' "$version"; then
-            bb plugin publish --check
-          else
-            echo "bb $version has no 'bb plugin publish --check'; skipped"
-          fi
-      - name: Live check
-        id: live
+      - name: Reports of the languages
+        uses: actions/download-artifact@v4
         continue-on-error: true
-        run: npm run livecheck -- --no-threads --out livecheck-report
-      - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: livecheck
-          path: livecheck-report/
-          if-no-files-found: ignore
+          pattern: livecheck-*
+          path: livecheck-reports
       - name: Report of the latest green run on main
         if: github.event_name == 'pull_request'
         env:
@@ -91,10 +135,18 @@ jobs:
       - name: Verdict
         id: gate
         continue-on-error: true
+        env:
+          LOCALES: ${{ needs.check.outputs.locales }}
         run: |
-          node tools/livecheck-gate.mjs --report livecheck-report --baseline livecheck-main \
-            --comment livecheck-comment.md \
+          node tools/livecheck-gate.mjs --reports livecheck-reports --expect "$LOCALES" \
+            --merged livecheck-report --baseline livecheck-main --comment livecheck-comment.md \
             ${{ contains(github.event.pull_request.labels.*.name, 'coverage-drop-ok') && '--allow-drop' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livecheck
+          path: livecheck-report/
+          if-no-files-found: ignore
       - name: Pull request comment
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:

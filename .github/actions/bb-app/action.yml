@@ -1,0 +1,60 @@
+name: bb-app
+description: >
+  Installs the bb-app version that the dictionaries target
+  (dict/source/meta.json) into ~/.bb-app and puts its `bb` on PATH. The install
+  is cached per bb version, runner OS and architecture, and node major version
+  (bb-app has native modules).
+outputs:
+  dir:
+    description: Directory of the installed bb-app package (for `livecheck --bb-app`)
+    value: ${{ steps.meta.outputs.dir }}
+  version:
+    description: The installed bb-app version
+    value: ${{ steps.meta.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - id: meta
+      shell: bash
+      run: |
+        version=$(node -p "require('./dict/source/meta.json').bbApp")
+        node=$(node -p 'process.versions.node.split(".")[0]')
+        {
+          echo "version=$version"
+          echo "prefix=$HOME/.bb-app"
+          echo "dir=$HOME/.bb-app/lib/node_modules/bb-app"
+          echo "key=bb-app-$RUNNER_OS-$RUNNER_ARCH-node$node-$version"
+        } >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.bb-app
+        key: ${{ steps.meta.outputs.key }}
+    - name: Install bb-app (cache miss)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ steps.meta.outputs.version }}
+        PREFIX: ${{ steps.meta.outputs.prefix }}
+      run: npm install -g --prefix "$PREFIX" "bb-app@$VERSION" --no-audit --no-fund
+    # Saved right after the install, not at the end of the job: a later failing
+    # step must not throw the install away.
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ~/.bb-app
+        key: ${{ steps.meta.outputs.key }}
+    - name: Put bb on PATH
+      shell: bash
+      env:
+        VERSION: ${{ steps.meta.outputs.version }}
+        PREFIX: ${{ steps.meta.outputs.prefix }}
+        DIR: ${{ steps.meta.outputs.dir }}
+      run: |
+        installed=$(node -p "require(process.argv[1]).version" "$DIR/package.json")
+        if [ "$installed" != "$VERSION" ]; then
+          echo "::error::~/.bb-app has bb-app $installed, expected $VERSION"
+          exit 1
+        fi
+        echo "$PREFIX/bin" >> "$GITHUB_PATH"
+        echo "bb-app $VERSION in $DIR (cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }})"
