@@ -25,6 +25,7 @@ import {
   subscribe,
   type MissingRow,
 } from "./src/runtime";
+import { HAS_UPDATE_API, VersionLine } from "./src/version-line";
 
 /**
  * Re-renders when the language changes, and once a second so the counters of
@@ -110,6 +111,8 @@ function SettingsSection() {
       )}
 
       <p className="text-muted-foreground">{t.scopeNote}</p>
+
+      {HAS_UPDATE_API ? <VersionLine t={t} /> : null}
 
       {active === null ? null : (
         <div className="space-y-2">
