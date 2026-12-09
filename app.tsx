@@ -5,12 +5,18 @@
  * section picks the language and shows the untranslated strings. React and the
  * SDK come from bb itself; `bb plugin build` bundles this file into dist/app.js.
  */
-import { useCallback, useEffect, useState } from "react";
-import { definePluginApp } from "@get-bb/plugin-sdk/app";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  definePluginApp,
+  experimental_useExperiment,
+  experimental_usePluginId,
+  useBbNavigate,
+  useSdk,
+} from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LOCALES, NATIVE_NAMES, type LanguagePreference } from "./src/locale";
-import { messagesFor, SECTION_TITLE } from "./src/messages";
+import { messagesFor, SECTION_TITLE, type Messages } from "./src/messages";
 import {
   autoLocale,
   clearMissing,
@@ -25,6 +31,14 @@ import {
   subscribe,
   type MissingRow,
 } from "./src/runtime";
+import {
+  followUpdateJob,
+  runUpdate,
+  updateNotice,
+  type UpdateEntry,
+  type UpdateJob,
+  type UpdateOutcome,
+} from "./src/update-notice";
 
 /**
  * Re-renders when the language changes, and once a second so the counters of
@@ -41,6 +55,140 @@ function useTranslatorState(): void {
       clearInterval(timer);
     };
   }, []);
+}
+
+/**
+ * The bb experiment under which Settings → Updates lists plugin updates. While
+ * it is on, bb offers the update itself and the version line drops its button.
+ */
+const PLUGIN_UPDATES_EXPERIMENT = "pluginUpdates";
+
+type UpdateState =
+  | { kind: "idle" }
+  | { kind: "updating" }
+  | { kind: "failed"; error: string }
+  | { kind: "rolled-back" };
+
+const isActive = (job: UpdateJob) => job.state === "queued" || job.state === "running";
+
+/**
+ * "Version 0.4.0 · 0.4.1 available · Update": bb's own update check and update
+ * job, shown inside this section only (no toasts, no badges).
+ */
+function VersionLine({ t }: { t: Messages }) {
+  const sdk = useSdk();
+  const pluginId = experimental_usePluginId();
+  const navigate = useBbNavigate();
+  const bbListsPluginUpdates = experimental_useExperiment(PLUGIN_UPDATES_EXPERIMENT);
+  const [entry, setEntry] = useState<UpdateEntry | undefined>(undefined);
+  const [state, setState] = useState<UpdateState>({ kind: "idle" });
+  const [revision, setRevision] = useState(0);
+  // Aborted on unmount: once an update activates, bb swaps this frontend for
+  // the new version's, and the new section takes over from bb's state.
+  const mounted = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    mounted.current = controller;
+    return () => controller.abort();
+  }, []);
+
+  const settle = useCallback((outcome: UpdateOutcome) => {
+    if (outcome.kind === "aborted") return;
+    if (outcome.kind === "failed") setState({ kind: "failed", error: outcome.error });
+    else if (outcome.kind === "rolled-back") setState({ kind: "rolled-back" });
+    else setState({ kind: "idle" });
+    setRevision((value) => value + 1);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    // bb's saved answer of its own periodic check: no request leaves bb here.
+    sdk.plugins.listUpdateResults({ signal: controller.signal }).then(
+      (results) => setEntry(results.find((result) => result.id === pluginId)),
+      () => setEntry(undefined),
+    );
+    return () => controller.abort();
+  }, [sdk, pluginId, revision]);
+
+  // An update that is still running (started before a reload or a page
+  // switch) is followed again instead of offering a second one.
+  useEffect(() => {
+    const controller = new AbortController();
+    sdk.plugins.experimental_updateJobs.list({ signal: controller.signal }).then(
+      (jobs) => {
+        const running = jobs.find((job) => job.pluginId === pluginId && isActive(job));
+        const signal = mounted.current?.signal;
+        if (running === undefined || signal === undefined || controller.signal.aborted) return;
+        setState({ kind: "updating" });
+        followUpdateJob(sdk.plugins, running, signal).then(settle, (error: unknown) =>
+          settle({ kind: "failed", error: String(error) }),
+        );
+      },
+      () => {},
+    );
+    return () => controller.abort();
+  }, [sdk, pluginId, settle]);
+
+  const notice = updateNotice(entry, bbListsPluginUpdates);
+  if (notice === null) return null;
+
+  const update = (candidateVersion: string) => {
+    const signal = mounted.current?.signal;
+    if (signal === undefined) return;
+    setState({ kind: "updating" });
+    void runUpdate(sdk.plugins, pluginId, candidateVersion, signal).then(settle);
+  };
+
+  return (
+    <div className="space-y-1 text-muted-foreground">
+      <p className="flex flex-wrap items-center gap-y-1">
+        <span>{t.version(notice.installed)}</span>
+        {notice.kind === "available" ? (
+          <>
+            <span className="whitespace-pre">{t.separator}</span>
+            <span>{t.updateAvailable(notice.available)}</span>
+            <span className="whitespace-pre">{t.separator}</span>
+            {notice.canUpdate ? (
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-6 px-2"
+                disabled={state.kind === "updating"}
+                onClick={() => update(notice.candidateVersion)}
+              >
+                {state.kind === "updating" ? t.updating : t.updateButton}
+              </Button>
+            ) : (
+              <button
+                type="button"
+                className="underline underline-offset-4 hover:text-foreground"
+                onClick={() => navigate.experimental_toSettings({ section: "updates" })}
+              >
+                {t.updatesLink}
+              </button>
+            )}
+          </>
+        ) : null}
+        {notice.kind === "outsideRange" ? (
+          <>
+            <span className="whitespace-pre">{t.separator}</span>
+            <span>{t.updateOutsideRange(notice.available)}</span>
+          </>
+        ) : null}
+      </p>
+      {notice.kind === "outsideRange" ? (
+        <p>
+          {t.reviewOutsideRange}
+          {t.codeGap}
+          <span className="font-mono text-xs">
+            {`bb plugin update ${pluginId} --range '${notice.range}'`}
+          </span>
+        </p>
+      ) : null}
+      {state.kind === "failed" ? <p className="text-destructive">{t.updateFailed(state.error)}</p> : null}
+      {state.kind === "rolled-back" ? <p>{t.updateRolledBack}</p> : null}
+    </div>
+  );
 }
 
 const PREFERENCES: readonly LanguagePreference[] = ["auto", ...LOCALES, "off"];
@@ -110,6 +258,8 @@ function SettingsSection() {
       )}
 
       <p className="text-muted-foreground">{t.scopeNote}</p>
+
+      <VersionLine t={t} />
 
       {active === null ? null : (
         <div className="space-y-2">

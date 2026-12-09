@@ -37,6 +37,21 @@ export interface Messages {
   cleared: (count: number) => string;
   collectingOff: string;
   nothingCollected: string;
+  /** The version line: "<version> · <available> · <action>". */
+  version: (version: string) => string;
+  /** Separator of the version line's parts. */
+  separator: string;
+  updateAvailable: (version: string) => string;
+  /** A release only outside the saved range; bb offers it, this section does not. */
+  updateOutsideRange: (version: string) => string;
+  updateButton: string;
+  updating: string;
+  updateFailed: (error: string) => string;
+  updateRolledBack: string;
+  /** Link to bb's Settings → Updates, named as bb's sidebar names it. */
+  updatesLink: string;
+  /** Before bb's own command for a release outside the range, as bb suggests it. */
+  reviewOutsideRange: string;
 }
 
 const en: Messages = {
@@ -65,6 +80,16 @@ const en: Messages = {
     `Cleared ${pluralize("en", count, { one: "string", other: "strings" })}`,
   collectingOff: "Collecting untranslated strings is off. Turn it on:",
   nothingCollected: "Nothing collected yet.",
+  version: (version) => `Version ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} available`,
+  updateOutsideRange: (version) => `${version} available outside the version range`,
+  updateButton: "Update",
+  updating: "Updating…",
+  updateFailed: (error) => `Update failed: ${error}`,
+  updateRolledBack: "The update was rolled back; this version keeps running.",
+  updatesLink: "Settings → Updates",
+  reviewOutsideRange: "review it with",
 };
 
 const ru: Messages = {
@@ -93,6 +118,16 @@ const ru: Messages = {
     `Очищено: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
   collectingOff: "Сбор непереведённых строк выключен. Включить:",
   nothingCollected: "Пока ничего не собрано.",
+  version: (version) => `Версия ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `доступна ${version}`,
+  updateOutsideRange: (version) => `доступна ${version} вне диапазона версий`,
+  updateButton: "Обновить",
+  updating: "Обновление…",
+  updateFailed: (error) => `Обновление не удалось: ${error}`,
+  updateRolledBack: "Обновление откачено, работает прежняя версия.",
+  updatesLink: "Настройки → Обновления",
+  reviewOutsideRange: "проверить и обновить:",
 };
 
 const de: Messages = {
@@ -121,6 +156,16 @@ const de: Messages = {
     `Geleert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
   collectingOff: "Das Sammeln nicht übersetzter Texte ist aus. Einschalten:",
   nothingCollected: "Noch nichts gesammelt.",
+  version: (version) => `Version ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} verfügbar`,
+  updateOutsideRange: (version) => `${version} verfügbar, außerhalb des Versionsbereichs`,
+  updateButton: "Aktualisieren",
+  updating: "Wird aktualisiert…",
+  updateFailed: (error) => `Update fehlgeschlagen: ${error}`,
+  updateRolledBack: "Das Update wurde zurückgesetzt, die bisherige Version läuft weiter.",
+  updatesLink: "Einstellungen → Updates",
+  reviewOutsideRange: "prüfen und aktualisieren mit",
 };
 
 /**
@@ -153,6 +198,16 @@ const zhCN: Messages = {
   cleared: (count) => `已清空 ${pluralize("zh-CN", count, { other: "条字符串" })}`,
   collectingOff: "未开启未翻译字符串的收集。开启方法：",
   nothingCollected: "尚未收集到任何内容。",
+  version: (version) => `版本 ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `可更新至 ${version}`,
+  updateOutsideRange: (version) => `${version} 已发布，超出版本范围`,
+  updateButton: "更新",
+  updating: "正在更新…",
+  updateFailed: (error) => `更新失败：${error}`,
+  updateRolledBack: "更新已回滚，原版本继续运行。",
+  updatesLink: "设置 → 更新",
+  reviewOutsideRange: "查看并更新：",
 };
 
 const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN };

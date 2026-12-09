@@ -65,6 +65,15 @@ applies them on its own. Install one with `bb plugin outdated` and
 updates once the "Plugin updates" experiment is on (**Settings → Experiments**,
 or "Become an early adopter").
 
+The plugin's own section shows the installed version and, once bb's check
+has found a release within the version range the plugin was installed with,
+offers it: "Version 0.4.0 · 0.4.1 available · Update". The button runs bb's
+update, with bb's checks and rollback; the plugin itself never looks for
+releases. With the "Plugin updates" experiment on, the button gives way to a
+link to Settings → Updates. A release outside the range may break things, so
+the section only names it, with the `bb plugin update … --range …` command bb
+suggests.
+
 Installed with the older command without a range? bb cannot change the range
 of a branch install (`bb plugin update i18n --range` refuses it), so remove the
 plugin and install it again:
