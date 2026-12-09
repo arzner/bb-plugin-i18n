@@ -1,0 +1,165 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+vi.mock("sonner", () => ({ toast }));
+
+import { LOCALES, type Locale } from "./locale.js";
+import { messagesFor } from "./messages.js";
+import { missingTemplate } from "./missing-report.js";
+import { ENABLE_COMMAND, MISSING_LIMIT, MissingStrings, type MissingStringsProps } from "./missing-strings.js";
+import { PLUGIN_VERSION, REPOSITORY_URL } from "./plugin-info.js";
+import type { MissingRow } from "./runtime.js";
+
+afterEach(cleanup);
+beforeEach(() => {
+  toast.success.mockClear();
+  toast.error.mockClear();
+});
+
+function row(locale: string, text: string, count: number): MissingRow {
+  return { locale, text, count, firstSeenAt: "2026-12-01T00:00:00.000Z", lastSeenAt: "2026-12-02T00:00:00.000Z" };
+}
+
+describe.each(LOCALES)("the untranslated strings in %s", (locale) => {
+  const t = messagesFor(locale);
+  // As the server lists them: most frequent first.
+  const rows = [row(locale, "Merge base", 7), row(locale, "Worktree setup", 3), row(locale, "Open folder", 1)];
+
+  function show(props: Partial<MissingStringsProps> = {}) {
+    const all: MissingStringsProps = {
+      t,
+      active: locale,
+      collecting: true,
+      bbVersion: "0.60.1",
+      load: vi.fn(async (_locale: Locale, _limit: number) => ({ rows, total: rows.length })),
+      clear: vi.fn(async () => rows.length),
+      setCollecting: vi.fn(async () => null),
+      copy: vi.fn(async () => true),
+      ...props,
+    };
+    const view = render(<MissingStrings {...all} />);
+    return { ...all, view };
+  }
+
+  const checkbox = () => screen.getByRole("checkbox", { name: t.collectLabel }) as HTMLInputElement;
+
+  it("explains how to turn collecting on while it is off, and reads nothing", () => {
+    const { load } = show({ collecting: false });
+    expect(checkbox().checked).toBe(false);
+    expect(screen.getByText(ENABLE_COMMAND)).toBeTruthy();
+    expect(screen.getByText(t.collectingOff, { exact: false })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: t.copyJson })).toBeNull();
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it("turns collecting on with the setting itself", async () => {
+    const { setCollecting } = show({ collecting: false });
+    fireEvent.click(checkbox());
+    await waitFor(() => expect(setCollecting).toHaveBeenCalledWith(true));
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it("says why the setting could not be changed", async () => {
+    show({ collecting: false, setCollecting: vi.fn(async () => "no luck") });
+    fireEvent.click(checkbox());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(t.collectFailed("no luck")));
+  });
+
+  it("lists the active language's strings in the server's order", async () => {
+    const { load } = show();
+    expect(checkbox().checked).toBe(true);
+    await screen.findByText("Merge base");
+    expect(load).toHaveBeenCalledWith(locale, MISSING_LIMIT);
+    const items = screen.getAllByRole("listitem").map((item) => item.textContent);
+    expect(items).toEqual(["7Merge base", "3Worktree setup", "1Open folder"]);
+    expect(screen.getByText(t.missingSummary(3, 3))).toBeTruthy();
+    expect(screen.queryByText(ENABLE_COMMAND)).toBeNull();
+  });
+
+  it("says when nothing is collected yet", async () => {
+    show({ load: vi.fn(async () => ({ rows: [], total: 0 })) });
+    expect(await screen.findByText(t.nothingCollected)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: t.copyJson })).toBeNull();
+  });
+
+  it("copies the strings as a core.json template", async () => {
+    const { copy } = show();
+    fireEvent.click(await screen.findByRole("button", { name: t.copyJson }));
+    await waitFor(() =>
+      expect(copy).toHaveBeenCalledWith(
+        missingTemplate(locale, ["Merge base", "Worktree setup", "Open folder"]),
+        expect.anything(),
+      ),
+    );
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(t.copied(3)));
+  });
+
+  it("says when copying failed", async () => {
+    show({ copy: vi.fn(async () => false) });
+    fireEvent.click(await screen.findByRole("button", { name: t.copyJson }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(t.copyFailed));
+  });
+
+  it("links to a prefilled GitHub issue", async () => {
+    show();
+    const link = (await screen.findByRole("link", { name: t.reportIssue })) as HTMLAnchorElement;
+    expect(link.target).toBe("_blank");
+    const url = new URL(link.href);
+    expect(`${url.origin}${url.pathname}`).toBe(`${REPOSITORY_URL}/issues/new`);
+    expect(url.searchParams.get("title")).toContain(locale);
+    const body = url.searchParams.get("body") ?? "";
+    expect(body).toContain("- bb: 0.60.1");
+    expect(body).toContain(`- Plugin: ${PLUGIN_VERSION}`);
+    expect(body).toContain(`- Locale: ${locale}`);
+    expect(body).toContain(`"en": "Worktree setup"`);
+    expect(screen.queryByText(t.reportPartial(3))).toBeNull();
+  });
+
+  it("says when the link carries only the most frequent strings", async () => {
+    const many = Array.from({ length: MISSING_LIMIT }, (_, index) => row(locale, `Some long untranslated label ${index}`, 1));
+    show({ load: vi.fn(async () => ({ rows: many, total: 2000 })) });
+    expect(await screen.findByText(t.missingSummary(MISSING_LIMIT, 2000))).toBeTruthy();
+    const link = screen.getByRole("link", { name: t.reportIssue }) as HTMLAnchorElement;
+    const body = new URL(link.href).searchParams.get("body") ?? "";
+    const included = (body.match(/"en":/g) ?? []).length;
+    expect(included).toBeGreaterThan(0);
+    expect(included).toBeLessThan(MISSING_LIMIT);
+    expect(screen.getByText(t.reportPartial(included))).toBeTruthy();
+  });
+
+  it("clears the language's collection", async () => {
+    const { clear } = show();
+    fireEvent.click(await screen.findByRole("button", { name: t.clearButton }));
+    await waitFor(() => expect(clear).toHaveBeenCalledWith(locale));
+    expect(await screen.findByText(t.nothingCollected)).toBeTruthy();
+    expect(toast.success).toHaveBeenCalledWith(t.cleared(3));
+  });
+
+  it("reads again after a language switch and never shows the old language's rows", async () => {
+    const other = LOCALES.find((code) => code !== locale);
+    if (other === undefined) return;
+    let release: (value: { rows: MissingRow[]; total: number }) => void = () => {};
+    const load = vi.fn(async (code: Locale) =>
+      code === locale ? { rows, total: rows.length } : new Promise<{ rows: MissingRow[]; total: number }>((resolve) => (release = resolve)),
+    );
+    const { view } = show({ load });
+    await screen.findByText("Merge base");
+    view.rerender(
+      <MissingStrings
+        t={messagesFor(other)}
+        active={other}
+        collecting
+        bbVersion={null}
+        load={load}
+        clear={vi.fn(async () => 0)}
+        setCollecting={vi.fn(async () => null)}
+      />,
+    );
+    expect(load).toHaveBeenLastCalledWith(other, MISSING_LIMIT);
+    expect(screen.queryByText("Merge base")).toBeNull();
+    release({ rows: [row(other, "Other label", 2)], total: 1 });
+    expect(await screen.findByText("Other label")).toBeTruthy();
+  });
+});

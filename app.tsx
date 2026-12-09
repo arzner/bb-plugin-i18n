@@ -6,7 +6,7 @@
  * untranslated strings. React and the SDK come from bb itself;
  * `bb plugin build` bundles this file into dist/app.js.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -25,11 +25,13 @@ import {
   mount,
   refreshStatus,
   saveUserDictionary,
+  setCollecting,
   setPreference,
   stats,
   subscribe,
-  type MissingRow,
 } from "./src/runtime";
+import { useBbVersion } from "./src/bb-version";
+import { MissingStrings } from "./src/missing-strings";
 import { UserDictionaryEditor } from "./src/user-dictionary-editor";
 import { HAS_UPDATE_API, VersionLine } from "./src/version-line";
 
@@ -63,10 +65,7 @@ function SettingsSection() {
   const t = messagesFor(active);
   const current = stats();
   const collecting = isCollecting();
-  const [rows, setRows] = useState<MissingRow[] | null>(null);
-
-  // Rows belong to one language; a switch makes them stale.
-  useEffect(() => setRows(null), [active]);
+  const bbVersion = useBbVersion(collecting && active !== null);
 
   // The user dictionary may change elsewhere: bb's own form field of the
   // setting on this page, `bb plugin config`, another window.
@@ -88,11 +87,6 @@ function SettingsSection() {
         : messagesFor(now).languageSet(NATIVE_NAMES[now]),
     );
   };
-
-  const loadMissing = useCallback(() => {
-    if (active === null) return;
-    void fetchMissing(active, 50).then(setRows);
-  }, [active]);
 
   return (
     // The section is already in the right language; the translator stays out.
@@ -147,50 +141,15 @@ function SettingsSection() {
       />
 
       {active === null ? null : (
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <Button size="sm" variant="outline" onClick={loadMissing}>
-              {t.missingButton}
-            </Button>
-            {rows !== null && rows.length > 0 ? (
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  void clearMissing(active).then((removed) => {
-                    setRows([]);
-                    toast.success(t.cleared(removed));
-                  });
-                }}
-              >
-                {t.clearButton}
-              </Button>
-            ) : null}
-          </div>
-          {collecting ? null : (
-            <p className="text-muted-foreground">
-              {t.collectingOff}
-              {t.codeGap}
-              <span className="font-mono text-xs">
-                bb plugin config i18n set collectMissing true
-              </span>
-            </p>
-          )}
-          {rows === null ? null : rows.length === 0 ? (
-            <p className="text-muted-foreground">{t.nothingCollected}</p>
-          ) : (
-            <ul className="space-y-1">
-              {rows.map((row) => (
-                <li key={row.text} className="flex gap-2">
-                  <span className="w-10 shrink-0 text-right text-muted-foreground">
-                    {row.count}
-                  </span>
-                  <span className="font-mono text-xs">{row.text}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <MissingStrings
+          t={t}
+          active={active}
+          collecting={collecting}
+          bbVersion={bbVersion}
+          load={fetchMissing}
+          clear={clearMissing}
+          setCollecting={setCollecting}
+        />
       )}
     </div>
   );

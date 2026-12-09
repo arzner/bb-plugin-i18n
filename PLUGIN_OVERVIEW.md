@@ -11,6 +11,9 @@
   without a reload, and English comes back exactly as it was.
 - **Your own translations.** Change a translation you dislike or add a
   missing label in the same settings section; it applies right away.
+- **Help the dictionary grow.** Turn on collecting, and the settings section
+  lists the labels still in English: copy them as JSON or open a prefilled
+  GitHub issue with them.
 
 ## How it works
 

@@ -3,6 +3,18 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.7.1 (bb 0.51.0)
+
+- The Language section of the settings shows the collected untranslated
+  strings of the active language, most frequent first, as `bb i18n missing`
+  lists them, and has the switch of the setting `collectMissing` itself. Copy
+  them as a `core.json` template, or open a GitHub issue prefilled with the
+  template, the bb and plugin versions and the language; a list too long for
+  the link is cut to the most frequent strings with a note. The new texts are
+  translated like the rest of the section.
+- The server keeps collected strings up to 240 characters, the limit the
+  collector already applies, instead of 200.
+
 ## 0.7.0 (bb 0.51.0)
 
 - New language: Ukrainian (`uk`, Українська), 3,876 strings and all 45

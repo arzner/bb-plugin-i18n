@@ -36,8 +36,22 @@ export interface Messages {
   missingButton: string;
   clearButton: string;
   cleared: (count: number) => string;
+  /** The setting `collectMissing`, as bb's own form field names it. */
+  collectLabel: string;
+  /** What collecting gives, before the command that turns it on. */
   collectingOff: string;
+  /** The setting could not be written. */
+  collectFailed: (error: string) => string;
   nothingCollected: string;
+  /** "<total> strings, most frequent first", or the first `shown` of them. */
+  missingSummary: (shown: number, total: number) => string;
+  copyJson: string;
+  copied: (count: number) => string;
+  copyFailed: string;
+  /** Opens a prefilled GitHub issue. */
+  reportIssue: string;
+  /** Only the `count` most frequent strings fit into the issue link. */
+  reportPartial: (count: number) => string;
   /** The version line: "<version> · <available> · <action>". */
   version: (version: string) => string;
   /** Separator of the version line's parts. */
@@ -112,8 +126,21 @@ const en: Messages = {
   clearButton: "Clear",
   cleared: (count) =>
     `Cleared ${pluralize("en", count, { one: "string", other: "strings" })}`,
-  collectingOff: "Collecting untranslated strings is off. Turn it on:",
+  collectLabel: "Collect untranslated strings",
+  collectingOff: "Turn it on and use bb: the labels the dictionary lacks show up here. From a terminal:",
+  collectFailed: (error) => `Could not change the setting: ${error}`,
   nothingCollected: "Nothing collected yet.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `The ${shown} most frequent of ${pluralize("en", total, { one: "string", other: "strings" })}`
+      : `${pluralize("en", total, { one: "string", other: "strings" })}, most frequent first`,
+  copyJson: "Copy as JSON",
+  copied: (count) =>
+    `Copied ${pluralize("en", count, { one: "string", other: "strings" })} as JSON`,
+  copyFailed: "Could not copy to the clipboard",
+  reportIssue: "Report on GitHub",
+  reportPartial: (count) =>
+    `Only the most frequent fit into the GitHub link: ${pluralize("en", count, { one: "string", other: "strings" })}. Paste the copied JSON for the rest.`,
   version: (version) => `Version ${version}`,
   separator: " · ",
   updateAvailable: (version) => `${version} available`,
@@ -180,8 +207,21 @@ const ru: Messages = {
   clearButton: "Очистить",
   cleared: (count) =>
     `Очищено: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
-  collectingOff: "Сбор непереведённых строк выключен. Включить:",
+  collectLabel: "Собирать непереведённые строки",
+  collectingOff: "Включи и пользуйся bb: подписи, которых нет в словаре, появятся здесь. Из терминала:",
+  collectFailed: (error) => `Не удалось переключить: ${error}`,
   nothingCollected: "Пока ничего не собрано.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `${shown} самых частых из ${pluralize("ru", total, { one: "строки", few: "строк", many: "строк", other: "строки" })}`
+      : `${pluralize("ru", total, { one: "строка", few: "строки", many: "строк", other: "строки" })}, сначала самые частые`,
+  copyJson: "Копировать как JSON",
+  copied: (count) =>
+    `Скопировано как JSON: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}`,
+  copyFailed: "Не удалось скопировать в буфер обмена",
+  reportIssue: "Сообщить на GitHub",
+  reportPartial: (count) =>
+    `В ссылку на GitHub вошли только самые частые: ${pluralize("ru", count, { one: "строка", few: "строки", many: "строк", other: "строки" })}. Остальное вставь из скопированного JSON.`,
   version: (version) => `Версия ${version}`,
   separator: " · ",
   updateAvailable: (version) => `доступна ${version}`,
@@ -248,8 +288,21 @@ const de: Messages = {
   clearButton: "Leeren",
   cleared: (count) =>
     `Geleert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
-  collectingOff: "Das Sammeln nicht übersetzter Texte ist aus. Einschalten:",
+  collectLabel: "Nicht übersetzte Texte sammeln",
+  collectingOff: "Schalte es ein und nutze bb: Texte, die das Wörterbuch nicht kennt, erscheinen hier. Im Terminal:",
+  collectFailed: (error) => `Einstellung nicht geändert: ${error}`,
   nothingCollected: "Noch nichts gesammelt.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `Die ${shown} häufigsten von ${pluralize("de", total, { one: "Eintrag", other: "Einträgen" })}`
+      : `${pluralize("de", total, { one: "Eintrag", other: "Einträge" })}, häufigste zuerst`,
+  copyJson: "Als JSON kopieren",
+  copied: (count) =>
+    `Als JSON kopiert: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}`,
+  copyFailed: "Kopieren in die Zwischenablage fehlgeschlagen",
+  reportIssue: "Auf GitHub melden",
+  reportPartial: (count) =>
+    `In den GitHub-Link passen nur die häufigsten: ${pluralize("de", count, { one: "Eintrag", other: "Einträge" })}. Füge den Rest aus dem kopierten JSON ein.`,
   version: (version) => `Version ${version}`,
   separator: " · ",
   updateAvailable: (version) => `${version} verfügbar`,
@@ -322,8 +375,19 @@ const zhCN: Messages = {
   missingButton: "未翻译的字符串",
   clearButton: "清空",
   cleared: (count) => `已清空 ${pluralize("zh-CN", count, { other: "条字符串" })}`,
-  collectingOff: "未开启未翻译字符串的收集。开启方法：",
+  collectLabel: "收集未翻译的字符串",
+  collectingOff: "开启后照常使用 bb，词典中没有的标签会显示在这里。也可在终端中运行：",
+  collectFailed: (error) => `无法更改设置：${error}`,
   nothingCollected: "尚未收集到任何内容。",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `共 ${total} 条字符串，显示最常见的 ${shown} 条`
+      : `共 ${total} 条字符串，最常见的在前`,
+  copyJson: "复制为 JSON",
+  copied: (count) => `已将 ${count} 条字符串复制为 JSON`,
+  copyFailed: "无法复制到剪贴板",
+  reportIssue: "在 GitHub 上报告",
+  reportPartial: (count) => `GitHub 链接只容纳最常见的 ${count} 条，其余请粘贴复制的 JSON。`,
   version: (version) => `版本 ${version}`,
   separator: " · ",
   updateAvailable: (version) => `可更新至 ${version}`,
@@ -391,8 +455,18 @@ const ja: Messages = {
   missingButton: "未翻訳の文字列",
   clearButton: "クリア",
   cleared: (count) => `${count}件の文字列をクリアしました`,
-  collectingOff: "未翻訳の文字列の収集はオフです。オンにするには：",
+  collectLabel: "未翻訳の文字列を収集",
+  collectingOff: "オンにして bb を使うと、辞書にないラベルがここに表示されます。ターミナルからは：",
+  collectFailed: (error) => `設定を変更できませんでした：${error}`,
   nothingCollected: "まだ何も収集されていません。",
+  missingSummary: (shown, total) =>
+    shown < total ? `全${total}件のうち多い順に${shown}件` : `${total}件（多い順）`,
+  copyJson: "JSON としてコピー",
+  copied: (count) => `${count}件の文字列を JSON としてコピーしました`,
+  copyFailed: "クリップボードにコピーできませんでした",
+  reportIssue: "GitHub で報告",
+  reportPartial: (count) =>
+    `GitHub のリンクに入るのは多い順に${count}件までです。残りはコピーした JSON を貼り付けてください。`,
   version: (version) => `バージョン ${version}`,
   separator: " · ",
   updateAvailable: (version) => `${version} が利用可能`,

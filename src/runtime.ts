@@ -362,10 +362,28 @@ export interface MissingRow {
   lastSeenAt: string;
 }
 
-export function fetchMissing(locale: Locale, limit: number): Promise<MissingRow[]> {
-  return callRpc<{ rows: MissingRow[] }>("listMissing", { locale, limit }).then(
-    (result) => result?.rows ?? [],
+/** The most frequent of `locale`'s collected strings, and how many there are. */
+export function fetchMissing(
+  locale: Locale,
+  limit: number,
+): Promise<{ rows: MissingRow[]; total: number }> {
+  return callRpc<{ rows: MissingRow[]; total?: number }>("listMissing", { locale, limit }).then(
+    (result) => ({ rows: result?.rows ?? [], total: result?.total ?? result?.rows.length ?? 0 }),
   );
+}
+
+/**
+ * Turns collecting on or off (the setting `collectMissing`) and applies it
+ * at once. Returns why it failed, or `null`.
+ */
+export async function setCollecting(next: boolean): Promise<string | null> {
+  const result = await callRpc<{ saved: boolean; error?: string }>("setCollecting", { collecting: next });
+  if (result === null) return "no answer from the plugin server";
+  if (!result.saved) return result.error ?? "not saved";
+  // Status reads still under way may predate the write: drop their answers.
+  statusApplied = statusReads + 1;
+  applyCollecting(next);
+  return null;
 }
 
 export function clearMissing(locale: Locale): Promise<number> {

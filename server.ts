@@ -14,12 +14,17 @@
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 import { describeProblem, messagesFor } from "./src/messages.js";
+import { MAX_STRING_LENGTH } from "./src/translate.js";
 import { parseUserDictionary, USER_DICTIONARY_MAX_LENGTH } from "./src/user-dictionary.js";
 
 /** Larger batches are refused. */
 const MAX_BATCH = 200;
-/** Longer strings are not interface labels. */
-const MAX_TEXT_LENGTH = 200;
+/**
+ * Longer strings are not interface labels. The frontend's filter
+ * (`missingKey`) drops them already; this guards the table against a client
+ * that does not.
+ */
+const MAX_TEXT_LENGTH = MAX_STRING_LENGTH;
 /** Upper bound per language, so the collection cannot grow forever. */
 const MAX_ROWS = 5000;
 
@@ -83,12 +88,20 @@ export const rpcContract = defineRpcContract({
       .object({ saved: z.boolean(), conflict: z.boolean().optional(), error: z.string().optional() })
       .strict(),
   },
-  /** The most frequent untranslated strings, of one language or of all. */
+  /**
+   * The most frequent untranslated strings, of one language or of all, and
+   * how many there are in total (`rows` stops at `limit`).
+   */
   listMissing: {
     input: z
       .object({ locale: locale.optional(), limit: z.number().int().min(1).max(500) })
       .strict(),
-    output: z.object({ rows: z.array(missingRow) }).strict(),
+    output: z.object({ rows: z.array(missingRow), total: z.number().int() }).strict(),
+  },
+  /** Turns the setting `collectMissing` on or off from the settings section. */
+  setCollecting: {
+    input: z.object({ collecting: z.boolean() }).strict(),
+    output: z.object({ saved: z.boolean(), error: z.string().optional() }).strict(),
   },
   clearMissing: {
     input: z.object({ locale: locale.optional() }).strict().nullable(),
@@ -230,18 +243,29 @@ export default async function plugin(bb: BbPluginApi) {
   const readUserDictionary = async (): Promise<string> =>
     (await userDictionarySetting?.get())?.userDictionary ?? "";
 
-  /** bb 0.39 has no `experimental_set`; its SDK writes plugin settings. */
-  const writeUserDictionary = async (text: string): Promise<string | null> => {
-    if (userDictionarySetting === null) return "this bb does not support the setting; update bb";
-    if (typeof userDictionarySetting.experimental_set === "function") {
-      await userDictionarySetting.experimental_set({ userDictionary: text });
+  /**
+   * Writes plugin settings through `handle` (one `define`'s settings); bb 0.39
+   * has no `experimental_set`, its SDK writes plugin settings. Returns why it
+   * could not, or `null`.
+   */
+  const writeSettings = async (
+    handle: { experimental_set?: (values: never) => Promise<unknown> },
+    values: Record<string, string | boolean>,
+  ): Promise<string | null> => {
+    if (typeof handle.experimental_set === "function") {
+      await handle.experimental_set(values as never);
       return null;
     }
     if (typeof bb.sdk?.plugins?.updateSettings === "function") {
-      await bb.sdk.plugins.updateSettings({ pluginId: bb.pluginId, values: { userDictionary: text } });
+      await bb.sdk.plugins.updateSettings({ pluginId: bb.pluginId, values });
       return null;
     }
-    return "this bb cannot save plugin settings from a plugin; use bb plugin config i18n set userDictionary";
+    return `this bb cannot save plugin settings from a plugin; use bb plugin config i18n set ${Object.keys(values).join(" ")}`;
+  };
+
+  const writeUserDictionary = async (text: string): Promise<string | null> => {
+    if (userDictionarySetting === null) return "this bb does not support the setting; update bb";
+    return writeSettings(userDictionarySetting, { userDictionary: text });
   };
 
   let savingUserDictionary: Promise<void> = Promise.resolve();
@@ -289,7 +313,15 @@ export default async function plugin(bb: BbPluginApi) {
       return run;
     },
     listMissing({ locale: code, limit }) {
-      return { rows: top(code, limit) };
+      return { rows: top(code, limit), total: total(code) };
+    },
+    async setCollecting({ collecting }) {
+      try {
+        const error = await writeSettings(settings, { collectMissing: collecting });
+        return error === null ? { saved: true } : { saved: false, error };
+      } catch (error) {
+        return { saved: false, error: error instanceof Error ? error.message : String(error) };
+      }
     },
     clearMissing(input) {
       return { removed: clear(input?.locale) };

@@ -2,6 +2,7 @@ import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
 import { describe, expect, it } from "vitest";
 
 import plugin from "./server.js";
+import { MAX_STRING_LENGTH } from "./src/translate.js";
 
 async function load(settings: Record<string, boolean | string> = {}) {
   const host = createFakePluginHost({ pluginId: "i18n", settings });
@@ -79,13 +80,34 @@ describe("collection of untranslated strings", () => {
     const { harness } = await load({ collectMissing: true });
     await harness.behavior.callRpc("reportMissing", {
       locale: "ru",
-      strings: ["  Merge   base ", "   ", "x".repeat(201)],
+      strings: ["  Merge   base ", "   ", "x".repeat(MAX_STRING_LENGTH + 1), "y".repeat(MAX_STRING_LENGTH)],
     });
 
     const { rows } = (await harness.behavior.callRpc("listMissing", {
       limit: 10,
     })) as { rows: Row[] };
-    expect(rows.map((row) => row.text)).toEqual(["Merge base"]);
+    // The same ceiling as the frontend's filter.
+    expect(rows.map((row) => row.text).sort()).toEqual(["Merge base", "y".repeat(MAX_STRING_LENGTH)]);
+  });
+
+  it("says how many strings there are beyond the limit", async () => {
+    const { harness } = await load({ collectMissing: true });
+    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["A b", "C d", "E f"] });
+    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["G h"] });
+    expect(await harness.behavior.callRpc("listMissing", { locale: "ru", limit: 2 })).toMatchObject({ total: 3 });
+    expect(await harness.behavior.callRpc("listMissing", { limit: 1 })).toMatchObject({ total: 4 });
+  });
+
+  it("is switched on and off from the settings section", async () => {
+    const { harness } = await load();
+    expect(await harness.behavior.callRpc("setCollecting", { collecting: true })).toEqual({ saved: true });
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({ collecting: true });
+    expect(await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Merge base"] })).toEqual({
+      accepted: 1,
+      collecting: true,
+    });
+    expect(await harness.behavior.callRpc("setCollecting", { collecting: false })).toEqual({ saved: true });
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({ collecting: false, missingCount: 1 });
   });
 
   it("clears one language or everything", async () => {
