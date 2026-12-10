@@ -121,10 +121,14 @@ const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 interface RowState {
   readonly written: readonly Text[];
   readonly fixed: readonly Text[];
+  /** The element the row was found in: a change of its children re-checks the row. */
+  readonly container: Element;
 }
 
 /** The pieces of one element, as `RowRules.match` reads them. */
 interface RowPieces {
+  /** The element the pieces were read from. */
+  readonly container: Element;
   readonly nodes: readonly Text[];
   readonly pieces: readonly RowPiece[];
   /** The whitespace-only text nodes before each piece (after the one before it). */
@@ -232,6 +236,10 @@ export class Translator {
   private readonly touchedText = new Set<Text>();
   /** The row each piece of a translated row belongs to; replaced on revert. */
   private rowOf = new WeakMap<Text, RowState>();
+  /** The rows found in an element; replaced on revert. */
+  private rowsIn = new WeakMap<Element, Set<RowState>>();
+  /** Rows whose element got or lost a node since the last flush. */
+  private staleRows = new Set<RowState>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -321,9 +329,11 @@ export class Translator {
           this.queue.add(record.target);
         } else {
           for (const added of record.addedNodes) this.queue.add(added);
+          // A piece replaced, added or removed: the row is read again.
+          this.markRowsAround(record.target);
         }
       }
-      if (this.queue.size > 0) this.scheduleFlush();
+      if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
     });
     this.observer.observe(this.root, {
       subtree: true,
@@ -354,7 +364,12 @@ export class Translator {
     this.cancelFlush();
     const queued = this.queue;
     this.queue = new Set();
+    const stale = this.staleRows;
+    this.staleRows = new Set();
     try {
+      // First the rows whose element changed, so that a new piece joins
+      // its row instead of being translated alone.
+      for (const row of stale) this.dissolveRow(row, null);
       for (const node of queued) {
         if (!node.isConnected) continue;
         this.translateSubtree(node);
@@ -558,11 +573,21 @@ export class Translator {
     if (rows === null || english.length > ROW_TEXT_LIMIT) return false;
     if (!rows.triggers(normalizeKey(english))) return false;
     let container = node.parentElement;
+    let smaller: Element | null = null;
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
       const found = this.rowPieces(container, node);
       if (found === null) return false;
       const match = rows.match(found.pieces, found.at);
-      if (match !== null) return this.applyRow(found, match);
+      if (match !== null) {
+        // The words of a sentence lie together. When the smaller element
+        // already held every translated piece, the row's value would come
+        // from outside it (a button next to a paragraph): no row.
+        if (smaller !== null && this.translatedMembers(found, match).every((member) => smaller!.contains(member))) {
+          return false;
+        }
+        return this.applyRow(found, match);
+      }
+      smaller = container;
       container = container === this.root ? null : container.parentElement;
     }
     return false;
@@ -589,7 +614,8 @@ export class Translator {
       if (parent === null || parent.closest(INVISIBLE) !== null) continue;
       const english = this.englishOf(text);
       if (english.trim().length === 0) {
-        pending.push(text);
+        // Whitespace in a protected area is never emptied.
+        if (!this.lockedPiece(text, parent, null)) pending.push(text);
         continue;
       }
       if (pieces.length === ROW_PIECES) return null;
@@ -598,9 +624,31 @@ export class Translator {
       nodes.push(text);
       spaces.push(pending);
       pending = [];
-      pieces.push({ text: key, locked: this.lockedPiece(text, parent, key) });
+      pieces.push({ text: key, raw: english.trim(), locked: this.lockedPiece(text, parent, key) });
     }
-    return at < 0 ? null : { nodes, pieces, spaces, at };
+    return at < 0 ? null : { container, nodes, pieces, spaces, at };
+  }
+
+  /** The pieces of a match that get a translated slot. */
+  private translatedMembers(found: RowPieces, match: RowMatch): Text[] {
+    return found.nodes
+      .slice(match.start, match.start + match.texts.length)
+      .filter((_, index) => match.texts[index] !== null);
+  }
+
+  /**
+   * Remembers the rows found in `target` or an element around it as stale:
+   * the next flush takes them apart and reads them again.
+   */
+  private markRowsAround(target: Node): void {
+    if (this.rows === null) return;
+    let element: Element | null = target.nodeType === Node.ELEMENT_NODE ? (target as Element) : target.parentElement;
+    while (element !== null) {
+      const rows = this.rowsIn.get(element);
+      if (rows !== undefined) for (const row of rows) this.staleRows.add(row);
+      if (element === this.root) break;
+      element = element.parentElement;
+    }
   }
 
   /**
@@ -657,7 +705,13 @@ export class Translator {
       }
     }
 
-    const state: RowState = { written: writes.map(([member]) => member), fixed };
+    const state: RowState = { written: writes.map(([member]) => member), fixed, container: found.container };
+    let inContainer = this.rowsIn.get(found.container);
+    if (inContainer === undefined) {
+      inContainer = new Set();
+      this.rowsIn.set(found.container, inContainer);
+    }
+    inContainer.add(state);
     for (const member of fixed) {
       // A value the plugin translated on its own ("Read" as a tool name)
       // gets its English back.
@@ -682,12 +736,21 @@ export class Translator {
    */
   private breakRow(node: Text): void {
     const row = this.rowOf.get(node);
-    if (row === undefined) return;
+    if (row !== undefined) this.dissolveRow(row, node);
+  }
+
+  /**
+   * Takes `row` apart: its pieces that still show it get their English back,
+   * and those still on the page are translated again, on their own or as a
+   * row anew. `except` is left to the caller.
+   */
+  private dissolveRow(row: RowState, except: Text | null): void {
+    this.rowsIn.get(row.container)?.delete(row);
     const again: Text[] = [];
     for (const member of [...row.written, ...row.fixed]) {
       if (this.rowOf.get(member) !== row) continue;
       this.rowOf.delete(member);
-      if (member === node) continue;
+      if (member === except) continue;
       if (this.writtenText.get(member) === member.data) this.restoreText(member);
       if (member.isConnected) again.push(member);
     }
@@ -943,6 +1006,8 @@ export class Translator {
     for (const node of this.touchedText) this.restoreText(node);
     this.touchedText.clear();
     this.rowOf = new WeakMap();
+    this.rowsIn = new WeakMap();
+    this.staleRows = new Set();
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
   }

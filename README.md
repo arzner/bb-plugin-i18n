@@ -665,29 +665,38 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   writes markup, and a marker never reaches the screen (a slot containing
   `__BB` is rejected).
 - A row needs two slots or more and one literal English piece; placeholders
-  must exist in `en`, unknown fields, duplicates and empty translations
-  fail.
+  must exist in `en`. Unknown fields, duplicates, empty translations and a
+  plural form that leaves every piece empty fail.
 - A row is matched on consecutive pieces of one small element: the
   piece's own element or one of the two above it, the smallest that holds
   the whole row. An element with more than 16 pieces or 64 text nodes (a
-  list, a whole page) is not searched. The most specific entry wins over a shorter one and over the
-  exact keys of the pieces; a piece already in another translated row is
-  never taken. A piece in a [protected area](#what-is-never-translated), under
-  `translate="no"` or a plugin name can only be a fixed slot: user content
-  is never rewritten. A fixed piece the plugin had already translated
-  alone gets its English back.
+  list, a whole page) is not searched, and when a smaller element already
+  holds all the translated pieces, a value from outside it (a button next
+  to a paragraph) never completes the row. The most specific entry wins
+  over a shorter one and over the exact keys of the pieces; a piece
+  already in another translated row is never taken. A piece in a
+  [protected area](#what-is-never-translated), under `translate="no"` or a
+  plugin name can only be a fixed slot, and whitespace there is never
+  emptied: user content is never rewritten. A fixed piece the plugin had
+  already translated alone gets its English back. A value a placeholder
+  takes over keeps bb's spelling, spaces included.
 - When bb changes a piece of a translated row (the row turns into "Running
-  ls"), the row dissolves: its pieces get their English back and are
-  translated again, alone or as another row. Each piece keeps the English
-  bb last wrote, so turning translation off restores exactly that.
+  ls"), or adds, removes or replaces a node in the row's element, the row
+  dissolves: its pieces get their English back and are translated again,
+  alone or as the row anew. Each piece keeps the English bb last wrote, so
+  turning translation off restores exactly that.
 - A user translation of a literal piece ([your own
-  translations](#your-own-translations)) drops the rows that contain it, so
-  the user's wording wins.
+  translations](#your-own-translations)) drops the rows that contain it,
+  and one of a placeholder piece ("files in src") keeps that label out of
+  any row, so the user's wording wins.
 
 Times are not part of a row: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch
 is on "auto". Templates translate only the word around them ("Today,
-8:40 PM" → «Сегодня, 8:40 PM», «今天 20:40» in a Chinese browser), the same
+8:40 PM" → «Сегодня, 8:40 PM», «今天 20:40» in a Chinese browser), for the
+formats of every browser locale a language serves ("8:40 p. m." in Latin
+American Spanish, 下午8:40 in Singapore Chinese; a test runs them through
+`Intl`), the same
 way as the relative times of `patterns.json` keep bb's numbers. Reformatting
 the time would disagree with every other date bb shows.
 
@@ -982,8 +991,9 @@ section.
 - A [row entry](#sentences-split-into-pieces) can only fill the pieces bb
   rendered: it cannot add a space (a slot boundary without one in bb stays
   glued) and cannot remove the CSS gap between the pieces of a one-line
-  timeline row (Chinese and Japanese rows show a 4 px gap there). A fixed
-  piece that bb adds after the row was translated is not checked again. The
+  timeline row (Chinese and Japanese rows show a 4 px gap there). A row
+  whose value bb renders after its words, in a later update, is not
+  found: only a new translated piece looks for its row. The
   hover hint (`title`) of a timeline row is bb's whole English sentence in
   one string; rows do not translate it.
 - The translation lives in the DOM, so on a window reload it disappears for a

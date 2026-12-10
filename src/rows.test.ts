@@ -33,6 +33,7 @@ const LISTED: RowEntry = {
   en: `${A}Listed ${B}files in {name}`,
   text: `${A}Hat ${B}Dateien in {name} aufgelistet`,
 };
+const LISTED_RU: RowEntry = { en: `${A}Listed ${B}files in {name}`, text: `${A}Выведены ${B}файлы в {name}` };
 
 const piece = (text: string | null, locked = false): RowPiece => ({ text, locked });
 const pieces = (...texts: string[]) => texts.map((text) => piece(text));
@@ -138,6 +139,12 @@ describe("compileRowEntry", () => {
     expect(compile(APPROVAL.en, `Вот: ${A}Ожидание ${B}на запуск ${FC}`)).toThrow(/translation form 1/);
   });
 
+  it("rejects a form that leaves every piece empty, but not one empty piece (#118 review)", () => {
+    expect(compile(CHILDREN.en, `${A}${B}${C}`)).toThrow(/leaves every piece empty/);
+    expect(compile(APPROVAL.en, `${A}${B}${FC}`)).toThrow(/leaves every piece empty/);
+    expect(compile(APPROVAL.en, `${A}実行の承認を待っています：${B}${FC}`, "ja")).not.toThrow();
+  });
+
   it("needs the spellings of an entry to have the same markers and placeholders", () => {
     expect(compile(`${A}Its ${B}{n} child thread|${A}Its ${FB}`, `${A}x ${B}{n}`)).toThrow();
   });
@@ -167,6 +174,20 @@ describe("compileRows and match", () => {
         spaces: [true, true],
       });
     }
+  });
+
+  it("takes a value from bb's text as written, matching on the normalized text (#118 review)", () => {
+    const listed = compileRows("ru", [LISTED_RU])!;
+    const found = listed.match([{ text: "Listed", locked: false }, { text: "files in ./a b", raw: "files in ./a  b", locked: false }], 0);
+    expect(found?.texts).toEqual(["Выведены", "файлы в ./a  b"]);
+    const plain = listed.match([{ text: "Listed", locked: false }, { text: "files in ./a b", locked: false }], 0);
+    expect(plain?.texts).toEqual(["Выведены", "файлы в ./a b"]);
+  });
+
+  it("leaves a piece the user translates as a whole to the user (#118 review)", () => {
+    const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
+    expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();
+    expect(mine.match(pieces("Listed", "files in lib"), 0)?.texts).toEqual(["Выведены", "файлы в lib"]);
   });
 
   it("finds the row among pieces before and after it", () => {

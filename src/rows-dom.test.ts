@@ -131,6 +131,21 @@ describe("a timeline row", () => {
     expect(row.textContent).toBe("Ожидание одобрения на использование Read");
   });
 
+  it("keeps a value as bb wrote it, spaces and all (#118 review)", () => {
+    const row = timelineRow("Listed", "files in ./a  b");
+    start();
+    expect(row.textContent).toBe("Выведены файлы в ./a  b");
+  });
+
+  it("leaves a placeholder piece the user translates to the user's entry (#118 review)", () => {
+    const row = timelineRow("Listed", "files in src");
+    start({
+      dictionary: { ...DICT, "files in src": "файлы в src (мой)" },
+      rows: compileRows("ru", ENTRIES, { overridden: { "files in src": "файлы в src (мой)" } }),
+    });
+    expect(row.textContent).toBe("В списке файлы в src (мой)");
+  });
+
   it("leaves a row without an entry to the pieces' own keys", () => {
     const row = timelineRow("Waiting for approval", "to edit", "notes.md");
     start();
@@ -244,6 +259,36 @@ describe("what a row never touches", () => {
     expect(row.textContent).toBe("Ожидание одобрения на запуск ls");
   });
 
+  it("whitespace in a protected element between two pieces (#118 review)", () => {
+    const row = document.createElement("span");
+    const first = document.createElement("span");
+    first.textContent = "Waiting for approval";
+    const code = document.createElement("code");
+    code.textContent = "   ";
+    const second = document.createElement("span");
+    second.textContent = "to run";
+    const third = document.createElement("span");
+    third.textContent = "ls";
+    row.append(first, code, second, " ", third);
+    root.append(row);
+    start({ rows: compileRows("zh-CN", ZH) });
+    expect(code.textContent).toBe("   ");
+    expect(row.textContent).toBe("正在等待批准   以运行 ls");
+  });
+
+  it("a button next to a paragraph that holds the row's words (#118 review)", () => {
+    const box = document.createElement("div");
+    const p = document.createElement("p");
+    p.append("Waiting for approval", " ", "to run");
+    const button = document.createElement("button");
+    button.textContent = "Read";
+    box.append(p, button);
+    root.append(box);
+    start();
+    expect(button.textContent).toBe("Читать");
+    expect(p.textContent).toBe("Ожидание одобрения (отдельно) to run");
+  });
+
   it("text that only looks like a row elsewhere on the page", () => {
     root.innerHTML = `<ul>${Array.from({ length: 20 }, (_, index) => `<li>item ${index}</li>`).join("")}<li>Listed</li><li>files in .</li></ul>`;
     start();
@@ -317,6 +362,50 @@ describe("restoring and bb's later changes", () => {
     row.children[2]!.firstChild!.textContent = "Read";
     await settle(tr);
     expect(row.textContent).toBe("Ожидание одобрения на запуск Read");
+  });
+
+  it("takes in a fixed piece that bb renders as a new node (#118 review)", async () => {
+    const row = timelineRow("Waiting for approval", "to use", "Bash");
+    const tr = start();
+    expect(row.textContent).toBe("Ожидание одобрения на использование Bash");
+    // React replaces the text node of the tool with a new one.
+    row.children[2]!.replaceChildren(document.createTextNode("Read"));
+    await settle(tr);
+    expect(row.textContent).toBe("Ожидание одобрения на использование Read");
+    tr.stop();
+    expect(row.textContent).toBe("Waiting for approval to use Read");
+  });
+
+  it("follows a count that bb renders as a new node (#118 review)", async () => {
+    const p = deleteDescription("3 child threads");
+    const tr = start();
+    expect(p.textContent).toContain("Его 3 дочерних треда тоже будут удалены.");
+    p.querySelector("span")!.replaceChildren(document.createTextNode("5 child threads"));
+    await settle(tr);
+    expect(p.textContent).toContain("Его 5 дочерних тредов тоже будут удалены.");
+    tr.stop();
+    expect(p.textContent).toBe("Its 5 child threads will be deleted too. This action cannot be undone.");
+  });
+
+  it("gives the other pieces back when bb removes a piece", async () => {
+    const row = timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    row.children[1]!.remove();
+    await settle(tr);
+    expect(row.textContent).toBe("Ожидание одобрения (отдельно)  ls");
+  });
+
+  it("reads a row again when bb adds a node to it, and keeps it when it still matches", async () => {
+    const row = timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    row.append(" ");
+    const span = document.createElement("span");
+    span.textContent = "2m";
+    row.append(span);
+    await settle(tr);
+    expect(row.textContent).toBe("Ожидание одобрения на запуск ls 2m");
+    tr.stop();
+    expect(row.textContent).toBe("Waiting for approval to run ls 2m");
   });
 
   it("switches language in place", () => {

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 52 |
+| templates | 54 |
 | sentences translated as one unit | 14 |
 | window titles | 15 |
 
@@ -128,6 +128,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Today, `{n}`:`{n2}` | 今天 `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | 今天 `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | 今天 `{n}`:`{n2}` PM |
+| Today, 上午`{n}`:`{n2}` | 今天 上午`{n}`:`{n2}` |
+| Today, 下午`{n}`:`{n2}` | 今天 下午`{n}`:`{n2}` |
 
 ## Sentences translated as one unit
 

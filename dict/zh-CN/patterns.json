@@ -50,5 +50,7 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "zh-CN": "权限：写入 {n} 个路径" },
   { "en": "Today, {n}:{n2}", "zh-CN": "今天 {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "zh-CN": "今天 {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "zh-CN": "今天 {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "zh-CN": "今天 {n}:{n2} PM" },
+  { "en": "Today, 上午{n}:{n2}", "zh-CN": "今天 上午{n}:{n2}" },
+  { "en": "Today, 下午{n}:{n2}", "zh-CN": "今天 下午{n}:{n2}" }
 ]

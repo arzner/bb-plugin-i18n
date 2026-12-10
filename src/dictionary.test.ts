@@ -462,4 +462,41 @@ describe("approval cards and times on thread screens (#14)", () => {
       expect(translateValue(DICTIONARIES[key], "Today, fix the build", matcher)).toBeNull();
     });
   }
+
+  /**
+   * bb writes the time with toLocaleTimeString(undefined, { hour: "numeric",
+   * minute: "2-digit" }): in the browser's locale. Each language takes the
+   * formats of the browser tags it serves, with English for a language the
+   * user picked by hand.
+   */
+  const BROWSER_TAGS: Record<string, readonly string[]> = {
+    ru: ["ru", "ru-RU", "ru-UA", "ru-KZ"],
+    uk: ["uk", "uk-UA"],
+    de: ["de", "de-DE", "de-AT", "de-CH"],
+    es: ["es", "es-ES", "es-MX", "es-419", "es-US", "es-AR", "es-CO", "es-CL", "es-PE", "es-VE", "es-PR", "es-DO"],
+    "pt-BR": ["pt", "pt-BR"],
+    ja: ["ja", "ja-JP"],
+    ko: ["ko", "ko-KR"],
+    "zh-CN": ["zh", "zh-CN", "zh-SG", "zh-MY", "zh-Hans"],
+    "zh-TW": ["zh-TW", "zh-HK", "zh-MO", "zh-Hant"],
+  };
+
+  it("has browser tags for every language of the registry", () => {
+    expect(Object.keys(BROWSER_TAGS).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, tags] of Object.entries(BROWSER_TAGS)) {
+    it(`translates "Today" before the times of ${locale} browsers and keeps the time`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      for (const tag of [...tags, "en-US", "en-GB"]) {
+        for (const hour of [0, 8, 12, 20]) {
+          const time = new Date(2026, 11, 10, hour, 5).toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" });
+          const translated = translateValue(DICTIONARIES[key], `Today, ${time}`, matcher);
+          expect(translated, `${tag}: Today, ${time}`).not.toBeNull();
+          expect(normalizeKey(translated!).endsWith(normalizeKey(time)), `${tag}: ${translated}`).toBe(true);
+        }
+      }
+    });
+  }
 });

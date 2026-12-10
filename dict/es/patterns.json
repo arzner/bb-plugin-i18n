@@ -52,5 +52,9 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "es": "Permiso: escribir {n} ruta|Permiso: escribir {n} rutas|Permiso: escribir {n} rutas" },
   { "en": "Today, {n}:{n2}", "es": "Hoy, {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "es": "Hoy, {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "es": "Hoy, {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "es": "Hoy, {n}:{n2} PM" },
+  { "en": "Today, {n}:{n2} a.m.", "es": "Hoy, {n}:{n2} a.m." },
+  { "en": "Today, {n}:{n2} p.m.", "es": "Hoy, {n}:{n2} p.m." },
+  { "en": "Today, {n}:{n2} a. m.", "es": "Hoy, {n}:{n2} a. m." },
+  { "en": "Today, {n}:{n2} p. m.", "es": "Hoy, {n}:{n2} p. m." }
 ]

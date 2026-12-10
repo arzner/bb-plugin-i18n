@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 34 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 54 |
+| templates | 58 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 14 |
 | window titles | 14 |
@@ -136,6 +136,10 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Hoy, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Hoy, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Hoy, `{n}`:`{n2}` PM |
+| Today, `{n}`:`{n2}` a.m. | Hoy, `{n}`:`{n2}` a.m. |
+| Today, `{n}`:`{n2}` p.m. | Hoy, `{n}`:`{n2}` p.m. |
+| Today, `{n}`:`{n2}` a. m. | Hoy, `{n}`:`{n2}` a. m. |
+| Today, `{n}`:`{n2}` p. m. | Hoy, `{n}`:`{n2}` p. m. |
 
 ## Context-dependent translations
 

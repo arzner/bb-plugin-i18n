@@ -26,7 +26,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Approval cards: "Allow network connection to …?", "Tool: …",
   "Permission: Read/Write N paths" and "Permission: Network access" are
   translated. "Today, 8:40 PM" translates "Today" and keeps bb's time as bb
-  formats it for the browser's locale.
+  formats it for the browser's locale, in the formats of every browser
+  locale a language serves (24-hour, "8:40 p. m.", 下午8:40, 오후 8:40).
+- A row is read again when bb adds, removes or replaces a node in it, takes
+  no value from outside the element that holds its words, never empties
+  whitespace in a protected element, keeps a value's spaces as bb wrote
+  them, and gives way to the user's own entry for one of its labels.
 - The review sheets list the row entries under "Sentences translated as one
   unit", and the live check counts a translated row piece as translated.
 

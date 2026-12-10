@@ -3912,6 +3912,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Today, {n}:{n2}", text: "Hoy, {n}:{n2}" },
   { en: "Today, {n}:{n2} AM", text: "Hoy, {n}:{n2} AM" },
   { en: "Today, {n}:{n2} PM", text: "Hoy, {n}:{n2} PM" },
+  { en: "Today, {n}:{n2} a.m.", text: "Hoy, {n}:{n2} a.m." },
+  { en: "Today, {n}:{n2} p.m.", text: "Hoy, {n}:{n2} p.m." },
+  { en: "Today, {n}:{n2} a. m.", text: "Hoy, {n}:{n2} a. m." },
+  { en: "Today, {n}:{n2} p. m.", text: "Hoy, {n}:{n2} p. m." },
 ];
 
 export const context: readonly ContextEntry[] = [

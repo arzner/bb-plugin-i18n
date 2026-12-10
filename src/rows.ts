@@ -67,6 +67,12 @@ export interface RowPiece {
    */
   readonly text: string | null;
   /**
+   * bb's English as written, without the whitespace at its edges: a value
+   * a placeholder takes over is read from it, so "./a  b" keeps its two
+   * spaces. Matching uses `text`; without `raw` the values come from it.
+   */
+  readonly raw?: string;
+  /**
    * In a protected subtree, under `translate="no"`, or a plugin name: only a
    * fixed slot may take it.
    */
@@ -201,6 +207,8 @@ interface CompiledSlot {
   readonly literal: string | null;
   /** The English of a translated slot with placeholders, anchored. */
   readonly regex: RegExp | null;
+  /** The same over bb's text as written: any whitespace where `regex` has a space. */
+  readonly rawRegex: RegExp | null;
   /** Longest literal piece of a slot with placeholders: a cheap `includes` first. */
   readonly hint: string;
   /** Placeholder names of the slot, in order. */
@@ -226,7 +234,7 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   const text = normalizeKey(slot.raw);
   if (slot.kind === "FIXED") {
     if (text.length > 0) throw new Error(`${where}: fixed slot ${slot.letter} must be empty, has "${text}"`);
-    return { kind: "FIXED", literal: null, regex: null, hint: "", names: [], length: 0 };
+    return { kind: "FIXED", literal: null, regex: null, rawRegex: null, hint: "", names: [], length: 0 };
   }
   if (text.length === 0) throw new Error(`${where}: slot ${slot.letter} has no English text`);
   if (text.length > MAX_SLOT_LENGTH) {
@@ -234,6 +242,8 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   }
   const names: string[] = [];
   let source = "^";
+  let rawSource = "^";
+  const loose = (literal: string) => escapeRegExp(literal).replace(/ /g, "\\s+");
   let hint = "";
   let last = 0;
   for (const match of text.matchAll(PLACEHOLDER)) {
@@ -249,15 +259,27 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
     const literal = text.slice(last, match.index);
     if (literal.trim().length > hint.length) hint = literal.trim();
     source += escapeRegExp(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
+    rawSource += loose(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
     names.push(name);
     last = match.index + match[0].length;
   }
   const length = text.replace(PLACEHOLDER, "").length;
-  if (names.length === 0) return { kind: "NODE", literal: text, regex: null, hint: "", names, length };
+  if (names.length === 0) {
+    return { kind: "NODE", literal: text, regex: null, rawRegex: null, hint: "", names, length };
+  }
   const tail = text.slice(last);
   if (tail.trim().length > hint.length) hint = tail.trim();
   source += `${escapeRegExp(tail)}$`;
-  return { kind: "NODE", literal: null, regex: new RegExp(source), hint, names, length };
+  rawSource += `${loose(tail)}$`;
+  return {
+    kind: "NODE",
+    literal: null,
+    regex: new RegExp(source),
+    rawRegex: new RegExp(rawSource),
+    hint,
+    names,
+    length,
+  };
 }
 
 /**
@@ -307,6 +329,11 @@ function compileAlternative(
       for (const name of placeholdersOf(text)) {
         if (!seen.has(name)) throw new Error(`${where}: the translation uses {${name}}, which English lacks`);
       }
+    }
+    // One piece may stay empty; a form that empties them all would make the
+    // sentence vanish.
+    if (texts.every((text, slot) => slots[slot]!.kind === "FIXED" || text.length === 0)) {
+      throw new Error(`${where}: translation form ${index + 1} leaves every piece empty`);
     }
     return texts;
   });
@@ -370,6 +397,9 @@ export function compileRows(
   entries: readonly RowEntry[],
   { overridden, onInvalid = () => {} }: CompileRowsOptions = {},
 ): RowRules | null {
+  /** Whether the user's own entries translate this English text. */
+  const userTranslates = (text: string) =>
+    overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, text);
   const alternatives: CompiledAlternative[] = [];
   for (const entry of entries) {
     let compiled: CompiledAlternative[];
@@ -379,10 +409,7 @@ export function compileRows(
       onInvalid(error instanceof Error ? error : new Error(String(error)), entry);
       continue;
     }
-    const mine = (slot: CompiledSlot) =>
-      slot.literal !== null &&
-      overridden !== undefined &&
-      Object.prototype.hasOwnProperty.call(overridden, slot.literal);
+    const mine = (slot: CompiledSlot) => slot.literal !== null && userTranslates(slot.literal);
     if (compiled.some((alternative) => alternative.slots.some(mine))) continue;
     alternatives.push(...compiled);
   }
@@ -435,7 +462,11 @@ export function compileRows(
       if (!piece.text.includes(slot.hint)) return null;
       const found = slot.regex!.exec(piece.text);
       if (found === null) return null;
-      slot.names.forEach((name, position) => values.set(name, found[position + 1]!));
+      // The user's own entry for this very label wins over the row.
+      if (userTranslates(piece.text)) return null;
+      // Values come from bb's text as written: a path keeps its spaces.
+      const raw = piece.raw === undefined ? null : slot.rawRegex!.exec(piece.raw);
+      slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
     }
     const form = formOf(alternative, values);
     const texts = alternative.forms[form]!.map((text, index) =>
