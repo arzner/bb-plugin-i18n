@@ -281,7 +281,10 @@ export default async function plugin(bb: BbPluginApi) {
       },
     },
     {
-      onChange: () => bb.realtime.publish(PLUGIN_NAMES_CHANNEL, {}),
+      // Without realtime (an older bb) windows read the names on focus.
+      onChange: () => {
+        if (typeof bb.realtime?.publish === "function") bb.realtime.publish(PLUGIN_NAMES_CHANNEL, {});
+      },
       onError: (message) => bb.log.warn(`plugin names: ${message}`),
     },
   );

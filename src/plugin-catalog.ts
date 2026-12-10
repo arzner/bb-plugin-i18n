@@ -227,7 +227,14 @@ export class PluginNameCatalog {
     this.loadedAt = (this.options.now ?? Date.now)();
     if (serialized === this.serialized) return;
     this.serialized = serialized;
-    if (!first) this.options.onChange?.();
+    if (first) return;
+    // A failed announcement must not fail the read: the names are current,
+    // and windows still read them on focus.
+    try {
+      this.options.onChange?.();
+    } catch (error) {
+      this.options.onError?.(`announcing the change: ${reason(error)}`);
+    }
   }
 }
 

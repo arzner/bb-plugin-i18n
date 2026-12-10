@@ -214,6 +214,22 @@ describe("the catalog of names", () => {
     expect((await catalog.names()).map(({ name }) => name)).toEqual([label]);
   });
 
+  it("keeps a changed list when announcing it fails, and says so", async () => {
+    const source = fakeSource();
+    const errors: string[] = [];
+    const catalog = new PluginNameCatalog(source, {
+      onChange: () => {
+        throw new Error("no realtime");
+      },
+      onError: (message) => errors.push(message),
+    });
+    await catalog.names();
+    source.catalog = [plugin];
+    await expect(catalog.refresh()).resolves.toBeUndefined();
+    expect((await catalog.names()).map(({ name }) => name)).toEqual([label]);
+    expect(errors).toEqual(["announcing the change: no realtime"]);
+  });
+
   it("reads again when the list is too old", async () => {
     const source = fakeSource();
     let now = 0;
