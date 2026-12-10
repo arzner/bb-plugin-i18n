@@ -676,9 +676,6 @@
 | Explore plugin workshop | 探索插件工坊 |  | `src/bb-0.51-02.json` |
 | Explore project threads | 浏览项目对话 |  | `src/bb-0.51-02.json` |
 | Explored | 已探索 |  | `src/bb-0.51-02.json` |
-| Explored 14 commits | 已探索 14 个提交 |  | `src/bb-0.51-02.json` |
-| Explored 3 files | 已探索 3 个文件 |  | `src/bb-0.51-02.json` |
-| Explored 4 files | 已探索 4 个文件 |  | `src/bb-0.51-02.json` |
 | Exploring | 正在探索 |  | `src/bb-0.51-02.json` |
 | Expo push relay URL | Expo 推送中继 URL | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Exporting server data | 正在导出服务器数据 | index (text) | `src/bb-0.51-06.json` |
@@ -1006,5 +1003,8 @@
 | Fork triage into a new bb skill | 将 triage 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Fork wayfinder into a new bb skill | 将 wayfinder 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Fork wizard into a new bb skill | 将 wizard 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
+| Forked from | 分叉自 | thread-detail (verb) | `src/bb-0.51-13.json` |
+| Forked from … | 分叉自 … |  | `src/bb-0.51-02.json` |
+| Forks | 分叉 | ThreadInfoEntries (label) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

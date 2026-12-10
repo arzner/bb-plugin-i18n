@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3842 |
+| translated | 3844 |
 | kept in English on purpose | 55 |
 | same as English | 34 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 58 |
+| templates | 64 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 14 |
+| sentences translated as one unit | 28 |
 | window titles | 14 |
 
 ## Strings
@@ -67,9 +67,9 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send to main thread |
-| [4](strings-04.md) | Send voice input | → rendering first cut |
+| [2](strings-02.md) | Disable 1M context | New bb skill |
+| [3](strings-03.md) | New branch | Send test notification |
+| [4](strings-04.md) | Send time removed | → rendering first cut |
 
 ## Templates
 
@@ -140,6 +140,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` p.m. | Hoy, `{n}`:`{n2}` p.m. |
 | Today, `{n}`:`{n2}` a. m. | Hoy, `{n}`:`{n2}` a. m. |
 | Today, `{n}`:`{n2}` p. m. | Hoy, `{n}`:`{n2}` p. m. |
+| Explored `{n}` file<br>Explored `{n}` files | **1:** Explorado: `{n}` archivo<br>**1000000, 0, 2, 3:** Explorado: `{n}` archivos |
+| Explored `{n}` search<br>Explored `{n}` searches | **1:** Explorado: `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorado: `{n}` búsquedas |
+| Explored `{n}` list<br>Explored `{n}` lists | **1:** Explorado: `{n}` lista<br>**1000000, 0, 2, 3:** Explorado: `{n}` listas |
+| Exploring `{n}` file<br>Exploring `{n}` files | **1:** Explorando `{n}` archivo<br>**1000000, 0, 2, 3:** Explorando `{n}` archivos |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **1:** Explorando `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorando `{n}` búsquedas |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **1:** Explorando `{n}` lista<br>**1000000, 0, 2, 3:** Explorando `{n}` listas |
 
 ## Context-dependent translations
 
@@ -178,6 +184,20 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1:** Esperando │ aprobación para `{n}` comando<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` comandos | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1:** Esperando │ aprobación para `{n}` cambio de archivo<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` cambios de archivos | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1:** Esperando │ aprobación para `{n}` herramienta<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` herramientas | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | Se buscó │ «`{name}`» en `{name2}` | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | Se buscó │ «`{name}`» | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | Se buscó │ en `{name}` | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | Se buscó │ en los archivos | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | Buscando │ «`{name}`» en `{name2}` | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | Buscando │ «`{name}`» | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | Buscando │ en `{name}` | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | Buscando │ en los archivos | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **1:** Explorado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` archivos | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1:** Explorado: │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` búsquedas | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1:** Explorado: │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` listas | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1:** Explorando │ `{n}` archivo<br>**1000000, 0, 2, 3:** Explorando │ `{n}` archivos | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Explorando │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorando │ `{n}` búsquedas | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Explorando │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorando │ `{n}` listas | timeline: header of a running group of file listings |
 
 ## Window titles
 

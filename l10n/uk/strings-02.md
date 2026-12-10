@@ -165,6 +165,8 @@
 | Experiments | Експерименти | SettingsView, index (label, title) | `src/bb-0.51-02.json` |
 | Expires in | Спливає через | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Explore plugin capabilities | Можливості плагіна | ToolsView (text) | `src/bb-0.51-02.json` |
+| Explored | Досліджено |  | `core.json` |
+| Exploring | Досліджує |  | `core.json` |
 | Expo push relay URL | URL ретранслятора push-сповіщень Expo | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | Експорт даних сервера | index (text) | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | Сторінка розширень і маркетплейси плагінів | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -1005,7 +1007,5 @@
 | New annotation | Нова анотація | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | Нова автоматизація |  | `src/bb-0.51-12.json` |
 | New bb skill | Нова навичка bb | ToolsView (label) | `src/bb-0.51-04.json` |
-| New branch | Нова гілка | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch from: | Нова гілка від: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

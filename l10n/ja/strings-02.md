@@ -165,6 +165,8 @@
 | Experiments | 試験運用機能 | SettingsView, index (label, title) | `src/bb-0.51-02.json` |
 | Expires in | 有効期限まで | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Explore plugin capabilities | プラグインの機能を調べる | ToolsView (text) | `src/bb-0.51-02.json` |
+| Explored | 探索しました |  | `core.json` |
+| Exploring | 探索中 |  | `core.json` |
 | Expo push relay URL | Expo プッシュリレー URL | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Exporting server data | サーバーのデータをエクスポートしています | index (text) | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | 拡張機能ページとプラグインマーケットプレイス | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -1004,7 +1006,5 @@
 | New annotation | 新しい注釈 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新しいオートメーション |  | `src/bb-0.51-11.json` |
 | New bb skill | 新しい bb スキル | ToolsView (label) | `src/bb-0.51-04.json` |
-| New branch | 新しいブランチ | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| New branch from: | 新しいブランチの起点： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

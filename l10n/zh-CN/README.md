@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5591 |
+| translated | 5588 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 54 |
-| sentences translated as one unit | 14 |
+| templates | 60 |
+| sentences translated as one unit | 28 |
 | window titles | 15 |
 
 ## Strings
@@ -61,11 +61,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Connecting to microphone… |
-| [2](strings-02.md) | Connecting… | Fork wizard into a new bb skill |
-| [3](strings-03.md) | Forked from | Not claimed yet |
-| [4](strings-04.md) | Not created | Resume company logos |
-| [5](strings-05.md) | Resume interrupted threads after a resta… | This thread is no longer available. |
-| [6](strings-06.md) | This thread is unavailable while its mac… | 🧠 Extended |
+| [2](strings-02.md) | Connecting… | Forks |
+| [3](strings-03.md) | Form fields | Not found on this machine. |
+| [4](strings-04.md) | Not installed | Resumed agent |
+| [5](strings-05.md) | Resuming | This thread was deleted. |
+| [6](strings-06.md) | This thread was forked from | 🧠 Extended |
 
 ## Templates
 
@@ -130,6 +130,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Today, `{n}`:`{n2}` PM | 今天 `{n}`:`{n2}` PM |
 | Today, 上午`{n}`:`{n2}` | 今天 上午`{n}`:`{n2}` |
 | Today, 下午`{n}`:`{n2}` | 今天 下午`{n}`:`{n2}` |
+| Explored `{n}` file<br>Explored `{n}` files | 已探索 `{n}` 个文件 |
+| Explored `{n}` search<br>Explored `{n}` searches | 已探索 `{n}` 次搜索 |
+| Explored `{n}` list<br>Explored `{n}` lists | 已探索 `{n}` 个列表 |
+| Exploring `{n}` file<br>Exploring `{n}` files | 正在探索 `{n}` 个文件 |
+| Exploring `{n}` search<br>Exploring `{n}` searches | 正在探索 `{n}` 次搜索 |
+| Exploring `{n}` list<br>Exploring `{n}` lists | 正在探索 `{n}` 个列表 |
 
 ## Sentences translated as one unit
 
@@ -156,6 +162,20 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | 正在等待批准： │ `{n}` 条命令 | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | 正在等待批准： │ `{n}` 项文件更改 | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | 正在等待批准： │ `{n}` 个工具 | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | 已搜索 │ `{name2}` 中的“`{name}`” | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | 已搜索 │ “`{name}`” | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | 已搜索 │ `{name}` | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | 已搜索 │ 文件 | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | 正在搜索 │ `{name2}` 中的“`{name}`” | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | 正在搜索 │ “`{name}`” | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | 正在搜索 │ `{name}` | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | 正在搜索 │ 文件 | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | 已探索 │ `{n}` 个文件 | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | 已探索 │ `{n}` 次搜索 | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | 已探索 │ `{n}` 个列表 | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | 正在探索 │ `{n}` 个文件 | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 正在探索 │ `{n}` 次搜索 | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 正在探索 │ `{n}` 个列表 | timeline: header of a running group of file listings |
 
 ## Window titles
 

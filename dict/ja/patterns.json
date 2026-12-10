@@ -50,5 +50,11 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "ja": "権限：{n}件のパスへの書き込み" },
   { "en": "Today, {n}:{n2}", "ja": "今日 {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "ja": "今日 {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "ja": "今日 {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "ja": "今日 {n}:{n2} PM" },
+  { "en": "Explored {n} file|Explored {n} files", "ja": "探索しました：{n}個のファイル" },
+  { "en": "Explored {n} search|Explored {n} searches", "ja": "探索しました：{n}回の検索" },
+  { "en": "Explored {n} list|Explored {n} lists", "ja": "探索しました：{n}件の一覧" },
+  { "en": "Exploring {n} file|Exploring {n} files", "ja": "探索中：{n}個のファイル" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "ja": "探索中：{n}回の検索" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "ja": "探索中：{n}件の一覧" }
 ]

@@ -377,6 +377,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 3. **Child threads:** 이 스레드의 / 이 스레드들의 + 하위 스레드 {n}개도 +
    삭제됩니다.
 4. **Group headers:** 승인 기다리는 중: 명령 {n}개 (also 파일 변경, 도구).
+5. **Search:** 검색함: {name2}에서 “{name}” (done), 검색 중: {name2}에서
+   “{name}” (in progress); without a folder 검색함: “{name}”, without a query
+   검색함: {name}에서, with neither 파일 + 검색함 (the noun moves into the
+   verb piece). The query is the user's text and goes in “”; 에서 never
+   changes with the sound before it.
+6. **Exploration headers:** 탐색함: 파일 {n}개 (also 검색 {n}회, 목록 {n}개),
+   탐색 중: … in progress. The same text serves the header as one text node
+   (`patterns.json`). A header that counts several kinds ("Explored 2
+   files, 1 search") stays English after the verb (#122).
 
 ## Decisions
 

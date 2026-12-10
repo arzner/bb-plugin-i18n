@@ -323,6 +323,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    も削除されます。 The pieces are glued, without spaces.
 4. **Group headers:** 承認を待っています：{n}件のコマンド (also 件のファイル変更,
    個のツール).
+5. **Search:** 検索しました：{name2} 内の「{name}」 (done), 検索中：{name2}
+   内の「{name}」 (in progress); without a folder 検索しました：「{name}」,
+   without a query 検索しました：{name} 内, with neither
+   ファイルを + 検索しました (the noun moves into the verb piece). The query is
+   the user's text and goes in 「」.
+6. **Exploration headers:** 探索しました：{n}個のファイル (also {n}回の検索,
+   {n}件の一覧), 探索中：… in progress. The same text serves the header as one
+   text node (`patterns.json`). A header that counts several kinds
+   ("Explored 2 files, 1 search") stays English after the verb (#122).
 
 ## Decisions
 

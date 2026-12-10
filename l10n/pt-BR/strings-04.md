@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | Horário de envio removido | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Conversa remetente indisponível | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Será enviada depois que o bb reiniciar para atualizar | thread-detail (text) | `src/bb-0.51-06.json` |

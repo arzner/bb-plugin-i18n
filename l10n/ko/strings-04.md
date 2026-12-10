@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | 보낸 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | bb가 업데이트를 위해 다시 시작한 후 전송 | thread-detail (text) | `src/bb-0.51-06.json` |

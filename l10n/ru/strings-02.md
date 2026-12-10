@@ -761,9 +761,6 @@
 | Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
 | Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
 | Explored | Исследовано |  | `src/wave2-08.json` |
-| Explored 14 commits | Изучено 14 коммитов |  | `src/wave2-05.json` |
-| Explored 3 files | Просмотрено 3 файла |  | `src/wave2-03.json` |
-| Explored 4 files | Изучено 4 файла |  | `src/wave2-05.json` |
 | Exploring | Исследует |  | `src/wave2-08.json` |
 | Expo push relay URL | URL ретранслятора push-уведомлений Expo | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Exporting server data | Экспорт данных сервера | index (text) | `src/bb-0.50.json` |
@@ -1007,5 +1004,8 @@
 | Find in window | Найти в окне | index (text) | `src/wave5.json` |
 | Find repos touched in the last 30 days | Найти репозитории, изменённые за последние 30 дней |  | `src/wave2-05.json` |
 | Find, identify, organize, or archive threads. | Находи, распознавай, упорядочивай и архивируй треды. | index, marketplace (description) | `src/bb-0.50.json` |
+| Finding files | Ищет файлы | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Finish signing in on | Заверши вход на |  | `src/bb-0.50-plugins.json` |
+| Finish voice input first. | Сначала заверши голосовой ввод. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

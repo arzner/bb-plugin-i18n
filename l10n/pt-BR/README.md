@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3835 |
+| translated | 3837 |
 | kept in English on purpose | 53 |
 | same as English | 43 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 54 |
-| sentences translated as one unit | 14 |
+| templates | 60 |
+| sentences translated as one unit | 28 |
 | window titles | 14 |
 
 ## Strings
@@ -61,9 +61,9 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send to main thread |
-| [4](strings-04.md) | Send voice input | → rendering first cut |
+| [2](strings-02.md) | Disable 1M context | New bb skill |
+| [3](strings-03.md) | New branch | Send test notification |
+| [4](strings-04.md) | Send time removed | → rendering first cut |
 
 ## Templates
 
@@ -130,6 +130,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Hoje, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Hoje, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Hoje, `{n}`:`{n2}` PM |
+| Explored `{n}` file<br>Explored `{n}` files | **0, 1:** Explorou `{n}` arquivo<br>**1000000, 2, 3, 4:** Explorou `{n}` arquivos |
+| Explored `{n}` search<br>Explored `{n}` searches | **0, 1:** Explorou `{n}` busca<br>**1000000, 2, 3, 4:** Explorou `{n}` buscas |
+| Explored `{n}` list<br>Explored `{n}` lists | **0, 1:** Explorou `{n}` lista<br>**1000000, 2, 3, 4:** Explorou `{n}` listas |
+| Exploring `{n}` file<br>Exploring `{n}` files | **0, 1:** Explorando `{n}` arquivo<br>**1000000, 2, 3, 4:** Explorando `{n}` arquivos |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **0, 1:** Explorando `{n}` busca<br>**1000000, 2, 3, 4:** Explorando `{n}` buscas |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **0, 1:** Explorando `{n}` lista<br>**1000000, 2, 3, 4:** Explorando `{n}` listas |
 
 ## Sentences translated as one unit
 
@@ -156,6 +162,20 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **0, 1:** Aguardando │ aprovação para `{n}` comando<br>**1000000, 2, 3, 4:** Aguardando │ aprovação para `{n}` comandos | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **0, 1:** Aguardando │ aprovação para `{n}` alteração de arquivo<br>**1000000, 2, 3, 4:** Aguardando │ aprovação para `{n}` alterações de arquivos | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **0, 1:** Aguardando │ aprovação para `{n}` ferramenta<br>**1000000, 2, 3, 4:** Aguardando │ aprovação para `{n}` ferramentas | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | Buscou │ “`{name}`” em `{name2}` | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | Buscou │ “`{name}`” | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | Buscou │ em `{name}` | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | Buscou │ nos arquivos | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | Buscando │ “`{name}`” em `{name2}` | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | Buscando │ “`{name}`” | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | Buscando │ em `{name}` | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | Buscando │ nos arquivos | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **0, 1:** Explorou │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Explorou │ `{n}` arquivos | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **0, 1:** Explorou │ `{n}` busca<br>**1000000, 2, 3, 4:** Explorou │ `{n}` buscas | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **0, 1:** Explorou │ `{n}` lista<br>**1000000, 2, 3, 4:** Explorou │ `{n}` listas | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **0, 1:** Explorando │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Explorando │ `{n}` arquivos | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **0, 1:** Explorando │ `{n}` busca<br>**1000000, 2, 3, 4:** Explorando │ `{n}` buscas | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **0, 1:** Explorando │ `{n}` lista<br>**1000000, 2, 3, 4:** Explorando │ `{n}` listas | timeline: header of a running group of file listings |
 
 ## Window titles
 

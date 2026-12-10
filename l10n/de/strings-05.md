@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reset shortcut for Previous thread | Tastenkürzel für „Vorheriger Thread“ zurücksetzen |  | `src/bb-0.50-12.json` |
-| Reset shortcut for Quick open file | Tastenkürzel für „Datei schnell öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
-| Reset shortcut for Reload page | Tastenkürzel für „Seite neu laden“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Rename thread | Tastenkürzel für „Thread umbenennen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Search threads | Tastenkürzel für „Threads suchen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Toggle diff | Tastenkürzel für „Diff umschalten“ zurücksetzen |  | `src/bb-0.50-12.json` |
@@ -1006,5 +1003,8 @@
 | This document changed elsewhere. | Dieses Dokument wurde woanders geändert. | plugin docs (message, text) | `src/bb-0.50-29.json` |
 | This document changed. Ask for an updated proposal before accepting. | Dieses Dokument hat sich geändert. Fordere einen aktualisierten Vorschlag an, bevor du ihn annimmst. | plugin docs (text) | `src/bb-0.50-29.json` |
 | This document was moved or deleted elsewhere. | Dieses Dokument wurde woanders verschoben oder gelöscht. | plugin docs (text) | `src/bb-0.50-29.json` |
+| This document was moved or deleted. | Dieses Dokument wurde verschoben oder gelöscht. | plugin docs (text) | `src/bb-0.50-29.json` |
+| This environment has been archived. | Diese Umgebung wurde archiviert. |  | `src/bb-0.50-14.json` |
+| This environment is being archived. | Diese Umgebung wird archiviert. |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

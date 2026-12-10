@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3883 |
+| translated | 3885 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 56 |
+| templates | 62 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 14 |
+| sentences translated as one unit | 28 |
 | window titles | 15 |
 
 ## Strings
@@ -67,9 +67,9 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send to main thread |
-| [4](strings-04.md) | Send voice input | → rendering first cut |
+| [2](strings-02.md) | Disable 1M context | New bb skill |
+| [3](strings-03.md) | New branch | Send test notification |
+| [4](strings-04.md) | Send time removed | → rendering first cut |
 
 ## Templates
 
@@ -136,6 +136,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Today, `{n}`:`{n2}` PM | 오늘 `{n}`:`{n2}` PM |
 | Today, 오전 `{n}`:`{n2}` | 오늘 오전 `{n}`:`{n2}` |
 | Today, 오후 `{n}`:`{n2}` | 오늘 오후 `{n}`:`{n2}` |
+| Explored `{n}` file<br>Explored `{n}` files | 탐색함: 파일 `{n}`개 |
+| Explored `{n}` search<br>Explored `{n}` searches | 탐색함: 검색 `{n}`회 |
+| Explored `{n}` list<br>Explored `{n}` lists | 탐색함: 목록 `{n}`개 |
+| Exploring `{n}` file<br>Exploring `{n}` files | 탐색 중: 파일 `{n}`개 |
+| Exploring `{n}` search<br>Exploring `{n}` searches | 탐색 중: 검색 `{n}`회 |
+| Exploring `{n}` list<br>Exploring `{n}` lists | 탐색 중: 목록 `{n}`개 |
 
 ## Context-dependent translations
 
@@ -174,6 +180,20 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | 승인 기다리는 중: │ 명령 `{n}`개 | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | 승인 기다리는 중: │ 파일 변경 `{n}`개 | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | 승인 기다리는 중: │ 도구 `{n}`개 | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | 검색함: │ `{name2}`에서 “`{name}`” | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | 검색함: │ “`{name}`” | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | 검색함: │ `{name}`에서 | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | 파일 │ 검색함 | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | 검색 중: │ `{name2}`에서 “`{name}`” | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | 검색 중: │ “`{name}`” | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | 검색 중: │ `{name}`에서 | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | 파일 │ 검색 중 | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | 탐색함: │ 파일 `{n}`개 | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | 탐색함: │ 검색 `{n}`회 | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | 탐색함: │ 목록 `{n}`개 | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | 탐색 중: │ 파일 `{n}`개 | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 탐색 중: │ 검색 `{n}`회 | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 탐색 중: │ 목록 `{n}`개 | timeline: header of a running group of file listings |
 
 ## Window titles
 

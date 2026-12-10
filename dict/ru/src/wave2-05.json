@@ -480,16 +480,6 @@
   "context": "components/promptbox/NewThreadComposer.tsx"
  },
  {
-  "en": "Explored 14 commits",
-  "ru": "Изучено 14 коммитов",
-  "context": "routes/index.tsx"
- },
- {
-  "en": "Explored 4 files",
-  "ru": "Изучено 4 файла",
-  "context": "routes/index.tsx"
- },
- {
   "en": "Expose a port",
   "ru": "Открыть порт",
   "context": "видно в интерфейсе (собрано копилкой)"

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | 傳送語音輸入 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | 傳送方對話無法使用 | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | 將在 bb 重新啟動更新後傳送 | thread-detail (text) | `src/bb-0.51-06.json` |

@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| No review ran | Kein Review ausgeführt |  | `src/bb-0.50-10.json` |
-| No reviewers | Keine Reviewer | plugin github (text) | `src/bb-0.50-31.json` |
-| No runs yet. | Noch keine Läufe. |  | `src/bb-0.50-28.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Keine Sandbox und keine Freigaben – der Agent kann auf deinem Rechner alles ausführen. | plugin-frontend (description) | `src/bb-0.50-17.json` |
 | No searchable source | Keine durchsuchbare Quelle | NewTabPage (text) | `src/bb-0.50-16.json` |
 | No searchable source is available. | Es ist keine durchsuchbare Quelle verfügbar. | NewTabPage (message) | `src/bb-0.50-16.json` |
@@ -1006,5 +1003,8 @@
 | Reset shortcut for Open server settings | Tastenkürzel für „Servereinstellungen öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Open settings | Tastenkürzel für „Einstellungen öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Open terminal | Tastenkürzel für „Terminal öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
+| Reset shortcut for Previous thread | Tastenkürzel für „Vorheriger Thread“ zurücksetzen |  | `src/bb-0.50-12.json` |
+| Reset shortcut for Quick open file | Tastenkürzel für „Datei schnell öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
+| Reset shortcut for Reload page | Tastenkürzel für „Seite neu laden“ zurücksetzen |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -165,6 +165,8 @@
 | Experiments | 實驗功能 | SettingsView, index (label, title) | `src/bb-0.51-02.json` |
 | Expires in | 過期時間 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Explore plugin capabilities | 探索外掛功能 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Explored | 已探索 |  | `core.json` |
+| Exploring | 正在探索 |  | `core.json` |
 | Expo push relay URL | Expo 推播中繼 URL | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | 正在匯出伺服器資料 | index (text) | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | 擴充功能頁面和外掛市集 | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -1005,7 +1007,5 @@
 | New annotation | 新增註解 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | 新增自動化 |  | `src/bb-0.51-12.json` |
 | New bb skill | 新增 bb 技能 | ToolsView (label) | `src/bb-0.51-04.json` |
-| New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch from: | 新分支來源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

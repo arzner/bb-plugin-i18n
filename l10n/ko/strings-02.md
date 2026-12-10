@@ -165,6 +165,8 @@
 | Experiments | 실험 기능 | SettingsView, index (label, title) | `src/bb-0.51-02.json` |
 | Expires in | 만료까지 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Explore plugin capabilities | 플러그인 기능 살펴보기 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Explored | 탐색함 |  | `core.json` |
+| Exploring | 탐색 중 |  | `core.json` |
 | Expo push relay URL | Expo 푸시 릴레이 URL | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | 서버 데이터 내보내는 중 | index (text) | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | 확장 페이지와 플러그인 마켓플레이스 | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -1005,7 +1007,5 @@
 | New annotation | 새 주석 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | 새 자동화 |  | `src/bb-0.51-12.json` |
 | New bb skill | 새 bb 스킬 | ToolsView (label) | `src/bb-0.51-04.json` |
-| New branch | 새 브랜치 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch from: | 새 브랜치 기준: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

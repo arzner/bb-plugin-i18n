@@ -52,5 +52,11 @@
   { "en": "Today, {n}:{n2} AM", "zh-CN": "今天 {n}:{n2} AM" },
   { "en": "Today, {n}:{n2} PM", "zh-CN": "今天 {n}:{n2} PM" },
   { "en": "Today, 上午{n}:{n2}", "zh-CN": "今天 上午{n}:{n2}" },
-  { "en": "Today, 下午{n}:{n2}", "zh-CN": "今天 下午{n}:{n2}" }
+  { "en": "Today, 下午{n}:{n2}", "zh-CN": "今天 下午{n}:{n2}" },
+  { "en": "Explored {n} file|Explored {n} files", "zh-CN": "已探索 {n} 个文件" },
+  { "en": "Explored {n} search|Explored {n} searches", "zh-CN": "已探索 {n} 次搜索" },
+  { "en": "Explored {n} list|Explored {n} lists", "zh-CN": "已探索 {n} 个列表" },
+  { "en": "Exploring {n} file|Exploring {n} files", "zh-CN": "正在探索 {n} 个文件" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "zh-CN": "正在探索 {n} 次搜索" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "zh-CN": "正在探索 {n} 个列表" }
 ]

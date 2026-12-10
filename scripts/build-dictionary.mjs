@@ -343,9 +343,12 @@ for (const lang of languages) {
   // at runtime are missing from the snapshot too, so this warns. Lowercase
   // pieces ("to run") are often arguments of a helper, which the extractor
   // does not keep, so only capitalized ones are checked.
+  // Once per piece: several entries share a verb ("Explored", "Searched").
+  const unknownPieces = new Set();
   for (const entry of rowEntries) {
     for (const text of literalsOf(entry)) {
-      if (/^[A-Z]/.test(text) && !contexts.has(text)) {
+      if (/^[A-Z]/.test(text) && !contexts.has(text) && !unknownPieces.has(text)) {
+        unknownPieces.add(text);
         console.warn(
           `warning: dict/${lang}/rows.json: "${text}" is not in the strings of bb ${bbVersion}; ` +
             "check that bb still shows it",

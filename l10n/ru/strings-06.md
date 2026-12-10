@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Team | Команда |  | `src/wave5.json` |
-| Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
-| Tell agents about remote access | Рассказывать агентам об удалённом доступе | plugin connect (label) | `src/bb-0.50-plugins.json` |
 | Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions. | Рассказывать агентам о BB CLI, тредах и кликабельных ссылках. Применяется к новым сессиям агентов. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | Terminal | Терминал | NewTabPage, ThreadTerminalPanel, index +4 (aria-label, background-command, command-line +4) | `core.json` |
 | Terminal connection lost; reconnecting... | Соединение с терминалом потеряно; переподключение... |  | `src/batch4.json` |

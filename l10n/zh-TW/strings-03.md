@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| New branch from: | 新分支來源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 新分支前綴 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | New folder | 新增資料夾 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 新資料夾名稱 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

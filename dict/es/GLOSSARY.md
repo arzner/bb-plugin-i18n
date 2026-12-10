@@ -336,6 +336,16 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    "Its" and "Their" are both «Su / Sus», agreeing with the child threads.
 4. **Group headers:** «Esperando aprobación para {n} comando(s)», also
    «cambio(s) de archivo(s)» and «herramienta(s)».
+5. **Search:** «Se buscó «{name}» en {name2}» (done), «Buscando «{name}» en
+   {name2}» (in progress); without a folder «Se buscó «{name}»», without a
+   query «Se buscó en {name}», with neither «Se buscó en los archivos». The
+   query is the user's text and goes in «».
+6. **Exploration headers:** «Explorado: {n} archivo(s) / búsqueda(s) /
+   lista(s)» (done), «Explorando {n} archivo(s)» (in progress); the colon
+   keeps «Explorado» from agreeing with the count. The same text serves the
+   header as one text node (`patterns.json`). A header that counts several
+   kinds ("Explored 2 files, 1 search") stays English after the verb: a
+   template has one plural slot (#122).
 
 ## Decisions
 

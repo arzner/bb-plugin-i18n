@@ -221,3 +221,140 @@ describe.each(REGISTRY)("the rows of #14 and #73 in %s", (locale) => {
     expect([approval, permission, listed, dialog, group].map((element) => element.textContent)).toEqual(expected);
   });
 });
+
+/**
+ * The search rows of #113 and the exploration group headers of #117, as bb
+ * renders them in the timeline: a verb and a content piece. Per language:
+ * query and folder, query, folder, neither, a search in progress, and a
+ * group header done and in progress.
+ */
+const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, string, string, string]> = {
+  ru: [
+    "Выполнен поиск «useState» в src",
+    "Выполнен поиск «useState»",
+    "Выполнен поиск в src",
+    "Выполнен поиск по файлам",
+    "Ищет «useState» в src",
+    "Исследовано: 3 файла",
+    "Исследует 1 поиск",
+  ],
+  uk: [
+    "Виконано пошук «useState» у src",
+    "Виконано пошук «useState»",
+    "Виконано пошук у src",
+    "Виконано пошук у файлах",
+    "Шукає «useState» у src",
+    "Досліджено: 3 файли",
+    "Досліджує 1 пошук",
+  ],
+  de: [
+    "Gesucht nach „useState“ in src",
+    "Gesucht nach „useState“",
+    "Gesucht in src",
+    "Gesucht in Dateien",
+    "Sucht nach „useState“ in src",
+    "Erkundet: 3 Dateien",
+    "Wird erkundet: 1 Suche",
+  ],
+  es: [
+    "Se buscó «useState» en src",
+    "Se buscó «useState»",
+    "Se buscó en src",
+    "Se buscó en los archivos",
+    "Buscando «useState» en src",
+    "Explorado: 3 archivos",
+    "Explorando 1 búsqueda",
+  ],
+  "pt-BR": [
+    "Buscou “useState” em src",
+    "Buscou “useState”",
+    "Buscou em src",
+    "Buscou nos arquivos",
+    "Buscando “useState” em src",
+    "Explorou 3 arquivos",
+    "Explorando 1 busca",
+  ],
+  ja: [
+    "検索しました：src 内の「useState」",
+    "検索しました：「useState」",
+    "検索しました：src 内",
+    "ファイルを検索しました",
+    "検索中：src 内の「useState」",
+    "探索しました：3個のファイル",
+    "探索中：1回の検索",
+  ],
+  ko: [
+    "검색함: src에서 “useState”",
+    "검색함: “useState”",
+    "검색함: src에서",
+    "파일 검색함",
+    "검색 중: src에서 “useState”",
+    "탐색함: 파일 3개",
+    "탐색 중: 검색 1회",
+  ],
+  "zh-CN": [
+    "已搜索 src 中的“useState”",
+    "已搜索“useState”",
+    "已搜索 src",
+    "已搜索文件",
+    "正在搜索 src 中的“useState”",
+    "已探索 3 个文件",
+    "正在探索 1 次搜索",
+  ],
+  "zh-TW": [
+    "已搜尋 src 中的「useState」",
+    "已搜尋「useState」",
+    "已搜尋 src",
+    "已搜尋檔案",
+    "正在搜尋 src 中的「useState」",
+    "已探索 3 個檔案",
+    "正在探索 1 次搜尋",
+  ],
+};
+
+describe.each(REGISTRY)("search rows and exploration headers (#113, #117) in %s", (locale) => {
+  const timeline = (verb: string, content: string) => render([verb], " ", [content]);
+
+  it("read as one translated sentence", () => {
+    const expected = SEARCH_SHOWN[locale];
+    expect(expected, `add ${locale} to SEARCH_SHOWN`).toBeDefined();
+    const rows = [
+      timeline("Searched", "for useState in src"),
+      timeline("Searched", "for useState"),
+      timeline("Searched", "in src"),
+      timeline("Searched", "files"),
+      timeline("Searching", "for useState in src"),
+      timeline("Explored", "3 files"),
+      timeline("Exploring", "1 search"),
+    ];
+    start(locale);
+    expect(rows.map((element) => element.textContent)).toEqual(expected);
+  });
+
+  it("split a query that contains ' in ' at the last ' in ', before the folder", () => {
+    // bb writes `for ${query} in ${path}`; a folder rarely contains " in ", a
+    // query may ("for x in"), so the greedy {name} keeps it in the query.
+    const row = timeline("Searched", "for key in obj in src/app");
+    const plain = timeline("Searched", "for useState in src/app");
+    start(locale);
+    const [, content] = [...row.querySelectorAll("span")].map((span) => span.textContent!);
+    const [, reference] = [...plain.querySelectorAll("span")].map((span) => span.textContent!);
+    expect(content).toBe(reference!.replace("useState", "key in obj"));
+  });
+
+  it("leave a query or folder over 64 characters to the pieces", () => {
+    const long = `${"x".repeat(60)}_useState`;
+    const rows = [
+      timeline("Searched", `for ${long} in src`),
+      timeline("Searched", `for useState in src/${long}`),
+      timeline("Searched", `for ${long}`),
+    ];
+    start(locale);
+    const searched = dictionaryFor(locale)["Searched"] ?? "Searched";
+    for (const row of rows) {
+      const [verb, content] = [...row.querySelectorAll("span")].map((span) => span.textContent!);
+      expect(verb).toBe(searched);
+      expect(content).toMatch(/^for /);
+    }
+  });
+});

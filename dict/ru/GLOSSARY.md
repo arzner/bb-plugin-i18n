@@ -243,3 +243,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    one|few|many; the verb agrees with the number («тоже будут удалены»).
 4. **Group headers:** «Ожидание одобрения: {n} команда» (also «изменение в
    файлах», «инструмент»): a colon spares the agreement with the count.
+5. **Search:** «Выполнен поиск «{name}» в {name2}» (done), «Ищет «{name}» в
+   {name2}» (in progress); without a folder «Выполнен поиск «{name}»», without
+   a query «Выполнен поиск в {name}», with neither «Выполнен поиск по файлам».
+   The query is the user's text: it goes in «» and is never declined.
+6. **Exploration headers:** «Исследовано: {n} файл / поиск / список» (done),
+   «Исследует {n} файл» (in progress); the colon spares the agreement of the
+   participle with the count, as in item 4. The same text serves the header
+   as one text node (`patterns.json`). A header that counts several kinds
+   ("Explored 2 files, 1 search") stays English after the verb: a template
+   has one plural slot (#122).
