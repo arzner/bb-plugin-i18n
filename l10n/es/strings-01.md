@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | Comprobando si los cambios de rama están disponibles… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | Comprobando… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | Lista de comprobación | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | Cambiar de rama | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | *same as English* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Cambiar a una rama existente | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Cambio de rama bloqueado antes del primer commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | Cambio de rama bloqueado por cambios sin commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |

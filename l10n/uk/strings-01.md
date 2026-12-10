@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | Перевірка, чи доступні зміни гілки… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | Перевірка… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | Чекліст | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | Перейти на гілку | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | Чекаут | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Перейти на наявну гілку | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Перехід заблоковано до першого коміту | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | Перехід заблоковано незакоміченими змінами | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |

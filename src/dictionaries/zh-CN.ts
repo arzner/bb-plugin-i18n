@@ -5512,7 +5512,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "child thread": "子对话",
   "chosen automatically so it cannot clash": "自动选择，不会冲突",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "先收集日志、最近的部署和失败的检查，再提出最小的修复方案",
-  "comma, separated": "工作, 测试",
+  "comma, separated": "work, test",
   "delisted": "已下架",
   "detached HEAD": "分离的 HEAD",
   "e.g. Sonnet · high": "例如 Sonnet · high",

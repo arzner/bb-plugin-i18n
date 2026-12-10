@@ -433,7 +433,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Checking whether branch changes are available…": "Comprobando si los cambios de rama están disponibles…",
   "Checking…": "Comprobando…",
   "Checklist": "Lista de comprobación",
-  "Checkout": "Cambiar de rama",
   "Checkout an existing branch": "Cambiar a una rama existente",
   "Checkout blocked before the first commit": "Cambio de rama bloqueado antes del primer commit",
   "Checkout blocked by uncommitted changes": "Cambio de rama bloqueado por cambios sin commit",

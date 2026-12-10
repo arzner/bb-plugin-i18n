@@ -436,7 +436,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Checking whether branch changes are available…": "Перевірка, чи доступні зміни гілки…",
   "Checking…": "Перевірка…",
   "Checklist": "Чекліст",
-  "Checkout": "Перейти на гілку",
+  "Checkout": "Чекаут",
   "Checkout an existing branch": "Перейти на наявну гілку",
   "Checkout blocked before the first commit": "Перехід заблоковано до першого коміту",
   "Checkout blocked by uncommitted changes": "Перехід заблоковано незакоміченими змінами",

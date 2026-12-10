@@ -50,9 +50,9 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3842 |
+| translated | 3841 |
 | kept in English on purpose | 55 |
-| same as English | 33 |
+| same as English | 34 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
