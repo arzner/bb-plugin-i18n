@@ -16,7 +16,7 @@
 | Disabled. Not refreshed, and its plugins are hidden | 사용 안 함. 새로 고치지 않으며 플러그인이 숨겨집니다 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Disabling the marketplace failed | 마켓플레이스를 사용 중지하지 못했습니다 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discard | 변경 사항 버리기 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Discard and open | 취소하고 열기 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Discard and open | 변경 사항 버리고 열기 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard changes | 변경 내용 취소 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Discard draft | 초안 삭제 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Discard recording | 녹음 삭제 | plugin-frontend (aria-label, text) | `src/bb-0.51-02.json` |

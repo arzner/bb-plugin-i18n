@@ -530,8 +530,8 @@
 | Disabled — no automatic GitHub credentials are sent to other machines. | Отключено — автоматические учётные данные GitHub не передаются другим машинам. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Disabled. Not refreshed, and its plugins are hidden | Отключен. Не обновляется, его плагины скрыты | SettingsView (text) | `src/bb-0.51.json` |
 | Disabling the marketplace failed | Не удалось отключить маркетплейс | SettingsView (text) | `src/bb-0.51.json` |
-| Discard | Отменить | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
-| Discard and open | Отменить и открыть | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Discard | Отбросить | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Discard and open | Отбросить и открыть | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Discard changes | Отменить изменения | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Discard draft | Удалить черновик | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Discard recording | Удалить запись | plugin-frontend (aria-label, text) | `src/bb-0.50.json` |

@@ -680,8 +680,8 @@
 | Unlink | Desvincular | plugin tasks (text, noneLabel) | `src/bb-0.51-10.json` |
 | Unpin | Desafixar | index (label) | `src/bb-0.51-07.json` |
 | Unpin thread context | Desafixar contexto da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
-| Unread thread failed | Falha ao marcar a conversa como não lida | plugin-frontend (unread-error) | `src/bb-0.51-07.json` |
-| Unread thread succeeded | Conversa marcada como não lida | plugin-frontend (unread-success) | `src/bb-0.51-07.json` |
+| Unread thread failed | A conversa não lida falhou | plugin-frontend (unread-error) | `src/bb-0.51-07.json` |
+| Unread thread succeeded | A conversa não lida foi concluída com sucesso | plugin-frontend (unread-success) | `src/bb-0.51-07.json` |
 | Unsaved changes | Alterações não salvas | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Unstar | Remover estrela | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
 | Unsupported | Não suportado | SettingsView (text) | `src/bb-0.51-07.json` |

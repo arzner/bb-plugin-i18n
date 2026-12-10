@@ -972,7 +972,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Disabled. Not refreshed, and its plugins are hidden": "Вимкнено. Не оновлюється, і його плагіни приховано",
   "Disabling the marketplace failed": "Не вдалося вимкнути маркетплейс",
   "Discard": "Відкинути",
-  "Discard and open": "Скасувати й відкрити",
+  "Discard and open": "Відкинути й відкрити",
   "Discard changes": "Скасувати зміни",
   "Discard draft": "Видалити чернетку",
   "Discard recording": "Видалити запис",

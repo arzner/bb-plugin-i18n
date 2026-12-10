@@ -176,7 +176,7 @@ spelled in Hangul next to its translation.
 | Stop | 중지 |
 | Retry | 다시 시도 |
 | Cancel | 취소 (keeps what is there; never for Discard) |
-| Discard (edits) | 변경 사항 버리기: it sits next to Cancel in the reload dialog, so it must not read 취소 |
+| Discard (edits) | 변경 사항 버리기; Discard and open is 변경 사항 버리고 열기. Both sit next to Cancel in the Monaco prompts, so they must not read 취소 |
 | Close | 닫기 |
 | Delete | 삭제 |
 | Remove | 제거 |

@@ -16,7 +16,7 @@
 | Reload bb | Перезагрузить bb | index (text) | `src/batch4.json` |
 | Reload failed | Не удалось перезагрузить | plugin monaco-editor (message) | `src/bb-0.50-plugins.json` |
 | Reload from disk | Перезагрузить с диска | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
-| Reload from disk and discard your unsaved changes? | Перезагрузить с диска и отменить несохранённые изменения? | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Reload from disk and discard your unsaved changes? | Перезагрузить с диска и отбросить несохранённые изменения? | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Reload page | Перезагрузить страницу | index (text) | `src/wave2-01.json` |
 | Reload provider usage | Обновить расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
 | Reload the active embedded browser page. | Перезагрузить активную страницу встроенного браузера. | index (text) | `src/wave2-04.json` |

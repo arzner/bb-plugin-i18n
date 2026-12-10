@@ -972,7 +972,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Disabled. Not refreshed, and its plugins are hidden": "사용 안 함. 새로 고치지 않으며 플러그인이 숨겨집니다",
   "Disabling the marketplace failed": "마켓플레이스를 사용 중지하지 못했습니다",
   "Discard": "변경 사항 버리기",
-  "Discard and open": "취소하고 열기",
+  "Discard and open": "변경 사항 버리고 열기",
   "Discard changes": "변경 내용 취소",
   "Discard draft": "초안 삭제",
   "Discard recording": "녹음 삭제",

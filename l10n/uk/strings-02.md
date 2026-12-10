@@ -16,7 +16,7 @@
 | Disabled. Not refreshed, and its plugins are hidden | Вимкнено. Не оновлюється, і його плагіни приховано | SettingsView (text) | `src/bb-0.51-02.json` |
 | Disabling the marketplace failed | Не вдалося вимкнути маркетплейс | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discard | Відкинути | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Discard and open | Скасувати й відкрити | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Discard and open | Відкинути й відкрити | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard changes | Скасувати зміни | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Discard draft | Видалити чернетку | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Discard recording | Видалити запис | plugin-frontend (aria-label, text) | `src/bb-0.51-02.json` |

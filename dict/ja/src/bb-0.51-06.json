@@ -905,11 +905,11 @@
  },
  {
   "en": "Unread thread failed",
-  "ja": "スレッドを未読にできませんでした"
+  "ja": "失敗した未読のスレッド"
  },
  {
   "en": "Unread thread succeeded",
-  "ja": "スレッドを未読にしました"
+  "ja": "成功した未読のスレッド"
  },
  {
   "en": "Unsupported",

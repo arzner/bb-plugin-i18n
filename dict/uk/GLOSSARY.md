@@ -141,7 +141,7 @@ Ukrainian editions of GitHub and VS Code do: «Видалити», «Створ�
 | Stop | Зупинити |
 | Retry | Повторити |
 | Cancel | Скасувати |
-| Discard (changes) | Відкинути; never «Скасувати», which is Cancel in the same dialog |
+| Discard (changes) | Відкинути; «Відкинути й відкрити». Never «Скасувати», which is Cancel in the same dialog |
 | Close | Закрити |
 | Delete | Видалити |
 | Remove | Прибрати (from a list) |
