@@ -189,6 +189,8 @@ describe("templates from live thread screens", () => {
       "Ran 4 tools": "4 ferramentas executadas",
       "Collapse 1 child thread": "Recolher 1 conversa filha",
       "Collapse 3 child threads": "Recolher 3 conversas filhas",
+      "Collapse frontend threads": "Recolher conversas de frontend",
+      "Expand 1 threads": "Expandir conversas de 1",
     },
   };
   for (const [locale, expected] of Object.entries(cases)) {

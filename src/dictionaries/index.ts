@@ -38,7 +38,7 @@ export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
   de: 5529,
   es: 3840,
   ja: 3881,
-  "pt-BR": 3833,
+  "pt-BR": 3832,
   ru: 5656,
   uk: 3878,
   "zh-CN": 5587,

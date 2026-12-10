@@ -55,7 +55,7 @@ conectar», «Ela se fecha sozinha».
 | environment | ambiente | |
 | worktree | worktree | masculine: «o worktree», «os worktrees»; see Decisions |
 | workspace | espaço de trabalho | |
-| checkout (noun: a project's copy on a machine) | cópia local | the Git verb is «mudar para» |
+| checkout (noun: a project's copy on a machine) | cópia local | the Git verb is «mudar para»; the bare label "Checkout" stays English: one key names both the copy and the branch-switch button |
 | machine | máquina | |
 | host | host | |
 | server | servidor | |
@@ -339,7 +339,10 @@ the format is described in the README ("Templates with numbers and names").
    («Instalado em {n} de {n2} máquina|…máquinas»).
 5. **Relative times:** "5m ago" → «há {n} min», "11h ago" → «há {n} h»,
    "1d ago" → «há {n} d», "2w ago" → «há {n} sem».
-6. **`{name}` is someone's data** (a machine, a version): never inflect it,
+6. **"Expand/Collapse … threads" carry a name, not a count:** bb puts a
+   thread title or environment name there, so the template is `{name}`:
+   «Recolher conversas de {name}».
+7. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it («Em {name}», «bb atualizado para {name}»).
 
 ## Decisions

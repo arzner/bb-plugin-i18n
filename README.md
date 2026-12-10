@@ -357,7 +357,6 @@ item is done in that pull request unless it says otherwise.
      rule there.
    - `src/messages.ts`: a message catalog. Its `languageWord` (the word for
      "Language") also titles the settings section, as "<word> · Language".
-   - `server.ts`: the code in the `--locale` usage lines.
    - Tests: the language's entries in the per-language tables of
      `src/dictionary.test.ts` (labels from live thread screens, exact keys
      over templates), the catalog in `src/messages.test.ts`, the browser tags

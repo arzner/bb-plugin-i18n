@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | Verificando se as alterações de branch estão disponíveis… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | Verificando… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | *same as English* | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | Cópia local | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | *same as English* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Mudar para uma branch existente | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Checkout bloqueado antes do primeiro commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | Checkout bloqueado por alterações sem commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |

@@ -5,7 +5,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.9.0 (bb 0.51.0)
 
-- New language: Brazilian Portuguese (`pt-BR`, Português (Brasil)), 3,833
+- New language: Brazilian Portuguese (`pt-BR`, Português (Brasil)), 3,832
   strings and 47 templates, awaiting a native speaker's review (#93). It
   covers bb 0.51.0's interface and built-in plugins; the developer plugins
   (Plugin API docs, UI kit, Browser lab) and strings of older bb versions stay

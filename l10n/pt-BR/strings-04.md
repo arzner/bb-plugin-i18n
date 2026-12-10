@@ -298,7 +298,7 @@
 | Syncing… | Sincronizando… | plugin github (text) | `src/bb-0.51-10.json` |
 | Syntax highlighting and gutters from the bb code theme. | Realce de sintaxe e margens do tema de código do bb. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | System | Sistema | SettingsView (label, system) | `src/bb-0.51-06.json` |
-| System default | Padrão do sistema | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
+| System default | Do sistema | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
 | System Message | Mensagem do sistema | thread-detail (text) | `src/bb-0.51-06.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | As notificações do sistema não estão disponíveis aqui. Use um navegador compatível via HTTPS ou localhost. | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Tags | *same as English* | plugin memory (text) | `src/bb-0.51-10.json` |

@@ -45,9 +45,9 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3833 |
+| translated | 3832 |
 | kept in English on purpose | 53 |
-| same as English | 42 |
+| same as English | 43 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
@@ -88,8 +88,8 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | Plugins parados: `{n}` |
 | `{n}` thread running<br>`{n}` threads running | **0, 1:** `{n}` conversa em execução<br>**1000000, 2, 3, 4:** `{n}` conversas em execução |
 | Updates when all threads are idle (`{n}` running) | Atualiza quando todas as conversas estiverem ociosas (`{n}` em execução) |
-| Expand `{n}` threads | Expandir `{n}` conversas |
-| Collapse `{n}` threads | Recolher `{n}` conversas |
+| Expand `{name}` threads | Expandir conversas de `{name}` |
+| Collapse `{name}` threads | Recolher conversas de `{name}` |
 | Archive `{n}` threads? | Arquivar `{n}` conversas? |
 | Delete `{n}` threads? | Excluir `{n}` conversas? |
 | Delete `{n}` thread<br>Delete `{n}` threads | **0, 1:** Excluir `{n}` conversa<br>**1000000, 2, 3, 4:** Excluir `{n}` conversas |
