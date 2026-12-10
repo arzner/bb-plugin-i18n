@@ -1,0 +1,479 @@
+# Traditional Chinese (Taiwan) glossary for bb
+
+> Terminology decisions are listed under "Decisions" and the divergences from
+> Simplified Chinese under "Divergences from zh-CN" at the end. The dictionary
+> awaits a review by a native speaker from Taiwan.
+
+Fixed terminology: one English term = one Chinese equivalent across the whole
+interface. Language code `zh-TW` (directory `dict/zh-TW/`, dictionary field
+`"zh-TW"`). The vocabulary is Taiwan's (臺灣正體 software wording, as in the
+Traditional Chinese interfaces of Windows, macOS, Chrome and VS Code), not a
+character conversion of `zh-CN`.
+
+Browsers sending `zh-TW`, `zh-HK`, `zh-MO` or any tag with the script `Hant`
+(`zh-Hant`, `zh-Hant-HK`, even `zh-Hant-CN`) get this dictionary on Automatic.
+A bare `zh` and the Simplified tags stay with `zh-CN`. Hong Kong and Macau get
+Taiwan's vocabulary in the right script: CLDR does the same (the parent of
+`zh-Hant-HK` is `zh-Hant`, which is Taiwan's), and Traditional characters with
+a few Taiwanese words read better there than Simplified characters or English.
+
+## Core terms
+
+| English | Chinese | Note |
+|---|---|---|
+| thread | 對話 | an agent conversation; 執行緒 is a programming thread and wrong here |
+| new thread | 新對話 | |
+| child thread / parent thread | 子對話 / 父對話 | the bare key "Parent" is 父項 |
+| conversation | 對話 | same thing as a thread in bb |
+| side chat | 側邊對話 | also the plugin name |
+| turn | 回合 | "this turn" → 本回合 |
+| session (a provider session) | 工作階段 | Windows' and Chrome's word; 會話 is mainland |
+| project | 專案 | |
+| item (an entry of a list) | 項目 | never 專案 |
+| environment | 環境 | |
+| worktree | 工作樹 | |
+| workspace | 工作區 | |
+| checkout (noun: a project's copy on a machine) | 工作副本 | "Project checkout" 專案工作副本; the Git action and the HEAD row "Checkout" are 簽出 (see Git) |
+| machine | 機器 | |
+| host | 主機 | |
+| server | 伺服器 | |
+| provider | 提供者 | Claude Code, Codex, Pi; as in VS Code's 提供者 |
+| model | 模型 | |
+| reasoning | 推理 | |
+| effort (reasoning effort) | 推理強度 | bare "Effort" → 強度 |
+| thinking (indicator) | 思考中… | |
+| plugin | 外掛 | the Taiwanese word for a plug-in; 插件 is mainland |
+| marketplace | 市集 | the plugin marketplace: 外掛市集 |
+| skill | 技能 | |
+| prompt | 提示詞 | |
+| tool | 工具 | |
+| agent | 代理程式 | the word of Windows, VS Code and Copilot in Taiwan; 智能體 is mainland, a bare 代理 reads as a proxy |
+| subagent | 子代理程式 | |
+| proxy | Proxy / 代理伺服器 | |
+| settings | 設定 | |
+| automation | 自動化 | |
+| workflow | 工作流程 | |
+| memory (agent memory) | 記憶 | |
+| memory (RAM) | 記憶體 | |
+| terminal | 終端機 | |
+| panel | 面板 | |
+| pane | 窗格 | |
+| sidebar | 側邊欄 | |
+| tab | 分頁 | 標籤頁 is mainland |
+| toolbar / title bar / status bar | 工具列 / 標題列 / 狀態列 | a bar is 列 in Taiwan |
+| composer | 輸入框 | |
+| timeline | 時間軸 | |
+| attachment | 附件 | |
+| goal | 目標 | |
+| plan (agent plan, Plan mode) | 計畫 | the Ministry of Education spelling |
+| plan (subscription) | 方案 | |
+| permission | 權限 | never 許可權 (an OpenCC artefact) |
+| permission mode | 權限模式 | |
+| usage | 用量 | |
+| limit (quota) | 限額 | "usage limits" → 用量限額 |
+| limit (a configured maximum) | 上限 | "Concurrency limit" → 並行上限 |
+| steer (a running turn) | 引導 | |
+| follow-up | 追問 | |
+| handoff | 交接 | |
+| queue / queued message | 佇列 / 已排入佇列的訊息 | "Queued" → 已排入佇列 |
+| toast / notification | 通知 | |
+| push notification | 推播通知 | Git push is 推送 |
+| archive / unarchive | 封存 / 取消封存 | as in Gmail; 歸檔 is mainland |
+| pin / unpin | 釘選 / 取消釘選 | as in Windows and Chrome; 置頂 is mainland |
+| server move | 伺服器遷移 | |
+| desktop app | 桌面應用程式 | |
+| app | 應用程式 | |
+| safe mode (plugins) | 安全模式 | |
+| Default (an option) | 預設 | |
+| System default | 跟隨系統 | |
+| Automatic (…) (a file viewer option) | 自動（…） | |
+| preset | 預設組合 | 預設 alone is "Default" |
+| remote access | 遠端存取 | 訪問 is mainland for "access" |
+| local (this machine) | 本機 | 本地 is mainland |
+| pairing / pair | 配對 | |
+| approve / approval | 核准 | |
+| compact (context) | 壓縮 | |
+| sandbox | 沙箱 | |
+| secret | 機密 | |
+| vault (Docs plugin) | 保存庫 | |
+| route (how machines reach the server) | 路由 | |
+| warm worktrees (set up ahead of time) | 預熱工作樹 | the badge "3 warm" → 3 個已就緒 |
+| cold storage (archived threads moved to files) | 冷儲存 | |
+| thread outline | 對話大綱 | |
+| rail (strip beside the conversation) | 側軌 | |
+| directive (Markdown) | 指令區塊 | "instructions" is 指令 |
+| instructions | 指令 | "Custom instructions" → 自訂指令 |
+| custom / customize | 自訂 | 自定義 is mainland |
+| tailnet | tailnet | |
+| account | 帳號 | |
+| sign in / sign out | 登入 / 登出 | |
+| user | 使用者 | 用戶 is mainland |
+| repository | 存放庫 | as in Visual Studio and GitHub Desktop |
+| package (npm, apt) | 套件 | |
+| phone | 手機 | |
+| file / folder | 檔案 / 資料夾 | |
+| document / docs | 文件 | |
+| data | 資料 | |
+| information | 資訊 | |
+| message | 訊息 | counter 則: 3 則訊息 |
+| network | 網路 | |
+| connect / connection | 連線 | "Connected" → 已連線; a hyperlink is 連結 |
+| software / hardware | 軟體 / 硬體 | |
+| program / code / source code | 程式 / 程式碼 / 原始碼 | |
+| process (an OS process) | 處理程序 | |
+| script | 指令碼 | |
+| command line | 命令列 | |
+| default | 預設 | |
+| support (verb) | 支援 | |
+| apply (a change, a setting) | 套用 | 應用 is mainland |
+| undo / redo | 復原 / 重做 | |
+| restore | 還原 | |
+| resume | 繼續 | |
+| reset | 重設 | |
+| refresh / reload | 重新整理 / 重新載入 | |
+| restart | 重新啟動 | |
+| collapse / expand | 收合 / 展開 | |
+| list | 清單 | 列表 is mainland |
+| row / column | 列 / 欄 | the reverse of the mainland's 行 / 列 |
+| line (of text or code) | 行 | |
+| select | 選取 | "Select all" → 全選 |
+| paste / copy / cut | 貼上 / 複製 / 剪下 | |
+| clipboard | 剪貼簿 | |
+| shortcut (keyboard) | 快速鍵 | "Keyboard shortcuts" → 鍵盤快速鍵 |
+| shortcut (a link to a program) | 捷徑 | |
+| screen / full screen | 螢幕 / 全螢幕 | |
+| window | 視窗 | |
+| mouse | 滑鼠 | |
+| print | 列印 | |
+| font | 字型 | |
+| template / example | 範本 / 範例 | |
+| feedback | 意見回饋 | |
+| help | 說明 | |
+| log / logs | 記錄 | |
+| debug | 偵錯 | |
+| timeout | 逾時 | |
+| token (auth) | 權杖 | |
+| token (model tokens) | token | lowercase, as zh-CN; "1M token 上下文視窗" |
+| certificate / credentials | 憑證 / 認證資料 | |
+| key (crypto) | 金鑰 | |
+| identity | 身分 | the Ministry of Education spelling, not 身份 |
+| registry (ACP agents, skills) | 登錄庫 | Windows says 登錄 for its registry |
+| verification, pairing or sign-in code | 代碼 / 配對碼 / 登入代碼 | never 程式碼, which is source code; "Copy code" (pairing codes and code blocks alike) is a plain 複製 |
+| Keychain (macOS) | 鑰匙圈 | Apple's Taiwanese name (鑰匙圈存取); 鑰匙串 is mainland |
+| submit | 送出 | 提交 is a Git commit |
+| crash | 當掉 | |
+| section (of a list or a settings page) | 區段 | OpenCC's 分割槽 is a disk partition |
+| split (view) / layout | 分割畫面 / 版面配置 | |
+| row | 列 | "Adds a row" → 新增一列 |
+| item | 項目 | |
+| find (in page) | 尋找 | |
+| current | 目前 | 當前 is mainland |
+| active (in use) | 使用中 | "active child threads" → 進行中的子對話 |
+| background (process) | 背景 | |
+| home page | 首頁 | |
+| underscore / space bar | 底線 / 空白鍵 | |
+| general (a settings group) | 一般 | |
+| advanced | 進階 | |
+| storage | 儲存空間 | the verb "save" is 儲存 |
+| local storage on disk | 磁碟 | |
+| inline | 內嵌 | |
+| concurrency | 並行 | |
+| build (verb, noun) | 建置 | |
+| schedule / scheduled | 排程 | |
+| in the background | 在背景 | |
+| week | 週 | "1w ago" → 1 週前 |
+
+## Permission modes
+
+| English | Chinese |
+|---|---|
+| Default | 預設 |
+| Plan | 計畫 |
+| Accept Edits | 接受編輯 |
+| Approve for me | 替我核准 |
+| Full Access | 完整存取 |
+| Bypass Permissions | 略過權限 |
+
+## Git
+
+Taiwanese developers say most Git words in Chinese, as in the Traditional
+Chinese edition of Pro Git; the mainland coinages 變基, 貯藏 and 克隆 have no
+Taiwanese counterpart in common use, so "rebase", "stash" and "clone" stay
+English (capitalized at the start of a label: "Rebase 並合併"), as does
+"pull request".
+
+| English | Chinese |
+|---|---|
+| commit (noun and verb) | 提交 |
+| branch | 分支 |
+| merge (noun and verb) | 合併 |
+| merge base | 合併基底 |
+| diff | 差異 |
+| pull request | Pull Request (short: PR) |
+| fork | 分叉 |
+| stash | stash |
+| rebase | rebase |
+| checkout (verb) | 簽出 | also the branch picker's "Checkout" / "Checkout:" and the HEAD row label |
+| staged / unstaged | 已暫存 / 未暫存 |
+| remote | 遠端 |
+| upstream | 上游 |
+| push / pull | 推送 / 拉取 |
+| clone | clone |
+
+## Actions (buttons: a verb, no period)
+
+| English | Chinese |
+|---|---|
+| Send | 傳送 |
+| Stop | 停止 |
+| Retry | 重試 |
+| Cancel | 取消 |
+| Discard | 捨棄 (never 取消: Monaco shows both side by side) |
+| Close | 關閉 |
+| Delete | 刪除 |
+| Remove | 移除 |
+| Rename | 重新命名 |
+| Edit | 編輯 |
+| Copy | 複製 |
+| Save | 儲存 |
+| Open | 開啟 |
+| Create | 建立 |
+| Add | 新增 |
+| Update | 更新 |
+| Install | 安裝 |
+| Uninstall | 解除安裝 |
+| Enable | 啟用 |
+| Disable | 停用 |
+| Archive | 封存 |
+| Unarchive | 取消封存 |
+| Pin | 釘選 |
+| Unpin | 取消釘選 |
+| Search | 搜尋 |
+| Import / Export | 匯入 / 匯出 |
+| Upload / Download | 上傳 / 下載 |
+| Loading… | 正在載入… |
+| Submit | 送出 |
+| Done | 完成 |
+| Failed | 失敗 |
+| Running | 執行中 |
+| Idle | 閒置 |
+| Unread | 未讀 |
+| Quit (the app) | 結束 |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in corner brackets: 解除安裝「記憶」.
+
+| English | Chinese |
+|---|---|
+| ACP providers | ACP 提供者 |
+| Agent Annotations | 代理程式註解 |
+| Ask User Question | 向使用者提問 |
+| Automations | 自動化 |
+| Browser Automation | 瀏覽器自動化 |
+| Claude Code provider | Claude Code 提供者 |
+| Codex provider | Codex 提供者 |
+| Concurrency limit | 並行上限 |
+| Custom instructions | 自訂指令 |
+| Drafts | 草稿 |
+| GitHub PR Status | GitHub PR 狀態 |
+| GitHub Star | GitHub 星號 |
+| Inline visualizations | 內嵌視覺化 |
+| Interface Language (this plugin) | 介面語言 |
+| Keep Awake | 保持喚醒 |
+| Memory | 記憶 |
+| PDF preview | PDF 預覽 |
+| Pi provider | Pi 提供者 |
+| Plugin API Tester | 外掛 API 測試器 |
+| Prompt Library | 提示詞庫 |
+| Provider retry | 提供者重試 |
+| Provider usage | 提供者用量 |
+| Remote access | 遠端存取 |
+| Secrets | 機密 |
+| Server switcher | 伺服器切換器 |
+| Side chat | 側邊對話 |
+| Tasks | 任務 |
+| Theme Preview | 主題預覽 |
+| Workflows | 工作流程 |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: "Modal Sandbox [實驗性]". Third-party plugin names stay as they
+are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: "語言 · Language" (`languageWord` in `src/messages.ts`).
+
+## Typography
+
+1. **Full-width punctuation in Chinese text:** ，。：；！？（）、. Half-width
+   marks only inside code, paths, identifiers and English product names.
+2. **Quotation marks are corner brackets:** 「…」, and 『…』 inside them, as
+   Taiwan writes them; never the mainland's “…”. A quoted value in the
+   plugin's own messages too: 「xx」不是語言代碼. Exception: when bb
+   renders the opening mark, the name and the closing mark as separate
+   pieces ("Create “", "No shortcuts match “"), the dictionary only reaches
+   the first piece; it keeps “ so that the pair still matches the ” bb
+   prints after the name: 建立“release”.
+3. **A half-width space between Han characters and Latin letters or digits:**
+   "開啟 GitHub", "3 個專案", "Claude Code 提供者". No space next to a
+   full-width mark: "（PDF）", "設定：Git".
+4. **Parentheses** are full-width in Chinese text, also around Latin content:
+   "自動（PDF 檢視器）".
+5. **Ellipsis:** keep the single `…` of the original ("正在載入…"); the
+   two-character "⋯⋯" of Taiwanese prose is too wide for a label.
+6. **Trailing marks the dictionary lacks** ("Settings:" when only "Settings"
+   is a key) are added by the engine; after a Han character it writes the
+   full-width mark ("設定：").
+7. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: "在機器上執行 `codex` 登入。"
+8. **Separators the user types stay half-width.** A placeholder that shows
+   the input format shows what bb parses: the Memory tags field splits on
+   ",", so its placeholder is "工作, 測試", not "工作，測試".
+9. **No sentence-final period in headings, buttons and menu items.** Full
+   sentences keep a 。 when the original has a period.
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP, ACP,
+   API, CLI, SSH, URL.
+2. **Buttons and menu items are short verbs** ("刪除", "新對話"), not nouns
+   ("刪除操作").
+3. **Form of address: 你, never 您.** Prefer phrasing without a pronoun
+   ("選取專案", "無法刪除"); where a subject is needed, use 你 / 你的. Apple
+   and Google address Taiwanese users with 你; Microsoft's 您 reads stiff in a
+   developer tool, and 你 matches zh-CN and the informal Russian «ты» and
+   German „du“.
+4. **Short.** Chinese is usually shorter than English; keep it that way in
+   buttons, tabs and the sidebar. Prefer two- to four-character verbs.
+5. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+6. **Do not guess:** if a string is a code fragment, an identifier, or unclear
+   without context, leave `zh-TW` empty. Empty is safe: the string stays
+   English.
+7. **Status words** read as states: 執行中, 已完成, 已連線, 已停用. The thread
+   status "Unread thread failed" / "Unread thread succeeded" reports how an
+   unread thread's run ended (未讀對話：失敗 / 未讀對話：成功), never the
+   mark-as-unread action (標記為未讀).
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/zh-TW/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **One form only.** Chinese has a single plural category (`other`), so a
+   translation never has `|`: `{"en": "{n} file|{n} files", "zh-TW": "{n} 個檔案"}`.
+2. **Measure words** go between the number and the noun: 個專案, 台機器,
+   則訊息, 個檔案, 張圖片, 次搜尋; a space separates the number from the Han
+   text.
+3. **Relative times:** "11h ago" → "11 小時前", "1d ago" → "1 天前",
+   "1w ago" → "1 週前".
+4. **`{name}` is someone's data** (a machine, a version): build the phrase
+   around it with spaces against Latin text ("在 {name} 上").
+
+## Context-dependent entries (context.json)
+
+| English | Where | Chinese | Elsewhere |
+|---|---|---|---|
+| New | the divider above unread messages (`ancestorAriaLabel` "New messages") | 新訊息 | 新 (a new file, a new plugin) |
+
+## Decisions
+
+1. thread: **對話**, as zh-CN and as Taiwanese AI chat products call a
+   conversation. Not 執行緒 (an OS thread) nor 討論串 (a forum thread).
+2. agent: **代理程式** (Windows, VS Code and Copilot in Taiwan), subagent
+   **子代理程式**. Longer than 代理 but not mistaken for a proxy.
+3. provider: **提供者**, as VS Code's Traditional Chinese interface names
+   authentication and language providers.
+4. plugin: **外掛**, marketplace **市集**.
+5. worktree: **工作樹**.
+6. Form of address: **你**.
+7. pull request: stays **Pull Request** / **PR**; rebase and stash stay
+   English too.
+8. Quotation marks: **「」**.
+9. Unread divider: **新訊息** (context entry), "New" elsewhere **新**.
+
+## Divergences from zh-CN
+
+The draft came from zh-CN through OpenCC (profile `s2twp`: Taiwan characters
+and phrases). Every string was then reviewed against the terms above. What
+the conversion got right was kept; what it got wrong or left mainland was
+rewritten.
+
+Accepted from s2twp (Taiwanese word, not just the glyph): 檔案 (file), 文件
+(document), 資料夾, 預設, 網路, 伺服器, 資料, 資訊, 訊息, 程式碼, 程式,
+軟體, 記憶體, 滑鼠, 視窗, 螢幕, 選單, 圖示, 列印, 貼上, 剪貼簿, 游標, 介面,
+變數, 函式, 物件, 欄位, 字串, 字元, 快取, 磁碟, 佇列, 載入, 建立, 新增,
+登入, 連結 (a hyperlink), 解除安裝, 重新命名, 開啟, 傳送, 搜尋, 匯入, 匯出,
+重新整理, 專案 (project), 帳號, 支援, 即時, 線上, 離線, 相容.
+
+Rejected or corrected after s2twp:
+
+| zh-CN | s2twp draft | zh-TW | Why |
+|---|---|---|---|
+| 权限 | 許可權 | 權限 | an OpenCC artefact; Taiwan says 權限 |
+| 访问 | 訪問 | 存取 | data access is 存取; 訪問 is a visit |
+| 智能体 | 智慧體 | 代理程式 | 智慧體 is a glyph swap of a mainland coinage |
+| 提供商 | 提供商 | 提供者 | |
+| 插件市场 | 外掛市場 | 外掛市集 | |
+| 会话 | 會話 | 工作階段 | |
+| 轮次 | 輪次 | 回合 | |
+| 归档 | 歸檔 | 封存 | |
+| 置顶 | 置頂 | 釘選 | |
+| 仓库 | 倉庫 | 存放庫 | a warehouse in Taiwan |
+| 自定义 | 自定義 | 自訂 | |
+| 用户 | 用戶 | 使用者 | |
+| 退出登录 | 退出登入 | 登出 | |
+| 应用 (apply) | 應用 | 套用 | |
+| 本地 | 本地 | 本機 | |
+| 列表 | 列表 | 清單 | |
+| 标签页 | 標籤頁 | 分頁 | |
+| 终端 | 終端 | 終端機 | |
+| 快捷键 | 快捷鍵 | 快速鍵 | |
+| 通过 | 通過 | 透過 | "by means of"; "a check passed" stays 通過 |
+| 获取 | 獲取 | 取得 | |
+| 推送通知 | 推送通知 | 推播通知 | |
+| 工作流 | 工作流 | 工作流程 | |
+| 时间线 | 時間線 | 時間軸 | |
+| 计划 | 計劃 | 計畫 | |
+| 并发 | 併發 | 並行 | |
+| 内联 | 內聯 | 內嵌 | |
+| 常规 | 常規 | 一般 | |
+| 重置 | 重置 | 重設 | |
+| 撤销 | 撤銷 | 復原 (undo) | "revoke" keeps 撤銷 |
+| 恢复 | 恢復 | 還原 / 繼續 | restore / resume |
+| 收起 | 收起 | 收合 | |
+| 日志 | 日誌 | 記錄 | |
+| 超时 | 超時 | 逾時 | |
+| 令牌 | 令牌 | 權杖 / Token | auth / model tokens |
+| 凭据 | 憑據 | 認證資料 | |
+| 证书 | 證書 | 憑證 | |
+| 身份 | 身份 | 身分 | |
+| 批准 | 批准 | 核准 | |
+| 评论 | 評論 | 留言 | a comment on a pull request |
+| 套餐 | 套餐 | 方案 | |
+| 示例 | 示例 | 範例 | |
+| 更改 | 更改 | 變更 | |
+| 丢弃 / 放弃 | 丟棄 / 放棄 | 捨棄 | Discard |
+| 变基 / 贮藏 / 克隆 | 變基 / 貯藏 / 克隆 | rebase / stash / clone | |
+| 分区 | 分割槽 | 區段 | a disk partition in Taiwan |
+| 类型 | 型別 | 類型 | 型別 is a programming "type" |
+| 发布 | 釋出 | 發布 / 版本 | |
+| 当前 | 當前 | 目前 | |
+| 钥匙串 | 鑰匙串 | 鑰匙圈 | macOS Keychain, as Apple Taiwan names it |
+| 后台 | 後臺 | 背景 | |
+| 注册机器 | 序號產生器 | 註冊機器 | an OpenCC phrase that turned "registered machine" into "keygen" |
+| 推导出 | 推匯出 | 推導出 | an OpenCC artefact |
+| 提交 (submit) | 提交 | 送出 | |
+| 帮助 (help us) | 說明 | 幫助 / 協助 | OpenCC reads every 帮助 as the Help menu |
+| 检出 | 檢出 | 簽出 | |
+| 构建 | 構建 | 建置 | |
+| 文本 | 文本 | 文字 | |
+| 周 | 周 | 週 | |
+| 条 (messages) | 條 | 則 | |
+| “…” | “…” | 「…」 | quotation marks |

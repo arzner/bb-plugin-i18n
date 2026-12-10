@@ -104,8 +104,8 @@ jobs:
       # The runner has no CJK font: without it Chinese, Japanese and Korean
       # text shows boxes, in those languages and in the language menu of every
       # other one (it names each language in its own script). Noto CJK covers
-      # Hangul too. Cyrillic (ru, uk) and Latin (de, es, pt-BR) need no extra
-      # font.
+      # Hangul and Traditional Chinese too. Cyrillic (ru, uk) and Latin (de, es,
+      # pt-BR) need no extra font.
       - name: Install a CJK font
         run: |
           sudo apt-get update -qq
@@ -113,6 +113,7 @@ jobs:
           test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no CJK font"; exit 1; }
           test -n "$(fc-list :lang=ja family)" || { echo "::error::no Japanese font"; exit 1; }
           test -n "$(fc-list :lang=ko family)" || { echo "::error::no Korean font"; exit 1; }
+          test -n "$(fc-list :lang=zh-tw family)" || { echo "::error::no Traditional Chinese font"; exit 1; }
       - name: Install the bb version the dictionaries target
         id: bb
         uses: ./.github/actions/bb-app

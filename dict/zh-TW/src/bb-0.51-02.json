@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Command expired",
+  "zh-TW": "命令已過期"
+ },
+ {
+  "en": "Command expires in",
+  "zh-TW": "命令過期時間"
+ },
+ {
+  "en": "Command finished without reporting success.",
+  "zh-TW": "命令已結束，但未回報成功。"
+ },
+ {
+  "en": "Command line",
+  "zh-TW": "命令列"
+ },
+ {
+  "en": "Command used",
+  "zh-TW": "已使用的命令"
+ },
+ {
+  "en": "Command:",
+  "zh-TW": "命令："
+ },
+ {
+  "en": "Commands",
+  "zh-TW": "命令"
+ },
+ {
+  "en": "Comments and blank lines are ignored.",
+  "zh-TW": "註解和空白行會被忽略。"
+ },
+ {
+  "en": "Commit SHA copied",
+  "zh-TW": "提交 SHA 已複製"
+ },
+ {
+  "en": "Commit messages",
+  "zh-TW": "提交訊息"
+ },
+ {
+  "en": "Commits say “bb: automated commit”.",
+  "zh-TW": "提交訊息為「bb: automated commit」。"
+ },
+ {
+  "en": "Community",
+  "zh-TW": "社群"
+ },
+ {
+  "en": "Compact before resuming expired sessions",
+  "zh-TW": "繼續已過期的工作階段前先壓縮"
+ },
+ {
+  "en": "Compact first",
+  "zh-TW": "先壓縮"
+ },
+ {
+  "en": "Compare an environment against a branch, or null for its default.",
+  "zh-TW": "將環境與某個分支比較，為 null 時與其預設分支比較。"
+ },
+ {
+  "en": "Compare on GitHub",
+  "zh-TW": "在 GitHub 上比較"
+ },
+ {
+  "en": "Compatible with your bb and plugin SDK",
+  "zh-TW": "與你的 bb 和外掛 SDK 相容"
+ },
+ {
+  "en": "Complete",
+  "zh-TW": "完成"
+ },
+ {
+  "en": "Complete the required settings.",
+  "zh-TW": "請完成必填設定。"
+ },
+ {
+  "en": "Composer",
+  "zh-TW": "輸入框"
+ },
+ {
+  "en": "Composer and models",
+  "zh-TW": "輸入框與模型"
+ },
+ {
+  "en": "Composer submission listener failed",
+  "zh-TW": "輸入框送出監聽器失敗"
+ },
+ {
+  "en": "Configuration",
+  "zh-TW": "設定"
+ },
+ {
+  "en": "Configure",
+  "zh-TW": "設定"
+ },
+ {
+  "en": "Configure how machines should connect to this bb server.",
+  "zh-TW": "設定機器應如何連線到此 bb 伺服器。"
+ },
+ {
+  "en": "Configured folder unavailable.",
+  "zh-TW": "設定的資料夾無法使用。"
+ },
+ {
+  "en": "Connect a coding agent",
+  "zh-TW": "連接程式設計代理程式"
+ },
+ {
+  "en": "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills.",
+  "zh-TW": "連接一台機器，將它們安裝到 ~/.agents/skills 和 ~/.claude/skills。"
+ },
+ {
+  "en": "Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access.",
+  "zh-TW": "將此瀏覽器連線到此裝置上的 bb，以便發現已安裝的編輯器。只有在你選擇「啟用」後，bb 才會聯絡本機輔助程式；瀏覽器可能會請求本機網路存取權限。"
+ },
+ {
+  "en": "Connect your phone",
+  "zh-TW": "連接你的手機"
+ },
+ {
+  "en": "Connecting didn't finish · try again",
+  "zh-TW": "連線未完成 · 重試"
+ },
+ {
+  "en": "Connecting to microphone…",
+  "zh-TW": "正在連線麥克風…"
+ },
+ {
+  "en": "Connecting…",
+  "zh-TW": "正在連線…"
+ },
+ {
+  "en": "Connection lost during update",
+  "zh-TW": "更新期間連線中斷"
+ },
+ {
+  "en": "Connection not secure",
+  "zh-TW": "連線不安全"
+ },
+ {
+  "en": "Context window",
+  "zh-TW": "上下文視窗"
+ },
+ {
+  "en": "Continue",
+  "zh-TW": "繼續"
+ },
+ {
+  "en": "Continued in",
+  "zh-TW": "續接於"
+ },
+ {
+  "en": "Control durable knowledge or standing context available to agents.",
+  "zh-TW": "管理代理程式可用的持久知識或常駐上下文。"
+ },
+ {
+  "en": "Control for next key",
+  "zh-TW": "下一個鍵使用 Control"
+ },
+ {
+  "en": "Convert the environment's open pull request back to a draft.",
+  "zh-TW": "將環境中開啟的 Pull Request 轉回草稿。"
+ },
+ {
+  "en": "Cool, muted arctic blues",
+  "zh-TW": "冷峻柔和的極地藍"
+ },
+ {
+  "en": "Copied",
+  "zh-TW": "已複製"
+ },
+ {
+  "en": "Copied image exceeds 35 MB",
+  "zh-TW": "複製的圖片超過 35 MB"
+ },
+ {
+  "en": "Copied image is empty",
+  "zh-TW": "複製的圖片是空的"
+ },
+ {
+  "en": "Copied image unavailable",
+  "zh-TW": "複製的圖片無法使用"
+ },
+ {
+  "en": "Copied text; image could not be copied",
+  "zh-TW": "已複製文字；無法複製圖片"
+ },
+ {
+  "en": "Copied to clipboard",
+  "zh-TW": "已複製到剪貼簿"
+ },
+ {
+  "en": "Copy",
+  "zh-TW": "複製"
+ },
+ {
+  "en": "Copy CSV",
+  "zh-TW": "複製 CSV"
+ },
+ {
+  "en": "Copy HTML source",
+  "zh-TW": "複製 HTML 原始碼"
+ },
+ {
+  "en": "Copy Link",
+  "zh-TW": "複製連結"
+ },
+ {
+  "en": "Copy Mermaid source",
+  "zh-TW": "複製 Mermaid 原始碼"
+ },
+ {
+  "en": "Copy branch name",
+  "zh-TW": "複製分支名稱"
+ },
+ {
+  "en": "Copy code",
+  "zh-TW": "複製"
+ },
+ {
+  "en": "Copy command",
+  "zh-TW": "複製命令"
+ },
+ {
+  "en": "Copy commit SHA",
+  "zh-TW": "複製提交 SHA"
+ },
+ {
+  "en": "Copy directory",
+  "zh-TW": "複製目錄"
+ },
+ {
+  "en": "Copy file contents",
+  "zh-TW": "複製檔案內容"
+ },
+ {
+  "en": "Copy file name",
+  "zh-TW": "複製檔名"
+ },
+ {
+  "en": "Copy file path",
+  "zh-TW": "複製檔案路徑"
+ },
+ {
+  "en": "Copy link",
+  "zh-TW": "複製連結"
+ },
+ {
+  "en": "Copy markdown",
+  "zh-TW": "複製 Markdown"
+ },
+ {
+  "en": "Copy marketplace link",
+  "zh-TW": "複製外掛市集連結"
+ },
+ {
+  "en": "Copy message",
+  "zh-TW": "複製訊息"
+ },
+ {
+  "en": "Copy notification",
+  "zh-TW": "複製通知"
+ },
+ {
+  "en": "Copy on select",
+  "zh-TW": "選取即複製"
+ },
+ {
+  "en": "Copy path",
+  "zh-TW": "複製路徑"
+ },
+ {
+  "en": "Copy setup log",
+  "zh-TW": "複製設定記錄"
+ },
+ {
+  "en": "Copy the upgrade command",
+  "zh-TW": "複製升級命令"
+ },
+ {
+  "en": "Copy to clipboard",
+  "zh-TW": "複製到剪貼簿"
+ },
+ {
+  "en": "Copy update log",
+  "zh-TW": "複製更新記錄"
+ },
+ {
+  "en": "Could not change provider availability.",
+  "zh-TW": "無法變更提供者的可用狀態。"
+ },
+ {
+  "en": "Could not check installed browsers.",
+  "zh-TW": "無法檢查已安裝的瀏覽器。"
+ },
+ {
+  "en": "Could not derive a project name from that path.",
+  "zh-TW": "無法從該路徑推導出專案名稱。"
+ },
+ {
+  "en": "Could not load machine variables. Try refreshing this page.",
+  "zh-TW": "無法載入機器變數。請嘗試重新整理此頁面。"
+ },
+ {
+  "en": "Could not load models.",
+  "zh-TW": "無法載入模型。"
+ },
+ {
+  "en": "Could not load plugin settings.",
+  "zh-TW": "無法載入外掛設定。"
+ },
+ {
+  "en": "Could not load the project's execution defaults.",
+  "zh-TW": "無法載入專案的執行預設值。"
+ },
+ {
+  "en": "Could not load.",
+  "zh-TW": "無法載入。"
+ },
+ {
+  "en": "Could not open Plugin Guide",
+  "zh-TW": "無法開啟外掛指南"
+ },
+ {
+  "en": "Could not reach the server. Check that it is running and try again.",
+  "zh-TW": "無法連線到伺服器。請確認伺服器正在執行，然後重試。"
+ },
+ {
+  "en": "Could not resume the machine.",
+  "zh-TW": "無法恢復機器。"
+ },
+ {
+  "en": "Could not save the name. Try again.",
+  "zh-TW": "無法儲存名稱，請重試。"
+ },
+ {
+  "en": "Could not save this setting",
+  "zh-TW": "無法儲存此設定"
+ },
+ {
+  "en": "Could not start the download.",
+  "zh-TW": "無法開始下載。"
+ },
+ {
+  "en": "Couldn't cancel the move.",
+  "zh-TW": "無法取消遷移。"
+ },
+ {
+  "en": "Couldn't cancel the scheduled bb update.",
+  "zh-TW": "無法取消已排程的 bb 更新。"
+ },
+ {
+  "en": "Couldn't change automatic bb updates.",
+  "zh-TW": "無法變更 bb 自動更新設定。"
+ },
+ {
+  "en": "Couldn't check for updates",
+  "zh-TW": "無法檢查更新"
+ },
+ {
+  "en": "Couldn't check npm for a newer release.",
+  "zh-TW": "無法在 npm 上檢查較新的版本。"
+ },
+ {
+  "en": "Couldn't check this agent",
+  "zh-TW": "無法檢查此代理程式"
+ },
+ {
+  "en": "Couldn't copy upgrade command",
+  "zh-TW": "無法複製升級命令"
+ },
+ {
+  "en": "Couldn't create that folder.",
+  "zh-TW": "無法建立該資料夾。"
+ },
+ {
+  "en": "Couldn't determine the latest desktop release.",
+  "zh-TW": "無法確定最新的桌面版本。"
+ },
+ {
+  "en": "Couldn't dismiss the update result",
+  "zh-TW": "無法關閉更新結果"
+ },
+ {
+  "en": "Couldn't install. Check your connection and retry.",
+  "zh-TW": "無法安裝。請檢查網路連線後重試。"
+ },
+ {
+  "en": "Couldn't load agent",
+  "zh-TW": "無法載入代理程式"
+ },
+ {
+  "en": "Couldn't load agents",
+  "zh-TW": "無法載入代理程式"
+ },
+ {
+  "en": "Couldn't load folders.",
+  "zh-TW": "無法載入資料夾。"
+ },
+ {
+  "en": "Couldn't load more from skills.sh.",
+  "zh-TW": "無法從 skills.sh 載入更多內容。"
+ },
+ {
+  "en": "Couldn't load plugin.",
+  "zh-TW": "無法載入外掛。"
+ },
+ {
+  "en": "Couldn't load plugins.",
+  "zh-TW": "無法載入外掛。"
+ },
+ {
+  "en": "Couldn't load projects.",
+  "zh-TW": "無法載入專案。"
+ },
+ {
+  "en": "Couldn't load skill.",
+  "zh-TW": "無法載入技能。"
+ },
+ {
+  "en": "Couldn't load skills.",
+  "zh-TW": "無法載入技能。"
+ },
+ {
+  "en": "Couldn't load skills.sh.",
+  "zh-TW": "無法載入 skills.sh。"
+ },
+ {
+  "en": "Couldn't load surrounding context.",
+  "zh-TW": "無法載入周圍的上下文。"
+ },
+ {
+  "en": "Couldn't load the changelog.",
+  "zh-TW": "無法載入更新記錄。"
+ },
+ {
+  "en": "Couldn't load the installed plugin.",
+  "zh-TW": "無法載入已安裝的外掛。"
+ },
+ {
+  "en": "Couldn't load this project.",
+  "zh-TW": "無法載入此專案。"
+ },
+ {
+  "en": "Couldn't load thread defaults.",
+  "zh-TW": "無法載入對話預設設定。"
+ },
+ {
+  "en": "Couldn't open application link",
+  "zh-TW": "無法開啟應用程式連結"
+ },
+ {
+  "en": "Couldn't prepare a reconnect command.",
+  "zh-TW": "無法準備重新連線命令。"
+ },
+ {
+  "en": "Couldn't prepare an enrollment command.",
+  "zh-TW": "無法準備註冊命令。"
+ },
+ {
+  "en": "Couldn't read this folder.",
+  "zh-TW": "無法讀取此資料夾。"
+ },
+ {
+  "en": "Couldn't remove app link approval",
+  "zh-TW": "無法移除應用程式連結的核准"
+ },
+ {
+  "en": "Couldn't rename the machine.",
+  "zh-TW": "無法重新命名機器。"
+ },
+ {
+  "en": "Couldn't save the address.",
+  "zh-TW": "無法儲存位址。"
+ },
+ {
+  "en": "Couldn't send the code. Try again.",
+  "zh-TW": "無法傳送代碼，請重試。"
+ },
+ {
+  "en": "Couldn't start terminal",
+  "zh-TW": "無法啟動終端機"
+ },
+ {
+  "en": "Couldn't start the bb update.",
+  "zh-TW": "無法開始 bb 更新。"
+ },
+ {
+  "en": "Couldn't start the move.",
+  "zh-TW": "無法開始遷移。"
+ },
+ {
+  "en": "Couldn't transcribe your recording",
+  "zh-TW": "無法轉錄你的錄音"
+ },
+ {
+  "en": "Couldn’t check whether machines can reach this server.",
+  "zh-TW": "無法檢查機器是否能連線到此伺服器。"
+ },
+ {
+  "en": "Couldn’t load threads",
+  "zh-TW": "無法載入對話"
+ },
+ {
+  "en": "Couldn’t refresh plugins.",
+  "zh-TW": "無法重新整理外掛。"
+ },
+ {
+  "en": "Couldn’t sync UI preferences",
+  "zh-TW": "無法同步介面偏好設定"
+ },
+ {
+  "en": "Couldn’t sync tabs",
+  "zh-TW": "無法同步分頁"
+ },
+ {
+  "en": "Create",
+  "zh-TW": "建立"
+ },
+ {
+  "en": "Create a new, distinct bb skill using the skills.sh entry below as a reference.",
+  "zh-TW": "以下方的 skills.sh 項目為參考，建立一個全新的、獨立的 bb 技能。"
+ },
+ {
+  "en": "Create a plugin",
+  "zh-TW": "建立外掛"
+ },
+ {
+  "en": "Create and manage the places where threads run.",
+  "zh-TW": "建立和管理對話執行的位置。"
+ },
+ {
+  "en": "Create and manage where threads run, locally or in the cloud.",
+  "zh-TW": "建立和管理對話的執行位置，本機或雲端。"
+ },
+ {
+  "en": "Create folder",
+  "zh-TW": "建立資料夾"
+ },
+ {
+  "en": "Create new folder",
+  "zh-TW": "新增資料夾"
+ },
+ {
+  "en": "Create new thread (Enter)",
+  "zh-TW": "建立新對話（Enter）"
+ },
+ {
+  "en": "Created",
+  "zh-TW": "已建立"
+ },
+ {
+  "en": "Created at",
+  "zh-TW": "建立時間"
+ },
+ {
+  "en": "Creating",
+  "zh-TW": "正在建立"
+ },
+ {
+  "en": "Creating thread",
+  "zh-TW": "正在建立對話"
+ },
+ {
+  "en": "Creating...",
+  "zh-TW": "正在建立…"
+ },
+ {
+  "en": "Cursor",
+  "zh-TW": ""
+ },
+ {
+  "en": "Custom",
+  "zh-TW": "自訂"
+ },
+ {
+  "en": "Custom date and time",
+  "zh-TW": "自訂日期和時間"
+ },
+ {
+  "en": "Custom environments, machine plugins, and browser control",
+  "zh-TW": "自訂環境、機器外掛和瀏覽器控制"
+ },
+ {
+  "en": "Custom theme name collides with a built-in palette id",
+  "zh-TW": "自訂主題名稱與內建配色 ID 衝突"
+ },
+ {
+  "en": "Custom theme names may use letters, digits, '.', '_', and '-' and cannot start with '.'",
+  "zh-TW": "自訂主題名稱可使用字母、數字、「.」、「_」和「-」，且不能以「.」開頭"
+ },
+ {
+  "en": "Customizable navigation, new and improved ACP support, and diff review",
+  "zh-TW": "可自訂的導覽、全新改進的 ACP 支援和差異審閱"
+ },
+ {
+  "en": "Customize almost everything in bb with plugins. Turn on a few, change them anytime.",
+  "zh-TW": "使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。"
+ },
+ {
+  "en": "Customize footer",
+  "zh-TW": "自訂頁尾"
+ },
+ {
+  "en": "Customize navigation",
+  "zh-TW": "自訂導覽"
+ },
+ {
+  "en": "Cycle model backward",
+  "zh-TW": "上一個模型"
+ },
+ {
+  "en": "Cycle model forward",
+  "zh-TW": "下一個模型"
+ },
+ {
+  "en": "Cycle provider backward",
+  "zh-TW": "上一個提供者"
+ },
+ {
+  "en": "Cycle provider forward",
+  "zh-TW": "下一個提供者"
+ },
+ {
+  "en": "Cycle reasoning effort backward",
+  "zh-TW": "降低推理強度"
+ },
+ {
+  "en": "Cycle reasoning effort forward",
+  "zh-TW": "提高推理強度"
+ },
+ {
+  "en": "Danger zone",
+  "zh-TW": "危險區域"
+ },
+ {
+  "en": "Dark",
+  "zh-TW": "深色"
+ },
+ {
+  "en": "Dark, high-contrast purple and pink",
+  "zh-TW": "深色高對比的紫色與粉紅色"
+ },
+ {
+  "en": "Date",
+  "zh-TW": "日期"
+ },
+ {
+  "en": "December 2, 2026",
+  "zh-TW": "2026 年 12 月 2 日"
+ },
+ {
+  "en": "Default",
+  "zh-TW": "預設"
+ },
+ {
+  "en": "Default App",
+  "zh-TW": "預設應用程式"
+ },
+ {
+  "en": "Default shortcut",
+  "zh-TW": "預設快速鍵"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "zh-TW": "預設快速鍵未綁定：也用於："
+ },
+ {
+  "en": "Default shortcuts",
+  "zh-TW": "預設快速鍵"
+ },
+ {
+  "en": "Default thread followup behavior",
+  "zh-TW": "對話追問的預設行為"
+ },
+ {
+  "en": "Default:",
+  "zh-TW": "預設："
+ },
+ {
+  "en": "Defaults:",
+  "zh-TW": "預設值："
+ },
+ {
+  "en": "Degraded",
+  "zh-TW": "效能降低"
+ },
+ {
+  "en": "Delegate your backlog and get briefed on only what needs you.",
+  "zh-TW": "委派你的待辦事項，只聽取需要你處理的簡報。"
+ },
+ {
+  "en": "Delete",
+  "zh-TW": "刪除"
+ },
+ {
+  "en": "Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.",
+  "zh-TW": "刪除沒有任何已安裝外掛使用的快取外掛版本，例如早期 bb 版本遺留的版本。"
+ },
+ {
+  "en": "Delete old copy",
+  "zh-TW": "刪除舊副本"
+ },
+ {
+  "en": "Delete project",
+  "zh-TW": "刪除專案"
+ },
+ {
+  "en": "Delete skill",
+  "zh-TW": "刪除技能"
+ },
+ {
+  "en": "Delete skill?",
+  "zh-TW": "刪除技能？"
+ },
+ {
+  "en": "Delete the old server copy?",
+  "zh-TW": "刪除舊的伺服器副本？"
+ },
+ {
+  "en": "Deleted",
+  "zh-TW": "已刪除"
+ },
+ {
+  "en": "Deleting",
+  "zh-TW": "正在刪除"
+ },
+ {
+  "en": "Deleting the old copy did not finish",
+  "zh-TW": "刪除舊副本未完成"
+ },
+ {
+  "en": "Deleting…",
+  "zh-TW": "正在刪除…"
+ },
+ {
+  "en": "Delivered",
+  "zh-TW": "已送達"
+ },
+ {
+  "en": "Delivering answer",
+  "zh-TW": "正在送達回答"
+ },
+ {
+  "en": "Delivering answers to",
+  "zh-TW": "正在將回答送達"
+ },
+ {
+  "en": "Delivering permission",
+  "zh-TW": "正在送達權限"
+ },
+ {
+  "en": "Delivering permissions",
+  "zh-TW": "正在送達權限"
+ },
+ {
+  "en": "Delivery",
+  "zh-TW": "交付"
+ },
+ {
+  "en": "Deny",
+  "zh-TW": "拒絕"
+ },
+ {
+  "en": "Deploys",
+  "zh-TW": "部署"
+ },
+ {
+  "en": "Describe a product flow and compare working prototypes side by side.",
+  "zh-TW": "描述一個產品流程，並排比較可執行的原型。"
+ },
+ {
+  "en": "Describe the plugin you want to build…",
+  "zh-TW": "描述你想建置的外掛…"
+ },
+ {
+  "en": "Desired changes: [Replace this with how the new skill should differ from the reference.]",
+  "zh-TW": "期望的變更：[在此說明新技能應與參考有何不同。]"
+ },
+ {
+  "en": "Desktop",
+  "zh-TW": "桌面"
+ },
+ {
+  "en": "Desktop updates haven't been checked yet.",
+  "zh-TW": "尚未檢查桌面版更新。"
+ },
+ {
+  "en": "Detached HEAD",
+  "zh-TW": "分離的 HEAD"
+ },
+ {
+  "en": "Details",
+  "zh-TW": "詳細資訊"
+ },
+ {
+  "en": "Details — source, versions",
+  "zh-TW": "詳細資訊 — 來源、版本"
+ },
+ {
+  "en": "Details — source, versions, range",
+  "zh-TW": "詳細資訊 — 來源、版本、範圍"
+ },
+ {
+  "en": "Devices",
+  "zh-TW": "裝置"
+ },
+ {
+  "en": "Devices try these from the top. Drag to reorder.",
+  "zh-TW": "裝置會從上到下依次嘗試。拖曳以重新排序。"
+ },
+ {
+  "en": "Devin Desktop",
+  "zh-TW": ""
+ },
+ {
+  "en": "Didn't respond in time.",
+  "zh-TW": "未及時回應。"
+ },
+ {
+  "en": "Diff filtering, safer archiving, and plugin safe mode",
+  "zh-TW": "差異篩選、更安全的封存和外掛安全模式"
+ },
+ {
+  "en": "Diffs",
+  "zh-TW": "差異"
+ },
+ {
+  "en": "Direct download for Android phones",
+  "zh-TW": "Android 手機直接下載"
+ },
+ {
+  "en": "Direct install",
+  "zh-TW": "直接安裝"
+ },
+ {
+  "en": "Directory",
+  "zh-TW": "目錄"
+ },
+ {
+  "en": "Directory copied",
+  "zh-TW": "已複製目錄"
+ },
+ {
+  "en": "Directory default",
+  "zh-TW": "目錄預設"
+ },
+ {
+  "en": "Disable",
+  "zh-TW": "停用"
+ },
+ {
+  "en": "Disabled",
+  "zh-TW": "已停用"
+ },
+ {
+  "en": "Disabled — no automatic GitHub credentials are sent to other machines.",
+  "zh-TW": "已停用——不會向其他機器傳送自動 GitHub 認證資料。"
+ },
+ {
+  "en": "Disabled. Not refreshed, and its plugins are hidden",
+  "zh-TW": "已停用。不會重新整理，其外掛已隱藏"
+ },
+ {
+  "en": "Disabling the marketplace failed",
+  "zh-TW": "停用外掛市集失敗"
+ },
+ {
+  "en": "Discard changes",
+  "zh-TW": "捨棄變更"
+ },
+ {
+  "en": "Discard recording",
+  "zh-TW": "捨棄錄音"
+ },
+ {
+  "en": "Disconnected",
+  "zh-TW": "已中斷連線"
+ },
+ {
+  "en": "Discord",
+  "zh-TW": ""
+ },
+ {
+  "en": "Discover plugins for bb. Install one, or describe your own and build it from a prompt.",
+  "zh-TW": "探索適用於 bb 的外掛。安裝一個，或描述你自己的外掛並透過提示詞建置它。"
+ },
+ {
+  "en": "Discovered from",
+  "zh-TW": "發現自"
+ },
+ {
+  "en": "Dismiss",
+  "zh-TW": "關閉"
+ },
+ {
+  "en": "Dismiss model fallback",
+  "zh-TW": "關閉備用模型提示"
+ },
+ {
+  "en": "Dismiss notification",
+  "zh-TW": "關閉通知"
+ },
+ {
+  "en": "Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files.",
+  "zh-TW": "不要安裝、修改或覆寫參考技能，也不要逐字複製其內容。請建立一個擁有自己名稱和檔案的獨立技能。"
+ },
+ {
+  "en": "Do you want to grant this permission?",
+  "zh-TW": "要授予此權限嗎？"
+ },
+ {
+  "en": "Do you want to make these changes?",
+  "zh-TW": "要進行這些變更嗎？"
+ },
+ {
+  "en": "Do you want to run this command?",
+  "zh-TW": "要執行此命令嗎？"
+ },
+ {
+  "en": "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+  "zh-TW": "沒有看到你的代理程式？安裝其他 ACP 代理程式後，bb 會自動偵測。"
+ },
+ {
+  "en": "Don't work in a project",
+  "zh-TW": "不在專案中工作"
+ },
+ {
+  "en": "Done",
+  "zh-TW": "完成"
+ },
+ {
+  "en": "Download",
+  "zh-TW": "下載"
+ },
+ {
+  "en": "Download Android APK",
+  "zh-TW": "下載 Android APK"
+ },
+ {
+  "en": "Download failed",
+  "zh-TW": "下載失敗"
+ },
+ {
+  "en": "Download size",
+  "zh-TW": "下載大小"
+ },
+ {
+  "en": "Download the APK and open it on your phone to install. Allow installation from your browser if prompted.",
+  "zh-TW": "下載 APK 並在手機上開啟以安裝。如有提示，請允許從瀏覽器安裝。"
+ },
+ {
+  "en": "Download the update and restart bb",
+  "zh-TW": "下載更新並重新啟動 bb"
+ },
+ {
+  "en": "Downloaded",
+  "zh-TW": "已下載"
+ },
+ {
+  "en": "Drag to reorder.",
+  "zh-TW": "拖曳以重新排序。"
+ },
+ {
+  "en": "Drive",
+  "zh-TW": "磁碟機"
+ },
+ {
+  "en": "Drop an environment's cached git reads and refresh every view of them, for example after a commit.",
+  "zh-TW": "捨棄環境快取的 git 讀取結果並重新整理所有相關檢視，例如在提交之後。"
+ },
+ {
+  "en": "Drop in raw clips and let agents assemble a polished first cut.",
+  "zh-TW": "放入原始素材，讓代理程式剪出精緻的初剪。"
+ },
+ {
+  "en": "Each sidebar pane must reference one unique tab group",
+  "zh-TW": "每個側邊欄窗格必須參照一個唯一的分頁群組"
+ },
+ {
+  "en": "Earlier messages stay in the thread for you to read. The agent doesn't see them.",
+  "zh-TW": "之前的訊息仍保留在對話中供你閱讀，但代理程式看不到它們。"
+ },
+ {
+  "en": "Early adopter",
+  "zh-TW": "早期體驗者"
+ },
+ {
+  "en": "Early features that are off by default. Opt in to try them.",
+  "zh-TW": "預設關閉的早期功能。開啟後即可試用。"
+ },
+ {
+  "en": "Edit",
+  "zh-TW": "編輯"
+ },
+ {
+  "en": "Edit address",
+  "zh-TW": "編輯位址"
+ },
+ {
+  "en": "Edit message",
+  "zh-TW": "編輯訊息"
+ },
+ {
+  "en": "Edit path",
+  "zh-TW": "編輯路徑"
+ },
+ {
+  "en": "Edited",
+  "zh-TW": "已編輯"
+ },
+ {
+  "en": "Editing",
+  "zh-TW": "正在編輯"
+ },
+ {
+  "en": "Editing message",
+  "zh-TW": "正在編輯訊息"
+ },
+ {
+  "en": "Editing…",
+  "zh-TW": "正在編輯…"
+ },
+ {
+  "en": "Empty file.",
+  "zh-TW": "空檔案。"
+ },
+ {
+  "en": "Empty repository",
+  "zh-TW": "空存放庫"
+ },
+ {
+  "en": "Enable",
+  "zh-TW": "啟用"
+ },
+ {
+  "en": "Enable this plugin to edit its settings.",
+  "zh-TW": "啟用此外掛後才能編輯其設定。"
+ },
+ {
+  "en": "Enabling the marketplace failed",
+  "zh-TW": "啟用外掛市集失敗"
+ },
+ {
+  "en": "Enabling…",
+  "zh-TW": "正在啟用…"
+ },
+ {
+  "en": "End of input (Control D)",
+  "zh-TW": "輸入結束（Control D）"
+ },
+ {
+  "en": "Enter a URL",
+  "zh-TW": "輸入 URL"
+ },
+ {
+  "en": "Enter a finite number",
+  "zh-TW": "請輸入一個有限的數字"
+ },
+ {
+  "en": "Enter a finite number.",
+  "zh-TW": "請輸入有限的數字。"
+ },
+ {
+  "en": "Enter a folder name.",
+  "zh-TW": "請輸入資料夾名稱。"
+ },
+ {
+  "en": "Enter a prompt or attach a file.",
+  "zh-TW": "請輸入提示詞或附加檔案。"
+ },
+ {
+  "en": "Enter a text value.",
+  "zh-TW": "請輸入文字值。"
+ },
+ {
+  "en": "Enter a valid HTTP or HTTPS URL without credentials",
+  "zh-TW": "請輸入不含認證資料的有效 HTTP 或 HTTPS URL"
+ },
+ {
+  "en": "Enter a variable name.",
+  "zh-TW": "請輸入變數名稱。"
+ },
+ {
+  "en": "Enter a whole number.",
+  "zh-TW": "請輸入整數。"
+ },
+ {
+  "en": "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run.",
+  "zh-TW": "Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。"
+ },
+ {
+  "en": "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later.",
+  "zh-TW": "Enter 立即引導目前執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）新增稍後的追問。"
+ },
+ {
+  "en": "Enter this code",
+  "zh-TW": "輸入此代碼"
+ },
+ {
+  "en": "Environment",
+  "zh-TW": "環境"
+ },
+ {
+  "en": "Environment file contents",
+  "zh-TW": "環境檔案內容"
+ },
+ {
+  "en": "Environment not found",
+  "zh-TW": "找不到環境"
+ },
+ {
+  "en": "Environment unavailable",
+  "zh-TW": "環境無法使用"
+ },
+ {
+  "en": "Environment unavailable. You can still view this thread’s history.",
+  "zh-TW": "環境無法使用。你仍然可以檢視此對話的歷史。"
+ },
+ {
+  "en": "Environment variables",
+  "zh-TW": "環境變數"
+ },
+ {
+  "en": "Error",
+  "zh-TW": "錯誤"
+ },
+ {
+  "en": "Error details",
+  "zh-TW": "錯誤詳細資訊"
+ },
+ {
+  "en": "Estimated context",
+  "zh-TW": "估計上下文"
+ },
+ {
+  "en": "Every finished turn, failure, and blocker",
+  "zh-TW": "每個已完成的回合、失敗和受阻情況"
+ },
+ {
+  "en": "Every machine is offline. Bring one online to browse its folders.",
+  "zh-TW": "所有機器都已離線。請讓一台機器上線以瀏覽其資料夾。"
+ },
+ {
+  "en": "Examples",
+  "zh-TW": "範例"
+ },
+ {
+  "en": "Exit Full Screen",
+  "zh-TW": "結束全螢幕"
+ },
+ {
+  "en": "Exit handoff",
+  "zh-TW": "結束交接"
+ },
+ {
+  "en": "Exit plan mode",
+  "zh-TW": "結束計畫模式"
+ },
+ {
+  "en": "Expand",
+  "zh-TW": "展開"
+ },
+ {
+  "en": "Expand context",
+  "zh-TW": "展開上下文"
+ },
+ {
+  "en": "Expand the right panel over the conversation, or restore the conversation.",
+  "zh-TW": "將右側面板展開覆蓋對話，或還原對話。"
+ },
+ {
+  "en": "Expanded Mermaid diagram preview with zoom and pan controls.",
+  "zh-TW": "放大的 Mermaid 圖表預覽，帶縮放和平移控制項。"
+ },
+ {
+  "en": "Expanded image",
+  "zh-TW": "放大的圖片"
+ },
+ {
+  "en": "Expanded image preview",
+  "zh-TW": "放大的圖片預覽"
+ },
+ {
+  "en": "Experimental",
+  "zh-TW": "實驗性"
+ },
+ {
+  "en": "Experiments",
+  "zh-TW": "實驗功能"
+ },
+ {
+  "en": "Expires in",
+  "zh-TW": "過期時間"
+ },
+ {
+  "en": "Explore plugin capabilities",
+  "zh-TW": "探索外掛功能"
+ },
+ {
+  "en": "Exporting server data",
+  "zh-TW": "正在匯出伺服器資料"
+ },
+ {
+  "en": "Extensions Page and Plugin Marketplaces",
+  "zh-TW": "擴充功能頁面和外掛市集"
+ },
+ {
+  "en": "Extra High",
+  "zh-TW": "極高"
+ },
+ {
+  "en": "Fade inactive splits",
+  "zh-TW": "淡化非使用中的分割畫面"
+ },
+ {
+  "en": "Fade out splits that do not have focus.",
+  "zh-TW": "淡化沒有焦點的分割畫面。"
+ },
+ {
+  "en": "Failed",
+  "zh-TW": "失敗"
+ },
+ {
+  "en": "Failed subagent:",
+  "zh-TW": "子代理程式失敗："
+ },
+ {
+  "en": "Failed to add folder.",
+  "zh-TW": "無法新增資料夾。"
+ },
+ {
+  "en": "Failed to add local source.",
+  "zh-TW": "無法新增本機來源。"
+ },
+ {
+  "en": "Failed to apply the code theme to the Pierre worker pool",
+  "zh-TW": "無法將程式碼主題套用到 Pierre 工作池"
+ },
+ {
+  "en": "Failed to archive environment threads",
+  "zh-TW": "無法封存環境中的對話"
+ },
+ {
+  "en": "Failed to archive some threads",
+  "zh-TW": "部分對話無法封存"
+ },
+ {
+  "en": "Failed to archive thread",
+  "zh-TW": "無法封存對話"
+ },
+ {
+  "en": "Failed to archive thread and its child threads.",
+  "zh-TW": "無法封存對話及其子對話。"
+ },
+ {
+  "en": "Failed to archive thread.",
+  "zh-TW": "無法封存對話。"
+ },
+ {
+  "en": "Failed to archive threads.",
+  "zh-TW": "無法封存對話。"
+ },
+ {
+  "en": "Failed to assign parent thread.",
+  "zh-TW": "無法指定父對話。"
+ },
+ {
+  "en": "Failed to change folder.",
+  "zh-TW": "無法變更資料夾。"
+ },
+ {
+  "en": "Failed to change parent notifications for some threads.",
+  "zh-TW": "部分對話無法變更父對話通知。"
+ },
+ {
+  "en": "Failed to change parent notifications.",
+  "zh-TW": "無法變更父對話通知。"
+ },
+ {
+  "en": "Failed to change the agent option.",
+  "zh-TW": "無法變更代理程式選項。"
+ },
+ {
+  "en": "Failed to change the bb CLI install.",
+  "zh-TW": "無法變更 bb CLI 安裝。"
+ },
+ {
+  "en": "Failed to change when the queued message sends",
+  "zh-TW": "無法變更已排入佇列的訊息的傳送時間"
+ },
+ {
+  "en": "Failed to check thread state",
+  "zh-TW": "無法檢查對話狀態"
+ },
+ {
+  "en": "Failed to clean up plugin cache",
+  "zh-TW": "無法清理外掛快取"
+ },
+ {
+  "en": "Failed to close terminal.",
+  "zh-TW": "無法關閉終端機。"
+ },
+ {
+  "en": "Failed to connect to bb on this device",
+  "zh-TW": "無法連線到此裝置上的 bb"
+ },
+ {
+  "en": "Failed to copy",
+  "zh-TW": "複製失敗"
+ },
+ {
+  "en": "Failed to copy branch name",
+  "zh-TW": "無法複製分支名稱"
+ },
+ {
+  "en": "Failed to copy commit SHA",
+  "zh-TW": "無法複製提交 SHA"
+ },
+ {
+  "en": "Failed to copy directory",
+  "zh-TW": "無法複製目錄"
+ },
+ {
+  "en": "Failed to copy file contents",
+  "zh-TW": "無法複製檔案內容"
+ },
+ {
+  "en": "Failed to copy file name",
+  "zh-TW": "無法複製檔名"
+ },
+ {
+  "en": "Failed to copy file path",
+  "zh-TW": "無法複製檔案路徑"
+ },
+ {
+  "en": "Failed to copy marketplace link.",
+  "zh-TW": "無法複製外掛市集連結。"
+ },
+ {
+  "en": "Failed to copy message link",
+  "zh-TW": "無法複製訊息連結"
+ },
+ {
+  "en": "Failed to copy path.",
+  "zh-TW": "無法複製路徑。"
+ },
+ {
+  "en": "Failed to copy selection",
+  "zh-TW": "無法複製所選內容"
+ },
+ {
+  "en": "Failed to copy thread link",
+  "zh-TW": "無法複製對話連結"
+ },
+ {
+  "en": "Failed to copy value",
+  "zh-TW": "無法複製值"
+ },
+ {
+  "en": "Failed to create project.",
+  "zh-TW": "無法建立專案。"
+ },
+ {
+  "en": "Failed to create thread",
+  "zh-TW": "無法建立對話"
+ },
+ {
+  "en": "Failed to create thread.",
+  "zh-TW": "無法建立對話。"
+ },
+ {
+  "en": "Failed to delete queued message",
+  "zh-TW": "無法刪除已排入佇列的訊息"
+ },
+ {
+  "en": "Failed to delete queued message.",
+  "zh-TW": "無法刪除已排入佇列的訊息。"
+ },
+ {
+  "en": "Failed to delete skill.",
+  "zh-TW": "無法刪除技能。"
+ },
+ {
+  "en": "Failed to delete thread.",
+  "zh-TW": "無法刪除對話。"
+ },
+ {
+  "en": "Failed to delete threads.",
+  "zh-TW": "無法刪除對話。"
+ },
+ {
+  "en": "Failed to edit message",
+  "zh-TW": "無法編輯訊息"
+ },
+ {
+  "en": "Failed to edit queued message",
+  "zh-TW": "無法編輯已排入佇列的訊息"
+ }
+]

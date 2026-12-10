@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to load your bb account:",
+  "zh-TW": "無法載入你的 bb 帳號："
+ },
+ {
+  "en": "Failed to merge pull request",
+  "zh-TW": "無法合併 Pull Request"
+ },
+ {
+  "en": "Failed to move thread.",
+  "zh-TW": "移動對話失敗。"
+ },
+ {
+  "en": "Failed to move threads.",
+  "zh-TW": "移動對話失敗。"
+ },
+ {
+  "en": "Failed to remove section.",
+  "zh-TW": "移除區段失敗。"
+ },
+ {
+  "en": "Failed to reorder pinned thread.",
+  "zh-TW": "調整釘選對話順序失敗。"
+ },
+ {
+  "en": "Failed to unpin and move thread.",
+  "zh-TW": "取消釘選並移動對話失敗。"
+ },
+ {
+  "en": "Failed to update notifications",
+  "zh-TW": "無法更新通知"
+ },
+ {
+  "en": "Failed to update pull request",
+  "zh-TW": "無法更新 Pull Request"
+ },
+ {
+  "en": "File Editor",
+  "zh-TW": "檔案編輯器"
+ },
+ {
+  "en": "File Viewers & Editors",
+  "zh-TW": "檔案檢視器與編輯器"
+ },
+ {
+  "en": "File changed on disk, edits not saved.",
+  "zh-TW": "磁碟上的檔案已變更，編輯未儲存。"
+ },
+ {
+  "en": "Filename copied",
+  "zh-TW": "檔名已複製"
+ },
+ {
+  "en": "Files changed",
+  "zh-TW": "已變更的檔案"
+ },
+ {
+  "en": "Files left behind by deleted threads. BB cleans these up automatically while idle.",
+  "zh-TW": "已刪除的對話遺留的檔案。BB 會在閒置時自動清理。"
+ },
+ {
+  "en": "Filter development storage",
+  "zh-TW": "篩選開發儲存空間"
+ },
+ {
+  "en": "Filter files",
+  "zh-TW": "篩選檔案"
+ },
+ {
+  "en": "Filter files…",
+  "zh-TW": "篩選檔案…"
+ },
+ {
+  "en": "Filter — is:open assignee:@me label:bug, or plain text",
+  "zh-TW": "篩選 — is:open assignee:@me label:bug，或純文字"
+ },
+ {
+  "en": "Folder path",
+  "zh-TW": "資料夾路徑"
+ },
+ {
+  "en": "Folder worktrees",
+  "zh-TW": "資料夾工作樹"
+ },
+ {
+  "en": "Folder worktrees:",
+  "zh-TW": "資料夾工作樹："
+ },
+ {
+  "en": "Form fields",
+  "zh-TW": "表單欄位"
+ },
+ {
+  "en": "Formatting",
+  "zh-TW": "格式"
+ },
+ {
+  "en": "Forward",
+  "zh-TW": "向前"
+ },
+ {
+  "en": "From a terminal:",
+  "zh-TW": "在終端機中："
+ },
+ {
+  "en": "Get a new code",
+  "zh-TW": "取得新代碼"
+ },
+ {
+  "en": "Getting a sign-in code…",
+  "zh-TW": "正在取得登入代碼…"
+ },
+ {
+  "en": "Git status",
+  "zh-TW": "Git 狀態"
+ },
+ {
+  "en": "Git status, changed files and the Diff tab for each environment",
+  "zh-TW": "每個環境的 Git 狀態、已變更檔案和「差異」分頁"
+ },
+ {
+  "en": "Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches.",
+  "zh-TW": "專案中並非由 BB 建立的 Git 工作樹，例如代理程式用 git worktree add 新增的。移除它們會保留其分支。"
+ },
+ {
+  "en": "GitHub",
+  "zh-TW": ""
+ },
+ {
+  "en": "GitHub CLI not authenticated",
+  "zh-TW": "GitHub CLI 未認證"
+ },
+ {
+  "en": "GitHub CLI unavailable — retrying",
+  "zh-TW": "GitHub CLI 無法使用 — 正在重試"
+ },
+ {
+  "en": "GitHub Star",
+  "zh-TW": "GitHub 星號"
+ },
+ {
+  "en": "Give every thread without a project its own personal workspace on the machine",
+  "zh-TW": "為每個沒有專案的對話在機器上提供獨立的個人工作區"
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "zh-TW": "為 bb 提供你 tailnet 中的私有 HTTPS 位址。"
+ },
+ {
+  "en": "Goal",
+  "zh-TW": "目標"
+ },
+ {
+  "en": "Goal blocked",
+  "zh-TW": "目標受阻"
+ },
+ {
+  "en": "Goal paused",
+  "zh-TW": "目標已暫停"
+ },
+ {
+  "en": "Goal usage limited",
+  "zh-TW": "目標受用量限制"
+ },
+ {
+  "en": "Gray",
+  "zh-TW": "灰色"
+ },
+ {
+  "en": "Groups",
+  "zh-TW": "群組"
+ },
+ {
+  "en": "Have a pairing code?",
+  "zh-TW": "有配對碼？"
+ },
+ {
+  "en": "Heading",
+  "zh-TW": "標題"
+ },
+ {
+  "en": "Headless browser",
+  "zh-TW": "無頭瀏覽器"
+ },
+ {
+  "en": "Hide files",
+  "zh-TW": "隱藏檔案"
+ },
+ {
+  "en": "Hide from",
+  "zh-TW": "隱藏自"
+ },
+ {
+  "en": "Hide from list",
+  "zh-TW": "從清單中隱藏"
+ },
+ {
+  "en": "Hide from sidebar",
+  "zh-TW": "從側邊欄隱藏"
+ },
+ {
+  "en": "Hide source",
+  "zh-TW": "隱藏原始碼"
+ },
+ {
+  "en": "High risk",
+  "zh-TW": "高風險"
+ },
+ {
+  "en": "Host limits",
+  "zh-TW": "主機上限"
+ },
+ {
+  "en": "Host unavailable",
+  "zh-TW": "主機無法使用"
+ },
+ {
+  "en": "Hosts",
+  "zh-TW": "主機"
+ },
+ {
+  "en": "How the list groups threads: by project, chronologically with custom sections, or by machine.",
+  "zh-TW": "清單如何將對話分組：依專案、依時間順序搭配自訂區段，或依機器。"
+ },
+ {
+  "en": "Icons on the left edge",
+  "zh-TW": "左邊緣的圖示"
+ },
+ {
+  "en": "Idle",
+  "zh-TW": "閒置"
+ },
+ {
+  "en": "Images",
+  "zh-TW": "映像"
+ },
+ {
+  "en": "Importance",
+  "zh-TW": "重要性"
+ },
+ {
+  "en": "In Progress",
+  "zh-TW": "進行中"
+ },
+ {
+  "en": "In Review",
+  "zh-TW": "審閱中"
+ },
+ {
+  "en": "In another project",
+  "zh-TW": "在其他專案中"
+ },
+ {
+  "en": "Include hosts added in the future. Only macOS and Windows hosts are supported.",
+  "zh-TW": "包括未來新增的主機。僅支援 macOS 和 Windows 主機。"
+ },
+ {
+  "en": "Indigo",
+  "zh-TW": "靛藍"
+ },
+ {
+  "en": "Inline code",
+  "zh-TW": "行內程式碼"
+ },
+ {
+  "en": "Inline visualization page",
+  "zh-TW": "內嵌視覺化頁面"
+ },
+ {
+  "en": "Inline visualizations",
+  "zh-TW": "內嵌視覺化"
+ },
+ {
+  "en": "Insert",
+  "zh-TW": "插入"
+ },
+ {
+  "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
+  "zh-TW": "檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。"
+ },
+ {
+  "en": "Install Tailscale",
+  "zh-TW": "安裝 Tailscale"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "zh-TW": "在執行此 bb 伺服器的機器上安裝 Tailscale，然後登入。"
+ },
+ {
+  "en": "Instructions",
+  "zh-TW": "指令"
+ },
+ {
+  "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+  "zh-TW": "無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。"
+ },
+ {
+  "en": "Invalid task link. Expected a task key like TSK-4.",
+  "zh-TW": "任務連結無效。應為 TSK-4 這樣的任務編號。"
+ },
+ {
+  "en": "Issue created",
+  "zh-TW": "Issue 已建立"
+ },
+ {
+  "en": "Issues",
+  "zh-TW": "Issue"
+ },
+ {
+  "en": "It is locked, which usually means a tool or agent still relies on it.",
+  "zh-TW": "它已被鎖定，通常表示仍有工具或代理程式依賴它。"
+ },
+ {
+  "en": "It is no longer a worktree of this repository",
+  "zh-TW": "它已不再是此存放庫的工作樹"
+ },
+ {
+  "en": "Italic",
+  "zh-TW": "斜體"
+ },
+ {
+  "en": "Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.",
+  "zh-TW": "它上面不屬於任何分支或標籤的提交將無法再存取，git 會在之後的清理中刪除它們。"
+ },
+ {
+  "en": "Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone.",
+  "zh-TW": "其開發伺服器正在執行。BB 會先停止它，然後刪除其資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。"
+ },
+ {
+  "en": "Its uncommitted and untracked changes are deleted.",
+  "zh-TW": "其未提交和未追蹤的變更將被刪除。"
+ },
+ {
+  "en": "Keep Awake",
+  "zh-TW": "保持喚醒"
+ },
+ {
+  "en": "Keep disk version",
+  "zh-TW": "保留磁碟上的版本"
+ },
+ {
+  "en": "Keep mine",
+  "zh-TW": "保留我的版本"
+ },
+ {
+  "en": "Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac.",
+  "zh-TW": "在 bb 執行期間使所選的 Mac 保持喚醒。合上蓋子或選擇「睡眠」仍會讓 Mac 進入睡眠。"
+ },
+ {
+  "en": "Keep this message in the queue until you send it manually.",
+  "zh-TW": "將此訊息保留在佇列中，直到你手動傳送。"
+ },
+ {
+  "en": "Keeps selected macOS and Windows hosts awake while bb is running.",
+  "zh-TW": "在 bb 執行期間使所選的 macOS 和 Windows 主機保持喚醒。"
+ },
+ {
+  "en": "Kept because a program is still running in this folder",
+  "zh-TW": "已保留，因為此資料夾中仍有程式在執行"
+ },
+ {
+  "en": "Kept because this machine’s BB can’t check for running programs yet; update BB on this machine",
+  "zh-TW": "已保留，因為這台機器上的 BB 還無法檢查執行中的程式；請更新這台機器上的 BB"
+ },
+ {
+  "en": "Kind",
+  "zh-TW": "類型"
+ },
+ {
+  "en": "Label name",
+  "zh-TW": "標籤名稱"
+ },
+ {
+  "en": "Labeled rows above the thread list",
+  "zh-TW": "對話清單上方帶標籤的列"
+ },
+ {
+  "en": "Labels",
+  "zh-TW": "標籤"
+ },
+ {
+  "en": "Labels, agent presets, and folders.",
+  "zh-TW": "標籤、代理程式預設組合和資料夾。"
+ },
+ {
+  "en": "Large",
+  "zh-TW": "大"
+ },
+ {
+  "en": "Large archived files deleted",
+  "zh-TW": "已刪除大型封存檔案"
+ },
+ {
+  "en": "Large files in archived threads",
+  "zh-TW": "已封存對話中的大檔案"
+ },
+ {
+  "en": "Large-file cleanup started in the background.",
+  "zh-TW": "已在背景開始清理大檔案。"
+ },
+ {
+  "en": "Latest responding agent can’t be notified",
+  "zh-TW": "無法通知最近回覆的代理程式"
+ },
+ {
+  "en": "Leave a comment…",
+  "zh-TW": "發表留言…"
+ },
+ {
+  "en": "Leave a comment… @-mention tasks and threads to link them",
+  "zh-TW": "發表留言… 用 @ 提及任務和對話即可關聯"
+ },
+ {
+  "en": "Leave blank for no overall limit. Use 0 to pause new work.",
+  "zh-TW": "留空表示不設總上限。設為 0 可暫停新的工作。"
+ },
+ {
+  "en": "Left over from a BB environment that was removed",
+  "zh-TW": "已移除的 BB 環境遺留下來的"
+ },
+ {
+  "en": "Leftover worktree cleanup finished",
+  "zh-TW": "殘留工作樹清理完成"
+ },
+ {
+  "en": "Leftover worktrees",
+  "zh-TW": "殘留的工作樹"
+ },
+ {
+  "en": "Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions.",
+  "zh-TW": "讓 BB 控制應用程式內瀏覽器和已連線機器上的瀏覽器，並為無頭工作階段提供內嵌預覽。"
+ },
+ {
+  "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
+  "zh-TW": "讓任何提供者都能向使用者提出選擇題，就像 Claude Code 原生的 AskUserQuestion 一樣。"
+ },
+ {
+  "en": "Limited by a parent thread",
+  "zh-TW": "受父對話限制"
+ },
+ {
+  "en": "Limited by an ancestor thread",
+  "zh-TW": "受上層對話限制"
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "zh-TW": "自上次更新以來限額已重設。"
+ },
+ {
+  "en": "Link a bb project…",
+  "zh-TW": "關聯 bb 專案…"
+ },
+ {
+  "en": "Linked bb project",
+  "zh-TW": "關聯的 bb 專案"
+ },
+ {
+  "en": "Linked threads",
+  "zh-TW": "關聯的對話"
+ },
+ {
+  "en": "List",
+  "zh-TW": "清單"
+ },
+ {
+  "en": "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.",
+  "zh-TW": "將帶未讀圓點的對話排在其餘對話之上，各組內保持所選的排序。目前開啟的對話保持原位，直到開啟另一個對話。"
+ },
+ {
+  "en": "Live",
+  "zh-TW": "即時"
+ },
+ {
+  "en": "Load more archived threads",
+  "zh-TW": "載入更多已封存的對話"
+ },
+ {
+  "en": "Loading PDF…",
+  "zh-TW": "正在載入 PDF…"
+ },
+ {
+  "en": "Loading browser preview",
+  "zh-TW": "正在載入瀏覽器預覽"
+ },
+ {
+  "en": "Loading document",
+  "zh-TW": "正在載入文件"
+ },
+ {
+  "en": "Loading files…",
+  "zh-TW": "正在載入檔案…"
+ },
+ {
+  "en": "Loading hosts…",
+  "zh-TW": "正在載入主機…"
+ },
+ {
+  "en": "Loading launch options…",
+  "zh-TW": "正在載入啟動選項…"
+ },
+ {
+  "en": "Loading limits…",
+  "zh-TW": "正在載入上限…"
+ },
+ {
+  "en": "Loading memories…",
+  "zh-TW": "正在載入記憶…"
+ },
+ {
+  "en": "Loading prompts timed out. Try again.",
+  "zh-TW": "載入提示詞逾時，請重試。"
+ },
+ {
+  "en": "Loading servers",
+  "zh-TW": "正在載入伺服器"
+ },
+ {
+  "en": "Loading storage",
+  "zh-TW": "正在載入儲存空間"
+ },
+ {
+  "en": "Loading the registry…",
+  "zh-TW": "正在載入登錄庫…"
+ },
+ {
+  "en": "Loading usage…",
+  "zh-TW": "正在載入用量…"
+ },
+ {
+  "en": "Loading vaults…",
+  "zh-TW": "正在載入保管庫…"
+ },
+ {
+  "en": "Loading worktrees...",
+  "zh-TW": "正在載入工作樹…"
+ },
+ {
+  "en": "MCP server",
+  "zh-TW": "MCP 伺服器"
+ },
+ {
+  "en": "MCP server · tool call approval",
+  "zh-TW": "MCP 伺服器 · 工具呼叫核准"
+ },
+ {
+  "en": "MERGED",
+  "zh-TW": "已合併"
+ },
+ {
+  "en": "Machine ids whose rows are collapsed.",
+  "zh-TW": "已摺疊列的機器 ID。"
+ },
+ {
+  "en": "Machine storage",
+  "zh-TW": "機器儲存空間"
+ },
+ {
+  "en": "Make sure no agent is still working in them. This can’t be undone.",
+  "zh-TW": "請確保沒有代理程式仍在其中工作。此操作無法復原。"
+ },
+ {
+  "en": "Manage",
+  "zh-TW": "管理"
+ },
+ {
+  "en": "Manual install",
+  "zh-TW": "手動安裝"
+ },
+ {
+  "en": "Mark ready",
+  "zh-TW": "標記為就緒"
+ },
+ {
+  "en": "Mark ready for review",
+  "zh-TW": "標記為可供審閱"
+ },
+ {
+  "en": "Marking pull request ready",
+  "zh-TW": "正在將 Pull Request 標記為就緒"
+ },
+ {
+  "en": "Marking...",
+  "zh-TW": "正在標記…"
+ },
+ {
+  "en": "Memory",
+  "zh-TW": "記憶"
+ },
+ {
+  "en": "Memory & Context",
+  "zh-TW": "記憶與上下文"
+ },
+ {
+  "en": "Memory (MiB)",
+  "zh-TW": "記憶體（MiB）"
+ },
+ {
+  "en": "Memory details",
+  "zh-TW": "記憶詳細資訊"
+ },
+ {
+  "en": "Memory importance",
+  "zh-TW": "記憶重要性"
+ },
+ {
+  "en": "Memory kind",
+  "zh-TW": "記憶類型"
+ },
+ {
+  "en": "Memory summary",
+  "zh-TW": "記憶摘要"
+ },
+ {
+  "en": "Memory tags",
+  "zh-TW": "記憶標籤"
+ },
+ {
+  "en": "Mention a task or thread",
+  "zh-TW": "提及任務或對話"
+ },
+ {
+  "en": "Merge",
+  "zh-TW": "合併"
+ },
+ {
+  "en": "Merge base",
+  "zh-TW": "合併基底"
+ },
+ {
+  "en": "Merge pull request",
+  "zh-TW": "合併 Pull Request"
+ },
+ {
+  "en": "Merged",
+  "zh-TW": "已合併"
+ },
+ {
+  "en": "Merging pull request",
+  "zh-TW": "正在合併 Pull Request"
+ },
+ {
+  "en": "Metadata",
+  "zh-TW": "中繼資料"
+ },
+ {
+  "en": "Modal image ID",
+  "zh-TW": "Modal 映像 ID"
+ },
+ {
+  "en": "Modal sandbox options",
+  "zh-TW": "Modal 沙箱選項"
+ },
+ {
+  "en": "Modified",
+  "zh-TW": "已修改"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "zh-TW": "將已封存的對話移入冷儲存"
+ },
+ {
+  "en": "Move to project",
+  "zh-TW": "移到專案"
+ },
+ {
+  "en": "Move to project…",
+  "zh-TW": "移到專案…"
+ },
+ {
+  "en": "Move to section",
+  "zh-TW": "移到區段"
+ },
+ {
+  "en": "Move to top level",
+  "zh-TW": "移到頂層"
+ },
+ {
+  "en": "Moving…",
+  "zh-TW": "正在移動…"
+ },
+ {
+  "en": "Muted",
+  "zh-TW": "靜音"
+ },
+ {
+  "en": "Name",
+  "zh-TW": "名稱"
+ },
+ {
+  "en": "Needs input only",
+  "zh-TW": "僅在需要輸入時"
+ },
+ {
+  "en": "New annotation",
+  "zh-TW": "新增註解"
+ },
+ {
+  "en": "New branch",
+  "zh-TW": "新分支"
+ },
+ {
+  "en": "New branch from:",
+  "zh-TW": "新分支來源："
+ },
+ {
+  "en": "New folder…",
+  "zh-TW": "新增資料夾…"
+ },
+ {
+  "en": "New issue",
+  "zh-TW": "新增 Issue"
+ },
+ {
+  "en": "New label",
+  "zh-TW": "新增標籤"
+ },
+ {
+  "en": "New note",
+  "zh-TW": "新增筆記"
+ },
+ {
+  "en": "New preset",
+  "zh-TW": "新增預設組合"
+ },
+ {
+  "en": "New section",
+  "zh-TW": "新增區段"
+ },
+ {
+  "en": "New task",
+  "zh-TW": "新增任務"
+ },
+ {
+  "en": "New worktree",
+  "zh-TW": "新增工作樹"
+ },
+ {
+  "en": "Next task",
+  "zh-TW": "下一個任務"
+ },
+ {
+  "en": "Next week",
+  "zh-TW": "下週"
+ },
+ {
+  "en": "No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting.",
+  "zh-TW": "尚未追蹤任何 GitHub 存放庫。建立一個工作副本帶有 GitHub origin 遠端的 BB 專案，或透過 extraRepos 外掛設定新增存放庫。"
+ },
+ {
+  "en": "No accounts report usage yet. Configure accounts in the source plugin’s settings.",
+  "zh-TW": "還沒有帳號回報用量。請在來源外掛的設定中設定帳號。"
+ },
+ {
+  "en": "No activity yet.",
+  "zh-TW": "還沒有活動。"
+ },
+ {
+  "en": "No agent matches that search.",
+  "zh-TW": "沒有符合該搜尋條件的代理程式。"
+ },
+ {
+  "en": "No agents to show.",
+  "zh-TW": "沒有可顯示的代理程式。"
+ },
+ {
+  "en": "No agents working right now",
+  "zh-TW": "目前沒有代理程式在工作"
+ },
+ {
+  "en": "No arguments",
+  "zh-TW": "無引數"
+ },
+ {
+  "en": "No assignable users",
+  "zh-TW": "沒有可指派的使用者"
+ },
+ {
+  "en": "No checks",
+  "zh-TW": "無檢查"
+ },
+ {
+  "en": "No due date",
+  "zh-TW": "無截止日期"
+ },
+ {
+  "en": "No entries in this category.",
+  "zh-TW": "此類別中沒有項目。"
+ },
+ {
+  "en": "No existing worktrees found.",
+  "zh-TW": "找不到現有工作樹。"
+ },
+ {
+  "en": "No files",
+  "zh-TW": "沒有檔案"
+ },
+ {
+  "en": "No folder",
+  "zh-TW": "無資料夾"
+ },
+ {
+  "en": "No folders yet — create one from the New project dialog.",
+  "zh-TW": "還沒有資料夾——請在「新增專案」對話方塊中建立。"
+ },
+ {
+  "en": "No goal objective.",
+  "zh-TW": "未設定目標。"
+ },
+ {
+  "en": "No hosts available.",
+  "zh-TW": "沒有可用的主機。"
+ },
+ {
+  "en": "No labels in repo",
+  "zh-TW": "存放庫中沒有標籤"
+ },
+ {
+  "en": "No labels in this project.",
+  "zh-TW": "此專案中沒有標籤。"
+ },
+ {
+  "en": "No labels yet.",
+  "zh-TW": "還沒有標籤。"
+ },
+ {
+  "en": "No local branches found.",
+  "zh-TW": "找不到本機分支。"
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "zh-TW": "在此機器上已不再是 Git 專案資料夾；取消勾選即可不再為其建立工作樹"
+ },
+ {
+  "en": "No machine",
+  "zh-TW": "無機器"
+ },
+ {
+  "en": "No machines connected yet",
+  "zh-TW": "尚未連線任何機器"
+ },
+ {
+  "en": "No matching mentions",
+  "zh-TW": "沒有符合的提及項"
+ },
+ {
+  "en": "No matching options.",
+  "zh-TW": "沒有符合的選項。"
+ },
+ {
+  "en": "No matching projects.",
+  "zh-TW": "沒有符合的專案。"
+ },
+ {
+  "en": "No matching thread in this BB",
+  "zh-TW": "此 BB 中沒有符合的對話"
+ },
+ {
+  "en": "No matching worktrees found.",
+  "zh-TW": "找不到符合的工作樹。"
+ },
+ {
+  "en": "No memories stored yet.",
+  "zh-TW": "尚未儲存任何記憶。"
+ },
+ {
+  "en": "No one assigned",
+  "zh-TW": "未指派"
+ },
+ {
+  "en": "No presets yet.",
+  "zh-TW": "還沒有預設組合。"
+ },
+ {
+  "en": "No prior agent reply to notify",
+  "zh-TW": "沒有可通知的代理程式回覆"
+ },
+ {
+  "en": "No priority",
+  "zh-TW": "無優先順序"
+ },
+ {
+  "en": "No projects with sources or managed worktrees on this machine.",
+  "zh-TW": "這台機器上沒有帶來源或受管工作樹的專案。"
+ },
+ {
+  "en": "No projects yet",
+  "zh-TW": "還沒有專案"
+ },
+ {
+  "en": "No projects yet.",
+  "zh-TW": "還沒有專案。"
+ },
+ {
+  "en": "No prompts found",
+  "zh-TW": "找不到提示詞"
+ },
+ {
+  "en": "No providers report usage limits on this machine.",
+  "zh-TW": "這台機器上沒有提供者回報用量限額。"
+ },
+ {
+  "en": "No pull request is linked to this thread yet — pick one:",
+  "zh-TW": "此對話尚未關聯 Pull Request — 請選擇一個："
+ },
+ {
+  "en": "No reviewers",
+  "zh-TW": "無審閱者"
+ },
+ {
+  "en": "No tasks match these filters",
+  "zh-TW": "沒有符合這些篩選條件的任務"
+ },
+ {
+  "en": "No tasks yet",
+  "zh-TW": "還沒有任務"
+ },
+ {
+  "en": "No thread files found in the last scan.",
+  "zh-TW": "上次掃描未發現對話檔案。"
+ },
+ {
+  "en": "No usage limits reported for this plan.",
+  "zh-TW": "此方案未回報用量限額。"
+ },
+ {
+  "en": "No usage sources available.",
+  "zh-TW": "沒有可用的用量來源。"
+ },
+ {
+  "en": "No workflow runs were found for this thread.",
+  "zh-TW": "找不到此對話的工作流程執行記錄。"
+ },
+ {
+  "en": "None yet",
+  "zh-TW": "暫無"
+ },
+ {
+  "en": "Not claimed yet",
+  "zh-TW": "尚未認領"
+ },
+ {
+  "en": "Not linked",
+  "zh-TW": "未關聯"
+ },
+ {
+  "en": "Not set up",
+  "zh-TW": "未設定"
+ },
+ {
+  "en": "Not started",
+  "zh-TW": "未開始"
+ },
+ {
+  "en": "Not used in",
+  "zh-TW": ""
+ },
+ {
+  "en": "Notes",
+  "zh-TW": "筆記"
+ },
+ {
+  "en": "Notes sidebar actions",
+  "zh-TW": "筆記側邊欄操作"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "zh-TW": "冷儲存中還沒有內容。由冷儲存原則或 bb storage cold-store 移入的對話會顯示在這裡。"
+ },
+ {
+  "en": "Nothing moved yet",
+  "zh-TW": "尚未移動任何內容"
+ },
+ {
+  "en": "Nothing to save",
+  "zh-TW": "沒有可儲存的內容"
+ },
+ {
+  "en": "Nothing to schedule",
+  "zh-TW": "沒有可排程傳送的內容"
+ },
+ {
+  "en": "Notifications allowed. Your system notification settings also apply.",
+  "zh-TW": "已允許通知。系統通知設定同樣生效。"
+ },
+ {
+  "en": "Notifications are blocked. Allow them in your browser or system notification settings, then return here.",
+  "zh-TW": "通知已被封鎖。請在瀏覽器或系統的通知設定中允許，然後返回此處。"
+ },
+ {
+  "en": "Notifications for threads that need attention on mobile, web, and desktop",
+  "zh-TW": "在行動裝置、網頁和桌面版通知需要注意的對話"
+ },
+ {
+  "en": "Notifications unavailable",
+  "zh-TW": "通知無法使用"
+ },
+ {
+  "en": "OPEN",
+  "zh-TW": "開放中"
+ },
+ {
+  "en": "One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB.",
+  "zh-TW": "一個預設組合會成為預設值；有多個預設組合時會在輸入框中新增選擇器。如果沒有預設組合，新沙箱將預留 1 個 CPU 和 2 GiB。"
+ },
+ {
+  "en": "One value cannot be represented safely in a dotenv assignment.",
+  "zh-TW": "有一個值無法安全地表示為 dotenv 指派。"
+ },
+ {
+  "en": "Online machines",
+  "zh-TW": "線上機器"
+ },
+ {
+  "en": "Open DNS settings",
+  "zh-TW": "開啟 DNS 設定"
+ },
+ {
+  "en": "Open Tasks",
+  "zh-TW": "開啟「任務」"
+ },
+ {
+  "en": "Open a notes folder from this machine or a connected host.",
+  "zh-TW": "開啟此機器或已連線主機上的筆記資料夾。"
+ },
+ {
+  "en": "Open a task card from a message to view it here.",
+  "zh-TW": "從訊息中開啟任務卡片即可在此檢視。"
+ },
+ {
+  "en": "Open diff",
+  "zh-TW": "開啟差異"
+ },
+ {
+  "en": "Open file externally",
+  "zh-TW": "在外部開啟檔案"
+ },
+ {
+  "en": "Open getbb.app",
+  "zh-TW": "開啟 getbb.app"
+ },
+ {
+  "en": "Open in Docs",
+  "zh-TW": "在 Docs 中開啟"
+ },
+ {
+  "en": "Open in right panel",
+  "zh-TW": "在右側面板中開啟"
+ },
+ {
+  "en": "Open in sidebar",
+  "zh-TW": "在側邊欄中開啟"
+ },
+ {
+  "en": "Open in tab",
+  "zh-TW": "在分頁中開啟"
+ },
+ {
+  "en": "Open link again",
+  "zh-TW": "重新開啟連結"
+ },
+ {
+  "en": "Open machines",
+  "zh-TW": "開啟機器清單"
+ },
+ {
+  "en": "Open on GitHub",
+  "zh-TW": "在 GitHub 上開啟"
+ },
+ {
+  "en": "Open on GitHub ↗",
+  "zh-TW": "在 GitHub 上開啟 ↗"
+ },
+ {
+  "en": "Open thread",
+  "zh-TW": "開啟對話"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "zh-TW": "開啟工作樹設定，例如預熱工作樹"
+ },
+ {
+  "en": "Operation",
+  "zh-TW": "操作"
+ },
+ {
+  "en": "Optional. Linking a bb project enables dispatching to agents.",
+  "zh-TW": "選用。關聯 bb 專案後即可將任務派發給代理程式。"
+ },
+ {
+  "en": "Organize",
+  "zh-TW": "整理方式"
+ },
+ {
+  "en": "Orphan cleanup started in the background.",
+  "zh-TW": "已在背景開始清理孤立檔案。"
+ },
+ {
+  "en": "Orphaned",
+  "zh-TW": "孤立"
+ },
+ {
+  "en": "Orphaned files deleted",
+  "zh-TW": "已刪除孤立檔案"
+ },
+ {
+  "en": "Orphaned storage",
+  "zh-TW": "孤立的儲存空間"
+ },
+ {
+  "en": "Other instances",
+  "zh-TW": "其他執行個體"
+ },
+ {
+  "en": "Other work",
+  "zh-TW": "其他工作"
+ },
+ {
+  "en": "Other worktrees",
+  "zh-TW": "其他工作樹"
+ },
+ {
+  "en": "Overall limit",
+  "zh-TW": "總上限"
+ },
+ {
+  "en": "Overall thread limit",
+  "zh-TW": "對話總上限"
+ },
+ {
+  "en": "PDF viewer",
+  "zh-TW": "PDF 檢視器"
+ },
+ {
+  "en": "PR unavailable",
+  "zh-TW": "PR 無法使用"
+ },
+ {
+  "en": "Pair",
+  "zh-TW": "配對"
+ },
+ {
+  "en": "Pairing code",
+  "zh-TW": "配對碼"
+ },
+ {
+  "en": "Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped.",
+  "zh-TW": "封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。"
+ },
+ {
+  "en": "Permanently, after this long in the archive.",
+  "zh-TW": "在封存中達到此時長後永久刪除。"
+ },
+ {
+  "en": "Permissions",
+  "zh-TW": "權限"
+ },
+ {
+  "en": "Personal",
+  "zh-TW": "個人"
+ },
+ {
+  "en": "Personal workspace",
+  "zh-TW": "個人工作區"
+ },
+ {
+  "en": "Phases",
+  "zh-TW": "階段"
+ },
+ {
+  "en": "Pi provider",
+  "zh-TW": "Pi 提供者"
+ },
+ {
+  "en": "Pinned",
+  "zh-TW": "已釘選"
+ },
+ {
+  "en": "Pinned memory",
+  "zh-TW": "釘選的記憶"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "zh-TW": "已釘選的對話永遠不會被封存、移入冷儲存或刪除。"
+ },
+ {
+  "en": "Pinned threads, custom sections, projects, machines, and nested threads.",
+  "zh-TW": "釘選對話、自訂區段、專案、機器和巢狀對話。"
+ },
+ {
+  "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
+  "zh-TW": "在 BB 中規劃和追蹤工作，將任務委派給代理程式，並保持任務上下文與執行對話關聯。"
+ },
+ {
+  "en": "Plugin Development",
+  "zh-TW": "外掛開發"
+ },
+ {
+  "en": "Plugin returned an unexpected createSideChat response.",
+  "zh-TW": "外掛傳回了非預期的 createSideChat 回應。"
+ },
+ {
+  "en": "Plugins that ship with bb.",
+  "zh-TW": "bb 內建的外掛。"
+ },
+ {
+  "en": "Posting…",
+  "zh-TW": "正在張貼…"
+ },
+ {
+  "en": "Prefix",
+  "zh-TW": "前綴"
+ },
+ {
+  "en": "Preset",
+  "zh-TW": "預設組合"
+ },
+ {
+  "en": "Presets",
+  "zh-TW": "預設組合"
+ },
+ {
+  "en": "Presets available when dispatching a task to an agent.",
+  "zh-TW": "將任務派發給代理程式時可用的預設組合。"
+ },
+ {
+  "en": "Presets pick the provider, model, and guardrails for dispatched threads.",
+  "zh-TW": "預設組合決定派發對話所用的提供者、模型和防護規則。"
+ },
+ {
+  "en": "Prevent idle sleep",
+  "zh-TW": "防止閒置睡眠"
+ },
+ {
+  "en": "Preview PDF files with the browser's built-in viewer.",
+  "zh-TW": "使用瀏覽器內建的檢視器預覽 PDF 檔案。"
+ },
+ {
+  "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",
+  "zh-TW": "在代表性的應用程式畫面、元件、浮層、樣式 token 和對比度檢查中預覽並驗證 bb 主題。"
+ },
+ {
+  "en": "Previous task",
+  "zh-TW": "上一個任務"
+ },
+ {
+  "en": "Priority",
+  "zh-TW": "優先順序"
+ },
+ {
+  "en": "Project checkout",
+  "zh-TW": "專案工作副本"
+ },
+ {
+  "en": "Project default",
+  "zh-TW": "專案預設"
+ },
+ {
+  "en": "Project ids whose rows are collapsed.",
+  "zh-TW": "已摺疊列的專案 ID。"
+ },
+ {
+  "en": "Project name",
+  "zh-TW": "專案名稱"
+ },
+ {
+  "en": "Project worktree counts on this machine",
+  "zh-TW": "這台機器上各專案的工作樹數量"
+ },
+ {
+  "en": "Projects group tasks under a shared key prefix.",
+  "zh-TW": "專案將任務歸入同一個編號前綴下。"
+ },
+ {
+  "en": "Prompt Library",
+  "zh-TW": "提示詞庫"
+ },
+ {
+  "en": "Prompt actions",
+  "zh-TW": "提示詞操作"
+ },
+ {
+  "en": "Prompt preview",
+  "zh-TW": "提示詞預覽"
+ },
+ {
+  "en": "Prompt title",
+  "zh-TW": "提示詞標題"
+ },
+ {
+  "en": "Prompts",
+  "zh-TW": "提示詞"
+ },
+ {
+  "en": "Prompts…",
+  "zh-TW": "提示詞…"
+ },
+ {
+  "en": "Properties",
+  "zh-TW": "屬性"
+ },
+ {
+  "en": "Proposed deletion",
+  "zh-TW": "建議刪除"
+ },
+ {
+  "en": "Provider icons",
+  "zh-TW": "提供者圖示"
+ },
+ {
+  "en": "Provider retry",
+  "zh-TW": "提供者重試"
+ },
+ {
+  "en": "Provider usage",
+  "zh-TW": "提供者用量"
+ },
+ {
+  "en": "Provider usage could not be loaded.",
+  "zh-TW": "無法載入提供者用量。"
+ },
+ {
+  "en": "Provider usage refresh failed",
+  "zh-TW": "重新整理提供者用量失敗"
+ },
+ {
+  "en": "Provider, model, and reasoning",
+  "zh-TW": "提供者、模型和推理"
+ },
+ {
+  "en": "Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin.",
+  "zh-TW": "與提供者無關的代理程式持久記憶。使用此外掛時，建議停用提供者內建的記憶功能。"
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "zh-TW": "在網際網路上公開（Funnel 已開啟）"
+ },
+ {
+  "en": "Pull request",
+  "zh-TW": "Pull Request"
+ },
+ {
+  "en": "Pull request actions",
+  "zh-TW": "Pull Request 操作"
+ },
+ {
+  "en": "Pull request was not merged",
+  "zh-TW": "Pull Request 未合併"
+ },
+ {
+  "en": "Pull request was not updated",
+  "zh-TW": "Pull Request 未更新"
+ },
+ {
+  "en": "Pull requests",
+  "zh-TW": "Pull Request"
+ },
+ {
+  "en": "Push notifications",
+  "zh-TW": "推播通知"
+ },
+ {
+  "en": "Queued to merge",
+  "zh-TW": "已排入佇列等待合併"
+ },
+ {
+  "en": "Rail",
+  "zh-TW": "側軌"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.",
+  "zh-TW": "透過 Tailscale Serve 在 https://<machine>.<tailnet>.ts.net 私密連線到此 bb，一鍵完成設定。"
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "zh-TW": "可在你的 tailnet 中連線"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "zh-TW": "指向另一個 bb 伺服器"
+ },
+ {
+  "en": "Reactions coming soon",
+  "zh-TW": "回應功能即將推出"
+ },
+ {
+  "en": "Ready to merge",
+  "zh-TW": "可以合併"
+ },
+ {
+  "en": "Rebase",
+  "zh-TW": ""
+ },
+ {
+  "en": "Rebase and merge",
+  "zh-TW": "Rebase 並合併"
+ },
+ {
+  "en": "Rebase merging pull request",
+  "zh-TW": "正在以 rebase 方式合併 Pull Request"
+ }
+]

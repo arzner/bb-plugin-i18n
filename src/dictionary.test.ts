@@ -214,6 +214,26 @@ describe("templates from live thread screens", () => {
       "Updated bb to 0.52.0": "bb를 0.52.0 버전으로 업데이트함",
       "Open workspace in Cursor": "Cursor에서 작업 영역 열기",
     },
+    // One form for every count, a measure word after the number (see
+    // dict/zh-TW/GLOSSARY.md, Templates).
+    "zh-TW": {
+      "1 file": "1 個檔案",
+      "2 files": "2 個檔案",
+      "21 threads": "21 個對話",
+      "5 commands": "5 個命令",
+      "3 machines": "3 台機器",
+      "11h ago": "11 小時前",
+      "1d ago": "1 天前",
+      "2w ago": "2 週前",
+      "Import 2 projects": "匯入 2 個專案",
+      "Delete 3 threads?": "刪除 3 個對話？",
+      "Delete 1 thread": "刪除 1 個對話",
+      "Installed on 2 of 5 machines": "已安裝在 2/5 台機器上",
+      "Ran 4 tools": "已執行 4 個工具",
+      "Collapse 3 child threads": "收合 3 個子對話",
+      "Collapse frontend threads": "收合 frontend 對話",
+      "Open workspace in Cursor": "在 Cursor 中開啟工作區",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {
@@ -237,6 +257,7 @@ describe("exact keys over templates", () => {
     es: "En esta página",
     "pt-BR": "Nesta página",
     ko: "이 페이지의 내용",
+    "zh-TW": "本頁內容",
   };
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates "On this page" in ${locale}`, () => {
@@ -260,6 +281,7 @@ describe("delete dialog for one thread", () => {
     es: { "Delete thread?": "¿Eliminar hilo?", "Delete thread": "Eliminar hilo" },
     "pt-BR": { "Delete thread?": "Excluir conversa?", "Delete thread": "Excluir conversa" },
     ko: { "Delete thread?": "스레드를 삭제하시겠습니까?", "Delete thread": "스레드 삭제" },
+    "zh-TW": { "Delete thread?": "刪除對話？", "Delete thread": "刪除對話" },
   };
   for (const [locale, labels] of Object.entries(expected)) {
     it(`translates the title and the button in ${locale}`, () => {
@@ -290,6 +312,53 @@ describe("Korean labels that look alike in English", () => {
   it("reports how an unread thread ended, not the unread action", () => {
     expect(translateValue(DICTIONARIES.ko, "Unread thread failed")).toBe("스레드 실패(읽지 않음)");
     expect(translateValue(DICTIONARIES.ko, "Unread thread succeeded")).toBe("스레드 완료(읽지 않음)");
+  });
+});
+
+describe("Traditional Chinese labels that look alike in English", () => {
+  it("keeps the two buttons of the reload dialog apart", () => {
+    // Monaco offers both after an edited file changed on disk: one drops the
+    // edits, the other keeps them.
+    expect(translateValue(DICTIONARIES["zh-TW"], "Discard")).toBe("捨棄");
+    expect(translateValue(DICTIONARIES["zh-TW"], "Cancel")).toBe("取消");
+    expect(translateValue(DICTIONARIES["zh-TW"], "Discard changes")).toBe("捨棄變更");
+  });
+
+  it("reads New as an adjective, and as new messages above the unread divider", () => {
+    expect(translateValue(DICTIONARIES["zh-TW"], "New")).toBe("新");
+    expect(CONTEXT["zh-TW"]).toContainEqual(
+      expect.objectContaining({ en: "New", text: "新訊息", condition: "ancestorAriaLabel", value: "New messages" }),
+    );
+  });
+
+  it("reports how an unread thread ended, not the unread action", () => {
+    expect(translateValue(DICTIONARIES["zh-TW"], "Unread thread failed")).toBe("未讀對話：失敗");
+    expect(translateValue(DICTIONARIES["zh-TW"], "Unread thread succeeded")).toBe("未讀對話：成功");
+    expect(translateValue(DICTIONARIES["zh-TW"], "Mark unread")).toBe("標記為未讀");
+  });
+
+  it("uses Taiwan's words, not converted mainland ones", () => {
+    const tw = DICTIONARIES["zh-TW"];
+    expect(translateValue(tw, "Permission mode")).toBe("權限模式");
+    expect(translateValue(tw, "Remote access")).toBe("遠端存取");
+    expect(translateValue(tw, "Archive")).toBe("封存");
+    expect(translateValue(tw, "Pin")).toBe("釘選");
+    expect(translateValue(tw, "Repository")).toBe("存放庫");
+    expect(translateValue(tw, "Agent")).toBe("代理程式");
+    expect(translateValue(tw, "Sign out")).toBe("登出");
+    expect(translateValue(tw, "Paste")).toBe("貼上");
+    expect(translateValue(tw, "Keyboard shortcuts")).toBe("鍵盤快速鍵");
+  });
+
+  it("keeps text that bb parses or completes usable", () => {
+    const tw = DICTIONARIES["zh-TW"];
+    // bb splits Memory tags on ",", so the example must use a half-width comma.
+    expect(translateValue(tw, "comma, separated")).toBe("工作, 測試");
+    // bb prints the name and the closing ” after this piece.
+    expect(translateValue(tw, "Create “")).toBe("建立“");
+    // Checking out a branch is an action, not the project's copy.
+    expect(translateValue(tw, "Checkout:")).toBe("簽出：");
+    expect(translateValue(tw, "Project checkout")).toBe("專案工作副本");
   });
 });
 

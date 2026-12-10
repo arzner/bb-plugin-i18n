@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to edit the message",
+  "zh-TW": "無法編輯訊息"
+ },
+ {
+  "en": "Failed to edit the message.",
+  "zh-TW": "無法編輯訊息。"
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "zh-TW": "無法結束計畫模式。"
+ },
+ {
+  "en": "Failed to fork thread.",
+  "zh-TW": "無法分叉對話。"
+ },
+ {
+  "en": "Failed to group queued messages",
+  "zh-TW": "無法將已排入佇列的訊息分組"
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "zh-TW": "無法將已排入佇列的訊息分組。"
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "zh-TW": "無法安裝 bb CLI 技能。"
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "zh-TW": "無法載入 HTML 預覽。"
+ },
+ {
+  "en": "Failed to load details.",
+  "zh-TW": "無法載入詳細資訊。"
+ },
+ {
+  "en": "Failed to load diff",
+  "zh-TW": "無法載入差異"
+ },
+ {
+  "en": "Failed to load file",
+  "zh-TW": "無法載入檔案"
+ },
+ {
+  "en": "Failed to load message",
+  "zh-TW": "無法載入訊息"
+ },
+ {
+  "en": "Failed to load models",
+  "zh-TW": "無法載入模型"
+ },
+ {
+  "en": "Failed to load projects.",
+  "zh-TW": "無法載入專案。"
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "zh-TW": "無法載入子代理程式活動。"
+ },
+ {
+  "en": "Failed to load terminals.",
+  "zh-TW": "無法載入終端機。"
+ },
+ {
+  "en": "Failed to load thread storage",
+  "zh-TW": "無法載入對話儲存"
+ },
+ {
+  "en": "Failed to load thread.",
+  "zh-TW": "無法載入對話。"
+ },
+ {
+  "en": "Failed to load timeline",
+  "zh-TW": "無法載入時間軸"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "zh-TW": "無法載入回合詳細資訊。"
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "zh-TW": "無法載入回合摘要詳細資訊。"
+ },
+ {
+  "en": "Failed to mark thread read",
+  "zh-TW": "無法將對話標記為已讀"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "zh-TW": "無法將對話標記為已讀。"
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "zh-TW": "無法將對話標記為未讀"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "zh-TW": "無法將對話標記為未讀。"
+ },
+ {
+  "en": "Failed to mark threads read",
+  "zh-TW": "無法將對話標記為已讀"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "zh-TW": "無法將對話標記為未讀"
+ },
+ {
+  "en": "Failed to open file externally",
+  "zh-TW": "無法在外部開啟檔案"
+ },
+ {
+  "en": "Failed to open file locally",
+  "zh-TW": "無法在本機開啟檔案"
+ },
+ {
+  "en": "Failed to open terminal",
+  "zh-TW": "無法開啟終端機"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "zh-TW": "無法釘選對話。"
+ },
+ {
+  "en": "Failed to pin threads.",
+  "zh-TW": "無法釘選對話。"
+ },
+ {
+  "en": "Failed to queue message",
+  "zh-TW": "無法將訊息加入佇列"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "zh-TW": "無法重新產生標題。"
+ },
+ {
+  "en": "Failed to reload plugin",
+  "zh-TW": "無法重新載入外掛"
+ },
+ {
+  "en": "Failed to remove folder.",
+  "zh-TW": "無法移除資料夾。"
+ },
+ {
+  "en": "Failed to remove project.",
+  "zh-TW": "無法移除專案。"
+ },
+ {
+  "en": "Failed to remove source.",
+  "zh-TW": "無法移除來源。"
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "zh-TW": "無法重新命名終端機。"
+ },
+ {
+  "en": "Failed to rename thread.",
+  "zh-TW": "無法重新命名對話。"
+ },
+ {
+  "en": "Failed to reorder project.",
+  "zh-TW": "無法重新排序專案。"
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "zh-TW": "無法重新排序已排入佇列的訊息"
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "zh-TW": "無法調整已排入佇列的訊息順序。"
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "zh-TW": "無法處理待處理的互動"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "zh-TW": "無法處理待處理的互動。"
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "zh-TW": "無法完成計畫審閱"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "zh-TW": "無法還原已封存的對話"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "zh-TW": "無法還原工作區。"
+ },
+ {
+  "en": "Failed to send message",
+  "zh-TW": "無法傳送訊息"
+ },
+ {
+  "en": "Failed to send message.",
+  "zh-TW": "無法傳送訊息。"
+ },
+ {
+  "en": "Failed to send queued message",
+  "zh-TW": "無法傳送已排入佇列的訊息"
+ },
+ {
+  "en": "Failed to send queued message.",
+  "zh-TW": "無法傳送已排入佇列的訊息。"
+ },
+ {
+  "en": "Failed to start terminal.",
+  "zh-TW": "無法啟動終端機。"
+ },
+ {
+  "en": "Failed to start voice recording",
+  "zh-TW": "無法開始語音錄製"
+ },
+ {
+  "en": "Failed to stop background task.",
+  "zh-TW": "無法停止背景任務。"
+ },
+ {
+  "en": "Failed to stop thread",
+  "zh-TW": "無法停止對話"
+ },
+ {
+  "en": "Failed to stop thread.",
+  "zh-TW": "無法停止對話。"
+ },
+ {
+  "en": "Failed to submit answer",
+  "zh-TW": "無法送出回答"
+ },
+ {
+  "en": "Failed to submit response",
+  "zh-TW": "無法送出回應"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "zh-TW": "無法關閉外掛安全模式"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "zh-TW": "無法開啟外掛安全模式"
+ },
+ {
+  "en": "Failed to unarchive thread.",
+  "zh-TW": "無法取消封存對話。"
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "zh-TW": "無法取消封存對話。"
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "zh-TW": "無法取消釘選對話。"
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "zh-TW": "無法取消釘選對話。"
+ },
+ {
+  "en": "Failed to update appearance.",
+  "zh-TW": "無法更新外觀。"
+ },
+ {
+  "en": "Failed to update experiments.",
+  "zh-TW": "無法更新實驗功能。"
+ },
+ {
+  "en": "Failed to update general settings.",
+  "zh-TW": "無法更新一般設定。"
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "zh-TW": "無法更新鍵盤快速鍵。"
+ },
+ {
+  "en": "Failed to update local source.",
+  "zh-TW": "無法更新本機來源。"
+ },
+ {
+  "en": "Failed to update merge base",
+  "zh-TW": "無法更新合併基底"
+ },
+ {
+  "en": "Failed to update project.",
+  "zh-TW": "無法更新專案。"
+ },
+ {
+  "en": "Failed to update queued message",
+  "zh-TW": "無法更新已排入佇列的訊息"
+ },
+ {
+  "en": "Failed to update queued message.",
+  "zh-TW": "無法更新已排入佇列的訊息。"
+ },
+ {
+  "en": "Failed to update thread.",
+  "zh-TW": "無法更新對話。"
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "zh-TW": "無法上傳附件。"
+ },
+ {
+  "en": "Failed workflow:",
+  "zh-TW": "工作流程失敗："
+ },
+ {
+  "en": "Failed · try again",
+  "zh-TW": "失敗 · 重試"
+ },
+ {
+  "en": "Faster large threads and a long list of fixes",
+  "zh-TW": "更快的大型對話和一長串修正"
+ },
+ {
+  "en": "Faster loading, lighter live updates, and a long list of fixes",
+  "zh-TW": "更快的載入、更輕量的即時更新和一長串修正"
+ },
+ {
+  "en": "Favicon color",
+  "zh-TW": "網站圖示顏色"
+ },
+ {
+  "en": "Fetched:",
+  "zh-TW": "已取得："
+ },
+ {
+  "en": "Fetching:",
+  "zh-TW": "正在取得："
+ },
+ {
+  "en": "Fewer models",
+  "zh-TW": "更少模型"
+ },
+ {
+  "en": "Fewest first",
+  "zh-TW": "最少的在前"
+ },
+ {
+  "en": "File",
+  "zh-TW": "檔案"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "zh-TW": "檔案編輯器、快速面板和代理程式提供者"
+ },
+ {
+  "en": "File Manager",
+  "zh-TW": "檔案管理員"
+ },
+ {
+  "en": "File actions",
+  "zh-TW": "檔案操作"
+ },
+ {
+  "en": "File attachment",
+  "zh-TW": "檔案附件"
+ },
+ {
+  "en": "File changes pending approval",
+  "zh-TW": "檔案變更等待核准"
+ },
+ {
+  "en": "File default",
+  "zh-TW": "檔案預設"
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "zh-TW": "對話、差異面板和外掛檢視中的檔案差異。"
+ },
+ {
+  "en": "File name copied",
+  "zh-TW": "檔名已複製"
+ },
+ {
+  "en": "File not found.",
+  "zh-TW": "找不到檔案。"
+ },
+ {
+  "en": "File opener",
+  "zh-TW": "檔案開啟方式"
+ },
+ {
+  "en": "File openers",
+  "zh-TW": "檔案開啟方式"
+ },
+ {
+  "en": "File path copied",
+  "zh-TW": "檔案路徑已複製"
+ },
+ {
+  "en": "File preferences",
+  "zh-TW": "檔案偏好設定"
+ },
+ {
+  "en": "Files",
+  "zh-TW": "檔案"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "zh-TW": "環境和差異目標中標記為「已檢視」的檔案。"
+ },
+ {
+  "en": "Filter",
+  "zh-TW": "篩選"
+ },
+ {
+  "en": "Filter & sort",
+  "zh-TW": "篩選和排序"
+ },
+ {
+  "en": "Filter and sort",
+  "zh-TW": "篩選和排序"
+ },
+ {
+  "en": "Filter plugins by category",
+  "zh-TW": "依類別篩選外掛"
+ },
+ {
+  "en": "Filters",
+  "zh-TW": "篩選"
+ },
+ {
+  "en": "Filters: All",
+  "zh-TW": "篩選：全部"
+ },
+ {
+  "en": "Find and restore archived threads from across your projects.",
+  "zh-TW": "在所有專案中尋找並還原已封存的對話。"
+ },
+ {
+  "en": "Find in page",
+  "zh-TW": "在頁面中尋找"
+ },
+ {
+  "en": "Find in terminal",
+  "zh-TW": "在終端機中尋找"
+ },
+ {
+  "en": "Find in window",
+  "zh-TW": "在視窗中尋找"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "zh-TW": "尋找、識別、整理或封存對話。"
+ },
+ {
+  "en": "Finish voice input first.",
+  "zh-TW": "請先完成語音輸入。"
+ },
+ {
+  "en": "Finishing sign-in…",
+  "zh-TW": "正在完成登入…"
+ },
+ {
+  "en": "Fit image to screen",
+  "zh-TW": "讓圖片符合螢幕大小"
+ },
+ {
+  "en": "Fix",
+  "zh-TW": "修正"
+ },
+ {
+  "en": "Fix before moving",
+  "zh-TW": "遷移前請先修正"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "zh-TW": "修正外掛，然後重新載入。"
+ },
+ {
+  "en": "Fixes and improvements",
+  "zh-TW": "修正和改進"
+ },
+ {
+  "en": "Focus chat pane down",
+  "zh-TW": "聚焦下方聊天窗格"
+ },
+ {
+  "en": "Focus chat pane left",
+  "zh-TW": "聚焦左側聊天窗格"
+ },
+ {
+  "en": "Focus chat pane right",
+  "zh-TW": "聚焦右側聊天窗格"
+ },
+ {
+  "en": "Focus chat pane up",
+  "zh-TW": "聚焦上方聊天窗格"
+ },
+ {
+  "en": "Focus composer",
+  "zh-TW": "聚焦輸入框"
+ },
+ {
+  "en": "Focus location",
+  "zh-TW": "聚焦網址列"
+ },
+ {
+  "en": "Focus next chat pane",
+  "zh-TW": "聚焦下一個聊天窗格"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "zh-TW": "聚焦上一個聊天窗格"
+ },
+ {
+  "en": "Focus split",
+  "zh-TW": "聚焦分割畫面"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "zh-TW": "聚焦使用中的輸入框並將游標移到末尾。"
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "zh-TW": "聚焦目前窗格上方的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "zh-TW": "聚焦目前窗格下方的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "zh-TW": "聚焦目前窗格左側的聊天窗格。"
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "zh-TW": "聚焦目前窗格右側的聊天窗格。"
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "zh-TW": "聚焦內嵌瀏覽器的網址列。"
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "zh-TW": "依閱讀順序聚焦下一個聊天窗格。"
+ },
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "zh-TW": "在所選的新分頁頁面上聚焦下一個搜尋、操作或最近項目。"
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "zh-TW": "依閱讀順序聚焦上一個聊天窗格。"
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "zh-TW": "在所選的新分頁頁面上聚焦上一個搜尋、操作或最近項目。"
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "zh-TW": "聚焦設定頁面上的搜尋欄位。"
+ },
+ {
+  "en": "Folder",
+  "zh-TW": "資料夾"
+ },
+ {
+  "en": "Folder name",
+  "zh-TW": "資料夾名稱"
+ },
+ {
+  "en": "Folder names can't contain slashes.",
+  "zh-TW": "資料夾名稱不能包含斜線。"
+ },
+ {
+  "en": "Folders",
+  "zh-TW": "資料夾"
+ },
+ {
+  "en": "Footer icons",
+  "zh-TW": "頁尾圖示"
+ },
+ {
+  "en": "Footnotes",
+  "zh-TW": "腳註"
+ },
+ {
+  "en": "Force reload window",
+  "zh-TW": "強制重新載入視窗"
+ },
+ {
+  "en": "Fork",
+  "zh-TW": "分叉"
+ },
+ {
+  "en": "Fork into new thread",
+  "zh-TW": "分叉到新對話"
+ },
+ {
+  "en": "Forked from",
+  "zh-TW": "分叉自"
+ },
+ {
+  "en": "Forks",
+  "zh-TW": "分叉"
+ },
+ {
+  "en": "Form values must contain only the requested fields and supported values.",
+  "zh-TW": "表單值只能包含所請求的欄位和受支援的值。"
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "zh-TW": "以下列名稱轉送給其他機器："
+ },
+ {
+  "en": "Fresher models, cross-provider questions",
+  "zh-TW": "更新穎的模型，跨提供者提問"
+ },
+ {
+  "en": "From",
+  "zh-TW": ""
+ },
+ {
+  "en": "Full",
+  "zh-TW": "完整"
+ },
+ {
+  "en": "Full Access",
+  "zh-TW": "完整存取"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "zh-TW": "「完整磁碟取用權限」仍未開啟。macOS 可能需要結束並重新開啟 BB 後授權才會生效。"
+ },
+ {
+  "en": "Full Screen",
+  "zh-TW": "全螢幕"
+ },
+ {
+  "en": "Full changelog",
+  "zh-TW": "完整更新記錄"
+ },
+ {
+  "en": "General",
+  "zh-TW": "一般"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "zh-TW": "一般設定尚未載入。"
+ },
+ {
+  "en": "Generate a new command",
+  "zh-TW": "產生新命令"
+ },
+ {
+  "en": "Generated",
+  "zh-TW": "已生成"
+ },
+ {
+  "en": "Generated image",
+  "zh-TW": "已生成圖片"
+ },
+ {
+  "en": "Generating",
+  "zh-TW": "正在生成"
+ },
+ {
+  "en": "Generating image",
+  "zh-TW": "正在生成圖片"
+ },
+ {
+  "en": "Get a new command",
+  "zh-TW": "取得新命令"
+ },
+ {
+  "en": "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.",
+  "zh-TW": "更早獲得預設開啟的新實驗功能，並協助我們在功能面向所有人之前試用。可隨時關閉；你自己切換過的實驗功能會保留你的選擇。"
+ },
+ {
+  "en": "Git remote",
+  "zh-TW": "Git 遠端存放庫"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "zh-TW": "環境的 Git 存放庫：主資料夾、額外資料夾以及其中找到的存放庫。沒有時是空的。"
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "zh-TW": "各環境工作區的 Git 狀態，依環境 ID 索引。分支比較使用環境的合併基底。"
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "zh-TW": "一個環境工作區的 Git 狀態，如提供了 mergeBaseBranch 則與之比較。"
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "zh-TW": "GitHub 存放庫 URL · npm:package[@version] · ./local/path"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "zh-TW": "請在「系統設定 → 隱私權與安全性」中為 BB 授予完整磁碟取用權限，然後重試。"
+ },
+ {
+  "en": "Global",
+  "zh-TW": "全域"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "zh-TW": "全域變數可供每台已連線機器上由 BB 管理的處理程序使用。在專案中工作時，專案變數會覆寫它們。"
+ },
+ {
+  "en": "Go back",
+  "zh-TW": "返回"
+ },
+ {
+  "en": "Go back in this window's history.",
+  "zh-TW": "在此視窗的歷史記錄中返回。"
+ },
+ {
+  "en": "Go forward",
+  "zh-TW": "前進"
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "zh-TW": "在此視窗的歷史記錄中前進。"
+ },
+ {
+  "en": "Go to parent folder",
+  "zh-TW": "前往上層資料夾"
+ },
+ {
+  "en": "Go to path",
+  "zh-TW": "前往路徑"
+ },
+ {
+  "en": "Good to know",
+  "zh-TW": "須知"
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "zh-TW": "Google Play 管道仍在審核中。在此之前，請回到這裡取得更新。"
+ },
+ {
+  "en": "Grant access…",
+  "zh-TW": "授予存取權限…"
+ },
+ {
+  "en": "Green",
+  "zh-TW": "綠色"
+ },
+ {
+  "en": "Group tab here",
+  "zh-TW": "在此將分頁分組"
+ },
+ {
+  "en": "HTML view mode",
+  "zh-TW": "HTML 檢視模式"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "zh-TW": "交接到新對話"
+ },
+ {
+  "en": "Hand off to new thread",
+  "zh-TW": "交接到新對話"
+ },
+ {
+  "en": "Handoff to new thread",
+  "zh-TW": "交接到新對話"
+ },
+ {
+  "en": "Hide",
+  "zh-TW": "隱藏"
+ },
+ {
+  "en": "Hide details",
+  "zh-TW": "隱藏詳細資訊"
+ },
+ {
+  "en": "Hide footer",
+  "zh-TW": "隱藏頁尾"
+ },
+ {
+  "en": "Hide from footer",
+  "zh-TW": "從頁尾隱藏"
+ },
+ {
+  "en": "Hide machines",
+  "zh-TW": "隱藏機器"
+ },
+ {
+  "en": "Hide notifications",
+  "zh-TW": "隱藏通知"
+ },
+ {
+  "en": "Hide right panel",
+  "zh-TW": "隱藏右側面板"
+ },
+ {
+  "en": "Hide terminal",
+  "zh-TW": "隱藏終端機"
+ },
+ {
+  "en": "Hide the custom models from config.json in every model picker, so a screen share does not show them.",
+  "zh-TW": "在每個模型選擇器中隱藏 config.json 中的自訂模型，以免在分享螢幕時顯示出來。"
+ },
+ {
+  "en": "Hides the microphone.",
+  "zh-TW": "隱藏麥克風。"
+ },
+ {
+  "en": "High",
+  "zh-TW": "高"
+ },
+ {
+  "en": "Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.",
+  "zh-TW": "所選機器上的任何對話可使用的最高權限模式。請求更高權限的對話會被降級到此模式，不支援這麼低權限的提供者無法在此執行。"
+ },
+ {
+  "en": "Homepage section",
+  "zh-TW": "首頁區段"
+ },
+ {
+  "en": "Host",
+  "zh-TW": "主機"
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "zh-TW": "主機檔案預覽目標不完整"
+ },
+ {
+  "en": "Host is offline",
+  "zh-TW": "主機已離線"
+ },
+ {
+  "en": "Host is offline.",
+  "zh-TW": "主機已離線。"
+ },
+ {
+  "en": "Host is paused.",
+  "zh-TW": "主機已暫停。"
+ },
+ {
+  "en": "Host offline",
+  "zh-TW": "主機離線"
+ },
+ {
+  "en": "Host paused",
+  "zh-TW": "主機已暫停"
+ },
+ {
+  "en": "Host removed",
+  "zh-TW": "主機已移除"
+ },
+ {
+  "en": "Host was removed.",
+  "zh-TW": "主機已被移除。"
+ },
+ {
+  "en": "How devices reach this server",
+  "zh-TW": "裝置如何連線到此伺服器"
+ },
+ {
+  "en": "How machines connect",
+  "zh-TW": "機器如何連線"
+ },
+ {
+  "en": "I've quit it",
+  "zh-TW": "我已結束"
+ },
+ {
+  "en": "I've turned it on",
+  "zh-TW": "我已開啟"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "zh-TW": "已忽略無效的即時訊息"
+ },
+ {
+  "en": "Image",
+  "zh-TW": "圖片"
+ },
+ {
+  "en": "Image attachment",
+  "zh-TW": "圖片附件"
+ },
+ {
+  "en": "Image generation failed",
+  "zh-TW": "圖片生成失敗"
+ },
+ {
+  "en": "Image preview",
+  "zh-TW": "圖片預覽"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "zh-TW": "圖片預覽無法使用。"
+ },
+ {
+  "en": "Import",
+  "zh-TW": "匯入"
+ },
+ {
+  "en": "Import from .env",
+  "zh-TW": "從 .env 匯入"
+ },
+ {
+  "en": "Imported",
+  "zh-TW": "已匯入"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "zh-TW": "此平台不支援從該瀏覽器匯入。"
+ },
+ {
+  "en": "Import…",
+  "zh-TW": "匯入…"
+ },
+ {
+  "en": "In 1 hour",
+  "zh-TW": "1 小時後"
+ },
+ {
+  "en": "In 10 minutes",
+  "zh-TW": "10 分鐘後"
+ },
+ {
+  "en": "In 2 hours",
+  "zh-TW": "2 小時後"
+ },
+ {
+  "en": "In 30 minutes",
+  "zh-TW": "30 分鐘後"
+ },
+ {
+  "en": "In 5 minutes",
+  "zh-TW": "5 分鐘後"
+ },
+ {
+  "en": "In context",
+  "zh-TW": "在上下文中"
+ },
+ {
+  "en": "In progress",
+  "zh-TW": "進行中"
+ },
+ {
+  "en": "Inbox",
+  "zh-TW": "收件匣"
+ },
+ {
+  "en": "Incident debug",
+  "zh-TW": "事故偵錯"
+ },
+ {
+  "en": "Included",
+  "zh-TW": "已包含"
+ },
+ {
+  "en": "Included in plugin",
+  "zh-TW": "包含在外掛中"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "zh-TW": "內含的外掛無法解除安裝。"
+ },
+ {
+  "en": "Included with",
+  "zh-TW": "包含於"
+ },
+ {
+  "en": "Included with BB",
+  "zh-TW": "隨 BB 提供"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "zh-TW": "隨 BB 提供；請改為停用此外掛。"
+ },
+ {
+  "en": "Incompatible",
+  "zh-TW": "不相容"
+ },
+ {
+  "en": "Info",
+  "zh-TW": "資訊"
+ },
+ {
+  "en": "Inherited from",
+  "zh-TW": "繼承自"
+ },
+ {
+  "en": "Input device",
+  "zh-TW": "輸入裝置"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "zh-TW": "檢視或控制執行 bb 的電腦。"
+ },
+ {
+  "en": "Install",
+  "zh-TW": "安裝"
+ },
+ {
+  "en": "Install a compatible version.",
+  "zh-TW": "請安裝相容的版本。"
+ },
+ {
+  "en": "Install bb CLI skills",
+  "zh-TW": "安裝 bb CLI 技能"
+ },
+ {
+  "en": "Install date unavailable",
+  "zh-TW": "安裝日期無法使用"
+ },
+ {
+  "en": "Install from",
+  "zh-TW": "安裝來源"
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "zh-TW": "從 npm、Git 存放庫或本機路徑安裝。"
+ },
+ {
+  "en": "Install from source",
+  "zh-TW": "從來源安裝"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "zh-TW": "安裝 bb CLI 以便在 bb 之外使用。你可以在任何終端機中控制 bb，bb 之外的代理程式（例如 Claude Code 或 Codex）也可以。bb 中的對話已內建它。"
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "zh-TW": "將它們安裝到 ~/.agents/skills 和 ~/.claude/skills，讓 bb 之外的代理程式也能使用 bb CLI。"
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "zh-TW": "安裝這個隨 BB 附帶的外掛。"
+ },
+ {
+  "en": "Installed",
+  "zh-TW": "已安裝"
+ },
+ {
+  "en": "Installed plugins",
+  "zh-TW": "已安裝的外掛"
+ },
+ {
+  "en": "Installed version unknown",
+  "zh-TW": "已安裝版本未知"
+ },
+ {
+  "en": "Installed:",
+  "zh-TW": "已安裝："
+ },
+ {
+  "en": "Installing",
+  "zh-TW": "正在安裝"
+ },
+ {
+  "en": "Installing plugin…",
+  "zh-TW": "正在安裝外掛…"
+ },
+ {
+  "en": "Installing…",
+  "zh-TW": "正在安裝…"
+ },
+ {
+  "en": "Installs",
+  "zh-TW": "安裝量"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "zh-TW": "在你閒置時自動安裝"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "zh-TW": "在 bb 重新啟動時安裝"
+ },
+ {
+  "en": "IntelliJ IDEA",
+  "zh-TW": ""
+ },
+ {
+  "en": "Inter, sans-serif",
+  "zh-TW": ""
+ },
+ {
+  "en": "Interface",
+  "zh-TW": "介面"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "zh-TW": "中斷（Control C）"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "zh-TW": "取得被中斷："
+ },
+ {
+  "en": "Interrupted image generation",
+  "zh-TW": "圖片生成被中斷"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "zh-TW": "子代理程式被中斷："
+ },
+ {
+  "en": "Interrupted web search:",
+  "zh-TW": "網頁搜尋被中斷："
+ },
+ {
+  "en": "Interrupted workflow:",
+  "zh-TW": "工作流程被中斷："
+ },
+ {
+  "en": "Invalid custom theme name",
+  "zh-TW": "自訂主題名稱無效"
+ },
+ {
+  "en": "Invalid diff target",
+  "zh-TW": "差異目標無效"
+ },
+ {
+  "en": "Invalid git branch name",
+  "zh-TW": "Git 分支名稱無效"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "zh-TW": "上層目錄無效。"
+ },
+ {
+  "en": "Invalid root directory.",
+  "zh-TW": "根目錄無效。"
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "zh-TW": "來源無效。請檢查外掛市集中的項目。"
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "zh-TW": "它可能已被編輯移除，或因清空上下文而被隱藏。"
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "zh-TW": "它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。"
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "zh-TW": "它是在另一台電腦上的 bb 中開啟的。"
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "zh-TW": "它已儲存在其輸入框中，你可以重試。"
+ },
+ {
+  "en": "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+  "zh-TW": "其目錄和快取的圖示將被刪除。從中安裝的外掛會作為直接安裝繼續執行，並繼續從記錄的來源檢查更新。"
+ },
+ {
+  "en": "Join Discord",
+  "zh-TW": "加入 Discord"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "zh-TW": "加入 iOS TestFlight"
+ },
+ {
+  "en": "Join the server for support, feedback, and announcements.",
+  "zh-TW": "加入伺服器，取得支援、提供意見回饋和查看公告。"
+ },
+ {
+  "en": "July 14, 2026",
+  "zh-TW": "2026 年 7 月 14 日"
+ },
+ {
+  "en": "July 17, 2026",
+  "zh-TW": "2026 年 7 月 17 日"
+ },
+ {
+  "en": "July 21, 2026",
+  "zh-TW": "2026 年 7 月 21 日"
+ },
+ {
+  "en": "July 28, 2026",
+  "zh-TW": "2026 年 7 月 28 日"
+ },
+ {
+  "en": "July 9, 2026",
+  "zh-TW": "2026 年 7 月 9 日"
+ },
+ {
+  "en": "Kanban board",
+  "zh-TW": "看板"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "zh-TW": "請至少保留一個篩選條件"
+ },
+ {
+  "en": "Keep full history",
+  "zh-TW": "保留完整歷史"
+ },
+ {
+  "en": "Keep history",
+  "zh-TW": "保留歷史"
+ },
+ {
+  "en": "Keep planning",
+  "zh-TW": "繼續規劃"
+ },
+ {
+  "en": "Keep using",
+  "zh-TW": "繼續使用"
+ },
+ {
+  "en": "Keep waiting",
+  "zh-TW": "繼續等待"
+ },
+ {
+  "en": "Keyboard",
+  "zh-TW": "鍵盤"
+ },
+ {
+  "en": "Keyboard shortcuts",
+  "zh-TW": "鍵盤快速鍵"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "zh-TW": "瞭解工作何時完成、失敗或需要注意。"
+ },
+ {
+  "en": "Label",
+  "zh-TW": "標籤"
+ },
+ {
+  "en": "Last active",
+  "zh-TW": "上次活動"
+ },
+ {
+  "en": "Last update failed",
+  "zh-TW": "上次更新失敗"
+ },
+ {
+  "en": "Latest unknown",
+  "zh-TW": "最新版本未知"
+ },
+ {
+  "en": "Launch video",
+  "zh-TW": "觀看影片"
+ },
+ {
+  "en": "Light",
+  "zh-TW": "淺色"
+ },
+ {
+  "en": "Link copied",
+  "zh-TW": "連結已複製"
+ },
+ {
+  "en": "Link target",
+  "zh-TW": "連結目標"
+ },
+ {
+  "en": "Links",
+  "zh-TW": "連結"
+ },
+ {
+  "en": "List files",
+  "zh-TW": "列出檔案"
+ },
+ {
+  "en": "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
+  "zh-TW": "在「更新」頁面列出有更新的外掛，可逐一或一次全部更新，並計入側邊欄的更新徽章。"
+ },
+ {
+  "en": "Listed",
+  "zh-TW": ""
+ },
+ {
+  "en": "Listed by",
+  "zh-TW": "上架者"
+ },
+ {
+  "en": "Listening",
+  "zh-TW": "正在聆聽"
+ },
+ {
+  "en": "Listing",
+  "zh-TW": "正在列出"
+ },
+ {
+  "en": "Live dashboard",
+  "zh-TW": "即時儀表板"
+ },
+ {
+  "en": "Live microphone preview",
+  "zh-TW": "即時麥克風預覽"
+ },
+ {
+  "en": "Live preview",
+  "zh-TW": "即時預覽"
+ },
+ {
+  "en": "Load diff",
+  "zh-TW": "載入差異"
+ },
+ {
+  "en": "Load earlier activity",
+  "zh-TW": "載入更早的活動"
+ },
+ {
+  "en": "Load full file",
+  "zh-TW": "載入完整檔案"
+ },
+ {
+  "en": "Load microphones",
+  "zh-TW": "載入麥克風"
+ },
+ {
+  "en": "Load more",
+  "zh-TW": "載入更多"
+ },
+ {
+  "en": "Load older messages",
+  "zh-TW": "載入更早的訊息"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "zh-TW": "需要時載入，不計入目前用量。"
+ },
+ {
+  "en": "Loading",
+  "zh-TW": "正在載入"
+ },
+ {
+  "en": "Loading archived threads…",
+  "zh-TW": "正在載入已封存的對話…"
+ },
+ {
+  "en": "Loading author",
+  "zh-TW": "正在載入作者"
+ },
+ {
+  "en": "Loading branches...",
+  "zh-TW": "正在載入分支…"
+ },
+ {
+  "en": "Loading branches…",
+  "zh-TW": "正在載入分支…"
+ },
+ {
+  "en": "Loading commands",
+  "zh-TW": "正在載入命令"
+ },
+ {
+  "en": "Loading composer",
+  "zh-TW": "正在載入輸入框"
+ },
+ {
+  "en": "Loading connection settings…",
+  "zh-TW": "正在載入連線設定…"
+ },
+ {
+  "en": "Loading context…",
+  "zh-TW": "正在載入上下文…"
+ },
+ {
+  "en": "Loading conversation",
+  "zh-TW": "正在載入對話"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "zh-TW": "正在載入更早的活動…"
+ },
+ {
+  "en": "Loading embedded HTML",
+  "zh-TW": "正在載入內嵌的 HTML"
+ },
+ {
+  "en": "Loading environments",
+  "zh-TW": "正在載入環境"
+ },
+ {
+  "en": "Loading file preview",
+  "zh-TW": "正在載入檔案預覽"
+ },
+ {
+  "en": "Loading folders…",
+  "zh-TW": "正在載入資料夾…"
+ },
+ {
+  "en": "Loading footer customization",
+  "zh-TW": "正在載入頁尾自訂"
+ },
+ {
+  "en": "Loading image",
+  "zh-TW": "正在載入圖片"
+ },
+ {
+  "en": "Loading image…",
+  "zh-TW": "正在載入圖片…"
+ },
+ {
+  "en": "Loading latest messages…",
+  "zh-TW": "正在載入最新訊息…"
+ }
+]

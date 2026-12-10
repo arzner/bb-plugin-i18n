@@ -36,6 +36,10 @@ import zhCN, {
   context as zhCNContext,
   patterns as zhCNPatterns,
 } from "./zh-CN.js";
+import zhTW, {
+  context as zhTWContext,
+  patterns as zhTWPatterns,
+} from "./zh-TW.js";
 
 export const DICTIONARIES = {
   de,
@@ -46,6 +50,7 @@ export const DICTIONARIES = {
   ru,
   uk,
   "zh-CN": zhCN,
+  "zh-TW": zhTW,
 } as const satisfies Record<string, Readonly<Record<string, string>>>;
 
 export type DictionaryLocale = keyof typeof DICTIONARIES;
@@ -60,6 +65,7 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
   ru: ruPatterns,
   uk: ukPatterns,
   "zh-CN": zhCNPatterns,
+  "zh-TW": zhTWPatterns,
 };
 
 /**
@@ -75,15 +81,17 @@ export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>
   ru: ruContext,
   uk: ukContext,
   "zh-CN": zhCNContext,
+  "zh-TW": zhTWContext,
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 5530,
-  es: 3841,
-  ja: 3882,
-  ko: 3881,
-  "pt-BR": 3833,
-  ru: 5657,
-  uk: 3879,
-  "zh-CN": 5588,
+  de: 5531,
+  es: 3842,
+  ja: 3883,
+  ko: 3882,
+  "pt-BR": 3834,
+  ru: 5658,
+  uk: 3880,
+  "zh-CN": 5589,
+  "zh-TW": 3882,
 };
