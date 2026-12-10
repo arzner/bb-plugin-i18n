@@ -690,7 +690,101 @@ const es: Messages = {
   problemDuplicate: (locale, key) => `${locale} → «${key}» aparece dos veces.`,
 };
 
-const CATALOG: Readonly<Record<UiLocale, Messages>> = { en, ru, de, "zh-CN": zhCN, ja, uk, es };
+const ptBR: Messages = {
+  languageWord: "Idioma",
+  languageLabel: "Idioma da interface",
+  auto: "Automático",
+  off: "English (original)",
+  autoResolvesTo: (language) => `Automático: o idioma do navegador é ${language}.`,
+  autoFallsBack:
+    "Automático: o idioma do navegador ainda não tem dicionário, então o bb continua em inglês.",
+  dictionarySize: (count) =>
+    `${pluralize("pt-BR", count, { one: "string", other: "strings" })} no dicionário`,
+  translatedNow: (labels, hints) =>
+    `traduzidos agora: ${pluralize("pt-BR", labels, { one: "rótulo", other: "rótulos" })} ` +
+    `e ${pluralize("pt-BR", hints, { one: "dica", other: "dicas" })}`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
+  scopeNote:
+    "Só os rótulos do próprio bb são traduzidos. Mensagens, código, diffs e campos de texto nunca são alterados.",
+  languageSet: (language) => `Idioma da interface: ${language}`,
+  translationOff: "Interface em inglês",
+  missingButton: "Strings não traduzidas",
+  clearButton: "Limpar",
+  cleared: (count) =>
+    pluralize("pt-BR", count, { one: "string removida", other: "strings removidas" }),
+  collectLabel: "Coletar strings não traduzidas",
+  collectingOff:
+    "Ative e use o bb: os rótulos que faltam no dicionário aparecem aqui. Pelo terminal:",
+  collectFailed: (error) => `Não foi possível alterar o ajuste: ${error}`,
+  nothingCollected: "Nada coletado ainda.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `As ${shown} mais frequentes de ${pluralize("pt-BR", total, { one: "string", other: "strings" })}`
+      : `${pluralize("pt-BR", total, { one: "string", other: "strings" })}, as mais frequentes primeiro`,
+  copyJson: "Copiar como JSON",
+  copied: (count) =>
+    `${pluralize("pt-BR", count, { one: "string copiada", other: "strings copiadas" })} como JSON`,
+  copyFailed: "Não foi possível copiar para a área de transferência",
+  loadFailed: "Não foi possível ler as strings coletadas: o servidor do plugin não respondeu",
+  clearFailed: "Nada foi limpo: o servidor do plugin não respondeu",
+  reportIssue: "Relatar no GitHub",
+  reportPartial: (count) =>
+    `O link do GitHub só comporta as mais frequentes: ${pluralize("pt-BR", count, { one: "string", other: "strings" })}. Cole o resto a partir do JSON copiado.`,
+  version: (version) => `Versão ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} disponível`,
+  updateOutsideRange: (version) => `${version} disponível fora da faixa de versões`,
+  updateButton: "Atualizar",
+  updating: "Atualizando…",
+  updateFailed: (error) => `A atualização falhou: ${error}`,
+  updateRolledBack: (detail) =>
+    `A atualização foi revertida; esta versão continua funcionando.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "Ajustes → Atualizações",
+  confirmUpdate: (version) => `Atualizar para ${version}?`,
+  notNow: "Agora não",
+  updateLost:
+    "O bb não responde sobre a atualização; ela pode ainda estar em andamento. Abra esta página de novo para ver o resultado.",
+  ownLabel: "Suas próprias traduções",
+  ownHint:
+    "JSON por código de idioma: texto em inglês → sua tradução. Suas entradas têm prioridade sobre o dicionário; uma tradução igual ao texto em inglês mantém o rótulo em inglês. Vale na hora.",
+  ownSave: "Salvar",
+  ownSaved: "Suas traduções foram salvas",
+  ownInUse: (count, language) =>
+    `Em uso (${language}): ${pluralize("pt-BR", count, { one: "entrada", other: "entradas" })}`,
+  ownWaiting: (codes) => `Ainda não há dicionário para ${codes}; essas entradas esperam por ele.`,
+  ownStoredIgnored:
+    "As traduções salvas têm erros e são ignoradas até serem corrigidas.",
+  ownSaveFailed: (error) => `Não foi salvo: ${error}`,
+  ownConflict:
+    "As traduções salvas mudaram em outro lugar nesse meio-tempo. Salve de novo para substituí-las pelas suas ou escolha “Descartar” para vê-las.",
+  ownDiscard: "Descartar",
+  ownSettingDescription:
+    'JSON por código de idioma: texto em inglês → sua tradução, ex.: {"pt-BR": {"Settings": "Opções"}}. Suas entradas têm prioridade sobre o dicionário; uma tradução igual ao texto em inglês mantém o rótulo em inglês. É mais fácil editar na seção “Idioma · Language” dos ajustes.',
+  problemSyntax: (detail) => `Não é um JSON válido: ${detail}`,
+  problemTooLong: (max) => `Longo demais: no máximo ${max} caracteres.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `Era esperado um objeto como {"pt-BR": {"Settings": "Opções"}}.`
+      : `${locale}: era esperado um objeto de pares "texto em inglês": "tradução".`,
+  problemLocale: (code) => `“${code}” não é um código de idioma como ru, de ou zh-CN.`,
+  problemKey: (locale) => `${locale}: um texto em inglês está vazio.`,
+  problemValue: (locale, key) =>
+    `${locale} → “${key}”: a tradução deve ser um texto não vazio.`,
+  problemDuplicate: (locale, key) => `${locale} → “${key}” aparece duas vezes.`,
+};
+
+const CATALOG: Readonly<Record<UiLocale, Messages>> = {
+  en,
+  ru,
+  de,
+  "zh-CN": zhCN,
+  ja,
+  uk,
+  es,
+  "pt-BR": ptBR,
+};
 
 export function messagesFor(locale: Locale | null): Messages {
   return CATALOG[locale ?? "en"];

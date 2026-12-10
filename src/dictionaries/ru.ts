@@ -5229,6 +5229,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb from your phone": "Пользуйся bb с телефона",
   "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются.",
   "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском или испанском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются.",
+  "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются.",
   "Use branch name": "Использовать имя ветки",
   "Use folder & continue": "Использовать папку и продолжить",
   "Use template": "Использовать шаблон",

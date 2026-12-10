@@ -448,12 +448,12 @@ export default async function plugin(bb: BbPluginApi) {
       {
         name: "missing",
         summary: "The most frequent untranslated strings",
-        usage: "bb i18n missing [--locale ru|de|zh-CN|ja|uk|es] [--limit N] [--json]",
+        usage: "bb i18n missing [--locale ru|de|zh-CN|ja|uk|es|pt-BR] [--limit N] [--json]",
       },
       {
         name: "clear",
         summary: "Clear the collected strings",
-        usage: "bb i18n clear [--locale ru|de|zh-CN|ja|uk|es]",
+        usage: "bb i18n clear [--locale ru|de|zh-CN|ja|uk|es|pt-BR]",
       },
       {
         name: "translate",

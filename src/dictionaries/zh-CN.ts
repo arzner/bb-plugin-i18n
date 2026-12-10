@@ -5190,6 +5190,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语或德语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
   "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语、德语、简体中文、日语或乌克兰语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
   "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语、德语、简体中文、日语、乌克兰语或西班牙语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
+  "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "以俄语、德语、简体中文、日语、乌克兰语、西班牙语或巴西葡萄牙语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。",
   "Use branch name": "使用分支名",
   "Use folder & continue": "使用文件夹并继续",
   "Use template": "使用模板",

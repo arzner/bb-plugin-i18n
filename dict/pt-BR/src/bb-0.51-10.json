@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Redo",
+  "pt-BR": "Refazer"
+ },
+ {
+  "en": "Refresh GitHub data",
+  "pt-BR": "Atualizar dados do GitHub"
+ },
+ {
+  "en": "Refresh tasks",
+  "pt-BR": "Atualizar tarefas"
+ },
+ {
+  "en": "Refreshing…",
+  "pt-BR": "Atualizando…"
+ },
+ {
+  "en": "Reject",
+  "pt-BR": "Rejeitar"
+ },
+ {
+  "en": "Relative path copied",
+  "pt-BR": "Caminho relativo copiado"
+ },
+ {
+  "en": "Reload failed",
+  "pt-BR": "Falha ao recarregar"
+ },
+ {
+  "en": "Reload from disk",
+  "pt-BR": "Recarregar do disco"
+ },
+ {
+  "en": "Reload from disk and discard your unsaved changes?",
+  "pt-BR": "Recarregar do disco e descartar suas alterações não salvas?"
+ },
+ {
+  "en": "Reload provider usage",
+  "pt-BR": "Recarregar uso de provedores"
+ },
+ {
+  "en": "Reload usage data",
+  "pt-BR": "Recarregar dados de uso"
+ },
+ {
+  "en": "Reloading file",
+  "pt-BR": "Recarregando arquivo"
+ },
+ {
+  "en": "Reloading usage data",
+  "pt-BR": "Recarregando dados de uso"
+ },
+ {
+  "en": "Remote access and hosted services start once it does.",
+  "pt-BR": "O acesso remoto e os serviços hospedados começam quando isso acontecer."
+ },
+ {
+  "en": "Remote access and hosted services use this account.",
+  "pt-BR": "O acesso remoto e os serviços hospedados usam esta conta."
+ },
+ {
+  "en": "Remote access via getbb.app — this bb becomes reachable at https://<handle>.getbb.app. Disable to cut off all remote access.",
+  "pt-BR": "Acesso remoto via getbb.app — este bb fica acessível em https://<handle>.getbb.app. Desative para cortar todo o acesso remoto."
+ },
+ {
+  "en": "Remove all",
+  "pt-BR": "Remover tudo"
+ },
+ {
+  "en": "Remove attachment?",
+  "pt-BR": "Remover anexo?"
+ },
+ {
+  "en": "Remove attachments over the 25 MB limit before creating the task.",
+  "pt-BR": "Remova os anexos acima do limite de 25 MB antes de criar a tarefa."
+ },
+ {
+  "en": "Remove due date",
+  "pt-BR": "Remover prazo"
+ },
+ {
+  "en": "Remove instance",
+  "pt-BR": "Remover instância"
+ },
+ {
+  "en": "Remove instances",
+  "pt-BR": "Remover instâncias"
+ },
+ {
+  "en": "Remove orphans",
+  "pt-BR": "Remover órfãos"
+ },
+ {
+  "en": "Remove section",
+  "pt-BR": "Remover seção"
+ },
+ {
+  "en": "Remove section?",
+  "pt-BR": "Remover seção?"
+ },
+ {
+  "en": "Remove selected",
+  "pt-BR": "Remover selecionados"
+ },
+ {
+  "en": "Remove worktree",
+  "pt-BR": "Remover worktree"
+ },
+ {
+  "en": "Remove worktrees",
+  "pt-BR": "Remover worktrees"
+ },
+ {
+  "en": "Removing bb's Tailscale Serve mapping…",
+  "pt-BR": "Removendo o mapeamento do Tailscale Serve do bb…"
+ },
+ {
+  "en": "Rendering PDF…",
+  "pt-BR": "Renderizando PDF…"
+ },
+ {
+  "en": "Reopen issue",
+  "pt-BR": "Reabrir issue"
+ },
+ {
+  "en": "Replace the saved file with your edits",
+  "pt-BR": "Substituir o arquivo salvo pelas suas edições"
+ },
+ {
+  "en": "Reply in side chat",
+  "pt-BR": "Responder no chat lateral"
+ },
+ {
+  "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
+  "pt-BR": "Responda a mensagens em forks ocultos de chat lateral, exibidos num painel da conversa."
+ },
+ {
+  "en": "Replying to",
+  "pt-BR": "Respondendo a"
+ },
+ {
+  "en": "Repository",
+  "pt-BR": "Repositório"
+ },
+ {
+  "en": "Requested by MCP server",
+  "pt-BR": "Solicitado pelo servidor MCP"
+ },
+ {
+  "en": "Rescan",
+  "pt-BR": "Varrer de novo"
+ },
+ {
+  "en": "Rescan machine",
+  "pt-BR": "Varrer a máquina de novo"
+ },
+ {
+  "en": "Reset time not reported",
+  "pt-BR": "Horário de redefinição não informado"
+ },
+ {
+  "en": "Reset time not reported.",
+  "pt-BR": "Horário de redefinição não informado."
+ },
+ {
+  "en": "Resetting now",
+  "pt-BR": "Redefinindo agora"
+ },
+ {
+  "en": "Resize the file tree",
+  "pt-BR": "Redimensionar a árvore de arquivos"
+ },
+ {
+  "en": "Resolve the conflicts and finish or abort the Git operation to change branches.",
+  "pt-BR": "Resolva os conflitos e conclua ou aborte a operação do Git para trocar de branch."
+ },
+ {
+  "en": "Resolve the file conflict below",
+  "pt-BR": "Resolva o conflito de arquivo abaixo"
+ },
+ {
+  "en": "Restore",
+  "pt-BR": "Restaurar"
+ },
+ {
+  "en": "Result",
+  "pt-BR": "Resultado"
+ },
+ {
+  "en": "Retry loading",
+  "pt-BR": "Tentar carregar de novo"
+ },
+ {
+  "en": "Retry response",
+  "pt-BR": "Tentar a resposta de novo"
+ },
+ {
+  "en": "Retry the uploads below, remove a file to skip it, or skip them all and open the task.",
+  "pt-BR": "Tente os envios abaixo de novo, remova um arquivo para pulá-lo, ou pule todos e abra a tarefa."
+ },
+ {
+  "en": "Retry turns after transient provider errors and when subscription limits reset.",
+  "pt-BR": "Tentar os turnos de novo após erros temporários do provedor e quando os limites da assinatura forem redefinidos."
+ },
+ {
+  "en": "Reuse:",
+  "pt-BR": "Reutilizar:"
+ },
+ {
+  "en": "Revert",
+  "pt-BR": "Reverter"
+ },
+ {
+  "en": "Review and manage provider-independent global and project memories.",
+  "pt-BR": "Revise e gerencie memórias globais e de projeto, independentes do provedor."
+ },
+ {
+  "en": "Review requested",
+  "pt-BR": "Revisão solicitada"
+ },
+ {
+  "en": "Review required",
+  "pt-BR": "Revisão obrigatória"
+ },
+ {
+  "en": "Review stored files and free up space on this machine.",
+  "pt-BR": "Revise os arquivos guardados e libere espaço nesta máquina."
+ },
+ {
+  "en": "Review with agent",
+  "pt-BR": "Revisar com agente"
+ },
+ {
+  "en": "Reviewers",
+  "pt-BR": "Revisores"
+ },
+ {
+  "en": "Routes Claude and Codex API traffic across provider account pools.",
+  "pt-BR": "Roteia o tráfego da API do Claude e do Codex entre pools de contas de provedores."
+ },
+ {
+  "en": "Row actions",
+  "pt-BR": "Ações da linha"
+ },
+ {
+  "en": "Rows",
+  "pt-BR": "Linhas"
+ },
+ {
+  "en": "Run a thread in a fresh git worktree on an enrolled machine",
+  "pt-BR": "Rodar uma conversa num worktree git novo numa máquina registrada"
+ },
+ {
+  "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
+  "pt-BR": "Rodar uma conversa na própria cópia local do projeto numa máquina registrada, na branch que você escolher"
+ },
+ {
+  "en": "Run bb threads in on-demand, isolated sandboxes",
+  "pt-BR": "Rodar conversas do bb em sandboxes isolados sob demanda"
+ },
+ {
+  "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
+  "pt-BR": "Rodar conversas do bb com agentes ACP (suporta Grok Build, opencode, omp e mais)."
+ },
+ {
+  "en": "Run bb threads with Claude Code.",
+  "pt-BR": "Rodar conversas do bb com o Claude Code."
+ },
+ {
+  "en": "Run bb threads with Codex.",
+  "pt-BR": "Rodar conversas do bb com o Codex."
+ },
+ {
+  "en": "Run bb threads with Pi.",
+  "pt-BR": "Rodar conversas do bb com o Pi."
+ },
+ {
+  "en": "Run details",
+  "pt-BR": "Detalhes da execução"
+ },
+ {
+  "en": "Run durable, provider-independent agent workflows.",
+  "pt-BR": "Rodar fluxos de trabalho de agentes persistentes e independentes do provedor."
+ },
+ {
+  "en": "Same as default",
+  "pt-BR": "Igual ao padrão"
+ },
+ {
+  "en": "Sandbox sizes",
+  "pt-BR": "Tamanhos de sandbox"
+ },
+ {
+  "en": "Save a composer draft as a manually sent queued message.",
+  "pt-BR": "Salvar um rascunho da caixa de mensagem como mensagem na fila enviada manualmente."
+ },
+ {
+  "en": "Save a copy",
+  "pt-BR": "Salvar uma cópia"
+ },
+ {
+  "en": "Save changes",
+  "pt-BR": "Salvar alterações"
+ },
+ {
+  "en": "Save draft…",
+  "pt-BR": "Salvar rascunho…"
+ },
+ {
+  "en": "Save failed",
+  "pt-BR": "Falha ao salvar"
+ },
+ {
+  "en": "Save my edits",
+  "pt-BR": "Salvar minhas edições"
+ },
+ {
+  "en": "Save preset",
+  "pt-BR": "Salvar predefinição"
+ },
+ {
+  "en": "Save title",
+  "pt-BR": "Salvar título"
+ },
+ {
+  "en": "Saved",
+  "pt-BR": "Salvo"
+ },
+ {
+  "en": "Scan",
+  "pt-BR": "Varrer"
+ },
+ {
+  "en": "Scan all",
+  "pt-BR": "Varrer tudo"
+ },
+ {
+  "en": "Scan failed:",
+  "pt-BR": "Falha na varredura:"
+ },
+ {
+  "en": "Scan machine",
+  "pt-BR": "Varrer máquina"
+ },
+ {
+  "en": "Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan.",
+  "pt-BR": "Varra esta máquina para medir os arquivos das conversas e achar armazenamento que dá para limpar. Nada é removido durante uma varredura."
+ },
+ {
+  "en": "Scanned",
+  "pt-BR": "Varrido"
+ },
+ {
+  "en": "Scanning in the background. Large directories may take a few minutes.",
+  "pt-BR": "Varrendo em segundo plano. Diretórios grandes podem levar alguns minutos."
+ },
+ {
+  "en": "Scanning this machine",
+  "pt-BR": "Varrendo esta máquina"
+ },
+ {
+  "en": "Scanning…",
+  "pt-BR": "Varrendo…"
+ },
+ {
+  "en": "Schedule recurring and one-shot agent or script work.",
+  "pt-BR": "Agendar trabalho recorrente ou único de agentes ou scripts."
+ },
+ {
+  "en": "Schedule send",
+  "pt-BR": "Agendar envio"
+ },
+ {
+  "en": "Schedule the current composer draft to send at a later time.",
+  "pt-BR": "Agendar o rascunho atual da caixa de mensagem para ser enviado mais tarde."
+ },
+ {
+  "en": "Schedule the current draft to send at a time you pick.",
+  "pt-BR": "Agendar o rascunho atual para ser enviado num horário que você escolher."
+ },
+ {
+  "en": "Scheduling…",
+  "pt-BR": "Agendando…"
+ },
+ {
+  "en": "Search agents",
+  "pt-BR": "Buscar agentes"
+ },
+ {
+  "en": "Search cold storage",
+  "pt-BR": "Buscar no armazenamento frio"
+ },
+ {
+  "en": "Search notes",
+  "pt-BR": "Buscar notas"
+ },
+ {
+  "en": "Search previous prompts, star favorites, and insert them into the composer.",
+  "pt-BR": "Busque prompts anteriores, marque favoritos com estrela e insira-os na caixa de mensagem."
+ },
+ {
+  "en": "Search prompts",
+  "pt-BR": "Buscar prompts"
+ },
+ {
+  "en": "Search scope",
+  "pt-BR": "Escopo da busca"
+ },
+ {
+  "en": "Search tasks",
+  "pt-BR": "Buscar tarefas"
+ },
+ {
+  "en": "Search this vault",
+  "pt-BR": "Buscar neste cofre"
+ },
+ {
+  "en": "Search titles",
+  "pt-BR": "Buscar títulos"
+ },
+ {
+  "en": "Search worktrees",
+  "pt-BR": "Buscar worktrees"
+ },
+ {
+  "en": "Searching commands…",
+  "pt-BR": "Buscando comandos…"
+ },
+ {
+  "en": "Searching mentions…",
+  "pt-BR": "Buscando menções…"
+ },
+ {
+  "en": "Searching prompts",
+  "pt-BR": "Buscando prompts"
+ },
+ {
+  "en": "Secrets",
+  "pt-BR": "Segredos"
+ },
+ {
+  "en": "Secrets will be written directly to",
+  "pt-BR": "Os segredos serão gravados diretamente em"
+ },
+ {
+  "en": "Section name",
+  "pt-BR": "Nome da seção"
+ },
+ {
+  "en": "Section name already exists.",
+  "pt-BR": "O nome da seção já existe."
+ },
+ {
+  "en": "Section name cannot be empty.",
+  "pt-BR": "O nome da seção não pode ficar vazio."
+ },
+ {
+  "en": "Securely request credentials from a user and reconcile them into dotenv files.",
+  "pt-BR": "Solicitar credenciais de um usuário com segurança e conciliá-las em arquivos dotenv."
+ },
+ {
+  "en": "Security",
+  "pt-BR": "Segurança"
+ },
+ {
+  "en": "See what’s taking up space",
+  "pt-BR": "Veja o que está ocupando espaço"
+ },
+ {
+  "en": "Select Existing worktree to load worktrees.",
+  "pt-BR": "Selecione Worktree existente para carregar os worktrees."
+ },
+ {
+  "en": "Select a note or HTML page.",
+  "pt-BR": "Selecione uma nota ou página HTML."
+ },
+ {
+  "en": "Select elements in a Browser tab, comment on them, and add them to the prompt.",
+  "pt-BR": "Selecione elementos numa aba do navegador, comente-os e adicione-os ao prompt."
+ },
+ {
+  "en": "Send agent",
+  "pt-BR": "Enviar agente"
+ },
+ {
+  "en": "Send later",
+  "pt-BR": "Enviar depois"
+ },
+ {
+  "en": "Send later…",
+  "pt-BR": "Enviar depois…"
+ },
+ {
+  "en": "Send options",
+  "pt-BR": "Opções de envio"
+ },
+ {
+  "en": "Send test notification",
+  "pt-BR": "Enviar notificação de teste"
+ },
+ {
+  "en": "Send to main thread",
+  "pt-BR": "Enviar para a conversa principal"
+ },
+ {
+  "en": "Sending response…",
+  "pt-BR": "Enviando resposta…"
+ },
+ {
+  "en": "Sent to main thread",
+  "pt-BR": "Enviado para a conversa principal"
+ },
+ {
+  "en": "Serve ports are in use",
+  "pt-BR": "As portas do Serve estão em uso"
+ },
+ {
+  "en": "Server machine",
+  "pt-BR": "Máquina do servidor"
+ },
+ {
+  "en": "Server switcher",
+  "pt-BR": "Seletor de servidor"
+ },
+ {
+  "en": "Set due date",
+  "pt-BR": "Definir prazo"
+ },
+ {
+  "en": "Set priority",
+  "pt-BR": "Definir prioridade"
+ },
+ {
+  "en": "Set priority to…",
+  "pt-BR": "Definir prioridade como…"
+ },
+ {
+  "en": "Set up by bb",
+  "pt-BR": "Configurado pelo bb"
+ },
+ {
+  "en": "Set up outside bb, so bb won't remove it",
+  "pt-BR": "Configurado fora do bb, então o bb não vai removê-lo"
+ },
+ {
+  "en": "Set up, but not answering yet",
+  "pt-BR": "Configurado, mas ainda sem responder"
+ },
+ {
+  "en": "Setting up Tailscale Serve…",
+  "pt-BR": "Configurando o Tailscale Serve…"
+ },
+ {
+  "en": "Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command.",
+  "pt-BR": "Disponível só como binário para download. Instale você mesmo e depois adicione em Agentes personalizados com o comando dele."
+ },
+ {
+  "en": "Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file.",
+  "pt-BR": "Mostre visualizações HTML embutidas nas mensagens do assistente, escritas na resposta como bloco cercado ou lidas de um arquivo do espaço de trabalho ou do armazenamento da conversa, e documentos Markdown de um arquivo."
+ },
+ {
+  "en": "Show each thread's agent provider icon before its title.",
+  "pt-BR": "Mostrar o ícone do provedor do agente de cada conversa antes do título."
+ },
+ {
+  "en": "Show fewer",
+  "pt-BR": "Mostrar menos"
+ },
+ {
+  "en": "Show full message",
+  "pt-BR": "Mostrar mensagem completa"
+ },
+ {
+  "en": "Show in files",
+  "pt-BR": "Mostrar nos arquivos"
+ },
+ {
+  "en": "Show plugin metadata, such as pull request status, on each thread row.",
+  "pt-BR": "Mostrar metadados de plugins, como o status do pull request, em cada linha de conversa."
+ },
+ {
+  "en": "Show project groups that have no visible threads when organized by project.",
+  "pt-BR": "Mostrar grupos de projetos sem conversas visíveis quando organizado por projeto."
+ },
+ {
+  "en": "Show source",
+  "pt-BR": "Mostrar código"
+ },
+ {
+  "en": "Side chat",
+  "pt-BR": "Chat lateral"
+ },
+ {
+  "en": "Sign in to Tailscale",
+  "pt-BR": "Entrar no Tailscale"
+ },
+ {
+  "en": "Sign in to Tailscale on the machine running this bb server.",
+  "pt-BR": "Entre no Tailscale na máquina que roda este servidor bb."
+ },
+ {
+  "en": "Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it.",
+  "pt-BR": "Entre para vincular este bb à sua conta getbb.app. O acesso remoto e os serviços hospedados, como a geração de títulos e mensagens de commit, a usam."
+ },
+ {
+  "en": "Sign in to your bb account",
+  "pt-BR": "Entrar na sua conta bb"
+ },
+ {
+  "en": "Sign out",
+  "pt-BR": "Sair"
+ },
+ {
+  "en": "Sign out of your bb account?",
+  "pt-BR": "Sair da sua conta bb?"
+ },
+ {
+  "en": "Sign-in code",
+  "pt-BR": "Código de login"
+ },
+ {
+  "en": "Sign-in didn't finish.",
+  "pt-BR": "O login não terminou."
+ },
+ {
+  "en": "Signing out…",
+  "pt-BR": "Saindo…"
+ },
+ {
+  "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
+  "pt-BR": "Faz login deste bb na sua conta getbb.app e guarda a credencial do servidor para acesso remoto e serviços hospedados."
+ },
+ {
+  "en": "Size",
+  "pt-BR": "Tamanho"
+ },
+ {
+  "en": "Size preset",
+  "pt-BR": "Predefinição de tamanho"
+ },
+ {
+  "en": "Skip attachments and open task",
+  "pt-BR": "Pular anexos e abrir tarefa"
+ },
+ {
+  "en": "Some threads are limited by a parent thread",
+  "pt-BR": "Algumas conversas são limitadas por uma conversa mãe"
+ },
+ {
+  "en": "Sort field for the chronological organization.",
+  "pt-BR": "Campo de ordenação da organização cronológica."
+ },
+ {
+  "en": "Sort tasks",
+  "pt-BR": "Ordenar tarefas"
+ },
+ {
+  "en": "Source checkout could not be determined",
+  "pt-BR": "Não foi possível determinar a cópia local de origem"
+ },
+ {
+  "en": "Source checkout path",
+  "pt-BR": "Caminho da cópia local de origem"
+ },
+ {
+  "en": "Spawns a new worktree",
+  "pt-BR": "Cria um novo worktree"
+ },
+ {
+  "en": "Specific hosts",
+  "pt-BR": "Hosts específicos"
+ },
+ {
+  "en": "Squash merge",
+  "pt-BR": "Mesclar com squash"
+ },
+ {
+  "en": "Squash merging pull request",
+  "pt-BR": "Mesclando o pull request com squash"
+ },
+ {
+  "en": "Star",
+  "pt-BR": "Marcar com estrela"
+ },
+ {
+  "en": "Star current draft",
+  "pt-BR": "Marcar rascunho atual com estrela"
+ },
+ {
+  "en": "Star draft",
+  "pt-BR": "Marcar rascunho com estrela"
+ },
+ {
+  "en": "Star on GitHub",
+  "pt-BR": "Dar estrela no GitHub"
+ },
+ {
+  "en": "Star prompt",
+  "pt-BR": "Marcar prompt com estrela"
+ },
+ {
+  "en": "Starred",
+  "pt-BR": "Com estrela"
+ },
+ {
+  "en": "Start",
+  "pt-BR": "Iniciar"
+ },
+ {
+  "en": "Start from:",
+  "pt-BR": "Começar de:"
+ },
+ {
+  "en": "Start side chat",
+  "pt-BR": "Iniciar chat lateral"
+ },
+ {
+  "en": "Start writing…",
+  "pt-BR": "Comece a escrever…"
+ },
+ {
+  "en": "Started",
+  "pt-BR": "Iniciado"
+ },
+ {
+  "en": "Stays on if bb stops or this plugin is turned off. Remove turns it off.",
+  "pt-BR": "Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa."
+ },
+ {
+  "en": "Stop and remove",
+  "pt-BR": "Parar e remover"
+ },
+ {
+  "en": "Stop annotating",
+  "pt-BR": "Parar de anotar"
+ },
+ {
+  "en": "Stop run",
+  "pt-BR": "Parar execução"
+ },
+ {
+  "en": "Stop workflow",
+  "pt-BR": "Parar fluxo de trabalho"
+ },
+ {
+  "en": "Stopping…",
+  "pt-BR": "Parando…"
+ },
+ {
+  "en": "Storage & retention",
+  "pt-BR": "Armazenamento e retenção"
+ },
+ {
+  "en": "Storage & retention [Experimental]",
+  "pt-BR": "Armazenamento e retenção [Experimental]"
+ },
+ {
+  "en": "Storage breakdown",
+  "pt-BR": "Detalhamento do armazenamento"
+ },
+ {
+  "en": "Storage by category",
+  "pt-BR": "Armazenamento por categoria"
+ },
+ {
+  "en": "Storage scan completed",
+  "pt-BR": "Varredura do armazenamento concluída"
+ },
+ {
+  "en": "Storage scan failed",
+  "pt-BR": "Falha na varredura do armazenamento"
+ },
+ {
+  "en": "Storage scan started",
+  "pt-BR": "Varredura do armazenamento iniciada"
+ },
+ {
+  "en": "Storage was restarted before this cleanup finished. Scan the machine to see what was removed",
+  "pt-BR": "O armazenamento foi reiniciado antes de esta limpeza terminar. Varra a máquina para ver o que foi removido"
+ },
+ {
+  "en": "Sub-task of",
+  "pt-BR": "Subtarefa de"
+ },
+ {
+  "en": "Sub-tasks completed",
+  "pt-BR": "Subtarefas concluídas"
+ },
+ {
+  "en": "Submit response",
+  "pt-BR": "Enviar resposta"
+ },
+ {
+  "en": "Summary",
+  "pt-BR": "Resumo"
+ },
+ {
+  "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
+  "pt-BR": "Troque de servidor, adicione um ou entre no bb Connect pelo rodapé da barra lateral no bb Desktop e no app para celular."
+ },
+ {
+  "en": "Sync failed — check `gh auth status`",
+  "pt-BR": "Falha na sincronização — verifique `gh auth status`"
+ },
+ {
+  "en": "Syncing GitHub data",
+  "pt-BR": "Sincronizando dados do GitHub"
+ },
+ {
+  "en": "Syncing…",
+  "pt-BR": "Sincronizando…"
+ },
+ {
+  "en": "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.",
+  "pt-BR": "As notificações do sistema não estão disponíveis aqui. Use um navegador compatível via HTTPS ou localhost."
+ },
+ {
+  "en": "Tags",
+  "pt-BR": "Tags"
+ },
+ {
+  "en": "Tailscale",
+  "pt-BR": ""
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address isn't answering yet",
+  "pt-BR": "O Tailscale Serve está configurado, mas o endereço ainda não responde"
+ },
+ {
+  "en": "Tailscale Serve is set up, but the address reaches a different bb server",
+  "pt-BR": "O Tailscale Serve está configurado, mas o endereço alcança outro servidor bb"
+ },
+ {
+  "en": "Tailscale Serve mapping removed",
+  "pt-BR": "Mapeamento do Tailscale Serve removido"
+ },
+ {
+  "en": "Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings.",
+  "pt-BR": "O Tailscale precisa de certificados HTTPS para servir o bb num endereço https://. Eles ficam nos mesmos ajustes de DNS."
+ },
+ {
+  "en": "Tailscale needs MagicDNS to give this machine a ts.net name.",
+  "pt-BR": "O Tailscale precisa do MagicDNS para dar a esta máquina um nome ts.net."
+ },
+ {
+  "en": "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.",
+  "pt-BR": "As chaves das tarefas usam este prefixo, ex.: TSK-12. Maiúsculas, único."
+ },
+ {
+  "en": "Task not found — deleted, or its key changed",
+  "pt-BR": "Tarefa não encontrada — excluída, ou a chave mudou"
+ },
+ {
+  "en": "Task title",
+  "pt-BR": "Título da tarefa"
+ },
+ {
+  "en": "Tasks",
+  "pt-BR": "Tarefas"
+ },
+ {
+  "en": "Tasks & Workflows",
+  "pt-BR": "Tarefas e fluxos de trabalho"
+ },
+ {
+  "en": "Text",
+  "pt-BR": "Texto"
+ },
+ {
+  "en": "That code has expired. Get a new one from the getbb.app dashboard.",
+  "pt-BR": "Esse código expirou. Obtenha um novo no painel do getbb.app."
+ },
+ {
+  "en": "That code is invalid or has expired. Get a new one from the getbb.app dashboard.",
+  "pt-BR": "Esse código é inválido ou expirou. Obtenha um novo no painel do getbb.app."
+ },
+ {
+  "en": "That code was already used. Get a new one from the getbb.app dashboard.",
+  "pt-BR": "Esse código já foi usado. Obtenha um novo no painel do getbb.app."
+ },
+ {
+  "en": "That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history.",
+  "pt-BR": "Isso mantém o bb rápido conforme seu histórico cresce. As conversas movidas saem do arquivo e da busca; restaurar uma a traz de volta com o histórico completo."
+ },
+ {
+  "en": "That prefix is already used by another project.",
+  "pt-BR": "Esse prefixo já é usado por outro projeto."
+ },
+ {
+  "en": "That time has just passed. Pick another.",
+  "pt-BR": "Esse horário acabou de passar. Escolha outro."
+ },
+ {
+  "en": "The browser could not open the PDF viewer.",
+  "pt-BR": "O navegador não conseguiu abrir o visualizador de PDF."
+ },
+ {
+  "en": "The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone.",
+  "pt-BR": "A cópia local é excluída, incluindo os arquivos ignorados. A branch dela é mantida. Isto não pode ser desfeito."
+ },
+ {
+  "en": "The copied image could not be attached",
+  "pt-BR": "Não foi possível anexar a imagem copiada"
+ },
+ {
+  "en": "The file response was not a PDF.",
+  "pt-BR": "A resposta do arquivo não era um PDF."
+ },
+ {
+  "en": "The first check runs within the hour.",
+  "pt-BR": "A primeira verificação roda dentro de uma hora."
+ },
+ {
+  "en": "The folder is empty.",
+  "pt-BR": "A pasta está vazia."
+ },
+ {
+  "en": "The getbb.app account this bb is signed in to.",
+  "pt-BR": "A conta getbb.app em que este bb está logado."
+ },
+ {
+  "en": "The project and its threads are removed from bb. This cannot be undone.",
+  "pt-BR": "O projeto e as conversas dele são removidos do bb. Isto não pode ser desfeito."
+ },
+ {
+  "en": "The worktree has commits that are not on any branch",
+  "pt-BR": "O worktree tem commits que não estão em nenhuma branch"
+ },
+ {
+  "en": "The worktree has uncommitted changes",
+  "pt-BR": "O worktree tem alterações sem commit"
+ },
+ {
+  "en": "The worktree is locked",
+  "pt-BR": "O worktree está bloqueado"
+ },
+ {
+  "en": "Themes & Appearance",
+  "pt-BR": "Temas e aparência"
+ },
+ {
+  "en": "This BB is running from this instance",
+  "pt-BR": "Este BB está rodando a partir desta instância"
+ },
+ {
+  "en": "This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying.",
+  "pt-BR": "Este bb está pareado com o getbb.app, mas ainda não carregou sua conta. Ele continua tentando."
+ },
+ {
+  "en": "This browser",
+  "pt-BR": "Este navegador"
+ },
+ {
+  "en": "This desktop app",
+  "pt-BR": "Este app para desktop"
+ },
+ {
+  "en": "This document changed elsewhere while you were editing.",
+  "pt-BR": "Este documento mudou em outro lugar enquanto você editava."
+ },
+ {
+  "en": "This document changed elsewhere.",
+  "pt-BR": "Este documento mudou em outro lugar."
+ },
+ {
+  "en": "This document changed. Ask for an updated proposal before accepting.",
+  "pt-BR": "Este documento mudou. Peça uma proposta atualizada antes de aceitar."
+ },
+ {
+  "en": "This document was moved or deleted elsewhere.",
+  "pt-BR": "Este documento foi movido ou excluído em outro lugar."
+ },
+ {
+  "en": "This document was moved or deleted.",
+  "pt-BR": "Este documento foi movido ou excluído."
+ },
+ {
+  "en": "This label isn't used by any tasks.",
+  "pt-BR": "Esta etiqueta não é usada por nenhuma tarefa."
+ },
+ {
+  "en": "This machine is offline. Scanning and cleanup are available once it reconnects.",
+  "pt-BR": "Esta máquina está offline. A varredura e a limpeza ficam disponíveis quando ela reconectar."
+ },
+ {
+  "en": "This machine is waiting for approval in your tailnet.",
+  "pt-BR": "Esta máquina está aguardando aprovação na sua tailnet."
+ },
+ {
+  "en": "This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores.",
+  "pt-BR": "Este plugin compartilha a memória entre provedores. Recomendamos desativar a memória nativa do provedor em Ajustes → Plugins → Provedor Claude Code e Provedor Codex para evitar armazenamentos duplicados ou conflitantes."
+ },
+ {
+  "en": "This question could not be displayed.",
+  "pt-BR": "Não foi possível exibir esta pergunta."
+ },
+ {
+  "en": "This request could not be displayed.",
+  "pt-BR": "Não foi possível exibir este pedido."
+ },
+ {
+  "en": "This secret request is invalid.",
+  "pt-BR": "Este pedido de segredo é inválido."
+ },
+ {
+  "en": "This server",
+  "pt-BR": "Este servidor"
+ },
+ {
+  "en": "This side chat tab is missing its thread reference.",
+  "pt-BR": "Esta aba de chat lateral está sem a referência da conversa."
+ },
+ {
+  "en": "This workflow panel has invalid run parameters.",
+  "pt-BR": "Este painel de fluxo de trabalho tem parâmetros de execução inválidos."
+ },
+ {
+  "en": "Thread Content",
+  "pt-BR": "Conteúdo das conversas"
+ },
+ {
+  "en": "Thread Management",
+  "pt-BR": "Gestão de conversas"
+ },
+ {
+  "en": "Thread deleted from cold storage",
+  "pt-BR": "Conversa excluída do armazenamento frio"
+ },
+ {
+  "en": "Thread files deleted",
+  "pt-BR": "Arquivos da conversa excluídos"
+ },
+ {
+  "en": "Thread ids whose child threads are collapsed.",
+  "pt-BR": "IDs das conversas cujas conversas filhas estão recolhidas."
+ },
+ {
+  "en": "Thread lifecycles shown in the list: active, archived, or both. At least one is required.",
+  "pt-BR": "Ciclos de vida de conversas mostrados na lista: ativas, arquivadas ou ambas. Pelo menos um é obrigatório."
+ },
+ {
+  "en": "Thread restored",
+  "pt-BR": "Conversa restaurada"
+ },
+ {
+  "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
+  "pt-BR": "Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, incluídos na sua conta bb."
+ },
+ {
+  "en": "Threads in this section will move back to Threads.",
+  "pt-BR": "As conversas desta seção voltam para Conversas."
+ },
+ {
+  "en": "Threads unavailable",
+  "pt-BR": "Conversas indisponíveis"
+ },
+ {
+  "en": "Threads using the most storage",
+  "pt-BR": "Conversas que mais usam armazenamento"
+ },
+ {
+  "en": "Tier",
+  "pt-BR": "Nível"
+ },
+ {
+  "en": "Title",
+  "pt-BR": "Título"
+ },
+ {
+  "en": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+  "pt-BR": "Para pegar um item arrastável, pressione a barra de espaço. Enquanto arrasta, use as setas para mover o item. Pressione espaço de novo para soltar o item na nova posição, ou pressione Esc para cancelar."
+ },
+ {
+  "en": "Toggle diff",
+  "pt-BR": "Alternar diff"
+ },
+ {
+  "en": "Token Usage & Limits",
+  "pt-BR": "Uso de tokens e limites"
+ },
+ {
+  "en": "Tomorrow",
+  "pt-BR": "Amanhã"
+ },
+ {
+  "en": "Too many sign-in attempts from this network. Wait a minute, then try again.",
+  "pt-BR": "Tentativas de login demais a partir desta rede. Espere um minuto e tente de novo."
+ },
+ {
+  "en": "Tool arguments",
+  "pt-BR": "Argumentos da ferramenta"
+ },
+ {
+  "en": "Top level",
+  "pt-BR": "Nível superior"
+ },
+ {
+  "en": "Top list",
+  "pt-BR": "Lista no topo"
+ },
+ {
+  "en": "Top-level order when organized by machine.",
+  "pt-BR": "Ordem de nível superior quando organizado por máquina."
+ },
+ {
+  "en": "Top-level order when organized by project.",
+  "pt-BR": "Ordem de nível superior quando organizado por projeto."
+ },
+ {
+  "en": "Top-level order when organized chronologically.",
+  "pt-BR": "Ordem de nível superior quando organizado cronologicamente."
+ },
+ {
+  "en": "Total",
+  "pt-BR": "Total"
+ },
+ {
+  "en": "Tree truncated at 5,000 entries.",
+  "pt-BR": "Árvore truncada em 5.000 entradas."
+ },
+ {
+  "en": "Turn on HTTPS certificates",
+  "pt-BR": "Ativar certificados HTTPS"
+ },
+ {
+  "en": "Turn on MagicDNS",
+  "pt-BR": "Ativar MagicDNS"
+ },
+ {
+  "en": "Type a message first, then choose Send later.",
+  "pt-BR": "Digite uma mensagem primeiro e depois escolha Enviar depois."
+ },
+ {
+  "en": "Type a message first, then save it as a draft.",
+  "pt-BR": "Digite uma mensagem primeiro e depois salve-a como rascunho."
+ },
+ {
+  "en": "Type to search mentions",
+  "pt-BR": "Digite para buscar menções"
+ },
+ {
+  "en": "Unassign me",
+  "pt-BR": "Remover minha atribuição"
+ },
+ {
+  "en": "Uncommitted files",
+  "pt-BR": "Arquivos sem commit"
+ },
+ {
+  "en": "Unexpected cleanup result",
+  "pt-BR": "Resultado inesperado da limpeza"
+ },
+ {
+  "en": "Unexpected status payload.",
+  "pt-BR": "Payload de status inesperado."
+ },
+ {
+  "en": "Unidentified sources",
+  "pt-BR": "Origens não identificadas"
+ },
+ {
+  "en": "Unknown",
+  "pt-BR": "Desconhecido"
+ },
+ {
+  "en": "Unknown checkout",
+  "pt-BR": "Cópia local desconhecida"
+ },
+ {
+  "en": "Unknown machine",
+  "pt-BR": "Máquina desconhecida"
+ },
+ {
+  "en": "Unlimited",
+  "pt-BR": "Ilimitado"
+ },
+ {
+  "en": "Unlink",
+  "pt-BR": "Desvincular"
+ },
+ {
+  "en": "Unsaved changes",
+  "pt-BR": "Alterações não salvas"
+ },
+ {
+  "en": "Unstar",
+  "pt-BR": "Remover estrela"
+ },
+ {
+  "en": "Untitled thread",
+  "pt-BR": "Conversa sem título"
+ },
+ {
+  "en": "Updating document…",
+  "pt-BR": "Atualizando documento…"
+ },
+ {
+  "en": "Updating results",
+  "pt-BR": "Atualizando resultados"
+ },
+ {
+  "en": "Uploading",
+  "pt-BR": "Enviando"
+ },
+ {
+  "en": "Urgent",
+  "pt-BR": "Urgente"
+ },
+ {
+  "en": "Usage",
+  "pt-BR": "Uso"
+ },
+ {
+  "en": "Usage limits",
+  "pt-BR": "Limites de uso"
+ },
+ {
+  "en": "Usage machine",
+  "pt-BR": "Máquina de uso"
+ },
+ {
+  "en": "Usage machine:",
+  "pt-BR": "Máquina de uso:"
+ },
+ {
+  "en": "Usage not provided.",
+  "pt-BR": "Uso não fornecido."
+ },
+ {
+  "en": "Usage not reported.",
+  "pt-BR": "Uso não informado."
+ },
+ {
+  "en": "Usage provider",
+  "pt-BR": "Provedor de uso"
+ },
+ {
+  "en": "Usage source",
+  "pt-BR": "Fonte de uso"
+ },
+ {
+  "en": "Usage unavailable.",
+  "pt-BR": "Uso indisponível."
+ },
+ {
+  "en": "Use 1–10 uppercase letters and digits, starting with a letter.",
+  "pt-BR": "Use de 1 a 10 letras maiúsculas e dígitos, começando com uma letra."
+ },
+ {
+  "en": "Use a worktree you already have",
+  "pt-BR": "Usar um worktree que você já tem"
+ },
+ {
+  "en": "Use the repository's default branch",
+  "pt-BR": "Usar a branch padrão do repositório"
+ },
+ {
+  "en": "Use the repository’s default branch",
+  "pt-BR": "Usar a branch padrão do repositório"
+ },
+ {
+  "en": "Use theirs",
+  "pt-BR": "Usar a deles"
+ },
+ {
+  "en": "Use this bb from any device, anywhere — powered by getbb.app.",
+  "pt-BR": "Use este bb de qualquer dispositivo, em qualquer lugar — com o getbb.app."
+ },
+ {
+  "en": "Utilities",
+  "pt-BR": "Utilitários"
+ },
+ {
+  "en": "Vault",
+  "pt-BR": "Cofre"
+ },
+ {
+  "en": "Vault host",
+  "pt-BR": "Host do cofre"
+ },
+ {
+  "en": "View provider usage in plugin settings and an optional sidebar footer card.",
+  "pt-BR": "Ver o uso de provedores nos ajustes do plugin e num cartão opcional no rodapé da barra lateral."
+ },
+ {
+  "en": "Waiting for you to approve it. You can approve from any device.",
+  "pt-BR": "Aguardando sua aprovação. Você pode aprovar de qualquer dispositivo."
+ },
+ {
+  "en": "Warm worktrees",
+  "pt-BR": "Worktrees prontos"
+ },
+ {
+  "en": "What is thread storage?",
+  "pt-BR": "O que é o armazenamento da conversa?"
+ },
+ {
+  "en": "What should change?",
+  "pt-BR": "O que deve mudar?"
+ },
+ {
+  "en": "Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological.",
+  "pt-BR": "Se conversas irmãs que compartilham um worktree se recolhem numa só linha. auto as agrupa em todas as organizações exceto a cronológica."
+ },
+ {
+  "en": "Work in:",
+  "pt-BR": "Trabalhar em:"
+ },
+ {
+  "en": "Workflow run",
+  "pt-BR": "Execução do fluxo"
+ },
+ {
+  "en": "Workflow run not found.",
+  "pt-BR": "Execução de fluxo de trabalho não encontrada."
+ },
+ {
+  "en": "Worktree",
+  "pt-BR": ""
+ },
+ {
+  "en": "Worktree group",
+  "pt-BR": "Grupo de worktree"
+ },
+ {
+  "en": "Worktree removal started.",
+  "pt-BR": "Remoção do worktree iniciada."
+ },
+ {
+  "en": "Worktree removed",
+  "pt-BR": "Worktree removido"
+ },
+ {
+  "en": "Worktree settings",
+  "pt-BR": "Ajustes de worktree"
+ },
+ {
+  "en": "Worktrees by project",
+  "pt-BR": "Worktrees por projeto"
+ },
+ {
+  "en": "Worktrees created outside BB",
+  "pt-BR": "Worktrees criados fora do BB"
+ },
+ {
+  "en": "Worktrees removed",
+  "pt-BR": "Worktrees removidos"
+ },
+ {
+  "en": "Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own.",
+  "pt-BR": "Worktrees preparados com antecedência, para que novas conversas na branch padrão comecem na hora. Cada máquina mantém a quantidade do projeto, a menos que você defina uma própria."
+ },
+ {
+  "en": "Write something …",
+  "pt-BR": "Escreva algo …"
+ },
+ {
+  "en": "Writing visualization…",
+  "pt-BR": "Escrevendo visualização…"
+ },
+ {
+  "en": "You",
+  "pt-BR": "Você"
+ },
+ {
+  "en": "Your provider subscription usage.",
+  "pt-BR": "O uso da assinatura do seu provedor."
+ },
+ {
+  "en": "bb account login",
+  "pt-BR": ""
+ },
+ {
+  "en": "bb connect",
+  "pt-BR": ""
+ },
+ {
+  "en": "bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying.",
+  "pt-BR": "O bb salvou o pareamento, mas o getbb.app ainda não retornou sua conta. O bb continua tentando."
+ },
+ {
+  "en": "bb's composer: rich text, @-mentions, slash commands, voice and attachments.",
+  "pt-BR": "A caixa de mensagem do bb: texto formatado, @menções, comandos de barra, voz e anexos."
+ },
+ {
+  "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
+  "pt-BR": "A caixa de mensagem do bb: a caixa de prompt com texto formatado, @menções, comandos de barra, voz e anexos."
+ },
+ {
+  "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
+  "pt-BR": "A navegação da barra lateral do bb: os layouts Faixa e Lista no topo para Nova conversa, Plugins, Habilidades, Automações e painéis de plugins."
+ },
+ {
+  "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
+  "pt-BR": "A lista de conversas da barra lateral do bb: conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas."
+ },
+ {
+  "en": "changes requested",
+  "pt-BR": "alterações solicitadas"
+ }
+]
