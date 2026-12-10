@@ -13,7 +13,7 @@ import { DICTIONARY_SIZES, type DictionaryLocale } from "./dictionaries/index.js
 export type Locale = DictionaryLocale;
 
 /** Every language with a dictionary directory, in the order the UI lists them. */
-const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es"];
+const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR"];
 
 /**
  * Languages offered to the user: only those whose dictionary has strings. A
@@ -36,6 +36,7 @@ export const NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   ja: "日本語",
   uk: "Українська",
   es: "Español",
+  "pt-BR": "Português (Brasil)",
 };
 
 export function isLocale(value: unknown): value is Locale {
@@ -78,9 +79,24 @@ function asksSimplifiedChinese(subtags: readonly string[]): boolean {
   return region === undefined || SIMPLIFIED_REGIONS.has(region);
 }
 
-/** Codes with a region decide by script rather than by the tag's prefix. */
+/**
+ * Whether a browser tag asks for Brazilian Portuguese: `pt` with the region
+ * `BR`, after an optional script (`pt-Latn-BR`); extensions do not matter
+ * (`pt-BR-u-nu-latn`). A bare `pt` does not count: a European browser lists it
+ * after `pt-PT`, and European and African Portuguese stay English rather than
+ * get the Brazilian variant.
+ */
+function asksBrazilianPortuguese(subtags: readonly string[]): boolean {
+  if (subtags[0] !== "pt") return false;
+  let index = 1;
+  if (/^[a-z]{4}$/.test(subtags[index] ?? "")) index += 1;
+  return subtags[index] === "br";
+}
+
+/** Codes with a region decide by their own rule rather than by the tag's prefix. */
 const SERVED_TAGS: Readonly<Record<string, (subtags: readonly string[]) => boolean>> = {
   "zh-CN": asksSimplifiedChinese,
+  "pt-BR": asksBrazilianPortuguese,
 };
 
 /** Whether a browser language tag (`de-AT`, `zh_CN`) is served by `code`. */

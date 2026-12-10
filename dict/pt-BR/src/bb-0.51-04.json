@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Loading microphones",
+  "pt-BR": "Carregando microfones"
+ },
+ {
+  "en": "Loading microphones.",
+  "pt-BR": "Carregando microfones."
+ },
+ {
+  "en": "Loading model picker",
+  "pt-BR": "Carregando seletor de modelo"
+ },
+ {
+  "en": "Loading models",
+  "pt-BR": "Carregando modelos"
+ },
+ {
+  "en": "Loading models from the selected machine...",
+  "pt-BR": "Carregando modelos da máquina selecionada..."
+ },
+ {
+  "en": "Loading models...",
+  "pt-BR": "Carregando modelos..."
+ },
+ {
+  "en": "Loading more…",
+  "pt-BR": "Carregando mais…"
+ },
+ {
+  "en": "Loading new tab",
+  "pt-BR": "Carregando nova aba"
+ },
+ {
+  "en": "Loading older messages...",
+  "pt-BR": "Carregando mensagens anteriores..."
+ },
+ {
+  "en": "Loading older messages…",
+  "pt-BR": "Carregando mensagens anteriores…"
+ },
+ {
+  "en": "Loading page",
+  "pt-BR": "Carregando página"
+ },
+ {
+  "en": "Loading plugin",
+  "pt-BR": "Carregando plugin"
+ },
+ {
+  "en": "Loading plugin settings…",
+  "pt-BR": "Carregando ajustes do plugin…"
+ },
+ {
+  "en": "Loading plugins",
+  "pt-BR": "Carregando plugins"
+ },
+ {
+  "en": "Loading preview…",
+  "pt-BR": "Carregando prévia…"
+ },
+ {
+  "en": "Loading projects…",
+  "pt-BR": "Carregando projetos…"
+ },
+ {
+  "en": "Loading providers…",
+  "pt-BR": "Carregando provedores…"
+ },
+ {
+  "en": "Loading queued messages",
+  "pt-BR": "Carregando mensagens na fila"
+ },
+ {
+  "en": "Loading reasoning levels",
+  "pt-BR": "Carregando níveis de raciocínio"
+ },
+ {
+  "en": "Loading registry skill",
+  "pt-BR": "Carregando habilidade do registro"
+ },
+ {
+  "en": "Loading settings navigation",
+  "pt-BR": "Carregando navegação dos ajustes"
+ },
+ {
+  "en": "Loading sidebar customization",
+  "pt-BR": "Carregando personalização da barra lateral"
+ },
+ {
+  "en": "Loading sidebar navigation",
+  "pt-BR": "Carregando navegação da barra lateral"
+ },
+ {
+  "en": "Loading skill",
+  "pt-BR": "Carregando habilidade"
+ },
+ {
+  "en": "Loading skills",
+  "pt-BR": "Carregando habilidades"
+ },
+ {
+  "en": "Loading skills.sh skills",
+  "pt-BR": "Carregando habilidades do skills.sh"
+ },
+ {
+  "en": "Loading subagent activity...",
+  "pt-BR": "Carregando atividade do subagente..."
+ },
+ {
+  "en": "Loading terminal",
+  "pt-BR": "Carregando terminal"
+ },
+ {
+  "en": "Loading the changelog…",
+  "pt-BR": "Carregando as novidades…"
+ },
+ {
+  "en": "Loading the project's execution defaults...",
+  "pt-BR": "Carregando os padrões de execução do projeto..."
+ },
+ {
+  "en": "Loading thread",
+  "pt-BR": "Carregando conversa"
+ },
+ {
+  "en": "Loading thread info",
+  "pt-BR": "Carregando informações da conversa"
+ },
+ {
+  "en": "Loading threads",
+  "pt-BR": "Carregando conversas"
+ },
+ {
+  "en": "Loading threads…",
+  "pt-BR": "Carregando conversas…"
+ },
+ {
+  "en": "Loading turn details...",
+  "pt-BR": "Carregando detalhes do turno..."
+ },
+ {
+  "en": "Loading...",
+  "pt-BR": "Carregando..."
+ },
+ {
+  "en": "Loading…",
+  "pt-BR": "Carregando…"
+ },
+ {
+  "en": "Local",
+  "pt-BR": "Local"
+ },
+ {
+  "en": "Local and remote branches to compare an environment against.",
+  "pt-BR": "Branches locais e remotas para comparar um ambiente."
+ },
+ {
+  "en": "Local editor integration",
+  "pt-BR": "Integração com editor local"
+ },
+ {
+  "en": "Local host daemon is unavailable.",
+  "pt-BR": "O daemon do host local está indisponível."
+ },
+ {
+  "en": "Looking for git repos you've touched recently…",
+  "pt-BR": "Procurando repositórios git que você usou recentemente…"
+ },
+ {
+  "en": "Low",
+  "pt-BR": "Baixo"
+ },
+ {
+  "en": "MB",
+  "pt-BR": ""
+ },
+ {
+  "en": "MCP server, bb CLI install, and Settings search",
+  "pt-BR": "Servidor MCP, instalação da CLI do bb e busca nos Ajustes"
+ },
+ {
+  "en": "Machine",
+  "pt-BR": "Máquina"
+ },
+ {
+  "en": "Machine cleanup failed",
+  "pt-BR": "Falha na limpeza da máquina"
+ },
+ {
+  "en": "Machine creation cancelled",
+  "pt-BR": "Criação da máquina cancelada"
+ },
+ {
+  "en": "Machine environment variable names must be unique",
+  "pt-BR": "Os nomes das variáveis de ambiente da máquina devem ser únicos"
+ },
+ {
+  "en": "Machine information",
+  "pt-BR": "Informações da máquina"
+ },
+ {
+  "en": "Machine is no longer paired.",
+  "pt-BR": "A máquina não está mais pareada."
+ },
+ {
+  "en": "Machine maintenance",
+  "pt-BR": "Manutenção da máquina"
+ },
+ {
+  "en": "Machine name",
+  "pt-BR": "Nome da máquina"
+ },
+ {
+  "en": "Machine operating system",
+  "pt-BR": "Sistema operacional da máquina"
+ },
+ {
+  "en": "Machine removal in progress",
+  "pt-BR": "Remoção da máquina em andamento"
+ },
+ {
+  "en": "Machine removed",
+  "pt-BR": "Máquina removida"
+ },
+ {
+  "en": "Machine setup cancelled",
+  "pt-BR": "Configuração da máquina cancelada"
+ },
+ {
+  "en": "Machine setup closed",
+  "pt-BR": "Configuração da máquina fechada"
+ },
+ {
+  "en": "Machine status",
+  "pt-BR": "Status da máquina"
+ },
+ {
+  "en": "Machines",
+  "pt-BR": "Máquinas"
+ },
+ {
+  "en": "Machines and apps use this address to reach the server on",
+  "pt-BR": "Máquinas e apps usam este endereço para alcançar o servidor em"
+ },
+ {
+  "en": "Machines cannot reach this bb yet",
+  "pt-BR": "As máquinas ainda não alcançam este bb"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects.",
+  "pt-BR": "As máquinas aprendem todas as rotas em Ajustes → Máquinas (como bb connect, Tailscale, a rede local ou seu próprio endereço) e se conectam pela mais alta da sua ordem que responder, passando para a próxima quando ela parar de funcionar. Permite adicionar uma rota de rede local. Vale na próxima conexão de cada máquina."
+ },
+ {
+  "en": "Machines offline",
+  "pt-BR": "Máquinas offline"
+ },
+ {
+  "en": "Main",
+  "pt-BR": "Principal"
+ },
+ {
+  "en": "Make bb yours",
+  "pt-BR": "Deixe o bb do seu jeito"
+ },
+ {
+  "en": "Managed in",
+  "pt-BR": "Gerenciado em"
+ },
+ {
+  "en": "Manual",
+  "pt-BR": "Manual"
+ },
+ {
+  "en": "Mark a file Viewed at a revision returned by files.",
+  "pt-BR": "Marcar um arquivo como Visto numa revisão retornada por files."
+ },
+ {
+  "en": "Mark read",
+  "pt-BR": "Marcar como lida"
+ },
+ {
+  "en": "Mark read / unread",
+  "pt-BR": "Marcar como lida / não lida"
+ },
+ {
+  "en": "Mark the environment's draft pull request ready for review.",
+  "pt-BR": "Marcar o pull request em rascunho do ambiente como pronto para revisão."
+ },
+ {
+  "en": "Mark the focused thread read or unread.",
+  "pt-BR": "Marcar a conversa em foco como lida ou não lida."
+ },
+ {
+  "en": "Mark thread read or unread",
+  "pt-BR": "Marcar conversa como lida ou não lida"
+ },
+ {
+  "en": "Mark unread",
+  "pt-BR": "Marcar como não lida"
+ },
+ {
+  "en": "Markdown view mode",
+  "pt-BR": "Modo de exibição do Markdown"
+ },
+ {
+  "en": "Marketplace",
+  "pt-BR": "Marketplace"
+ },
+ {
+  "en": "Marketplace link copied",
+  "pt-BR": "Link do marketplace copiado"
+ },
+ {
+  "en": "Marketplace refreshed",
+  "pt-BR": "Marketplace atualizado"
+ },
+ {
+  "en": "Marketplace removed",
+  "pt-BR": "Marketplace removido"
+ },
+ {
+  "en": "Marketplace source",
+  "pt-BR": "Origem do marketplace"
+ },
+ {
+  "en": "Marketplace subdirectory",
+  "pt-BR": "Subdiretório do marketplace"
+ },
+ {
+  "en": "Match case",
+  "pt-BR": "Diferenciar maiúsculas"
+ },
+ {
+  "en": "Max",
+  "pt-BR": "Máx."
+ },
+ {
+  "en": "Maximize pane",
+  "pt-BR": "Maximizar painel"
+ },
+ {
+  "en": "Maximize the focused chat pane or restore its split layout.",
+  "pt-BR": "Maximizar o painel de chat em foco ou restaurar o layout dividido."
+ },
+ {
+  "en": "Med",
+  "pt-BR": "Méd."
+ },
+ {
+  "en": "Medium",
+  "pt-BR": "Médio"
+ },
+ {
+  "en": "Mention thread",
+  "pt-BR": "Mencionar conversa"
+ },
+ {
+  "en": "Menu",
+  "pt-BR": "Menu"
+ },
+ {
+  "en": "Merge the environment's pull request with the given method.",
+  "pt-BR": "Mesclar o pull request do ambiente com o método informado."
+ },
+ {
+  "en": "Mermaid diagram",
+  "pt-BR": "Diagrama Mermaid"
+ },
+ {
+  "en": "Message",
+  "pt-BR": "Mensagem"
+ },
+ {
+  "en": "Message actions",
+  "pt-BR": "Ações da mensagem"
+ },
+ {
+  "en": "Message from",
+  "pt-BR": "Mensagem de"
+ },
+ {
+  "en": "Message link copied",
+  "pt-BR": "Link da mensagem copiado"
+ },
+ {
+  "en": "Message metadata",
+  "pt-BR": "Metadados da mensagem"
+ },
+ {
+  "en": "Message not found",
+  "pt-BR": "Mensagem não encontrada"
+ },
+ {
+  "en": "Messages above send together",
+  "pt-BR": "As mensagens acima são enviadas juntas"
+ },
+ {
+  "en": "Microphone",
+  "pt-BR": "Microfone"
+ },
+ {
+  "en": "Microphone devices unavailable",
+  "pt-BR": "Dispositivos de microfone indisponíveis"
+ },
+ {
+  "en": "Microphone disconnected during recording. Choose another microphone.",
+  "pt-BR": "O microfone desconectou durante a gravação. Escolha outro microfone."
+ },
+ {
+  "en": "Microphone disconnected. Switching to an available microphone…",
+  "pt-BR": "Microfone desconectado. Mudando para um microfone disponível…"
+ },
+ {
+  "en": "Microphone is not providing audio. Check your microphone or choose another.",
+  "pt-BR": "O microfone não está enviando áudio. Verifique seu microfone ou escolha outro."
+ },
+ {
+  "en": "Microphone is unavailable or already in use",
+  "pt-BR": "O microfone está indisponível ou já em uso"
+ },
+ {
+  "en": "Microphone permission denied",
+  "pt-BR": "Permissão do microfone negada"
+ },
+ {
+  "en": "Microphone warning: open voice preferences",
+  "pt-BR": "Aviso do microfone: abrir preferências de voz"
+ },
+ {
+  "en": "Missing",
+  "pt-BR": "Ausente"
+ },
+ {
+  "en": "Missing core segment parent-thread",
+  "pt-BR": ""
+ },
+ {
+  "en": "Mixed",
+  "pt-BR": "Misto"
+ },
+ {
+  "en": "Mobile",
+  "pt-BR": "Celular"
+ },
+ {
+  "en": "Mobile app downloads",
+  "pt-BR": "Downloads dos apps para celular"
+ },
+ {
+  "en": "Mobile apps",
+  "pt-BR": "Apps para celular"
+ },
+ {
+  "en": "Model",
+  "pt-BR": "Modelo"
+ },
+ {
+  "en": "Model fallback",
+  "pt-BR": "Modelo alternativo"
+ },
+ {
+  "en": "Models",
+  "pt-BR": "Modelos"
+ },
+ {
+  "en": "More",
+  "pt-BR": "Mais"
+ },
+ {
+  "en": "More actions",
+  "pt-BR": "Mais ações"
+ },
+ {
+  "en": "More agents, more models, redesigned Settings",
+  "pt-BR": "Mais agentes, mais modelos, Ajustes redesenhados"
+ },
+ {
+  "en": "More footer actions",
+  "pt-BR": "Mais ações do rodapé"
+ },
+ {
+  "en": "More from this author",
+  "pt-BR": "Mais deste autor"
+ },
+ {
+  "en": "More menu",
+  "pt-BR": "Menu Mais"
+ },
+ {
+  "en": "More menu items",
+  "pt-BR": "Itens do menu Mais"
+ },
+ {
+  "en": "More models",
+  "pt-BR": "Mais modelos"
+ },
+ {
+  "en": "More plugin actions",
+  "pt-BR": "Mais ações do plugin"
+ },
+ {
+  "en": "More plugins",
+  "pt-BR": "Mais plugins"
+ },
+ {
+  "en": "More terminal keys",
+  "pt-BR": "Mais teclas do terminal"
+ },
+ {
+  "en": "More update options",
+  "pt-BR": "Mais opções de atualização"
+ },
+ {
+  "en": "Most first",
+  "pt-BR": "Mais primeiro"
+ },
+ {
+  "en": "Move",
+  "pt-BR": "Mover"
+ },
+ {
+  "en": "Move bottom",
+  "pt-BR": "Mover para baixo"
+ },
+ {
+  "en": "Move left",
+  "pt-BR": "Mover para a esquerda"
+ },
+ {
+  "en": "Move pane",
+  "pt-BR": "Mover painel"
+ },
+ {
+  "en": "Move right",
+  "pt-BR": "Mover para a direita"
+ },
+ {
+  "en": "Move server here",
+  "pt-BR": "Mudar o servidor para cá"
+ },
+ {
+  "en": "Move steps",
+  "pt-BR": "Etapas da mudança"
+ },
+ {
+  "en": "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server.",
+  "pt-BR": "Mude o servidor bb para outra máquina em Ajustes → Máquinas e exporte ou importe dados do servidor com bb server."
+ },
+ {
+  "en": "Move the server to",
+  "pt-BR": "Mudar o servidor para"
+ },
+ {
+  "en": "Move top",
+  "pt-BR": "Mover para cima"
+ },
+ {
+  "en": "Moving attachments to the selected project...",
+  "pt-BR": "Movendo anexos para o projeto selecionado..."
+ },
+ {
+  "en": "Moving stops every running turn and pauses scheduled automations.",
+  "pt-BR": "A mudança para todos os turnos em execução e pausa as automações agendadas."
+ },
+ {
+  "en": "Multi-machine workflows and bb Connect",
+  "pt-BR": "Fluxos com várias máquinas e bb Connect"
+ },
+ {
+  "en": "My skills",
+  "pt-BR": "Minhas habilidades"
+ },
+ {
+  "en": "Name cannot be empty.",
+  "pt-BR": "O nome não pode ficar vazio."
+ },
+ {
+  "en": "Native Windows support, service tiers, and faster conversations",
+  "pt-BR": "Suporte nativo ao Windows, níveis de serviço e conversas mais rápidas"
+ },
+ {
+  "en": "Navigate to threads on creation",
+  "pt-BR": "Ir para as conversas ao criá-las"
+ },
+ {
+  "en": "Navigation",
+  "pt-BR": "Navegação"
+ },
+ {
+  "en": "Navigation couldn't load.",
+  "pt-BR": "Não foi possível carregar a navegação."
+ },
+ {
+  "en": "Navigation rail, reusable prompts, and notification controls",
+  "pt-BR": "Faixa de navegação, prompts reutilizáveis e controles de notificação"
+ },
+ {
+  "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
+  "pt-BR": "Precisa de acesso ao Keychain para ler a chave de criptografia dos cookies. Aprove o pedido e tente de novo."
+ },
+ {
+  "en": "Needs attention",
+  "pt-BR": "Precisa de atenção"
+ },
+ {
+  "en": "Needs configuration",
+  "pt-BR": "Precisa de configuração"
+ },
+ {
+  "en": "Needs input",
+  "pt-BR": "Aguardando resposta"
+ },
+ {
+  "en": "Needs its plugin's control",
+  "pt-BR": "Precisa do controle do plugin"
+ },
+ {
+  "en": "Network access",
+  "pt-BR": "Acesso à rede"
+ },
+ {
+  "en": "Never",
+  "pt-BR": "Nunca"
+ },
+ {
+  "en": "Never refreshed",
+  "pt-BR": "Nunca atualizado"
+ },
+ {
+  "en": "New",
+  "pt-BR": "Novo"
+ },
+ {
+  "en": "New bb skill",
+  "pt-BR": "Nova habilidade do bb"
+ },
+ {
+  "en": "New branch prefix",
+  "pt-BR": "Prefixo de novas branches"
+ },
+ {
+  "en": "New folder",
+  "pt-BR": "Nova pasta"
+ },
+ {
+  "en": "New folder name",
+  "pt-BR": "Nome da nova pasta"
+ },
+ {
+  "en": "New manual address",
+  "pt-BR": "Novo endereço manual"
+ },
+ {
+  "en": "New messages",
+  "pt-BR": "Novas mensagens"
+ },
+ {
+  "en": "New panel tab",
+  "pt-BR": "Nova aba de painel"
+ },
+ {
+  "en": "New plugin",
+  "pt-BR": "Novo plugin"
+ },
+ {
+  "en": "New project",
+  "pt-BR": "Novo projeto"
+ },
+ {
+  "en": "New server address",
+  "pt-BR": "Novo endereço do servidor"
+ },
+ {
+  "en": "New tab",
+  "pt-BR": "Nova aba"
+ },
+ {
+  "en": "New thread",
+  "pt-BR": "Nova conversa"
+ },
+ {
+  "en": "New thread in environment",
+  "pt-BR": "Nova conversa no ambiente"
+ },
+ {
+  "en": "New thread in this environment",
+  "pt-BR": "Nova conversa neste ambiente"
+ },
+ {
+  "en": "New window",
+  "pt-BR": "Nova janela"
+ },
+ {
+  "en": "Newest first",
+  "pt-BR": "Mais novos primeiro"
+ },
+ {
+  "en": "Next",
+  "pt-BR": "Próximo"
+ },
+ {
+  "en": "Next New tab item",
+  "pt-BR": "Próximo item da Nova aba"
+ },
+ {
+  "en": "Next image",
+  "pt-BR": "Próxima imagem"
+ },
+ {
+  "en": "Next match",
+  "pt-BR": "Próxima ocorrência"
+ },
+ {
+  "en": "Next panel tab",
+  "pt-BR": "Próxima aba do painel"
+ },
+ {
+  "en": "Next question",
+  "pt-BR": "Próxima pergunta"
+ },
+ {
+  "en": "Next slide",
+  "pt-BR": "Próximo slide"
+ },
+ {
+  "en": "Next tab",
+  "pt-BR": "Próxima aba"
+ },
+ {
+  "en": "Next thread",
+  "pt-BR": "Próxima conversa"
+ },
+ {
+  "en": "No",
+  "pt-BR": "Não"
+ },
+ {
+  "en": "No answer",
+  "pt-BR": "Sem resposta"
+ },
+ {
+  "en": "No apps are always allowed.",
+  "pt-BR": "Nenhum app está sempre permitido."
+ },
+ {
+  "en": "No archived threads match these filters.",
+  "pt-BR": "Nenhuma conversa arquivada corresponde a estes filtros."
+ },
+ {
+  "en": "No archived threads match your search.",
+  "pt-BR": "Nenhuma conversa arquivada corresponde à sua busca."
+ },
+ {
+  "en": "No audio detected. Check your microphone or choose another.",
+  "pt-BR": "Nenhum áudio detectado. Verifique seu microfone ou escolha outro."
+ },
+ {
+  "en": "No audio detected. Try another mic.",
+  "pt-BR": "Nenhum áudio detectado. Tente outro microfone."
+ },
+ {
+  "en": "No audio was captured",
+  "pt-BR": "Nenhum áudio foi capturado"
+ },
+ {
+  "en": "No branches found.",
+  "pt-BR": "Nenhuma branch encontrada."
+ },
+ {
+  "en": "No categories are available.",
+  "pt-BR": "Nenhuma categoria disponível."
+ },
+ {
+  "en": "No composer plugin is enabled.",
+  "pt-BR": "Nenhum plugin de caixa de mensagem está ativado."
+ },
+ {
+  "en": "No diff available.",
+  "pt-BR": "Nenhum diff disponível."
+ },
+ {
+  "en": "No editor configured",
+  "pt-BR": "Nenhum editor configurado"
+ },
+ {
+  "en": "No environments match.",
+  "pt-BR": "Nenhum ambiente corresponde."
+ },
+ {
+  "en": "No file preview content provided.",
+  "pt-BR": "Nenhum conteúdo de prévia de arquivo fornecido."
+ },
+ {
+  "en": "No files match search.",
+  "pt-BR": "Nenhum arquivo corresponde à busca."
+ },
+ {
+  "en": "No files match your search.",
+  "pt-BR": "Nenhum arquivo corresponde à sua busca."
+ },
+ {
+  "en": "No git remote",
+  "pt-BR": "Sem remoto Git"
+ },
+ {
+  "en": "No host",
+  "pt-BR": "Sem host"
+ },
+ {
+  "en": "No host connected",
+  "pt-BR": "Nenhum host conectado"
+ },
+ {
+  "en": "No installed plugin left unused versions behind.",
+  "pt-BR": "Nenhum plugin instalado deixou versões sem uso."
+ },
+ {
+  "en": "No installed plugins track updates.",
+  "pt-BR": "Nenhum plugin instalado acompanha atualizações."
+ },
+ {
+  "en": "No local app can open directories.",
+  "pt-BR": "Nenhum app local consegue abrir diretórios."
+ },
+ {
+  "en": "No local app can open files.",
+  "pt-BR": "Nenhum app local consegue abrir arquivos."
+ },
+ {
+  "en": "No machine is online. Start one to choose a project folder.",
+  "pt-BR": "Nenhuma máquina está online. Inicie uma para escolher uma pasta de projeto."
+ },
+ {
+  "en": "No machines",
+  "pt-BR": "Nenhuma máquina"
+ },
+ {
+  "en": "No machines are paired yet.",
+  "pt-BR": "Nenhuma máquina pareada ainda."
+ },
+ {
+  "en": "No machines available.",
+  "pt-BR": "Nenhuma máquina disponível."
+ },
+ {
+  "en": "No machines found",
+  "pt-BR": "Nenhuma máquina encontrada"
+ },
+ {
+  "en": "No machines yet.",
+  "pt-BR": "Nenhuma máquina ainda."
+ },
+ {
+  "en": "No matching commands",
+  "pt-BR": "Nenhum comando correspondente"
+ },
+ {
+  "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
+  "pt-BR": "Nenhuma chave de criptografia correspondente foi encontrada no seu Keychain. Abra o navegador de origem e entre nele, depois tente de novo. Navegadores com nomes de chave personalizados podem precisar de suporte adicional."
+ },
+ {
+  "en": "No matching threads",
+  "pt-BR": "Nenhuma conversa correspondente"
+ },
+ {
+  "en": "No matching threads.",
+  "pt-BR": "Nenhuma conversa correspondente."
+ },
+ {
+  "en": "No microphone was found",
+  "pt-BR": "Nenhum microfone foi encontrado"
+ },
+ {
+  "en": "No microphones are available. Connect a microphone or check microphone access.",
+  "pt-BR": "Nenhum microfone disponível. Conecte um microfone ou verifique o acesso ao microfone."
+ },
+ {
+  "en": "No microphones found",
+  "pt-BR": "Nenhum microfone encontrado"
+ },
+ {
+  "en": "No models available",
+  "pt-BR": "Nenhum modelo disponível"
+ },
+ {
+  "en": "No models match your search",
+  "pt-BR": "Nenhum modelo corresponde à sua busca"
+ },
+ {
+  "en": "No navigation plugin is enabled.",
+  "pt-BR": "Nenhum plugin de navegação está ativado."
+ },
+ {
+  "en": "No notifications yet.",
+  "pt-BR": "Nenhuma notificação ainda."
+ },
+ {
+  "en": "No plugins match these category filters.",
+  "pt-BR": "Nenhum plugin corresponde a estes filtros de categoria."
+ },
+ {
+  "en": "No plugins match these filters.",
+  "pt-BR": "Nenhum plugin corresponde a estes filtros."
+ },
+ {
+  "en": "No plugins match this search.",
+  "pt-BR": "Nenhum plugin corresponde a esta busca."
+ },
+ {
+  "en": "No prefix",
+  "pt-BR": "Sem prefixo"
+ },
+ {
+  "en": "No preview available for this image.",
+  "pt-BR": "Nenhuma prévia disponível para esta imagem."
+ },
+ {
+  "en": "No project",
+  "pt-BR": "Sem projeto"
+ },
+ {
+  "en": "No projects found",
+  "pt-BR": "Nenhum projeto encontrado"
+ },
+ {
+  "en": "No projects yet. Add a project to start running threads in a repository.",
+  "pt-BR": "Nenhum projeto ainda. Adicione um projeto para começar a rodar conversas num repositório."
+ },
+ {
+  "en": "No prompt text.",
+  "pt-BR": "Sem texto de prompt."
+ },
+ {
+  "en": "No providers available. Install a provider plugin in Settings → Plugins.",
+  "pt-BR": "Nenhum provedor disponível. Instale um plugin de provedor em Ajustes → Plugins."
+ },
+ {
+  "en": "No results",
+  "pt-BR": "Sem resultados"
+ },
+ {
+  "en": "No results match your search.",
+  "pt-BR": "Nenhum resultado corresponde à sua busca."
+ },
+ {
+  "en": "No sandbox and no approvals — the agent can run anything on your machine.",
+  "pt-BR": "Sem sandbox e sem aprovações — o agente pode executar qualquer coisa na sua máquina."
+ },
+ {
+  "en": "No searchable source",
+  "pt-BR": "Nenhuma origem pesquisável"
+ },
+ {
+  "en": "No searchable source is available.",
+  "pt-BR": "Nenhuma origem pesquisável disponível."
+ },
+ {
+  "en": "No settings found",
+  "pt-BR": "Nenhum ajuste encontrado"
+ },
+ {
+  "en": "No shortcuts match “",
+  "pt-BR": "Nenhum atalho corresponde a “"
+ },
+ {
+  "en": "No skills in your library.",
+  "pt-BR": "Nenhuma habilidade na sua biblioteca."
+ },
+ {
+  "en": "No skills match these filters.",
+  "pt-BR": "Nenhuma habilidade corresponde a estes filtros."
+ },
+ {
+  "en": "No skills.sh resources available.",
+  "pt-BR": "Nenhum recurso do skills.sh disponível."
+ },
+ {
+  "en": "No supported browsers were found on this machine.",
+  "pt-BR": "Nenhum navegador compatível foi encontrado nesta máquina."
+ },
+ {
+  "en": "No terminals",
+  "pt-BR": "Nenhum terminal"
+ },
+ {
+  "en": "No thread details available.",
+  "pt-BR": "Nenhum detalhe da conversa disponível."
+ },
+ {
+  "en": "No thread list plugin is enabled.",
+  "pt-BR": "Nenhum plugin de lista de conversas está ativado."
+ },
+ {
+  "en": "No threads",
+  "pt-BR": "Nenhuma conversa"
+ },
+ {
+  "en": "No threads have run here yet. The first thread's options become the defaults.",
+  "pt-BR": "Nenhuma conversa rodou aqui ainda. As opções da primeira conversa viram o padrão."
+ },
+ {
+  "en": "None",
+  "pt-BR": "Nenhum"
+ },
+ {
+  "en": "None detected",
+  "pt-BR": "Nenhum detectado"
+ },
+ {
+  "en": "None installed",
+  "pt-BR": "Nenhum instalado"
+ },
+ {
+  "en": "Not available",
+  "pt-BR": "Indisponível"
+ },
+ {
+  "en": "Not available on this server.",
+  "pt-BR": "Indisponível neste servidor."
+ },
+ {
+  "en": "Not chosen",
+  "pt-BR": "Não escolhido"
+ },
+ {
+  "en": "Not created",
+  "pt-BR": "Não criado"
+ },
+ {
+  "en": "Not found",
+  "pt-BR": "Não encontrado"
+ },
+ {
+  "en": "Not found on this machine.",
+  "pt-BR": "Não encontrado nesta máquina."
+ },
+ {
+  "en": "Not installed",
+  "pt-BR": "Não instalado"
+ },
+ {
+  "en": "Not installed on this machine.",
+  "pt-BR": "Não instalado nesta máquina."
+ },
+ {
+  "en": "Not now",
+  "pt-BR": "Agora não"
+ },
+ {
+  "en": "Not sent · a newer message was sent after it",
+  "pt-BR": "Não enviada · uma mensagem mais nova foi enviada depois dela"
+ },
+ {
+  "en": "Not set up for this project",
+  "pt-BR": "Não configurado para este projeto"
+ },
+ {
+  "en": "Not set up on any machine",
+  "pt-BR": "Não configurado em nenhuma máquina"
+ },
+ {
+  "en": "Not set up on this machine",
+  "pt-BR": "Não configurado nesta máquina"
+ },
+ {
+  "en": "Not signed in",
+  "pt-BR": "Sem login"
+ },
+ {
+  "en": "Nothing bb ships is ready right now.",
+  "pt-BR": "Nada que o bb inclui está pronto agora."
+ },
+ {
+  "en": "Nothing is ready, so bb falls back.",
+  "pt-BR": "Nada está pronto, então o bb usa a alternativa."
+ },
+ {
+  "en": "Nothing needs attention before the move.",
+  "pt-BR": "Nada precisa de atenção antes da mudança."
+ },
+ {
+  "en": "Nothing to reuse yet.",
+  "pt-BR": "Nada para reutilizar ainda."
+ },
+ {
+  "en": "Nothing to show yet",
+  "pt-BR": "Nada para mostrar ainda"
+ },
+ {
+  "en": "Nothing to update for 1 plugin.",
+  "pt-BR": "Nada a atualizar para 1 plugin."
+ },
+ {
+  "en": "Notifications",
+  "pt-BR": "Notificações"
+ },
+ {
+  "en": "Notify parent",
+  "pt-BR": "Notificar a mãe"
+ },
+ {
+  "en": "Off",
+  "pt-BR": "Desativado"
+ },
+ {
+  "en": "Official",
+  "pt-BR": "Oficial"
+ },
+ {
+  "en": "Offline",
+  "pt-BR": "Offline"
+ },
+ {
+  "en": "Old",
+  "pt-BR": "Antigo"
+ },
+ {
+  "en": "Old server copy",
+  "pt-BR": "Cópia antiga do servidor"
+ },
+ {
+  "en": "Oldest first",
+  "pt-BR": "Mais antigos primeiro"
+ },
+ {
+  "en": "On",
+  "pt-BR": "Ativado"
+ },
+ {
+  "en": "On the other machine, run:",
+  "pt-BR": "Na outra máquina, execute:"
+ },
+ {
+  "en": "One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision.",
+  "pt-BR": "O patch de um arquivo por chave. Monte as chaves com gitPatchKey do contrato a partir do caminho e da revisão de uma entrada de files."
+ },
+ {
+  "en": "Online",
+  "pt-BR": "Online"
+ },
+ {
+  "en": "Only SKILL.md can be edited",
+  "pt-BR": "Só o SKILL.md pode ser editado"
+ },
+ {
+  "en": "Only available in the BB desktop app.",
+  "pt-BR": "Disponível só no app para desktop do BB."
+ },
+ {
+  "en": "Only failures, interruptions, and blockers",
+  "pt-BR": "Só falhas, interrupções e bloqueios"
+ },
+ {
+  "en": "Only plugins included with bb are running.",
+  "pt-BR": "Só os plugins incluídos com o bb estão rodando."
+ },
+ {
+  "en": "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+  "pt-BR": "Só este computador alcança o bb agora. Adicione uma rota para que outras máquinas e seu celular possam se conectar."
+ },
+ {
+  "en": "Open",
+  "pt-BR": "Abrir"
+ },
+ {
+  "en": "Open Link",
+  "pt-BR": "Abrir link"
+ },
+ {
+  "en": "Open Mermaid diagram",
+  "pt-BR": "Abrir diagrama Mermaid"
+ },
+ {
+  "en": "Open PRs",
+  "pt-BR": "PRs abertos"
+ },
+ {
+  "en": "Open System Settings",
+  "pt-BR": "Abrir Ajustes do Sistema"
+ },
+ {
+  "en": "Open Workspace",
+  "pt-BR": "Abrir espaço de trabalho"
+ },
+ {
+  "en": "Open a tab in the secondary panel.",
+  "pt-BR": "Abrir uma aba no painel secundário."
+ },
+ {
+  "en": "Open a terminal in the secondary panel.",
+  "pt-BR": "Abrir um terminal no painel secundário."
+ },
+ {
+  "en": "Open another bb desktop window.",
+  "pt-BR": "Abrir outra janela do bb para desktop."
+ },
+ {
+  "en": "Open bb settings.",
+  "pt-BR": "Abrir os ajustes do bb."
+ },
+ {
+  "en": "Open browser",
+  "pt-BR": "Abrir navegador"
+ },
+ {
+  "en": "Open data directory",
+  "pt-BR": "Abrir diretório de dados"
+ },
+ {
+  "en": "Open externally",
+  "pt-BR": "Abrir externamente"
+ },
+ {
+  "en": "Open file in tab",
+  "pt-BR": "Abrir arquivo em aba"
+ },
+ {
+  "en": "Open in",
+  "pt-BR": "Abrir em"
+ },
+ {
+  "en": "Open in browser",
+  "pt-BR": "Abrir no navegador"
+ },
+ {
+  "en": "Open in editor",
+  "pt-BR": "Abrir no editor"
+ },
+ {
+  "en": "Open in external browser",
+  "pt-BR": "Abrir no navegador externo"
+ },
+ {
+  "en": "Open in preferred app",
+  "pt-BR": "Abrir no app preferido"
+ },
+ {
+  "en": "Open in split",
+  "pt-BR": "Abrir em divisão"
+ },
+ {
+  "en": "Open links in the in-app browser",
+  "pt-BR": "Abrir links no navegador do app"
+ },
+ {
+  "en": "Open local desktop, server, and host daemon logs.",
+  "pt-BR": "Abrir os logs locais do desktop, do servidor e do daemon do host."
+ },
+ {
+  "en": "Open local logs",
+  "pt-BR": "Abrir logs locais"
+ },
+ {
+  "en": "Open machine",
+  "pt-BR": "Abrir máquina"
+ },
+ {
+  "en": "Open new tab",
+  "pt-BR": "Abrir nova aba"
+ },
+ {
+  "en": "Open new tab in this pane",
+  "pt-BR": "Abrir nova aba neste painel"
+ },
+ {
+  "en": "Open on skills.sh",
+  "pt-BR": "Abrir no skills.sh"
+ },
+ {
+  "en": "Open or close the focused composer's model picker.",
+  "pt-BR": "Abrir ou fechar o seletor de modelo da caixa de mensagem em foco."
+ },
+ {
+  "en": "Open plugin",
+  "pt-BR": "Abrir plugin"
+ },
+ {
+  "en": "Open preview",
+  "pt-BR": "Abrir prévia"
+ },
+ {
+  "en": "Open quick palette",
+  "pt-BR": "Abrir paleta rápida"
+ },
+ {
+  "en": "Open server settings",
+  "pt-BR": "Abrir ajustes do servidor"
+ },
+ {
+  "en": "Open settings",
+  "pt-BR": "Abrir ajustes"
+ },
+ {
+  "en": "Open settings to add or manage bb servers.",
+  "pt-BR": "Abra os ajustes para adicionar ou gerenciar servidores bb."
+ },
+ {
+  "en": "Open source",
+  "pt-BR": "Código-fonte"
+ },
+ {
+  "en": "Open terminal",
+  "pt-BR": "Abrir terminal"
+ },
+ {
+  "en": "Open terminal link?",
+  "pt-BR": "Abrir link do terminal?"
+ },
+ {
+  "en": "Open the find bar for the active embedded browser page.",
+  "pt-BR": "Abrir a barra de busca da página ativa do navegador embutido."
+ },
+ {
+  "en": "Open the new address",
+  "pt-BR": "Abrir o novo endereço"
+ },
+ {
+  "en": "Open the next visible sidebar thread.",
+  "pt-BR": "Abrir a próxima conversa visível na barra lateral."
+ },
+ {
+  "en": "Open the notification center to read and clear past notifications.",
+  "pt-BR": "Abrir a central de notificações para ler e limpar notificações anteriores."
+ },
+ {
+  "en": "Open the previous visible sidebar thread.",
+  "pt-BR": "Abrir a conversa visível anterior na barra lateral."
+ },
+ {
+  "en": "Open the workspace in the preferred editor or terminal.",
+  "pt-BR": "Abrir o espaço de trabalho no editor ou terminal preferido."
+ },
+ {
+  "en": "Open web links inside bb.",
+  "pt-BR": "Abrir links da web dentro do bb."
+ },
+ {
+  "en": "Open with",
+  "pt-BR": "Abrir com"
+ },
+ {
+  "en": "Open with built-in preview",
+  "pt-BR": "Abrir com a prévia integrada"
+ },
+ {
+  "en": "Opens a search view",
+  "pt-BR": "Abre uma visualização de busca"
+ },
+ {
+  "en": "Opens files the plugin shows in a plugin-provided viewer.",
+  "pt-BR": "Abre os arquivos que o plugin mostra num visualizador fornecido por ele."
+ },
+ {
+  "en": "Opens in a new tab",
+  "pt-BR": "Abre numa nova aba"
+ },
+ {
+  "en": "Opens plugin content beside the composer, sharing the mention menu's placement.",
+  "pt-BR": "Abre conteúdo do plugin ao lado da caixa de mensagem, na mesma posição do menu de menções."
+ },
+ {
+  "en": "Opens supported files in a plugin-provided viewer.",
+  "pt-BR": "Abre arquivos suportados num visualizador fornecido por um plugin."
+ },
+ {
+  "en": "Opens these files in a plugin-provided viewer:",
+  "pt-BR": "Abre estes arquivos num visualizador fornecido por um plugin:"
+ },
+ {
+  "en": "Opens this plugin's configuration.",
+  "pt-BR": "Abre a configuração deste plugin."
+ },
+ {
+  "en": "Optional",
+  "pt-BR": "Opcional"
+ },
+ {
+  "en": "Options",
+  "pt-BR": "Opções"
+ },
+ {
+  "en": "Orange",
+  "pt-BR": "Laranja"
+ },
+ {
+  "en": "Order of built-in and plugin sidebar footer actions.",
+  "pt-BR": "Ordem das ações do rodapé da barra lateral, integradas e de plugins."
+ },
+ {
+  "en": "Order of sidebar navigation destinations.",
+  "pt-BR": "Ordem dos destinos de navegação da barra lateral."
+ },
+ {
+  "en": "Other machines and your phone connect to bb over these routes.",
+  "pt-BR": "Outras máquinas e seu celular se conectam ao bb por estas rotas."
+ },
+ {
+  "en": "Other machines cannot reach localhost. Use a domain or shared-network address.",
+  "pt-BR": "Outras máquinas não alcançam localhost. Use um domínio ou um endereço de rede compartilhada."
+ }
+]

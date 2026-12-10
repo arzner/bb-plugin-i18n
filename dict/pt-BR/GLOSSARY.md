@@ -1,0 +1,386 @@
+# Brazilian Portuguese glossary for bb
+
+Fixed terminology: one English term = one Portuguese equivalent across the
+whole interface. Language code `pt-BR` (directory `dict/pt-BR/`, dictionary
+field `"pt-BR"`). Browsers sending `pt-BR` (any case, `_` or `-`, with or
+without extensions such as `pt-BR-u-nu-latn`, also `pt-Latn-BR`) get this
+dictionary on Automatic. A bare `pt` and every other region (`pt-PT`,
+`pt-AO`, `pt-MZ`, …) do not: European and African Portuguese are out of
+scope, and `pt` alone is what a European browser lists after `pt-PT`.
+
+Translated from the English source strings. The other dictionaries were read
+only to see where and how a string is used; Portuguese terms and word order
+are this glossary's own. Terminology decisions are listed under "Decisions" at
+the end. The dictionary awaits a review by a native speaker.
+
+## Variant
+
+**Brazilian Portuguese** as Brazilian software writes it (Windows, Android,
+Google, GitHub Docs in pt-BR), spelled by the 1990 orthographic agreement as
+used in Brazil. Where Brazil and Portugal differ, **the Brazilian word wins**:
+
+| English | pt-BR (used) | pt-PT (never) |
+|---|---|---|
+| file | arquivo | ficheiro |
+| user | usuário | utilizador |
+| team | time, equipe | equipa |
+| screen | tela | ecrã |
+| phone | celular | telemóvel |
+| save | salvar | guardar |
+| delete | excluir | eliminar, apagar |
+| manage | gerenciar | gerir |
+| download | baixar | transferir |
+| log (noun) | registro | registo |
+| contact | contato | contacto |
+| app | o app (masculine) | a app |
+| loading | Carregando… (gerund) | A carregar… |
+
+Spelling follows Brazil: «econômico», «anônimo», «gênero» (circumflex where
+Portugal writes an acute accent), «fato», «ação», «ótimo». Unstressed object
+pronouns go before the verb, as Brazilians write: «Não foi possível se
+conectar», «Ela se fecha sozinha».
+
+## Core terms
+
+| English | Portuguese | Note |
+|---|---|---|
+| thread | conversa | a conversa, as conversas; see Decisions |
+| new thread | nova conversa | the button "New thread" → «Nova conversa» |
+| child thread / parent thread | conversa filha / conversa mãe | the bare key "Parent" is «Mãe» |
+| conversation | conversa | the same word: in bb a thread is a conversation |
+| side chat | chat lateral | also the plugin name |
+| turn | turno | «este turno», «turno do agente» |
+| session (a provider session) | sessão | |
+| project | projeto | |
+| environment | ambiente | |
+| worktree | worktree | masculine: «o worktree», «os worktrees»; see Decisions |
+| workspace | espaço de trabalho | |
+| checkout (noun: a project's copy on a machine) | cópia local | the Git verb is «mudar para»; the bare label "Checkout" stays English: one key names both the copy and the branch-switch button |
+| machine | máquina | |
+| host | host | |
+| server | servidor | |
+| provider | provedor | Claude Code, Codex, Pi |
+| model | modelo | |
+| reasoning | raciocínio | |
+| effort (reasoning effort) | esforço | «nível de esforço» where there is room |
+| thinking (indicator) | Pensando | |
+| plugin | plugin | o plugin, os plugins |
+| marketplace | marketplace | o marketplace |
+| skill | habilidade | as in Claude's Brazilian interface |
+| prompt | prompt | o prompt |
+| tool | ferramenta | |
+| agent | agente | |
+| subagent | subagente | |
+| proxy | proxy | |
+| settings | Ajustes | short, as Apple's pt-BR; see Decisions |
+| automation | automação | a scheduled agent or script run |
+| workflow | fluxo de trabalho | plugin name «Fluxos de trabalho»; «fluxos» alone in a tight label |
+| memory (agent memory) | memória | RAM is also «memória» |
+| terminal | terminal | o terminal |
+| panel / pane | painel | |
+| sidebar | barra lateral | |
+| composer | caixa de mensagem | the message box |
+| timeline | histórico | |
+| attachment | anexo | |
+| goal | objetivo | |
+| plan | plano | the permission mode and a plan the agent writes |
+| permission mode | modo de permissão | |
+| usage | uso | "usage limits" → «limites de uso» |
+| limit | limite | |
+| steer (a running turn) | guiar | the button "Steer" → «Guiar» |
+| follow-up | continuação | a message that runs when the agent stops |
+| handoff | transferência | |
+| queue / queued message | fila / mensagem na fila | |
+| toast / notification | notificação | |
+| archive / unarchive | arquivar / desarquivar | |
+| pin / unpin | fixar / desafixar | |
+| server move | mudança de servidor | |
+| desktop app | app para desktop | |
+| mobile app | app para celular | |
+| safe mode (plugins) | modo seguro | |
+| Default (an option) | Padrão | also the adjective: «branch padrão» |
+| System default | Do sistema | |
+| Automatic (…) (a file viewer option) | Auto (…) | |
+| preset | predefinição | |
+| remote access | acesso remoto | |
+| pairing / pair | pareamento / parear | as Brazilian Bluetooth settings say |
+| approve / approval | aprovar / aprovação | |
+| compact (context) | compactar | |
+| sandbox | sandbox | o sandbox |
+| secret | segredo | |
+| vault (Docs plugin) | cofre | |
+| route (how machines reach the server) | rota | |
+| warm worktrees (set up ahead of time) | worktrees prontos | the separate badge suffix "warm" after a number → «de reserva», the same for one and many |
+| cold storage (archived threads moved to files) | armazenamento frio | |
+| thread outline | índice da conversa | |
+| rail (strip beside the conversation) | faixa | |
+| directive (Markdown) | diretiva | |
+| instructions | instruções | "Custom instructions" → «Instruções próprias» |
+| tailnet | tailnet | |
+| account | conta | |
+| sign in / sign out | entrar / sair | «fazer login» in running text where it reads better |
+| repository | repositório | |
+| phone | celular | |
+| folder / directory | pasta / diretório | |
+| browser | navegador | |
+| editor | editor | |
+| file | arquivo | |
+| app | app | o app, os apps |
+| string (this plugin's own interface) | string | a string, as strings |
+
+## Permission modes
+
+| English | Portuguese |
+|---|---|
+| Default | Padrão |
+| Plan | Plano |
+| Accept Edits | Aceitar edições |
+| Approve for me | Aprove por mim |
+| Full Access | Acesso total |
+| Bypass Permissions | Ignorar permissões |
+
+## Git and VCS
+
+Git's nouns stay English, as Brazilian developers say them and as GitHub's
+Brazilian documentation writes them; merge is Portuguese («mesclar»).
+
+| English | Portuguese |
+|---|---|
+| commit (noun) | commit (o commit, os commits) |
+| commit (verb) | fazer commit |
+| branch | branch (a branch, as branches) |
+| merge (noun) | mesclagem |
+| merge (verb) | mesclar |
+| merge base | base de mesclagem |
+| diff | diff (in running text often «alterações») |
+| pull request | pull request (o pull request; short: PR) |
+| fork (verb) | fazer fork |
+| stash | stash |
+| rebase | rebase |
+| checkout (verb) | mudar para |
+| staged / unstaged | preparadas / não preparadas (alterações) |
+| remote | remoto |
+| upstream | upstream |
+| push / pull | push / pull (fazer push, fazer pull) |
+| uncommitted | sem commit |
+
+## Actions (buttons: infinitive, no period)
+
+Buttons and menu items use the infinitive, as Windows, Android and Google
+write them in Brazil: «Excluir», «Criar conversa».
+
+| English | Portuguese |
+|---|---|
+| Send | Enviar |
+| Stop | Parar |
+| Retry | Tentar de novo |
+| Cancel | Cancelar |
+| Discard (changes) | Descartar; never «Cancelar», which is Cancel in the same dialog |
+| Close | Fechar |
+| Delete | Excluir |
+| Remove | Remover (from a list) |
+| Rename | Renomear |
+| Edit | Editar |
+| Copy | Copiar |
+| Save | Salvar |
+| Open | Abrir |
+| Create | Criar |
+| Add | Adicionar |
+| Update | Atualizar |
+| Install | Instalar |
+| Uninstall | Desinstalar |
+| Enable | Ativar |
+| Disable | Desativar |
+| Archive | Arquivar |
+| Unarchive | Desarquivar |
+| Pin | Fixar |
+| Unpin | Desafixar |
+| Search | Buscar |
+| Loading… | Carregando… |
+| Done | Concluído; «Pronto» on a button that closes a dialog |
+| Failed | Falhou |
+| Running | Em execução |
+| Idle | Ocioso |
+| Unread | Não lidas |
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin name
+goes in “” quotes, so it is not read as a common noun: «Excluir “Memória”».
+A sentence uses exactly the name the plugin itself shows.
+
+| English | Portuguese |
+|---|---|
+| ACP providers | Provedores ACP |
+| Agent Annotations | Anotações do agente |
+| Ask User Question | Perguntar ao usuário |
+| Automations | Automações |
+| Browser Automation | Automação do navegador |
+| Claude Code provider | Provedor Claude Code |
+| Codex provider | Provedor Codex |
+| Concurrency limit | Limite de concorrência |
+| Custom instructions | Instruções próprias |
+| Docs | Documentos |
+| Drafts | Rascunhos |
+| File Editor | Editor de arquivos |
+| GitHub PR Status | Status de PR no GitHub |
+| GitHub Star | Estrela no GitHub |
+| Inline visualizations | Visualizações embutidas |
+| Interface Language (this plugin) | Idioma da interface |
+| Keep Awake | Manter acordado |
+| Memory | Memória |
+| PDF preview | Prévia de PDF |
+| Personal workspace | Espaço pessoal |
+| Pi provider | Provedor Pi |
+| Plugin API Tester | Testador da API de plugins |
+| Project checkout | Cópia do projeto |
+| Prompt Library | Biblioteca de prompts |
+| Provider retry | Nova tentativa do provedor |
+| Provider usage | Uso de provedores |
+| Remote access | Acesso remoto |
+| Secrets | Segredos |
+| Server switcher | Seletor de servidor |
+| Side chat | Chat lateral |
+| Storage & retention | Armazenamento e retenção |
+| Tasks | Tarefas |
+| Theme Preview | Prévia do tema |
+| Workflows | Fluxos de trabalho |
+| Worktree | Worktree |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
+(and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
+translated: «Modal Sandbox [Experimental]». Third-party plugin names stay as
+they are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: «Idioma · Language» (`languageWord` in `src/messages.ts`).
+
+## Status lines
+
+Tool activity in the timeline ("Loaded skill", "Viewed image") reports what
+happened, so it is a short participle phrase: «Habilidade carregada»,
+«Imagem vista», «Agentes aguardados». A bare verb that bb puts in front of
+a value ("Ran", "Thought", "Worked for") takes the preterite without a
+subject, as Brazilian chat apps write it: «Executou», «Pensou», «Trabalhou
+por».
+
+## Typography
+
+1. **Quotes** are “”, nested ‘’: «Excluir “Memória”». No «» (that is
+   European usage).
+2. **Accents** are always written, on capitals too: «É», «Área».
+3. **Numbers:** the plugin never formats numbers itself; a decimal comma or a
+   thousands separator is bb's business.
+4. **Ellipsis:** keep the single `…` of the original («Carregando…»).
+5. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: «Execute `codex login` na máquina.»
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP,
+   ACP, API, CLI, SSH, URL.
+2. **Sentence case:** capitalize the first word only («Nova conversa», not
+   «Nova Conversa»), as Brazilian software writes titles.
+3. **Buttons and menu items use the infinitive** («Excluir»), not a noun
+   («Exclusão»). Headings and section names are nouns.
+4. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
+5. **Headings have no trailing period.** Full-sentence hints keep the period
+   if the original has one.
+6. **Shorter than the original or about the same.** Portuguese runs about
+   20–30 % longer than English, and a string lives in a narrow button,
+   sidebar row or the 390px phone layout. Drop words the context makes
+   obvious («Criar» rather than «Criar nova conversa» inside the thread
+   menu), drop articles in labels («Excluir conversa», not «Excluir a
+   conversa») and prefer the shorter of two correct words («Ajustes»,
+   «app», «Buscar», «Padrão»).
+7. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+8. **Do not guess:** if a string is a code fragment, an icon name, a file
+   path, a technical identifier, or its meaning is unclear without context,
+   leave `pt-BR` empty. An empty value is safe: the string stays English. A
+   word that is the same in Portuguese (Plugins, Terminal, Status, Total) is
+   written as is; the build leaves it out of the dictionary and the review
+   sheet marks it *same as English*.
+9. **«Você», or impersonal.** Prefer impersonal phrasing («Não foi possível
+   excluir», «É preciso entrar») and the passive with «se» («Será atualizado
+   ao reiniciar»). When the original is an imperative addressed to the user,
+   use the «você» imperative: «Escolha um projeto», «Execute `claude` na
+   máquina». The possessive is «seu/sua». Never «tu» forms («escolhe»,
+   «teu»), never «o senhor», never «vós».
+10. **Plugin names:** descriptive names of built-in plugins are translated,
+    product names are not (see "Plugin names").
+11. **Gender agreement** follows the noun: «Conversa arquivada», «Máquina
+    offline», «Plugin desativado». Loanwords are masculine (o plugin, o
+    worktree, o commit, o prompt, o app, o pull request) except «a branch»
+    and «a string».
+12. **Gerund for ongoing actions**, as Brazil writes it: «Carregando…»,
+    «Executando», «Conectando…». Never «a carregar».
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/pt-BR/patterns.json`;
+the format is described in the README ("Templates with numbers and names").
+
+1. **Plural forms in the CLDR order one|many|other:** `{n} conversa|{n}
+   conversas`. `many` is the category of round millions; with two forms it
+   takes the second one, like `other`. No template needs a third form.
+2. **0 and 1 are both `one` in Brazilian Portuguese** (CLDR `pt`: `i = 0..1`;
+   European Portuguese differs). So a counter reads «0 conversa», as in
+   «zero hora», «0 grau». The plugin keeps CLDR rather than special-casing
+   zero; see Decisions.
+3. **Avoid agreement where it gets awkward.** A label with a colon or
+   parentheses needs one form: «Máquinas offline: {n}», «Recolher conversas
+   ({n})».
+4. **With two numbers** the form agrees with the last one, as in English
+   («Instalado em {n} de {n2} máquina|…máquinas»).
+5. **Relative times:** "5m ago" → «há {n} min», "11h ago" → «há {n} h»,
+   "1d ago" → «há {n} d», "2w ago" → «há {n} sem».
+6. **"Expand/Collapse … threads" carry a name, not a count:** bb puts a
+   thread title or environment name there, so the template is `{name}`:
+   «Recolher conversas de {name}».
+7. **`{name}` is someone's data** (a machine, a version): never inflect it,
+   build the phrase around it («Em {name}», «bb atualizado para {name}»).
+
+## Decisions
+
+1. thread: **conversa**, the word Brazilian chat apps and Claude's own
+   Brazilian interface use for one thread of messages. It is a real
+   Portuguese word, so the label is translated rather than left as the
+   English «thread»; "conversation" is the same word, since in bb a thread
+   is a conversation with an agent.
+2. Form of address: **«você», impersonal by default**, matching the informal
+   register of the Russian, German, Ukrainian and Spanish dictionaries.
+   «Você» is the ordinary second person in Brazil; «o senhor» would be stiff
+   and «tu» regional.
+3. worktree: **worktree**, kept English like in the German and Spanish
+   dictionaries: it is a Git command name (`git worktree`) and «árvore de
+   trabalho» is unknown to Brazilian developers.
+4. Git nouns (commit, branch, diff, stash, rebase, push, pull, pull request)
+   stay English, as GitHub's Brazilian documentation writes them; merge is
+   «mesclar», which GitHub Docs and VS Code in pt-BR also use.
+5. settings: **Ajustes**, not «Configurações»: both are Brazilian (Apple
+   says «Ajustes», Windows and Android «Configurações»), and «Ajustes» is
+   half the length in a sidebar row or a 390px header.
+6. Default (an option): **Padrão**, short, and the same word as the
+   adjective («branch padrão»).
+7. skill: **habilidade**, as in Claude's Brazilian interface.
+8. plugin, prompt, marketplace, sandbox and proxy stay as loanwords: they are
+   what Brazilian developer tools say, and the Portuguese alternatives
+   («complemento», «instrução», «ambiente isolado») are longer or
+   ambiguous.
+9. composer: **caixa de mensagem**.
+10. timeline: **histórico**, short and clear; «linha do tempo» does not fit.
+11. Delete is **Excluir** and Save is **Salvar**, the Brazilian pair;
+    «Eliminar», «Apagar» and «Guardar» read as Portugal.
+12. Search is **Buscar** (shorter than «Pesquisar», both Brazilian).
+13. Zero takes the singular, as CLDR `pt` decides (Templates, rule 2), in
+    the templates and in the plugin's own messages alike («0 string no
+    dicionário»). Special-casing zero would need engine support and make one
+    count read differently from the next; the native review decides whether
+    that is worth it.
+14. Variant: Brazilian Portuguese only (see "Variant"); the browser tags a
+    European or African Portuguese browser sends stay English.

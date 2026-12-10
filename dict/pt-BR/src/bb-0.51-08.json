@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "A secret value cannot be represented safely in a single dotenv assignment.",
+  "pt-BR": "Um valor secreto não pode ser representado com segurança numa única atribuição dotenv."
+ },
+ {
+  "en": "A star on GitHub helps bb grow.",
+  "pt-BR": "Uma estrela no GitHub ajuda o bb a crescer."
+ },
+ {
+  "en": "ACP providers",
+  "pt-BR": "Provedores ACP"
+ },
+ {
+  "en": "Absolute path copied",
+  "pt-BR": "Caminho absoluto copiado"
+ },
+ {
+  "en": "Accept",
+  "pt-BR": "Aceitar"
+ },
+ {
+  "en": "Account Pooler [Experimental]",
+  "pt-BR": "Account Pooler [Experimental]"
+ },
+ {
+  "en": "Active workflows",
+  "pt-BR": "Fluxos de trabalho ativos"
+ },
+ {
+  "en": "Activity",
+  "pt-BR": "Atividade"
+ },
+ {
+  "en": "Add a description… rich text: headings, lists, code, checkboxes, @mentions",
+  "pt-BR": "Adicione uma descrição… texto formatado: títulos, listas, código, caixas de seleção, @menções"
+ },
+ {
+  "en": "Add a persistent machine in Settings → Machines to inspect its storage.",
+  "pt-BR": "Adicione uma máquina persistente em Ajustes → Máquinas para inspecionar o armazenamento dela."
+ },
+ {
+  "en": "Add a preset…",
+  "pt-BR": "Adicionar uma predefinição…"
+ },
+ {
+  "en": "Add image",
+  "pt-BR": "Adicionar imagem"
+ },
+ {
+  "en": "Add label",
+  "pt-BR": "Adicionar etiqueta"
+ },
+ {
+  "en": "Add labels…",
+  "pt-BR": "Adicionar etiquetas…"
+ },
+ {
+  "en": "Add persistent custom instructions to agent tasks on this bb host.",
+  "pt-BR": "Adicione instruções próprias persistentes às tarefas dos agentes neste host do bb."
+ },
+ {
+  "en": "Add preset",
+  "pt-BR": "Adicionar predefinição"
+ },
+ {
+  "en": "Add reaction",
+  "pt-BR": "Adicionar reação"
+ },
+ {
+  "en": "Add secrets",
+  "pt-BR": "Adicionar segredos"
+ },
+ {
+  "en": "Add server…",
+  "pt-BR": "Adicionar servidor…"
+ },
+ {
+  "en": "Add sub-task",
+  "pt-BR": "Adicionar subtarefa"
+ },
+ {
+  "en": "Add this file to a Docs vault before uploading images",
+  "pt-BR": "Adicione este arquivo a um cofre de Documentos antes de enviar imagens"
+ },
+ {
+  "en": "Add title",
+  "pt-BR": "Adicionar título"
+ },
+ {
+  "en": "Add to list",
+  "pt-BR": "Adicionar à lista"
+ },
+ {
+  "en": "Add to prompt",
+  "pt-BR": "Adicionar ao prompt"
+ },
+ {
+  "en": "Add to sidebar",
+  "pt-BR": "Adicionar à barra lateral"
+ },
+ {
+  "en": "Add vault",
+  "pt-BR": "Adicionar cofre"
+ },
+ {
+  "en": "Added",
+  "pt-BR": "Adicionado"
+ },
+ {
+  "en": "After",
+  "pt-BR": ""
+ },
+ {
+  "en": "After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data.",
+  "pt-BR": "Após as verificações, remover as pastas ~/.bb-dev cujas cópias locais não existem mais e parar os servidores delas. As verificações rodam a cada hora, inclusive para dados de desenvolvimento existentes."
+ },
+ {
+  "en": "After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above.",
+  "pt-BR": "Depois desse tempo no arquivo, movê-las do banco de dados do bb para arquivos mantidos por este plugin. Restaure-as em Armazenamento frio acima."
+ },
+ {
+  "en": "After this long with no activity.",
+  "pt-BR": "Depois desse tempo sem atividade."
+ },
+ {
+  "en": "Agent annotations",
+  "pt-BR": "Anotações do agente"
+ },
+ {
+  "en": "Agent calls",
+  "pt-BR": "Chamadas de agentes"
+ },
+ {
+  "en": "Agent presets",
+  "pt-BR": "Predefinições de agentes"
+ },
+ {
+  "en": "Agent registry",
+  "pt-BR": "Registro de agentes"
+ },
+ {
+  "en": "Agent starting",
+  "pt-BR": "Agente iniciando"
+ },
+ {
+  "en": "Agent threads",
+  "pt-BR": "Conversas de agentes"
+ },
+ {
+  "en": "Agent working",
+  "pt-BR": "Agente trabalhando"
+ },
+ {
+  "en": "Agents",
+  "pt-BR": "Agentes"
+ },
+ {
+  "en": "Agents & Providers",
+  "pt-BR": "Agentes e provedores"
+ },
+ {
+  "en": "Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread.",
+  "pt-BR": "Agentes do registro oficial de ACP. Adicionar um o torna um provedor na caixa de mensagem; ele roda via npx ou uvx na máquina que hospeda a conversa."
+ },
+ {
+  "en": "All PRs",
+  "pt-BR": "Todos os PRs"
+ },
+ {
+  "en": "All accounts",
+  "pt-BR": "Todas as contas"
+ },
+ {
+  "en": "All activity",
+  "pt-BR": "Toda a atividade"
+ },
+ {
+  "en": "All files in archived threads",
+  "pt-BR": "Todos os arquivos das conversas arquivadas"
+ },
+ {
+  "en": "All hosts",
+  "pt-BR": "Todos os hosts"
+ },
+ {
+  "en": "All machines",
+  "pt-BR": "Todas as máquinas"
+ },
+ {
+  "en": "All online machines",
+  "pt-BR": "Todas as máquinas online"
+ },
+ {
+  "en": "All repositories",
+  "pt-BR": "Todos os repositórios"
+ },
+ {
+  "en": "All storage",
+  "pt-BR": "Todo o armazenamento"
+ },
+ {
+  "en": "All tasks",
+  "pt-BR": "Todas as tarefas"
+ },
+ {
+  "en": "Allow",
+  "pt-BR": "Permitir"
+ },
+ {
+  "en": "Allow for this session",
+  "pt-BR": "Permitir nesta sessão"
+ },
+ {
+  "en": "Allow notifications",
+  "pt-BR": "Permitir notificações"
+ },
+ {
+  "en": "Allow notifications on this device to receive thread updates.",
+  "pt-BR": "Permita notificações neste dispositivo para receber atualizações das conversas."
+ },
+ {
+  "en": "Alphabetical",
+  "pt-BR": "Alfabética"
+ },
+ {
+  "en": "Also linked to",
+  "pt-BR": "Também vinculado a"
+ },
+ {
+  "en": "Always",
+  "pt-BR": "Sempre"
+ },
+ {
+  "en": "Annotate elements",
+  "pt-BR": "Anotar elementos"
+ },
+ {
+  "en": "Annotate elements is available in the desktop app",
+  "pt-BR": "Anotar elementos está disponível no app para desktop"
+ },
+ {
+  "en": "Annotation comment",
+  "pt-BR": "Comentário da anotação"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one. Check the account above.",
+  "pt-BR": "Outro login ou um logout substituiu este. Verifique a conta acima."
+ },
+ {
+  "en": "Any time",
+  "pt-BR": "Qualquer momento"
+ },
+ {
+  "en": "Apex origin, e.g. https://getbb.app",
+  "pt-BR": "Origem principal, ex.: https://getbb.app"
+ },
+ {
+  "en": "Approve this bb on getbb.app. You sign in with GitHub there.",
+  "pt-BR": "Aprove este bb no getbb.app. Lá você entra com o GitHub."
+ },
+ {
+  "en": "Approve this machine",
+  "pt-BR": "Aprovar esta máquina"
+ },
+ {
+  "en": "Archive inactive threads",
+  "pt-BR": "Arquivar conversas inativas"
+ },
+ {
+  "en": "Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically.",
+  "pt-BR": "Arquivar, mover para o armazenamento frio ou excluir conversas inativas em todos os projetos. As alterações são salvas automaticamente."
+ },
+ {
+  "en": "Archived thread files deleted",
+  "pt-BR": "Arquivos das conversas arquivadas excluídos"
+ },
+ {
+  "en": "Archived threads moved out of bb’s database into files. Restoring one brings it back to the archive with its full history.",
+  "pt-BR": "Conversas arquivadas movidas do banco de dados do bb para arquivos. Restaurar uma a traz de volta para o arquivo com o histórico completo."
+ },
+ {
+  "en": "Archived threads unavailable",
+  "pt-BR": "Conversas arquivadas indisponíveis"
+ },
+ {
+  "en": "Archived-file cleanup started in the background.",
+  "pt-BR": "Limpeza de arquivos arquivados iniciada em segundo plano."
+ },
+ {
+  "en": "Ask User Question",
+  "pt-BR": "Perguntar ao usuário"
+ },
+ {
+  "en": "Ask for changes",
+  "pt-BR": "Pedir alterações"
+ },
+ {
+  "en": "Asks once for a GitHub star after you have sent a few prompts.",
+  "pt-BR": "Pede uma estrela no GitHub uma vez, depois que você enviou alguns prompts."
+ },
+ {
+  "en": "Assign to me",
+  "pt-BR": "Atribuir a mim"
+ },
+ {
+  "en": "Assignee",
+  "pt-BR": "Responsável"
+ },
+ {
+  "en": "Assignees",
+  "pt-BR": "Responsáveis"
+ },
+ {
+  "en": "Attach HEAD to a branch in this checkout to create or switch branches here.",
+  "pt-BR": "Anexe o HEAD a uma branch nesta cópia local para criar ou trocar de branch aqui."
+ },
+ {
+  "en": "Attach file",
+  "pt-BR": "Anexar arquivo"
+ },
+ {
+  "en": "Attach files",
+  "pt-BR": "Anexar arquivos"
+ },
+ {
+  "en": "Attachment counts and starting or working agent threads of top-level tasks, in one project or all projects. Tasks with neither are omitted.",
+  "pt-BR": "Contagem de anexos e conversas de agentes iniciando ou trabalhando das tarefas de nível superior, num projeto ou em todos. Tarefas sem nenhum dos dois são omitidas."
+ },
+ {
+  "en": "Attachments",
+  "pt-BR": "Anexos"
+ },
+ {
+  "en": "Auto allows one thread per available processor.",
+  "pt-BR": "Auto permite uma conversa por processador disponível."
+ },
+ {
+  "en": "Auto-merge",
+  "pt-BR": "Mesclagem automática"
+ },
+ {
+  "en": "Auto-merge on",
+  "pt-BR": "Mesclagem automática ativada"
+ },
+ {
+  "en": "Automatic retention",
+  "pt-BR": "Retenção automática"
+ },
+ {
+  "en": "Automation targets aren’t protected on their own, so pin the ones you want to keep.",
+  "pt-BR": "Os destinos de automações não são protegidos por si só, então fixe os que você quer manter."
+ },
+ {
+  "en": "Awaiting cleanup",
+  "pt-BR": "Aguardando limpeza"
+ },
+ {
+  "en": "BB development",
+  "pt-BR": "Desenvolvimento do BB"
+ },
+ {
+  "en": "BB development storage",
+  "pt-BR": "Armazenamento de desenvolvimento do BB"
+ },
+ {
+  "en": "BB is retrying the cleanup",
+  "pt-BR": "O BB está tentando a limpeza de novo"
+ },
+ {
+  "en": "BB worktrees",
+  "pt-BR": "Worktrees do BB"
+ },
+ {
+  "en": "BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files.",
+  "pt-BR": "Os worktrees do BB são as cópias locais gerenciadas que o BB acompanha. Os outros worktrees foram adicionados aos mesmos repositórios fora do BB, por exemplo por agentes executando git worktree add. Projetos com uma origem aqui entram mesmo sem worktrees. Estas contagens são separadas dos arquivos das conversas."
+ },
+ {
+  "en": "Back (Esc)",
+  "pt-BR": "Voltar (Esc)"
+ },
+ {
+  "en": "Backlog",
+  "pt-BR": "Backlog"
+ },
+ {
+  "en": "Backward",
+  "pt-BR": "Para trás"
+ },
+ {
+  "en": "Base branch",
+  "pt-BR": "Branch base"
+ },
+ {
+  "en": "Blocked by rules",
+  "pt-BR": "Bloqueado por regras"
+ },
+ {
+  "en": "Board",
+  "pt-BR": "Quadro"
+ },
+ {
+  "en": "Bold",
+  "pt-BR": "Negrito"
+ },
+ {
+  "en": "Branch changes are unavailable because this checkout could not be inspected.",
+  "pt-BR": "As alterações de branch estão indisponíveis porque não foi possível inspecionar esta cópia local."
+ },
+ {
+  "en": "Browse GitHub issues and pull requests in BB, then send them to agents.",
+  "pt-BR": "Navegue por issues e pull requests do GitHub no BB e envie-os para agentes."
+ },
+ {
+  "en": "Browse the bb plugin API as an annotated map of the product.",
+  "pt-BR": "Navegue pela API de plugins do bb como um mapa comentado do produto."
+ },
+ {
+  "en": "Browser preview",
+  "pt-BR": "Prévia do navegador"
+ },
+ {
+  "en": "Built-in sections (pinned, threads) that are collapsed.",
+  "pt-BR": "Seções integradas (fixadas, conversas) que estão recolhidas."
+ },
+ {
+  "en": "Bullet list",
+  "pt-BR": "Lista com marcadores"
+ },
+ {
+  "en": "By environment",
+  "pt-BR": "Por ambiente"
+ },
+ {
+  "en": "By machine",
+  "pt-BR": "Por máquina"
+ },
+ {
+  "en": "By project",
+  "pt-BR": "Por projeto"
+ },
+ {
+  "en": "By read status",
+  "pt-BR": "Por status de leitura"
+ },
+ {
+  "en": "CLOSED",
+  "pt-BR": "FECHADO"
+ },
+ {
+  "en": "Cache hits",
+  "pt-BR": "Acertos de cache"
+ },
+ {
+  "en": "Canceled",
+  "pt-BR": "Cancelada"
+ },
+ {
+  "en": "Change status",
+  "pt-BR": "Mudar status"
+ },
+ {
+  "en": "Change status…",
+  "pt-BR": "Mudar status…"
+ },
+ {
+  "en": "Changed files",
+  "pt-BR": "Arquivos alterados"
+ },
+ {
+  "en": "Changes",
+  "pt-BR": "Alterações"
+ },
+ {
+  "en": "Changes requested",
+  "pt-BR": "Alterações solicitadas"
+ },
+ {
+  "en": "Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread.",
+  "pt-BR": "Os ajustes de canal valem para este servidor bb. Cada navegador precisa de permissão. Clique numa notificação para abrir a conversa dela."
+ },
+ {
+  "en": "Checking checkout",
+  "pt-BR": "Verificando a cópia local"
+ },
+ {
+  "en": "Checking checkout state",
+  "pt-BR": "Verificando o estado da cópia local"
+ },
+ {
+  "en": "Checking the address…",
+  "pt-BR": "Verificando o endereço…"
+ },
+ {
+  "en": "Checking what the folder contains…",
+  "pt-BR": "Verificando o que a pasta contém…"
+ },
+ {
+  "en": "Checking whether branch changes are available…",
+  "pt-BR": "Verificando se as alterações de branch estão disponíveis…"
+ },
+ {
+  "en": "Checklist",
+  "pt-BR": "Checklist"
+ },
+ {
+  "en": "Checkout an existing branch",
+  "pt-BR": "Mudar para uma branch existente"
+ },
+ {
+  "en": "Checkout blocked before the first commit",
+  "pt-BR": "Checkout bloqueado antes do primeiro commit"
+ },
+ {
+  "en": "Checkout blocked by uncommitted changes",
+  "pt-BR": "Checkout bloqueado por alterações sem commit"
+ },
+ {
+  "en": "Checkout blocked by unresolved conflicts",
+  "pt-BR": "Checkout bloqueado por conflitos não resolvidos"
+ },
+ {
+  "en": "Checkout blocked while HEAD is detached",
+  "pt-BR": "Checkout bloqueado enquanto o HEAD está desanexado"
+ },
+ {
+  "en": "Checkout cleanup started.",
+  "pt-BR": "Limpeza de cópias locais iniciada."
+ },
+ {
+  "en": "Checkout no longer exists",
+  "pt-BR": "A cópia local não existe mais"
+ },
+ {
+  "en": "Checkout state is unavailable",
+  "pt-BR": "O estado da cópia local está indisponível"
+ },
+ {
+  "en": "Checkout:",
+  "pt-BR": "Cópia local:"
+ },
+ {
+  "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",
+  "pt-BR": "Cópias locais de conversas arquivadas que o BB ainda não removeu. O BB continua tentando e remove as interrompidas quando nada mais roda nelas e elas não têm alterações sem commit."
+ },
+ {
+  "en": "Checks",
+  "pt-BR": "Checagens"
+ },
+ {
+  "en": "Checks failing",
+  "pt-BR": "Checagens falhando"
+ },
+ {
+  "en": "Checks hourly",
+  "pt-BR": "Verifica a cada hora"
+ },
+ {
+  "en": "Checks passing",
+  "pt-BR": "Checagens passando"
+ },
+ {
+  "en": "Checks running",
+  "pt-BR": "Checagens rodando"
+ },
+ {
+  "en": "Checks unknown",
+  "pt-BR": "Checagens desconhecidas"
+ },
+ {
+  "en": "Choose a document to open.",
+  "pt-BR": "Escolha um documento para abrir."
+ },
+ {
+  "en": "Choose dispatch preset",
+  "pt-BR": "Escolher predefinição de envio"
+ },
+ {
+  "en": "Choose individual Macs below.",
+  "pt-BR": "Escolha Macs individuais abaixo."
+ },
+ {
+  "en": "Choose pull request merge method",
+  "pt-BR": "Escolher o método de mesclagem do pull request"
+ },
+ {
+  "en": "Choose when this thread should start. It will use the model and environment selected in the composer.",
+  "pt-BR": "Escolha quando esta conversa deve começar. Ela vai usar o modelo e o ambiente selecionados na caixa de mensagem."
+ },
+ {
+  "en": "Choose which Macs to keep awake.",
+  "pt-BR": "Escolha quais Macs manter acordados."
+ },
+ {
+  "en": "Claude Code provider",
+  "pt-BR": "Provedor Claude Code"
+ },
+ {
+  "en": "Clean up",
+  "pt-BR": "Limpar"
+ },
+ {
+  "en": "Cleanup was interrupted. BB removes it once nothing is running in it and it has no uncommitted changes",
+  "pt-BR": "A limpeza foi interrompida. O BB a remove quando nada mais rodar nela e ela não tiver alterações sem commit"
+ },
+ {
+  "en": "Clear Goal",
+  "pt-BR": "Limpar objetivo"
+ },
+ {
+  "en": "Clear active Goal",
+  "pt-BR": "Limpar objetivo ativo"
+ },
+ {
+  "en": "Clear all archived thread files?",
+  "pt-BR": "Limpar todos os arquivos das conversas arquivadas?"
+ },
+ {
+  "en": "Clear archived files",
+  "pt-BR": "Limpar arquivos arquivados"
+ },
+ {
+  "en": "Clear files",
+  "pt-BR": "Limpar arquivos"
+ },
+ {
+  "en": "Clear files permanently removes a stopped thread’s stored files, including small files. Conversation history is kept.",
+  "pt-BR": "Limpar arquivos remove permanentemente os arquivos guardados de uma conversa parada, incluindo arquivos pequenos. O histórico da conversa é mantido."
+ },
+ {
+  "en": "Clear filters",
+  "pt-BR": "Limpar filtros"
+ },
+ {
+  "en": "Clear selection",
+  "pt-BR": "Limpar seleção"
+ },
+ {
+  "en": "Close issue",
+  "pt-BR": "Fechar issue"
+ },
+ {
+  "en": "Close suggestions",
+  "pt-BR": "Fechar sugestões"
+ },
+ {
+  "en": "Closed",
+  "pt-BR": "Fechado"
+ },
+ {
+  "en": "Code & Reviews",
+  "pt-BR": "Código e revisões"
+ },
+ {
+  "en": "Code block",
+  "pt-BR": "Bloco de código"
+ },
+ {
+  "en": "Codex provider",
+  "pt-BR": "Provedor Codex"
+ },
+ {
+  "en": "Cold storage",
+  "pt-BR": "Armazenamento frio"
+ },
+ {
+  "en": "Cold storage moves archived threads out of bb’s database into compressed files.",
+  "pt-BR": "O armazenamento frio move conversas arquivadas do banco de dados do bb para arquivos compactados."
+ },
+ {
+  "en": "Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes.",
+  "pt-BR": "Colabore com agentes na edição de documentos Markdown. Edite direto nas conversas, aprove ou rejeite propostas de um agente e desfaça ou refaça alterações."
+ },
+ {
+  "en": "Collapse changed files",
+  "pt-BR": "Recolher arquivos alterados"
+ },
+ {
+  "en": "Collapse prompt box",
+  "pt-BR": "Recolher caixa de prompt"
+ },
+ {
+  "en": "Collapse provider usage",
+  "pt-BR": "Recolher uso de provedores"
+ },
+ {
+  "en": "Color",
+  "pt-BR": "Cor"
+ },
+ {
+  "en": "Command Line",
+  "pt-BR": "Linha de comando"
+ },
+ {
+  "en": "Comment",
+  "pt-BR": "Comentar"
+ },
+ {
+  "en": "Comment body cannot be empty",
+  "pt-BR": "O comentário não pode ficar vazio"
+ },
+ {
+  "en": "Commit",
+  "pt-BR": "Commit"
+ },
+ {
+  "en": "Commit or stash the uncommitted changes in this checkout to create or switch branches.",
+  "pt-BR": "Faça commit ou stash das alterações sem commit nesta cópia local para criar ou trocar de branch."
+ },
+ {
+  "en": "Commits",
+  "pt-BR": "Commits"
+ },
+ {
+  "en": "Completed",
+  "pt-BR": "Concluída"
+ },
+ {
+  "en": "Concurrency limit",
+  "pt-BR": "Limite de concorrência"
+ },
+ {
+  "en": "Confirm cleanup",
+  "pt-BR": "Confirmar limpeza"
+ },
+ {
+  "en": "Confirm this code on",
+  "pt-BR": "Confirme este código em"
+ },
+ {
+  "en": "Conflict",
+  "pt-BR": "Conflito"
+ },
+ {
+  "en": "Conflicts",
+  "pt-BR": "Conflitos"
+ },
+ {
+  "en": "Connect Tailscale",
+  "pt-BR": "Conectar Tailscale"
+ },
+ {
+  "en": "Connected",
+  "pt-BR": "Conectado"
+ },
+ {
+  "en": "Connecting",
+  "pt-BR": "Conectando"
+ },
+ {
+  "en": "Context",
+  "pt-BR": "Contexto"
+ },
+ {
+  "en": "Control bb from ChatGPT, Claude and other MCP clients.",
+  "pt-BR": "Controle o bb pelo ChatGPT, Claude e outros clientes MCP."
+ },
+ {
+  "en": "Control the BB introduction and bundled agent skills.",
+  "pt-BR": "Controlar a introdução ao BB e as habilidades de agentes incluídas."
+ },
+ {
+  "en": "Control the number of concurrent threads that are running in bb",
+  "pt-BR": "Controlar o número de conversas simultâneas rodando no bb"
+ },
+ {
+  "en": "Convert to draft",
+  "pt-BR": "Converter em rascunho"
+ },
+ {
+  "en": "Converting pull request to draft",
+  "pt-BR": "Convertendo o pull request em rascunho"
+ },
+ {
+  "en": "Copy Markdown",
+  "pt-BR": "Copiar Markdown"
+ },
+ {
+  "en": "Copy absolute path",
+  "pt-BR": "Copiar caminho absoluto"
+ },
+ {
+  "en": "Copy address",
+  "pt-BR": "Copiar endereço"
+ },
+ {
+  "en": "Copy checkout value",
+  "pt-BR": "Copiar valor da cópia local"
+ },
+ {
+  "en": "Copy dev data path",
+  "pt-BR": "Copiar caminho dos dados de dev"
+ },
+ {
+  "en": "Copy filename",
+  "pt-BR": "Copiar nome do arquivo"
+ },
+ {
+  "en": "Copy relative path",
+  "pt-BR": "Copiar caminho relativo"
+ },
+ {
+  "en": "Copy source checkout path",
+  "pt-BR": "Copiar caminho da cópia local de origem"
+ },
+ {
+  "en": "Could not check whether the checkout exists",
+  "pt-BR": "Não foi possível verificar se a cópia local existe"
+ },
+ {
+  "en": "Could not copy the document",
+  "pt-BR": "Não foi possível copiar o documento"
+ },
+ {
+  "en": "Could not copy the link",
+  "pt-BR": "Não foi possível copiar o link"
+ },
+ {
+  "en": "Could not list files",
+  "pt-BR": "Não foi possível listar os arquivos"
+ },
+ {
+  "en": "Could not load vaults:",
+  "pt-BR": "Não foi possível carregar os cofres:"
+ },
+ {
+  "en": "Could not load worktrees. Select Existing worktree to retry.",
+  "pt-BR": "Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo."
+ },
+ {
+  "en": "Could not open this file",
+  "pt-BR": "Não foi possível abrir este arquivo"
+ },
+ {
+  "en": "Could not open this link. Try again or decline the request.",
+  "pt-BR": "Não foi possível abrir este link. Tente de novo ou recuse o pedido."
+ },
+ {
+  "en": "Could not read image",
+  "pt-BR": "Não foi possível ler a imagem"
+ },
+ {
+  "en": "Could not refresh:",
+  "pt-BR": "Não foi possível atualizar:"
+ },
+ {
+  "en": "Could not save — unsaved changes",
+  "pt-BR": "Não foi possível salvar — alterações não salvas"
+ },
+ {
+  "en": "Could not send this response. Try again or stop the turn.",
+  "pt-BR": "Não foi possível enviar esta resposta. Tente de novo ou pare o turno."
+ },
+ {
+  "en": "Could not stop this turn. Try again.",
+  "pt-BR": "Não foi possível parar este turno. Tente de novo."
+ },
+ {
+  "en": "Couldn't check this thread's pull request",
+  "pt-BR": "Não foi possível verificar o pull request desta conversa"
+ },
+ {
+  "en": "Couldn't load tasks",
+  "pt-BR": "Não foi possível carregar as tarefas"
+ },
+ {
+  "en": "Couldn't load this task",
+  "pt-BR": "Não foi possível carregar esta tarefa"
+ },
+ {
+  "en": "Couldn't reach getbb.app. Check your connection, then try again.",
+  "pt-BR": "Não foi possível acessar o getbb.app. Verifique sua conexão e tente de novo."
+ },
+ {
+  "en": "Couldn't read Tailscale",
+  "pt-BR": "Não foi possível ler o Tailscale"
+ },
+ {
+  "en": "Couldn't remove the Tailscale Serve mapping",
+  "pt-BR": "Não foi possível remover o mapeamento do Tailscale Serve"
+ },
+ {
+  "en": "Couldn't set up Tailscale Serve",
+  "pt-BR": "Não foi possível configurar o Tailscale Serve"
+ },
+ {
+  "en": "Couldn’t clean up leftover worktrees",
+  "pt-BR": "Não foi possível limpar os worktrees restantes"
+ },
+ {
+  "en": "Couldn’t delete archived thread files",
+  "pt-BR": "Não foi possível excluir os arquivos das conversas arquivadas"
+ },
+ {
+  "en": "Couldn’t delete development data",
+  "pt-BR": "Não foi possível excluir os dados de desenvolvimento"
+ },
+ {
+  "en": "Couldn’t delete large archived files",
+  "pt-BR": "Não foi possível excluir os arquivos arquivados grandes"
+ },
+ {
+  "en": "Couldn’t delete orphaned files",
+  "pt-BR": "Não foi possível excluir os arquivos órfãos"
+ },
+ {
+  "en": "Couldn’t delete thread files",
+  "pt-BR": "Não foi possível excluir os arquivos da conversa"
+ },
+ {
+  "en": "Couldn’t delete thread from cold storage",
+  "pt-BR": "Não foi possível excluir a conversa do armazenamento frio"
+ },
+ {
+  "en": "Couldn’t load cold storage",
+  "pt-BR": "Não foi possível carregar o armazenamento frio"
+ },
+ {
+  "en": "Couldn’t load usage.",
+  "pt-BR": "Não foi possível carregar o uso."
+ },
+ {
+  "en": "Couldn’t refresh retention settings",
+  "pt-BR": "Não foi possível atualizar os ajustes de retenção"
+ },
+ {
+  "en": "Couldn’t refresh usage.",
+  "pt-BR": "Não foi possível atualizar o uso."
+ },
+ {
+  "en": "Couldn’t refresh. Showing last update.",
+  "pt-BR": "Não foi possível atualizar. Mostrando a última atualização."
+ },
+ {
+  "en": "Couldn’t remove worktree",
+  "pt-BR": "Não foi possível remover o worktree"
+ },
+ {
+  "en": "Couldn’t remove worktrees",
+  "pt-BR": "Não foi possível remover os worktrees"
+ },
+ {
+  "en": "Couldn’t restore thread",
+  "pt-BR": "Não foi possível restaurar a conversa"
+ },
+ {
+  "en": "Couldn’t save setting",
+  "pt-BR": "Não foi possível salvar o ajuste"
+ },
+ {
+  "en": "Couldn’t start storage scan",
+  "pt-BR": "Não foi possível iniciar a varredura do armazenamento"
+ },
+ {
+  "en": "Count",
+  "pt-BR": "Quantidade"
+ },
+ {
+  "en": "Create a project first — labels are project-scoped.",
+  "pt-BR": "Crie um projeto primeiro — as etiquetas são por projeto."
+ },
+ {
+  "en": "Create a project to start tracking tasks and dispatching work to agents.",
+  "pt-BR": "Crie um projeto para começar a acompanhar tarefas e enviar trabalho para agentes."
+ },
+ {
+  "en": "Create a section for threads.",
+  "pt-BR": "Crie uma seção para conversas."
+ },
+ {
+  "en": "Create a task with a title, description, attributes, and attachments.",
+  "pt-BR": "Crie uma tarefa com título, descrição, atributos e anexos."
+ },
+ {
+  "en": "Create a worktree for this thread",
+  "pt-BR": "Criar um worktree para esta conversa"
+ },
+ {
+  "en": "Create issue",
+  "pt-BR": "Criar issue"
+ },
+ {
+  "en": "Create it",
+  "pt-BR": "Criar"
+ },
+ {
+  "en": "Create more",
+  "pt-BR": "Criar mais"
+ },
+ {
+  "en": "Create preset",
+  "pt-BR": "Criar predefinição"
+ },
+ {
+  "en": "Create project",
+  "pt-BR": "Criar projeto"
+ },
+ {
+  "en": "Create section",
+  "pt-BR": "Criar seção"
+ },
+ {
+  "en": "Create task",
+  "pt-BR": "Criar tarefa"
+ },
+ {
+  "en": "Create the first commit in this checkout to create or switch branches.",
+  "pt-BR": "Crie o primeiro commit nesta cópia local para criar ou trocar de branch."
+ },
+ {
+  "en": "Create the first task to start tracking work.",
+  "pt-BR": "Crie a primeira tarefa para começar a acompanhar o trabalho."
+ },
+ {
+  "en": "Create “",
+  "pt-BR": "Criar “"
+ },
+ {
+  "en": "Creating…",
+  "pt-BR": "Criando…"
+ },
+ {
+  "en": "Current",
+  "pt-BR": "Atual"
+ },
+ {
+  "en": "Current (",
+  "pt-BR": "Atual ("
+ },
+ {
+  "en": "Current (detached)",
+  "pt-BR": "Atual (desanexado)"
+ },
+ {
+  "en": "Current (empty repo)",
+  "pt-BR": "Atual (repositório vazio)"
+ },
+ {
+  "en": "Current server",
+  "pt-BR": "Servidor atual"
+ },
+ {
+  "en": "Current:",
+  "pt-BR": "Atual:"
+ },
+ {
+  "en": "Custom instructions",
+  "pt-BR": "Instruções próprias"
+ },
+ {
+  "en": "Custom section ids that are collapsed.",
+  "pt-BR": "IDs das seções personalizadas que estão recolhidas."
+ },
+ {
+  "en": "Customize actions",
+  "pt-BR": "Personalizar ações"
+ },
+ {
+  "en": "Customize list",
+  "pt-BR": "Personalizar lista"
+ },
+ {
+  "en": "Databases, logs, and thread files from local development instances in ~/.bb-dev.",
+  "pt-BR": "Bancos de dados, logs e arquivos de conversas das instâncias de desenvolvimento locais em ~/.bb-dev."
+ },
+ {
+  "en": "Decline",
+  "pt-BR": "Recusar"
+ },
+ {
+  "en": "Default branch",
+  "pt-BR": "Branch padrão"
+ },
+ {
+  "en": "Default is bundled and always first; several add a picker to the composer.",
+  "pt-BR": "A padrão vem incluída e é sempre a primeira; várias adicionam um seletor à caixa de mensagem."
+ },
+ {
+  "en": "Default machine",
+  "pt-BR": "Máquina padrão"
+ },
+ {
+  "en": "Delete archived threads",
+  "pt-BR": "Excluir conversas arquivadas"
+ },
+ {
+  "en": "Delete development data when its checkout is removed",
+  "pt-BR": "Excluir os dados de desenvolvimento quando a cópia local for removida"
+ },
+ {
+  "en": "Delete folder",
+  "pt-BR": "Excluir pasta"
+ },
+ {
+  "en": "Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone.",
+  "pt-BR": "Excluir pastas que não estão mais ligadas a uma conversa. As conversas existentes e os arquivos delas serão mantidos. Isto não pode ser desfeito."
+ },
+ {
+  "en": "Delete label",
+  "pt-BR": "Excluir etiqueta"
+ },
+ {
+  "en": "Delete large files",
+  "pt-BR": "Excluir arquivos grandes"
+ },
+ {
+  "en": "Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone.",
+  "pt-BR": "Excluir os bancos de dados, logs e arquivos de conversas das instâncias de desenvolvimento cuja cópia local de origem não existe mais. Os servidores de desenvolvimento ainda rodando dessas cópias são parados antes. Isto não pode ser desfeito."
+ },
+ {
+  "en": "Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository.",
+  "pt-BR": "Excluir estas cópias locais, incluindo arquivos ignorados como dependências, saídas de build e arquivos env locais. As branches e os commits nas branches ficam no repositório."
+ },
+ {
+  "en": "Delete thread storage on archive",
+  "pt-BR": "Excluir o armazenamento da conversa ao arquivar"
+ },
+ {
+  "en": "Description (markdown)",
+  "pt-BR": "Descrição (markdown)"
+ },
+ {
+  "en": "Description — rich text, round-trips as markdown for agents",
+  "pt-BR": "Descrição — texto formatado, convertido em markdown para os agentes"
+ },
+ {
+  "en": "Detach",
+  "pt-BR": "Desvincular"
+ },
+ {
+  "en": "Detach from task",
+  "pt-BR": "Desvincular da tarefa"
+ },
+ {
+  "en": "Detach thread?",
+  "pt-BR": "Desvincular conversa?"
+ },
+ {
+  "en": "Detached",
+  "pt-BR": "Desanexado"
+ },
+ {
+  "en": "Detecting processors…",
+  "pt-BR": "Detectando processadores…"
+ },
+ {
+  "en": "Dev data path",
+  "pt-BR": "Caminho dos dados de dev"
+ },
+ {
+  "en": "Dev server running at last scan",
+  "pt-BR": "Servidor de dev rodando na última varredura"
+ },
+ {
+  "en": "Development data deleted",
+  "pt-BR": "Dados de desenvolvimento excluídos"
+ },
+ {
+  "en": "Development instances without a checkout",
+  "pt-BR": "Instâncias de desenvolvimento sem cópia local"
+ },
+ {
+  "en": "Development storage cleanup started in the background.",
+  "pt-BR": "Limpeza do armazenamento de desenvolvimento iniciada em segundo plano."
+ },
+ {
+  "en": "Diff",
+  "pt-BR": "Diff"
+ },
+ {
+  "en": "Diff too large to inline —",
+  "pt-BR": "Diff grande demais para exibir —"
+ },
+ {
+  "en": "Dirty",
+  "pt-BR": "Com alterações"
+ },
+ {
+  "en": "Discard",
+  "pt-BR": "Descartar"
+ },
+ {
+  "en": "Discard and open",
+  "pt-BR": "Descartar e abrir"
+ },
+ {
+  "en": "Discard draft",
+  "pt-BR": "Descartar rascunho"
+ },
+ {
+  "en": "Discard your edits and load the latest saved file",
+  "pt-BR": "Descartar suas edições e carregar o último arquivo salvo"
+ },
+ {
+  "en": "Disk space:",
+  "pt-BR": "Espaço em disco:"
+ },
+ {
+  "en": "Disk version loaded.",
+  "pt-BR": "Versão do disco carregada."
+ },
+ {
+  "en": "Dispatch",
+  "pt-BR": ""
+ },
+ {
+  "en": "Dispatch a task to an agent preset and it will show up here while it runs.",
+  "pt-BR": "Envie uma tarefa para uma predefinição de agente e ela aparece aqui enquanto roda."
+ },
+ {
+  "en": "Dispatch target",
+  "pt-BR": "Destino de envio"
+ },
+ {
+  "en": "Dispatch with preset",
+  "pt-BR": "Enviar com predefinição"
+ },
+ {
+  "en": "Dispatching…",
+  "pt-BR": "Enviando…"
+ },
+ {
+  "en": "Docs",
+  "pt-BR": "Documentos"
+ },
+ {
+  "en": "Document",
+  "pt-BR": "Documento"
+ },
+ {
+  "en": "Document actions",
+  "pt-BR": "Ações do documento"
+ },
+ {
+  "en": "Document content",
+  "pt-BR": "Conteúdo do documento"
+ },
+ {
+  "en": "Document copied",
+  "pt-BR": "Documento copiado"
+ },
+ {
+  "en": "Document metadata",
+  "pt-BR": "Metadados do documento"
+ },
+ {
+  "en": "Dotenv files with multiline quoted values cannot be reconciled safely.",
+  "pt-BR": "Arquivos dotenv com valores entre aspas em várias linhas não podem ser conciliados com segurança."
+ },
+ {
+  "en": "Download Tailscale",
+  "pt-BR": "Baixar Tailscale"
+ },
+ {
+  "en": "Draft",
+  "pt-BR": "Rascunho"
+ },
+ {
+  "en": "Draft saved",
+  "pt-BR": "Rascunho salvo"
+ },
+ {
+  "en": "Drafts",
+  "pt-BR": "Rascunhos"
+ },
+ {
+  "en": "Due date",
+  "pt-BR": "Prazo"
+ },
+ {
+  "en": "Each project's labels, keyed by project id. Unknown projects have no labels.",
+  "pt-BR": "As etiquetas de cada projeto, por id de projeto. Projetos desconhecidos não têm etiquetas."
+ },
+ {
+  "en": "Edit dispatch target",
+  "pt-BR": "Editar destino de envio"
+ },
+ {
+  "en": "Edit files in BB with the Monaco editor instead of the read-only preview.",
+  "pt-BR": "Edite arquivos no BB com o editor Monaco em vez da prévia somente leitura."
+ },
+ {
+  "en": "Edit labels",
+  "pt-BR": "Editar etiquetas"
+ },
+ {
+  "en": "Edit preset",
+  "pt-BR": "Editar predefinição"
+ },
+ {
+  "en": "Edit title",
+  "pt-BR": "Editar título"
+ },
+ {
+  "en": "Empty",
+  "pt-BR": "Vazio"
+ },
+ {
+  "en": "Empty projects",
+  "pt-BR": "Projetos vazios"
+ },
+ {
+  "en": "Empty repo",
+  "pt-BR": "Repositório vazio"
+ },
+ {
+  "en": "Ended",
+  "pt-BR": "Encerrado"
+ },
+ {
+  "en": "Enjoying bb?",
+  "pt-BR": "Curtindo o bb?"
+ },
+ {
+  "en": "Environment actions",
+  "pt-BR": "Ações do ambiente"
+ },
+ {
+  "en": "Environment ids whose rows are collapsed.",
+  "pt-BR": "IDs dos ambientes cujas linhas estão recolhidas."
+ },
+ {
+  "en": "Environment name",
+  "pt-BR": "Nome do ambiente"
+ },
+ {
+  "en": "Environments",
+  "pt-BR": "Ambientes"
+ },
+ {
+  "en": "Environments & Cloud",
+  "pt-BR": "Ambientes e nuvem"
+ },
+ {
+  "en": "Every linked thread is archived",
+  "pt-BR": "Todas as conversas vinculadas estão arquivadas"
+ },
+ {
+  "en": "Every secret must be a non-empty single-line value no larger than 16 KiB.",
+  "pt-BR": "Cada segredo deve ser um valor não vazio de uma linha, com no máximo 16 KiB."
+ },
+ {
+  "en": "Every task matching the filters, unpaged, for views that show a whole project or filter.",
+  "pt-BR": "Todas as tarefas que correspondem aos filtros, sem paginação, para visualizações que mostram um projeto ou filtro inteiro."
+ },
+ {
+  "en": "Execution environment",
+  "pt-BR": "Ambiente de execução"
+ },
+ {
+  "en": "Exercise and inspect bb plugin API surfaces during development.",
+  "pt-BR": "Exercitar e inspecionar as superfícies da API de plugins do bb durante o desenvolvimento."
+ },
+ {
+  "en": "Existing worktree",
+  "pt-BR": "Worktree existente"
+ },
+ {
+  "en": "Existing worktree:",
+  "pt-BR": "Worktree existente:"
+ },
+ {
+  "en": "Expand browser preview",
+  "pt-BR": "Expandir prévia do navegador"
+ },
+ {
+  "en": "Extra instructions prepended to dispatched threads",
+  "pt-BR": "Instruções extras adicionadas antes das conversas enviadas"
+ },
+ {
+  "en": "Failed to clear Goal.",
+  "pt-BR": "Falha ao limpar o objetivo."
+ },
+ {
+  "en": "Failed to create section.",
+  "pt-BR": "Falha ao criar a seção."
+ },
+ {
+  "en": "Failed to load",
+  "pt-BR": "Falha ao carregar"
+ },
+ {
+  "en": "Failed to load PDF:",
+  "pt-BR": "Falha ao carregar o PDF:"
+ },
+ {
+  "en": "Failed to load Tailscale status:",
+  "pt-BR": "Falha ao carregar o status do Tailscale:"
+ },
+ {
+  "en": "Failed to load commands",
+  "pt-BR": "Falha ao carregar os comandos"
+ },
+ {
+  "en": "Failed to load suggestions",
+  "pt-BR": "Falha ao carregar as sugestões"
+ },
+ {
+  "en": "Failed to load the board:",
+  "pt-BR": "Falha ao carregar o quadro:"
+ }
+]

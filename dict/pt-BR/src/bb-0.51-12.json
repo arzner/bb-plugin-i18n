@@ -1,0 +1,282 @@
+[
+ {
+  "en": "inline-vis code blocks",
+  "pt-BR": "Blocos de código inline-vis"
+ },
+ {
+  "en": "Open thread 1",
+  "pt-BR": "Abrir conversa 1"
+ },
+ {
+  "en": "Open visible sidebar thread 1.",
+  "pt-BR": "Abrir a conversa visível 1 da barra lateral."
+ },
+ {
+  "en": "Open thread 2",
+  "pt-BR": "Abrir conversa 2"
+ },
+ {
+  "en": "Open visible sidebar thread 2.",
+  "pt-BR": "Abrir a conversa visível 2 da barra lateral."
+ },
+ {
+  "en": "Open thread 3",
+  "pt-BR": "Abrir conversa 3"
+ },
+ {
+  "en": "Open visible sidebar thread 3.",
+  "pt-BR": "Abrir a conversa visível 3 da barra lateral."
+ },
+ {
+  "en": "Open thread 4",
+  "pt-BR": "Abrir conversa 4"
+ },
+ {
+  "en": "Open visible sidebar thread 4.",
+  "pt-BR": "Abrir a conversa visível 4 da barra lateral."
+ },
+ {
+  "en": "Open thread 5",
+  "pt-BR": "Abrir conversa 5"
+ },
+ {
+  "en": "Open visible sidebar thread 5.",
+  "pt-BR": "Abrir a conversa visível 5 da barra lateral."
+ },
+ {
+  "en": "Open thread 6",
+  "pt-BR": "Abrir conversa 6"
+ },
+ {
+  "en": "Open visible sidebar thread 6.",
+  "pt-BR": "Abrir a conversa visível 6 da barra lateral."
+ },
+ {
+  "en": "Open thread 7",
+  "pt-BR": "Abrir conversa 7"
+ },
+ {
+  "en": "Open visible sidebar thread 7.",
+  "pt-BR": "Abrir a conversa visível 7 da barra lateral."
+ },
+ {
+  "en": "Open thread 8",
+  "pt-BR": "Abrir conversa 8"
+ },
+ {
+  "en": "Open visible sidebar thread 8.",
+  "pt-BR": "Abrir a conversa visível 8 da barra lateral."
+ },
+ {
+  "en": "Open thread 9",
+  "pt-BR": "Abrir conversa 9"
+ },
+ {
+  "en": "Open visible sidebar thread 9.",
+  "pt-BR": "Abrir a conversa visível 9 da barra lateral."
+ },
+ {
+  "en": "Focus chat pane 1",
+  "pt-BR": "Focar painel de chat 1"
+ },
+ {
+  "en": "Focus chat pane 1 in reading order.",
+  "pt-BR": "Foca o painel de chat 1 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 2",
+  "pt-BR": "Focar painel de chat 2"
+ },
+ {
+  "en": "Focus chat pane 2 in reading order.",
+  "pt-BR": "Foca o painel de chat 2 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 3",
+  "pt-BR": "Focar painel de chat 3"
+ },
+ {
+  "en": "Focus chat pane 3 in reading order.",
+  "pt-BR": "Foca o painel de chat 3 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 4",
+  "pt-BR": "Focar painel de chat 4"
+ },
+ {
+  "en": "Focus chat pane 4 in reading order.",
+  "pt-BR": "Foca o painel de chat 4 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 5",
+  "pt-BR": "Focar painel de chat 5"
+ },
+ {
+  "en": "Focus chat pane 5 in reading order.",
+  "pt-BR": "Foca o painel de chat 5 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 6",
+  "pt-BR": "Focar painel de chat 6"
+ },
+ {
+  "en": "Focus chat pane 6 in reading order.",
+  "pt-BR": "Foca o painel de chat 6 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 7",
+  "pt-BR": "Focar painel de chat 7"
+ },
+ {
+  "en": "Focus chat pane 7 in reading order.",
+  "pt-BR": "Foca o painel de chat 7 na ordem de leitura."
+ },
+ {
+  "en": "Focus chat pane 8",
+  "pt-BR": "Focar painel de chat 8"
+ },
+ {
+  "en": "Focus chat pane 8 in reading order.",
+  "pt-BR": "Foca o painel de chat 8 na ordem de leitura."
+ },
+ {
+  "en": "Choose answer 1",
+  "pt-BR": "Escolher resposta 1"
+ },
+ {
+  "en": "Choose visible answer 1 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 1 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 2",
+  "pt-BR": "Escolher resposta 2"
+ },
+ {
+  "en": "Choose visible answer 2 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 2 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 3",
+  "pt-BR": "Escolher resposta 3"
+ },
+ {
+  "en": "Choose visible answer 3 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 3 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 4",
+  "pt-BR": "Escolher resposta 4"
+ },
+ {
+  "en": "Choose visible answer 4 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 4 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 5",
+  "pt-BR": "Escolher resposta 5"
+ },
+ {
+  "en": "Choose visible answer 5 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 5 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 6",
+  "pt-BR": "Escolher resposta 6"
+ },
+ {
+  "en": "Choose visible answer 6 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 6 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 7",
+  "pt-BR": "Escolher resposta 7"
+ },
+ {
+  "en": "Choose visible answer 7 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 7 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 8",
+  "pt-BR": "Escolher resposta 8"
+ },
+ {
+  "en": "Choose visible answer 8 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 8 quando o bb faz uma pergunta."
+ },
+ {
+  "en": "Choose answer 9",
+  "pt-BR": "Escolher resposta 9"
+ },
+ {
+  "en": "Choose visible answer 9 when bb asks a question.",
+  "pt-BR": "Escolher a resposta visível 9 quando o bb faz uma pergunta."
+ },
+ {
+  "en": ".pdf files",
+  "pt-BR": "Arquivos .pdf"
+ },
+ {
+  "en": "30 minutes",
+  "pt-BR": "30 minutos"
+ },
+ {
+  "en": "Collect untranslated strings",
+  "pt-BR": "Coletar strings não traduzidas"
+ },
+ {
+  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+  "pt-BR": "Guardar os rótulos da interface que o dicionário do idioma atual ainda não conhece. Execute `bb i18n missing` para vê-los."
+ },
+ {
+  "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+  "pt-BR": "Tradução dos rótulos da interface do bb. Troca na hora, sem recarregar a janela."
+ },
+ {
+  "en": "Guided",
+  "pt-BR": "Guiado"
+ },
+ {
+  "en": "One page",
+  "pt-BR": "Uma página"
+ },
+ {
+  "en": "A persistent second-model reviewer for bb coding threads.",
+  "pt-BR": "Um revisor persistente com um segundo modelo para conversas de código do bb."
+ },
+ {
+  "en": "Calm, configurable sounds for AI turns and attention events.",
+  "pt-BR": "Sons calmos e configuráveis para turnos de IA e eventos que pedem atenção."
+ },
+ {
+  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
+  "pt-BR": "As principais conversas que precisam de você na página inicial: erros, respostas pendentes, turnos concluídos não lidos."
+ },
+ {
+  "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
+  "pt-BR": "Gerencie trabalho agendado do bb em projetos e pastas. As automações rodam tarefas recorrentes ou únicas sem prompt manual."
+ },
+ {
+  "en": "New automation",
+  "pt-BR": "Nova automação"
+ },
+ {
+  "en": "No automations installed.",
+  "pt-BR": "Nenhuma automação instalada."
+ },
+ {
+  "en": "Uncommitted",
+  "pt-BR": "Sem commit"
+ },
+ {
+  "en": "Run `codex` on the machine to sign in.",
+  "pt-BR": "Execute `codex` na máquina para entrar."
+ },
+ {
+  "en": "Run `claude` on the machine to sign in.",
+  "pt-BR": "Execute `claude` na máquina para entrar."
+ },
+ {
+  "en": "Sign in to your bb account to use bb connect",
+  "pt-BR": "Entre na sua conta bb para usar o bb connect"
+ }
+]

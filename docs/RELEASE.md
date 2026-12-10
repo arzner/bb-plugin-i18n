@@ -48,6 +48,7 @@ npm run strings -- --version X.Y.Z --todo zh-CN --out "$WORK/todo-zh-CN.json"
 npm run strings -- --version X.Y.Z --todo ja --out "$WORK/todo-ja.json"
 npm run strings -- --version X.Y.Z --todo uk --out "$WORK/todo-uk.json"
 npm run strings -- --version X.Y.Z --todo es --out "$WORK/todo-es.json"
+npm run strings -- --version X.Y.Z --todo pt-BR --out "$WORK/todo-pt-BR.json"
 ```
 
 ## 2. Translate
@@ -69,10 +70,11 @@ npm run strings -- --version X.Y.Z --todo es --out "$WORK/todo-es.json"
   full-width punctuation, a space between Japanese and Latin text;
   Ukrainian: informal «ти» or impersonal, 2019 spelling «проєкт»,
   apostrophe ’; Spanish: informal «tú» or impersonal, neutral international
-  Spanish, opening ¿ and ¡). A new term that recurs goes into the
+  Spanish, opening ¿ and ¡; Brazilian Portuguese: «você» or impersonal, the
+  Brazilian word where Brazil and Portugal differ, “” quotes). A new term that recurs goes into the
   glossary in the same pull request.
 - Keep labels short: buttons, tabs and table keys have little room. German
-  runs about 30 % longer than English, Spanish about 20–30 %; prefer the
+  runs about 30 % longer than English, Spanish and Portuguese about 20–30 %; prefer the
   shorter of two correct words.
 - A string that changed its English text but keeps its meaning: translate the
   new key; the old pair stays.
@@ -173,7 +175,7 @@ bb marketplace picks the tag up.
 
 ## 5. Pull request
 
-1. Commit with a message like `bb X.Y.Z: translations for ru, de, zh-CN, ja, uk and es`. No AI
+1. Commit with a message like `bb X.Y.Z: translations for ru, de, zh-CN, ja, uk, es and pt-BR`. No AI
    attribution anywhere: no `Co-Authored-By`, no "Generated with" lines.
 2. `git push -u origin release/bb-X.Y.Z` and open the pull request against
    `main`. Body:

@@ -3650,6 +3650,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Use bb from your phone": "スマートフォンで bb を使う",
   "Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。",
   "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。",
+  "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.": "bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。",
   "Use folder & continue": "フォルダーを使って続行",
   "Use the repository's default branch": "リポジトリのデフォルトブランチを使う",
   "Use the repository’s default branch": "リポジトリのデフォルトブランチを使う",

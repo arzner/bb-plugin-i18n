@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to edit the message",
+  "pt-BR": "Falha ao editar a mensagem"
+ },
+ {
+  "en": "Failed to edit the message.",
+  "pt-BR": "Falha ao editar a mensagem."
+ },
+ {
+  "en": "Failed to exit Plan mode.",
+  "pt-BR": "Falha ao sair do modo Plano."
+ },
+ {
+  "en": "Failed to fork thread.",
+  "pt-BR": "Falha ao fazer fork da conversa."
+ },
+ {
+  "en": "Failed to group queued messages",
+  "pt-BR": "Falha ao agrupar as mensagens na fila"
+ },
+ {
+  "en": "Failed to group queued messages.",
+  "pt-BR": "Falha ao agrupar as mensagens na fila."
+ },
+ {
+  "en": "Failed to install the bb CLI skills.",
+  "pt-BR": "Falha ao instalar as habilidades da CLI do bb."
+ },
+ {
+  "en": "Failed to load HTML preview.",
+  "pt-BR": "Falha ao carregar a prévia HTML."
+ },
+ {
+  "en": "Failed to load details.",
+  "pt-BR": "Falha ao carregar os detalhes."
+ },
+ {
+  "en": "Failed to load diff",
+  "pt-BR": "Falha ao carregar o diff"
+ },
+ {
+  "en": "Failed to load file",
+  "pt-BR": "Falha ao carregar o arquivo"
+ },
+ {
+  "en": "Failed to load message",
+  "pt-BR": "Falha ao carregar a mensagem"
+ },
+ {
+  "en": "Failed to load models",
+  "pt-BR": "Falha ao carregar os modelos"
+ },
+ {
+  "en": "Failed to load projects.",
+  "pt-BR": "Falha ao carregar os projetos."
+ },
+ {
+  "en": "Failed to load subagent activity.",
+  "pt-BR": "Falha ao carregar a atividade do subagente."
+ },
+ {
+  "en": "Failed to load terminals.",
+  "pt-BR": "Falha ao carregar os terminais."
+ },
+ {
+  "en": "Failed to load thread storage",
+  "pt-BR": "Falha ao carregar o armazenamento da conversa"
+ },
+ {
+  "en": "Failed to load thread.",
+  "pt-BR": "Falha ao carregar a conversa."
+ },
+ {
+  "en": "Failed to load timeline",
+  "pt-BR": "Falha ao carregar o histórico"
+ },
+ {
+  "en": "Failed to load turn details.",
+  "pt-BR": "Falha ao carregar os detalhes do turno."
+ },
+ {
+  "en": "Failed to load turn summary details.",
+  "pt-BR": "Falha ao carregar os detalhes do resumo do turno."
+ },
+ {
+  "en": "Failed to mark thread read",
+  "pt-BR": "Falha ao marcar a conversa como lida"
+ },
+ {
+  "en": "Failed to mark thread read.",
+  "pt-BR": "Falha ao marcar a conversa como lida."
+ },
+ {
+  "en": "Failed to mark thread unread",
+  "pt-BR": "Falha ao marcar a conversa como não lida"
+ },
+ {
+  "en": "Failed to mark thread unread.",
+  "pt-BR": "Falha ao marcar a conversa como não lida."
+ },
+ {
+  "en": "Failed to mark threads read",
+  "pt-BR": "Falha ao marcar as conversas como lidas"
+ },
+ {
+  "en": "Failed to mark threads unread",
+  "pt-BR": "Falha ao marcar as conversas como não lidas"
+ },
+ {
+  "en": "Failed to open file externally",
+  "pt-BR": "Falha ao abrir o arquivo externamente"
+ },
+ {
+  "en": "Failed to open file locally",
+  "pt-BR": "Falha ao abrir o arquivo localmente"
+ },
+ {
+  "en": "Failed to open terminal",
+  "pt-BR": "Falha ao abrir o terminal"
+ },
+ {
+  "en": "Failed to pin thread.",
+  "pt-BR": "Falha ao fixar a conversa."
+ },
+ {
+  "en": "Failed to pin threads.",
+  "pt-BR": "Falha ao fixar as conversas."
+ },
+ {
+  "en": "Failed to queue message",
+  "pt-BR": "Falha ao pôr a mensagem na fila"
+ },
+ {
+  "en": "Failed to regenerate title.",
+  "pt-BR": "Falha ao gerar o título de novo."
+ },
+ {
+  "en": "Failed to reload plugin",
+  "pt-BR": "Falha ao recarregar o plugin"
+ },
+ {
+  "en": "Failed to remove folder.",
+  "pt-BR": "Falha ao remover a pasta."
+ },
+ {
+  "en": "Failed to remove project.",
+  "pt-BR": "Falha ao remover o projeto."
+ },
+ {
+  "en": "Failed to remove source.",
+  "pt-BR": "Falha ao remover a origem."
+ },
+ {
+  "en": "Failed to rename terminal.",
+  "pt-BR": "Falha ao renomear o terminal."
+ },
+ {
+  "en": "Failed to rename thread.",
+  "pt-BR": "Falha ao renomear a conversa."
+ },
+ {
+  "en": "Failed to reorder project.",
+  "pt-BR": "Falha ao reordenar o projeto."
+ },
+ {
+  "en": "Failed to reorder queued message",
+  "pt-BR": "Falha ao reordenar a mensagem na fila"
+ },
+ {
+  "en": "Failed to reorder queued message.",
+  "pt-BR": "Falha ao reordenar a mensagem na fila."
+ },
+ {
+  "en": "Failed to resolve pending interaction",
+  "pt-BR": "Falha ao resolver a interação pendente"
+ },
+ {
+  "en": "Failed to resolve pending interaction.",
+  "pt-BR": "Falha ao resolver a interação pendente."
+ },
+ {
+  "en": "Failed to resolve plan review",
+  "pt-BR": "Falha ao resolver a revisão do plano"
+ },
+ {
+  "en": "Failed to restore archived threads",
+  "pt-BR": "Falha ao restaurar as conversas arquivadas"
+ },
+ {
+  "en": "Failed to restore workspace.",
+  "pt-BR": "Falha ao restaurar o espaço de trabalho."
+ },
+ {
+  "en": "Failed to send message",
+  "pt-BR": "Falha ao enviar a mensagem"
+ },
+ {
+  "en": "Failed to send message.",
+  "pt-BR": "Falha ao enviar a mensagem."
+ },
+ {
+  "en": "Failed to send queued message",
+  "pt-BR": "Falha ao enviar a mensagem na fila"
+ },
+ {
+  "en": "Failed to send queued message.",
+  "pt-BR": "Falha ao enviar a mensagem na fila."
+ },
+ {
+  "en": "Failed to start terminal.",
+  "pt-BR": "Falha ao iniciar o terminal."
+ },
+ {
+  "en": "Failed to start voice recording",
+  "pt-BR": "Falha ao iniciar a gravação de voz"
+ },
+ {
+  "en": "Failed to stop background task.",
+  "pt-BR": "Falha ao parar a tarefa em segundo plano."
+ },
+ {
+  "en": "Failed to stop thread",
+  "pt-BR": "Falha ao parar a conversa"
+ },
+ {
+  "en": "Failed to stop thread.",
+  "pt-BR": "Falha ao parar a conversa."
+ },
+ {
+  "en": "Failed to submit answer",
+  "pt-BR": "Falha ao enviar a resposta"
+ },
+ {
+  "en": "Failed to submit response",
+  "pt-BR": "Falha ao enviar a resposta"
+ },
+ {
+  "en": "Failed to turn off plugin safe mode",
+  "pt-BR": "Falha ao desativar o modo seguro de plugins"
+ },
+ {
+  "en": "Failed to turn on plugin safe mode",
+  "pt-BR": "Falha ao ativar o modo seguro de plugins"
+ },
+ {
+  "en": "Failed to unarchive thread.",
+  "pt-BR": "Falha ao desarquivar a conversa."
+ },
+ {
+  "en": "Failed to unarchive threads.",
+  "pt-BR": "Falha ao desarquivar as conversas."
+ },
+ {
+  "en": "Failed to unpin thread.",
+  "pt-BR": "Falha ao desafixar a conversa."
+ },
+ {
+  "en": "Failed to unpin threads.",
+  "pt-BR": "Falha ao desafixar as conversas."
+ },
+ {
+  "en": "Failed to update appearance.",
+  "pt-BR": "Falha ao atualizar a aparência."
+ },
+ {
+  "en": "Failed to update experiments.",
+  "pt-BR": "Falha ao atualizar os experimentos."
+ },
+ {
+  "en": "Failed to update general settings.",
+  "pt-BR": "Falha ao atualizar os ajustes gerais."
+ },
+ {
+  "en": "Failed to update keyboard shortcuts.",
+  "pt-BR": "Falha ao atualizar os atalhos de teclado."
+ },
+ {
+  "en": "Failed to update local source.",
+  "pt-BR": "Falha ao atualizar a origem local."
+ },
+ {
+  "en": "Failed to update merge base",
+  "pt-BR": "Falha ao atualizar a base de mesclagem"
+ },
+ {
+  "en": "Failed to update project.",
+  "pt-BR": "Falha ao atualizar o projeto."
+ },
+ {
+  "en": "Failed to update queued message",
+  "pt-BR": "Falha ao atualizar a mensagem na fila"
+ },
+ {
+  "en": "Failed to update queued message.",
+  "pt-BR": "Falha ao atualizar a mensagem na fila."
+ },
+ {
+  "en": "Failed to update thread.",
+  "pt-BR": "Falha ao atualizar a conversa."
+ },
+ {
+  "en": "Failed to upload attachment.",
+  "pt-BR": "Falha ao enviar o anexo."
+ },
+ {
+  "en": "Failed workflow:",
+  "pt-BR": "Fluxo de trabalho com falha:"
+ },
+ {
+  "en": "Failed · try again",
+  "pt-BR": "Falhou · tente de novo"
+ },
+ {
+  "en": "Faster large threads and a long list of fixes",
+  "pt-BR": "Conversas grandes mais rápidas e uma longa lista de correções"
+ },
+ {
+  "en": "Faster loading, lighter live updates, and a long list of fixes",
+  "pt-BR": "Carregamento mais rápido, atualizações ao vivo mais leves e uma longa lista de correções"
+ },
+ {
+  "en": "Favicon color",
+  "pt-BR": "Cor do favicon"
+ },
+ {
+  "en": "Fetched:",
+  "pt-BR": "Obtido:"
+ },
+ {
+  "en": "Fetching:",
+  "pt-BR": "Obtendo:"
+ },
+ {
+  "en": "Fewer models",
+  "pt-BR": "Menos modelos"
+ },
+ {
+  "en": "Fewest first",
+  "pt-BR": "Menos primeiro"
+ },
+ {
+  "en": "File",
+  "pt-BR": "Arquivo"
+ },
+ {
+  "en": "File Editor, quick palette, and agent providers",
+  "pt-BR": "Editor de arquivos, paleta rápida e provedores de agentes"
+ },
+ {
+  "en": "File Manager",
+  "pt-BR": "Gerenciador de arquivos"
+ },
+ {
+  "en": "File actions",
+  "pt-BR": "Ações do arquivo"
+ },
+ {
+  "en": "File attachment",
+  "pt-BR": "Arquivo anexado"
+ },
+ {
+  "en": "File changes pending approval",
+  "pt-BR": "Alterações de arquivos aguardando aprovação"
+ },
+ {
+  "en": "File default",
+  "pt-BR": "Padrão do arquivo"
+ },
+ {
+  "en": "File diffs in threads, the diff panel, and plugin views.",
+  "pt-BR": "Diffs de arquivos nas conversas, no painel de diff e nas visualizações de plugins."
+ },
+ {
+  "en": "File name copied",
+  "pt-BR": "Nome do arquivo copiado"
+ },
+ {
+  "en": "File not found.",
+  "pt-BR": "Arquivo não encontrado."
+ },
+ {
+  "en": "File opener",
+  "pt-BR": "Abridor de arquivos"
+ },
+ {
+  "en": "File openers",
+  "pt-BR": "Abridores de arquivos"
+ },
+ {
+  "en": "File path copied",
+  "pt-BR": "Caminho do arquivo copiado"
+ },
+ {
+  "en": "File preferences",
+  "pt-BR": "Preferências de arquivos"
+ },
+ {
+  "en": "Files",
+  "pt-BR": "Arquivos"
+ },
+ {
+  "en": "Files marked Viewed for an environment and diff target.",
+  "pt-BR": "Arquivos marcados como Vistos para um ambiente e destino de diff."
+ },
+ {
+  "en": "Filter",
+  "pt-BR": "Filtrar"
+ },
+ {
+  "en": "Filter & sort",
+  "pt-BR": "Filtrar e ordenar"
+ },
+ {
+  "en": "Filter and sort",
+  "pt-BR": "Filtrar e ordenar"
+ },
+ {
+  "en": "Filter plugins by category",
+  "pt-BR": "Filtrar plugins por categoria"
+ },
+ {
+  "en": "Filters",
+  "pt-BR": "Filtros"
+ },
+ {
+  "en": "Filters: All",
+  "pt-BR": "Filtros: Todos"
+ },
+ {
+  "en": "Find and restore archived threads from across your projects.",
+  "pt-BR": "Encontre e restaure conversas arquivadas de todos os seus projetos."
+ },
+ {
+  "en": "Find in page",
+  "pt-BR": "Buscar na página"
+ },
+ {
+  "en": "Find in terminal",
+  "pt-BR": "Buscar no terminal"
+ },
+ {
+  "en": "Find in window",
+  "pt-BR": "Buscar na janela"
+ },
+ {
+  "en": "Find, identify, organize, or archive threads.",
+  "pt-BR": "Encontrar, identificar, organizar ou arquivar conversas."
+ },
+ {
+  "en": "Finish voice input first.",
+  "pt-BR": "Termine a entrada de voz primeiro."
+ },
+ {
+  "en": "Finishing sign-in…",
+  "pt-BR": "Concluindo o login…"
+ },
+ {
+  "en": "Fit image to screen",
+  "pt-BR": "Ajustar imagem à tela"
+ },
+ {
+  "en": "Fix",
+  "pt-BR": "Corrigir"
+ },
+ {
+  "en": "Fix before moving",
+  "pt-BR": "Corrija antes de mudar"
+ },
+ {
+  "en": "Fix the plugin, then reload.",
+  "pt-BR": "Corrija o plugin e recarregue."
+ },
+ {
+  "en": "Fixes and improvements",
+  "pt-BR": "Correções e melhorias"
+ },
+ {
+  "en": "Focus chat pane down",
+  "pt-BR": "Focar painel de chat abaixo"
+ },
+ {
+  "en": "Focus chat pane left",
+  "pt-BR": "Focar painel de chat à esquerda"
+ },
+ {
+  "en": "Focus chat pane right",
+  "pt-BR": "Focar painel de chat à direita"
+ },
+ {
+  "en": "Focus chat pane up",
+  "pt-BR": "Focar painel de chat acima"
+ },
+ {
+  "en": "Focus composer",
+  "pt-BR": "Focar caixa de mensagem"
+ },
+ {
+  "en": "Focus location",
+  "pt-BR": "Focar endereço"
+ },
+ {
+  "en": "Focus next chat pane",
+  "pt-BR": "Focar próximo painel de chat"
+ },
+ {
+  "en": "Focus previous chat pane",
+  "pt-BR": "Focar painel de chat anterior"
+ },
+ {
+  "en": "Focus split",
+  "pt-BR": "Focar divisão"
+ },
+ {
+  "en": "Focus the active composer's input and move the caret to the end.",
+  "pt-BR": "Foca o campo da caixa de mensagem ativa e move o cursor para o fim."
+ },
+ {
+  "en": "Focus the chat pane above the current pane.",
+  "pt-BR": "Foca o painel de chat acima do atual."
+ },
+ {
+  "en": "Focus the chat pane below the current pane.",
+  "pt-BR": "Foca o painel de chat abaixo do atual."
+ },
+ {
+  "en": "Focus the chat pane to the left of the current pane.",
+  "pt-BR": "Foca o painel de chat à esquerda do atual."
+ },
+ {
+  "en": "Focus the chat pane to the right of the current pane.",
+  "pt-BR": "Foca o painel de chat à direita do atual."
+ },
+ {
+  "en": "Focus the embedded browser address bar.",
+  "pt-BR": "Foca a barra de endereço do navegador embutido."
+ },
+ {
+  "en": "Focus the next chat pane in reading order.",
+  "pt-BR": "Foca o próximo painel de chat na ordem de leitura."
+ },
+ {
+  "en": "Focus the next search, action, or recent item on the selected New tab page.",
+  "pt-BR": "Foca a próxima busca, ação ou item recente na página Nova aba selecionada."
+ },
+ {
+  "en": "Focus the previous chat pane in reading order.",
+  "pt-BR": "Foca o painel de chat anterior na ordem de leitura."
+ },
+ {
+  "en": "Focus the previous search, action, or recent item on the selected New tab page.",
+  "pt-BR": "Foca a busca, ação ou item recente anterior na página Nova aba selecionada."
+ },
+ {
+  "en": "Focus the search field on the Settings page.",
+  "pt-BR": "Foca o campo de busca na página de Ajustes."
+ },
+ {
+  "en": "Folder",
+  "pt-BR": "Pasta"
+ },
+ {
+  "en": "Folder name",
+  "pt-BR": "Nome da pasta"
+ },
+ {
+  "en": "Folder names can't contain slashes.",
+  "pt-BR": "Nomes de pasta não podem conter barras."
+ },
+ {
+  "en": "Folders",
+  "pt-BR": "Pastas"
+ },
+ {
+  "en": "Footer icons",
+  "pt-BR": "Ícones do rodapé"
+ },
+ {
+  "en": "Footnotes",
+  "pt-BR": "Notas de rodapé"
+ },
+ {
+  "en": "Force reload window",
+  "pt-BR": "Forçar recarga da janela"
+ },
+ {
+  "en": "Fork",
+  "pt-BR": "Fork"
+ },
+ {
+  "en": "Fork into new thread",
+  "pt-BR": "Fazer fork numa nova conversa"
+ },
+ {
+  "en": "Forked from",
+  "pt-BR": "Fork de"
+ },
+ {
+  "en": "Forks",
+  "pt-BR": "Forks"
+ },
+ {
+  "en": "Form values must contain only the requested fields and supported values.",
+  "pt-BR": "Os valores do formulário devem conter apenas os campos pedidos e valores suportados."
+ },
+ {
+  "en": "Forwarded to other machines using",
+  "pt-BR": "Encaminhado a outras máquinas usando"
+ },
+ {
+  "en": "Fresher models, cross-provider questions",
+  "pt-BR": "Modelos mais novos, perguntas entre provedores"
+ },
+ {
+  "en": "From",
+  "pt-BR": ""
+ },
+ {
+  "en": "Full",
+  "pt-BR": "Completo"
+ },
+ {
+  "en": "Full Access",
+  "pt-BR": "Acesso total"
+ },
+ {
+  "en": "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+  "pt-BR": "O Acesso Total ao Disco ainda está desativado. O macOS pode exigir que você feche e reabra o BB antes de a permissão valer."
+ },
+ {
+  "en": "Full Screen",
+  "pt-BR": "Tela cheia"
+ },
+ {
+  "en": "Full changelog",
+  "pt-BR": "Novidades completas"
+ },
+ {
+  "en": "General",
+  "pt-BR": "Geral"
+ },
+ {
+  "en": "General settings have not loaded yet.",
+  "pt-BR": "Os ajustes gerais ainda não foram carregados."
+ },
+ {
+  "en": "Generate a new command",
+  "pt-BR": "Gerar um novo comando"
+ },
+ {
+  "en": "Generated",
+  "pt-BR": "Gerado"
+ },
+ {
+  "en": "Generated image",
+  "pt-BR": "Imagem gerada"
+ },
+ {
+  "en": "Generating",
+  "pt-BR": "Gerando"
+ },
+ {
+  "en": "Generating image",
+  "pt-BR": "Gerando imagem"
+ },
+ {
+  "en": "Get a new command",
+  "pt-BR": "Obter um novo comando"
+ },
+ {
+  "en": "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.",
+  "pt-BR": "Receba novos experimentos ativados por padrão mais cedo e ajude a testar recursos antes de chegarem a todos. Desative quando quiser; os experimentos que você alternar mantêm sua escolha."
+ },
+ {
+  "en": "Git remote",
+  "pt-BR": "Remoto Git"
+ },
+ {
+  "en": "Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none.",
+  "pt-BR": "Repositórios Git de um ambiente: a pasta principal, as pastas extras e os repositórios encontrados dentro delas. Vazio quando não há nenhum."
+ },
+ {
+  "en": "Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base.",
+  "pt-BR": "Status Git do espaço de trabalho de cada ambiente, por id de ambiente. A comparação de branches usa a base de mesclagem do ambiente."
+ },
+ {
+  "en": "Git status of one environment's workspace, compared with mergeBaseBranch when given.",
+  "pt-BR": "Status Git do espaço de trabalho de um ambiente, comparado com mergeBaseBranch quando informado."
+ },
+ {
+  "en": "GitHub repository URL · npm:package[@version] · ./local/path",
+  "pt-BR": "URL de repositório do GitHub · npm:pacote[@versão] · ./caminho/local"
+ },
+ {
+  "en": "Give BB Full Disk Access in System Settings → Privacy & Security, then try again.",
+  "pt-BR": "Dê ao BB Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente de novo."
+ },
+ {
+  "en": "Global",
+  "pt-BR": "Global"
+ },
+ {
+  "en": "Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project.",
+  "pt-BR": "As variáveis globais ficam disponíveis para os processos gerenciados pelo BB em todas as máquinas conectadas. As variáveis do projeto as substituem no trabalho daquele projeto."
+ },
+ {
+  "en": "Go back",
+  "pt-BR": "Voltar"
+ },
+ {
+  "en": "Go back in this window's history.",
+  "pt-BR": "Voltar no histórico desta janela."
+ },
+ {
+  "en": "Go forward",
+  "pt-BR": "Avançar"
+ },
+ {
+  "en": "Go forward in this window's history.",
+  "pt-BR": "Avançar no histórico desta janela."
+ },
+ {
+  "en": "Go to parent folder",
+  "pt-BR": "Ir para a pasta superior"
+ },
+ {
+  "en": "Go to path",
+  "pt-BR": "Ir para o caminho"
+ },
+ {
+  "en": "Good to know",
+  "pt-BR": "Bom saber"
+ },
+ {
+  "en": "Google Play access is under review. For now, return here for updates.",
+  "pt-BR": "O acesso pelo Google Play está em análise. Por enquanto, volte aqui para atualizar."
+ },
+ {
+  "en": "Grant access…",
+  "pt-BR": "Conceder acesso…"
+ },
+ {
+  "en": "Green",
+  "pt-BR": "Verde"
+ },
+ {
+  "en": "Group tab here",
+  "pt-BR": "Agrupar aba aqui"
+ },
+ {
+  "en": "HTML view mode",
+  "pt-BR": "Modo de exibição do HTML"
+ },
+ {
+  "en": "Hand off to a new thread",
+  "pt-BR": "Transferir para uma nova conversa"
+ },
+ {
+  "en": "Hand off to new thread",
+  "pt-BR": "Transferir para nova conversa"
+ },
+ {
+  "en": "Handoff to new thread",
+  "pt-BR": "Transferir para nova conversa"
+ },
+ {
+  "en": "Hide",
+  "pt-BR": "Ocultar"
+ },
+ {
+  "en": "Hide details",
+  "pt-BR": "Ocultar detalhes"
+ },
+ {
+  "en": "Hide footer",
+  "pt-BR": "Ocultar rodapé"
+ },
+ {
+  "en": "Hide from footer",
+  "pt-BR": "Ocultar do rodapé"
+ },
+ {
+  "en": "Hide machines",
+  "pt-BR": "Ocultar máquinas"
+ },
+ {
+  "en": "Hide notifications",
+  "pt-BR": "Ocultar notificações"
+ },
+ {
+  "en": "Hide right panel",
+  "pt-BR": "Ocultar painel direito"
+ },
+ {
+  "en": "Hide terminal",
+  "pt-BR": "Ocultar terminal"
+ },
+ {
+  "en": "Hide the custom models from config.json in every model picker, so a screen share does not show them.",
+  "pt-BR": "Ocultar os modelos personalizados do config.json em todos os seletores de modelo, para que um compartilhamento de tela não os mostre."
+ },
+ {
+  "en": "Hides the microphone.",
+  "pt-BR": "Oculta o microfone."
+ },
+ {
+  "en": "High",
+  "pt-BR": "Alto"
+ },
+ {
+  "en": "Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.",
+  "pt-BR": "Modo de permissão mais alto com que qualquer conversa na máquina selecionada pode rodar. Conversas que pedem mais são reduzidas a ele, e um provedor que não suporta nada tão baixo não pode rodar aqui."
+ },
+ {
+  "en": "Homepage section",
+  "pt-BR": "Seção da página inicial"
+ },
+ {
+  "en": "Host",
+  "pt-BR": "Host"
+ },
+ {
+  "en": "Host file preview target is incomplete",
+  "pt-BR": "O destino da prévia de arquivo do host está incompleto"
+ },
+ {
+  "en": "Host is offline",
+  "pt-BR": "O host está offline"
+ },
+ {
+  "en": "Host is offline.",
+  "pt-BR": "O host está offline."
+ },
+ {
+  "en": "Host is paused.",
+  "pt-BR": "O host está pausado."
+ },
+ {
+  "en": "Host offline",
+  "pt-BR": "Host offline"
+ },
+ {
+  "en": "Host paused",
+  "pt-BR": "Host pausado"
+ },
+ {
+  "en": "Host removed",
+  "pt-BR": "Host removido"
+ },
+ {
+  "en": "Host was removed.",
+  "pt-BR": "O host foi removido."
+ },
+ {
+  "en": "How devices reach this server",
+  "pt-BR": "Como os dispositivos alcançam este servidor"
+ },
+ {
+  "en": "How machines connect",
+  "pt-BR": "Como as máquinas se conectam"
+ },
+ {
+  "en": "I've quit it",
+  "pt-BR": "Já fechei"
+ },
+ {
+  "en": "I've turned it on",
+  "pt-BR": "Já ativei"
+ },
+ {
+  "en": "Ignored invalid realtime message",
+  "pt-BR": "Mensagem em tempo real inválida ignorada"
+ },
+ {
+  "en": "Image",
+  "pt-BR": "Imagem"
+ },
+ {
+  "en": "Image attachment",
+  "pt-BR": "Imagem anexada"
+ },
+ {
+  "en": "Image generation failed",
+  "pt-BR": "Falha ao gerar a imagem"
+ },
+ {
+  "en": "Image preview",
+  "pt-BR": "Prévia da imagem"
+ },
+ {
+  "en": "Image preview unavailable.",
+  "pt-BR": "Prévia da imagem indisponível."
+ },
+ {
+  "en": "Import",
+  "pt-BR": "Importar"
+ },
+ {
+  "en": "Import from .env",
+  "pt-BR": "Importar de .env"
+ },
+ {
+  "en": "Imported",
+  "pt-BR": "Importado"
+ },
+ {
+  "en": "Importing from this browser isn't possible on this platform.",
+  "pt-BR": "Não é possível importar deste navegador nesta plataforma."
+ },
+ {
+  "en": "Import…",
+  "pt-BR": "Importar…"
+ },
+ {
+  "en": "In 1 hour",
+  "pt-BR": "Em 1 hora"
+ },
+ {
+  "en": "In 10 minutes",
+  "pt-BR": "Em 10 minutos"
+ },
+ {
+  "en": "In 2 hours",
+  "pt-BR": "Em 2 horas"
+ },
+ {
+  "en": "In 30 minutes",
+  "pt-BR": "Em 30 minutos"
+ },
+ {
+  "en": "In 5 minutes",
+  "pt-BR": "Em 5 minutos"
+ },
+ {
+  "en": "In context",
+  "pt-BR": "No contexto"
+ },
+ {
+  "en": "In progress",
+  "pt-BR": "Em andamento"
+ },
+ {
+  "en": "Inbox",
+  "pt-BR": "Entrada"
+ },
+ {
+  "en": "Incident debug",
+  "pt-BR": "Depuração de incidentes"
+ },
+ {
+  "en": "Included",
+  "pt-BR": "Incluído"
+ },
+ {
+  "en": "Included in plugin",
+  "pt-BR": "Incluído no plugin"
+ },
+ {
+  "en": "Included plugins cannot be uninstalled.",
+  "pt-BR": "Plugins incluídos não podem ser desinstalados."
+ },
+ {
+  "en": "Included with",
+  "pt-BR": "Incluído com"
+ },
+ {
+  "en": "Included with BB",
+  "pt-BR": "Incluído com o BB"
+ },
+ {
+  "en": "Included with BB; disable this plugin instead.",
+  "pt-BR": "Incluído com o BB; desative este plugin em vez disso."
+ },
+ {
+  "en": "Incompatible",
+  "pt-BR": "Incompatível"
+ },
+ {
+  "en": "Info",
+  "pt-BR": "Info"
+ },
+ {
+  "en": "Inherited from",
+  "pt-BR": "Herdado de"
+ },
+ {
+  "en": "Input device",
+  "pt-BR": "Dispositivo de entrada"
+ },
+ {
+  "en": "Inspect or control the computers bb runs on.",
+  "pt-BR": "Inspecionar ou controlar os computadores onde o bb roda."
+ },
+ {
+  "en": "Install",
+  "pt-BR": "Instalar"
+ },
+ {
+  "en": "Install a compatible version.",
+  "pt-BR": "Instale uma versão compatível."
+ },
+ {
+  "en": "Install bb CLI skills",
+  "pt-BR": "Instalar habilidades da CLI do bb"
+ },
+ {
+  "en": "Install date unavailable",
+  "pt-BR": "Data de instalação indisponível"
+ },
+ {
+  "en": "Install from",
+  "pt-BR": "Instalar de"
+ },
+ {
+  "en": "Install from npm, a Git repository, or a local path.",
+  "pt-BR": "Instale do npm, de um repositório Git ou de um caminho local."
+ },
+ {
+  "en": "Install from source",
+  "pt-BR": "Instalar da origem"
+ },
+ {
+  "en": "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it.",
+  "pt-BR": "Instale a CLI do bb para usar fora do bb. Você pode controlar o bb de qualquer terminal, e agentes fora do bb também, como Claude Code ou Codex. As conversas no bb já a têm."
+ },
+ {
+  "en": "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI.",
+  "pt-BR": "Instale-as em ~/.agents/skills e ~/.claude/skills para que agentes fora do bb possam usar a CLI do bb."
+ },
+ {
+  "en": "Install this plugin, bundled with BB.",
+  "pt-BR": "Instalar este plugin, incluído com o BB."
+ },
+ {
+  "en": "Installed",
+  "pt-BR": "Instalado"
+ },
+ {
+  "en": "Installed plugins",
+  "pt-BR": "Plugins instalados"
+ },
+ {
+  "en": "Installed version unknown",
+  "pt-BR": "Versão instalada desconhecida"
+ },
+ {
+  "en": "Installed:",
+  "pt-BR": "Instalado:"
+ },
+ {
+  "en": "Installing",
+  "pt-BR": "Instalando"
+ },
+ {
+  "en": "Installing plugin…",
+  "pt-BR": "Instalando plugin…"
+ },
+ {
+  "en": "Installing…",
+  "pt-BR": "Instalando…"
+ },
+ {
+  "en": "Installs",
+  "pt-BR": "Instalações"
+ },
+ {
+  "en": "Installs itself when you're idle",
+  "pt-BR": "Instala-se sozinho quando você estiver ocioso"
+ },
+ {
+  "en": "Installs when bb restarts",
+  "pt-BR": "Instala quando o bb reiniciar"
+ },
+ {
+  "en": "IntelliJ IDEA",
+  "pt-BR": ""
+ },
+ {
+  "en": "Inter, sans-serif",
+  "pt-BR": ""
+ },
+ {
+  "en": "Interface",
+  "pt-BR": "Interface"
+ },
+ {
+  "en": "Interrupt (Control C)",
+  "pt-BR": "Interromper (Control C)"
+ },
+ {
+  "en": "Interrupted fetch:",
+  "pt-BR": "Obtenção interrompida:"
+ },
+ {
+  "en": "Interrupted image generation",
+  "pt-BR": "Geração de imagem interrompida"
+ },
+ {
+  "en": "Interrupted subagent:",
+  "pt-BR": "Subagente interrompido:"
+ },
+ {
+  "en": "Interrupted web search:",
+  "pt-BR": "Busca na web interrompida:"
+ },
+ {
+  "en": "Interrupted workflow:",
+  "pt-BR": "Fluxo de trabalho interrompido:"
+ },
+ {
+  "en": "Invalid custom theme name",
+  "pt-BR": "Nome de tema personalizado inválido"
+ },
+ {
+  "en": "Invalid diff target",
+  "pt-BR": "Destino de diff inválido"
+ },
+ {
+  "en": "Invalid git branch name",
+  "pt-BR": "Nome de branch Git inválido"
+ },
+ {
+  "en": "Invalid parent directory.",
+  "pt-BR": "Diretório superior inválido."
+ },
+ {
+  "en": "Invalid root directory.",
+  "pt-BR": "Diretório raiz inválido."
+ },
+ {
+  "en": "Invalid source. Check the marketplace listing.",
+  "pt-BR": "Origem inválida. Verifique a listagem no marketplace."
+ },
+ {
+  "en": "It may have been removed by an edit or hidden by a context clear.",
+  "pt-BR": "Pode ter sido removido por uma edição ou ocultado por uma limpeza de contexto."
+ },
+ {
+  "en": "It may include breaking changes, so bb won’t install it until you review it.",
+  "pt-BR": "Pode incluir mudanças incompatíveis, então o bb não vai instalá-la até você revisar."
+ },
+ {
+  "en": "It was opened in bb on a different computer.",
+  "pt-BR": "Foi aberta no bb em outro computador."
+ },
+ {
+  "en": "It's saved in its composer so you can retry.",
+  "pt-BR": "Ela fica salva na caixa de mensagem para você tentar de novo."
+ },
+ {
+  "en": "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+  "pt-BR": "O catálogo e os ícones em cache são excluídos. Os plugins instalados a partir dele continuam rodando como instalações diretas e seguem procurando atualizações na origem registrada."
+ },
+ {
+  "en": "Join Discord",
+  "pt-BR": "Entrar no Discord"
+ },
+ {
+  "en": "Join iOS TestFlight",
+  "pt-BR": "Entrar no TestFlight do iOS"
+ },
+ {
+  "en": "Join the server for support, feedback, and announcements.",
+  "pt-BR": "Entre no servidor para suporte, feedback e anúncios."
+ },
+ {
+  "en": "July 14, 2026",
+  "pt-BR": "14 de julho de 2026"
+ },
+ {
+  "en": "July 17, 2026",
+  "pt-BR": "17 de julho de 2026"
+ },
+ {
+  "en": "July 21, 2026",
+  "pt-BR": "21 de julho de 2026"
+ },
+ {
+  "en": "July 28, 2026",
+  "pt-BR": "28 de julho de 2026"
+ },
+ {
+  "en": "July 9, 2026",
+  "pt-BR": "9 de julho de 2026"
+ },
+ {
+  "en": "Kanban board",
+  "pt-BR": "Quadro Kanban"
+ },
+ {
+  "en": "Keep at least one filter selected",
+  "pt-BR": "Mantenha pelo menos um filtro selecionado"
+ },
+ {
+  "en": "Keep full history",
+  "pt-BR": "Manter histórico completo"
+ },
+ {
+  "en": "Keep history",
+  "pt-BR": "Manter histórico"
+ },
+ {
+  "en": "Keep planning",
+  "pt-BR": "Continuar planejando"
+ },
+ {
+  "en": "Keep using",
+  "pt-BR": "Continuar usando"
+ },
+ {
+  "en": "Keep waiting",
+  "pt-BR": "Continuar esperando"
+ },
+ {
+  "en": "Keyboard",
+  "pt-BR": "Teclado"
+ },
+ {
+  "en": "Keyboard shortcuts",
+  "pt-BR": "Atalhos de teclado"
+ },
+ {
+  "en": "Know when work finished, failed, or needs attention.",
+  "pt-BR": "Saiba quando o trabalho terminou, falhou ou precisa de atenção."
+ },
+ {
+  "en": "Label",
+  "pt-BR": "Rótulo"
+ },
+ {
+  "en": "Last active",
+  "pt-BR": "Ativo por último"
+ },
+ {
+  "en": "Last update failed",
+  "pt-BR": "A última atualização falhou"
+ },
+ {
+  "en": "Latest unknown",
+  "pt-BR": "Mais recente desconhecida"
+ },
+ {
+  "en": "Launch video",
+  "pt-BR": "Vídeo de lançamento"
+ },
+ {
+  "en": "Light",
+  "pt-BR": "Claro"
+ },
+ {
+  "en": "Link copied",
+  "pt-BR": "Link copiado"
+ },
+ {
+  "en": "Link target",
+  "pt-BR": "Destino do link"
+ },
+ {
+  "en": "Links",
+  "pt-BR": "Links"
+ },
+ {
+  "en": "List files",
+  "pt-BR": "Listar arquivos"
+ },
+ {
+  "en": "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
+  "pt-BR": "Listar plugins com atualizações na página Atualizações, atualizá-los um a um ou todos de uma vez e contá-los no selo de atualizações da barra lateral."
+ },
+ {
+  "en": "Listed",
+  "pt-BR": ""
+ },
+ {
+  "en": "Listed by",
+  "pt-BR": "Listado por"
+ },
+ {
+  "en": "Listening",
+  "pt-BR": "Ouvindo"
+ },
+ {
+  "en": "Listing",
+  "pt-BR": "Listando"
+ },
+ {
+  "en": "Live dashboard",
+  "pt-BR": "Painel ao vivo"
+ },
+ {
+  "en": "Live microphone preview",
+  "pt-BR": "Prévia ao vivo do microfone"
+ },
+ {
+  "en": "Live preview",
+  "pt-BR": "Prévia ao vivo"
+ },
+ {
+  "en": "Load diff",
+  "pt-BR": "Carregar diff"
+ },
+ {
+  "en": "Load earlier activity",
+  "pt-BR": "Carregar atividade anterior"
+ },
+ {
+  "en": "Load full file",
+  "pt-BR": "Carregar arquivo completo"
+ },
+ {
+  "en": "Load microphones",
+  "pt-BR": "Carregar microfones"
+ },
+ {
+  "en": "Load more",
+  "pt-BR": "Carregar mais"
+ },
+ {
+  "en": "Load older messages",
+  "pt-BR": "Carregar mensagens anteriores"
+ },
+ {
+  "en": "Loaded when needed. Excluded from current usage.",
+  "pt-BR": "Carregado quando necessário. Fora do uso atual."
+ },
+ {
+  "en": "Loading",
+  "pt-BR": "Carregando"
+ },
+ {
+  "en": "Loading archived threads…",
+  "pt-BR": "Carregando conversas arquivadas…"
+ },
+ {
+  "en": "Loading author",
+  "pt-BR": "Carregando autor"
+ },
+ {
+  "en": "Loading branches...",
+  "pt-BR": "Carregando branches..."
+ },
+ {
+  "en": "Loading branches…",
+  "pt-BR": "Carregando branches…"
+ },
+ {
+  "en": "Loading commands",
+  "pt-BR": "Carregando comandos"
+ },
+ {
+  "en": "Loading composer",
+  "pt-BR": "Carregando caixa de mensagem"
+ },
+ {
+  "en": "Loading connection settings…",
+  "pt-BR": "Carregando ajustes de conexão…"
+ },
+ {
+  "en": "Loading context…",
+  "pt-BR": "Carregando contexto…"
+ },
+ {
+  "en": "Loading conversation",
+  "pt-BR": "Carregando conversa"
+ },
+ {
+  "en": "Loading earlier activity...",
+  "pt-BR": "Carregando atividade anterior..."
+ },
+ {
+  "en": "Loading embedded HTML",
+  "pt-BR": "Carregando HTML embutido"
+ },
+ {
+  "en": "Loading environments",
+  "pt-BR": "Carregando ambientes"
+ },
+ {
+  "en": "Loading file preview",
+  "pt-BR": "Carregando prévia do arquivo"
+ },
+ {
+  "en": "Loading folders…",
+  "pt-BR": "Carregando pastas…"
+ },
+ {
+  "en": "Loading footer customization",
+  "pt-BR": "Carregando personalização do rodapé"
+ },
+ {
+  "en": "Loading image",
+  "pt-BR": "Carregando imagem"
+ },
+ {
+  "en": "Loading image…",
+  "pt-BR": "Carregando imagem…"
+ },
+ {
+  "en": "Loading latest messages…",
+  "pt-BR": "Carregando mensagens mais recentes…"
+ }
+]

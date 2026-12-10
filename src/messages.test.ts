@@ -15,6 +15,7 @@ describe("settings section title", () => {
     expect(sectionTitle("ja")).toBe("言語 · Language");
     expect(sectionTitle("uk")).toBe("Мова · Language");
     expect(sectionTitle("es")).toBe("Idioma · Language");
+    expect(sectionTitle("pt-BR")).toBe("Idioma · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -84,5 +85,27 @@ describe("Spanish messages", () => {
 
   it("opens questions with an inverted mark", () => {
     expect(es.confirmUpdate("0.8.0")).toBe("¿Actualizar a 0.8.0?");
+  });
+});
+
+describe("Brazilian Portuguese messages", () => {
+  const pt = messagesFor("pt-BR");
+
+  it("agrees nouns with the count, 0 and 1 singular as CLDR pt has it", () => {
+    expect(pt.dictionarySize(1)).toBe("1 string no dicionário");
+    expect(pt.dictionarySize(3900)).toBe("3900 strings no dicionário");
+    expect(pt.dictionarySize(0)).toBe("0 string no dicionário");
+    expect(pt.dictionarySize(1000000)).toBe("1000000 strings no dicionário");
+    expect(pt.translatedNow(1, 2)).toBe("traduzidos agora: 1 rótulo e 2 dicas");
+    expect(pt.cleared(5)).toBe("5 strings removidas");
+    expect(pt.cleared(1)).toBe("1 string removida");
+    expect(pt.copied(1)).toBe("1 string copiada como JSON");
+    expect(pt.missingSummary(3, 3)).toBe("3 strings, as mais frequentes primeiro");
+    expect(pt.missingSummary(50, 120)).toBe("As 50 mais frequentes de 120 strings");
+    expect(pt.ownInUse(1, "Português (Brasil)")).toBe("Em uso (Português (Brasil)): 1 entrada");
+  });
+
+  it("quotes with curly double quotes", () => {
+    expect(pt.problemLocale("xx")).toBe("“xx” não é um código de idioma como ru, de ou zh-CN.");
   });
 });

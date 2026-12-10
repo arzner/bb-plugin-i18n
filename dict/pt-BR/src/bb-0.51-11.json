@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "checks failing",
+  "pt-BR": "checagens falhando"
+ },
+ {
+  "en": "checks passing",
+  "pt-BR": "checagens passando"
+ },
+ {
+  "en": "checks running",
+  "pt-BR": "checagens rodando"
+ },
+ {
+  "en": "child thread",
+  "pt-BR": "conversa filha"
+ },
+ {
+  "en": "comma, separated",
+  "pt-BR": "separado, por vírgula"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "pt-BR": "ex.: Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "pt-BR": "ex.: Plugin de tarefas"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "pt-BR": "O getbb.app não conseguiu atender esse pedido agora. Tente de novo daqui a um minuto."
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "pt-BR": "O getbb.app esquece este bb. O acesso remoto e os serviços hospedados param até você entrar de novo."
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "pt-BR": "O getbb.app rejeitou o novo pareamento. Tente de novo."
+ },
+ {
+  "en": "none active",
+  "pt-BR": "nenhuma ativa"
+ },
+ {
+  "en": "not shown",
+  "pt-BR": "não mostrado"
+ },
+ {
+  "en": "notified the last responding agent",
+  "pt-BR": "notificou o último agente que respondeu"
+ },
+ {
+  "en": "project default base — leave empty",
+  "pt-BR": "base padrão do projeto — deixe vazio"
+ },
+ {
+  "en": "requested changes",
+  "pt-BR": "pediu alterações"
+ },
+ {
+  "en": "review requested",
+  "pt-BR": "revisão solicitada"
+ },
+ {
+  "en": "review required",
+  "pt-BR": "revisão obrigatória"
+ },
+ {
+  "en": "same environment",
+  "pt-BR": "mesmo ambiente"
+ },
+ {
+  "en": "same parent",
+  "pt-BR": "mesma mãe"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "pt-BR": "ver no GitHub ↗"
+ },
+ {
+  "en": "warm",
+  "pt-BR": "de reserva"
+ },
+ {
+  "en": "· attached",
+  "pt-BR": "· vinculada"
+ },
+ {
+  "en": "· forwards to",
+  "pt-BR": "· encaminha para"
+ },
+ {
+  "en": "· locked",
+  "pt-BR": "· bloqueado"
+ },
+ {
+  "en": "· prunable",
+  "pt-BR": "· removível"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "pt-BR": "— use o menu Abrir com da aba para escolher outro visualizador."
+ },
+ {
+  "en": "← Issues",
+  "pt-BR": "← Issues"
+ },
+ {
+  "en": "5 hour",
+  "pt-BR": "5 horas"
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "pt-BR": "Um limite segura os novos turnos na fila até uma conversa em execução ficar ociosa. O limite automático por host é uma conversa por processador disponível."
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "pt-BR": "Um projeto com worktrees prontos mantém esse número de worktrees em cada máquina com uma cópia local, na base padrão e com a configuração concluída, para que uma nova conversa de worktree na base padrão comece sem esperar o git ou o script de configuração. Uma máquina pode manter uma quantidade própria em vez da do projeto."
+ },
+ {
+  "en": "Account Pooler",
+  "pt-BR": ""
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "pt-BR": "Chamadas de agentes permitidas numa execução de fluxo de trabalho (1-1000)."
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "pt-BR": "Chamadas de agentes que um fluxo de trabalho pode rodar ao mesmo tempo (1-64)."
+ },
+ {
+  "en": "Agent finished",
+  "pt-BR": "Agente concluído"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "pt-BR": "Permitir que o Claude Code leia e grave sua memória automática nativa nas conversas do bb."
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "pt-BR": "Permitir que o Codex recupere memórias existentes e gere novas memórias a partir das conversas do bb."
+ },
+ {
+  "en": "Approvals in Full Access",
+  "pt-BR": "Aprovações no Acesso total"
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "pt-BR": "Dias no arquivo antes de mover para o armazenamento frio, ou nunca"
+ },
+ {
+  "en": "Asked a question",
+  "pt-BR": "Fez uma pergunta"
+ },
+ {
+  "en": "Asking a question",
+  "pt-BR": "Fazendo uma pergunta"
+ },
+ {
+  "en": "BB CLI skill",
+  "pt-BR": "Habilidade da CLI do BB"
+ },
+ {
+  "en": "Background agent finished",
+  "pt-BR": "Agente em segundo plano concluído"
+ },
+ {
+  "en": "Background command finished",
+  "pt-BR": "Comando em segundo plano concluído"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "pt-BR": "Trazer de volta para o bb uma conversa do armazenamento frio"
+ },
+ {
+  "en": "Browser annotations",
+  "pt-BR": "Anotações do navegador"
+ },
+ {
+  "en": "Child thread notifications",
+  "pt-BR": "Notificações de conversas filhas"
+ },
+ {
+  "en": "Claude API key",
+  "pt-BR": "Chave de API do Claude"
+ },
+ {
+  "en": "Claude Artifacts",
+  "pt-BR": ""
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "pt-BR": "Ajuste do Claude Artifacts alterado"
+ },
+ {
+  "en": "Claude Code",
+  "pt-BR": ""
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "pt-BR": "Ajuste de contexto de 1M do Claude Code alterado"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "pt-BR": "O Claude Code não conseguiu ler o uso do plano desta conta."
+ },
+ {
+  "en": "Claude Code memory",
+  "pt-BR": "Memória do Claude Code"
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "pt-BR": "Permissões do Claude Code alteradas"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "pt-BR": "Sandbox do Claude Code"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "pt-BR": "Ajuste de subagentes do Claude Code alterado"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "pt-BR": "Pastas graváveis do Claude Code alteradas"
+ },
+ {
+  "en": "Claude account",
+  "pt-BR": "Conta Claude"
+ },
+ {
+  "en": "Claude in Chrome",
+  "pt-BR": ""
+ },
+ {
+  "en": "Closed agent",
+  "pt-BR": "Agente fechado"
+ },
+ {
+  "en": "Closing agent",
+  "pt-BR": "Fechando agente"
+ },
+ {
+  "en": "Code expired, start again.",
+  "pt-BR": "O código expirou, comece de novo."
+ },
+ {
+  "en": "Codex",
+  "pt-BR": ""
+ },
+ {
+  "en": "Codex account",
+  "pt-BR": "Conta Codex"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "pt-BR": "Não foi possível salvar a conta Codex. Comece de novo."
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "pt-BR": "A autorização do Codex retornou uma resposta inválida. Comece de novo."
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "pt-BR": "A autorização do Codex foi recusada. Comece de novo."
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "pt-BR": "O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura."
+ },
+ {
+  "en": "Codex memory",
+  "pt-BR": "Memória do Codex"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "pt-BR": "O roteamento do provedor Codex mudou; o histórico da conversa foi preservado."
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "pt-BR": "A troca de token do Codex retornou uma resposta inválida. Comece de novo."
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "pt-BR": "Lista de \"owner/repo\" separada por vírgulas para acompanhar além dos repositórios encontrados nos projetos do BB."
+ },
+ {
+  "en": "Command descriptions",
+  "pt-BR": "Descrições dos comandos"
+ },
+ {
+  "en": "Compacted context",
+  "pt-BR": "Contexto compactado"
+ },
+ {
+  "en": "Compacting context",
+  "pt-BR": "Compactando contexto"
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "pt-BR": "Execuções simultâneas de fluxos de trabalho em todo o plugin (1-32)."
+ },
+ {
+  "en": "Context compaction failed",
+  "pt-BR": "Falha ao compactar o contexto"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "pt-BR": "Compactação do contexto interrompida"
+ },
+ {
+  "en": "Context compaction skipped",
+  "pt-BR": "Compactação do contexto ignorada"
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "pt-BR": "Criar um diretório pessoal sem projeto."
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "pt-BR": "Criar um sandbox na sua conta Modal."
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "pt-BR": "Criar um worktree Git isolado para as suas alterações."
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "pt-BR": "Criar e alterar plugins do BB e extensões do SDK."
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "pt-BR": "Criar e melhorar habilidades do BB."
+ },
+ {
+  "en": "Created task",
+  "pt-BR": "Tarefa criada"
+ },
+ {
+  "en": "Creating task",
+  "pt-BR": "Criando tarefa"
+ },
+ {
+  "en": "Custom agents",
+  "pt-BR": "Agentes personalizados"
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "pt-BR": "Dias para guardar os dados de fluxos de trabalho concluídos (1-3650)."
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "pt-BR": "Os sandboxes de depuração são efêmeros: rodam a imagem salva por 30 minutos e não levam segredos da máquina."
+ },
+ {
+  "en": "Default BB project",
+  "pt-BR": "Projeto padrão do BB"
+ },
+ {
+  "en": "Default notifications",
+  "pt-BR": "Notificações padrão"
+ },
+ {
+  "en": "Deleted file",
+  "pt-BR": "Arquivo excluído"
+ },
+ {
+  "en": "Deleted files",
+  "pt-BR": "Arquivos excluídos"
+ },
+ {
+  "en": "Deleting file",
+  "pt-BR": "Excluindo arquivo"
+ },
+ {
+  "en": "Deleting files",
+  "pt-BR": "Excluindo arquivos"
+ },
+ {
+  "en": "Desktop notifications",
+  "pt-BR": "Notificações no desktop"
+ },
+ {
+  "en": "Disable 1M context",
+  "pt-BR": "Desativar contexto de 1M"
+ },
+ {
+  "en": "Disable Workflow tool",
+  "pt-BR": "Desativar a ferramenta Workflow"
+ },
+ {
+  "en": "Disable provider subagents",
+  "pt-BR": "Desativar subagentes do provedor"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "pt-BR": "Desativar a janela de contexto de 1M de tokens nas conversas do Claude Code. Vale no próximo turno."
+ },
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "pt-BR": "Não agendar uma nova tentativa por limite de assinatura quando a redefinição estiver mais longe que isto."
+ },
+ {
+  "en": "Edited file",
+  "pt-BR": "Arquivo editado"
+ },
+ {
+  "en": "Edited files",
+  "pt-BR": "Arquivos editados"
+ },
+ {
+  "en": "Edited notebook",
+  "pt-BR": "Notebook editado"
+ },
+ {
+  "en": "Editing file",
+  "pt-BR": "Editando arquivo"
+ },
+ {
+  "en": "Editing files",
+  "pt-BR": "Editando arquivos"
+ },
+ {
+  "en": "Editing notebook",
+  "pt-BR": "Editando notebook"
+ },
+ {
+  "en": "Enable bundled skills",
+  "pt-BR": "Ativar habilidades incluídas"
+ },
+ {
+  "en": "Entered plan mode",
+  "pt-BR": "Entrou no modo plano"
+ },
+ {
+  "en": "Entered worktree",
+  "pt-BR": "Entrou no worktree"
+ },
+ {
+  "en": "Entering plan mode",
+  "pt-BR": "Entrando no modo plano"
+ },
+ {
+  "en": "Entering worktree",
+  "pt-BR": "Entrando no worktree"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "pt-BR": "Os ajustes de execução mudaram; a sessão do Claude foi refeita para aplicá-los."
+ },
+ {
+  "en": "Expo push relay URL",
+  "pt-BR": "URL do relay de push do Expo"
+ },
+ {
+  "en": "Extra repositories",
+  "pt-BR": "Repositórios extras"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "pt-BR": "Esforço muito alto mais orquestração permanente de fluxos de trabalho."
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "pt-BR": "Falhar um fluxo de trabalho após esta duração total em milissegundos (60000-604800000)."
+ },
+ {
+  "en": "Fast",
+  "pt-BR": "Rápido"
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "pt-BR": "Respostas mais rápidas nos modelos Opus suportados, a um custo maior por token."
+ },
+ {
+  "en": "Fetched",
+  "pt-BR": "Obtido"
+ },
+ {
+  "en": "Fetched page",
+  "pt-BR": "Página obtida"
+ },
+ {
+  "en": "Fetching",
+  "pt-BR": "Obtendo"
+ },
+ {
+  "en": "Fetching page",
+  "pt-BR": "Obtendo página"
+ },
+ {
+  "en": "Finding files",
+  "pt-BR": "Procurando arquivos"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "pt-BR": "Para conversas filhas que você não definiu. O nível de uma conversa também limita as filhas dela."
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "pt-BR": "Para conversas que você não definiu. Só quando precisa de resposta ignora turnos concluídos."
+ },
+ {
+  "en": "Found files",
+  "pt-BR": "Arquivos encontrados"
+ },
+ {
+  "en": "GitHub issues",
+  "pt-BR": "Issues do GitHub"
+ },
+ {
+  "en": "GitHub pull requests",
+  "pt-BR": "Pull requests do GitHub"
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "pt-BR": "Dê ao Claude Code as ferramentas Artifact para ler, publicar e editar artifacts do claude.ai. O Claude pode publicar páginas privadas no claude.ai sem perguntar. Precisa de login no claude.ai no host. Vale no próximo turno."
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "pt-BR": "Dê aos agentes instruções e contexto extras para tarefas neste host do bb."
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "pt-BR": "Hibernar após inatividade (minutos)"
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "pt-BR": "Ocultar a ferramenta Workflow nativa do Claude Code nas conversas do bb."
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "pt-BR": "Ocultar as ferramentas de subagentes nativas do Claude Code para que os agentes usem o bb para delegar. Mudanças reiniciam o Claude antes do próximo turno, preservando a conversa."
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "pt-BR": "Quanto tempo um cartão de pergunta fica aberto aguardando sua resposta."
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "pt-BR": "Inspecionar e gerenciar o BB pela CLI."
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "pt-BR": "Instale o Tailscale na máquina deste servidor para acessar o bb pela sua tailnet"
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "pt-BR": "O Manter acordado impede que cada host macOS ou Windows selecionado entre em repouso por inatividade enquanto o bb roda."
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "pt-BR": "Manter este bb acessível no endereço getbb.app enquanto estiver logado na sua conta bb. Desativar mantém a conta logada."
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "pt-BR": "Manter worktrees prontos para novas conversas"
+ },
+ {
+  "en": "Launched subagent",
+  "pt-BR": "Subagente iniciado"
+ },
+ {
+  "en": "Launching subagent",
+  "pt-BR": "Iniciando subagente"
+ },
+ {
+  "en": "Leaving worktree",
+  "pt-BR": "Saindo do worktree"
+ },
+ {
+  "en": "Left worktree",
+  "pt-BR": "Saiu do worktree"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "pt-BR": "Listar um plugin do BB no marketplace público."
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "pt-BR": "Listar as conversas depois deste ID de conversa, o último da página anterior"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "pt-BR": "Listar as conversas no armazenamento frio, mais novas primeiro"
+ },
+ {
+  "en": "Listed agents",
+  "pt-BR": "Agentes listados"
+ },
+ {
+  "en": "Listed directory",
+  "pt-BR": "Diretório listado"
+ },
+ {
+  "en": "Listed tasks",
+  "pt-BR": "Tarefas listadas"
+ },
+ {
+  "en": "Listing agents",
+  "pt-BR": "Listando agentes"
+ },
+ {
+  "en": "Listing directory",
+  "pt-BR": "Listando diretório"
+ },
+ {
+  "en": "Listing tasks",
+  "pt-BR": "Listando tarefas"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "pt-BR": "Lista os agentes do registro do Agent Client Protocol e os adiciona ao bb como provedores. Os agentes adicionados rodam via npx ou uvx na máquina que hospeda a conversa."
+ },
+ {
+  "en": "Loaded skill",
+  "pt-BR": "Habilidade carregada"
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "pt-BR": "A sessão de login não foi encontrada. Comece de novo."
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "pt-BR": "Máquina cuja cópia local definir, com o id que `bb host list` mostra; opcional quando o projeto tem uma só cópia local"
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "pt-BR": "Disponibilizar aos agentes as habilidades do BB guide selecionadas."
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "pt-BR": "Esforço máximo mais delegação automática de tarefas."
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "pt-BR": "Tamanho máximo em UTF-8 de uma notificação de conclusão (1024-262144)."
+ },
+ {
+  "en": "Maximum active runs",
+  "pt-BR": "Máximo de execuções ativas"
+ },
+ {
+  "en": "Maximum agent calls",
+  "pt-BR": "Máximo de chamadas de agentes"
+ },
+ {
+  "en": "Maximum automatic wait",
+  "pt-BR": "Espera automática máxima"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "pt-BR": "Máximo de bytes por notificação"
+ },
+ {
+  "en": "Messaged agent",
+  "pt-BR": "Mensagem enviada ao agente"
+ },
+ {
+  "en": "Messaging agent",
+  "pt-BR": "Enviando mensagem ao agente"
+ },
+ {
+  "en": "Method not allowed.",
+  "pt-BR": "Método não permitido."
+ },
+ {
+  "en": "Mobile notifications",
+  "pt-BR": "Notificações no celular"
+ },
+ {
+  "en": "Modal app name",
+  "pt-BR": "Nome do app Modal"
+ },
+ {
+  "en": "Modal token id",
+  "pt-BR": "ID do token Modal"
+ },
+ {
+  "en": "Modal token secret",
+  "pt-BR": "Segredo do token Modal"
+ },
+ {
+  "en": "Monitored",
+  "pt-BR": "Monitorado"
+ },
+ {
+  "en": "Monitoring",
+  "pt-BR": "Monitorando"
+ },
+ {
+  "en": "Monthly",
+  "pt-BR": "Mensal"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "pt-BR": "Mover uma conversa arquivada para o armazenamento frio: gravá-la num arquivo e removê-la do banco de dados do bb"
+ },
+ {
+  "en": "Moved file",
+  "pt-BR": "Arquivo movido"
+ },
+ {
+  "en": "Moving file",
+  "pt-BR": "Movendo arquivo"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "pt-BR": "Notificar primeiro o dispositivo que você está usando"
+ },
+ {
+  "en": "Only this project ID",
+  "pt-BR": "Só este ID de projeto"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "pt-BR": "Só conversas cujo título contém este texto"
+ },
+ {
+  "en": "Other",
+  "pt-BR": "Outro"
+ },
+ {
+  "en": "Outside of sandbox",
+  "pt-BR": "Fora do sandbox"
+ },
+ {
+  "en": "Pay as you go",
+  "pt-BR": "Pagamento por uso"
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "pt-BR": "Concorrência de agentes por execução"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "pt-BR": "Excluir permanentemente uma conversa do armazenamento frio"
+ },
+ {
+  "en": "Plan usage",
+  "pt-BR": "Uso do plano"
+ },
+ {
+  "en": "Plugin authoring skill",
+  "pt-BR": "Habilidade de criação de plugins"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "pt-BR": "Habilidade de publicação de plugins"
+ },
+ {
+  "en": "Presented plan",
+  "pt-BR": "Plano apresentado"
+ },
+ {
+  "en": "Presenting plan",
+  "pt-BR": "Apresentando plano"
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "pt-BR": "Impedir que o Codex inicie subagentes nativos para que os agentes usem o bb para delegar."
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "pt-BR": "Id do projeto, como `bb project list` mostra"
+ },
+ {
+  "en": "Provider error",
+  "pt-BR": "Erro do provedor"
+ },
+ {
+  "en": "Provider overloaded",
+  "pt-BR": "Provedor sobrecarregado"
+ },
+ {
+  "en": "Provider unavailable",
+  "pt-BR": "Provedor indisponível"
+ },
+ {
+  "en": "Proxied",
+  "pt-BR": "Via proxy"
+ },
+ {
+  "en": "Question timeout",
+  "pt-BR": "Tempo limite da pergunta"
+ },
+ {
+  "en": "Ran JavaScript",
+  "pt-BR": "Executou JavaScript"
+ },
+ {
+  "en": "Ran command",
+  "pt-BR": "Comando executado"
+ },
+ {
+  "en": "Ran skill",
+  "pt-BR": "Habilidade executada"
+ },
+ {
+  "en": "Rate limited",
+  "pt-BR": "Limite atingido"
+ },
+ {
+  "en": "Read file",
+  "pt-BR": "Arquivo lido"
+ },
+ {
+  "en": "Read shell output",
+  "pt-BR": "Saída do shell lida"
+ },
+ {
+  "en": "Read task",
+  "pt-BR": "Tarefa lida"
+ },
+ {
+  "en": "Read task output",
+  "pt-BR": "Saída da tarefa lida"
+ },
+ {
+  "en": "Read todos",
+  "pt-BR": "Tarefas pendentes lidas"
+ },
+ {
+  "en": "Reading file",
+  "pt-BR": "Lendo arquivo"
+ },
+ {
+  "en": "Reading shell output",
+  "pt-BR": "Lendo saída do shell"
+ },
+ {
+  "en": "Reading task",
+  "pt-BR": "Lendo tarefa"
+ },
+ {
+  "en": "Reading task output",
+  "pt-BR": "Lendo saída da tarefa"
+ },
+ {
+  "en": "Reading todos",
+  "pt-BR": "Lendo tarefas pendentes"
+ },
+ {
+  "en": "Remote access",
+  "pt-BR": "Acesso remoto"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "pt-BR": "Remover o mapeamento do Tailscale Serve criado pelo bb"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "pt-BR": "Permissões do macOS solicitadas"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "pt-BR": "Solicitando permissões do macOS"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "pt-BR": "Sessão JavaScript redefinida"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "pt-BR": "Redefinindo sessão JavaScript"
+ },
+ {
+  "en": "Responded",
+  "pt-BR": "Respondeu"
+ },
+ {
+  "en": "Responding",
+  "pt-BR": "Respondendo"
+ },
+ {
+  "en": "Resumed agent",
+  "pt-BR": "Agente retomado"
+ },
+ {
+  "en": "Resuming agent",
+  "pt-BR": "Retomando agente"
+ },
+ {
+  "en": "Retention (days)",
+  "pt-BR": "Retenção (dias)"
+ },
+ {
+  "en": "Retention days",
+  "pt-BR": "Dias de retenção"
+ },
+ {
+  "en": "Returned structured output",
+  "pt-BR": "Saída estruturada retornada"
+ },
+ {
+  "en": "Returned structured result",
+  "pt-BR": "Resultado estruturado retornado"
+ },
+ {
+  "en": "Returning structured output",
+  "pt-BR": "Retornando saída estruturada"
+ },
+ {
+  "en": "Returning structured result",
+  "pt-BR": "Retornando resultado estruturado"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "pt-BR": "Roteado pelo hub do Account Pooler"
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "pt-BR": "Rodar comandos Bash no sandbox do Claude Code nos modos Aceitar edições e Aprove por mim. Desative para usar as aprovações de comandos e os ajustes de sandbox do próprio Claude Code."
+ },
+ {
+  "en": "Running JavaScript",
+  "pt-BR": "Executando JavaScript"
+ },
+ {
+  "en": "Running agent",
+  "pt-BR": "Executando agente"
+ },
+ {
+  "en": "Running background agent",
+  "pt-BR": "Executando agente em segundo plano"
+ },
+ {
+  "en": "Running background command",
+  "pt-BR": "Executando comando em segundo plano"
+ },
+ {
+  "en": "Running command",
+  "pt-BR": "Executando comando"
+ },
+ {
+  "en": "Running skill",
+  "pt-BR": "Executando habilidade"
+ },
+ {
+  "en": "Running subagent",
+  "pt-BR": "Executando subagente"
+ },
+ {
+  "en": "Running tool",
+  "pt-BR": "Executando ferramenta"
+ },
+ {
+  "en": "Running workflow",
+  "pt-BR": "Executando fluxo de trabalho"
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "pt-BR": "Roda o git na máquina do ambiente. Marque arquivos como Vistos do mesmo jeito que a aba Diff."
+ },
+ {
+  "en": "Scheduled wake-up",
+  "pt-BR": "Despertar agendado"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "pt-BR": "Agendando despertar"
+ },
+ {
+  "en": "Searched files",
+  "pt-BR": "Arquivos buscados"
+ },
+ {
+  "en": "Searched the web",
+  "pt-BR": "Buscou na web"
+ },
+ {
+  "en": "Searched tools",
+  "pt-BR": "Ferramentas buscadas"
+ },
+ {
+  "en": "Searching files",
+  "pt-BR": "Buscando arquivos"
+ },
+ {
+  "en": "Searching the web",
+  "pt-BR": "Buscando na web"
+ },
+ {
+  "en": "Searching tools",
+  "pt-BR": "Buscando ferramentas"
+ },
+ {
+  "en": "Send BB introduction",
+  "pt-BR": "Enviar introdução ao BB"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "pt-BR": "Enviar mensagens push para seus celulares e tablets registrados."
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "pt-BR": "Definir quantos worktrees prontos um projeto mantém"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "pt-BR": "Definir a quantidade só para a cópia local de uma máquina, com o id que `bb host list` mostra"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "pt-BR": "Configure o Tailscale Serve para o bb em Ajustes → Tailscale, ou execute bb tailscale setup"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "pt-BR": "Configurar o Tailscale Serve para este bb (porta 443, ou a porta do próprio bb quando a 443 estiver ocupada)"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "pt-BR": "Definir quais pastas de projeto recebem worktrees nos worktrees prontos de uma máquina"
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "pt-BR": "Mostrar os pedidos de aprovação do próprio Claude Code no Acesso total: regras permissions.ask, hooks PreToolUse que respondem ask e as checagens de segurança integradas do Claude Code. Desativado aprova todos os pedidos, então conversas sem supervisão nunca esperam. Vale no próximo turno."
+ },
+ {
+  "en": "Show Commit button",
+  "pt-BR": "Mostrar o botão Commit"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "pt-BR": "Mostrar Commit no cabeçalho da conversa e no menu de ações."
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "pt-BR": "Mostrar as alterações do Git acima da caixa de mensagem"
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "pt-BR": "Mostrar os arquivos alterados e a base de mesclagem acima da caixa de mensagem."
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "pt-BR": "Mostrar projetos que mantêm worktrees prontos"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "pt-BR": "Mostrar o pull request acima da caixa de mensagem"
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "pt-BR": "Mostrar notificações do sistema enquanto o bb está aberto num navegador. Cada navegador precisa de permissão de notificação."
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "pt-BR": "Mostrar notificações do sistema enquanto o app para desktop do bb está rodando."
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "pt-BR": "Mostrar o status do pull request, Marcar como pronto e mesclar acima da caixa de mensagem."
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "pt-BR": "Mostrar se o Tailscale Serve alcança este bb, e o endereço dele"
+ },
+ {
+  "en": "Skill creator skill",
+  "pt-BR": "Habilidade de criação de habilidades"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "pt-BR": "Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal."
+ },
+ {
+  "en": "Spawned agent",
+  "pt-BR": "Agente criado"
+ },
+ {
+  "en": "Spawning agent",
+  "pt-BR": "Criando agente"
+ },
+ {
+  "en": "Spend control",
+  "pt-BR": "Controle de gastos"
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "pt-BR": "Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host."
+ },
+ {
+  "en": "Started background command",
+  "pt-BR": "Comando em segundo plano iniciado"
+ },
+ {
+  "en": "Started workflow",
+  "pt-BR": "Fluxo de trabalho iniciado"
+ },
+ {
+  "en": "Starting background command",
+  "pt-BR": "Iniciando comando em segundo plano"
+ },
+ {
+  "en": "Starting workflow",
+  "pt-BR": "Iniciando fluxo de trabalho"
+ },
+ {
+  "en": "Stopped shell",
+  "pt-BR": "Shell parado"
+ },
+ {
+  "en": "Stopped task",
+  "pt-BR": "Tarefa parada"
+ },
+ {
+  "en": "Stopping shell",
+  "pt-BR": "Parando shell"
+ },
+ {
+  "en": "Stopping task",
+  "pt-BR": "Parando tarefa"
+ },
+ {
+  "en": "Subagent finished",
+  "pt-BR": "Subagente concluído"
+ },
+ {
+  "en": "Switched mode",
+  "pt-BR": "Modo trocado"
+ },
+ {
+  "en": "Switching mode",
+  "pt-BR": "Trocando de modo"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "pt-BR": "Contar aos agentes sobre o acesso remoto"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "pt-BR": "Contar aos agentes sobre a CLI do BB, as conversas e os links clicáveis. Vale para novas sessões de agentes."
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "pt-BR": "O agente ACP saiu enquanto a sessão dele era restaurada; a sessão foi restaurada antes de continuar."
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "pt-BR": "O endpoint do relay de push do Expo usado para entrega no celular."
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "pt-BR": "O app Modal em que os sandboxes são criados."
+ },
+ {
+  "en": "The app name must not be blank.",
+  "pt-BR": "O nome do app não pode ficar em branco."
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "pt-BR": "A conta atual do Account Pooler está temporariamente limitada."
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "pt-BR": "O token anterior continua funcionando por dez minutos. Os tokens nunca são exibidos."
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "pt-BR": "Os worktrees prontos do projeto numa máquina também recebem um worktree de cada pasta de projeto listada nessa máquina, com a configuração concluída, e só são entregues a novas conversas que ramificam exatamente essas pastas. As pastas são definidas por máquina porque a cópia local de cada máquina tem seus próprios caminhos. Não liste nenhuma para parar de ramificar pastas. Membros feitos com outras pastas são substituídos."
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "pt-BR": "O espaço de trabalho removido não tinha nenhuma branch ativa, então não há branch onde restaurá-lo."
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "pt-BR": "O worktree removido não tinha nenhuma branch ativa, então não há branch onde restaurá-lo."
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "pt-BR": "O texto é adicionado ao fim das instruções que o bb já dá a todos os agentes neste host."
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "pt-BR": "A metade ID de um token de API do Modal (modal token new grava um em ~/.modal.toml)."
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "pt-BR": "A metade secreta do mesmo token de API do Modal."
+ },
+ {
+  "en": "Thinking",
+  "pt-BR": "Pensando"
+ },
+ {
+  "en": "This file is not text",
+  "pt-BR": "Este arquivo não é texto"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "pt-BR": "Este formulário usa campos ou restrições que o BB não consegue exibir."
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "pt-BR": "Este link não é uma URL HTTP ou HTTPS válida, ou falta o identificador do pedido."
+ },
+ {
+  "en": "This side of the file is not available",
+  "pt-BR": "Este lado do arquivo não está disponível"
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "pt-BR": "Usar como título das linhas de comandos Bash a descrição curta do Claude em vez do próprio comando. Os pedidos de aprovação continuam mostrando o comando. Vale a partir da próxima mensagem de cada conversa; as linhas existentes mantêm os títulos."
+ },
+ {
+  "en": "Total run timeout",
+  "pt-BR": "Tempo limite total da execução"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "pt-BR": "Tempo limite total da execução (milissegundos)"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "pt-BR": "Os repositórios acompanhados vêm dos remotos do GitHub dos projetos vinculados mais o ajuste extraRepos."
+ },
+ {
+  "en": "Ultrafast",
+  "pt-BR": ""
+ },
+ {
+  "en": "Updated task",
+  "pt-BR": "Tarefa atualizada"
+ },
+ {
+  "en": "Updated todos",
+  "pt-BR": "Tarefas pendentes atualizadas"
+ },
+ {
+  "en": "Updating task",
+  "pt-BR": "Atualizando tarefa"
+ },
+ {
+  "en": "Updating todos",
+  "pt-BR": "Atualizando tarefas pendentes"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "pt-BR": "Não foi possível coletar o uso."
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "pt-BR": "Usar um endereço getbb.app privado."
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "pt-BR": "Usar o endereço privado da tailnet deste servidor (Tailscale Serve). As máquinas precisam estar na mesma tailnet."
+ },
+ {
+  "en": "Waited for agents",
+  "pt-BR": "Aguardou agentes"
+ },
+ {
+  "en": "Waiting for agents",
+  "pt-BR": "Aguardando agentes"
+ },
+ {
+  "en": "Web notifications",
+  "pt-BR": "Notificações na web"
+ },
+ {
+  "en": "Weekly",
+  "pt-BR": "Semanal"
+ },
+ {
+  "en": "Weekly limit",
+  "pt-BR": "Limite semanal"
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "pt-BR": "Quando você usar o BB remotamente, peça aos agentes que compartilhem servidores pelo Connect. Vale para novas sessões de agentes."
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "pt-BR": "Onde as conversas de agentes são criadas para repositórios que não estão vinculados a um projeto do BB."
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "pt-BR": "Enquanto este plugin está ativado, o bb serve um endpoint do Model Context Protocol. Apps remotos entram pela sua conta bb e o acessam no seu endereço bb connect; apps nesta máquina podem usar o endereço local diretamente."
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "pt-BR": "Enquanto você usa o bb num celular, num navegador ou no app para desktop, esse tipo de dispositivo é notificado na hora e os outros 90 segundos depois, só se a conversa ainda estiver não lida."
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "pt-BR": "Trabalhar numa cópia local do projeto nesta máquina."
+ },
+ {
+  "en": "Workflow finished",
+  "pt-BR": "Fluxo de trabalho concluído"
+ },
+ {
+  "en": "Writing file",
+  "pt-BR": "Gravando arquivo"
+ },
+ {
+  "en": "Writing files",
+  "pt-BR": "Gravando arquivos"
+ },
+ {
+  "en": "Writing plan",
+  "pt-BR": "Escrevendo plano"
+ },
+ {
+  "en": "Wrote file",
+  "pt-BR": "Arquivo gravado"
+ },
+ {
+  "en": "Wrote files",
+  "pt-BR": "Arquivos gravados"
+ },
+ {
+  "en": "Wrote plan",
+  "pt-BR": "Plano escrito"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "pt-BR": "O bb cloud escreve títulos de conversas e mensagens de commit e transcreve a entrada de voz para contas bb logadas. Vem ativado por padrão; desative com `bb ai off`. Escolha quais tarefas o usam com `bb settings ai-services set`."
+ },
+ {
+  "en": "bb notifications are working",
+  "pt-BR": "As notificações do bb estão funcionando"
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "pt-BR": "O grok usage mostrou uma resposta inesperada."
+ },
+ {
+  "en": "only the connect plugin can read the server credential",
+  "pt-BR": ""
+ },
+ {
+  "en": "the interaction failed",
+  "pt-BR": ""
+ },
+ {
+  "en": "the worktree has no commit",
+  "pt-BR": ""
+ },
+ {
+  "en": "Agent Annotations",
+  "pt-BR": "Anotações do agente"
+ },
+ {
+  "en": "Browser Automation",
+  "pt-BR": "Automação do navegador"
+ },
+ {
+  "en": "GitHub PR Status",
+  "pt-BR": "Status de PR no GitHub"
+ },
+ {
+  "en": "GitHub pull request status and actions for each environment's branch",
+  "pt-BR": "Status do pull request do GitHub e ações para a branch de cada ambiente"
+ },
+ {
+  "en": "Modal Sandbox [Experimental]",
+  "pt-BR": "Modal Sandbox [Experimental]"
+ },
+ {
+  "en": "PDF preview",
+  "pt-BR": "Prévia de PDF"
+ },
+ {
+  "en": "Plugin API Tester",
+  "pt-BR": "Testador da API de plugins"
+ },
+ {
+  "en": "Theme Preview",
+  "pt-BR": "Prévia do tema"
+ },
+ {
+  "en": "Disable Keep Awake",
+  "pt-BR": "Desativar Manter acordado"
+ },
+ {
+  "en": "Enable Keep Awake",
+  "pt-BR": "Ativar Manter acordado"
+ },
+ {
+  "en": "Show or replace the Keep Awake host selection",
+  "pt-BR": "Mostrar ou substituir a seleção de hosts do Manter acordado"
+ },
+ {
+  "en": "Show whether Keep Awake is enabled and which hosts it uses",
+  "pt-BR": "Mostrar se o Manter acordado está ativado e quais hosts ele usa"
+ },
+ {
+  "en": "Even with main",
+  "pt-BR": "Em dia com a main"
+ },
+ {
+  "en": "Provisioned thread",
+  "pt-BR": "Conversa provisionada"
+ }
+]

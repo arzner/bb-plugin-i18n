@@ -60,6 +60,19 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["eu-ES"], all)).toBeNull();
   });
 
+  it("serves Brazilian Portuguese to Brazilian tags only", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR"];
+    for (const tag of ["pt-BR", "pt_BR", "PT-br", "pt-Latn-BR", "pt-BR-u-nu-latn"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("pt-BR");
+    }
+    for (const tag of ["pt", "pt-PT", "pt-AO", "pt-MZ", "pt-Latn-PT", "pt-u-rg-brzzzz"]) {
+      expect(resolveLocale("auto", [tag, "de"], all), tag).toBe("de");
+    }
+    expect(resolveLocale("auto", ["pt-PT", "pt", "en"], all)).toBeNull();
+    expect(resolveLocale("auto", ["pt-BR", "pt", "en-US"], all)).toBe("pt-BR");
+    expect(resolveLocale("auto", ["en-US", "pt-BR"], all)).toBeNull();
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

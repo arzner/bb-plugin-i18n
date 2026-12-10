@@ -169,7 +169,8 @@ function defineUserDictionary(bb: BbPluginApi) {
   }
 }
 
-const TRANSLATE_USAGE = `bb i18n translate "<text>" [--locale ${REGISTRY.join("|")}] [--json]`;
+const LOCALE_CHOICES = REGISTRY.join("|");
+const TRANSLATE_USAGE = `bb i18n translate "<text>" [--locale ${LOCALE_CHOICES}] [--json]`;
 
 interface TranslateArgs {
   readonly text: string;
@@ -421,7 +422,7 @@ export default async function plugin(bb: BbPluginApi) {
       if (active === undefined) {
         return {
           exitCode: 1,
-          stderr: `no bb window has reported its language yet; pass --locale ${REGISTRY.join("|")}\n`,
+          stderr: `no bb window has reported its language yet; pass --locale ${LOCALE_CHOICES}\n`,
         };
       }
       // English has no dictionary: every string is "no entry".
@@ -448,12 +449,12 @@ export default async function plugin(bb: BbPluginApi) {
       {
         name: "missing",
         summary: "The most frequent untranslated strings",
-        usage: "bb i18n missing [--locale ru|de|zh-CN|ja|uk|es] [--limit N] [--json]",
+        usage: `bb i18n missing [--locale ${LOCALE_CHOICES}] [--limit N] [--json]`,
       },
       {
         name: "clear",
         summary: "Clear the collected strings",
-        usage: "bb i18n clear [--locale ru|de|zh-CN|ja|uk|es]",
+        usage: `bb i18n clear [--locale ${LOCALE_CHOICES}]`,
       },
       {
         name: "translate",

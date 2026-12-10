@@ -168,6 +168,30 @@ describe("templates from live thread screens", () => {
       "Collapse 1 child thread": "Contraer 1 hilo hijo",
       "Collapse 3 child threads": "Contraer 3 hilos hijo",
     },
+    "pt-BR": {
+      "1 file": "1 arquivo",
+      "2 files": "2 arquivos",
+      "0 threads": "0 conversa",
+      "21 threads": "21 conversas",
+      "1 tool": "1 ferramenta",
+      "5 commands": "5 comandos",
+      "11h ago": "há 11 h",
+      "1d ago": "há 1 d",
+      "Import 2 projects": "Importar 2 projetos",
+      "Import 1 project": "Importar 1 projeto",
+      "Delete 3 threads?": "Excluir 3 conversas?",
+      "Delete 3 threads": "Excluir 3 conversas",
+      "Delete 1 thread": "Excluir 1 conversa",
+      "Installed on 2 of 5 machines": "Instalado em 2 de 5 máquinas",
+      "Installed on 1 of 1 machines": "Instalado em 1 de 1 máquina",
+      "1000000 threads": "1000000 conversas",
+      "Ran 1 tool": "1 ferramenta executada",
+      "Ran 4 tools": "4 ferramentas executadas",
+      "Collapse 1 child thread": "Recolher 1 conversa filha",
+      "Collapse 3 child threads": "Recolher 3 conversas filhas",
+      "Collapse frontend threads": "Recolher conversas de frontend",
+      "Expand 1 threads": "Expandir conversas de 1",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {
@@ -189,6 +213,7 @@ describe("exact keys over templates", () => {
     ja: "このページの内容",
     uk: "На цій сторінці",
     es: "En esta página",
+    "pt-BR": "Nesta página",
   };
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates "On this page" in ${locale}`, () => {
@@ -210,6 +235,7 @@ describe("delete dialog for one thread", () => {
     ja: { "Delete thread?": "スレッドを削除しますか？", "Delete thread": "スレッドを削除" },
     uk: { "Delete thread?": "Видалити тред?", "Delete thread": "Видалити тред" },
     es: { "Delete thread?": "¿Eliminar hilo?", "Delete thread": "Eliminar hilo" },
+    "pt-BR": { "Delete thread?": "Excluir conversa?", "Delete thread": "Excluir conversa" },
   };
   for (const [locale, labels] of Object.entries(expected)) {
     it(`translates the title and the button in ${locale}`, () => {
