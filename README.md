@@ -709,8 +709,8 @@ section.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
   bb shows it without a link, a description or the plugin's page around it,
-  the name is translated: the row of the install confirmation dialog and
-  the notice after an install, for two.
+  the name is translated: the row of the install confirmation dialog, the
+  notice after an install and the banner of plugins that are not running.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.
