@@ -187,9 +187,10 @@ the name stays as bb wrote it, in every language:
 | Name | Where (bb 0.51) | DOM anchor |
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
+| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification, with its hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in a toast's description |
 | a section's name | the section's header in the sidebar | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]` |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
-| a branch's name | the branch under a thread's composer | `button[data-promptbox-hide-branch-compact]` |
+| a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -202,7 +203,8 @@ places either, so its own threads' English titles are not "strings left".
 Only a marker that holds nothing but the name is used. bb's own labels next
 to a name are translated as before: the section header's buttons, bb's
 groups "Pinned" and "Threads", "detached HEAD" under the composer, "No
-project" in the picker, and the Personal project, which bb names itself.
+project" in the picker, the branch picker's actions ("New branch",
+"Checkout"), and the Personal project, which bb names itself.
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 
@@ -1066,9 +1068,12 @@ section.
   checkout"), the project and branch rows of a thread's Info panel, the
   project in the command palette's thread details (one element with the
   time), the branch in the new-thread composer's branch button and the
-  branch picker's "Current:" row (the picker's rows also hold its actions,
-  "New branch" and "Checkout"), an environment's name (bb shows its own
-  fallback names in the same place), an automation's name (shared list and
-  page elements), a machine's name in the sidebar organized by machine, and
-  the parent or fork link above a child thread's composer. Common branch
-  names (`main`, `dev`, `release`) equal no key.
+  branch picker's "Current:" row (an action row, like "New branch" and
+  "Checkout"), the branch picker of the git panel (its rows' values are the
+  bare branch names), a thread's title while it is dragged in the sidebar
+  (the same element shows bb's "3 threads" when several are dragged), an
+  environment's name (bb shows its own fallback names in the same place), an
+  automation's name (shared list and page elements), a machine's name in the
+  sidebar organized by machine, and the parent or fork link above a child
+  thread's composer. Common branch names (`main`, `dev`, `release`) equal no
+  key.

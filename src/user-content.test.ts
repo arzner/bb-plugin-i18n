@@ -76,6 +76,23 @@ const branchChips = (branch: string, label: string) =>
   `<button type="button" data-promptbox-hide-branch-compact=""><svg></svg><span id="branch">${branch}</span></button>` +
   `<span data-promptbox-hide-branch-compact="" title="${label}"><svg></svg><span id="checkout">${label}</span></span>`;
 
+/** The branch picker of a new thread's workspace: an action, an existing branch, a worktree. */
+const branchPicker = (branch: string, label: string) =>
+  `<button type="button" data-branch-picker-row="" data-value="intent:new" id="picker-action">` +
+  `<svg></svg><span>${label}</span></button>` +
+  `<button type="button" data-branch-picker-row="" data-value="branch:${branch}" id="picker-branch" title="${branch}">` +
+  `<svg></svg><span class="min-w-0 flex-1 truncate">${branch}</span><svg></svg></button>` +
+  `<button type="button" data-branch-picker-row="" data-value="worktree:/w/1" id="picker-worktree" title="/w/1">` +
+  `<span>/w/1</span><span>${label}</span></button>`;
+
+/** The "Thread archived" notification (sonner) with the archived thread's title. */
+const archiveToast = (title: string, label: string) =>
+  `<li data-sonner-toast=""><div data-content=""><div data-title="" id="toast-heading">${label}</div>` +
+  `<div data-description=""><span class="flex min-w-0 items-baseline gap-1">` +
+  `<button type="button" id="toast-title" title="${title}"><span class="bb-thread-title">` +
+  `<span class="truncate whitespace-pre">${title}</span></span></button></span></div></div>` +
+  `<button type="button" data-cancel="" id="toast-undo">${label}</button></li>`;
+
 describe("the user content selector", () => {
   it.each([
     ["a thread title", `<span class="bb-thread-title" id="x"></span>`, true],
@@ -93,6 +110,13 @@ describe("the user content selector", () => {
     ["bb's own option in the picker", projectPicker("Docs", "No project").replace('id="no-project"', 'id="x"'), false],
     ["a branch under the composer", branchChips("Main", "detached HEAD").replace('id="branch"', 'id="x"'), true],
     ['"detached HEAD" under the composer', branchChips("Main", "detached HEAD").replace('id="checkout"', 'id="x"'), false],
+    ["the link over a thread's row", sidebarRow("Today").replace('id="row-link"', 'id="x"'), true],
+    ["the title in the archive notification", archiveToast("Today", "Undo").replace('id="toast-title"', 'id="x"'), true],
+    ["the archive notification's heading", archiveToast("Today", "Undo").replace('id="toast-heading"', 'id="x"'), false],
+    ["the archive notification's button", archiveToast("Today", "Undo").replace('id="toast-undo"', 'id="x"'), false],
+    ["a branch in the branch picker", branchPicker("main", "New branch").replace('id="picker-branch"', 'id="x"'), true],
+    ["an action in the branch picker", branchPicker("main", "New branch").replace('id="picker-action"', 'id="x"'), false],
+    ["a worktree in the branch picker", branchPicker("main", "New branch").replace('id="picker-worktree"', 'id="x"'), false],
   ])("%s", (_case, markup, kept) => {
     document.body.innerHTML = markup;
     const element = document.getElementById("x")!;
@@ -170,6 +194,40 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
     expect(byId("builtin").getAttribute("title")).toBe(translated(label));
   });
 
+  it(`keeps "${label}" in the archive notification and the branch picker, and translates bb's labels there`, () => {
+    start(archiveToast(l, l) + branchPicker(l, l));
+    for (const id of ["toast-title", "picker-branch"]) {
+      expect(byId(id).textContent, id).toBe(label);
+      expect(byId(id).getAttribute("title"), id).toBe(label);
+    }
+    for (const id of ["toast-heading", "toast-undo", "picker-action"]) {
+      expect(byId(id).textContent, id).toBe(translated(label));
+    }
+    expect(byId("picker-worktree").textContent).toBe(`/w/1${translated(label)}`);
+  });
+
+  it("keeps the row link's \"Open …\" as bb wrote it, even with an entry for it", () => {
+    start(sidebarRow(l), { dictionary: withOverrides(dictionaryFor(locale), { [`Open ${label}`]: "Mine" }) });
+    expect(byId("row-link").getAttribute("aria-label")).toBe(`Open ${label}`);
+  });
+
+  it("keeps a name typed later that reads like our old translation of the node", async () => {
+    const instance = start(`<span id="host" class="bb-thread-title"></span><span id="label">${l}</span>`);
+    const text = byId("label").firstChild as Text;
+    expect(text.data).toBe(translated(label));
+    // bb reuses the node for a title, then the thread is renamed to what
+    // our translation once read. Each step is one pass: the observer has
+    // queued the change before the pass runs.
+    text.data = "Draft";
+    byId("host").append(text);
+    await Promise.resolve();
+    instance.flush();
+    text.data = translated(label)!;
+    await Promise.resolve();
+    instance.flush();
+    expect(text.data).toBe(translated(label));
+  });
+
   it("keeps a title bb renders or renames later", async () => {
     const instance = start(`<div id="list"></div><span id="marker">${escape(other)}</span>`);
     expect(byId("marker").textContent).toBe(translated(other));
@@ -225,10 +283,14 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
     expect(byId("outside").textContent).toBe("Mine");
   });
 
-  it("does not collect a title as missing", () => {
-    const instance = start(sidebarRow("Zzyzx Quarble Frobnicator"), { collectMissing: true });
-    // The row link's "Open …" is bb's label around the title, not the title.
-    expect(instance.missingStrings().map(({ text }) => text)).not.toContain("Zzyzx Quarble Frobnicator");
+  it("does not collect a title as missing, alone or in the row link's \"Open …\"", () => {
+    const instance = start(sidebarRow("Zzyzx Quarble Frobnicator") + `<span>Zzyzx Plain Label</span>`, {
+      collectMissing: true,
+    });
+    const missing = instance.missingStrings().map(({ text }) => text);
+    // The collector did run.
+    expect(missing).toContain("Zzyzx Plain Label");
+    expect(missing.filter((text) => text.includes("Frobnicator"))).toEqual([]);
   });
 
   it("puts nothing back on stop, since no title changed", () => {
@@ -285,6 +347,24 @@ describe("a thread title in a row (rows.json)", () => {
     writes.disconnect();
     // One write per translated piece, none taken back and written again.
     expect(records.map((record) => (record.target as Text).data)).toEqual(["Ожидание одобрения", "на использование"]);
+  });
+
+  it("leaves the row standing when the title in it is renamed", async () => {
+    const element = row(["Waiting for approval", "to use", "Read"], 2);
+    const instance = start();
+    const title = element.children[2]!.firstChild as Text;
+    const records: MutationRecord[] = [];
+    const writes = new MutationObserver((batch) => records.push(...batch));
+    writes.observe(element, { characterData: true, subtree: true });
+    title.data = "Review";
+    // The translator's observer queues the rename; the pass then runs.
+    await Promise.resolve();
+    instance.flush();
+    records.push(...writes.takeRecords());
+    writes.disconnect();
+    // bb's rename and nothing of ours.
+    expect(records.map((record) => record.target)).toEqual([title]);
+    expect(element.textContent).toBe("Ожидание одобрения на использование Review");
   });
 
   it("never puts a translated slot into a title", () => {

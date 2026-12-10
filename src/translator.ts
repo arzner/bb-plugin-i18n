@@ -482,8 +482,13 @@ export class Translator {
     // A label of ours moved under translate="no", or into a name a person
     // gave, gets its English back.
     if (keptAsWritten(node.parentElement)) {
-      this.breakRow(node);
-      if (ours) this.restoreText(node);
+      // A fixed piece (a thread's title in a row) may change and the row
+      // holds; a piece the row wrote takes it apart.
+      if (!this.holdsRow(node)) this.breakRow(node);
+      // Our string goes back; one bb wrote over since stays, and the old
+      // pair is forgotten either way, so that a name typed later that reads
+      // like our old translation is not taken for ours.
+      this.restoreText(node);
       return;
     }
     const row = this.rowOf.get(node);
@@ -492,7 +497,7 @@ export class Translator {
       // (a command) may change and the row holds; any other change by bb
       // dissolves the row, and its pieces are looked at again.
       if (ours) return;
-      if (row.fixed.includes(node) && node.data.trim().length > 0) return;
+      if (this.holdsRow(node)) return;
       this.breakRow(node);
       if (this.writtenText.get(node) === node.data) return;
     }
@@ -758,6 +763,14 @@ export class Translator {
   private breakRow(node: Text): void {
     const row = this.rowOf.get(node);
     if (row !== undefined) this.dissolveRow(row, node);
+  }
+
+  /**
+   * Whether `node` is a fixed piece of a row that still shows something: a
+   * change there (a command, a thread's title) leaves the row as it is.
+   */
+  private holdsRow(node: Text): boolean {
+    return this.rowOf.get(node)?.fixed.includes(node) === true && node.data.trim().length > 0;
   }
 
   /**
@@ -1070,7 +1083,7 @@ export class Translator {
         const text = current as Text;
         // A row keeps a fixed piece here (a thread's title in a row): only
         // a piece the row wrote takes the row apart.
-        if (this.writtenText.get(text) === text.data) this.breakRow(text);
+        if (!this.holdsRow(text)) this.breakRow(text);
         this.restoreText(text);
       } else {
         this.restoreAttributes(current as Element);

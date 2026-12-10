@@ -75,6 +75,13 @@ export const USER_CONTENT_SELECTOR = [
   // the phone's recent threads, child and archived threads. The class is
   // bb's styling hook for the title; its `title` hint is the title as well.
   ".bb-thread-title",
+  // The link over a thread's row in the sidebar: empty, its `aria-label` is
+  // "Open <title>" (or "Open <title> (unsubmitted draft)"). Kept whole: the
+  // title must neither be translated nor reach the untranslated strings.
+  "a[data-sidebar-thread-id]",
+  // The thread's title in the "Thread archived" notification: a button
+  // around the ThreadTitle, whose `title` hint is the title again.
+  "[data-sonner-toast] [data-description] button:has(> .bb-thread-title)",
   // The name in the header of a section in the sidebar ("Today"), with its
   // `title`. bb's own groups ("Pinned", "Threads") carry no section id; the
   // header's buttons ("Collapse Today section") are not `span[title]`.
@@ -89,6 +96,10 @@ export const USER_CONTENT_SELECTOR = [
   // (or a detached commit) is a button, copied on click; "detached HEAD",
   // "empty repo" and the like are a plain span.
   "button[data-promptbox-hide-branch-compact]",
+  // An existing branch in the branch picker of a new thread's workspace
+  // (worktree and checkout), with its `title`. The picker's actions ("New
+  // branch", "Checkout", "Use …") and worktree rows have other values.
+  'button[data-branch-picker-row][data-value^="branch:"]',
 ].join(",");
 
 /**
