@@ -3,6 +3,26 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.4 (bb 0.51.0)
+
+- Branch picker: "Checkout" and "Checkout:" now read as the Git action
+  (check out an existing branch), not as the project's working copy, in
+  Russian, Ukrainian, Simplified Chinese, Japanese, Korean, Spanish and
+  Brazilian Portuguese (#108). The bare "Checkout" is also the HEAD row of
+  the Git panel and the thread details; Simplified Chinese, which showed it
+  in English, now shows 检出; Spanish shows Checkout and Ukrainian Чекаут,
+  Git nouns that suit both the menu item and the HEAD row. Japanese keeps
+  the bare "Checkout" English: チェックアウト does not fit the label column
+  of the thread details. "Project
+  checkout" and the other strings about the copy keep the noun. The
+  glossaries say which is which.
+- Server move: "Archive the existing bb data at <path>" now names the path
+  as the place where the data is, not where it goes, in Simplified Chinese,
+  Russian and Ukrainian.
+- Memory: the Simplified Chinese tags placeholder is an example bb accepts
+  (work, test): tags are split on a half-width comma and must be lowercase
+  ASCII, so neither 逗号，分隔 nor Han tags can be saved.
+
 ## 0.11.3 (bb 0.51.0)
 
 - The window title is translated on bb's own screens (#50): "Settings",

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Connecting… | 正在连接… | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
 | Connection | 连接 |  | `src/bb-0.51-01.json` |
 | Connection lost during update | 更新期间连接断开 | index (interrupted) | `src/bb-0.51-06.json` |
 | Connection method | 连接方式 |  | `src/bb-0.51-01.json` |
@@ -1005,6 +1006,5 @@
 | Fork triage into a new bb skill | 将 triage 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Fork wayfinder into a new bb skill | 将 wayfinder 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
 | Fork wizard into a new bb skill | 将 wizard 分叉为新的 bb 技能 |  | `src/bb-0.51-02.json` |
-| Forked from | 分叉自 | thread-detail (verb) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -45,8 +45,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3883 |
-| kept in English on purpose | 47 |
+| translated | 3882 |
+| kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |

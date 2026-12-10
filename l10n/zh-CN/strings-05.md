@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | 恢复因更新、崩溃或重启而中断的对话，并告诉智能体哪些内容被打断。之后再发送排队的消息。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Resumed agent | 已恢复智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Resuming | 正在恢复 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Resuming agent | 正在恢复智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -1005,6 +1006,5 @@
 | This thread is a side chat of | 此对话是以下对话的侧边对话： |  | `src/bb-0.51-05.json` |
 | This thread is no longer available. | 此对话已不可用。 | PluginThreadChat (text) | `src/bb-0.51-11.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | 在移除其所在机器期间，此对话不可用。其历史记录将被保留。 | plugin-frontend (removing) | `src/bb-0.51-08.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在机器清理完成之前，此对话不可用。请在机器设置中重试清理；如果机器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

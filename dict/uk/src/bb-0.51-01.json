@@ -481,7 +481,7 @@
  },
  {
   "en": "Archive the existing bb data at",
-  "uk": "Архівувати наявні дані bb у"
+  "uk": "Архівувати наявні дані bb за шляхом"
  },
  {
   "en": "Archive the focused thread.",
@@ -1081,7 +1081,7 @@
  },
  {
   "en": "Checkout",
-  "uk": "Робоча копія"
+  "uk": "Чекаут"
  },
  {
   "en": "Checkout flow",

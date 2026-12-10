@@ -470,7 +470,7 @@
 | Checkout flow | Fluxo de checkout | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checkout no longer exists | A cópia local não existe mais | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Checkout state is unavailable | O estado da cópia local está indisponível | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
-| Checkout: | Cópia local: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
+| Checkout: | Mudar para: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Cópias locais de conversas arquivadas que o BB ainda não removeu. O BB continua tentando e remove as interrompidas quando nada mais roda nelas e elas não têm alterações sem commit. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | Checagens | plugin github (text) | `src/bb-0.51-08.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Verifica a cada hora e reinicia o bb numa versão nova quando nenhuma conversa tiver rodado por 15 minutos. | SettingsView (description) | `src/bb-0.51-01.json` |

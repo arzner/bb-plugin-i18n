@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | Comprobando si los cambios de rama están disponibles… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | Comprobando… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | Lista de comprobación | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | Copia de trabajo | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | *same as English* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Cambiar a una rama existente | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Cambio de rama bloqueado antes del primer commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | Cambio de rama bloqueado por cambios sin commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -470,7 +470,7 @@
 | Checkout flow | Flujo de pago | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checkout no longer exists | La copia de trabajo ya no existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Checkout state is unavailable | El estado de la copia de trabajo no está disponible | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
-| Checkout: | Copia de trabajo: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
+| Checkout: | Cambiar a: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Copias de trabajo de hilos archivados que BB aún no ha eliminado. BB sigue reintentando y elimina las interrumpidas cuando nada se ejecuta en ellas y no tienen cambios sin commit. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | Comprobaciones | plugin github (text) | `src/bb-0.51-08.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Comprueba cada hora y reinicia bb con una versión nueva cuando ningún hilo se haya ejecutado durante 15 minutos. | SettingsView (description) | `src/bb-0.51-01.json` |

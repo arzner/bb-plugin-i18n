@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | ブランチを変更できるか確認しています… | plugin environment-project-checkout (guidance) | `src/bb-0.51-07.json` |
 | Checking… | 確認中… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | チェックリスト | plugin tasks (label) | `src/bb-0.51-07.json` |
-| Checkout | 作業コピー | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | *kept in English on purpose* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | 既存のブランチをチェックアウト | plugin environment-project-checkout (title) | `src/bb-0.51-07.json` |
 | Checkout blocked before the first commit | 最初のコミットの前はチェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
 | Checkout blocked by uncommitted changes | コミットされていない変更があるため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
@@ -470,7 +470,7 @@
 | Checkout flow | 購入手続きフロー | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checkout no longer exists | 作業コピーはもう存在しません | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Checkout state is unavailable | 作業コピーの状態を取得できません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
-| Checkout: | 作業コピー： | plugin environment-project-checkout (label, text) | `src/bb-0.51-07.json` |
+| Checkout: | チェックアウト： | plugin environment-project-checkout (label, text) | `src/bb-0.51-07.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB がまだ削除していない、アーカイブ済みスレッドの作業コピーです。BB は再試行を続け、中断されたものは、中で何も実行されておらずコミットされていない変更がなくなった時点で削除します。 | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | Checks | チェック | plugin github (text) | `src/bb-0.51-07.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 1時間ごとに確認し、15分間スレッドが実行されていなければ bb を新しいバージョンで再起動します。 | SettingsView (description) | `src/bb-0.51-01.json` |

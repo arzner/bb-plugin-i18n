@@ -56,7 +56,7 @@ Decided before translating, and binding for every string:
 | environment | 환경 | |
 | worktree | 워크트리 | |
 | workspace | 작업 영역 | as VS Code in Korean |
-| checkout (noun: a project's copy on a machine) | 작업 사본 | the Git verb is 체크아웃 |
+| checkout (noun: a project's copy on a machine) | 작업 사본 | the Git verb is 체크아웃; the branch picker's "Checkout" / "Checkout:" and the HEAD row "Checkout" are the action |
 | machine | 머신 | |
 | host | 호스트 | |
 | server | 서버 | |
@@ -157,7 +157,7 @@ Korean use.
 | fork | 포크 |
 | stash | 스태시 |
 | rebase | 리베이스 |
-| checkout (verb) | 체크아웃 |
+| checkout (verb) | 체크아웃; also the branch picker's "Checkout" / "Checkout:" (체크아웃 / 체크아웃:) and the HEAD row label |
 | staged / unstaged | 스테이징됨 / 스테이징 안 됨 |
 | remote | 원격 |
 | upstream | 업스트림 |

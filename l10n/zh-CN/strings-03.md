@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Forked from | 分叉自 | thread-detail (verb) | `src/bb-0.51-13.json` |
 | Forked from … | 分叉自 … |  | `src/bb-0.51-02.json` |
 | Forks | 分叉 | ThreadInfoEntries (label) | `src/bb-0.51-14.json` |
 | Form fields | 表单字段 | plugin provider-claude-code, plugin provider-codex (aria-label) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Not available on this server. | 此服务器上不可用。 | OnboardingFlow (text) | `src/bb-0.51-07.json` |
 | Not chosen | 未选择 | PluginChoiceSettings (title) | `src/bb-0.51-11.json` |
 | Not claimed yet | 尚未认领 | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Not created | 未创建 | ThreadInfoEntries (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

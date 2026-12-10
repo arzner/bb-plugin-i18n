@@ -716,7 +716,7 @@
  },
  {
   "en": "Checkout:",
-  "ru": "Рабочая копия:",
+  "ru": "Переключиться на:",
   "context": "plugin:environment-project-checkout/app · label,text"
  },
  {
