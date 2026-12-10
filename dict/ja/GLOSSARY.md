@@ -32,7 +32,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | environment | 環境 | |
 | worktree | ワークツリー | as in the Japanese VS Code; hashi-yu keeps "Worktree" in English, see Decisions |
 | workspace | ワークスペース | |
-| checkout (noun: a project's copy on a machine) | 作業コピー | the Git verb is チェックアウト; the branch picker's "Checkout" / "Checkout:" and the HEAD row "Checkout" are the action |
+| checkout (noun: a project's copy on a machine) | 作業コピー | the Git verb is チェックアウト; the branch picker's "Checkout:" is the action; the bare "Checkout" stays English (see Git) |
 | machine | マシン | |
 | host | ホスト | |
 | server | サーバー | |
@@ -128,7 +128,8 @@ Japanese VS Code. "PR" stays as it is.
 | fork | フォーク |
 | stash | スタッシュ |
 | rebase | リベース |
-| checkout (verb) | チェックアウト; also the branch picker's "Checkout" / "Checkout:" (チェックアウト / チェックアウト：) and the HEAD row label |
+| checkout (verb) | チェックアウト; also the branch picker's "Checkout:" (チェックアウト：) |
+| Checkout (the bare label) | kept English on purpose (empty translation): one key names the branch picker's branch-switch item and the HEAD row of the thread details and the Git panel ("Checkout · detached 21332a9"). チェックアウト is clipped to チェックア… in the thread-details label column, where the English fits; the HEAD row already shows English ("detached 21332a9"); 切り替え would read as `git switch` in the HEAD row, and 作業コピー is the noun #108 fixed. A native reviewer may overrule (#77) |
 | staged / unstaged | ステージ済み / 未ステージ |
 | remote | リモート |
 | upstream | アップストリーム |

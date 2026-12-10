@@ -11,7 +11,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Brazilian Portuguese (#108). The bare "Checkout" is also the HEAD row of
   the Git panel and the thread details; Simplified Chinese, which showed it
   in English, now shows 检出; Spanish shows Checkout and Ukrainian Чекаут,
-  Git nouns that suit both the menu item and the HEAD row. "Project
+  Git nouns that suit both the menu item and the HEAD row. Japanese keeps
+  the bare "Checkout" English: チェックアウト does not fit the label column
+  of the thread details. "Project
   checkout" and the other strings about the copy keep the noun. The
   glossaries say which is which.
 - Server move: "Archive the existing bb data at <path>" now names the path

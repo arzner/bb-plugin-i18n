@@ -113,7 +113,7 @@ export const TITLES: Readonly<Record<DictionaryLocale, readonly TitleEntry[]>> =
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
   de: 5531,
   es: 3841,
-  ja: 3883,
+  ja: 3882,
   ko: 3882,
   "pt-BR": 3834,
   ru: 5658,

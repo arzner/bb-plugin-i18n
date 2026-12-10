@@ -436,7 +436,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Checking whether branch changes are available…": "ブランチを変更できるか確認しています…",
   "Checking…": "確認中…",
   "Checklist": "チェックリスト",
-  "Checkout": "チェックアウト",
   "Checkout an existing branch": "既存のブランチをチェックアウト",
   "Checkout blocked before the first commit": "最初のコミットの前はチェックアウトできません",
   "Checkout blocked by uncommitted changes": "コミットされていない変更があるため、チェックアウトできません",
