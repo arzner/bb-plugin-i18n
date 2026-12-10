@@ -210,6 +210,13 @@ label. Product names stay English. Inside a sentence a translated plugin name
 goes in “” quotes, so it is not read as a common noun: «Excluir “Memória”».
 A sentence uses exactly the name the plugin itself shows.
 
+Third-party plugins, those neither built into bb nor from its `bb-official`
+marketplace, keep their English names where bb shows them as plugins: their
+cards, plugin lists, the settings sidebar and their own pages. The plugin
+does this by itself (README, "Third-party plugin names"), so they need no
+entry. This plugin is one of them: its row below applies only where bb shows
+the name otherwise, in a sentence or a notice.
+
 | English | Portuguese |
 |---|---|
 | ACP providers | Provedores ACP |

@@ -7,11 +7,12 @@
  * `bb plugin build` bundles this file into dist/app.js.
  */
 import { useEffect, useState } from "react";
-import { definePluginApp } from "@get-bb/plugin-sdk/app";
+import { definePluginApp, useRealtime } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LOCALES, NATIVE_NAMES, type LanguagePreference } from "./src/locale";
 import { messagesFor, SECTION_TITLE } from "./src/messages";
+import { PLUGIN_NAMES_CHANNEL } from "./src/plugin-names";
 import {
   autoLocale,
   clearMissing,
@@ -23,6 +24,7 @@ import {
   isCollecting,
   isUserDictionaryLoaded,
   mount,
+  refreshPluginNames,
   refreshStatus,
   saveUserDictionary,
   setCollecting,
@@ -155,11 +157,27 @@ function SettingsSection() {
   );
 }
 
+/**
+ * Renders nothing: it hears the server announce that bb's plugins changed
+ * and has the names of third-party plugins read again, so a plugin installed
+ * in this window keeps its name at once. The content script has no realtime
+ * hook of its own, so this lives in an app overlay, mounted once per window.
+ */
+function PluginNamesWatcher(): null {
+  useRealtime(PLUGIN_NAMES_CHANNEL, () => void refreshPluginNames());
+  return null;
+}
+
 export default definePluginApp((app) => {
   app.contentScripts.register({
     id: "translate",
     mount: () => mount(),
   });
+
+  // Older bb versions have neither; there the names are read again on focus.
+  if (typeof app.slots.experimental_appOverlay === "function" && typeof useRealtime === "function") {
+    app.slots.experimental_appOverlay({ id: "plugin-names", component: PluginNamesWatcher });
+  }
 
   app.slots.settingsSection({
     id: "i18n",

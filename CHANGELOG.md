@@ -3,6 +3,28 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.1 (bb 0.51.0)
+
+- Names of third-party plugins stay English where bb shows them as plugins:
+  marketplace and installed cards, plugin lists, the settings sidebar and
+  the plugin's own page (#49). The server reads the names from the installed
+  plugins and the marketplace catalog of the bb it runs in, through the
+  Plugin SDK, and reads them again when bb reports a plugin change; bb's own
+  plugins keep their translated names. A plugin named "Agents" or "Skills"
+  no longer reads «Агенты» or «Навыки» on its card, its page or in the
+  settings sidebar, while bb's "Skills" settings heading stays translated:
+  the same word elsewhere is translated as before. This plugin's own name,
+  "Interface Language", is handled like any other community plugin and now
+  stays English on its card, in the settings sidebar and on its settings
+  page. Your own entries still win. `bb i18n translate` says when a text is
+  a plugin name (`plugin name:`, `pluginName` in JSON). The glossaries say
+  so in their "Plugin names" sections.
+- The HTML attribute `translate="no"` keeps text and hints of an element
+  English, like `data-bb-i18n-skip`; a `translate="yes"` inside turns
+  translation back on, and a label bb moves under `translate="no"` gets its
+  English back. The live check scores what the plugin translates the same
+  way.
+
 ## 0.11.0 (bb 0.51.0)
 
 - New language: Traditional Chinese for Taiwan (`zh-TW`, 繁體中文), 3,882

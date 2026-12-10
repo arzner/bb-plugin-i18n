@@ -17,11 +17,20 @@ import {
   installPlaceholderStyle,
 } from "./placeholder-style.js";
 import {
+  MAX_DESCRIPTION_LENGTH,
+  pluginIdOfHref,
+  pluginIdOfPath,
+  type PluginIdentity,
+  type PluginNameRules,
+} from "./plugin-names.js";
+import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
+  TRANSLATE_NO,
+  TRANSLATE_YES,
   missingKey,
   normalizeKey,
   resolveValue,
@@ -45,6 +54,11 @@ export interface TranslatorOptions {
   templates?: TemplateMatcher | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
+  /**
+   * Names of third-party plugins, kept English where a label shows that
+   * plugin (plugin-names.ts); the same for every language.
+   */
+  pluginNames?: PluginNameRules | null;
   /**
    * Editor placeholder values to translate through a stylesheet;
    * `EDITOR_PLACEHOLDERS` by default, an empty list turns it off.
@@ -72,10 +86,60 @@ const SIBLING_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 /** bb's settings section: its English title in an attribute we never touch. */
 const SETTINGS_SECTION = "section[data-settings-anchor]";
 
+/**
+ * How far above a label a plugin name looks for what shows the plugin: a
+ * marketplace card holds its description six levels above the name, a
+ * plugin's page five; two more allow for a wrapper bb may add.
+ */
+const PLUGIN_ITEM_DEPTH = 8;
+/** At most this many texts are read around one plugin name, nearest first. */
+const PLUGIN_ITEM_TEXTS = 500;
+
+/**
+ * The HTML `translate` attribute (https://html.spec.whatwg.org/#attr-translate):
+ * the nearest element with a valid value decides. "no" turns translation off
+ * for the element, its hints and what it holds; "yes" or an empty value turns
+ * it back on inside such a subtree; any other value inherits. Values compare
+ * ASCII case-insensitively.
+ */
+export function translationOff(element: Element | null): boolean {
+  let current = element?.closest("[translate]") ?? null;
+  while (current !== null) {
+    const value = current.getAttribute("translate") ?? "";
+    if (TRANSLATE_NO.test(value)) return true;
+    if (TRANSLATE_YES.test(value)) return false;
+    current = current.parentElement?.closest("[translate]") ?? null;
+  }
+  return false;
+}
+
+/**
+ * Whether `element` marks what the window shows: the current page
+ * (`aria-current="page"`), or the pressed or selected tab of a toolbar or
+ * tab list (the right panel's tabs). A pressed toggle elsewhere, a filter
+ * in a form, marks nothing.
+ */
+function marksShown(element: Element): boolean {
+  if (element.getAttribute("aria-current") === "page") return true;
+  if (element.getAttribute("aria-pressed") !== "true" && element.getAttribute("aria-selected") !== "true") {
+    return false;
+  }
+  return element.parentElement?.closest('[role="toolbar"],[role="tablist"]') != null;
+}
+
+/** bb's row of an installed plugin (Plugins → Installed) carries its id. */
+const PLUGIN_ROW = "plugin-row-";
+
+/** Translation is off for `element` and nothing inside can turn it back on. */
+function translationOffThroughout(element: Element): boolean {
+  return translationOff(element) && element.querySelector("[translate]") === null;
+}
+
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
   private readonly context: ContextRules | null;
+  private readonly pluginNames: PluginNameRules | null;
   private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
   private readonly onMissing: ((keys: readonly string[]) => void) | undefined;
@@ -118,6 +182,7 @@ export class Translator {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
     this.context = options.context ?? null;
+    this.pluginNames = options.pluginNames ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
     this.collectMissing = options.collectMissing ?? false;
@@ -243,6 +308,12 @@ export class Translator {
     // A weak boundary: inside an input there are still hints to translate,
     // and its content is cut off by the check on every text node.
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    // translate="no" may hold a translate="yes" further in; only a subtree
+    // without one is skipped whole, the rest is decided node by node.
+    if (translationOffThroughout(element)) {
+      this.restoreWithin(element);
+      return;
+    }
 
     this.translateAttributes(element);
 
@@ -250,11 +321,16 @@ export class Translator {
       element,
       NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
       {
-        acceptNode: (candidate: Node) =>
-          candidate.nodeType === Node.ELEMENT_NODE &&
-          (candidate as Element).matches(ATTRIBUTE_PROTECTED_SELECTOR)
-            ? NodeFilter.FILTER_REJECT
-            : NodeFilter.FILTER_ACCEPT,
+        acceptNode: (candidate: Node) => {
+          if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
+          const candidateElement = candidate as Element;
+          if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) return NodeFilter.FILTER_REJECT;
+          if (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) {
+            this.restoreWithin(candidateElement);
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
       },
     );
 
@@ -271,11 +347,17 @@ export class Translator {
 
   private translateTextNode(node: Text): void {
     // Our own string, unchanged since: nothing to do, unless its key has
-    // context entries; then the node may have moved to another place.
+    // context entries or is a plugin name; then the node may have moved to
+    // another place.
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
-    if (english === undefined || (ours && !this.hasContext(english))) return;
-    if (node.parentElement === null) return;
+    if (english === undefined || node.parentElement === null) return;
+    // A label of ours moved under translate="no" gets its English back.
+    if (translationOff(node.parentElement)) {
+      if (ours) this.restoreText(node);
+      return;
+    }
+    if (ours && !this.dependsOnPlace(english)) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
 
     const resolution = resolveValue(
@@ -286,7 +368,13 @@ export class Translator {
     );
     // A label of ours that needs no translation in its new place gets its
     // English back.
-    const next = resolution.output ?? (ours ? english : null);
+    const output =
+      resolution.output !== null &&
+      this.pluginNames?.userEntry(resolution.entry) === false &&
+      this.showsPlugin(resolution.key, node, node.parentElement)
+        ? null
+        : resolution.output;
+    const next = output ?? (ours ? english : null);
     if (next === null) {
       // An entry that keeps the label English is not a missing string.
       if (resolution.via === undefined) this.recordMissing(english);
@@ -304,15 +392,19 @@ export class Translator {
 
   private translateAttributes(element: Element): void {
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    if (translationOff(element)) {
+      this.restoreAttributes(element);
+      return;
+    }
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
       if (value === null) continue;
       // As for text: our own value is looked at again only for a key with
-      // context entries.
+      // context entries or a plugin name.
       const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
-      if (english === undefined || english === null || (ours && !this.hasContext(english))) continue;
+      if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
       const resolution = resolveValue(
         this.dictionary,
@@ -320,7 +412,13 @@ export class Translator {
         this.templates,
         this.contextAt(element, element),
       );
-      const next = resolution.output ?? (ours ? english : null);
+      const output =
+        resolution.output !== null &&
+        this.pluginNames?.userEntry(resolution.entry) === false &&
+        this.showsPlugin(resolution.key, element, element)
+          ? null
+          : resolution.output;
+      const next = output ?? (ours ? english : null);
       if (next === null) {
         if (resolution.via === undefined) this.recordMissing(english);
         continue;
@@ -346,13 +444,129 @@ export class Translator {
     }
   }
 
-  /** Whether a label's English may have a context entry (its key, or the key without its mark). */
-  private hasContext(english: string): boolean {
-    if (this.context === null) return false;
+  /**
+   * Whether a label's translation may depend on where it is: its English has
+   * a context entry (its key, or the key without its mark) or is a plugin
+   * name.
+   */
+  private dependsOnPlace(english: string): boolean {
+    if (this.context === null && this.pluginNames === null) return false;
     const key = normalizeKey(english);
+    if (this.pluginNames?.has(key) === true) return true;
+    if (this.context === null) return false;
     if (this.context.has(key)) return true;
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     return punctuation !== null && this.context.has(punctuation[1]!);
+  }
+
+  /**
+   * Whether the label `key` names a third-party plugin where it stands, so it
+   * stays English: `self` is its text node, or the element whose attribute it
+   * is, and `element` the label's element. Within `PLUGIN_ITEM_DEPTH` levels
+   * above the label it looks first for what names the plugin outright:
+   *
+   * - a link to the plugin's page (`…/plugins/<id>` on this page's origin),
+   * - bb's row of the installed plugin (`data-testid="plugin-row-<id>"`),
+   * - while the window shows the plugin's page, the mark of what is shown:
+   *   the current page (`aria-current="page"`, the breadcrumb) or the
+   *   pressed or selected tab of a toolbar (the right panel's tab).
+   *
+   * Without one, nearest first, it looks for the plugin's description as a
+   * text of its own, read as bb's English, in the smallest element around
+   * the label that has one: the plugin's card or header. That element must
+   * not read the name a second time, or it holds more than one item (a
+   * heading over a grid of cards).
+   *
+   * The DOM is read only for a key that is a discovered name.
+   */
+  private showsPlugin(key: string, self: Node, element: Element | null): boolean {
+    const plugin = this.pluginNames?.get(key);
+    if (plugin === undefined || element === null) return false;
+    const chain: Element[] = [];
+    for (
+      let current: Element | null = element;
+      current !== null && chain.length < PLUGIN_ITEM_DEPTH;
+      current = current === this.root ? null : current.parentElement
+    ) {
+      chain.push(current);
+    }
+    if (chain.some((current) => this.namesPlugin(current, plugin))) return true;
+    if (plugin.descriptions.size === 0) return false;
+
+    let budget = PLUGIN_ITEM_TEXTS;
+    let inner: Node = self;
+    for (const current of chain) {
+      // The element of a hint is the label itself: its text may read the
+      // same and is not a second item.
+      if (current !== self) {
+        let described = false;
+        for (const child of current.childNodes) {
+          if (child === inner) continue;
+          const read = this.readItem(child, key, plugin, budget);
+          if (read.found === "same-name") return false;
+          if (read.found === "description") described = true;
+          budget = read.budget;
+          if (budget <= 0) break;
+        }
+        if (described) return true;
+        if (budget <= 0) return false;
+      }
+      inner = current;
+    }
+    return false;
+  }
+
+  /** Whether `element` names `plugin` outright: a link, a row, its page's mark. */
+  private namesPlugin(element: Element, plugin: PluginIdentity): boolean {
+    if (element.localName === "a") {
+      const href = element.getAttribute("href");
+      const id = href === null ? null : pluginIdOfHref(href, element.ownerDocument.baseURI);
+      if (id !== null && plugin.ids.has(id)) return true;
+    }
+    const testId = element.getAttribute("data-testid");
+    if (testId?.startsWith(PLUGIN_ROW) === true && plugin.ids.has(testId.slice(PLUGIN_ROW.length))) return true;
+    if (!marksShown(element)) return false;
+    const path = element.ownerDocument.defaultView?.location.pathname;
+    const here = path === undefined ? null : pluginIdOfPath(path);
+    return here !== null && plugin.ids.has(here);
+  }
+
+  /**
+   * Reads the texts of `node` (itself, or the text nodes inside) as bb's
+   * English, at most `budget` of them: `found` is "same-name" when one reads
+   * `key` (another item), otherwise "description" when one is the plugin's
+   * description; `budget` is what is left.
+   */
+  private readItem(
+    node: Node,
+    key: string,
+    plugin: PluginIdentity,
+    budget: number,
+  ): { found: "same-name" | "description" | null; budget: number } {
+    let found: "same-name" | "description" | null = null;
+    let left = budget;
+    const read = (text: Text): boolean => {
+      left -= 1;
+      const data = this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
+      // Longer than any description could be once its whitespace is collapsed.
+      if (data.length > MAX_DESCRIPTION_LENGTH * 2) return false;
+      const normalized = normalizeKey(data);
+      if (normalized === key) {
+        found = "same-name";
+        return true;
+      }
+      if (plugin.descriptions.has(normalized)) found = "description";
+      return false;
+    };
+    if (node.nodeType === Node.TEXT_NODE) {
+      read(node as Text);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let current = walker.nextNode(); current !== null && left > 0; current = walker.nextNode()) {
+        if (read(current as Text)) break;
+      }
+    }
+    return { found, budget: left };
   }
 
   /**
@@ -476,31 +690,48 @@ export class Translator {
     this.removePlaceholderStyle?.();
     this.removePlaceholderStyle = null;
 
-    for (const node of this.touchedText) {
-      const original = this.originalText.get(node);
-      if (original === undefined) continue;
-      // If someone else wrote over our string since, leave theirs alone.
-      if (node.data === this.writtenText.get(node)) node.data = original;
-      this.writtenText.delete(node);
-      this.originalText.delete(node);
-    }
+    for (const node of this.touchedText) this.restoreText(node);
     this.touchedText.clear();
-
-    for (const element of this.touchedAttributes) {
-      const originals = this.originalAttributes.get(element);
-      const written = this.writtenAttributes.get(element);
-      if (originals === undefined) continue;
-      for (const [attribute, original] of originals) {
-        if (element.getAttribute(attribute) !== written?.get(attribute)) {
-          continue;
-        }
-        if (original === null) element.removeAttribute(attribute);
-        else element.setAttribute(attribute, original);
-      }
-      this.originalAttributes.delete(element);
-      this.writtenAttributes.delete(element);
-    }
+    for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
+  }
+
+  /**
+   * Puts the English back into a text we translated and forgets it. If
+   * someone else wrote over our string since, theirs stays.
+   */
+  private restoreText(node: Text): void {
+    const original = this.originalText.get(node);
+    if (original === undefined) return;
+    if (node.data === this.writtenText.get(node)) node.data = original;
+    this.writtenText.delete(node);
+    this.originalText.delete(node);
+    this.touchedText.delete(node);
+  }
+
+  /** The same for the hints of `element`: only values still ours go back. */
+  private restoreAttributes(element: Element): void {
+    const originals = this.originalAttributes.get(element);
+    if (originals === undefined) return;
+    const written = this.writtenAttributes.get(element);
+    for (const [attribute, original] of originals) {
+      if (element.getAttribute(attribute) !== written?.get(attribute)) continue;
+      if (original === null) element.removeAttribute(attribute);
+      else element.setAttribute(attribute, original);
+    }
+    this.originalAttributes.delete(element);
+    this.writtenAttributes.delete(element);
+    this.touchedAttributes.delete(element);
+  }
+
+  /** Restores what we translated inside `element`, which is no place for it. */
+  private restoreWithin(element: Element): void {
+    this.restoreAttributes(element);
+    const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      if (current.nodeType === Node.TEXT_NODE) this.restoreText(current as Text);
+      else this.restoreAttributes(current as Element);
+    }
   }
 
   /** Untranslated strings, most frequent first. */

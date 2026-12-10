@@ -14,6 +14,11 @@
  * `bb i18n translate` explains what the translator does with one string. The
  * language is a choice of the browser, so every window reports the one it
  * shows (on load, on a switch, on focus), and the server keeps the last.
+ *
+ * And it discovers the names of third-party plugins in the bb it runs in
+ * (src/plugin-catalog.ts), which the frontend keeps English where bb shows
+ * them as a plugin's name; a change of bb's plugins is announced on the
+ * realtime channel `plugin-names`.
  */
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
@@ -21,6 +26,15 @@ import { REGISTRY } from "./src/engine.js";
 import { explain, formatExplanation } from "./src/explain.js";
 import { describeProblem, messagesFor } from "./src/messages.js";
 import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
+import { PluginNameCatalog } from "./src/plugin-catalog.js";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  MAX_DESCRIPTIONS_PER_NAME,
+  MAX_IDS_PER_NAME,
+  MAX_NAME_LENGTH,
+  MAX_PLUGIN_NAMES,
+  PLUGIN_NAMES_CHANNEL,
+} from "./src/plugin-names.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
 import {
   overridesFor,
@@ -52,6 +66,14 @@ const userDictionaryText = z.string().superRefine((text, context) => {
     context.addIssue({ code: "custom", message: describeProblem(messagesFor(null), problem) });
   }
 });
+
+const pluginNameEntry = z
+  .object({
+    name: z.string().max(MAX_NAME_LENGTH),
+    ids: z.array(z.string().max(MAX_NAME_LENGTH)).max(MAX_IDS_PER_NAME),
+    descriptions: z.array(z.string().max(MAX_DESCRIPTION_LENGTH)).max(MAX_DESCRIPTIONS_PER_NAME),
+  })
+  .strict();
 
 const missingRow = z.object({
   locale: z.string(),
@@ -125,6 +147,15 @@ export const rpcContract = defineRpcContract({
   clearMissing: {
     input: z.object({ locale: locale.optional() }).strict().nullable(),
     output: z.object({ removed: z.number().int() }).strict(),
+  },
+  /**
+   * Names of third-party plugins in this bb that a dictionary would
+   * translate, with the ids and descriptions that show where a label is
+   * such a plugin's name (src/plugin-names.ts).
+   */
+  pluginNames: {
+    input: z.null(),
+    output: z.object({ names: z.array(pluginNameEntry).max(MAX_PLUGIN_NAMES) }).strict(),
   },
 });
 
@@ -212,6 +243,12 @@ function parseTranslateArgs(argv: readonly string[]): TranslateArgs | { error: s
   return { text: words.join(" "), json, ...(code === undefined ? {} : { locale: code }) };
 }
 
+/**
+ * bb reports a change of its plugins as a burst of events (an install
+ * registers, enables and loads); the names are read once it settles.
+ */
+const PLUGIN_CHANGE_DELAY_MS = 1000;
+
 interface MissingRow {
   locale: string;
   text: string;
@@ -232,6 +269,48 @@ export default async function plugin(bb: BbPluginApi) {
   });
 
   const userDictionarySetting = defineUserDictionary(bb);
+
+  // bb.sdk is read inside the calls: a harness may bind it late.
+  const pluginNames = new PluginNameCatalog(
+    {
+      listInstalled: async () => (await bb.sdk.plugins.list()).plugins,
+      searchCatalog: async () => {
+        // A bb without a catalog in its SDK has installed plugins only.
+        if (typeof bb.sdk.plugins.catalog?.search !== "function") return [];
+        return (await bb.sdk.plugins.catalog.search({ query: "" })).results;
+      },
+    },
+    {
+      // Without realtime (an older bb) windows read the names on focus.
+      onChange: () => {
+        if (typeof bb.realtime?.publish === "function") bb.realtime.publish(PLUGIN_NAMES_CHANNEL, {});
+      },
+      onError: (message) => bb.log.warn(`plugin names: ${message}`),
+    },
+  );
+  let pluginChange: ReturnType<typeof setTimeout> | null = null;
+  try {
+    const unsubscribe = bb.sdk.subscribe({
+      event: "system:changed",
+      callback: (event) => {
+        if (!event.changes.includes("plugins-changed")) return;
+        if (pluginChange !== null) clearTimeout(pluginChange);
+        pluginChange = setTimeout(() => {
+          pluginChange = null;
+          void pluginNames.refresh();
+        }, PLUGIN_CHANGE_DELAY_MS);
+      },
+    });
+    bb.onDispose(() => {
+      unsubscribe();
+      if (pluginChange !== null) clearTimeout(pluginChange);
+    });
+  } catch (error) {
+    bb.log.warn(
+      `plugin names: bb does not report plugin changes (${error instanceof Error ? error.message : String(error)}); ` +
+        "the names are read again when they are older than ten minutes",
+    );
+  }
 
   const db = bb.storage.database();
   bb.storage.migrate(db, [
@@ -406,6 +485,12 @@ export default async function plugin(bb: BbPluginApi) {
     clearMissing(input) {
       return { removed: clear(input?.locale) };
     },
+    async pluginNames() {
+      const names = await pluginNames.names();
+      return {
+        names: names.map(({ name, ids, descriptions }) => ({ name, ids: [...ids], descriptions: [...descriptions] })),
+      };
+    },
   });
 
   const translate = async (
@@ -430,7 +515,9 @@ export default async function plugin(bb: BbPluginApi) {
     }
     const parsed = parseUserDictionary(await readUserDictionary());
     const userDictionaryIgnored = parsed.problems.length > 0;
-    const explanation = explain(code, text, overridesFor(parsed.overrides, code));
+    // bb not answering yet leaves the plugin-name line out, not the answer.
+    const names = await pluginNames.names().catch(() => []);
+    const explanation = explain(code, text, overridesFor(parsed.overrides, code), names);
     const active = localeRaw === undefined;
     if (json) {
       return {

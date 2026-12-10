@@ -130,8 +130,17 @@ Matches are exact and only outside protected subtrees:
 | what you type | `textarea`, `input`, `contenteditable` |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
+| anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
 
 An agent answering "Done" is an answer, not a "Done" button.
+
+`translate="no"` follows the HTML standard: the nearest `translate` attribute
+decides (`no` turns translation off, `yes` or an empty value turns it on, any
+other value is ignored, in any letter case), for text and hints alike. A
+label the plugin has translated gets its English back when bb moves it under
+`translate="no"`. The
+names of [third-party plugins](#third-party-plugin-names) stay English too,
+where bb shows them as plugin names.
 
 Hints (`placeholder`, `aria-label`, `title`, `data-placeholder`) are translated
 on input fields too: they are interface labels, not data. The value of a field
@@ -159,6 +168,64 @@ attribute. The list of placeholders is `EDITOR_PLACEHOLDERS` in
 `src/placeholder-style.ts`; their translations come from the active
 dictionary. The stylesheet is rebuilt on a language switch and removed when
 translation is turned off.
+
+### Third-party plugin names
+
+The marketplace lists plugins by other authors, and some are named with
+plain words that bb also uses as labels: "Agents", "Files", or "Skills" next
+to the Skills settings heading. Translating such a name renames somebody
+else's product.
+
+The server reads the names from the bb it runs in, through the Plugin SDK:
+the installed plugins (`bb.sdk.plugins.list()`) and the marketplace catalog
+(`bb.sdk.plugins.catalog.search()`). No outside service is asked. bb's own
+plugins (built in, or listed in the `bb-official` marketplace) are not
+third-party: their names are translated as the glossaries say. Every other
+plugin is, this one included: "Interface Language" is treated like any other
+community plugin. A name with a trailing tag ("Shadcn UI [Example]") counts
+with and without the tag. Only names that some language would translate are
+sent to the window, and the list applies to every language at once, like a
+runtime `dict/exclude.json`.
+
+**A name stays English only where bb shows it as the name of that plugin.**
+Excluding the names everywhere would be simpler, but plugins are named
+"Files", "Usage", "Skills", "Agents", "Plan", "Goal", "Terminals" or "Voice
+Input", which are also bb's own settings headings, tabs and menu items, as a
+plugin named "Fonts" would be. In the catalog of December 2026, 29
+third-party names are labels some language translates; a global exclusion
+would turn all of them English all over the interface, and any new plugin in
+the catalog could untranslate one more. So a name stays English where,
+up to eight levels above the label, bb names the plugin outright:
+
+- a link to the plugin's page (`…/plugins/<id>`, also
+  `…/plugins/<marketplace>%2F<id>`): the marketplace cards, the settings
+  sidebar, the plugin lists;
+- bb's row of an installed plugin (`data-testid="plugin-row-<id>"`), which
+  keeps the name when a start error replaces the description;
+- on the plugin's own page, while the address is `…/plugins/<id>`: the
+  breadcrumb (`aria-current="page"`) and the right panel's tab of the
+  plugin (the pressed or selected tab of a toolbar or tab list; a pressed
+  filter elsewhere is no tab);
+
+or, failing that, in the nearest item that also shows the plugin's
+description (16 characters or more), as long as that item does not show the
+name a second time: a heading over a grid of cards is not a card.
+
+Everywhere else the same word is translated like any other label. Your own
+entries (the user dictionary) win over the exclusion, as they do over
+`dict/exclude.json`, also an entry without the name's trailing mark ("Skills"
+for a plugin "Skills!"). `bb i18n translate` says when a text is a plugin name
+(a `plugin name:` line, `pluginName` in JSON).
+
+The window reads the list when it loads and when it gets focus again. When
+bb reports a change of the plugin set (an install, an update, a removal),
+the server reads the names again and tells open windows over a realtime
+channel; it also reads them again when they are older than ten minutes, or
+a minute after bb failed to list them. The window keeps the last list in
+local storage, so the first pass after a reload already keeps the names
+English, and keeps it while bb has not listed its plugins yet. Like a [context
+entry](#context-dependent-translations), the place is checked when the
+label is rendered or moved.
 
 ## Growing a dictionary
 
@@ -493,6 +560,9 @@ that keeps a label English says so. Without `--locale` it uses the language
 the bb window used last (a window reports its language when it loads in
 focus, on a switch and when it gets focus again); in English every string
 is "no entry", and before any window has reported it asks for `--locale`.
+A text that is the name of a [third-party
+plugin](#third-party-plugin-names) gets a `plugin name:` line
+(`pluginName` in JSON) with the plugins it names.
 `--locale=L` works too. Text starting with `--` goes after `--`, except
 `--help` and `-h`, which bb itself takes:
 
@@ -618,7 +688,9 @@ a notification; a disabled companion automation
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/patterns.ts` compiles templates, `src/context.ts` checks and matches
-context entries, `src/placeholder-style.ts` builds the
+context entries, `src/plugin-names.ts` holds the list of third-party plugin
+names the server sends and the window reads, `src/plugin-catalog.ts` reads
+and refreshes it on the server, `src/placeholder-style.ts` builds the
 editor placeholder stylesheet, `src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
 state, `src/messages.ts` holds the plugin's own texts, `server.ts` is the
 collection and the CLI, `app.tsx` is the content script and the settings
@@ -634,3 +706,13 @@ section.
   `<span>`, the noun in the next) cannot be matched as a whole.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
+- A third-party plugin name stays English only where bb shows it as a
+  plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
+  bb shows it without a link, a description or the plugin's page around it,
+  the name is translated: the row of the install confirmation dialog, the
+  notice after an install and the banner of plugins that are not running.
+- A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
+  from an element after rendering it does not translate or restore that
+  element again; the attribute decides when the text is rendered or moved.
+  A translated label moved into a `data-bb-i18n-skip` area keeps its
+  translation (#107); under `translate="no"` it gets its English back.

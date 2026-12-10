@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CONTEXT, DICTIONARIES } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import { LOCALES } from "./locale.js";
+import { translateValue } from "./translate.js";
 import { messagesFor, sectionTitle } from "./messages.js";
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
@@ -542,5 +544,111 @@ describe("collecting switched from the settings section", () => {
     answerReport();
     await settle();
     expect(runtime.isCollecting()).toBe(false);
+  });
+});
+
+describe("names of third-party plugins", () => {
+  const PLUGIN_NAMES_KEY = "bb-plugin-i18n:plugin-names";
+  const DESCRIPTION = "Keeps a list of fonts for every thread you open.";
+
+  /** A plain label `locale` translates, without context entries. */
+  function plainLabel(locale: DictionaryLocale): string {
+    const context = contextFor(locale);
+    const key = Object.keys(DICTIONARIES[locale]).find(
+      (candidate) =>
+        /^[A-Z][a-z]+(?: [a-z]+)?$/.test(candidate) &&
+        context?.has(candidate) !== true &&
+        translateValue(dictionaryFor(locale), candidate, patternsFor(locale)) !== null,
+    );
+    if (key === undefined) throw new Error(`no plain label in ${locale}`);
+    return key;
+  }
+
+  /** The server: `names` answers `pluginNames`, behind `gate` when set. */
+  function namesServer(names: unknown[]) {
+    const server = { names, gate: null as Promise<void> | null, reads: 0, fail: false };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const method = url.split("/").pop();
+        if (method === "pluginNames") {
+          server.reads += 1;
+          const answer = server.names;
+          await server.gate;
+          if (server.fail) return { json: async () => ({ ok: false, error: "bb has not listed its plugins yet" }) };
+          return { json: async () => ({ ok: true, result: { names: answer } }) };
+        }
+        return { json: async () => ({ ok: true, result: { collecting: false, missingCount: 0, userDictionary: "" } }) };
+      }),
+    );
+    return server;
+  }
+
+  describe.each(REGISTRY)("in %s", (locale) => {
+    const name = plainLabel(locale);
+    const translated = translateValue(dictionaryFor(locale), name, patternsFor(locale));
+    const entry = { name, ids: ["third-party"], descriptions: [DESCRIPTION] };
+    const markup =
+      `<div><span><span id="name">${name}</span></span><p>${DESCRIPTION}</p></div>` +
+      `<aside>${"<div>".repeat(8)}<h2 id="elsewhere">${name}</h2>${"</div>".repeat(8)}</aside>`;
+    const text = (id: string) => document.getElementById(id)?.textContent;
+
+    it("keeps the name English in its card once the server names it, and caches the list", async () => {
+      namesServer([entry]);
+      document.body.innerHTML = markup;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await vi.waitFor(() => expect(text("name")).toBe(name));
+      expect(text("elsewhere")).toBe(translated);
+      expect(JSON.parse(window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "null")).toEqual([entry]);
+    });
+
+    it("uses the cached list from the first pass and follows a change", async () => {
+      const server = namesServer([entry]);
+      let answer!: () => void;
+      server.gate = new Promise((resolve) => (answer = resolve));
+      window.localStorage.setItem(PLUGIN_NAMES_KEY, JSON.stringify([entry]));
+      document.body.innerHTML = markup;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      expect(text("name")).toBe(name);
+      answer();
+      await settle();
+      expect(text("name")).toBe(name);
+
+      // The plugin is gone: the label is an ordinary one again.
+      server.names = [];
+      server.gate = null;
+      await runtime.refreshPluginNames();
+      expect(text("name")).toBe(translated);
+      expect(window.localStorage.getItem(PLUGIN_NAMES_KEY)).toBeNull();
+    });
+
+    it("keeps the cached list while the server has none to give", async () => {
+      const server = namesServer([]);
+      server.fail = true;
+      window.localStorage.setItem(PLUGIN_NAMES_KEY, JSON.stringify([entry]));
+      document.body.innerHTML = markup;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await runtime.refreshPluginNames();
+      expect(server.reads).toBeGreaterThan(0);
+      expect(text("name")).toBe(name);
+      expect(JSON.parse(window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "null")).toEqual([entry]);
+    });
+
+    it("ignores a broken cache and a broken answer", async () => {
+      namesServer([{ name: 3 }]);
+      window.localStorage.setItem(PLUGIN_NAMES_KEY, "{not json");
+      document.body.innerHTML = markup;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await settle();
+      expect(text("name")).toBe(translated);
+    });
   });
 });

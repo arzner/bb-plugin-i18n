@@ -78,6 +78,16 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
+ * Values of the HTML `translate` attribute
+ * (https://html.spec.whatwg.org/#attr-translate), ASCII case-insensitive:
+ * "no" turns translation off, "yes" or an empty value turns it back on, any
+ * other value inherits. The translator walks them in `translationOff`
+ * (translator.ts); the live check reads the same patterns.
+ */
+export const TRANSLATE_NO = /^no$/i;
+export const TRANSLATE_YES = /^(?:yes)?$/i;
+
+/**
  * Attributes whose values the user sees. `data-placeholder` is how Tiptap and
  * a few other widgets carry a hint that CSS shows through
  * `content: attr(data-placeholder)`. Inside the prompt editor that attribute is

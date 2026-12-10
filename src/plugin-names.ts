@@ -1,0 +1,167 @@
+/**
+ * Names of third-party plugins: kept English where bb shows them as a
+ * plugin's name. A marketplace card of a plugin called "Files" or "Skills"
+ * is that plugin's name, not bb's "Files" settings page or "Skills" heading,
+ * so an exact dictionary match there would translate a product name.
+ *
+ * The server reads the names from the bb it runs in (installed plugins and
+ * the catalog of every marketplace; see plugin-catalog.ts) and sends those
+ * that a dictionary would translate. They act like `dict/exclude.json`
+ * entries for every language at once, but only on a label that shows the
+ * plugin itself: the same text elsewhere in bb is translated as before.
+ *
+ * A label shows a plugin when, within a few levels above it,
+ *
+ * - it is inside a link to the plugin's page (`…/plugins/<id>`, the settings
+ *   sidebar and the rows of Settings → Updates),
+ * - it is the current page marker (`aria-current="page"`, the breadcrumb)
+ *   while the window shows that plugin's page, or
+ * - the plugin's description is a text of its own nearby (marketplace cards,
+ *   the installed list, a plugin's detail and settings pages).
+ *
+ * Pure: the DOM side is in translator.ts, the discovery in plugin-catalog.ts.
+ */
+
+/** `normalizeKey` of translate.ts. */
+const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
+
+/** The realtime channel on which the server says the names changed. */
+export const PLUGIN_NAMES_CHANNEL = "plugin-names";
+
+/** One discovered name with what identifies its plugins. */
+export interface PluginNameEntry {
+  /** The name as bb shows it, normalized like a dictionary key. */
+  readonly name: string;
+  /** Ids of the plugins with this name (several plugins may share one). */
+  readonly ids: readonly string[];
+  /** Their descriptions, normalized; only those long enough to tell a plugin apart. */
+  readonly descriptions: readonly string[];
+}
+
+/**
+ * Shorter descriptions are not evidence: "Tools" next to a label says
+ * nothing about a plugin. Catalog descriptions run 25 characters and more.
+ */
+export const MIN_DESCRIPTION_LENGTH = 16;
+
+/** Upper bounds of what the server sends and the frontend accepts. */
+export const MAX_PLUGIN_NAMES = 2000;
+export const MAX_NAME_LENGTH = 200;
+export const MAX_DESCRIPTION_LENGTH = 2000;
+export const MAX_IDS_PER_NAME = 20;
+export const MAX_DESCRIPTIONS_PER_NAME = 20;
+
+/** What identifies the plugins of one name, for the DOM check. */
+export interface PluginIdentity {
+  readonly ids: ReadonlySet<string>;
+  readonly descriptions: ReadonlySet<string>;
+}
+
+/** The discovered names the translator checks, by key. */
+export interface PluginNameRules {
+  /** How many names apply. */
+  readonly size: number;
+  /** Whether `key` is a discovered name: the cheap check before the DOM is read. */
+  has(key: string): boolean;
+  get(key: string): PluginIdentity | undefined;
+  /**
+   * Whether the dictionary key that matched a label (`Resolution.entry`) is
+   * the user's own: "Settings" of the user translates "Settings!" too, and
+   * wins over a plugin named "Settings!".
+   */
+  userEntry(entry: string | undefined): boolean;
+}
+
+/**
+ * The rules of a list of names. Keys in `overridden` are dropped: an entry of
+ * the user dictionary means "this label, everywhere", so it wins over a
+ * discovered name just as it wins over `dict/exclude.json`. `null` when
+ * nothing is left, so the translator takes no extra step.
+ */
+export function compilePluginNames(
+  entries: readonly PluginNameEntry[],
+  overridden?: Readonly<Record<string, string>>,
+): PluginNameRules | null {
+  const byName = new Map<string, { ids: Set<string>; descriptions: Set<string> }>();
+  for (const entry of entries) {
+    const name = normalizeKey(entry.name);
+    if (name.length === 0) continue;
+    if (overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, name)) continue;
+    let identity = byName.get(name);
+    if (identity === undefined) {
+      identity = { ids: new Set(), descriptions: new Set() };
+      byName.set(name, identity);
+    }
+    for (const id of entry.ids) identity.ids.add(id);
+    for (const description of entry.descriptions) {
+      const text = normalizeKey(description);
+      if (text.length >= MIN_DESCRIPTION_LENGTH) identity.descriptions.add(text);
+    }
+  }
+  if (byName.size === 0) return null;
+  return {
+    size: byName.size,
+    has: (key) => byName.has(key),
+    get: (key) => byName.get(key),
+    userEntry: (entry) =>
+      entry !== undefined && overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, entry),
+  };
+}
+
+/**
+ * The plugin id a path names: the last segment after `plugins`
+ * (`/plugins/<id>`, `/settings/plugins/<id>`), or `null`.
+ */
+export function pluginIdOfPath(path: string): string | null {
+  const segments = path.split("/").filter((segment) => segment.length > 0);
+  if (segments.length < 2 || segments[segments.length - 2] !== "plugins") return null;
+  try {
+    return decodeURIComponent(segments[segments.length - 1]!);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The plugin id of a link on this page: `href` resolved against `base`, on
+ * the page's own origin, with a path that names a plugin. A link to another
+ * site never counts.
+ */
+export function pluginIdOfHref(href: string, base: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(href, base);
+  } catch {
+    return null;
+  }
+  let origin: string;
+  try {
+    origin = new URL(base).origin;
+  } catch {
+    return null;
+  }
+  return url.origin === origin ? pluginIdOfPath(url.pathname) : null;
+}
+
+const isStringList = (value: unknown, max: number, length: number): value is string[] =>
+  Array.isArray(value) &&
+  value.length <= max &&
+  value.every((item) => typeof item === "string" && item.length <= length);
+
+/**
+ * A list of names from the server or the cache, checked: anything that is
+ * not one gives `[]`, so a broken cache never breaks translation.
+ */
+export function parsePluginNames(value: unknown): PluginNameEntry[] {
+  if (!Array.isArray(value) || value.length > MAX_PLUGIN_NAMES) return [];
+  const entries: PluginNameEntry[] = [];
+  for (const item of value) {
+    if (typeof item !== "object" || item === null) return [];
+    const { name, ids, descriptions } = item as Record<string, unknown>;
+    if (typeof name !== "string" || name.length > MAX_NAME_LENGTH) return [];
+    if (!isStringList(ids, MAX_IDS_PER_NAME, MAX_NAME_LENGTH)) return [];
+    if (!isStringList(descriptions, MAX_DESCRIPTIONS_PER_NAME, MAX_DESCRIPTION_LENGTH)) return [];
+    entries.push({ name, ids, descriptions });
+  }
+  return entries;
+}
