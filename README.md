@@ -328,7 +328,8 @@ through an entry that names its screen, in `dict/<lang>/titles.json`:
 ```json
 [
   { "en": "Settings", "ru": "Настройки", "path": "/settings/*" },
-  { "en": "Browse · Plugins", "ru": "Обзор · Плагины", "path": "/plugins" },
+  { "en": "Browse · Plugins", "ru": "Обзор · Плагины", "path": "/plugins",
+    "query": { "shelf": null } },
   { "en": "{name} · Plugins", "ru": "{name} · Плагины", "path": "/plugins/:pluginId",
     "note": "a plugin's page: its name, or its id when bb does not know it" }
 ]
@@ -343,17 +344,30 @@ through an entry that names its screen, in `dict/<lang>/titles.json`:
   (nothing included). A title holds only on the screen its entry names, so a
   plugin named "Browse" on its own page (`/plugins/browse`) keeps "Browse ·
   Plugins" as its name, while the catalog's "Browse · Plugins" is translated.
+- `query` (optional) adds conditions on the address's search parameters:
+  `null` means the parameter must be absent, a string that it has this
+  value. The catalog's titles need `"shelf": null`: with `?shelf=` bb puts
+  the name of a catalog collection first, and a collection may be named
+  "Installed" like the view.
 - `note` (optional) says what the entry is for; the review sheet shows it.
 
 Exact titles are tried before templates, a template with more literal text
 first. A title without an entry for its screen stays as bb wrote it, and a
-language without `titles.json` keeps every title English. A path that
-matches a thread's screen (`/threads/…`, `/projects/…/threads/…`), a
-project's (`/projects/…`) or a plugin's panel (`/plugins/<id>/<panel>`)
-fails `npm run dict`: there the title is the thread's title or a name, never
-a label. So do an unknown field, an empty translation, a malformed template
-and the same title for the same path twice. The window skips an entry it
-cannot use and translates the rest.
+language without `titles.json` keeps every title English. The title is read
+as `document.title` reads it (ASCII whitespace collapsed, a no-break space
+kept), and a `{name}` in a title may run to 400 characters: an automation's
+name may be 200 long.
+
+A path that can reach a screen whose title is user content fails
+`npm run dict`, checked by the shape of the path rather than by sample
+addresses: a path that starts with a parameter or reaches everything (`/*`),
+anything under `/threads` or `/projects` (a thread's title, a project's
+name), and under `/plugins` a panel unless the path names both the plugin
+and the panel (`/plugins/automations/automations/…` is fine,
+`/plugins/:pluginId/*` and `/plugins/tasks/:panel` are not). So do an
+unknown field, an empty translation, a malformed template or query and the
+same title for the same screen and query twice. The window skips an entry
+it cannot use and translates the rest.
 
 [Your own entries](#your-own-translations) apply to a title as a whole: an
 entry for "Settings" changes the title of the settings page too. The parts of
@@ -366,17 +380,21 @@ bb writes a new title while a translation is shown, the new one is what
 comes back. A title bb keeps across a change of screen (from the settings
 page to a thread named "Settings") is decided again when the address
 changes: at once with the Navigation API of Chrome and the desktop app,
-within a second in a browser without it.
+within a second in a browser without it. The title follows the first
+`<title>` of the page, as `document.title` does; a `<title>` that appears
+later is watched too. Like the page's text, a title under `translate="no"`
+(on the page or the `<title>`, unless `translate="yes"` is closer) or
+`data-bb-i18n-skip` stays as bb wrote it.
 
 Screens and titles of bb 0.51.0:
 
 | Screen | Title | Translated |
 |---|---|---|
 | `/settings/*` (every section, a plugin's, project's or machine's settings; `/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | Settings | yes |
-| `/plugins` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
+| `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | no |
 | `/plugins/:pluginId` | `<plugin name>` · Plugins | the part after the name |
-| `/skills`, `/skills/registry` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
+| `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
 | `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
 | `/plugins/automations/automations/:project/:automation` | `<automation name>` · Automations | the part after the name |

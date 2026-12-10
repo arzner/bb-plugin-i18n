@@ -398,9 +398,16 @@ else the string's own row applies.
 ${contextRows.join("\n")}`
       : "";
 
+  // The address with its query condition: `?shelf` absent, `?view=x`.
+  const screenOf = ({ path, query }) =>
+    query === undefined
+      ? path
+      : `${path} ${Object.entries(query)
+          .map(([name, value]) => (value === null ? `!${name}` : `${name}=${value}`))
+          .join(" ")}`;
   const titleRows = titles.map(
     (entry) =>
-      `| ${cell(entry.en)} | ${codeSpan(entry.path)} | ` +
+      `| ${cell(entry.en)} | ${codeSpan(screenOf(entry))} | ` +
       `${entry.text === entry.en ? `*${NOTES.same}*` : cell(entry.text)} | ${escapeCell(entry.note ?? "")} |`,
   );
   const titleCount = titles.length > 0 ? `\n| window titles | ${titles.length} |` : "";
@@ -412,10 +419,11 @@ ${contextRows.join("\n")}`
 
 The title of bb's window or browser tab (\`dict/${lang}/titles.json\`). An
 entry holds on one screen of bb, named by its address (\`:pluginId\` stands
-for any one part, \`*\` for anything below). \`{name}\` is the name of a
-plugin, a skill or an automation and stays as bb writes it. On any other
-screen the title stays English: the title of a thread's screen is the
-thread's title, which is never translated.
+for any one part, \`*\` for anything below; \`!shelf\` means without the
+search parameter \`shelf\`, \`view=installed\` with that value). \`{name}\`
+is the name of a plugin, a skill or an automation and stays as bb writes
+it. On any other screen the title stays English: the title of a thread's
+screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|

@@ -143,21 +143,22 @@ else the string's own row applies.
 
 The title of bb's window or browser tab (`dict/uk/titles.json`). An
 entry holds on one screen of bb, named by its address (`:pluginId` stands
-for any one part, `*` for anything below). `{name}` is the name of a
-plugin, a skill or an automation and stays as bb writes it. On any other
-screen the title stays English: the title of a thread's screen is the
-thread's title, which is never translated.
+for any one part, `*` for anything below; `!shelf` means without the
+search parameter `shelf`, `view=installed` with that value). `{name}`
+is the name of a plugin, a skill or an automation and stays as bb writes
+it. On any other screen the title stays English: the title of a thread's
+screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
 | Settings | `/settings/*` | Налаштування | every settings page, also a plugin's, a project's and a machine's settings |
-| Browse · Plugins | `/plugins` | Огляд · Плагіни | the plugin catalog |
-| Installed · Plugins | `/plugins` | Встановлені · Плагіни | the installed plugins (?view=installed) |
-| Create a plugin · Plugins | `/plugins` | Створити плагін · Плагіни | ?view=create |
+| Browse · Plugins | `/plugins !shelf` | Огляд · Плагіни | the plugin catalog; a ?shelf= collection puts its own name first |
+| Installed · Plugins | `/plugins !shelf` | Встановлені · Плагіни | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
+| Create a plugin · Plugins | `/plugins !shelf` | Створити плагін · Плагіни | ?view=create; a ?shelf= collection puts its own name first |
 | `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · Плагіни | a plugin's page: its name, or its id when bb does not know it |
-| Browse · Skills | `/skills` | Огляд · Навички | the skill catalog |
-| Browse · Skills | `/skills/registry` | Огляд · Навички | the skill catalog |
-| My skills · Skills | `/skills` | Мої навички · Навички | the skill library (?view=library) |
+| Browse · Skills | `/skills !shelf` | Огляд · Навички | the skill catalog; a ?shelf= collection puts its own name first |
+| Browse · Skills | `/skills/registry !shelf` | Огляд · Навички | the skill catalog; a ?shelf= collection puts its own name first |
+| My skills · Skills | `/skills !shelf` | Мої навички · Навички | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Навички | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Навички | a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Встановлені · Автоматизації | the Automations panel |

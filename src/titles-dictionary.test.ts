@@ -12,18 +12,37 @@ import { describe, expect, it } from "vitest";
 
 import { TITLES } from "./dictionaries/index.js";
 import { REGISTRY, titlesFor } from "./engine.js";
+import type { TitleEntry, TitleLocation } from "./titles.js";
 import { normalizeKey } from "./translate.js";
-import { USER_CONTENT_SCREENS } from "./titles.js";
 
 const file = (locale: string) =>
   join(dirname(fileURLToPath(import.meta.url)), "..", "dict", locale, "titles.json");
 
-/** An address on the screen of a route pattern: a value for every `:param`. */
-const screenOf = (path: string) =>
-  path.replace(/\/\*$/, "").replace(/:[A-Za-z0-9]+/g, (param) => `${param.slice(1)}-1`) || "/";
+/**
+ * An address on the screen an entry names: a value for every `:param`, and
+ * the search its query asks for.
+ */
+const screenOf = ({ path, query }: Pick<TitleEntry, "path" | "query">): TitleLocation => {
+  const pathname = path.replace(/\/\*$/, "").replace(/:[A-Za-z0-9]+/g, (param) => `${param.slice(1)}-1`) || "/";
+  const search = new URLSearchParams();
+  for (const [name, value] of Object.entries(query ?? {})) if (value !== null) search.set(name, value);
+  return { pathname, search: search.size > 0 ? `?${search}` : "" };
+};
 
-/** Names bb may put where a template has `{name}`: a plugin, a skill, a label-like word. */
-const NAMES = ["Interface Language", "my-skill", "Settings", "Browse"];
+/** Screens whose title is user content: a thread's, a project's, a plugin panel's. */
+const USER_CONTENT_SCREENS = [
+  "/threads/thr_1",
+  "/projects/prj_1",
+  "/projects/prj_1/threads/thr_1",
+  "/plugins/tasks/tasks",
+  "/plugins/i18n/settings",
+];
+
+/**
+ * Names bb may put where a template has `{name}`: a plugin, a skill, a
+ * label-like word, a name with a no-break space, an automation's long name.
+ */
+const NAMES = ["Interface Language", "my-skill", "Settings", "Browse", "Daily\u00a0digest", "Weekly report ".repeat(14).trim()];
 
 /** The English title with every placeholder filled. */
 const fill = (en: string, name: string) =>
@@ -39,8 +58,10 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
       expect(rules).toBeNull();
       return;
     }
-    const raw = JSON.parse(readFileSync(file(locale), "utf8")) as { en: string; path: string }[];
-    expect(entries.map(({ en, path }) => [en, path])).toEqual(raw.map(({ en, path }) => [normalizeKey(en), path]));
+    const raw = JSON.parse(readFileSync(file(locale), "utf8")) as Pick<TitleEntry, "en" | "path" | "query">[];
+    expect(entries.map(({ en, path, query }) => [en, path, query])).toEqual(
+      raw.map(({ en, path, query }) => [normalizeKey(en), path, query]),
+    );
   });
 
   it("compile, every one of them", () => {
@@ -53,13 +74,13 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
 
   it("translate their title on the screen they name, a name as bb wrote it", () => {
     for (const entry of entries) {
-      const pathname = screenOf(entry.path);
+      const where = screenOf(entry);
       if (!/\{(?:n|name)\d*\}/.test(entry.en)) {
-        expect(rules!.translate(entry.en, { pathname }), `${entry.en} on ${pathname}`).toBe(entry.text);
+        expect(rules!.translate(entry.en, where), `${entry.en} on ${where.pathname}`).toBe(entry.text);
         continue;
       }
       for (const name of NAMES) {
-        const translated = rules!.translate(fill(entry.en, name), { pathname });
+        const translated = rules!.translate(fill(entry.en, name), where);
         expect(translated, `${entry.en} with ${name}`).not.toBeNull();
         expect(translated, `${entry.en} with ${name}`).toContain(name);
       }
@@ -78,8 +99,22 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
 
   it("hold an exact title on its own screen, not on the screens below", () => {
     for (const entry of entries.filter(({ en, path }) => !en.includes("{") && !path.endsWith("/*"))) {
-      const below = `${screenOf(entry.path)}/Browse`.replace(/^\/\//, "/");
-      expect(rules!.translate(entry.en, { pathname: below }), `${entry.en} on ${below}`).not.toBe(entry.text);
+      const where = screenOf(entry);
+      const below = `${where.pathname}/Browse`.replace(/^\/\//, "/");
+      expect(rules!.translate(entry.en, { ...where, pathname: below }), `${entry.en} on ${below}`).not.toBe(entry.text);
+    }
+  });
+
+  it("leave a title alone where a search parameter they rule out is set", () => {
+    // ?shelf= on the catalogs: bb puts the name of a collection first, and a
+    // collection may be named like a view ("Installed").
+    for (const entry of entries) {
+      const where = screenOf(entry);
+      for (const [name, value] of Object.entries(entry.query ?? {})) {
+        if (value !== null) continue;
+        const search = `${where.search === "" ? "?" : `${where.search}&`}${name}=collection:installed`;
+        expect(rules!.translate(fill(entry.en, "Installed"), { ...where, search }), `${entry.en} with ${search}`).toBeNull();
+      }
     }
   });
 
@@ -88,11 +123,11 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
     // title ("Browse") is on a screen of its own, where only the template
     // with {name} holds.
     for (const template of entries.filter((entry) => entry.en.startsWith("{name} · "))) {
-      const pathname = screenOf(template.path);
+      const where = screenOf(template);
       const suffix = template.en.slice("{name}".length);
       for (const exact of entries.filter((entry) => entry.en.endsWith(suffix) && !entry.en.includes("{"))) {
         const name = exact.en.slice(0, -suffix.length);
-        expect(rules!.translate(exact.en, { pathname }), `${exact.en} on ${pathname}`).toContain(name);
+        expect(rules!.translate(exact.en, where), `${exact.en} on ${where.pathname}`).toContain(name);
       }
     }
   });

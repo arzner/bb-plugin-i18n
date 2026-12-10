@@ -9,37 +9,55 @@
     "en": "Browse · Plugins",
     "es": "Explorar · Plugins",
     "path": "/plugins",
-    "note": "the plugin catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the plugin catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "Installed · Plugins",
     "es": "Instalados · Plugins",
     "path": "/plugins",
-    "note": "the installed plugins (?view=installed)"
+    "query": {
+      "shelf": null
+    },
+    "note": "the installed plugins (?view=installed); a ?shelf= collection puts its own name first"
   },
   {
     "en": "Create a plugin · Plugins",
     "es": "Crear un plugin · Plugins",
     "path": "/plugins",
-    "note": "?view=create"
+    "query": {
+      "shelf": null
+    },
+    "note": "?view=create; a ?shelf= collection puts its own name first"
   },
   {
     "en": "Browse · Skills",
     "es": "Explorar · Habilidades",
     "path": "/skills",
-    "note": "the skill catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "Browse · Skills",
     "es": "Explorar · Habilidades",
     "path": "/skills/registry",
-    "note": "the skill catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "My skills · Skills",
     "es": "Mis habilidades · Habilidades",
     "path": "/skills",
-    "note": "the skill library (?view=library)"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill library (?view=library); a ?shelf= collection puts its own name first"
   },
   {
     "en": "{name} · Skills",

@@ -15,6 +15,9 @@
  * what turning off restores. A title bb wrote since our last write is never
  * replaced by an older one.
  *
+ * The page's own rules hold for the title too: under `translate="no"` or
+ * `data-bb-i18n-skip` it stays as bb wrote it.
+ *
  * Nothing here may break bb: every callback swallows its errors, and the
  * title then simply stays as bb wrote it.
  */
@@ -24,14 +27,17 @@ import type { TitleRules } from "./titles.js";
 /** How often the address is compared without the Navigation API, ms. */
 export const ADDRESS_POLL_MS = 1000;
 
-const isTitle = (node: Node | null | undefined): boolean => node?.nodeName === "TITLE";
+const XHTML = "http://www.w3.org/1999/xhtml";
 
-/** Whether a mutation wrote the title: its text, or a `<title>` added or removed. */
-function writesTitle(record: MutationRecord): boolean {
-  if (isTitle(record.target) || isTitle(record.target.parentNode)) return true;
-  for (const node of record.addedNodes) if (isTitle(node)) return true;
-  for (const node of record.removedNodes) if (isTitle(node)) return true;
-  return false;
+/**
+ * The element `document.title` reads: the first HTML `<title>` of the
+ * document. Another `<title>` added after it changes nothing.
+ */
+function activeTitle(document: Document): Element | null {
+  for (const element of document.getElementsByTagName("title")) {
+    if (element.namespaceURI === XHTML) return element;
+  }
+  return null;
 }
 
 /** The part of the Navigation API used here (not in every browser). */
@@ -42,8 +48,8 @@ interface NavigationEvents {
 
 export class TitleTranslator {
   private observer: MutationObserver | null = null;
-  /** The `<title>` element observed, to follow a replaced one. */
-  private observed: Element | null = null;
+  /** The `<title>` observed: `null` when there is none, `undefined` before the first look. */
+  private observed: Element | null | undefined = undefined;
   /** bb's title that the shown translation replaced: the last one bb wrote. */
   private original: string | null = null;
   /** Our translation as `document.title` reads it back, while it is shown. */
@@ -52,18 +58,25 @@ export class TitleTranslator {
   private address = "";
   private unlisten: (() => void) | null = null;
 
+  /**
+   * `blocked`: whether the page keeps a `<title>` untranslated
+   * (`translate="no"` around it, `data-bb-i18n-skip`), by the rules of the
+   * page's text (translator.ts).
+   */
   constructor(
     private readonly document: Document,
     private readonly rules: TitleRules,
+    private readonly blocked: (title: Element) => boolean = () => false,
   ) {}
 
   /** Translates the current title and starts watching title and address. */
   start(): void {
     if (this.observer !== null) return;
     this.guard(() => {
-      // A `<style>` or `<script>` added to `<head>` is no news for the title.
       this.observer = new MutationObserver((records) => {
-        if (records.some(writesTitle)) this.guard(() => this.sync(true));
+        this.guard(() => {
+          if (this.rewritten(records)) this.sync(true);
+        });
       });
       this.observe();
       this.listen();
@@ -81,7 +94,7 @@ export class TitleTranslator {
       if (
         this.written !== null &&
         this.original !== null &&
-        !pending.some(writesTitle) &&
+        !this.rewritten(pending) &&
         this.document.title === this.written
       ) {
         this.document.title = this.original;
@@ -90,7 +103,7 @@ export class TitleTranslator {
     this.guard(() => this.observer?.disconnect());
     this.guard(() => this.unlisten?.());
     this.observer = null;
-    this.observed = null;
+    this.observed = undefined;
     this.unlisten = null;
     this.original = null;
     this.written = null;
@@ -102,22 +115,38 @@ export class TitleTranslator {
   }
 
   /**
+   * Whether `records` show someone (bb) writing the title: the text of the
+   * observed `<title>` changed, or another `<title>` took its place. A
+   * `<style>` added to `<head>`, or a second `<title>` after the first, is
+   * no news for the title.
+   */
+  private rewritten(records: readonly MutationRecord[]): boolean {
+    if (this.observed === undefined) return false;
+    if (activeTitle(this.document) !== this.observed) return true;
+    const observed = this.observed;
+    return observed !== null && records.some((record) => record.target === observed || record.target.parentNode === observed);
+  }
+
+  /**
    * Decides the title again. `foreign`: someone else (bb) wrote the title
    * since our last write, so the title shown is bb's even if it reads like
    * our translation.
    */
   private sync(foreign: boolean): void {
     if (this.observer === null) return;
-    if (this.observer.takeRecords().some(writesTitle)) foreign = true;
+    if (this.rewritten(this.observer.takeRecords())) foreign = true;
     this.observe();
     const location = this.document.defaultView?.location;
     const pathname = location?.pathname ?? "/";
-    this.address = `${pathname}${location?.search ?? ""}`;
+    const search = location?.search ?? "";
+    this.address = `${pathname}${search}`;
 
     const current = this.document.title;
     const ours = !foreign && this.written !== null && current === this.written;
     const english = ours ? this.original! : current;
-    const translation = this.rules.translate(english, { pathname });
+    const title = activeTitle(this.document);
+    const translation =
+      title === null || this.blocked(title) ? null : this.rules.translate(english, { pathname, search });
 
     if (translation !== null && translation !== english) {
       this.original = english;
@@ -139,22 +168,23 @@ export class TitleTranslator {
   }
 
   /**
-   * Observes `<head>` for a `<title>` added or removed, and the `<title>`
-   * itself for its text. A new `<title>` replaces the observed one.
+   * Observes `<head>` for a `<title>` added or removed (also while there is
+   * none), and the active `<title>` for its text. A new `<title>` replaces
+   * the observed one.
    */
   private observe(): void {
     const observer = this.observer;
     if (observer === null) return;
-    const head = this.document.head;
-    const title = head?.querySelector("title") ?? null;
+    const title = activeTitle(this.document);
     if (title === this.observed) return;
     observer.disconnect();
+    const head = this.document.head;
     if (head !== null) observer.observe(head, { childList: true });
     if (title !== null) observer.observe(title, { childList: true, characterData: true, subtree: true });
     this.observed = title;
   }
 
-  /** Re-decides the title when the address changes. */
+  /** Re-decides the title when the address changes, its search included. */
   private listen(): void {
     const view = this.document.defaultView;
     if (view === null) return;

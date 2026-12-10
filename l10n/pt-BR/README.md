@@ -127,20 +127,21 @@ examples of the numbers it is used for.
 
 The title of bb's window or browser tab (`dict/pt-BR/titles.json`). An
 entry holds on one screen of bb, named by its address (`:pluginId` stands
-for any one part, `*` for anything below). `{name}` is the name of a
-plugin, a skill or an automation and stays as bb writes it. On any other
-screen the title stays English: the title of a thread's screen is the
-thread's title, which is never translated.
+for any one part, `*` for anything below; `!shelf` means without the
+search parameter `shelf`, `view=installed` with that value). `{name}`
+is the name of a plugin, a skill or an automation and stays as bb writes
+it. On any other screen the title stays English: the title of a thread's
+screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
 | Settings | `/settings/*` | Ajustes | every settings page, also a plugin's, a project's and a machine's settings |
-| Browse · Plugins | `/plugins` | Procurar · Plugins | the plugin catalog |
-| Installed · Plugins | `/plugins` | Instalados · Plugins | the installed plugins (?view=installed) |
-| Create a plugin · Plugins | `/plugins` | Criar um plugin · Plugins | ?view=create |
-| Browse · Skills | `/skills` | Procurar · Habilidades | the skill catalog |
-| Browse · Skills | `/skills/registry` | Procurar · Habilidades | the skill catalog |
-| My skills · Skills | `/skills` | Minhas habilidades · Habilidades | the skill library (?view=library) |
+| Browse · Plugins | `/plugins !shelf` | Procurar · Plugins | the plugin catalog; a ?shelf= collection puts its own name first |
+| Installed · Plugins | `/plugins !shelf` | Instalados · Plugins | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
+| Create a plugin · Plugins | `/plugins !shelf` | Criar um plugin · Plugins | ?view=create; a ?shelf= collection puts its own name first |
+| Browse · Skills | `/skills !shelf` | Procurar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
+| Browse · Skills | `/skills/registry !shelf` | Procurar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
+| My skills · Skills | `/skills !shelf` | Minhas habilidades · Habilidades | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Habilidades | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Habilidades | a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Instaladas · Automações | the Automations panel |

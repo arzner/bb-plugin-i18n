@@ -12,9 +12,18 @@ import {
   compileTitles,
   parseTitleEntries,
   routeMatches,
-  USER_CONTENT_SCREENS,
+  TITLE_NAME_LENGTH,
   type TitleEntry,
 } from "./titles.js";
+
+/** Screens whose title is user content: a thread's, a project's, a plugin panel's. */
+const USER_CONTENT_SCREENS = [
+  "/threads/thr_1",
+  "/projects/prj_1",
+  "/projects/prj_1/threads/thr_1",
+  "/plugins/tasks/tasks",
+  "/plugins/automations/automations/prj_1/aut_1",
+];
 
 describe("route patterns", () => {
   it.each([
@@ -40,7 +49,7 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
   const source = `dict/${lang}/titles.json`;
   const parse = (entries: unknown) => parseTitleEntries(entries, { lang, source });
   const compile = (entries: readonly TitleEntry[], overrides?: Readonly<Record<string, string>>) =>
-    compileTitles(entries, (entry) => compilePatterns(lang, [entry]), overrides);
+    compileTitles(entries, (entry) => compilePatterns(lang, [entry], { maxNameLength: TITLE_NAME_LENGTH }), overrides);
   const t = (text: string) => `${lang}:${text}`;
 
   it("are read with the language's field, normalized", () => {
@@ -53,6 +62,16 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
       { en: "Settings", text: t("Settings"), path: "/settings/*" },
       { en: "{name} · Plugins", text: t("{name} · Plugins"), path: "/plugins/:pluginId", note: "a page" },
     ]);
+  });
+
+  it("are read with a query condition, and the same title may hold for another query", () => {
+    expect(
+      parse([
+        { en: "Browse · Plugins", [lang]: t("Browse"), path: "/plugins", query: { shelf: null } },
+        { en: "Browse · Plugins", [lang]: t("Browse"), path: "/plugins", query: { shelf: null, view: "browse" } },
+        { en: "Browse · Plugins", [lang]: t("Browse"), path: "/plugins" },
+      ]).map((entry) => entry.query),
+    ).toEqual([{ shelf: null }, { shelf: null, view: "browse" }, undefined]);
   });
 
   it.each([
@@ -68,6 +87,18 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     ["a relative path", [{ en: "Settings", [lang]: "x", path: "settings" }], /must start with "\/"/],
     ["a malformed segment", [{ en: "Settings", [lang]: "x", path: "/settings/*/x" }], /is not a segment/],
     ["a note that is not text", [{ en: "Settings", [lang]: "x", path: "/settings", note: 1 }], /"note" must be a string/],
+    ["a query that is not an object", [{ en: "Settings", [lang]: "x", path: "/settings", query: "shelf" }], /"query" must be an object/],
+    ["an empty query", [{ en: "Settings", [lang]: "x", path: "/settings", query: {} }], /"query" is empty/],
+    ["a malformed parameter name", [{ en: "Settings", [lang]: "x", path: "/settings", query: { "a b": null } }], /not a parameter name/],
+    ["a parameter value that is not text", [{ en: "Settings", [lang]: "x", path: "/settings", query: { view: 1 } }], /must be null \(absent\) or a string/],
+    [
+      "the same title for the same screen and query twice",
+      [
+        { en: "Settings", [lang]: "x", path: "/settings", query: { a: null, b: "1" } },
+        { en: "Settings", [lang]: "y", path: "/settings", query: { b: "1", a: null } },
+      ],
+      /listed twice/,
+    ],
     [
       "the same title for the same path twice",
       [
@@ -82,21 +113,66 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
 
   it.each([
     "/*",
+    "/:section",
+    "/:section/*",
+    "/:section/settings",
+    "/threads",
     "/threads/:threadId",
+    "/threads/thr_1",
     "/threads/*",
+    "/projects",
     "/projects/:projectId",
     "/projects/:projectId/*",
+    "/projects/prj_demo/threads/:threadId",
     "/projects/:projectId/threads/:threadId",
-    "/plugins/:pluginId/:panelPath",
     "/plugins/*",
-  ])("refuse the path %s, which holds where the title is user content", (path) => {
+    "/plugins/:pluginId/*",
+    "/plugins/:pluginId/:panelPath",
+    "/plugins/:pluginId/tasks",
+    "/plugins/tasks/:panelPath",
+    "/plugins/tasks/*",
+  ])("refuse the path %s, which reaches a screen whose title is user content", (path) => {
     expect(() => parse([{ en: "Settings", [lang]: "x", path }])).toThrow(/user content/);
+    // compileTitles applies the same check: such an entry is skipped.
+    expect(compile([{ en: "Settings", text: t("Settings"), path }])).toBeNull();
   });
 
-  it("know the screens whose title is user content", () => {
+  it.each([
+    "/",
+    "/settings/*",
+    "/plugins",
+    "/plugins/:pluginId",
+    "/plugins/automations/automations",
+    "/plugins/automations/automations/:projectId/:automationId/*",
+    "/skills/library/:skillId",
+  ])("accept the path %s, which names bb's own screens", (path) => {
+    expect(parse([{ en: "Settings", [lang]: "x", path }])).toHaveLength(1);
+  });
+
+  it("never translate on a screen whose title is user content", () => {
+    const rules = compile([
+      { en: "Settings", text: t("Settings"), path: "/settings/*" },
+      { en: "{name} · Plugins", text: t("{name} · Plugins"), path: "/plugins/:pluginId" },
+    ])!;
     for (const screen of USER_CONTENT_SCREENS) {
-      expect(compile([{ en: "Settings", text: t("Settings"), path: "/settings/*" }])!.translate("Settings", { pathname: screen })).toBeNull();
+      expect(rules.translate("Settings", { pathname: screen }), screen).toBeNull();
+      expect(rules.translate("x · Plugins", { pathname: screen }), screen).toBeNull();
     }
+  });
+
+  it("hold with the query they name, and only with it", () => {
+    const rules = compile([
+      { en: "Installed · Plugins", text: t("Installed"), path: "/plugins", query: { shelf: null } },
+      { en: "Create a plugin · Plugins", text: t("Create"), path: "/plugins", query: { view: "create" } },
+    ])!;
+    // The installed plugins, and a catalog collection that bb names "Installed".
+    expect(rules.translate("Installed · Plugins", { pathname: "/plugins", search: "?view=installed" })).toBe(t("Installed"));
+    expect(rules.translate("Installed · Plugins", { pathname: "/plugins" })).toBe(t("Installed"));
+    expect(rules.translate("Installed · Plugins", { pathname: "/plugins", search: "?shelf=collection:installed" })).toBeNull();
+    expect(rules.translate("Installed · Plugins", { pathname: "/plugins", search: "?view=installed&shelf=" })).toBeNull();
+    expect(rules.translate("Create a plugin · Plugins", { pathname: "/plugins", search: "?view=create" })).toBe(t("Create"));
+    expect(rules.translate("Create a plugin · Plugins", { pathname: "/plugins", search: "?view=browse" })).toBeNull();
+    expect(rules.translate("Create a plugin · Plugins", { pathname: "/plugins" })).toBeNull();
   });
 
   it("translate a title on the screen they name, and only there", () => {
@@ -117,6 +193,28 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     expect(rules.translate("my-plugin · Plugins", { pathname: "/plugins/my-plugin" })).toBe(t("my-plugin · Plugins"));
     expect(rules.translate("my-plugin · Plugins", { pathname: "/plugins" })).toBeNull();
     expect(rules.translate("Plugins", { pathname: "/plugins/x" })).toBeNull();
+  });
+
+  it("read the title as document.title does: a no-break space stays", () => {
+    const rules = compile([
+      { en: "Settings", text: t("Settings"), path: "/settings/*" },
+      { en: "{name} · Plugins", text: t("{name} · Plugins"), path: "/plugins/:pluginId" },
+    ])!;
+    expect(rules.translate("my\u00a0plugin · Plugins", { pathname: "/plugins/x" })).toBe(t("my\u00a0plugin · Plugins"));
+    expect(rules.translate("my \t plugin  · Plugins", { pathname: "/plugins/x" })).toBe(t("my plugin · Plugins"));
+    expect(rules.translate("Settings\u00a0", { pathname: "/settings" })).toBeNull();
+    expect(rules.translate("\n Settings\t", { pathname: "/settings" })).toBe(t("Settings"));
+  });
+
+  it("keep a long name, as long as an automation's", () => {
+    const rules = compile([
+      { en: "{name} · Automations", text: t("{name} · Automations"), path: "/plugins/automations/automations/:p/:a/*" },
+    ])!;
+    const pathname = "/plugins/automations/automations/prj_1/aut_1";
+    const long = "Weekly report ".repeat(15).trim();
+    expect(long.length).toBeGreaterThan(200);
+    expect(rules.translate(`${long} · Automations`, { pathname })).toBe(t(`${long} · Automations`));
+    expect(rules.translate(`${"x".repeat(TITLE_NAME_LENGTH + 1)} · Automations`, { pathname })).toBeNull();
   });
 
   it("try exact titles before templates, and templates with more literal text first", () => {

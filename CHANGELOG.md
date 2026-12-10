@@ -16,6 +16,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   plugin off or switching the language puts bb's title back, also after bb
   changed it meanwhile. Your own entries apply to a title as a whole. The
   review sheets list the titles of each language.
+- An entry can also require search parameters (`query`): the catalog's
+  titles hold only without `?shelf=`, where bb names a catalog collection
+  instead. A path that could reach a thread's, a project's or an unnamed
+  plugin panel's screen fails the build. A title under `translate="no"` or
+  `data-bb-i18n-skip` stays as bb wrote it, and a page that has no
+  `<title>` yet or gets a second one keeps working.
 
 ## 0.11.2 (bb 0.51.0)
 

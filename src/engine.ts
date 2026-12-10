@@ -10,7 +10,7 @@ import { CONTEXT, DICTIONARIES, PATTERNS, TITLES, type DictionaryLocale } from "
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
-import { compileTitles, type TitleRules } from "./titles.js";
+import { compileTitles, TITLE_NAME_LENGTH, type TitleRules } from "./titles.js";
 import { withOverrides } from "./user-dictionary.js";
 
 /** Whether `code` has a dictionary (the language registry: dict/<code>/). */
@@ -103,5 +103,9 @@ export function titlesFor(
   locale: DictionaryLocale,
   overrides?: Readonly<Record<string, string>>,
 ): TitleRules | null {
-  return compileTitles(TITLES[locale], (entry) => compilePatterns(locale, [entry]), overrides);
+  return compileTitles(
+    TITLES[locale],
+    (entry) => compilePatterns(locale, [entry], { maxNameLength: TITLE_NAME_LENGTH }),
+    overrides,
+  );
 }

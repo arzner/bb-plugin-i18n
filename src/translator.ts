@@ -250,7 +250,13 @@ export class Translator {
     this.enabled = true;
     this.installPlaceholderStyle();
     if (this.titles !== null) {
-      this.titleTranslator = new TitleTranslator(this.root.ownerDocument, this.titles);
+      // The title follows the rules of the page's text: translate="no" and
+      // the protected areas keep it as bb wrote it.
+      this.titleTranslator = new TitleTranslator(
+        this.root.ownerDocument,
+        this.titles,
+        (title) => translationOff(title) || title.closest(PROTECTED_SELECTOR) !== null,
+      );
       this.titleTranslator.start();
     }
     try {

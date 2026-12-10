@@ -9,23 +9,30 @@
  * an entry that names its screen, in the optional `dict/<lang>/titles.json`:
  *
  *   [{ "en": "Settings", "ru": "Настройки", "path": "/settings/*" },
+ *    { "en": "Browse · Plugins", "ru": "Обзор · Плагины", "path": "/plugins", "query": { "shelf": null } },
  *    { "en": "{name} · Plugins", "ru": "{name} · Плагины", "path": "/plugins/:pluginId" }]
  *
  * - `en` is the whole title: exact, or a template with `{name…}` and `{n…}`
  *   placeholders as in patterns.json. A placeholder's text is put back as
- *   bb wrote it: that is where the user content is.
+ *   bb wrote it, character for character: that is where the user content is.
  * - `path` is the screen: a pattern of bb's route, matched against the
  *   address's path. Literal segments, `:param` for any one segment, and a
  *   trailing `*` for whatever follows (nothing included).
+ * - `query` (optional) narrows the screen by the address's search
+ *   parameters: `null` for one that must be absent, a string for the value
+ *   one must have. `"shelf": null` keeps "Browse · Plugins" off a catalog
+ *   shelf, whose title puts the shelf's name where "Browse" stands.
  * - `note` (optional) says what the entry is for; the review sheet shows it.
  *
  * Exact entries are tried before templates, templates with more literal text
  * first. A title without an entry for its screen stays as bb wrote it.
  *
- * A path that matches a screen whose whole title is user content (a thread,
- * a project, a plugin's panel) is an error: there the title can read like any
- * label, which is how a thread named "Settings" would turn into «Настройки»
- * (#106).
+ * No path may reach a screen whose whole title is user content: it starts
+ * with a literal part other than `threads` (a thread's title) and
+ * `projects` (a project's name, its threads), and under `plugins` it names
+ * the plugin and the panel of a plugin panel literally (a panel's title is
+ * whatever its plugin calls it). There a title can read like any label,
+ * which is how a thread named "Settings" would turn into «Настройки» (#106).
  *
  * No runtime imports, like context.ts: scripts/build-dictionary.mjs loads it
  * straight into Node. The template compiler (patterns.ts) is passed in.
@@ -37,13 +44,16 @@ export interface TitleEntry {
   readonly text: string;
   /** The route pattern of the screen the entry is for. */
   readonly path: string;
+  /** Search parameters of the screen: `null` absent, a string its value. */
+  readonly query?: Readonly<Record<string, string | null>>;
   /** What the entry is for; documentation only. */
   readonly note?: string;
 }
 
-/** Where the window is: `location.pathname`. */
+/** Where the window is: `location.pathname` and `location.search`. */
 export interface TitleLocation {
   readonly pathname: string;
+  readonly search?: string;
 }
 
 /** A language's title entries, compiled (`compileTitles`). */
@@ -66,8 +76,20 @@ export interface TitleTemplate {
 /** Compiles one template entry; throws on a malformed one (patterns.ts). */
 export type CompileTemplate = (entry: { readonly en: string; readonly text: string }) => TitleTemplate;
 
-/** `normalizeKey` of translate.ts. */
+/**
+ * How long a name in a title may be. bb takes automation names of up to 200
+ * characters; labels in the page stay with the 64 of patterns.ts.
+ */
+export const TITLE_NAME_LENGTH = 400;
+
+/** `normalizeKey` of translate.ts: for the entries' English. */
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
+
+/**
+ * What `document.title` does to the text of `<title>`: ASCII whitespace
+ * stripped and collapsed. A no-break space inside a name stays as it is.
+ */
+const stripAndCollapse = (raw: string): string => raw.replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
 
 /** The placeholder syntax of patterns.ts; names are checked separately. */
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
@@ -75,27 +97,18 @@ const KNOWN_PLACEHOLDER = /^(?:n|name)\d*$/;
 
 const placeholdersOf = (value: string): string[] => [...value.matchAll(PLACEHOLDER)].map((match) => match[1]!);
 
-/**
- * Screens whose whole title is user content, as addresses of bb 0.51: a
- * thread (its title, or "Thread <id>" while it loads), a project (its name),
- * and a plugin's panel (the title the plugin gives it, any plugin's). A
- * title entry's path must match none of them.
- */
-export const USER_CONTENT_SCREENS: readonly string[] = [
-  "/threads/thr_1",
-  "/projects/prj_1/threads/thr_1",
-  "/projects/prj_1",
-  "/plugins/some-plugin/some-panel",
-];
-
 /** One segment of a route pattern: a literal, or `:param`. */
 const SEGMENT = /^(?::[A-Za-z][A-Za-z0-9]*|[A-Za-z0-9._~@!$&'()+,;=%-]+)$/;
+/** A search parameter's name in `query`. */
+const QUERY_NAME = /^[A-Za-z0-9._~-]+$/;
 
 interface PathPattern {
   readonly segments: readonly string[];
   /** A trailing `*`: any further segments, or none. */
   readonly rest: boolean;
 }
+
+const isParam = (segment: string | undefined): boolean => segment === undefined || segment.startsWith(":");
 
 /** Parses a route pattern; throws on a malformed one. */
 function parsePath(path: string): PathPattern {
@@ -135,19 +148,60 @@ export function routeMatches(path: string, pathname: string): boolean {
 }
 
 /**
- * Parses a route pattern and makes sure it holds on no screen whose title is
+ * Parses a route pattern and makes sure it reaches no screen whose title is
  * user content; throws otherwise.
+ *
+ * - `/` alone is bb's start screen. Any other path starts with a literal:
+ *   a `:param` or `*` there would reach every screen.
+ * - Not `threads` or `projects`: a thread's screen shows its title, a
+ *   project's its name, and every address below them is theirs.
+ * - Under `plugins`, a plugin's page (`/plugins/:pluginId`) is fine, but a
+ *   panel (`/plugins/<plugin>/<panel>/…`) is reached only with both named
+ *   literally: an open plugin or panel reaches any plugin's panel title.
  */
 function checkedPath(path: string): PathPattern {
   const pattern = parsePath(path);
-  const user = USER_CONTENT_SCREENS.find((screen) => pathHolds(pattern, screen));
-  if (user !== undefined) {
-    throw new Error(
-      `path "${path}" matches ${user}, a screen whose title is user content (a thread, a project, ` +
-        "a plugin's panel); name the screen the title belongs to",
-    );
+  const { segments, rest } = pattern;
+  const fail = (why: string): never => {
+    throw new Error(`path "${path}" ${why}; a title there is user content, not a label`);
+  };
+  if (segments.length === 0) {
+    if (rest) fail("reaches every screen");
+    return pattern;
+  }
+  const [first, plugin, panel] = segments;
+  if (isParam(first)) fail("starts with a parameter, which reaches every screen");
+  if (first === "threads") fail("reaches a thread's screen");
+  if (first === "projects") fail("reaches a project's screens and its threads");
+  if (first === "plugins") {
+    const reachesPanel = segments.length >= 3 || rest;
+    if (reachesPanel && (isParam(plugin) || isParam(panel))) {
+      fail("reaches a plugin's panel without naming the plugin and the panel");
+    }
   }
   return pattern;
+}
+
+/** Checks a `query` condition; throws on a malformed one. */
+function checkedQuery(query: unknown): Readonly<Record<string, string | null>> {
+  if (typeof query !== "object" || query === null || Array.isArray(query)) {
+    throw new Error(`"query" must be an object of parameter names`);
+  }
+  const entries = Object.entries(query as Record<string, unknown>);
+  if (entries.length === 0) throw new Error(`"query" is empty; leave it out`);
+  for (const [name, value] of entries) {
+    if (!QUERY_NAME.test(name)) throw new Error(`"query": "${name}" is not a parameter name`);
+    if (value !== null && typeof value !== "string") {
+      throw new Error(`"query": "${name}" must be null (absent) or a string (its value)`);
+    }
+  }
+  return Object.fromEntries(entries) as Record<string, string | null>;
+}
+
+function queryHolds(query: Readonly<Record<string, string | null>> | undefined, search: string): boolean {
+  if (query === undefined) return true;
+  const params = new URLSearchParams(search);
+  return Object.entries(query).every(([name, value]) => params.get(name) === value);
 }
 
 export interface ParseTitleOptions {
@@ -164,20 +218,21 @@ export interface ParseTitleOptions {
  * throws on the first problem, naming the file and the entry. The build and
  * the tests share it; the build compiles every template as well.
  *
- * - Fields: `en`, the language code, `path`, and an optional `note`.
+ * - Fields: `en`, the language code, `path`, and optional `query` and `note`.
  * - `en` is normalized like a key, the translation trimmed; neither is empty.
  * - Placeholders are `{n…}` and `{name…}`; the translation uses only those
  *   of `en`. An exact title has no `|`: alternatives and plural forms are
  *   for templates.
- * - `path` is a route pattern that matches no screen of user content.
- * - The same title for the same path twice fails.
+ * - `path` is a route pattern that reaches no screen of user content;
+ *   `query` maps parameter names to `null` or a string.
+ * - The same title for the same screen twice fails.
  */
 export function parseTitleEntries(
   parsed: unknown,
   { lang, source, normalize = normalizeKey, clean = (value) => value.trim() }: ParseTitleOptions,
 ): TitleEntry[] {
   if (!Array.isArray(parsed)) throw new Error(`${source}: expected a JSON array`);
-  const allowed = new Set(["en", lang, "path", "note"]);
+  const allowed = new Set(["en", lang, "path", "query", "note"]);
   const seen = new Set<string>();
   return parsed.map((raw: unknown, index) => {
     const where = `${source}[${index}]`;
@@ -187,7 +242,7 @@ export function parseTitleEntries(
     const entry = raw as Record<string, unknown>;
     for (const field of Object.keys(entry)) {
       if (!allowed.has(field)) {
-        throw new Error(`${where}: unknown field "${field}" (fields: en, ${lang}, path, note)`);
+        throw new Error(`${where}: unknown field "${field}" (fields: en, ${lang}, path, query, note)`);
       }
     }
     if (typeof entry.en !== "string" || typeof entry[lang] !== "string" || typeof entry.path !== "string") {
@@ -210,24 +265,27 @@ export function parseTitleEntries(
       throw new Error(`${where}: "${en}" has no placeholder; "|" separates the alternatives of templates only`);
     }
     const path = entry.path.trim();
+    let query: Readonly<Record<string, string | null>> | undefined;
     try {
       checkedPath(path);
+      if (entry.query !== undefined) query = checkedQuery(entry.query);
     } catch (error) {
       throw new Error(`${where}: "${en}": ${(error as Error).message}`);
     }
     if (entry.note !== undefined && typeof entry.note !== "string") {
       throw new Error(`${where}: "note" must be a string`);
     }
-    const identity = JSON.stringify([en, path]);
+    const identity = JSON.stringify([en, path, Object.entries(query ?? {}).sort()]);
     if (seen.has(identity)) throw new Error(`${where}: "${en}" for ${path} is listed twice`);
     seen.add(identity);
     const note = typeof entry.note === "string" ? entry.note.trim() : "";
-    return { en, text, path, ...(note.length > 0 ? { note } : {}) };
+    return { en, text, path, ...(query === undefined ? {} : { query }), ...(note.length > 0 ? { note } : {}) };
   });
 }
 
 interface CompiledTitle {
   readonly path: PathPattern;
+  readonly query: Readonly<Record<string, string | null>> | undefined;
   /** An exact title: the English and its translation. */
   readonly en?: string;
   readonly text?: string;
@@ -254,17 +312,18 @@ export function compileTitles(
   for (const entry of entries) {
     try {
       const path = checkedPath(entry.path);
+      const query = entry.query === undefined ? undefined : checkedQuery(entry.query);
       if (placeholdersOf(entry.en).length === 0) {
         const own =
           overrides !== undefined && Object.prototype.hasOwnProperty.call(overrides, entry.en)
             ? overrides[entry.en]
             : undefined;
-        exact.push({ path, en: entry.en, text: own ?? entry.text, weight: entry.en.length });
+        exact.push({ path, query, en: entry.en, text: own ?? entry.text, weight: entry.en.length });
       } else {
         const weight = Math.max(
           ...entry.en.split("|").map((alternative) => alternative.replace(PLACEHOLDER, "").trim().length),
         );
-        templates.push({ path, template: compileTemplate({ en: entry.en, text: entry.text }), weight });
+        templates.push({ path, query, template: compileTemplate({ en: entry.en, text: entry.text }), weight });
       }
     } catch {
       // A malformed entry skips its shape.
@@ -272,16 +331,18 @@ export function compileTitles(
   }
   if (exact.length + templates.length === 0) return null;
   templates.sort((left, right) => right.weight - left.weight);
+  const holds = (entry: CompiledTitle, where: TitleLocation) =>
+    pathHolds(entry.path, where.pathname) && queryHolds(entry.query, where.search ?? "");
   return {
     size: exact.length + templates.length,
     translate(title, where) {
-      const key = normalizeKey(title);
+      const key = stripAndCollapse(title);
       if (key.length === 0) return null;
       for (const entry of exact) {
-        if (entry.en === key && pathHolds(entry.path, where.pathname)) return entry.text!;
+        if (entry.en === key && holds(entry, where)) return entry.text!;
       }
       for (const entry of templates) {
-        if (!pathHolds(entry.path, where.pathname)) continue;
+        if (!holds(entry, where)) continue;
         const text = entry.template!.translate(key);
         if (text !== null) return text;
       }
@@ -289,4 +350,3 @@ export function compileTitles(
     },
   };
 }
-

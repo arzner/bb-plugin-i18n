@@ -13,12 +13,16 @@ import { TITLES } from "./dictionaries/index.js";
 import { REGISTRY, titlesFor } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { ADDRESS_POLL_MS, TitleTranslator } from "./title-translator.js";
-import { compileTitles, type TitleRules } from "./titles.js";
+import { compileTitles, TITLE_NAME_LENGTH, type TitleEntry, type TitleRules } from "./titles.js";
 import { Translator } from "./translator.js";
 
-/** An address on the screen of a route pattern. */
-const screenOf = (path: string) =>
-  path.replace(/\/\*$/, "").replace(/:[A-Za-z0-9]+/g, (param) => `${param.slice(1)}-1`) || "/";
+/** An address on the screen an entry names, with the search its query asks for. */
+const screenOf = ({ path, query }: Pick<TitleEntry, "path" | "query">) => {
+  const pathname = path.replace(/\/\*$/, "").replace(/:[A-Za-z0-9]+/g, (param) => `${param.slice(1)}-1`) || "/";
+  const search = new URLSearchParams();
+  for (const [name, value] of Object.entries(query ?? {})) if (value !== null) search.set(name, value);
+  return search.size > 0 ? `${pathname}?${search}` : pathname;
+};
 
 const go = (pathname: string) => window.history.pushState(null, "", pathname);
 
@@ -42,6 +46,7 @@ beforeEach(() => {
 afterEach(() => {
   translator?.stop();
   translator = null;
+  document.documentElement.removeAttribute("translate");
   vi.useRealTimers();
   delete (window as unknown as { navigation?: unknown }).navigation;
 });
@@ -56,8 +61,9 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
       [
         { en: "Settings", text: made("Settings"), path: "/settings/*" },
         { en: "{name} · Plugins", text: made("{name} · Plugins"), path: "/plugins/:pluginId" },
+        { en: "Installed · Plugins", text: made("Installed · Plugins"), path: "/plugins", query: { shelf: null } },
       ],
-      (entry) => compilePatterns(locale, [entry]),
+      (entry) => compilePatterns(locale, [entry], { maxNameLength: TITLE_NAME_LENGTH }),
     )!;
   const start = (rules: TitleRules) => {
     translator = new TitleTranslator(document, rules);
@@ -71,7 +77,7 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
       expect(entries.every((entry) => entry.en.includes("{"))).toBe(true);
       return;
     }
-    go(screenOf(exact.path));
+    go(screenOf(exact));
     bbWrites(exact.en);
     const shown = start(rules);
     expect(document.title).toBe(exact.text);
@@ -166,6 +172,23 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
     expect(document.title).toBe(made("Settings"));
   });
 
+  it("decides by the search as well: a catalog collection named like a view keeps bb's title", () => {
+    const navigation = new EventTarget();
+    (window as unknown as { navigation: EventTarget }).navigation = navigation;
+    go("/plugins?view=installed");
+    bbWrites("Installed · Plugins");
+    const shown = start(madeUp());
+    expect(document.title).toBe(made("Installed · Plugins"));
+    // The same text for a collection named "Installed": only the search changes.
+    go("/plugins?shelf=collection:installed");
+    navigation.dispatchEvent(new Event("currententrychange"));
+    expect(document.title).toBe("Installed · Plugins");
+    expect(shown.isTranslated()).toBe(false);
+    go("/plugins?view=installed");
+    navigation.dispatchEvent(new Event("currententrychange"));
+    expect(document.title).toBe(made("Installed · Plugins"));
+  });
+
   it("gives the title back when the screen changes, by looking at the address without the Navigation API", () => {
     vi.useFakeTimers();
     go("/settings");
@@ -205,6 +228,56 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
     expect(document.title).toBe("bb");
   });
 
+  it("waits for a <title> when there is none yet", async () => {
+    document.head.innerHTML = "";
+    go("/settings");
+    const shown = start(madeUp());
+    expect(document.title).toBe("");
+    bbWrites("Settings");
+    await delivered();
+    expect(document.title).toBe(made("Settings"));
+    shown.stop();
+    expect(document.title).toBe("Settings");
+  });
+
+  it("keeps to the first <title>: a second one is no news and does not lose bb's title", async () => {
+    go("/settings");
+    bbWrites("Settings");
+    const shown = start(madeUp());
+    const second = document.createElement("title");
+    second.textContent = "Something else";
+    document.head.append(second);
+    await delivered();
+    expect(document.title).toBe(made("Settings"));
+    expect(shown.isTranslated()).toBe(true);
+    second.textContent = "Changed";
+    await delivered();
+    expect(shown.isTranslated()).toBe(true);
+    shown.stop();
+    expect(document.title).toBe("Settings");
+  });
+
+  it("follows the second <title> once the first is gone", async () => {
+    go("/settings");
+    bbWrites("Settings");
+    start(madeUp());
+    const second = document.createElement("title");
+    second.textContent = "x · Plugins";
+    document.head.append(second);
+    go("/plugins/x");
+    document.head.querySelector("title")!.remove();
+    await delivered();
+    expect(document.title).toBe(made("x · Plugins"));
+  });
+
+  it("is a long name as bb wrote it, as long as an automation's", async () => {
+    const long = "Weekly report ".repeat(15).trim();
+    go("/plugins/x");
+    bbWrites(`${long} · Plugins`);
+    start(madeUp());
+    expect(document.title).toBe(made(`${long} · Plugins`));
+  });
+
   it("never lets an error reach bb; the title stays as bb wrote it", async () => {
     go("/settings");
     bbWrites("Settings");
@@ -236,5 +309,38 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
     without.start();
     expect(document.title).toBe("Settings");
     without.stop();
+  });
+
+  it.each([
+    ["translate=\"no\" on the page", () => document.documentElement.setAttribute("translate", "no")],
+    ["translate=\"no\" on <title>", () => document.head.querySelector("title")!.setAttribute("translate", "no")],
+    ["data-bb-i18n-skip on <title>", () => document.head.querySelector("title")!.setAttribute("data-bb-i18n-skip", "")],
+  ])("stays as bb wrote it under %s, as the page's text does", async (_case, mark) => {
+    go("/settings");
+    bbWrites("Settings");
+    mark();
+    const page = new Translator({ dictionary: {}, titles: madeUp(), root: document.body, editorPlaceholders: [] });
+    page.start();
+    expect(document.title).toBe("Settings");
+    bbWrites("Settings");
+    go("/settings/appearance");
+    bbWrites("Settings ");
+    await delivered();
+    expect(document.title).toBe("Settings");
+    page.stop();
+    expect(document.title).toBe("Settings");
+  });
+
+  it("is translated under translate=\"yes\" inside translate=\"no\"", () => {
+    go("/settings");
+    bbWrites("Settings");
+    document.documentElement.setAttribute("translate", "no");
+    document.head.setAttribute("translate", "yes");
+    const page = new Translator({ dictionary: {}, titles: madeUp(), root: document.body, editorPlaceholders: [] });
+    page.start();
+    expect(document.title).toBe(made("Settings"));
+    page.stop();
+    document.head.removeAttribute("translate");
+    expect(document.title).toBe("Settings");
   });
 });

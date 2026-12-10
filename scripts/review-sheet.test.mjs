@@ -407,6 +407,13 @@ describe.each(REGISTRY)("renderReviewSheet with the window titles of %s", (lang)
       titles,
     });
 
+  it("shows a query condition next to the path", () => {
+    const readme = render([
+      { en: "Browse · Plugins", text: "x", path: "/plugins", query: { shelf: null, view: "browse" } },
+    ])[0].content;
+    expect(readme).toContain("| Browse · Plugins | `/plugins !shelf view=browse` | x |");
+  });
+
   it("lists every entry with its screen, and counts them", () => {
     const titles = TITLES[lang];
     const readme = render(titles)[0].content;
@@ -421,7 +428,8 @@ describe.each(REGISTRY)("renderReviewSheet with the window titles of %s", (lang)
     const lines = section.split("\n").filter((line) => line.startsWith("| ") && !line.startsWith("| English"));
     expect(lines).toHaveLength(titles.length);
     titles.forEach((entry, index) => {
-      expect(lines[index]).toContain(`| \`${entry.path}\` |`);
+      const query = Object.entries(entry.query ?? {}).map(([name, value]) => (value === null ? ` !${name}` : ` ${name}=${value}`));
+      expect(lines[index]).toContain(`| \`${entry.path}${query.join("")}\` |`);
       expect(lines[index]).toContain(escapeCell(entry.text.split("{name}").at(-1).trim()));
     });
   });

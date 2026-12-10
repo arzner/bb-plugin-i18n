@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { REGISTRY } from "./engine.js";
 import { compilePatterns, pluralCategories } from "./patterns.js";
 
 const RU = compilePatterns("ru", [
@@ -77,6 +78,17 @@ describe("templates with names", () => {
     expect(DE.translate(`On ${"x".repeat(65)}`)).toBeNull();
     expect(DE.translate("On ")).toBeNull();
     expect(DE.translate("On")).toBeNull();
+  });
+
+  it.each(REGISTRY)("take a longer name where the caller allows one (%s)", (locale) => {
+    const entry = { en: "On {name}", text: `${locale}: {name}` };
+    const name = `${"x".repeat(198)} y`;
+    expect(compilePatterns(locale, [entry]).translate(`On ${"x".repeat(64)}`)).toBe(`${locale}: ${"x".repeat(64)}`);
+    expect(compilePatterns(locale, [entry]).translate(`On ${name}`)).toBeNull();
+    const long = compilePatterns(locale, [entry], { maxNameLength: 400 });
+    expect(long.translate(`On ${name}`)).toBe(`${locale}: ${name}`);
+    expect(long.translate(`On ${"x".repeat(400)}`)).toBe(`${locale}: ${"x".repeat(400)}`);
+    expect(long.translate(`On ${"x".repeat(401)}`)).toBeNull();
   });
 
   it("match the whole string only", () => {

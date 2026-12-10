@@ -300,8 +300,9 @@ for (const lang of languages) {
   const titleEntries = readTitles(join(langDir, "titles.json"), lang);
   const titleBody = titleEntries
     .map(
-      ({ en, text, path, note }) =>
+      ({ en, text, path, query, note }) =>
         `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}, path: ${JSON.stringify(path)}` +
+        `${query === undefined ? "" : `, query: ${JSON.stringify(query)}`}` +
         `${note === undefined ? "" : `, note: ${JSON.stringify(note)}`} },`,
     )
     .join("\n");

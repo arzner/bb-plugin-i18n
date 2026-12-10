@@ -9,19 +9,28 @@
     "en": "Browse · Plugins",
     "zh-TW": "瀏覽 · 外掛",
     "path": "/plugins",
-    "note": "the plugin catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the plugin catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "Installed · Plugins",
     "zh-TW": "已安裝 · 外掛",
     "path": "/plugins",
-    "note": "the installed plugins (?view=installed)"
+    "query": {
+      "shelf": null
+    },
+    "note": "the installed plugins (?view=installed); a ?shelf= collection puts its own name first"
   },
   {
     "en": "Create a plugin · Plugins",
     "zh-TW": "建立外掛 · 外掛",
     "path": "/plugins",
-    "note": "?view=create"
+    "query": {
+      "shelf": null
+    },
+    "note": "?view=create; a ?shelf= collection puts its own name first"
   },
   {
     "en": "{name} · Plugins",
@@ -33,19 +42,28 @@
     "en": "Browse · Skills",
     "zh-TW": "瀏覽 · 技能",
     "path": "/skills",
-    "note": "the skill catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "Browse · Skills",
     "zh-TW": "瀏覽 · 技能",
     "path": "/skills/registry",
-    "note": "the skill catalog"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
   },
   {
     "en": "My skills · Skills",
     "zh-TW": "我的技能 · 技能",
     "path": "/skills",
-    "note": "the skill library (?view=library)"
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill library (?view=library); a ?shelf= collection puts its own name first"
   },
   {
     "en": "{name} · Skills",
