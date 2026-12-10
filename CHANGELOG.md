@@ -23,7 +23,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Dialogs not checked"): never part of the coverage of the screens, the
   CI gate or the baseline of main. `--no-threads` (CI,
   `livecheck:docker`, `livecheck:smoke`) opens none. The dictionaries are
-  unchanged.
+  unchanged. The first run checked all 12 dialogs in all nine languages
+  with no clipped label and found the same English in each, left for
+  their issues: "Archive 2 threads" and "selected" in the bulk menu (#74),
+  "… and discard your unsaved changes?" after the file name (#135), and
+  the approval card's detail lines (#136).
 
 ## 0.11.8 (bb 0.51.0)
 
