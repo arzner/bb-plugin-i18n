@@ -1,0 +1,68 @@
+[
+  {
+    "en": "Settings",
+    "de": "Einstellungen",
+    "path": "/settings/*",
+    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+  },
+  {
+    "en": "Browse · Plugins",
+    "de": "Durchsuchen · Plugins",
+    "path": "/plugins",
+    "note": "the plugin catalog"
+  },
+  {
+    "en": "Installed · Plugins",
+    "de": "Installiert · Plugins",
+    "path": "/plugins",
+    "note": "the installed plugins (?view=installed)"
+  },
+  {
+    "en": "Create a plugin · Plugins",
+    "de": "Plugin erstellen · Plugins",
+    "path": "/plugins",
+    "note": "?view=create"
+  },
+  {
+    "en": "Browse · Skills",
+    "de": "Durchsuchen · Skills",
+    "path": "/skills",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "Browse · Skills",
+    "de": "Durchsuchen · Skills",
+    "path": "/skills/registry",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "My skills · Skills",
+    "de": "Meine Skills · Skills",
+    "path": "/skills",
+    "note": "the skill library (?view=library)"
+  },
+  {
+    "en": "Installed · Automations",
+    "de": "Installiert · Automatisierungen",
+    "path": "/plugins/automations/automations",
+    "note": "the Automations panel"
+  },
+  {
+    "en": "Browse · Automations",
+    "de": "Durchsuchen · Automatisierungen",
+    "path": "/plugins/automations/automations/browse",
+    "note": "the Automations panel, catalog"
+  },
+  {
+    "en": "{name} · Automations",
+    "de": "{name} · Automatisierungen",
+    "path": "/plugins/automations/automations/:projectId/:automationId/*",
+    "note": "an automation: its name, or its id while it loads"
+  },
+  {
+    "en": "Storage & retention",
+    "de": "Speicher & Aufbewahrung",
+    "path": "/plugins/bb--storage-retention/storage/*",
+    "note": "the panel of the experimental Storage & retention plugin"
+  }
+]

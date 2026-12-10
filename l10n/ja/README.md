@@ -51,6 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
+| window titles | 14 |
 
 ## Strings
 
@@ -117,3 +118,29 @@ of the same label. ja has no plural forms: a translation is a single line.
 | ::`{name}` directives | ::`{name}` ディレクティブ |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | リポジトリのデフォルトブランチを使います。準備済みワークツリーが`{n}`件あるので、スレッドはすぐに開始します。 |
 | Open workspace in `{name}` | `{name}` でワークスペースを開く |
+
+## Window titles
+
+The title of bb's window or browser tab (`dict/ja/titles.json`). An
+entry holds on one screen of bb, named by its address (`:pluginId` stands
+for any one part, `*` for anything below). `{name}` is the name of a
+plugin, a skill or an automation and stays as bb writes it. On any other
+screen the title stays English: the title of a thread's screen is the
+thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+| Settings | `/settings/*` | 設定 | every settings page, also a plugin's, a project's and a machine's settings |
+| Browse · Plugins | `/plugins` | 参照 · プラグイン | the plugin catalog |
+| Installed · Plugins | `/plugins` | インストール済み · プラグイン | the installed plugins (?view=installed) |
+| Create a plugin · Plugins | `/plugins` | プラグインを作成 · プラグイン | ?view=create |
+| `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · プラグイン | a plugin's page: its name, or its id when bb does not know it |
+| Browse · Skills | `/skills` | 参照 · スキル | the skill catalog |
+| Browse · Skills | `/skills/registry` | 参照 · スキル | the skill catalog |
+| My skills · Skills | `/skills` | マイスキル · スキル | the skill library (?view=library) |
+| `{name}` · Skills | `/skills/library/:skillId` | `{name}` · スキル | a skill of the library: its name |
+| `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · スキル | a skill of the catalog: its name |
+| Installed · Automations | `/plugins/automations/automations` | インストール済み · オートメーション | the Automations panel |
+| Browse · Automations | `/plugins/automations/automations/browse` | 参照 · オートメーション | the Automations panel, catalog |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · オートメーション | an automation: its name, or its id while it loads |
+| Storage \& retention | `/plugins/bb--storage-retention/storage/*` | ストレージと保持 | the panel of the experimental Storage \& retention plugin |

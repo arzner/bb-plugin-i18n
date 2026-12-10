@@ -1,11 +1,13 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/de/src/*.json + dict/de/core.json
- * + dict/de/patterns.json + dict/de/context.json, build: npm run dict
+ * + dict/de/patterns.json + dict/de/context.json
+ * + dict/de/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% übrig",
@@ -5592,3 +5594,17 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const context: readonly ContextEntry[] = [];
+
+export const titles: readonly TitleEntry[] = [
+  { en: "Settings", text: "Einstellungen", path: "/settings/*", note: "every settings page, also a plugin's, a project's and a machine's settings" },
+  { en: "Browse · Plugins", text: "Durchsuchen · Plugins", path: "/plugins", note: "the plugin catalog" },
+  { en: "Installed · Plugins", text: "Installiert · Plugins", path: "/plugins", note: "the installed plugins (?view=installed)" },
+  { en: "Create a plugin · Plugins", text: "Plugin erstellen · Plugins", path: "/plugins", note: "?view=create" },
+  { en: "Browse · Skills", text: "Durchsuchen · Skills", path: "/skills", note: "the skill catalog" },
+  { en: "Browse · Skills", text: "Durchsuchen · Skills", path: "/skills/registry", note: "the skill catalog" },
+  { en: "My skills · Skills", text: "Meine Skills · Skills", path: "/skills", note: "the skill library (?view=library)" },
+  { en: "Installed · Automations", text: "Installiert · Automatisierungen", path: "/plugins/automations/automations", note: "the Automations panel" },
+  { en: "Browse · Automations", text: "Durchsuchen · Automatisierungen", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
+  { en: "{name} · Automations", text: "{name} · Automatisierungen", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "Storage & retention", text: "Speicher & Aufbewahrung", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];

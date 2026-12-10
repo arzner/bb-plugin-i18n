@@ -9,6 +9,8 @@
  *   dict/<lang>/patterns.json  templates with numbers and names (optional)
  *   dict/<lang>/context.json   translations that depend on where bb shows a
  *                              label (optional)
+ *   dict/<lang>/titles.json    window titles, each for the screen it names
+ *                              (optional)
  *   dict/<lang>/GLOSSARY.md  fixed terminology for that language
  *
  * Every entry is `{ "en": "<English UI string>", "<lang>": "<translation>" }`.
@@ -28,6 +30,12 @@
  * field, an empty translation, a placeholder, no or two conditions, a key of
  * dict/exclude.json, and the same key with the same condition twice fail the
  * build.
+ *
+ * Window title entries name the screen they are for with a route pattern,
+ * e.g. `{"en": "Settings", "ru": "Настройки", "path": "/settings/*"}`; see
+ * src/titles.ts. An unknown field, an empty translation, a malformed
+ * template, a path that matches a thread's or a project's screen, and the
+ * same title for the same path twice fail the build.
  *
  * dict/exclude.json is shared by all languages: it lists English fragments of
  * sentences that bb splits with a link or inline code. Translating such a piece
@@ -55,6 +63,7 @@ import { fileURLToPath } from "node:url";
 
 import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
+import { parseTitleEntries } from "../src/titles.ts";
 import { translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
 
@@ -162,6 +171,30 @@ function readContext(path, lang) {
 }
 
 /**
+ * dict/<lang>/titles.json, checked, every template compiled; `[]` when the
+ * language has none.
+ */
+function readTitles(path, lang) {
+  if (!existsSync(path)) return [];
+  const source = relative(root, path).split(sep).join("/");
+  const entries = parseTitleEntries(JSON.parse(readFileSync(path, "utf8")), {
+    lang,
+    source,
+    normalize: normalizeKey,
+    clean: (value) => decodeEntities(value).trim(),
+  });
+  for (const { en, text } of entries) {
+    if (placeholders(en).length === 0) continue;
+    try {
+      compilePatterns(lang, [{ en, text }]);
+    } catch (error) {
+      throw new Error(`${source}: ${error.message}`);
+    }
+  }
+  return entries;
+}
+
+/**
  * Where bb shows each string, from the snapshot of its strings
  * (dict/source/bb-app.jsonl): for the "Where in bb" column of the sheets.
  */
@@ -264,6 +297,15 @@ for (const lang of languages) {
       }
     }
   }
+  const titleEntries = readTitles(join(langDir, "titles.json"), lang);
+  const titleBody = titleEntries
+    .map(
+      ({ en, text, path, note }) =>
+        `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}, path: ${JSON.stringify(path)}` +
+        `${note === undefined ? "" : `, note: ${JSON.stringify(note)}`} },`,
+    )
+    .join("\n");
+
   const contextBody = contextEntries
     .map(
       ({ en, text, condition, value, note }) =>
@@ -278,11 +320,13 @@ for (const lang of languages) {
     `/**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/${lang}/src/*.json + dict/${lang}/core.json
- * + dict/${lang}/patterns.json + dict/${lang}/context.json, build: npm run dict
+ * + dict/${lang}/patterns.json + dict/${lang}/context.json
+ * + dict/${lang}/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
 ${body}
@@ -295,6 +339,8 @@ ${templateBody}
 ];
 
 export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n${contextBody}\n` : ""}];
+
+export const titles: readonly TitleEntry[] = [${titleBody.length > 0 ? `\n${titleBody}\n` : ""}];
 `,
     "utf8",
   );
@@ -306,6 +352,7 @@ export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n$
     rows,
     templates: allTemplates,
     context: contextEntries,
+    titles: titleEntries,
     contexts,
     bbVersion,
     hasGlossary: existsSync(join(langDir, "GLOSSARY.md")),
@@ -323,6 +370,7 @@ export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n$
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
       `from ${sources.length + 1} files ` +
       `${contextEntries.length > 0 ? `and ${contextEntries.length} context ${contextEntries.length === 1 ? "entry" : "entries"} ` : ""}` +
+      `${titleEntries.length > 0 ? `and ${titleEntries.length} window ${titleEntries.length === 1 ? "title" : "titles"} ` : ""}` +
       `(no translation: ${count("empty")}, same as English: ${count("same")}, ` +
       `excluded fragments: ${count("excluded")}); review sheet: ${sheet.length} files`,
   );
@@ -337,7 +385,7 @@ writeFileSync(
 const imports = languages
   .map(
     (lang) =>
-      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n} from "./${lang}.js";`,
+      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
   )
   .join("\n");
 
@@ -349,6 +397,7 @@ writeFileSync(
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 ${imports}
 
 export const DICTIONARIES = {
@@ -370,6 +419,14 @@ ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join
  */
 export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Context,`).join("\n")}
+};
+
+/**
+ * Window titles, each for the screen its path names, per language
+ * (dict/<lang>/titles.json; empty without one).
+ */
+export const TITLES: Readonly<Record<DictionaryLocale, readonly TitleEntry[]>> = {
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Titles,`).join("\n")}
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {

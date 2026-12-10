@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.3 (bb 0.51.0)
+
+- The window title is translated on bb's own screens (#50): "Settings",
+  "Browse · Plugins", "Installed · Plugins", "Create a plugin · Plugins",
+  "<plugin> · Plugins", the skill and automation screens and the panel of
+  Storage & retention, in every language. Each title is an entry of the new
+  `dict/<lang>/titles.json` with the address of its screen, so a title is
+  translated only there: a thread named "Settings" keeps its title, and so
+  does any thread, project or plugin panel. A name inside a title (a
+  plugin's, a skill's, an automation's) stays as bb writes it. Turning the
+  plugin off or switching the language puts bb's title back, also after bb
+  changed it meanwhile. Your own entries apply to a title as a whole. The
+  review sheets list the titles of each language.
+
 ## 0.11.2 (bb 0.51.0)
 
 - Settings search in the interface language: a query typed into bb's

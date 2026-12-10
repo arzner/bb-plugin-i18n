@@ -1,11 +1,13 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/zh-TW/src/*.json + dict/zh-TW/core.json
- * + dict/zh-TW/patterns.json + dict/zh-TW/context.json, build: npm run dict
+ * + dict/zh-TW/patterns.json + dict/zh-TW/context.json
+ * + dict/zh-TW/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% 剩餘",
@@ -3946,4 +3948,21 @@ export const patterns: readonly PatternEntry[] = [
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "新訊息", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (新)" },
+];
+
+export const titles: readonly TitleEntry[] = [
+  { en: "Settings", text: "設定", path: "/settings/*", note: "every settings page, also a plugin's, a project's and a machine's settings" },
+  { en: "Browse · Plugins", text: "瀏覽 · 外掛", path: "/plugins", note: "the plugin catalog" },
+  { en: "Installed · Plugins", text: "已安裝 · 外掛", path: "/plugins", note: "the installed plugins (?view=installed)" },
+  { en: "Create a plugin · Plugins", text: "建立外掛 · 外掛", path: "/plugins", note: "?view=create" },
+  { en: "{name} · Plugins", text: "{name} · 外掛", path: "/plugins/:pluginId", note: "a plugin's page: its name, or its id when bb does not know it" },
+  { en: "Browse · Skills", text: "瀏覽 · 技能", path: "/skills", note: "the skill catalog" },
+  { en: "Browse · Skills", text: "瀏覽 · 技能", path: "/skills/registry", note: "the skill catalog" },
+  { en: "My skills · Skills", text: "我的技能 · 技能", path: "/skills", note: "the skill library (?view=library)" },
+  { en: "{name} · Skills", text: "{name} · 技能", path: "/skills/library/:skillId", note: "a skill of the library: its name" },
+  { en: "{name} · Skills", text: "{name} · 技能", path: "/skills/registry/:registrySkillId", note: "a skill of the catalog: its name" },
+  { en: "Installed · Automations", text: "已安裝 · 自動化", path: "/plugins/automations/automations", note: "the Automations panel" },
+  { en: "Browse · Automations", text: "瀏覽 · 自動化", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
+  { en: "{name} · Automations", text: "{name} · 自動化", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "Storage & retention", text: "儲存空間與保留", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
 ];

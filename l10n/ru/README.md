@@ -57,6 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
 | context-dependent translations | 2 |
+| window titles | 14 |
 
 ## Strings
 
@@ -140,3 +141,29 @@ else the string's own row applies.
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Новые | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
 | Default | in the settings section "Providers" | По умолчанию | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option |
+
+## Window titles
+
+The title of bb's window or browser tab (`dict/ru/titles.json`). An
+entry holds on one screen of bb, named by its address (`:pluginId` stands
+for any one part, `*` for anything below). `{name}` is the name of a
+plugin, a skill or an automation and stays as bb writes it. On any other
+screen the title stays English: the title of a thread's screen is the
+thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+| Settings | `/settings/*` | Настройки | every settings page, also a plugin's, a project's and a machine's settings |
+| Browse · Plugins | `/plugins` | Обзор · Плагины | the plugin catalog |
+| Installed · Plugins | `/plugins` | Установленные · Плагины | the installed plugins (?view=installed) |
+| Create a plugin · Plugins | `/plugins` | Создать плагин · Плагины | ?view=create |
+| `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · Плагины | a plugin's page: its name, or its id when bb does not know it |
+| Browse · Skills | `/skills` | Обзор · Навыки | the skill catalog |
+| Browse · Skills | `/skills/registry` | Обзор · Навыки | the skill catalog |
+| My skills · Skills | `/skills` | Мои навыки · Навыки | the skill library (?view=library) |
+| `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Навыки | a skill of the library: its name |
+| `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Навыки | a skill of the catalog: its name |
+| Installed · Automations | `/plugins/automations/automations` | Установленные · Автоматизации | the Automations panel |
+| Browse · Automations | `/plugins/automations/automations/browse` | Обзор · Автоматизации | the Automations panel, catalog |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · Автоматизации | an automation: its name, or its id while it loads |
+| Storage \& retention | `/plugins/bb--storage-retention/storage/*` | Хранилище и сроки хранения | the panel of the experimental Storage \& retention plugin |

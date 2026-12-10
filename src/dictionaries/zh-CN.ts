@@ -1,11 +1,13 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/zh-CN/src/*.json + dict/zh-CN/core.json
- * + dict/zh-CN/patterns.json + dict/zh-CN/context.json, build: npm run dict
+ * + dict/zh-CN/patterns.json + dict/zh-CN/context.json
+ * + dict/zh-CN/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% 剩余",
@@ -5650,3 +5652,20 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const context: readonly ContextEntry[] = [];
+
+export const titles: readonly TitleEntry[] = [
+  { en: "Settings", text: "设置", path: "/settings/*", note: "every settings page, also a plugin's, a project's and a machine's settings" },
+  { en: "Browse · Plugins", text: "浏览 · 插件", path: "/plugins", note: "the plugin catalog" },
+  { en: "Installed · Plugins", text: "已安装 · 插件", path: "/plugins", note: "the installed plugins (?view=installed)" },
+  { en: "Create a plugin · Plugins", text: "创建插件 · 插件", path: "/plugins", note: "?view=create" },
+  { en: "{name} · Plugins", text: "{name} · 插件", path: "/plugins/:pluginId", note: "a plugin's page: its name, or its id when bb does not know it" },
+  { en: "Browse · Skills", text: "浏览 · 技能", path: "/skills", note: "the skill catalog" },
+  { en: "Browse · Skills", text: "浏览 · 技能", path: "/skills/registry", note: "the skill catalog" },
+  { en: "My skills · Skills", text: "我的技能 · 技能", path: "/skills", note: "the skill library (?view=library)" },
+  { en: "{name} · Skills", text: "{name} · 技能", path: "/skills/library/:skillId", note: "a skill of the library: its name" },
+  { en: "{name} · Skills", text: "{name} · 技能", path: "/skills/registry/:registrySkillId", note: "a skill of the catalog: its name" },
+  { en: "Installed · Automations", text: "已安装 · 自动化", path: "/plugins/automations/automations", note: "the Automations panel" },
+  { en: "Browse · Automations", text: "浏览 · 自动化", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
+  { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "Storage & retention", text: "存储与保留", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];

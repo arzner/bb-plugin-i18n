@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CONTEXT, DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import { LOCALES } from "./locale.js";
 import { translateValue } from "./translate.js";
@@ -728,5 +728,92 @@ describe("settings search in the interface language", () => {
     expect(document.querySelector("[data-bb-i18n-settings-search]")).toBeNull();
     expect(document.querySelector("style[data-bb-i18n-settings-search-style]")).toBeNull();
     expect(field.value).toBe("Paramètres");
+  });
+});
+
+describe("the window title", () => {
+  /** Every language of the registry with an exact title, the first one. */
+  const exactTitles = REGISTRY.flatMap((locale) =>
+    TITLES[locale]
+      .filter((entry) => !entry.en.includes("{"))
+      .slice(0, 1)
+      .map((entry) => ({ locale, entry })),
+  );
+  /** An address on the screen of a route pattern. */
+  const screenOf = (path: string) =>
+    path.replace(/\/\*$/, "").replace(/:[A-Za-z0-9]+/g, (param) => `${param.slice(1)}-1`) || "/";
+
+  beforeEach(() => {
+    document.head.innerHTML = "<title>bb</title>";
+  });
+
+  afterEach(() => {
+    window.history.pushState(null, "", "/");
+  });
+
+  it.each(exactTitles)("follows a switch to $locale, to another language and to English", async ({ locale, entry }) => {
+    window.history.pushState(null, "", screenOf(entry.path));
+    document.title = entry.en;
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(document.title).toBe(entry.en);
+
+    runtime.setPreference(locale);
+    expect(document.title).toBe(entry.text);
+
+    // Another language: this one's title goes, the other's comes (or English
+    // when that language has no entry for the title on this screen).
+    for (const other of REGISTRY.filter((code) => code !== locale)) {
+      runtime.setPreference(other);
+      const theirs = TITLES[other].find((candidate) => candidate.en === entry.en && candidate.path === entry.path);
+      expect(document.title, other).toBe(theirs?.text ?? entry.en);
+    }
+
+    runtime.setPreference("off");
+    expect(document.title).toBe(entry.en);
+  });
+
+  it.each(exactTitles)("goes back to bb's title on unmount in $locale", async ({ locale, entry }) => {
+    window.history.pushState(null, "", screenOf(entry.path));
+    document.title = entry.en;
+    window.localStorage.setItem(PREFERENCE_KEY, locale);
+    const runtime = await loadRuntime();
+    const stop = runtime.mount();
+    expect(document.title).toBe(entry.text);
+    stop();
+    expect(document.title).toBe(entry.en);
+  });
+
+  it.each(exactTitles)("takes the user's own entry for the whole title in $locale", async ({ locale, entry }) => {
+    window.history.pushState(null, "", screenOf(entry.path));
+    document.title = entry.en;
+    fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, locale);
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(document.title).toBe(entry.text);
+    expect(await runtime.saveUserDictionary(JSON.stringify({ [locale]: { [entry.en]: "Mine" } }), "")).toEqual({
+      ok: true,
+    });
+    expect(document.title).toBe("Mine");
+    // On a thread's screen the same text is the thread's title: never touched.
+    window.history.pushState(null, "", "/threads/thr_1");
+    document.title = "Release notes";
+    document.title = entry.en;
+    await settle();
+    expect(document.title).toBe(entry.en);
+  });
+
+  it("is left alone by a language without title entries", async () => {
+    for (const locale of REGISTRY.filter((code) => TITLES[code].length === 0)) {
+      window.history.pushState(null, "", "/settings");
+      document.title = "Settings";
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      const stop = runtime.mount();
+      expect(document.title).toBe("Settings");
+      stop();
+    }
   });
 });

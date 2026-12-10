@@ -1,0 +1,80 @@
+[
+  {
+    "en": "Settings",
+    "es": "Ajustes",
+    "path": "/settings/*",
+    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+  },
+  {
+    "en": "Browse · Plugins",
+    "es": "Explorar · Plugins",
+    "path": "/plugins",
+    "note": "the plugin catalog"
+  },
+  {
+    "en": "Installed · Plugins",
+    "es": "Instalados · Plugins",
+    "path": "/plugins",
+    "note": "the installed plugins (?view=installed)"
+  },
+  {
+    "en": "Create a plugin · Plugins",
+    "es": "Crear un plugin · Plugins",
+    "path": "/plugins",
+    "note": "?view=create"
+  },
+  {
+    "en": "Browse · Skills",
+    "es": "Explorar · Habilidades",
+    "path": "/skills",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "Browse · Skills",
+    "es": "Explorar · Habilidades",
+    "path": "/skills/registry",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "My skills · Skills",
+    "es": "Mis habilidades · Habilidades",
+    "path": "/skills",
+    "note": "the skill library (?view=library)"
+  },
+  {
+    "en": "{name} · Skills",
+    "es": "{name} · Habilidades",
+    "path": "/skills/library/:skillId",
+    "note": "a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "es": "{name} · Habilidades",
+    "path": "/skills/registry/:registrySkillId",
+    "note": "a skill of the catalog: its name"
+  },
+  {
+    "en": "Installed · Automations",
+    "es": "Instaladas · Automatizaciones",
+    "path": "/plugins/automations/automations",
+    "note": "the Automations panel"
+  },
+  {
+    "en": "Browse · Automations",
+    "es": "Explorar · Automatizaciones",
+    "path": "/plugins/automations/automations/browse",
+    "note": "the Automations panel, catalog"
+  },
+  {
+    "en": "{name} · Automations",
+    "es": "{name} · Automatizaciones",
+    "path": "/plugins/automations/automations/:projectId/:automationId/*",
+    "note": "an automation: its name, or its id while it loads"
+  },
+  {
+    "en": "Storage & retention",
+    "es": "Almacenamiento y retención",
+    "path": "/plugins/bb--storage-retention/storage/*",
+    "note": "the panel of the experimental Storage & retention plugin"
+  }
+]

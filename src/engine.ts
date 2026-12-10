@@ -1,15 +1,16 @@
 /**
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
- * compiled templates and the context entries. Shared by the frontend (runtime.ts) and the
+ * compiled templates, the context entries and the window title entries. Shared by the frontend (runtime.ts) and the
  * server's `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
 import { compileContext, type ContextRules } from "./context.js";
-import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, PATTERNS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
+import { compileTitles, type TitleRules } from "./titles.js";
 import { withOverrides } from "./user-dictionary.js";
 
 /** Whether `code` has a dictionary (the language registry: dict/<code>/). */
@@ -91,4 +92,16 @@ export function settingsSearchIndexFor(
     entries.push([entry.en, entry.text]);
   }
   return buildSettingsSearchIndex(locale, entries);
+}
+
+/**
+ * A language's window title entries (dict/<lang>/titles.json), with the
+ * user's entries for `locale` (if any) on top of exact titles. `null` when
+ * the language has none: the window title stays English.
+ */
+export function titlesFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): TitleRules | null {
+  return compileTitles(TITLES[locale], (entry) => compilePatterns(locale, [entry]), overrides);
 }

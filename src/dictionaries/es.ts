@@ -1,11 +1,13 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/es/src/*.json + dict/es/core.json
- * + dict/es/patterns.json + dict/es/context.json, build: npm run dict
+ * + dict/es/patterns.json + dict/es/context.json
+ * + dict/es/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% restante",
@@ -3906,4 +3908,20 @@ export const patterns: readonly PatternEntry[] = [
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "Nuevos", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin" },
+];
+
+export const titles: readonly TitleEntry[] = [
+  { en: "Settings", text: "Ajustes", path: "/settings/*", note: "every settings page, also a plugin's, a project's and a machine's settings" },
+  { en: "Browse · Plugins", text: "Explorar · Plugins", path: "/plugins", note: "the plugin catalog" },
+  { en: "Installed · Plugins", text: "Instalados · Plugins", path: "/plugins", note: "the installed plugins (?view=installed)" },
+  { en: "Create a plugin · Plugins", text: "Crear un plugin · Plugins", path: "/plugins", note: "?view=create" },
+  { en: "Browse · Skills", text: "Explorar · Habilidades", path: "/skills", note: "the skill catalog" },
+  { en: "Browse · Skills", text: "Explorar · Habilidades", path: "/skills/registry", note: "the skill catalog" },
+  { en: "My skills · Skills", text: "Mis habilidades · Habilidades", path: "/skills", note: "the skill library (?view=library)" },
+  { en: "{name} · Skills", text: "{name} · Habilidades", path: "/skills/library/:skillId", note: "a skill of the library: its name" },
+  { en: "{name} · Skills", text: "{name} · Habilidades", path: "/skills/registry/:registrySkillId", note: "a skill of the catalog: its name" },
+  { en: "Installed · Automations", text: "Instaladas · Automatizaciones", path: "/plugins/automations/automations", note: "the Automations panel" },
+  { en: "Browse · Automations", text: "Explorar · Automatizaciones", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
+  { en: "{name} · Automations", text: "{name} · Automatizaciones", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "Storage & retention", text: "Almacenamiento y retención", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
 ];

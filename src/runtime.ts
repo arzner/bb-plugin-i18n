@@ -12,6 +12,7 @@ import {
   dictionaryFor as engineDictionaryFor,
   patternsFor,
   settingsSearchIndexFor,
+  titlesFor,
 } from "./engine.js";
 import {
   DEFAULT_PREFERENCE,
@@ -183,6 +184,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       dictionary,
       templates: patternsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
+      titles: titlesFor(locale, overridesFor(userDictionary.overrides, locale)),
       pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
       collectMissing: collecting,
       onMissing: (keys) => {

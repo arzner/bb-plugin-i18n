@@ -32,6 +32,7 @@ export const PAGE_SIZE = 1000;
  * @typedef {{ en: string, text: string, file: string, status: Status }} Row
  * @typedef {{ where: string[], as: string[] }} Context
  * @typedef {import("../src/context.ts").ContextEntry} ContextEntry
+ * @typedef {import("../src/titles.ts").TitleEntry} TitleEntry
  */
 
 /**
@@ -259,6 +260,7 @@ const COUNTED = [
  * @param {Row[]} options.rows dictionary keys (collectRows)
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
+ * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
  * @param {ReadonlyMap<string, Context>} options.contexts snapshot context per English key
  * @param {string} options.bbVersion bb version of the snapshot
  * @param {boolean} options.hasGlossary whether dict/<lang>/GLOSSARY.md exists
@@ -273,6 +275,7 @@ export function renderReviewSheet({
   rows,
   templates,
   context = [],
+  titles = [],
   contexts,
   bbVersion,
   hasGlossary,
@@ -395,6 +398,30 @@ else the string's own row applies.
 ${contextRows.join("\n")}`
       : "";
 
+  const titleRows = titles.map(
+    (entry) =>
+      `| ${cell(entry.en)} | ${codeSpan(entry.path)} | ` +
+      `${entry.text === entry.en ? `*${NOTES.same}*` : cell(entry.text)} | ${escapeCell(entry.note ?? "")} |`,
+  );
+  const titleCount = titles.length > 0 ? `\n| window titles | ${titles.length} |` : "";
+  const titleSection =
+    titles.length > 0
+      ? `
+
+## Window titles
+
+The title of bb's window or browser tab (\`dict/${lang}/titles.json\`). An
+entry holds on one screen of bb, named by its address (\`:pluginId\` stands
+for any one part, \`*\` for anything below). \`{name}\` is the name of a
+plugin, a skill or an automation and stays as bb writes it. On any other
+screen the title stays English: the title of a thread's screen is the
+thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+${titleRows.join("\n")}`
+      : "";
+
   const pluralNote =
     plural.length > 1
       ? `Lines of the translation are its plural forms
@@ -447,7 +474,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${contextCount}
+| templates | ${templates.length} |${contextCount}${titleCount}
 
 ## Strings
 
@@ -466,7 +493,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${contextSection}
+${templateRows.join("\n")}${contextSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

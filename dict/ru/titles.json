@@ -1,0 +1,86 @@
+[
+  {
+    "en": "Settings",
+    "ru": "Настройки",
+    "path": "/settings/*",
+    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+  },
+  {
+    "en": "Browse · Plugins",
+    "ru": "Обзор · Плагины",
+    "path": "/plugins",
+    "note": "the plugin catalog"
+  },
+  {
+    "en": "Installed · Plugins",
+    "ru": "Установленные · Плагины",
+    "path": "/plugins",
+    "note": "the installed plugins (?view=installed)"
+  },
+  {
+    "en": "Create a plugin · Plugins",
+    "ru": "Создать плагин · Плагины",
+    "path": "/plugins",
+    "note": "?view=create"
+  },
+  {
+    "en": "{name} · Plugins",
+    "ru": "{name} · Плагины",
+    "path": "/plugins/:pluginId",
+    "note": "a plugin's page: its name, or its id when bb does not know it"
+  },
+  {
+    "en": "Browse · Skills",
+    "ru": "Обзор · Навыки",
+    "path": "/skills",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "Browse · Skills",
+    "ru": "Обзор · Навыки",
+    "path": "/skills/registry",
+    "note": "the skill catalog"
+  },
+  {
+    "en": "My skills · Skills",
+    "ru": "Мои навыки · Навыки",
+    "path": "/skills",
+    "note": "the skill library (?view=library)"
+  },
+  {
+    "en": "{name} · Skills",
+    "ru": "{name} · Навыки",
+    "path": "/skills/library/:skillId",
+    "note": "a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "ru": "{name} · Навыки",
+    "path": "/skills/registry/:registrySkillId",
+    "note": "a skill of the catalog: its name"
+  },
+  {
+    "en": "Installed · Automations",
+    "ru": "Установленные · Автоматизации",
+    "path": "/plugins/automations/automations",
+    "note": "the Automations panel"
+  },
+  {
+    "en": "Browse · Automations",
+    "ru": "Обзор · Автоматизации",
+    "path": "/plugins/automations/automations/browse",
+    "note": "the Automations panel, catalog"
+  },
+  {
+    "en": "{name} · Automations",
+    "ru": "{name} · Автоматизации",
+    "path": "/plugins/automations/automations/:projectId/:automationId/*",
+    "note": "an automation: its name, or its id while it loads"
+  },
+  {
+    "en": "Storage & retention",
+    "ru": "Хранилище и сроки хранения",
+    "path": "/plugins/bb--storage-retention/storage/*",
+    "note": "the panel of the experimental Storage & retention plugin"
+  }
+]

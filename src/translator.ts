@@ -11,6 +11,8 @@
  */
 
 import type { ContextProbe, ContextRules } from "./context.js";
+import { TitleTranslator } from "./title-translator.js";
+import type { TitleRules } from "./titles.js";
 import {
   EDITOR_PLACEHOLDERS,
   buildPlaceholderCss,
@@ -55,6 +57,11 @@ export interface TranslatorOptions {
   templates?: TemplateMatcher | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
+  /**
+   * Window title entries (dict/<lang>/titles.json); `null` leaves the
+   * window title alone.
+   */
+  titles?: TitleRules | null;
   /**
    * Names of third-party plugins, kept English where a label shows that
    * plugin (plugin-names.ts); the same for every language.
@@ -163,6 +170,7 @@ export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
   private readonly context: ContextRules | null;
+  private readonly titles: TitleRules | null;
   private readonly pluginNames: PluginNameRules | null;
   private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
@@ -173,6 +181,7 @@ export class Translator {
   private enabled = false;
   private removePlaceholderStyle: (() => void) | null = null;
   private observer: MutationObserver | null = null;
+  private titleTranslator: TitleTranslator | null = null;
 
   /** What we wrote ourselves: guards against reprocessing and loops. */
   private readonly writtenText = new WeakMap<Text, string>();
@@ -206,6 +215,7 @@ export class Translator {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
     this.context = options.context ?? null;
+    this.titles = options.titles ?? null;
     this.pluginNames = options.pluginNames ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
@@ -239,6 +249,10 @@ export class Translator {
     if (this.enabled) return;
     this.enabled = true;
     this.installPlaceholderStyle();
+    if (this.titles !== null) {
+      this.titleTranslator = new TitleTranslator(this.root.ownerDocument, this.titles);
+      this.titleTranslator.start();
+    }
     try {
       this.translateSubtree(this.root);
     } finally {
@@ -268,10 +282,12 @@ export class Translator {
     });
   }
 
-  /** Turns translation off and puts the English labels back. */
+  /** Turns translation off and puts the English labels and title back. */
   stop(): void {
     this.observer?.disconnect();
     this.observer = null;
+    this.titleTranslator?.stop();
+    this.titleTranslator = null;
     this.cancelFlush();
     if (this.missingTimer !== null) {
       clearTimeout(this.missingTimer);

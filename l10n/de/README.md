@@ -51,6 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 45 |
+| window titles | 11 |
 
 ## Strings
 
@@ -121,3 +122,26 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Direktiven ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: `{n}`, der Thread startet sofort. |
 | Open workspace in `{name}` | Arbeitsbereich in `{name}` öffnen |
+
+## Window titles
+
+The title of bb's window or browser tab (`dict/de/titles.json`). An
+entry holds on one screen of bb, named by its address (`:pluginId` stands
+for any one part, `*` for anything below). `{name}` is the name of a
+plugin, a skill or an automation and stays as bb writes it. On any other
+screen the title stays English: the title of a thread's screen is the
+thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+| Settings | `/settings/*` | Einstellungen | every settings page, also a plugin's, a project's and a machine's settings |
+| Browse · Plugins | `/plugins` | Durchsuchen · Plugins | the plugin catalog |
+| Installed · Plugins | `/plugins` | Installiert · Plugins | the installed plugins (?view=installed) |
+| Create a plugin · Plugins | `/plugins` | Plugin erstellen · Plugins | ?view=create |
+| Browse · Skills | `/skills` | Durchsuchen · Skills | the skill catalog |
+| Browse · Skills | `/skills/registry` | Durchsuchen · Skills | the skill catalog |
+| My skills · Skills | `/skills` | Meine Skills · Skills | the skill library (?view=library) |
+| Installed · Automations | `/plugins/automations/automations` | Installiert · Automatisierungen | the Automations panel |
+| Browse · Automations | `/plugins/automations/automations/browse` | Durchsuchen · Automatisierungen | the Automations panel, catalog |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · Automatisierungen | an automation: its name, or its id while it loads |
+| Storage \& retention | `/plugins/bb--storage-retention/storage/*` | Speicher \& Aufbewahrung | the panel of the experimental Storage \& retention plugin |
