@@ -11,6 +11,9 @@
 - **Switch in place.** Pick Automatic (follows the browser), Русский, Deutsch,
   简体中文, 日本語, Українська, Español, Português (Brasil), 한국어, 繁體中文 or English under Settings → Plugins → Interface Language. The interface changes
   without a reload, and English comes back exactly as it was.
+- **Search settings in your language.** Type into bb's settings search in
+  the interface language, and the plugin lists the matching labels with their
+  English originals; pick one and bb's own search shows its settings.
 - **Your own translations.** Change a translation you dislike or add a
   missing label in the same settings section; it applies right away.
 - **Help the dictionary grow.** Turn on collecting, and the settings section
@@ -31,6 +34,9 @@ every screen.
   labels stay English; updates follow each bb release.
 - Labels assembled from parts (counters like "2 files", times, names inserted
   into a sentence) can stay partly English.
+- The settings search finds labels the dictionary translates, by their words
+  and word starts; it knows no synonyms, and a label kept in English is found
+  in English.
 - The German translation is complete and reviewed by a native speaker. The
   Simplified Chinese translation is complete and awaits a native speaker's
   review. The Japanese translation covers bb's interface and built-in plugins

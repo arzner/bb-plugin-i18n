@@ -25,6 +25,7 @@ import {
 } from "./plugin-names.js";
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
+  PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
   TRANSLATABLE_ATTRIBUTES,
@@ -82,6 +83,29 @@ const TOUCHED_PRUNE_THRESHOLD = 4000;
  * context entry compares with; reading it stops there.
  */
 const SIBLING_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+
+/** What the plugin adds to bb's page itself: never read as bb's text. */
+const PLUGIN_UI = `[${PLUGIN_UI_ATTRIBUTE}]`;
+
+function isPluginUi(node: Node): boolean {
+  return node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PLUGIN_UI);
+}
+
+/** The text nodes inside `node` that are bb's: the plugin's own elements are left out. */
+function bbTextWalker(node: Node): TreeWalker {
+  const doc = node.ownerDocument!;
+  if (node.nodeType !== Node.ELEMENT_NODE || (node as Element).querySelector(PLUGIN_UI) === null) {
+    return doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  }
+  return doc.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: (current) =>
+      current.nodeType === Node.TEXT_NODE
+        ? NodeFilter.FILTER_ACCEPT
+        : isPluginUi(current)
+          ? NodeFilter.FILTER_REJECT
+          : NodeFilter.FILTER_SKIP,
+  });
+}
 
 /** bb's settings section: its English title in an attribute we never touch. */
 const SETTINGS_SECTION = "section[data-settings-anchor]";
@@ -560,8 +584,8 @@ export class Translator {
     };
     if (node.nodeType === Node.TEXT_NODE) {
       read(node as Text);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    } else if (node.nodeType === Node.ELEMENT_NODE && !isPluginUi(node)) {
+      const walker = bbTextWalker(node);
       for (let current = walker.nextNode(); current !== null && left > 0; current = walker.nextNode()) {
         if (read(current as Text)) break;
       }
@@ -661,9 +685,9 @@ export class Translator {
         this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
       return data.length > SIBLING_TEXT_LIMIT ? null : normalizeKey(data);
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    if (node.nodeType !== Node.ELEMENT_NODE || isPluginUi(node)) return null;
     let joined = "";
-    const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const walker = bbTextWalker(node);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       const text = current as Text;
       joined +=

@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import { compilePluginNames, MIN_DESCRIPTION_LENGTH, type PluginNameEntry } from "./plugin-names.js";
-import { translateValue } from "./translate.js";
+import { PLUGIN_UI_ATTRIBUTE, translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 import { withOverrides } from "./user-dictionary.js";
 
@@ -89,6 +89,16 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
     start(`<section><h2 id="heading">${escape(name)}</h2><div>${card(name)}</div></section>`);
     expect(text("heading")).toBe(translated(name));
     expect(text("name")).toBe(name);
+  });
+
+  it("never reads the plugin's own elements next to a label as the plugin's description", () => {
+    // bb's settings search lists a setting of the same name; the plugin's
+    // list below it shows the third-party plugin's description in English.
+    start(
+      `<section><div role="listbox"><button><span><span id="name">${escape(name)}</span></span></button></div>` +
+        `<div ${PLUGIN_UI_ATTRIBUTE} data-bb-i18n-skip role="group"><button><span>${escape(DESCRIPTION)}</span></button></div></section>`,
+    );
+    expect(text("name")).toBe(translated(name));
   });
 
   it("translates the name in a card of another plugin", () => {

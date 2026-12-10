@@ -227,6 +227,91 @@ English, and keeps it while bb has not listed its plugins yet. Like a [context
 entry](#context-dependent-translations), the place is checked when the
 label is rendered or moved.
 
+### Settings search in your language
+
+bb's settings search (the field at the top of the settings sidebar) matches
+bb's English titles and keywords, so a query in the interface language finds
+nothing on its own. The plugin adds the other direction: it matches what you
+type against the translations of the active dictionary and lists, below bb's
+results, the English labels they stand for, each as the interface shows it
+with its English words under it:
+
+```
+Уведомления                ← the label as the interface shows it
+Notifications              ← what goes to bb's search
+```
+
+Six are listed at first; "Load more" lists 50 more at a time, until all are
+listed. Pick one with a click, or from the keyboard: the rows are buttons,
+reachable with Tab, and while bb found nothing, Enter in the field picks the
+first row and ↓ moves into the list (↑ ↓ move on, Esc goes back to the
+field). While bb found nothing, a hidden status tells screen readers how
+many labels match. Its English words go into
+bb's search field as if you had typed them, and bb lists its own results for
+them, translated as usual; Enter or a click opens one. When bb found
+something, every key in the field stays bb's. The field keeps whatever you
+type, and bb searches it unchanged, so English queries and English words
+mixed into a translated interface work exactly as without the plugin. While
+the list is shown and bb found nothing, bb's "No settings found" is hidden.
+Only the search field of bb's settings sidebar is used, whatever other field
+your own translations give the same name.
+
+The dictionaries are the index: every language gets search the day its
+dictionary lands, with no word list of its own, and a language without a
+dictionary (or English) leaves bb's search alone. Your own translations count
+too.
+
+How a query matches a translation:
+
+- Case is ignored, and so are the diacritics of Latin, Greek and Cyrillic
+  letters (`configuracion` finds «Configuración», `темная` finds «Тёмная»),
+  full-width and half-width forms, and the difference between katakana and
+  hiragana. Marks that are letters of their script (kana voicing marks) count.
+- Every word of the query must match, in any order, and a word matches
+  anywhere inside the translation, like bb's English search: `уведом` finds
+  «Уведомления», `通知` finds «推播通知».
+- Chinese and Japanese need no spaces: a run of characters matches as
+  written. In Japanese, hiragana next to kanji or katakana (particles and
+  endings) is optional: `通知の設定` finds a label with 通知 and 設定.
+  Korean words are separated by spaces; a word of three syllables or more
+  also matches without its last one (`알림을` finds «알림»).
+- In alphabetic scripts a word of four letters or more also matches by its
+  stem, the word without its last letter (seven letters or more: two), at the
+  start of a word at most one letter longer than the query word:
+  `уведомлений` finds «Уведомления», `темы` finds «Тема».
+- An English word in the query may match the English label instead of the
+  translation.
+- Labels whose translation is the query come first, then those starting with
+  it, then those with it at the start of a word, then the rest; shorter labels
+  before longer ones. Descriptions and messages follow the labels: bb's
+  search finds a plugin setting by its description, and all of a
+  description's words find it there.
+
+What it does not do:
+
+- It offers labels, not settings. Whether bb's settings index knows a label
+  shows once bb searches it; a label of a button or a message may find
+  nothing there.
+- Labels the dictionary keeps in English or does not have are not offered:
+  bb's own search finds those in English. Neither is an entry whose English
+  already contains the query as bb compares it (bb ignores only case and
+  extra spaces): `github` is left to bb, while `App-Links` and `Micró` are
+  not English to bb and still find «App-Links» and «Micrófono».
+- No synonyms, no spelling correction, no word forms beyond the stem rule:
+  Russian `настроек` does not find «Настройки» (the stem itself changes), and
+  Chinese reordered words or an added 的 are not matched.
+
+The index of the active language is built once, from the same dictionary the
+translation uses: in the first idle moment after the settings search field
+gets focus, or at the first query if that comes sooner. It takes about
+25–65 ms for 3,700–5,500 labels and descriptions in Node (55–105 ms in a
+headless Chrome on the same machine); a query then takes one to two
+milliseconds, and up to about 20 ms for a single common letter, which
+matches most labels. A language switch or a change of your own translations
+builds it anew. If anything in the plugin's part fails, it removes its
+list and stays out of the search until the window reloads; bb's search works
+as before.
+
 ## Growing a dictionary
 
 ### Strings of a bb release
@@ -690,7 +775,9 @@ leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/patterns.ts` compiles templates, `src/context.ts` checks and matches
 context entries, `src/plugin-names.ts` holds the list of third-party plugin
 names the server sends and the window reads, `src/plugin-catalog.ts` reads
-and refreshes it on the server, `src/placeholder-style.ts` builds the
+and refreshes it on the server, `src/settings-search.ts` is the reverse index
+of the settings search and `src/settings-search-ui.ts` its list in the
+settings sidebar, `src/placeholder-style.ts` builds the
 editor placeholder stylesheet, `src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
 state, `src/messages.ts` holds the plugin's own texts, `server.ts` is the
 collection and the CLI, `app.tsx` is the content script and the settings
