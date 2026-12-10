@@ -177,6 +177,25 @@ describe("reverting to English", () => {
     expect(button.getAttribute("title")).toBe("Send");
   });
 
+  it("restores the English bb wrote last into a node it reused", async () => {
+    html(`<button title="Settings">Settings</button>`);
+    const instance = start();
+    const button = root.querySelector("button")!;
+    const node = button.firstChild!;
+    node.nodeValue = "Send";
+    button.setAttribute("title", "Send");
+    await vi.waitFor(() => {
+      expect(node.nodeValue).toBe("Отправить");
+      expect(button.getAttribute("title")).toBe("Отправить");
+    });
+
+    instance.stop();
+    translator = null;
+
+    expect(node.nodeValue).toBe("Send");
+    expect(button.getAttribute("title")).toBe("Send");
+  });
+
   it("does not overwrite text someone else changed after us", () => {
     html(`<button>Settings</button>`);
     const instance = start();

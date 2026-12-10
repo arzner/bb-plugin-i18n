@@ -13,13 +13,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   also where the plugin has already translated it; everywhere else the exact
   key applies as before, and a language without the file is translated
   exactly as before. `npm run dict` checks the files (an unknown field, a
-  missing or second condition, the same key and condition twice fail) and
-  lists the entries in the review sheets with their place.
+  missing or second condition, a placeholder, a key of `dict/exclude.json`,
+  the same key and condition twice fail) and lists the entries in the review
+  sheets with their place.
 - First entries: the divider above unread messages in a thread reads
   «Новые» in Russian, «Нові» in Ukrainian and «Nuevos» in Spanish instead of
   the singular «Новое», «Нове», «Nuevo»; the badge of the default provider
   in Settings → Providers reads «По умолчанию» in Russian instead of
   «Стандарт», which stays for the option "Default".
+- Turning the translation off or switching the language restores the
+  English bb shows now: a label bb changed after it was translated (a button
+  going from "Send" to "Stop") used to get its first English back.
 - `bb i18n translate` lists a text's context entries under `context:`
   (`context` in JSON). Your own entries (the user dictionary) still win
   everywhere, over context entries too.
