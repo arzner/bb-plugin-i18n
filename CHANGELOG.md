@@ -32,8 +32,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   counts several kinds ("Explored 2 files, 1 search") stays English after
   the verb (#122).
 - Live check: the "Edits and commands" thread now also runs `grep -n Hello
-  README.md` and two `cat` commands, so its timeline shows a search row and
-  an exploration group header.
+  README.md`, so its timeline shows a search row.
 - Live check: a row piece that only adds quotes around a value
   («useState») counts as translated, and the clipping check accepts a
   translation that puts two values with numbers in another order.
