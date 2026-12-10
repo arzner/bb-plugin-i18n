@@ -1,11 +1,12 @@
 /**
  * What the translator of a language is built from: the shipped dictionary,
- * the plugin's own strings that bb renders, the user's entries on top, and
- * the compiled templates. Shared by the frontend (runtime.ts) and the
+ * the plugin's own strings that bb renders, the user's entries on top, the
+ * compiled templates and the context entries. Shared by the frontend (runtime.ts) and the
  * server's `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
-import { DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
+import { compileContext, type ContextRules } from "./context.js";
+import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { withOverrides } from "./user-dictionary.js";
@@ -56,4 +57,17 @@ export function dictionaryFor(
   overrides?: Readonly<Record<string, string>>,
 ): Readonly<Record<string, string>> {
   return withOverrides({ ...DICTIONARIES[locale], ...pluginEntries(locale) }, overrides);
+}
+
+/**
+ * A language's context entries (dict/<lang>/context.json), without those
+ * whose key the user's entries for `locale` (if any) translate: a user entry
+ * applies everywhere, like it wins over the shipped exact key. `null` when
+ * none is left, so the translator takes no extra step.
+ */
+export function contextFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): ContextRules | null {
+  return compileContext(CONTEXT[locale], overrides);
 }

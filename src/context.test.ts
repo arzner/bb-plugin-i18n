@@ -1,0 +1,174 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  CONDITIONS,
+  compileContext,
+  describeCondition,
+  MAX_CONTEXT_KEY_LENGTH,
+  parseContextEntries,
+  type ContextEntry,
+  type ContextProbe,
+} from "./context.js";
+import { MAX_STRING_LENGTH } from "./translate.js";
+
+const parse = (entries: unknown) => parseContextEntries(entries, "ru", "dict/ru/context.json");
+
+function probe(parts: Partial<{ labels: string[]; siblings: string[]; section: string | null }>): ContextProbe {
+  return {
+    ancestorAriaLabels: () => parts.labels ?? [],
+    siblingTexts: () => parts.siblings ?? [],
+    settingsSection: () => parts.section ?? null,
+  };
+}
+
+describe("parseContextEntries", () => {
+  it("reads the three conditions and an optional note", () => {
+    expect(
+      parse([
+        { en: "New", ru: "Новые", ancestorAriaLabel: "New messages", note: " the unread divider " },
+        { en: " Clean ", ru: " Без конфликтов ", siblingText: "Mergeability" },
+        { en: "Default", ru: "По умолчанию", settingsSection: "  Providers " },
+      ]),
+    ).toEqual([
+      { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages", note: "the unread divider" },
+      { en: "Clean", text: "Без конфликтов", condition: "siblingText", value: "Mergeability" },
+      { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
+    ]);
+  });
+
+  it("allows the same key under different conditions", () => {
+    const entries = parse([
+      { en: "New", ru: "Новые", ancestorAriaLabel: "New messages" },
+      { en: "New", ru: "Новый", siblingText: "Plugin" },
+      { en: "New", ru: "Новое", ancestorAriaLabel: "Image diff" },
+    ]);
+    expect(entries).toHaveLength(3);
+  });
+
+  it("keeps a translation equal to the English text: English in that place", () => {
+    expect(parse([{ en: "Code", ru: "Code", siblingText: "View" }])[0]).toMatchObject({ text: "Code" });
+  });
+
+  it.each([
+    ["not an array", { en: "New" }, /expected a JSON array/],
+    ["not an object", ["New"], /\[0\]: expected an object/],
+    ["an unknown field", [{ en: "New", ru: "Новые", ancestorAriaLabel: "x", comment: "y" }], /unknown field "comment"/],
+    ["a typo in a condition", [{ en: "New", ru: "Новые", ancestorArialabel: "x" }], /unknown field "ancestorArialabel"/],
+    ["another language's field", [{ en: "New", de: "Neu", ancestorAriaLabel: "x" }], /unknown field "de"/],
+    ["no translation field", [{ en: "New", ancestorAriaLabel: "x" }], /needs string fields "en" and "ru"/],
+    ["an empty translation", [{ en: "New", ru: " ", ancestorAriaLabel: "x" }], /has no translation/],
+    ["an empty key", [{ en: " ", ru: "Новые", ancestorAriaLabel: "x" }], /"en" is empty/],
+    ["no condition", [{ en: "New", ru: "Новые" }], /exactly one condition .* has 0/],
+    [
+      "two conditions",
+      [{ en: "New", ru: "Новые", ancestorAriaLabel: "x", siblingText: "y" }],
+      /exactly one condition .* has 2/,
+    ],
+    ["an empty condition", [{ en: "New", ru: "Новые", siblingText: "  " }], /siblingText must be a non-empty string/],
+    ["a condition that is not text", [{ en: "New", ru: "Новые", settingsSection: 3 }], /settingsSection must be/],
+    ["a placeholder", [{ en: "{n} new", ru: "{n} новых", siblingText: "x" }], /templates go to patterns.json/],
+    ["a note that is not text", [{ en: "New", ru: "Новые", siblingText: "x", note: 1 }], /"note" must be a string/],
+    [
+      "a key too long to be a label",
+      [{ en: "x".repeat(MAX_CONTEXT_KEY_LENGTH + 1), ru: "y", siblingText: "x" }],
+      /longer than 240/,
+    ],
+  ])("fails on %s", (_name, entries, message) => {
+    expect(() => parse(entries)).toThrow(message);
+  });
+
+  it("fails on the same key and condition twice, whatever the translations", () => {
+    expect(() =>
+      parse([
+        { en: "New", ru: "Новые", ancestorAriaLabel: "New messages" },
+        { en: " New ", ru: "Новое", ancestorAriaLabel: "New  messages" },
+      ]),
+    ).toThrow(/dict\/ru\/context.json\[1\]: "New" with ancestorAriaLabel "New messages" is listed twice/);
+  });
+
+  it("normalizes with the build's own functions", () => {
+    const [entry] = parseContextEntries(
+      [{ en: "Don&apos;t", ru: "Не&nbsp;надо", siblingText: "x" }],
+      "ru",
+      "context.json",
+      (value) => value.replace("&apos;", "'").trim(),
+      (value) => value.replace("&nbsp;", " ").trim(),
+    );
+    expect(entry).toMatchObject({ en: "Don't", text: "Не надо" });
+  });
+
+  it("uses the translator's length limit", () => {
+    expect(MAX_CONTEXT_KEY_LENGTH).toBe(MAX_STRING_LENGTH);
+  });
+});
+
+describe("compileContext", () => {
+  const entries: ContextEntry[] = [
+    { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages" },
+    { en: "New", text: "Новый", condition: "siblingText", value: "Plugin" },
+    { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
+  ];
+
+  it("is null without entries", () => {
+    expect(compileContext([])).toBeNull();
+  });
+
+  it("resolves the first entry whose condition holds", () => {
+    const rules = compileContext(entries)!;
+    expect(rules.size).toBe(3);
+    expect(rules.has("New")).toBe(true);
+    expect(rules.has("Settings")).toBe(false);
+    expect(rules.resolve("New", probe({ labels: ["Thread", "New messages"] }))).toBe("Новые");
+    expect(rules.resolve("New", probe({ siblings: ["Plugin"] }))).toBe("Новый");
+    expect(rules.resolve("New", probe({ labels: ["New messages"], siblings: ["Plugin"] }))).toBe("Новые");
+    expect(rules.resolve("Default", probe({ section: "Providers" }))).toBe("По умолчанию");
+  });
+
+  it("answers nothing where no condition holds", () => {
+    const rules = compileContext(entries)!;
+    expect(rules.resolve("New", probe({ labels: ["New message"], siblings: ["Plugins"] }))).toBeUndefined();
+    expect(rules.resolve("Default", probe({ section: "Appearance" }))).toBeUndefined();
+    expect(rules.resolve("Settings", probe({ section: "Providers" }))).toBeUndefined();
+  });
+
+  it("reads the DOM only as far as an entry needs", () => {
+    let asked = 0;
+    const counting: ContextProbe = {
+      *ancestorAriaLabels() {
+        asked += 1;
+        yield "New messages";
+        throw new Error("read past the match");
+      },
+      siblingTexts: () => {
+        throw new Error("not needed");
+      },
+      settingsSection: () => {
+        throw new Error("not needed");
+      },
+    };
+    expect(compileContext(entries)!.resolve("New", counting)).toBe("Новые");
+    expect(asked).toBe(1);
+  });
+
+  it("drops the keys of the user's own entries: they apply everywhere", () => {
+    const rules = compileContext(entries, { New: "Новинка" })!;
+    expect(rules.has("New")).toBe(false);
+    expect(rules.has("Default")).toBe(true);
+    expect(compileContext(entries, { New: "Новинка", Default: "Обычно" })).toBeNull();
+  });
+
+  it("does not take a user entry named like an object property for one", () => {
+    expect(compileContext(entries, {})!.size).toBe(3);
+    expect(compileContext([{ ...entries[0]!, en: "constructor" }], {})!.has("constructor")).toBe(true);
+  });
+});
+
+describe("describeCondition", () => {
+  it("names every condition in words", () => {
+    expect(CONDITIONS.map((condition) => describeCondition({ condition, value: "X" }))).toEqual([
+      'inside an element with aria-label "X"',
+      'next to "X"',
+      'in the settings section "X"',
+    ]);
+  });
+});

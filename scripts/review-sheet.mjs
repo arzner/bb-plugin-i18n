@@ -10,6 +10,8 @@
  * larger than that.
  */
 
+import { describeCondition } from "../src/context.ts";
+
 /** Strings per page: about 170 KB of Markdown, a third of GitHub's limit. */
 export const PAGE_SIZE = 1000;
 
@@ -29,6 +31,7 @@ export const PAGE_SIZE = 1000;
 /**
  * @typedef {{ en: string, text: string, file: string, status: Status }} Row
  * @typedef {{ where: string[], as: string[] }} Context
+ * @typedef {import("../src/context.ts").ContextEntry} ContextEntry
  */
 
 /**
@@ -212,6 +215,18 @@ function translationCell(row, shown) {
   return note;
 }
 
+/**
+ * The cell of a context entry's translation, marked with its condition: the
+ * translation applies only there.
+ *
+ * @param {ContextEntry} entry
+ */
+function contextCell(entry) {
+  const where = escapeCell(describeCondition(entry));
+  if (entry.text === entry.en) return `*kept in English ${where}*`;
+  return `${cell(entry.text)}<br>*only ${where}*`;
+}
+
 /** The cell of a template's translation: its plural forms, or why it has none. */
 function templateCell(lang, { text }) {
   return text.length === 0 ? `*${NOTES.empty}*` : renderForms(lang, text);
@@ -243,6 +258,7 @@ const COUNTED = [
  * @param {string} options.lang language code, e.g. `zh-CN`
  * @param {Row[]} options.rows dictionary keys (collectRows)
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
+ * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {ReadonlyMap<string, Context>} options.contexts snapshot context per English key
  * @param {string} options.bbVersion bb version of the snapshot
  * @param {boolean} options.hasGlossary whether dict/<lang>/GLOSSARY.md exists
@@ -256,19 +272,33 @@ export function renderReviewSheet({
   lang,
   rows,
   templates,
+  context = [],
   contexts,
   bbVersion,
   hasGlossary,
   translate = () => null,
   pageSize = PAGE_SIZE,
 }) {
-  const sorted = [...rows].sort((left, right) => compareKeys(left.en, right.en));
+  // A context entry is a row of its own, right after the key's general row
+  // (the sort is stable).
+  const sorted = [
+    ...rows.map((row) => ({ row })),
+    ...context.map((entry) => ({ entry })),
+  ].sort((left, right) => compareKeys((left.row ?? left.entry).en, (right.row ?? right.entry).en));
   const shown = new Map(
     rows.filter((row) => row.status !== "translated").map((row) => [row.en, translate(row.en)]),
   );
   const pages = [];
-  for (let start = 0; start < sorted.length; start += pageSize) {
-    pages.push(sorted.slice(start, start + pageSize));
+  // A page holds `pageSize` strings of the dictionary; a context entry stays
+  // on the page of its key and does not move the page breaks.
+  let rowsOnPage = 0;
+  for (const item of sorted) {
+    if (pages.length === 0 || (item.row !== undefined && rowsOnPage === pageSize)) {
+      pages.push([]);
+      rowsOnPage = 0;
+    }
+    pages[pages.length - 1].push(item);
+    if (item.row !== undefined) rowsOnPage += 1;
   }
 
   const files = pages.map((page, index) => {
@@ -280,10 +310,12 @@ export function renderReviewSheet({
     ]
       .filter((link) => link.length > 0)
       .join(" · ");
-    const lines = page.map(
-      (row) =>
-        `| ${cell(row.en)} | ${translationCell(row, shown.get(row.en) ?? null)} | ` +
-        `${escapeCell(describeWhere(contexts.get(row.en)))} | \`${row.file}\` |`,
+    const lines = page.map(({ row, entry }) =>
+      row !== undefined
+        ? `| ${cell(row.en)} | ${translationCell(row, shown.get(row.en) ?? null)} | ` +
+          `${escapeCell(describeWhere(contexts.get(row.en)))} | \`${row.file}\` |`
+        : `| ${cell(entry.en)} | ${contextCell(entry)} | ` +
+          `${escapeCell(entry.note ?? describeWhere(contexts.get(entry.en)))} | \`context.json\` |`,
     );
     return {
       path: name,
@@ -308,10 +340,11 @@ ${nav}
   });
   const derived = [...shown.values()].filter((value) => value !== null).length;
 
+  const keyOf = ({ row, entry }) => (row ?? entry).en;
   const index = pages.map(
     (page, number) =>
-      `| [${number + 1}](${pageName(number, pages.length)}) | ${escapeCell(excerpt(page[0].en))} | ` +
-      `${escapeCell(excerpt(page[page.length - 1].en))} |`,
+      `| [${number + 1}](${pageName(number, pages.length)}) | ${escapeCell(excerpt(keyOf(page[0])))} | ` +
+      `${escapeCell(excerpt(keyOf(page[page.length - 1])))} |`,
   );
 
   const plural = pluralExamples(lang);
@@ -328,6 +361,39 @@ ${nav}
 [GLOSSARY.md](../../dict/${lang}/GLOSSARY.md). A term that is wrong there is
 wrong everywhere, so it is the best place to start.`
     : "";
+
+  const contextRows = context.map(
+    (entry) =>
+      `| ${cell(entry.en)} | ${escapeCell(describeCondition(entry))} | ` +
+      `${entry.text === entry.en ? `*${NOTES.empty}*` : cell(entry.text)} | ` +
+      `${escapeCell(entry.note ?? "")} |`,
+  );
+  const contextLegend =
+    context.length > 0
+      ? `
+
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file \`context.json\`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).`
+      : "";
+  const contextCount = context.length > 0 ? `\n| context-dependent translations | ${context.length} |` : "";
+  const contextSection =
+    context.length > 0
+      ? `
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(\`dict/${lang}/context.json\`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+${contextRows.join("\n")}`
+      : "";
 
   const pluralNote =
     plural.length > 1
@@ -373,7 +439,7 @@ generated from the dictionary files named in the column File by
   is not in the snapshot: it was seen in a running bb, or comes from an
   earlier bb release.
 - **File**: the dictionary file under \`dict/${lang}/\` the translation comes
-  from. \`core.json\` overrides the files in \`src/\`.
+  from. \`core.json\` overrides the files in \`src/\`.${contextLegend}
 
 ## Counts
 
@@ -381,7 +447,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |
+| templates | ${templates.length} |${contextCount}
 
 ## Strings
 
@@ -400,7 +466,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}
+${templateRows.join("\n")}${contextSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

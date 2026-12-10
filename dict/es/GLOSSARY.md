@@ -79,6 +79,7 @@ end. The dictionary awaits a review by a native speaker.
 | desktop app | app de escritorio | |
 | safe mode (plugins) | modo seguro | |
 | Default (an option) | Por defecto | the adjective is «predeterminado/a»: «rama predeterminada» |
+| New (the divider above unread messages in a thread; `context.json`) | Nuevos | as in «Mensajes nuevos»; «New» elsewhere stays «Nuevo» |
 | System default | Del sistema | |
 | Automatic (…) (a file viewer option) | Auto (…) | |
 | preset | preajuste | |

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DICTIONARIES } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES } from "./dictionaries/index.js";
 import { LOCALES } from "./locale.js";
 import { messagesFor, sectionTitle } from "./messages.js";
 
@@ -270,6 +270,38 @@ describe("user dictionary", () => {
       runtime.setPreference(code);
       expect(label()).toBe(DICTIONARIES[code].Settings);
       expect(runtime.dictionaryFor(code)).toEqual(shipped.get(code));
+    }
+  });
+
+  it("applies the shipped context entries per language, and a user entry over them", async () => {
+    // Every language of the registry with an ancestorAriaLabel entry: a
+    // language with none keeps the label to its general translation.
+    const cases = LOCALES.flatMap((code) =>
+      CONTEXT[code]
+        .filter((entry) => entry.condition === "ancestorAriaLabel")
+        .slice(0, 1)
+        .map((entry) => ({ code, entry })),
+    );
+    for (const { code, entry } of cases) {
+      document.body.innerHTML = `<div aria-label="${entry.value}"><span>${entry.en}</span></div>`;
+      const span = () => document.querySelector("span")?.textContent;
+      const server = fakeServer("");
+      window.localStorage.setItem(PREFERENCE_KEY, code);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await settle();
+      expect(span()).toBe(entry.text);
+
+      const mine = JSON.stringify({ [code]: { [entry.en]: "Mine" } });
+      expect(await runtime.saveUserDictionary(mine, "")).toEqual({ ok: true });
+      expect(span()).toBe("Mine");
+      expect(server.stored).toBe(mine);
+
+      runtime.setPreference("off");
+      expect(span()).toBe(entry.en);
+      expect(document.querySelector("div")?.getAttribute("aria-label")).toBe(entry.value);
+      unmount();
+      unmount = null;
     }
   });
 

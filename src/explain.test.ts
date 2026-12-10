@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
 import { patternsFor, REGISTRY } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
@@ -140,6 +140,110 @@ describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
       `text:        ${MISS}\nlocale:      ${locale} (active)\n` +
         "translation: no entry, bb shows the text unchanged\nsource:      none\n",
     );
+  });
+});
+
+describe.each(REGISTRY)("bb i18n translate with the context entries of %s", (locale) => {
+  const entries = CONTEXT[locale];
+
+  it("lists every entry of the key next to the general translation", () => {
+    for (const entry of entries) {
+      const result = explain(locale, entry.en);
+      expect(result.translation).toBe(translateValue(DICTIONARIES[locale], entry.en, patternsFor(locale)));
+      expect(result.context).toContainEqual({
+        translation: entry.text === entry.en ? null : entry.text,
+        keptEnglish: entry.text === entry.en,
+        key: entry.en,
+        condition: entry.condition,
+        value: entry.value,
+        file: `dict/${locale}/context.json`,
+      });
+    }
+  });
+
+  it("applies an entry to the key with a trailing mark, as the translator does", () => {
+    for (const entry of entries) {
+      if (Object.prototype.hasOwnProperty.call(DICTIONARIES[locale], `${entry.en}:`)) continue;
+      const listed = explain(locale, `${entry.en}:`).context ?? [];
+      expect(listed.map(({ key }) => key)).toContain(entry.en);
+    }
+  });
+
+  it("lists none for a key the user dictionary translates: that entry applies everywhere", () => {
+    for (const entry of entries) {
+      expect(explain(locale, entry.en, { [entry.en]: "Mine" })).not.toHaveProperty("context");
+    }
+  });
+
+  it("lists none for a key without entries", () => {
+    expect(explain(locale, srcKey(locale))).not.toHaveProperty("context");
+  });
+});
+
+describe("formatting context entries", () => {
+  it("adds a line per entry after the source", () => {
+    const text = formatExplanation(
+      {
+        locale: "ru",
+        text: "New",
+        translation: "Новое",
+        source: "src",
+        key: "New",
+        file: "dict/ru/src/batch2.json",
+        keptEnglish: false,
+        context: [
+          {
+            translation: "Новые",
+            keptEnglish: false,
+            key: "New",
+            condition: "ancestorAriaLabel",
+            value: "New messages",
+            file: "dict/ru/context.json",
+          },
+          {
+            translation: null,
+            keptEnglish: true,
+            key: "New",
+            condition: "settingsSection",
+            value: "Labs",
+            file: "dict/ru/context.json",
+          },
+        ],
+      },
+      { active: false, userDictionaryIgnored: false },
+    );
+    expect(text).toBe(
+      "text:        New\nlocale:      ru\ntranslation: Новое\n" +
+        'source:      src, key "New" (dict/ru/src/batch2.json)\n' +
+        'context:     Новые, inside an element with aria-label "New messages", key "New" (dict/ru/context.json)\n' +
+        '             kept English, in the settings section "Labs", key "New" (dict/ru/context.json)\n',
+    );
+  });
+
+  it("says when only context entries know the text", () => {
+    const text = formatExplanation(
+      {
+        locale: "ru",
+        text: "Clean",
+        translation: null,
+        source: null,
+        keptEnglish: false,
+        context: [
+          {
+            translation: "Без конфликтов",
+            keptEnglish: false,
+            key: "Clean",
+            condition: "siblingText",
+            value: "Mergeability",
+            file: "dict/ru/context.json",
+          },
+        ],
+      },
+      { active: true, userDictionaryIgnored: false },
+    );
+    expect(text).toContain("translation: no entry outside the places under context, bb shows the text unchanged\n");
+    expect(text).toContain("source:      none\n");
+    expect(text).toContain('context:     Без конфликтов, next to "Mergeability", key "Clean" (dict/ru/context.json)\n');
   });
 });
 

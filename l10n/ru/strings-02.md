@@ -374,6 +374,7 @@
 | Decided | Решено |  | `core.json` |
 | Decline | Отклонить | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (text, label) | `src/bb-0.50-plugins.json` |
 | Default | Стандарт | ModelReasoningMenu, SettingsView, ToolsView +4 (text, default, label +1) | `src/batch1.json` |
+| Default | По умолчанию<br>*only in the settings section "Providers"* | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option | `context.json` |
 | Default App | Приложение по умолчанию | thread-detail (default-app) | `src/wave2-01.json` |
 | Default BB project | Проект BB по умолчанию | plugin github (label) | `src/bb-0.50-plugins.json` |
 | Default branch | Ветка по умолчанию | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |

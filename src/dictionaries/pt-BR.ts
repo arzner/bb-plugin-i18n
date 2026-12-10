@@ -1,9 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/pt-BR/src/*.json + dict/pt-BR/core.json
- * + dict/pt-BR/patterns.json, build: npm run dict
+ * + dict/pt-BR/patterns.json + dict/pt-BR/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3892,3 +3893,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Ran {n} tool|Ran {n} tools", text: "{n} ferramenta executada|{n} ferramentas executadas" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "Recolher {n} conversa filha|Recolher {n} conversas filhas" },
 ];
+
+export const context: readonly ContextEntry[] = [];

@@ -242,8 +242,9 @@ translation.
 }
 ```
 
-Your entries win over the shipped dictionary and its templates and apply
-without a reload. A translation equal to its English text (`"Worktree"`
+Your entries win over the shipped dictionary, its templates and its
+[context entries](#context-dependent-translations) and apply without a
+reload: an entry of yours means that label everywhere. A translation equal to its English text (`"Worktree"`
 above) keeps that label English, like an empty translation in the shipped
 dictionaries. Each language keeps its own entries; a language without any is
 translated exactly as shipped. The shipped entries' rules hold: whole labels
@@ -262,6 +263,12 @@ section is open:
 ```sh
 bb plugin config i18n set userDictionary '{"de": {"Settings": "Optionen"}}'
 ```
+
+Your own entries have no conditions: a translation that depends on where bb
+shows a label needs bb's English around it (an aria-label screen readers
+announce, a section's anchor attribute), which the settings do not show, and
+it is checked against bb's own strings when the dictionary is built. Ask for
+such a translation in an issue; it goes into the shipped `context.json`.
 
 ### Templates with numbers and names
 
@@ -306,6 +313,49 @@ choice.
 sentences that bb splits with a link or inline code: translating such a piece
 alone gives a half-English sentence, so it stays English.
 
+### Context-dependent translations
+
+One English label sometimes needs another translation in one place of bb:
+"New" over the unread messages of a thread is plural in Russian («Новые»),
+"New" elsewhere is not («Новое»). The optional `dict/<lang>/context.json`
+holds such entries, each with exactly one condition:
+
+```json
+[
+  { "en": "New", "ru": "Новые", "ancestorAriaLabel": "New messages",
+    "note": "the divider above unread messages in a thread" },
+  { "en": "Clean", "ru": "Без конфликтов", "siblingText": "Mergeability" },
+  { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" }
+]
+```
+
+- `ancestorAriaLabel`: an element around the label has this aria-label.
+- `siblingText`: a node next to the label, or next to the element that holds
+  it, reads this text.
+- `settingsSection`: the label is in the settings section with this title.
+  bb marks a section with `data-settings-anchor="<title>"`.
+
+Every condition compares with bb's English, never with a translation: the
+divider's aria-label already reads «Новые сообщения» when its "New" is
+translated, and the plugin reads it as the "New messages" it replaced. The
+section anchor is an attribute the plugin never translates.
+
+A matching entry wins over the exact key of `core.json` or `src/`, which
+keeps the translation for everywhere else; with several entries of a key the
+first that matches wins. The same rules hold as for exact keys: whole labels
+(a trailing mark is carried over, "New:" → «Новые:»), text and hints alike,
+never inside [protected areas](#what-is-never-translated). A translation
+equal to the English text keeps the label English in that place. `note` says
+where the entry is meant for; it is shown in the review sheet. An unknown
+field, an empty translation, a placeholder, no or two conditions, and the
+same key with the same condition twice fail `npm run dict`; a key or a
+condition missing from the string snapshot gets a warning (bb may have
+renamed it, and the entry would never match). A language without
+`context.json` is translated exactly as before.
+
+The condition is checked when the label is rendered: an aria-label or a
+sibling that bb adds or changes later does not translate the label again.
+
 ### Reviewing a translation
 
 A native speaker reviews a language from its review sheet in
@@ -315,8 +365,9 @@ A native speaker reviews a language from its review sheet in
 [Español](l10n/es/README.md),
 [Português (Brasil)](l10n/pt-BR/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
-dictionary file it comes from, strings kept in English marked as such, and the
-templates with their plural forms. No JSON to read. Corrections go into the
+dictionary file it comes from, strings kept in English marked as such, the
+templates with their plural forms, and the context-dependent translations
+with the place each applies to. No JSON to read. Corrections go into the
 language's native review issue (Simplified Chinese:
 [#34](https://github.com/arzner/bb-plugin-i18n/issues/34), Japanese:
 [#77](https://github.com/arzner/bb-plugin-i18n/issues/77), Ukrainian:
@@ -347,6 +398,10 @@ item is done in that pull request unless it says otherwise.
    - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
    - `dict/<code>/patterns.json`: every template of the other languages, with
      the plural forms in the CLDR order of the new language.
+   - `dict/<code>/context.json` (optional): the
+     [context entries](#context-dependent-translations) of the other
+     languages that the new language needs too, where its glossary settles
+     the wording.
    - `npm run dict`, then commit `src/dictionaries/` and the review sheet in
      `l10n/<code>/` with the sources.
 3. **Code.**
@@ -417,7 +472,9 @@ bb i18n translate "<text>" [--locale L]  the translation of one string and its e
 All commands accept `--json`.
 
 `translate` shows what the plugin does with that exact string and which
-entry decides: your own (the user dictionary), the shipped dictionary with
+entry decides, and lists the [context entries](#context-dependent-translations)
+that translate it differently in some places (`context:` lines, `context` in
+JSON): your own (the user dictionary), the shipped dictionary with
 its file (`core` for `dict/<code>/core.json`, `src` for a batch in
 `dict/<code>/src/`), a template from `dict/<code>/patterns.json`, or no
 entry. A text with a trailing mark names the key without it, and an entry
@@ -549,7 +606,8 @@ a notification; a disabled companion automation
 
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
-`src/patterns.ts` compiles templates, `src/placeholder-style.ts` builds the
+`src/patterns.ts` compiles templates, `src/context.ts` checks and matches
+context entries, `src/placeholder-style.ts` builds the
 editor placeholder stylesheet, `src/locale.ts` resolves the language, `src/runtime.ts` is the shared frontend
 state, `src/messages.ts` holds the plugin's own texts, `server.ts` is the
 collection and the CLI, `app.tsx` is the content script and the settings

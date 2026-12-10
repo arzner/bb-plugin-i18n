@@ -926,6 +926,7 @@
 | Never connected | Никогда не подключалось |  | `src/wave2-09.json` |
 | Never refreshed | Никогда не обновлялось | SettingsView (text) | `src/wave2-09.json` |
 | New | Новое | TimelineFileDiffBlock, plugin-ui, plugin environment-project-checkout +1 (accessibleLabel, caption, text +1) | `src/batch2.json` |
+| New | Новые<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | new | новая |  | `src/pi-gateways.json` |
 | New annotation | Новая аннотация | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
 | New automation | Новая автоматизация |  | `core.json` |

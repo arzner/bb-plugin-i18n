@@ -183,6 +183,13 @@ export interface TemplateMatcher {
 }
 
 /**
+ * A context entry's translation of a key in the place being translated, or
+ * `undefined` when no entry of that key holds there (see context.ts). The
+ * translator builds one per label; without a DOM there is none.
+ */
+export type ContextLookup = (key: string) => string | undefined;
+
+/**
  * How `translateValue` treated a value, step by step, for tools that explain
  * a translation (`bb i18n translate`). `translateValue` itself is
  * `resolveValue(...).output`, so the explanation cannot drift from what bb
@@ -195,10 +202,11 @@ export interface Resolution {
   readonly skipped?: "blank" | "too-long";
   /**
    * What matched: the key itself, the key without its trailing mark (the
-   * dictionary has "Settings", the value reads "Settings:"), or a template.
+   * dictionary has "Settings", the value reads "Settings:"), a context entry
+   * of either, or a template.
    */
-  readonly via?: "exact" | "punctuation" | "template";
-  /** The dictionary key that matched (`exact`, `punctuation`). */
+  readonly via?: "exact" | "punctuation" | "context" | "template";
+  /** The dictionary key that matched (`exact`, `punctuation`, `context`). */
   readonly entry?: string;
   /** The template's English as written in patterns.json (`template`). */
   readonly template?: string;
@@ -225,15 +233,24 @@ export function translateValue(
   dictionary: Readonly<Record<string, string>>,
   raw: string,
   templates: TemplateMatcher | null = null,
+  context: ContextLookup | null = null,
 ): string | null {
-  return resolveValue(dictionary, raw, templates).output;
+  return resolveValue(dictionary, raw, templates, context).output;
 }
 
-/** `translateValue` with the steps that led to its answer. */
+/**
+ * `translateValue` with the steps that led to its answer.
+ *
+ * Order: a context entry of the key, the exact key, then the same two for the
+ * key without its trailing mark, then templates. A context entry that holds
+ * is more specific than the exact key of the same text; where none holds,
+ * the lookup is the one without context.
+ */
 export function resolveValue(
   dictionary: Readonly<Record<string, string>>,
   raw: string,
   templates: TemplateMatcher | null = null,
+  context: ContextLookup | null = null,
 ): Resolution {
   if (raw.length > scanLimit(dictionary)) return { key: "", skipped: "too-long", output: null };
 
@@ -242,23 +259,32 @@ export function resolveValue(
   if (!core) return { key: "", skipped: "blank", output: null };
 
   const key = normalizeKey(core);
-  let hit = lookup(dictionary, key);
   let via: Resolution["via"];
   let entry: string | undefined;
   let template: string | undefined;
+  let hit = context?.(key);
 
   if (hit !== undefined) {
-    via = "exact";
+    via = "context";
     entry = key;
   } else {
+    hit = lookup(dictionary, key);
+    if (hit !== undefined) {
+      via = "exact";
+      entry = key;
+    }
+  }
+  if (hit === undefined) {
     // "Settings:" and "Loading…" live in the dictionary without the trailing mark.
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     if (punctuation) {
-      const base = lookup(dictionary, punctuation[1]!);
+      const baseKey = punctuation[1]!;
+      const contextual = context?.(baseKey);
+      const base = contextual ?? lookup(dictionary, baseKey);
       if (base !== undefined && base.length > 0) {
         hit = base + trailingMark(base, punctuation[2]!);
-        via = "punctuation";
-        entry = punctuation[1]!;
+        via = contextual !== undefined ? "context" : "punctuation";
+        entry = baseKey;
       }
     }
   }

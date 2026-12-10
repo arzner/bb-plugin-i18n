@@ -1,9 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/es/src/*.json + dict/es/core.json
- * + dict/es/patterns.json, build: npm run dict
+ * + dict/es/patterns.json + dict/es/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3899,4 +3900,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "Abrir espacio de trabajo en {name}" },
   { en: "Ran {n} tool|Ran {n} tools", text: "{n} herramienta ejecutada|{n} herramientas ejecutadas" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "Contraer {n} hilo hijo|Contraer {n} hilos hijo" },
+];
+
+export const context: readonly ContextEntry[] = [
+  { en: "New", text: "Nuevos", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin" },
 ];
