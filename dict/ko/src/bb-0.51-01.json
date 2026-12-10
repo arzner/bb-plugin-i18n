@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "% left",
+  "ko": "% 남음"
+ },
+ {
+  "en": "% used",
+  "ko": "% 사용됨"
+ },
+ {
+  "en": "(default)",
+  "ko": "(기본값)"
+ },
+ {
+  "en": "(offline)",
+  "ko": "(오프라인)"
+ },
+ {
+  "en": "1 attachment",
+  "ko": "첨부 파일 1개"
+ },
+ {
+  "en": "1 machine",
+  "ko": "머신 1대"
+ },
+ {
+  "en": "1 other machine has nothing to update",
+  "ko": "다른 머신 1대는 업데이트할 항목이 없습니다"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "ko": "플러그인 1개가 실행되고 있지 않습니다"
+ },
+ {
+  "en": "1 second",
+  "ko": "1초"
+ },
+ {
+  "en": "1 thread",
+  "ko": "스레드 1개"
+ },
+ {
+  "en": "1 unarchived thread on this machine:",
+  "ko": "이 머신에서 보관되지 않은 스레드 1개:"
+ },
+ {
+  "en": "1 update available",
+  "ko": "업데이트 1개 사용 가능"
+ },
+ {
+  "en": "12 running",
+  "ko": "12개 실행 중"
+ },
+ {
+  "en": "2 prototypes ready",
+  "ko": "프로토타입 2개 준비됨"
+ },
+ {
+  "en": "2_pullRequest",
+  "ko": ""
+ },
+ {
+  "en": "3 prototypes",
+  "ko": "프로토타입 3개"
+ },
+ {
+  "en": "9 open",
+  "ko": "9개 열림"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "ko": "메시지를 이미 보내는 중입니다."
+ },
+ {
+  "en": "A more reliable bb",
+  "ko": "더 안정적인 bb"
+ },
+ {
+  "en": "A much faster mobile app",
+  "ko": "훨씬 빨라진 모바일 앱"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "ko": "새 머신은 네트워크를 통해 이 서버에 접속할 수 있어야 합니다. 머신이 접속할 경로를 하나 이상 설정하세요."
+ },
+ {
+  "en": "A newer version is required.",
+  "ko": "더 새로운 버전이 필요합니다."
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "ko": "프로젝트에는 작업 사본이 하나 이상 필요합니다."
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "ko": "내 메시지를 모아 각 메시지로 이동하는 레일입니다."
+ },
+ {
+  "en": "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+  "ko": "다시 불러와도 안전합니다. 스레드는 서버에 저장되고 보내지 않은 임시 메시지는 로컬에 보관됩니다. 이 문제가 반복되면 브라우저 콘솔을 열고 아래 메시지를 보내 주세요."
+ },
+ {
+  "en": "A section with this name already exists.",
+  "ko": "이 이름의 섹션이 이미 있습니다."
+ },
+ {
+  "en": "A service is still stopping.",
+  "ko": "아직 중지 중인 서비스가 있습니다."
+ },
+ {
+  "en": "A sidebar group's active tab must belong to that group",
+  "ko": "사이드바 그룹의 활성 탭은 해당 그룹에 속해야 합니다"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "ko": "사이드바 분할은 최대 8개 창까지 지원합니다"
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "ko": "분할 레이아웃은 최대 8개 창까지 지원합니다"
+ },
+ {
+  "en": "A thread cannot be its own parent.",
+  "ko": "스레드는 자기 자신의 상위 스레드가 될 수 없습니다."
+ },
+ {
+  "en": "ACP provider",
+  "ko": "ACP 공급자"
+ },
+ {
+  "en": "AI services",
+  "ko": "AI 서비스"
+ },
+ {
+  "en": "Abandon move",
+  "ko": "이전 중단"
+ },
+ {
+  "en": "Abandon move…",
+  "ko": "이전 중단…"
+ },
+ {
+  "en": "Abandoning…",
+  "ko": "중단하는 중…"
+ },
+ {
+  "en": "About the bb server",
+  "ko": "bb 서버 정보"
+ },
+ {
+  "en": "Above the selected machine's permission limit. Change it in Settings → Machines.",
+  "ko": "선택한 머신의 권한 한도를 넘습니다. 설정 → 머신에서 변경하세요."
+ },
+ {
+  "en": "Accept Edits",
+  "ko": "편집 자동 승인"
+ },
+ {
+  "en": "Account Pooler, push notifications, and a new plugin catalog",
+  "ko": "Account Pooler, 푸시 알림, 새 플러그인 카탈로그"
+ },
+ {
+  "en": "Actions",
+  "ko": "작업"
+ },
+ {
+  "en": "Active",
+  "ko": "활성"
+ },
+ {
+  "en": "Active child threads",
+  "ko": "활성 하위 스레드"
+ },
+ {
+  "en": "Add",
+  "ko": "추가"
+ },
+ {
+  "en": "Add a folder that isn't listed",
+  "ko": "목록에 없는 폴더 추가"
+ },
+ {
+  "en": "Add a machine",
+  "ko": "머신 추가"
+ },
+ {
+  "en": "Add a project",
+  "ko": "프로젝트 추가"
+ },
+ {
+  "en": "Add a route",
+  "ko": "경로 추가"
+ },
+ {
+  "en": "Add address",
+  "ko": "주소 추가"
+ },
+ {
+  "en": "Add another machine",
+  "ko": "다른 머신 추가"
+ },
+ {
+  "en": "Add folder",
+  "ko": "폴더 추가"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "ko": "폴더 추가(머신 오프라인)"
+ },
+ {
+  "en": "Add local path",
+  "ko": "로컬 경로 추가"
+ },
+ {
+  "en": "Add plugin",
+  "ko": "플러그인 추가"
+ },
+ {
+  "en": "Add project",
+  "ko": "프로젝트 추가"
+ },
+ {
+  "en": "Add project source",
+  "ko": "프로젝트 소스 추가"
+ },
+ {
+  "en": "Add source",
+  "ko": "소스 추가"
+ },
+ {
+  "en": "Add to chat",
+  "ko": "채팅에 추가"
+ },
+ {
+  "en": "Add to draft",
+  "ko": "임시 메시지에 추가"
+ },
+ {
+  "en": "Add variable",
+  "ko": "변수 추가"
+ },
+ {
+  "en": "Add your projects",
+  "ko": "프로젝트 추가"
+ },
+ {
+  "en": "Add, choose, configure, route, or coordinate who runs a thread.",
+  "ko": "스레드를 실행할 에이전트를 추가, 선택, 구성, 라우팅하거나 조율합니다."
+ },
+ {
+  "en": "Adding the marketplace failed",
+  "ko": "마켓플레이스를 추가하지 못했습니다"
+ },
+ {
+  "en": "Adding…",
+  "ko": "추가하는 중…"
+ },
+ {
+  "en": "Address and search bar",
+  "ko": "주소 및 검색 표시줄"
+ },
+ {
+  "en": "Address copied",
+  "ko": "주소 복사됨"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "ko": "플러그인이 탐색 밖에서 직접 여는 페이지를 추가합니다."
+ },
+ {
+  "en": "Adds a page to the app sidebar.",
+  "ko": "앱 사이드바에 페이지를 추가합니다."
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "ko": "스레드 정보 탭에 행을 추가합니다."
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "ko": "스레드 컨텍스트 카드에 행을 추가합니다."
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "ko": "스레드 헤더 아래에 행을 추가합니다."
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "ko": "스레드 정보 탭에 섹션을 추가합니다."
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "ko": "스레드 컨텍스트 카드에 섹션을 추가합니다."
+ },
+ {
+  "en": "Adds an action beside the thread composer.",
+  "ko": "스레드 입력창 옆에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action that opens a panel beside a thread.",
+  "ko": "스레드 옆에 패널을 여는 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action that opens a panel beside the New thread screen.",
+  "ko": "새 스레드 화면 옆에 패널을 여는 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "ko": "브라우저 탭 도구 모음에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action to messages in threads.",
+  "ko": "스레드의 메시지에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "ko": "앱 사이드바 바닥글에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action to thread headers.",
+  "ko": "스레드 헤더에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "ko": "스레드 메뉴에 작업을 추가합니다."
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "ko": "사이드바의 각 스레드 행에 항목을 추가합니다."
+ },
+ {
+  "en": "Adds an item to the composer’s add menu.",
+  "ko": "입력창의 추가 메뉴에 항목을 추가합니다."
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "ko": "대화 옆 레일에 항목을 추가합니다."
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "ko": "앱 사이드바 바닥글에서 펼쳐지는 콘텐츠를 추가합니다."
+ },
+ {
+  "en": "Adds content to the Home page.",
+  "ko": "홈 페이지에 콘텐츠를 추가합니다."
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "ko": "스레드 입력창 옆에 컨텍스트를 추가합니다."
+ },
+ {
+  "en": "Adds rich-text behavior while composing a message.",
+  "ko": "메시지를 작성할 때 서식 있는 텍스트 기능을 추가합니다."
+ },
+ {
+  "en": "Agent",
+  "ko": "에이전트"
+ },
+ {
+  "en": "Agent messages",
+  "ko": "에이전트 메시지"
+ },
+ {
+  "en": "Agent options",
+  "ko": "에이전트 옵션"
+ },
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "ko": "에이전트는 내 머신에서 실행됩니다. bb에는 설치되어 로그인된 에이전트가 하나 필요합니다."
+ },
+ {
+  "en": "All",
+  "ko": "전체"
+ },
+ {
+  "en": "All categories",
+  "ko": "모든 카테고리"
+ },
+ {
+  "en": "All projects",
+  "ko": "모든 프로젝트"
+ },
+ {
+  "en": "All threads",
+  "ko": "모든 스레드"
+ },
+ {
+  "en": "All threads are idle; updating shortly",
+  "ko": "모든 스레드가 대기 중입니다. 곧 업데이트합니다"
+ },
+ {
+  "en": "All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server.",
+  "ko": "모든 머신은 스레드와 설정이 저장되는 하나의 중앙 bb 서버에 연결됩니다. 서버를 실행할 머신으로는 절전 모드에 들어가지 않고 계속 온라인 상태를 유지할 수 있는 머신을 선택하세요."
+ },
+ {
+  "en": "Allow faster service tiers",
+  "ko": "더 빠른 서비스 등급 허용"
+ },
+ {
+  "en": "Allow for session",
+  "ko": "이 세션 동안 허용"
+ },
+ {
+  "en": "Allow mic access in your settings.",
+  "ko": "설정에서 마이크 액세스를 허용하세요."
+ },
+ {
+  "en": "Allow once",
+  "ko": "한 번 허용"
+ },
+ {
+  "en": "Already added",
+  "ko": "이미 추가됨"
+ },
+ {
+  "en": "Already open — focus pane",
+  "ko": "이미 열려 있음 — 창으로 이동"
+ },
+ {
+  "en": "Also from the CLI:",
+  "ko": "CLI에서도 가능:"
+ },
+ {
+  "en": "Also used by",
+  "ko": "다음에서도 사용:"
+ },
+ {
+  "en": "Always allow",
+  "ko": "항상 허용"
+ },
+ {
+  "en": "Always allowed",
+  "ko": "항상 허용됨"
+ },
+ {
+  "en": "Android Studio",
+  "ko": ""
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "ko": "다른 플러그인이 이 ID를 사용합니다"
+ },
+ {
+  "en": "Answered",
+  "ko": "답변함"
+ },
+ {
+  "en": "Antigravity",
+  "ko": ""
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "ko": "이 네트워크의 누구나 bb를 사용할 수 있습니다. 신뢰하는 네트워크에서만 추가하세요."
+ },
+ {
+  "en": "App links",
+  "ko": "앱 링크"
+ },
+ {
+  "en": "Appearance",
+  "ko": "모양"
+ },
+ {
+  "en": "Applies edits inside the workspace automatically. Anything beyond the workspace asks you first.",
+  "ko": "작업 영역 안의 편집은 자동으로 적용합니다. 작업 영역 밖의 작업은 먼저 묻습니다."
+ },
+ {
+  "en": "Approval needed",
+  "ko": "승인 필요"
+ },
+ {
+  "en": "Approve for me",
+  "ko": "대신 승인"
+ },
+ {
+  "en": "Approve plan",
+  "ko": "계획 승인"
+ },
+ {
+  "en": "Archive",
+  "ko": "보관"
+ },
+ {
+  "en": "Archive the existing bb data at",
+  "ko": "다음 위치의 기존 bb 데이터 보관:"
+ },
+ {
+  "en": "Archive the focused thread.",
+  "ko": "포커스된 스레드를 보관합니다."
+ },
+ {
+  "en": "Archive thread",
+  "ko": "스레드 보관"
+ },
+ {
+  "en": "Archive thread?",
+  "ko": "스레드를 보관하시겠습니까?"
+ },
+ {
+  "en": "Archived",
+  "ko": "보관됨"
+ },
+ {
+  "en": "Archived thread",
+  "ko": "보관된 스레드"
+ },
+ {
+  "en": "Archived threads",
+  "ko": "보관된 스레드"
+ },
+ {
+  "en": "Arrow down",
+  "ko": "아래쪽 화살표"
+ },
+ {
+  "en": "Arrow left",
+  "ko": "왼쪽 화살표"
+ },
+ {
+  "en": "Arrow right",
+  "ko": "오른쪽 화살표"
+ },
+ {
+  "en": "Arrow up",
+  "ko": "위쪽 화살표"
+ },
+ {
+  "en": "Ask a follow-up",
+  "ko": "후속 질문하기"
+ },
+ {
+  "en": "Ask anything.",
+  "ko": "무엇이든 물어보세요."
+ },
+ {
+  "en": "Ask anything. @ to mention files, folders, or sections",
+  "ko": "무엇이든 물어보세요. @로 파일, 폴더, 섹션 멘션"
+ },
+ {
+  "en": "Ask before archiving a thread with unarchived child threads.",
+  "ko": "보관되지 않은 하위 스레드가 있는 스레드를 보관하기 전에 묻습니다."
+ },
+ {
+  "en": "Ask before quitting",
+  "ko": "종료 전에 묻기"
+ },
+ {
+  "en": "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.",
+  "ko": "데스크톱 앱을 종료하면 이 컴퓨터의 bb 서버에서 작업 중인 에이전트가 중지될 때 먼저 묻습니다. 이 창이 해당 서버를 사용하는 동안에만 표시됩니다."
+ },
+ {
+  "en": "Ask for a follow-up. @ to mention files, folders, sections, or threads",
+  "ko": "후속 질문하기. @로 파일, 폴더, 섹션, 스레드 멘션"
+ },
+ {
+  "en": "Asked",
+  "ko": "질문함"
+ },
+ {
+  "en": "Assign parent thread",
+  "ko": "상위 스레드 지정"
+ },
+ {
+  "en": "Assistant",
+  "ko": "어시스턴트"
+ },
+ {
+  "en": "Attached image",
+  "ko": "첨부된 이미지"
+ },
+ {
+  "en": "Attached media preview",
+  "ko": "첨부된 미디어 미리 보기"
+ },
+ {
+  "en": "Attachment",
+  "ko": "첨부 파일"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "ko": "첨부 파일만(파일 1개)"
+ },
+ {
+  "en": "Attachment upload failed",
+  "ko": "첨부 파일 업로드 실패"
+ },
+ {
+  "en": "Attachments could not be moved to the selected project",
+  "ko": "첨부 파일을 선택한 프로젝트로 옮기지 못했습니다"
+ },
+ {
+  "en": "Audio",
+  "ko": "오디오"
+ },
+ {
+  "en": "August 11, 2026",
+  "ko": "2026년 8월 11일"
+ },
+ {
+  "en": "August 15, 2026",
+  "ko": "2026년 8월 15일"
+ },
+ {
+  "en": "August 19, 2026",
+  "ko": "2026년 8월 19일"
+ },
+ {
+  "en": "August 4, 2026",
+  "ko": "2026년 8월 4일"
+ },
+ {
+  "en": "August 8, 2026",
+  "ko": "2026년 8월 8일"
+ },
+ {
+  "en": "Authentication completed",
+  "ko": "인증 완료"
+ },
+ {
+  "en": "Authentication failed",
+  "ko": "인증 실패"
+ },
+ {
+  "en": "Author not found.",
+  "ko": "작성자를 찾을 수 없습니다."
+ },
+ {
+  "en": "Auto",
+  "ko": "자동"
+ },
+ {
+  "en": "Automatic",
+  "ko": "자동"
+ },
+ {
+  "en": "Automatic GH_TOKEN",
+  "ko": "자동 GH_TOKEN"
+ },
+ {
+  "en": "Automatic GH_TOKEN value",
+  "ko": "자동 GH_TOKEN 값"
+ },
+ {
+  "en": "Automatic updates, steadier turns, and a faster app",
+  "ko": "자동 업데이트, 더 안정적인 턴, 더 빠른 앱"
+ },
+ {
+  "en": "Automatic variable name",
+  "ko": "자동 변수 이름"
+ },
+ {
+  "en": "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.",
+  "ko": "선택한 터미널 텍스트를 자동으로 복사하고 알림을 표시합니다. 앱의 다른 곳에 있는 텍스트에는 영향을 주지 않습니다. Linux의 가운데 클릭 붙여넣기는 이와 별개로 기본 선택 영역을 사용합니다."
+ },
+ {
+  "en": "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+  "ko": "일치하는 플러그인을 자동으로 사용하거나 파일 형식마다 뷰어를 선택합니다. 한 번만 선택하려면 파일 링크를 마우스 오른쪽 단추로 클릭하세요."
+ },
+ {
+  "en": "Automation",
+  "ko": "자동화"
+ },
+ {
+  "en": "Automations",
+  "ko": "자동화"
+ },
+ {
+  "en": "Available",
+  "ko": "사용 가능"
+ },
+ {
+  "en": "Available on demand",
+  "ko": "필요할 때 사용 가능"
+ },
+ {
+  "en": "Available through TestFlight",
+  "ko": "TestFlight에서 사용 가능"
+ },
+ {
+  "en": "BB",
+  "ko": ""
+ },
+ {
+  "en": "BB Official",
+  "ko": ""
+ },
+ {
+  "en": "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced.",
+  "ko": "bb는 linear:// 같은 링크를 다른 앱에서 열기 전에 묻습니다. 승인은 이 기기에만 저장되며 동기화되지 않습니다."
+ },
+ {
+  "en": "BB preview",
+  "ko": "BB 미리 보기"
+ },
+ {
+  "en": "Back",
+  "ko": "뒤로"
+ },
+ {
+  "en": "Back to active child threads",
+  "ko": "활성 하위 스레드로 돌아가기"
+ },
+ {
+  "en": "Back to app",
+  "ko": "앱으로 돌아가기"
+ },
+ {
+  "en": "Background activity",
+  "ko": "백그라운드 활동"
+ },
+ {
+  "en": "Background agent",
+  "ko": "백그라운드 에이전트"
+ },
+ {
+  "en": "Background agent failed:",
+  "ko": "백그라운드 에이전트 실패:"
+ },
+ {
+  "en": "Background agent interrupted:",
+  "ko": "백그라운드 에이전트 중단됨:"
+ },
+ {
+  "en": "Background agent running",
+  "ko": "백그라운드 에이전트 실행 중"
+ },
+ {
+  "en": "Background agents",
+  "ko": "백그라운드 에이전트"
+ },
+ {
+  "en": "Background command",
+  "ko": "백그라운드 명령"
+ },
+ {
+  "en": "Background command failed:",
+  "ko": "백그라운드 명령 실패:"
+ },
+ {
+  "en": "Background command interrupted:",
+  "ko": "백그라운드 명령 중단됨:"
+ },
+ {
+  "en": "Background command running",
+  "ko": "백그라운드 명령 실행 중"
+ },
+ {
+  "en": "Background commands",
+  "ko": "백그라운드 명령"
+ },
+ {
+  "en": "Background service",
+  "ko": "백그라운드 서비스"
+ },
+ {
+  "en": "Background services",
+  "ko": "백그라운드 서비스"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "ko": "균형 잡힌 라이트와 다크(Schoonover 팔레트)"
+ },
+ {
+  "en": "Become an early adopter",
+  "ko": "얼리 어답터 되기"
+ },
+ {
+  "en": "Before you move",
+  "ko": "이전하기 전에"
+ },
+ {
+  "en": "Blocked",
+  "ko": "차단됨"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "ko": "플러그인이 차단함"
+ },
+ {
+  "en": "Blue",
+  "ko": "파란색"
+ },
+ {
+  "en": "Branch",
+  "ko": "브랜치"
+ },
+ {
+  "en": "Branch from:",
+  "ko": "분기 기준:"
+ },
+ {
+  "en": "Branch name copied",
+  "ko": "브랜치 이름 복사됨"
+ },
+ {
+  "en": "Branch names follow the title.",
+  "ko": "브랜치 이름은 제목을 따릅니다."
+ },
+ {
+  "en": "Branches",
+  "ko": "브랜치"
+ },
+ {
+  "en": "Breadcrumb",
+  "ko": "이동 경로"
+ },
+ {
+  "en": "Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in.",
+  "ko": "이 머신의 브라우저에서 로그인된 세션을 BB 브라우저로 가져와 미리 보기와 에이전트 탭이 로그인된 상태로 열리게 합니다."
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "ko": "폴더를 변경하려면 이 머신을 온라인 상태로 만드세요."
+ },
+ {
+  "en": "Browse",
+  "ko": "찾아보기"
+ },
+ {
+  "en": "Browse plugins",
+  "ko": "플러그인 찾아보기"
+ },
+ {
+  "en": "Browse skills",
+  "ko": "스킬 찾아보기"
+ },
+ {
+  "en": "Browse, open, preview, or edit files and document vaults.",
+  "ko": "파일과 문서 보관소를 찾아보고, 열고, 미리 보고, 편집합니다."
+ },
+ {
+  "en": "Browser",
+  "ko": "브라우저"
+ },
+ {
+  "en": "Browser navigation",
+  "ko": "브라우저 탐색"
+ },
+ {
+  "en": "Browser tabs need the desktop app",
+  "ko": "브라우저 탭을 사용하려면 데스크톱 앱이 필요합니다"
+ },
+ {
+  "en": "Browsers",
+  "ko": "브라우저"
+ },
+ {
+  "en": "Built in",
+  "ko": "기본 제공"
+ },
+ {
+  "en": "Built-in",
+  "ko": "기본 제공"
+ },
+ {
+  "en": "Built-in preview",
+  "ko": "기본 제공 미리 보기"
+ },
+ {
+  "en": "Built-in skill",
+  "ko": "기본 제공 스킬"
+ },
+ {
+  "en": "Built-in updater",
+  "ko": "기본 제공 업데이터"
+ },
+ {
+  "en": "Bulk plugin update actions",
+  "ko": "플러그인 일괄 업데이트 작업"
+ },
+ {
+  "en": "Bulk update actions",
+  "ko": "일괄 업데이트 작업"
+ },
+ {
+  "en": "Bundled with plugin",
+  "ko": "플러그인에 포함됨"
+ },
+ {
+  "en": "CI pass",
+  "ko": "CI 통과"
+ },
+ {
+  "en": "CLI command",
+  "ko": "CLI 명령"
+ },
+ {
+  "en": "CLI not found",
+  "ko": "CLI를 찾을 수 없음"
+ },
+ {
+  "en": "CLIs and plugins",
+  "ko": "CLI 및 플러그인"
+ },
+ {
+  "en": "CSV view mode",
+  "ko": "CSV 보기 모드"
+ },
+ {
+  "en": "Can draw the sidebar navigation; configured in Appearance.",
+  "ko": "사이드바 탐색을 그릴 수 있습니다. 모양에서 설정합니다."
+ },
+ {
+  "en": "Can replace the sidebar thread list; configured in Appearance.",
+  "ko": "사이드바 스레드 목록을 대체할 수 있습니다. 모양에서 설정합니다."
+ },
+ {
+  "en": "Can replace the thread composer; configured in Appearance.",
+  "ko": "스레드 입력창을 대체할 수 있습니다. 모양에서 설정합니다."
+ },
+ {
+  "en": "Can't open this mic. Choose another.",
+  "ko": "이 마이크를 열 수 없습니다. 다른 마이크를 선택하세요."
+ },
+ {
+  "en": "Can't reach this tab",
+  "ko": "이 탭에 연결할 수 없음"
+ },
+ {
+  "en": "Cancel",
+  "ko": "취소"
+ },
+ {
+  "en": "Cancel move",
+  "ko": "이전 취소"
+ },
+ {
+  "en": "Cancel new folder",
+  "ko": "새 폴더 취소"
+ },
+ {
+  "en": "Cancel question",
+  "ko": "질문 취소"
+ },
+ {
+  "en": "Cancel recording",
+  "ko": "녹음 취소"
+ },
+ {
+  "en": "Cancel transcription",
+  "ko": "받아쓰기 취소"
+ },
+ {
+  "en": "Cancelled",
+  "ko": "취소됨"
+ },
+ {
+  "en": "Cancelling installation…",
+  "ko": "설치를 취소하는 중…"
+ },
+ {
+  "en": "Cancelling…",
+  "ko": "취소하는 중…"
+ },
+ {
+  "en": "Cannot summarize an empty timeline activity run",
+  "ko": "빈 타임라인 활동은 요약할 수 없습니다"
+ },
+ {
+  "en": "Canvas 2D context unavailable",
+  "ko": "Canvas 2D 컨텍스트를 사용할 수 없습니다"
+ },
+ {
+  "en": "Capabilities",
+  "ko": "기능"
+ },
+ {
+  "en": "Captions",
+  "ko": "자막"
+ },
+ {
+  "en": "Category",
+  "ko": "카테고리"
+ },
+ {
+  "en": "Change folder",
+  "ko": "폴더 변경"
+ },
+ {
+  "en": "Change routes",
+  "ko": "경로 변경"
+ },
+ {
+  "en": "Change send time",
+  "ko": "보낼 시간 변경"
+ },
+ {
+  "en": "Change what people see or do inside an open thread.",
+  "ko": "열린 스레드 안에서 보이는 내용이나 할 수 있는 작업을 바꿉니다."
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "ko": "하나의 환경과 비교 대상에 대해 변경된 파일과 파일별 줄 수(작은 파일은 패치 포함)."
+ },
+ {
+  "en": "Changelog",
+  "ko": "변경 로그"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "ko": "변경 사항은 이 기기에만 저장됩니다."
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "ko": "변경 사항, 풀 리퀘스트, 관련 스레드가 여기에 표시됩니다."
+ },
+ {
+  "en": "Changing the AI service failed",
+  "ko": "AI 서비스를 변경하지 못했습니다"
+ },
+ {
+  "en": "Chat with other bb users and follow development on GitHub.",
+  "ko": "다른 bb 사용자와 대화하고 GitHub에서 개발 소식을 받아 보세요."
+ },
+ {
+  "en": "Check",
+  "ko": "확인"
+ },
+ {
+  "en": "Check address",
+  "ko": "주소 확인"
+ },
+ {
+  "en": "Check again",
+  "ko": "다시 확인"
+ },
+ {
+  "en": "Check for desktop releases",
+  "ko": "데스크톱 릴리스 확인"
+ },
+ {
+  "en": "Check microphone access",
+  "ko": "마이크 액세스 확인"
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "ko": "대상 앱이 설치되어 있는지 확인하세요."
+ },
+ {
+  "en": "Check the path, then reload.",
+  "ko": "경로를 확인한 다음 다시 불러오세요."
+ },
+ {
+  "en": "Checking",
+  "ko": "확인 중"
+ },
+ {
+  "en": "Checking for a newer desktop release…",
+  "ko": "새 데스크톱 릴리스를 확인하는 중…"
+ },
+ {
+  "en": "Checking for updates…",
+  "ko": "업데이트를 확인하는 중…"
+ },
+ {
+  "en": "Checking machine access…",
+  "ko": "머신 액세스를 확인하는 중…"
+ },
+ {
+  "en": "Checking npm for a newer release…",
+  "ko": "npm에서 새 릴리스를 확인하는 중…"
+ },
+ {
+  "en": "Checking skill source",
+  "ko": "스킬 소스 확인 중"
+ },
+ {
+  "en": "Checking the latest release…",
+  "ko": "최신 릴리스를 확인하는 중…"
+ },
+ {
+  "en": "Checking the new address",
+  "ko": "새 주소를 확인하는 중"
+ },
+ {
+  "en": "Checking the server’s GitHub login…",
+  "ko": "서버의 GitHub 로그인을 확인하는 중…"
+ },
+ {
+  "en": "Checking…",
+  "ko": "확인하는 중…"
+ },
+ {
+  "en": "Checkout",
+  "ko": "체크아웃"
+ },
+ {
+  "en": "Checkout flow",
+  "ko": "결제 흐름"
+ },
+ {
+  "en": "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+  "ko": "1시간마다 확인하고, 15분 동안 실행된 스레드가 없으면 bb를 새 버전으로 다시 시작합니다."
+ },
+ {
+  "en": "Chief of staff",
+  "ko": "비서실장"
+ },
+ {
+  "en": "Child threads",
+  "ko": "하위 스레드"
+ },
+ {
+  "en": "Choose Yes or No.",
+  "ko": "예 또는 아니요를 선택하세요."
+ },
+ {
+  "en": "Choose a date.",
+  "ko": "날짜를 선택하세요."
+ },
+ {
+  "en": "Choose a folder",
+  "ko": "폴더 선택"
+ },
+ {
+  "en": "Choose a folder.",
+  "ko": "폴더를 선택하세요."
+ },
+ {
+  "en": "Choose a future time.",
+  "ko": "미래 시간을 선택하세요."
+ },
+ {
+  "en": "Choose a new name for",
+  "ko": "새 이름 지정:"
+ },
+ {
+  "en": "Choose a project folder.",
+  "ko": "프로젝트 폴더를 선택하세요."
+ },
+ {
+  "en": "Choose a provider and sign in below.",
+  "ko": "아래에서 공급자를 선택하고 로그인하세요."
+ },
+ {
+  "en": "Choose a real date and time.",
+  "ko": "올바른 날짜와 시간을 선택하세요."
+ },
+ {
+  "en": "Choose a thread that is not a child of this thread.",
+  "ko": "이 스레드의 하위 스레드가 아닌 스레드를 선택하세요."
+ },
+ {
+  "en": "Choose a time.",
+  "ko": "시간을 선택하세요."
+ },
+ {
+  "en": "Choose another app",
+  "ko": "다른 앱 선택"
+ },
+ {
+  "en": "Choose another app to open workspace",
+  "ko": "작업 영역을 열 다른 앱 선택"
+ },
+ {
+  "en": "Choose each option only once.",
+  "ko": "각 옵션은 한 번만 선택하세요."
+ },
+ {
+  "en": "Choose environment",
+  "ko": "환경 선택"
+ },
+ {
+  "en": "Choose from the offered options.",
+  "ko": "제시된 옵션 중에서 선택하세요."
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "ko": "Markdown에서 코드 블록과 디렉티브를 표시하는 방식을 선택합니다."
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "ko": "최근 30일 동안 사용한 로컬 Git 리포지토리를 선택합니다."
+ },
+ {
+  "en": "Choose one of the offered options.",
+  "ko": "제시된 옵션 중 하나를 선택하세요."
+ },
+ {
+  "en": "Choose plugin",
+  "ko": "플러그인 선택"
+ },
+ {
+  "en": "Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected.",
+  "ko": "스레드 제목, 커밋 메시지, 음성 입력에 사용할 서비스를 선택합니다. 자동은 bb cloud를 우선하고 그다음 사용 가능한 다른 서비스를 씁니다. 직접 선택한 서비스는 계속 선택된 상태로 유지됩니다."
+ },
+ {
+  "en": "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there.",
+  "ko": "설치할 머신을 선택하세요. 각 머신의 ~/.agents/skills와 ~/.claude/skills에 스킬이 설치되며, 이미 있는 사본은 대체됩니다."
+ },
+ {
+  "en": "Choose when this message should send.",
+  "ko": "이 메시지를 보낼 시점을 선택합니다."
+ },
+ {
+  "en": "Choose which agents you use in BB. Drag to reorder them in provider pickers.",
+  "ko": "BB에서 사용할 에이전트를 선택합니다. 끌어서 공급자 선택기의 순서를 바꿀 수 있습니다."
+ },
+ {
+  "en": "CircleX",
+  "ko": ""
+ },
+ {
+  "en": "Clean up plugin cache",
+  "ko": "플러그인 캐시 정리"
+ },
+ {
+  "en": "Cleanup failed",
+  "ko": "정리 실패"
+ },
+ {
+  "en": "Clear",
+  "ko": "지우기"
+ },
+ {
+  "en": "Clear all",
+  "ko": "모두 지우기"
+ },
+ {
+  "en": "Clear custom name",
+  "ko": "사용자 지정 이름 지우기"
+ },
+ {
+  "en": "Clear filter",
+  "ko": "필터 지우기"
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "ko": "파일 하나의 확인함 표시 또는 비교 대상의 모든 표시를 지웁니다."
+ },
+ {
+  "en": "Clear parent thread",
+  "ko": "상위 스레드 지우기"
+ },
+ {
+  "en": "Clear project selection",
+  "ko": "프로젝트 선택 지우기"
+ },
+ {
+  "en": "Clear recently visited",
+  "ko": "최근 방문 기록 지우기"
+ },
+ {
+  "en": "Clear search",
+  "ko": "검색 지우기"
+ },
+ {
+  "en": "Clear settings search",
+  "ko": "설정 검색 지우기"
+ },
+ {
+  "en": "Clear sort",
+  "ko": "정렬 지우기"
+ },
+ {
+  "en": "Click a shortcut, then press its new keys. Changes sync to every bb window.",
+  "ko": "바로 가기를 클릭한 다음 새 키를 누르세요. 변경 사항은 모든 bb 창에 동기화됩니다."
+ },
+ {
+  "en": "Click to collapse",
+  "ko": "클릭하여 접기"
+ },
+ {
+  "en": "Click to open voice preferences.",
+  "ko": "클릭하여 음성 설정을 엽니다."
+ },
+ {
+  "en": "Clock",
+  "ko": "시계"
+ },
+ {
+  "en": "Clone & continue",
+  "ko": "복제 후 계속"
+ },
+ {
+  "en": "Clone destination",
+  "ko": "복제 위치"
+ },
+ {
+  "en": "Clone from the project remote",
+  "ko": "프로젝트 원격에서 복제"
+ },
+ {
+  "en": "Cloning onto",
+  "ko": "복제 대상:"
+ },
+ {
+  "en": "Close",
+  "ko": "닫기"
+ },
+ {
+  "en": "Close adding a machine",
+  "ko": "머신 추가 닫기"
+ },
+ {
+  "en": "Close find bar",
+  "ko": "찾기 표시줄 닫기"
+ },
+ {
+  "en": "Close focused chat pane",
+  "ko": "포커스된 채팅 창 닫기"
+ },
+ {
+  "en": "Close image preview",
+  "ko": "이미지 미리 보기 닫기"
+ },
+ {
+  "en": "Close other tabs",
+  "ko": "다른 탭 닫기"
+ },
+ {
+  "en": "Close pane",
+  "ko": "창 닫기"
+ },
+ {
+  "en": "Close panel tab",
+  "ko": "패널 탭 닫기"
+ },
+ {
+  "en": "Close popup",
+  "ko": "팝업 닫기"
+ },
+ {
+  "en": "Close search",
+  "ko": "검색 닫기"
+ },
+ {
+  "en": "Close tab",
+  "ko": "탭 닫기"
+ },
+ {
+  "en": "Close tabs to the right",
+  "ko": "오른쪽 탭 닫기"
+ },
+ {
+  "en": "Close terminal find",
+  "ko": "터미널 찾기 닫기"
+ },
+ {
+  "en": "Close the active panel tab or terminal.",
+  "ko": "활성 패널 탭이나 터미널을 닫습니다."
+ },
+ {
+  "en": "Close the focused chat pane when more than one is open.",
+  "ko": "채팅 창이 여러 개 열려 있을 때 포커스된 창을 닫습니다."
+ },
+ {
+  "en": "Close toast",
+  "ko": "알림 닫기"
+ },
+ {
+  "en": "Close video preview",
+  "ko": "동영상 미리 보기 닫기"
+ },
+ {
+  "en": "Close voice preferences",
+  "ko": "음성 설정 닫기"
+ },
+ {
+  "en": "Code",
+  "ko": ""
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "ko": "코드 테마 JSON에는 비어 있지 않은 name이 있어야 합니다"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "ko": "코드 테마 이름에는 문자, 숫자, '.', '_', ':', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다"
+ },
+ {
+  "en": "Collapse",
+  "ko": "접기"
+ },
+ {
+  "en": "Collapse finished turns",
+  "ko": "완료된 턴 접기"
+ },
+ {
+  "en": "Collapse machine status",
+  "ko": "머신 상태 접기"
+ },
+ {
+  "en": "Collapse parent thread",
+  "ko": "상위 스레드 접기"
+ },
+ {
+  "en": "Collapse queued messages",
+  "ko": "대기 중인 메시지 접기"
+ },
+ {
+  "en": "Collapse to-do list",
+  "ko": "할 일 목록 접기"
+ },
+ {
+  "en": "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain.",
+  "ko": "서버가 --perf-diagnostics로 시작된 동안 CPU 프로필과 자세한 성능 로그를 수집합니다. 끄면 수집이 중지되며 저장된 프로필은 남습니다."
+ },
+ {
+  "en": "Command",
+  "ko": "명령"
+ }
+]

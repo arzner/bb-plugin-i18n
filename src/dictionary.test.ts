@@ -192,6 +192,28 @@ describe("templates from live thread screens", () => {
       "Collapse frontend threads": "Recolher conversas de frontend",
       "Expand 1 threads": "Expandir conversas de 1",
     },
+    // One form for every count, the counted noun first; no particle follows a
+    // value (see dict/ko/GLOSSARY.md, Templates).
+    ko: {
+      "1 file": "파일 1개",
+      "2 files": "파일 2개",
+      "0 threads": "스레드 0개",
+      "21 threads": "스레드 21개",
+      "1 tool": "도구 1개",
+      "5 commands": "명령 5개",
+      "11h ago": "11시간 전",
+      "1d ago": "1일 전",
+      "Import 2 projects": "프로젝트 2개 가져오기",
+      "Delete 3 threads?": "스레드 3개를 삭제하시겠습니까?",
+      "Delete 3 threads": "스레드 3개 삭제",
+      "Delete 1 thread": "스레드 1개 삭제",
+      "Installed on 2 of 5 machines": "머신 5대 중 2대에 설치됨",
+      "Ran 4 tools": "도구 4개 실행함",
+      "Collapse 3 child threads": "하위 스레드 3개 접기",
+      "Collapse frontend threads": "frontend 스레드 접기",
+      "Updated bb to 0.52.0": "bb를 0.52.0 버전으로 업데이트함",
+      "Open workspace in Cursor": "Cursor에서 작업 영역 열기",
+    },
   };
   for (const [locale, expected] of Object.entries(cases)) {
     it(`translates real labels in ${locale}`, () => {
@@ -214,6 +236,7 @@ describe("exact keys over templates", () => {
     uk: "На цій сторінці",
     es: "En esta página",
     "pt-BR": "Nesta página",
+    ko: "이 페이지의 내용",
   };
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates "On this page" in ${locale}`, () => {
@@ -236,6 +259,7 @@ describe("delete dialog for one thread", () => {
     uk: { "Delete thread?": "Видалити тред?", "Delete thread": "Видалити тред" },
     es: { "Delete thread?": "¿Eliminar hilo?", "Delete thread": "Eliminar hilo" },
     "pt-BR": { "Delete thread?": "Excluir conversa?", "Delete thread": "Excluir conversa" },
+    ko: { "Delete thread?": "스레드를 삭제하시겠습니까?", "Delete thread": "스레드 삭제" },
   };
   for (const [locale, labels] of Object.entries(expected)) {
     it(`translates the title and the button in ${locale}`, () => {

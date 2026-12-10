@@ -16,6 +16,7 @@ describe("settings section title", () => {
     expect(sectionTitle("uk")).toBe("Мова · Language");
     expect(sectionTitle("es")).toBe("Idioma · Language");
     expect(sectionTitle("pt-BR")).toBe("Idioma · Language");
+    expect(sectionTitle("ko")).toBe("언어 · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -107,5 +108,25 @@ describe("Brazilian Portuguese messages", () => {
 
   it("quotes with curly double quotes", () => {
     expect(pt.problemLocale("xx")).toBe("“xx” não é um código de idioma como ru, de ou zh-CN.");
+  });
+});
+
+describe("Korean messages", () => {
+  const ko = messagesFor("ko");
+
+  it("puts the counter after the number and no particle after a value", () => {
+    expect(ko.autoResolvesTo("Deutsch")).toBe("자동: 브라우저 언어는 Deutsch입니다.");
+    expect(ko.autoResolvesTo("한국어")).toBe("자동: 브라우저 언어는 한국어입니다.");
+    expect(ko.colon + ko.dictionarySize(3881) + ko.comma).toBe(": 사전의 문자열 3881개, ");
+    expect(ko.translatedNow(1, 2)).toBe("현재 번역됨: 레이블 1개, 힌트 2개");
+    expect(ko.cleared(5)).toBe("문자열 5개 지움");
+    expect(ko.missingSummary(50, 120)).toBe("문자열 120개 중 가장 자주 나온 50개");
+    expect(ko.confirmUpdate("0.10.0")).toBe("0.10.0 버전으로 업데이트하시겠습니까?");
+    expect(ko.ownInUse(1, "한국어")).toBe("사용 중(한국어): 항목 1개");
+  });
+
+  it("quotes a value and follows it with a colon, never a particle", () => {
+    expect(ko.problemLocale("xx")).toBe("“xx”: ru, de, zh-CN 같은 언어 코드가 아닙니다.");
+    expect(ko.problemDuplicate("ko", "Save")).toBe("ko → “Save”: 두 번 나옵니다.");
   });
 });

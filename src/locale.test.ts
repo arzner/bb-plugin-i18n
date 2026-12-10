@@ -73,6 +73,16 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["en-US", "pt-BR"], all)).toBeNull();
   });
 
+  it("serves Korean by its primary subtag", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR", "ko"];
+    for (const tag of ["ko", "ko-KR", "ko_KR", "KO-kr", "ko-Kore-KR"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("ko");
+    }
+    expect(resolveLocale("auto", ["ko-KR", "ja-JP"], all)).toBe("ko");
+    expect(resolveLocale("auto", ["en-US", "ko-KR"], all)).toBeNull();
+    expect(resolveLocale("auto", ["kok", "de"], all)).toBe("de");
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

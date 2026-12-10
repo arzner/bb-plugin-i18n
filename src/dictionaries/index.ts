@@ -16,6 +16,10 @@ import ja, {
   context as jaContext,
   patterns as jaPatterns,
 } from "./ja.js";
+import ko, {
+  context as koContext,
+  patterns as koPatterns,
+} from "./ko.js";
 import ptBR, {
   context as ptBRContext,
   patterns as ptBRPatterns,
@@ -37,6 +41,7 @@ export const DICTIONARIES = {
   de,
   es,
   ja,
+  ko,
   "pt-BR": ptBR,
   ru,
   uk,
@@ -50,6 +55,7 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
   de: dePatterns,
   es: esPatterns,
   ja: jaPatterns,
+  ko: koPatterns,
   "pt-BR": ptBRPatterns,
   ru: ruPatterns,
   uk: ukPatterns,
@@ -64,6 +70,7 @@ export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>
   de: deContext,
   es: esContext,
   ja: jaContext,
+  ko: koContext,
   "pt-BR": ptBRContext,
   ru: ruContext,
   uk: ukContext,
@@ -71,11 +78,12 @@ export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 5529,
-  es: 3840,
-  ja: 3881,
-  "pt-BR": 3832,
-  ru: 5656,
-  uk: 3878,
-  "zh-CN": 5587,
+  de: 5530,
+  es: 3841,
+  ja: 3882,
+  ko: 3881,
+  "pt-BR": 3833,
+  ru: 5657,
+  uk: 3879,
+  "zh-CN": 5588,
 };

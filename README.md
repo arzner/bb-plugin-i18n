@@ -22,6 +22,7 @@ you type are never touched.
 | Українська | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
 | Español | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 | Português (Brasil) | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
+| 한국어 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -60,7 +61,7 @@ Nothing else to set up. By default the language follows your browser
 **Language** (in Russian «Язык · Language», in German „Sprache · Language“,
 in Chinese “语言 · Language”, in Japanese “言語 · Language”, in Ukrainian
 «Мова · Language», in Spanish «Idioma · Language», in Brazilian Portuguese
-“Idioma · Language”):
+“Idioma · Language”, in Korean “언어 · Language”):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
@@ -293,8 +294,8 @@ placeholders:
   language's categories: Russian `one|few|many`, Ukrainian
   `one|few|many|other` (`other` only for fractions), German `one|other`,
   Spanish `one|many|other` (`many` only for round millions), Brazilian
-  Portuguese `one|many|other` (`one` covers 0 and 1); Chinese
-  and Japanese have only `other`, so their translations are a single form. The form
+  Portuguese `one|many|other` (`one` covers 0 and 1); Chinese,
+  Japanese and Korean have only `other`, so their translations are a single form. The form
   is chosen by `Intl.PluralRules` for the last number in the English text (the
   one the noun follows). A category without its own form uses the last form;
   a single form means no plural.
@@ -367,7 +368,7 @@ A native speaker reviews a language from its review sheet in
 [Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md),
 [日本語](l10n/ja/README.md), [Українська](l10n/uk/README.md),
 [Español](l10n/es/README.md),
-[Português (Brasil)](l10n/pt-BR/README.md)): every string
+[Português (Brasil)](l10n/pt-BR/README.md), [한국어](l10n/ko/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, the
 templates with their plural forms, and the context-dependent translations
@@ -377,7 +378,8 @@ language's native review issue (Simplified Chinese:
 [#77](https://github.com/arzner/bb-plugin-i18n/issues/77), Ukrainian:
 [#82](https://github.com/arzner/bb-plugin-i18n/issues/82), Spanish:
 [#87](https://github.com/arzner/bb-plugin-i18n/issues/87), Brazilian Portuguese:
-[#93](https://github.com/arzner/bb-plugin-i18n/issues/93)) or a new issue.
+[#93](https://github.com/arzner/bb-plugin-i18n/issues/93), Korean:
+[#98](https://github.com/arzner/bb-plugin-i18n/issues/98)) or a new issue.
 
 `npm run dict` writes the sheets of every language in `dict/` (generator:
 `scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
@@ -393,7 +395,7 @@ item is done in that pull request unless it says otherwise.
    Write `dict/<code>/GLOSSARY.md` first: the core terms (thread, agent,
    worktree, provider, …), the rule for plugin names, and the form of
    address (Russian «ты» or impersonal, German „du“, Chinese 你, Japanese
-   polite です・ます, Ukrainian «ти» or impersonal, Spanish «tú» or impersonal, Brazilian Portuguese «você» or impersonal). Translate from the English source strings; another
+   polite です・ます, Ukrainian «ти» or impersonal, Spanish «tú» or impersonal, Brazilian Portuguese «você» or impersonal, Korean polite 합쇼체). Translate from the English source strings; another
    language's dictionary is reference only.
 2. **Dictionary sources and generated output.**
    - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
@@ -421,14 +423,14 @@ item is done in that pull request unless it says otherwise.
      over templates), the catalog in `src/messages.test.ts`, the browser tags
      in `src/locale.test.ts`.
 4. **A script the plugin has not seen yet** (today: Latin, Cyrillic, Han,
-   kana).
+   kana, Hangul).
    - `TRANSLATED_SCRIPT` in `src/translate.ts`, so the collection of missing
      strings skips text in that script.
    - Full-width marks after a value (`ENDS_IN_CJK` in `src/translate.ts`) and
      the same matching in `tools/livecheck.mjs`, if the language writes them.
    - A font: locally `fc-list :lang=<code>` must list one; in CI the job
-     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn` and
-     `fc-list :lang=ja`.
+     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn`,
+     `fc-list :lang=ja` and `fc-list :lang=ko`.
      Add the new language to that check.
 5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
    on their own; there is no list to edit. Run `npm run livecheck` locally

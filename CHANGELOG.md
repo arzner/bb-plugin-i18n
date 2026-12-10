@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.10.0 (bb 0.51.0)
+
+- New language: Korean (`ko`, 한국어), 3,881 strings and 47 templates,
+  awaiting a native speaker's review (#98). It covers bb 0.51.0's interface
+  and built-in plugins; the developer plugins (Plugin API docs, UI kit,
+  Browser lab) and strings of older bb versions stay English for now. The
+  glossary (`dict/ko/GLOSSARY.md`) fixes the register (polite 합쇼체
+  sentences, -세요 instructions, noun labels), the terms (스레드, 워크트리,
+  공급자, 설정), Western punctuation and the rule that no particle follows a
+  placeholder: templates put the counter or the name where Korean needs no
+  particle after it ("머신 5대 중 2대에 설치됨"). Browsers sending `ko` or any
+  regional tag (`ko-KR`, …) get it on Automatic.
+- Hangul counts as translated text: the collection of untranslated strings
+  skips it, as it does Cyrillic, Han and kana.
+- The plugin description names Korean in every language; the previous
+  descriptions stay translated for bb hosts that still show them.
+
 ## 0.9.1 (bb 0.51.0)
 
 - Context-dependent translations: an optional `dict/<lang>/context.json`

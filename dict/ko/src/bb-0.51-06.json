@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Search the text shown in the current bb desktop window.",
+  "ko": "현재 bb 데스크톱 창에 표시된 텍스트를 검색합니다."
+ },
+ {
+  "en": "Search threads",
+  "ko": "스레드 검색"
+ },
+ {
+  "en": "Search threads in the quick palette.",
+  "ko": "빠른 팔레트에서 스레드를 검색합니다."
+ },
+ {
+  "en": "Search threads…",
+  "ko": "스레드 검색…"
+ },
+ {
+  "en": "Search title, project, or message…",
+  "ko": "제목, 프로젝트 또는 메시지 검색…"
+ },
+ {
+  "en": "Search workspace files in a new panel tab.",
+  "ko": "새 패널 탭에서 작업 영역 파일을 검색합니다."
+ },
+ {
+  "en": "Searched",
+  "ko": "검색함"
+ },
+ {
+  "en": "Searching",
+  "ko": "검색 중"
+ },
+ {
+  "en": "Searching files...",
+  "ko": "파일 검색 중…"
+ },
+ {
+  "en": "Searching threads",
+  "ko": "스레드 검색 중"
+ },
+ {
+  "en": "Section",
+  "ko": "섹션"
+ },
+ {
+  "en": "Sections",
+  "ko": "섹션"
+ },
+ {
+  "en": "Secure connection",
+  "ko": "안전한 연결"
+ },
+ {
+  "en": "Select",
+  "ko": "선택"
+ },
+ {
+  "en": "Select a machine",
+  "ko": "머신 선택"
+ },
+ {
+  "en": "Select a model.",
+  "ko": "모델을 선택하세요."
+ },
+ {
+  "en": "Select a project…",
+  "ko": "프로젝트 선택…"
+ },
+ {
+  "en": "Select a provider.",
+  "ko": "공급자를 선택하세요."
+ },
+ {
+  "en": "Select all",
+  "ko": "모두 선택"
+ },
+ {
+  "en": "Select all projects",
+  "ko": "모든 프로젝트 선택"
+ },
+ {
+  "en": "Select an environment.",
+  "ko": "환경을 선택하세요."
+ },
+ {
+  "en": "Select branch",
+  "ko": "브랜치 선택"
+ },
+ {
+  "en": "Select model",
+  "ko": "모델 선택"
+ },
+ {
+  "en": "Select the next higher supported reasoning effort, wrapping after the highest.",
+  "ko": "지원되는 다음으로 높은 추론 수준을 선택하며, 가장 높은 수준 다음에는 처음으로 돌아갑니다."
+ },
+ {
+  "en": "Select the next lower supported reasoning effort, wrapping before the lowest.",
+  "ko": "지원되는 다음으로 낮은 추론 수준을 선택하며, 가장 낮은 수준 다음에는 끝으로 돌아갑니다."
+ },
+ {
+  "en": "Select the next model of the composer's provider, wrapping at the end.",
+  "ko": "입력창 공급자의 다음 모델을 선택하며, 끝에서는 처음으로 돌아갑니다."
+ },
+ {
+  "en": "Select the next provider for the composer, wrapping at the end.",
+  "ko": "입력창의 다음 공급자를 선택하며, 끝에서는 처음으로 돌아갑니다."
+ },
+ {
+  "en": "Select the next visible right-panel tab, wrapping across panel splits.",
+  "ko": "오른쪽 패널에 보이는 다음 탭을 선택하며, 패널 분할을 넘어 순환합니다."
+ },
+ {
+  "en": "Select the previous model of the composer's provider, wrapping at the beginning.",
+  "ko": "입력창 공급자의 이전 모델을 선택하며, 처음에서는 끝으로 돌아갑니다."
+ },
+ {
+  "en": "Select the previous provider for the composer, wrapping at the beginning.",
+  "ko": "입력창의 이전 공급자를 선택하며, 처음에서는 끝으로 돌아갑니다."
+ },
+ {
+  "en": "Select the previous visible right-panel tab, wrapping across panel splits.",
+  "ko": "오른쪽 패널에 보이는 이전 탭을 선택하며, 패널 분할을 넘어 순환합니다."
+ },
+ {
+  "en": "Selected microphone was not found",
+  "ko": "선택한 마이크를 찾을 수 없습니다"
+ },
+ {
+  "en": "Selection actions",
+  "ko": "선택 영역 작업"
+ },
+ {
+  "en": "Selection copied",
+  "ko": "선택 영역 복사됨"
+ },
+ {
+  "en": "Select…",
+  "ko": "선택…"
+ },
+ {
+  "en": "Send",
+  "ko": "보내기"
+ },
+ {
+  "en": "Send a follow-up",
+  "ko": "후속 메시지 보내기"
+ },
+ {
+  "en": "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.",
+  "ko": "bb 개선에 도움이 되도록 앱 시작, 설정 진행 상황, 기능 사용 같은 익명 사용 데이터를 보냅니다. 끄면 이 서버에 즉시 적용됩니다."
+ },
+ {
+  "en": "Send now",
+  "ko": "지금 보내기"
+ },
+ {
+  "en": "Send time removed",
+  "ko": "보낼 시간 제거됨"
+ },
+ {
+  "en": "Send voice input",
+  "ko": "음성 입력 보내기"
+ },
+ {
+  "en": "Sender thread unavailable",
+  "ko": "보낸 스레드를 사용할 수 없음"
+ },
+ {
+  "en": "Sending after bb restarts to update",
+  "ko": "bb가 업데이트를 위해 다시 시작한 후 전송"
+ },
+ {
+  "en": "Sending when the thread stops",
+  "ko": "스레드가 멈추면 전송"
+ },
+ {
+  "en": "Sending…",
+  "ko": "보내는 중…"
+ },
+ {
+  "en": "Sends",
+  "ko": "전송 예정:"
+ },
+ {
+  "en": "Sent",
+  "ko": "보냄"
+ },
+ {
+  "en": "Sent a BB system message",
+  "ko": "BB 시스템 메시지 보냄"
+ },
+ {
+  "en": "Sent an agent message",
+  "ko": "에이전트 메시지 보냄"
+ },
+ {
+  "en": "Sent attachments",
+  "ko": "보낸 첨부 파일"
+ },
+ {
+  "en": "Server",
+  "ko": "서버"
+ },
+ {
+  "en": "Server address",
+  "ko": "서버 주소"
+ },
+ {
+  "en": "Server move",
+  "ko": "서버 이전"
+ },
+ {
+  "en": "Server move abandoned",
+  "ko": "서버 이전 중단됨"
+ },
+ {
+  "en": "Server move cancelled",
+  "ko": "서버 이전 취소됨"
+ },
+ {
+  "en": "Server move stopped",
+  "ko": "서버 이전 중지됨"
+ },
+ {
+  "en": "Server not reachable",
+  "ko": "서버에 접속할 수 없음"
+ },
+ {
+  "en": "Server performance diagnostics",
+  "ko": "서버 성능 진단"
+ },
+ {
+  "en": "Servers",
+  "ko": "서버"
+ },
+ {
+  "en": "Service",
+  "ko": "서비스"
+ },
+ {
+  "en": "Session cost",
+  "ko": "세션 비용"
+ },
+ {
+  "en": "Session grant",
+  "ko": "세션 허용"
+ },
+ {
+  "en": "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+  "ko": "리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요."
+ },
+ {
+  "en": "Set up",
+  "ko": "설정"
+ },
+ {
+  "en": "Set up machine access",
+  "ko": "머신 액세스 설정"
+ },
+ {
+  "en": "Setting up workspace...",
+  "ko": "작업 영역을 설정하는 중…"
+ },
+ {
+  "en": "Setting up...",
+  "ko": "설정하는 중…"
+ },
+ {
+  "en": "Settings",
+  "ko": "설정"
+ },
+ {
+  "en": "Settings search results",
+  "ko": "설정 검색 결과"
+ },
+ {
+  "en": "Settings…",
+  "ko": "설정…"
+ },
+ {
+  "en": "Setup guide",
+  "ko": "설정 가이드"
+ },
+ {
+  "en": "Setup method",
+  "ko": "설정 방법"
+ },
+ {
+  "en": "Setup steps",
+  "ko": "설정 단계"
+ },
+ {
+  "en": "Share anonymous usage data",
+  "ko": "익명 사용 데이터 공유"
+ },
+ {
+  "en": "Shared",
+  "ko": "공유됨"
+ },
+ {
+  "en": "Shared · project",
+  "ko": "공유됨 · 프로젝트"
+ },
+ {
+  "en": "Shared · user",
+  "ko": "공유됨 · 사용자"
+ },
+ {
+  "en": "Shelf not found.",
+  "ko": "선반을 찾을 수 없습니다."
+ },
+ {
+  "en": "Ship a board your agents move cards across while they work.",
+  "ko": "에이전트가 작업하면서 카드를 옮기는 보드를 만들어 보세요."
+ },
+ {
+  "en": "Ships with bb",
+  "ko": "bb와 함께 제공"
+ },
+ {
+  "en": "Shortcut already used by",
+  "ko": "이미 사용 중인 바로 가기:"
+ },
+ {
+  "en": "Show",
+  "ko": "표시"
+ },
+ {
+  "en": "Show 1 more line",
+  "ko": "1줄 더 보기"
+ },
+ {
+  "en": "Show Mermaid source",
+  "ko": "Mermaid 소스 표시"
+ },
+ {
+  "en": "Show all",
+  "ko": "모두 표시"
+ },
+ {
+  "en": "Show all machines",
+  "ko": "모든 머신 표시"
+ },
+ {
+  "en": "Show all notifications",
+  "ko": "모든 알림 표시"
+ },
+ {
+  "en": "Show as text",
+  "ko": "텍스트로 표시"
+ },
+ {
+  "en": "Show details",
+  "ko": "세부 정보 표시"
+ },
+ {
+  "en": "Show diagnostic events",
+  "ko": "진단 이벤트 표시"
+ },
+ {
+  "en": "Show fewer machines",
+  "ko": "머신 적게 표시"
+ },
+ {
+  "en": "Show footer",
+  "ko": "바닥글 표시"
+ },
+ {
+  "en": "Show full description",
+  "ko": "전체 설명 표시"
+ },
+ {
+  "en": "Show keyboard hints when holding CMD / Control",
+  "ko": "CMD / Control을 누르고 있으면 키보드 힌트 표시"
+ },
+ {
+  "en": "Show less",
+  "ko": "간단히 보기"
+ },
+ {
+  "en": "Show machines",
+  "ko": "머신 표시"
+ },
+ {
+  "en": "Show messages from before a context clear",
+  "ko": "컨텍스트 지우기 이전 메시지 표시"
+ },
+ {
+  "en": "Show more",
+  "ko": "더 보기"
+ },
+ {
+  "en": "Show more archived threads",
+  "ko": "보관된 스레드 더 보기"
+ },
+ {
+  "en": "Show more threads",
+  "ko": "스레드 더 보기"
+ },
+ {
+  "en": "Show or hide keyboard",
+  "ko": "키보드 표시/숨기기"
+ },
+ {
+  "en": "Show or hide the app sidebar.",
+  "ko": "앱 사이드바를 표시하거나 숨깁니다."
+ },
+ {
+  "en": "Show or hide the secondary panel.",
+  "ko": "보조 패널을 표시하거나 숨깁니다."
+ },
+ {
+  "en": "Show provider CLI updates in the sidebar",
+  "ko": "사이드바에 공급자 CLI 업데이트 표시"
+ },
+ {
+  "en": "Show provider environment resolution and unhandled provider events for troubleshooting.",
+  "ko": "문제 해결을 위해 공급자 환경 확인 과정과 처리되지 않은 공급자 이벤트를 표시합니다."
+ },
+ {
+  "en": "Show right panel",
+  "ko": "오른쪽 패널 표시"
+ },
+ {
+  "en": "Show setup guide",
+  "ko": "설정 가이드 표시"
+ },
+ {
+  "en": "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.",
+  "ko": "파일을 읽거나, 나열하거나, 검색하는 명령을 짧은 요약으로 표시합니다. 끄면 명령 텍스트를 표시하고 각 명령을 펼쳐 출력을 볼 수 있습니다."
+ },
+ {
+  "en": "Show shortcut badges after holding Command or Control.",
+  "ko": "Command 또는 Control을 누르고 있으면 바로 가기 배지를 표시합니다."
+ },
+ {
+  "en": "Show terminal",
+  "ko": "터미널 표시"
+ },
+ {
+  "en": "Show the next question without submitting.",
+  "ko": "제출하지 않고 다음 질문을 표시합니다."
+ },
+ {
+  "en": "Show the previous question on a card with several questions.",
+  "ko": "질문이 여러 개인 카드에서 이전 질문을 표시합니다."
+ },
+ {
+  "en": "Showing variables for",
+  "ko": "다음의 변수 표시:"
+ },
+ {
+  "en": "Shows a plugin picker in the message, with the directive text, until you pick a plugin.",
+  "ko": "플러그인을 선택할 때까지 메시지에 디렉티브 텍스트와 함께 플러그인 선택기를 표시합니다."
+ },
+ {
+  "en": "Shows information above the thread composer.",
+  "ko": "스레드 입력창 위에 정보를 표시합니다."
+ },
+ {
+  "en": "Shows the directive's source text.",
+  "ko": "디렉티브의 소스 텍스트를 표시합니다."
+ },
+ {
+  "en": "Sidebar",
+  "ko": "사이드바"
+ },
+ {
+  "en": "Sidebar footer",
+  "ko": "사이드바 바닥글"
+ },
+ {
+  "en": "Sidebar footer actions moved into the More menu.",
+  "ko": "사이드바 바닥글 작업이 더 보기 메뉴로 이동했습니다."
+ },
+ {
+  "en": "Sidebar header plugin crashed",
+  "ko": "사이드바 헤더 플러그인이 충돌했습니다"
+ },
+ {
+  "en": "Sidebar navigation",
+  "ko": "사이드바 탐색"
+ },
+ {
+  "en": "Sidebar navigation plugin crashed",
+  "ko": "사이드바 탐색 플러그인이 충돌했습니다"
+ },
+ {
+  "en": "Sidebar pane IDs must be unique",
+  "ko": "사이드바 창 ID는 고유해야 합니다"
+ },
+ {
+  "en": "Sidebar split sizes must be normalized",
+  "ko": "사이드바 분할 크기는 정규화되어야 합니다"
+ },
+ {
+  "en": "Sidebar tab group keys must match their IDs",
+  "ko": "사이드바 탭 그룹 키는 ID와 일치해야 합니다"
+ },
+ {
+  "en": "Sidebar tab groups must map one-to-one to panes",
+  "ko": "사이드바 탭 그룹은 창과 일대일로 대응해야 합니다"
+ },
+ {
+  "en": "Sidebar thread list",
+  "ko": "사이드바 스레드 목록"
+ },
+ {
+  "en": "Sign in",
+  "ko": "로그인"
+ },
+ {
+  "en": "Sign in to",
+  "ko": "로그인 대상:"
+ },
+ {
+  "en": "Sign in to bb Connect again…",
+  "ko": "bb Connect에 다시 로그인…"
+ },
+ {
+  "en": "Sign in to bb Connect…",
+  "ko": "bb Connect에 로그인…"
+ },
+ {
+  "en": "Sign-in didn't finish · try again",
+  "ko": "로그인이 끝나지 않았습니다 · 다시 시도하세요"
+ },
+ {
+  "en": "Skill",
+  "ko": "스킬"
+ },
+ {
+  "en": "Skill install did not finish",
+  "ko": "스킬 설치가 끝나지 않았습니다"
+ },
+ {
+  "en": "Skill name",
+  "ko": "스킬 이름"
+ },
+ {
+  "en": "Skill not found.",
+  "ko": "스킬을 찾을 수 없습니다."
+ },
+ {
+  "en": "Skills",
+  "ko": "스킬"
+ },
+ {
+  "en": "Skip",
+  "ko": "건너뛰기"
+ },
+ {
+  "en": "Skip this version",
+  "ko": "이 버전 건너뛰기"
+ },
+ {
+  "en": "Skipped",
+  "ko": "건너뜀"
+ },
+ {
+  "en": "Skipped until a newer version",
+  "ko": "새 버전이 나올 때까지 건너뜀"
+ },
+ {
+  "en": "Some changes could not be saved. Your edits are retained; try saving again.",
+  "ko": "일부 변경 사항을 저장하지 못했습니다. 편집한 내용은 유지되니 다시 저장해 보세요."
+ },
+ {
+  "en": "Some plugins did not start",
+  "ko": "일부 플러그인이 시작되지 않았습니다"
+ },
+ {
+  "en": "Some terminal output was unavailable after reconnect",
+  "ko": "다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다"
+ },
+ {
+  "en": "Something went wrong. Please close this window and try again.",
+  "ko": "문제가 발생했습니다. 이 창을 닫고 다시 시도하세요."
+ },
+ {
+  "en": "Soothing pastel — Latte light, Mocha dark",
+  "ko": "부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha"
+ },
+ {
+  "en": "Sort",
+  "ko": "정렬"
+ },
+ {
+  "en": "Sort by",
+  "ko": "정렬 기준"
+ },
+ {
+  "en": "Sort order for the chronological sidebar organization.",
+  "ko": "시간순 사이드바 구성의 정렬 순서입니다."
+ },
+ {
+  "en": "Source",
+  "ko": "소스"
+ },
+ {
+  "en": "Source access denied. Check repository permissions.",
+  "ko": "소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요."
+ },
+ {
+  "en": "Source checkout",
+  "ko": "소스 작업 사본"
+ },
+ {
+  "en": "Source code",
+  "ko": "소스 코드"
+ },
+ {
+  "en": "Source code, issues, and releases for the bb project.",
+  "ko": "bb 프로젝트의 소스 코드, 이슈, 릴리스입니다."
+ },
+ {
+  "en": "Source files in the file preview and plugin views.",
+  "ko": "파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다."
+ },
+ {
+  "en": "Source not found. Check the marketplace listing.",
+  "ko": "소스를 찾을 수 없습니다. 마켓플레이스 등록 정보를 확인하세요."
+ },
+ {
+  "en": "Source profile",
+  "ko": "원본 프로필"
+ },
+ {
+  "en": "Source unavailable. Try again.",
+  "ko": "소스를 사용할 수 없습니다. 다시 시도하세요."
+ },
+ {
+  "en": "Speak to check your microphone.",
+  "ko": "마이크를 확인하려면 말해 보세요."
+ },
+ {
+  "en": "Speed",
+  "ko": "속도"
+ },
+ {
+  "en": "Split sizes must match its child count",
+  "ko": "분할 크기는 하위 항목 수와 일치해야 합니다"
+ },
+ {
+  "en": "Split sizes must sum to 1",
+  "ko": "분할 크기의 합은 1이어야 합니다"
+ },
+ {
+  "en": "Splits for everyone",
+  "ko": "모두를 위한 분할 화면"
+ },
+ {
+  "en": "Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches.",
+  "ko": "환경 리포지토리의 origin(origin이 없으면 유일한 원격)을 백그라운드에서 가져오며, 리포지토리마다 최대 30초에 한 번입니다. 새로 고친 브랜치는 branches로 전달됩니다."
+ },
+ {
+  "en": "Start a task at your desk, then check on it from anywhere. Change these later in Settings.",
+  "ko": "책상에서 작업을 시작하고 어디서든 확인하세요. 나중에 설정에서 바꿀 수 있습니다."
+ },
+ {
+  "en": "Start a thread in the active project.",
+  "ko": "활성 프로젝트에서 스레드를 시작합니다."
+ },
+ {
+  "en": "Start from an example",
+  "ko": "예시로 시작"
+ },
+ {
+  "en": "Start terminal",
+  "ko": "터미널 시작"
+ },
+ {
+  "en": "Start using bb",
+  "ko": "bb 사용 시작"
+ },
+ {
+  "en": "Start voice input",
+  "ko": "음성 입력 시작"
+ },
+ {
+  "en": "Start voice input · Right-click for voice preferences",
+  "ko": "음성 입력 시작 · 음성 설정은 마우스 오른쪽 단추 클릭"
+ },
+ {
+  "en": "Starting",
+  "ko": "시작하는 중"
+ },
+ {
+  "en": "Starting sign in…",
+  "ko": "로그인을 시작하는 중…"
+ },
+ {
+  "en": "Starting terminal",
+  "ko": "터미널 시작하는 중"
+ },
+ {
+  "en": "Starting terminal…",
+  "ko": "터미널을 시작하는 중…"
+ },
+ {
+  "en": "Starting the new server",
+  "ko": "새 서버를 시작하는 중"
+ },
+ {
+  "en": "Starting thread...",
+  "ko": "스레드를 시작하는 중…"
+ },
+ {
+  "en": "Starting...",
+  "ko": "시작하는 중…"
+ },
+ {
+  "en": "Starting…",
+  "ko": "시작하는 중…"
+ },
+ {
+  "en": "Status",
+  "ko": "상태"
+ },
+ {
+  "en": "Status unavailable",
+  "ko": "상태를 사용할 수 없음"
+ },
+ {
+  "en": "Steer",
+  "ko": "끼어들기"
+ },
+ {
+  "en": "Steer failed",
+  "ko": "끼어들기 실패"
+ },
+ {
+  "en": "Steer pending",
+  "ko": "끼어들기 대기 중"
+ },
+ {
+  "en": "Steer when ready",
+  "ko": "준비되면 끼어들기"
+ },
+ {
+  "en": "Stop",
+  "ko": "중지"
+ },
+ {
+  "en": "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.",
+  "ko": "이 시간 동안 유휴 상태였던 에이전트를 중지해 메모리를 확보합니다. 스레드는 기록을 유지하며 다음 메시지에서 이어집니다. 5분마다 확인합니다."
+ },
+ {
+  "en": "Stop all and move",
+  "ko": "모두 중지하고 이전"
+ },
+ {
+  "en": "Stop and add text",
+  "ko": "중지하고 텍스트 추가"
+ },
+ {
+  "en": "Stop and add to draft",
+  "ko": "중지하고 임시 메시지에 추가"
+ },
+ {
+  "en": "Stop editing queued message",
+  "ko": "대기 중인 메시지 편집 중지"
+ },
+ {
+  "en": "Stop editing sent message",
+  "ko": "보낸 메시지 편집 중지"
+ },
+ {
+  "en": "Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running.",
+  "ko": "설치한 모든 플러그인을 각 플러그인의 사용 설정을 유지한 채 중지합니다. bb에 포함된 플러그인은 계속 실행됩니다."
+ },
+ {
+  "en": "Stop loading",
+  "ko": "불러오기 중지"
+ },
+ {
+  "en": "Stop requested",
+  "ko": "중지 요청됨"
+ },
+ {
+  "en": "Stop turn",
+  "ko": "턴 중지"
+ },
+ {
+  "en": "Stopped",
+  "ko": "중지됨"
+ },
+ {
+  "en": "Stopping running work",
+  "ko": "실행 중인 작업을 중지하는 중"
+ },
+ {
+  "en": "Storage",
+  "ko": "저장 공간"
+ },
+ {
+  "en": "Streamer mode",
+  "ko": "스트리머 모드"
+ },
+ {
+  "en": "Subdirectory (optional)",
+  "ko": "하위 디렉터리(선택 사항)"
+ },
+ {
+  "en": "Sublime Text",
+  "ko": ""
+ },
+ {
+  "en": "Submit",
+  "ko": "제출"
+ },
+ {
+  "en": "Submit (Enter)",
+  "ko": "제출(Enter)"
+ },
+ {
+  "en": "Submit answer",
+  "ko": "답변 제출"
+ },
+ {
+  "en": "Submit answers or go to the next question",
+  "ko": "답변을 제출하거나 다음 질문으로 이동"
+ },
+ {
+  "en": "Submit edit (Enter)",
+  "ko": "편집 내용 제출(Enter)"
+ },
+ {
+  "en": "Submitting...",
+  "ko": "제출하는 중…"
+ },
+ {
+  "en": "Succeeded",
+  "ko": "성공"
+ },
+ {
+  "en": "Suggestions",
+  "ko": "제안"
+ },
+ {
+  "en": "Summarize shell commands",
+  "ko": "셸 명령 요약"
+ },
+ {
+  "en": "Summarize the history, then send.",
+  "ko": "기록을 요약한 다음 보냅니다."
+ },
+ {
+  "en": "Support inbox",
+  "ko": "지원 받은 편지함"
+ },
+ {
+  "en": "Suspend",
+  "ko": "일시 중지"
+ },
+ {
+  "en": "Swap chats",
+  "ko": "채팅 바꾸기"
+ },
+ {
+  "en": "Switch",
+  "ko": "전환"
+ },
+ {
+  "en": "Switch to that window to keep browsing.",
+  "ko": "계속 탐색하려면 해당 창으로 전환하세요."
+ },
+ {
+  "en": "Switching machines over",
+  "ko": "머신을 전환하는 중"
+ },
+ {
+  "en": "Syntax highlighting and gutters from the bb code theme.",
+  "ko": "bb 코드 테마의 구문 강조와 거터입니다."
+ },
+ {
+  "en": "System",
+  "ko": "시스템"
+ },
+ {
+  "en": "System Message",
+  "ko": "시스템 메시지"
+ },
+ {
+  "en": "System default",
+  "ko": "시스템 기본값"
+ },
+ {
+  "en": "Take over",
+  "ko": "가져오기"
+ },
+ {
+  "en": "Target",
+  "ko": "대상"
+ },
+ {
+  "en": "Task",
+  "ko": "작업"
+ },
+ {
+  "en": "Teal",
+  "ko": "청록색"
+ },
+ {
+  "en": "Technical details",
+  "ko": "기술 세부 정보"
+ },
+ {
+  "en": "Terminal",
+  "ko": "터미널"
+ },
+ {
+  "en": "Terminal disconnected",
+  "ko": "터미널 연결 끊김"
+ },
+ {
+  "en": "Terminal exited",
+  "ko": "터미널 종료됨"
+ },
+ {
+  "en": "Terminal keyboard controls",
+  "ko": "터미널 키보드 컨트롤"
+ },
+ {
+  "en": "Terminal output can disguise a link destination. Check the address before opening it.",
+  "ko": "터미널 출력은 링크 대상을 위장할 수 있습니다. 열기 전에 주소를 확인하세요."
+ },
+ {
+  "en": "Terminal received an invalid server message",
+  "ko": "터미널이 잘못된 서버 메시지를 받았습니다"
+ },
+ {
+  "en": "Terminals",
+  "ko": "터미널"
+ },
+ {
+  "en": "Test",
+  "ko": "테스트"
+ },
+ {
+  "en": "Testing…",
+  "ko": "테스트하는 중…"
+ },
+ {
+  "en": "That browser is no longer available to import from.",
+  "ko": "더 이상 이 브라우저에서 가져올 수 없습니다."
+ },
+ {
+  "en": "That browser profile no longer exists.",
+  "ko": "해당 브라우저 프로필이 더 이상 없습니다."
+ },
+ {
+  "en": "That option has passed. Choose another time.",
+  "ko": "해당 시간이 지났습니다. 다른 시간을 선택하세요."
+ },
+ {
+  "en": "That parent thread no longer exists.",
+  "ko": "해당 상위 스레드가 더 이상 없습니다."
+ },
+ {
+  "en": "That parent thread was deleted.",
+  "ko": "해당 상위 스레드가 삭제되었습니다."
+ },
+ {
+  "en": "The GitHub PR Status plugin returned no pull request",
+  "ko": "‘GitHub PR 상태’ 플러그인이 풀 리퀘스트를 반환하지 않았습니다"
+ },
+ {
+  "en": "The GitHub pull request for each environment's current branch, keyed by environment id.",
+  "ko": "환경 ID별로 각 환경의 현재 브랜치에 대한 GitHub 풀 리퀘스트입니다."
+ },
+ {
+  "en": "The active",
+  "ko": ""
+ },
+ {
+  "en": "The author catalog is not available.",
+  "ko": "작성자 카탈로그를 사용할 수 없습니다."
+ },
+ {
+  "en": "The browser cannot convert the clipboard image",
+  "ko": "브라우저가 클립보드 이미지를 변환할 수 없습니다"
+ },
+ {
+  "en": "The browser cannot encode the clipboard image",
+  "ko": "브라우저가 클립보드 이미지를 인코딩할 수 없습니다"
+ },
+ {
+  "en": "The browser could not load this page. Try reloading or opening it externally.",
+  "ko": "브라우저가 이 페이지를 불러오지 못했습니다. 다시 불러오거나 외부에서 열어 보세요."
+ },
+ {
+  "en": "The browser's cookie database could not be read.",
+  "ko": "브라우저의 쿠키 데이터베이스를 읽을 수 없습니다."
+ },
+ {
+  "en": "The changelog has no releases",
+  "ko": "변경 로그에 릴리스가 없습니다"
+ },
+ {
+  "en": "The composer couldn't load.",
+  "ko": "입력창을 불러올 수 없습니다."
+ },
+ {
+  "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
+  "ko": "컴퓨팅 리소스와 저장된 스냅샷이 삭제됩니다. 환경은 읽기 전용 기록으로 남습니다."
+ },
+ {
+  "en": "The file target is not available on its declared host.",
+  "ko": "파일 대상을 선언된 호스트에서 사용할 수 없습니다."
+ },
+ {
+  "en": "The focused pane must exist",
+  "ko": "포커스된 창이 있어야 합니다"
+ },
+ {
+  "en": "The focused sidebar pane must exist",
+  "ko": "포커스된 사이드바 창이 있어야 합니다"
+ },
+ {
+  "en": "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+  "ko": "앱 내 웹 브라우저는 bb 데스크톱 앱에서 실행됩니다. 웹을 탐색하려면 데스크톱 앱에서 이 스레드를 여세요."
+ },
+ {
+  "en": "The latest search failed. The page shows saved catalog results.",
+  "ko": "최근 검색에 실패했습니다. 이 페이지에는 저장된 카탈로그 결과가 표시됩니다."
+ },
+ {
+  "en": "The message being edited is no longer available.",
+  "ko": "편집 중인 메시지를 더 이상 사용할 수 없습니다."
+ },
+ {
+  "en": "The message left the queue before the edit was saved.",
+  "ko": "편집 내용을 저장하기 전에 메시지가 대기열에서 빠졌습니다."
+ },
+ {
+  "en": "The move stopped before it finished.",
+  "ko": "이전이 끝나기 전에 중지되었습니다."
+ },
+ {
+  "en": "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.",
+  "ko": "새 머신은 bb 서버에 연결됩니다. 새 머신이 계속 작업할 수 있도록 서버 머신을 켜 두세요."
+ },
+ {
+  "en": "The next queued message changed.",
+  "ko": "대기열의 다음 메시지가 변경되었습니다."
+ },
+ {
+  "en": "The old or new side of one changed file, for expanding diff context.",
+  "ko": "diff 컨텍스트를 펼치기 위한, 변경된 파일 하나의 변경 전 또는 변경 후 내용입니다."
+ },
+ {
+  "en": "The outline of your messages beside a thread.",
+  "ko": "스레드 옆에 표시되는 내 메시지의 개요입니다."
+ },
+ {
+  "en": "The plugin catalog is not available.",
+  "ko": "플러그인 카탈로그를 사용할 수 없습니다."
+ },
+ {
+  "en": "The plugin couldn't start.",
+  "ko": "플러그인을 시작할 수 없습니다."
+ },
+ {
+  "en": "The plugin form crashed.",
+  "ko": "플러그인 양식이 충돌했습니다."
+ },
+ {
+  "en": "The plugin form is unavailable.",
+  "ko": "플러그인 양식을 사용할 수 없습니다."
+ },
+ {
+  "en": "The plugin is starting.",
+  "ko": "플러그인을 시작하는 중입니다."
+ },
+ {
+  "en": "The plugin search is not available.",
+  "ko": "플러그인 검색을 사용할 수 없습니다."
+ },
+ {
+  "en": "The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details.",
+  "ko": "이 bb 호스트에 설치된 플러그인입니다. 켜거나 끄고, 업데이트를 적용하거나, 열어서 설정과 세부 정보를 확인하세요."
+ },
+ {
+  "en": "The prompt box in threads, the New thread screen, and message editors.",
+  "ko": "스레드, 새 스레드 화면, 메시지 편집기의 프롬프트 입력란입니다."
+ },
+ {
+  "en": "The provider cleans up resources it owns. Its environments remain as read-only history.",
+  "ko": "공급자가 자신이 소유한 리소스를 정리합니다. 환경은 읽기 전용 기록으로 남습니다."
+ },
+ {
+  "en": "The request failed",
+  "ko": "요청 실패"
+ },
+ {
+  "en": "The response contains fields that were not requested.",
+  "ko": "응답에 요청하지 않은 필드가 포함되어 있습니다."
+ },
+ {
+  "en": "The restored version can keep running. Try again when a compatible update becomes available.",
+  "ko": "복원된 버전은 계속 실행할 수 있습니다. 호환되는 업데이트가 나오면 다시 시도하세요."
+ },
+ {
+  "en": "The scan ran out of time, so some repos may be missing.",
+  "ko": "검색 시간이 초과되어 일부 리포지토리가 빠졌을 수 있습니다."
+ },
+ {
+  "en": "The selected model is still loading.",
+  "ko": "선택한 모델을 아직 불러오는 중입니다."
+ },
+ {
+  "en": "The selection is not valid.",
+  "ko": "선택이 올바르지 않습니다."
+ },
+ {
+  "en": "The sender thread is archived.",
+  "ko": "보낸 스레드가 보관되었습니다."
+ },
+ {
+  "en": "The sender thread no longer exists.",
+  "ko": "보낸 스레드가 더 이상 없습니다."
+ },
+ {
+  "en": "The sender thread was deleted.",
+  "ko": "보낸 스레드가 삭제되었습니다."
+ },
+ {
+  "en": "The server keeps running where it was.",
+  "ko": "서버는 원래 위치에서 계속 실행됩니다."
+ },
+ {
+  "en": "The server machine can't be removed.",
+  "ko": "서버 머신은 제거할 수 없습니다."
+ },
+ {
+  "en": "The server machine can't be removed. Move the server to another machine first.",
+  "ko": "서버 머신은 제거할 수 없습니다. 먼저 서버를 다른 머신으로 이전하세요."
+ },
+ {
+  "en": "The server’s GitHub login will be used after saving.",
+  "ko": "저장하면 서버의 GitHub 로그인이 사용됩니다."
+ },
+ {
+  "en": "The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb.",
+  "ko": "이 bb 호스트의 스킬입니다. 내 스킬, 공급자의 스킬, 플러그인에 포함된 스킬이 있으며 bb에서 사용하는 모든 에이전트와 함께 작동합니다."
+ },
+ {
+  "en": "The source does not include SKILL.md content.",
+  "ko": "소스에 SKILL.md 내용이 없습니다."
+ },
+ {
+  "en": "The standard bb look",
+  "ko": "표준 bb 모양"
+ },
+ {
+  "en": "The system keyring could not be reached. Make sure it is running and unlocked, then try again.",
+  "ko": "시스템 키링에 연결할 수 없습니다. 키링이 실행 중이고 잠금 해제되어 있는지 확인한 다음 다시 시도하세요."
+ },
+ {
+  "en": "The tab opens again as soon as bb reconnects.",
+  "ko": "bb가 다시 연결되면 탭이 바로 다시 열립니다."
+ },
+ {
+  "en": "The thread is already running.",
+  "ko": "스레드가 이미 실행 중입니다."
+ },
+ {
+  "en": "The thread is not running.",
+  "ko": "스레드가 실행 중이 아닙니다."
+ },
+ {
+  "en": "The thread is still starting.",
+  "ko": "스레드가 아직 시작하는 중입니다."
+ },
+ {
+  "en": "The thread is stopping.",
+  "ko": "스레드가 중지하는 중입니다."
+ },
+ {
+  "en": "The thread title at the top of a thread.",
+  "ko": "스레드 맨 위의 스레드 제목입니다."
+ },
+ {
+  "en": "The thread's name, renamed in place.",
+  "ko": "그 자리에서 이름을 바꿀 수 있는 스레드 이름입니다."
+ },
+ {
+  "en": "The unified diff, file list and shortstat for one environment and target.",
+  "ko": "하나의 환경과 비교 대상에 대한 통합 diff, 파일 목록, shortstat입니다."
+ },
+ {
+  "en": "The update check did not complete.",
+  "ko": "업데이트 확인이 끝나지 않았습니다."
+ },
+ {
+  "en": "The update couldn’t be completed.",
+  "ko": "업데이트를 완료할 수 없습니다."
+ },
+ {
+  "en": "Theme",
+  "ko": "테마"
+ },
+ {
+  "en": "Then reload.",
+  "ko": "그런 다음 다시 불러오세요."
+ },
+ {
+  "en": "There is no new message to schedule or attach data to.",
+  "ko": "예약하거나 데이터를 첨부할 새 메시지가 없습니다."
+ },
+ {
+  "en": "There is nothing to send right now.",
+  "ko": "지금 보낼 내용이 없습니다."
+ },
+ {
+  "en": "Thinking…",
+  "ko": "생각 중…"
+ },
+ {
+  "en": "This action cannot be undone.",
+  "ko": "이 작업은 되돌릴 수 없습니다."
+ },
+ {
+  "en": "This app does not report its build number. Download the latest APK to check for updates.",
+  "ko": "이 앱은 빌드 번호를 알려 주지 않습니다. 업데이트를 확인하려면 최신 APK를 다운로드하세요."
+ },
+ {
+  "en": "This application link is blocked or invalid.",
+  "ko": "이 애플리케이션 링크는 차단되었거나 올바르지 않습니다."
+ },
+ {
+  "en": "This browser can't use a mic.",
+  "ko": "이 브라우저에서는 마이크를 사용할 수 없습니다."
+ },
+ {
+  "en": "This browser does not expose microphone devices.",
+  "ko": "이 브라우저는 마이크 장치를 노출하지 않습니다."
+ },
+ {
+  "en": "This build includes changes since",
+  "ko": "이 빌드에 포함된 변경 사항의 기준:"
+ },
+ {
+  "en": "This composer can't submit right now.",
+  "ko": "이 입력창은 지금 제출할 수 없습니다."
+ },
+ {
+  "en": "This composer cannot submit programmatically.",
+  "ko": "이 입력창은 프로그래밍 방식으로 제출할 수 없습니다."
+ },
+ {
+  "en": "This composer has no pickers to set.",
+  "ko": "이 입력창에는 설정할 선택기가 없습니다."
+ },
+ {
+  "en": "This composer is no longer available.",
+  "ko": "이 입력창을 더 이상 사용할 수 없습니다."
+ },
+ {
+  "en": "This composer is not ready to submit yet.",
+  "ko": "이 입력창은 아직 제출할 준비가 되지 않았습니다."
+ },
+ {
+  "en": "This composer is not ready yet.",
+  "ko": "이 입력창은 아직 준비되지 않았습니다."
+ },
+ {
+  "en": "This composer isn't on screen.",
+  "ko": "이 입력창이 화면에 없습니다."
+ },
+ {
+  "en": "This computer",
+  "ko": "이 컴퓨터"
+ },
+ {
+  "en": "This device",
+  "ko": "이 기기"
+ },
+ {
+  "en": "This evening",
+  "ko": "오늘 저녁"
+ },
+ {
+  "en": "This field is required.",
+  "ko": "필수 항목입니다."
+ },
+ {
+  "en": "This file is too large to preview.",
+  "ko": "이 파일은 너무 커서 미리 볼 수 없습니다."
+ },
+ {
+  "en": "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+  "ko": "이 파일 열기 도구를 사용할 수 없습니다. 플러그인을 아직 불러오는 중이거나 사용 안 함으로 설정되었거나 제거되었을 수 있습니다. 기본 제공 미리 보기를 사용하려면 파일을 다시 여세요."
+ },
+ {
+  "en": "This file type can't be previewed.",
+  "ko": "이 파일 형식은 미리 볼 수 없습니다."
+ },
+ {
+  "en": "This file was deleted.",
+  "ko": "이 파일은 삭제되었습니다."
+ },
+ {
+  "en": "This folder is empty.",
+  "ko": "이 폴더는 비어 있습니다."
+ },
+ {
+  "en": "This item no longer exists.",
+  "ko": "이 항목은 더 이상 없습니다."
+ },
+ {
+  "en": "This machine",
+  "ko": "이 머신"
+ },
+ {
+  "en": "This only takes a moment.",
+  "ko": "잠시면 끝납니다."
+ },
+ {
+  "en": "This pane has no right panel.",
+  "ko": "이 창에는 오른쪽 패널이 없습니다."
+ },
+ {
+  "en": "This panel view is unavailable.",
+  "ko": "이 패널 보기를 사용할 수 없습니다."
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "ko": "데이터베이스, 설정, 플러그인 데이터가 영구적으로 삭제됩니다"
+ },
+ {
+  "en": "This phone",
+  "ko": "이 휴대폰"
+ },
+ {
+  "en": "This plugin does not describe itself.",
+  "ko": "이 플러그인에는 설명이 없습니다."
+ },
+ {
+  "en": "This plugin is not installed.",
+  "ko": "이 플러그인은 설치되어 있지 않습니다."
+ },
+ {
+  "en": "This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed.",
+  "ko": "이 플러그인이 실행 중이 아니어서 명령, 설정, 에이전트 도구, 앱 화면 요소, 스레드 연동을 나열할 수 없습니다."
+ },
+ {
+  "en": "This plugin panel is not available. The plugin may have been disabled or removed.",
+  "ko": "이 플러그인 패널을 사용할 수 없습니다. 플러그인이 사용 안 함으로 설정되었거나 제거되었을 수 있습니다."
+ },
+ {
+  "en": "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.",
+  "ko": "이 플러그인 탭을 사용할 수 없습니다. 플러그인을 아직 불러오는 중이거나 사용 안 함으로 설정되었거나 제거되었을 수 있습니다."
+ },
+ {
+  "en": "This prefix cannot start a valid git branch name.",
+  "ko": "이 접두사로는 올바른 Git 브랜치 이름을 시작할 수 없습니다."
+ },
+ {
+  "en": "This project is being deleted.",
+  "ko": "이 프로젝트를 삭제하는 중입니다."
+ },
+ {
+  "en": "This project no longer exists.",
+  "ko": "이 프로젝트는 더 이상 없습니다."
+ },
+ {
+  "en": "This project was deleted.",
+  "ko": "이 프로젝트는 삭제되었습니다."
+ },
+ {
+  "en": "This registry skill could not be loaded.",
+  "ko": "이 레지스트리 스킬을 불러올 수 없습니다."
+ },
+ {
+  "en": "This registry skill is no longer available from its source.",
+  "ko": "이 레지스트리 스킬은 더 이상 소스에서 제공되지 않습니다."
+ },
+ {
+  "en": "This server already listens on every network, so devices here can reach it now.",
+  "ko": "이 서버는 이미 모든 네트워크에서 수신 대기 중이므로 여기 있는 기기가 지금 바로 접속할 수 있습니다."
+ },
+ {
+  "en": "This tab is open in another bb window",
+  "ko": "이 탭은 다른 bb 창에서 열려 있습니다"
+ },
+ {
+  "en": "This tab is open in the bb desktop app.",
+  "ko": "이 탭은 bb 데스크톱 앱에서 열려 있습니다."
+ },
+ {
+  "en": "This tab is open on another computer",
+  "ko": "이 탭은 다른 컴퓨터에서 열려 있습니다"
+ },
+ {
+  "en": "This thread failed and cannot continue.",
+  "ko": "이 스레드는 실패하여 계속할 수 없습니다."
+ }
+]

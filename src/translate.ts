@@ -159,7 +159,8 @@ export const TRAILING_PUNCTUATION = /^(.*?[^\s.:!?…])(\.\.\.|[.:!?…])$/;
  * Chinese and Japanese text takes full-width marks: "设置：", "設定：", not
  * "设置:". The mark that follows a dictionary value is converted when the
  * value ends in a Han or kana character (or the long-vowel mark "ー"); Latin
- * values (Russian, German, or "Git" in Chinese) keep it.
+ * values (Russian, German, or "Git" in Chinese) keep it. Korean is written
+ * with ASCII marks, so a Hangul value keeps them too ("설정:").
  */
 const FULL_WIDTH: Readonly<Record<string, string>> = {
   ".": "。",
@@ -315,9 +316,11 @@ export function resolveValue(
 const DYNAMIC_MARKERS = /[0-9·%]/;
 /**
  * Cyrillic (Russian and Ukrainian letters alike: «і», «ї», «є», «ґ» lie
- * outside А-я), Han or kana: already translated, or someone else's text.
+ * outside А-я), Han, kana or Hangul: already translated, or someone else's
+ * text.
  */
-const TRANSLATED_SCRIPT = /[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const TRANSLATED_SCRIPT =
+  /[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 /** Paths and file names. */
 const PATH_LIKE = /[/\\]/;
 /**
@@ -343,7 +346,7 @@ export function missingKey(
   // Meaningful labels only: at least two letters, not a lone symbol.
   if (!/[A-Za-z]{2}/.test(key)) return null;
   if (DYNAMIC_MARKERS.test(key)) return null;
-  // Cyrillic, Chinese or Japanese inside means either already translated or someone else's text.
+  // Cyrillic, Chinese, Japanese or Korean inside means either already translated or someone else's text.
   if (TRANSLATED_SCRIPT.test(key)) return null;
   if (PATH_LIKE.test(key)) return null;
   if (IDENTIFIER.test(key)) return null;
