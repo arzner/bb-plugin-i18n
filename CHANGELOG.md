@@ -3,6 +3,34 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.2 (bb 0.51.0)
+
+- Settings search in the interface language: a query typed into bb's
+  settings search is matched against the active dictionary's translations,
+  and the English labels they stand for are listed below bb's results, each
+  as the interface shows it with its English words under it: six at first,
+  50 more with each "Load more", labels before descriptions (bb finds plugin
+  settings by their descriptions too). The rows are buttons, reachable with
+  Tab; while bb found nothing, Enter in the field picks the first and ↓ moves
+  into the list, and a hidden status tells screen readers how many match. A
+  choice puts the English words into bb's search, which then lists its own
+  results. The field keeps what the user types and bb searches it unchanged,
+  so English and mixed queries work as before; only the field of bb's
+  settings sidebar is used. The dictionaries are the index: every language
+  with a dictionary gets it, with the user's own translations; a language
+  without one leaves bb's search alone (#47).
+- Matching ignores case, Latin, Greek and Cyrillic diacritics, full-width and
+  half-width forms and katakana versus hiragana; finds part of a word
+  anywhere, like bb's English search; needs no spaces in Chinese and
+  Japanese, where hiragana particles and endings next to kanji or katakana
+  are optional; and matches inflected forms by their stem in alphabetic
+  scripts and Korean. See "Settings search in your language" in the README
+  for what is and is not matched.
+- The reverse index of the active language is built once, when the field
+  gets focus and the browser is idle (25–65 ms), and a query then takes one
+  to two milliseconds. An error in it removes the plugin's list and leaves
+  bb's search as it is.
+
 ## 0.11.1 (bb 0.51.0)
 
 - Names of third-party plugins stay English where bb shows them as plugins:

@@ -7,7 +7,12 @@
  */
 
 import { DICTIONARY_SIZES } from "./dictionaries/index.js";
-import { contextFor, dictionaryFor as engineDictionaryFor, patternsFor } from "./engine.js";
+import {
+  contextFor,
+  dictionaryFor as engineDictionaryFor,
+  patternsFor,
+  settingsSearchIndexFor,
+} from "./engine.js";
 import {
   DEFAULT_PREFERENCE,
   isPreference,
@@ -16,6 +21,7 @@ import {
   type Locale,
 } from "./locale.js";
 import { compilePluginNames, parsePluginNames, type PluginNameEntry } from "./plugin-names.js";
+import { SettingsSearch } from "./settings-search-ui.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 import { overridesFor, parseUserDictionary, type ParsedUserDictionary } from "./user-dictionary.js";
 
@@ -35,6 +41,7 @@ const PLUGIN_NAMES_KEY = "bb-plugin-i18n:plugin-names";
 
 let mounted = false;
 let translator: Translator | null = null;
+let settingsSearch: SettingsSearch | null = null;
 let activeLocale: Locale | null = null;
 let collecting = false;
 const listeners = new Set<() => void>();
@@ -160,12 +167,14 @@ function switchTo(next: Locale | null, force = false): void {
 
   translator?.stop();
   translator = null;
+  stopSettingsSearch();
   activeLocale = next;
 
   if (next !== null) {
     const locale = next;
+    const dictionary = dictionaryFor(locale);
     translator = new Translator({
-      dictionary: dictionaryFor(locale),
+      dictionary,
       templates: patternsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
       pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
@@ -183,7 +192,38 @@ function switchTo(next: Locale | null, force = false): void {
       },
     });
     translator.start();
+    startSettingsSearch(locale, dictionary);
   }
+}
+
+/**
+ * Settings search in the interface language (settings-search-ui.ts). Its
+ * reverse index is built from the same dictionary as the translator, once
+ * bb's settings search field gets focus (or at the first query), and kept
+ * until the language or the user's entries change. A failure here leaves bb's own search and the
+ * translation as they are.
+ */
+function startSettingsSearch(locale: Locale, dictionary: Readonly<Record<string, string>>): void {
+  const overrides = overridesFor(userDictionary.overrides, locale);
+  try {
+    settingsSearch = new SettingsSearch({
+      index: () => settingsSearchIndexFor(locale, overrides),
+      dictionary,
+    });
+    settingsSearch.start();
+  } catch (error) {
+    settingsSearch = null;
+    console.warn("[bb-plugin-i18n] settings search in the interface language is off:", error);
+  }
+}
+
+function stopSettingsSearch(): void {
+  try {
+    settingsSearch?.stop();
+  } catch {
+    // Its listeners are gone with the window anyway.
+  }
+  settingsSearch = null;
 }
 
 function readCachedUserDictionary(): string {
@@ -394,6 +434,7 @@ export function mount(): () => void {
     document.removeEventListener("visibilitychange", onFocus);
     translator?.stop();
     translator = null;
+    stopSettingsSearch();
     activeLocale = null;
     notify();
   };

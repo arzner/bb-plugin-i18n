@@ -652,3 +652,53 @@ describe("names of third-party plugins", () => {
     });
   });
 });
+
+describe("settings search in the interface language", () => {
+  const sidebar = () => {
+    document.body.innerHTML = `
+      <section data-testid="settings-sidebar-body">
+        <label><input type="text" role="combobox" aria-label="Search settings"></label>
+        <div><p role="status">No settings found</p></div>
+      </section>`;
+    return document.querySelector("input")!;
+  };
+  const type = (field: HTMLInputElement, text: string) => {
+    field.value = text;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const listed = () =>
+    [...document.querySelectorAll("[data-bb-i18n-settings-search] [data-english]")].map(
+      (node) => node.textContent,
+    );
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 40));
+
+  it.each(REGISTRY)("lists English labels for a query in %s and stops with the language", async (locale) => {
+    const field = sidebar();
+    window.localStorage.setItem(PREFERENCE_KEY, locale);
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    const settings = runtime.dictionaryFor(locale)["Settings"]!;
+    type(field, settings);
+    await vi.waitFor(() => expect(listed()).toContain("Settings"));
+
+    runtime.setPreference("off");
+    expect(listed()).toEqual([]);
+    type(field, `${settings} `);
+    await settle();
+    expect(listed()).toEqual([]);
+    expect(field.value).toBe(`${settings} `);
+  });
+
+  it("leaves bb's search alone in a language without a dictionary", async () => {
+    setBrowserLanguages(["fr-FR"]);
+    const field = sidebar();
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    expect(runtime.getActiveLocale()).toBeNull();
+    type(field, "Paramètres");
+    await settle();
+    expect(document.querySelector("[data-bb-i18n-settings-search]")).toBeNull();
+    expect(document.querySelector("style[data-bb-i18n-settings-search-style]")).toBeNull();
+    expect(field.value).toBe("Paramètres");
+  });
+});

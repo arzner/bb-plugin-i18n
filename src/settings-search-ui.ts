@@ -1,0 +1,566 @@
+/**
+ * The settings sidebar's search in the interface language: the DOM side of
+ * settings-search.ts.
+ *
+ * bb's settings search is a controlled React input; it filters bb's own
+ * English index on every keystroke and renders the matches (or "No settings
+ * found") below the field. bb has no API to add to that index, so the plugin
+ * augments the results instead of intercepting the input:
+ *
+ * - The field keeps what the user types, and bb searches it exactly as
+ *   before. English and mixed queries in a translated interface behave as
+ *   without the plugin.
+ * - Below bb's results the plugin lists the English labels whose
+ *   translations match the query, each as the user sees it in the interface,
+ *   with its English words under it: plain buttons, reachable with Tab like
+ *   any button. Six at first; "Load more" (bb's own words, from the
+ *   dictionary) lists fifty more at a time, until all are listed. A hidden
+ *   status tells screen readers how many there are.
+ * - Choosing one puts its English words into bb's field the way typing
+ *   does: the native value setter and an `input` event, so React takes it
+ *   as the user's input. bb then searches them with its own index and lists
+ *   its own results, translated in place, with its own keyboard handling and
+ *   navigation.
+ * - While bb found nothing, its key handler has nothing to do, so the plugin
+ *   takes two keys in the field: Enter chooses the first label, ArrowDown
+ *   moves the focus into the list (ArrowUp/ArrowDown move on, Escape goes
+ *   back to the field). When bb found something, every key in the field is
+ *   bb's.
+ * - While the list is shown and bb found nothing, bb's "No settings found"
+ *   is hidden by a stylesheet rule; nothing of bb's is changed.
+ * - The reverse index is built once: in the first idle moment after the
+ *   field gets focus, or at the first query if that comes sooner.
+ * - Only the field inside bb's settings sidebar counts, whatever other
+ *   search field a user's own translation gives the same name.
+ *
+ * Owning the input instead (swapping the query React sees for English while
+ * showing the user's text) would mean fighting React over the value on every
+ * render, the clear button, Escape, the focus shortcut and CJK input methods,
+ * whose composition must never be disturbed; a mistake there breaks bb's
+ * search. Here every handler runs inside try/catch, and on an error the
+ * plugin removes its list and stays out of the search for the rest of the
+ * session: bb's search keeps working as if the plugin were not there.
+ */
+
+import type { SettingsSearchHit, SettingsSearchIndex } from "./settings-search.js";
+
+/** Marks the plugin's list (and keeps the translator out of it). */
+export const SETTINGS_SEARCH_ATTRIBUTE = "data-bb-i18n-settings-search";
+export const SETTINGS_SEARCH_STYLE_ATTRIBUTE = "data-bb-i18n-settings-search-style";
+/** Marks the hidden status that tells screen readers how many labels match. */
+export const SETTINGS_SEARCH_STATUS_ATTRIBUTE = "data-bb-i18n-settings-search-status";
+/** bb's aria-label of the settings search field (SettingsSidebar). */
+export const FIELD_LABEL = "Search settings";
+/** bb's settings sidebar, the only place the field is looked for. */
+export const SIDEBAR_SELECTOR = '[data-testid="settings-sidebar-body"]';
+/** bb's aria-label of its result list; the plugin's list uses it too. */
+export const RESULTS_LABEL = "Settings search results";
+/** bb's words for the button that lists more. */
+export const MORE_LABEL = "Load more";
+
+/** How many labels are listed at first. */
+export const INITIAL_HITS = 6;
+/** How many more each "Load more" lists. */
+export const MORE_HITS = 50;
+
+const CSS = `/* bb-plugin-i18n: settings search in the interface language */
+p[role="status"]:has(+ [${SETTINGS_SEARCH_ATTRIBUTE}]){display:none}
+[${SETTINGS_SEARCH_ATTRIBUTE}]{margin-top:.25rem;display:flex;flex-direction:column;gap:.125rem}
+[${SETTINGS_SEARCH_ATTRIBUTE}] button{display:flex;align-items:flex-start;gap:.5rem;width:100%;min-width:0;padding:.375rem .5rem;border:0;border-radius:calc(var(--radius, .5rem) - 2px);background:transparent;color:inherit;font:inherit;font-size:.875rem;text-align:left;cursor:pointer;outline:none}
+[${SETTINGS_SEARCH_ATTRIBUTE}] button[data-default],[${SETTINGS_SEARCH_ATTRIBUTE}] button:hover,[${SETTINGS_SEARCH_ATTRIBUTE}] button:focus-visible{background:var(--sidebar-accent, rgba(127,127,127,.15));color:var(--sidebar-foreground, inherit)}
+[${SETTINGS_SEARCH_ATTRIBUTE}] button:focus-visible{outline:2px solid var(--sidebar-ring, Highlight);outline-offset:-2px}
+[${SETTINGS_SEARCH_STATUS_ATTRIBUTE}]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-icon]{display:flex;height:1.25rem;flex-shrink:0;align-items:center;opacity:.7}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-icon] svg{width:1rem;height:1rem}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-text]{min-width:0;flex:1 1 auto}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-text] span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25rem}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-english],[${SETTINGS_SEARCH_ATTRIBUTE}] [data-count]{font-size:.75rem;line-height:1rem;color:var(--subtle-foreground, GrayText)}
+[${SETTINGS_SEARCH_ATTRIBUTE}] [data-more]{align-items:center;color:var(--subtle-foreground, GrayText)}
+`;
+
+export interface SettingsSearchOptions {
+  /** Builds the reverse index; asked once, on focus or at the first query. */
+  index: () => SettingsSearchIndex;
+  /**
+   * The dictionary the translator uses: bb's field label may already be
+   * translated, and the plugin's list speaks with bb's own words.
+   */
+  dictionary: Readonly<Record<string, string>>;
+  /** The document to work in; `document` by default. */
+  doc?: Document;
+}
+
+function own(dictionary: Readonly<Record<string, string>>, key: string): string | undefined {
+  if (!Object.prototype.hasOwnProperty.call(dictionary, key)) return undefined;
+  const value = dictionary[key];
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
+type Frame = { readonly kind: "frame" | "timeout"; readonly id: number };
+
+export class SettingsSearch {
+  private readonly buildIndex: () => SettingsSearchIndex;
+  private readonly fieldLabels: ReadonlySet<string>;
+  private readonly listLabel: string;
+  private readonly moreLabel: string;
+  private readonly doc: Document;
+
+  private started = false;
+  private broken = false;
+  private index: SettingsSearchIndex | null = null;
+  private field: HTMLInputElement | null = null;
+  private query = "";
+  private hits: readonly SettingsSearchHit[] = [];
+  /** How many hits the list shows now. */
+  private limit = INITIAL_HITS;
+  private list: HTMLElement | null = null;
+  /** What the list shows now. */
+  private shown = "";
+  private style: HTMLStyleElement | null = null;
+  private status: HTMLElement | null = null;
+  private observer: MutationObserver | null = null;
+  private observed: Element | null = null;
+  private frame: Frame | null = null;
+  /** The index build waiting for an idle moment after the field got focus. */
+  private idle: Frame | null = null;
+
+  constructor(options: SettingsSearchOptions) {
+    this.buildIndex = options.index;
+    this.doc = options.doc ?? document;
+    const labels = new Set([FIELD_LABEL]);
+    const translated = own(options.dictionary, FIELD_LABEL);
+    if (translated !== undefined) labels.add(translated);
+    this.fieldLabels = labels;
+    this.listLabel = own(options.dictionary, RESULTS_LABEL) ?? RESULTS_LABEL;
+    this.moreLabel = own(options.dictionary, MORE_LABEL) ?? MORE_LABEL;
+  }
+
+  start(): void {
+    if (this.started) return;
+    this.started = true;
+    this.doc.addEventListener("input", this.onInput, true);
+    this.doc.addEventListener("keydown", this.onKeyDown, true);
+    this.doc.addEventListener("focusin", this.onFocusIn, true);
+    // A field that already holds a query (a language switch while searching)
+    // or already has the focus (the user's entries changed).
+    this.schedule();
+    this.guard(() => this.prebuild(this.doc.activeElement));
+  }
+
+  /** Removes the list, the stylesheet and every listener. */
+  stop(): void {
+    if (!this.started) return;
+    this.started = false;
+    this.doc.removeEventListener("input", this.onInput, true);
+    this.doc.removeEventListener("keydown", this.onKeyDown, true);
+    this.doc.removeEventListener("focusin", this.onFocusIn, true);
+    this.cancel();
+    this.cancelIdle();
+    this.hide();
+    this.style?.remove();
+    this.style = null;
+    this.status?.remove();
+    this.status = null;
+  }
+
+  /** Whether an error switched the plugin's part of the search off. */
+  isBroken(): boolean {
+    return this.broken;
+  }
+
+  /** Brings the list up to date now instead of on the next frame (tests). */
+  flush(): void {
+    this.guard(() => this.update());
+  }
+
+  /** The English labels listed now. */
+  listed(): readonly SettingsSearchHit[] {
+    return this.list !== null && this.list.isConnected ? this.visibleHits() : [];
+  }
+
+  private readonly onInput = (event: Event): void => {
+    this.guard(() => {
+      if (this.isField(event.target)) this.schedule();
+    });
+  };
+
+  /**
+   * The field got focus: someone is about to search. The index is built in
+   * the next idle moment, so the first letter does not wait for it; a query
+   * typed before that builds it at once.
+   */
+  private readonly onFocusIn = (event: FocusEvent): void => {
+    this.guard(() => this.prebuild(event.target));
+  };
+
+  private prebuild(target: EventTarget | null): void {
+    if (this.index !== null || this.idle !== null || !this.isField(target)) return;
+    const view = this.doc.defaultView;
+    const run = () => {
+      this.idle = null;
+      this.guard(() => {
+        this.index ??= this.timedBuild();
+      });
+    };
+    this.idle =
+      view !== null && typeof view.requestIdleCallback === "function"
+        ? { kind: "frame", id: view.requestIdleCallback(run, { timeout: 1000 }) }
+        : { kind: "timeout", id: setTimeout(run, 50) as unknown as number };
+  }
+
+  private cancelIdle(): void {
+    const idle = this.idle;
+    if (idle === null) return;
+    this.idle = null;
+    if (idle.kind === "frame") this.doc.defaultView?.cancelIdleCallback(idle.id);
+    else clearTimeout(idle.id);
+  }
+
+  /** Keys in bb's field. Everything else in the list is `onListKeyDown`. */
+  private readonly onKeyDown = (event: KeyboardEvent): void => {
+    this.guard(() => {
+      if (!this.isField(event.target)) return;
+      // An input method is composing: Enter and the arrows are its own.
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "Enter" && event.key !== "ArrowDown") return;
+      // The list may lag a frame behind the field: catch up before taking
+      // a key, so it never answers for an older query.
+      this.update();
+      const list = this.list;
+      if (list === null || !list.isConnected || this.hits.length === 0) return;
+      // bb found something: its own list owns the keys.
+      if (this.nativeResults(event.target) !== null) return;
+      // bb's handler has nothing to do now; it must not see the Enter that
+      // hands over a label either, or it might open a result of the new
+      // query at once.
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === "Enter") this.choose(this.hits[0]!);
+      else this.buttons()[0]?.focus();
+    });
+  };
+
+  private readonly onListKeyDown = (event: KeyboardEvent): void => {
+    this.guard(() => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const buttons = this.buttons();
+      const at = buttons.indexOf(event.target as HTMLButtonElement);
+      if (at === -1) return;
+      let next: HTMLElement | null | undefined;
+      if (event.key === "ArrowDown") next = buttons[at + 1];
+      else if (event.key === "ArrowUp") next = at === 0 ? this.field : buttons[at - 1];
+      else if (event.key === "Escape") next = this.field;
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+      next?.focus();
+    });
+  };
+
+  private readonly onListClick = (event: MouseEvent): void => {
+    this.guard(() => {
+      const button = (event.target as Element | null)?.closest?.("button");
+      if (button === null || button === undefined || !this.list?.contains(button)) return;
+      if (button.hasAttribute("data-more")) {
+        const first = this.limit;
+        this.limit += MORE_HITS;
+        const keyboard = this.doc.activeElement === button;
+        this.update();
+        if (keyboard) this.buttons()[first]?.focus();
+        return;
+      }
+      const hit = this.visibleHits()[Number(button.getAttribute("data-index"))];
+      if (hit !== undefined) this.choose(hit);
+    });
+  };
+
+  private guard(run: () => void): void {
+    if (this.broken || !this.started) return;
+    try {
+      run();
+    } catch (error) {
+      this.broken = true;
+      try {
+        this.cancel();
+        this.cancelIdle();
+        this.hide();
+      } catch {
+        // Nothing more to undo.
+      }
+      console.warn("[bb-plugin-i18n] settings search in the interface language is off:", error);
+    }
+  }
+
+  private schedule(): void {
+    if (this.frame !== null) return;
+    const view = this.doc.defaultView;
+    const run = () => {
+      this.frame = null;
+      this.guard(() => this.update());
+    };
+    this.frame =
+      view !== null && typeof view.requestAnimationFrame === "function"
+        ? { kind: "frame", id: view.requestAnimationFrame(run) }
+        : { kind: "timeout", id: setTimeout(run, 16) as unknown as number };
+  }
+
+  /** Cancels the pending update the way it was scheduled. */
+  private cancel(): void {
+    const frame = this.frame;
+    if (frame === null) return;
+    this.frame = null;
+    if (frame.kind === "frame") this.doc.defaultView?.cancelAnimationFrame(frame.id);
+    else clearTimeout(frame.id);
+  }
+
+  private isField(target: EventTarget | null): target is HTMLInputElement {
+    const view = this.doc.defaultView;
+    return (
+      view !== null &&
+      target instanceof view.HTMLInputElement &&
+      target.getAttribute("role") === "combobox" &&
+      this.fieldLabels.has(target.getAttribute("aria-label") ?? "") &&
+      target.closest(SIDEBAR_SELECTOR) !== null
+    );
+  }
+
+  private findField(): HTMLInputElement | null {
+    if (this.field !== null && this.field.isConnected && this.isField(this.field)) return this.field;
+    for (const input of this.doc.querySelectorAll(`${SIDEBAR_SELECTOR} input[role="combobox"]`)) {
+      if (this.isField(input)) return input;
+    }
+    return null;
+  }
+
+  /** bb's list of results for `field`, when it found something. */
+  private nativeResults(field: HTMLInputElement): Element | null {
+    const id = field.getAttribute("aria-controls");
+    if (id === null || id.length === 0) return null;
+    const list = this.doc.getElementById(id);
+    return list !== null && list !== this.list ? list : null;
+  }
+
+  /** Where bb shows its results: the list, or "No settings found". */
+  private resultsAnchor(field: HTMLInputElement): Element | null {
+    const list = this.nativeResults(field);
+    if (list !== null) return list;
+    return field.closest(SIDEBAR_SELECTOR)?.querySelector('p[role="status"]') ?? null;
+  }
+
+  private visibleHits(): readonly SettingsSearchHit[] {
+    return this.hits.slice(0, this.limit);
+  }
+
+  private buttons(): HTMLButtonElement[] {
+    return this.list === null ? [] : [...this.list.querySelectorAll("button")];
+  }
+
+  private update(): void {
+    this.cancel();
+    const field = this.findField();
+    const query = field?.value.trim() ?? "";
+    if (field === null || query.length === 0) {
+      this.field = field;
+      this.query = "";
+      this.hits = [];
+      this.hide();
+      return;
+    }
+    this.observe(field);
+    if (field !== this.field || query !== this.query) {
+      this.field = field;
+      this.query = query;
+      this.limit = INITIAL_HITS;
+      this.index ??= this.timedBuild();
+      // All of them: "Load more" lists them page by page.
+      this.hits = this.index.search(query, Number.POSITIVE_INFINITY);
+    }
+    const anchor = this.hits.length === 0 ? null : this.resultsAnchor(field);
+    if (anchor === null) {
+      // Nothing to offer, or bb is still loading its results.
+      this.removeList();
+      return;
+    }
+    this.render(anchor, this.nativeResults(field) === null);
+  }
+
+  private timedBuild(): SettingsSearchIndex {
+    const started = now();
+    const index = this.buildIndex();
+    try {
+      // Readable in the browser's performance timeline.
+      performance.measure("bb-i18n settings search index", { start: started, end: now() });
+    } catch {
+      // No User Timing: nothing to record.
+    }
+    return index;
+  }
+
+  /** `alone`: bb found nothing, so Enter in the field picks the first row. */
+  private render(anchor: Element, alone: boolean): void {
+    this.installStyle();
+    let list = this.list;
+    if (list === null) {
+      list = this.doc.createElement("div");
+      list.setAttribute(SETTINGS_SEARCH_ATTRIBUTE, "");
+      list.setAttribute("data-bb-i18n-skip", "");
+      list.setAttribute("role", "group");
+      list.setAttribute("aria-label", this.listLabel);
+      // A click keeps the focus in bb's field, like bb's own rows do.
+      list.addEventListener("mousedown", (event) => event.preventDefault());
+      list.addEventListener("click", this.onListClick);
+      list.addEventListener("keydown", this.onListKeyDown);
+      this.list = list;
+    }
+    const visible = this.visibleHits();
+    const more = this.hits.length - visible.length;
+    // Rebuilding the rows or moving the list drops the focus of a row:
+    // remember it, and give it back once the list is in place.
+    const focused = this.doc.activeElement;
+    const focusAt = focused !== null && list.contains(focused) ? this.buttons().indexOf(focused as HTMLButtonElement) : -1;
+    const shown = JSON.stringify([this.query, alone, more, visible.map((hit) => [hit.query, hit.value])]);
+    if (shown !== this.shown) {
+      this.shown = shown;
+      const rows = visible.map((hit, index) => this.row(hit, index, alone && index === 0));
+      if (more > 0) rows.push(this.moreButton(more));
+      list.replaceChildren(...rows);
+    }
+    if (anchor.nextElementSibling !== list) anchor.after(list);
+    if (focusAt !== -1 && !list.contains(this.doc.activeElement)) {
+      const buttons = this.buttons();
+      buttons[Math.min(focusAt, buttons.length - 1)]?.focus();
+    }
+    this.announce(`${this.listLabel}: ${this.hits.length}`);
+  }
+
+  /**
+   * Tells screen readers how many labels match: bb's field stays collapsed
+   * and its "No settings found" is hidden while only the plugin found
+   * something. The status lives outside bb's sidebar, so React never
+   * re-renders it away, and it exists before its text changes, as live
+   * regions must.
+   */
+  private announce(text: string): void {
+    let status = this.status;
+    if (status === null || !status.isConnected) {
+      if (text.length === 0) return;
+      status = this.doc.createElement("div");
+      status.setAttribute(SETTINGS_SEARCH_STATUS_ATTRIBUTE, "");
+      status.setAttribute("data-bb-i18n-skip", "");
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.setAttribute("aria-atomic", "true");
+      this.doc.body.append(status);
+      this.status = status;
+    }
+    if (status.textContent !== text) status.textContent = text;
+  }
+
+  private row(hit: SettingsSearchHit, index: number, isDefault: boolean): HTMLElement {
+    const button = this.doc.createElement("button");
+    button.type = "button";
+    button.setAttribute("data-index", String(index));
+    if (isDefault) button.setAttribute("data-default", "");
+    const icon = this.searchIcon();
+    if (icon !== null) {
+      const holder = this.doc.createElement("span");
+      holder.setAttribute("data-icon", "");
+      holder.setAttribute("aria-hidden", "true");
+      holder.append(icon);
+      button.append(holder);
+    }
+    const text = this.doc.createElement("span");
+    text.setAttribute("data-text", "");
+    const value = this.doc.createElement("span");
+    value.textContent = hit.value;
+    const english = this.doc.createElement("span");
+    english.setAttribute("data-english", "");
+    english.setAttribute("lang", "en");
+    english.textContent = hit.query;
+    text.append(value, english);
+    button.append(text);
+    return button;
+  }
+
+  private moreButton(count: number): HTMLElement {
+    const button = this.doc.createElement("button");
+    button.type = "button";
+    button.setAttribute("data-more", "");
+    const label = this.doc.createElement("span");
+    label.textContent = this.moreLabel;
+    const number = this.doc.createElement("span");
+    number.setAttribute("data-count", "");
+    number.textContent = `+${count}`;
+    button.append(label, number);
+    return button;
+  }
+
+  /** bb's magnifier from the field's label, so the rows read as searches. */
+  private searchIcon(): Node | null {
+    const svg = this.field?.parentElement?.querySelector("svg");
+    return svg === null || svg === undefined ? null : svg.cloneNode(true);
+  }
+
+  /**
+   * Hands an English label (its words, `SettingsSearchHit.query`) to bb's
+   * search: the value goes in through the native setter (React's own tracker
+   * would swallow a plain assignment) and an `input` event tells React, as if
+   * the user had typed it.
+   */
+  private choose(hit: SettingsSearchHit): void {
+    const field = this.findField();
+    if (field === null) return;
+    const view = this.doc.defaultView;
+    const setter =
+      view === null ? undefined : Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, "value")?.set;
+    if (setter === undefined) return;
+    setter.call(field, hit.query);
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.focus();
+    field.setSelectionRange(hit.query.length, hit.query.length);
+  }
+
+  private installStyle(): void {
+    if (this.style !== null && this.style.isConnected) return;
+    const style = this.doc.createElement("style");
+    style.setAttribute(SETTINGS_SEARCH_STYLE_ATTRIBUTE, "");
+    style.textContent = CSS;
+    (this.doc.head ?? this.doc.documentElement).append(style);
+    this.style = style;
+  }
+
+  /**
+   * Watches bb's sidebar while a query is typed: bb re-renders its results
+   * (and may drop or move the list) as it searches, loads plugin settings,
+   * or clears the field on Escape without an `input` event.
+   */
+  private observe(field: HTMLInputElement): void {
+    const scope = field.closest(SIDEBAR_SELECTOR) ?? field.parentElement ?? this.doc.body;
+    if (this.observer !== null && this.observed === scope) return;
+    this.observer?.disconnect();
+    const view = this.doc.defaultView;
+    if (view === null || typeof view.MutationObserver !== "function") return;
+    this.observer = new view.MutationObserver(() => this.schedule());
+    this.observer.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-controls"] });
+    this.observed = scope;
+  }
+
+  private removeList(): void {
+    this.list?.remove();
+    this.shown = "";
+    this.announce("");
+  }
+
+  private hide(): void {
+    this.removeList();
+    this.list = null;
+    this.observer?.disconnect();
+    this.observer = null;
+    this.observed = null;
+  }
+}
+
+function now(): number {
+  return typeof performance !== "undefined" ? performance.now() : Date.now();
+}

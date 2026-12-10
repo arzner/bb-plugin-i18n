@@ -9,6 +9,7 @@ import { compileContext, type ContextRules } from "./context.js";
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
+import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
 import { withOverrides } from "./user-dictionary.js";
 
 /** Whether `code` has a dictionary (the language registry: dict/<code>/). */
@@ -70,4 +71,24 @@ export function contextFor(
   overrides?: Readonly<Record<string, string>>,
 ): ContextRules | null {
   return compileContext(CONTEXT[locale], overrides);
+}
+
+/**
+ * The reverse index of the settings search (settings-search.ts) for
+ * `locale`: every translation the translator can show, the context entries'
+ * included, with the user's entries for `locale` (if any) on top. A context
+ * entry whose key the user translates is left out, as in `contextFor`.
+ * Built on every call; the caller keeps it for as long as the dictionary
+ * stays the same.
+ */
+export function settingsSearchIndexFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): SettingsSearchIndex {
+  const entries: (readonly [string, string])[] = Object.entries(dictionaryFor(locale, overrides));
+  for (const entry of CONTEXT[locale]) {
+    if (overrides !== undefined && Object.prototype.hasOwnProperty.call(overrides, entry.en)) continue;
+    entries.push([entry.en, entry.text]);
+  }
+  return buildSettingsSearchIndex(locale, entries);
 }
