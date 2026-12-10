@@ -141,6 +141,16 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
     expect(text("name")).toBe(translated(name));
   });
 
+  it("reads a few hundred texts around the name, and keeps a description found within them", () => {
+    const filler = "<i>x</i>".repeat(600);
+    start(`<div><span id="name">${escape(name)}</span><div><p>${escape(DESCRIPTION)}</p>${filler}</div></div>`);
+    expect(text("name")).toBe(name);
+    translator!.stop();
+
+    start(`<div><span id="name">${escape(name)}</span><div>${filler}<p>${escape(DESCRIPTION)}</p></div></div>`);
+    expect(text("name")).toBe(translated(name));
+  });
+
   it("treats hints alike", () => {
     start(
       `<div><span id="title" title="${escape(name)}">${escape(name)}</span><p>${escape(DESCRIPTION)}</p></div>` +
