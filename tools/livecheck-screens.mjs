@@ -160,6 +160,38 @@ export function templateSources(patterns) {
 }
 
 /**
+ * The translated slots of row entries (dict/<lang>/rows.json, see
+ * src/rows.ts) as `{ en, text }` pairs in the shape of templates: one per
+ * slot, English spelling and plural form, with the slot's placeholders.
+ * That is what the plugin writes into one piece of a row, so the check
+ * counts such a piece as translated and can put its English back. Fixed and
+ * empty slots are left out, and so are slots without a word of their own
+ * (Japanese `{name}` after "Listed"): as a template they would match any
+ * text and count every label on the page as translated.
+ */
+export function rowSlotEntries(rows) {
+  const slotsOf = (value) => {
+    const kinds = [...value.matchAll(/__BB_(NODE|FIXED)_[A-Z]__/g)].map((match) => match[1]);
+    const texts = value.split(/__BB_(?:NODE|FIXED)_[A-Z]__/).slice(1);
+    return kinds.map((kind, index) => ({ kind, text: (texts[index] ?? "").replace(/\s+/g, " ").trim() }));
+  };
+  const pairs = new Map();
+  for (const { en, text } of rows) {
+    for (const english of en.split("|")) {
+      const source = slotsOf(english);
+      for (const form of text.split("|")) {
+        slotsOf(form).forEach((slot, index) => {
+          if (source[index]?.kind !== "NODE" || slot.kind !== "NODE") return;
+          if (!/\p{L}/u.test(slot.text.replace(/\{(?:n|name)\d*\}/g, ""))) return;
+          pairs.set(JSON.stringify([source[index].text, slot.text]), { en: source[index].text, text: slot.text });
+        });
+      }
+    }
+  }
+  return [...pairs.values()];
+}
+
+/**
  * In the page: whether a text is a translation. `list` holds the dictionary
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
  * `sources` the template regexes. Same matching as the plugin: "Settings:" is

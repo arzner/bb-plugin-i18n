@@ -301,6 +301,24 @@ format is described in the README ("Templates with numbers and names").
 5. **`{name}` is someone's data** (a machine, a version): never decline it,
    build the phrase around it («На {name}», «bb оновлено до {name}»).
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/uk/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Connector words are verbal nouns:** "to run" → «на запуск», "to use" →
+   «на використання», "approval to edit files" → «схвалення редагування
+   файлів»: «Очікування схвалення на запуск ls -la».
+2. **Listing:** «Отримано список файлів у {name}» (done), «Отримує список
+   файлів у {name}» (in progress); `{name}` is the folder.
+3. **Child threads:** «Його / Їхній {n} дочірній тред теж буде видалено»
+   with one|few|many|other; the impersonal «буде видалено / архівовано»
+   needs no agreement with the number.
+4. **Group headers:** «Очікування схвалення: {n} команда» (also «зміна у
+   файлах», «інструмент»): a colon spares the agreement with the count.
+
 ## Decisions
 
 1. thread: **тред**. «Гілка» is the Ukrainian Git term for a branch and

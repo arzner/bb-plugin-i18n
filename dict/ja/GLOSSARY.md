@@ -303,6 +303,26 @@ format is described in the README ("Templates with numbers and names").
 4. **`{name}` is someone's data** (a machine, a version): build the phrase
    around it with a space against Latin text ("{name} 上").
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/ja/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **"Label: value":** the verb cannot follow the value in a status row, so
+   the row reads as a label with a full-width colon before the value: the
+   first piece takes the object, the connector piece ("to run") the verb:
+   実行の承認を + 待っています：+ ls -la, 使用の権限を + 待っています：+ Bash.
+   No piece stays empty (bb would still leave room for it); no space after
+   the colon.
+2. **Listing:** ファイル一覧を取得しました：{name} (done),
+   ファイル一覧を取得中：{name} (in progress).
+3. **Child threads:** このスレッドの / これらのスレッドの + {n}件の子スレッド +
+   も削除されます。 The pieces are glued, without spaces.
+4. **Group headers:** 承認を待っています：{n}件のコマンド (also 件のファイル変更,
+   個のツール).
+
 ## Decisions
 
 1. thread: **スレッド**, as in both source dictionaries and the Japanese UIs

@@ -50,13 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5658 |
+| translated | 5659 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 45 |
+| templates | 52 |
 | context-dependent translations | 2 |
+| sentences translated as one unit | 14 |
 | window titles | 15 |
 
 ## Strings
@@ -68,9 +69,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit messages |
 | [2](strings-02.md) | Commit or stash the uncommitted changes… | Find, identify, organize, or archive thr… |
 | [3](strings-03.md) | Finding files | No apps are always allowed. |
-| [4](strings-04.md) | No archived threads match these filters. | Release readiness |
-| [5](strings-05.md) | Release restorable provider sessions aft… | Team |
-| [6](strings-06.md) | Technical details | 🧠 Extended |
+| [4](strings-04.md) | No archived threads match these filters. | Release notes |
+| [5](strings-05.md) | Release readiness | Teal |
+| [6](strings-06.md) | Team | 🧠 Extended |
 
 ## Templates
 
@@ -128,6 +129,13 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Директивы ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: `{n}`, тред стартует сразу. |
 | Open workspace in `{name}` | Открыть рабочую область в `{name}` |
+| Allow network connection to `{name}`? | Разрешить сетевое подключение к `{name}`? |
+| Tool: `{name}` | Инструмент: `{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1, 21, 31:** Разрешение: чтение `{n}` пути<br>**2, 3, 4:** Разрешение: чтение `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение: чтение `{n}` путей |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1, 21, 31:** Разрешение: запись `{n}` пути<br>**2, 3, 4:** Разрешение: запись `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение: запись `{n}` путей |
+| Today, `{n}`:`{n2}` | Сегодня, `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | Сегодня, `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | Сегодня, `{n}`:`{n2}` PM |
 
 ## Context-dependent translations
 
@@ -141,6 +149,32 @@ else the string's own row applies.
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Новые | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
 | Default | in the settings section "Providers" | По умолчанию | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/ru/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | Ожидание одобрения │ на запуск │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | Ожидание одобрения │ на использование │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | Ожидание разрешения │ на использование │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | Передача разрешения │ на использование │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | Ожидание одобрения на изменение │ файлов | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | Выведены │ файлы в `{name}` | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | Вывод │ файлов в `{name}` | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | **1, 21, 31:** Его │ `{n}` дочерний тред │ тоже будет удален.<br>**2, 3, 4:** Его │ `{n}` дочерних треда │ тоже будут удалены.<br>**0, 5, 6, 0.5:** Его │ `{n}` дочерних тредов │ тоже будут удалены. | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | **1, 21, 31:** Их │ `{n}` дочерний тред │ тоже будет удален.<br>**2, 3, 4:** Их │ `{n}` дочерних треда │ тоже будут удалены.<br>**0, 5, 6, 0.5:** Их │ `{n}` дочерних тредов │ тоже будут удалены. | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1, 21, 31:** Его │ `{n}` дочерний тред │ тоже будет перенесен в архив. Архивные треды остаются доступными, и их можно вернуть из архива.<br>**2, 3, 4:** Его │ `{n}` дочерних треда │ тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.<br>**0, 5, 6, 0.5:** Его │ `{n}` дочерних тредов │ тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива. | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1, 21, 31:** Их │ `{n}` дочерний тред │ тоже будет перенесен в архив. Архивные треды остаются доступными, и их можно вернуть из архива.<br>**2, 3, 4:** Их │ `{n}` дочерних треда │ тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.<br>**0, 5, 6, 0.5:** Их │ `{n}` дочерних тредов │ тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива. | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1, 21, 31:** Ожидание │ одобрения: `{n}` команда<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` команды<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` команд | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1, 21, 31:** Ожидание │ одобрения: `{n}` изменение в файлах<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` изменения в файлах<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` изменений в файлах | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1, 21, 31:** Ожидание │ одобрения: `{n}` инструмент<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` инструмента<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` инструментов | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

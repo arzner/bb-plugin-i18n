@@ -38,5 +38,9 @@
   {
     "en": "Delete thread",
     "ja": "スレッドを削除"
+  },
+  {
+    "en": "Permission: Network access",
+    "ja": "権限：ネットワークアクセス"
   }
 ]

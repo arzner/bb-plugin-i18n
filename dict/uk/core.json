@@ -38,5 +38,9 @@
   {
     "en": "Delete thread",
     "uk": "Видалити тред"
+  },
+  {
+    "en": "Permission: Network access",
+    "uk": "Дозвіл: доступ до мережі"
   }
 ]

@@ -352,6 +352,23 @@ the format is described in the README ("Templates with numbers and names").
 7. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it («Em {name}», «bb atualizado para {name}»).
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/pt-BR/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Connector words:** "to run" → «para executar», "to use" → «para
+   usar»: «Aguardando aprovação para executar ls -la».
+2. **Listing:** «Foram listados os arquivos em {name}» (done), «Listando
+   arquivos em {name}» (in progress).
+3. **Child threads:** «Sua / Suas {n} conversa(s) filha(s) também será /
+   serão excluída(s)»; "Its" and "Their" are both «Sua / Suas», agreeing
+   with the child threads.
+4. **Group headers:** «Aguardando aprovação para {n} comando(s)», also
+   «alteração(ões) de arquivo(s)» and «ferramenta(s)».
+
 ## Decisions
 
 1. thread: **conversa**, the word Brazilian chat apps and Claude's own

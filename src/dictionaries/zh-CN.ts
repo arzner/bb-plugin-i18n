@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/zh-CN/src/*.json + dict/zh-CN/core.json
  * + dict/zh-CN/patterns.json + dict/zh-CN/context.json
- * + dict/zh-CN/titles.json, build: npm run dict
+ * + dict/zh-CN/titles.json + dict/zh-CN/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3258,6 +3259,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.": "权限模式：替我批准 - 同样的工作区沙箱，请求会被自动审核。高风险操作仍可能交由你决定。",
   "Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine.": "权限模式：完全访问 - 无沙箱、无需批准 — 智能体可以在你的机器上运行任何内容。",
   "Permission request": "权限请求",
+  "Permission: Network access": "权限：网络访问",
   "Permissions": "权限",
   "Personal": "个人",
   "Personal workspace": "个人工作区",
@@ -5650,6 +5652,15 @@ export const patterns: readonly PatternEntry[] = [
   { en: "::{name} directives", text: "::{name} 指令块" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "使用仓库的默认分支。{n} 个预热工作树已就绪，对话会立即开始。" },
   { en: "Open workspace in {name}", text: "在 {name} 中打开工作区" },
+  { en: "Allow network connection to {name}?", text: "允许与 {name} 建立网络连接？" },
+  { en: "Tool: {name}", text: "工具：{name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "权限：读取 {n} 个路径" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "权限：写入 {n} 个路径" },
+  { en: "Today, {n}:{n2}", text: "今天 {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "今天 {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "今天 {n}:{n2} PM" },
+  { en: "Today, 上午{n}:{n2}", text: "今天 上午{n}:{n2}" },
+  { en: "Today, 下午{n}:{n2}", text: "今天 下午{n}:{n2}" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -5670,4 +5681,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "存储与保留", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__正在等待批准__BB_NODE_B__以运行 __BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在等待批准__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在等待权限__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在送达权限__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__正在等待批准__BB_NODE_B__以编辑文件", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__已列出 __BB_NODE_B__{name} 中的文件", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__正在列出 __BB_NODE_B__{name} 中的文件", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__该对话的 __BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被删除。", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__这些对话的 __BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被删除。", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__该对话的 __BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被归档。已归档的对话仍可访问，也可以取消归档。", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__这些对话的 __BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被归档。已归档的对话仍可访问，也可以取消归档。", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__正在等待批准：__BB_NODE_B__{n} 条命令", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__正在等待批准：__BB_NODE_B__{n} 项文件更改", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__正在等待批准：__BB_NODE_B__{n} 个工具", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/ko/src/*.json + dict/ko/core.json
  * + dict/ko/patterns.json + dict/ko/context.json
- * + dict/ko/titles.json, build: npm run dict
+ * + dict/ko/titles.json + dict/ko/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2302,6 +2303,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission limit": "권한 한도",
   "Permission mode": "권한 모드",
   "Permission request": "권한 요청",
+  "Permission: Network access": "권한: 네트워크 액세스",
   "Permissions": "권한",
   "Personal": "개인",
   "Personal workspace": "개인 작업 영역",
@@ -3944,6 +3946,15 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "{name}에서 작업 영역 열기" },
   { en: "Ran {n} tool|Ran {n} tools", text: "도구 {n}개 실행함" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "하위 스레드 {n}개 접기" },
+  { en: "Allow network connection to {name}?", text: "{name}에 대한 네트워크 연결을 허용하시겠습니까?" },
+  { en: "Tool: {name}", text: "도구: {name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "권한: 경로 {n}개 읽기" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "권한: 경로 {n}개 쓰기" },
+  { en: "Today, {n}:{n2}", text: "오늘 {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "오늘 {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "오늘 {n}:{n2} PM" },
+  { en: "Today, 오전 {n}:{n2}", text: "오늘 오전 {n}:{n2}" },
+  { en: "Today, 오후 {n}:{n2}", text: "오늘 오후 {n}:{n2}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -3966,4 +3977,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · 자동화", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · 자동화", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "저장 공간 및 보존", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__실행 승인 __BB_NODE_B__기다리는 중: __BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__사용 승인 __BB_NODE_B__기다리는 중: __BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__사용 권한 __BB_NODE_B__기다리는 중: __BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__사용 권한 __BB_NODE_B__전달 중: __BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__편집 승인 기다리는 중: __BB_NODE_B__파일", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__파일 목록 조회됨: __BB_NODE_B__{name}", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__파일 목록 조회 중: __BB_NODE_B__{name}", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__이 스레드의 __BB_NODE_B__하위 스레드 {n}개도 __BB_NODE_C__삭제됩니다.", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__이 스레드들의 __BB_NODE_B__하위 스레드 {n}개도 __BB_NODE_C__삭제됩니다.", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__이 스레드의 __BB_NODE_B__하위 스레드 {n}개도 __BB_NODE_C__보관됩니다. 보관된 스레드는 계속 사용할 수 있으며 보관을 해제할 수 있습니다.", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__이 스레드들의 __BB_NODE_B__하위 스레드 {n}개도 __BB_NODE_C__보관됩니다. 보관된 스레드는 계속 사용할 수 있으며 보관을 해제할 수 있습니다.", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__승인 기다리는 중: __BB_NODE_B__명령 {n}개", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__승인 기다리는 중: __BB_NODE_B__파일 변경 {n}개", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__승인 기다리는 중: __BB_NODE_B__도구 {n}개", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

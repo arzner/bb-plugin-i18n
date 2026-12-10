@@ -45,5 +45,16 @@
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "es": "Usar la rama predeterminada del repositorio. {n} worktree listo, así que el hilo empieza al instante.|Usar la rama predeterminada del repositorio. {n} worktrees listos, así que el hilo empieza al instante." },
   { "en": "Open workspace in {name}", "es": "Abrir espacio de trabajo en {name}" },
   { "en": "Ran {n} tool|Ran {n} tools", "es": "{n} herramienta ejecutada|{n} herramientas ejecutadas" },
-  { "en": "Collapse {n} child thread|Collapse {n} child threads", "es": "Contraer {n} hilo hijo|Contraer {n} hilos hijo" }
+  { "en": "Collapse {n} child thread|Collapse {n} child threads", "es": "Contraer {n} hilo hijo|Contraer {n} hilos hijo" },
+  { "en": "Allow network connection to {name}?", "es": "¿Permitir la conexión de red a {name}?" },
+  { "en": "Tool: {name}", "es": "Herramienta: {name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "es": "Permiso: leer {n} ruta|Permiso: leer {n} rutas|Permiso: leer {n} rutas" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "es": "Permiso: escribir {n} ruta|Permiso: escribir {n} rutas|Permiso: escribir {n} rutas" },
+  { "en": "Today, {n}:{n2}", "es": "Hoy, {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "es": "Hoy, {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "es": "Hoy, {n}:{n2} PM" },
+  { "en": "Today, {n}:{n2} a.m.", "es": "Hoy, {n}:{n2} a.m." },
+  { "en": "Today, {n}:{n2} p.m.", "es": "Hoy, {n}:{n2} p.m." },
+  { "en": "Today, {n}:{n2} a. m.", "es": "Hoy, {n}:{n2} a. m." },
+  { "en": "Today, {n}:{n2} p. m.", "es": "Hoy, {n}:{n2} p. m." }
 ]

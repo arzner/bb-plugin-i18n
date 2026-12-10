@@ -1,14 +1,16 @@
 /**
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
- * compiled templates, the context entries and the window title entries. Shared by the frontend (runtime.ts) and the
- * server's `bb i18n translate`, so both see one engine. Pure: no DOM.
+ * compiled templates, the context entries, the row entries and the window
+ * title entries. Shared by the frontend (runtime.ts) and the server's
+ * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
 import { compileContext, type ContextRules } from "./context.js";
-import { CONTEXT, DICTIONARIES, PATTERNS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, PATTERNS, ROWS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
+import { compileRows, type RowRules } from "./rows.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
 import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleRules } from "./titles.js";
 import { withOverrides } from "./user-dictionary.js";
@@ -72,6 +74,25 @@ export function contextFor(
   overrides?: Readonly<Record<string, string>>,
 ): ContextRules | null {
   return compileContext(CONTEXT[locale], overrides);
+}
+
+const compiledRows = new Map<DictionaryLocale, RowRules | null>();
+
+/**
+ * A language's row entries (dict/<lang>/rows.json), compiled. Without the
+ * user's entries they are compiled once and kept; an entry with a piece the
+ * user's entries for `locale` translate is left out, so the user's word wins
+ * there. `null` when none is left, so the translator takes no extra step.
+ */
+export function rowsFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): RowRules | null {
+  if (overrides !== undefined && Object.keys(overrides).length > 0) {
+    return compileRows(locale, ROWS[locale], { overridden: overrides });
+  }
+  if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale]));
+  return compiledRows.get(locale) ?? null;
 }
 
 /**

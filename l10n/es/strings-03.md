@@ -376,6 +376,7 @@
 | Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Modo de permisos | ProjectDetailSettingsView, plugin-frontend (label) | `src/bb-0.51-05.json` |
 | Permission request | Solicitud de permiso | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permiso: acceso a la red |  | `core.json` |
 | Permissions | Permisos | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | *same as English* | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Personal workspace | Espacio personal | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Send test notification | Enviar notificación de prueba | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Hora de envío quitada | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Enviar al hilo principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

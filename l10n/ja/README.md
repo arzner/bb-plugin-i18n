@@ -45,12 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3882 |
+| translated | 3883 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 45 |
+| templates | 52 |
+| sentences translated as one unit | 14 |
 | window titles | 15 |
 
 ## Strings
@@ -61,8 +62,8 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
 | [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send voice input |
-| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+| [3](strings-03.md) | New branch prefix | Send to main thread |
+| [4](strings-04.md) | Send voice input | → rendering first cut |
 
 ## Templates
 
@@ -118,6 +119,39 @@ of the same label. ja has no plural forms: a translation is a single line.
 | ::`{name}` directives | ::`{name}` ディレクティブ |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | リポジトリのデフォルトブランチを使います。準備済みワークツリーが`{n}`件あるので、スレッドはすぐに開始します。 |
 | Open workspace in `{name}` | `{name}` でワークスペースを開く |
+| Allow network connection to `{name}`? | `{name}` へのネットワーク接続を許可しますか？ |
+| Tool: `{name}` | ツール：`{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 権限：`{n}`件のパスの読み取り |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 権限：`{n}`件のパスへの書き込み |
+| Today, `{n}`:`{n2}` | 今日 `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | 今日 `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | 今日 `{n}`:`{n2}` PM |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/ja/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | 実行の承認を │ 待っています： │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | 使用の承認を │ 待っています： │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | 使用の権限を │ 待っています： │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | 使用の権限を │ 送信中： │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | 編集の承認を待っています： │ ファイル | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | ファイル一覧を取得しました： │ `{name}` | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | ファイル一覧を取得中： │ `{name}` | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | このスレッドの │ `{n}`件の子スレッド │ も削除されます。 | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | これらのスレッドの │ `{n}`件の子スレッド │ も削除されます。 | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | このスレッドの │ `{n}`件の子スレッド │ もアーカイブされます。アーカイブ済みのスレッドは引き続き利用でき、アーカイブを解除できます。 | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | これらのスレッドの │ `{n}`件の子スレッド │ もアーカイブされます。アーカイブ済みのスレッドは引き続き利用でき、アーカイブを解除できます。 | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | 承認を待っています： │ `{n}`件のコマンド | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | 承認を待っています： │ `{n}`件のファイル変更 | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | 承認を待っています： │ `{n}`個のツール | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

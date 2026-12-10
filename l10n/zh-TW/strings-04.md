@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send voice input | 傳送語音輸入 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | 傳送方對話無法使用 | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | 將在 bb 重新啟動更新後傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | 正在傳送回覆… | plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |

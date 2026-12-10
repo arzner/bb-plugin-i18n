@@ -376,6 +376,7 @@
 | Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 權限模式 | ProjectDetailSettingsView, plugin-frontend (label) | `src/bb-0.51-05.json` |
 | Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 權限：網路存取 |  | `core.json` |
 | Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | 個人 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Personal workspace | 個人工作區 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | 傳送語音輸入 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

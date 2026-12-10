@@ -80,6 +80,7 @@ import {
   pageScript,
   screenRoutes,
   slug,
+  rowSlotEntries,
   templatePairSources,
   templateSources,
 } from "./livecheck-screens.mjs";
@@ -116,7 +117,7 @@ const contextEntries = {};
 const templates = {};
 const templatePairs = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
@@ -124,8 +125,10 @@ for (const code of locales) {
   // entry that keeps its label English in one place does not, or that label
   // would count as translated everywhere.
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
-  templates[code] = templateSources(patterns);
-  templatePairs[code] = templatePairSources(patterns);
+  // A piece of a row (dict/<lang>/rows.json) reads one slot of its entry.
+  const slots = rowSlotEntries(rows);
+  templates[code] = templateSources([...patterns, ...slots]);
+  templatePairs[code] = templatePairSources([...patterns, ...slots]);
 }
 
 const bbVersion =

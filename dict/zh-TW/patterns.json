@@ -45,5 +45,14 @@
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "zh-TW": "使用存放庫的預設分支。{n} 個預熱工作樹已就緒，對話會立即開始。" },
   { "en": "Open workspace in {name}", "zh-TW": "在 {name} 中開啟工作區" },
   { "en": "Ran {n} tool|Ran {n} tools", "zh-TW": "已執行 {n} 個工具" },
-  { "en": "Collapse {n} child thread|Collapse {n} child threads", "zh-TW": "收合 {n} 個子對話" }
+  { "en": "Collapse {n} child thread|Collapse {n} child threads", "zh-TW": "收合 {n} 個子對話" },
+  { "en": "Allow network connection to {name}?", "zh-TW": "允許與 {name} 建立網路連線？" },
+  { "en": "Tool: {name}", "zh-TW": "工具：{name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "zh-TW": "權限：讀取 {n} 個路徑" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "zh-TW": "權限：寫入 {n} 個路徑" },
+  { "en": "Today, {n}:{n2}", "zh-TW": "今天 {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "zh-TW": "今天 {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "zh-TW": "今天 {n}:{n2} PM" },
+  { "en": "Today, 上午{n}:{n2}", "zh-TW": "今天 上午{n}:{n2}" },
+  { "en": "Today, 下午{n}:{n2}", "zh-TW": "今天 下午{n}:{n2}" }
 ]

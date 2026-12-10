@@ -224,3 +224,21 @@ format is described in the README ("Templates with numbers and names").
    5 машин).
 4. **`{name}` is someone's data** (a machine, a version): never decline it,
    build the phrase around it («На {name}», «bb обновлен до {name}»).
+
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/ru/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Connector words are verbal nouns:** "to run" → «на запуск», "to use" →
+   «на использование», "to edit files" → «на изменение файлов»:
+   «Ожидание одобрения на запуск ls -la», «Ожидание разрешения на
+   использование Bash».
+2. **Listing:** «Выведены файлы в {name}» (done), «Вывод файлов в {name}»
+   (in progress); `{name}` is the folder and is never declined.
+3. **Child threads:** «Его / Их {n} дочерний тред тоже будет удален» with
+   one|few|many; the verb agrees with the number («тоже будут удалены»).
+4. **Group headers:** «Ожидание одобрения: {n} команда» (also «изменение в
+   файлах», «инструмент»): a colon spares the agreement with the count.

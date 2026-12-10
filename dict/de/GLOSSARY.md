@@ -215,6 +215,25 @@ format is described in the README ("Templates with numbers and names").
 4. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it („Auf {name}“, „bb auf {name} aktualisiert“).
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/de/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **The value comes last:** "to run" → „zum Ausführen von“, "to use" →
+   „zur Verwendung von“: „Warte auf Freigabe zum Ausführen von ls -la“,
+   „Warte auf Berechtigung zur Verwendung von Bash“. Status rows keep the
+   first person without a subject („Warte …“, „Übermittle …“).
+2. **Listing:** „Hat Dateien in {name} aufgelistet“ (done), „Listet Dateien
+   in {name} auf“ (in progress).
+3. **Child threads:** „Sein / Seine {n} Unter-Thread(s) wird / werden
+   ebenfalls gelöscht“ (one thread), „Ihr / Ihre …“ (several threads);
+   one|other.
+4. **Group headers:** „Warte auf Freigabe für {n} Befehl(e)“, also
+   „Dateiänderung(en)“ and „Tool(s)“.
+
 ## Decisions
 
 1. Form of address: **du** (matches the Russian «ты», shorter strings, the

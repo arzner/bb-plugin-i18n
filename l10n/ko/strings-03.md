@@ -376,6 +376,7 @@
 | Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 권한 모드 | ProjectDetailSettingsView, plugin-frontend (label) | `src/bb-0.51-05.json` |
 | Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
 | Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | 개인 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Personal workspace | 개인 작업 영역 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

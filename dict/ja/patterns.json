@@ -43,5 +43,12 @@
   { "en": "Restart into bb {name} now", "ja": "今すぐ再起動して bb {name} にする" },
   { "en": "::{name} directives", "ja": "::{name} ディレクティブ" },
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "ja": "リポジトリのデフォルトブランチを使います。準備済みワークツリーが{n}件あるので、スレッドはすぐに開始します。" },
-  { "en": "Open workspace in {name}", "ja": "{name} でワークスペースを開く" }
+  { "en": "Open workspace in {name}", "ja": "{name} でワークスペースを開く" },
+  { "en": "Allow network connection to {name}?", "ja": "{name} へのネットワーク接続を許可しますか？" },
+  { "en": "Tool: {name}", "ja": "ツール：{name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "ja": "権限：{n}件のパスの読み取り" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "ja": "権限：{n}件のパスへの書き込み" },
+  { "en": "Today, {n}:{n2}", "ja": "今日 {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "ja": "今日 {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "ja": "今日 {n}:{n2} PM" }
 ]

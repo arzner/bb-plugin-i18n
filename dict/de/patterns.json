@@ -43,5 +43,11 @@
   { "en": "Restart into bb {name} now", "de": "Jetzt in bb {name} neu starten" },
   { "en": "::{name} directives", "de": "Direktiven ::{name}" },
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "de": "Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: {n}, der Thread startet sofort." },
-  { "en": "Open workspace in {name}", "de": "Arbeitsbereich in {name} öffnen" }
+  { "en": "Open workspace in {name}", "de": "Arbeitsbereich in {name} öffnen" },
+  { "en": "Allow network connection to {name}?", "de": "Netzwerkverbindung zu {name} erlauben?" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "de": "Berechtigung: {n} Pfad lesen|Berechtigung: {n} Pfade lesen" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "de": "Berechtigung: {n} Pfad schreiben|Berechtigung: {n} Pfade schreiben" },
+  { "en": "Today, {n}:{n2}", "de": "Heute, {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "de": "Heute, {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "de": "Heute, {n}:{n2} PM" }
 ]

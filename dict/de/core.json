@@ -34,5 +34,9 @@
   {
     "en": "Delete thread",
     "de": "Thread löschen"
+  },
+  {
+    "en": "Permission: Network access",
+    "de": "Berechtigung: Netzwerkzugriff"
   }
 ]

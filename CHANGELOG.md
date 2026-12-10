@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.5 (bb 0.51.0)
+
+- Sentences that bb renders as several text nodes are translated as one
+  unit (#14). The new optional `dict/<lang>/rows.json` holds row entries
+  with `__BB_NODE_X__` and `__BB_FIXED_X__` markers, one per text node: the
+  translation fills the pieces bb rendered in its own word order and keeps
+  values (commands, tool names, paths) as they are. The engine checks every
+  entry and rejects a translation unless each marker appears exactly once,
+  in order, and the fixed slots stay empty, so an entry can never add, move
+  or re-parent a node or show a marker; protected areas, `translate="no"`
+  and plugin names are never written, and anything that does not match
+  leaves the row English. See "Sentences split into pieces" in the README.
+- Every language gets the timeline rows "Waiting for approval to run …",
+  "Waiting for approval to use …", "Waiting for permission to use …",
+  "Delivering permission to use …", "Waiting for approval to edit files",
+  "Listed files in …", "Listing files in …" and the group header "Waiting
+  for approval on N commands" (file changes, tools) as one sentence («Ожидание
+  одобрения на запуск ls -la», „Warte auf Freigabe zum Ausführen von
+  ls -la“, 正在等待批准以运行 ls -la), and the child-thread sentences of the
+  delete and archive dialogs with their plural forms (#73).
+- Approval cards: "Allow network connection to …?", "Tool: …",
+  "Permission: Read/Write N paths" and "Permission: Network access" are
+  translated. "Today, 8:40 PM" translates "Today" and keeps bb's time as bb
+  formats it for the browser's locale, in the formats of every browser
+  locale a language serves (24-hour, "8:40 p. m.", 下午8:40, 오후 8:40).
+- A row is read again when bb adds, removes or replaces a node in it, takes
+  no value from outside the element that holds its words, never empties
+  whitespace in a protected element, keeps a value's spaces as bb wrote
+  them, and gives way to the user's own entry for one of its labels.
+- The review sheets list the row entries under "Sentences translated as one
+  unit", and the live check counts a translated row piece as translated.
+
 ## 0.11.4 (bb 0.51.0)
 
 - Branch picker: "Checkout" and "Checkout:" now read as the Git action

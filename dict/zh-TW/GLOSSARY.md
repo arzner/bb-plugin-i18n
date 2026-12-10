@@ -389,6 +389,24 @@ format is described in the README ("Templates with numbers and names").
 |---|---|---|---|
 | New | the divider above unread messages (`ancestorAriaLabel` "New messages") | 新訊息 | 新 (a new file, a new plugin) |
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/zh-TW/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Han pieces are glued:** no whitespace before a marker between two Han
+   pieces, so the space bb puts there is removed; a space stays only before
+   a Latin value or a number: 正在等待核准以執行 ls -la,
+   該對話的 3 個子對話也將被刪除。
+2. **Connector words:** "to run" → 以執行, "to use" → 以使用, "to edit
+   files" → 以編輯檔案.
+3. **Listing:** 已列出 {name} 中的檔案 (done), 正在列出 {name} 中的檔案
+   (in progress).
+4. **Group headers:** 正在等待核准：{n} 個命令 (also 項檔案變更, 個工具), "label:
+   value" with a full-width colon and no space after it.
+
 ## Decisions
 
 1. thread: **對話**, as zh-CN and as Taiwanese AI chat products call a

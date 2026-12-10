@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | 보낸 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | bb가 업데이트를 위해 다시 시작한 후 전송 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | 응답 보내는 중… | plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |

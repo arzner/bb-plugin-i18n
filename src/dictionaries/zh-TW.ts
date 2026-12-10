@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/zh-TW/src/*.json + dict/zh-TW/core.json
  * + dict/zh-TW/patterns.json + dict/zh-TW/context.json
- * + dict/zh-TW/titles.json, build: npm run dict
+ * + dict/zh-TW/titles.json + dict/zh-TW/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2303,6 +2304,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission limit": "權限上限",
   "Permission mode": "權限模式",
   "Permission request": "權限請求",
+  "Permission: Network access": "權限：網路存取",
   "Permissions": "權限",
   "Personal": "個人",
   "Personal workspace": "個人工作區",
@@ -3944,6 +3946,15 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "在 {name} 中開啟工作區" },
   { en: "Ran {n} tool|Ran {n} tools", text: "已執行 {n} 個工具" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "收合 {n} 個子對話" },
+  { en: "Allow network connection to {name}?", text: "允許與 {name} 建立網路連線？" },
+  { en: "Tool: {name}", text: "工具：{name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "權限：讀取 {n} 個路徑" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "權限：寫入 {n} 個路徑" },
+  { en: "Today, {n}:{n2}", text: "今天 {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "今天 {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "今天 {n}:{n2} PM" },
+  { en: "Today, 上午{n}:{n2}", text: "今天 上午{n}:{n2}" },
+  { en: "Today, 下午{n}:{n2}", text: "今天 下午{n}:{n2}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -3966,4 +3977,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · 自動化", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · 自動化", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "儲存空間與保留", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__正在等待核准__BB_NODE_B__以執行 __BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在等待核准__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在等待權限__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__正在送達權限__BB_NODE_B__以使用 __BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__正在等待核准__BB_NODE_B__以編輯檔案", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__已列出 __BB_NODE_B__{name} 中的檔案", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__正在列出 __BB_NODE_B__{name} 中的檔案", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__該對話的 __BB_NODE_B__{n} 個子對話__BB_NODE_C__也將被刪除。", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__這些對話的 __BB_NODE_B__{n} 個子對話__BB_NODE_C__也將被刪除。", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__該對話的 __BB_NODE_B__{n} 個子對話__BB_NODE_C__也將被封存。已封存的對話仍可存取，也可以取消封存。", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__這些對話的 __BB_NODE_B__{n} 個子對話__BB_NODE_C__也將被封存。已封存的對話仍可存取，也可以取消封存。", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__正在等待核准：__BB_NODE_B__{n} 個命令", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__正在等待核准：__BB_NODE_B__{n} 項檔案變更", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__正在等待核准：__BB_NODE_B__{n} 個工具", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

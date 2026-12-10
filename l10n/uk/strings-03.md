@@ -376,6 +376,7 @@
 | Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Режим доступу | ProjectDetailSettingsView, plugin-frontend (label) | `src/bb-0.51-05.json` |
 | Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
 | Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | Особисте | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Personal workspace | Особистий робочий простір | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Send test notification | Надіслати тестове сповіщення | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | Надіслати голосове введення | plugin-frontend (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -50,13 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3882 |
+| translated | 3883 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 47 |
+| templates | 56 |
 | context-dependent translations | 1 |
+| sentences translated as one unit | 14 |
 | window titles | 15 |
 
 ## Strings
@@ -67,8 +68,8 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
 | [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send voice input |
-| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+| [3](strings-03.md) | New branch prefix | Send to main thread |
+| [4](strings-04.md) | Send voice input | → rendering first cut |
 
 ## Templates
 
@@ -126,6 +127,15 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Open workspace in `{name}` | `{name}`에서 작업 영역 열기 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 도구 `{n}`개 실행함 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 하위 스레드 `{n}`개 접기 |
+| Allow network connection to `{name}`? | `{name}`에 대한 네트워크 연결을 허용하시겠습니까? |
+| Tool: `{name}` | 도구: `{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 권한: 경로 `{n}`개 읽기 |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 권한: 경로 `{n}`개 쓰기 |
+| Today, `{n}`:`{n2}` | 오늘 `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | 오늘 `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | 오늘 `{n}`:`{n2}` PM |
+| Today, 오전 `{n}`:`{n2}` | 오늘 오전 `{n}`:`{n2}` |
+| Today, 오후 `{n}`:`{n2}` | 오늘 오후 `{n}`:`{n2}` |
 
 ## Context-dependent translations
 
@@ -138,6 +148,32 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | 새 메시지 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (신규) |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/ko/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | 실행 승인 │ 기다리는 중: │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | 사용 승인 │ 기다리는 중: │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | 사용 권한 │ 기다리는 중: │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | 사용 권한 │ 전달 중: │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | 편집 승인 기다리는 중: │ 파일 | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | 파일 목록 조회됨: │ `{name}` | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | 파일 목록 조회 중: │ `{name}` | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | 이 스레드의 │ 하위 스레드 `{n}`개도 │ 삭제됩니다. | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | 이 스레드들의 │ 하위 스레드 `{n}`개도 │ 삭제됩니다. | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | 이 스레드의 │ 하위 스레드 `{n}`개도 │ 보관됩니다. 보관된 스레드는 계속 사용할 수 있으며 보관을 해제할 수 있습니다. | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | 이 스레드들의 │ 하위 스레드 `{n}`개도 │ 보관됩니다. 보관된 스레드는 계속 사용할 수 있으며 보관을 해제할 수 있습니다. | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | 승인 기다리는 중: │ 명령 `{n}`개 | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | 승인 기다리는 중: │ 파일 변경 `{n}`개 | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | 승인 기다리는 중: │ 도구 `{n}`개 | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

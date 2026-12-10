@@ -1,0 +1,593 @@
+/**
+ * Row entries: a sentence bb builds from several text nodes, translated as
+ * one unit. "Waiting for approval" + "to run" + <command> are three spans of
+ * one timeline row; "Its" + <b>1 child thread</b> + "will be deleted too." are
+ * pieces of one dialog sentence. Translated piece by piece, such a row reads
+ * half English («Ожидание одобрения to run ls»), and the word order of the
+ * pieces does not fit most languages. They live in the optional
+ * `dict/<lang>/rows.json`:
+ *
+ *   { "en": "__BB_NODE_A__Waiting for approval __BB_NODE_B__to run __BB_FIXED_C__",
+ *     "ru": "__BB_NODE_A__Ожидание одобрения __BB_NODE_B__на запуск __BB_FIXED_C__" }
+ *
+ * Each marker stands for one text node of the row (whitespace-only nodes are
+ * not pieces) and opens its slot; the slot runs up to the next marker.
+ *
+ * - `__BB_NODE_X__text`: a piece bb writes itself. Its English must read
+ *   `text` (normalized like a key; `{n…}` and `{name…}` placeholders match a
+ *   number or a short name as in patterns.ts), and it shows the slot X of
+ *   the translation.
+ * - `__BB_FIXED_X__`: a piece that is a value (a command, a tool name). It
+ *   matches any text and keeps it as it is; the slot stays empty on both
+ *   sides.
+ *
+ * The translation has the same markers, each exactly once, in the same order
+ * and of the same kind, nothing before the first one, and its fixed slots
+ * stay empty. Anything else is rejected, so an entry can only fill the slots
+ * bb rendered: it never adds, removes or moves a node, and a marker never
+ * reaches the screen. Words move between slots instead (German "zum
+ * Ausführen von" + <command>).
+ *
+ * Spaces between slots: bb often puts a whitespace-only text node between
+ * two pieces. Where the translation has no whitespace right before a
+ * marker (`正在等待批准__BB_NODE_B__`), the whitespace-only nodes between
+ * the two pieces are emptied (Chinese and Japanese need no space between
+ * words); where it has, they stay. A space is never added. bb's one-line
+ * timeline rows (`inline-flex gap-1`) ignore those nodes and space their
+ * pieces with CSS, which no entry can change; an empty slot still takes a
+ * gap there, so entries move words between slots instead.
+ *
+ * `|` in `en` separates English spellings ("1 child thread", "3 child
+ * threads"), `|` in the translation separates plural forms in CLDR order,
+ * chosen by the last `{n…}` of the English, as in patterns.ts.
+ *
+ * A row is matched around a piece that reads one of the entry's translated
+ * slots: the entry's slots must lie on consecutive pieces of one small
+ * element. Pieces before or after the row keep their own translation. Pure:
+ * the DOM side (reading pieces, writing slots) is in translator.ts. No
+ * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
+ * loads it straight into Node.
+ */
+
+/** A row entry as the build emits it into src/dictionaries/<lang>.ts. */
+export interface RowEntry {
+  /** Markers and normalized slot texts, alternatives joined with `|`. */
+  readonly en: string;
+  /** The translation: markers and slot texts, plural forms joined with `|`. */
+  readonly text: string;
+  /** Where in bb the entry is meant for; documentation only. */
+  readonly note?: string;
+}
+
+/** One text node of a row, as the translator reads it. */
+export interface RowPiece {
+  /**
+   * bb's English, normalized like a key; `null` when it is too long to be
+   * a label (it can still be a fixed piece).
+   */
+  readonly text: string | null;
+  /**
+   * bb's English as written, without the whitespace at its edges: a value
+   * a placeholder takes over is read from it, so "./a  b" keeps its two
+   * spaces. Matching uses `text`; without `raw` the values come from it.
+   */
+  readonly raw?: string;
+  /**
+   * In a protected subtree, under `translate="no"`, or a plugin name: only a
+   * fixed slot may take it.
+   */
+  readonly locked: boolean;
+}
+
+/** A row that matched, and what its translated pieces show. */
+export interface RowMatch {
+  /** The entry that matched. */
+  readonly entry: RowEntry;
+  /** Index of the row's first piece in the pieces given to `match`. */
+  readonly start: number;
+  /** Per slot, in order: the text of a translated piece, `null` for a fixed one. */
+  readonly texts: readonly (string | null)[];
+  /**
+   * Per boundary between slot i and slot i + 1: whether the translation
+   * keeps a space there. `false` empties the whitespace-only nodes between
+   * the two pieces.
+   */
+  readonly spaces: readonly boolean[];
+}
+
+/** A language's row entries, compiled once. */
+export interface RowRules {
+  /** How many English alternatives are compiled. */
+  readonly size: number;
+  /** Whether a text can be a translated piece of some row: the cheap check before the DOM is read. */
+  triggers(key: string): boolean;
+  /** The row around `pieces[at]`, or `null` when no entry matches there. */
+  match(pieces: readonly RowPiece[], at: number): RowMatch | null;
+}
+
+export type SlotKind = "NODE" | "FIXED";
+
+/** One slot of a marker string. */
+export interface Slot {
+  readonly kind: SlotKind;
+  /** The marker's letter: A for the first piece, B for the second, … */
+  readonly letter: string;
+  /** The slot's text as written, edges included. */
+  readonly raw: string;
+}
+
+/** `normalizeKey` of translate.ts. */
+const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
+
+const MARKER = /__BB_(NODE|FIXED)_([A-Z])__/g;
+/** What is left of a marker after the whole ones are cut out: a typo. */
+const MARKER_REMNANT = /__BB_|_BB_[A-Z]|__BB/;
+
+/** The letter of the i-th marker: A, B, …, Z. */
+export const letterOf = (index: number): string => String.fromCharCode(65 + index);
+
+/** At most this many pieces in a row: one per letter. */
+export const MAX_ROW_SLOTS = 26;
+
+/** `MAX_STRING_LENGTH` of translate.ts: the longest English slot text. */
+export const MAX_SLOT_LENGTH = 240;
+
+/** The marker of a slot as it is written. */
+export const markerOf = (kind: SlotKind, letter: string): string => `__BB_${kind}_${letter}__`;
+
+/**
+ * Splits a marker string into its slots, or `null` when it is not one:
+ * text before the first marker, no marker at all, or something that looks
+ * like a marker but is not a whole one (`__BB_NODE_A_`).
+ */
+export function splitMarkers(value: string): Slot[] | null {
+  const slots: { kind: SlotKind; letter: string; raw: string }[] = [];
+  let last = 0;
+  for (const match of value.matchAll(MARKER)) {
+    const between = value.slice(last, match.index);
+    if (slots.length === 0) {
+      if (between.trim().length > 0) return null;
+    } else {
+      slots[slots.length - 1]!.raw = between;
+    }
+    slots.push({ kind: match[1] as SlotKind, letter: match[2]!, raw: "" });
+    last = match.index + match[0].length;
+  }
+  if (slots.length === 0) return null;
+  slots[slots.length - 1]!.raw = value.slice(last);
+  if (slots.some((slot) => MARKER_REMNANT.test(slot.raw))) return null;
+  return slots;
+}
+
+/**
+ * Decodes a translation against the slots of its English: the translated
+ * slots' texts in order (`""` for a fixed slot), or `null` unless every
+ * marker of the English appears exactly once, in the same order and of the
+ * same kind, no other marker appears, nothing stands before the first one,
+ * and the fixed slots stay empty. The runtime only writes what this returns.
+ */
+export function decodeRow(translation: string, english: readonly Slot[]): string[] | null {
+  const slots = splitMarkers(translation);
+  if (slots === null || slots.length !== english.length) return null;
+  const texts: string[] = [];
+  for (let index = 0; index < slots.length; index += 1) {
+    const slot = slots[index]!;
+    const expected = english[index]!;
+    if (slot.kind !== expected.kind || slot.letter !== expected.letter) return null;
+    const text = slot.raw.trim();
+    if (slot.kind === "FIXED" && text.length > 0) return null;
+    texts.push(text);
+  }
+  return texts;
+}
+
+/**
+ * Whether the translation keeps a space between slot i and slot i + 1:
+ * whitespace right before the marker of slot i + 1.
+ */
+function spacesOf(translation: string): boolean[] {
+  const slots = splitMarkers(translation) ?? [];
+  return slots.slice(0, -1).map((slot) => /\s$/.test(slot.raw));
+}
+
+// Placeholders: the syntax and slots of patterns.ts.
+const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
+const NUMBER_SLOT = /^n\d*$/;
+const NAME_SLOT = /^name\d*$/;
+const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
+const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,62}\S)?)`;
+const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = ["zero", "one", "two", "few", "many", "other"];
+
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const placeholdersOf = (value: string): string[] => [...value.matchAll(PLACEHOLDER)].map((match) => match[1]!);
+
+interface CompiledSlot {
+  readonly kind: SlotKind;
+  /** The English of a translated slot without placeholders. */
+  readonly literal: string | null;
+  /** The English of a translated slot with placeholders, anchored. */
+  readonly regex: RegExp | null;
+  /** The same over bb's text as written: any whitespace where `regex` has a space. */
+  readonly rawRegex: RegExp | null;
+  /** Longest literal piece of a slot with placeholders: a cheap `includes` first. */
+  readonly hint: string;
+  /** Placeholder names of the slot, in order. */
+  readonly names: readonly string[];
+  /** Length of the slot's English without placeholders. */
+  readonly length: number;
+}
+
+interface CompiledAlternative {
+  readonly entry: RowEntry;
+  readonly slots: readonly CompiledSlot[];
+  /** Per plural form: the slot texts. */
+  readonly forms: readonly (readonly string[])[];
+  /** Per plural form: the spaces between slots. */
+  readonly spaces: readonly (readonly boolean[])[];
+  /** The `{n…}` that picks the plural form, or `null`. */
+  readonly pluralSlot: string | null;
+  /** Length of the English slot texts: the most specific entry is tried first. */
+  readonly literalLength: number;
+}
+
+function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot {
+  const text = normalizeKey(slot.raw);
+  if (slot.kind === "FIXED") {
+    if (text.length > 0) throw new Error(`${where}: fixed slot ${slot.letter} must be empty, has "${text}"`);
+    return { kind: "FIXED", literal: null, regex: null, rawRegex: null, hint: "", names: [], length: 0 };
+  }
+  if (text.length === 0) throw new Error(`${where}: slot ${slot.letter} has no English text`);
+  if (text.length > MAX_SLOT_LENGTH) {
+    throw new Error(`${where}: slot ${slot.letter} is longer than ${MAX_SLOT_LENGTH} characters`);
+  }
+  const names: string[] = [];
+  let source = "^";
+  let rawSource = "^";
+  const loose = (literal: string) => escapeRegExp(literal).replace(/ /g, "\\s+");
+  let hint = "";
+  let last = 0;
+  for (const match of text.matchAll(PLACEHOLDER)) {
+    const name = match[1]!;
+    if (!NUMBER_SLOT.test(name) && !NAME_SLOT.test(name)) {
+      throw new Error(`${where}: unknown placeholder {${name}}; use {n…} or {name…}`);
+    }
+    if (seen.has(name)) throw new Error(`${where}: placeholder {${name}} appears twice`);
+    if (names.length > 0 && match.index === last) {
+      throw new Error(`${where}: placeholders {${names[names.length - 1]}} and {${name}} touch`);
+    }
+    seen.add(name);
+    const literal = text.slice(last, match.index);
+    if (literal.trim().length > hint.length) hint = literal.trim();
+    source += escapeRegExp(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
+    rawSource += loose(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
+    names.push(name);
+    last = match.index + match[0].length;
+  }
+  const length = text.replace(PLACEHOLDER, "").length;
+  if (names.length === 0) {
+    return { kind: "NODE", literal: text, regex: null, rawRegex: null, hint: "", names, length };
+  }
+  const tail = text.slice(last);
+  if (tail.trim().length > hint.length) hint = tail.trim();
+  source += `${escapeRegExp(tail)}$`;
+  rawSource += `${loose(tail)}$`;
+  return {
+    kind: "NODE",
+    literal: null,
+    regex: new RegExp(source),
+    rawRegex: new RegExp(rawSource),
+    hint,
+    names,
+    length,
+  };
+}
+
+/**
+ * Compiles one English alternative of an entry and its plural forms; throws
+ * on the first problem, naming `where`.
+ */
+function compileAlternative(
+  entry: RowEntry,
+  english: string,
+  forms: readonly string[],
+  categories: readonly Intl.LDMLPluralRule[],
+  where: string,
+): CompiledAlternative {
+  const slots = splitMarkers(english);
+  if (slots === null) {
+    throw new Error(`${where}: "en" must start with a marker such as __BB_NODE_A__, and markers must be whole`);
+  }
+  if (slots.length < 2) throw new Error(`${where}: a row has at least two pieces; one piece is an exact key`);
+  if (slots.length > MAX_ROW_SLOTS) throw new Error(`${where}: more than ${MAX_ROW_SLOTS} pieces`);
+  slots.forEach((slot, index) => {
+    if (slot.letter !== letterOf(index)) {
+      throw new Error(`${where}: marker ${index + 1} is ${markerOf(slot.kind, slot.letter)}; letters run A, B, C, … in order`);
+    }
+  });
+  const seen = new Set<string>();
+  const compiled = slots.map((slot) => compileSlot(slot, where, seen));
+  if (!compiled.some((slot) => slot.literal !== null && /[A-Za-z]{2}/.test(slot.literal))) {
+    throw new Error(`${where}: a row needs a translated slot of English words without placeholders`);
+  }
+  if (forms.length > categories.length) {
+    throw new Error(`${where}: ${forms.length} plural forms, but the language has ${categories.length}`);
+  }
+  const numbers = compiled.flatMap((slot) => slot.names).filter((name) => NUMBER_SLOT.test(name));
+  const pluralSlot = numbers[numbers.length - 1] ?? null;
+  if (forms.length > 1 && pluralSlot === null) {
+    throw new Error(`${where}: plural forms need a number placeholder`);
+  }
+  const decoded = forms.map((form, index) => {
+    const texts = decodeRow(form, slots);
+    if (texts === null) {
+      throw new Error(
+        `${where}: translation form ${index + 1} must have the markers of "en", each once, in the same ` +
+          "order and kind, nothing before the first one, and empty fixed slots",
+      );
+    }
+    for (const text of texts) {
+      for (const name of placeholdersOf(text)) {
+        if (!seen.has(name)) throw new Error(`${where}: the translation uses {${name}}, which English lacks`);
+      }
+    }
+    // One piece may stay empty; a form that empties them all would make the
+    // sentence vanish.
+    if (texts.every((text, slot) => slots[slot]!.kind === "FIXED" || text.length === 0)) {
+      throw new Error(`${where}: translation form ${index + 1} leaves every piece empty`);
+    }
+    return texts;
+  });
+  return {
+    entry,
+    slots: compiled,
+    forms: decoded,
+    spaces: forms.map(spacesOf),
+    pluralSlot,
+    literalLength: compiled.reduce((sum, slot) => sum + slot.length, 0),
+  };
+}
+
+/** The plural categories of a language, in CLDR order. */
+function pluralCategories(locale: string): Intl.LDMLPluralRule[] {
+  const used = new Set(new Intl.PluralRules(locale).resolvedOptions().pluralCategories);
+  return CLDR_ORDER.filter((category) => used.has(category));
+}
+
+/**
+ * Compiles one entry: every English alternative with the plural forms of the
+ * translation. Throws on the first problem; the build and the tests use it
+ * through `parseRowEntries` and `compileRows`.
+ */
+export function compileRowEntry(locale: string, entry: RowEntry, where = JSON.stringify(entry.en)): CompiledAlternative[] {
+  const categories = pluralCategories(locale);
+  const forms = entry.text.split("|");
+  const alternatives = entry.en.split("|");
+  const compiled = alternatives.map((alternative, index) =>
+    compileAlternative(entry, alternative, forms, categories, alternatives.length > 1 ? `${where} (spelling ${index + 1})` : where),
+  );
+  const shape = (alternative: CompiledAlternative) =>
+    JSON.stringify([alternative.slots.map((slot) => slot.kind), [...alternative.slots.flatMap((slot) => slot.names)].sort()]);
+  if (compiled.some((alternative) => shape(alternative) !== shape(compiled[0]!))) {
+    throw new Error(`${where}: spellings differ in their markers or placeholders`);
+  }
+  return compiled;
+}
+
+export interface CompileRowsOptions {
+  /**
+   * The user's entries: an entry with a translated slot the user translates
+   * is left out, so the user's word for that label wins, as over the exact
+   * key and the context entries.
+   */
+  readonly overridden?: Readonly<Record<string, string>>;
+  /**
+   * What happens to an entry that does not compile: skipped by default (the
+   * row stays English), so a bad entry never stops the translator; the tests
+   * pass a function that throws.
+   */
+  readonly onInvalid?: (error: Error, entry: RowEntry) => void;
+}
+
+/**
+ * Compiles a language's row entries. `null` when none is left, so a
+ * language without rows takes no extra step per label.
+ */
+export function compileRows(
+  locale: string,
+  entries: readonly RowEntry[],
+  { overridden, onInvalid = () => {} }: CompileRowsOptions = {},
+): RowRules | null {
+  /** Whether the user's own entries translate this English text. */
+  const userTranslates = (text: string) =>
+    overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, text);
+  const alternatives: CompiledAlternative[] = [];
+  for (const entry of entries) {
+    let compiled: CompiledAlternative[];
+    try {
+      compiled = compileRowEntry(locale, entry);
+    } catch (error) {
+      onInvalid(error instanceof Error ? error : new Error(String(error)), entry);
+      continue;
+    }
+    const mine = (slot: CompiledSlot) => slot.literal !== null && userTranslates(slot.literal);
+    if (compiled.some((alternative) => alternative.slots.some(mine))) continue;
+    alternatives.push(...compiled);
+  }
+  if (alternatives.length === 0) return null;
+  // The most specific entry wins.
+  alternatives.sort((left, right) => right.literalLength - left.literalLength);
+
+  /** Exact slot text → [alternative, slot index], most specific first. */
+  const byLiteral = new Map<string, [CompiledAlternative, number][]>();
+  /** Slots with placeholders: [alternative, slot index]. */
+  const byPattern: [CompiledAlternative, number][] = [];
+  for (const alternative of alternatives) {
+    alternative.slots.forEach((slot, index) => {
+      if (slot.literal !== null) {
+        const list = byLiteral.get(slot.literal);
+        if (list === undefined) byLiteral.set(slot.literal, [[alternative, index]]);
+        else list.push([alternative, index]);
+      } else if (slot.regex !== null) {
+        byPattern.push([alternative, index]);
+      }
+    });
+  }
+  const fits = ([alternative, index]: [CompiledAlternative, number], key: string) => {
+    const slot = alternative.slots[index]!;
+    return key.includes(slot.hint) && slot.regex!.test(key);
+  };
+
+  const rules = new Intl.PluralRules(locale);
+  const categories = pluralCategories(locale);
+  const formOf = (alternative: CompiledAlternative, values: ReadonlyMap<string, string>): number => {
+    if (alternative.forms.length === 1 || alternative.pluralSlot === null) return 0;
+    const count = Number((values.get(alternative.pluralSlot) ?? "").replace(/,/g, ""));
+    const index = categories.indexOf(rules.select(count));
+    return Math.min(Math.max(index, 0), alternative.forms.length - 1);
+  };
+
+  /** The alternative laid over `pieces` from `start`, or `null`. */
+  const lay = (alternative: CompiledAlternative, pieces: readonly RowPiece[], start: number): RowMatch | null => {
+    if (start < 0 || start + alternative.slots.length > pieces.length) return null;
+    const values = new Map<string, string>();
+    for (let index = 0; index < alternative.slots.length; index += 1) {
+      const slot = alternative.slots[index]!;
+      if (slot.kind === "FIXED") continue;
+      const piece = pieces[start + index]!;
+      if (piece.locked || piece.text === null) return null;
+      if (slot.literal !== null) {
+        if (piece.text !== slot.literal) return null;
+        continue;
+      }
+      if (!piece.text.includes(slot.hint)) return null;
+      const found = slot.regex!.exec(piece.text);
+      if (found === null) return null;
+      // The user's own entry for this very label wins over the row.
+      if (userTranslates(piece.text)) return null;
+      // Values come from bb's text as written: a path keeps its spaces.
+      const raw = piece.raw === undefined ? null : slot.rawRegex!.exec(piece.raw);
+      slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
+    }
+    const form = formOf(alternative, values);
+    const texts = alternative.forms[form]!.map((text, index) =>
+      alternative.slots[index]!.kind === "FIXED"
+        ? null
+        : text.replace(PLACEHOLDER, (whole, name: string) => values.get(name) ?? whole),
+    );
+    return { entry: alternative.entry, start, texts, spaces: alternative.spaces[form]! };
+  };
+
+  return {
+    size: alternatives.length,
+    triggers: (key) => byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)),
+    match(pieces, at) {
+      const key = pieces[at]?.text;
+      if (key === null || key === undefined) return null;
+      const candidates = [
+        ...(byLiteral.get(key) ?? []),
+        ...byPattern.filter((candidate) => fits(candidate, key)),
+      ].sort(
+        ([left], [right]) => right.literalLength - left.literalLength,
+      );
+      for (const [alternative, index] of candidates) {
+        const found = lay(alternative, pieces, at - index);
+        if (found !== null) return found;
+      }
+      return null;
+    },
+  };
+}
+
+/**
+ * Checks and normalizes the entries of one `dict/<lang>/rows.json` and
+ * throws on the first problem, naming the file and the entry. The build and
+ * the tests share it.
+ *
+ * - Fields: `en`, the language code and an optional `note`.
+ * - Slot texts of `en` are normalized like keys (`normalize`, by default
+ *   trimmed with inner whitespace collapsed); the build passes its own,
+ *   which also decodes HTML entities. The translation is trimmed and
+ *   decoded (`clean`); its spaces at slot boundaries are kept.
+ * - Every entry compiles (`compileRowEntry`): markers, placeholders, plural
+ *   forms.
+ * - An empty translation fails: a row that stays English has no entry.
+ * - The same English twice fails.
+ */
+export interface ParseRowsOptions {
+  /** The language code: the field of the translation. */
+  readonly lang: string;
+  /** The file, for the messages. */
+  readonly source: string;
+  readonly normalize?: (value: string) => string;
+  readonly clean?: (value: string) => string;
+}
+
+export function parseRowEntries(
+  parsed: unknown,
+  { lang, source, normalize = normalizeKey, clean = (value) => value.trim() }: ParseRowsOptions,
+): RowEntry[] {
+  if (!Array.isArray(parsed)) throw new Error(`${source}: expected a JSON array`);
+  const allowed = new Set(["en", lang, "note"]);
+  const seen = new Set<string>();
+  return parsed.map((raw: unknown, index) => {
+    const where = `${source}[${index}]`;
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      throw new Error(`${where}: expected an object`);
+    }
+    const item = raw as Record<string, unknown>;
+    for (const field of Object.keys(item)) {
+      if (!allowed.has(field)) throw new Error(`${where}: unknown field "${field}" (fields: en, ${lang}, note)`);
+    }
+    if (typeof item.en !== "string" || typeof item[lang] !== "string") {
+      throw new Error(`${where}: needs string fields "en" and "${lang}"`);
+    }
+    if (item.note !== undefined && typeof item.note !== "string") {
+      throw new Error(`${where}: "note" must be a string`);
+    }
+    const en = item.en
+      .split("|")
+      .map((alternative) => {
+        const slots = splitMarkers(alternative);
+        if (slots === null) return alternative;
+        return slots.map((slot) => `${markerOf(slot.kind, slot.letter)}${normalize(slot.raw)}`).join("");
+      })
+      .join("|");
+    const text = clean(item[lang] as string);
+    if (text.length === 0) {
+      throw new Error(`${where}: no translation; a row that stays English needs no entry`);
+    }
+    const note = typeof item.note === "string" ? item.note.trim() : "";
+    const entry: RowEntry = { en, text, ...(note.length > 0 ? { note } : {}) };
+    compileRowEntry(lang, entry, where);
+    if (seen.has(en)) throw new Error(`${where}: the same "en" is listed twice`);
+    seen.add(en);
+    return entry;
+  });
+}
+
+/**
+ * The English slot texts of an entry without placeholders, in order: what
+ * the build checks against the string snapshot, and what a reviewer reads.
+ */
+export function literalsOf(entry: RowEntry): string[] {
+  const literals: string[] = [];
+  for (const alternative of entry.en.split("|")) {
+    for (const slot of splitMarkers(alternative) ?? []) {
+      const text = normalizeKey(slot.raw);
+      if (slot.kind === "NODE" && placeholdersOf(text).length === 0 && !literals.includes(text)) {
+        literals.push(text);
+      }
+    }
+  }
+  return literals;
+}
+
+/**
+ * A marker string for people: slot texts joined with " │ ", a fixed slot as
+ * "[…]". For the review sheets.
+ */
+export function describeSlots(value: string): string {
+  const slots = splitMarkers(value);
+  if (slots === null) return value;
+  return slots.map((slot) => (slot.kind === "FIXED" ? "[…]" : slot.raw.trim() || "∅")).join(" │ ");
+}

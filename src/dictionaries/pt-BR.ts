@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/pt-BR/src/*.json + dict/pt-BR/core.json
  * + dict/pt-BR/patterns.json + dict/pt-BR/context.json
- * + dict/pt-BR/titles.json, build: npm run dict
+ * + dict/pt-BR/titles.json + dict/pt-BR/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2269,6 +2270,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission limit": "Limite de permissão",
   "Permission mode": "Modo de permissão",
   "Permission request": "Pedido de permissão",
+  "Permission: Network access": "Permissão: acesso à rede",
   "Permissions": "Permissões",
   "Personal": "Pessoal",
   "Personal workspace": "Espaço pessoal",
@@ -3896,6 +3898,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "Abrir espaço de trabalho em {name}" },
   { en: "Ran {n} tool|Ran {n} tools", text: "{n} ferramenta executada|{n} ferramentas executadas" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "Recolher {n} conversa filha|Recolher {n} conversas filhas" },
+  { en: "Allow network connection to {name}?", text: "Permitir conexão de rede com {name}?" },
+  { en: "Tool: {name}", text: "Ferramenta: {name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "Permissão: ler {n} caminho|Permissão: ler {n} caminhos|Permissão: ler {n} caminhos" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "Permissão: gravar {n} caminho|Permissão: gravar {n} caminhos|Permissão: gravar {n} caminhos" },
+  { en: "Today, {n}:{n2}", text: "Hoje, {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "Hoje, {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "Hoje, {n}:{n2} PM" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -3915,4 +3924,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · Automações", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · Automações", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "Armazenamento e retenção", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__Aguardando aprovação __BB_NODE_B__para executar __BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Aguardando aprovação __BB_NODE_B__para usar __BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Aguardando permissão __BB_NODE_B__para usar __BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Entregando permissão __BB_NODE_B__para usar __BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__Aguardando aprovação para editar __BB_NODE_B__arquivos", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__Foram listados __BB_NODE_B__os arquivos em {name}", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__Listando __BB_NODE_B__arquivos em {name}", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__Sua __BB_NODE_B__{n} conversa filha __BB_NODE_C__também será excluída.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão excluídas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão excluídas.", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__Sua __BB_NODE_B__{n} conversa filha __BB_NODE_C__também será excluída.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão excluídas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão excluídas.", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__Sua __BB_NODE_B__{n} conversa filha __BB_NODE_C__também será arquivada. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão arquivadas. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão arquivadas. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__Sua __BB_NODE_B__{n} conversa filha __BB_NODE_C__também será arquivada. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão arquivadas. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.|__BB_NODE_A__Suas __BB_NODE_B__{n} conversas filhas __BB_NODE_C__também serão arquivadas. As conversas arquivadas continuam disponíveis e podem ser desarquivadas.", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} comando|__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} comandos", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} alteração de arquivo|__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} alterações de arquivos", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} ferramenta|__BB_NODE_A__Aguardando __BB_NODE_B__aprovação para {n} ferramentas", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

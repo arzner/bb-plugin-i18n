@@ -45,5 +45,12 @@
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "pt-BR": "Usar a branch padrão do repositório. {n} worktree pronto, então a conversa começa na hora.|Usar a branch padrão do repositório. {n} worktrees prontos, então a conversa começa na hora." },
   { "en": "Open workspace in {name}", "pt-BR": "Abrir espaço de trabalho em {name}" },
   { "en": "Ran {n} tool|Ran {n} tools", "pt-BR": "{n} ferramenta executada|{n} ferramentas executadas" },
-  { "en": "Collapse {n} child thread|Collapse {n} child threads", "pt-BR": "Recolher {n} conversa filha|Recolher {n} conversas filhas" }
+  { "en": "Collapse {n} child thread|Collapse {n} child threads", "pt-BR": "Recolher {n} conversa filha|Recolher {n} conversas filhas" },
+  { "en": "Allow network connection to {name}?", "pt-BR": "Permitir conexão de rede com {name}?" },
+  { "en": "Tool: {name}", "pt-BR": "Ferramenta: {name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "pt-BR": "Permissão: ler {n} caminho|Permissão: ler {n} caminhos|Permissão: ler {n} caminhos" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "pt-BR": "Permissão: gravar {n} caminho|Permissão: gravar {n} caminhos|Permissão: gravar {n} caminhos" },
+  { "en": "Today, {n}:{n2}", "pt-BR": "Hoje, {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "pt-BR": "Hoje, {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "pt-BR": "Hoje, {n}:{n2} PM" }
 ]

@@ -321,6 +321,22 @@ format is described in the README ("Templates with numbers and names").
 5. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it («En {name}», «bb actualizado a {name}»).
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/es/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Connector words:** "to run" → «para ejecutar», "to use" → «para usar»:
+   «Esperando aprobación para ejecutar ls -la».
+2. **Listing:** «Se listaron los archivos de {name}» (done), «Listando
+   archivos de {name}» (in progress).
+3. **Child threads:** «Su / Sus {n} hilo(s) hijo también se eliminará(n)»;
+   "Its" and "Their" are both «Su / Sus», agreeing with the child threads.
+4. **Group headers:** «Esperando aprobación para {n} comando(s)», also
+   «cambio(s) de archivo(s)» and «herramienta(s)».
+
 ## Decisions
 
 1. thread: **hilo**, the word Spanish chat and mail apps use for a thread of

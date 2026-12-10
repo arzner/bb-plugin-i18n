@@ -4,50 +4,60 @@
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 import de, {
   context as deContext,
   patterns as dePatterns,
+  rows as deRows,
   titles as deTitles,
 } from "./de.js";
 import es, {
   context as esContext,
   patterns as esPatterns,
+  rows as esRows,
   titles as esTitles,
 } from "./es.js";
 import ja, {
   context as jaContext,
   patterns as jaPatterns,
+  rows as jaRows,
   titles as jaTitles,
 } from "./ja.js";
 import ko, {
   context as koContext,
   patterns as koPatterns,
+  rows as koRows,
   titles as koTitles,
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
   patterns as ptBRPatterns,
+  rows as ptBRRows,
   titles as ptBRTitles,
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
   patterns as ruPatterns,
+  rows as ruRows,
   titles as ruTitles,
 } from "./ru.js";
 import uk, {
   context as ukContext,
   patterns as ukPatterns,
+  rows as ukRows,
   titles as ukTitles,
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
   patterns as zhCNPatterns,
+  rows as zhCNRows,
   titles as zhCNTitles,
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
   patterns as zhTWPatterns,
+  rows as zhTWRows,
   titles as zhTWTitles,
 } from "./zh-TW.js";
 
@@ -110,14 +120,30 @@ export const TITLES: Readonly<Record<DictionaryLocale, readonly TitleEntry[]>> =
   "zh-TW": zhTWTitles,
 };
 
+/**
+ * Sentences bb builds from several text nodes, translated as one unit, per
+ * language (dict/<lang>/rows.json; empty without one).
+ */
+export const ROWS: Readonly<Record<DictionaryLocale, readonly RowEntry[]>> = {
+  de: deRows,
+  es: esRows,
+  ja: jaRows,
+  ko: koRows,
+  "pt-BR": ptBRRows,
+  ru: ruRows,
+  uk: ukRows,
+  "zh-CN": zhCNRows,
+  "zh-TW": zhTWRows,
+};
+
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 5531,
-  es: 3841,
-  ja: 3882,
-  ko: 3882,
-  "pt-BR": 3834,
-  ru: 5658,
-  uk: 3880,
-  "zh-CN": 5590,
-  "zh-TW": 3882,
+  de: 5532,
+  es: 3842,
+  ja: 3883,
+  ko: 3883,
+  "pt-BR": 3835,
+  ru: 5659,
+  uk: 3881,
+  "zh-CN": 5591,
+  "zh-TW": 3883,
 };

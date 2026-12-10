@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/ja/src/*.json + dict/ja/core.json
  * + dict/ja/patterns.json + dict/ja/context.json
- * + dict/ja/titles.json, build: npm run dict
+ * + dict/ja/titles.json + dict/ja/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2302,6 +2303,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission limit": "権限の上限",
   "Permission mode": "権限モード",
   "Permission request": "権限のリクエスト",
+  "Permission: Network access": "権限：ネットワークアクセス",
   "Permissions": "権限",
   "Personal": "個人",
   "Personal workspace": "個人ワークスペース",
@@ -3942,6 +3944,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "::{name} directives", text: "::{name} ディレクティブ" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "リポジトリのデフォルトブランチを使います。準備済みワークツリーが{n}件あるので、スレッドはすぐに開始します。" },
   { en: "Open workspace in {name}", text: "{name} でワークスペースを開く" },
+  { en: "Allow network connection to {name}?", text: "{name} へのネットワーク接続を許可しますか？" },
+  { en: "Tool: {name}", text: "ツール：{name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "権限：{n}件のパスの読み取り" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "権限：{n}件のパスへの書き込み" },
+  { en: "Today, {n}:{n2}", text: "今日 {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "今日 {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "今日 {n}:{n2} PM" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -3962,4 +3971,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · オートメーション", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · オートメーション", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "ストレージと保持", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__実行の承認を__BB_NODE_B__待っています：__BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__使用の承認を__BB_NODE_B__待っています：__BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__使用の権限を__BB_NODE_B__待っています：__BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__使用の権限を__BB_NODE_B__送信中：__BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__編集の承認を待っています：__BB_NODE_B__ファイル", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__ファイル一覧を取得しました：__BB_NODE_B__{name}", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__ファイル一覧を取得中：__BB_NODE_B__{name}", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__このスレッドの__BB_NODE_B__{n}件の子スレッド__BB_NODE_C__も削除されます。", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__これらのスレッドの__BB_NODE_B__{n}件の子スレッド__BB_NODE_C__も削除されます。", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__このスレッドの__BB_NODE_B__{n}件の子スレッド__BB_NODE_C__もアーカイブされます。アーカイブ済みのスレッドは引き続き利用でき、アーカイブを解除できます。", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__これらのスレッドの__BB_NODE_B__{n}件の子スレッド__BB_NODE_C__もアーカイブされます。アーカイブ済みのスレッドは引き続き利用でき、アーカイブを解除できます。", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__承認を待っています：__BB_NODE_B__{n}件のコマンド", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__承認を待っています：__BB_NODE_B__{n}件のファイル変更", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__承認を待っています：__BB_NODE_B__{n}個のツール", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

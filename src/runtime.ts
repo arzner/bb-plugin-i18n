@@ -11,6 +11,7 @@ import {
   contextFor,
   dictionaryFor as engineDictionaryFor,
   patternsFor,
+  rowsFor,
   settingsSearchIndexFor,
   titlesFor,
 } from "./engine.js";
@@ -185,6 +186,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       templates: patternsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
       titles: titlesFor(locale, overridesFor(userDictionary.overrides, locale)),
+      rows: rowsFor(locale, overridesFor(userDictionary.overrides, locale)),
       pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
       collectMissing: collecting,
       onMissing: (keys) => {

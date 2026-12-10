@@ -355,6 +355,7 @@
 | Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 权限模式：替我批准 - 同样的工作区沙箱，请求会被自动审核。高风险操作仍可能交由你决定。 |  | `src/bb-0.51-03.json` |
 | Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | 权限模式：完全访问 - 无沙箱、无需批准 — 智能体可以在你的机器上运行任何内容。 |  | `src/bb-0.51-03.json` |
 | Permission request | 权限请求 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Permission: Network access | 权限：网络访问 |  | `core.json` |
 | Permissions | 权限 | plugin tasks (text, label) | `src/bb-0.51-11.json` |
 | Personal | 个人 | plugin docs (placeholder) | `src/bb-0.51-08.json` |
 | Personal workspace | 个人工作区 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
@@ -1005,6 +1006,5 @@
 | Resume | 恢复 | MachineRenameDialog, thread-detail (text, label) | `src/bb-0.51-07.json` |
 | Resume automation | 恢复自动化 |  | `src/bb-0.51-04.json` |
 | Resume company logos | 恢复公司 Logo 动画 |  | `src/bb-0.51-04.json` |
-| Resume interrupted threads after a restart | 重启后恢复被中断的对话 | SettingsView (aria-label, label) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
