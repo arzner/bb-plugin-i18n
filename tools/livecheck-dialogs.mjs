@@ -11,10 +11,13 @@
  * reported apart (`dialogs` in report.json). Every dialog is closed without
  * changing anything: Cancel, Escape, or the editor's "Keep disk version".
  *
- * The in-page functions below (`markByLabel`, `markShown`, `markEditorPrompt`,
- * `markRequestCard`) run in Chrome through `page.evaluate`; they use nothing
- * outside their arguments, so the unit tests run the same source in jsdom.
+ * The in-page functions below (`markByLabel`, `markShown`, `markSeen`,
+ * `markEditorPrompt`, `markRequestCard`) run in Chrome through
+ * `page.evaluate`; they use nothing but their arguments and the page's
+ * globals, so the unit tests run the same source in jsdom.
  */
+
+import { LAYOUTS } from "./livecheck-screens.mjs";
 
 /** Dialog screens of one language, in the order they are opened. */
 export const DIALOG_SCREENS = Object.freeze([
@@ -32,8 +35,8 @@ export const DIALOG_SCREENS = Object.freeze([
   "dialog-question",
 ]);
 
-/** Desktop window of the dialogs: the "full" layout of tools/livecheck-screens.mjs. */
-export const DIALOG_VIEWPORT = Object.freeze({ width: 1500, height: 1000 });
+/** Desktop window of the dialogs: the one of the "full" layout of the screens. */
+export const DIALOG_VIEWPORT = LAYOUTS.find(({ kind }) => kind === "full").viewport;
 
 /**
  * Threads for the delete and archive dialogs: two parents with one child
