@@ -97,6 +97,12 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   compare `document.title` and the address with the table; update the
   entries of every language and the table. The live check does not read the
   title.
+- A sentence that bb renders as several pieces and that reads half English
+  in the live check ("Waiting for approval" + "to run" + a command): add a
+  row entry to `dict/<lang>/rows.json` of every language (README, "Sentences
+  split into pieces"). `npm run dict` warns when a capitalized piece of a
+  row entry is no longer among bb's strings; a changed row needs the new
+  English in every language.
 
 Then:
 

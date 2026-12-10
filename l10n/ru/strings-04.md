@@ -536,6 +536,7 @@
 | Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Режим доступа: одобряй за меня — та же песочница рабочей области, запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. |  | `src/wave5.json` |
 | Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | Режим доступа: полный доступ — без песочницы и подтверждений, агент может запустить на твоей машине что угодно. |  | `core.json` |
 | Permission request | Запрос доступа | thread-detail (text) | `src/wave2-10.json` |
+| Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 | Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
 | Personal | Личное | plugin docs (placeholder) | `src/bb-0.50-plugins.json` |
@@ -1005,6 +1006,5 @@
 | Release details are unavailable. You can still download the APK. | Подробности релиза недоступны. APK всё равно можно скачать. | SettingsView (text) | `src/bb-0.50.json` |
 | Release idle agent sessions | Освобождать простаивающие сессии агентов | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 | Release notes | Примечания к релизу | ToolsView (label) | `src/batch4.json` |
-| Release readiness | Готовность к релизу |  | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

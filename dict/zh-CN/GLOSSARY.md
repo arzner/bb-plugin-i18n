@@ -272,6 +272,24 @@ format is described in the README ("Templates with numbers and names").
 4. **`{name}` is someone's data** (a machine, a version): build the phrase
    around it with spaces against Latin text ("在 {name} 上").
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/zh-CN/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **Han pieces are glued:** no whitespace before a marker between two Han
+   pieces, so the space bb puts there is removed; a space stays only before
+   a Latin value or a number: 正在等待批准以运行 ls -la,
+   该对话的 3 个子对话也将被删除。
+2. **Connector words:** "to run" → 以运行, "to use" → 以使用, "to edit
+   files" → 以编辑文件.
+3. **Listing:** 已列出 {name} 中的文件 (done), 正在列出 {name} 中的文件
+   (in progress): the folder moves into the middle.
+4. **Group headers:** 正在等待批准：{n} 条命令 (also 项文件更改, 个工具), "label:
+   value" with a full-width colon and no space after it.
+
 ## Decisions
 
 1. thread: **对话**. Not kept in English (unlike the prior community package

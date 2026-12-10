@@ -38,5 +38,9 @@
   {
     "en": "Delete thread",
     "zh-TW": "刪除對話"
+  },
+  {
+    "en": "Permission: Network access",
+    "zh-TW": "權限：網路存取"
   }
 ]

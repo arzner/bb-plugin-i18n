@@ -108,9 +108,11 @@ reload.
 
 Labels that bb builds from a number or a name ("3 projects", "On studio-mac")
 are covered by [templates](#templates-with-numbers-and-names). Exact keys match
-at any length, so long settings descriptions are translated too. The [window
-title](#window-title) of bb's own screens is translated as well; a thread's
-title never is.
+at any length, so long settings descriptions are translated too. A sentence
+that bb renders as several pieces ("Waiting for approval" + "to run" + a
+command) is translated as [one unit](#sentences-split-into-pieces). The
+[window title](#window-title) of bb's own screens is translated as well; a
+thread's title never is.
 
 Two consequences worth knowing:
 
@@ -611,6 +613,84 @@ The condition is checked when the label is rendered or moved: an aria-label
 or a sibling that bb adds or changes later around a label that stays in
 place does not translate the label again.
 
+### Sentences split into pieces
+
+Some sentences bb renders as several text nodes: a timeline row is
+"Waiting for approval" + "to run" + `ls -la` in three spans, the delete
+dialog says "Its" + **3 child threads** + "will be deleted too." Translated
+piece by piece they read half English («Ожидание одобрения to run ls»), and
+the English word order rarely fits. The optional `dict/<lang>/rows.json`
+translates such a row as one unit:
+
+```json
+[
+  { "en": "__BB_NODE_A__Waiting for approval __BB_NODE_B__to run __BB_FIXED_C__",
+    "de": "__BB_NODE_A__Warte auf Freigabe __BB_NODE_B__zum Ausführen von __BB_FIXED_C__",
+    "note": "timeline: a command waiting for approval" },
+  { "en": "__BB_NODE_A__Its __BB_NODE_B__{n} child thread __BB_NODE_C__will be deleted too.|__BB_NODE_A__Its __BB_NODE_B__{n} child threads __BB_NODE_C__will be deleted too.",
+    "zh-CN": "__BB_NODE_A__该对话的 __BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被删除。" }
+]
+```
+
+- A marker stands for one text node of the row, in the order bb renders
+  them, and opens a slot that runs up to the next marker. Letters go A, B,
+  C, …; whitespace-only nodes between pieces are not pieces.
+- `__BB_NODE_X__text`: a piece bb writes. Its English must read `text`
+  (whole, after the same normalization as a key; `{n}` and `{name}` as in
+  [templates](#templates-with-numbers-and-names)); it then shows slot X of
+  the translation. Words move between slots to fit the language's word
+  order (Japanese «実行の承認を» + «待っています：» + command). A slot may
+  be empty, but an empty piece still takes room where bb spaces its pieces
+  with CSS, so entries avoid it.
+- `__BB_FIXED_X__`: a value (a command, a tool, a path). It matches any text
+  and keeps it unchanged; the slot is empty in `en` and in the translation.
+- Spaces: where the translation has no whitespace right before a marker
+  (`正在等待批准__BB_NODE_B__以运行`), the whitespace-only nodes bb put
+  between the two pieces are emptied; where it has, they stay. A space is
+  never added. bb's one-line timeline rows space their pieces with CSS (a
+  4 px flex gap) and ignore those nodes; there a glued boundary keeps the
+  small gap, and it reads glued where the row wraps and in dialogs.
+- `|` in `en` separates spellings, `|` in the translation separates plural
+  forms in CLDR order, chosen by the last `{n}` of the English, as for
+  templates.
+- `note` says where the entry is meant for; the review sheet shows it.
+
+Safety rules, checked by `npm run dict`, the dictionary tests and again when
+the plugin loads (an invalid entry is dropped, the row stays English):
+
+- The translation has the same markers as `en`, each exactly once, in the
+  same order and of the same kind, nothing before the first one, and its
+  fixed slots stay empty. A translation can only fill the text nodes bb
+  rendered: it never adds, removes, moves or re-parents a node, never
+  writes markup, and a marker never reaches the screen (a slot containing
+  `__BB` is rejected).
+- A row needs two slots or more and one literal English piece; placeholders
+  must exist in `en`, unknown fields, duplicates and empty translations
+  fail.
+- A row is matched on consecutive pieces of one small element: the
+  piece's own element or one of the two above it, the smallest that holds
+  the whole row. An element with more than 16 pieces or 64 text nodes (a
+  list, a whole page) is not searched. The most specific entry wins over a shorter one and over the
+  exact keys of the pieces; a piece already in another translated row is
+  never taken. A piece in a [protected area](#what-is-never-translated), under
+  `translate="no"` or a plugin name can only be a fixed slot: user content
+  is never rewritten. A fixed piece the plugin had already translated
+  alone gets its English back.
+- When bb changes a piece of a translated row (the row turns into "Running
+  ls"), the row dissolves: its pieces get their English back and are
+  translated again, alone or as another row. Each piece keeps the English
+  bb last wrote, so turning translation off restores exactly that.
+- A user translation of a literal piece ([your own
+  translations](#your-own-translations)) drops the rows that contain it, so
+  the user's wording wins.
+
+Times are not part of a row: bb writes them with the browser's locale
+(`toLocaleTimeString`), which already matches the language when the switch
+is on "auto". Templates translate only the word around them ("Today,
+8:40 PM" → «Сегодня, 8:40 PM», «今天 20:40» in a Chinese browser), the same
+way as the relative times of `patterns.json` keep bb's numbers. Reformatting
+the time would disagree with every other date bb shows.
+
 ### Reviewing a translation
 
 A native speaker reviews a language from its review sheet in
@@ -622,8 +702,9 @@ A native speaker reviews a language from its review sheet in
 [繁體中文](l10n/zh-TW/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, the
-templates with their plural forms, and the context-dependent translations
-with the place each applies to. No JSON to read. Corrections go into the
+templates with their plural forms, the context-dependent translations
+with the place each applies to, the sentences translated as one unit piece
+by piece, and the window titles with their screens. No JSON to read. Corrections go into the
 language's native review issue (Simplified Chinese:
 [#34](https://github.com/arzner/bb-plugin-i18n/issues/34), Japanese:
 [#77](https://github.com/arzner/bb-plugin-i18n/issues/77), Ukrainian:
@@ -660,6 +741,10 @@ item is done in that pull request unless it says otherwise.
      [context entries](#context-dependent-translations) of the other
      languages that the new language needs too, where its glossary settles
      the wording.
+   - `dict/<code>/rows.json` (optional): the
+     [row entries](#sentences-split-into-pieces) of the other languages, in
+     the new language's word order; an entry the language cannot fill
+     confidently stays out, and its row stays English.
    - `dict/<code>/titles.json` (optional): the [window titles](#window-title)
      of the other languages, in the words the dictionary uses for the same
      labels. A title equal to its English is left out.
@@ -872,7 +957,8 @@ a notification; a disabled companion automation
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/patterns.ts` compiles templates, `src/context.ts` checks and matches
-context entries, `src/titles.ts` checks and matches window title entries,
+context entries, `src/rows.ts` checks, decodes and matches row entries,
+`src/titles.ts` checks and matches window title entries,
 `src/title-translator.ts` watches and restores the window title, `src/plugin-names.ts` holds the list of third-party plugin
 names the server sends and the window reads, `src/plugin-catalog.ts` reads
 and refreshes it on the server, `src/settings-search.ts` is the reverse index
@@ -886,11 +972,20 @@ section.
 ## Known limitations
 
 - A sentence split by a link or inline code into several text nodes can only
-  be translated piece by piece. Such pieces are listed in `dict/exclude.json`
-  and stay English as a whole, on purpose.
+  be translated piece by piece, unless `rows.json` has an
+  [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
+  `dict/exclude.json` and stay English as a whole, on purpose.
 - Labels built from a template are only translated when `patterns.json` has
   that template. Labels split across several text nodes (a count in one
-  `<span>`, the noun in the next) cannot be matched as a whole.
+  `<span>`, the noun in the next) are translated as a whole only where
+  `rows.json` has an entry for them.
+- A [row entry](#sentences-split-into-pieces) can only fill the pieces bb
+  rendered: it cannot add a space (a slot boundary without one in bb stays
+  glued) and cannot remove the CSS gap between the pieces of a one-line
+  timeline row (Chinese and Japanese rows show a 4 px gap there). A fixed
+  piece that bb adds after the row was translated is not checked again. The
+  hover hint (`title`) of a timeline row is bb's whole English sentence in
+  one string; rows do not translate it.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

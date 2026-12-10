@@ -43,5 +43,12 @@
   { "en": "Restart into bb {name} now", "zh-CN": "立即重启到 bb {name}" },
   { "en": "::{name} directives", "zh-CN": "::{name} 指令块" },
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "zh-CN": "使用仓库的默认分支。{n} 个预热工作树已就绪，对话会立即开始。" },
-  { "en": "Open workspace in {name}", "zh-CN": "在 {name} 中打开工作区" }
+  { "en": "Open workspace in {name}", "zh-CN": "在 {name} 中打开工作区" },
+  { "en": "Allow network connection to {name}?", "zh-CN": "允许与 {name} 建立网络连接？" },
+  { "en": "Tool: {name}", "zh-CN": "工具：{name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "zh-CN": "权限：读取 {n} 个路径" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "zh-CN": "权限：写入 {n} 个路径" },
+  { "en": "Today, {n}:{n2}", "zh-CN": "今天 {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "zh-CN": "今天 {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "zh-CN": "今天 {n}:{n2} PM" }
 ]

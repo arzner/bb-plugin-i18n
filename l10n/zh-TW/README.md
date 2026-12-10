@@ -50,13 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3882 |
+| translated | 3883 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 47 |
+| templates | 56 |
 | context-dependent translations | 1 |
+| sentences translated as one unit | 14 |
 | window titles | 15 |
 
 ## Strings
@@ -67,8 +68,8 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
 | [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send voice input |
-| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+| [3](strings-03.md) | New branch prefix | Send to main thread |
+| [4](strings-04.md) | Send voice input | → rendering first cut |
 
 ## Templates
 
@@ -126,6 +127,15 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Open workspace in `{name}` | 在 `{name}` 中開啟工作區 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 已執行 `{n}` 個工具 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 收合 `{n}` 個子對話 |
+| Allow network connection to `{name}`? | 允許與 `{name}` 建立網路連線？ |
+| Tool: `{name}` | 工具：`{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 權限：讀取 `{n}` 個路徑 |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 權限：寫入 `{n}` 個路徑 |
+| Today, `{n}`:`{n2}` | 今天 `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | 今天 `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | 今天 `{n}`:`{n2}` PM |
+| Today, 上午`{n}`:`{n2}` | 今天 上午`{n}`:`{n2}` |
+| Today, 下午`{n}`:`{n2}` | 今天 下午`{n}`:`{n2}` |
 
 ## Context-dependent translations
 
@@ -138,6 +148,32 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | 新訊息 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (新) |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/zh-TW/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | 正在等待核准 │ 以執行 │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | 正在等待核准 │ 以使用 │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | 正在等待權限 │ 以使用 │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | 正在送達權限 │ 以使用 │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | 正在等待核准 │ 以編輯檔案 | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | 已列出 │ `{name}` 中的檔案 | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | 正在列出 │ `{name}` 中的檔案 | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | 該對話的 │ `{n}` 個子對話 │ 也將被刪除。 | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | 這些對話的 │ `{n}` 個子對話 │ 也將被刪除。 | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | 該對話的 │ `{n}` 個子對話 │ 也將被封存。已封存的對話仍可存取，也可以取消封存。 | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | 這些對話的 │ `{n}` 個子對話 │ 也將被封存。已封存的對話仍可存取，也可以取消封存。 | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | 正在等待核准： │ `{n}` 個命令 | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | 正在等待核准： │ `{n}` 項檔案變更 | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | 正在等待核准： │ `{n}` 個工具 | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

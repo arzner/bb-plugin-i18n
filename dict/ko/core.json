@@ -38,5 +38,9 @@
   {
     "en": "Delete thread",
     "ko": "스레드 삭제"
+  },
+  {
+    "en": "Permission: Network access",
+    "ko": "권한: 네트워크 액세스"
   }
 ]

@@ -400,6 +400,7 @@
 | Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Berechtigungsmodus: Für mich freigeben – dieselbe Sandbox des Arbeitsbereichs, Anfragen werden automatisch geprüft. Riskante Aktionen können trotzdem bei dir landen. |  | `src/bb-0.50-11.json` |
 | Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | Berechtigungsmodus: Vollzugriff – keine Sandbox und keine Freigaben; der Agent kann auf deinem Rechner alles ausführen. |  | `src/bb-0.50-11.json` |
 | Permission request | Berechtigungsanfrage | thread-detail (text) | `src/bb-0.50-23.json` |
+| Permission: Network access | Berechtigung: Netzwerkzugriff |  | `core.json` |
 | Permissions | Berechtigungen | plugin tasks (text, label) | `src/bb-0.50-34.json` |
 | Personal | Persönlich | plugin docs (placeholder) | `src/bb-0.50-28.json` |
 | Personal workspace | Persönlicher Arbeitsbereich | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
@@ -1005,6 +1006,5 @@
 | Reset shortcut for Open server settings | Tastenkürzel für „Servereinstellungen öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Open settings | Tastenkürzel für „Einstellungen öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
 | Reset shortcut for Open terminal | Tastenkürzel für „Terminal öffnen“ zurücksetzen |  | `src/bb-0.50-12.json` |
-| Reset shortcut for Previous thread | Tastenkürzel für „Vorheriger Thread“ zurücksetzen |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

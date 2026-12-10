@@ -43,5 +43,12 @@
   { "en": "Restart into bb {name} now", "ru": "Перезапустить bb {name} сейчас" },
   { "en": "::{name} directives", "ru": "Директивы ::{name}" },
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "ru": "Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: {n}, тред стартует сразу." },
-  { "en": "Open workspace in {name}", "ru": "Открыть рабочую область в {name}" }
+  { "en": "Open workspace in {name}", "ru": "Открыть рабочую область в {name}" },
+  { "en": "Allow network connection to {name}?", "ru": "Разрешить сетевое подключение к {name}?" },
+  { "en": "Tool: {name}", "ru": "Инструмент: {name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "ru": "Разрешение: чтение {n} пути|Разрешение: чтение {n} путей|Разрешение: чтение {n} путей" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "ru": "Разрешение: запись {n} пути|Разрешение: запись {n} путей|Разрешение: запись {n} путей" },
+  { "en": "Today, {n}:{n2}", "ru": "Сегодня, {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "ru": "Сегодня, {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "ru": "Сегодня, {n}:{n2} PM" }
 ]

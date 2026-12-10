@@ -2,11 +2,12 @@
  * GENERATED FILE, do not edit by hand.
  * Source: dict/ru/src/*.json + dict/ru/core.json
  * + dict/ru/patterns.json + dict/ru/context.json
- * + dict/ru/titles.json, build: npm run dict
+ * + dict/ru/titles.json + dict/ru/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3282,6 +3283,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.": "Режим доступа: одобряй за меня — та же песочница рабочей области, запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе.",
   "Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine.": "Режим доступа: полный доступ — без песочницы и подтверждений, агент может запустить на твоей машине что угодно.",
   "Permission request": "Запрос доступа",
+  "Permission: Network access": "Разрешение: доступ к сети",
   "Permissions": "Разрешения",
   "Personal": "Личное",
   "Personal workspace": "Личное рабочее пространство",
@@ -5718,6 +5720,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "::{name} directives", text: "Директивы ::{name}" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: {n}, тред стартует сразу." },
   { en: "Open workspace in {name}", text: "Открыть рабочую область в {name}" },
+  { en: "Allow network connection to {name}?", text: "Разрешить сетевое подключение к {name}?" },
+  { en: "Tool: {name}", text: "Инструмент: {name}" },
+  { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "Разрешение: чтение {n} пути|Разрешение: чтение {n} путей|Разрешение: чтение {n} путей" },
+  { en: "Permission: Write {n} path|Permission: Write {n} paths", text: "Разрешение: запись {n} пути|Разрешение: запись {n} путей|Разрешение: запись {n} путей" },
+  { en: "Today, {n}:{n2}", text: "Сегодня, {n}:{n2}" },
+  { en: "Today, {n}:{n2} AM", text: "Сегодня, {n}:{n2} AM" },
+  { en: "Today, {n}:{n2} PM", text: "Сегодня, {n}:{n2} PM" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -5741,4 +5750,21 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Automations", text: "{name} · Автоматизации", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "{name} · Automations", text: "{name} · Автоматизации", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "Хранилище и сроки хранения", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];
+
+export const rows: readonly RowEntry[] = [
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__", text: "__BB_NODE_A__Ожидание одобрения __BB_NODE_B__на запуск __BB_FIXED_C__", note: "timeline: a command waiting for approval; the command follows and stays as it is" },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Ожидание одобрения __BB_NODE_B__на использование __BB_FIXED_C__", note: "timeline: a tool call waiting for approval; the tool or its summary follows" },
+  { en: "__BB_NODE_A__Waiting for permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Ожидание разрешения __BB_NODE_B__на использование __BB_FIXED_C__", note: "timeline: a permission request; the tool name follows" },
+  { en: "__BB_NODE_A__Delivering permission__BB_NODE_B__to use__BB_FIXED_C__", text: "__BB_NODE_A__Передача разрешения __BB_NODE_B__на использование __BB_FIXED_C__", note: "timeline: an answered permission request on its way to the agent" },
+  { en: "__BB_NODE_A__Waiting for approval to edit__BB_NODE_B__files", text: "__BB_NODE_A__Ожидание одобрения на изменение __BB_NODE_B__файлов", note: "timeline: file changes waiting for approval" },
+  { en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}", text: "__BB_NODE_A__Выведены __BB_NODE_B__файлы в {name}", note: "timeline: a finished file listing; {name} is the folder" },
+  { en: "__BB_NODE_A__Listing__BB_NODE_B__files in {name}", text: "__BB_NODE_A__Вывод __BB_NODE_B__файлов в {name}", note: "timeline: a file listing in progress; {name} is the folder" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__Его __BB_NODE_B__{n} дочерний тред __BB_NODE_C__тоже будет удален.|__BB_NODE_A__Его __BB_NODE_B__{n} дочерних треда __BB_NODE_C__тоже будут удалены.|__BB_NODE_A__Его __BB_NODE_B__{n} дочерних тредов __BB_NODE_C__тоже будут удалены.", note: "Delete thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.", text: "__BB_NODE_A__Их __BB_NODE_B__{n} дочерний тред __BB_NODE_C__тоже будет удален.|__BB_NODE_A__Их __BB_NODE_B__{n} дочерних треда __BB_NODE_C__тоже будут удалены.|__BB_NODE_A__Их __BB_NODE_B__{n} дочерних тредов __BB_NODE_C__тоже будут удалены.", note: "Delete N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__Его __BB_NODE_B__{n} дочерний тред __BB_NODE_C__тоже будет перенесен в архив. Архивные треды остаются доступными, и их можно вернуть из архива.|__BB_NODE_A__Его __BB_NODE_B__{n} дочерних треда __BB_NODE_C__тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.|__BB_NODE_A__Его __BB_NODE_B__{n} дочерних тредов __BB_NODE_C__тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.", note: "Archive thread? dialog, a thread with child threads" },
+  { en: "__BB_NODE_A__Their__BB_NODE_B__{n} child thread__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.|__BB_NODE_A__Their__BB_NODE_B__{n} child threads__BB_NODE_C__will be archived too. Archived threads stay available and can be unarchived.", text: "__BB_NODE_A__Их __BB_NODE_B__{n} дочерний тред __BB_NODE_C__тоже будет перенесен в архив. Архивные треды остаются доступными, и их можно вернуть из архива.|__BB_NODE_A__Их __BB_NODE_B__{n} дочерних треда __BB_NODE_C__тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.|__BB_NODE_A__Их __BB_NODE_B__{n} дочерних тредов __BB_NODE_C__тоже будут перенесены в архив. Архивные треды остаются доступными, и их можно вернуть из архива.", note: "Archive N threads? dialog, threads with child threads" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} command|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} commands", text: "__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} команда|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} команды|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} команд", note: "timeline: header of a group of commands waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file change|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} file changes", text: "__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} изменение в файлах|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} изменения в файлах|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} изменений в файлах", note: "timeline: header of a group of file changes waiting for approval" },
+  { en: "__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tool|__BB_NODE_A__Waiting__BB_NODE_B__for approval on {n} tools", text: "__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} инструмент|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} инструмента|__BB_NODE_A__Ожидание __BB_NODE_B__одобрения: {n} инструментов", note: "timeline: header of a group of tool calls waiting for approval" },
 ];

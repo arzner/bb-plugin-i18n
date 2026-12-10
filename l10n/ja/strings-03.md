@@ -376,6 +376,7 @@
 | Permission limit | 権限の上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-04.json` |
 | Permission mode | 権限モード | ProjectDetailSettingsView, plugin-frontend (label) | `src/bb-0.51-04.json` |
 | Permission request | 権限のリクエスト | thread-detail (text) | `src/bb-0.51-04.json` |
+| Permission: Network access | 権限：ネットワークアクセス |  | `core.json` |
 | Permissions | 権限 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Personal | 個人 | plugin docs (placeholder) | `src/bb-0.51-08.json` |
 | Personal workspace | 個人ワークスペース | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
@@ -1005,6 +1006,5 @@
 | Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
-| Send voice input | 音声入力を送信 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

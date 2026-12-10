@@ -1294,5 +1294,9 @@
   {
     "en": "Delete thread",
     "ru": "Удалить тред"
+  },
+  {
+    "en": "Permission: Network access",
+    "ru": "Разрешение: доступ к сети"
   }
 ]

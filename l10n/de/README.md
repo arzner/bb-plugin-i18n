@@ -45,12 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5531 |
+| translated | 5532 |
 | kept in English on purpose | 25 |
 | same as English | 126 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 45 |
+| templates | 51 |
+| sentences translated as one unit | 14 |
 | window titles | 12 |
 
 ## Strings
@@ -62,9 +63,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Confirm cleanup |
 | [2](strings-02.md) | Confirm delete | Folder name |
 | [3](strings-03.md) | Folder names can't contain slashes. | No review |
-| [4](strings-04.md) | No review ran | Reset shortcut for Previous thread |
-| [5](strings-05.md) | Reset shortcut for Quick open file | This document was moved or deleted. |
-| [6](strings-06.md) | This environment has been archived. | 🧠 Extended |
+| [4](strings-04.md) | No review ran | Reset shortcut for Open terminal |
+| [5](strings-05.md) | Reset shortcut for Previous thread | This document was moved or deleted elsew… |
+| [6](strings-06.md) | This document was moved or deleted. | 🧠 Extended |
 
 ## Templates
 
@@ -122,6 +123,38 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Direktiven ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Den Standard-Branch des Repositorys verwenden. Vorbereitete Worktrees: `{n}`, der Thread startet sofort. |
 | Open workspace in `{name}` | Arbeitsbereich in `{name}` öffnen |
+| Allow network connection to `{name}`? | Netzwerkverbindung zu `{name}` erlauben? |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1:** Berechtigung: `{n}` Pfad lesen<br>**0, 2, 3:** Berechtigung: `{n}` Pfade lesen |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1:** Berechtigung: `{n}` Pfad schreiben<br>**0, 2, 3:** Berechtigung: `{n}` Pfade schreiben |
+| Today, `{n}`:`{n2}` | Heute, `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | Heute, `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | Heute, `{n}`:`{n2}` PM |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/de/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | Warte auf Freigabe │ zum Ausführen von │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | Warte auf Freigabe │ zur Verwendung von │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | Warte auf Berechtigung │ zur Verwendung von │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | Übermittle Berechtigung │ zur Verwendung von │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | Warte auf Freigabe zum Bearbeiten │ von Dateien | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | Hat │ Dateien in `{name}` aufgelistet | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | Listet │ Dateien in `{name}` auf | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | **1:** Sein │ `{n}` Unter-Thread │ wird ebenfalls gelöscht.<br>**0, 2, 3:** Seine │ `{n}` Unter-Threads │ werden ebenfalls gelöscht. | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | **1:** Ihr │ `{n}` Unter-Thread │ wird ebenfalls gelöscht.<br>**0, 2, 3:** Ihre │ `{n}` Unter-Threads │ werden ebenfalls gelöscht. | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1:** Sein │ `{n}` Unter-Thread │ wird ebenfalls archiviert. Archivierte Threads bleiben verfügbar und lassen sich aus dem Archiv holen.<br>**0, 2, 3:** Seine │ `{n}` Unter-Threads │ werden ebenfalls archiviert. Archivierte Threads bleiben verfügbar und lassen sich aus dem Archiv holen. | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1:** Ihr │ `{n}` Unter-Thread │ wird ebenfalls archiviert. Archivierte Threads bleiben verfügbar und lassen sich aus dem Archiv holen.<br>**0, 2, 3:** Ihre │ `{n}` Unter-Threads │ werden ebenfalls archiviert. Archivierte Threads bleiben verfügbar und lassen sich aus dem Archiv holen. | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1:** Warte │ auf Freigabe für `{n}` Befehl<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Befehle | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1:** Warte │ auf Freigabe für `{n}` Dateiänderung<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Dateiänderungen | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1:** Warte │ auf Freigabe für `{n}` Tool<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Tools | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

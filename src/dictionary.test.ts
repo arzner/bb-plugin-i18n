@@ -376,3 +376,90 @@ describe("Japanese suffixes after a number in its own text node", () => {
     expect(translateValue(DICTIONARIES.ja, "% used")).toBe("%使用済み");
   });
 });
+
+describe("approval cards and times on thread screens (#14)", () => {
+  // Single text nodes: the card's title from the provider and bb's detail
+  // lines, and the time of a message. The time keeps bb's format (the
+  // browser's locale); only bb's English word around it is translated.
+  const expected: Record<string, Record<string, string>> = {
+    ru: {
+      "Allow network connection to example.com?": "Разрешить сетевое подключение к example.com?",
+      "Tool: SandboxNetworkAccess": "Инструмент: SandboxNetworkAccess",
+      "Permission: Network access": "Разрешение: доступ к сети",
+      "Permission: Read 2 paths": "Разрешение: чтение 2 путей",
+      "Today, 2:53 AM": "Сегодня, 2:53 AM",
+      "Today, 14:05": "Сегодня, 14:05",
+    },
+    de: {
+      "Allow network connection to example.com?": "Netzwerkverbindung zu example.com erlauben?",
+      "Permission: Network access": "Berechtigung: Netzwerkzugriff",
+      "Permission: Write 1 path": "Berechtigung: 1 Pfad schreiben",
+      "Today, 2:53 PM": "Heute, 2:53 PM",
+      "Today, 14:05": "Heute, 14:05",
+    },
+    "zh-CN": {
+      "Allow network connection to example.com?": "允许与 example.com 建立网络连接？",
+      "Tool: SandboxNetworkAccess": "工具：SandboxNetworkAccess",
+      "Permission: Network access": "权限：网络访问",
+      "Today, 2:53 AM": "今天 2:53 AM",
+      "Today, 14:05": "今天 14:05",
+    },
+    "zh-TW": {
+      "Allow network connection to example.com?": "允許與 example.com 建立網路連線？",
+      "Tool: SandboxNetworkAccess": "工具：SandboxNetworkAccess",
+      "Permission: Network access": "權限：網路存取",
+      "Today, 下午2:53": "今天 下午2:53",
+      "Today, 2:53 PM": "今天 2:53 PM",
+    },
+    ja: {
+      "Allow network connection to example.com?": "example.com へのネットワーク接続を許可しますか？",
+      "Tool: SandboxNetworkAccess": "ツール：SandboxNetworkAccess",
+      "Permission: Network access": "権限：ネットワークアクセス",
+      "Today, 14:05": "今日 14:05",
+    },
+    ko: {
+      "Allow network connection to example.com?": "example.com에 대한 네트워크 연결을 허용하시겠습니까?",
+      "Tool: SandboxNetworkAccess": "도구: SandboxNetworkAccess",
+      "Permission: Network access": "권한: 네트워크 액세스",
+      "Today, 오후 2:53": "오늘 오후 2:53",
+      "Today, 2:53 PM": "오늘 2:53 PM",
+    },
+    uk: {
+      "Allow network connection to example.com?": "Дозволити мережеве підключення до example.com?",
+      "Tool: SandboxNetworkAccess": "Інструмент: SandboxNetworkAccess",
+      "Permission: Network access": "Дозвіл: доступ до мережі",
+      "Permission: Read 5 paths": "Дозвіл: читання 5 шляхів",
+      "Today, 14:05": "Сьогодні, 14:05",
+    },
+    es: {
+      "Allow network connection to example.com?": "¿Permitir la conexión de red a example.com?",
+      "Tool: SandboxNetworkAccess": "Herramienta: SandboxNetworkAccess",
+      "Permission: Network access": "Permiso: acceso a la red",
+      "Today, 2:53 AM": "Hoy, 2:53 AM",
+    },
+    "pt-BR": {
+      "Allow network connection to example.com?": "Permitir conexão de rede com example.com?",
+      "Tool: SandboxNetworkAccess": "Ferramenta: SandboxNetworkAccess",
+      "Permission: Network access": "Permissão: acesso à rede",
+      "Today, 2:53 AM": "Hoje, 2:53 AM",
+    },
+  };
+
+  it("has a table for every language of the registry", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, labels] of Object.entries(expected)) {
+    it(`translates them in ${locale}`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      for (const [english, translated] of Object.entries(labels)) {
+        expect(translateValue(DICTIONARIES[key], english, matcher), english).toBe(translated);
+      }
+      // bb's en-US time puts a narrow no-break space before AM and PM.
+      expect(translateValue(DICTIONARIES[key], "Today, 9:41 PM", matcher)).toMatch(/9:41 PM$/);
+      // A thread title that only starts like a time stays as it is.
+      expect(translateValue(DICTIONARIES[key], "Today, fix the build", matcher)).toBeNull();
+    });
+  }
+});

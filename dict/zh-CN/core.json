@@ -34,5 +34,9 @@
   {
     "en": "Delete thread",
     "zh-CN": "删除对话"
+  },
+  {
+    "en": "Permission: Network access",
+    "zh-CN": "权限：网络访问"
   }
 ]

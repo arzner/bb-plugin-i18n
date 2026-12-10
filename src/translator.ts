@@ -11,6 +11,7 @@
  */
 
 import type { ContextProbe, ContextRules } from "./context.js";
+import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -57,6 +58,8 @@ export interface TranslatorOptions {
   templates?: TemplateMatcher | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
+  /** Row entries (dict/<lang>/rows.json), compiled once per language. */
+  rows?: RowRules | null;
   /**
    * Window title entries (dict/<lang>/titles.json); `null` leaves the
    * window title alone.
@@ -90,6 +93,45 @@ const TOUCHED_PRUNE_THRESHOLD = 4000;
  * context entry compares with; reading it stops there.
  */
 const SIBLING_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+
+/**
+ * A row is looked for in the element of the piece that triggers it and in
+ * at most two elements above: a timeline row holds its pieces one level
+ * above their spans, a dialog sentence in its paragraph.
+ */
+const ROW_DEPTH = 3;
+/**
+ * An element with more pieces than this is a list or a page, not a row;
+ * the search stops there.
+ */
+const ROW_PIECES = 16;
+/** Text nodes read in one element while looking for a row, spaces included. */
+const ROW_NODES = 64;
+/** A piece longer than this is a value, never a translated slot. */
+const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+/** Text in these is never seen, so it is no piece of a sentence. */
+const INVISIBLE = "svg,style,script,noscript,template";
+/** Edge whitespace of a text: kept around what a slot writes. */
+const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
+
+/**
+ * A row the plugin shows: the text nodes it wrote (translated pieces and
+ * emptied spaces) and the fixed pieces it keeps English.
+ */
+interface RowState {
+  readonly written: readonly Text[];
+  readonly fixed: readonly Text[];
+}
+
+/** The pieces of one element, as `RowRules.match` reads them. */
+interface RowPieces {
+  readonly nodes: readonly Text[];
+  readonly pieces: readonly RowPiece[];
+  /** The whitespace-only text nodes before each piece (after the one before it). */
+  readonly spaces: readonly (readonly Text[])[];
+  /** Index of the piece that triggered the search. */
+  readonly at: number;
+}
 
 /** What the plugin adds to bb's page itself: never read as bb's text. */
 const PLUGIN_UI = `[${PLUGIN_UI_ATTRIBUTE}]`;
@@ -171,6 +213,7 @@ export class Translator {
   private readonly templates: TemplateMatcher | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
+  private readonly rows: RowRules | null;
   private readonly pluginNames: PluginNameRules | null;
   private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
@@ -187,6 +230,8 @@ export class Translator {
   private readonly writtenText = new WeakMap<Text, string>();
   private readonly originalText = new WeakMap<Text, string>();
   private readonly touchedText = new Set<Text>();
+  /** The row each piece of a translated row belongs to; replaced on revert. */
+  private rowOf = new WeakMap<Text, RowState>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -216,6 +261,7 @@ export class Translator {
     this.templates = options.templates ?? null;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
+    this.rows = options.rows ?? null;
     this.pluginNames = options.pluginNames ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
@@ -400,11 +446,23 @@ export class Translator {
     if (english === undefined || node.parentElement === null) return;
     // A label of ours moved under translate="no" gets its English back.
     if (translationOff(node.parentElement)) {
+      this.breakRow(node);
       if (ours) this.restoreText(node);
       return;
     }
+    const row = this.rowOf.get(node);
+    if (row !== undefined) {
+      // A piece of a row the plugin shows: the row decides. A fixed piece
+      // (a command) may change and the row holds; any other change by bb
+      // dissolves the row, and its pieces are looked at again.
+      if (ours) return;
+      if (row.fixed.includes(node) && node.data.trim().length > 0) return;
+      this.breakRow(node);
+      if (this.writtenText.get(node) === node.data) return;
+    }
     if (ours && !this.dependsOnPlace(english)) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
       this.dictionary,
@@ -488,6 +546,152 @@ export class Translator {
       written.set(attribute, next);
       this.touchedAttributes.add(element);
     }
+  }
+
+  /**
+   * Translates the row around `node` as one unit, if a row entry matches
+   * there: the element of the node and up to `ROW_DEPTH` - 1 elements above
+   * it are searched, the smallest first. Whether it did.
+   */
+  private translateRow(node: Text, english: string): boolean {
+    const rows = this.rows;
+    if (rows === null || english.length > ROW_TEXT_LIMIT) return false;
+    if (!rows.triggers(normalizeKey(english))) return false;
+    let container = node.parentElement;
+    for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
+      const found = this.rowPieces(container, node);
+      if (found === null) return false;
+      const match = rows.match(found.pieces, found.at);
+      if (match !== null) return this.applyRow(found, match);
+      container = container === this.root ? null : container.parentElement;
+    }
+    return false;
+  }
+
+  /**
+   * The pieces of `container`: its visible text nodes that are not
+   * whitespace, in document order, read as bb's English. `null` when it holds
+   * more than a row can (`ROW_PIECES`, `ROW_NODES`).
+   */
+  private rowPieces(container: Element, anchor: Text): RowPieces | null {
+    const nodes: Text[] = [];
+    const pieces: RowPiece[] = [];
+    const spaces: Text[][] = [];
+    let pending: Text[] = [];
+    let at = -1;
+    let read = 0;
+    const walker = bbTextWalker(container);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      read += 1;
+      if (read > ROW_NODES) return null;
+      const text = current as Text;
+      const parent = text.parentElement;
+      if (parent === null || parent.closest(INVISIBLE) !== null) continue;
+      const english = this.englishOf(text);
+      if (english.trim().length === 0) {
+        pending.push(text);
+        continue;
+      }
+      if (pieces.length === ROW_PIECES) return null;
+      if (text === anchor) at = pieces.length;
+      const key = english.length > ROW_TEXT_LIMIT ? null : normalizeKey(english);
+      nodes.push(text);
+      spaces.push(pending);
+      pending = [];
+      pieces.push({ text: key, locked: this.lockedPiece(text, parent, key) });
+    }
+    return at < 0 ? null : { nodes, pieces, spaces, at };
+  }
+
+  /**
+   * Whether only a fixed slot may take this piece: it is in a protected
+   * subtree, translation is off there, or it is a plugin name where bb shows
+   * the plugin.
+   */
+  private lockedPiece(text: Text, parent: Element, key: string | null): boolean {
+    if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+      return true;
+    }
+    if (translationOff(parent)) return true;
+    return key !== null && this.pluginNames?.has(key) === true && this.showsPlugin(key, text, parent);
+  }
+
+  /** The English of a text node: our translation reads as its original. */
+  private englishOf(text: Text): string {
+    return this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
+  }
+
+  /**
+   * Writes a matched row: every translated piece gets its slot's text (with
+   * its edge whitespace kept), the whitespace-only nodes at a boundary
+   * without a space are emptied, and a fixed piece shows its English. Nothing
+   * else is touched, and nothing is written when a piece already belongs to
+   * another row or a slot's text still holds a marker.
+   */
+  private applyRow(found: RowPieces, match: RowMatch): boolean {
+    const count = match.texts.length;
+    const members = found.nodes.slice(match.start, match.start + count);
+    if (members.length !== count) return false;
+    const writes: [Text, string, string][] = [];
+    const fixed: Text[] = [];
+    for (let index = 0; index < count; index += 1) {
+      const member = members[index]!;
+      const text = match.texts[index];
+      if (this.rowOf.has(member)) return false;
+      if (text === null || text === undefined) {
+        fixed.push(member);
+        continue;
+      }
+      // Decoded and checked when the entry was compiled; a marker never
+      // reaches the screen all the same.
+      if (text.includes("__BB_")) return false;
+      const english = this.englishOf(member);
+      const [, leading = "", , trailing = ""] = EDGES.exec(english) ?? [];
+      writes.push([member, english, `${leading}${text}${trailing}`]);
+    }
+    for (let index = 0; index + 1 < count; index += 1) {
+      if (match.spaces[index] !== false) continue;
+      for (const space of found.spaces[match.start + index + 1] ?? []) {
+        if (this.rowOf.has(space)) return false;
+        writes.push([space, this.englishOf(space), ""]);
+      }
+    }
+
+    const state: RowState = { written: writes.map(([member]) => member), fixed };
+    for (const member of fixed) {
+      // A value the plugin translated on its own ("Read" as a tool name)
+      // gets its English back.
+      if (this.writtenText.get(member) === member.data) this.restoreText(member);
+      this.rowOf.set(member, state);
+    }
+    for (const [member, english, next] of writes) {
+      // The English this write replaces: the last one bb wrote.
+      this.originalText.set(member, english);
+      if (member.data !== next) member.data = next;
+      this.writtenText.set(member, next);
+      this.touchedText.add(member);
+      this.rowOf.set(member, state);
+    }
+    return true;
+  }
+
+  /**
+   * Takes the row of `node` apart: its other pieces that still show the
+   * row get their English back and are translated again, on their own or as
+   * another row. `node` itself is left to the caller.
+   */
+  private breakRow(node: Text): void {
+    const row = this.rowOf.get(node);
+    if (row === undefined) return;
+    const again: Text[] = [];
+    for (const member of [...row.written, ...row.fixed]) {
+      if (this.rowOf.get(member) !== row) continue;
+      this.rowOf.delete(member);
+      if (member === node) continue;
+      if (this.writtenText.get(member) === member.data) this.restoreText(member);
+      if (member.isConnected) again.push(member);
+    }
+    for (const member of again) this.translateTextNode(member);
   }
 
   /**
@@ -738,6 +942,7 @@ export class Translator {
 
     for (const node of this.touchedText) this.restoreText(node);
     this.touchedText.clear();
+    this.rowOf = new WeakMap();
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
   }
@@ -775,8 +980,12 @@ export class Translator {
     this.restoreAttributes(element);
     const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
-      if (current.nodeType === Node.TEXT_NODE) this.restoreText(current as Text);
-      else this.restoreAttributes(current as Element);
+      if (current.nodeType === Node.TEXT_NODE) {
+        this.breakRow(current as Text);
+        this.restoreText(current as Text);
+      } else {
+        this.restoreAttributes(current as Element);
+      }
     }
   }
 

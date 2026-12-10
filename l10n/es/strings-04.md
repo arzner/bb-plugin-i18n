@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Hilo remitente no disponible | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Se enviará cuando bb se reinicie para actualizarse | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | Enviando respuesta… | plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |

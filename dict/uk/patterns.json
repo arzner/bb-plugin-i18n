@@ -43,5 +43,12 @@
   { "en": "Restart into bb {name} now", "uk": "Перезапустити bb {name} зараз" },
   { "en": "::{name} directives", "uk": "Директиви ::{name}" },
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "uk": "Використати типову гілку репозиторію. Готових робочих дерев: {n}, тож тред запуститься одразу." },
-  { "en": "Open workspace in {name}", "uk": "Відкрити робочий простір у {name}" }
+  { "en": "Open workspace in {name}", "uk": "Відкрити робочий простір у {name}" },
+  { "en": "Allow network connection to {name}?", "uk": "Дозволити мережеве підключення до {name}?" },
+  { "en": "Tool: {name}", "uk": "Інструмент: {name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "uk": "Дозвіл: читання {n} шляху|Дозвіл: читання {n} шляхів|Дозвіл: читання {n} шляхів|Дозвіл: читання {n} шляху" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "uk": "Дозвіл: запис {n} шляху|Дозвіл: запис {n} шляхів|Дозвіл: запис {n} шляхів|Дозвіл: запис {n} шляху" },
+  { "en": "Today, {n}:{n2}", "uk": "Сьогодні, {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "uk": "Сьогодні, {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "uk": "Сьогодні, {n}:{n2} PM" }
 ]

@@ -11,6 +11,7 @@
  */
 
 import { describeCondition } from "../src/context.ts";
+import { describeSlots } from "../src/rows.ts";
 
 /** Strings per page: about 170 KB of Markdown, a third of GitHub's limit. */
 export const PAGE_SIZE = 1000;
@@ -33,6 +34,7 @@ export const PAGE_SIZE = 1000;
  * @typedef {{ where: string[], as: string[] }} Context
  * @typedef {import("../src/context.ts").ContextEntry} ContextEntry
  * @typedef {import("../src/titles.ts").TitleEntry} TitleEntry
+ * @typedef {import("../src/rows.ts").RowEntry} RowEntry
  */
 
 /**
@@ -261,6 +263,7 @@ const COUNTED = [
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
+ * @param {readonly RowEntry[]} [options.rowEntries] rows.json, in file order
  * @param {ReadonlyMap<string, Context>} options.contexts snapshot context per English key
  * @param {string} options.bbVersion bb version of the snapshot
  * @param {boolean} options.hasGlossary whether dict/<lang>/GLOSSARY.md exists
@@ -276,6 +279,7 @@ export function renderReviewSheet({
   templates,
   context = [],
   titles = [],
+  rowEntries = [],
   contexts,
   bbVersion,
   hasGlossary,
@@ -429,6 +433,38 @@ screen is the thread's title, which is never translated.
 |---|---|---|---|
 ${titleRows.join("\n")}`
       : "";
+  const rowRows = rowEntries.map((entry) => {
+    const english = entry.en
+      .split("|")
+      .map((alternative) => cell(describeSlots(alternative)))
+      .join("<br>");
+    const translation = renderForms(
+      lang,
+      entry.text
+        .split("|")
+        .map((form) => describeSlots(form))
+        .join("|"),
+    );
+    return `| ${english} | ${translation} | ${escapeCell(entry.note ?? "")} |`;
+  });
+  const rowCount = rowEntries.length > 0 ? `\n| sentences translated as one unit | ${rowEntries.length} |` : "";
+  const rowSection =
+    rowEntries.length > 0
+      ? `
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (\`dict/${lang}/rows.json\`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; \`[…]\` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+${rowRows.join("\n")}`
+      : "";
 
   const pluralNote =
     plural.length > 1
@@ -482,7 +518,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${contextCount}${titleCount}
+| templates | ${templates.length} |${contextCount}${rowCount}${titleCount}
 
 ## Strings
 
@@ -501,7 +537,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${contextSection}${titleSection}
+${templateRows.join("\n")}${contextSection}${rowSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

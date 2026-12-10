@@ -11,6 +11,8 @@
  *                              label (optional)
  *   dict/<lang>/titles.json    window titles, each for the screen it names
  *                              (optional)
+ *   dict/<lang>/rows.json      sentences bb builds from several text nodes,
+ *                              translated as one unit (optional)
  *   dict/<lang>/GLOSSARY.md  fixed terminology for that language
  *
  * Every entry is `{ "en": "<English UI string>", "<lang>": "<translation>" }`.
@@ -36,6 +38,14 @@
  * src/titles.ts. An unknown field, an empty translation, a malformed
  * template, a path that matches a thread's or a project's screen, and the
  * same title for the same path twice fail the build.
+ *
+ * Row entries name the pieces of a row with markers, `__BB_NODE_A__` for a
+ * piece bb writes, `__BB_FIXED_B__` for a value it keeps, e.g.
+ * `{"en": "__BB_NODE_A__Waiting for approval __BB_NODE_B__to run __BB_FIXED_C__",
+ * "ru": "__BB_NODE_A__Ожидание одобрения __BB_NODE_B__на запуск __BB_FIXED_C__"}`;
+ * see src/rows.ts. Markers out of order, missing, doubled or of another kind
+ * in the translation, a filled fixed slot, an unknown field and the same
+ * English twice fail the build.
  *
  * dict/exclude.json is shared by all languages: it lists English fragments of
  * sentences that bb splits with a link or inline code. Translating such a piece
@@ -63,6 +73,7 @@ import { fileURLToPath } from "node:url";
 
 import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
+import { literalsOf, parseRowEntries } from "../src/rows.ts";
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
 import { translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
@@ -167,6 +178,17 @@ function readContext(path, lang) {
     normalize: normalizeKey,
     clean: (value) => decodeEntities(value).trim(),
     excluded,
+  });
+}
+
+/** dict/<lang>/rows.json, checked; `[]` when the language has none. */
+function readRows(path, lang) {
+  if (!existsSync(path)) return [];
+  return parseRowEntries(JSON.parse(readFileSync(path, "utf8")), {
+    lang,
+    source: relative(root, path).split(sep).join("/"),
+    normalize: normalizeKey,
+    clean: (value) => decodeEntities(value).trim(),
   });
 }
 
@@ -316,17 +338,41 @@ for (const lang of languages) {
     )
     .join("\n");
 
+  const rowEntries = readRows(join(langDir, "rows.json"), lang);
+  // A piece bb no longer writes makes the row never match; strings seen only
+  // at runtime are missing from the snapshot too, so this warns. Lowercase
+  // pieces ("to run") are often arguments of a helper, which the extractor
+  // does not keep, so only capitalized ones are checked.
+  for (const entry of rowEntries) {
+    for (const text of literalsOf(entry)) {
+      if (/^[A-Z]/.test(text) && !contexts.has(text)) {
+        console.warn(
+          `warning: dict/${lang}/rows.json: "${text}" is not in the strings of bb ${bbVersion}; ` +
+            "check that bb still shows it",
+        );
+      }
+    }
+  }
+  const rowBody = rowEntries
+    .map(
+      ({ en, text, note }) =>
+        `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}` +
+        `${note === undefined ? "" : `, note: ${JSON.stringify(note)}`} },`,
+    )
+    .join("\n");
+
   writeFileSync(
     join(outDir, `${lang}.ts`),
     `/**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/${lang}/src/*.json + dict/${lang}/core.json
  * + dict/${lang}/patterns.json + dict/${lang}/context.json
- * + dict/${lang}/titles.json, build: npm run dict
+ * + dict/${lang}/titles.json + dict/${lang}/rows.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -342,6 +388,8 @@ ${templateBody}
 export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n${contextBody}\n` : ""}];
 
 export const titles: readonly TitleEntry[] = [${titleBody.length > 0 ? `\n${titleBody}\n` : ""}];
+
+export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n` : ""}];
 `,
     "utf8",
   );
@@ -354,6 +402,7 @@ export const titles: readonly TitleEntry[] = [${titleBody.length > 0 ? `\n${titl
     templates: allTemplates,
     context: contextEntries,
     titles: titleEntries,
+    rowEntries,
     contexts,
     bbVersion,
     hasGlossary: existsSync(join(langDir, "GLOSSARY.md")),
@@ -372,6 +421,7 @@ export const titles: readonly TitleEntry[] = [${titleBody.length > 0 ? `\n${titl
       `from ${sources.length + 1} files ` +
       `${contextEntries.length > 0 ? `and ${contextEntries.length} context ${contextEntries.length === 1 ? "entry" : "entries"} ` : ""}` +
       `${titleEntries.length > 0 ? `and ${titleEntries.length} window ${titleEntries.length === 1 ? "title" : "titles"} ` : ""}` +
+      `${rowEntries.length > 0 ? `and ${rowEntries.length} ${rowEntries.length === 1 ? "row" : "rows"} ` : ""}` +
       `(no translation: ${count("empty")}, same as English: ${count("same")}, ` +
       `excluded fragments: ${count("excluded")}); review sheet: ${sheet.length} files`,
   );
@@ -386,7 +436,7 @@ writeFileSync(
 const imports = languages
   .map(
     (lang) =>
-      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
+      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n  rows as ${binding(lang)}Rows,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
   )
   .join("\n");
 
@@ -398,6 +448,7 @@ writeFileSync(
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
 ${imports}
 
@@ -428,6 +479,14 @@ ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Context,`).join(
  */
 export const TITLES: Readonly<Record<DictionaryLocale, readonly TitleEntry[]>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Titles,`).join("\n")}
+};
+
+/**
+ * Sentences bb builds from several text nodes, translated as one unit, per
+ * language (dict/<lang>/rows.json; empty without one).
+ */
+export const ROWS: Readonly<Record<DictionaryLocale, readonly RowEntry[]>> = {
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Rows,`).join("\n")}
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {

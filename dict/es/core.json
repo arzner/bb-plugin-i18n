@@ -38,5 +38,9 @@
   {
     "en": "Delete thread",
     "es": "Eliminar hilo"
+  },
+  {
+    "en": "Permission: Network access",
+    "es": "Permiso: acceso a la red"
   }
 ]

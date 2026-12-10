@@ -45,5 +45,14 @@
   { "en": "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", "ko": "리포지토리의 기본 브랜치를 사용합니다. 준비된 워크트리가 {n}개 있어 스레드가 바로 시작됩니다." },
   { "en": "Open workspace in {name}", "ko": "{name}에서 작업 영역 열기" },
   { "en": "Ran {n} tool|Ran {n} tools", "ko": "도구 {n}개 실행함" },
-  { "en": "Collapse {n} child thread|Collapse {n} child threads", "ko": "하위 스레드 {n}개 접기" }
+  { "en": "Collapse {n} child thread|Collapse {n} child threads", "ko": "하위 스레드 {n}개 접기" },
+  { "en": "Allow network connection to {name}?", "ko": "{name}에 대한 네트워크 연결을 허용하시겠습니까?" },
+  { "en": "Tool: {name}", "ko": "도구: {name}" },
+  { "en": "Permission: Read {n} path|Permission: Read {n} paths", "ko": "권한: 경로 {n}개 읽기" },
+  { "en": "Permission: Write {n} path|Permission: Write {n} paths", "ko": "권한: 경로 {n}개 쓰기" },
+  { "en": "Today, {n}:{n2}", "ko": "오늘 {n}:{n2}" },
+  { "en": "Today, {n}:{n2} AM", "ko": "오늘 {n}:{n2} AM" },
+  { "en": "Today, {n}:{n2} PM", "ko": "오늘 {n}:{n2} PM" },
+  { "en": "Today, 오전 {n}:{n2}", "ko": "오늘 오전 {n}:{n2}" },
+  { "en": "Today, 오후 {n}:{n2}", "ko": "오늘 오후 {n}:{n2}" }
 ]

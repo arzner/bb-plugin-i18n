@@ -360,6 +360,24 @@ format is described in the README ("Templates with numbers and names").
    ("자동: 브라우저 언어는 Deutsch입니다." takes 입니다, which attaches to
    any noun).
 
+## Sentences split into pieces (rows.json)
+
+Sentences that bb renders as several text nodes go to `dict/ko/rows.json`;
+the format and the safety rules are in the README ("Sentences split into
+pieces"). The translation fills the pieces bb renders; a value (command,
+tool, folder) stays where bb puts it, so the sentence is built around it.
+
+1. **"Label: value":** the verb cannot follow the value in a status row, so
+   the row reads as a label with a colon before the value: the first piece
+   takes the noun phrase, the connector piece ("to run") the verb:
+   실행 승인 + 기다리는 중: + ls -la, 사용 권한 + 기다리는 중: + Bash. No piece
+   stays empty (bb would still leave room for it); a space after the colon.
+2. **Listing:** 파일 목록 조회됨: {name} (done), 파일 목록 조회 중: {name}
+   (in progress).
+3. **Child threads:** 이 스레드의 / 이 스레드들의 + 하위 스레드 {n}개도 +
+   삭제됩니다.
+4. **Group headers:** 승인 기다리는 중: 명령 {n}개 (also 파일 변경, 도구).
+
 ## Decisions
 
 1. Register: **합쇼체 for sentences, -세요 for instructions, nouns for

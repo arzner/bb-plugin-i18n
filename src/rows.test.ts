@@ -1,0 +1,271 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  compileRowEntry,
+  compileRows,
+  decodeRow,
+  describeSlots,
+  literalsOf,
+  parseRowEntries,
+  splitMarkers,
+  type RowEntry,
+  type RowPiece,
+} from "./rows.js";
+
+const A = "__BB_NODE_A__";
+const B = "__BB_NODE_B__";
+const C = "__BB_NODE_C__";
+const FB = "__BB_FIXED_B__";
+const FC = "__BB_FIXED_C__";
+
+const APPROVAL: RowEntry = {
+  en: `${A}Waiting for approval ${B}to run ${FC}`,
+  text: `${A}Ожидание одобрения ${B}на запуск ${FC}`,
+};
+const CHILDREN: RowEntry = {
+  en: `${A}Its ${B}{n} child thread ${C}will be deleted too.|${A}Its ${B}{n} child threads ${C}will be deleted too.`,
+  text:
+    `${A}Его ${B}{n} дочерний тред ${C}тоже будет удален.|` +
+    `${A}Его ${B}{n} дочерних треда ${C}тоже будут удалены.|` +
+    `${A}Его ${B}{n} дочерних тредов ${C}тоже будут удалены.`,
+};
+const LISTED: RowEntry = {
+  en: `${A}Listed ${B}files in {name}`,
+  text: `${A}Hat ${B}Dateien in {name} aufgelistet`,
+};
+
+const piece = (text: string | null, locked = false): RowPiece => ({ text, locked });
+const pieces = (...texts: string[]) => texts.map((text) => piece(text));
+
+describe("splitMarkers", () => {
+  it("splits a marker string into slots with their raw text", () => {
+    expect(splitMarkers(`${A}Waiting ${B}to run ${FC}`)).toEqual([
+      { kind: "NODE", letter: "A", raw: "Waiting " },
+      { kind: "NODE", letter: "B", raw: "to run " },
+      { kind: "FIXED", letter: "C", raw: "" },
+    ]);
+  });
+
+  it("takes whitespace before the first marker", () => {
+    expect(splitMarkers(`  ${A}x${B}y`)).toHaveLength(2);
+  });
+
+  it("rejects text before the first marker, no marker and broken markers", () => {
+    expect(splitMarkers(`Foreign ${A}x${B}y`)).toBeNull();
+    expect(splitMarkers("no markers")).toBeNull();
+    expect(splitMarkers(`${A}x__BB_NODE_B_y`)).toBeNull();
+    expect(splitMarkers(`${A}x__BB_NODE_b__y`)).toBeNull();
+    expect(splitMarkers(`${A}x__BB`)).toBeNull();
+  });
+});
+
+describe("decodeRow", () => {
+  const english = splitMarkers(`${A}Run ${FB}${C}safely.`)!;
+
+  it("returns the slot texts of a translation with the same markers", () => {
+    expect(decodeRow(`${A}Запусти ${FB}${C}безопасно.`, english)).toEqual(["Запусти", "", "безопасно."]);
+  });
+
+  it("allows an empty translated slot", () => {
+    expect(decodeRow(`${A}Запусти безопасно ${FB}${C}`, english)).toEqual(["Запусти безопасно", "", ""]);
+  });
+
+  it("rejects injected text before the first marker", () => {
+    expect(decodeRow(`Чужой текст ${A}Запусти ${FB}${C}безопасно.`, english)).toBeNull();
+  });
+
+  it("rejects a filled fixed slot", () => {
+    expect(decodeRow(`${A}Запусти ${FB}изменённый код ${C}безопасно.`, english)).toBeNull();
+  });
+
+  it("rejects reordered, missing, doubled and changed markers", () => {
+    expect(decodeRow(`${C}безопасно ${A}Запусти ${FB}`, english)).toBeNull();
+    expect(decodeRow(`${A}Запусти ${FB}`, english)).toBeNull();
+    expect(decodeRow(`${A}Запусти ${FB}${C}безопасно ${C}.`, english)).toBeNull();
+    expect(decodeRow(`${A}Запусти __BB_NODE_B__${C}безопасно.`, english)).toBeNull();
+    expect(decodeRow(`${A}Запусти ${FB}__BB_NODE_D__безопасно.`, english)).toBeNull();
+    expect(decodeRow(`${A}Запусти ${FB}${C}безопасно __BB_NODE_D__.`, english)).toBeNull();
+  });
+
+  it("rejects a translation without markers", () => {
+    expect(decodeRow("Запусти безопасно.", english)).toBeNull();
+  });
+});
+
+describe("compileRowEntry", () => {
+  const compile = (en: string, text: string, locale = "ru") => () => compileRowEntry(locale, { en, text });
+
+  it("accepts the documented shapes", () => {
+    expect(compile(APPROVAL.en, APPROVAL.text)).not.toThrow();
+    expect(compile(CHILDREN.en, CHILDREN.text)).not.toThrow();
+    expect(compile(LISTED.en, LISTED.text, "de")).not.toThrow();
+  });
+
+  it("needs markers A, B, … in order, at least two pieces, at most 26", () => {
+    expect(compile(`${B}x ${A}y`, `${B}x ${A}y`)).toThrow(/letters run A, B, C/);
+    expect(compile(`${A}Waiting`, `${A}Ожидание`)).toThrow(/at least two pieces/);
+    expect(compile("Waiting to run", "Ожидание")).toThrow(/must start with a marker/);
+    const many = Array.from({ length: 27 }, (_, index) => `__BB_NODE_${String.fromCharCode(65 + (index % 26))}__x`).join("");
+    expect(compile(many, many)).toThrow();
+  });
+
+  it("needs a translated slot of English words without placeholders", () => {
+    expect(compile(`${A}{n} ${FB}`, `${A}{n} ${FB}`)).toThrow(/English words without placeholders/);
+    expect(compile(`${A}1 ${B}{n}`, `${A}x ${B}y`)).toThrow(/English words without placeholders/);
+  });
+
+  it("rejects empty translated slots and filled fixed slots in English", () => {
+    expect(compile(`${A}Waiting ${B}`, `${A}x ${B}y`)).toThrow(/slot B has no English text/);
+    expect(compile(`${A}Waiting ${FB}ls`, `${A}x ${FB}`)).toThrow(/fixed slot B must be empty/);
+  });
+
+  it("checks placeholders like templates", () => {
+    expect(compile(`${A}Listed ${B}files in {path}`, `${A}x ${B}{path}`)).toThrow(/unknown placeholder/);
+    expect(compile(`${A}Listed {n} ${B}of {n}`, `${A}x ${B}{n}`)).toThrow(/appears twice/);
+    expect(compile(`${A}Listed ${B}{n}{name}`, `${A}x ${B}y`)).toThrow(/touch/);
+    expect(compile(`${A}Listed ${B}files`, `${A}x ${B}{name}`)).toThrow(/which English lacks/);
+  });
+
+  it("checks plural forms", () => {
+    expect(compile(APPROVAL.en, `${APPROVAL.text}|${APPROVAL.text}`)).toThrow(/need a number placeholder/);
+    expect(compile(CHILDREN.en, `${CHILDREN.text}|${A}a ${B}b ${C}c|${A}a ${B}b ${C}c`)).toThrow(/5 plural forms/);
+    expect(compile(CHILDREN.en, CHILDREN.text, "zh-CN")).toThrow(/3 plural forms/);
+  });
+
+  it("rejects a translation form that does not decode", () => {
+    expect(compile(APPROVAL.en, `${A}Ожидание ${FC}${B}на запуск`)).toThrow(/translation form 1/);
+    expect(compile(APPROVAL.en, `${A}Ожидание ${B}на запуск ${FC}ls -la`)).toThrow(/translation form 1/);
+    expect(compile(APPROVAL.en, `Вот: ${A}Ожидание ${B}на запуск ${FC}`)).toThrow(/translation form 1/);
+  });
+
+  it("needs the spellings of an entry to have the same markers and placeholders", () => {
+    expect(compile(`${A}Its ${B}{n} child thread|${A}Its ${FB}`, `${A}x ${B}{n}`)).toThrow();
+  });
+});
+
+describe("compileRows and match", () => {
+  const rules = compileRows("ru", [APPROVAL, CHILDREN], { onInvalid: (error) => { throw error; } })!;
+
+  it("is null without entries", () => {
+    expect(compileRows("ru", [])).toBeNull();
+  });
+
+  it("triggers on a translated slot, exact or with placeholders", () => {
+    expect(rules.triggers("Waiting for approval")).toBe(true);
+    expect(rules.triggers("to run")).toBe(true);
+    expect(rules.triggers("3 child threads")).toBe(true);
+    expect(rules.triggers("ls -la")).toBe(false);
+    expect(rules.triggers("Waiting")).toBe(false);
+  });
+
+  it("matches around any translated piece of the row", () => {
+    const row = pieces("Waiting for approval", "to run", "ls -la");
+    for (const at of [0, 1]) {
+      expect(rules.match(row, at)).toMatchObject({
+        start: 0,
+        texts: ["Ожидание одобрения", "на запуск", null],
+        spaces: [true, true],
+      });
+    }
+  });
+
+  it("finds the row among pieces before and after it", () => {
+    const found = rules.match(pieces("This will stop current work.", "Its", "1 child thread", "will be deleted too.", "Done"), 2);
+    expect(found).toMatchObject({ start: 1, texts: ["Его", "1 дочерний тред", "тоже будет удален."] });
+  });
+
+  it("picks the plural form by the number", () => {
+    const text = (count: number, noun: string) =>
+      rules.match(pieces("Its", `${count} ${noun}`, "will be deleted too."), 0)?.texts;
+    expect(text(1, "child thread")).toEqual(["Его", "1 дочерний тред", "тоже будет удален."]);
+    expect(text(3, "child threads")).toEqual(["Его", "3 дочерних треда", "тоже будут удалены."]);
+    expect(text(11, "child threads")).toEqual(["Его", "11 дочерних тредов", "тоже будут удалены."]);
+    expect(text(21, "child threads")).toEqual(["Его", "21 дочерний тред", "тоже будет удален."]);
+  });
+
+  it("takes any text into a fixed slot, even a locked one", () => {
+    expect(rules.match([piece("Waiting for approval"), piece("to run"), piece("rm -rf", true)], 0)).not.toBeNull();
+    expect(rules.match([piece("Waiting for approval"), piece("to run"), piece(null)], 0)).not.toBeNull();
+  });
+
+  it("never matches a locked or overlong piece with a translated slot", () => {
+    expect(rules.match([piece("Waiting for approval", true), piece("to run"), piece("ls")], 1)).toBeNull();
+    expect(rules.match([piece("Waiting for approval"), piece(null), piece("ls")], 0)).toBeNull();
+  });
+
+  it("needs every piece of the row", () => {
+    expect(rules.match(pieces("Waiting for approval", "to run"), 0)).toBeNull();
+    expect(rules.match(pieces("Waiting for approval", "to use", "ls"), 0)).toBeNull();
+    expect(rules.match(pieces("Its", "a child thread", "will be deleted too."), 0)).toBeNull();
+  });
+
+  it("tries the most specific entry first", () => {
+    const specific: RowEntry = { en: `${A}Waiting for approval ${B}to run ${C}now`, text: `${A}a ${B}b ${C}c` };
+    const both = compileRows("ru", [APPROVAL, specific])!;
+    expect(both.match(pieces("Waiting for approval", "to run", "now"), 0)?.texts).toEqual(["a", "b", "c"]);
+    expect(both.match(pieces("Waiting for approval", "to run", "later"), 0)?.texts).toEqual([
+      "Ожидание одобрения",
+      "на запуск",
+      null,
+    ]);
+  });
+
+  it("reads spaces at slot boundaries from the translation", () => {
+    const zh = compileRows("zh-CN", [
+      { en: APPROVAL.en, text: `${A}正在等待批准${B}以运行 ${FC}` },
+    ])!;
+    expect(zh.match(pieces("Waiting for approval", "to run", "ls"), 0)?.spaces).toEqual([false, true]);
+  });
+
+  it("skips an entry that does not compile, or reports it", () => {
+    const broken: RowEntry = { en: APPROVAL.en, text: `${A}x ${FC}${B}y` };
+    expect(compileRows("ru", [broken])).toBeNull();
+    const errors: string[] = [];
+    const kept = compileRows("ru", [broken, APPROVAL], { onInvalid: (error) => errors.push(error.message) });
+    expect(kept?.size).toBe(1);
+    expect(errors).toHaveLength(1);
+  });
+
+  it("leaves out an entry with a piece the user translates", () => {
+    expect(compileRows("ru", [APPROVAL], { overridden: { "Waiting for approval": "Жду" } })).toBeNull();
+    expect(compileRows("ru", [APPROVAL], { overridden: { Settings: "Опции" } })).not.toBeNull();
+  });
+});
+
+describe("parseRowEntries", () => {
+  const parse = (items: unknown) => parseRowEntries(items, { lang: "ru", source: "dict/ru/rows.json" });
+
+  it("normalizes the English and keeps the translation's spaces", () => {
+    const [entry] = parse([
+      { en: " __BB_NODE_A__Waiting  for approval\n__BB_NODE_B__to run __BB_FIXED_C__ ", ru: APPROVAL.text, note: " a row " },
+    ]);
+    expect(entry).toEqual({
+      en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__",
+      text: APPROVAL.text,
+      note: "a row",
+    });
+  });
+
+  it("names the file and the entry of a problem", () => {
+    expect(() => parse({})).toThrow(/dict\/ru\/rows.json: expected a JSON array/);
+    expect(() => parse([1])).toThrow(/\[0\]: expected an object/);
+    expect(() => parse([{ en: APPROVAL.en, ru: APPROVAL.text, de: "x" }])).toThrow(/unknown field "de"/);
+    expect(() => parse([{ en: APPROVAL.en }])).toThrow(/needs string fields/);
+    expect(() => parse([{ en: APPROVAL.en, ru: "" }])).toThrow(/no translation/);
+    expect(() => parse([{ en: APPROVAL.en, ru: APPROVAL.text, note: 1 }])).toThrow(/"note" must be a string/);
+    expect(() => parse([{ en: APPROVAL.en, ru: `${A}x ${FC}${B}y` }])).toThrow(/\[0\]: translation form 1/);
+    expect(() => parse([APPROVAL, APPROVAL].map(({ en, text }) => ({ en, ru: text })))).toThrow(/\[1\]: the same "en"/);
+  });
+});
+
+describe("literalsOf and describeSlots", () => {
+  it("lists the translated slots without placeholders", () => {
+    expect(literalsOf(CHILDREN)).toEqual(["Its", "will be deleted too."]);
+    expect(literalsOf(LISTED)).toEqual(["Listed"]);
+  });
+
+  it("shows a marker string for people", () => {
+    expect(describeSlots(APPROVAL.en)).toBe("Waiting for approval │ to run │ […]");
+    expect(describeSlots(`${A}実行の承認を待っています：${B}${FC}`)).toBe("実行の承認を待っています： │ ∅ │ […]");
+  });
+});

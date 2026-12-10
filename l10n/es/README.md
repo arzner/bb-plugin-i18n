@@ -50,13 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3841 |
+| translated | 3842 |
 | kept in English on purpose | 55 |
 | same as English | 34 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 47 |
+| templates | 54 |
 | context-dependent translations | 1 |
+| sentences translated as one unit | 14 |
 | window titles | 14 |
 
 ## Strings
@@ -67,8 +68,8 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
 | [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send voice input |
-| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+| [3](strings-03.md) | New branch prefix | Send to main thread |
+| [4](strings-04.md) | Send voice input | → rendering first cut |
 
 ## Templates
 
@@ -128,6 +129,13 @@ examples of the numbers it is used for.
 | Open workspace in `{name}` | Abrir espacio de trabajo en `{name}` |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta ejecutada<br>**1000000, 0, 2, 3:** `{n}` herramientas ejecutadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** Contraer `{n}` hilo hijo<br>**1000000, 0, 2, 3:** Contraer `{n}` hilos hijo |
+| Allow network connection to `{name}`? | ¿Permitir la conexión de red a `{name}`? |
+| Tool: `{name}` | Herramienta: `{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1:** Permiso: leer `{n}` ruta<br>**1000000:** Permiso: leer `{n}` rutas<br>**0, 2, 3:** Permiso: leer `{n}` rutas |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1:** Permiso: escribir `{n}` ruta<br>**1000000:** Permiso: escribir `{n}` rutas<br>**0, 2, 3:** Permiso: escribir `{n}` rutas |
+| Today, `{n}`:`{n2}` | Hoy, `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | Hoy, `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | Hoy, `{n}`:`{n2}` PM |
 
 ## Context-dependent translations
 
@@ -140,6 +148,32 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Nuevos | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/es/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | Esperando aprobación │ para ejecutar │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | Esperando aprobación │ para usar │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | Esperando permiso │ para usar │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | Entregando permiso │ para usar │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | Esperando aprobación para editar │ archivos | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | Se listaron │ los archivos de `{name}` | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | Listando │ archivos de `{name}` | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | **1:** Su │ `{n}` hilo hijo │ también se eliminará.<br>**1000000:** Sus │ `{n}` hilos hijo │ también se eliminarán.<br>**0, 2, 3:** Sus │ `{n}` hilos hijo │ también se eliminarán. | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | **1:** Su │ `{n}` hilo hijo │ también se eliminará.<br>**1000000:** Sus │ `{n}` hilos hijo │ también se eliminarán.<br>**0, 2, 3:** Sus │ `{n}` hilos hijo │ también se eliminarán. | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1:** Su │ `{n}` hilo hijo │ también se archivará. Los hilos archivados siguen disponibles y se pueden desarchivar.<br>**1000000:** Sus │ `{n}` hilos hijo │ también se archivarán. Los hilos archivados siguen disponibles y se pueden desarchivar.<br>**0, 2, 3:** Sus │ `{n}` hilos hijo │ también se archivarán. Los hilos archivados siguen disponibles y se pueden desarchivar. | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1:** Su │ `{n}` hilo hijo │ también se archivará. Los hilos archivados siguen disponibles y se pueden desarchivar.<br>**1000000:** Sus │ `{n}` hilos hijo │ también se archivarán. Los hilos archivados siguen disponibles y se pueden desarchivar.<br>**0, 2, 3:** Sus │ `{n}` hilos hijo │ también se archivarán. Los hilos archivados siguen disponibles y se pueden desarchivar. | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1:** Esperando │ aprobación para `{n}` comando<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` comandos | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1:** Esperando │ aprobación para `{n}` cambio de archivo<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` cambios de archivos | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1:** Esperando │ aprobación para `{n}` herramienta<br>**1000000, 0, 2, 3:** Esperando │ aprobación para `{n}` herramientas | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

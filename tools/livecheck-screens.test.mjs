@@ -15,6 +15,7 @@ import {
   overlaysFor,
   pageScript,
   recordOriginals,
+  rowSlotEntries,
   templatePairSources,
   translationMatcher,
   screenRoutes,
@@ -191,6 +192,59 @@ describe("translationMatcher", () => {
     expect(isTranslation("Settings:", "Einstellungen?")).toBe(false);
     expect(isTranslation("1 thread", "999 Threads")).toBe(false);
     expect(isTranslation("Git", "Einstellungen")).toBe(false);
+  });
+});
+
+describe("rowSlotEntries", () => {
+  const rows = [
+    {
+      en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to run__BB_FIXED_C__",
+      text: "__BB_NODE_A__Ожидание одобрения __BB_NODE_B__на запуск __BB_FIXED_C__",
+    },
+    {
+      en: "__BB_NODE_A__Its__BB_NODE_B__{n} child thread__BB_NODE_C__will be deleted too.|__BB_NODE_A__Its__BB_NODE_B__{n} child threads__BB_NODE_C__will be deleted too.",
+      text: "__BB_NODE_A__该对话的__BB_NODE_B__{n} 个子对话__BB_NODE_C__也将被删除。",
+    },
+    {
+      en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to use__BB_FIXED_C__",
+      text: "__BB_NODE_A__使用の承認を待っています：__BB_NODE_B____BB_FIXED_C__",
+    },
+    {
+      en: "__BB_NODE_A__Listed__BB_NODE_B__files in {name}",
+      text: "__BB_NODE_A__ファイル一覧を取得しました：__BB_NODE_B__{name}",
+    },
+  ];
+  const slots = rowSlotEntries(rows);
+
+  it("pairs each translated slot with its English, one per spelling and form", () => {
+    expect(slots).toContainEqual({ en: "Waiting for approval", text: "Ожидание одобрения" });
+    expect(slots).toContainEqual({ en: "to run", text: "на запуск" });
+    expect(slots).toContainEqual({ en: "{n} child thread", text: "{n} 个子对话" });
+    expect(slots).toContainEqual({ en: "{n} child threads", text: "{n} 个子对话" });
+    expect(slots.filter(({ en }) => en === "Its")).toEqual([{ en: "Its", text: "该对话的" }]);
+  });
+
+  it("leaves out fixed and empty slots, and slots of placeholders alone", () => {
+    expect(slots.some(({ en, text }) => en === "" || text === "")).toBe(false);
+    expect(slots.some(({ en }) => en === "to use")).toBe(false);
+    expect(slots).toContainEqual({ en: "Listed", text: "ファイル一覧を取得しました：" });
+    expect(slots.some(({ en }) => en === "files in {name}")).toBe(false);
+    const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(slots) });
+    expect(isTranslated("Settings")).toBe(false);
+  });
+
+  it("makes a row piece count as translated in the page and in the clipping check", () => {
+    const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(slots) });
+    expect(isTranslated("на запуск")).toBe(true);
+    expect(isTranslated("3 个子对话")).toBe(true);
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(slots),
+    });
+    expect(isTranslation("to run", "на запуск")).toBe(true);
+    expect(isTranslation("3 child threads", "3 个子对话")).toBe(true);
+    expect(isTranslation("to run", "на изменение")).toBe(false);
   });
 });
 

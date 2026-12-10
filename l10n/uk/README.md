@@ -50,13 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3880 |
+| translated | 3881 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 45 |
+| templates | 52 |
 | context-dependent translations | 1 |
+| sentences translated as one unit | 14 |
 | window titles | 15 |
 
 ## Strings
@@ -67,8 +68,8 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Disable |
 | [2](strings-02.md) | Disable 1M context | New branch from: |
-| [3](strings-03.md) | New branch prefix | Send voice input |
-| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+| [3](strings-03.md) | New branch prefix | Send to main thread |
+| [4](strings-04.md) | Send voice input | → rendering first cut |
 
 ## Templates
 
@@ -126,6 +127,13 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Директиви ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Використати типову гілку репозиторію. Готових робочих дерев: `{n}`, тож тред запуститься одразу. |
 | Open workspace in `{name}` | Відкрити робочий простір у `{name}` |
+| Allow network connection to `{name}`? | Дозволити мережеве підключення до `{name}`? |
+| Tool: `{name}` | Інструмент: `{name}` |
+| Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1, 21, 31:** Дозвіл: читання `{n}` шляху<br>**2, 3, 4:** Дозвіл: читання `{n}` шляхів<br>**0, 5, 6:** Дозвіл: читання `{n}` шляхів<br>**0.5:** Дозвіл: читання `{n}` шляху |
+| Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1, 21, 31:** Дозвіл: запис `{n}` шляху<br>**2, 3, 4:** Дозвіл: запис `{n}` шляхів<br>**0, 5, 6:** Дозвіл: запис `{n}` шляхів<br>**0.5:** Дозвіл: запис `{n}` шляху |
+| Today, `{n}`:`{n2}` | Сьогодні, `{n}`:`{n2}` |
+| Today, `{n}`:`{n2}` AM | Сьогодні, `{n}`:`{n2}` AM |
+| Today, `{n}`:`{n2}` PM | Сьогодні, `{n}`:`{n2}` PM |
 
 ## Context-dependent translations
 
@@ -138,6 +146,32 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Нові | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
+
+## Sentences translated as one unit
+
+Sentences bb builds from several pieces (`dict/uk/rows.json`): a
+timeline row such as "Waiting for approval │ to run │ ls -la", or a dialog
+sentence around a number. The pieces are separated by │ and keep their
+order; `[…]` is a value bb fills in (a command, a tool name) and that stays
+as it is, ∅ a piece left empty. Words may move from one piece to another.
+Lines of the English column are spellings of the same sentence.
+
+| English | Translation | Note |
+|---|---|---|
+| Waiting for approval │ to run │ \[…\] | Очікування схвалення │ на запуск │ \[…\] | timeline: a command waiting for approval; the command follows and stays as it is |
+| Waiting for approval │ to use │ \[…\] | Очікування схвалення │ на використання │ \[…\] | timeline: a tool call waiting for approval; the tool or its summary follows |
+| Waiting for permission │ to use │ \[…\] | Очікування дозволу │ на використання │ \[…\] | timeline: a permission request; the tool name follows |
+| Delivering permission │ to use │ \[…\] | Передавання дозволу │ на використання │ \[…\] | timeline: an answered permission request on its way to the agent |
+| Waiting for approval to edit │ files | Очікування схвалення редагування │ файлів | timeline: file changes waiting for approval |
+| Listed │ files in `{name}` | Отримано список │ файлів у `{name}` | timeline: a finished file listing; {name} is the folder |
+| Listing │ files in `{name}` | Отримує список │ файлів у `{name}` | timeline: a file listing in progress; {name} is the folder |
+| Its │ `{n}` child thread │ will be deleted too.<br>Its │ `{n}` child threads │ will be deleted too. | **1, 21, 31:** Його │ `{n}` дочірній тред │ теж буде видалено.<br>**2, 3, 4:** Його │ `{n}` дочірні треди │ теж буде видалено.<br>**0, 5, 6:** Його │ `{n}` дочірніх тредів │ теж буде видалено.<br>**0.5:** Його │ `{n}` дочірнього треду │ теж буде видалено. | Delete thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be deleted too.<br>Their │ `{n}` child threads │ will be deleted too. | **1, 21, 31:** Їхній │ `{n}` дочірній тред │ теж буде видалено.<br>**2, 3, 4:** Їхні │ `{n}` дочірні треди │ теж буде видалено.<br>**0, 5, 6:** Їхні │ `{n}` дочірніх тредів │ теж буде видалено.<br>**0.5:** Їхні │ `{n}` дочірнього треду │ теж буде видалено. | Delete N threads? dialog, threads with child threads |
+| Its │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Its │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1, 21, 31:** Його │ `{n}` дочірній тред │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**2, 3, 4:** Його │ `{n}` дочірні треди │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**0, 5, 6:** Його │ `{n}` дочірніх тредів │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**0.5:** Його │ `{n}` дочірнього треду │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати. | Archive thread? dialog, a thread with child threads |
+| Their │ `{n}` child thread │ will be archived too. Archived threads stay available and can be unarchived.<br>Their │ `{n}` child threads │ will be archived too. Archived threads stay available and can be unarchived. | **1, 21, 31:** Їхній │ `{n}` дочірній тред │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**2, 3, 4:** Їхні │ `{n}` дочірні треди │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**0, 5, 6:** Їхні │ `{n}` дочірніх тредів │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати.<br>**0.5:** Їхні │ `{n}` дочірнього треду │ теж буде архівовано. Архівовані треди залишаються доступними, і їх можна розархівувати. | Archive N threads? dialog, threads with child threads |
+| Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1, 21, 31:** Очікування │ схвалення: `{n}` команда<br>**2, 3, 4:** Очікування │ схвалення: `{n}` команди<br>**0, 5, 6:** Очікування │ схвалення: `{n}` команд<br>**0.5:** Очікування │ схвалення: `{n}` команди | timeline: header of a group of commands waiting for approval |
+| Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1, 21, 31:** Очікування │ схвалення: `{n}` зміна у файлах<br>**2, 3, 4:** Очікування │ схвалення: `{n}` зміни у файлах<br>**0, 5, 6:** Очікування │ схвалення: `{n}` змін у файлах<br>**0.5:** Очікування │ схвалення: `{n}` зміни у файлах | timeline: header of a group of file changes waiting for approval |
+| Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1, 21, 31:** Очікування │ схвалення: `{n}` інструмент<br>**2, 3, 4:** Очікування │ схвалення: `{n}` інструменти<br>**0, 5, 6:** Очікування │ схвалення: `{n}` інструментів<br>**0.5:** Очікування │ схвалення: `{n}` інструмента | timeline: header of a group of tool calls waiting for approval |
 
 ## Window titles
 

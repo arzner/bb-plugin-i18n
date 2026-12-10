@@ -1,0 +1,223 @@
+// @vitest-environment jsdom
+/**
+ * The shipped row entries of every language of the registry, on the DOM
+ * shapes bb renders: every entry compiles, every spelling and plural form
+ * fills only its slots, nothing English or marker-like is left in a
+ * translated slot, and turning translation off restores bb's text.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
+import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { compileRows, splitMarkers } from "./rows.js";
+import { Translator } from "./translator.js";
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
+
+/**
+ * A row as bb renders it: each piece in its own span, a " " text node
+ * between two pieces. Placeholders get `count` and a folder, a fixed piece
+ * a command.
+ */
+function rowOf(english: string, count: number): HTMLElement {
+  const row = document.createElement("span");
+  splitMarkers(english)!.forEach((slot, index) => {
+    if (index > 0) row.append(" ");
+    const span = document.createElement("span");
+    span.dataset.kind = slot.kind;
+    span.textContent =
+      slot.kind === "FIXED"
+        ? "ls -la"
+        : slot.raw.trim().replace(/\{n\d*\}/g, String(count)).replace(/\{name\d*\}/g, "src/app");
+    row.append(span);
+  });
+  return row;
+}
+
+function start(locale: DictionaryLocale): Translator {
+  translator = new Translator({
+    dictionary: dictionaryFor(locale),
+    templates: patternsFor(locale),
+    rows: rowsFor(locale),
+    root: document.body,
+    editorPlaceholders: [],
+  });
+  translator.start();
+  return translator;
+}
+
+const file = (locale: string) => join(dirname(fileURLToPath(import.meta.url)), "..", "dict", locale, "rows.json");
+
+/** Counts that reach every plural form of the languages: one, few, many, other. */
+const COUNTS = [1, 2, 5, 21];
+
+describe.each(REGISTRY)("row entries of %s", (locale) => {
+  const entries = ROWS[locale];
+
+  it("are dict/<lang>/rows.json as the build reads it, or none without the file", () => {
+    if (!existsSync(file(locale))) {
+      expect(entries).toEqual([]);
+      expect(rowsFor(locale)).toBeNull();
+      return;
+    }
+    const raw = JSON.parse(readFileSync(file(locale), "utf8")) as unknown[];
+    expect(entries).toHaveLength(raw.length);
+  });
+
+  it("all compile", () => {
+    const rules = compileRows(locale, entries, {
+      onInvalid: (error) => {
+        throw error;
+      },
+    });
+    expect(rules === null).toBe(entries.length === 0);
+  });
+
+  it("each fill their slots on bb's DOM and nothing else, and are restored", () => {
+    for (const entry of entries) {
+      for (const english of entry.en.split("|")) {
+        for (const count of COUNTS) {
+          const row = rowOf(english, count);
+          document.body.replaceChildren(row);
+          const before = [...row.childNodes].map((node) => node.textContent);
+          const tr = start(locale);
+          const after = [...row.childNodes].map((node) => node.textContent);
+          const label = `${english} (${count})`;
+          expect(row.childNodes.length, label).toBe(before.length);
+          expect(row.textContent, label).not.toMatch(/__BB_|_BB_/);
+          row.querySelectorAll("span").forEach((span, index) => {
+            const text = span.textContent!;
+            if (span.dataset.kind === "FIXED") {
+              expect(text, label).toBe("ls -la");
+            } else {
+              // A translated slot reads no English word of its piece.
+              const shown = new Set(text.match(/\p{L}+/gu) ?? []);
+              const words = before[index * 2]!.match(/[A-Za-z]{3,}/g) ?? [];
+              for (const word of words) {
+                if (word === "src" || word === "app") continue;
+                expect(shown.has(word), `${label}: "${word}" in "${text}"`).toBe(false);
+              }
+            }
+          });
+          // Only spaces between pieces may change, and only to nothing.
+          after.forEach((text, index) => {
+            if (index % 2 === 1) expect([" ", ""], label).toContain(text);
+          });
+          tr.stop();
+          translator = null;
+          expect([...row.childNodes].map((node) => node.textContent), label).toEqual(before);
+        }
+      }
+    }
+  });
+});
+
+/**
+ * The rows of issue #14 and #73 as they read on screen, in the timeline's
+ * wrapped layout and in the dialogs (text with spaces between the pieces).
+ */
+const SHOWN: Record<string, readonly [string, string, string, string, string]> = {
+  //       approval row, permission row, file listing, delete dialog (3 child threads),
+  //       header of a group waiting for approval
+  ru: [
+    "Ожидание одобрения на запуск ls -la",
+    "Ожидание разрешения на использование SandboxNetworkAccess",
+    "Выведены файлы в .",
+    "Его 3 дочерних треда тоже будут удалены. Это действие нельзя отменить.",
+    "Ожидание одобрения: 2 команды",
+  ],
+  de: [
+    "Warte auf Freigabe zum Ausführen von ls -la",
+    "Warte auf Berechtigung zur Verwendung von SandboxNetworkAccess",
+    "Hat Dateien in . aufgelistet",
+    "Seine 3 Unter-Threads werden ebenfalls gelöscht. Diese Aktion lässt sich nicht rückgängig machen.",
+    "Warte auf Freigabe für 2 Befehle",
+  ],
+  "zh-CN": [
+    "正在等待批准以运行 ls -la",
+    "正在等待权限以使用 SandboxNetworkAccess",
+    "已列出 . 中的文件",
+    "该对话的 3 个子对话也将被删除。 此操作无法撤销。",
+    "正在等待批准：2 条命令",
+  ],
+  "zh-TW": [
+    "正在等待核准以執行 ls -la",
+    "正在等待權限以使用 SandboxNetworkAccess",
+    "已列出 . 中的檔案",
+    "該對話的 3 個子對話也將被刪除。 此操作無法復原。",
+    "正在等待核准：2 個命令",
+  ],
+  ja: [
+    "実行の承認を待っています：ls -la",
+    "使用の権限を待っています：SandboxNetworkAccess",
+    "ファイル一覧を取得しました：.",
+    "このスレッドの3件の子スレッドも削除されます。 この操作は取り消せません。",
+    "承認を待っています：2件のコマンド",
+  ],
+  ko: [
+    "실행 승인 기다리는 중: ls -la",
+    "사용 권한 기다리는 중: SandboxNetworkAccess",
+    "파일 목록 조회됨: .",
+    "이 스레드의 하위 스레드 3개도 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "승인 기다리는 중: 명령 2개",
+  ],
+  uk: [
+    "Очікування схвалення на запуск ls -la",
+    "Очікування дозволу на використання SandboxNetworkAccess",
+    "Отримано список файлів у .",
+    "Його 3 дочірні треди теж буде видалено. Цю дію не можна скасувати.",
+    "Очікування схвалення: 2 команди",
+  ],
+  es: [
+    "Esperando aprobación para ejecutar ls -la",
+    "Esperando permiso para usar SandboxNetworkAccess",
+    "Se listaron los archivos de .",
+    "Sus 3 hilos hijo también se eliminarán. Esta acción no se puede deshacer.",
+    "Esperando aprobación para 2 comandos",
+  ],
+  "pt-BR": [
+    "Aguardando aprovação para executar ls -la",
+    "Aguardando permissão para usar SandboxNetworkAccess",
+    "Foram listados os arquivos em .",
+    "Suas 3 conversas filhas também serão excluídas. Esta ação não pode ser desfeita.",
+    "Aguardando aprovação para 2 comandos",
+  ],
+};
+
+/** Text nodes as React renders them: separate, with spaces between the pieces. */
+function render(...parts: (string | [string])[]): HTMLElement {
+  const element = document.createElement("p");
+  for (const part of parts) {
+    if (typeof part === "string") {
+      element.append(part);
+    } else {
+      const span = document.createElement("span");
+      span.textContent = part[0];
+      element.append(span);
+    }
+  }
+  document.body.append(element);
+  return element;
+}
+
+describe.each(REGISTRY)("the rows of #14 and #73 in %s", (locale) => {
+  it("read as one translated sentence", () => {
+    const expected = SHOWN[locale];
+    expect(expected, `add ${locale} to SHOWN`).toBeDefined();
+    const approval = render(["Waiting for approval"], " ", ["to run"], " ", ["ls -la"]);
+    const permission = render(["Waiting for permission"], " ", ["to use"], " ", ["SandboxNetworkAccess"]);
+    const listed = render(["Listed"], " ", ["files in ."]);
+    const dialog = render("Its", " ", ["3 child threads"], " ", "will be deleted too.", " ", "This action cannot be undone.");
+    const group = render(["Waiting"], " ", ["for approval on 2 commands"]);
+    start(locale);
+    expect([approval, permission, listed, dialog, group].map((element) => element.textContent)).toEqual(expected);
+  });
+});

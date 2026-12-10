@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This document was moved or deleted. | Dieses Dokument wurde verschoben oder gelöscht. | plugin docs (text) | `src/bb-0.50-29.json` |
 | This environment has been archived. | Diese Umgebung wurde archiviert. |  | `src/bb-0.50-14.json` |
 | This environment is being archived. | Diese Umgebung wird archiviert. |  | `src/bb-0.50-14.json` |
 | This evening | Heute Abend | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
