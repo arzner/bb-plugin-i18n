@@ -44,6 +44,7 @@
  */
 
 import type { SettingsSearchHit, SettingsSearchIndex } from "./settings-search.js";
+import { PLUGIN_UI_ATTRIBUTE } from "./translate.js";
 
 /** Marks the plugin's list (and keeps the translator out of it). */
 export const SETTINGS_SEARCH_ATTRIBUTE = "data-bb-i18n-settings-search";
@@ -63,6 +64,8 @@ export const MORE_LABEL = "Load more";
 export const INITIAL_HITS = 6;
 /** How many more each "Load more" lists. */
 export const MORE_HITS = 50;
+/** How long a new status stays quiet, so screen readers know it before it speaks (ms). */
+const STATUS_DELAY = 100;
 
 const CSS = `/* bb-plugin-i18n: settings search in the interface language */
 p[role="status"]:has(+ [${SETTINGS_SEARCH_ATTRIBUTE}]){display:none}
@@ -122,6 +125,8 @@ export class SettingsSearch {
   private status: HTMLElement | null = null;
   /** Text for a status just created, applied once screen readers know it. */
   private pendingText = "";
+  /** When the status is old enough to speak at once. */
+  private statusReadyAt = 0;
   private statusTimer: ReturnType<typeof setTimeout> | null = null;
   private observer: MutationObserver | null = null;
   private observed: Element | null = null;
@@ -413,6 +418,7 @@ export class SettingsSearch {
       list = this.doc.createElement("div");
       list.setAttribute(SETTINGS_SEARCH_ATTRIBUTE, "");
       list.setAttribute("data-bb-i18n-skip", "");
+      list.setAttribute(PLUGIN_UI_ATTRIBUTE, "");
       list.setAttribute("role", "group");
       list.setAttribute("aria-label", this.listLabel);
       // A click keeps the focus in bb's field, like bb's own rows do.
@@ -428,17 +434,21 @@ export class SettingsSearch {
     const focused = this.doc.activeElement;
     const focusAt = focused !== null && list.contains(focused) ? this.buttons().indexOf(focused as HTMLButtonElement) : -1;
     const rendered = this.rendered;
-    const same = rendered !== null && rendered.hits === this.hits && rendered.alone === alone;
-    if (same && rendered.count < visible.length) {
-      // "Load more": the rows listed so far stay as they are (with the
-      // focus and the scroll position); the new ones go before the button.
-      const button = list.querySelector<HTMLElement>(":scope > [data-more]");
-      const rows = visible.slice(rendered.count).map((hit, at) => this.row(hit, rendered.count + at, false));
-      if (button === null) list.append(...rows);
-      else button.before(...rows);
-      if (more > 0) this.setMore(button ?? list.appendChild(this.moreButton(more)), more);
-      else button?.remove();
-    } else if (!same || rendered.count !== visible.length) {
+    if (rendered !== null && rendered.hits === this.hits && rendered.count <= visible.length) {
+      // The same hits: the rows listed so far stay as they are, with the
+      // focus and the scroll position. "Load more" puts the new ones before
+      // its button; bb finding something now (or nothing again) only moves
+      // the mark of the row Enter picks.
+      if (rendered.count < visible.length) {
+        const button = list.querySelector<HTMLElement>(":scope > [data-more]");
+        const rows = visible.slice(rendered.count).map((hit, at) => this.row(hit, rendered.count + at, false));
+        if (button === null) list.append(...rows);
+        else button.before(...rows);
+        if (more > 0) this.setMore(button ?? list.appendChild(this.moreButton(more)), more);
+        else button?.remove();
+      }
+      if (rendered.alone !== alone) list.querySelector('[data-index="0"]')?.toggleAttribute("data-default", alone);
+    } else {
       const rows = visible.map((hit, index) => this.row(hit, index, alone && index === 0));
       if (more > 0) rows.push(this.moreButton(more));
       list.replaceChildren(...rows);
@@ -446,8 +456,9 @@ export class SettingsSearch {
     this.rendered = { hits: this.hits, count: visible.length, alone };
     if (anchor.nextElementSibling !== list) anchor.after(list);
     if (focusAt !== -1 && !list.contains(this.doc.activeElement)) {
+      // Back where it was, without scrolling the sidebar to it.
       const buttons = this.buttons();
-      buttons[Math.min(focusAt, buttons.length - 1)]?.focus();
+      buttons[Math.min(focusAt, buttons.length - 1)]?.focus({ preventScroll: true });
     }
     // Only while bb found nothing: then the plugin's labels are all the
     // results there are. Otherwise bb's own list speaks for itself.
@@ -472,11 +483,13 @@ export class SettingsSearch {
     const created = this.doc.createElement("div");
     created.setAttribute(SETTINGS_SEARCH_STATUS_ATTRIBUTE, "");
     created.setAttribute("data-bb-i18n-skip", "");
+    created.setAttribute(PLUGIN_UI_ATTRIBUTE, "");
     created.setAttribute("role", "status");
     created.setAttribute("aria-live", "polite");
     created.setAttribute("aria-atomic", "true");
     sidebar.append(created);
     this.status = created;
+    this.statusReadyAt = now() + STATUS_DELAY;
     return created;
   }
 
@@ -488,22 +501,27 @@ export class SettingsSearch {
       return;
     }
     if (field === null) return;
-    const known = this.status;
     const status = this.ensureStatus(field);
     if (status === null) return;
-    if (status === known && this.statusTimer === null) {
+    const wait = this.statusReadyAt - now();
+    if (wait <= 0 && this.statusTimer === null) {
       if (status.textContent !== text) status.textContent = text;
       return;
     }
-    // Just created (bb rendered its sidebar anew): give screen readers a
-    // moment to register the empty region before it speaks.
+    // Just created: give screen readers a moment to register the empty
+    // region before it speaks.
     this.pendingText = text;
-    this.statusTimer ??= setTimeout(() => {
-      this.statusTimer = null;
-      this.guard(() => {
-        if (this.status !== null && this.status.textContent !== this.pendingText) this.status.textContent = this.pendingText;
-      });
-    }, 100);
+    this.statusTimer ??= setTimeout(
+      () => {
+        this.statusTimer = null;
+        this.guard(() => {
+          if (this.status !== null && this.status.textContent !== this.pendingText) {
+            this.status.textContent = this.pendingText;
+          }
+        });
+      },
+      Math.max(wait, 0),
+    );
   }
 
   private removeStatus(): void {

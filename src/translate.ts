@@ -5,6 +5,14 @@
  */
 
 /**
+ * Marks what the plugin itself adds to bb's page (the settings search list
+ * and its status). Such an element also carries `data-bb-i18n-skip`, so it is
+ * never translated; and its text is never read as bb's, by context entries or
+ * by plugin names looking for a description: it is not part of bb's layout.
+ */
+export const PLUGIN_UI_ATTRIBUTE = "data-bb-i18n-ui";
+
+/**
  * Subtrees inside which nothing is ever translated.
  *
  * This is conversation content, not interface labels: swapping text there would

@@ -294,7 +294,15 @@ describe("settings search in the sidebar", () => {
     search!.flush();
     const count = index.search(value, Number.POSITIVE_INFINITY).length;
     const label = dictionaryFor(locale)[RESULTS_LABEL] ?? RESULTS_LABEL;
-    expect(status()!.textContent).toBe(`${label}: ${count}`);
+    // Even a status put in place on focus stays quiet a moment, so screen
+    // readers know it before it speaks.
+    expect(status()!.textContent).toBe("");
+    await vi.waitFor(() => expect(status()!.textContent).toBe(`${label}: ${count}`));
+    // Later counts are spoken at once.
+    bb.type(`${value}${value}`);
+    search!.flush();
+    const twice = index.search(`${value}${value}`, Number.POSITIVE_INFINITY).length;
+    if (twice > 0) expect(status()!.textContent).toBe(`${label}: ${twice}`);
     // bb found something: its own list speaks, the status says nothing.
     bb.titles = [value];
     bb.type(`${value} `);
@@ -345,6 +353,8 @@ describe("settings search in the sidebar", () => {
     bb.key("ArrowDown");
     rows()[0]!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
     expect(document.activeElement).toBe(rows()[1]);
+    const before = rows();
+    const focusing = vi.spyOn(HTMLElement.prototype, "focus");
     // bb finishes loading and swaps "No settings found" for its own list,
     // the way React does: its status goes, its list is appended after the
     // plugin's. The plugin's list moves below it.
@@ -356,6 +366,11 @@ describe("settings search in the sidebar", () => {
     search!.flush();
     expect(document.getElementById("native-results")!.nextElementSibling).toBe(list());
     expect(document.activeElement).toBe(rows()[1]);
+    // The rows stay (only Enter's mark goes), and the focus comes back
+    // without scrolling the sidebar to it.
+    expect(rows().every((row, at) => row === before[at])).toBe(true);
+    expect(rows()[0]!.hasAttribute("data-default")).toBe(false);
+    expect(focusing).toHaveBeenCalledWith({ preventScroll: true });
   });
 
   it("never answers a key with the list of an older query", () => {

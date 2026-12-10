@@ -689,6 +689,34 @@ describe("settings search in the interface language", () => {
     expect(field.value).toBe(`${settings} `);
   });
 
+  it("keeps the search, its list and its index when only the plugin names change", async () => {
+    const field = sidebar();
+    const locale = REGISTRY[0]!;
+    let names: unknown[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.endsWith("/pluginNames")
+          ? { json: async () => ({ ok: true, result: { names } }) }
+          : { json: async () => ({ ok: true, result: { collecting: false, missingCount: 0, userDictionary: "" } }) },
+      ),
+    );
+    window.localStorage.setItem(PREFERENCE_KEY, locale);
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    const settings = runtime.dictionaryFor(locale)["Settings"]!;
+    type(field, settings);
+    await vi.waitFor(() => expect(listed()).toContain("Settings"));
+    const list = document.querySelector("[data-bb-i18n-settings-search]");
+    const builds = performance.getEntriesByName("bb-i18n settings search index").length;
+    names = [{ name: "Agents", ids: ["agents-plugin"], descriptions: ["Runs agents for every thread you open."] }];
+    await runtime.refreshPluginNames();
+    await settle();
+    expect(document.querySelector("[data-bb-i18n-settings-search]")).toBe(list);
+    expect(performance.getEntriesByName("bb-i18n settings search index")).toHaveLength(builds);
+    expect(listed()).toContain("Settings");
+  });
+
   it("leaves bb's search alone in a language without a dictionary", async () => {
     setBrowserLanguages(["fr-FR"]);
     const field = sidebar();

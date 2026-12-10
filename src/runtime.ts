@@ -162,12 +162,18 @@ function reportLocale(): void {
 }
 
 /** `force`: rebuild even when `next` is already active. */
-function switchTo(next: Locale | null, force = false): void {
+/**
+ * `keepSearch`: only the translator is rebuilt (the plugin names changed),
+ * and the settings search, whose index does not use them, stays as it is
+ * with its query, its list and its focus.
+ */
+function switchTo(next: Locale | null, force = false, keepSearch = false): void {
   if (!force && next === activeLocale && (next === null || translator !== null)) return;
 
   translator?.stop();
   translator = null;
-  stopSettingsSearch();
+  const keep = keepSearch && next !== null && next === activeLocale && settingsSearch !== null;
+  if (!keep) stopSettingsSearch();
   activeLocale = next;
 
   if (next !== null) {
@@ -192,7 +198,7 @@ function switchTo(next: Locale | null, force = false): void {
       },
     });
     translator.start();
-    startSettingsSearch(locale, dictionary);
+    if (!keep) startSettingsSearch(locale, dictionary);
   }
 }
 
@@ -200,8 +206,8 @@ function switchTo(next: Locale | null, force = false): void {
  * Settings search in the interface language (settings-search-ui.ts). Its
  * reverse index is built from the same dictionary as the translator, once
  * bb's settings search field gets focus (or at the first query), and kept
- * until the language or the user's entries change. A failure here leaves bb's own search and the
- * translation as they are.
+ * until the language or the user's entries change. A failure here leaves
+ * bb's own search and the translation as they are.
  */
 function startSettingsSearch(locale: Locale, dictionary: Readonly<Record<string, string>>): void {
   const overrides = overridesFor(userDictionary.overrides, locale);
@@ -382,7 +388,7 @@ function applyPluginNames(names: readonly PluginNameEntry[]): void {
   pluginNamesText = text;
   pluginNames = names;
   cachePluginNames(text);
-  if (mounted && activeLocale !== null) switchTo(activeLocale, true);
+  if (mounted && activeLocale !== null) switchTo(activeLocale, true, true);
 }
 
 /**
