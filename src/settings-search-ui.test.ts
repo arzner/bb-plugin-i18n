@@ -294,8 +294,8 @@ describe("settings search in the sidebar", () => {
     search!.flush();
     const count = index.search(value, Number.POSITIVE_INFINITY).length;
     const label = dictionaryFor(locale)[RESULTS_LABEL] ?? RESULTS_LABEL;
-    // Even a status put in place on focus stays quiet a moment, so screen
-    // readers know it before it speaks.
+    // Even a status put in place on focus waits a moment once its first
+    // count is ready, so screen readers know it before it speaks.
     expect(status()!.textContent).toBe("");
     await vi.waitFor(() => expect(status()!.textContent).toBe(`${label}: ${count}`));
     // Later counts are spoken at once.
@@ -517,6 +517,28 @@ describe("settings search in the sidebar", () => {
     expect(rows().length).toBeGreaterThan(0);
     await new Promise((resolve) => setTimeout(resolve, 80));
     expect(build).toHaveBeenCalledTimes(1);
+  });
+
+  it("speaks the first count a moment after it is ready, however slow the index", async () => {
+    const bb = new FakeSidebar();
+    bb.field.focus();
+    bb.type(value);
+    // The status is put in place at start; the index takes longer than the
+    // status's moment to build, on the first update.
+    const build = vi.fn(() => {
+      const until = Date.now() + 150;
+      while (Date.now() < until) {
+        // A slow machine.
+      }
+      return settingsSearchIndexFor(locale);
+    });
+    start(locale, build);
+    expect(status()!.textContent).toBe("");
+    search!.flush();
+    expect(build).toHaveBeenCalledTimes(1);
+    expect(rows().length).toBeGreaterThan(0);
+    expect(status()!.textContent).toBe("");
+    await vi.waitFor(() => expect(status()!.textContent).not.toBe(""));
   });
 
   it("builds the index at start when the field already has the focus", async () => {

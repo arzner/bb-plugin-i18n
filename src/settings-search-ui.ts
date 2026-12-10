@@ -64,7 +64,10 @@ export const MORE_LABEL = "Load more";
 export const INITIAL_HITS = 6;
 /** How many more each "Load more" lists. */
 export const MORE_HITS = 50;
-/** How long a new status stays quiet, so screen readers know it before it speaks (ms). */
+/**
+ * How long the first count of a new status waits once it is ready, so
+ * screen readers know the region before it speaks (ms).
+ */
 const STATUS_DELAY = 100;
 
 const CSS = `/* bb-plugin-i18n: settings search in the interface language */
@@ -125,8 +128,8 @@ export class SettingsSearch {
   private status: HTMLElement | null = null;
   /** Text for a status just created, applied once screen readers know it. */
   private pendingText = "";
-  /** When the status is old enough to speak at once. */
-  private statusReadyAt = 0;
+  /** Whether the status has spoken since it was put in place. */
+  private statusSpoke = false;
   private statusTimer: ReturnType<typeof setTimeout> | null = null;
   private observer: MutationObserver | null = null;
   private observed: Element | null = null;
@@ -489,7 +492,7 @@ export class SettingsSearch {
     created.setAttribute("aria-atomic", "true");
     sidebar.append(created);
     this.status = created;
-    this.statusReadyAt = now() + STATUS_DELAY;
+    this.statusSpoke = false;
     return created;
   }
 
@@ -503,25 +506,23 @@ export class SettingsSearch {
     if (field === null) return;
     const status = this.ensureStatus(field);
     if (status === null) return;
-    const wait = this.statusReadyAt - now();
-    if (wait <= 0 && this.statusTimer === null) {
+    if (this.statusSpoke && this.statusTimer === null) {
       if (status.textContent !== text) status.textContent = text;
       return;
     }
-    // Just created: give screen readers a moment to register the empty
-    // region before it speaks.
+    // Its first count waits a moment after it is ready, outside the task
+    // that may have built the index: only then is the empty region surely
+    // known to screen readers, however long ago it was put in place.
     this.pendingText = text;
-    this.statusTimer ??= setTimeout(
-      () => {
-        this.statusTimer = null;
-        this.guard(() => {
-          if (this.status !== null && this.status.textContent !== this.pendingText) {
-            this.status.textContent = this.pendingText;
-          }
-        });
-      },
-      Math.max(wait, 0),
-    );
+    this.statusTimer ??= setTimeout(() => {
+      this.statusTimer = null;
+      this.guard(() => {
+        const current = this.status;
+        if (current === null || this.pendingText.length === 0) return;
+        if (current.textContent !== this.pendingText) current.textContent = this.pendingText;
+        this.statusSpoke = true;
+      });
+    }, STATUS_DELAY);
   }
 
   private removeStatus(): void {
