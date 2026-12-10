@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Release readiness | Готовность к релизу |  | `src/bb-0.50-plugins.json` |
-| Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | Освобождать восстановимые сессии провайдеров после 30 минут простоя. Изменение может занять до пяти минут. |  | `src/wave2-06.json` |
 | Release, capabilities, and health live on | *not used: sentence fragment* |  | `src/wave3.json` |
 | released from | освобождён от | thread-detail (release) | `src/wave2-12.json` |
 | Relevance | Релевантность | ThreadSearchPaletteMode (label) | `src/bb-0.50.json` |
@@ -1006,5 +1004,7 @@
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
 | Teach the user a new skill or concept, within this workspace. | Обучи пользователя новому навыку или концепции в этом рабочем пространстве. |  | `src/wave2-07.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
+| Team | Команда |  | `src/wave5.json` |
+| Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

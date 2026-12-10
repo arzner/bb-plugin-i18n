@@ -42,5 +42,13 @@
   {
     "en": "Permission: Network access",
     "pt-BR": "Permissão: acesso à rede"
+  },
+  {
+    "en": "Explored",
+    "pt-BR": "Explorou"
+  },
+  {
+    "en": "Exploring",
+    "pt-BR": "Explorando"
   }
 ]

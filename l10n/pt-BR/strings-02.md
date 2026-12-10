@@ -165,6 +165,8 @@
 | Experiments | Experimentos | SettingsView, index (label, title) | `src/bb-0.51-02.json` |
 | Expires in | Expira em | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Explore plugin capabilities | Explorar recursos de plugins | ToolsView (text) | `src/bb-0.51-02.json` |
+| Explored | Explorou |  | `core.json` |
+| Exploring | Explorando |  | `core.json` |
 | Expo push relay URL | URL do relay de push do Expo | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | Exportando dados do servidor | index (text) | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | Página de extensões e marketplaces de plugins | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -1004,7 +1006,5 @@
 | New annotation | Nova anotação | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | Nova automação |  | `src/bb-0.51-12.json` |
 | New bb skill | Nova habilidade do bb | ToolsView (label) | `src/bb-0.51-04.json` |
-| New branch | Nova branch | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch from: | Nova branch a partir de: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

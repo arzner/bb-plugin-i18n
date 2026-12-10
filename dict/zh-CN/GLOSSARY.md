@@ -289,6 +289,17 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (in progress): the folder moves into the middle.
 4. **Group headers:** 正在等待批准：{n} 条命令 (also 项文件更改, 个工具), "label:
    value" with a full-width colon and no space after it.
+5. **Search:** 已搜索 {name2} 中的“{name}” (done), 正在搜索 {name2} 中的“{name}”
+   (in progress); without a folder 已搜索“{name}”, without a query
+   已搜索 {name}, with neither 已搜索文件. The query is the user's text and
+   goes in “”.
+6. **Exploration headers:** 已探索 {n} 个文件 (also 次搜索, 个列表), 正在探索 … in
+   progress. The same text serves the header as one text node
+   (`patterns.json`). A header that counts several kinds ("Explored 2
+   files, 1 search") stays English after the verb (#122).
+7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
+   "for …") reads as item 5; Glob: 已找到 {name2} 中匹配“{name}”的文件 (done),
+   正在查找匹配“{name}”的文件 (in progress).
 
 ## Decisions
 

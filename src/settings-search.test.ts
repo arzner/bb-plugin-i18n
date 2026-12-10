@@ -12,7 +12,7 @@ import {
   tokenize,
   type ScriptFamily,
 } from "./settings-search.js";
-import type { DictionaryLocale } from "./dictionaries/index.js";
+import { CONTEXT, type DictionaryLocale } from "./dictionaries/index.js";
 
 const texts = (query: string) => tokenize(query).map((token) => token.text);
 const families = (query: string) => tokenize(query).map((token) => token.family);
@@ -282,7 +282,13 @@ describe.each(REGISTRY)("settings search in %s", (locale) => {
       // Two keys may share a translation ("Plugin", "Plugins"); the one
       // offered reads the same.
       expect(fold(first!.value, locale), key).toBe(fold(value, locale));
-      expect(fold(dictionary[first!.key] ?? first!.value, locale), key).toBe(fold(value, locale));
+      // A key's context entry counts too: zh-TW "New" is 新, and 新訊息 above
+      // the unread messages, the translation of "New messages" as well.
+      const offered = [
+        dictionary[first!.key] ?? first!.value,
+        ...CONTEXT[locale].filter((entry) => entry.en === first!.key).map((entry) => entry.text),
+      ].map((text) => fold(text, locale));
+      expect(offered, key).toContain(fold(value, locale));
     }
   });
 

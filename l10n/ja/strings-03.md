@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New branch | 新しいブランチ | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| New branch from: | 新しいブランチの起点： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | New branch prefix | 新規ブランチのプレフィックス | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | New folder | 新しいフォルダー | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 新しいフォルダー名 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Send options | 送信オプション | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-09.json` |
 | Send push messages to your registered phones and tablets. | 登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

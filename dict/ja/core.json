@@ -42,5 +42,13 @@
   {
     "en": "Permission: Network access",
     "ja": "権限：ネットワークアクセス"
+  },
+  {
+    "en": "Explored",
+    "ja": "探索しました"
+  },
+  {
+    "en": "Exploring",
+    "ja": "探索中"
   }
 ]

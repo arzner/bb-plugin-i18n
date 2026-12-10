@@ -49,5 +49,11 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "de": "Berechtigung: {n} Pfad schreiben|Berechtigung: {n} Pfade schreiben" },
   { "en": "Today, {n}:{n2}", "de": "Heute, {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "de": "Heute, {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "de": "Heute, {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "de": "Heute, {n}:{n2} PM" },
+  { "en": "Explored {n} file|Explored {n} files", "de": "Erkundet: {n} Datei|Erkundet: {n} Dateien" },
+  { "en": "Explored {n} search|Explored {n} searches", "de": "Erkundet: {n} Suche|Erkundet: {n} Suchen" },
+  { "en": "Explored {n} list|Explored {n} lists", "de": "Erkundet: {n} Liste|Erkundet: {n} Listen" },
+  { "en": "Exploring {n} file|Exploring {n} files", "de": "Wird erkundet: {n} Datei|Wird erkundet: {n} Dateien" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "de": "Wird erkundet: {n} Suche|Wird erkundet: {n} Suchen" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "de": "Wird erkundet: {n} Liste|Wird erkundet: {n} Listen" }
 ]

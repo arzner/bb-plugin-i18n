@@ -10,11 +10,6 @@
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
-  "en": "Explored 3 files",
-  "ru": "Просмотрено 3 файла",
-  "context": "routes/index.tsx"
- },
- {
   "en": "Fade out splits that do not have focus.",
   "ru": "Затенять неактивные области.",
   "context": "components/settings/SplitDimmingSetting.test.tsx"

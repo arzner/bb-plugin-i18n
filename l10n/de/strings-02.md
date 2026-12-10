@@ -702,8 +702,6 @@
 | Explore project threads | Projekt-Threads erkunden |  | `src/bb-0.50-08.json` |
 | Explored | Erkundet |  | `src/bb-0.50-08.json` |
 | Explored 14 commits | 14 Commits erkundet |  | `src/bb-0.50-08.json` |
-| Explored 3 files | 3 Dateien erkundet |  | `src/bb-0.50-08.json` |
-| Explored 4 files | 4 Dateien erkundet |  | `src/bb-0.50-08.json` |
 | Exploring | Wird erkundet |  | `src/bb-0.50-08.json` |
 | Expo push relay URL | URL des Expo-Push-Relays | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Exporting server data | Serverdaten werden exportiert | index (text) | `src/bb-0.50-02.json` |
@@ -1006,5 +1004,7 @@
 | Focus the sidebar thread search. | Die Thread-Suche in der Seitenleiste fokussieren. |  | `src/bb-0.50-08.json` |
 | Folder | Ordner | ToolsView, index, plugin-frontend +2 (aria-label, label, text) | `src/bb-0.50-26.json` |
 | Folder name | Ordnername | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.50-19.json` |
+| Folder names can't contain slashes. | Ordnernamen dürfen keine Schrägstriche enthalten. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
+| Folder path | Ordnerpfad | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -679,7 +679,10 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   plugin name can only be a fixed slot, and whitespace there is never
   emptied: user content is never rewritten. A fixed piece the plugin had
   already translated alone gets its English back. A value a placeholder
-  takes over keeps bb's spelling, spaces included.
+  takes over keeps bb's spelling, spaces included. A piece with a `{name}`
+  matches only as bb wrote it: single spaces around the English words and
+  no space at its edges ("for foo<tab>in<tab>bar" is not a query and a
+  folder), else the row stays piece by piece.
 - When bb changes a piece of a translated row (the row turns into "Running
   ls"), or adds, removes or replaces a node in the row's element, the row
   dissolves: its pieces get their English back and are translated again,
@@ -996,6 +999,16 @@ section.
   found: only a new translated piece looks for its row. The
   hover hint (`title`) of a timeline row is bb's whole English sentence in
   one string; rows do not translate it.
+- A timeline search row ("Searched for useState in src") is one sentence
+  only while its query and folder are 64 characters or shorter, the limit
+  of `{name}`; a longer one leaves the row piece by piece. bb writes
+  `for <query> in <folder>`, so a query that itself contains " in " is cut
+  at the last " in ": a folder with " in " in its name reads as part of
+  the query.
+- The header of an exploration group is translated when it counts one kind
+  ("Explored 3 files", "Explored 2 searches"); one that counts several
+  ("Explored 2 files, 1 search") stays English after the verb, since a
+  template takes its plural form from one number (#122).
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

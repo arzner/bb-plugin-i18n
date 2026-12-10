@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| No archived threads match these filters. | Нет архивных тредов, соответствующих этим фильтрам. | SettingsView (text) | `src/wave2-03.json` |
-| No archived threads match your search. | Нет архивных тредов, соответствующих поиску. | SettingsView (text) | `src/wave2-09.json` |
 | No arguments | Без аргументов | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | No assignable users | Нет пользователей, которых можно назначить | plugin github (text) | `src/bb-0.50-plugins.json` |
 | No audio detected. Check your microphone or choose another. | Звук не обнаружен. Проверь микрофон или выбери другой. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -1006,5 +1004,7 @@
 | Release details are unavailable. You can still download the APK. | Подробности релиза недоступны. APK всё равно можно скачать. | SettingsView (text) | `src/bb-0.50.json` |
 | Release idle agent sessions | Освобождать простаивающие сессии агентов | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 | Release notes | Примечания к релизу | ToolsView (label) | `src/batch4.json` |
+| Release readiness | Готовность к релизу |  | `src/bb-0.50-plugins.json` |
+| Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | Освобождать восстановимые сессии провайдеров после 30 минут простоя. Изменение может занять до пяти минут. |  | `src/wave2-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

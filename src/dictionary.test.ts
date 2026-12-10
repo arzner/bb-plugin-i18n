@@ -582,3 +582,95 @@ describe("unread thread statuses in every language", () => {
     });
   }
 });
+
+describe("exploration group headers (#117)", () => {
+  // bb writes a closed step's header as one text node: `Explored ${summary}`,
+  // the summary counting files read, searches and file listings. Every
+  // language has templates with its plural forms; no counted exact keys.
+  const cases: Record<string, Record<string, string>> = {
+    ru: {
+      "Explored 1 file": "Исследовано: 1 файл",
+      "Explored 3 files": "Исследовано: 3 файла",
+      "Explored 5 files": "Исследовано: 5 файлов",
+      "Explored 21 files": "Исследовано: 21 файл",
+      "Explored 2 searches": "Исследовано: 2 поиска",
+      "Explored 1 list": "Исследовано: 1 список",
+      "Exploring 5 files": "Исследует 5 файлов",
+    },
+    uk: {
+      "Explored 1 file": "Досліджено: 1 файл",
+      "Explored 3 files": "Досліджено: 3 файли",
+      "Explored 5 files": "Досліджено: 5 файлів",
+      "Explored 21 files": "Досліджено: 21 файл",
+      "Explored 2 searches": "Досліджено: 2 пошуки",
+      "Explored 1 list": "Досліджено: 1 список",
+      "Exploring 5 files": "Досліджує 5 файлів",
+    },
+    de: {
+      "Explored 1 file": "Erkundet: 1 Datei",
+      "Explored 3 files": "Erkundet: 3 Dateien",
+      "Explored 2 searches": "Erkundet: 2 Suchen",
+      "Explored 1 list": "Erkundet: 1 Liste",
+      "Exploring 5 files": "Wird erkundet: 5 Dateien",
+    },
+    es: {
+      "Explored 1 file": "Explorado: 1 archivo",
+      "Explored 3 files": "Explorado: 3 archivos",
+      "Explored 2 searches": "Explorado: 2 búsquedas",
+      "Explored 1 list": "Explorado: 1 lista",
+      "Exploring 5 files": "Explorando 5 archivos",
+    },
+    "pt-BR": {
+      "Explored 1 file": "Explorou 1 arquivo",
+      "Explored 3 files": "Explorou 3 arquivos",
+      "Explored 2 searches": "Explorou 2 buscas",
+      "Explored 1 list": "Explorou 1 lista",
+      "Exploring 5 files": "Explorando 5 arquivos",
+    },
+    ja: {
+      "Explored 1 file": "探索しました：1個のファイル",
+      "Explored 3 files": "探索しました：3個のファイル",
+      "Explored 2 searches": "探索しました：2回の検索",
+      "Explored 1 list": "探索しました：1件の一覧",
+      "Exploring 5 files": "探索中：5個のファイル",
+    },
+    ko: {
+      "Explored 1 file": "탐색함: 파일 1개",
+      "Explored 3 files": "탐색함: 파일 3개",
+      "Explored 2 searches": "탐색함: 검색 2회",
+      "Explored 1 list": "탐색함: 목록 1개",
+      "Exploring 5 files": "탐색 중: 파일 5개",
+    },
+    "zh-CN": {
+      "Explored 1 file": "已探索 1 个文件",
+      "Explored 3 files": "已探索 3 个文件",
+      "Explored 2 searches": "已探索 2 次搜索",
+      "Explored 1 list": "已探索 1 个列表",
+      "Exploring 5 files": "正在探索 5 个文件",
+    },
+    "zh-TW": {
+      "Explored 1 file": "已探索 1 個檔案",
+      "Explored 3 files": "已探索 3 個檔案",
+      "Explored 2 searches": "已探索 2 次搜尋",
+      "Explored 1 list": "已探索 1 個清單",
+      "Exploring 5 files": "正在探索 5 個檔案",
+    },
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(cases).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, expected] of Object.entries(cases)) {
+    it(`translates the headers in ${locale}, with templates only`, () => {
+      const dictionary = DICTIONARIES[locale as keyof typeof DICTIONARIES];
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      for (const [english, translated] of Object.entries(expected)) {
+        expect(matcher.translate(english), english).toBe(translated);
+      }
+      // "Explored 14 commits" stays for older bb versions: 0.51.0 counts no commits.
+      const counted = Object.keys(dictionary).filter((key) => /^Explor(ed|ing) \d+ (files?|search(es)?|lists?)$/.test(key));
+      expect(counted).toEqual([]);
+    });
+  }
+});

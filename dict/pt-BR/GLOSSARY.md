@@ -369,6 +369,20 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    with the child threads.
 4. **Group headers:** «Aguardando aprovação para {n} comando(s)», also
    «alteração(ões) de arquivo(s)» and «ferramenta(s)».
+5. **Search:** «Buscou “{name}” em {name2}» (done), «Buscando “{name}” em
+   {name2}» (in progress); without a folder «Buscou “{name}”», without a
+   query «Buscou em {name}», with neither «Buscou nos arquivos». The query is
+   the user's text and goes in “”.
+6. **Exploration headers:** «Explorou {n} arquivo(s) / busca(s) / lista(s)»
+   (done), «Explorando {n} arquivo(s)» (in progress): the preterite without
+   a subject, like «Executou» and «Buscou». The same text serves the header
+   as one text node (`patterns.json`). A header that counts several kinds
+   ("Explored 2 files, 1 search") stays English after the verb: a template
+   has one plural slot (#122).
+7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
+   "for …") reads as item 5; Glob: «Arquivos encontrados com o padrão
+   “{name}” em {name2}» (done), «Procurando arquivos com o padrão “{name}”»
+   (in progress).
 
 ## Decisions
 

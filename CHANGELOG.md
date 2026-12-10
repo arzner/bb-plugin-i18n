@@ -3,6 +3,42 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.7 (bb 0.51.0)
+
+- Timeline search rows read as one sentence in every language (#113): the
+  verb and the piece bb writes after it ("for useState in src", "for
+  useState", "in src", "files") are translated together, done and in
+  progress («Выполнен поиск «useState» в src», „Gesucht nach „useState“ in
+  src“, 検索しました：src 内の「useState」, 已搜索 src 中的“useState”). The
+  query and the folder stay as bb writes them, in the language's quotes; a
+  query or folder over 64 characters leaves the row piece by piece. The
+  rows of tools with their own label read the same way: Claude Code's Grep
+  ("Searched files" + "for …") and Glob ("Found files" + "matching …").
+- Row entries: a `{name}` takes bb's text only as written, with single
+  spaces around the English words and no space at its edges; otherwise the
+  row stays piece by piece, so a query with tabs ("foo<tab>in<tab>bar") or
+  spaces at its edges is never split or trimmed.
+- Exploration group headers are translated with plural forms in every
+  language (#117): "Explored 3 files", "Explored 2 searches", "Explored 1
+  list" and "Exploring …", both as one text node (a closed step) and as the
+  verb and count of a group header («Исследовано: 3 файла», „Erkundet: 3
+  Dateien“, 探索しました：3個のファイル, 탐색함: 파일 3개, 已探索 3 个文件). The
+  counted exact keys "Explored 3 files" and "Explored 4 files" are gone
+  from the Russian, German and Simplified Chinese dictionaries; "Explored 14
+  commits" stays for older bb versions (0.51.0 counts files, searches and
+  file listings only).
+  Ukrainian, Spanish, Brazilian Portuguese, Japanese, Korean and Traditional
+  Chinese get the bare verbs "Explored" and "Exploring" too. A header that
+  counts several kinds ("Explored 2 files, 1 search") stays English after
+  the verb (#122).
+- Live check: the "Edits and commands" thread now also runs `grep -n Hello
+  README.md`, so its timeline shows a search row.
+- Live check: a row piece that only adds quotes around a value
+  («useState») counts as translated, and the clipping check accepts a
+  translation that puts two values with numbers in another order.
+- `npm run dict` warns once per row piece missing from bb's strings, not
+  once per entry.
+
 ## 0.11.6 (bb 0.51.0)
 
 - Thread status indicator: "Unread thread failed" and "Unread thread

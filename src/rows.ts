@@ -67,9 +67,11 @@ export interface RowPiece {
    */
   readonly text: string | null;
   /**
-   * bb's English as written, without the whitespace at its edges: a value
-   * a placeholder takes over is read from it, so "./a  b" keeps its two
-   * spaces. Matching uses `text`; without `raw` the values come from it.
+   * bb's English as written, whitespace at its edges included: a value a
+   * placeholder takes over is read from it, so "./a  b" keeps its two
+   * spaces, and a slot with a `{name}` matches only where this text has
+   * the English's single spaces and no space at its edges. Matching uses
+   * `text`; without `raw` the values come from it.
    */
   readonly raw?: string;
   /**
@@ -464,8 +466,18 @@ export function compileRows(
       if (found === null) return null;
       // The user's own entry for this very label wins over the row.
       if (userTranslates(piece.text)) return null;
-      // Values come from bb's text as written: a path keeps its spaces.
-      const raw = piece.raw === undefined ? null : slot.rawRegex!.exec(piece.raw);
+      // Values come from bb's text as written: a path keeps its spaces. A
+      // slot with a {name} takes bb's text only as it is, single spaces
+      // around the words and none at the edges: a query "foo\tin\tbar" or
+      // " foo " must not turn into a query and a folder or lose its spaces,
+      // so such a piece leaves the row.
+      let raw: RegExpExecArray | null = null;
+      if (piece.raw !== undefined) {
+        raw = slot.names.some((name) => NAME_SLOT.test(name))
+          ? slot.regex!.exec(piece.raw)
+          : slot.rawRegex!.exec(piece.raw.trim());
+        if (raw === null) return null;
+      }
       slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
     }
     const form = formOf(alternative, values);

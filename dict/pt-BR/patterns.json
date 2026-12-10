@@ -52,5 +52,11 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "pt-BR": "Permissão: gravar {n} caminho|Permissão: gravar {n} caminhos|Permissão: gravar {n} caminhos" },
   { "en": "Today, {n}:{n2}", "pt-BR": "Hoje, {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "pt-BR": "Hoje, {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "pt-BR": "Hoje, {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "pt-BR": "Hoje, {n}:{n2} PM" },
+  { "en": "Explored {n} file|Explored {n} files", "pt-BR": "Explorou {n} arquivo|Explorou {n} arquivos" },
+  { "en": "Explored {n} search|Explored {n} searches", "pt-BR": "Explorou {n} busca|Explorou {n} buscas" },
+  { "en": "Explored {n} list|Explored {n} lists", "pt-BR": "Explorou {n} lista|Explorou {n} listas" },
+  { "en": "Exploring {n} file|Exploring {n} files", "pt-BR": "Explorando {n} arquivo|Explorando {n} arquivos" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "pt-BR": "Explorando {n} busca|Explorando {n} buscas" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "pt-BR": "Explorando {n} lista|Explorando {n} listas" }
 ]

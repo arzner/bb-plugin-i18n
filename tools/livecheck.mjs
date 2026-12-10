@@ -142,9 +142,13 @@ const THREADS = [
     provider: "claude-code",
     title: "Edits and commands",
     args: ["--permission-mode", "accept-edits"],
+    // `grep` gives the timeline a search row ("Searched for Hello in
+    // README.md", #113). Between the edits and `git status` it stays a row of
+    // its own instead of joining an exploration group.
     prompt:
       "In this repo: add a line 'Hello from the test.' to README.md, create notes.md " +
-      "with three short bullet points, run `ls -la` and `git status`, then run " +
+      "with three short bullet points, then run `grep -n Hello README.md`, then run " +
+      "`git status` and `ls -la` as two separate commands, then run " +
       "`curl -sI https://example.com` and summarize in two sentences.",
   },
   {

@@ -42,5 +42,13 @@
   {
     "en": "Permission: Network access",
     "ko": "권한: 네트워크 액세스"
+  },
+  {
+    "en": "Explored",
+    "ko": "탐색함"
+  },
+  {
+    "en": "Exploring",
+    "ko": "탐색 중"
   }
 ]

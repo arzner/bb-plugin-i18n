@@ -233,6 +233,19 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    one|other.
 4. **Group headers:** „Warte auf Freigabe für {n} Befehl(e)“, also
    „Dateiänderung(en)“ and „Tool(s)“.
+5. **Search:** „Gesucht nach „{name}“ in {name2}“ (done), „Sucht nach
+   „{name}“ in {name2}“ (in progress); without a folder „Gesucht nach
+   „{name}““, without a query „Gesucht in {name}“, with neither „Gesucht in
+   Dateien“. The query is the user's text and goes in German quotes.
+6. **Exploration headers:** „Erkundet: {n} Datei(en) / Suche(n) / Liste(n)“
+   (done), „Wird erkundet: {n} Datei(en)“ (in progress), as the bare verbs
+   „Erkundet“ and „Wird erkundet“ read. The same text serves the header as
+   one text node (`patterns.json`). A header that counts several kinds
+   ("Explored 2 files, 1 search") stays English after the verb: a template
+   has one plural slot (#122).
+7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
+   "for …") reads as item 5; Glob: „Dateien gefunden passend zu „{name}“ in
+   {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).
 
 ## Decisions
 

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Надіслати голосове введення | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Тред відправника недоступний | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Надішлеться після перезапуску bb для оновлення | thread-detail (text) | `src/bb-0.51-06.json` |

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | 在移除其所在机器期间，此对话不可用。其历史记录将被保留。 | plugin-frontend (removing) | `src/bb-0.51-08.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在机器清理完成之前，此对话不可用。请在机器设置中重试清理；如果机器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-08.json` |
 | This thread was deleted. | 此对话已被删除。 | index (body) | `src/bb-0.51-06.json` |
 | This thread was forked from | 此对话分叉自 | thread-detail (bodyLead) | `src/bb-0.51-13.json` |
 | This thread's model options are still loading. | 此对话的模型选项仍在加载。 | thread-detail (text) | `src/bb-0.51-13.json` |

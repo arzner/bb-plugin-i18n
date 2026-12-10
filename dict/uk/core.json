@@ -42,5 +42,13 @@
   {
     "en": "Permission: Network access",
     "uk": "Дозвіл: доступ до мережі"
+  },
+  {
+    "en": "Explored",
+    "uk": "Досліджено"
+  },
+  {
+    "en": "Exploring",
+    "uk": "Досліджує"
   }
 ]

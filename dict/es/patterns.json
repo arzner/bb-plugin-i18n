@@ -56,5 +56,11 @@
   { "en": "Today, {n}:{n2} a.m.", "es": "Hoy, {n}:{n2} a.m." },
   { "en": "Today, {n}:{n2} p.m.", "es": "Hoy, {n}:{n2} p.m." },
   { "en": "Today, {n}:{n2} a. m.", "es": "Hoy, {n}:{n2} a. m." },
-  { "en": "Today, {n}:{n2} p. m.", "es": "Hoy, {n}:{n2} p. m." }
+  { "en": "Today, {n}:{n2} p. m.", "es": "Hoy, {n}:{n2} p. m." },
+  { "en": "Explored {n} file|Explored {n} files", "es": "Explorado: {n} archivo|Explorado: {n} archivos" },
+  { "en": "Explored {n} search|Explored {n} searches", "es": "Explorado: {n} búsqueda|Explorado: {n} búsquedas" },
+  { "en": "Explored {n} list|Explored {n} lists", "es": "Explorado: {n} lista|Explorado: {n} listas" },
+  { "en": "Exploring {n} file|Exploring {n} files", "es": "Explorando {n} archivo|Explorando {n} archivos" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "es": "Explorando {n} búsqueda|Explorando {n} búsquedas" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "es": "Explorando {n} lista|Explorando {n} listas" }
 ]

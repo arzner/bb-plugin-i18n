@@ -42,5 +42,13 @@
   {
     "en": "Permission: Network access",
     "zh-TW": "權限：網路存取"
+  },
+  {
+    "en": "Explored",
+    "zh-TW": "已探索"
+  },
+  {
+    "en": "Exploring",
+    "zh-TW": "正在探索"
   }
 ]

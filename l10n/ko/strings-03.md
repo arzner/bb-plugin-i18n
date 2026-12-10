@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New branch | 새 브랜치 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| New branch from: | 새 브랜치 기준: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 새 브랜치 접두사 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | New folder | 새 폴더 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 새 폴더 이름 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Send options | 보내기 옵션 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 등록된 휴대폰과 태블릿으로 푸시 메시지를 보냅니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

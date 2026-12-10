@@ -50,5 +50,11 @@
   { "en": "Permission: Write {n} path|Permission: Write {n} paths", "ru": "Разрешение: запись {n} пути|Разрешение: запись {n} путей|Разрешение: запись {n} путей" },
   { "en": "Today, {n}:{n2}", "ru": "Сегодня, {n}:{n2}" },
   { "en": "Today, {n}:{n2} AM", "ru": "Сегодня, {n}:{n2} AM" },
-  { "en": "Today, {n}:{n2} PM", "ru": "Сегодня, {n}:{n2} PM" }
+  { "en": "Today, {n}:{n2} PM", "ru": "Сегодня, {n}:{n2} PM" },
+  { "en": "Explored {n} file|Explored {n} files", "ru": "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов" },
+  { "en": "Explored {n} search|Explored {n} searches", "ru": "Исследовано: {n} поиск|Исследовано: {n} поиска|Исследовано: {n} поисков" },
+  { "en": "Explored {n} list|Explored {n} lists", "ru": "Исследовано: {n} список|Исследовано: {n} списка|Исследовано: {n} списков" },
+  { "en": "Exploring {n} file|Exploring {n} files", "ru": "Исследует {n} файл|Исследует {n} файла|Исследует {n} файлов" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "ru": "Исследует {n} поиск|Исследует {n} поиска|Исследует {n} поисков" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "ru": "Исследует {n} список|Исследует {n} списка|Исследует {n} списков" }
 ]

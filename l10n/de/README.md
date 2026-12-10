@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5532 |
+| translated | 5530 |
 | kept in English on purpose | 25 |
 | same as English | 126 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 51 |
-| sentences translated as one unit | 14 |
+| templates | 57 |
+| sentences translated as one unit | 36 |
 | window titles | 12 |
 
 ## Strings
@@ -61,11 +61,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Confirm cleanup |
-| [2](strings-02.md) | Confirm delete | Folder name |
-| [3](strings-03.md) | Folder names can't contain slashes. | No review |
-| [4](strings-04.md) | No review ran | Reset shortcut for Open terminal |
-| [5](strings-05.md) | Reset shortcut for Previous thread | This document was moved or deleted elsew… |
-| [6](strings-06.md) | This document was moved or deleted. | 🧠 Extended |
+| [2](strings-02.md) | Confirm delete | Folder path |
+| [3](strings-03.md) | Folder worktrees | No reviewers |
+| [4](strings-04.md) | No runs yet. | Reset shortcut for Quick open file |
+| [5](strings-05.md) | Reset shortcut for Reload page | This environment has been archived. |
+| [6](strings-06.md) | This environment is being archived. | 🧠 Extended |
 
 ## Templates
 
@@ -129,6 +129,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Heute, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Heute, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Heute, `{n}`:`{n2}` PM |
+| Explored `{n}` file<br>Explored `{n}` files | **1:** Erkundet: `{n}` Datei<br>**0, 2, 3:** Erkundet: `{n}` Dateien |
+| Explored `{n}` search<br>Explored `{n}` searches | **1:** Erkundet: `{n}` Suche<br>**0, 2, 3:** Erkundet: `{n}` Suchen |
+| Explored `{n}` list<br>Explored `{n}` lists | **1:** Erkundet: `{n}` Liste<br>**0, 2, 3:** Erkundet: `{n}` Listen |
+| Exploring `{n}` file<br>Exploring `{n}` files | **1:** Wird erkundet: `{n}` Datei<br>**0, 2, 3:** Wird erkundet: `{n}` Dateien |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **1:** Wird erkundet: `{n}` Suche<br>**0, 2, 3:** Wird erkundet: `{n}` Suchen |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **1:** Wird erkundet: `{n}` Liste<br>**0, 2, 3:** Wird erkundet: `{n}` Listen |
 
 ## Sentences translated as one unit
 
@@ -155,6 +161,28 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1:** Warte │ auf Freigabe für `{n}` Befehl<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Befehle | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1:** Warte │ auf Freigabe für `{n}` Dateiänderung<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Dateiänderungen | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1:** Warte │ auf Freigabe für `{n}` Tool<br>**0, 2, 3:** Warte │ auf Freigabe für `{n}` Tools | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | Gesucht │ nach „`{name}`“ in `{name2}` | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | Gesucht │ nach „`{name}`“ | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | Gesucht │ in `{name}` | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | Gesucht │ in Dateien | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | Sucht │ nach „`{name}`“ in `{name2}` | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | Sucht │ nach „`{name}`“ | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | Sucht │ in `{name}` | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | Sucht │ in Dateien | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **1:** Erkundet: │ `{n}` Datei<br>**0, 2, 3:** Erkundet: │ `{n}` Dateien | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1:** Erkundet: │ `{n}` Suche<br>**0, 2, 3:** Erkundet: │ `{n}` Suchen | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1:** Erkundet: │ `{n}` Liste<br>**0, 2, 3:** Erkundet: │ `{n}` Listen | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1:** Wird erkundet: │ `{n}` Datei<br>**0, 2, 3:** Wird erkundet: │ `{n}` Dateien | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Wird erkundet: │ `{n}` Suche<br>**0, 2, 3:** Wird erkundet: │ `{n}` Suchen | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Wird erkundet: │ `{n}` Liste<br>**0, 2, 3:** Wird erkundet: │ `{n}` Listen | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Gesucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Gesucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Sucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Sucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Dateien gefunden │ passend zu „`{name}`“ in `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Dateien gefunden │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Sucht Dateien │ passend zu „`{name}`“ in `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Sucht Dateien │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

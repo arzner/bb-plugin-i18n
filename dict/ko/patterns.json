@@ -54,5 +54,11 @@
   { "en": "Today, {n}:{n2} AM", "ko": "오늘 {n}:{n2} AM" },
   { "en": "Today, {n}:{n2} PM", "ko": "오늘 {n}:{n2} PM" },
   { "en": "Today, 오전 {n}:{n2}", "ko": "오늘 오전 {n}:{n2}" },
-  { "en": "Today, 오후 {n}:{n2}", "ko": "오늘 오후 {n}:{n2}" }
+  { "en": "Today, 오후 {n}:{n2}", "ko": "오늘 오후 {n}:{n2}" },
+  { "en": "Explored {n} file|Explored {n} files", "ko": "탐색함: 파일 {n}개" },
+  { "en": "Explored {n} search|Explored {n} searches", "ko": "탐색함: 검색 {n}회" },
+  { "en": "Explored {n} list|Explored {n} lists", "ko": "탐색함: 목록 {n}개" },
+  { "en": "Exploring {n} file|Exploring {n} files", "ko": "탐색 중: 파일 {n}개" },
+  { "en": "Exploring {n} search|Exploring {n} searches", "ko": "탐색 중: 검색 {n}회" },
+  { "en": "Exploring {n} list|Exploring {n} lists", "ko": "탐색 중: 목록 {n}개" }
 ]

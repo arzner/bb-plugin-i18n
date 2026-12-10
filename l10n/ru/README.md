@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5659 |
+| translated | 5657 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 52 |
+| templates | 58 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 14 |
+| sentences translated as one unit | 36 |
 | window titles | 15 |
 
 ## Strings
@@ -67,11 +67,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit messages |
-| [2](strings-02.md) | Commit or stash the uncommitted changes… | Find, identify, organize, or archive thr… |
-| [3](strings-03.md) | Finding files | No apps are always allowed. |
-| [4](strings-04.md) | No archived threads match these filters. | Release notes |
-| [5](strings-05.md) | Release readiness | Teal |
-| [6](strings-06.md) | Team | 🧠 Extended |
+| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish signing in on |
+| [3](strings-03.md) | Finish voice input first. | No archived threads match your search. |
+| [4](strings-04.md) | No arguments | Release restorable provider sessions aft… |
+| [5](strings-05.md) | Release, capabilities, and health live o… | Technical details |
+| [6](strings-06.md) | Tell agents about remote access | 🧠 Extended |
 
 ## Templates
 
@@ -136,6 +136,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Сегодня, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Сегодня, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Сегодня, `{n}`:`{n2}` PM |
+| Explored `{n}` file<br>Explored `{n}` files | **1, 21, 31:** Исследовано: `{n}` файл<br>**2, 3, 4:** Исследовано: `{n}` файла<br>**0, 5, 6, 0.5:** Исследовано: `{n}` файлов |
+| Explored `{n}` search<br>Explored `{n}` searches | **1, 21, 31:** Исследовано: `{n}` поиск<br>**2, 3, 4:** Исследовано: `{n}` поиска<br>**0, 5, 6, 0.5:** Исследовано: `{n}` поисков |
+| Explored `{n}` list<br>Explored `{n}` lists | **1, 21, 31:** Исследовано: `{n}` список<br>**2, 3, 4:** Исследовано: `{n}` списка<br>**0, 5, 6, 0.5:** Исследовано: `{n}` списков |
+| Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Исследует `{n}` файл<br>**2, 3, 4:** Исследует `{n}` файла<br>**0, 5, 6, 0.5:** Исследует `{n}` файлов |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Исследует `{n}` поиск<br>**2, 3, 4:** Исследует `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует `{n}` поисков |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Исследует `{n}` список<br>**2, 3, 4:** Исследует `{n}` списка<br>**0, 5, 6, 0.5:** Исследует `{n}` списков |
 
 ## Context-dependent translations
 
@@ -175,6 +181,28 @@ Lines of the English column are spellings of the same sentence.
 | Waiting │ for approval on `{n}` command<br>Waiting │ for approval on `{n}` commands | **1, 21, 31:** Ожидание │ одобрения: `{n}` команда<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` команды<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` команд | timeline: header of a group of commands waiting for approval |
 | Waiting │ for approval on `{n}` file change<br>Waiting │ for approval on `{n}` file changes | **1, 21, 31:** Ожидание │ одобрения: `{n}` изменение в файлах<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` изменения в файлах<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` изменений в файлах | timeline: header of a group of file changes waiting for approval |
 | Waiting │ for approval on `{n}` tool<br>Waiting │ for approval on `{n}` tools | **1, 21, 31:** Ожидание │ одобрения: `{n}` инструмент<br>**2, 3, 4:** Ожидание │ одобрения: `{n}` инструмента<br>**0, 5, 6, 0.5:** Ожидание │ одобрения: `{n}` инструментов | timeline: header of a group of tool calls waiting for approval |
+| Searched │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a finished search; {name} is the query, {name2} the folder or file |
+| Searched │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a finished search; {name} is the query |
+| Searched │ in `{name}` | Выполнен поиск │ в `{name}` | timeline: a finished search; {name} is the folder or file |
+| Searched │ files | Выполнен поиск │ по файлам | timeline: a finished search; no query and no folder |
+| Searching │ for `{name}` in `{name2}` | Ищет │ «`{name}`» в `{name2}` | timeline: a search in progress; {name} is the query, {name2} the folder or file |
+| Searching │ for `{name}` | Ищет │ «`{name}`» | timeline: a search in progress; {name} is the query |
+| Searching │ in `{name}` | Ищет │ в `{name}` | timeline: a search in progress; {name} is the folder or file |
+| Searching │ files | Ищет │ по файлам | timeline: a search in progress; no query and no folder |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Исследовано: │ `{n}` файл<br>**2, 3, 4:** Исследовано: │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` файлов | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Исследовано: │ `{n}` поиск<br>**2, 3, 4:** Исследовано: │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` поисков | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Исследовано: │ `{n}` список<br>**2, 3, 4:** Исследовано: │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` списков | timeline: header of a finished group of file listings |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Исследует │ `{n}` файл<br>**2, 3, 4:** Исследует │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследует │ `{n}` файлов | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Исследует │ `{n}` поиск<br>**2, 3, 4:** Исследует │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует │ `{n}` поисков | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Исследует │ `{n}` список<br>**2, 3, 4:** Исследует │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследует │ `{n}` списков | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Ищет │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Ищет │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Найдены файлы │ по шаблону «`{name}`» в `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Найдены файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Ищет файлы │ по шаблону «`{name}`» в `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Ищет файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

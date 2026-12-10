@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Not created | 未创建 | ThreadInfoEntries (text) | `src/bb-0.51-14.json` |
-| Not found | 未找到 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Not found on this machine. | 在这台机器上未找到。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | Not installed | 未安装 | SettingsView, update-state (label, missing, text) | `src/bb-0.51-12.json` |
 | Not installed on this machine. | 此机器上未安装。 | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-08.json` |
@@ -1006,5 +1004,7 @@
 | Resume | 恢复 | MachineRenameDialog, thread-detail (text, label) | `src/bb-0.51-07.json` |
 | Resume automation | 恢复自动化 |  | `src/bb-0.51-04.json` |
 | Resume company logos | 恢复公司 Logo 动画 |  | `src/bb-0.51-04.json` |
+| Resume interrupted threads after a restart | 重启后恢复被中断的对话 | SettingsView (aria-label, label) | `src/bb-0.51-12.json` |
+| Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | 恢复因更新、崩溃或重启而中断的对话，并告诉智能体哪些内容被打断。之后再发送排队的消息。 | SettingsView (description) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

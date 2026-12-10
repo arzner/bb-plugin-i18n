@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New branch | Nova branch | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| New branch from: | Nova branch a partir de: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | Prefixo de novas branches | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | New folder | Nova pasta | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | Nome da nova pasta | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Send options | Opções de envio | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Enviar mensagens push para seus celulares e tablets registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificação de teste | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | Horário de envio removido | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
