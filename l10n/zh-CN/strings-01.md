@@ -331,7 +331,7 @@
 | Archive | 归档 | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-13.json` |
 | Archive inactive threads | 归档不活跃的对话 | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-10.json` |
 | Archive or delete inactive threads across all projects. Changes save automatically. | 归档或删除所有项目中不活跃的对话。更改会自动保存。 |  | `src/bb-0.51-01.json` |
-| Archive the existing bb data at | 将现有的 bb 数据归档到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Archive the existing bb data at | 归档此位置的现有 bb 数据： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Archive the focused thread. | 归档当前聚焦的对话。 | index (text) | `src/bb-0.51-05.json` |
 | Archive thread | 归档对话 | index (text) | `src/bb-0.51-05.json` |
 | Archive thread? | 归档对话？ | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-13.json` |
@@ -665,6 +665,7 @@
 | Checking whether branch changes are available… | 正在检查是否可以更改分支… | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
 | Checking… | 正在检查… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Checklist | 清单 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Checkout | 检出 | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-09.json` |
 | Checkout an existing branch | 检出现有分支 | plugin environment-project-checkout (title) | `src/bb-0.51-09.json` |
 | Checkout blocked before the first commit | 在第一次提交之前无法检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
 | Checkout blocked by uncommitted changes | 未提交的更改阻止了检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
@@ -674,7 +675,7 @@
 | Checkout flow | 结账流程 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Checkout no longer exists | 工作副本已不存在 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Checkout state is unavailable | 工作副本状态不可用 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
-| Checkout: | 工作副本： | plugin environment-project-checkout (label, text) | `src/bb-0.51-09.json` |
+| Checkout: | 检出： | plugin environment-project-checkout (label, text) | `src/bb-0.51-09.json` |
 | Checkouts | 工作副本 |  | `src/bb-0.51-01.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB 尚未删除的已归档对话的工作副本。BB 会持续重试；对于中断的工作副本，当其中没有程序运行且没有未提交的更改时就会删除。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Checks | 检查 | plugin github (text) | `src/bb-0.51-09.json` |
@@ -920,7 +921,7 @@
 | Collect untranslated strings | 收集未翻译的字符串 |  | `src/bb-0.51-01.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集日志、最近的部署和失败的检查，再提出最小的修复方案 | ToolsView (description) | `src/bb-0.51-14.json` |
 | Color | 颜色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-11.json` |
-| comma, separated | 逗号，分隔 | plugin memory (placeholder) | `src/bb-0.51-09.json` |
+| comma, separated | 工作, 测试 | plugin memory (placeholder) | `src/bb-0.51-09.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗号分隔的“owner/repo”列表，作为从 BB 项目中发现的仓库之外的额外跟踪仓库。 | plugin github (description) | `src/bb-0.51-09.json` |
 | Command | 命令 | index (text) | `src/bb-0.51-06.json` |
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
@@ -1005,6 +1006,5 @@
 | Connecting | 正在连接 | plugin browser-automation (connecting) | `src/bb-0.51-08.json` |
 | Connecting didn't finish · try again | 连接未完成 · 重试 | OnboardingFlow (text) | `src/bb-0.51-07.json` |
 | Connecting to microphone… | 正在连接麦克风… | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
-| Connecting… | 正在连接… | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

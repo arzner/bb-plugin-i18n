@@ -55,7 +55,7 @@ conectar», «Ela se fecha sozinha».
 | environment | ambiente | |
 | worktree | worktree | masculine: «o worktree», «os worktrees»; see Decisions |
 | workspace | espaço de trabalho | |
-| checkout (noun: a project's copy on a machine) | cópia local | the Git verb is «mudar para»; the bare label "Checkout" stays English: one key names both the copy and the branch-switch button |
+| checkout (noun: a project's copy on a machine) | cópia local | the Git verb is «mudar para»; the bare label "Checkout" stays English: one key names both the branch picker's branch-switch item and the HEAD row of the Git panel |
 | machine | máquina | |
 | host | host | |
 | server | servidor | |
@@ -157,7 +157,7 @@ Brazilian documentation writes them; merge is Portuguese («mesclar»).
 | fork (verb) | fazer fork |
 | stash | stash |
 | rebase | rebase |
-| checkout (verb) | mudar para |
+| checkout (verb) | mudar para; the branch picker's "Checkout:" is «Mudar para:» |
 | staged / unstaged | preparadas / não preparadas (alterações) |
 | remote | remoto |
 | upstream | upstream |

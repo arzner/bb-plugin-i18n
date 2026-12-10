@@ -116,6 +116,10 @@
   "zh-CN": "正在检查是否可以更改分支…"
  },
  {
+  "en": "Checkout",
+  "zh-CN": "检出"
+ },
+ {
   "en": "Checkout an existing branch",
   "zh-CN": "检出现有分支"
  },
@@ -141,7 +145,7 @@
  },
  {
   "en": "Checkout:",
-  "zh-CN": "工作副本："
+  "zh-CN": "检出："
  },
  {
   "en": "Commit or stash the uncommitted changes in this checkout to create or switch branches.",
@@ -913,7 +917,7 @@
  },
  {
   "en": "comma, separated",
-  "zh-CN": "逗号，分隔"
+  "zh-CN": "工作, 测试"
  },
  {
   "en": "Importance",

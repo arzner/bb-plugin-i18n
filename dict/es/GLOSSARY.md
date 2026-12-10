@@ -36,7 +36,7 @@ end. The dictionary awaits a review by a native speaker.
 | environment | entorno | |
 | worktree | worktree | masculine: «el worktree», «los worktrees»; see Decisions |
 | workspace | espacio de trabajo | |
-| checkout (noun: a project's copy on a machine) | copia de trabajo | the Git verb is «cambiar a» |
+| checkout (noun: a project's copy on a machine) | copia de trabajo | the Git verb is «cambiar a»; the branch picker's "Checkout" / "Checkout:" and the HEAD row "Checkout" are the action |
 | machine | máquina | |
 | host | host | |
 | server | servidor | |
@@ -137,7 +137,7 @@ everyday words are Spanish.
 | fork (verb) | hacer fork |
 | stash | stash |
 | rebase | rebase |
-| checkout (verb) | cambiar a |
+| checkout (verb) | cambiar a; the branch picker: «Cambiar de rama» / «Cambiar a:», also the HEAD row label; the action as a noun: «cambio de rama» |
 | staged / unstaged | preparados / sin preparar |
 | remote | remoto |
 | upstream | upstream |

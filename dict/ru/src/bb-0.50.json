@@ -321,7 +321,7 @@
  },
  {
   "en": "Archive the existing bb data at",
-  "ru": "Перенести в архив существующие данные bb в",
+  "ru": "Перенести в архив существующие данные bb по пути",
   "context": "MachineRenameDialog · children"
  },
  {

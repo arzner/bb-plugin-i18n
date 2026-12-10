@@ -446,7 +446,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Checkout flow": "결제 흐름",
   "Checkout no longer exists": "작업 사본이 더 이상 없음",
   "Checkout state is unavailable": "작업 사본 상태를 사용할 수 없음",
-  "Checkout:": "작업 사본:",
+  "Checkout:": "체크아웃:",
   "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.": "BB가 아직 제거하지 않은 보관된 스레드의 작업 사본입니다. BB는 계속 다시 시도하며, 중단된 작업 사본은 그 안에서 실행 중인 것이 없고 커밋하지 않은 변경 사항이 없으면 제거합니다.",
   "Checks": "검사",
   "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.": "1시간마다 확인하고, 15분 동안 실행된 스레드가 없으면 bb를 새 버전으로 다시 시작합니다.",

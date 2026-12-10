@@ -220,7 +220,7 @@
 | Approve this machine | Схвали цю машину | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Archive | Архівувати | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Архівувати неактивні треди | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
-| Archive the existing bb data at | Архівувати наявні дані bb у | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
+| Archive the existing bb data at | Архівувати наявні дані bb за шляхом | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Archive the focused thread. | Архівувати тред у фокусі. | index (text) | `src/bb-0.51-01.json` |
 | Archive thread | Архівувати тред | index (text) | `src/bb-0.51-01.json` |
 | Archive thread? | Архівувати тред? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |
@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | Перевірка, чи доступні зміни гілки… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | Перевірка… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | Чекліст | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | Робоча копія | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | Перейти на гілку | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Перейти на наявну гілку | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Перехід заблоковано до першого коміту | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | Перехід заблоковано незакоміченими змінами | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -470,7 +470,7 @@
 | Checkout flow | Оформлення замовлення | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checkout no longer exists | Робочої копії більше не існує | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Checkout state is unavailable | Стан робочої копії недоступний | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
-| Checkout: | Робоча копія: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
+| Checkout: | Перейти на: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Робочі копії архівованих тредів, які BB ще не видалив. BB повторює спроби й видаляє перервані, щойно в них нічого не виконується й немає незакомічених змін. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | Перевірки | plugin github (text) | `src/bb-0.51-08.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Перевіряє щогодини й перезапускає bb у новій версії, щойно жоден тред не працював 15 хвилин. | SettingsView (description) | `src/bb-0.51-01.json` |

@@ -24,7 +24,7 @@ English rather than get the wrong script.
 | environment | 环境 | |
 | worktree | 工作树 | as in the Chinese Git documentation and VS Code |
 | workspace | 工作区 | |
-| checkout (noun: a project's copy on a machine) | 工作副本 | |
+| checkout (noun: a project's copy on a machine) | 工作副本 | "Project checkout" 项目工作副本; the Git action and the HEAD row "Checkout" are 检出 (see Git) |
 | machine | 机器 | |
 | host | 主机 | |
 | server | 服务器 | |
@@ -120,7 +120,7 @@ Git terms follow the Chinese edition of Pro Git and the Chinese VS Code;
 | fork | 分叉 |
 | stash | 贮藏 |
 | rebase | 变基 |
-| checkout (verb) | 检出 |
+| checkout (verb) | 检出; also the branch picker's "Checkout" / "Checkout:" (检出 / 检出：) and the HEAD row label |
 | staged / unstaged | 已暂存 / 未暂存 |
 | remote | 远程 |
 | upstream | 上游 |
@@ -231,7 +231,10 @@ finds it: "语言 · Language" (`languageWord` in `src/messages.ts`).
    full-width mark ("设置：").
 6. **Keys, shortcuts, file names, commands and code** in backticks stay as
    they are: "在机器上运行 `codex` 登录。"
-7. **No sentence-final period in headings, buttons and menu items.** Full
+7. **Separators the user types stay half-width.** A placeholder that shows
+   the input format shows what bb parses: the Memory tags field splits on
+   ",", so its placeholder is "工作, 测试", not "工作，测试".
+8. **No sentence-final period in headings, buttons and menu items.** Full
    sentences keep a 。 when the original has a period.
 
 ## Rules

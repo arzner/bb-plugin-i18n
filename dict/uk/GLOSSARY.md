@@ -25,7 +25,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | environment | середовище | |
 | worktree | робоче дерево | as in the Ukrainian Git vocabulary |
 | workspace | робочий простір | |
-| checkout (noun: a project's copy on a machine) | робоча копія | the Git verb is «перейти на» |
+| checkout (noun: a project's copy on a machine) | робоча копія | the Git verb is «перейти на»; the branch picker's "Checkout" / "Checkout:" and the HEAD row "Checkout" are the action |
 | machine | машина | |
 | host | хост | |
 | server | сервер | |
@@ -122,7 +122,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | fork (verb) | форкнути |
 | stash | стеш |
 | rebase | ребейз |
-| checkout (verb) | перейти на |
+| checkout (verb) | перейти на; the branch picker: «Перейти на гілку» / «Перейти на:», also the HEAD row label; the action as a noun: «перехід» |
 | staged / unstaged | проіндексовані / непроіндексовані |
 | remote | віддалений репозиторій |
 | upstream | upstream |

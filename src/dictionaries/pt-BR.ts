@@ -438,7 +438,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Checkout flow": "Fluxo de checkout",
   "Checkout no longer exists": "A cópia local não existe mais",
   "Checkout state is unavailable": "O estado da cópia local está indisponível",
-  "Checkout:": "Cópia local:",
+  "Checkout:": "Mudar para:",
   "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.": "Cópias locais de conversas arquivadas que o BB ainda não removeu. O BB continua tentando e remove as interrompidas quando nada mais roda nelas e elas não têm alterações sem commit.",
   "Checks": "Checagens",
   "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.": "Verifica a cada hora e reinicia o bb numa versão nova quando nenhuma conversa tiver rodado por 15 minutos.",

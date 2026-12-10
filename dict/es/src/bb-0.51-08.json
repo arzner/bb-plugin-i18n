@@ -537,7 +537,7 @@
  },
  {
   "en": "Checkout:",
-  "es": "Copia de trabajo:"
+  "es": "Cambiar a:"
  },
  {
   "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",

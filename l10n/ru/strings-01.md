@@ -353,7 +353,7 @@
 | Archive | В архив | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `core.json` |
 | Archive inactive threads | Архивировать неактивные треды | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.50-plugins.json` |
 | Archive or delete inactive threads across all projects. Changes save automatically. | Архивируй или удаляй неактивные треды во всех проектах. Изменения сохраняются автоматически. |  | `src/bb-0.50-plugins.json` |
-| Archive the existing bb data at | Перенести в архив существующие данные bb в | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Archive the existing bb data at | Перенести в архив существующие данные bb по пути | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Archive the focused thread. | Отправить тред в фокусе в архив. | index (text) | `src/wave2-02.json` |
 | Archive thread | В архив | index (text) | `src/wave2-01.json` |
 | Archive thread? | Перенести тред в архив? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.50.json` |
@@ -726,7 +726,7 @@
 | Checkout flow | Оформление заказа | ToolsView (text) | `src/batch2.json` |
 | Checkout no longer exists | Рабочая копия больше не существует | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Checkout state is unavailable | Состояние рабочей копии недоступно | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
-| Checkout: | Рабочая копия: | plugin environment-project-checkout (label, text) | `src/bb-0.50-plugins.json` |
+| Checkout: | Переключиться на: | plugin environment-project-checkout (label, text) | `src/bb-0.50-plugins.json` |
 | Checkouts | Рабочие копии |  | `src/bb-0.50.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Рабочие копии тредов из архива, которые BB ещё не удалил. BB продолжает попытки и удаляет прерванные, как только в них ничего не выполняется и нет незакоммиченных изменений. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | Checks | Проверки | plugin github (text) | `src/bb-0.50-plugins.json` |

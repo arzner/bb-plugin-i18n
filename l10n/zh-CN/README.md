@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5589 |
+| translated | 5590 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -59,12 +59,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Connecting… |
-| [2](strings-02.md) | Connection | Forked from |
-| [3](strings-03.md) | Forked from … | Not created |
-| [4](strings-04.md) | Not found | Resume threads interrupted by an update,… |
-| [5](strings-05.md) | Resumed agent | This thread is unavailable while machine… |
-| [6](strings-06.md) | This thread was deleted. | 🧠 Extended |
+| [1](strings-01.md) | % left | Connecting to microphone… |
+| [2](strings-02.md) | Connecting… | Fork wizard into a new bb skill |
+| [3](strings-03.md) | Forked from | Not claimed yet |
+| [4](strings-04.md) | Not created | Resume interrupted threads after a resta… |
+| [5](strings-05.md) | Resume threads interrupted by an update,… | This thread is unavailable while its mac… |
+| [6](strings-06.md) | This thread is unavailable while machine… | 🧠 Extended |
 
 ## Templates
 
