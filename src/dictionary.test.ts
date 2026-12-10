@@ -349,6 +349,17 @@ describe("Traditional Chinese labels that look alike in English", () => {
     expect(translateValue(tw, "Paste")).toBe("貼上");
     expect(translateValue(tw, "Keyboard shortcuts")).toBe("鍵盤快速鍵");
   });
+
+  it("keeps text that bb parses or completes usable", () => {
+    const tw = DICTIONARIES["zh-TW"];
+    // bb splits Memory tags on ",", so the example must use a half-width comma.
+    expect(translateValue(tw, "comma, separated")).toBe("工作, 測試");
+    // bb prints the name and the closing ” after this piece.
+    expect(translateValue(tw, "Create “")).toBe("建立“");
+    // Checking out a branch is an action, not the project's copy.
+    expect(translateValue(tw, "Checkout:")).toBe("簽出：");
+    expect(translateValue(tw, "Project checkout")).toBe("專案工作副本");
+  });
 });
 
 describe("Russian dictionary", () => {

@@ -597,7 +597,7 @@
  },
  {
   "en": "Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.",
-  "zh-TW": "需要鑰匙串存取權限以讀取其 Cookie 加密金鑰。請核准提示後重試。"
+  "zh-TW": "需要鑰匙圈存取權限以讀取其 Cookie 加密金鑰。請核准提示後重試。"
  },
  {
   "en": "Needs attention",
@@ -857,7 +857,7 @@
  },
  {
   "en": "No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support.",
-  "zh-TW": "在鑰匙串中找不到符合的加密金鑰。請開啟來源瀏覽器並登入，然後重試。使用自訂金鑰名稱的瀏覽器可能需要額外支援。"
+  "zh-TW": "在鑰匙圈中找不到符合的加密金鑰。請開啟來源瀏覽器並登入，然後重試。使用自訂金鑰名稱的瀏覽器可能需要額外支援。"
  },
  {
   "en": "No matching threads",

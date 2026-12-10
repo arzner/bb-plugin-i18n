@@ -33,7 +33,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | environment | 環境 | |
 | worktree | 工作樹 | |
 | workspace | 工作區 | |
-| checkout (noun: a project's copy on a machine) | 工作副本 | |
+| checkout (noun: a project's copy on a machine) | 工作副本 | "Project checkout" 專案工作副本; the Git action and the HEAD row "Checkout" are 簽出 (see Git) |
 | machine | 機器 | |
 | host | 主機 | |
 | server | 伺服器 | |
@@ -158,7 +158,8 @@ a few Taiwanese words read better there than Simplified characters or English.
 | key (crypto) | 金鑰 | |
 | identity | 身分 | the Ministry of Education spelling, not 身份 |
 | registry (ACP agents, skills) | 登錄庫 | Windows says 登錄 for its registry |
-| verification, pairing or sign-in code | 代碼 / 配對碼 / 登入代碼 | never 程式碼, which is source code |
+| verification, pairing or sign-in code | 代碼 / 配對碼 / 登入代碼 | never 程式碼, which is source code; "Copy code" (pairing codes and code blocks alike) is a plain 複製 |
+| Keychain (macOS) | 鑰匙圈 | Apple's Taiwanese name (鑰匙圈存取); 鑰匙串 is mainland |
 | submit | 送出 | 提交 is a Git commit |
 | crash | 當掉 | |
 | section (of a list or a settings page) | 區段 | OpenCC's 分割槽 is a disk partition |
@@ -212,7 +213,7 @@ English (capitalized at the start of a label: "Rebase 並合併"), as does
 | fork | 分叉 |
 | stash | stash |
 | rebase | rebase |
-| checkout (verb) | 簽出 |
+| checkout (verb) | 簽出 | also the branch picker's "Checkout" / "Checkout:" and the HEAD row label |
 | staged / unstaged | 已暫存 / 未暫存 |
 | remote | 遠端 |
 | upstream | 上游 |
@@ -312,7 +313,11 @@ finds it: "語言 · Language" (`languageWord` in `src/messages.ts`).
    marks only inside code, paths, identifiers and English product names.
 2. **Quotation marks are corner brackets:** 「…」, and 『…』 inside them, as
    Taiwan writes them; never the mainland's “…”. A quoted value in the
-   plugin's own messages too: 「xx」不是語言代碼.
+   plugin's own messages too: 「xx」不是語言代碼. Exception: when bb
+   renders the opening mark, the name and the closing mark as separate
+   pieces ("Create “", "No shortcuts match “"), the dictionary only reaches
+   the first piece; it keeps “ so that the pair still matches the ” bb
+   prints after the name: 建立“release”.
 3. **A half-width space between Han characters and Latin letters or digits:**
    "開啟 GitHub", "3 個專案", "Claude Code 提供者". No space next to a
    full-width mark: "（PDF）", "設定：Git".
@@ -325,7 +330,10 @@ finds it: "語言 · Language" (`languageWord` in `src/messages.ts`).
    full-width mark ("設定：").
 7. **Keys, shortcuts, file names, commands and code** in backticks stay as
    they are: "在機器上執行 `codex` 登入。"
-8. **No sentence-final period in headings, buttons and menu items.** Full
+8. **Separators the user types stay half-width.** A placeholder that shows
+   the input format shows what bb parses: the Memory tags field splits on
+   ",", so its placeholder is "工作, 測試", not "工作，測試".
+9. **No sentence-final period in headings, buttons and menu items.** Full
    sentences keep a 。 when the original has a period.
 
 ## Rules
@@ -457,6 +465,7 @@ Rejected or corrected after s2twp:
 | 类型 | 型別 | 類型 | 型別 is a programming "type" |
 | 发布 | 釋出 | 發布 / 版本 | |
 | 当前 | 當前 | 目前 | |
+| 钥匙串 | 鑰匙串 | 鑰匙圈 | macOS Keychain, as Apple Taiwan names it |
 | 后台 | 後臺 | 背景 | |
 | 注册机器 | 序號產生器 | 註冊機器 | an OpenCC phrase that turned "registered machine" into "keygen" |
 | 推导出 | 推匯出 | 推導出 | an OpenCC artefact |

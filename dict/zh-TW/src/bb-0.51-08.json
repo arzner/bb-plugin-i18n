@@ -537,7 +537,7 @@
  },
  {
   "en": "Checkout:",
-  "zh-TW": "工作副本："
+  "zh-TW": "簽出："
  },
  {
   "en": "Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes.",
@@ -1013,7 +1013,7 @@
  },
  {
   "en": "Create “",
-  "zh-TW": "建立「"
+  "zh-TW": "建立“"
  },
  {
   "en": "Creating…",

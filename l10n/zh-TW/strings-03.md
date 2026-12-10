@@ -96,7 +96,7 @@
 | No machines found | 找不到機器 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | No machines yet. | 還沒有機器。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | No matching commands | 沒有符合的命令 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
-| No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support. | 在鑰匙串中找不到符合的加密金鑰。請開啟來源瀏覽器並登入，然後重試。使用自訂金鑰名稱的瀏覽器可能需要額外支援。 | plugin-frontend (keychainItemMissing) | `src/bb-0.51-04.json` |
+| No matching encryption key was found in your Keychain. Open and sign in to the source browser, then try again. Browsers with custom key names may need additional support. | 在鑰匙圈中找不到符合的加密金鑰。請開啟來源瀏覽器並登入，然後重試。使用自訂金鑰名稱的瀏覽器可能需要額外支援。 | plugin-frontend (keychainItemMissing) | `src/bb-0.51-04.json` |
 | No matching mentions | 沒有符合的提及項 | plugin composer (text) | `src/bb-0.51-09.json` |
 | No matching options. | 沒有符合的選項。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No matching projects. | 沒有符合的專案。 | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -597,7 +597,7 @@
 | Read todos | 已讀取待辦事項 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Read-only shared skill | 唯讀的共用技能 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Reading | 正在讀取 | thread-detail (prefix, text) | `src/bb-0.51-05.json` |
-| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在讀取並解密 Cookie。macOS 可能會請求鑰匙串存取權限。 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在讀取並解密 Cookie。macOS 可能會請求鑰匙圈存取權限。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Reading file | 正在讀取檔案 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Reading shell output | 正在讀取 shell 輸出 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Reading task | 正在讀取任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |

@@ -220,7 +220,7 @@
 | Approve this machine | 核准這台機器 | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Archive | 封存 | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | 封存不進行中的對話 | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
-| Archive the existing bb data at | 將現有的 bb 資料封存到 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
+| Archive the existing bb data at | 封存此位置的現有 bb 資料： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Archive the focused thread. | 封存目前聚焦的對話。 | index (text) | `src/bb-0.51-01.json` |
 | Archive thread | 封存對話 | index (text) | `src/bb-0.51-01.json` |
 | Archive thread? | 封存對話？ | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |
@@ -287,7 +287,7 @@
 | Automatic retention | 自動保留 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | Automatic updates, steadier turns, and a faster app | 自動更新、更穩定的回合和更快的應用程式 | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Automatic variable name | 自動變數名稱 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
-| Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently. | 自動複製選取的終端機文字並顯示通知。不影回應用程式中其他位置的文字。Linux 中鍵貼上獨立使用主選取範圍。 | SettingsView (description) | `src/bb-0.51-01.json` |
+| Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently. | 自動複製選取的終端機文字並顯示通知。不影響應用程式中其他位置的文字。Linux 中鍵貼上獨立使用主選取範圍。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice. | 自動使用符合的外掛，或為每種檔案類型選擇檢視器。按右鍵檔案連結可單次選擇。 | PluginChoiceSettings (description) | `src/bb-0.51-01.json` |
 | Automation | 自動化 | thread-detail (text, sourceName) | `src/bb-0.51-01.json` |
 | Automation targets aren’t protected on their own, so pin the ones you want to keep. | 自動化的目標對話不會單獨受到保護，請將要保留的對話釘選。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -460,7 +460,7 @@
 | Checking whether branch changes are available… | 正在檢查是否可以變更分支… | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Checking… | 正在檢查… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
 | Checklist | 清單 | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Checkout | 工作副本 | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
+| Checkout | 簽出 | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | 簽出現有分支 | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | 在第一次提交之前無法簽出 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by uncommitted changes | 未提交的變更阻止了簽出 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -470,7 +470,7 @@
 | Checkout flow | 結帳流程 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checkout no longer exists | 工作副本已不存在 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Checkout state is unavailable | 工作副本狀態無法使用 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
-| Checkout: | 工作副本： | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
+| Checkout: | 簽出： | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB 尚未移除的已封存對話的工作副本。BB 會持續重試；對於中斷的工作副本，當其中沒有程式執行且沒有未提交的變更時就會移除。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | 檢查 | plugin github (text) | `src/bb-0.51-08.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 每小時檢查一次，並在 15 分鐘內沒有對話執行後重新啟動 bb 以切換到新版本。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -640,7 +640,7 @@
 | Collect untranslated strings | 收集未翻譯的字串 |  | `src/bb-0.51-12.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集記錄、最近的部署和失敗的檢查，再提出最小的修正方案 | ToolsView (description) | `src/bb-0.51-07.json` |
 | Color | 顏色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-08.json` |
-| comma, separated | 逗號，分隔 | plugin memory (placeholder) | `src/bb-0.51-11.json` |
+| comma, separated | 工作, 測試 | plugin memory (placeholder) | `src/bb-0.51-11.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗號分隔的「owner/repo」清單，作為從 BB 專案中發現的存放庫之外的額外追蹤存放庫。 | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | 命令 | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
@@ -724,7 +724,7 @@
 | Copy address | 複製位址 | plugin tailscale (label) | `src/bb-0.51-08.json` |
 | Copy branch name | 複製分支名稱 | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | 複製工作副本值 | plugin git (label) | `src/bb-0.51-08.json` |
-| Copy code | 複製程式碼 | AddMachineDialog, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy code | 複製 | AddMachineDialog, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy command | 複製命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | 複製 CSV | FilePreview (text) | `src/bb-0.51-02.json` |
@@ -873,7 +873,7 @@
 | Create task | 建立任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create the first commit in this checkout to create or switch branches. | 在此工作副本中建立第一個提交，以建立或切換分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Create the first task to start tracking work. | 建立第一個任務，開始追蹤工作。 | plugin tasks (description) | `src/bb-0.51-08.json` |
-| Create “ | 建立「 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create “ | 建立“ | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Created | 已建立 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 建立時間 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | 已建立任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |

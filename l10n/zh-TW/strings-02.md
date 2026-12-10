@@ -994,7 +994,7 @@
 | Needs input | 需要輸入 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | 僅在需要輸入時 | plugin push-notifications (input-only) | `src/bb-0.51-09.json` |
 | Needs its plugin's control | 需要其外掛的控制項 | plugin-frontend (text) | `src/bb-0.51-04.json` |
-| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要鑰匙串存取權限以讀取其 Cookie 加密金鑰。請核准提示後重試。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-04.json` |
+| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要鑰匙圈存取權限以讀取其 Cookie 加密金鑰。請核准提示後重試。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-04.json` |
 | needs setup | 需要設定 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | needs you | 需要你處理 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Network access | 網路存取 | thread-detail (text) | `src/bb-0.51-04.json` |
