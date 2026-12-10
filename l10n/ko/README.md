@@ -1,0 +1,139 @@
+<!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
+
+# ko review sheet
+
+Every string of the ko dictionary next to its English original, for a
+review by a native speaker.
+
+Terms, plugin names and the form of address are fixed in
+[GLOSSARY.md](../../dict/ko/GLOSSARY.md). A term that is wrong there is
+wrong everywhere, so it is the best place to start.
+
+Found a wrong or clumsy translation? Comment on the language's native review
+issue, or open an issue in this repository. Quote the English text of the row
+and say what it should be. Nobody needs to edit these files: they are
+generated from the dictionary files named in the column File by
+`npm run dict`.
+
+## How to read a row
+
+- **English**: the text bb shows in English.
+- **Translation**: what the plugin shows instead. In italics when the string
+  has no translation of its own:
+  - *not used: sentence fragment*: bb splits the sentence with a link or a
+    piece of code, and a piece translated alone would read wrong, so the
+    whole sentence stays English (`dict/exclude.json`);
+  - *kept in English on purpose*: the string stays English, usually because
+    its meaning is unclear without context;
+  - *same as English*: the translation is the English text (a name, a term
+    that is not translated).
+
+  Such a string can still be translated through a related entry ("Checkout:"
+  through "Checkout") or a template; then the row shows that text and says
+  *shown through a related entry or a template*.
+- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+  the string snapshot `dict/source/bb-app.jsonl`: a part of the app
+  (`SettingsView`, `thread-detail`, `index` for the main bundle) or
+  `plugin <name>` for a built-in plugin; in parentheses the kind of text
+  (`label`, `title`, `placeholder`, `text`, …). Empty when the string
+  is not in the snapshot: it was seen in a running bb, or comes from an
+  earlier bb release.
+- **File**: the dictionary file under `dict/ko/` the translation comes
+  from. `core.json` overrides the files in `src/`.
+
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
+## Counts
+
+| Strings | Count |
+|---|---|
+| translated | 3881 |
+| kept in English on purpose | 48 |
+| same as English | 0 |
+| not used: sentence fragment | 0 |
+| no translation of its own, but shown through a related entry or a template | 0 |
+| templates | 47 |
+| context-dependent translations | 1 |
+
+## Strings
+
+In alphabetical order of the English text.
+
+| Page | From | To |
+|---|---|---|
+| [1](strings-01.md) | % left | Disable |
+| [2](strings-02.md) | Disable 1M context | New branch from: |
+| [3](strings-03.md) | New branch prefix | Send voice input |
+| [4](strings-04.md) | Sender thread unavailable | → rendering first cut |
+
+## Templates
+
+Labels that bb builds with a number or a name (`dict/ko/patterns.json`).
+`{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
+(a project, a machine, a plugin). Lines of the English column are spellings
+of the same label. ko has no plural forms: a translation is a single line.
+
+| English | Translation |
+|---|---|
+| `{n}` project<br>`{n}` projects | 프로젝트 `{n}`개 |
+| `{n}` machine<br>`{n}` machines | 머신 `{n}`대 |
+| `{n}` thread<br>`{n}` threads | 스레드 `{n}`개 |
+| On `{name}` | `{name}`에서 |
+| Import `{n}` project<br>Import `{n}` projects | 프로젝트 `{n}`개 가져오기 |
+| `{n}` machines need attention | 확인이 필요한 머신 `{n}`대 |
+| `{n}` machines are offline | 오프라인 머신 `{n}`대 |
+| Installed on `{n}` machines | 머신 `{n}`대에 설치됨 |
+| Installed on `{n}` of `{n2}` machines | 머신 `{n2}`대 중 `{n}`대에 설치됨 |
+| Update all `{n}` machines now | 머신 `{n}`대 모두 지금 업데이트 |
+| Update all `{n}` plugin<br>Update all `{n}` plugins | 플러그인 `{n}`개 모두 업데이트 |
+| `{n}` plugins aren’t running<br>`{n}` plugins are not running | 실행 중이 아닌 플러그인 `{n}`개 |
+| `{n}` thread running<br>`{n}` threads running | 스레드 `{n}`개 실행 중 |
+| Updates when all threads are idle (`{n}` running) | 모든 스레드가 대기 중이면 업데이트(`{n}`개 실행 중) |
+| Expand `{name}` threads | `{name}` 스레드 펼치기 |
+| Collapse `{name}` threads | `{name}` 스레드 접기 |
+| Archive `{n}` threads? | 스레드 `{n}`개를 보관하시겠습니까? |
+| Delete `{n}` threads? | 스레드 `{n}`개를 삭제하시겠습니까? |
+| Delete `{n}` thread<br>Delete `{n}` threads | 스레드 `{n}`개 삭제 |
+| Mention `{n}` threads | 스레드 `{n}`개 멘션 |
+| `{n}` threads updated | 스레드 `{n}`개 업데이트됨 |
+| Show `{n}` more | `{n}`개 더 보기 |
+| `{n}` more | 외 `{n}`개 |
+| Step `{n}` of `{n2}` | `{n2}`단계 중 `{n}`단계 |
+| Context window `{n}`% used | 컨텍스트 창 `{n}`% 사용됨 |
+| Updated bb to `{name}` | bb를 `{name}` 버전으로 업데이트함 |
+| `{n}` file<br>`{n}` files | 파일 `{n}`개 |
+| `{n}` tool<br>`{n}` tools | 도구 `{n}`개 |
+| `{n}` command<br>`{n}` commands | 명령 `{n}`개 |
+| `{n}` search<br>`{n}` searches | 검색 `{n}`회 |
+| `{n}` image<br>`{n}` images | 이미지 `{n}`장 |
+| `{n}` subagent<br>`{n}` subagents | 하위 에이전트 `{n}`개 |
+| `{n}` web page<br>`{n}` web pages | 웹 페이지 `{n}`개 |
+| `{n}`m ago<br>`{n}` min ago | `{n}`분 전 |
+| `{n}`h ago | `{n}`시간 전 |
+| `{n}`d ago | `{n}`일 전 |
+| `{n}`w ago | `{n}`주 전 |
+| `{n}` warm worktree<br>`{n}` warm worktrees | 준비된 워크트리 `{n}`개 |
+| Update `{n}` CLIs and plugins | CLI 및 플러그인 `{n}`개 업데이트 |
+| Update `{n}` agent CLI<br>Update `{n}` agent CLIs | 에이전트 CLI `{n}`개 업데이트 |
+| Update `{n}` plugin<br>Update `{n}` plugins | 플러그인 `{n}`개 업데이트 |
+| Restart into bb `{name}` now | 지금 다시 시작하여 bb `{name}` 버전으로 전환 |
+| ::`{name}` directives | ::`{name}` 디렉티브 |
+| Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | 리포지토리의 기본 브랜치를 사용합니다. 준비된 워크트리가 `{n}`개 있어 스레드가 바로 시작됩니다. |
+| Open workspace in `{name}` | `{name}`에서 작업 영역 열기 |
+| Ran `{n}` tool<br>Ran `{n}` tools | 도구 `{n}`개 실행함 |
+| Collapse `{n}` child thread<br>Collapse `{n}` child threads | 하위 스레드 `{n}`개 접기 |
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/ko/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| New | inside an element with aria-label "New messages" | 새 메시지 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (신규) |

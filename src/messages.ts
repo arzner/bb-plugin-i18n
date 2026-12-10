@@ -775,6 +775,88 @@ const ptBR: Messages = {
   problemDuplicate: (locale, key) => `${locale} → “${key}” aparece duas vezes.`,
 };
 
+/**
+ * Korean: 합쇼체 sentences, noun labels, ASCII punctuation (see
+ * dict/ko/GLOSSARY.md). A particle changes with the sound before it (을/를,
+ * 은/는), so no particle follows a filled-in value: a counter, a noun, a colon
+ * or the copula 입니다 does, which fit any word.
+ */
+const ko: Messages = {
+  languageWord: "언어",
+  languageLabel: "인터페이스 언어",
+  auto: "자동",
+  off: "English(원본)",
+  autoResolvesTo: (language) => `자동: 브라우저 언어는 ${language}입니다.`,
+  autoFallsBack: "자동: 브라우저 언어의 사전이 아직 없어 bb가 영어로 유지됩니다.",
+  dictionarySize: (count) => `사전의 문자열 ${count}개`,
+  translatedNow: (labels, hints) => `현재 번역됨: 레이블 ${labels}개, 힌트 ${hints}개`,
+  colon: ": ",
+  comma: ", ",
+  codeGap: " ",
+  scopeNote:
+    "bb 자체의 레이블만 번역됩니다. 메시지, 코드, diff, 입력란은 절대 변경되지 않습니다.",
+  languageSet: (language) => `인터페이스 언어: ${language}`,
+  translationOff: "인터페이스가 영어로 표시됨",
+  missingButton: "번역되지 않은 문자열",
+  clearButton: "지우기",
+  cleared: (count) => `문자열 ${count}개 지움`,
+  collectLabel: "번역되지 않은 문자열 수집",
+  collectingOff: "켜고 bb를 사용하면 사전에 없는 레이블이 여기에 표시됩니다. 터미널에서:",
+  collectFailed: (error) => `설정을 변경할 수 없습니다: ${error}`,
+  nothingCollected: "아직 수집된 항목이 없습니다.",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `문자열 ${total}개 중 가장 자주 나온 ${shown}개`
+      : `문자열 ${total}개, 자주 나온 순`,
+  copyJson: "JSON으로 복사",
+  copied: (count) => `문자열 ${count}개를 JSON으로 복사함`,
+  copyFailed: "클립보드에 복사할 수 없습니다",
+  loadFailed: "수집된 문자열을 읽을 수 없습니다: 플러그인 서버가 응답하지 않습니다",
+  clearFailed: "지우지 못했습니다: 플러그인 서버가 응답하지 않습니다",
+  reportIssue: "GitHub에 보고",
+  reportPartial: (count) =>
+    `GitHub 링크에는 가장 자주 나온 문자열 ${count}개만 들어갑니다. 나머지는 복사한 JSON을 붙여넣으세요.`,
+  version: (version) => `버전 ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `${version} 사용 가능`,
+  updateOutsideRange: (version) => `${version} 사용 가능(버전 범위 밖)`,
+  updateButton: "업데이트",
+  updating: "업데이트하는 중…",
+  updateFailed: (error) => `업데이트 실패: ${error}`,
+  updateRolledBack: (detail) =>
+    `업데이트가 롤백되었으며 이 버전이 계속 실행됩니다.${detail === undefined ? "" : ` ${detail}`}`,
+  updatesLink: "설정 → 업데이트",
+  confirmUpdate: (version) => `${version} 버전으로 업데이트하시겠습니까?`,
+  notNow: "나중에",
+  updateLost:
+    "업데이트에 대해 bb가 응답하지 않습니다. 아직 진행 중일 수 있습니다. 결과를 보려면 이 페이지를 다시 여세요.",
+  ownLabel: "내 번역",
+  ownHint:
+    "언어 코드별 JSON: 영어 텍스트 → 내 번역. 내 항목이 사전보다 우선하며, 영어 텍스트와 같은 번역은 해당 레이블을 영어로 유지합니다. 바로 적용됩니다.",
+  ownSave: "저장",
+  ownSaved: "내 번역이 저장되었습니다",
+  ownInUse: (count, language) => `사용 중(${language}): 항목 ${count}개`,
+  ownWaiting: (codes) =>
+    `${codes}에 대한 사전이 아직 없습니다. 해당 항목은 사전이 생길 때까지 대기합니다.`,
+  ownStoredIgnored: "저장된 번역에 오류가 있어 수정될 때까지 무시됩니다.",
+  ownSaveFailed: (error) => `저장되지 않음: ${error}`,
+  ownConflict:
+    "그동안 저장된 번역이 다른 곳에서 변경되었습니다. 다시 저장하면 내 번역으로 바뀌고, ‘취소’를 선택하면 변경된 내용을 볼 수 있습니다.",
+  ownDiscard: "취소",
+  ownSettingDescription:
+    '언어 코드별 JSON: 영어 텍스트 → 내 번역, 예: {"ko": {"Settings": "환경설정"}}. 내 항목이 사전보다 우선하며, 영어 텍스트와 같은 번역은 해당 레이블을 영어로 유지합니다. 설정의 ‘언어 · Language’ 섹션에서 편집하는 것이 더 쉽습니다.',
+  problemSyntax: (detail) => `올바른 JSON이 아닙니다: ${detail}`,
+  problemTooLong: (max) => `너무 깁니다: 최대 ${max}자입니다.`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `{"ko": {"Settings": "설정"}} 같은 객체가 필요합니다.`
+      : `${locale}: "영어 텍스트": "번역" 쌍으로 된 객체가 필요합니다.`,
+  problemLocale: (code) => `“${code}”: ru, de, zh-CN 같은 언어 코드가 아닙니다.`,
+  problemKey: (locale) => `${locale}: 영어 텍스트가 비어 있습니다.`,
+  problemValue: (locale, key) => `${locale} → “${key}”: 번역은 비어 있지 않은 텍스트여야 합니다.`,
+  problemDuplicate: (locale, key) => `${locale} → “${key}”: 두 번 나옵니다.`,
+};
+
 const CATALOG: Readonly<Record<UiLocale, Messages>> = {
   en,
   ru,
@@ -784,6 +866,7 @@ const CATALOG: Readonly<Record<UiLocale, Messages>> = {
   uk,
   es,
   "pt-BR": ptBR,
+  ko,
 };
 
 export function messagesFor(locale: Locale | null): Messages {

@@ -78,6 +78,14 @@ describe("translateValue", () => {
     expect(translateValue(ja, "Open:")).toBe("GitHub を開く：");
   });
 
+  it("keeps the carried mark ASCII after Korean Hangul", () => {
+    const ko = { Loading: "불러오는 중", Folder: "폴더", Retry: "다시 시도할까요", Open: "GitHub에서 열기" };
+    expect(translateValue(ko, "Folder:")).toBe("폴더:");
+    expect(translateValue(ko, "Retry?")).toBe("다시 시도할까요?");
+    expect(translateValue(ko, "Open:")).toBe("GitHub에서 열기:");
+    expect(translateValue(ko, "Loading…")).toBe("불러오는 중…");
+  });
+
   it("returns null for what the dictionary lacks", () => {
     expect(translateValue(DICT, "Unknown label")).toBeNull();
     // A phrase a person wrote, not a button label: no exact match.
@@ -110,6 +118,11 @@ describe("missingKey", () => {
   it("does not collect Japanese text", () => {
     expect(missingKey(DICT, "Settings を開く")).toBeNull();
     expect(missingKey(DICT, "Open ワークツリー")).toBeNull();
+  });
+
+  it("does not collect Korean text", () => {
+    expect(missingKey(DICT, "Settings 열기")).toBeNull();
+    expect(missingKey(DICT, "Open 워크트리")).toBeNull();
   });
 
   it("does not collect Ukrainian text, also with letters outside А-я", () => {

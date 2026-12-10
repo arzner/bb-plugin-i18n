@@ -1,0 +1,282 @@
+[
+ {
+  "en": "inline-vis code blocks",
+  "ko": "inline-vis 코드 블록"
+ },
+ {
+  "en": "Open thread 1",
+  "ko": "스레드 1 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 1.",
+  "ko": "사이드바에 보이는 1번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 2",
+  "ko": "스레드 2 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 2.",
+  "ko": "사이드바에 보이는 2번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 3",
+  "ko": "스레드 3 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 3.",
+  "ko": "사이드바에 보이는 3번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 4",
+  "ko": "스레드 4 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 4.",
+  "ko": "사이드바에 보이는 4번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 5",
+  "ko": "스레드 5 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 5.",
+  "ko": "사이드바에 보이는 5번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 6",
+  "ko": "스레드 6 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 6.",
+  "ko": "사이드바에 보이는 6번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 7",
+  "ko": "스레드 7 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 7.",
+  "ko": "사이드바에 보이는 7번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 8",
+  "ko": "스레드 8 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 8.",
+  "ko": "사이드바에 보이는 8번째 스레드를 엽니다."
+ },
+ {
+  "en": "Open thread 9",
+  "ko": "스레드 9 열기"
+ },
+ {
+  "en": "Open visible sidebar thread 9.",
+  "ko": "사이드바에 보이는 9번째 스레드를 엽니다."
+ },
+ {
+  "en": "Focus chat pane 1",
+  "ko": "채팅 창 1로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 1 in reading order.",
+  "ko": "읽는 순서에서 1번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 2",
+  "ko": "채팅 창 2로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 2 in reading order.",
+  "ko": "읽는 순서에서 2번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 3",
+  "ko": "채팅 창 3으로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 3 in reading order.",
+  "ko": "읽는 순서에서 3번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 4",
+  "ko": "채팅 창 4로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 4 in reading order.",
+  "ko": "읽는 순서에서 4번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 5",
+  "ko": "채팅 창 5로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 5 in reading order.",
+  "ko": "읽는 순서에서 5번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 6",
+  "ko": "채팅 창 6으로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 6 in reading order.",
+  "ko": "읽는 순서에서 6번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 7",
+  "ko": "채팅 창 7로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 7 in reading order.",
+  "ko": "읽는 순서에서 7번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Focus chat pane 8",
+  "ko": "채팅 창 8로 포커스 이동"
+ },
+ {
+  "en": "Focus chat pane 8 in reading order.",
+  "ko": "읽는 순서에서 8번째 채팅 창으로 포커스를 옮깁니다."
+ },
+ {
+  "en": "Choose answer 1",
+  "ko": "답변 1 선택"
+ },
+ {
+  "en": "Choose visible answer 1 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 1번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 2",
+  "ko": "답변 2 선택"
+ },
+ {
+  "en": "Choose visible answer 2 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 2번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 3",
+  "ko": "답변 3 선택"
+ },
+ {
+  "en": "Choose visible answer 3 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 3번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 4",
+  "ko": "답변 4 선택"
+ },
+ {
+  "en": "Choose visible answer 4 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 4번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 5",
+  "ko": "답변 5 선택"
+ },
+ {
+  "en": "Choose visible answer 5 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 5번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 6",
+  "ko": "답변 6 선택"
+ },
+ {
+  "en": "Choose visible answer 6 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 6번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 7",
+  "ko": "답변 7 선택"
+ },
+ {
+  "en": "Choose visible answer 7 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 7번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 8",
+  "ko": "답변 8 선택"
+ },
+ {
+  "en": "Choose visible answer 8 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 8번째 답변을 선택합니다."
+ },
+ {
+  "en": "Choose answer 9",
+  "ko": "답변 9 선택"
+ },
+ {
+  "en": "Choose visible answer 9 when bb asks a question.",
+  "ko": "bb가 질문할 때 표시된 9번째 답변을 선택합니다."
+ },
+ {
+  "en": ".pdf files",
+  "ko": ".pdf 파일"
+ },
+ {
+  "en": "30 minutes",
+  "ko": "30분"
+ },
+ {
+  "en": "Collect untranslated strings",
+  "ko": "번역되지 않은 문자열 수집"
+ },
+ {
+  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+  "ko": "현재 언어의 사전에 아직 없는 인터페이스 레이블을 기록합니다. 확인하려면 `bb i18n missing`을 실행하세요."
+ },
+ {
+  "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
+  "ko": "bb 인터페이스 레이블을 번역합니다. 창을 다시 불러오지 않고 그 자리에서 전환됩니다."
+ },
+ {
+  "en": "Guided",
+  "ko": "안내형"
+ },
+ {
+  "en": "One page",
+  "ko": "한 페이지"
+ },
+ {
+  "en": "A persistent second-model reviewer for bb coding threads.",
+  "ko": "bb 코딩 스레드를 위한 상주형 두 번째 모델 검토자입니다."
+ },
+ {
+  "en": "Calm, configurable sounds for AI turns and attention events.",
+  "ko": "AI 턴과 확인이 필요한 이벤트를 위한 차분하고 설정 가능한 소리입니다."
+ },
+ {
+  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
+  "ko": "확인이 필요한 주요 스레드를 홈페이지에 표시합니다: 오류, 대기 중인 입력, 읽지 않은 완료된 턴."
+ },
+ {
+  "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
+  "ko": "프로젝트와 폴더 전반에서 예약된 bb 작업을 관리합니다. 자동화는 직접 프롬프트를 보내지 않아도 반복 또는 일회성 작업을 실행합니다."
+ },
+ {
+  "en": "New automation",
+  "ko": "새 자동화"
+ },
+ {
+  "en": "No automations installed.",
+  "ko": "설치된 자동화가 없습니다."
+ },
+ {
+  "en": "Uncommitted",
+  "ko": "커밋 안 됨"
+ },
+ {
+  "en": "Run `codex` on the machine to sign in.",
+  "ko": "로그인하려면 머신에서 `codex`를 실행하세요."
+ },
+ {
+  "en": "Run `claude` on the machine to sign in.",
+  "ko": "로그인하려면 머신에서 `claude`를 실행하세요."
+ },
+ {
+  "en": "Sign in to your bb account to use bb connect",
+  "ko": "bb connect를 사용하려면 bb 계정에 로그인하세요"
+ }
+]

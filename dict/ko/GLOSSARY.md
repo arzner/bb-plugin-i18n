@@ -1,0 +1,389 @@
+# Korean glossary for bb
+
+Fixed terminology: one English term = one Korean equivalent across the whole
+interface. Language code `ko` (directory `dict/ko/`, dictionary field
+`"ko"`). Browsers sending `ko` or `ko-KR` (any case, `_` or `-`, with or
+without extensions) get this dictionary on Automatic.
+
+Translated from the English source strings. The other dictionaries were read
+only to see where and how a string is used; Korean terms and word order are
+this glossary's own. Terminology decisions are listed under "Decisions" at
+the end. The dictionary awaits a review by a native speaker.
+
+## Register
+
+Decided before translating, and binding for every string:
+
+1. **Sentences are 합쇼체** (formal polite): statements end in -ㅂ니다 /
+   -습니다, questions in -ㅂ니까 / -습니까: "연결할 수 없습니다",
+   "스레드를 삭제하시겠습니까?". This is the register of Windows, macOS and
+   VS Code in Korean.
+2. **Instructions take the polite imperative -세요**, as those interfaces
+   do: "프로젝트를 선택하세요", "머신에서 `codex login`을 실행하세요".
+   Never the stiff -십시오, never 해요체 statements (-해요, -돼요), never
+   반말.
+3. **Buttons, menu items, tabs, column headers and headings are nouns or
+   noun phrases, without a sentence ending**: 저장, 삭제, 스레드 삭제,
+   새 스레드, 다시 시도. Verbs that have no Sino-Korean noun take the -기
+   form, as Windows does: 열기, 닫기, 펼치기, 접기, 보기.
+4. **Status words are short nominal states**: 실행 중, 완료, 연결됨,
+   사용 안 함, 보관됨. The suffix -됨 marks a finished state ("편집됨",
+   "복사됨").
+5. **Timeline entries** (what an agent did: "Ran command", "Read file",
+   "Searched the web") are short reports in the 개조식 style, a noun phrase
+   ending in -함 / -음 / -됨: "명령 실행함", "파일 읽음", "웹 검색함",
+   "스킬 불러옴". A colon that bb follows with a value keeps it: "하위
+   에이전트 실행:".
+6. **No pronoun.** Korean drops the subject; 당신 is never used. "your" is
+   left out ("your machines" → 머신) and "you" sentences become
+   subjectless ("You can…" → "…할 수 있습니다").
+7. **Honorific -시- only in questions and requests to the user**
+   ("삭제하시겠습니까?"); statements about bb, agents or the system do not
+   take it ("에이전트가 응답하지 않습니다").
+
+## Core terms
+
+| English | Korean | Note |
+|---|---|---|
+| thread | 스레드 | an agent conversation, as Slack and AI tools in Korean say |
+| new thread | 새 스레드 | |
+| child thread / parent thread | 하위 스레드 / 상위 스레드 | the bare key "Parent" is 상위 |
+| conversation | 대화 | where English says conversation |
+| side chat | 사이드 채팅 | also the plugin name |
+| turn | 턴 | "this turn" → 이번 턴 |
+| session (a provider session) | 세션 | |
+| project | 프로젝트 | |
+| environment | 환경 | |
+| worktree | 워크트리 | |
+| workspace | 작업 영역 | as VS Code in Korean |
+| checkout (noun: a project's copy on a machine) | 작업 사본 | the Git verb is 체크아웃 |
+| machine | 머신 | |
+| host | 호스트 | |
+| server | 서버 | |
+| provider | 공급자 | Claude Code, Codex, Pi; Microsoft's term |
+| model | 모델 | |
+| reasoning | 추론 | |
+| effort (reasoning effort) | 추론 수준 | bare "Effort" → 수준 |
+| thinking (indicator) | 생각 중… | |
+| plugin | 플러그인 | |
+| marketplace | 마켓플레이스 | |
+| skill | 스킬 | |
+| prompt | 프롬프트 | |
+| tool | 도구 | |
+| agent | 에이전트 | subagent → 하위 에이전트 |
+| proxy | 프록시 | |
+| settings | 설정 | |
+| automation | 자동화 | a scheduled agent or script run |
+| workflow | 워크플로 | |
+| memory (agent memory) | 메모리 | |
+| terminal | 터미널 | |
+| panel | 패널 | |
+| pane | 창 | as VS Code in Korean |
+| window | 창 | |
+| sidebar | 사이드바 | |
+| composer | 입력창 | the message box |
+| timeline | 타임라인 | |
+| attachment | 첨부 파일 | |
+| draft (unsent composer text) | 임시 메시지 | a draft pull request, task or document is 초안; the Drafts plugin is 임시 보관함 |
+| goal | 목표 | |
+| plan | 계획 | the permission mode and a plan the agent writes |
+| permission mode | 권한 모드 | |
+| usage | 사용량 | |
+| limit (quota or configured maximum) | 한도 | "usage limits" → 사용 한도; "Concurrency limit" → 동시 실행 한도 |
+| steer (a running turn) | 끼어들기 | the message goes into the running turn |
+| follow-up | 후속 메시지 | |
+| handoff | 인계 | |
+| queue / queued message | 대기열 / 대기 중인 메시지 | |
+| toast / notification | 알림 | |
+| archive / unarchive | 보관 / 보관 해제 | state: 보관됨 |
+| pin / unpin | 고정 / 고정 해제 | |
+| server move | 서버 이전 | |
+| desktop app | 데스크톱 앱 | |
+| safe mode (plugins) | 안전 모드 | |
+| Default (an option) | 기본값 | as an adjective: 기본 (기본 브랜치) |
+| System default | 시스템 기본값 | |
+| custom | 사용자 지정 | |
+| preset | 프리셋 | |
+| remote access | 원격 액세스 | |
+| pairing / pair | 페어링 | |
+| approve / approval | 승인 | |
+| compact (context) | 압축 | |
+| sandbox | 샌드박스 | |
+| secret | 시크릿 | |
+| vault (Docs plugin) | 보관소 | |
+| route (how machines reach the server) | 경로 | |
+| warm worktrees (set up ahead of time) | 준비된 워크트리 | |
+| cold storage | 콜드 스토리지 | |
+| thread outline | 스레드 개요 | |
+| rail (strip beside the conversation) | 레일 | |
+| directive (Markdown) | 디렉티브 | "instructions" is 지침 |
+| instructions | 지침 | "Custom instructions" → 사용자 지정 지침 |
+| tailnet | tailnet | |
+| account | 계정 | |
+| sign in / sign out | 로그인 / 로그아웃 | |
+| repository | 리포지토리 | |
+| phone | 휴대폰 | |
+| folder / directory | 폴더 / 디렉터리 | 디렉터리 is the standard spelling (국립국어원), not 디렉토리 |
+| browser | 브라우저 | |
+| editor | 편집기 | |
+| file | 파일 | |
+| label | 레이블 | |
+| string (UI text) | 문자열 | |
+
+## Permission modes
+
+| English | Korean |
+|---|---|
+| Default | 기본값 |
+| Plan | 계획 |
+| Accept Edits | 편집 자동 승인 |
+| Approve for me | 대신 승인 |
+| Full Access | 전체 액세스 |
+| Bypass Permissions | 권한 우회 |
+
+## Git and developer terms
+
+Git verbs and nouns are transliterated, as VS Code and the Korean edition of
+Pro Git write them; merge is 병합, the word VS Code and GitHub Docs in
+Korean use.
+
+| English | Korean |
+|---|---|
+| commit (noun and verb) | 커밋 |
+| branch | 브랜치 |
+| merge (noun and verb) | 병합 |
+| merge base | 병합 베이스 |
+| pull request | 풀 리퀘스트 (short: PR) |
+| fork | 포크 |
+| stash | 스태시 |
+| rebase | 리베이스 |
+| checkout (verb) | 체크아웃 |
+| staged / unstaged | 스테이징됨 / 스테이징 안 됨 |
+| remote | 원격 |
+| upstream | 업스트림 |
+| push / pull | 푸시 / 풀 |
+
+**Kept English**: diff (VS Code in Korean writes "diff 편집기"; 차이 alone
+reads as "difference"), PR, and the names in Rules, item 1 (API, CLI, MCP,
+ACP, SSH, URL, JSON, Markdown, …). A Latin word stays Latin; it is never
+spelled in Hangul next to its translation.
+
+## Actions (buttons: nouns, no period)
+
+| English | Korean |
+|---|---|
+| Send | 보내기 |
+| Stop | 중지 |
+| Retry | 다시 시도 |
+| Cancel | 취소 (keeps what is there; never for Discard) |
+| Discard (edits) | 변경 사항 버리기: it sits next to Cancel in the reload dialog, so it must not read 취소 |
+| Close | 닫기 |
+| Delete | 삭제 |
+| Remove | 제거 |
+| Rename | 이름 변경 |
+| Edit | 편집 |
+| Copy | 복사 |
+| Save | 저장 |
+| Open | 열기 |
+| Create | 만들기 |
+| New (adjective, badge) | 신규; 새로 만들기 only where the label is clearly a create command ("New thread" is 새 스레드). Above unread messages it is 새 메시지 (`context.json`) |
+| Add | 추가 |
+| Update | 업데이트 |
+| Install | 설치 |
+| Uninstall | 제거 |
+| Enable / Disable | 사용 / 사용 안 함 (a toggle state: 사용함 / 사용 안 함) |
+| Archive | 보관 |
+| Unarchive | 보관 해제 |
+| Pin / Unpin | 고정 / 고정 해제 |
+| Search | 검색 |
+| Show / Hide | 표시 / 숨기기 |
+| Expand / Collapse | 펼치기 / 접기 |
+| Back | 뒤로 |
+| Next | 다음 |
+| Continue | 계속 |
+| Refresh | 새로 고침 |
+| Restart | 다시 시작 |
+| Loading… | 불러오는 중… |
+| Done | 완료 |
+| Failed | 실패 |
+| Running | 실행 중 |
+| Idle | 대기 중 |
+| Unread | 읽지 않음 |
+| Unread thread failed / succeeded | 스레드 실패(읽지 않음) / 스레드 완료(읽지 않음): the status of a run the user has not seen yet, not the mark-unread action |
+
+With an object the noun follows it without a particle: "스레드 삭제",
+"프로젝트 추가", "GitHub에서 열기" (a postposition that does not change
+with the word before it, such as 에서, is fine).
+
+## Plugin names
+
+Built-in plugins named after what they do are translated, like any other
+label. Product names stay English. Inside a sentence a translated plugin
+name goes in single quotes: ‘메모리’ 제거.
+
+| English | Korean |
+|---|---|
+| ACP providers | ACP 공급자 |
+| Agent Annotations | 에이전트 주석 |
+| Ask User Question | 사용자에게 질문 |
+| Automations | 자동화 |
+| Browser Automation | 브라우저 자동화 |
+| Claude Code provider | Claude Code 공급자 |
+| Codex provider | Codex 공급자 |
+| Concurrency limit | 동시 실행 한도 |
+| Custom instructions | 사용자 지정 지침 |
+| Docs | 문서 |
+| Drafts | 임시 보관함 |
+| File Editor | 파일 편집기 |
+| GitHub PR Status | GitHub PR 상태 |
+| GitHub Star | GitHub 스타 |
+| Inline visualizations | 인라인 시각화 |
+| Interface Language (this plugin) | 인터페이스 언어 |
+| Keep Awake | 절전 방지 |
+| Memory | 메모리 |
+| PDF preview | PDF 미리 보기 |
+| Personal workspace | 개인 작업 영역 |
+| Pi provider | Pi 공급자 |
+| Plugin API Tester | 플러그인 API 테스터 |
+| Project checkout | 프로젝트 작업 사본 |
+| Prompt Library | 프롬프트 라이브러리 |
+| Provider retry | 공급자 재시도 |
+| Provider usage | 공급자 사용량 |
+| Remote access | 원격 액세스 |
+| Secrets | 시크릿 |
+| Server switcher | 서버 전환 |
+| Side chat | 사이드 채팅 |
+| Storage & retention | 저장 공간 및 보존 |
+| Tasks | 작업 |
+| Theme Preview | 테마 미리 보기 |
+| Workflows | 워크플로 |
+| Worktree | 워크트리 |
+
+Kept in English (product names): bb account, bb cloud AI, bb connect,
+Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official,
+Tailscale (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a
+product name is translated: "Modal Sandbox [실험적]". Third-party plugin
+names stay as they are.
+
+The settings section of this plugin keeps the English word so a lost user
+finds it: "언어 · Language" (`languageWord` in `src/messages.ts`).
+
+## Typography
+
+1. **Western punctuation.** Korean is written with the ASCII marks
+   `. , ? ! : ;` and `( )`, not the full-width marks of Chinese and
+   Japanese. The engine's full-width conversion (`ENDS_IN_CJK` in
+   `src/translate.ts`) therefore does not apply to Hangul: "설정:" stays
+   "설정:".
+2. **Word spacing (띄어쓰기)** follows the standard orthography: words are
+   separated by spaces, particles and endings attach to the word before
+   them ("스레드를", "설정에서").
+3. **Hangul and Latin.** A Latin word is a word like any other: a space
+   separates it from the next Korean word ("Claude Code 공급자",
+   "GitHub PR 상태"), a particle attaches without a space ("GitHub에서",
+   "bb를", "Git으로"). The particle is chosen by how the Latin word is read
+   aloud: bb (비비) → 를/가/는, Git (깃) → 을/이/은, Codex (코덱스) → 를,
+   Claude Code (클로드 코드) → 를, JSON (제이슨) → 을, URL (유알엘) → 을,
+   PR (피알) → 을, CLI (씨엘아이) → 를, API (에이피아이) → 를, MCP
+   (엠씨피) → 를, SSH (에스에스에이치) → 를.
+4. **Numbers and counters attach**: "3개", "2대", "5분 전", "80%".
+   Counters: 개 (files, tools, plugins, threads, projects, generic items),
+   대 (machines), 장 (images), 회 (searches, attempts), 명 (people).
+   The counted noun comes first: "파일 3개", "머신 2대".
+5. **Quotes.** Double quotes “” for a quoted text or name of the user's data,
+   single quotes ‘’ for a plugin or menu name inside a sentence. A label
+   whose English uses straight quotes keeps the straight quotes.
+6. **Ellipsis:** keep the single `…` of the original ("불러오는 중…").
+7. **Keys, shortcuts, file names, commands and code** in backticks stay as
+   they are: "머신에서 `codex login`을 실행하세요."
+8. **No period in headings, buttons and menu items.** Full sentences keep a
+   period when the original has one.
+
+## Rules
+
+1. **Do not translate proper names:** BB, bb, Codex, Claude Code, Claude,
+   Cursor, Amp, Pi, GitHub, GitLab, Linear, Jira, Git, npm, ntfy, Ghostty,
+   Mermaid, Tailwind, Markdown, JSON, SQLite, macOS, Linux, Windows, MCP,
+   ACP, API, CLI, SSH, URL.
+2. **Short.** Hangul is wide, so a Korean label of fewer characters can
+   still be as wide as the English one. Drop words the context makes
+   obvious, prefer the noun over the -하기 phrase (삭제, not 삭제하기), and
+   keep buttons, tabs and sidebar rows to the point for the 390px phone
+   layout.
+3. **Keep the original's trailing characters:** `…`, `:`, `?`, `!`, arrows.
+4. **aria-label and tooltip** are translated the same way as the visible
+   label of the same action.
+5. **Do not guess:** if a string is a code fragment, an icon name, a file
+   path, a technical identifier, or its meaning is unclear without context,
+   leave `ko` empty. An empty value is safe: the string stays English. A
+   word that is the same in Korean (a product name) is written as is; the
+   build leaves it out of the dictionary.
+6. **Sentence fragments** that bb joins with a link or a value are only
+   translated when Korean word order still works around the gap; otherwise
+   `ko` stays empty (Korean puts the verb last, so "Open {link} in …"
+   fragments rarely survive).
+
+## Templates (patterns.json)
+
+Labels with a number or a name filled in go to `dict/ko/patterns.json`; the
+format is described in the README ("Templates with numbers and names").
+
+1. **One form only.** Korean has a single plural category (`other`), and a
+   counted noun does not change with the number, so a translation never has
+   `|`: `{"en": "{n} file|{n} files", "ko": "파일 {n}개"}`.
+2. **The counted noun first, the counter after the number:** "스레드
+   {n}개", "머신 {n}대", "이미지 {n}장".
+3. **Relative times:** "11h ago" → "{n}시간 전", "1d ago" → "{n}일 전",
+   "5m ago" → "{n}분 전", "2w ago" → "{n}주 전".
+4. **No particle after a placeholder.** Korean particles change with the
+   last sound of the word before them (은/는, 이/가, 을/를, 와/과, 으로/로),
+   and a placeholder can end in anything: a version ("0.52.0", read 영 with
+   a final consonant), a machine name, a count. So every template is
+   phrased so that the placeholder is followed by a counter, a noun, a
+   space, punctuation, or a postposition that never changes (에서, 에, 의,
+   중, 까지): "{name}에서", "bb {name} 버전으로 업데이트함", "{n}개 중
+   {n2}개". No template in this dictionary needs a compromise pair such as
+   을(를); if one ever does, it is listed here.
+5. **"Expand/Collapse … threads" carry a name, not a count:** bb puts a
+   thread title or environment name there, so the template is `{name}`:
+   "{name} 스레드 펼치기".
+6. **The plugin's own messages** (`src/messages.ts`) follow the same rule:
+   a language name, a version, an error or a code is placed before a noun,
+   after a colon, or inside parentheses, never before a variable particle
+   ("자동: 브라우저 언어는 Deutsch입니다." takes 입니다, which attaches to
+   any noun).
+
+## Decisions
+
+1. Register: **합쇼체 for sentences, -세요 for instructions, nouns for
+   labels** (see "Register"). 해요체 throughout would be friendlier but
+   mixes badly with the noun labels and the formal error messages the
+   major desktop interfaces use; one register is kept everywhere.
+2. thread: **스레드**, the word Korean users know from Slack and AI chat
+   tools; 대화 stays for "conversation".
+3. worktree: **워크트리**, a transliteration like the other Git terms;
+   작업 트리 would collide with 작업 (task, Tasks plugin).
+4. provider: **공급자**, Microsoft's Korean term; 프로바이더 is longer and
+   the label sits in narrow settings rows.
+5. Git terms are transliterated (커밋, 브랜치, 푸시, 리베이스); merge is
+   **병합**; **diff stays English**.
+6. Delete is **삭제**, Remove and Uninstall are **제거**: Korean software
+   uses 제거 for taking something out of a list and for uninstalling.
+7. archive: **보관** / unarchive **보관 해제**, as Gmail and Outlook in
+   Korean.
+8. composer: **입력창**.
+9. steer: **끼어들기**: the message goes into the running turn rather than
+   waiting for it to end.
+10. Timeline entries use the 개조식 report style (-함/-음/-됨), not
+    -했습니다: they are short log lines read at a glance.
+11. Punctuation is Western (Typography, item 1): unlike Chinese and
+    Japanese, Korean does not use full-width marks, so the engine keeps the
+    ASCII mark after Hangul.
+12. "Listed" is one key for two places: the marketplace label before the
+    publication date and the timeline prefix "Listed files in …". No Korean
+    word fits both (등록일 / 목록 조회함), and neither place can be told
+    apart by a `context.json` condition (the sibling is a date or a path),
+    so it **stays English**, as in Brazilian Portuguese; the rest of that
+    timeline line ("files in …") is English anyway. "Created" is one key for
+    the project's creation date and the timeline prefix "Created <file>":
+    the neutral noun **생성** fits both.

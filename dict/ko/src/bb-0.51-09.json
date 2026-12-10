@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Failed to load your bb account:",
+  "ko": "bb 계정을 불러오지 못함:"
+ },
+ {
+  "en": "Failed to merge pull request",
+  "ko": "풀 리퀘스트를 병합하지 못했습니다"
+ },
+ {
+  "en": "Failed to move thread.",
+  "ko": "스레드를 옮기지 못했습니다."
+ },
+ {
+  "en": "Failed to move threads.",
+  "ko": "스레드를 옮기지 못했습니다."
+ },
+ {
+  "en": "Failed to remove section.",
+  "ko": "섹션을 제거하지 못했습니다."
+ },
+ {
+  "en": "Failed to reorder pinned thread.",
+  "ko": "고정된 스레드 순서를 바꾸지 못했습니다."
+ },
+ {
+  "en": "Failed to unpin and move thread.",
+  "ko": "스레드 고정을 해제하고 옮기지 못했습니다."
+ },
+ {
+  "en": "Failed to update notifications",
+  "ko": "알림을 업데이트하지 못했습니다"
+ },
+ {
+  "en": "Failed to update pull request",
+  "ko": "풀 리퀘스트를 업데이트하지 못했습니다"
+ },
+ {
+  "en": "File Editor",
+  "ko": "파일 편집기"
+ },
+ {
+  "en": "File Viewers & Editors",
+  "ko": "파일 뷰어 및 편집기"
+ },
+ {
+  "en": "File changed on disk, edits not saved.",
+  "ko": "디스크의 파일이 변경되어 편집 내용이 저장되지 않았습니다."
+ },
+ {
+  "en": "Filename copied",
+  "ko": "파일 이름 복사됨"
+ },
+ {
+  "en": "Files changed",
+  "ko": "변경된 파일"
+ },
+ {
+  "en": "Files left behind by deleted threads. BB cleans these up automatically while idle.",
+  "ko": "삭제된 스레드가 남긴 파일입니다. BB는 유휴 상태일 때 이를 자동으로 정리합니다."
+ },
+ {
+  "en": "Filter development storage",
+  "ko": "개발 저장 공간 필터"
+ },
+ {
+  "en": "Filter files",
+  "ko": "파일 필터"
+ },
+ {
+  "en": "Filter files…",
+  "ko": "파일 필터…"
+ },
+ {
+  "en": "Filter — is:open assignee:@me label:bug, or plain text",
+  "ko": "필터 — is:open assignee:@me label:bug 또는 일반 텍스트"
+ },
+ {
+  "en": "Folder path",
+  "ko": "폴더 경로"
+ },
+ {
+  "en": "Folder worktrees",
+  "ko": "폴더 워크트리"
+ },
+ {
+  "en": "Folder worktrees:",
+  "ko": "폴더 워크트리:"
+ },
+ {
+  "en": "Form fields",
+  "ko": "양식 필드"
+ },
+ {
+  "en": "Formatting",
+  "ko": "서식"
+ },
+ {
+  "en": "Forward",
+  "ko": "정방향"
+ },
+ {
+  "en": "From a terminal:",
+  "ko": "터미널에서:"
+ },
+ {
+  "en": "Get a new code",
+  "ko": "새 코드 받기"
+ },
+ {
+  "en": "Getting a sign-in code…",
+  "ko": "로그인 코드를 받는 중…"
+ },
+ {
+  "en": "Git status",
+  "ko": "Git 상태"
+ },
+ {
+  "en": "Git status, changed files and the Diff tab for each environment",
+  "ko": "각 환경의 Git 상태, 변경된 파일, diff 탭"
+ },
+ {
+  "en": "Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches.",
+  "ko": "에이전트가 git worktree add로 추가한 것처럼 BB가 만들지 않은 프로젝트의 Git 워크트리입니다. 제거해도 브랜치는 유지됩니다."
+ },
+ {
+  "en": "GitHub",
+  "ko": ""
+ },
+ {
+  "en": "GitHub CLI not authenticated",
+  "ko": "GitHub CLI가 인증되지 않음"
+ },
+ {
+  "en": "GitHub CLI unavailable — retrying",
+  "ko": "GitHub CLI를 사용할 수 없음 — 다시 시도하는 중"
+ },
+ {
+  "en": "GitHub Star",
+  "ko": "GitHub 스타"
+ },
+ {
+  "en": "Give every thread without a project its own personal workspace on the machine",
+  "ko": "프로젝트가 없는 모든 스레드에 머신의 개인 작업 영역을 따로 제공합니다"
+ },
+ {
+  "en": "Gives bb a private HTTPS address on your tailnet.",
+  "ko": "bb에 tailnet의 비공개 HTTPS 주소를 제공합니다."
+ },
+ {
+  "en": "Goal",
+  "ko": "목표"
+ },
+ {
+  "en": "Goal blocked",
+  "ko": "목표 차단됨"
+ },
+ {
+  "en": "Goal paused",
+  "ko": "목표 일시 중지됨"
+ },
+ {
+  "en": "Goal usage limited",
+  "ko": "목표 사용량 한도 도달"
+ },
+ {
+  "en": "Gray",
+  "ko": "회색"
+ },
+ {
+  "en": "Groups",
+  "ko": "그룹"
+ },
+ {
+  "en": "Have a pairing code?",
+  "ko": "페어링 코드가 있나요?"
+ },
+ {
+  "en": "Heading",
+  "ko": "제목"
+ },
+ {
+  "en": "Headless browser",
+  "ko": "헤드리스 브라우저"
+ },
+ {
+  "en": "Hide files",
+  "ko": "파일 숨기기"
+ },
+ {
+  "en": "Hide from",
+  "ko": "숨길 위치:"
+ },
+ {
+  "en": "Hide from list",
+  "ko": "목록에서 숨기기"
+ },
+ {
+  "en": "Hide from sidebar",
+  "ko": "사이드바에서 숨기기"
+ },
+ {
+  "en": "Hide source",
+  "ko": "소스 숨기기"
+ },
+ {
+  "en": "High risk",
+  "ko": "높은 위험"
+ },
+ {
+  "en": "Host limits",
+  "ko": "호스트 한도"
+ },
+ {
+  "en": "Host unavailable",
+  "ko": "호스트를 사용할 수 없음"
+ },
+ {
+  "en": "Hosts",
+  "ko": "호스트"
+ },
+ {
+  "en": "How the list groups threads: by project, chronologically with custom sections, or by machine.",
+  "ko": "목록에서 스레드를 묶는 방식: 프로젝트별, 사용자 지정 섹션이 있는 시간순, 머신별."
+ },
+ {
+  "en": "Icons on the left edge",
+  "ko": "왼쪽 가장자리의 아이콘"
+ },
+ {
+  "en": "Idle",
+  "ko": "대기 중"
+ },
+ {
+  "en": "Images",
+  "ko": "이미지"
+ },
+ {
+  "en": "Importance",
+  "ko": "중요도"
+ },
+ {
+  "en": "In Progress",
+  "ko": "진행 중"
+ },
+ {
+  "en": "In Review",
+  "ko": "검토 중"
+ },
+ {
+  "en": "In another project",
+  "ko": "다른 프로젝트에 있음"
+ },
+ {
+  "en": "Include hosts added in the future. Only macOS and Windows hosts are supported.",
+  "ko": "나중에 추가되는 호스트도 포함합니다. macOS와 Windows 호스트만 지원됩니다."
+ },
+ {
+  "en": "Indigo",
+  "ko": "남색"
+ },
+ {
+  "en": "Inline code",
+  "ko": "인라인 코드"
+ },
+ {
+  "en": "Inline visualization page",
+  "ko": "인라인 시각화 페이지"
+ },
+ {
+  "en": "Inline visualizations",
+  "ko": "인라인 시각화"
+ },
+ {
+  "en": "Insert",
+  "ko": "삽입"
+ },
+ {
+  "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
+  "ko": "머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다."
+ },
+ {
+  "en": "Install Tailscale",
+  "ko": "Tailscale 설치"
+ },
+ {
+  "en": "Install Tailscale on the machine running this bb server, then sign in.",
+  "ko": "이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요."
+ },
+ {
+  "en": "Instructions",
+  "ko": "지침"
+ },
+ {
+  "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+  "ko": "잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다."
+ },
+ {
+  "en": "Invalid task link. Expected a task key like TSK-4.",
+  "ko": "잘못된 작업 링크입니다. TSK-4 같은 작업 키가 필요합니다."
+ },
+ {
+  "en": "Issue created",
+  "ko": "이슈 생성됨"
+ },
+ {
+  "en": "Issues",
+  "ko": "이슈"
+ },
+ {
+  "en": "It is locked, which usually means a tool or agent still relies on it.",
+  "ko": "잠겨 있습니다. 보통 도구나 에이전트가 아직 사용 중이라는 뜻입니다."
+ },
+ {
+  "en": "It is no longer a worktree of this repository",
+  "ko": "더 이상 이 리포지토리의 워크트리가 아닙니다"
+ },
+ {
+  "en": "Italic",
+  "ko": "기울임꼴"
+ },
+ {
+  "en": "Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.",
+  "ko": "어떤 브랜치나 태그에도 없는 커밋은 도달할 수 없게 되며, 이후 정리 때 Git이 삭제합니다."
+ },
+ {
+  "en": "Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone.",
+  "ko": "개발 서버가 실행 중입니다. BB가 서버를 중지한 다음 데이터베이스, 로그, 스레드 파일을 삭제합니다. 소스 작업 사본은 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+ },
+ {
+  "en": "Its uncommitted and untracked changes are deleted.",
+  "ko": "커밋하지 않은 변경 사항과 추적되지 않은 변경 사항이 삭제됩니다."
+ },
+ {
+  "en": "Keep Awake",
+  "ko": "절전 방지"
+ },
+ {
+  "en": "Keep disk version",
+  "ko": "디스크 버전 유지"
+ },
+ {
+  "en": "Keep mine",
+  "ko": "내 버전 유지"
+ },
+ {
+  "en": "Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac.",
+  "ko": "bb가 실행되는 동안 선택한 Mac이 절전 모드에 들어가지 않게 합니다. 덮개를 닫거나 잠자기를 선택하면 Mac은 여전히 잠자기 상태가 됩니다."
+ },
+ {
+  "en": "Keep this message in the queue until you send it manually.",
+  "ko": "직접 보낼 때까지 이 메시지를 대기열에 둡니다."
+ },
+ {
+  "en": "Keeps selected macOS and Windows hosts awake while bb is running.",
+  "ko": "bb가 실행되는 동안 선택한 macOS 및 Windows 호스트가 절전 모드에 들어가지 않게 합니다."
+ },
+ {
+  "en": "Kept because a program is still running in this folder",
+  "ko": "이 폴더에서 아직 프로그램이 실행 중이어서 유지됨"
+ },
+ {
+  "en": "Kept because this machine’s BB can’t check for running programs yet; update BB on this machine",
+  "ko": "이 머신의 BB가 아직 실행 중인 프로그램을 확인할 수 없어 유지됨. 이 머신의 BB를 업데이트하세요"
+ },
+ {
+  "en": "Kind",
+  "ko": "종류"
+ },
+ {
+  "en": "Label name",
+  "ko": "레이블 이름"
+ },
+ {
+  "en": "Labeled rows above the thread list",
+  "ko": "스레드 목록 위의 레이블이 있는 행"
+ },
+ {
+  "en": "Labels",
+  "ko": "레이블"
+ },
+ {
+  "en": "Labels, agent presets, and folders.",
+  "ko": "레이블, 에이전트 프리셋, 폴더입니다."
+ },
+ {
+  "en": "Large",
+  "ko": "크게"
+ },
+ {
+  "en": "Large archived files deleted",
+  "ko": "보관된 대용량 파일 삭제됨"
+ },
+ {
+  "en": "Large files in archived threads",
+  "ko": "보관된 스레드의 대용량 파일"
+ },
+ {
+  "en": "Large-file cleanup started in the background.",
+  "ko": "대용량 파일 정리를 백그라운드에서 시작했습니다."
+ },
+ {
+  "en": "Latest responding agent can’t be notified",
+  "ko": "마지막으로 응답한 에이전트에게 알릴 수 없음"
+ },
+ {
+  "en": "Leave a comment…",
+  "ko": "댓글 남기기…"
+ },
+ {
+  "en": "Leave a comment… @-mention tasks and threads to link them",
+  "ko": "댓글 남기기… 작업과 스레드를 @멘션하면 연결됩니다"
+ },
+ {
+  "en": "Leave blank for no overall limit. Use 0 to pause new work.",
+  "ko": "전체 한도를 두지 않으려면 비워 두세요. 새 작업을 일시 중지하려면 0을 입력하세요."
+ },
+ {
+  "en": "Left over from a BB environment that was removed",
+  "ko": "제거된 BB 환경에서 남은 항목"
+ },
+ {
+  "en": "Leftover worktree cleanup finished",
+  "ko": "남은 워크트리 정리 완료"
+ },
+ {
+  "en": "Leftover worktrees",
+  "ko": "남은 워크트리"
+ },
+ {
+  "en": "Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions.",
+  "ko": "BB가 앱 내 브라우저와 연결된 머신의 브라우저를 제어하게 하고, 헤드리스 세션은 인라인으로 미리 봅니다."
+ },
+ {
+  "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
+  "ko": "Claude Code의 AskUserQuestion처럼 어떤 공급자든 사용자에게 객관식 질문을 할 수 있게 합니다."
+ },
+ {
+  "en": "Limited by a parent thread",
+  "ko": "상위 스레드에 의해 제한됨"
+ },
+ {
+  "en": "Limited by an ancestor thread",
+  "ko": "조상 스레드에 의해 제한됨"
+ },
+ {
+  "en": "Limits have reset since the last update.",
+  "ko": "마지막 업데이트 이후 한도가 초기화되었습니다."
+ },
+ {
+  "en": "Link a bb project…",
+  "ko": "bb 프로젝트 연결…"
+ },
+ {
+  "en": "Linked bb project",
+  "ko": "연결된 bb 프로젝트"
+ },
+ {
+  "en": "Linked threads",
+  "ko": "연결된 스레드"
+ },
+ {
+  "en": "List",
+  "ko": "목록"
+ },
+ {
+  "en": "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.",
+  "ko": "읽지 않음 점이 표시된 스레드를 나머지보다 위에 나열하고, 각 그룹 안에서는 선택한 정렬을 유지합니다. 열려 있는 스레드는 다른 스레드를 열 때까지 자리를 유지합니다."
+ },
+ {
+  "en": "Live",
+  "ko": "실시간"
+ },
+ {
+  "en": "Load more archived threads",
+  "ko": "보관된 스레드 더 불러오기"
+ },
+ {
+  "en": "Loading PDF…",
+  "ko": "PDF 불러오는 중…"
+ },
+ {
+  "en": "Loading browser preview",
+  "ko": "브라우저 미리 보기 불러오는 중"
+ },
+ {
+  "en": "Loading document",
+  "ko": "문서 불러오는 중"
+ },
+ {
+  "en": "Loading files…",
+  "ko": "파일 불러오는 중…"
+ },
+ {
+  "en": "Loading hosts…",
+  "ko": "호스트 불러오는 중…"
+ },
+ {
+  "en": "Loading launch options…",
+  "ko": "실행 옵션 불러오는 중…"
+ },
+ {
+  "en": "Loading limits…",
+  "ko": "한도 불러오는 중…"
+ },
+ {
+  "en": "Loading memories…",
+  "ko": "메모리 불러오는 중…"
+ },
+ {
+  "en": "Loading prompts timed out. Try again.",
+  "ko": "프롬프트를 불러오는 시간이 초과되었습니다. 다시 시도하세요."
+ },
+ {
+  "en": "Loading servers",
+  "ko": "서버 불러오는 중"
+ },
+ {
+  "en": "Loading storage",
+  "ko": "저장 공간 불러오는 중"
+ },
+ {
+  "en": "Loading the registry…",
+  "ko": "레지스트리 불러오는 중…"
+ },
+ {
+  "en": "Loading usage…",
+  "ko": "사용량 불러오는 중…"
+ },
+ {
+  "en": "Loading vaults…",
+  "ko": "보관소 불러오는 중…"
+ },
+ {
+  "en": "Loading worktrees...",
+  "ko": "워크트리 불러오는 중…"
+ },
+ {
+  "en": "MCP server",
+  "ko": "MCP 서버"
+ },
+ {
+  "en": "MCP server · tool call approval",
+  "ko": "MCP 서버 · 도구 호출 승인"
+ },
+ {
+  "en": "MERGED",
+  "ko": "병합됨"
+ },
+ {
+  "en": "Machine ids whose rows are collapsed.",
+  "ko": "행이 접혀 있는 머신 ID입니다."
+ },
+ {
+  "en": "Machine storage",
+  "ko": "머신 저장 공간"
+ },
+ {
+  "en": "Make sure no agent is still working in them. This can’t be undone.",
+  "ko": "아직 그 안에서 작업 중인 에이전트가 없는지 확인하세요. 이 작업은 되돌릴 수 없습니다."
+ },
+ {
+  "en": "Manage",
+  "ko": "관리"
+ },
+ {
+  "en": "Manual install",
+  "ko": "수동 설치"
+ },
+ {
+  "en": "Mark ready",
+  "ko": "준비 완료로 표시"
+ },
+ {
+  "en": "Mark ready for review",
+  "ko": "검토 준비 완료로 표시"
+ },
+ {
+  "en": "Marking pull request ready",
+  "ko": "풀 리퀘스트를 준비 완료로 표시하는 중"
+ },
+ {
+  "en": "Marking...",
+  "ko": "표시하는 중…"
+ },
+ {
+  "en": "Memory",
+  "ko": "메모리"
+ },
+ {
+  "en": "Memory & Context",
+  "ko": "메모리 및 컨텍스트"
+ },
+ {
+  "en": "Memory (MiB)",
+  "ko": "메모리(MiB)"
+ },
+ {
+  "en": "Memory details",
+  "ko": "메모리 세부 정보"
+ },
+ {
+  "en": "Memory importance",
+  "ko": "메모리 중요도"
+ },
+ {
+  "en": "Memory kind",
+  "ko": "메모리 종류"
+ },
+ {
+  "en": "Memory summary",
+  "ko": "메모리 요약"
+ },
+ {
+  "en": "Memory tags",
+  "ko": "메모리 태그"
+ },
+ {
+  "en": "Mention a task or thread",
+  "ko": "작업 또는 스레드 멘션"
+ },
+ {
+  "en": "Merge",
+  "ko": "병합"
+ },
+ {
+  "en": "Merge base",
+  "ko": "병합 베이스"
+ },
+ {
+  "en": "Merge pull request",
+  "ko": "풀 리퀘스트 병합"
+ },
+ {
+  "en": "Merged",
+  "ko": "병합됨"
+ },
+ {
+  "en": "Merging pull request",
+  "ko": "풀 리퀘스트 병합하는 중"
+ },
+ {
+  "en": "Metadata",
+  "ko": "메타데이터"
+ },
+ {
+  "en": "Modal image ID",
+  "ko": "Modal 이미지 ID"
+ },
+ {
+  "en": "Modal sandbox options",
+  "ko": "Modal 샌드박스 옵션"
+ },
+ {
+  "en": "Modified",
+  "ko": "수정됨"
+ },
+ {
+  "en": "Move archived threads to cold storage",
+  "ko": "보관된 스레드를 콜드 스토리지로 이동"
+ },
+ {
+  "en": "Move to project",
+  "ko": "프로젝트로 이동"
+ },
+ {
+  "en": "Move to project…",
+  "ko": "프로젝트로 이동…"
+ },
+ {
+  "en": "Move to section",
+  "ko": "섹션으로 이동"
+ },
+ {
+  "en": "Move to top level",
+  "ko": "최상위로 이동"
+ },
+ {
+  "en": "Moving…",
+  "ko": "이동하는 중…"
+ },
+ {
+  "en": "Muted",
+  "ko": "음소거됨"
+ },
+ {
+  "en": "Name",
+  "ko": "이름"
+ },
+ {
+  "en": "Needs input only",
+  "ko": "입력 필요만"
+ },
+ {
+  "en": "New annotation",
+  "ko": "새 주석"
+ },
+ {
+  "en": "New branch",
+  "ko": "새 브랜치"
+ },
+ {
+  "en": "New branch from:",
+  "ko": "새 브랜치 기준:"
+ },
+ {
+  "en": "New folder…",
+  "ko": "새 폴더…"
+ },
+ {
+  "en": "New issue",
+  "ko": "새 이슈"
+ },
+ {
+  "en": "New label",
+  "ko": "새 레이블"
+ },
+ {
+  "en": "New note",
+  "ko": "새 메모"
+ },
+ {
+  "en": "New preset",
+  "ko": "새 프리셋"
+ },
+ {
+  "en": "New section",
+  "ko": "새 섹션"
+ },
+ {
+  "en": "New task",
+  "ko": "새 작업"
+ },
+ {
+  "en": "New worktree",
+  "ko": "새 워크트리"
+ },
+ {
+  "en": "Next task",
+  "ko": "다음 작업"
+ },
+ {
+  "en": "Next week",
+  "ko": "다음 주"
+ },
+ {
+  "en": "No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting.",
+  "ko": "아직 추적 중인 GitHub 리포지토리가 없습니다. 작업 사본에 GitHub origin 원격이 있는 BB 프로젝트를 만들거나, extraRepos 플러그인 설정으로 리포지토리를 추가하세요."
+ },
+ {
+  "en": "No accounts report usage yet. Configure accounts in the source plugin’s settings.",
+  "ko": "아직 사용량을 보고한 계정이 없습니다. 소스 플러그인의 설정에서 계정을 구성하세요."
+ },
+ {
+  "en": "No activity yet.",
+  "ko": "아직 활동이 없습니다."
+ },
+ {
+  "en": "No agent matches that search.",
+  "ko": "검색과 일치하는 에이전트가 없습니다."
+ },
+ {
+  "en": "No agents to show.",
+  "ko": "표시할 에이전트가 없습니다."
+ },
+ {
+  "en": "No agents working right now",
+  "ko": "지금 작업 중인 에이전트 없음"
+ },
+ {
+  "en": "No arguments",
+  "ko": "인수 없음"
+ },
+ {
+  "en": "No assignable users",
+  "ko": "할당할 수 있는 사용자 없음"
+ },
+ {
+  "en": "No checks",
+  "ko": "검사 없음"
+ },
+ {
+  "en": "No due date",
+  "ko": "마감일 없음"
+ },
+ {
+  "en": "No entries in this category.",
+  "ko": "이 카테고리에 항목이 없습니다."
+ },
+ {
+  "en": "No existing worktrees found.",
+  "ko": "기존 워크트리를 찾을 수 없습니다."
+ },
+ {
+  "en": "No files",
+  "ko": "파일 없음"
+ },
+ {
+  "en": "No folder",
+  "ko": "폴더 없음"
+ },
+ {
+  "en": "No folders yet — create one from the New project dialog.",
+  "ko": "아직 폴더가 없습니다. 새 프로젝트 대화 상자에서 만드세요."
+ },
+ {
+  "en": "No goal objective.",
+  "ko": "목표가 없습니다."
+ },
+ {
+  "en": "No hosts available.",
+  "ko": "사용할 수 있는 호스트가 없습니다."
+ },
+ {
+  "en": "No labels in repo",
+  "ko": "리포지토리에 레이블 없음"
+ },
+ {
+  "en": "No labels in this project.",
+  "ko": "이 프로젝트에 레이블이 없습니다."
+ },
+ {
+  "en": "No labels yet.",
+  "ko": "아직 레이블이 없습니다."
+ },
+ {
+  "en": "No local branches found.",
+  "ko": "로컬 브랜치를 찾을 수 없습니다."
+ },
+ {
+  "en": "No longer a git project folder on this machine; untick it to stop making a worktree of it",
+  "ko": "이 머신에서 더 이상 Git 프로젝트 폴더가 아닙니다. 워크트리를 만들지 않으려면 선택을 해제하세요"
+ },
+ {
+  "en": "No machine",
+  "ko": "머신 없음"
+ },
+ {
+  "en": "No machines connected yet",
+  "ko": "아직 연결된 머신 없음"
+ },
+ {
+  "en": "No matching mentions",
+  "ko": "일치하는 멘션 없음"
+ },
+ {
+  "en": "No matching options.",
+  "ko": "일치하는 옵션이 없습니다."
+ },
+ {
+  "en": "No matching projects.",
+  "ko": "일치하는 프로젝트가 없습니다."
+ },
+ {
+  "en": "No matching thread in this BB",
+  "ko": "이 BB에 일치하는 스레드 없음"
+ },
+ {
+  "en": "No matching worktrees found.",
+  "ko": "일치하는 워크트리를 찾을 수 없습니다."
+ },
+ {
+  "en": "No memories stored yet.",
+  "ko": "아직 저장된 메모리가 없습니다."
+ },
+ {
+  "en": "No one assigned",
+  "ko": "담당자 없음"
+ },
+ {
+  "en": "No presets yet.",
+  "ko": "아직 프리셋이 없습니다."
+ },
+ {
+  "en": "No prior agent reply to notify",
+  "ko": "알릴 이전 에이전트 답장 없음"
+ },
+ {
+  "en": "No priority",
+  "ko": "우선순위 없음"
+ },
+ {
+  "en": "No projects with sources or managed worktrees on this machine.",
+  "ko": "이 머신에 소스나 관리형 워크트리가 있는 프로젝트가 없습니다."
+ },
+ {
+  "en": "No projects yet",
+  "ko": "아직 프로젝트 없음"
+ },
+ {
+  "en": "No projects yet.",
+  "ko": "아직 프로젝트가 없습니다."
+ },
+ {
+  "en": "No prompts found",
+  "ko": "프롬프트를 찾을 수 없음"
+ },
+ {
+  "en": "No providers report usage limits on this machine.",
+  "ko": "이 머신에서 사용 한도를 보고하는 공급자가 없습니다."
+ },
+ {
+  "en": "No pull request is linked to this thread yet — pick one:",
+  "ko": "이 스레드에 아직 연결된 풀 리퀘스트가 없습니다. 하나를 선택하세요:"
+ },
+ {
+  "en": "No reviewers",
+  "ko": "검토자 없음"
+ },
+ {
+  "en": "No tasks match these filters",
+  "ko": "이 필터와 일치하는 작업 없음"
+ },
+ {
+  "en": "No tasks yet",
+  "ko": "아직 작업 없음"
+ },
+ {
+  "en": "No thread files found in the last scan.",
+  "ko": "마지막 검사에서 스레드 파일을 찾지 못했습니다."
+ },
+ {
+  "en": "No usage limits reported for this plan.",
+  "ko": "이 요금제에는 보고된 사용 한도가 없습니다."
+ },
+ {
+  "en": "No usage sources available.",
+  "ko": "사용할 수 있는 사용량 소스가 없습니다."
+ },
+ {
+  "en": "No workflow runs were found for this thread.",
+  "ko": "이 스레드의 워크플로 실행을 찾을 수 없습니다."
+ },
+ {
+  "en": "None yet",
+  "ko": "아직 없음"
+ },
+ {
+  "en": "Not claimed yet",
+  "ko": "아직 등록되지 않음"
+ },
+ {
+  "en": "Not linked",
+  "ko": "연결되지 않음"
+ },
+ {
+  "en": "Not set up",
+  "ko": "설정되지 않음"
+ },
+ {
+  "en": "Not started",
+  "ko": "시작되지 않음"
+ },
+ {
+  "en": "Not used in",
+  "ko": ""
+ },
+ {
+  "en": "Notes",
+  "ko": "메모"
+ },
+ {
+  "en": "Notes sidebar actions",
+  "ko": "메모 사이드바 작업"
+ },
+ {
+  "en": "Nothing in cold storage yet. Threads moved by the cold storage policy or bb storage cold-store show up here.",
+  "ko": "콜드 스토리지가 아직 비어 있습니다. 콜드 스토리지 정책이나 bb storage cold-store로 옮겨진 스레드가 여기에 표시됩니다."
+ },
+ {
+  "en": "Nothing moved yet",
+  "ko": "아직 옮긴 항목 없음"
+ },
+ {
+  "en": "Nothing to save",
+  "ko": "저장할 내용 없음"
+ },
+ {
+  "en": "Nothing to schedule",
+  "ko": "예약할 내용 없음"
+ },
+ {
+  "en": "Notifications allowed. Your system notification settings also apply.",
+  "ko": "알림이 허용되었습니다. 시스템 알림 설정도 적용됩니다."
+ },
+ {
+  "en": "Notifications are blocked. Allow them in your browser or system notification settings, then return here.",
+  "ko": "알림이 차단되었습니다. 브라우저나 시스템 알림 설정에서 허용한 다음 여기로 돌아오세요."
+ },
+ {
+  "en": "Notifications for threads that need attention on mobile, web, and desktop",
+  "ko": "모바일, 웹, 데스크톱에서 확인이 필요한 스레드에 대한 알림"
+ },
+ {
+  "en": "Notifications unavailable",
+  "ko": "알림을 사용할 수 없음"
+ },
+ {
+  "en": "OPEN",
+  "ko": "열림"
+ },
+ {
+  "en": "One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB.",
+  "ko": "프리셋 하나가 기본값이 되며, 여러 개가 있으면 입력창에 선택기가 추가됩니다. 프리셋이 없으면 새 샌드박스는 CPU 1개와 2 GiB를 예약합니다."
+ },
+ {
+  "en": "One value cannot be represented safely in a dotenv assignment.",
+  "ko": "값 하나를 dotenv 할당으로 안전하게 표현할 수 없습니다."
+ },
+ {
+  "en": "Online machines",
+  "ko": "온라인 머신"
+ },
+ {
+  "en": "Open DNS settings",
+  "ko": "DNS 설정 열기"
+ },
+ {
+  "en": "Open Tasks",
+  "ko": "작업 열기"
+ },
+ {
+  "en": "Open a notes folder from this machine or a connected host.",
+  "ko": "이 머신이나 연결된 호스트의 메모 폴더를 엽니다."
+ },
+ {
+  "en": "Open a task card from a message to view it here.",
+  "ko": "여기서 보려면 메시지에서 작업 카드를 여세요."
+ },
+ {
+  "en": "Open diff",
+  "ko": "diff 열기"
+ },
+ {
+  "en": "Open file externally",
+  "ko": "파일을 외부에서 열기"
+ },
+ {
+  "en": "Open getbb.app",
+  "ko": "getbb.app 열기"
+ },
+ {
+  "en": "Open in Docs",
+  "ko": "문서에서 열기"
+ },
+ {
+  "en": "Open in right panel",
+  "ko": "오른쪽 패널에서 열기"
+ },
+ {
+  "en": "Open in sidebar",
+  "ko": "사이드바에서 열기"
+ },
+ {
+  "en": "Open in tab",
+  "ko": "탭에서 열기"
+ },
+ {
+  "en": "Open link again",
+  "ko": "링크 다시 열기"
+ },
+ {
+  "en": "Open machines",
+  "ko": "머신 열기"
+ },
+ {
+  "en": "Open on GitHub",
+  "ko": "GitHub에서 열기"
+ },
+ {
+  "en": "Open on GitHub ↗",
+  "ko": "GitHub에서 열기 ↗"
+ },
+ {
+  "en": "Open thread",
+  "ko": "스레드 열기"
+ },
+ {
+  "en": "Open worktree settings, such as warm worktrees",
+  "ko": "준비된 워크트리 같은 워크트리 설정 열기"
+ },
+ {
+  "en": "Operation",
+  "ko": "작업"
+ },
+ {
+  "en": "Optional. Linking a bb project enables dispatching to agents.",
+  "ko": "선택 사항입니다. bb 프로젝트를 연결하면 에이전트에게 배정할 수 있습니다."
+ },
+ {
+  "en": "Organize",
+  "ko": "구성"
+ },
+ {
+  "en": "Orphan cleanup started in the background.",
+  "ko": "분리된 파일 정리를 백그라운드에서 시작했습니다."
+ },
+ {
+  "en": "Orphaned",
+  "ko": "분리됨"
+ },
+ {
+  "en": "Orphaned files deleted",
+  "ko": "분리된 파일 삭제됨"
+ },
+ {
+  "en": "Orphaned storage",
+  "ko": "분리된 저장 공간"
+ },
+ {
+  "en": "Other instances",
+  "ko": "기타 인스턴스"
+ },
+ {
+  "en": "Other work",
+  "ko": "기타 작업"
+ },
+ {
+  "en": "Other worktrees",
+  "ko": "기타 워크트리"
+ },
+ {
+  "en": "Overall limit",
+  "ko": "전체 한도"
+ },
+ {
+  "en": "Overall thread limit",
+  "ko": "전체 스레드 한도"
+ },
+ {
+  "en": "PDF viewer",
+  "ko": "PDF 뷰어"
+ },
+ {
+  "en": "PR unavailable",
+  "ko": "PR을 사용할 수 없음"
+ },
+ {
+  "en": "Pair",
+  "ko": "페어링"
+ },
+ {
+  "en": "Pairing code",
+  "ko": "페어링 코드"
+ },
+ {
+  "en": "Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped.",
+  "ko": "보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다."
+ },
+ {
+  "en": "Permanently, after this long in the archive.",
+  "ko": "보관된 지 이 기간이 지나면 영구적으로."
+ },
+ {
+  "en": "Permissions",
+  "ko": "권한"
+ },
+ {
+  "en": "Personal",
+  "ko": "개인"
+ },
+ {
+  "en": "Personal workspace",
+  "ko": "개인 작업 영역"
+ },
+ {
+  "en": "Phases",
+  "ko": "단계"
+ },
+ {
+  "en": "Pi provider",
+  "ko": "Pi 공급자"
+ },
+ {
+  "en": "Pinned",
+  "ko": "고정됨"
+ },
+ {
+  "en": "Pinned memory",
+  "ko": "고정된 메모리"
+ },
+ {
+  "en": "Pinned threads are never archived, moved to cold storage or deleted.",
+  "ko": "고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다."
+ },
+ {
+  "en": "Pinned threads, custom sections, projects, machines, and nested threads.",
+  "ko": "고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드입니다."
+ },
+ {
+  "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
+  "ko": "BB에서 작업을 계획하고 추적하며, 에이전트에게 작업을 맡기고, 작업 컨텍스트를 작업 스레드와 연결해 둡니다."
+ },
+ {
+  "en": "Plugin Development",
+  "ko": "플러그인 개발"
+ },
+ {
+  "en": "Plugin returned an unexpected createSideChat response.",
+  "ko": "플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다."
+ },
+ {
+  "en": "Plugins that ship with bb.",
+  "ko": "bb와 함께 제공되는 플러그인입니다."
+ },
+ {
+  "en": "Posting…",
+  "ko": "게시하는 중…"
+ },
+ {
+  "en": "Prefix",
+  "ko": "접두사"
+ },
+ {
+  "en": "Preset",
+  "ko": "프리셋"
+ },
+ {
+  "en": "Presets",
+  "ko": "프리셋"
+ },
+ {
+  "en": "Presets available when dispatching a task to an agent.",
+  "ko": "작업을 에이전트에게 배정할 때 사용할 수 있는 프리셋입니다."
+ },
+ {
+  "en": "Presets pick the provider, model, and guardrails for dispatched threads.",
+  "ko": "프리셋은 배정된 스레드의 공급자, 모델, 보호 장치를 정합니다."
+ },
+ {
+  "en": "Prevent idle sleep",
+  "ko": "유휴 절전 방지"
+ },
+ {
+  "en": "Preview PDF files with the browser's built-in viewer.",
+  "ko": "브라우저의 기본 제공 뷰어로 PDF 파일을 미리 봅니다."
+ },
+ {
+  "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",
+  "ko": "대표적인 앱 화면, 구성 요소, 오버레이, 스타일 토큰, 대비 검사에서 bb 테마를 미리 보고 검증합니다."
+ },
+ {
+  "en": "Previous task",
+  "ko": "이전 작업"
+ },
+ {
+  "en": "Priority",
+  "ko": "우선순위"
+ },
+ {
+  "en": "Project checkout",
+  "ko": "프로젝트 작업 사본"
+ },
+ {
+  "en": "Project default",
+  "ko": "프로젝트 기본값"
+ },
+ {
+  "en": "Project ids whose rows are collapsed.",
+  "ko": "행이 접혀 있는 프로젝트 ID입니다."
+ },
+ {
+  "en": "Project name",
+  "ko": "프로젝트 이름"
+ },
+ {
+  "en": "Project worktree counts on this machine",
+  "ko": "이 머신의 프로젝트별 워크트리 수"
+ },
+ {
+  "en": "Projects group tasks under a shared key prefix.",
+  "ko": "프로젝트는 공통 키 접두사 아래에 작업을 묶습니다."
+ },
+ {
+  "en": "Prompt Library",
+  "ko": "프롬프트 라이브러리"
+ },
+ {
+  "en": "Prompt actions",
+  "ko": "프롬프트 작업"
+ },
+ {
+  "en": "Prompt preview",
+  "ko": "프롬프트 미리 보기"
+ },
+ {
+  "en": "Prompt title",
+  "ko": "프롬프트 제목"
+ },
+ {
+  "en": "Prompts",
+  "ko": "프롬프트"
+ },
+ {
+  "en": "Prompts…",
+  "ko": "프롬프트…"
+ },
+ {
+  "en": "Properties",
+  "ko": "속성"
+ },
+ {
+  "en": "Proposed deletion",
+  "ko": "삭제 제안됨"
+ },
+ {
+  "en": "Provider icons",
+  "ko": "공급자 아이콘"
+ },
+ {
+  "en": "Provider retry",
+  "ko": "공급자 재시도"
+ },
+ {
+  "en": "Provider usage",
+  "ko": "공급자 사용량"
+ },
+ {
+  "en": "Provider usage could not be loaded.",
+  "ko": "공급자 사용량을 불러올 수 없습니다."
+ },
+ {
+  "en": "Provider usage refresh failed",
+  "ko": "공급자 사용량 새로 고침 실패"
+ },
+ {
+  "en": "Provider, model, and reasoning",
+  "ko": "공급자, 모델, 추론"
+ },
+ {
+  "en": "Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin.",
+  "ko": "공급자와 무관하게 지속되는 에이전트용 메모리입니다. 이 플러그인을 사용할 때는 공급자 자체 메모리를 끄는 것이 좋습니다."
+ },
+ {
+  "en": "Public on the internet (Funnel is on)",
+  "ko": "인터넷에 공개됨(Funnel 켜짐)"
+ },
+ {
+  "en": "Pull request",
+  "ko": "풀 리퀘스트"
+ },
+ {
+  "en": "Pull request actions",
+  "ko": "풀 리퀘스트 작업"
+ },
+ {
+  "en": "Pull request was not merged",
+  "ko": "풀 리퀘스트가 병합되지 않았습니다"
+ },
+ {
+  "en": "Pull request was not updated",
+  "ko": "풀 리퀘스트가 업데이트되지 않았습니다"
+ },
+ {
+  "en": "Pull requests",
+  "ko": "풀 리퀘스트"
+ },
+ {
+  "en": "Push notifications",
+  "ko": "푸시 알림"
+ },
+ {
+  "en": "Queued to merge",
+  "ko": "병합 대기열에 추가됨"
+ },
+ {
+  "en": "Rail",
+  "ko": "레일"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.",
+  "ko": "Tailscale Serve를 통해 https://<machine>.<tailnet>.ts.net에서 이 bb에 비공개로 접속합니다. 클릭 한 번으로 설정됩니다."
+ },
+ {
+  "en": "Reachable on your tailnet",
+  "ko": "tailnet에서 접속 가능"
+ },
+ {
+  "en": "Reaches a different bb server",
+  "ko": "다른 bb 서버에 연결됨"
+ },
+ {
+  "en": "Reactions coming soon",
+  "ko": "반응 기능 출시 예정"
+ },
+ {
+  "en": "Ready to merge",
+  "ko": "병합 준비됨"
+ },
+ {
+  "en": "Rebase",
+  "ko": "리베이스"
+ },
+ {
+  "en": "Rebase and merge",
+  "ko": "리베이스 후 병합"
+ },
+ {
+  "en": "Rebase merging pull request",
+  "ko": "풀 리퀘스트를 리베이스 병합하는 중"
+ }
+]

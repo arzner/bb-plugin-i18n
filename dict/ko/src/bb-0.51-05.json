@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Other requirements",
+  "ko": "기타 요구 사항"
+ },
+ {
+  "en": "Other…",
+  "ko": "기타…"
+ },
+ {
+  "en": "Out of date",
+  "ko": "오래된 버전"
+ },
+ {
+  "en": "Override",
+  "ko": "재정의"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "ko": "GH_TOKEN 재정의"
+ },
+ {
+  "en": "Overview",
+  "ko": "개요"
+ },
+ {
+  "en": "PR review",
+  "ko": "PR 검토"
+ },
+ {
+  "en": "Page blocked",
+  "ko": "페이지 차단됨"
+ },
+ {
+  "en": "Page unavailable",
+  "ko": "페이지를 사용할 수 없음"
+ },
+ {
+  "en": "Palette",
+  "ko": "팔레트"
+ },
+ {
+  "en": "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.",
+  "ko": "팔레트는 diff와 파일 미리 보기의 구문 색상을 포함해 bb의 색상을 바꿉니다. 기본 제공 팔레트를 선택하거나 프롬프트로 새로 만드세요."
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "ko": "창 ID는 고유해야 합니다"
+ },
+ {
+  "en": "Pane arrangement",
+  "ko": "창 배치"
+ },
+ {
+  "en": "Panel",
+  "ko": "패널"
+ },
+ {
+  "en": "Panel tab",
+  "ko": "패널 탭"
+ },
+ {
+  "en": "Parent",
+  "ko": "상위"
+ },
+ {
+  "en": "Parent thread",
+  "ko": "상위 스레드"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "ko": "상위 스레드를 사용할 수 없음"
+ },
+ {
+  "en": "Paste",
+  "ko": "붙여넣기"
+ },
+ {
+  "en": "Paste the code here",
+  "ko": "여기에 코드 붙여넣기"
+ },
+ {
+  "en": "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+  "ko": ".env 파일의 내용을 붙여넣으세요. 이름이 같은 기존 변수는 대체되며, 섹션을 저장하기 전까지는 아무것도 저장되지 않습니다."
+ },
+ {
+  "en": "Paused",
+  "ko": "일시 중지됨"
+ },
+ {
+  "en": "Pausing",
+  "ko": "일시 중지하는 중"
+ },
+ {
+  "en": "Permission denied",
+  "ko": "권한 거부됨"
+ },
+ {
+  "en": "Permission denied:",
+  "ko": "권한 거부됨:"
+ },
+ {
+  "en": "Permission grant interrupted",
+  "ko": "권한 부여 중단됨"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "ko": "권한 부여 중단됨:"
+ },
+ {
+  "en": "Permission granted",
+  "ko": "권한 부여됨"
+ },
+ {
+  "en": "Permission granted:",
+  "ko": "권한 부여됨:"
+ },
+ {
+  "en": "Permission limit",
+  "ko": "권한 한도"
+ },
+ {
+  "en": "Permission mode",
+  "ko": "권한 모드"
+ },
+ {
+  "en": "Permission request",
+  "ko": "권한 요청"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "ko": "bb의 모양과 느낌을 내 취향에 맞춥니다."
+ },
+ {
+  "en": "Pick a different destination, or use the existing-folder option to point at what's already there.",
+  "ko": "다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요."
+ },
+ {
+  "en": "Pick a time in the future.",
+  "ko": "미래 시간을 선택하세요."
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "ko": "1년 이내의 시간을 선택하세요."
+ },
+ {
+  "en": "Pick an environment",
+  "ko": "환경 선택"
+ },
+ {
+  "en": "Pin",
+  "ko": "고정"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "ko": "포커스된 스레드를 고정하거나 고정 해제합니다."
+ },
+ {
+  "en": "Pin or unpin thread",
+  "ko": "스레드 고정/고정 해제"
+ },
+ {
+  "en": "Pin thread context",
+  "ko": "스레드 컨텍스트 고정"
+ },
+ {
+  "en": "Pink",
+  "ko": "분홍색"
+ },
+ {
+  "en": "Plan",
+  "ko": "계획"
+ },
+ {
+  "en": "Plan Mode",
+  "ko": "계획 모드"
+ },
+ {
+  "en": "Plan mode active",
+  "ko": "계획 모드 활성"
+ },
+ {
+  "en": "Plan ready for review",
+  "ko": "계획 검토 준비됨"
+ },
+ {
+  "en": "Plan review",
+  "ko": "계획 검토"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "ko": "작업을 계획, 추적, 라우팅, 예약하거나 자동화합니다."
+ },
+ {
+  "en": "Plans, mockups, and files you open will show up here.",
+  "ko": "여는 계획, 목업, 파일이 여기에 표시됩니다."
+ },
+ {
+  "en": "Please try again",
+  "ko": "다시 시도하세요"
+ },
+ {
+  "en": "Please try again.",
+  "ko": "다시 시도하세요."
+ },
+ {
+  "en": "Please try opening the link again.",
+  "ko": "링크를 다시 열어 보세요."
+ },
+ {
+  "en": "Plugin",
+  "ko": "플러그인"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "ko": "카탈로그에서 Plugin Guide를 사용할 수 없습니다."
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "ko": "플러그인 RPC 요청 실패"
+ },
+ {
+  "en": "Plugin action failed",
+  "ko": "플러그인 작업 실패"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "ko": "플러그인 캐시가 이미 정리되어 있습니다"
+ },
+ {
+  "en": "Plugin categories",
+  "ko": "플러그인 카테고리"
+ },
+ {
+  "en": "Plugin commands",
+  "ko": "플러그인 명령"
+ },
+ {
+  "en": "Plugin details",
+  "ko": "플러그인 세부 정보"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "ko": "플러그인 디스패치 후크 실패"
+ },
+ {
+  "en": "Plugin examples",
+  "ko": "플러그인 예시"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "ko": "플러그인 파일이 없습니다."
+ },
+ {
+  "en": "Plugin install cancelled",
+  "ko": "플러그인 설치 취소됨"
+ },
+ {
+  "en": "Plugin installation failed",
+  "ko": "플러그인 설치 실패"
+ },
+ {
+  "en": "Plugin installation queued",
+  "ko": "플러그인 설치가 대기열에 추가됨"
+ },
+ {
+  "en": "Plugin installed",
+  "ko": "플러그인 설치됨"
+ },
+ {
+  "en": "Plugin is up to date",
+  "ko": "플러그인이 최신 상태입니다"
+ },
+ {
+  "en": "Plugin marketplaces",
+  "ko": "플러그인 마켓플레이스"
+ },
+ {
+  "en": "Plugin not found.",
+  "ko": "플러그인을 찾을 수 없습니다."
+ },
+ {
+  "en": "Plugin pages",
+  "ko": "플러그인 페이지"
+ },
+ {
+  "en": "Plugin removal failed",
+  "ko": "플러그인 제거 실패"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "ko": "bb에서 플러그인 제거됨"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "ko": "플러그인 안전 모드 꺼짐"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "ko": "플러그인 안전 모드 켜짐"
+ },
+ {
+  "en": "Plugin settings",
+  "ko": "플러그인 설정"
+ },
+ {
+  "en": "Plugin source",
+  "ko": "플러그인 소스"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "ko": "입력창의 입력 상자를 그리는 플러그인: bb--composer/composer 같은 플러그인 키, 또는 설치한 플러그인의 첫 입력창을 쓰고 없으면 포함된 Composer 플러그인을 쓰는 __automatic__입니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 __automatic__처럼 동작합니다. 사용 중인 입력창 플러그인이 없으면 입력창이 표시되지 않습니다."
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "ko": "사이드바 스레드 목록을 렌더링하는 플러그인, 또는 포함된 thread-list/thread-list 이외에 처음 설치된 스레드 목록 플러그인을 쓰고 없으면 포함된 플러그인으로 돌아가는 __automatic__입니다. 이전 값 __builtin__은 thread-list/thread-list로 처리됩니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 __automatic__처럼 동작합니다."
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "ko": "플러그인 제거 실패"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "ko": "플러그인 제거됨"
+ },
+ {
+  "en": "Plugin update failed",
+  "ko": "플러그인 업데이트 실패"
+ },
+ {
+  "en": "Plugin update queued",
+  "ko": "플러그인 업데이트가 대기열에 추가됨"
+ },
+ {
+  "en": "Plugin updated",
+  "ko": "플러그인 업데이트됨"
+ },
+ {
+  "en": "Plugin updates",
+  "ko": "플러그인 업데이트"
+ },
+ {
+  "en": "Plugins",
+  "ko": "플러그인"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "ko": "플러그인은 컴퓨터에 접근할 수 있는 완전히 신뢰된 코드로 실행됩니다. 신뢰하는 소스에서만 설치하세요."
+ },
+ {
+  "en": "Plus",
+  "ko": ""
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "ko": "기본 설정 마이크(사용할 수 없음)"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "ko": "기본 설정 마이크의 연결이 끊겼습니다. 다시 연결될 때까지 다른 입력을 사용합니다."
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "ko": "기본 설정 마이크를 사용할 수 없습니다. 돌아올 때까지 다른 입력을 사용합니다."
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "ko": "접두사는 올바른 Git 브랜치 이름의 시작이어야 합니다"
+ },
+ {
+  "en": "Preparing a command…",
+  "ko": "명령을 준비하는 중…"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "ko": "재연결 명령을 준비하는 중…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "ko": "등록 명령을 준비하는 중…"
+ },
+ {
+  "en": "Press a non-modifier key.",
+  "ko": "보조 키가 아닌 키를 누르세요."
+ },
+ {
+  "en": "Press keys",
+  "ko": "키 누르기"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "ko": "질문 카드의 취소 버튼을 누릅니다."
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "ko": "질문 카드의 다음 또는 제출 버튼을 누릅니다."
+ },
+ {
+  "en": "Preview",
+  "ko": "미리 보기"
+ },
+ {
+  "en": "Previous New tab item",
+  "ko": "새 탭의 이전 항목"
+ },
+ {
+  "en": "Previous image",
+  "ko": "이전 이미지"
+ },
+ {
+  "en": "Previous match",
+  "ko": "이전 일치 항목"
+ },
+ {
+  "en": "Previous panel tab",
+  "ko": "이전 패널 탭"
+ },
+ {
+  "en": "Previous question",
+  "ko": "이전 질문"
+ },
+ {
+  "en": "Previous slide",
+  "ko": "이전 슬라이드"
+ },
+ {
+  "en": "Previous tab",
+  "ko": "이전 탭"
+ },
+ {
+  "en": "Previous thread",
+  "ko": "이전 스레드"
+ },
+ {
+  "en": "Privacy & diagnostics",
+  "ko": "개인정보 보호 및 진단"
+ },
+ {
+  "en": "Project",
+  "ko": "프로젝트"
+ },
+ {
+  "en": "Project ID",
+  "ko": "프로젝트 ID"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "ko": "프로젝트 작업 사본은 디스크에 남지만, 환경은 읽기 전용 기록이 되며 다시 페어링할 때까지 새 작업을 실행할 수 없습니다."
+ },
+ {
+  "en": "Project commands",
+  "ko": "프로젝트 명령"
+ },
+ {
+  "en": "Project deleted",
+  "ko": "프로젝트 삭제됨"
+ },
+ {
+  "en": "Project deletion in progress",
+  "ko": "프로젝트 삭제 진행 중"
+ },
+ {
+  "en": "Project information",
+  "ko": "프로젝트 정보"
+ },
+ {
+  "en": "Project name:",
+  "ko": "프로젝트 이름:"
+ },
+ {
+  "en": "Project path",
+  "ko": "프로젝트 경로"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "ko": "프로젝트 경로는 절대 경로여야 합니다."
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "ko": "프로젝트 경로는 파일 시스템 루트가 아닌 프로젝트 디렉터리를 가리켜야 합니다."
+ },
+ {
+  "en": "Project settings",
+  "ko": "프로젝트 설정"
+ },
+ {
+  "en": "Projects",
+  "ko": "프로젝트"
+ },
+ {
+  "en": "Prompt cache expired",
+  "ko": "프롬프트 캐시 만료됨"
+ },
+ {
+  "en": "Prompt mentions",
+  "ko": "프롬프트 멘션"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "ko": "자격 증명을 보호하거나 안전하지 않은 코드를 막습니다."
+ },
+ {
+  "en": "Prototyping lab",
+  "ko": "프로토타이핑 랩"
+ },
+ {
+  "en": "Provider",
+  "ko": "공급자"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "ko": "공급자 CLI 설치가 끝나지 않았습니다"
+ },
+ {
+  "en": "Provider CLIs",
+  "ko": "공급자 CLI"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "ko": "공급자 플러그인을 불러오지 못했습니다"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "ko": "공급자, 모델, 추론"
+ },
+ {
+  "en": "Providers",
+  "ko": "공급자"
+ },
+ {
+  "en": "Provisioning",
+  "ko": "프로비저닝 중"
+ },
+ {
+  "en": "Published",
+  "ko": "게시일"
+ },
+ {
+  "en": "Purple",
+  "ko": "보라색"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "ko": "팀이 실제로 확인하는 수치를 bb 홈페이지에 표시하세요."
+ },
+ {
+  "en": "Question",
+  "ko": "질문"
+ },
+ {
+  "en": "Questions",
+  "ko": "질문"
+ },
+ {
+  "en": "Queue",
+  "ko": "대기열"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "ko": "호스트가 다시 연결되면 보낼 메시지를 대기열에 추가"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "ko": "중지 후 실행할 메시지를 대기열에 추가"
+ },
+ {
+  "en": "Queue for after the stop",
+  "ko": "중지 후 실행하도록 대기열에 추가"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "ko": "중지 후 실행하도록 대기열에 추가(Enter)"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "ko": "호스트가 돌아오면 보내도록 대기열에 추가"
+ },
+ {
+  "en": "Queued",
+  "ko": "대기 중"
+ },
+ {
+  "en": "Queued message",
+  "ko": "대기 중인 메시지"
+ },
+ {
+  "en": "Queued message failed to send",
+  "ko": "대기 중인 메시지를 보내지 못함"
+ },
+ {
+  "en": "Queued messages",
+  "ko": "대기 중인 메시지"
+ },
+ {
+  "en": "Quick open file",
+  "ko": "파일 빠르게 열기"
+ },
+ {
+  "en": "Quick palette",
+  "ko": "빠른 팔레트"
+ },
+ {
+  "en": "QuickCreateProjectProvider is required",
+  "ko": ""
+ },
+ {
+  "en": "Quieter updates and safer approvals",
+  "ko": "더 조용한 업데이트와 더 안전한 승인"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "ko": "쿠키 데이터베이스를 읽을 수 있도록 먼저 브라우저를 종료하세요."
+ },
+ {
+  "en": "Quote",
+  "ko": "인용"
+ },
+ {
+  "en": "Ran",
+  "ko": "실행함"
+ },
+ {
+  "en": "Ran an automation",
+  "ko": "자동화 실행함"
+ },
+ {
+  "en": "Ran background agent:",
+  "ko": "백그라운드 에이전트 실행:"
+ },
+ {
+  "en": "Ran background command:",
+  "ko": "백그라운드 명령 실행:"
+ },
+ {
+  "en": "Ran subagent:",
+  "ko": "하위 에이전트 실행:"
+ },
+ {
+  "en": "Ran tool",
+  "ko": "도구 실행함"
+ },
+ {
+  "en": "Ran web search:",
+  "ko": "웹 검색 실행:"
+ },
+ {
+  "en": "Ran workflow:",
+  "ko": "워크플로 실행:"
+ },
+ {
+  "en": "Raw",
+  "ko": "원본"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "ko": "저장된 행이 얼마나 오래되었든 지금 GitHub에서 환경의 풀 리퀘스트를 다시 확인하고, 행이 최신이 되면 완료합니다."
+ },
+ {
+  "en": "Reach machines over several routes",
+  "ko": "여러 경로로 머신에 접속"
+ },
+ {
+  "en": "Read",
+  "ko": "읽음"
+ },
+ {
+  "en": "Read 1 path",
+  "ko": "경로 1개 읽음"
+ },
+ {
+  "en": "Read-only shared skill",
+  "ko": "읽기 전용 공유 스킬"
+ },
+ {
+  "en": "Reading",
+  "ko": "읽는 중"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "ko": "쿠키를 읽고 복호화하는 중입니다. macOS에서 키체인 액세스를 요청할 수 있습니다."
+ },
+ {
+  "en": "Ready",
+  "ko": "준비됨"
+ },
+ {
+  "en": "Ready routes",
+  "ko": "준비된 경로"
+ },
+ {
+  "en": "Ready to code?",
+  "ko": "코딩을 시작할까요?"
+ },
+ {
+  "en": "Reasoning",
+  "ko": "추론"
+ },
+ {
+  "en": "Recent",
+  "ko": "최근"
+ },
+ {
+  "en": "Recently visited",
+  "ko": "최근 방문"
+ },
+ {
+  "en": "Recheck",
+  "ko": "다시 확인"
+ },
+ {
+  "en": "Reconnect",
+  "ko": "다시 연결"
+ },
+ {
+  "en": "Reconnect machine",
+  "ko": "머신 다시 연결"
+ },
+ {
+  "en": "Reconnected",
+  "ko": "다시 연결됨"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "ko": "이 탭에 다시 연결하는 중"
+ },
+ {
+  "en": "Reconnecting…",
+  "ko": "다시 연결하는 중…"
+ },
+ {
+  "en": "Recording",
+  "ko": "녹음 중"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "ko": "녹음이 너무 짧습니다(최소 1초)"
+ },
+ {
+  "en": "Red",
+  "ko": "빨간색"
+ },
+ {
+  "en": "Refresh",
+  "ko": "새로 고침"
+ },
+ {
+  "en": "Refresh file",
+  "ko": "파일 새로 고침"
+ },
+ {
+  "en": "Refreshing file",
+  "ko": "파일 새로 고치는 중"
+ },
+ {
+  "en": "Refreshing the marketplace failed",
+  "ko": "마켓플레이스를 새로 고치지 못했습니다"
+ },
+ {
+  "en": "Regenerate title",
+  "ko": "제목 다시 생성"
+ },
+ {
+  "en": "Regenerating title",
+  "ko": "제목 다시 생성 중"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "ko": "소스에서 다시 설치하세요."
+ },
+ {
+  "en": "Relaunch",
+  "ko": "다시 실행"
+ },
+ {
+  "en": "Relaunch bb to finish updating",
+  "ko": "업데이트를 마치려면 bb 다시 실행"
+ },
+ {
+  "en": "Relaunch failed",
+  "ko": "다시 실행 실패"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "ko": "릴리스 세부 정보를 사용할 수 없습니다. APK는 계속 다운로드할 수 있습니다."
+ },
+ {
+  "en": "Release idle agent sessions",
+  "ko": "유휴 에이전트 세션 해제"
+ },
+ {
+  "en": "Release notes",
+  "ko": "릴리스 노트"
+ },
+ {
+  "en": "Relevance",
+  "ko": "관련성"
+ },
+ {
+  "en": "Reload",
+  "ko": "다시 불러오기"
+ },
+ {
+  "en": "Reload bb",
+  "ko": "bb 다시 불러오기"
+ },
+ {
+  "en": "Reload page",
+  "ko": "페이지 다시 불러오기"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "ko": "활성 내장 브라우저 페이지를 다시 불러옵니다."
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "ko": "캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다."
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "ko": "현재 bb 데스크톱 창을 다시 불러옵니다."
+ },
+ {
+  "en": "Reload window",
+  "ko": "창 다시 불러오기"
+ },
+ {
+  "en": "Reloading…",
+  "ko": "다시 불러오는 중…"
+ },
+ {
+  "en": "Remote",
+  "ko": "원격"
+ },
+ {
+  "en": "Remove",
+  "ko": "제거"
+ },
+ {
+  "en": "Remove anyway",
+  "ko": "그래도 제거"
+ },
+ {
+  "en": "Remove checkout",
+  "ko": "작업 사본 제거"
+ },
+ {
+  "en": "Remove folder",
+  "ko": "폴더 제거"
+ },
+ {
+  "en": "Remove from bb",
+  "ko": "bb에서 제거"
+ },
+ {
+  "en": "Remove machine",
+  "ko": "머신 제거"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "ko": "bb에서 플러그인을 제거하시겠습니까?"
+ },
+ {
+  "en": "Remove project",
+  "ko": "프로젝트 제거"
+ },
+ {
+  "en": "Remove project?",
+  "ko": "프로젝트를 제거하시겠습니까?"
+ },
+ {
+  "en": "Remove send time",
+  "ko": "보낼 시간 제거"
+ },
+ {
+  "en": "Remove source",
+  "ko": "소스 제거"
+ },
+ {
+  "en": "Remove source?",
+  "ko": "소스를 제거하시겠습니까?"
+ },
+ {
+  "en": "Remove split",
+  "ko": "분할 제거"
+ },
+ {
+  "en": "Removing",
+  "ko": "제거 중"
+ },
+ {
+  "en": "Removing the marketplace failed",
+  "ko": "마켓플레이스를 제거하지 못했습니다"
+ },
+ {
+  "en": "Removing…",
+  "ko": "제거하는 중…"
+ },
+ {
+  "en": "Rename",
+  "ko": "이름 변경"
+ },
+ {
+  "en": "Rename machine",
+  "ko": "머신 이름 변경"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "ko": "포커스된 스레드의 이름을 변경합니다."
+ },
+ {
+  "en": "Rename thread",
+  "ko": "스레드 이름 변경"
+ },
+ {
+  "en": "Renamed",
+  "ko": "이름 변경함"
+ },
+ {
+  "en": "Renaming",
+  "ko": "이름 변경 중"
+ },
+ {
+  "en": "Rendering diagram...",
+  "ko": "다이어그램 렌더링 중…"
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "ko": "스레드 안에 사용자 지정 상호 작용을 렌더링합니다."
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "ko": "앱 전체에 떠 있는 인터페이스 콘텐츠를 렌더링합니다."
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "ko": "스레드 메시지 안에 플러그인이 제공하는 콘텐츠를 렌더링합니다."
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "ko": "어시스턴트 메시지 안의 이 펜스 코드 블록을 렌더링합니다."
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "ko": "닫은 패널 탭 다시 열기"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "ko": "가장 최근에 닫은 보조 패널 탭을 다시 엽니다."
+ },
+ {
+  "en": "Replace binding",
+  "ko": "바인딩 바꾸기"
+ },
+ {
+  "en": "Replace this chat",
+  "ko": "이 채팅 바꾸기"
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "ko": "앱 전체에서 diff를 표시하는 방식을 바꿉니다."
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "ko": "앱 전체에서 소스 코드를 표시하는 방식을 바꿉니다."
+ },
+ {
+  "en": "Replaces the global value; remove it to inherit again.",
+  "ko": "전역 값을 대체합니다. 다시 상속하려면 제거하세요."
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "ko": "대화 옆의 스레드 개요를 대체합니다."
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "ko": "스레드 헤더의 스레드 제목을 대체합니다."
+ },
+ {
+  "en": "Report a bug",
+  "ko": "버그 신고"
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "ko": "bb가 작업할 수 있는 리포지토리입니다. 끌어서 사이드바에 표시되는 프로젝트 순서를 바꾸세요."
+ },
+ {
+  "en": "Request failed",
+  "ko": "요청 실패"
+ },
+ {
+  "en": "Request failed.",
+  "ko": "요청에 실패했습니다."
+ },
+ {
+  "en": "Researched",
+  "ko": "조사함"
+ },
+ {
+  "en": "Researching",
+  "ko": "조사 중"
+ },
+ {
+  "en": "Reset",
+  "ko": "재설정"
+ },
+ {
+  "en": "Reset all",
+  "ko": "모두 재설정"
+ },
+ {
+  "en": "Reset view",
+  "ko": "보기 재설정"
+ },
+ {
+  "en": "Reset zoom",
+  "ko": "확대/축소 재설정"
+ },
+ {
+  "en": "Resize right panel",
+  "ko": "오른쪽 패널 크기 조정"
+ },
+ {
+  "en": "Resize right panel panes",
+  "ko": "오른쪽 패널 창 크기 조정"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "ko": "쌓인 오른쪽 패널 창 크기 조정"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "ko": "스레드와 오른쪽 패널 크기 조정"
+ },
+ {
+  "en": "Resolving the listed source…",
+  "ko": "등록된 소스를 확인하는 중…"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "ko": "bb를 자동으로 다시 시작하고 업데이트"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "ko": "서버를 자동으로 다시 시작하고 업데이트"
+ },
+ {
+  "en": "Restart bb now",
+  "ko": "지금 bb 다시 시작"
+ },
+ {
+  "en": "Restart into the update without waiting for threads",
+  "ko": "스레드를 기다리지 않고 다시 시작하여 업데이트"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "ko": "안전 모드 이전에 사용 중이던 플러그인을 다시 시작합니다."
+ },
+ {
+  "en": "Restarting",
+  "ko": "다시 시작하는 중"
+ },
+ {
+  "en": "Restarting into the update…",
+  "ko": "업데이트를 적용해 다시 시작하는 중…"
+ },
+ {
+  "en": "Restore split",
+  "ko": "분할 복원"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "ko": "폴더를 복원한 다음 다시 불러오세요."
+ },
+ {
+  "en": "Restore workspace",
+  "ko": "작업 영역 복원"
+ },
+ {
+  "en": "Restoring...",
+  "ko": "복원하는 중…"
+ },
+ {
+  "en": "Restoring…",
+  "ko": "복원하는 중…"
+ },
+ {
+  "en": "Resume",
+  "ko": "재개"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "ko": "다시 시작 후 중단된 스레드 재개"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "ko": "업데이트, 충돌, 다시 시작으로 중단된 스레드를 재개하고 무엇이 끊겼는지 에이전트에게 알립니다. 대기 중인 메시지는 그 후에 전송됩니다."
+ },
+ {
+  "en": "Resuming",
+  "ko": "재개하는 중"
+ },
+ {
+  "en": "Retry",
+  "ko": "다시 시도"
+ },
+ {
+  "en": "Retry all",
+  "ko": "모두 다시 시도"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "ko": "후속 메시지를 보내 다시 시도"
+ },
+ {
+  "en": "Retry cleanup",
+  "ko": "정리 다시 시도"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "ko": "데스크톱 릴리스 확인 다시 시도"
+ },
+ {
+  "en": "Retry the download",
+  "ko": "다운로드 다시 시도"
+ },
+ {
+  "en": "Retry the release check",
+  "ko": "릴리스 확인 다시 시도"
+ },
+ {
+  "en": "Retry update",
+  "ko": "업데이트 다시 시도"
+ },
+ {
+  "en": "Retrying update…",
+  "ko": "업데이트를 다시 시도하는 중…"
+ },
+ {
+  "en": "Retrying…",
+  "ko": "다시 시도하는 중…"
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "ko": "설정, 플러그인, 스킬 또는 자체 사이드바가 있는 플러그인 페이지에서 앱으로 돌아갑니다."
+ },
+ {
+  "en": "Return to commands",
+  "ko": "명령으로 돌아가기"
+ },
+ {
+  "en": "Reuse",
+  "ko": "재사용"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "ko": "기존 환경 재사용"
+ },
+ {
+  "en": "Reuse existing",
+  "ko": "기존 항목 재사용"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "ko": "시스템 파일 관리자에서 bb 데이터 디렉터리를 표시합니다."
+ },
+ {
+  "en": "Review",
+  "ko": "검토"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "ko": "범위를 변경하고 업데이트하려면 검토하세요."
+ },
+ {
+  "en": "Rewrite localhost links",
+  "ko": "localhost 링크 다시 쓰기"
+ },
+ {
+  "en": "Right panel",
+  "ko": "오른쪽 패널"
+ },
+ {
+  "en": "Right panel views",
+  "ko": "오른쪽 패널 보기"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "ko": "음성 설정을 열려면 마우스 오른쪽 단추를 클릭하거나 Shift+F10을 누르세요"
+ },
+ {
+  "en": "Routes",
+  "ko": "경로"
+ },
+ {
+  "en": "Routes to add",
+  "ko": "추가할 경로"
+ },
+ {
+  "en": "Run in PowerShell",
+  "ko": "PowerShell에서 실행"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "ko": "추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다."
+ },
+ {
+  "en": "Running",
+  "ko": "실행 중"
+ },
+ {
+  "en": "Running background agent:",
+  "ko": "백그라운드 에이전트 실행 중:"
+ },
+ {
+  "en": "Running background command:",
+  "ko": "백그라운드 명령 실행 중:"
+ },
+ {
+  "en": "Running subagent:",
+  "ko": "하위 에이전트 실행 중:"
+ },
+ {
+  "en": "Running tool:",
+  "ko": "도구 실행 중:"
+ },
+ {
+  "en": "Running web search:",
+  "ko": "웹 검색 실행 중:"
+ },
+ {
+  "en": "Running workflow:",
+  "ko": "워크플로 실행 중:"
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "ko": "같은 작업 영역 샌드박스에서 요청을 자동으로 검토합니다. 위험도가 높은 작업은 여전히 확인을 요청할 수 있습니다."
+ },
+ {
+  "en": "Save",
+  "ko": "저장"
+ },
+ {
+  "en": "Save folder",
+  "ko": "폴더 저장"
+ },
+ {
+  "en": "Save path",
+  "ko": "경로 저장"
+ },
+ {
+  "en": "Save variables",
+  "ko": "변수 저장"
+ },
+ {
+  "en": "Saved drafts, browser annotations, and live browser previews",
+  "ko": "저장된 임시 메시지, 브라우저 주석, 실시간 브라우저 미리 보기"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "ko": "저장된 시크릿 · 입력하면 대체됨"
+ },
+ {
+  "en": "Saving name",
+  "ko": "이름 저장 중"
+ },
+ {
+  "en": "Saving…",
+  "ko": "저장하는 중…"
+ },
+ {
+  "en": "Scan again",
+  "ko": "다시 검색"
+ },
+ {
+  "en": "Scheduled",
+  "ko": "예약됨"
+ },
+ {
+  "en": "Scheduled jobs",
+  "ko": "예약된 작업"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "ko": "예약 전송, 동시 실행 한도, 새로 만든 모바일 앱"
+ },
+ {
+  "en": "Scope",
+  "ko": "범위"
+ },
+ {
+  "en": "Scroll tabs left",
+  "ko": "탭 왼쪽으로 스크롤"
+ },
+ {
+  "en": "Scroll tabs right",
+  "ko": "탭 오른쪽으로 스크롤"
+ },
+ {
+  "en": "Scroll to latest event",
+  "ko": "최신 이벤트로 스크롤"
+ },
+ {
+  "en": "Scroll to top",
+  "ko": "맨 위로 스크롤"
+ },
+ {
+  "en": "Search",
+  "ko": "검색"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "ko": "키보드로 bb 명령을 검색하고 실행합니다."
+ },
+ {
+  "en": "Search archived threads",
+  "ko": "보관된 스레드 검색"
+ },
+ {
+  "en": "Search archived threads…",
+  "ko": "보관된 스레드 검색…"
+ },
+ {
+  "en": "Search branches",
+  "ko": "브랜치 검색"
+ },
+ {
+  "en": "Search commands",
+  "ko": "명령 검색"
+ },
+ {
+  "en": "Search commands…",
+  "ko": "명령 검색…"
+ },
+ {
+  "en": "Search environments",
+  "ko": "환경 검색"
+ },
+ {
+  "en": "Search failed.",
+  "ko": "검색에 실패했습니다."
+ },
+ {
+  "en": "Search files",
+  "ko": "파일 검색"
+ },
+ {
+  "en": "Search files and actions",
+  "ko": "파일 및 작업 검색"
+ },
+ {
+  "en": "Search installed plugins",
+  "ko": "설치된 플러그인 검색"
+ },
+ {
+  "en": "Search keyboard shortcuts",
+  "ko": "바로 가기 키 검색"
+ },
+ {
+  "en": "Search machines",
+  "ko": "머신 검색"
+ },
+ {
+  "en": "Search models",
+  "ko": "모델 검색"
+ },
+ {
+  "en": "Search parent threads",
+  "ko": "상위 스레드 검색"
+ },
+ {
+  "en": "Search plugins",
+  "ko": "플러그인 검색"
+ },
+ {
+  "en": "Search plugins...",
+  "ko": "플러그인 검색…"
+ },
+ {
+  "en": "Search projects",
+  "ko": "프로젝트 검색"
+ },
+ {
+  "en": "Search results",
+  "ko": "검색 결과"
+ },
+ {
+  "en": "Search settings",
+  "ko": "설정 검색"
+ },
+ {
+  "en": "Search shortcuts",
+  "ko": "바로 가기 검색"
+ },
+ {
+  "en": "Search skills",
+  "ko": "스킬 검색"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "ko": "포커스된 터미널의 스크롤백을 검색합니다."
+ }
+]

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3840 |
+| translated | 3841 |
 | kept in English on purpose | 55 |
 | same as English | 33 |
 | not used: sentence fragment | 0 |
