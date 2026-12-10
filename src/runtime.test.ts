@@ -773,6 +773,52 @@ describe("the window title", () => {
     expect(document.title).toBe(entry.en);
   });
 
+  it.each(exactTitles)(
+    "stays translated next to the settings search and when the plugin names change, in $locale",
+    async ({ locale, entry }) => {
+      window.history.pushState(null, "", screenOf(entry.path));
+      document.body.innerHTML = `
+        <section data-testid="settings-sidebar-body">
+          <label><input type="text" role="combobox" aria-label="Search settings"></label>
+          <div><p role="status">No settings found</p></div>
+        </section>`;
+      document.title = entry.en;
+      let names: unknown[] = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) =>
+          url.endsWith("/pluginNames")
+            ? { json: async () => ({ ok: true, result: { names } }) }
+            : { json: async () => ({ ok: true, result: { collecting: false, missingCount: 0, userDictionary: "" } }) },
+        ),
+      );
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      const stop = runtime.mount();
+      expect(document.title).toBe(entry.text);
+
+      // The settings search puts its style into <head> and its list into the page.
+      const field = document.querySelector("input")!;
+      field.focus();
+      field.value = runtime.dictionaryFor(locale)["Settings"]!;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      await vi.waitFor(() =>
+        expect(document.querySelector("[data-bb-i18n-settings-search] [data-english]")).not.toBeNull(),
+      );
+      expect(document.head.querySelector("style[data-bb-i18n-settings-search-style]")).not.toBeNull();
+      expect(document.title).toBe(entry.text);
+
+      // New plugin names rebuild the translator; the title comes back translated.
+      names = [{ name: "Agents", ids: ["agents-plugin"], descriptions: ["Runs agents for every thread you open."] }];
+      await runtime.refreshPluginNames();
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      expect(document.title).toBe(entry.text);
+
+      stop();
+      expect(document.title).toBe(entry.en);
+    },
+  );
+
   it.each(exactTitles)("goes back to bb's title on unmount in $locale", async ({ locale, entry }) => {
     window.history.pushState(null, "", screenOf(entry.path));
     document.title = entry.en;
