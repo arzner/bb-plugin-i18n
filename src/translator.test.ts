@@ -556,6 +556,70 @@ describe("context entries", () => {
     expect(root.innerHTML).toBe(`<div aria-label="New messages"><span>New</span></div><p>New</p>`);
   });
 
+  it("reads the English bb wrote last, not the first one (and restores that)", async () => {
+    html(`<div aria-label="Settings" id="divider"></div><p>Settings</p>`);
+    const instance = startWithContext();
+    const divider = root.querySelector("#divider")!;
+    const text = root.querySelector("p")!.firstChild as Text;
+    expect(divider.getAttribute("aria-label")).toBe("Настройки");
+    divider.setAttribute("aria-label", "New messages");
+    text.data = "Send";
+    await vi.waitFor(() => expect(divider.getAttribute("aria-label")).toBe("Новые сообщения"));
+    await vi.waitFor(() => expect(text.data).toBe("Отправить"));
+    const label = document.createElement("span");
+    label.textContent = "New";
+    divider.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новые"));
+    instance.stop();
+    translator = null;
+    expect(divider.getAttribute("aria-label")).toBe("New messages");
+    expect(text.data).toBe("Send");
+  });
+
+  it("translates a moved label for its new place", async () => {
+    html(`<div aria-label="New messages"><span id="moved">New</span></div><p id="plain"></p><section></section>`);
+    startWithContext();
+    const label = root.querySelector("#moved")!;
+    expect(label.textContent).toBe("Новые");
+    root.querySelector("#plain")!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новое"));
+    root.querySelector('[aria-label="Новые сообщения"]')!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новые"));
+  });
+
+  it("gives a moved label its English back where it has no translation", async () => {
+    html(`<div><span>Mergeability</span><span id="clean">Clean</span></div><p id="plain"></p>`);
+    const instance = startWithContext();
+    const label = root.querySelector("#clean")!;
+    expect(label.textContent).toBe("Без конфликтов");
+    root.querySelector("#plain")!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Clean"));
+    instance.stop();
+    translator = null;
+    expect(label.textContent).toBe("Clean");
+  });
+
+  it("looks at the same siblings for the text and the hint of one element", () => {
+    html(
+      `<div><span>Mergeability</span><div><button title="Clean">Clean</button></div></div>` +
+        `<div><span>Mergeability</span><button title="Clean">Clean</button></div>`,
+    );
+    startWithContext();
+    const [far, near] = root.querySelectorAll("button");
+    expect([far!.textContent, far!.getAttribute("title")]).toEqual(["Clean", "Clean"]);
+    expect([near!.textContent, near!.getAttribute("title")]).toEqual(["Без конфликтов", "Без конфликтов"]);
+  });
+
+  it("reads the rows of a list once per pass, not once per row", () => {
+    html(`<ul>${"<li>Clean</li>".repeat(200)}</ul>`);
+    const walkers = vi.spyOn(document, "createTreeWalker");
+    startWithContext();
+    // The pass's own walker plus one per row read as a sibling.
+    expect(walkers.mock.calls.length).toBeLessThanOrEqual(201);
+    walkers.mockRestore();
+    expect(root.querySelector("li")?.textContent).toBe("Clean");
+  });
+
   it("does not read huge siblings", () => {
     html(`<div><span>${"Mergeability ".repeat(100)}</span><span>Clean</span></div>`);
     startWithContext();

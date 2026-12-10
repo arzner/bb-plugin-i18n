@@ -120,8 +120,10 @@ for (const code of locales) {
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
-  // Translations of dict/<lang>/context.json count as translations too.
-  contextEntries[code] = context.map(({ en, text }) => [en, text]);
+  // Translations of dict/<lang>/context.json count as translations too; an
+  // entry that keeps its label English in one place does not, or that label
+  // would count as translated everywhere.
+  contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
   templates[code] = templateSources(patterns);
   templatePairs[code] = templatePairSources(patterns);
 }

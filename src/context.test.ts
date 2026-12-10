@@ -11,7 +11,8 @@ import {
 } from "./context.js";
 import { MAX_STRING_LENGTH } from "./translate.js";
 
-const parse = (entries: unknown) => parseContextEntries(entries, "ru", "dict/ru/context.json");
+const parse = (entries: unknown, excluded?: ReadonlySet<string>) =>
+  parseContextEntries(entries, { lang: "ru", source: "dict/ru/context.json", excluded });
 
 function probe(parts: Partial<{ labels: string[]; siblings: string[]; section: string | null }>): ContextProbe {
   return {
@@ -67,6 +68,16 @@ describe("parseContextEntries", () => {
     ["an empty condition", [{ en: "New", ru: "Новые", siblingText: "  " }], /siblingText must be a non-empty string/],
     ["a condition that is not text", [{ en: "New", ru: "Новые", settingsSection: 3 }], /settingsSection must be/],
     ["a placeholder", [{ en: "{n} new", ru: "{n} новых", siblingText: "x" }], /templates go to patterns.json/],
+    [
+      "a placeholder in the translation",
+      [{ en: "New", ru: "{name} новых", siblingText: "x" }],
+      /the translation has a placeholder/,
+    ],
+    [
+      "a placeholder in the condition",
+      [{ en: "New", ru: "Новые", ancestorAriaLabel: "{n} new messages" }],
+      /ancestorAriaLabel has a placeholder/,
+    ],
     ["a note that is not text", [{ en: "New", ru: "Новые", siblingText: "x", note: 1 }], /"note" must be a string/],
     [
       "a key too long to be a label",
@@ -87,14 +98,20 @@ describe("parseContextEntries", () => {
   });
 
   it("normalizes with the build's own functions", () => {
-    const [entry] = parseContextEntries(
-      [{ en: "Don&apos;t", ru: "Не&nbsp;надо", siblingText: "x" }],
-      "ru",
-      "context.json",
-      (value) => value.replace("&apos;", "'").trim(),
-      (value) => value.replace("&nbsp;", " ").trim(),
-    );
+    const [entry] = parseContextEntries([{ en: "Don&apos;t", ru: "Не&nbsp;надо", siblingText: "x" }], {
+      lang: "ru",
+      source: "context.json",
+      normalize: (value) => value.replace("&apos;", "'").trim(),
+      clean: (value) => value.replace("&nbsp;", " ").trim(),
+    });
     expect(entry).toMatchObject({ en: "Don't", text: "Не надо" });
+  });
+
+  it("fails on a key that dict/exclude.json keeps English", () => {
+    expect(() => parse([{ en: "and", ru: "и", siblingText: "x" }], new Set(["and"]))).toThrow(
+      /\[0\]: "and" is a sentence fragment in dict\/exclude.json/,
+    );
+    expect(parse([{ en: "And", ru: "И", siblingText: "x" }], new Set(["and"]))).toHaveLength(1);
   });
 
   it("uses the translator's length limit", () => {

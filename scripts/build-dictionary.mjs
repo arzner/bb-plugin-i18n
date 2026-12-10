@@ -25,8 +25,9 @@
  * Context entries carry one condition each, `ancestorAriaLabel`,
  * `siblingText` or `settingsSection`, e.g. `{"en": "New", "ru": "Новые",
  * "ancestorAriaLabel": "New messages"}`; see src/context.ts. An unknown
- * field, an empty translation, a placeholder, no or two conditions, and the
- * same key with the same condition twice fail the build.
+ * field, an empty translation, a placeholder, no or two conditions, a key of
+ * dict/exclude.json, and the same key with the same condition twice fail the
+ * build.
  *
  * dict/exclude.json is shared by all languages: it lists English fragments of
  * sentences that bb splits with a link or inline code. Translating such a piece
@@ -151,13 +152,13 @@ function readPatterns(path, lang) {
 /** dict/<lang>/context.json, checked; `[]` when the language has none. */
 function readContext(path, lang) {
   if (!existsSync(path)) return [];
-  return parseContextEntries(
-    JSON.parse(readFileSync(path, "utf8")),
+  return parseContextEntries(JSON.parse(readFileSync(path, "utf8")), {
     lang,
-    relative(root, path).split(sep).join("/"),
-    normalizeKey,
-    (value) => decodeEntities(value).trim(),
-  );
+    source: relative(root, path).split(sep).join("/"),
+    normalize: normalizeKey,
+    clean: (value) => decodeEntities(value).trim(),
+    excluded,
+  });
 }
 
 /**

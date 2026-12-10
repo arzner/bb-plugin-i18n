@@ -330,8 +330,10 @@ holds such entries, each with exactly one condition:
 ```
 
 - `ancestorAriaLabel`: an element around the label has this aria-label.
-- `siblingText`: a node next to the label, or next to the element that holds
-  it, reads this text.
+- `siblingText`: an element or text next to the label's element reads this
+  text; for text, also a piece of text next to it inside its element. A
+  label's text and its hints (`title`, `aria-label`, ...) see the same
+  neighbours.
 - `settingsSection`: the label is in the settings section with this title.
   bb marks a section with `data-settings-anchor="<title>"`.
 
@@ -347,14 +349,16 @@ first that matches wins. The same rules hold as for exact keys: whole labels
 never inside [protected areas](#what-is-never-translated). A translation
 equal to the English text keeps the label English in that place. `note` says
 where the entry is meant for; it is shown in the review sheet. An unknown
-field, an empty translation, a placeholder, no or two conditions, and the
+field, an empty translation, a placeholder (in the key, the translation or
+the condition), no or two conditions, a key of `dict/exclude.json`, and the
 same key with the same condition twice fail `npm run dict`; a key or a
 condition missing from the string snapshot gets a warning (bb may have
 renamed it, and the entry would never match). A language without
 `context.json` is translated exactly as before.
 
-The condition is checked when the label is rendered: an aria-label or a
-sibling that bb adds or changes later does not translate the label again.
+The condition is checked when the label is rendered or moved: an aria-label
+or a sibling that bb adds or changes later around a label that stays in
+place does not translate the label again.
 
 ### Reviewing a translation
 

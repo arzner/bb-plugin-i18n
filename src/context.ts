@@ -156,15 +156,33 @@ const PLACEHOLDER = /\{(?:n|name)\d*\}/;
  *   HTML entities, as for the other dictionary files.
  * - The translation is not empty: an entry that keeps the label English in
  *   its place says so with the English text itself.
- * - No placeholders (`{n}`, `{name}`): context entries are exact labels.
+ * - No placeholders (`{n}`, `{name}`) in the key, the translation or the
+ *   condition: context entries are exact labels, and a placeholder would be
+ *   shown or looked for literally.
+ * - No key from `excluded` (dict/exclude.json): a sentence fragment stays
+ *   English in every place.
  * - The same key and condition twice fails, whatever the translations.
  */
+export interface ParseContextOptions {
+  /** The language code: the field of the translation. */
+  readonly lang: string;
+  /** The file, for the messages. */
+  readonly source: string;
+  readonly normalize?: (value: string) => string;
+  readonly clean?: (value: string) => string;
+  /** Keys that no language translates (dict/exclude.json). */
+  readonly excluded?: ReadonlySet<string>;
+}
+
 export function parseContextEntries(
   parsed: unknown,
-  lang: string,
-  source: string,
-  normalize: (value: string) => string = normalizeKey,
-  clean: (value: string) => string = (value) => value.trim(),
+  {
+    lang,
+    source,
+    normalize = normalizeKey,
+    clean = (value) => value.trim(),
+    excluded = new Set(),
+  }: ParseContextOptions,
 ): ContextEntry[] {
   if (!Array.isArray(parsed)) throw new Error(`${source}: expected a JSON array`);
   const allowed = new Set<string>(["en", lang, "note", ...CONDITIONS]);
@@ -193,11 +211,17 @@ export function parseContextEntries(
     if (PLACEHOLDER.test(en)) {
       throw new Error(`${where}: "${en}" has a placeholder; templates go to patterns.json`);
     }
+    if (excluded.has(en)) {
+      throw new Error(`${where}: "${en}" is a sentence fragment in dict/exclude.json and stays English`);
+    }
     const text = clean(entry[lang] as string);
     if (text.length === 0) {
       throw new Error(
         `${where}: "${en}" has no translation; to keep it English in this place, write the English text`,
       );
+    }
+    if (PLACEHOLDER.test(text)) {
+      throw new Error(`${where}: "${en}": the translation has a placeholder; templates go to patterns.json`);
     }
     const kinds = CONDITIONS.filter((kind) => kind in entry);
     if (kinds.length !== 1) {
@@ -211,6 +235,9 @@ export function parseContextEntries(
       throw new Error(`${where}: "${en}": ${condition} must be a non-empty string`);
     }
     const value = normalize(rawValue);
+    if (PLACEHOLDER.test(value)) {
+      throw new Error(`${where}: "${en}": ${condition} has a placeholder, which would be looked for literally`);
+    }
     if (entry.note !== undefined && typeof entry.note !== "string") {
       throw new Error(`${where}: "note" must be a string`);
     }
