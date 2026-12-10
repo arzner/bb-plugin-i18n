@@ -85,13 +85,25 @@ const branchPicker = (branch: string, label: string) =>
   `<button type="button" data-branch-picker-row="" data-value="worktree:/w/1" id="picker-worktree" title="/w/1">` +
   `<span>/w/1</span><span>${label}</span></button>`;
 
-/** The "Thread archived" notification (sonner) with the archived thread's title. */
+/** The archived thread's title as bb 0.51 shows it in a notification's description. */
+const archivedTitle = (title: string, id: string) =>
+  `<span class="flex min-w-0 items-baseline gap-1"><button type="button" id="${id}" title="${title}">` +
+  `<span class="bb-thread-title"><span class="truncate whitespace-pre">${title}</span></span></button></span>`;
+
+/**
+ * The "Thread archived" notification (bb's own toast in sonner) and its entry
+ * in the notification center, each with the archived thread's title.
+ */
 const archiveToast = (title: string, label: string) =>
-  `<li data-sonner-toast=""><div data-content=""><div data-title="" id="toast-heading">${label}</div>` +
-  `<div data-description=""><span class="flex min-w-0 items-baseline gap-1">` +
-  `<button type="button" id="toast-title" title="${title}"><span class="bb-thread-title">` +
-  `<span class="truncate whitespace-pre">${title}</span></span></button></span></div></div>` +
-  `<button type="button" data-cancel="" id="toast-undo">${label}</button></li>`;
+  `<li data-sonner-toast="" class="bb-app-toast"><div><div class="flex min-w-0 items-start gap-3">` +
+  `<div class="min-w-0 flex-1"><div><div class="min-w-0 w-full">` +
+  `<div data-testid="app-toast-title" id="toast-heading">${label}</div></div></div>` +
+  `<div><div class="min-w-0 w-full"><div data-testid="app-toast-description">${archivedTitle(title, "toast-title")}</div></div>` +
+  `<div class="flex flex-wrap gap-2"><button type="button" id="toast-undo">${label}</button></div></div></div>` +
+  `<button type="button" aria-label="Dismiss notification"></button></div></div></li>` +
+  `<li data-testid="notification-row"><div class="min-w-0 flex-1">` +
+  `<div id="center-heading">${label}</div><div>${archivedTitle(title, "center-title")}</div><div>2m ago</div></div>` +
+  `<div><button type="button" id="center-dismiss" aria-label="${label}"></button></div></li>`;
 
 describe("the user content selector", () => {
   it.each([
@@ -114,6 +126,9 @@ describe("the user content selector", () => {
     ["the title in the archive notification", archiveToast("Today", "Undo").replace('id="toast-title"', 'id="x"'), true],
     ["the archive notification's heading", archiveToast("Today", "Undo").replace('id="toast-heading"', 'id="x"'), false],
     ["the archive notification's button", archiveToast("Today", "Undo").replace('id="toast-undo"', 'id="x"'), false],
+    ["the title in the notification center", archiveToast("Today", "Undo").replace('id="center-title"', 'id="x"'), true],
+    ["the notification center's heading", archiveToast("Today", "Undo").replace('id="center-heading"', 'id="x"'), false],
+    ["the notification center's button", archiveToast("Today", "Undo").replace('id="center-dismiss"', 'id="x"'), false],
     ["a branch in the branch picker", branchPicker("main", "New branch").replace('id="picker-branch"', 'id="x"'), true],
     ["an action in the branch picker", branchPicker("main", "New branch").replace('id="picker-action"', 'id="x"'), false],
     ["a worktree in the branch picker", branchPicker("main", "New branch").replace('id="picker-worktree"', 'id="x"'), false],
@@ -196,13 +211,14 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
 
   it(`keeps "${label}" in the archive notification and the branch picker, and translates bb's labels there`, () => {
     start(archiveToast(l, l) + branchPicker(l, l));
-    for (const id of ["toast-title", "picker-branch"]) {
+    for (const id of ["toast-title", "center-title", "picker-branch"]) {
       expect(byId(id).textContent, id).toBe(label);
       expect(byId(id).getAttribute("title"), id).toBe(label);
     }
-    for (const id of ["toast-heading", "toast-undo", "picker-action"]) {
+    for (const id of ["toast-heading", "toast-undo", "center-heading", "picker-action"]) {
       expect(byId(id).textContent, id).toBe(translated(label));
     }
+    expect(byId("center-dismiss").getAttribute("aria-label")).toBe(translated(label));
     expect(byId("picker-worktree").textContent).toBe(`/w/1${translated(label)}`);
   });
 

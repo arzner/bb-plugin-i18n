@@ -79,9 +79,11 @@ export const USER_CONTENT_SELECTOR = [
   // "Open <title>" (or "Open <title> (unsubmitted draft)"). Kept whole: the
   // title must neither be translated nor reach the untranslated strings.
   "a[data-sidebar-thread-id]",
-  // The thread's title in the "Thread archived" notification: a button
-  // around the ThreadTitle, whose `title` hint is the title again.
-  "[data-sonner-toast] [data-description] button:has(> .bb-thread-title)",
+  // The thread's title in the "Thread archived" notification and in its
+  // entry in the notification center: a button around the ThreadTitle,
+  // whose `title` hint is the title again.
+  '[data-testid="app-toast-description"] button:has(> .bb-thread-title)',
+  '[data-testid="notification-row"] button:has(> .bb-thread-title)',
   // The name in the header of a section in the sidebar ("Today"), with its
   // `title`. bb's own groups ("Pinned", "Threads") carry no section id; the
   // header's buttons ("Collapse Today section") are not `span[title]`.

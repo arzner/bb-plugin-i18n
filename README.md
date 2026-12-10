@@ -187,7 +187,7 @@ the name stays as bb wrote it, in every language:
 | Name | Where (bb 0.51) | DOM anchor |
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
-| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification, with its hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in a toast's description |
+| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]` |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |

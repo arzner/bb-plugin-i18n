@@ -10,9 +10,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Kept as bb wrote them, with their `title` hints: thread titles wherever
   bb renders its ThreadTitle (`.bb-thread-title`: sidebar rows, the thread
   header, the command palette, the phone's recent threads, child and
-  archived threads), the title in the "Thread archived" notification,
-  the link over a sidebar row ("Open …" for screen readers, which also no
-  longer reaches the untranslated strings with the title in it), section
+  archived threads), the title in the "Thread archived" notification and
+  in the notification center, the link over a sidebar row ("Open …" for
+  screen readers, which also no longer reaches the untranslated strings
+  with the title in it), section
   names in the sidebar, project names in the sidebar organized by project
   and in the composer's project picker, the branch under a thread's
   composer and existing branches in the branch picker of a new thread's
