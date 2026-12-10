@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.0 (bb 0.51.0)
+
+- New language: Traditional Chinese for Taiwan (`zh-TW`, 繁體中文), 3,882
+  strings and 47 templates, awaiting a native speaker's review (#102). It
+  covers bb 0.51.0's interface and built-in plugins; the developer plugins
+  and strings of older bb versions stay English for now. The draft came from
+  the Simplified Chinese dictionary through OpenCC (`s2twp`), and every string
+  was then reviewed against Taiwan's software vocabulary: the glossary
+  (`dict/zh-TW/GLOSSARY.md`) fixes the terms (對話, 代理程式, 提供者, 外掛,
+  存放庫, 封存, 釘選, 權限, 遠端存取), 你 as the form of address, full-width
+  punctuation with 「」 quotes, and lists every word the conversion got wrong
+  (許可權, 訪問, 智慧體, 會話, 倉庫, …). One context entry: the divider above
+  unread messages reads 新訊息, while "New" elsewhere is 新.
+- Browsers sending `zh-TW`, `zh-HK`, `zh-MO` or any `zh-Hant` tag get
+  Traditional Chinese on Automatic; Hong Kong and Macau get Taiwan's
+  vocabulary in their script, as CLDR derives them from `zh-Hant`. A bare `zh`
+  and the Simplified tags stay with Simplified Chinese, and neither script
+  falls back to the other.
+- The plugin description names Traditional Chinese in every language; the
+  previous descriptions stay translated for bb hosts that still show them.
+
 ## 0.10.0 (bb 0.51.0)
 
 - New language: Korean (`ko`, 한국어), 3,881 strings and 47 templates,

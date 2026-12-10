@@ -17,6 +17,7 @@ describe("settings section title", () => {
     expect(sectionTitle("es")).toBe("Idioma · Language");
     expect(sectionTitle("pt-BR")).toBe("Idioma · Language");
     expect(sectionTitle("ko")).toBe("언어 · Language");
+    expect(sectionTitle("zh-TW")).toBe("語言 · Language");
   });
 
   it("has a word of its own for every offered language", () => {
@@ -128,5 +129,23 @@ describe("Korean messages", () => {
   it("quotes a value and follows it with a colon, never a particle", () => {
     expect(ko.problemLocale("xx")).toBe("“xx”: ru, de, zh-CN 같은 언어 코드가 아닙니다.");
     expect(ko.problemDuplicate("ko", "Save")).toBe("ko → “Save”: 두 번 나옵니다.");
+  });
+});
+
+describe("Traditional Chinese messages", () => {
+  const tw = messagesFor("zh-TW");
+
+  it("uses Taiwan's words and spaces Latin text off Han text", () => {
+    expect(tw.autoResolvesTo("Deutsch")).toBe("自動：瀏覽器語言為 Deutsch。");
+    expect(tw.autoResolvesTo("繁體中文")).toBe("自動：瀏覽器語言為繁體中文。");
+    expect(tw.colon + tw.dictionarySize(3882) + tw.comma).toBe("：字典共 3882 個字串，");
+    expect(tw.translatedNow(1, 2)).toBe("目前已翻譯 1 個標籤和 2 則提示");
+    expect(tw.copyFailed).toBe("無法複製到剪貼簿");
+    expect(tw.ownSave).toBe("儲存");
+  });
+
+  it("quotes a value in corner brackets", () => {
+    expect(tw.problemLocale("xx")).toBe("「xx」不是語言代碼（例如 ru、de、zh-TW）。");
+    expect(tw.problemDuplicate("zh-TW", "Save")).toBe("zh-TW → 「Save」出現了兩次。");
   });
 });

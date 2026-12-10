@@ -70,6 +70,13 @@ describe("translateValue", () => {
     expect(translateValue(zh, "Open:")).toBe("打开 GitHub:");
   });
 
+  it("turns the carried mark full-width after Traditional Chinese text", () => {
+    const tw = { Settings: "設定", Loading: "正在載入", Open: "開啟 GitHub" };
+    expect(translateValue(tw, "Settings:")).toBe("設定：");
+    expect(translateValue(tw, "Loading...")).toBe("正在載入…");
+    expect(translateValue(tw, "Open:")).toBe("開啟 GitHub:");
+  });
+
   it("turns the carried mark full-width after Japanese kana", () => {
     const ja = { Loading: "読み込み中", Folder: "フォルダー", Retry: "再試行しますか", Open: "GitHub を開く" };
     expect(translateValue(ja, "Loading...")).toBe("読み込み中…");
@@ -111,8 +118,10 @@ describe("missingKey", () => {
     expect(missingKey(DICT, "Settings")).toBeNull();
   });
 
-  it("does not collect Chinese text", () => {
+  it("does not collect Chinese text, Simplified or Traditional", () => {
     expect(missingKey(DICT, "打开 Settings")).toBeNull();
+    expect(missingKey(DICT, "開啟 Settings")).toBeNull();
+    expect(missingKey(DICT, "Open 工作樹")).toBeNull();
   });
 
   it("does not collect Japanese text", () => {

@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "% left",
+  "zh-TW": "% 剩餘"
+ },
+ {
+  "en": "% used",
+  "zh-TW": "% 已用"
+ },
+ {
+  "en": "(default)",
+  "zh-TW": "（預設）"
+ },
+ {
+  "en": "(offline)",
+  "zh-TW": "（離線）"
+ },
+ {
+  "en": "1 attachment",
+  "zh-TW": "1 個附件"
+ },
+ {
+  "en": "1 machine",
+  "zh-TW": "1 台機器"
+ },
+ {
+  "en": "1 other machine has nothing to update",
+  "zh-TW": "另有 1 台機器無需更新"
+ },
+ {
+  "en": "1 plugin isn’t running",
+  "zh-TW": "1 個外掛未執行"
+ },
+ {
+  "en": "1 second",
+  "zh-TW": "1 秒"
+ },
+ {
+  "en": "1 thread",
+  "zh-TW": "1 個對話"
+ },
+ {
+  "en": "1 unarchived thread on this machine:",
+  "zh-TW": "此機器上有 1 個未封存的對話："
+ },
+ {
+  "en": "1 update available",
+  "zh-TW": "1 個可用更新"
+ },
+ {
+  "en": "12 running",
+  "zh-TW": "12 個執行中"
+ },
+ {
+  "en": "2 prototypes ready",
+  "zh-TW": "2 個原型已就緒"
+ },
+ {
+  "en": "2_pullRequest",
+  "zh-TW": ""
+ },
+ {
+  "en": "3 prototypes",
+  "zh-TW": "3 個原型"
+ },
+ {
+  "en": "9 open",
+  "zh-TW": "9 個未完成"
+ },
+ {
+  "en": "A message is already being submitted.",
+  "zh-TW": "已有一則訊息正在送出。"
+ },
+ {
+  "en": "A more reliable bb",
+  "zh-TW": "更可靠的 bb"
+ },
+ {
+  "en": "A much faster mobile app",
+  "zh-TW": "快得多的行動應用程式"
+ },
+ {
+  "en": "A new machine has to reach this server over the network. Set up at least one route for it to get here.",
+  "zh-TW": "新機器需要透過網路連線到此伺服器。請為它至少設定一條路由。"
+ },
+ {
+  "en": "A newer version is required.",
+  "zh-TW": "需要較新的版本。"
+ },
+ {
+  "en": "A project needs at least one checkout.",
+  "zh-TW": "專案至少需要一個工作副本。"
+ },
+ {
+  "en": "A rail of your messages that jumps to each one.",
+  "zh-TW": "由你的訊息組成的側軌，可跳到每則訊息。"
+ },
+ {
+  "en": "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+  "zh-TW": "重新載入是安全的。你的對話儲存在伺服器上，未傳送的草稿會保留在本機。如果再次發生，請開啟瀏覽器主控台，將下面的資訊傳送給我們。"
+ },
+ {
+  "en": "A section with this name already exists.",
+  "zh-TW": "已存在同名區段。"
+ },
+ {
+  "en": "A service is still stopping.",
+  "zh-TW": "仍有服務正在停止。"
+ },
+ {
+  "en": "A sidebar group's active tab must belong to that group",
+  "zh-TW": "側邊欄群組中使用中的分頁必須屬於該群組"
+ },
+ {
+  "en": "A sidebar split supports at most 8 panes",
+  "zh-TW": "側邊欄分割畫面最多支援 8 個窗格"
+ },
+ {
+  "en": "A split layout supports at most 8 panes",
+  "zh-TW": "分割版面最多支援 8 個窗格"
+ },
+ {
+  "en": "A thread cannot be its own parent.",
+  "zh-TW": "對話不能成為自己的父對話。"
+ },
+ {
+  "en": "ACP provider",
+  "zh-TW": "ACP 提供者"
+ },
+ {
+  "en": "AI services",
+  "zh-TW": "AI 服務"
+ },
+ {
+  "en": "Abandon move",
+  "zh-TW": "放棄遷移"
+ },
+ {
+  "en": "Abandon move…",
+  "zh-TW": "放棄遷移…"
+ },
+ {
+  "en": "Abandoning…",
+  "zh-TW": "正在放棄…"
+ },
+ {
+  "en": "About the bb server",
+  "zh-TW": "關於 bb 伺服器"
+ },
+ {
+  "en": "Above the selected machine's permission limit. Change it in Settings → Machines.",
+  "zh-TW": "超出所選機器的權限上限。請在「設定 → 機器」中變更。"
+ },
+ {
+  "en": "Accept Edits",
+  "zh-TW": "接受編輯"
+ },
+ {
+  "en": "Account Pooler, push notifications, and a new plugin catalog",
+  "zh-TW": "Account Pooler、推播通知和全新外掛目錄"
+ },
+ {
+  "en": "Actions",
+  "zh-TW": "操作"
+ },
+ {
+  "en": "Active",
+  "zh-TW": "使用中"
+ },
+ {
+  "en": "Active child threads",
+  "zh-TW": "進行中的子對話"
+ },
+ {
+  "en": "Add",
+  "zh-TW": "新增"
+ },
+ {
+  "en": "Add a folder that isn't listed",
+  "zh-TW": "新增未列出的資料夾"
+ },
+ {
+  "en": "Add a machine",
+  "zh-TW": "新增機器"
+ },
+ {
+  "en": "Add a project",
+  "zh-TW": "新增專案"
+ },
+ {
+  "en": "Add a route",
+  "zh-TW": "新增路由"
+ },
+ {
+  "en": "Add address",
+  "zh-TW": "新增位址"
+ },
+ {
+  "en": "Add another machine",
+  "zh-TW": "新增另一台機器"
+ },
+ {
+  "en": "Add folder",
+  "zh-TW": "新增資料夾"
+ },
+ {
+  "en": "Add folder (machine offline)",
+  "zh-TW": "新增資料夾（機器離線）"
+ },
+ {
+  "en": "Add local path",
+  "zh-TW": "新增本機路徑"
+ },
+ {
+  "en": "Add plugin",
+  "zh-TW": "新增外掛"
+ },
+ {
+  "en": "Add project",
+  "zh-TW": "新增專案"
+ },
+ {
+  "en": "Add project source",
+  "zh-TW": "新增專案來源"
+ },
+ {
+  "en": "Add source",
+  "zh-TW": "新增來源"
+ },
+ {
+  "en": "Add to chat",
+  "zh-TW": "加入對話"
+ },
+ {
+  "en": "Add to draft",
+  "zh-TW": "加入草稿"
+ },
+ {
+  "en": "Add variable",
+  "zh-TW": "新增變數"
+ },
+ {
+  "en": "Add your projects",
+  "zh-TW": "新增你的專案"
+ },
+ {
+  "en": "Add, choose, configure, route, or coordinate who runs a thread.",
+  "zh-TW": "新增、選擇、設定、路由或協調由誰執行對話。"
+ },
+ {
+  "en": "Adding the marketplace failed",
+  "zh-TW": "新增外掛市集失敗"
+ },
+ {
+  "en": "Adding…",
+  "zh-TW": "正在新增…"
+ },
+ {
+  "en": "Address and search bar",
+  "zh-TW": "網址列和搜尋列"
+ },
+ {
+  "en": "Address copied",
+  "zh-TW": "位址已複製"
+ },
+ {
+  "en": "Adds a page the plugin opens itself, outside navigation.",
+  "zh-TW": "新增一個由外掛自行開啟的頁面，不在導覽中。"
+ },
+ {
+  "en": "Adds a page to the app sidebar.",
+  "zh-TW": "在應用程式側邊欄中新增一個頁面。"
+ },
+ {
+  "en": "Adds a row to the thread Info tab.",
+  "zh-TW": "在對話的「資訊」分頁中新增一列。"
+ },
+ {
+  "en": "Adds a row to the thread context card.",
+  "zh-TW": "在對話上下文卡片中新增一列。"
+ },
+ {
+  "en": "Adds a row under the thread header.",
+  "zh-TW": "在對話標題列下方新增一列。"
+ },
+ {
+  "en": "Adds a section to the thread Info tab.",
+  "zh-TW": "在對話的「資訊」分頁中新增一個區段。"
+ },
+ {
+  "en": "Adds a section to the thread context card.",
+  "zh-TW": "在對話上下文卡片中新增一個區段。"
+ },
+ {
+  "en": "Adds an action beside the thread composer.",
+  "zh-TW": "在對話輸入框旁新增一個操作。"
+ },
+ {
+  "en": "Adds an action that opens a panel beside a thread.",
+  "zh-TW": "新增一個在對話旁開啟面板的操作。"
+ },
+ {
+  "en": "Adds an action that opens a panel beside the New thread screen.",
+  "zh-TW": "新增一個在「新對話」介面旁開啟面板的操作。"
+ },
+ {
+  "en": "Adds an action to Browser tab toolbars.",
+  "zh-TW": "在瀏覽器分頁的工具列中新增一個操作。"
+ },
+ {
+  "en": "Adds an action to messages in threads.",
+  "zh-TW": "為對話中的訊息新增一個操作。"
+ },
+ {
+  "en": "Adds an action to the app sidebar footer.",
+  "zh-TW": "在應用程式側邊欄底部新增一個操作。"
+ },
+ {
+  "en": "Adds an action to thread headers.",
+  "zh-TW": "在對話標題列中新增一個操作。"
+ },
+ {
+  "en": "Adds an action to thread menus.",
+  "zh-TW": "在對話選單中新增一個操作。"
+ },
+ {
+  "en": "Adds an item to each thread row in the sidebar.",
+  "zh-TW": "在側邊欄的每個對話列中新增一個項目。"
+ },
+ {
+  "en": "Adds an item to the composer’s add menu.",
+  "zh-TW": "在輸入框的新增選單中新增一個項目。"
+ },
+ {
+  "en": "Adds an item to the rail beside the conversation.",
+  "zh-TW": "在對話旁的側軌中新增一個項目。"
+ },
+ {
+  "en": "Adds content revealed from the app sidebar footer.",
+  "zh-TW": "新增從應用程式側邊欄底部展開的內容。"
+ },
+ {
+  "en": "Adds content to the Home page.",
+  "zh-TW": "在首頁中新增內容。"
+ },
+ {
+  "en": "Adds context beside a thread's composer.",
+  "zh-TW": "在對話輸入框旁新增上下文。"
+ },
+ {
+  "en": "Adds rich-text behavior while composing a message.",
+  "zh-TW": "在撰寫訊息時新增富文字功能。"
+ },
+ {
+  "en": "Agent",
+  "zh-TW": "代理程式"
+ },
+ {
+  "en": "Agent messages",
+  "zh-TW": "代理程式訊息"
+ },
+ {
+  "en": "Agent options",
+  "zh-TW": "代理程式選項"
+ },
+ {
+  "en": "Agents run on your machine. bb needs one installed and signed in.",
+  "zh-TW": "代理程式在你的機器上執行。bb 需要至少安裝並登入一個代理程式。"
+ },
+ {
+  "en": "All",
+  "zh-TW": "全部"
+ },
+ {
+  "en": "All categories",
+  "zh-TW": "所有類別"
+ },
+ {
+  "en": "All projects",
+  "zh-TW": "所有專案"
+ },
+ {
+  "en": "All threads",
+  "zh-TW": "所有對話"
+ },
+ {
+  "en": "All threads are idle; updating shortly",
+  "zh-TW": "所有對話都處於閒置狀態；即將更新"
+ },
+ {
+  "en": "All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server.",
+  "zh-TW": "你的所有機器都連線到一個中央 bb 伺服器，對話和設定都儲存在那裡。請選擇一台能保持喚醒和線上的機器來執行伺服器。"
+ },
+ {
+  "en": "Allow faster service tiers",
+  "zh-TW": "允許更快的服務等級"
+ },
+ {
+  "en": "Allow for session",
+  "zh-TW": "本次工作階段允許"
+ },
+ {
+  "en": "Allow mic access in your settings.",
+  "zh-TW": "請在設定中允許麥克風存取。"
+ },
+ {
+  "en": "Allow once",
+  "zh-TW": "允許一次"
+ },
+ {
+  "en": "Already added",
+  "zh-TW": "已新增"
+ },
+ {
+  "en": "Already open — focus pane",
+  "zh-TW": "已開啟 — 聚焦窗格"
+ },
+ {
+  "en": "Also from the CLI:",
+  "zh-TW": "也可透過 CLI："
+ },
+ {
+  "en": "Also used by",
+  "zh-TW": "也用於："
+ },
+ {
+  "en": "Always allow",
+  "zh-TW": "一律允許"
+ },
+ {
+  "en": "Always allowed",
+  "zh-TW": "已一律允許"
+ },
+ {
+  "en": "Android Studio",
+  "zh-TW": ""
+ },
+ {
+  "en": "Another plugin uses this ID",
+  "zh-TW": "另一個外掛正在使用此 ID"
+ },
+ {
+  "en": "Answered",
+  "zh-TW": "已回答"
+ },
+ {
+  "en": "Antigravity",
+  "zh-TW": ""
+ },
+ {
+  "en": "Anyone on this network can use bb; only add it on a network you trust.",
+  "zh-TW": "此網路中的任何人都可以使用 bb；請只在你信任的網路中新增。"
+ },
+ {
+  "en": "App links",
+  "zh-TW": "應用程式連結"
+ },
+ {
+  "en": "Appearance",
+  "zh-TW": "外觀"
+ },
+ {
+  "en": "Applies edits inside the workspace automatically. Anything beyond the workspace asks you first.",
+  "zh-TW": "自動套用工作區內的編輯。工作區以外的任何操作都會先詢問你。"
+ },
+ {
+  "en": "Approval needed",
+  "zh-TW": "需要核准"
+ },
+ {
+  "en": "Approve for me",
+  "zh-TW": "替我核准"
+ },
+ {
+  "en": "Approve plan",
+  "zh-TW": "核准計畫"
+ },
+ {
+  "en": "Archive",
+  "zh-TW": "封存"
+ },
+ {
+  "en": "Archive the existing bb data at",
+  "zh-TW": "將現有的 bb 資料封存到"
+ },
+ {
+  "en": "Archive the focused thread.",
+  "zh-TW": "封存目前聚焦的對話。"
+ },
+ {
+  "en": "Archive thread",
+  "zh-TW": "封存對話"
+ },
+ {
+  "en": "Archive thread?",
+  "zh-TW": "封存對話？"
+ },
+ {
+  "en": "Archived",
+  "zh-TW": "已封存"
+ },
+ {
+  "en": "Archived thread",
+  "zh-TW": "已封存的對話"
+ },
+ {
+  "en": "Archived threads",
+  "zh-TW": "已封存的對話"
+ },
+ {
+  "en": "Arrow down",
+  "zh-TW": "下箭頭"
+ },
+ {
+  "en": "Arrow left",
+  "zh-TW": "左箭頭"
+ },
+ {
+  "en": "Arrow right",
+  "zh-TW": "右箭頭"
+ },
+ {
+  "en": "Arrow up",
+  "zh-TW": "上箭頭"
+ },
+ {
+  "en": "Ask a follow-up",
+  "zh-TW": "追問"
+ },
+ {
+  "en": "Ask anything.",
+  "zh-TW": "儘管問。"
+ },
+ {
+  "en": "Ask anything. @ to mention files, folders, or sections",
+  "zh-TW": "儘管問。輸入 @ 提及檔案、資料夾或區段"
+ },
+ {
+  "en": "Ask before archiving a thread with unarchived child threads.",
+  "zh-TW": "封存帶有未封存子對話的對話前先詢問。"
+ },
+ {
+  "en": "Ask before quitting",
+  "zh-TW": "結束前詢問"
+ },
+ {
+  "en": "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.",
+  "zh-TW": "如果結束桌面應用程式會使這台電腦 bb 伺服器上的代理程式停止工作，先詢問。僅在此視窗使用該伺服器時顯示。"
+ },
+ {
+  "en": "Ask for a follow-up. @ to mention files, folders, sections, or threads",
+  "zh-TW": "繼續追問。輸入 @ 可提及檔案、資料夾、區段或對話"
+ },
+ {
+  "en": "Asked",
+  "zh-TW": "已提問"
+ },
+ {
+  "en": "Assign parent thread",
+  "zh-TW": "指定父對話"
+ },
+ {
+  "en": "Assistant",
+  "zh-TW": "助理"
+ },
+ {
+  "en": "Attached image",
+  "zh-TW": "已附加的圖片"
+ },
+ {
+  "en": "Attached media preview",
+  "zh-TW": "已附加的媒體預覽"
+ },
+ {
+  "en": "Attachment",
+  "zh-TW": "附件"
+ },
+ {
+  "en": "Attachment only (1 file)",
+  "zh-TW": "僅附件（1 個檔案）"
+ },
+ {
+  "en": "Attachment upload failed",
+  "zh-TW": "附件上傳失敗"
+ },
+ {
+  "en": "Attachments could not be moved to the selected project",
+  "zh-TW": "無法將附件移至所選專案"
+ },
+ {
+  "en": "Audio",
+  "zh-TW": "音訊"
+ },
+ {
+  "en": "August 11, 2026",
+  "zh-TW": "2026 年 8 月 11 日"
+ },
+ {
+  "en": "August 15, 2026",
+  "zh-TW": "2026 年 8 月 15 日"
+ },
+ {
+  "en": "August 19, 2026",
+  "zh-TW": "2026 年 8 月 19 日"
+ },
+ {
+  "en": "August 4, 2026",
+  "zh-TW": "2026 年 8 月 4 日"
+ },
+ {
+  "en": "August 8, 2026",
+  "zh-TW": "2026 年 8 月 8 日"
+ },
+ {
+  "en": "Authentication completed",
+  "zh-TW": "身分驗證完成"
+ },
+ {
+  "en": "Authentication failed",
+  "zh-TW": "身分驗證失敗"
+ },
+ {
+  "en": "Author not found.",
+  "zh-TW": "找不到作者。"
+ },
+ {
+  "en": "Auto",
+  "zh-TW": "自動"
+ },
+ {
+  "en": "Automatic",
+  "zh-TW": "自動"
+ },
+ {
+  "en": "Automatic GH_TOKEN",
+  "zh-TW": "自動 GH_TOKEN"
+ },
+ {
+  "en": "Automatic GH_TOKEN value",
+  "zh-TW": "自動 GH_TOKEN 的值"
+ },
+ {
+  "en": "Automatic updates, steadier turns, and a faster app",
+  "zh-TW": "自動更新、更穩定的回合和更快的應用程式"
+ },
+ {
+  "en": "Automatic variable name",
+  "zh-TW": "自動變數名稱"
+ },
+ {
+  "en": "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.",
+  "zh-TW": "自動複製選取的終端機文字並顯示通知。不影回應用程式中其他位置的文字。Linux 中鍵貼上獨立使用主選取範圍。"
+ },
+ {
+  "en": "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+  "zh-TW": "自動使用符合的外掛，或為每種檔案類型選擇檢視器。按右鍵檔案連結可單次選擇。"
+ },
+ {
+  "en": "Automation",
+  "zh-TW": "自動化"
+ },
+ {
+  "en": "Automations",
+  "zh-TW": "自動化"
+ },
+ {
+  "en": "Available",
+  "zh-TW": "可用"
+ },
+ {
+  "en": "Available on demand",
+  "zh-TW": "依需求提供"
+ },
+ {
+  "en": "Available through TestFlight",
+  "zh-TW": "可透過 TestFlight 取得"
+ },
+ {
+  "en": "BB",
+  "zh-TW": ""
+ },
+ {
+  "en": "BB Official",
+  "zh-TW": ""
+ },
+ {
+  "en": "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced.",
+  "zh-TW": "在其他應用程式中開啟 linear:// 之類的連結前，BB 會先詢問。核准記錄儲存在此裝置上，不會同步。"
+ },
+ {
+  "en": "BB preview",
+  "zh-TW": "BB 預覽"
+ },
+ {
+  "en": "Back",
+  "zh-TW": "返回"
+ },
+ {
+  "en": "Back to active child threads",
+  "zh-TW": "返回進行中的子對話"
+ },
+ {
+  "en": "Back to app",
+  "zh-TW": "返回應用程式"
+ },
+ {
+  "en": "Background activity",
+  "zh-TW": "背景活動"
+ },
+ {
+  "en": "Background agent",
+  "zh-TW": "背景代理程式"
+ },
+ {
+  "en": "Background agent failed:",
+  "zh-TW": "背景代理程式失敗："
+ },
+ {
+  "en": "Background agent interrupted:",
+  "zh-TW": "背景代理程式被中斷："
+ },
+ {
+  "en": "Background agent running",
+  "zh-TW": "背景代理程式執行中"
+ },
+ {
+  "en": "Background agents",
+  "zh-TW": "背景代理程式"
+ },
+ {
+  "en": "Background command",
+  "zh-TW": "背景命令"
+ },
+ {
+  "en": "Background command failed:",
+  "zh-TW": "背景命令失敗："
+ },
+ {
+  "en": "Background command interrupted:",
+  "zh-TW": "背景命令被中斷："
+ },
+ {
+  "en": "Background command running",
+  "zh-TW": "背景命令執行中"
+ },
+ {
+  "en": "Background commands",
+  "zh-TW": "背景命令"
+ },
+ {
+  "en": "Background service",
+  "zh-TW": "背景服務"
+ },
+ {
+  "en": "Background services",
+  "zh-TW": "背景服務"
+ },
+ {
+  "en": "Balanced light and dark (Schoonover palette)",
+  "zh-TW": "均衡的淺色與深色（Schoonover 配色）"
+ },
+ {
+  "en": "Become an early adopter",
+  "zh-TW": "成為早期體驗者"
+ },
+ {
+  "en": "Before you move",
+  "zh-TW": "遷移之前"
+ },
+ {
+  "en": "Blocked",
+  "zh-TW": "已封鎖"
+ },
+ {
+  "en": "Blocked by a plugin",
+  "zh-TW": "已被外掛封鎖"
+ },
+ {
+  "en": "Blue",
+  "zh-TW": "藍色"
+ },
+ {
+  "en": "Branch",
+  "zh-TW": "分支"
+ },
+ {
+  "en": "Branch from:",
+  "zh-TW": "分支來源："
+ },
+ {
+  "en": "Branch name copied",
+  "zh-TW": "分支名稱已複製"
+ },
+ {
+  "en": "Branch names follow the title.",
+  "zh-TW": "分支名稱跟隨標題。"
+ },
+ {
+  "en": "Branches",
+  "zh-TW": "分支"
+ },
+ {
+  "en": "Breadcrumb",
+  "zh-TW": "導覽路徑"
+ },
+ {
+  "en": "Bring signed-in sessions from a browser on this machine into the BB browser, so previews and agent tabs open already logged in.",
+  "zh-TW": "將這台機器上瀏覽器中的登入工作階段匯入 BB 瀏覽器，讓預覽和代理程式分頁開啟時已處於登入狀態。"
+ },
+ {
+  "en": "Bring this machine online to change its folder.",
+  "zh-TW": "讓這台機器上線後才能變更其資料夾。"
+ },
+ {
+  "en": "Browse",
+  "zh-TW": "瀏覽"
+ },
+ {
+  "en": "Browse plugins",
+  "zh-TW": "瀏覽外掛"
+ },
+ {
+  "en": "Browse skills",
+  "zh-TW": "瀏覽技能"
+ },
+ {
+  "en": "Browse, open, preview, or edit files and document vaults.",
+  "zh-TW": "瀏覽、開啟、預覽或編輯檔案和文件保管庫。"
+ },
+ {
+  "en": "Browser",
+  "zh-TW": "瀏覽器"
+ },
+ {
+  "en": "Browser navigation",
+  "zh-TW": "瀏覽器導覽"
+ },
+ {
+  "en": "Browser tabs need the desktop app",
+  "zh-TW": "瀏覽器分頁需要桌面應用程式"
+ },
+ {
+  "en": "Browsers",
+  "zh-TW": "瀏覽器"
+ },
+ {
+  "en": "Built in",
+  "zh-TW": "內建"
+ },
+ {
+  "en": "Built-in",
+  "zh-TW": "內建"
+ },
+ {
+  "en": "Built-in preview",
+  "zh-TW": "內建預覽"
+ },
+ {
+  "en": "Built-in skill",
+  "zh-TW": "內建技能"
+ },
+ {
+  "en": "Built-in updater",
+  "zh-TW": "內建更新程式"
+ },
+ {
+  "en": "Bulk plugin update actions",
+  "zh-TW": "批次外掛更新操作"
+ },
+ {
+  "en": "Bulk update actions",
+  "zh-TW": "批次更新操作"
+ },
+ {
+  "en": "Bundled with plugin",
+  "zh-TW": "隨外掛附帶"
+ },
+ {
+  "en": "CI pass",
+  "zh-TW": "CI 通過"
+ },
+ {
+  "en": "CLI command",
+  "zh-TW": "CLI 命令"
+ },
+ {
+  "en": "CLI not found",
+  "zh-TW": "找不到 CLI"
+ },
+ {
+  "en": "CLIs and plugins",
+  "zh-TW": "CLI 和外掛"
+ },
+ {
+  "en": "CSV view mode",
+  "zh-TW": "CSV 檢視模式"
+ },
+ {
+  "en": "Can draw the sidebar navigation; configured in Appearance.",
+  "zh-TW": "可以繪製側邊欄導覽；在「外觀」中設定。"
+ },
+ {
+  "en": "Can replace the sidebar thread list; configured in Appearance.",
+  "zh-TW": "可以取代側邊欄對話清單；在「外觀」中設定。"
+ },
+ {
+  "en": "Can replace the thread composer; configured in Appearance.",
+  "zh-TW": "可以取代對話輸入框；在「外觀」中設定。"
+ },
+ {
+  "en": "Can't open this mic. Choose another.",
+  "zh-TW": "無法開啟此麥克風，請選擇其他麥克風。"
+ },
+ {
+  "en": "Can't reach this tab",
+  "zh-TW": "無法連線到此分頁"
+ },
+ {
+  "en": "Cancel",
+  "zh-TW": "取消"
+ },
+ {
+  "en": "Cancel move",
+  "zh-TW": "取消遷移"
+ },
+ {
+  "en": "Cancel new folder",
+  "zh-TW": "取消新增資料夾"
+ },
+ {
+  "en": "Cancel question",
+  "zh-TW": "取消問題"
+ },
+ {
+  "en": "Cancel recording",
+  "zh-TW": "取消錄音"
+ },
+ {
+  "en": "Cancel transcription",
+  "zh-TW": "取消轉錄"
+ },
+ {
+  "en": "Cancelled",
+  "zh-TW": "已取消"
+ },
+ {
+  "en": "Cancelling installation…",
+  "zh-TW": "正在取消安裝…"
+ },
+ {
+  "en": "Cancelling…",
+  "zh-TW": "正在取消…"
+ },
+ {
+  "en": "Cannot summarize an empty timeline activity run",
+  "zh-TW": "無法摘要空白的時間軸活動記錄"
+ },
+ {
+  "en": "Canvas 2D context unavailable",
+  "zh-TW": "Canvas 2D 環境無法使用"
+ },
+ {
+  "en": "Capabilities",
+  "zh-TW": "功能"
+ },
+ {
+  "en": "Captions",
+  "zh-TW": "字幕"
+ },
+ {
+  "en": "Category",
+  "zh-TW": "類別"
+ },
+ {
+  "en": "Change folder",
+  "zh-TW": "變更資料夾"
+ },
+ {
+  "en": "Change routes",
+  "zh-TW": "變更路由"
+ },
+ {
+  "en": "Change send time",
+  "zh-TW": "變更傳送時間"
+ },
+ {
+  "en": "Change what people see or do inside an open thread.",
+  "zh-TW": "變更使用者在開啟的對話中看到或能做的內容。"
+ },
+ {
+  "en": "Changed files with per-file line counts for one environment and target, with patches for small files.",
+  "zh-TW": "一個環境和目標的已變更檔案及每個檔案的行數，小檔案附帶修補程式。"
+ },
+ {
+  "en": "Changelog",
+  "zh-TW": "更新記錄"
+ },
+ {
+  "en": "Changes stay on this device.",
+  "zh-TW": "變更僅保留在此裝置上。"
+ },
+ {
+  "en": "Changes, pull requests, and related threads show up here.",
+  "zh-TW": "變更、Pull Request 和相關對話會顯示在這裡。"
+ },
+ {
+  "en": "Changing the AI service failed",
+  "zh-TW": "變更 AI 服務失敗"
+ },
+ {
+  "en": "Chat with other bb users and follow development on GitHub.",
+  "zh-TW": "與其他 bb 使用者交流，並在 GitHub 上關注開發進展。"
+ },
+ {
+  "en": "Check",
+  "zh-TW": "檢查"
+ },
+ {
+  "en": "Check address",
+  "zh-TW": "檢查位址"
+ },
+ {
+  "en": "Check again",
+  "zh-TW": "重新檢查"
+ },
+ {
+  "en": "Check for desktop releases",
+  "zh-TW": "檢查桌面版新版本"
+ },
+ {
+  "en": "Check microphone access",
+  "zh-TW": "檢查麥克風權限"
+ },
+ {
+  "en": "Check that the destination app is installed.",
+  "zh-TW": "請檢查目標應用程式是否已安裝。"
+ },
+ {
+  "en": "Check the path, then reload.",
+  "zh-TW": "檢查路徑，然後重新載入。"
+ },
+ {
+  "en": "Checking",
+  "zh-TW": "正在檢查"
+ },
+ {
+  "en": "Checking for a newer desktop release…",
+  "zh-TW": "正在檢查是否有較新的桌面版本…"
+ },
+ {
+  "en": "Checking for updates…",
+  "zh-TW": "正在檢查更新…"
+ },
+ {
+  "en": "Checking machine access…",
+  "zh-TW": "正在檢查機器存取…"
+ },
+ {
+  "en": "Checking npm for a newer release…",
+  "zh-TW": "正在 npm 上檢查是否有較新的版本…"
+ },
+ {
+  "en": "Checking skill source",
+  "zh-TW": "正在檢查技能來源"
+ },
+ {
+  "en": "Checking the latest release…",
+  "zh-TW": "正在檢查最新版本…"
+ },
+ {
+  "en": "Checking the new address",
+  "zh-TW": "正在檢查新位址"
+ },
+ {
+  "en": "Checking the server’s GitHub login…",
+  "zh-TW": "正在檢查伺服器的 GitHub 登入…"
+ },
+ {
+  "en": "Checking…",
+  "zh-TW": "正在檢查…"
+ },
+ {
+  "en": "Checkout",
+  "zh-TW": "工作副本"
+ },
+ {
+  "en": "Checkout flow",
+  "zh-TW": "結帳流程"
+ },
+ {
+  "en": "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+  "zh-TW": "每小時檢查一次，並在 15 分鐘內沒有對話執行後重新啟動 bb 以切換到新版本。"
+ },
+ {
+  "en": "Chief of staff",
+  "zh-TW": "幕僚長"
+ },
+ {
+  "en": "Child threads",
+  "zh-TW": "子對話"
+ },
+ {
+  "en": "Choose Yes or No.",
+  "zh-TW": "選擇「是」或「否」。"
+ },
+ {
+  "en": "Choose a date.",
+  "zh-TW": "請選擇日期。"
+ },
+ {
+  "en": "Choose a folder",
+  "zh-TW": "選擇資料夾"
+ },
+ {
+  "en": "Choose a folder.",
+  "zh-TW": "請選擇一個資料夾。"
+ },
+ {
+  "en": "Choose a future time.",
+  "zh-TW": "請選擇未來的時間。"
+ },
+ {
+  "en": "Choose a new name for",
+  "zh-TW": "選擇新名稱："
+ },
+ {
+  "en": "Choose a project folder.",
+  "zh-TW": "請選擇專案資料夾。"
+ },
+ {
+  "en": "Choose a provider and sign in below.",
+  "zh-TW": "在下方選擇一個提供者並登入。"
+ },
+ {
+  "en": "Choose a real date and time.",
+  "zh-TW": "請選擇有效的日期和時間。"
+ },
+ {
+  "en": "Choose a thread that is not a child of this thread.",
+  "zh-TW": "請選擇一個不是此對話子對話的對話。"
+ },
+ {
+  "en": "Choose a time.",
+  "zh-TW": "請選擇時間。"
+ },
+ {
+  "en": "Choose another app",
+  "zh-TW": "選擇其他應用程式"
+ },
+ {
+  "en": "Choose another app to open workspace",
+  "zh-TW": "選擇其他應用程式開啟工作區"
+ },
+ {
+  "en": "Choose each option only once.",
+  "zh-TW": "每個選項只能選擇一次。"
+ },
+ {
+  "en": "Choose environment",
+  "zh-TW": "選擇環境"
+ },
+ {
+  "en": "Choose from the offered options.",
+  "zh-TW": "從提供的選項中選擇。"
+ },
+ {
+  "en": "Choose how code blocks and directives are rendered in Markdown.",
+  "zh-TW": "選擇 Markdown 中程式碼區塊和指令區塊的呈現方式。"
+ },
+ {
+  "en": "Choose local Git repos used in the last 30 days.",
+  "zh-TW": "選擇過去 30 天內使用過的本機 Git 存放庫。"
+ },
+ {
+  "en": "Choose one of the offered options.",
+  "zh-TW": "選擇提供的選項之一。"
+ },
+ {
+  "en": "Choose plugin",
+  "zh-TW": "選擇外掛"
+ },
+ {
+  "en": "Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected.",
+  "zh-TW": "為對話標題、提交訊息和語音輸入選擇服務。「自動」優先使用 bb cloud，其次是其他可用服務。你選擇的服務會保持選取。"
+ },
+ {
+  "en": "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there.",
+  "zh-TW": "選擇要安裝到的機器。每台機器都會在 ~/.agents/skills 和 ~/.claude/skills 中獲得這些技能，並取代已有的副本。"
+ },
+ {
+  "en": "Choose when this message should send.",
+  "zh-TW": "選擇此訊息的傳送時間。"
+ },
+ {
+  "en": "Choose which agents you use in BB. Drag to reorder them in provider pickers.",
+  "zh-TW": "選擇你在 BB 中使用的代理程式。拖曳可調整它們在提供者選擇器中的順序。"
+ },
+ {
+  "en": "CircleX",
+  "zh-TW": ""
+ },
+ {
+  "en": "Clean up plugin cache",
+  "zh-TW": "清理外掛快取"
+ },
+ {
+  "en": "Cleanup failed",
+  "zh-TW": "清理失敗"
+ },
+ {
+  "en": "Clear",
+  "zh-TW": "清除"
+ },
+ {
+  "en": "Clear all",
+  "zh-TW": "全部清除"
+ },
+ {
+  "en": "Clear custom name",
+  "zh-TW": "清除自訂名稱"
+ },
+ {
+  "en": "Clear filter",
+  "zh-TW": "清除篩選"
+ },
+ {
+  "en": "Clear one file's Viewed mark, or every mark for the target.",
+  "zh-TW": "清除某個檔案的「已檢視」標記，或清除該目標的所有標記。"
+ },
+ {
+  "en": "Clear parent thread",
+  "zh-TW": "清除父對話"
+ },
+ {
+  "en": "Clear project selection",
+  "zh-TW": "清除專案選取"
+ },
+ {
+  "en": "Clear recently visited",
+  "zh-TW": "清除最近造訪"
+ },
+ {
+  "en": "Clear search",
+  "zh-TW": "清除搜尋"
+ },
+ {
+  "en": "Clear settings search",
+  "zh-TW": "清除設定搜尋"
+ },
+ {
+  "en": "Clear sort",
+  "zh-TW": "清除排序"
+ },
+ {
+  "en": "Click a shortcut, then press its new keys. Changes sync to every bb window.",
+  "zh-TW": "按一下快速鍵，然後按下新的按鍵組合。變更會同步到每個 bb 視窗。"
+ },
+ {
+  "en": "Click to collapse",
+  "zh-TW": "按一下即可收合"
+ },
+ {
+  "en": "Click to open voice preferences.",
+  "zh-TW": "按一下開啟語音偏好設定。"
+ },
+ {
+  "en": "Clock",
+  "zh-TW": "時鐘"
+ },
+ {
+  "en": "Clone & continue",
+  "zh-TW": "Clone 並繼續"
+ },
+ {
+  "en": "Clone destination",
+  "zh-TW": "Clone 目標"
+ },
+ {
+  "en": "Clone from the project remote",
+  "zh-TW": "從專案的遠端存放庫 clone"
+ },
+ {
+  "en": "Cloning onto",
+  "zh-TW": "正在 clone 到"
+ },
+ {
+  "en": "Close",
+  "zh-TW": "關閉"
+ },
+ {
+  "en": "Close adding a machine",
+  "zh-TW": "關閉新增機器"
+ },
+ {
+  "en": "Close find bar",
+  "zh-TW": "關閉尋找列"
+ },
+ {
+  "en": "Close focused chat pane",
+  "zh-TW": "關閉目前聊天窗格"
+ },
+ {
+  "en": "Close image preview",
+  "zh-TW": "關閉圖片預覽"
+ },
+ {
+  "en": "Close other tabs",
+  "zh-TW": "關閉其他分頁"
+ },
+ {
+  "en": "Close pane",
+  "zh-TW": "關閉窗格"
+ },
+ {
+  "en": "Close panel tab",
+  "zh-TW": "關閉面板分頁"
+ },
+ {
+  "en": "Close popup",
+  "zh-TW": "關閉彈出視窗"
+ },
+ {
+  "en": "Close search",
+  "zh-TW": "關閉搜尋"
+ },
+ {
+  "en": "Close tab",
+  "zh-TW": "關閉分頁"
+ },
+ {
+  "en": "Close tabs to the right",
+  "zh-TW": "關閉右側分頁"
+ },
+ {
+  "en": "Close terminal find",
+  "zh-TW": "關閉終端機搜尋"
+ },
+ {
+  "en": "Close the active panel tab or terminal.",
+  "zh-TW": "關閉使用中的面板分頁或終端機。"
+ },
+ {
+  "en": "Close the focused chat pane when more than one is open.",
+  "zh-TW": "當開啟多個聊天窗格時，關閉目前聚焦的窗格。"
+ },
+ {
+  "en": "Close toast",
+  "zh-TW": "關閉通知"
+ },
+ {
+  "en": "Close video preview",
+  "zh-TW": "關閉影片預覽"
+ },
+ {
+  "en": "Close voice preferences",
+  "zh-TW": "關閉語音偏好設定"
+ },
+ {
+  "en": "Code",
+  "zh-TW": "程式碼"
+ },
+ {
+  "en": "Code theme JSON must include a non-empty name",
+  "zh-TW": "程式碼主題 JSON 必須包含非空名稱"
+ },
+ {
+  "en": "Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'",
+  "zh-TW": "程式碼主題名稱可使用字母、數字、「.」、「_」、「:」和「-」，且不能以「.」開頭"
+ },
+ {
+  "en": "Collapse",
+  "zh-TW": "收合"
+ },
+ {
+  "en": "Collapse finished turns",
+  "zh-TW": "收合已完成的回合"
+ },
+ {
+  "en": "Collapse machine status",
+  "zh-TW": "收合機器狀態"
+ },
+ {
+  "en": "Collapse parent thread",
+  "zh-TW": "收合父對話"
+ },
+ {
+  "en": "Collapse queued messages",
+  "zh-TW": "收合已排入佇列的訊息"
+ },
+ {
+  "en": "Collapse to-do list",
+  "zh-TW": "收合待辦清單"
+ },
+ {
+  "en": "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain.",
+  "zh-TW": "在伺服器以 --perf-diagnostics 啟動期間收集 CPU 效能分析和詳細的效能記錄。關閉後停止收集；已儲存的分析會保留。"
+ },
+ {
+  "en": "Command",
+  "zh-TW": "命令"
+ }
+]

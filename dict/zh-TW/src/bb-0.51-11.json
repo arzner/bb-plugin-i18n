@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "checks failing",
+  "zh-TW": "檢查失敗"
+ },
+ {
+  "en": "checks passing",
+  "zh-TW": "檢查通過"
+ },
+ {
+  "en": "checks running",
+  "zh-TW": "檢查執行中"
+ },
+ {
+  "en": "child thread",
+  "zh-TW": "子對話"
+ },
+ {
+  "en": "comma, separated",
+  "zh-TW": "逗號，分隔"
+ },
+ {
+  "en": "e.g. Sonnet · high",
+  "zh-TW": "例如 Sonnet · high"
+ },
+ {
+  "en": "e.g. Tasks Plugin",
+  "zh-TW": "例如 Tasks Plugin"
+ },
+ {
+  "en": "getbb.app couldn't handle that request right now. Try again in a minute.",
+  "zh-TW": "getbb.app 目前無法處理該請求，請一分鐘後重試。"
+ },
+ {
+  "en": "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.",
+  "zh-TW": "getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。"
+ },
+ {
+  "en": "getbb.app rejected the new pairing. Try again.",
+  "zh-TW": "getbb.app 拒絕了新的配對，請重試。"
+ },
+ {
+  "en": "none active",
+  "zh-TW": "無使用中項目"
+ },
+ {
+  "en": "not shown",
+  "zh-TW": "未顯示"
+ },
+ {
+  "en": "notified the last responding agent",
+  "zh-TW": "已通知最近回覆的代理程式"
+ },
+ {
+  "en": "project default base — leave empty",
+  "zh-TW": "專案預設基底——留空即可"
+ },
+ {
+  "en": "requested changes",
+  "zh-TW": "請求了變更"
+ },
+ {
+  "en": "review requested",
+  "zh-TW": "已請求審閱"
+ },
+ {
+  "en": "review required",
+  "zh-TW": "需要審閱"
+ },
+ {
+  "en": "same environment",
+  "zh-TW": "同一環境"
+ },
+ {
+  "en": "same parent",
+  "zh-TW": "同一父項"
+ },
+ {
+  "en": "view on GitHub ↗",
+  "zh-TW": "在 GitHub 上檢視 ↗"
+ },
+ {
+  "en": "warm",
+  "zh-TW": "已就緒"
+ },
+ {
+  "en": "· attached",
+  "zh-TW": "· 已關聯"
+ },
+ {
+  "en": "· forwards to",
+  "zh-TW": "· 轉發到"
+ },
+ {
+  "en": "· locked",
+  "zh-TW": "· 已鎖定"
+ },
+ {
+  "en": "· prunable",
+  "zh-TW": "· 可清理"
+ },
+ {
+  "en": "— use the tab's Open with menu to choose another viewer.",
+  "zh-TW": "— 使用分頁的「開啟方式」選單選擇其他檢視器。"
+ },
+ {
+  "en": "← Issues",
+  "zh-TW": "← Issue"
+ },
+ {
+  "en": "5 hour",
+  "zh-TW": "5 小時"
+ },
+ {
+  "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
+  "zh-TW": "設定上限後，新的回合會排隊等待，直到某個正在執行的對話閒置下來。自動主機上限為每個可用處理器一個對話。"
+ },
+ {
+  "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",
+  "zh-TW": "啟用預熱工作樹的專案會在每台有工作副本的機器上保留相應數量的工作樹，它們處於預設基底且已完成設定，因此在預設基底上新增工作樹對話時無需等待 Git 或設定指令碼。機器可以使用自己的數量來代替專案的數量。"
+ },
+ {
+  "en": "Account Pooler",
+  "zh-TW": ""
+ },
+ {
+  "en": "Agent calls allowed during one workflow run (1-1000).",
+  "zh-TW": "一次工作流程執行中允許的代理程式呼叫次數（1–1000）。"
+ },
+ {
+  "en": "Agent calls that one workflow may run concurrently (1-64).",
+  "zh-TW": "一個工作流程可同時執行的代理程式呼叫數（1–64）。"
+ },
+ {
+  "en": "Agent finished",
+  "zh-TW": "代理程式已完成"
+ },
+ {
+  "en": "Allow Claude Code to read and write its native auto-memory for bb threads.",
+  "zh-TW": "允許 Claude Code 為 bb 對話讀寫其原生自動記憶。"
+ },
+ {
+  "en": "Allow Codex to recall existing memories and generate new memories from bb threads.",
+  "zh-TW": "允許 Codex 取用已有記憶，並從 bb 對話中產生新記憶。"
+ },
+ {
+  "en": "Approvals in Full Access",
+  "zh-TW": "完整存取下的核准"
+ },
+ {
+  "en": "Archived days before moving to cold storage, or never",
+  "zh-TW": "封存多少天後移入冷儲存，或 never 表示從不"
+ },
+ {
+  "en": "Asked a question",
+  "zh-TW": "提了一個問題"
+ },
+ {
+  "en": "Asking a question",
+  "zh-TW": "正在提問"
+ },
+ {
+  "en": "BB CLI skill",
+  "zh-TW": "BB CLI 技能"
+ },
+ {
+  "en": "Background agent finished",
+  "zh-TW": "背景代理程式已完成"
+ },
+ {
+  "en": "Background command finished",
+  "zh-TW": "背景命令已完成"
+ },
+ {
+  "en": "Bring a thread in cold storage back into bb",
+  "zh-TW": "將冷儲存中的對話還原到 bb"
+ },
+ {
+  "en": "Browser annotations",
+  "zh-TW": "瀏覽器註解"
+ },
+ {
+  "en": "Child thread notifications",
+  "zh-TW": "子對話通知"
+ },
+ {
+  "en": "Claude API key",
+  "zh-TW": "Claude API 金鑰"
+ },
+ {
+  "en": "Claude Artifacts",
+  "zh-TW": ""
+ },
+ {
+  "en": "Claude Artifacts setting changed",
+  "zh-TW": "Claude Artifacts 設定已變更"
+ },
+ {
+  "en": "Claude Code",
+  "zh-TW": ""
+ },
+ {
+  "en": "Claude Code 1M context setting changed",
+  "zh-TW": "Claude Code 1M 上下文設定已變更"
+ },
+ {
+  "en": "Claude Code could not read this account's plan usage.",
+  "zh-TW": "Claude Code 無法讀取此帳號的方案用量。"
+ },
+ {
+  "en": "Claude Code memory",
+  "zh-TW": "Claude Code 記憶"
+ },
+ {
+  "en": "Claude Code permissions changed",
+  "zh-TW": "Claude Code 權限已變更"
+ },
+ {
+  "en": "Claude Code sandbox",
+  "zh-TW": "Claude Code 沙箱"
+ },
+ {
+  "en": "Claude Code subagent setting changed",
+  "zh-TW": "Claude Code 子代理程式設定已變更"
+ },
+ {
+  "en": "Claude Code writable folders changed",
+  "zh-TW": "Claude Code 可寫資料夾已變更"
+ },
+ {
+  "en": "Claude account",
+  "zh-TW": "Claude 帳號"
+ },
+ {
+  "en": "Claude in Chrome",
+  "zh-TW": ""
+ },
+ {
+  "en": "Closed agent",
+  "zh-TW": "已關閉代理程式"
+ },
+ {
+  "en": "Closing agent",
+  "zh-TW": "正在關閉代理程式"
+ },
+ {
+  "en": "Code expired, start again.",
+  "zh-TW": "代碼已過期，請重新開始。"
+ },
+ {
+  "en": "Codex",
+  "zh-TW": ""
+ },
+ {
+  "en": "Codex account",
+  "zh-TW": "Codex 帳號"
+ },
+ {
+  "en": "Codex account could not be saved. Start again.",
+  "zh-TW": "無法儲存 Codex 帳號，請重新開始。"
+ },
+ {
+  "en": "Codex authorization returned an invalid response. Start again.",
+  "zh-TW": "Codex 授權傳回了無效回應，請重新開始。"
+ },
+ {
+  "en": "Codex authorization was declined. Start again.",
+  "zh-TW": "Codex 授權被拒絕，請重新開始。"
+ },
+ {
+  "en": "Codex is authenticated with an API key, which has no subscription usage limits.",
+  "zh-TW": "Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額。"
+ },
+ {
+  "en": "Codex memory",
+  "zh-TW": "Codex 記憶"
+ },
+ {
+  "en": "Codex provider routing changed; conversation history was preserved.",
+  "zh-TW": "Codex 提供者路由已變更；對話歷史已保留。"
+ },
+ {
+  "en": "Codex token exchange returned an invalid response. Start again.",
+  "zh-TW": "Codex 權杖交換傳回了無效回應，請重新開始。"
+ },
+ {
+  "en": "Comma-separated \"owner/repo\" list to track in addition to repos discovered from BB projects.",
+  "zh-TW": "以逗號分隔的「owner/repo」清單，作為從 BB 專案中發現的存放庫之外的額外追蹤存放庫。"
+ },
+ {
+  "en": "Command descriptions",
+  "zh-TW": "命令描述"
+ },
+ {
+  "en": "Compacted context",
+  "zh-TW": "已壓縮上下文"
+ },
+ {
+  "en": "Compacting context",
+  "zh-TW": "正在壓縮上下文"
+ },
+ {
+  "en": "Concurrent workflow runs across the plugin (1-32).",
+  "zh-TW": "整個外掛中可同時進行的工作流程執行數（1–32）。"
+ },
+ {
+  "en": "Context compaction failed",
+  "zh-TW": "上下文壓縮失敗"
+ },
+ {
+  "en": "Context compaction interrupted",
+  "zh-TW": "上下文壓縮被中斷"
+ },
+ {
+  "en": "Context compaction skipped",
+  "zh-TW": "已略過上下文壓縮"
+ },
+ {
+  "en": "Create a personal directory without a project.",
+  "zh-TW": "建立一個不屬於任何專案的個人目錄。"
+ },
+ {
+  "en": "Create a sandbox in your Modal account.",
+  "zh-TW": "在你的 Modal 帳號中建立沙箱。"
+ },
+ {
+  "en": "Create an isolated Git worktree for your changes.",
+  "zh-TW": "為你的變更建立一個隔離的 Git 工作樹。"
+ },
+ {
+  "en": "Create and change BB plugins and SDK extensions.",
+  "zh-TW": "建立和修改 BB 外掛及 SDK 擴充功能。"
+ },
+ {
+  "en": "Create and improve BB skills.",
+  "zh-TW": "建立和改進 BB 技能。"
+ },
+ {
+  "en": "Created task",
+  "zh-TW": "已建立任務"
+ },
+ {
+  "en": "Creating task",
+  "zh-TW": "正在建立任務"
+ },
+ {
+  "en": "Custom agents",
+  "zh-TW": "自訂代理程式"
+ },
+ {
+  "en": "Days to retain completed workflow data (1-3650).",
+  "zh-TW": "已完成工作流程資料的保留天數（1–3650）。"
+ },
+ {
+  "en": "Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets.",
+  "zh-TW": "偵錯沙箱是臨時的：它們會執行已儲存的映像 30 分鐘，且不攜帶任何機器機密。"
+ },
+ {
+  "en": "Default BB project",
+  "zh-TW": "預設 BB 專案"
+ },
+ {
+  "en": "Default notifications",
+  "zh-TW": "預設通知"
+ },
+ {
+  "en": "Deleted file",
+  "zh-TW": "已刪除檔案"
+ },
+ {
+  "en": "Deleted files",
+  "zh-TW": "已刪除檔案"
+ },
+ {
+  "en": "Deleting file",
+  "zh-TW": "正在刪除檔案"
+ },
+ {
+  "en": "Deleting files",
+  "zh-TW": "正在刪除檔案"
+ },
+ {
+  "en": "Desktop notifications",
+  "zh-TW": "桌面通知"
+ },
+ {
+  "en": "Disable 1M context",
+  "zh-TW": "停用 1M 上下文"
+ },
+ {
+  "en": "Disable Workflow tool",
+  "zh-TW": "停用 Workflow 工具"
+ },
+ {
+  "en": "Disable provider subagents",
+  "zh-TW": "停用提供者子代理程式"
+ },
+ {
+  "en": "Disable the 1M-token context window for Claude Code threads. Applies on the next turn.",
+  "zh-TW": "為 Claude Code 對話停用 1M token 上下文視窗。從下一回合開始生效。"
+ },
+ {
+  "en": "Do not schedule a subscription-limit retry when its reset is farther away than this.",
+  "zh-TW": "如果訂閱限額的重設時間比這更遠，就不安排重試。"
+ },
+ {
+  "en": "Edited file",
+  "zh-TW": "已編輯檔案"
+ },
+ {
+  "en": "Edited files",
+  "zh-TW": "已編輯檔案"
+ },
+ {
+  "en": "Edited notebook",
+  "zh-TW": "已編輯筆記本"
+ },
+ {
+  "en": "Editing file",
+  "zh-TW": "正在編輯檔案"
+ },
+ {
+  "en": "Editing files",
+  "zh-TW": "正在編輯檔案"
+ },
+ {
+  "en": "Editing notebook",
+  "zh-TW": "正在編輯筆記本"
+ },
+ {
+  "en": "Enable bundled skills",
+  "zh-TW": "啟用內建技能"
+ },
+ {
+  "en": "Entered plan mode",
+  "zh-TW": "已進入計畫模式"
+ },
+ {
+  "en": "Entered worktree",
+  "zh-TW": "已進入工作樹"
+ },
+ {
+  "en": "Entering plan mode",
+  "zh-TW": "正在進入計畫模式"
+ },
+ {
+  "en": "Entering worktree",
+  "zh-TW": "正在進入工作樹"
+ },
+ {
+  "en": "Execution settings changed; the Claude session was rebuilt to apply them.",
+  "zh-TW": "執行設定已變更；已重建 Claude 工作階段以套用這些設定。"
+ },
+ {
+  "en": "Expo push relay URL",
+  "zh-TW": "Expo 推播中繼 URL"
+ },
+ {
+  "en": "Extra repositories",
+  "zh-TW": "額外存放庫"
+ },
+ {
+  "en": "Extra-high effort plus standing workflow orchestration.",
+  "zh-TW": "超高推理強度，外加常駐的工作流程編排。"
+ },
+ {
+  "en": "Fail a workflow after this total duration in milliseconds (60000-604800000).",
+  "zh-TW": "工作流程總時長超過此毫秒數即判為失敗（60000–604800000）。"
+ },
+ {
+  "en": "Fast",
+  "zh-TW": "快速"
+ },
+ {
+  "en": "Faster responses on supported Opus models at a higher cost per token.",
+  "zh-TW": "在受支援的 Opus 模型上更快回應，每 token 成本更高。"
+ },
+ {
+  "en": "Fetched",
+  "zh-TW": "已取得"
+ },
+ {
+  "en": "Fetched page",
+  "zh-TW": "已取得頁面"
+ },
+ {
+  "en": "Fetching",
+  "zh-TW": "正在取得"
+ },
+ {
+  "en": "Fetching page",
+  "zh-TW": "正在取得頁面"
+ },
+ {
+  "en": "Finding files",
+  "zh-TW": "正在尋找檔案"
+ },
+ {
+  "en": "For child threads you haven't set. A thread's level also limits its child threads.",
+  "zh-TW": "用於你未單獨設定的子對話。對話的層級也會限制其子對話。"
+ },
+ {
+  "en": "For threads you haven't set. Needs input only skips finished turns.",
+  "zh-TW": "用於你未單獨設定的對話。「僅在需要輸入時」會略過已完成的回合。"
+ },
+ {
+  "en": "Found files",
+  "zh-TW": "已找到檔案"
+ },
+ {
+  "en": "GitHub issues",
+  "zh-TW": "GitHub Issue"
+ },
+ {
+  "en": "GitHub pull requests",
+  "zh-TW": "GitHub Pull Request"
+ },
+ {
+  "en": "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn.",
+  "zh-TW": "為 Claude Code 提供 Artifact 工具，用於讀取、發布和編輯 claude.ai 產物。Claude 可能會在不詢問的情況下將私有頁面發布到 claude.ai。需要在主機上登入 claude.ai。從下一回合開始生效。"
+ },
+ {
+  "en": "Give agents extra instructions and context for tasks on this bb host.",
+  "zh-TW": "為此 bb 主機上的任務向代理程式提供額外的指令和上下文。"
+ },
+ {
+  "en": "Hibernate after idle (minutes)",
+  "zh-TW": "閒置後休眠（分鐘）"
+ },
+ {
+  "en": "Hide Claude Code's native Workflow tool for bb threads.",
+  "zh-TW": "為 bb 對話隱藏 Claude Code 原生的 Workflow 工具。"
+ },
+ {
+  "en": "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation.",
+  "zh-TW": "隱藏 Claude Code 原生的子代理程式工具，使代理程式透過 bb 進行委派。變更會在下一回合前重新啟動 Claude，並保留對話內容。"
+ },
+ {
+  "en": "How long a question card stays open waiting for your answer.",
+  "zh-TW": "問題卡片等待你回答時保持開啟的時長。"
+ },
+ {
+  "en": "Inspect and manage BB through the CLI.",
+  "zh-TW": "透過 CLI 檢查和管理 BB。"
+ },
+ {
+  "en": "Install Tailscale on this server's machine to reach bb over your tailnet",
+  "zh-TW": "在此伺服器所在的機器上安裝 Tailscale，即可透過 tailnet 連線到 bb"
+ },
+ {
+  "en": "Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs.",
+  "zh-TW": "在 bb 執行期間，「保持喚醒」會阻止每台所選的 macOS 或 Windows 主機進入閒置睡眠。"
+ },
+ {
+  "en": "Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in.",
+  "zh-TW": "在此 bb 登入你的 bb 帳號期間，保持可透過其 getbb.app 位址連線。關閉後帳號仍保持登入。"
+ },
+ {
+  "en": "Keep warm worktrees ready for new threads",
+  "zh-TW": "為新對話保持預熱工作樹就緒"
+ },
+ {
+  "en": "Launched subagent",
+  "zh-TW": "已啟動子代理程式"
+ },
+ {
+  "en": "Launching subagent",
+  "zh-TW": "正在啟動子代理程式"
+ },
+ {
+  "en": "Leaving worktree",
+  "zh-TW": "正在離開工作樹"
+ },
+ {
+  "en": "Left worktree",
+  "zh-TW": "已離開工作樹"
+ },
+ {
+  "en": "List a BB plugin on the public marketplace.",
+  "zh-TW": "在公開市集上架 BB 外掛。"
+ },
+ {
+  "en": "List the threads after this thread ID, the last one of the previous page",
+  "zh-TW": "列出此對話 ID（上一頁的最後一個）之後的對話"
+ },
+ {
+  "en": "List threads in cold storage, newest first",
+  "zh-TW": "列出冷儲存中的對話，最新的在前"
+ },
+ {
+  "en": "Listed agents",
+  "zh-TW": "已列出代理程式"
+ },
+ {
+  "en": "Listed directory",
+  "zh-TW": "已列出目錄"
+ },
+ {
+  "en": "Listed tasks",
+  "zh-TW": "已列出任務"
+ },
+ {
+  "en": "Listing agents",
+  "zh-TW": "正在列出代理程式"
+ },
+ {
+  "en": "Listing directory",
+  "zh-TW": "正在列出目錄"
+ },
+ {
+  "en": "Listing tasks",
+  "zh-TW": "正在列出任務"
+ },
+ {
+  "en": "Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread.",
+  "zh-TW": "列出 Agent Client Protocol 登錄庫中的代理程式，並將其作為提供者新增到 bb。新增的代理程式在承載對話的機器上透過 npx 或 uvx 執行。"
+ },
+ {
+  "en": "Loaded skill",
+  "zh-TW": "已載入技能"
+ },
+ {
+  "en": "Login session was not found. Start again.",
+  "zh-TW": "找不到登入工作階段，請重新開始。"
+ },
+ {
+  "en": "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout",
+  "zh-TW": "要設定其工作副本的機器，使用 `bb host list` 輸出的 ID；專案只有一個工作副本時可省略"
+ },
+ {
+  "en": "Make the selected BB guide skills available to agents.",
+  "zh-TW": "讓所選的 BB guide 技能對代理程式可用。"
+ },
+ {
+  "en": "Max effort plus automatic task delegation.",
+  "zh-TW": "最高推理強度，外加自動任務委派。"
+ },
+ {
+  "en": "Maximum UTF-8 size of a completion notification (1024-262144).",
+  "zh-TW": "完成通知的最大 UTF-8 大小（1024–262144）。"
+ },
+ {
+  "en": "Maximum active runs",
+  "zh-TW": "最大進行中執行數"
+ },
+ {
+  "en": "Maximum agent calls",
+  "zh-TW": "最大代理程式呼叫數"
+ },
+ {
+  "en": "Maximum automatic wait",
+  "zh-TW": "最長自動等待時間"
+ },
+ {
+  "en": "Maximum notification bytes",
+  "zh-TW": "通知最大位元組數"
+ },
+ {
+  "en": "Messaged agent",
+  "zh-TW": "已向代理程式傳送訊息"
+ },
+ {
+  "en": "Messaging agent",
+  "zh-TW": "正在向代理程式傳送訊息"
+ },
+ {
+  "en": "Method not allowed.",
+  "zh-TW": "不允許的方法。"
+ },
+ {
+  "en": "Mobile notifications",
+  "zh-TW": "行動裝置通知"
+ },
+ {
+  "en": "Modal app name",
+  "zh-TW": "Modal 應用程式名稱"
+ },
+ {
+  "en": "Modal token id",
+  "zh-TW": "Modal 權杖 ID"
+ },
+ {
+  "en": "Modal token secret",
+  "zh-TW": "Modal 權杖密碼"
+ },
+ {
+  "en": "Monitored",
+  "zh-TW": "已監控"
+ },
+ {
+  "en": "Monitoring",
+  "zh-TW": "正在監控"
+ },
+ {
+  "en": "Monthly",
+  "zh-TW": "每月"
+ },
+ {
+  "en": "Move an archived thread to cold storage: write it to a file and remove it from bb's database",
+  "zh-TW": "將已封存的對話移入冷儲存：寫入檔案並從 bb 的資料庫中移除"
+ },
+ {
+  "en": "Moved file",
+  "zh-TW": "已移動檔案"
+ },
+ {
+  "en": "Moving file",
+  "zh-TW": "正在移動檔案"
+ },
+ {
+  "en": "Notify the device you're using first",
+  "zh-TW": "優先通知你正在使用的裝置"
+ },
+ {
+  "en": "Only this project ID",
+  "zh-TW": "僅限此專案 ID"
+ },
+ {
+  "en": "Only threads whose title contains this text",
+  "zh-TW": "僅限標題包含此文字的對話"
+ },
+ {
+  "en": "Other",
+  "zh-TW": "其他"
+ },
+ {
+  "en": "Outside of sandbox",
+  "zh-TW": "在沙箱之外"
+ },
+ {
+  "en": "Pay as you go",
+  "zh-TW": "依用量付費"
+ },
+ {
+  "en": "Per-run agent concurrency",
+  "zh-TW": "每次執行的代理程式並行數"
+ },
+ {
+  "en": "Permanently delete a thread in cold storage",
+  "zh-TW": "永久刪除冷儲存中的對話"
+ },
+ {
+  "en": "Plan usage",
+  "zh-TW": "方案用量"
+ },
+ {
+  "en": "Plugin authoring skill",
+  "zh-TW": "外掛編寫技能"
+ },
+ {
+  "en": "Plugin publishing skill",
+  "zh-TW": "外掛發布技能"
+ },
+ {
+  "en": "Presented plan",
+  "zh-TW": "已提交計畫"
+ },
+ {
+  "en": "Presenting plan",
+  "zh-TW": "正在提交計畫"
+ },
+ {
+  "en": "Prevent Codex from starting native subagents so agents use bb for delegation.",
+  "zh-TW": "阻止 Codex 啟動內建的子代理程式，讓代理程式透過 bb 委派任務。"
+ },
+ {
+  "en": "Project id, as `bb project list` prints it",
+  "zh-TW": "專案 ID，與 `bb project list` 輸出的一致"
+ },
+ {
+  "en": "Provider error",
+  "zh-TW": "提供者錯誤"
+ },
+ {
+  "en": "Provider overloaded",
+  "zh-TW": "提供者過載"
+ },
+ {
+  "en": "Provider unavailable",
+  "zh-TW": "提供者無法使用"
+ },
+ {
+  "en": "Proxied",
+  "zh-TW": "已透過 Proxy"
+ },
+ {
+  "en": "Question timeout",
+  "zh-TW": "問題逾時"
+ },
+ {
+  "en": "Ran JavaScript",
+  "zh-TW": "已執行 JavaScript"
+ },
+ {
+  "en": "Ran command",
+  "zh-TW": "已執行命令"
+ },
+ {
+  "en": "Ran skill",
+  "zh-TW": "已執行技能"
+ },
+ {
+  "en": "Rate limited",
+  "zh-TW": "已觸發速率限制"
+ },
+ {
+  "en": "Read file",
+  "zh-TW": "已讀取檔案"
+ },
+ {
+  "en": "Read shell output",
+  "zh-TW": "已讀取 shell 輸出"
+ },
+ {
+  "en": "Read task",
+  "zh-TW": "已讀取任務"
+ },
+ {
+  "en": "Read task output",
+  "zh-TW": "已讀取任務輸出"
+ },
+ {
+  "en": "Read todos",
+  "zh-TW": "已讀取待辦事項"
+ },
+ {
+  "en": "Reading file",
+  "zh-TW": "正在讀取檔案"
+ },
+ {
+  "en": "Reading shell output",
+  "zh-TW": "正在讀取 shell 輸出"
+ },
+ {
+  "en": "Reading task",
+  "zh-TW": "正在讀取任務"
+ },
+ {
+  "en": "Reading task output",
+  "zh-TW": "正在讀取任務輸出"
+ },
+ {
+  "en": "Reading todos",
+  "zh-TW": "正在讀取待辦事項"
+ },
+ {
+  "en": "Remote access",
+  "zh-TW": "遠端存取"
+ },
+ {
+  "en": "Remove the Tailscale Serve mapping bb created",
+  "zh-TW": "移除 bb 建立的 Tailscale Serve 對應"
+ },
+ {
+  "en": "Requested macOS permissions",
+  "zh-TW": "已請求 macOS 權限"
+ },
+ {
+  "en": "Requesting macOS permissions",
+  "zh-TW": "正在請求 macOS 權限"
+ },
+ {
+  "en": "Reset JavaScript session",
+  "zh-TW": "已重設 JavaScript 工作階段"
+ },
+ {
+  "en": "Resetting JavaScript session",
+  "zh-TW": "正在重設 JavaScript 工作階段"
+ },
+ {
+  "en": "Responded",
+  "zh-TW": "已回覆"
+ },
+ {
+  "en": "Responding",
+  "zh-TW": "正在回覆"
+ },
+ {
+  "en": "Resumed agent",
+  "zh-TW": "已繼續代理程式"
+ },
+ {
+  "en": "Resuming agent",
+  "zh-TW": "正在繼續代理程式"
+ },
+ {
+  "en": "Retention (days)",
+  "zh-TW": "保留期（天）"
+ },
+ {
+  "en": "Retention days",
+  "zh-TW": "保留天數"
+ },
+ {
+  "en": "Returned structured output",
+  "zh-TW": "已傳回結構化輸出"
+ },
+ {
+  "en": "Returned structured result",
+  "zh-TW": "已傳回結構化結果"
+ },
+ {
+  "en": "Returning structured output",
+  "zh-TW": "正在傳回結構化輸出"
+ },
+ {
+  "en": "Returning structured result",
+  "zh-TW": "正在傳回結構化結果"
+ },
+ {
+  "en": "Routed through the Account Pooler hub",
+  "zh-TW": "透過 Account Pooler 中心路由"
+ },
+ {
+  "en": "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead.",
+  "zh-TW": "在「接受編輯」和「替我核准」模式下，在 Claude Code 的沙箱中執行 Bash 命令。關閉後將改用 Claude Code 自身的命令核准和沙箱設定。"
+ },
+ {
+  "en": "Running JavaScript",
+  "zh-TW": "正在執行 JavaScript"
+ },
+ {
+  "en": "Running agent",
+  "zh-TW": "代理程式執行中"
+ },
+ {
+  "en": "Running background agent",
+  "zh-TW": "正在執行背景代理程式"
+ },
+ {
+  "en": "Running background command",
+  "zh-TW": "正在執行背景命令"
+ },
+ {
+  "en": "Running command",
+  "zh-TW": "正在執行命令"
+ },
+ {
+  "en": "Running skill",
+  "zh-TW": "正在執行技能"
+ },
+ {
+  "en": "Running subagent",
+  "zh-TW": "正在執行子代理程式"
+ },
+ {
+  "en": "Running tool",
+  "zh-TW": "正在執行工具"
+ },
+ {
+  "en": "Running workflow",
+  "zh-TW": "正在執行工作流程"
+ },
+ {
+  "en": "Runs git on the environment's machine. Mark files Viewed the way the Diff tab does.",
+  "zh-TW": "在環境所在的機器上執行 git。像「差異」分頁那樣將檔案標記為已檢視。"
+ },
+ {
+  "en": "Scheduled wake-up",
+  "zh-TW": "已排程喚醒"
+ },
+ {
+  "en": "Scheduling wake-up",
+  "zh-TW": "正在排程喚醒"
+ },
+ {
+  "en": "Searched files",
+  "zh-TW": "已搜尋檔案"
+ },
+ {
+  "en": "Searched the web",
+  "zh-TW": "已搜尋網頁"
+ },
+ {
+  "en": "Searched tools",
+  "zh-TW": "已搜尋工具"
+ },
+ {
+  "en": "Searching files",
+  "zh-TW": "正在搜尋檔案"
+ },
+ {
+  "en": "Searching the web",
+  "zh-TW": "正在搜尋網頁"
+ },
+ {
+  "en": "Searching tools",
+  "zh-TW": "正在搜尋工具"
+ },
+ {
+  "en": "Send BB introduction",
+  "zh-TW": "傳送 BB 介紹"
+ },
+ {
+  "en": "Send push messages to your registered phones and tablets.",
+  "zh-TW": "向你已註冊的手機和平板電腦傳送推播訊息。"
+ },
+ {
+  "en": "Set how many warm worktrees a project keeps",
+  "zh-TW": "設定專案保留多少個預熱工作樹"
+ },
+ {
+  "en": "Set the count for one machine's checkout only, as `bb host list` prints its id",
+  "zh-TW": "僅為某台機器的工作副本設定數量，使用 `bb host list` 輸出的 ID"
+ },
+ {
+  "en": "Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup",
+  "zh-TW": "在「設定 → Tailscale」中為 bb 設定 Tailscale Serve，或執行 bb tailscale setup"
+ },
+ {
+  "en": "Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken)",
+  "zh-TW": "為此 bb 設定 Tailscale Serve（連接埠 443；若 443 被佔用則使用 bb 自己的連接埠）"
+ },
+ {
+  "en": "Set which project folders get worktrees in a machine's warm worktrees",
+  "zh-TW": "設定在機器的預熱工作樹中哪些專案資料夾會獲得工作樹"
+ },
+ {
+  "en": "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn.",
+  "zh-TW": "在「完整存取」中顯示 Claude Code 自身的核准提示：permissions.ask 規則、回答 ask 的 PreToolUse hook，以及 Claude Code 內建的安全檢查。關閉則核准所有請求，無人值守的對話永遠不會等待。從下一回合開始生效。"
+ },
+ {
+  "en": "Show Commit button",
+  "zh-TW": "顯示「提交」按鈕"
+ },
+ {
+  "en": "Show Commit in the thread header and actions menu.",
+  "zh-TW": "在對話標題列和操作選單中顯示「提交」。"
+ },
+ {
+  "en": "Show Git changes above the composer",
+  "zh-TW": "在輸入框上方顯示 Git 變更"
+ },
+ {
+  "en": "Show changed files and the merge base above the composer.",
+  "zh-TW": "在輸入框上方顯示已變更的檔案和合併基底。"
+ },
+ {
+  "en": "Show projects that keep warm worktrees",
+  "zh-TW": "顯示保留預熱工作樹的專案"
+ },
+ {
+  "en": "Show pull request above the composer",
+  "zh-TW": "在輸入框上方顯示 Pull Request"
+ },
+ {
+  "en": "Show system notifications while bb is open in a browser. Each browser needs notification permission.",
+  "zh-TW": "在瀏覽器中開啟 bb 時顯示系統通知。每個瀏覽器都需要通知權限。"
+ },
+ {
+  "en": "Show system notifications while the bb desktop app is running.",
+  "zh-TW": "在 bb 桌面應用程式執行時顯示系統通知。"
+ },
+ {
+  "en": "Show the pull request's status, Mark ready and merge above the composer.",
+  "zh-TW": "在輸入框上方顯示 Pull Request 的狀態、「標記為就緒」和合併操作。"
+ },
+ {
+  "en": "Show whether Tailscale Serve reaches this bb, and its address",
+  "zh-TW": "顯示 Tailscale Serve 是否能連線到此 bb 及其位址"
+ },
+ {
+  "en": "Skill creator skill",
+  "zh-TW": "技能建立器技能"
+ },
+ {
+  "en": "Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.",
+  "zh-TW": "沙箱閒置達到此時長後建立快照並停止。設為 0 則持續執行，直到達到 Modal 的 24 小時沙箱上限。"
+ },
+ {
+  "en": "Spawned agent",
+  "zh-TW": "已建立代理程式"
+ },
+ {
+  "en": "Spawning agent",
+  "zh-TW": "正在建立代理程式"
+ },
+ {
+  "en": "Spend control",
+  "zh-TW": "支出控制"
+ },
+ {
+  "en": "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host.",
+  "zh-TW": "啟動 Claude Code 時附帶 Claude in Chrome 瀏覽器工具。需要在主機上安裝 Chrome 擴充功能並登入 claude.ai。"
+ },
+ {
+  "en": "Started background command",
+  "zh-TW": "已啟動背景命令"
+ },
+ {
+  "en": "Started workflow",
+  "zh-TW": "已啟動工作流程"
+ },
+ {
+  "en": "Starting background command",
+  "zh-TW": "正在啟動背景命令"
+ },
+ {
+  "en": "Starting workflow",
+  "zh-TW": "正在啟動工作流程"
+ },
+ {
+  "en": "Stopped shell",
+  "zh-TW": "已停止 shell"
+ },
+ {
+  "en": "Stopped task",
+  "zh-TW": "已停止任務"
+ },
+ {
+  "en": "Stopping shell",
+  "zh-TW": "正在停止 shell"
+ },
+ {
+  "en": "Stopping task",
+  "zh-TW": "正在停止任務"
+ },
+ {
+  "en": "Subagent finished",
+  "zh-TW": "子代理程式已完成"
+ },
+ {
+  "en": "Switched mode",
+  "zh-TW": "已切換模式"
+ },
+ {
+  "en": "Switching mode",
+  "zh-TW": "正在切換模式"
+ },
+ {
+  "en": "Tell agents about remote access",
+  "zh-TW": "向代理程式介紹遠端存取"
+ },
+ {
+  "en": "Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions.",
+  "zh-TW": "向代理程式介紹 BB CLI、對話和可點選連結。適用於新的代理程式工作階段。"
+ },
+ {
+  "en": "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "zh-TW": "ACP 代理程式在還原工作階段期間結束；工作階段已在繼續之前還原。"
+ },
+ {
+  "en": "The Expo push relay endpoint used for mobile delivery.",
+  "zh-TW": "用於行動裝置推播的 Expo 推播中繼端點。"
+ },
+ {
+  "en": "The Modal app the sandboxes are created in.",
+  "zh-TW": "用於建立沙箱的 Modal 應用程式。"
+ },
+ {
+  "en": "The app name must not be blank.",
+  "zh-TW": "應用程式名稱不能是空的。"
+ },
+ {
+  "en": "The current Account Pooler account is temporarily rate limited.",
+  "zh-TW": "目前的 Account Pooler 帳號暫時受到速率限制。"
+ },
+ {
+  "en": "The previous token keeps working for ten minutes. Tokens are never printed.",
+  "zh-TW": "之前的權杖在十分鐘內仍然有效。權杖永遠不會被輸出。"
+ },
+ {
+  "en": "The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced.",
+  "zh-TW": "專案在某台機器上的預熱工作樹還會為該機器上列出的每個專案資料夾建立一個已完成設定的工作樹，並且只會交給恰好分支這些資料夾的新對話。資料夾依機器設定，因為每台機器的工作副本都有自己的資料夾路徑。不列出任何資料夾即可停止分支資料夾。用其他資料夾建立的成員會被取代。"
+ },
+ {
+  "en": "The removed workspace had no branch checked out, so there is no branch to restore it on.",
+  "zh-TW": "被移除的工作區沒有簽出任何分支，因此沒有可用於還原的分支。"
+ },
+ {
+  "en": "The removed worktree had no branch checked out, so there is no branch to restore it on.",
+  "zh-TW": "被移除的工作樹沒有簽出任何分支，因此沒有可用於還原的分支。"
+ },
+ {
+  "en": "The text is appended to the instructions bb already gives every agent on this host.",
+  "zh-TW": "這段文字會追加到 bb 已為此主機上每個代理程式提供的指令之後。"
+ },
+ {
+  "en": "The token id half of a Modal API token (modal token new writes one to ~/.modal.toml).",
+  "zh-TW": "Modal API 權杖中的權杖 ID 部分（modal token new 會將其寫入 ~/.modal.toml）。"
+ },
+ {
+  "en": "The token secret half of the same Modal API token.",
+  "zh-TW": "同一 Modal API 權杖中的權杖密碼部分。"
+ },
+ {
+  "en": "Thinking",
+  "zh-TW": "思考中"
+ },
+ {
+  "en": "This file is not text",
+  "zh-TW": "此檔案不是文字檔"
+ },
+ {
+  "en": "This form uses fields or constraints BB cannot display.",
+  "zh-TW": "此表單使用了 BB 無法顯示的欄位或限制條件。"
+ },
+ {
+  "en": "This link is not a valid HTTP or HTTPS URL, or its request identifier is missing.",
+  "zh-TW": "此連結不是有效的 HTTP 或 HTTPS URL，或缺少其請求識別碼。"
+ },
+ {
+  "en": "This side of the file is not available",
+  "zh-TW": "檔案的這一側無法使用"
+ },
+ {
+  "en": "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles.",
+  "zh-TW": "以 Claude 對命令的簡短描述（而非命令本身）作為 Bash 命令那一列的標題。核准提示仍會顯示命令。從每個對話的下一則訊息開始生效；現有的列保留其標題。"
+ },
+ {
+  "en": "Total run timeout",
+  "zh-TW": "執行總逾時"
+ },
+ {
+  "en": "Total run timeout (milliseconds)",
+  "zh-TW": "執行總逾時（毫秒）"
+ },
+ {
+  "en": "Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting.",
+  "zh-TW": "追蹤的存放庫來自已關聯專案的 GitHub 遠端以及 extraRepos 設定。"
+ },
+ {
+  "en": "Ultrafast",
+  "zh-TW": ""
+ },
+ {
+  "en": "Updated task",
+  "zh-TW": "已更新任務"
+ },
+ {
+  "en": "Updated todos",
+  "zh-TW": "已更新待辦事項"
+ },
+ {
+  "en": "Updating task",
+  "zh-TW": "正在更新任務"
+ },
+ {
+  "en": "Updating todos",
+  "zh-TW": "正在更新待辦事項"
+ },
+ {
+  "en": "Usage could not be collected.",
+  "zh-TW": "無法收集用量。"
+ },
+ {
+  "en": "Use a private getbb.app address.",
+  "zh-TW": "使用私有的 getbb.app 位址。"
+ },
+ {
+  "en": "Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.",
+  "zh-TW": "使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。"
+ },
+ {
+  "en": "Waited for agents",
+  "zh-TW": "已等待代理程式"
+ },
+ {
+  "en": "Waiting for agents",
+  "zh-TW": "正在等待代理程式"
+ },
+ {
+  "en": "Web notifications",
+  "zh-TW": "網頁通知"
+ },
+ {
+  "en": "Weekly",
+  "zh-TW": "每週"
+ },
+ {
+  "en": "Weekly limit",
+  "zh-TW": "每週限額"
+ },
+ {
+  "en": "When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.",
+  "zh-TW": "遠端使用 BB 時，告訴代理程式透過 Connect 共用伺服器。適用於新的代理程式工作階段。"
+ },
+ {
+  "en": "Where agent threads spawn for repos that are not attached to a BB project.",
+  "zh-TW": "對於未關聯到 BB 專案的存放庫，代理程式對話在何處啟動。"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly.",
+  "zh-TW": "啟用此外掛後，bb 會提供一個 Model Context Protocol 端點。遠端應用程式透過你的 bb 帳號登入，並透過你的 bb connect 位址連線到它；此機器上的應用程式可以直接使用本機位址。"
+ },
+ {
+  "en": "While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread.",
+  "zh-TW": "當你在手機、瀏覽器或桌面應用程式中使用 bb 時，該類裝置會立即收到通知，其他裝置在 90 秒後收到，且僅在對話仍未讀時才會通知。"
+ },
+ {
+  "en": "Work in a project checkout on this machine.",
+  "zh-TW": "在此機器上的專案工作副本中工作。"
+ },
+ {
+  "en": "Workflow finished",
+  "zh-TW": "工作流程已完成"
+ },
+ {
+  "en": "Writing file",
+  "zh-TW": "正在寫入檔案"
+ },
+ {
+  "en": "Writing files",
+  "zh-TW": "正在寫入檔案"
+ },
+ {
+  "en": "Writing plan",
+  "zh-TW": "正在編寫計畫"
+ },
+ {
+  "en": "Wrote file",
+  "zh-TW": "已寫入檔案"
+ },
+ {
+  "en": "Wrote files",
+  "zh-TW": "已寫入檔案"
+ },
+ {
+  "en": "Wrote plan",
+  "zh-TW": "已編寫計畫"
+ },
+ {
+  "en": "bb cloud writes thread titles and commit messages and transcribes voice input for signed-in bb accounts. It is on by default; turn it off with `bb ai off`. Choose which tasks use it with `bb settings ai-services set`.",
+  "zh-TW": "bb cloud 為已登入的 bb 帳號撰寫對話標題和提交訊息，並轉錄語音輸入。它預設開啟；可透過 `bb ai off` 關閉。使用 `bb settings ai-services set` 選擇哪些任務使用它。"
+ },
+ {
+  "en": "bb notifications are working",
+  "zh-TW": "bb 通知運作正常"
+ },
+ {
+  "en": "grok usage printed an unexpected answer.",
+  "zh-TW": "grok usage 輸出了非預期的結果。"
+ },
+ {
+  "en": "only the connect plugin can read the server credential",
+  "zh-TW": ""
+ },
+ {
+  "en": "the interaction failed",
+  "zh-TW": ""
+ },
+ {
+  "en": "the worktree has no commit",
+  "zh-TW": ""
+ },
+ {
+  "en": "Agent Annotations",
+  "zh-TW": "代理程式註解"
+ },
+ {
+  "en": "Browser Automation",
+  "zh-TW": "瀏覽器自動化"
+ },
+ {
+  "en": "GitHub PR Status",
+  "zh-TW": "GitHub PR 狀態"
+ },
+ {
+  "en": "GitHub pull request status and actions for each environment's branch",
+  "zh-TW": "每個環境分支的 GitHub Pull Request 狀態和操作"
+ },
+ {
+  "en": "Modal Sandbox [Experimental]",
+  "zh-TW": "Modal Sandbox [實驗性]"
+ },
+ {
+  "en": "PDF preview",
+  "zh-TW": "PDF 預覽"
+ },
+ {
+  "en": "Plugin API Tester",
+  "zh-TW": "外掛 API 測試器"
+ },
+ {
+  "en": "Theme Preview",
+  "zh-TW": "主題預覽"
+ },
+ {
+  "en": "Disable Keep Awake",
+  "zh-TW": "停用「保持喚醒」"
+ },
+ {
+  "en": "Enable Keep Awake",
+  "zh-TW": "啟用「保持喚醒」"
+ },
+ {
+  "en": "Show or replace the Keep Awake host selection",
+  "zh-TW": "顯示或取代「保持喚醒」的主機選擇"
+ },
+ {
+  "en": "Show whether Keep Awake is enabled and which hosts it uses",
+  "zh-TW": "顯示「保持喚醒」是否已啟用及其使用哪些主機"
+ },
+ {
+  "en": "Even with main",
+  "zh-TW": "與 main 一致"
+ },
+ {
+  "en": "Provisioned thread",
+  "zh-TW": "已佈建的對話"
+ }
+]

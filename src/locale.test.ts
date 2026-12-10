@@ -83,6 +83,27 @@ describe("resolveLocale", () => {
     expect(resolveLocale("auto", ["kok", "de"], all)).toBe("de");
   });
 
+  it("serves Traditional Chinese to Traditional tags only, and Simplified to the rest", () => {
+    const all: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR", "ko", "zh-TW"];
+    for (const tag of ["zh-TW", "zh_TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW", "zh-Hant-HK", "zh-Hant-CN", "ZH-tw", "zh-TW-u-nu-hanidec"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("zh-TW");
+    }
+    for (const tag of ["zh", "zh-CN", "zh-SG", "zh-MY", "zh-Hans", "zh-Hans-TW", "zh-Hans-HK", "zh-CN-u-nu-hanidec"]) {
+      expect(resolveLocale("auto", [tag], all), tag).toBe("zh-CN");
+    }
+    // A region that says nothing about the script, or another script, gets neither.
+    for (const tag of ["zh-US", "zh-Latn", "zh-Latn-TW"]) {
+      expect(resolveLocale("auto", [tag, "de"], all), tag).toBe("de");
+    }
+    expect(resolveLocale("auto", ["zh-TW", "zh-CN"], all)).toBe("zh-TW");
+    expect(resolveLocale("auto", ["zh-CN", "zh-TW"], all)).toBe("zh-CN");
+    expect(resolveLocale("auto", ["en-US", "zh-TW"], all)).toBeNull();
+    // Without the Traditional dictionary a Traditional tag never falls back to Simplified.
+    const simplifiedOnly = all.filter((code) => code !== "zh-TW");
+    expect(resolveLocale("auto", ["zh-HK", "zh"], simplifiedOnly)).toBe("zh-CN");
+    expect(resolveLocale("auto", ["zh-HK", "en"], simplifiedOnly)).toBeNull();
+  });
+
   it("keeps English when English comes first", () => {
     expect(resolveLocale("auto", ["en-GB", "ru"], BOTH)).toBeNull();
   });

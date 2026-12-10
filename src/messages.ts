@@ -857,6 +857,85 @@ const ko: Messages = {
   problemDuplicate: (locale, key) => `${locale} → “${key}”: 두 번 나옵니다.`,
 };
 
+/**
+ * Traditional Chinese (Taiwan): the vocabulary of dict/zh-TW/GLOSSARY.md,
+ * full-width marks, corner brackets 「」 for quotes, and the same half-width
+ * space between Han and Latin text as Simplified Chinese (`zhGap`).
+ */
+const zhTW: Messages = {
+  languageWord: "語言",
+  languageLabel: "介面語言",
+  auto: "自動",
+  off: "English（原文）",
+  autoResolvesTo: (language) => `自動：瀏覽器語言為${zhGap(language)}。`,
+  autoFallsBack: "自動：瀏覽器語言尚無字典，因此 bb 維持英文。",
+  dictionarySize: (count) => `字典共 ${pluralize("zh-TW", count, { other: "個字串" })}`,
+  translatedNow: (labels, hints) =>
+    `目前已翻譯 ${pluralize("zh-TW", labels, { other: "個標籤" })}和 ` +
+    `${pluralize("zh-TW", hints, { other: "則提示" })}`,
+  colon: "：",
+  comma: "，",
+  codeGap: "",
+  scopeNote: "只翻譯 bb 本身的介面文字。訊息、程式碼、差異和輸入框不會被變更。",
+  languageSet: (language) => `介面語言：${language}`,
+  translationOff: "介面為英文",
+  missingButton: "未翻譯的字串",
+  clearButton: "清除",
+  cleared: (count) => `已清除 ${pluralize("zh-TW", count, { other: "個字串" })}`,
+  collectLabel: "收集未翻譯的字串",
+  collectingOff: "開啟後照常使用 bb，字典中沒有的標籤會顯示在這裡。也可以在終端機中執行：",
+  collectFailed: (error) => `無法變更設定：${error}`,
+  nothingCollected: "尚未收集到任何內容。",
+  missingSummary: (shown, total) =>
+    shown < total
+      ? `共 ${total} 個字串，顯示最常見的 ${shown} 個`
+      : `共 ${total} 個字串，最常見的在前`,
+  copyJson: "複製為 JSON",
+  copied: (count) => `已將 ${count} 個字串複製為 JSON`,
+  copyFailed: "無法複製到剪貼簿",
+  loadFailed: "無法讀取已收集的字串：外掛伺服器沒有回應",
+  clearFailed: "未清除：外掛伺服器沒有回應",
+  reportIssue: "在 GitHub 上回報",
+  reportPartial: (count) => `GitHub 連結只能容納最常見的 ${count} 個，其餘請貼上複製的 JSON。`,
+  version: (version) => `版本 ${version}`,
+  separator: " · ",
+  updateAvailable: (version) => `可更新至 ${version}`,
+  updateOutsideRange: (version) => `${version} 已發布，超出版本範圍`,
+  updateButton: "更新",
+  updating: "正在更新…",
+  updateFailed: (error) => `更新失敗：${error}`,
+  // No space after a full-width stop.
+  updateRolledBack: (detail) => `更新已復原，原版本繼續執行。${detail ?? ""}`,
+  updatesLink: "設定 → 更新",
+  confirmUpdate: (version) => `要更新至 ${version} 嗎？`,
+  notNow: "稍後再說",
+  updateLost: "bb 未傳回更新狀態，更新可能仍在進行。請重新開啟此頁面查看結果。",
+  ownLabel: "自訂翻譯",
+  ownHint:
+    "依語言代碼整理的 JSON：英文文字 → 你的譯文。你的項目優先於字典；譯文與英文文字相同時，該標籤維持英文。立即生效。",
+  ownSave: "儲存",
+  ownSaved: "自訂翻譯已儲存",
+  ownInUse: (count, language) =>
+    `已生效（${language}）：${pluralize("zh-TW", count, { other: "個項目" })}`,
+  ownWaiting: (codes) => `${codes} 尚無字典，這些項目會在字典推出後生效。`,
+  ownStoredIgnored: "已儲存的翻譯有錯誤，修正前不會生效。",
+  ownSaveFailed: (error) => `未儲存：${error}`,
+  ownConflict: "已儲存的翻譯已在其他地方被修改。再次儲存會以你的內容取代它們，或按一下「捨棄」查看它們。",
+  ownDiscard: "捨棄",
+  ownSettingDescription:
+    '依語言代碼整理的 JSON：英文文字 → 你的譯文，例如 {"zh-TW": {"Settings": "偏好設定"}}。你的項目優先於字典；譯文與英文文字相同時，該標籤維持英文。在設定的「語言 · Language」區段中編輯更方便。',
+  problemSyntax: (detail) => `不是有效的 JSON：${detail}`,
+  problemTooLong: (max) => `太長：最多 ${max} 個字元。`,
+  problemShape: (locale) =>
+    locale === undefined
+      ? `應為物件，例如 {"zh-TW": {"Settings": "設定"}}。`
+      : `${locale}：應為由 "英文文字": "譯文" 組成的物件。`,
+  problemLocale: (code) => `「${code}」不是語言代碼（例如 ru、de、zh-TW）。`,
+  problemKey: (locale) => `${locale}：英文文字是空的。`,
+  problemValue: (locale, key) => `${locale} → 「${key}」：譯文必須是非空白的文字。`,
+  problemDuplicate: (locale, key) => `${locale} → 「${key}」出現了兩次。`,
+};
+
 const CATALOG: Readonly<Record<UiLocale, Messages>> = {
   en,
   ru,
@@ -867,6 +946,7 @@ const CATALOG: Readonly<Record<UiLocale, Messages>> = {
   es,
   "pt-BR": ptBR,
   ko,
+  "zh-TW": zhTW,
 };
 
 export function messagesFor(locale: Locale | null): Messages {

@@ -23,6 +23,7 @@ you type are never touched.
 | Español | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 | Português (Brasil) | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
 | 한국어 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
+| 繁體中文 | ~3900 strings (bb 0.51.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -61,7 +62,8 @@ Nothing else to set up. By default the language follows your browser
 **Language** (in Russian «Язык · Language», in German „Sprache · Language“,
 in Chinese “语言 · Language”, in Japanese “言語 · Language”, in Ukrainian
 «Мова · Language», in Spanish «Idioma · Language», in Brazilian Portuguese
-“Idioma · Language”, in Korean “언어 · Language”):
+“Idioma · Language”, in Korean “언어 · Language”, in Traditional Chinese
+「語言 · Language」):
 Automatic, one of the languages, or English (original). The switch happens in place,
 without reloading the window, and is remembered per browser.
 
@@ -368,7 +370,8 @@ A native speaker reviews a language from its review sheet in
 [Deutsch](l10n/de/README.md), [简体中文](l10n/zh-CN/README.md),
 [日本語](l10n/ja/README.md), [Українська](l10n/uk/README.md),
 [Español](l10n/es/README.md),
-[Português (Brasil)](l10n/pt-BR/README.md), [한국어](l10n/ko/README.md)): every string
+[Português (Brasil)](l10n/pt-BR/README.md), [한국어](l10n/ko/README.md),
+[繁體中文](l10n/zh-TW/README.md)): every string
 of the dictionary next to its English original, where bb shows it and the
 dictionary file it comes from, strings kept in English marked as such, the
 templates with their plural forms, and the context-dependent translations
@@ -379,7 +382,8 @@ language's native review issue (Simplified Chinese:
 [#82](https://github.com/arzner/bb-plugin-i18n/issues/82), Spanish:
 [#87](https://github.com/arzner/bb-plugin-i18n/issues/87), Brazilian Portuguese:
 [#93](https://github.com/arzner/bb-plugin-i18n/issues/93), Korean:
-[#98](https://github.com/arzner/bb-plugin-i18n/issues/98)) or a new issue.
+[#98](https://github.com/arzner/bb-plugin-i18n/issues/98), Traditional Chinese:
+[#102](https://github.com/arzner/bb-plugin-i18n/issues/102)) or a new issue.
 
 `npm run dict` writes the sheets of every language in `dict/` (generator:
 `scripts/review-sheet.mjs`); they are committed like `src/dictionaries/`, and
@@ -413,9 +417,10 @@ item is done in that pull request unless it says otherwise.
 3. **Code.**
    - `src/locale.ts`: the code in `ALL_LOCALES` and its native name in
      `NATIVE_NAMES`. A code with a region serves only the browser tags that
-     `SERVED_TAGS` lists for it: `zh-CN` serves `zh`, `zh-CN`, `zh-SG` and
-     `zh-Hans`, not Traditional Chinese. A new regional code needs its own
-     rule there.
+     `SERVED_TAGS` lists for it: `zh-CN` serves `zh`, `zh-CN`, `zh-SG`,
+     `zh-MY` and `zh-Hans`; `zh-TW` serves `zh-TW`, `zh-HK`, `zh-MO` and
+     `zh-Hant`. A Traditional tag never falls back to Simplified, nor the
+     reverse. A new regional code needs its own rule there.
    - `src/messages.ts`: a message catalog. Its `languageWord` (the word for
      "Language") also titles the settings section, as "<word> · Language".
    - Tests: the language's entries in the per-language tables of

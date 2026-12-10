@@ -13,7 +13,7 @@ import { DICTIONARY_SIZES, type DictionaryLocale } from "./dictionaries/index.js
 export type Locale = DictionaryLocale;
 
 /** Every language with a dictionary directory, in the order the UI lists them. */
-const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR", "ko"];
+const ALL_LOCALES: readonly Locale[] = ["ru", "de", "zh-CN", "ja", "uk", "es", "pt-BR", "ko", "zh-TW"];
 
 /**
  * Languages offered to the user: only those whose dictionary has strings. A
@@ -38,6 +38,7 @@ export const NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   es: "Español",
   "pt-BR": "Português (Brasil)",
   ko: "한국어",
+  "zh-TW": "繁體中文",
 };
 
 export function isLocale(value: unknown): value is Locale {
@@ -55,17 +56,20 @@ function primarySubtag(tag: string): string {
 
 /** Regions whose Chinese is written in Simplified characters. */
 const SIMPLIFIED_REGIONS = new Set(["cn", "sg", "my"]);
+/** Regions whose Chinese is written in Traditional characters. */
+const TRADITIONAL_REGIONS = new Set(["tw", "hk", "mo"]);
 
 /**
- * Whether a browser tag asks for Simplified Chinese. An explicit script wins
- * (`zh-Hans-HK` yes, `zh-Hant-CN` no); without one the region decides:
- * mainland China, Singapore and Malaysia write Simplified, `zh-TW`, `zh-HK`
- * and `zh-MO` read Traditional and stay English rather than get the wrong
- * script. A bare `zh` is Simplified, as browsers in mainland China send it.
+ * The script a Chinese browser tag asks for, or `null` when it is not Chinese
+ * or leaves the script open. An explicit script wins (`zh-Hans-HK` is
+ * Simplified, `zh-Hant-CN` Traditional); without one the region decides:
+ * mainland China, Singapore and Malaysia write Simplified, Taiwan, Hong Kong
+ * and Macau Traditional. A bare `zh` is Simplified, as browsers in mainland
+ * China send it. Another region (`zh-US`) says nothing about the script.
  * Extensions (`zh-CN-u-nu-hanidec`) do not change the script.
  */
-function asksSimplifiedChinese(subtags: readonly string[]): boolean {
-  if (subtags[0] !== "zh") return false;
+function chineseScript(subtags: readonly string[]): "hans" | "hant" | null {
+  if (subtags[0] !== "zh") return null;
   let script: string | undefined;
   let region: string | undefined;
   for (const subtag of subtags.slice(1)) {
@@ -76,8 +80,29 @@ function asksSimplifiedChinese(subtags: readonly string[]): boolean {
       region = subtag;
     }
   }
-  if (script !== undefined) return script === "hans";
-  return region === undefined || SIMPLIFIED_REGIONS.has(region);
+  if (script === "hans" || script === "hant") return script;
+  if (script !== undefined) return null;
+  if (region === undefined || SIMPLIFIED_REGIONS.has(region)) return "hans";
+  return TRADITIONAL_REGIONS.has(region) ? "hant" : null;
+}
+
+/**
+ * Whether a browser tag asks for Simplified Chinese (see `chineseScript`).
+ * Traditional tags never get it: they get `zh-TW` or stay English rather than
+ * get the wrong script.
+ */
+function asksSimplifiedChinese(subtags: readonly string[]): boolean {
+  return chineseScript(subtags) === "hans";
+}
+
+/**
+ * Whether a browser tag asks for Traditional Chinese: `zh-TW`, `zh-HK`,
+ * `zh-MO` and any `zh-Hant` tag. Hong Kong and Macau get Taiwan's vocabulary
+ * in the right script, as CLDR derives `zh-Hant-HK` from `zh-Hant`. A bare
+ * `zh` stays Simplified.
+ */
+function asksTraditionalChinese(subtags: readonly string[]): boolean {
+  return chineseScript(subtags) === "hant";
 }
 
 /**
@@ -97,6 +122,7 @@ function asksBrazilianPortuguese(subtags: readonly string[]): boolean {
 /** Codes with a region decide by their own rule rather than by the tag's prefix. */
 const SERVED_TAGS: Readonly<Record<string, (subtags: readonly string[]) => boolean>> = {
   "zh-CN": asksSimplifiedChinese,
+  "zh-TW": asksTraditionalChinese,
   "pt-BR": asksBrazilianPortuguese,
 };
 

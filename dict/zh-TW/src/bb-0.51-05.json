@@ -1,0 +1,1402 @@
+[
+ {
+  "en": "Other requirements",
+  "zh-TW": "其他需求"
+ },
+ {
+  "en": "Other…",
+  "zh-TW": "其他…"
+ },
+ {
+  "en": "Out of date",
+  "zh-TW": "已過時"
+ },
+ {
+  "en": "Override",
+  "zh-TW": "覆寫"
+ },
+ {
+  "en": "Override GH_TOKEN",
+  "zh-TW": "覆寫 GH_TOKEN"
+ },
+ {
+  "en": "Overview",
+  "zh-TW": "概觀"
+ },
+ {
+  "en": "PR review",
+  "zh-TW": "PR 審閱"
+ },
+ {
+  "en": "Page blocked",
+  "zh-TW": "頁面已被封鎖"
+ },
+ {
+  "en": "Page unavailable",
+  "zh-TW": "頁面無法使用"
+ },
+ {
+  "en": "Palette",
+  "zh-TW": "調色盤"
+ },
+ {
+  "en": "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.",
+  "zh-TW": "調色盤會改變 bb 的顏色，包括差異和檔案預覽中的語法顏色。選擇內建調色盤，或透過提示詞建立一個。"
+ },
+ {
+  "en": "Pane IDs must be unique",
+  "zh-TW": "窗格 ID 必須唯一"
+ },
+ {
+  "en": "Pane arrangement",
+  "zh-TW": "窗格排列"
+ },
+ {
+  "en": "Panel",
+  "zh-TW": "面板"
+ },
+ {
+  "en": "Panel tab",
+  "zh-TW": "面板分頁"
+ },
+ {
+  "en": "Parent",
+  "zh-TW": "父項"
+ },
+ {
+  "en": "Parent thread",
+  "zh-TW": "父對話"
+ },
+ {
+  "en": "Parent thread unavailable",
+  "zh-TW": "父對話無法使用"
+ },
+ {
+  "en": "Paste",
+  "zh-TW": "貼上"
+ },
+ {
+  "en": "Paste the code here",
+  "zh-TW": "在此貼上代碼"
+ },
+ {
+  "en": "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+  "zh-TW": "貼上 .env 檔案的內容。同名的現有變數會被取代；儲存此區段之前不會儲存任何內容。"
+ },
+ {
+  "en": "Paused",
+  "zh-TW": "已暫停"
+ },
+ {
+  "en": "Pausing",
+  "zh-TW": "正在暫停"
+ },
+ {
+  "en": "Permission denied",
+  "zh-TW": "權限被拒絕"
+ },
+ {
+  "en": "Permission denied:",
+  "zh-TW": "權限被拒絕："
+ },
+ {
+  "en": "Permission grant interrupted",
+  "zh-TW": "權限授予被中斷"
+ },
+ {
+  "en": "Permission grant interrupted:",
+  "zh-TW": "權限授予被中斷："
+ },
+ {
+  "en": "Permission granted",
+  "zh-TW": "已授予權限"
+ },
+ {
+  "en": "Permission granted:",
+  "zh-TW": "已授予權限："
+ },
+ {
+  "en": "Permission limit",
+  "zh-TW": "權限上限"
+ },
+ {
+  "en": "Permission mode",
+  "zh-TW": "權限模式"
+ },
+ {
+  "en": "Permission request",
+  "zh-TW": "權限請求"
+ },
+ {
+  "en": "Personalize how bb looks and feels.",
+  "zh-TW": "個人化 bb 的外觀和操作體驗。"
+ },
+ {
+  "en": "Pick a different destination, or use the existing-folder option to point at what's already there.",
+  "zh-TW": "請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。"
+ },
+ {
+  "en": "Pick a time in the future.",
+  "zh-TW": "請選擇未來的時間。"
+ },
+ {
+  "en": "Pick a time within the next year.",
+  "zh-TW": "請選擇一年以內的時間。"
+ },
+ {
+  "en": "Pick an environment",
+  "zh-TW": "選擇環境"
+ },
+ {
+  "en": "Pin",
+  "zh-TW": "釘選"
+ },
+ {
+  "en": "Pin or unpin the focused thread.",
+  "zh-TW": "釘選或取消釘選目前聚焦的對話。"
+ },
+ {
+  "en": "Pin or unpin thread",
+  "zh-TW": "釘選或取消釘選對話"
+ },
+ {
+  "en": "Pin thread context",
+  "zh-TW": "釘選對話上下文"
+ },
+ {
+  "en": "Pink",
+  "zh-TW": "粉紅色"
+ },
+ {
+  "en": "Plan",
+  "zh-TW": "計畫"
+ },
+ {
+  "en": "Plan Mode",
+  "zh-TW": "計畫模式"
+ },
+ {
+  "en": "Plan mode active",
+  "zh-TW": "計畫模式已啟用"
+ },
+ {
+  "en": "Plan ready for review",
+  "zh-TW": "計畫已可審閱"
+ },
+ {
+  "en": "Plan review",
+  "zh-TW": "計畫審閱"
+ },
+ {
+  "en": "Plan, track, route, schedule, or automate work.",
+  "zh-TW": "規劃、追蹤、分派、排程或自動化工作。"
+ },
+ {
+  "en": "Plans, mockups, and files you open will show up here.",
+  "zh-TW": "你開啟的計畫、原型和檔案將顯示在這裡。"
+ },
+ {
+  "en": "Please try again",
+  "zh-TW": "請重試"
+ },
+ {
+  "en": "Please try again.",
+  "zh-TW": "請重試。"
+ },
+ {
+  "en": "Please try opening the link again.",
+  "zh-TW": "請再次嘗試開啟連結。"
+ },
+ {
+  "en": "Plugin",
+  "zh-TW": "外掛"
+ },
+ {
+  "en": "Plugin Guide is unavailable in the catalog.",
+  "zh-TW": "目錄中沒有「外掛指南」。"
+ },
+ {
+  "en": "Plugin RPC request failed",
+  "zh-TW": "外掛 RPC 請求失敗"
+ },
+ {
+  "en": "Plugin action failed",
+  "zh-TW": "外掛操作失敗"
+ },
+ {
+  "en": "Plugin cache is already clean",
+  "zh-TW": "外掛快取已經是乾淨的"
+ },
+ {
+  "en": "Plugin categories",
+  "zh-TW": "外掛類別"
+ },
+ {
+  "en": "Plugin commands",
+  "zh-TW": "外掛命令"
+ },
+ {
+  "en": "Plugin details",
+  "zh-TW": "外掛詳細資訊"
+ },
+ {
+  "en": "Plugin dispatch hook failed",
+  "zh-TW": "外掛分派 hook 失敗"
+ },
+ {
+  "en": "Plugin examples",
+  "zh-TW": "外掛範例"
+ },
+ {
+  "en": "Plugin files are missing.",
+  "zh-TW": "外掛檔案遺失。"
+ },
+ {
+  "en": "Plugin install cancelled",
+  "zh-TW": "外掛安裝已取消"
+ },
+ {
+  "en": "Plugin installation failed",
+  "zh-TW": "外掛安裝失敗"
+ },
+ {
+  "en": "Plugin installation queued",
+  "zh-TW": "外掛安裝已排入佇列"
+ },
+ {
+  "en": "Plugin installed",
+  "zh-TW": "外掛已安裝"
+ },
+ {
+  "en": "Plugin is up to date",
+  "zh-TW": "外掛已是最新"
+ },
+ {
+  "en": "Plugin marketplaces",
+  "zh-TW": "外掛市集"
+ },
+ {
+  "en": "Plugin not found.",
+  "zh-TW": "找不到外掛。"
+ },
+ {
+  "en": "Plugin pages",
+  "zh-TW": "外掛頁面"
+ },
+ {
+  "en": "Plugin removal failed",
+  "zh-TW": "移除外掛失敗"
+ },
+ {
+  "en": "Plugin removed from bb",
+  "zh-TW": "已從 bb 中移除外掛"
+ },
+ {
+  "en": "Plugin safe mode is off",
+  "zh-TW": "外掛安全模式已關閉"
+ },
+ {
+  "en": "Plugin safe mode is on",
+  "zh-TW": "外掛安全模式已開啟"
+ },
+ {
+  "en": "Plugin settings",
+  "zh-TW": "外掛設定"
+ },
+ {
+  "en": "Plugin source",
+  "zh-TW": "外掛來源"
+ },
+ {
+  "en": "Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.",
+  "zh-TW": "繪製輸入框的外掛：外掛鍵，例如 bb--composer/composer，或 __automatic__（優先使用你安裝的外掛中的第一個輸入框，其次是內建的 Composer 外掛）。如果外掛鍵對應的外掛已停用或已解除安裝，則依 __automatic__ 處理。如果未啟用任何輸入框外掛，則不顯示輸入框。"
+ },
+ {
+  "en": "Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.",
+  "zh-TW": "渲染側邊欄對話清單的外掛，或 __automatic__（使用內建 thread-list/thread-list 以外第一個已安裝的對話清單外掛，否則退回到它）。舊值 __builtin__ 會解析為 thread-list/thread-list。如果外掛鍵對應的外掛已停用或已解除安裝，則依 __automatic__ 處理。"
+ },
+ {
+  "en": "Plugin uninstall failed",
+  "zh-TW": "解除安裝外掛失敗"
+ },
+ {
+  "en": "Plugin uninstalled",
+  "zh-TW": "已解除安裝外掛"
+ },
+ {
+  "en": "Plugin update failed",
+  "zh-TW": "外掛更新失敗"
+ },
+ {
+  "en": "Plugin update queued",
+  "zh-TW": "外掛更新已排入佇列"
+ },
+ {
+  "en": "Plugin updated",
+  "zh-TW": "外掛已更新"
+ },
+ {
+  "en": "Plugin updates",
+  "zh-TW": "外掛更新"
+ },
+ {
+  "en": "Plugins",
+  "zh-TW": "外掛"
+ },
+ {
+  "en": "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+  "zh-TW": "外掛以完全受信任的程式碼執行，可以存取你的電腦。請只從你信任的來源安裝。"
+ },
+ {
+  "en": "Plus",
+  "zh-TW": ""
+ },
+ {
+  "en": "Preferred microphone (unavailable)",
+  "zh-TW": "首選麥克風（無法使用）"
+ },
+ {
+  "en": "Preferred microphone is disconnected. Using another input until it reconnects.",
+  "zh-TW": "首選麥克風已中斷連線。在其重新連線前使用其他輸入裝置。"
+ },
+ {
+  "en": "Preferred microphone unavailable. Using another input until it returns.",
+  "zh-TW": "首選麥克風無法使用。在其恢復之前將使用其他輸入裝置。"
+ },
+ {
+  "en": "Prefix must start a valid git branch name",
+  "zh-TW": "前綴必須是有效 Git 分支名稱的開頭"
+ },
+ {
+  "en": "Preparing a command…",
+  "zh-TW": "正在準備命令…"
+ },
+ {
+  "en": "Preparing a reconnect command…",
+  "zh-TW": "正在準備重新連線命令…"
+ },
+ {
+  "en": "Preparing an enrollment command…",
+  "zh-TW": "正在準備註冊命令…"
+ },
+ {
+  "en": "Press a non-modifier key.",
+  "zh-TW": "請按一個非修飾鍵。"
+ },
+ {
+  "en": "Press keys",
+  "zh-TW": "按下按鍵"
+ },
+ {
+  "en": "Press the question card's Cancel button.",
+  "zh-TW": "按下問題卡片的「取消」按鈕。"
+ },
+ {
+  "en": "Press the question card's Next or Submit button.",
+  "zh-TW": "按下問題卡片的「下一步」或「送出」按鈕。"
+ },
+ {
+  "en": "Preview",
+  "zh-TW": "預覽"
+ },
+ {
+  "en": "Previous New tab item",
+  "zh-TW": "上一個新分頁項目"
+ },
+ {
+  "en": "Previous image",
+  "zh-TW": "上一張圖片"
+ },
+ {
+  "en": "Previous match",
+  "zh-TW": "上一個符合項"
+ },
+ {
+  "en": "Previous panel tab",
+  "zh-TW": "上一個面板分頁"
+ },
+ {
+  "en": "Previous question",
+  "zh-TW": "上一個問題"
+ },
+ {
+  "en": "Previous slide",
+  "zh-TW": "上一張投影片"
+ },
+ {
+  "en": "Previous tab",
+  "zh-TW": "上一個分頁"
+ },
+ {
+  "en": "Previous thread",
+  "zh-TW": "上一個對話"
+ },
+ {
+  "en": "Privacy & diagnostics",
+  "zh-TW": "隱私與診斷"
+ },
+ {
+  "en": "Project",
+  "zh-TW": "專案"
+ },
+ {
+  "en": "Project ID",
+  "zh-TW": "專案 ID"
+ },
+ {
+  "en": "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.",
+  "zh-TW": "專案工作副本會保留在其磁碟上，但其環境將變為唯讀歷史記錄，在重新配對之前它無法執行新的工作。"
+ },
+ {
+  "en": "Project commands",
+  "zh-TW": "專案命令"
+ },
+ {
+  "en": "Project deleted",
+  "zh-TW": "專案已刪除"
+ },
+ {
+  "en": "Project deletion in progress",
+  "zh-TW": "專案正在刪除"
+ },
+ {
+  "en": "Project information",
+  "zh-TW": "專案資訊"
+ },
+ {
+  "en": "Project name:",
+  "zh-TW": "專案名稱："
+ },
+ {
+  "en": "Project path",
+  "zh-TW": "專案路徑"
+ },
+ {
+  "en": "Project path must be an absolute path.",
+  "zh-TW": "專案路徑必須是絕對路徑。"
+ },
+ {
+  "en": "Project path must point to a project directory, not the filesystem root.",
+  "zh-TW": "專案路徑必須指向專案目錄，而不是檔案系統根目錄。"
+ },
+ {
+  "en": "Project settings",
+  "zh-TW": "專案設定"
+ },
+ {
+  "en": "Projects",
+  "zh-TW": "專案"
+ },
+ {
+  "en": "Prompt cache expired",
+  "zh-TW": "提示詞快取已過期"
+ },
+ {
+  "en": "Prompt mentions",
+  "zh-TW": "提示詞提及"
+ },
+ {
+  "en": "Protect credentials or prevent unsafe code.",
+  "zh-TW": "保護認證資料或防止不安全的程式碼。"
+ },
+ {
+  "en": "Prototyping lab",
+  "zh-TW": "原型實驗室"
+ },
+ {
+  "en": "Provider",
+  "zh-TW": "提供者"
+ },
+ {
+  "en": "Provider CLI install did not finish",
+  "zh-TW": "提供者 CLI 安裝未完成"
+ },
+ {
+  "en": "Provider CLIs",
+  "zh-TW": "提供者 CLI"
+ },
+ {
+  "en": "Provider plugin failed to load",
+  "zh-TW": "提供者外掛載入失敗"
+ },
+ {
+  "en": "Provider, model and reasoning",
+  "zh-TW": "提供者、模型和推理"
+ },
+ {
+  "en": "Providers",
+  "zh-TW": "提供者"
+ },
+ {
+  "en": "Provisioning",
+  "zh-TW": "正在佈建"
+ },
+ {
+  "en": "Published",
+  "zh-TW": "發布時間"
+ },
+ {
+  "en": "Purple",
+  "zh-TW": "紫色"
+ },
+ {
+  "en": "Put the numbers your team actually checks on the bb homepage.",
+  "zh-TW": "把團隊真正會看的數字放到 bb 首頁上。"
+ },
+ {
+  "en": "Question",
+  "zh-TW": "問題"
+ },
+ {
+  "en": "Questions",
+  "zh-TW": "問題"
+ },
+ {
+  "en": "Queue",
+  "zh-TW": "佇列"
+ },
+ {
+  "en": "Queue a message for when the host reconnects",
+  "zh-TW": "將訊息排入佇列，待主機重新連線後傳送"
+ },
+ {
+  "en": "Queue a message to run after the stop",
+  "zh-TW": "將訊息排入佇列，在停止後執行"
+ },
+ {
+  "en": "Queue for after the stop",
+  "zh-TW": "排入佇列，停止後執行"
+ },
+ {
+  "en": "Queue for after the stop (Enter)",
+  "zh-TW": "排入佇列，停止後執行（Enter）"
+ },
+ {
+  "en": "Queue for when the host is back",
+  "zh-TW": "排入佇列，待主機恢復後執行"
+ },
+ {
+  "en": "Queued",
+  "zh-TW": "已排入佇列"
+ },
+ {
+  "en": "Queued message",
+  "zh-TW": "已排入佇列的訊息"
+ },
+ {
+  "en": "Queued message failed to send",
+  "zh-TW": "已排入佇列的訊息傳送失敗"
+ },
+ {
+  "en": "Queued messages",
+  "zh-TW": "已排入佇列的訊息"
+ },
+ {
+  "en": "Quick open file",
+  "zh-TW": "快速開啟檔案"
+ },
+ {
+  "en": "Quick palette",
+  "zh-TW": "快速面板"
+ },
+ {
+  "en": "QuickCreateProjectProvider is required",
+  "zh-TW": ""
+ },
+ {
+  "en": "Quieter updates and safer approvals",
+  "zh-TW": "更安靜的更新和更安全的核准"
+ },
+ {
+  "en": "Quit the browser first so its cookie database can be read.",
+  "zh-TW": "請先結束瀏覽器，以便讀取其 Cookie 資料庫。"
+ },
+ {
+  "en": "Quote",
+  "zh-TW": "引用"
+ },
+ {
+  "en": "Ran",
+  "zh-TW": "已執行"
+ },
+ {
+  "en": "Ran an automation",
+  "zh-TW": "已執行一個自動化"
+ },
+ {
+  "en": "Ran background agent:",
+  "zh-TW": "已執行背景代理程式："
+ },
+ {
+  "en": "Ran background command:",
+  "zh-TW": "已執行背景命令："
+ },
+ {
+  "en": "Ran subagent:",
+  "zh-TW": "已執行子代理程式："
+ },
+ {
+  "en": "Ran tool",
+  "zh-TW": "已執行工具"
+ },
+ {
+  "en": "Ran web search:",
+  "zh-TW": "已執行網頁搜尋："
+ },
+ {
+  "en": "Ran workflow:",
+  "zh-TW": "已執行工作流程："
+ },
+ {
+  "en": "Raw",
+  "zh-TW": "原始"
+ },
+ {
+  "en": "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.",
+  "zh-TW": "立即在 GitHub 上重新檢查環境的 Pull Request（無論已儲存記錄有多舊），記錄更新後完成。"
+ },
+ {
+  "en": "Reach machines over several routes",
+  "zh-TW": "透過多條路由連線到機器"
+ },
+ {
+  "en": "Read",
+  "zh-TW": "已讀取"
+ },
+ {
+  "en": "Read 1 path",
+  "zh-TW": "已讀取 1 個路徑"
+ },
+ {
+  "en": "Read-only shared skill",
+  "zh-TW": "唯讀的共用技能"
+ },
+ {
+  "en": "Reading",
+  "zh-TW": "正在讀取"
+ },
+ {
+  "en": "Reading and decrypting cookies. macOS may ask for Keychain access.",
+  "zh-TW": "正在讀取並解密 Cookie。macOS 可能會請求鑰匙串存取權限。"
+ },
+ {
+  "en": "Ready",
+  "zh-TW": "就緒"
+ },
+ {
+  "en": "Ready routes",
+  "zh-TW": "可用路由"
+ },
+ {
+  "en": "Ready to code?",
+  "zh-TW": "準備好開始寫程式了嗎？"
+ },
+ {
+  "en": "Reasoning",
+  "zh-TW": "推理"
+ },
+ {
+  "en": "Recent",
+  "zh-TW": "最近"
+ },
+ {
+  "en": "Recently visited",
+  "zh-TW": "最近造訪"
+ },
+ {
+  "en": "Recheck",
+  "zh-TW": "重新檢查"
+ },
+ {
+  "en": "Reconnect",
+  "zh-TW": "重新連線"
+ },
+ {
+  "en": "Reconnect machine",
+  "zh-TW": "重新連線機器"
+ },
+ {
+  "en": "Reconnected",
+  "zh-TW": "已重新連線"
+ },
+ {
+  "en": "Reconnecting to this tab",
+  "zh-TW": "正在重新連線到此分頁"
+ },
+ {
+  "en": "Reconnecting…",
+  "zh-TW": "正在重新連線…"
+ },
+ {
+  "en": "Recording",
+  "zh-TW": "正在錄音"
+ },
+ {
+  "en": "Recording too short (minimum 1 second)",
+  "zh-TW": "錄音太短（至少 1 秒）"
+ },
+ {
+  "en": "Red",
+  "zh-TW": "紅色"
+ },
+ {
+  "en": "Refresh",
+  "zh-TW": "重新整理"
+ },
+ {
+  "en": "Refresh file",
+  "zh-TW": "重新整理檔案"
+ },
+ {
+  "en": "Refreshing file",
+  "zh-TW": "正在重新整理檔案"
+ },
+ {
+  "en": "Refreshing the marketplace failed",
+  "zh-TW": "重新整理外掛市集失敗"
+ },
+ {
+  "en": "Regenerate title",
+  "zh-TW": "重新產生標題"
+ },
+ {
+  "en": "Regenerating title",
+  "zh-TW": "正在重新產生標題"
+ },
+ {
+  "en": "Reinstall from its source.",
+  "zh-TW": "從其來源重新安裝。"
+ },
+ {
+  "en": "Relaunch",
+  "zh-TW": "重新啟動"
+ },
+ {
+  "en": "Relaunch bb to finish updating",
+  "zh-TW": "重新啟動 bb 以完成更新"
+ },
+ {
+  "en": "Relaunch failed",
+  "zh-TW": "重新啟動失敗"
+ },
+ {
+  "en": "Release details are unavailable. You can still download the APK.",
+  "zh-TW": "版本詳細資訊無法使用。你仍然可以下載 APK。"
+ },
+ {
+  "en": "Release idle agent sessions",
+  "zh-TW": "釋放閒置的代理程式工作階段"
+ },
+ {
+  "en": "Release notes",
+  "zh-TW": "版本資訊"
+ },
+ {
+  "en": "Relevance",
+  "zh-TW": "相關性"
+ },
+ {
+  "en": "Reload",
+  "zh-TW": "重新載入"
+ },
+ {
+  "en": "Reload bb",
+  "zh-TW": "重新載入 bb"
+ },
+ {
+  "en": "Reload page",
+  "zh-TW": "重新載入頁面"
+ },
+ {
+  "en": "Reload the active embedded browser page.",
+  "zh-TW": "重新載入使用中的內嵌瀏覽器頁面。"
+ },
+ {
+  "en": "Reload the current bb desktop window, bypassing the cache.",
+  "zh-TW": "略過快取重新載入目前 bb 桌面視窗。"
+ },
+ {
+  "en": "Reload the current bb desktop window.",
+  "zh-TW": "重新載入目前 bb 桌面視窗。"
+ },
+ {
+  "en": "Reload window",
+  "zh-TW": "重新載入視窗"
+ },
+ {
+  "en": "Reloading…",
+  "zh-TW": "正在重新載入…"
+ },
+ {
+  "en": "Remote",
+  "zh-TW": "遠端"
+ },
+ {
+  "en": "Remove",
+  "zh-TW": "移除"
+ },
+ {
+  "en": "Remove anyway",
+  "zh-TW": "仍然移除"
+ },
+ {
+  "en": "Remove checkout",
+  "zh-TW": "移除工作副本"
+ },
+ {
+  "en": "Remove folder",
+  "zh-TW": "移除資料夾"
+ },
+ {
+  "en": "Remove from bb",
+  "zh-TW": "從 bb 中移除"
+ },
+ {
+  "en": "Remove machine",
+  "zh-TW": "移除機器"
+ },
+ {
+  "en": "Remove plugin from bb?",
+  "zh-TW": "從 bb 中移除外掛？"
+ },
+ {
+  "en": "Remove project",
+  "zh-TW": "移除專案"
+ },
+ {
+  "en": "Remove project?",
+  "zh-TW": "移除專案？"
+ },
+ {
+  "en": "Remove send time",
+  "zh-TW": "移除傳送時間"
+ },
+ {
+  "en": "Remove source",
+  "zh-TW": "移除來源"
+ },
+ {
+  "en": "Remove source?",
+  "zh-TW": "移除來源？"
+ },
+ {
+  "en": "Remove split",
+  "zh-TW": "移除分割畫面"
+ },
+ {
+  "en": "Removing",
+  "zh-TW": "正在移除"
+ },
+ {
+  "en": "Removing the marketplace failed",
+  "zh-TW": "移除外掛市集失敗"
+ },
+ {
+  "en": "Removing…",
+  "zh-TW": "正在移除…"
+ },
+ {
+  "en": "Rename",
+  "zh-TW": "重新命名"
+ },
+ {
+  "en": "Rename machine",
+  "zh-TW": "重新命名機器"
+ },
+ {
+  "en": "Rename the focused thread.",
+  "zh-TW": "重新命名目前聚焦的對話。"
+ },
+ {
+  "en": "Rename thread",
+  "zh-TW": "重新命名對話"
+ },
+ {
+  "en": "Renamed",
+  "zh-TW": "已重新命名"
+ },
+ {
+  "en": "Renaming",
+  "zh-TW": "正在重新命名"
+ },
+ {
+  "en": "Rendering diagram...",
+  "zh-TW": "正在渲染圖表…"
+ },
+ {
+  "en": "Renders a custom interaction inside a thread.",
+  "zh-TW": "在對話中呈現自訂互動。"
+ },
+ {
+  "en": "Renders app-wide floating interface content.",
+  "zh-TW": "呈現應用程式層級的浮動介面內容。"
+ },
+ {
+  "en": "Renders plugin-provided content inside thread messages.",
+  "zh-TW": "在對話訊息中呈現外掛提供的內容。"
+ },
+ {
+  "en": "Renders these fenced code blocks inside assistant messages.",
+  "zh-TW": "在助理訊息中呈現這些圍欄程式碼區塊。"
+ },
+ {
+  "en": "Reopen closed panel tab",
+  "zh-TW": "重新開啟已關閉的面板分頁"
+ },
+ {
+  "en": "Reopen the most recently closed secondary panel tab.",
+  "zh-TW": "重新開啟最近關閉的次要面板分頁。"
+ },
+ {
+  "en": "Replace binding",
+  "zh-TW": "取代繫結"
+ },
+ {
+  "en": "Replace this chat",
+  "zh-TW": "取代此對話"
+ },
+ {
+  "en": "Replaces how diffs are displayed everywhere in the app.",
+  "zh-TW": "取代應用程式中所有位置的差異顯示方式。"
+ },
+ {
+  "en": "Replaces how source code is displayed everywhere in the app.",
+  "zh-TW": "取代應用程式中所有位置的原始碼顯示方式。"
+ },
+ {
+  "en": "Replaces the global value; remove it to inherit again.",
+  "zh-TW": "取代全域值；移除後將重新繼承。"
+ },
+ {
+  "en": "Replaces the thread outline beside the conversation.",
+  "zh-TW": "取代對話旁的對話大綱。"
+ },
+ {
+  "en": "Replaces the thread title in the thread header.",
+  "zh-TW": "取代對話標題列中的對話標題。"
+ },
+ {
+  "en": "Report a bug",
+  "zh-TW": "回報錯誤"
+ },
+ {
+  "en": "Repositories bb can work in. Drag to change the order projects appear in the sidebar.",
+  "zh-TW": "bb 可以工作的存放庫。拖曳可變更專案在側邊欄中的順序。"
+ },
+ {
+  "en": "Request failed",
+  "zh-TW": "請求失敗"
+ },
+ {
+  "en": "Request failed.",
+  "zh-TW": "請求失敗。"
+ },
+ {
+  "en": "Researched",
+  "zh-TW": "已研究"
+ },
+ {
+  "en": "Researching",
+  "zh-TW": "正在研究"
+ },
+ {
+  "en": "Reset",
+  "zh-TW": "重設"
+ },
+ {
+  "en": "Reset all",
+  "zh-TW": "全部重設"
+ },
+ {
+  "en": "Reset view",
+  "zh-TW": "重設檢視"
+ },
+ {
+  "en": "Reset zoom",
+  "zh-TW": "重設縮放"
+ },
+ {
+  "en": "Resize right panel",
+  "zh-TW": "調整右側面板大小"
+ },
+ {
+  "en": "Resize right panel panes",
+  "zh-TW": "調整右側面板窗格大小"
+ },
+ {
+  "en": "Resize stacked right panel panes",
+  "zh-TW": "調整右側面板堆疊窗格的大小"
+ },
+ {
+  "en": "Resize thread and right panel",
+  "zh-TW": "調整對話和右側面板的大小"
+ },
+ {
+  "en": "Resolving the listed source…",
+  "zh-TW": "正在解析列出的來源…"
+ },
+ {
+  "en": "Restart and update bb automatically",
+  "zh-TW": "自動重新啟動並更新 bb"
+ },
+ {
+  "en": "Restart and update the server automatically",
+  "zh-TW": "自動重新啟動並更新伺服器"
+ },
+ {
+  "en": "Restart bb now",
+  "zh-TW": "立即重新啟動 bb"
+ },
+ {
+  "en": "Restart into the update without waiting for threads",
+  "zh-TW": "不等待對話，直接重新啟動並更新"
+ },
+ {
+  "en": "Restart the plugins that were enabled before safe mode.",
+  "zh-TW": "重新啟動在安全模式之前已啟用的外掛。"
+ },
+ {
+  "en": "Restarting",
+  "zh-TW": "正在重新啟動"
+ },
+ {
+  "en": "Restarting into the update…",
+  "zh-TW": "正在重新啟動以套用更新…"
+ },
+ {
+  "en": "Restore split",
+  "zh-TW": "還原分割畫面"
+ },
+ {
+  "en": "Restore the folder, then reload.",
+  "zh-TW": "還原資料夾，然後重新載入。"
+ },
+ {
+  "en": "Restore workspace",
+  "zh-TW": "還原工作區"
+ },
+ {
+  "en": "Restoring...",
+  "zh-TW": "正在還原…"
+ },
+ {
+  "en": "Restoring…",
+  "zh-TW": "正在還原…"
+ },
+ {
+  "en": "Resume",
+  "zh-TW": "繼續"
+ },
+ {
+  "en": "Resume interrupted threads after a restart",
+  "zh-TW": "重新啟動後繼續被中斷的對話"
+ },
+ {
+  "en": "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.",
+  "zh-TW": "繼續因更新、當機或重新啟動而中斷的對話，並告訴代理程式哪些內容被打斷。之後再傳送已排入佇列的訊息。"
+ },
+ {
+  "en": "Resuming",
+  "zh-TW": "正在繼續"
+ },
+ {
+  "en": "Retry",
+  "zh-TW": "重試"
+ },
+ {
+  "en": "Retry all",
+  "zh-TW": "全部重試"
+ },
+ {
+  "en": "Retry by sending a follow-up message",
+  "zh-TW": "傳送一則追問以重試"
+ },
+ {
+  "en": "Retry cleanup",
+  "zh-TW": "重試清理"
+ },
+ {
+  "en": "Retry the desktop release check",
+  "zh-TW": "重試桌面版版本檢查"
+ },
+ {
+  "en": "Retry the download",
+  "zh-TW": "重試下載"
+ },
+ {
+  "en": "Retry the release check",
+  "zh-TW": "重試版本檢查"
+ },
+ {
+  "en": "Retry update",
+  "zh-TW": "重試更新"
+ },
+ {
+  "en": "Retrying update…",
+  "zh-TW": "正在重試更新…"
+ },
+ {
+  "en": "Retrying…",
+  "zh-TW": "正在重試…"
+ },
+ {
+  "en": "Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app.",
+  "zh-TW": "從設定、外掛、技能或帶有自己側邊欄的外掛頁面返回應用程式。"
+ },
+ {
+  "en": "Return to commands",
+  "zh-TW": "返回命令"
+ },
+ {
+  "en": "Reuse",
+  "zh-TW": "重複使用"
+ },
+ {
+  "en": "Reuse an existing environment",
+  "zh-TW": "重複使用現有環境"
+ },
+ {
+  "en": "Reuse existing",
+  "zh-TW": "重複使用現有項目"
+ },
+ {
+  "en": "Reveal the bb data directory in the system file manager.",
+  "zh-TW": "在系統檔案管理員中顯示 bb 資料目錄。"
+ },
+ {
+  "en": "Review",
+  "zh-TW": "審閱"
+ },
+ {
+  "en": "Review it to change the range and update.",
+  "zh-TW": "審閱後即可變更範圍並更新。"
+ },
+ {
+  "en": "Rewrite localhost links",
+  "zh-TW": "改寫 localhost 連結"
+ },
+ {
+  "en": "Right panel",
+  "zh-TW": "右側面板"
+ },
+ {
+  "en": "Right panel views",
+  "zh-TW": "右側面板檢視"
+ },
+ {
+  "en": "Right-click or press Shift+F10 for voice preferences",
+  "zh-TW": "按右鍵或按 Shift+F10 開啟語音偏好設定"
+ },
+ {
+  "en": "Routes",
+  "zh-TW": "路由"
+ },
+ {
+  "en": "Routes to add",
+  "zh-TW": "要新增的路由"
+ },
+ {
+  "en": "Run in PowerShell",
+  "zh-TW": "在 PowerShell 中執行"
+ },
+ {
+  "en": "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.",
+  "zh-TW": "在要新增的機器上執行此命令。它會安裝 bb 並使該機器保持與此伺服器的連線。"
+ },
+ {
+  "en": "Running",
+  "zh-TW": "執行中"
+ },
+ {
+  "en": "Running background agent:",
+  "zh-TW": "正在執行背景代理程式："
+ },
+ {
+  "en": "Running background command:",
+  "zh-TW": "正在執行背景命令："
+ },
+ {
+  "en": "Running subagent:",
+  "zh-TW": "正在執行子代理程式："
+ },
+ {
+  "en": "Running tool:",
+  "zh-TW": "正在執行工具："
+ },
+ {
+  "en": "Running web search:",
+  "zh-TW": "正在執行網頁搜尋："
+ },
+ {
+  "en": "Running workflow:",
+  "zh-TW": "正在執行工作流程："
+ },
+ {
+  "en": "Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "zh-TW": "同樣的工作區沙箱，請求會被自動審核。高風險操作仍可能交由你決定。"
+ },
+ {
+  "en": "Save",
+  "zh-TW": "儲存"
+ },
+ {
+  "en": "Save folder",
+  "zh-TW": "儲存資料夾"
+ },
+ {
+  "en": "Save path",
+  "zh-TW": "儲存路徑"
+ },
+ {
+  "en": "Save variables",
+  "zh-TW": "儲存變數"
+ },
+ {
+  "en": "Saved drafts, browser annotations, and live browser previews",
+  "zh-TW": "已儲存的草稿、瀏覽器註解和即時瀏覽器預覽"
+ },
+ {
+  "en": "Saved secret · enter to replace",
+  "zh-TW": "已儲存的機密 · 輸入以取代"
+ },
+ {
+  "en": "Saving name",
+  "zh-TW": "正在儲存名稱"
+ },
+ {
+  "en": "Saving…",
+  "zh-TW": "正在儲存…"
+ },
+ {
+  "en": "Scan again",
+  "zh-TW": "重新掃描"
+ },
+ {
+  "en": "Scheduled",
+  "zh-TW": "已排程"
+ },
+ {
+  "en": "Scheduled jobs",
+  "zh-TW": "排程工作"
+ },
+ {
+  "en": "Scheduled sends, concurrency limits, and a rebuilt mobile app",
+  "zh-TW": "排程傳送、並行上限和重新打造的行動應用程式"
+ },
+ {
+  "en": "Scope",
+  "zh-TW": "範圍"
+ },
+ {
+  "en": "Scroll tabs left",
+  "zh-TW": "向左捲動分頁"
+ },
+ {
+  "en": "Scroll tabs right",
+  "zh-TW": "向右捲動分頁"
+ },
+ {
+  "en": "Scroll to latest event",
+  "zh-TW": "捲動到最新事件"
+ },
+ {
+  "en": "Scroll to top",
+  "zh-TW": "捲動到頂部"
+ },
+ {
+  "en": "Search",
+  "zh-TW": "搜尋"
+ },
+ {
+  "en": "Search and run bb commands from the keyboard.",
+  "zh-TW": "透過鍵盤搜尋並執行 bb 命令。"
+ },
+ {
+  "en": "Search archived threads",
+  "zh-TW": "搜尋已封存的對話"
+ },
+ {
+  "en": "Search archived threads…",
+  "zh-TW": "搜尋已封存的對話…"
+ },
+ {
+  "en": "Search branches",
+  "zh-TW": "搜尋分支"
+ },
+ {
+  "en": "Search commands",
+  "zh-TW": "搜尋命令"
+ },
+ {
+  "en": "Search commands…",
+  "zh-TW": "搜尋命令…"
+ },
+ {
+  "en": "Search environments",
+  "zh-TW": "搜尋環境"
+ },
+ {
+  "en": "Search failed.",
+  "zh-TW": "搜尋失敗。"
+ },
+ {
+  "en": "Search files",
+  "zh-TW": "搜尋檔案"
+ },
+ {
+  "en": "Search files and actions",
+  "zh-TW": "搜尋檔案和操作"
+ },
+ {
+  "en": "Search installed plugins",
+  "zh-TW": "搜尋已安裝的外掛"
+ },
+ {
+  "en": "Search keyboard shortcuts",
+  "zh-TW": "搜尋鍵盤快速鍵"
+ },
+ {
+  "en": "Search machines",
+  "zh-TW": "搜尋機器"
+ },
+ {
+  "en": "Search models",
+  "zh-TW": "搜尋模型"
+ },
+ {
+  "en": "Search parent threads",
+  "zh-TW": "搜尋父對話"
+ },
+ {
+  "en": "Search plugins",
+  "zh-TW": "搜尋外掛"
+ },
+ {
+  "en": "Search plugins...",
+  "zh-TW": "搜尋外掛…"
+ },
+ {
+  "en": "Search projects",
+  "zh-TW": "搜尋專案"
+ },
+ {
+  "en": "Search results",
+  "zh-TW": "搜尋結果"
+ },
+ {
+  "en": "Search settings",
+  "zh-TW": "搜尋設定"
+ },
+ {
+  "en": "Search shortcuts",
+  "zh-TW": "搜尋快速鍵"
+ },
+ {
+  "en": "Search skills",
+  "zh-TW": "搜尋技能"
+ },
+ {
+  "en": "Search the focused terminal scrollback.",
+  "zh-TW": "搜尋目前終端機的捲動緩衝區。"
+ }
+]
