@@ -344,7 +344,7 @@
 | File openers | Abridores de arquivos | thread-detail (text, title) | `src/bb-0.51-03.json` |
 | File path copied | Caminho do arquivo copiado | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (successMessage, text) | `src/bb-0.51-03.json` |
 | File preferences | Preferências de arquivos | SettingsView, thread-detail (title) | `src/bb-0.51-03.json` |
-| File Viewers \& Editors | Visualizadores e editores de arquivos | marketplace (displayName) | `src/bb-0.51-09.json` |
+| File Viewers \& Editors | Visualizadores e editores | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Filename copied | Nome do arquivo copiado | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Files | Arquivos | NewTabPage, ToolsView, index +1 (text, files, label) | `src/bb-0.51-03.json` |
 | Files changed | Arquivos alterados | plugin git (label) | `src/bb-0.51-09.json` |

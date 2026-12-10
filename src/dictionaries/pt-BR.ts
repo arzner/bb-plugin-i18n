@@ -1263,7 +1263,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "File Editor": "Editor de arquivos",
   "File Editor, quick palette, and agent providers": "Editor de arquivos, paleta rápida e provedores de agentes",
   "File Manager": "Gerenciador de arquivos",
-  "File Viewers & Editors": "Visualizadores e editores de arquivos",
+  "File Viewers & Editors": "Visualizadores e editores",
   "File actions": "Ações do arquivo",
   "File attachment": "Arquivo anexado",
   "File changed on disk, edits not saved.": "O arquivo mudou no disco, edições não salvas.",
