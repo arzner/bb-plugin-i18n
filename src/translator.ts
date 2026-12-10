@@ -114,6 +114,18 @@ export function translationOff(element: Element | null): boolean {
   return false;
 }
 
+/**
+ * Whether `element` marks what the window shows: the current page
+ * (`aria-current="page"`) or a pressed or selected tab.
+ */
+function marksShown(element: Element): boolean {
+  return (
+    element.getAttribute("aria-current") === "page" ||
+    element.getAttribute("aria-pressed") === "true" ||
+    element.getAttribute("aria-selected") === "true"
+  );
+}
+
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
   return translationOff(element) && element.querySelector("[translate]") === null;
@@ -433,8 +445,9 @@ export class Translator {
    * above the label, nearest first, it looks for
    *
    * - a link to the plugin's page (`…/plugins/<id>` on this page's origin),
-   * - the current page marker (`aria-current="page"`) while the window shows
-   *   the plugin's page,
+   * - while the window shows the plugin's page, the mark of what is shown:
+   *   the current page (`aria-current="page"`, the breadcrumb) or the
+   *   pressed or selected tab (the right panel's tab of the plugin),
    * - the plugin's description as a text of its own, read as bb's English,
    *   in the smallest element around the label that has one: the plugin's
    *   card or header. That element must not read the name a second time, or
@@ -460,7 +473,7 @@ export class Translator {
         const id = href === null ? null : pluginIdOfHref(href, base);
         if (id !== null && plugin.ids.has(id)) return true;
       }
-      if (here !== null && plugin.ids.has(here) && current.getAttribute("aria-current") === "page") return true;
+      if (here !== null && plugin.ids.has(here) && marksShown(current)) return true;
       // The element of a hint is the label itself: its text may read the
       // same and is not a second item.
       if (plugin.descriptions.size === 0 || current === self) continue;

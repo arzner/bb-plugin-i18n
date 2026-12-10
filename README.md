@@ -187,16 +187,18 @@ runtime `dict/exclude.json`.
 
 **A name stays English only where bb shows it as the name of that plugin.**
 Excluding the names everywhere would be simpler, but plugins are named
-"Files", "Usage", "Skills", "Agents", "Plan", "Goal", "Terminals", "Voice
-Input" or "Fonts", which are also bb's own settings headings, tabs and menu
-items. A global exclusion would turn 29 labels of bb 0.51.0 English all over
-the interface for the catalog of December 2026, and any new plugin in the
-catalog could untranslate one more. So a name stays English:
+"Files", "Usage", "Skills", "Agents", "Plan", "Goal", "Terminals" or "Voice
+Input", which are also bb's own settings headings, tabs and menu items, as a
+plugin named "Fonts" would be. In the catalog of December 2026, 29
+third-party names are labels some language translates; a global exclusion
+would turn all of them English all over the interface, and any new plugin in
+the catalog could untranslate one more. So a name stays English:
 
 - inside a link to the plugin's page (`…/plugins/<id>`): the marketplace and
   installed cards, the settings sidebar, the plugin lists;
-- on the plugin's own page: a breadcrumb or tab marked
-  `aria-current="page"` while the address is `…/plugins/<id>`;
+- on the plugin's own page, while the address is `…/plugins/<id>`: the
+  breadcrumb (`aria-current="page"`) and the right panel's tab of the
+  plugin (a pressed or selected tab);
 - in an item that also shows the plugin's description (16 characters or
   more), up to eight levels above the label, as long as that item does not
   show the name a second time: a heading over a grid of cards is not a card.
@@ -697,8 +699,8 @@ section.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
   bb shows it without a link, a description or the plugin's page around it,
-  the name is translated: the row of the install confirmation dialog, for
-  one.
+  the name is translated: the row of the install confirmation dialog and
+  the notice after an install, for two.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

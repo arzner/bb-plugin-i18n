@@ -11,13 +11,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   plugins and the marketplace catalog of the bb it runs in, through the
   Plugin SDK, and reads them again when bb reports a plugin change; bb's own
   plugins keep their translated names. A plugin named "Agents" or "Skills"
-  no longer reads «Агенты» or «Навыки» on its card, while bb's own "Agents"
-  tab and "Skills" settings heading stay translated: the same word elsewhere
-  is translated as before. This plugin's own name, "Interface Language", is
-  handled like any other community plugin and now stays English on its card,
-  in the settings sidebar and on its settings page. Your own entries still
-  win. `bb i18n translate` says when a text is a plugin name (`plugin name:`,
-  `pluginName` in JSON).
+  no longer reads «Агенты» or «Навыки» on its card, its page or in the
+  settings sidebar, while bb's "Skills" settings heading stays translated:
+  the same word elsewhere is translated as before. This plugin's own name,
+  "Interface Language", is handled like any other community plugin and now
+  stays English on its card, in the settings sidebar and on its settings
+  page. Your own entries still win. `bb i18n translate` says when a text is
+  a plugin name (`plugin name:`, `pluginName` in JSON).
 - The HTML attribute `translate="no"` keeps text and hints of an element
   English, like `data-bb-i18n-skip`; a `translate="yes"` inside turns
   translation back on.

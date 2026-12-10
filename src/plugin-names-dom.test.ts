@@ -112,18 +112,28 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
     expect(text("away")).toBe(translated(name));
   });
 
-  it("keeps the breadcrumb English on the plugin's page only", () => {
+  it("keeps the breadcrumb and the pressed tab English on the plugin's page only", () => {
     const crumb = `<nav aria-label="Breadcrumb"><ol><li><span id="name" aria-current="page">${escape(name)}</span></li></ol></nav>`;
+    const tab = (pressed: "aria-pressed" | "aria-selected") =>
+      `<div role="toolbar"><button id="tab" ${pressed}="true"><span id="tab-label" title="${escape(name)}">${escape(name)}</span></button></div>`;
     window.history.replaceState(null, "", `/plugins/${ID}`);
-    start(crumb + `<div><span id="tab" aria-pressed="true">${escape(name)}</span></div>`);
+    start(crumb + far(tab("aria-pressed")) + far(`<button id="other" aria-pressed="false">${escape(name)}</button>`));
     expect(text("name")).toBe(name);
+    expect(text("tab")).toBe(name);
+    expect(document.getElementById("tab-label")?.getAttribute("title")).toBe(name);
     // A label of bb's own on the plugin's page is still bb's label.
-    expect(text("tab")).toBe(translated(name));
+    expect(text("other")).toBe(translated(name));
+    translator!.stop();
+
+    start(far(tab("aria-selected")));
+    expect(text("tab")).toBe(name);
     translator!.stop();
 
     window.history.replaceState(null, "", "/plugins/another");
-    start(crumb);
+    start(crumb + far(tab("aria-pressed")));
     expect(text("name")).toBe(translated(name));
+    expect(text("tab")).toBe(translated(name));
+    expect(document.getElementById("tab-label")?.getAttribute("title")).toBe(translated(name));
   });
 
   it("reads a description the dictionary translates as bb's English", () => {
