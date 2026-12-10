@@ -566,7 +566,7 @@ describe("names of third-party plugins", () => {
 
   /** The server: `names` answers `pluginNames`, behind `gate` when set. */
   function namesServer(names: unknown[]) {
-    const server = { names, gate: null as Promise<void> | null, reads: 0 };
+    const server = { names, gate: null as Promise<void> | null, reads: 0, fail: false };
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) => {
@@ -575,6 +575,7 @@ describe("names of third-party plugins", () => {
           server.reads += 1;
           const answer = server.names;
           await server.gate;
+          if (server.fail) return { json: async () => ({ ok: false, error: "bb has not listed its plugins yet" }) };
           return { json: async () => ({ ok: true, result: { names: answer } }) };
         }
         return { json: async () => ({ ok: true, result: { collecting: false, missingCount: 0, userDictionary: "" } }) };
@@ -623,6 +624,20 @@ describe("names of third-party plugins", () => {
       await runtime.refreshPluginNames();
       expect(text("name")).toBe(translated);
       expect(window.localStorage.getItem(PLUGIN_NAMES_KEY)).toBeNull();
+    });
+
+    it("keeps the cached list while the server has none to give", async () => {
+      const server = namesServer([]);
+      server.fail = true;
+      window.localStorage.setItem(PLUGIN_NAMES_KEY, JSON.stringify([entry]));
+      document.body.innerHTML = markup;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await runtime.refreshPluginNames();
+      expect(server.reads).toBeGreaterThan(0);
+      expect(text("name")).toBe(name);
+      expect(JSON.parse(window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "null")).toEqual([entry]);
     });
 
     it("ignores a broken cache and a broken answer", async () => {

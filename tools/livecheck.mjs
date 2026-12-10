@@ -105,15 +105,9 @@ const target = resolveTarget(values);
 const { port } = target;
 let { base } = target;
 
-const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO_SELECTOR } = await import(
+const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO, TRANSLATE_YES } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
-/**
- * What the check does not score: the plugin's protected subtrees, and
- * `translate="no"` (as a selector: a `translate="yes"` inside, which the
- * plugin translates again, is not scored either).
- */
-const UNSCORED_SELECTOR = `${PROTECTED_SELECTOR},${TRANSLATE_NO_SELECTOR}`;
 
 const locales = selectLocales(values.locale, registryLocales());
 
@@ -632,14 +626,30 @@ async function settle(page) {
  * whose words sit in child elements are not yet (issue #72).
  */
 function scan(page, unclipped = null) {
-  return page.evaluate(([protectedSelector, unclipped]) => {
+  return page.evaluate(([protectedSelector, translateNo, translateYes, unclipped]) => {
+    // What the check does not score: the plugin's protected subtrees, and
+    // where the nearest valid `translate` attribute says "no", as the
+    // translator reads it (a `translate="yes"` inside is scored again).
+    const off = new RegExp(translateNo, "i");
+    const on = new RegExp(translateYes, "i");
+    const translationOff = (element) => {
+      let current = element.closest("[translate]");
+      while (current) {
+        const value = current.getAttribute("translate") ?? "";
+        if (off.test(value)) return true;
+        if (on.test(value)) return false;
+        current = current.parentElement?.closest("[translate]") ?? null;
+      }
+      return false;
+    };
+    const unscored = (element) => element.closest(protectedSelector) !== null || translationOff(element);
     const left = [];
     let translated = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
-      if (!parent || parent.closest(protectedSelector)) continue;
+      if (!parent || unscored(parent)) continue;
       if (!parent.offsetParent && parent.tagName !== "BODY") continue;
       const text = node.data.replace(/\s+/g, " ").trim();
       if (window.__i18nTranslated(text)) {
@@ -682,7 +692,7 @@ function scan(page, unclipped = null) {
     for (const element of document.querySelectorAll("body *")) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
       if (!element.offsetParent || element.clientWidth < 4) continue;
-      if (element.closest(protectedSelector)) continue;
+      if (unscored(element)) continue;
       if (unclipped && element.closest(unclipped)) continue;
       const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
       const own = nodes
@@ -697,7 +707,7 @@ function scan(page, unclipped = null) {
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     return { left, translated, clipped };
-  }, [UNSCORED_SELECTOR, unclipped]);
+  }, [PROTECTED_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped]);
 }
 
 async function checkLocale(browser, code, threads, menuThread) {

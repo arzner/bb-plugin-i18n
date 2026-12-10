@@ -136,7 +136,9 @@ An agent answering "Done" is an answer, not a "Done" button.
 
 `translate="no"` follows the HTML standard: the nearest `translate` attribute
 decides (`no` turns translation off, `yes` or an empty value turns it on, any
-other value is ignored, in any letter case), for text and hints alike. The
+other value is ignored, in any letter case), for text and hints alike. A
+label the plugin has translated gets its English back when bb moves it under
+`translate="no"`. The
 names of [third-party plugins](#third-party-plugin-names) stay English too,
 where bb shows them as plugin names.
 
@@ -170,9 +172,9 @@ translation is turned off.
 ### Third-party plugin names
 
 The marketplace lists plugins by other authors, and some are named with
-plain words that bb also uses as labels: a plugin "Agents" next to bb's own
-"Agents" tab, "Skills" next to the Skills settings heading. Translating such
-a name renames somebody else's product.
+plain words that bb also uses as labels: "Agents", "Files", or "Skills" next
+to the Skills settings heading. Translating such a name renames somebody
+else's product.
 
 The server reads the names from the bb it runs in, through the Plugin SDK:
 the installed plugins (`bb.sdk.plugins.list()`) and the marketplace catalog
@@ -192,28 +194,36 @@ Input", which are also bb's own settings headings, tabs and menu items, as a
 plugin named "Fonts" would be. In the catalog of December 2026, 29
 third-party names are labels some language translates; a global exclusion
 would turn all of them English all over the interface, and any new plugin in
-the catalog could untranslate one more. So a name stays English:
+the catalog could untranslate one more. So a name stays English where,
+up to eight levels above the label, bb names the plugin outright:
 
-- inside a link to the plugin's page (`…/plugins/<id>`): the marketplace and
-  installed cards, the settings sidebar, the plugin lists;
+- a link to the plugin's page (`…/plugins/<id>`, also
+  `…/plugins/<marketplace>%2F<id>`): the marketplace cards, the settings
+  sidebar, the plugin lists;
+- bb's row of an installed plugin (`data-testid="plugin-row-<id>"`), which
+  keeps the name when a start error replaces the description;
 - on the plugin's own page, while the address is `…/plugins/<id>`: the
   breadcrumb (`aria-current="page"`) and the right panel's tab of the
-  plugin (a pressed or selected tab);
-- in an item that also shows the plugin's description (16 characters or
-  more), up to eight levels above the label, as long as that item does not
-  show the name a second time: a heading over a grid of cards is not a card.
+  plugin (the pressed or selected tab of a toolbar or tab list; a pressed
+  filter elsewhere is no tab);
+
+or, failing that, in the nearest item that also shows the plugin's
+description (16 characters or more), as long as that item does not show the
+name a second time: a heading over a grid of cards is not a card.
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
-`dict/exclude.json`. `bb i18n translate` says when a text is a plugin name
+`dict/exclude.json`, also an entry without the name's trailing mark ("Skills"
+for a plugin "Skills!"). `bb i18n translate` says when a text is a plugin name
 (a `plugin name:` line, `pluginName` in JSON).
 
 The window reads the list when it loads and when it gets focus again. When
 bb reports a change of the plugin set (an install, an update, a removal),
 the server reads the names again and tells open windows over a realtime
-channel; it also reads them again when they are older than ten minutes. The
-window keeps the last list in local storage, so the first pass after a
-reload already keeps the names English. Like a [context
+channel; it also reads them again when they are older than ten minutes, or
+a minute after bb failed to list them. The window keeps the last list in
+local storage, so the first pass after a reload already keeps the names
+English, and keeps it while bb has not listed its plugins yet. Like a [context
 entry](#context-dependent-translations), the place is checked when the
 label is rendered or moved.
 
@@ -704,3 +714,5 @@ section.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.
+  A translated label moved into a `data-bb-i18n-skip` area keeps its
+  translation (#107); under `translate="no"` it gets its English back.

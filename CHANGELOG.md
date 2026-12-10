@@ -17,10 +17,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Interface Language", is handled like any other community plugin and now
   stays English on its card, in the settings sidebar and on its settings
   page. Your own entries still win. `bb i18n translate` says when a text is
-  a plugin name (`plugin name:`, `pluginName` in JSON).
+  a plugin name (`plugin name:`, `pluginName` in JSON). The glossaries say
+  so in their "Plugin names" sections.
 - The HTML attribute `translate="no"` keeps text and hints of an element
   English, like `data-bb-i18n-skip`; a `translate="yes"` inside turns
-  translation back on.
+  translation back on, and a label bb moves under `translate="no"` gets its
+  English back. The live check scores what the plugin translates the same
+  way.
 
 ## 0.11.0 (bb 0.51.0)
 

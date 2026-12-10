@@ -36,12 +36,14 @@ export interface InstalledPlugin {
   readonly description?: string | null;
   readonly provenance?: string;
   readonly catalogMarketplaceName?: string;
+  readonly catalogEntryId?: string;
   readonly source?: string;
 }
 
 /** The fields of a catalog entry (`bb.sdk.plugins.catalog.search()`) read here. */
 export interface CatalogEntry {
   readonly pluginId: string;
+  readonly entryId?: string;
   readonly displayName: string;
   readonly description?: string | null;
   readonly marketplace: string;
@@ -50,6 +52,15 @@ export interface CatalogEntry {
 }
 
 const builtin = (source: string | undefined): boolean => source?.startsWith("builtin:") === true;
+
+/**
+ * A plugin's id with its marketplace: bb's address of a catalog entry whose
+ * id an installed plugin already has (`/plugins/bb-community%2Fskills`).
+ */
+const qualified = (marketplace: string | undefined, id: string | undefined): string | undefined =>
+  marketplace === undefined || id === undefined || marketplace.length === 0 || id.length === 0
+    ? undefined
+    : `${marketplace}/${id}`;
 
 /** Whether an installed plugin is bb's own: built in, or from bb's marketplace. */
 export function isBbPlugin(plugin: InstalledPlugin): boolean {
@@ -85,7 +96,7 @@ export function collectPluginNames(
   catalog: readonly CatalogEntry[],
 ): PluginNameEntry[] {
   const byName = new Map<string, { ids: Set<string>; descriptions: Set<string> }>();
-  const add = (rawName: unknown, id: unknown, rawDescription: unknown) => {
+  const add = (rawName: unknown, ids: readonly unknown[], rawDescription: unknown) => {
     if (typeof rawName !== "string") return;
     const full = normalizeKey(rawName);
     const description = typeof rawDescription === "string" ? normalizeKey(rawDescription) : "";
@@ -96,17 +107,23 @@ export function collectPluginNames(
         identity = { ids: new Set(), descriptions: new Set() };
         byName.set(name, identity);
       }
-      if (typeof id === "string" && id.length > 0 && id.length <= MAX_NAME_LENGTH) identity.ids.add(id);
+      for (const id of ids) {
+        if (typeof id === "string" && id.length > 0 && id.length <= MAX_NAME_LENGTH) identity.ids.add(id);
+      }
       if (description.length >= MIN_DESCRIPTION_LENGTH && description.length <= MAX_DESCRIPTION_LENGTH) {
         identity.descriptions.add(description);
       }
     }
   };
   for (const plugin of installed) {
-    if (!isBbPlugin(plugin)) add(plugin.name, plugin.id, plugin.description);
+    if (isBbPlugin(plugin)) continue;
+    add(plugin.name, [plugin.id, qualified(plugin.catalogMarketplaceName, plugin.catalogEntryId)], plugin.description);
   }
   for (const entry of catalog) {
-    if (!isBbListing(entry)) add(entry.displayName, entry.pluginId, entry.description);
+    if (isBbListing(entry)) continue;
+    const ids = [entry.pluginId, qualified(entry.marketplace, entry.pluginId)];
+    if (entry.entryId !== undefined) ids.push(entry.entryId, qualified(entry.marketplace, entry.entryId));
+    add(entry.displayName, ids, entry.description);
   }
   const sorted = (values: Set<string>, max: number) => [...values].sort().slice(0, max);
   return [...byName.entries()]
@@ -154,24 +171,29 @@ export interface PluginNameCatalogOptions {
   onError?: (message: string) => void;
   /** A list older than this is read again before it is handed out. */
   maxAgeMs?: number;
+  /** After a source failed, the list is read again this soon. */
+  retryMs?: number;
   now?: () => number;
 }
 
 /** bb refreshes its marketplaces on its own; a list this old is read again. */
 export const PLUGIN_NAMES_MAX_AGE_MS = 10 * 60 * 1000;
+/** After a source failed, the names are read again this soon. */
+export const PLUGIN_NAMES_RETRY_MS = 60 * 1000;
 
 /**
  * The discovered names, read from bb on first use, again when bb reports a
  * change of its plugins (`refresh`), and when the list is older than
- * `maxAgeMs`. A source that fails keeps its last good answer, so a catalog
- * that cannot be read for a moment does not drop the names it gave before.
+ * `maxAgeMs`, or `retryMs` after a source failed. A source that fails keeps
+ * its last good answer, so a catalog that cannot be read for a moment does
+ * not drop the names it gave before.
  */
 export class PluginNameCatalog {
-  private installed: readonly InstalledPlugin[] = [];
-  private catalog: readonly CatalogEntry[] = [];
+  private installed: readonly InstalledPlugin[] | null = null;
+  private catalog: readonly CatalogEntry[] | null = null;
   private current: readonly PluginNameEntry[] | null = null;
   private serialized = "";
-  private loadedAt = 0;
+  private staleAt = Number.NEGATIVE_INFINITY;
   private running: Promise<void> | null = null;
   private again = false;
 
@@ -180,11 +202,15 @@ export class PluginNameCatalog {
     private readonly options: PluginNameCatalogOptions = {},
   ) {}
 
-  /** The names, read first if there are none yet or they are too old. */
+  /**
+   * The names, read first if there are none yet or they are too old. Fails
+   * while neither source has ever answered: an empty list would read as "no
+   * third-party plugins" and replace what a window has kept.
+   */
   async names(): Promise<readonly PluginNameEntry[]> {
     const now = this.options.now ?? Date.now;
-    const maxAge = this.options.maxAgeMs ?? PLUGIN_NAMES_MAX_AGE_MS;
-    if (this.current === null || now() - this.loadedAt > maxAge) await this.refresh();
+    if (now() > this.staleAt) await this.refresh();
+    if (this.installed === null && this.catalog === null) throw new Error("bb has not listed its plugins yet");
     return this.current ?? [];
   }
 
@@ -220,11 +246,19 @@ export class PluginNameCatalog {
     if (catalog.status === "fulfilled") this.catalog = catalog.value;
     else this.options.onError?.(`plugin catalog: ${reason(catalog.reason)}`);
 
-    const next = translatableNames(collectPluginNames(this.installed, this.catalog));
+    const failed = installed.status === "rejected" || catalog.status === "rejected";
+    this.staleAt =
+      (this.options.now ?? Date.now)() +
+      (failed
+        ? (this.options.retryMs ?? PLUGIN_NAMES_RETRY_MS)
+        : (this.options.maxAgeMs ?? PLUGIN_NAMES_MAX_AGE_MS));
+    // Nothing read yet: no list, rather than an empty one.
+    if (this.installed === null && this.catalog === null) return;
+
+    const next = translatableNames(collectPluginNames(this.installed ?? [], this.catalog ?? []));
     const serialized = JSON.stringify(next);
     const first = this.current === null;
     this.current = next;
-    this.loadedAt = (this.options.now ?? Date.now)();
     if (serialized === this.serialized) return;
     this.serialized = serialized;
     if (first) return;

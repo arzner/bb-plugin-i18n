@@ -64,6 +64,12 @@ export interface PluginNameRules {
   /** Whether `key` is a discovered name: the cheap check before the DOM is read. */
   has(key: string): boolean;
   get(key: string): PluginIdentity | undefined;
+  /**
+   * Whether the dictionary key that matched a label (`Resolution.entry`) is
+   * the user's own: "Settings" of the user translates "Settings!" too, and
+   * wins over a plugin named "Settings!".
+   */
+  userEntry(entry: string | undefined): boolean;
 }
 
 /**
@@ -97,6 +103,8 @@ export function compilePluginNames(
     size: byName.size,
     has: (key) => byName.has(key),
     get: (key) => byName.get(key),
+    userEntry: (entry) =>
+      entry !== undefined && overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, entry),
   };
 }
 

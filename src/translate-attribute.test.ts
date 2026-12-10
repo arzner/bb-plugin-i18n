@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
-import { TRANSLATE_NO_SELECTOR, translateValue } from "./translate.js";
+import { TRANSLATE_NO, TRANSLATE_YES, translateValue } from "./translate.js";
 import { Translator, translationOff } from "./translator.js";
 import { withOverrides } from "./user-dictionary.js";
 
@@ -47,9 +47,10 @@ describe("the state of the translate attribute", () => {
     expect(translationOff(null)).toBe(false);
   });
 
-  it("has a selector for tools that take one", () => {
-    document.body.innerHTML = `<i translate="no"></i><i translate="NO"></i><i translate="yes"></i><i></i>`;
-    expect(document.querySelectorAll(TRANSLATE_NO_SELECTOR)).toHaveLength(2);
+  it("shares its value patterns with tools that read the attribute themselves", () => {
+    expect(["no", "NO", "nO"].every((value) => TRANSLATE_NO.test(value))).toBe(true);
+    expect(["yes", "YES", ""].every((value) => TRANSLATE_YES.test(value))).toBe(true);
+    expect(["no ", "maybe", "false"].some((value) => TRANSLATE_NO.test(value) || TRANSLATE_YES.test(value))).toBe(false);
   });
 });
 
@@ -124,6 +125,37 @@ describe.each(REGISTRY)('translate="no" in %s', (locale) => {
     expect(byId("yes").getAttribute("title")).toBe(translated(label));
     expect(byId("empty").textContent).toBe(translated(label));
     expect(byId("inherits").textContent).toBe(label);
+  });
+
+  it('puts the English back into a label bb moves under translate="no", and translates it when it moves out', async () => {
+    start(
+      `<div id="host" translate="no"></div><p id="home"><span id="moving" title="${l}">${l}</span></p>` +
+        `<span id="marker">${escape(other)}</span>`,
+    );
+    const moving = byId("moving");
+    expect(moving.textContent).toBe(translated(label));
+    expect(moving.getAttribute("title")).toBe(translated(label));
+
+    byId("host").append(moving);
+    await vi.waitFor(() => expect(moving.textContent).toBe(label));
+    expect(moving.getAttribute("title")).toBe(label);
+
+    byId("home").append(moving);
+    await vi.waitFor(() => expect(moving.textContent).toBe(translated(label)));
+    expect(moving.getAttribute("title")).toBe(translated(label));
+  });
+
+  it('puts the English back into a label moved under translate="no" with a translate="yes" further in', async () => {
+    start(
+      `<div id="host" translate="no"><p translate="yes"><span id="inner">${l}</span></p></div>` +
+        `<p><span id="moving" title="${l}">${l}</span></p>`,
+    );
+    const moving = byId("moving");
+    expect(moving.textContent).toBe(translated(label));
+    byId("host").append(moving);
+    await vi.waitFor(() => expect(moving.textContent).toBe(label));
+    expect(moving.getAttribute("title")).toBe(label);
+    expect(byId("inner").textContent).toBe(translated(label));
   });
 
   it("leaves later renders inside alone and translates those inside a translate=\"yes\"", async () => {

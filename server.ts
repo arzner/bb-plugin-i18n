@@ -515,7 +515,9 @@ export default async function plugin(bb: BbPluginApi) {
     }
     const parsed = parseUserDictionary(await readUserDictionary());
     const userDictionaryIgnored = parsed.problems.length > 0;
-    const explanation = explain(code, text, overridesFor(parsed.overrides, code), await pluginNames.names());
+    // bb not answering yet leaves the plugin-name line out, not the answer.
+    const names = await pluginNames.names().catch(() => []);
+    const explanation = explain(code, text, overridesFor(parsed.overrides, code), names);
     const active = localeRaw === undefined;
     if (json) {
       return {

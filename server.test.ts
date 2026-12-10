@@ -571,7 +571,9 @@ describe.each(REGISTRY)("names of third-party plugins, with a label of %s", (loc
       ],
     });
     const { names } = (await harness.behavior.callRpc("pluginNames", null)) as Names;
-    expect(names).toEqual([{ name: label, ids: ["local", "third-party"], descriptions: [DESCRIPTION] }]);
+    expect(names).toEqual([
+      { name: label, ids: ["bb-community/third-party", "local", "third-party"], descriptions: [DESCRIPTION] },
+    ]);
   });
 
   it("names the plugin in bb i18n translate, unless the user dictionary has the text", async () => {
@@ -630,9 +632,13 @@ describe("refreshing the names of third-party plugins", () => {
     expect(names.map(({ name }) => name)).toEqual([label]);
   });
 
-  it("answers with no names when bb cannot list its plugins, and says why in the log", async () => {
+  it("answers with no list when bb cannot list its plugins, and says why in the log", async () => {
     const { harness } = await load();
-    expect(await harness.behavior.callRpc("pluginNames", null)).toEqual({ names: [] });
+    // No list, rather than an empty one a window would take for "no plugins".
+    await expect(harness.behavior.callRpc("pluginNames", null)).rejects.toThrow();
+    // The CLI still answers, without a plugin-name line.
+    const result = await harness.behavior.runCli(["translate", "--locale", REGISTRY[0]!, label, "--json"]);
+    expect(JSON.parse(result.stdout ?? "")).not.toHaveProperty("pluginName");
     const warnings = harness.inspection.logEntries.filter(({ level }) => level === "warn").map(({ message }) => message);
     expect(warnings.some((message) => message.startsWith("plugin names: bb does not report plugin changes"))).toBe(true);
     expect(warnings.some((message) => message.startsWith("plugin names: installed plugins:"))).toBe(true);

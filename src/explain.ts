@@ -150,14 +150,18 @@ export function explain(
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
-  const plugin = compilePluginNames(pluginNames, overrides)?.get(resolution.key);
+  const names = compilePluginNames(pluginNames, overrides);
+  const plugin = names?.userEntry(resolution.entry) === false ? names.get(resolution.key) : undefined;
   const translated = resolution.output !== null || context.some((entry) => entry.translation !== null);
   const base = {
     locale,
     text,
     translation: resolution.output,
     ...(context.length > 0 ? { context } : {}),
-    ...(plugin !== undefined && translated ? { pluginName: { ids: [...plugin.ids].sort() } } : {}),
+    // The ids as bb names the plugins; "<marketplace>/<id>" is only an address.
+    ...(plugin !== undefined && translated
+      ? { pluginName: { ids: [...plugin.ids].filter((id) => !id.includes("/")).sort() } }
+      : {}),
   };
   if (resolution.via === undefined) return { ...base, source: null, keptEnglish: false };
 

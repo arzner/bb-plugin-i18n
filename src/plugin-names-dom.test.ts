@@ -115,14 +115,22 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
   it("keeps the breadcrumb and the pressed tab English on the plugin's page only", () => {
     const crumb = `<nav aria-label="Breadcrumb"><ol><li><span id="name" aria-current="page">${escape(name)}</span></li></ol></nav>`;
     const tab = (pressed: "aria-pressed" | "aria-selected") =>
-      `<div role="toolbar"><button id="tab" ${pressed}="true"><span id="tab-label" title="${escape(name)}">${escape(name)}</span></button></div>`;
+      `<div role="${pressed === "aria-pressed" ? "toolbar" : "tablist"}"><button id="tab" ${pressed}="true"` +
+      `${pressed === "aria-selected" ? ' role="tab"' : ""}><span id="tab-label" title="${escape(name)}">${escape(name)}</span></button></div>`;
     window.history.replaceState(null, "", `/plugins/${ID}`);
-    start(crumb + far(tab("aria-pressed")) + far(`<button id="other" aria-pressed="false">${escape(name)}</button>`));
+    start(
+      crumb +
+        far(tab("aria-pressed")) +
+        far(`<button id="other" aria-pressed="false">${escape(name)}</button>`) +
+        far(`<form><button id="filter" aria-pressed="true">${escape(name)}</button></form>`),
+    );
     expect(text("name")).toBe(name);
     expect(text("tab")).toBe(name);
     expect(document.getElementById("tab-label")?.getAttribute("title")).toBe(name);
-    // A label of bb's own on the plugin's page is still bb's label.
+    // Labels of bb's own on the plugin's page are still bb's labels: a tab
+    // not pressed, a pressed filter outside a toolbar.
     expect(text("other")).toBe(translated(name));
+    expect(text("filter")).toBe(translated(name));
     translator!.stop();
 
     start(far(tab("aria-selected")));
@@ -134,6 +142,40 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
     expect(text("name")).toBe(translated(name));
     expect(text("tab")).toBe(translated(name));
     expect(document.getElementById("tab-label")?.getAttribute("title")).toBe(translated(name));
+  });
+
+  it("keeps the breadcrumb English on the address bb gives a catalog entry whose id is taken", () => {
+    window.history.replaceState(null, "", `/plugins/bb-community%2F${ID}`);
+    start(
+      `<nav aria-label="Breadcrumb"><span id="name" aria-current="page">${escape(name)}</span></nav>` +
+        far(`<a href="/plugins/bb-community%2F${ID}"><span id="link">${escape(name)}</span></a>`),
+      [{ ...plugin(), ids: [ID, `bb-community/${ID}`] }],
+    );
+    expect(text("name")).toBe(name);
+    expect(text("link")).toBe(name);
+  });
+
+  it("keeps the name English in bb's row of the installed plugin, with no description", () => {
+    const row = (id: string, rowId: string) =>
+      `<div data-testid="plugin-row-${id}"><div><div><span id="${rowId}">${escape(name)}</span></div>` +
+      `<p>Failed to start: exit code 1</p></div><button>Open</button></div>`;
+    start(row(ID, "name") + row("another", "other"), [plugin([])]);
+    expect(text("name")).toBe(name);
+    expect(text("other")).toBe(translated(name));
+  });
+
+  it("keeps a hint and the text of one link alike, though both read the name", () => {
+    start(
+      `<a href="/plugins/${ID}"><div><span id="icon" title="${escape(name)}"></span>` +
+        `<span id="name">${escape(name)}</span></div></a>`,
+    );
+    expect(text("name")).toBe(name);
+    expect(document.getElementById("icon")?.getAttribute("title")).toBe(name);
+  });
+
+  it("lets a user entry for the name without its mark win, as it translates the name", () => {
+    start(card(`${name}!`), [{ ...plugin(), name: `${name}!` }], { [name]: "Mine" });
+    expect(text("name")).toBe("Mine!");
   });
 
   it("reads a description the dictionary translates as bb's English", () => {

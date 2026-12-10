@@ -73,7 +73,7 @@ describe("collected plugin names", () => {
     expect(names).toEqual([
       {
         name: "Fonts",
-        ids: ["fonts", "local-fonts"],
+        ids: ["bb-community/fonts", "fonts", "local-fonts"],
         descriptions: ["Another plugin that also manages fonts.", DESCRIPTION],
       },
     ]);
@@ -91,13 +91,44 @@ describe("collected plugin names", () => {
       ],
       [listed({ pluginId: "i18n", displayName: "Interface Language", description: DESCRIPTION })],
     );
-    expect(names).toEqual([{ name: "Interface Language", ids: ["i18n"], descriptions: [DESCRIPTION] }]);
+    expect(names).toEqual([
+      { name: "Interface Language", ids: ["bb-community/i18n", "i18n"], descriptions: [DESCRIPTION] },
+    ]);
+  });
+
+  it("take the id with its marketplace, the address bb gives an entry whose id is taken", () => {
+    const names = collectPluginNames(
+      [
+        installed({
+          id: "skills-2",
+          name: "Skills",
+          provenance: "catalog",
+          catalogMarketplaceName: "other-market",
+          catalogEntryId: "skills",
+        }),
+      ],
+      [listed({ pluginId: "skills", entryId: "skills-entry", displayName: "Skills" })],
+    );
+    expect(names).toEqual([
+      {
+        name: "Skills",
+        ids: [
+          "bb-community/skills",
+          "bb-community/skills-entry",
+          "other-market/skills",
+          "skills",
+          "skills-2",
+          "skills-entry",
+        ],
+        descriptions: [],
+      },
+    ]);
   });
 
   it("take a tagged name with and without its tag", () => {
     const names = collectPluginNames([], [listed({ pluginId: "qwen", displayName: "Qwen CLI [Experimental]" })]);
     expect(names.map(({ name }) => name)).toEqual(["Qwen CLI", "Qwen CLI [Experimental]"]);
-    expect(names.every(({ ids }) => ids[0] === "qwen")).toBe(true);
+    expect(names.every(({ ids }) => ids.includes("qwen"))).toBe(true);
   });
 
   it("normalize names and descriptions and skip what cannot be one", () => {
@@ -105,12 +136,12 @@ describe("collected plugin names", () => {
       [installed({ id: "a", name: null }), installed({ id: "b", name: "  " })],
       [listed({ pluginId: "fonts", displayName: "  Fonts\n", description: `  ${DESCRIPTION.replace(/ /g, "  ")} ` })],
     );
-    expect(names).toEqual([{ name: "Fonts", ids: ["fonts"], descriptions: [DESCRIPTION] }]);
+    expect(names).toEqual([{ name: "Fonts", ids: ["bb-community/fonts", "fonts"], descriptions: [DESCRIPTION] }]);
   });
 
   it("drop a description too short to tell a plugin apart", () => {
     const names = collectPluginNames([], [listed({ pluginId: "fonts", displayName: "Fonts", description: "Fonts" })]);
-    expect(names).toEqual([{ name: "Fonts", ids: ["fonts"], descriptions: [] }]);
+    expect(names).toEqual([{ name: "Fonts", ids: ["bb-community/fonts", "fonts"], descriptions: [] }]);
   });
 
   it("give equal lists for equal plugins in any order", () => {
@@ -163,20 +194,20 @@ describe("names worth sending", () => {
   });
 });
 
-/** A source whose answers the test sets; `fail` makes one of them throw. */
+/** A source whose answers the test sets; `fail` makes one or both throw. */
 function fakeSource() {
   const source = {
     installed: [] as InstalledPlugin[],
     catalog: [] as CatalogEntry[],
-    fail: null as "installed" | "catalog" | null,
+    fail: null as "installed" | "catalog" | "both" | null,
     reads: 0,
     listInstalled: async () => {
       source.reads += 1;
-      if (source.fail === "installed") throw new Error("down");
+      if (source.fail === "installed" || source.fail === "both") throw new Error("down");
       return source.installed;
     },
     searchCatalog: async () => {
-      if (source.fail === "catalog") throw new Error("down");
+      if (source.fail === "catalog" || source.fail === "both") throw new Error("down");
       return source.catalog;
     },
   };
@@ -253,6 +284,42 @@ describe("the catalog of names", () => {
     await catalog.refresh();
     expect((await catalog.names()).map(({ name }) => name)).toEqual([label]);
     expect(errors).toEqual(["plugin catalog: down"]);
+  });
+
+  it("has no list while bb has never answered, and asks again a minute later", async () => {
+    const source = fakeSource();
+    source.catalog = [plugin];
+    source.fail = "both";
+    let now = 0;
+    const errors: string[] = [];
+    const catalog = new PluginNameCatalog(source, {
+      maxAgeMs: 10_000,
+      retryMs: 1000,
+      now: () => now,
+      onError: (message) => errors.push(message),
+    });
+    await expect(catalog.names()).rejects.toThrow("bb has not listed its plugins yet");
+    expect(errors).toEqual(["installed plugins: down", "plugin catalog: down"]);
+    source.fail = null;
+    now = 500;
+    await expect(catalog.names()).rejects.toThrow();
+    expect(source.reads).toBe(1);
+    now = 1001;
+    expect((await catalog.names()).map(({ name }) => name)).toEqual([label]);
+    expect(source.reads).toBe(2);
+  });
+
+  it("reads a source that failed again a minute later, not ten", async () => {
+    const source = fakeSource();
+    source.fail = "catalog";
+    let now = 0;
+    const catalog = new PluginNameCatalog(source, { maxAgeMs: 10_000, retryMs: 1000, now: () => now });
+    expect(await catalog.names()).toEqual([]);
+    source.fail = null;
+    source.catalog = [plugin];
+    now = 1001;
+    expect((await catalog.names()).map(({ name }) => name)).toEqual([label]);
+    expect(source.reads).toBe(2);
   });
 
   it("gives what one source has when the other fails from the start", async () => {

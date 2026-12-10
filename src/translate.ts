@@ -78,13 +78,14 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
- * The standard HTML `translate="no"` (any case) as a selector, for tools that
- * take a selector only (the live check). The translator honours the attribute
- * as HTML defines it, with `translate="yes"` inside turning translation back
- * on (`translationOff` in translator.ts); next to `[data-bb-i18n-skip]`, which
- * has no way back, this selector is the attribute without that way back.
+ * Values of the HTML `translate` attribute
+ * (https://html.spec.whatwg.org/#attr-translate), ASCII case-insensitive:
+ * "no" turns translation off, "yes" or an empty value turns it back on, any
+ * other value inherits. The translator walks them in `translationOff`
+ * (translator.ts); the live check reads the same patterns.
  */
-export const TRANSLATE_NO_SELECTOR = '[translate="no" i]';
+export const TRANSLATE_NO = /^no$/i;
+export const TRANSLATE_YES = /^(?:yes)?$/i;
 
 /**
  * Attributes whose values the user sees. `data-placeholder` is how Tiptap and
