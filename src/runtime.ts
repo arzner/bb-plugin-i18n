@@ -15,6 +15,7 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
+import { compilePluginNames, parsePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 import { overridesFor, parseUserDictionary, type ParsedUserDictionary } from "./user-dictionary.js";
 
@@ -26,6 +27,11 @@ const PREFERENCE_KEY = "bb-plugin-i18n:language";
  */
 const USER_DICTIONARY_KEY = "bb-plugin-i18n:user-dictionary";
 const RPC_BASE = "/api/v1/plugins/i18n/rpc";
+/**
+ * The last third-party plugin names the server reported (plugin-names.ts),
+ * so a new window keeps them English from the first pass.
+ */
+const PLUGIN_NAMES_KEY = "bb-plugin-i18n:plugin-names";
 
 let mounted = false;
 let translator: Translator | null = null;
@@ -43,6 +49,12 @@ let collectingWrites = 0;
 /** Whether the server has reported the saved text yet (this module's lifetime). */
 let userDictionaryLoaded = false;
 let userDictionary: ParsedUserDictionary = parseUserDictionary("");
+/** The discovered plugin names as JSON, to tell a change from a repeat. */
+let pluginNamesText = "";
+let pluginNames: readonly PluginNameEntry[] = [];
+/** Plugin name reads started, and the newest one applied: older answers are dropped. */
+let pluginNameReads = 0;
+let pluginNamesApplied = 0;
 
 export { DICTIONARY_SIZES, patternsFor };
 
@@ -156,6 +168,7 @@ function switchTo(next: Locale | null, force = false): void {
       dictionary: dictionaryFor(locale),
       templates: patternsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
+      pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
       collectMissing: collecting,
       onMissing: (keys) => {
         const writes = collectingWrites;
@@ -292,10 +305,64 @@ export async function refreshStatus(): Promise<void> {
   }
 }
 
+function readCachedPluginNames(): string {
+  try {
+    return window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function cachePluginNames(text: string): void {
+  try {
+    if (text === "[]") window.localStorage.removeItem(PLUGIN_NAMES_KEY);
+    else window.localStorage.setItem(PLUGIN_NAMES_KEY, text);
+  } catch {
+    // Without localStorage a new window waits for the server's answer.
+  }
+}
+
+/** The names from a JSON text (the cache, or the server's answer). */
+function parsePluginNamesText(text: string): readonly PluginNameEntry[] {
+  if (text.length === 0) return [];
+  try {
+    return parsePluginNames(JSON.parse(text));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Takes the server's list of plugin names. A list that differs rebuilds the
+ * translator in place, like a change of the user dictionary.
+ */
+function applyPluginNames(names: readonly PluginNameEntry[]): void {
+  const text = JSON.stringify(names);
+  if (text === pluginNamesText) return;
+  pluginNamesText = text;
+  pluginNames = names;
+  cachePluginNames(text);
+  if (mounted && activeLocale !== null) switchTo(activeLocale, true);
+}
+
+/**
+ * Asks the server for the names of third-party plugins. Runs on mount, when
+ * the window gets focus back, and when the server says the plugins changed
+ * (app.tsx); an answer older than one already applied is dropped.
+ */
+export async function refreshPluginNames(): Promise<void> {
+  const read = ++pluginNameReads;
+  const result = await callRpc<{ names: unknown }>("pluginNames", null);
+  if (result === null || read < pluginNamesApplied) return;
+  pluginNamesApplied = read;
+  applyPluginNames(parsePluginNames(result.names));
+}
+
 /** Another window or tab may have saved meanwhile. */
 function onFocus(): void {
   if (document.visibilityState === "hidden") return;
   void refreshStatus();
+  void refreshPluginNames();
   reportLocale();
 }
 
@@ -307,8 +374,13 @@ export function mount(): () => void {
     userDictionaryText = cached;
     userDictionary = parseUserDictionary(cached);
   }
+  if (pluginNamesText.length === 0) {
+    pluginNames = parsePluginNamesText(readCachedPluginNames());
+    pluginNamesText = JSON.stringify(pluginNames);
+  }
 
   void refreshStatus();
+  void refreshPluginNames();
   window.addEventListener("focus", onFocus);
   document.addEventListener("visibilitychange", onFocus);
 

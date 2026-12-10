@@ -1,0 +1,163 @@
+// @vitest-environment jsdom
+/**
+ * The standard HTML `translate` attribute, honoured wherever
+ * `data-bb-i18n-skip` is: text, hints, later renders, the user's own entries
+ * and the collection of missing strings, for every language of the registry.
+ */
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
+import { TRANSLATE_NO_SELECTOR, translateValue } from "./translate.js";
+import { Translator, translationOff } from "./translator.js";
+import { withOverrides } from "./user-dictionary.js";
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
+
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+describe("the state of the translate attribute", () => {
+  const at = (markup: string) => {
+    document.body.innerHTML = markup;
+    return translationOff(document.getElementById("x"));
+  };
+
+  it.each([
+    ["no attribute anywhere", `<div><b id="x"></b></div>`, false],
+    ['"no" on the element', `<b id="x" translate="no"></b>`, true],
+    ['"no" on an ancestor', `<div translate="no"><p><b id="x"></b></p></div>`, true],
+    ['"NO" in any case', `<div translate="No"><b id="x"></b></div>`, true],
+    ['"yes" inside "no"', `<div translate="no"><p translate="yes"><b id="x"></b></p></div>`, false],
+    ['"" inside "no"', `<div translate="no"><p translate=""><b id="x"></b></p></div>`, false],
+    ['"no" inside "yes"', `<div translate="yes"><p translate="no"><b id="x"></b></p></div>`, true],
+    ["an invalid value inside \"no\" (inherits)", `<div translate="no"><p translate="maybe"><b id="x"></b></p></div>`, true],
+    ["an invalid value alone (inherits yes)", `<div translate="maybe"><b id="x"></b></div>`, false],
+    ['" no " with spaces (invalid, inherits)', `<div translate=" no "><b id="x"></b></div>`, false],
+  ])("%s", (_case, markup, off) => {
+    expect(at(markup)).toBe(off);
+  });
+
+  it("is on for no element", () => {
+    expect(translationOff(null)).toBe(false);
+  });
+
+  it("has a selector for tools that take one", () => {
+    document.body.innerHTML = `<i translate="no"></i><i translate="NO"></i><i translate="yes"></i><i></i>`;
+    expect(document.querySelectorAll(TRANSLATE_NO_SELECTOR)).toHaveLength(2);
+  });
+});
+
+/** Two plain labels `locale`'s dictionary translates, without context entries. */
+function plainLabels(locale: DictionaryLocale): [string, string] {
+  const context = contextFor(locale);
+  const keys = Object.keys(DICTIONARIES[locale]).filter(
+    (key) =>
+      /^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) &&
+      context?.has(key) !== true &&
+      translateValue(dictionaryFor(locale), key, patternsFor(locale)) !== null,
+  );
+  if (keys.length < 2) throw new Error(`no plain labels in ${locale}`);
+  return [keys[0]!, keys[1]!];
+}
+
+describe.each(REGISTRY)('translate="no" in %s', (locale) => {
+  const [label, other] = plainLabels(locale);
+  const translated = (english: string) => translateValue(dictionaryFor(locale), english, patternsFor(locale));
+  const l = escape(label);
+
+  function start(markup: string, options: Partial<ConstructorParameters<typeof Translator>[0]> = {}) {
+    document.body.innerHTML = markup;
+    translator = new Translator({
+      dictionary: dictionaryFor(locale),
+      templates: patternsFor(locale),
+      context: contextFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+      ...options,
+    });
+    translator.start();
+    return translator;
+  }
+  const byId = (id: string) => document.getElementById(id)!;
+
+  it("leaves the text and hints inside alone, like data-bb-i18n-skip", () => {
+    start(
+      `<div translate="no"><span id="text" title="${l}">${l}</span><input id="field" placeholder="${l}" aria-label="${l}"></div>` +
+        `<div data-bb-i18n-skip=""><span id="skip">${l}</span></div>` +
+        `<span id="outside">${l}</span>`,
+    );
+    expect(byId("text").textContent).toBe(label);
+    expect(byId("text").getAttribute("title")).toBe(label);
+    expect(byId("field").getAttribute("placeholder")).toBe(label);
+    expect(byId("field").getAttribute("aria-label")).toBe(label);
+    expect(byId("skip").textContent).toBe(label);
+    expect(byId("outside").textContent).toBe(translated(label));
+  });
+
+  it("leaves the hints of the marked element itself alone", () => {
+    start(`<button id="button" translate="no" title="${l}" aria-label="${l}">${l}</button>`);
+    expect(byId("button").textContent).toBe(label);
+    expect(byId("button").getAttribute("title")).toBe(label);
+    expect(byId("button").getAttribute("aria-label")).toBe(label);
+  });
+
+  it("takes any case of the value", () => {
+    start(`<div translate="NO"><span id="text">${l}</span></div>`);
+    expect(byId("text").textContent).toBe(label);
+  });
+
+  it('translates again inside translate="yes" or translate=""', () => {
+    start(
+      `<div translate="no"><span id="kept">${l}</span>` +
+        `<p translate="yes"><span id="yes" title="${l}">${l}</span></p>` +
+        `<p translate=""><span id="empty">${l}</span></p>` +
+        `<p translate="maybe"><span id="inherits">${l}</span></p></div>`,
+    );
+    expect(byId("kept").textContent).toBe(label);
+    expect(byId("yes").textContent).toBe(translated(label));
+    expect(byId("yes").getAttribute("title")).toBe(translated(label));
+    expect(byId("empty").textContent).toBe(translated(label));
+    expect(byId("inherits").textContent).toBe(label);
+  });
+
+  it("leaves later renders inside alone and translates those inside a translate=\"yes\"", async () => {
+    start(`<div id="host" translate="no"></div><span id="marker">${escape(other)}</span>`);
+    const kept = document.createElement("span");
+    kept.textContent = label;
+    const again = document.createElement("span");
+    again.setAttribute("translate", "yes");
+    again.textContent = label;
+    byId("host").append(kept, again);
+    await vi.waitFor(() => expect(again.textContent).toBe(translated(label)));
+    expect(kept.textContent).toBe(label);
+  });
+
+  it("keeps the user's own entries out", () => {
+    start(`<div translate="no"><span id="text">${l}</span></div><span id="outside">${l}</span>`, {
+      dictionary: withOverrides(dictionaryFor(locale), { [label]: "Mine" }),
+    });
+    expect(byId("text").textContent).toBe(label);
+    expect(byId("outside").textContent).toBe("Mine");
+  });
+
+  it("does not collect what it leaves alone as missing", () => {
+    const instance = start(`<div translate="no"><span>Zzyzx Quarble Frobnicator</span></div>`, {
+      collectMissing: true,
+    });
+    expect(instance.missingStrings()).toEqual([]);
+  });
+
+  it("puts nothing back on stop, since nothing inside changed", () => {
+    const instance = start(`<div translate="no"><span id="text">${l}</span></div><span id="outside">${l}</span>`);
+    instance.stop();
+    translator = null;
+    expect(byId("text").textContent).toBe(label);
+    expect(byId("outside").textContent).toBe(label);
+  });
+});

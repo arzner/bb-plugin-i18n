@@ -1,11 +1,11 @@
 import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import plugin from "./server.js";
 import { CONTEXT, DICTIONARIES } from "./src/dictionaries/index.js";
-import { REGISTRY } from "./src/engine.js";
+import { dictionaryFor, patternsFor, REGISTRY } from "./src/engine.js";
 import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
-import { MAX_STRING_LENGTH } from "./src/translate.js";
+import { MAX_STRING_LENGTH, translateValue } from "./src/translate.js";
 
 async function load(settings: Record<string, boolean | string> = {}) {
   const host = createFakePluginHost({ pluginId: "i18n", settings });
@@ -502,5 +502,140 @@ describe("user dictionary on an older bb", () => {
     };
     expect(result.saved).toBe(false);
     expect(result.error).toContain("update bb");
+  });
+});
+
+/** A plain label `locale`'s shipped dictionary translates. */
+function translatedLabel(locale: (typeof REGISTRY)[number]): string {
+  const dictionary = dictionaryFor(locale);
+  const key = Object.keys(DICTIONARIES[locale]).find(
+    (candidate) =>
+      /^[A-Z][a-z]+(?: [a-z]+)?$/.test(candidate) &&
+      translateValue(dictionary, candidate, patternsFor(locale)) !== null,
+  );
+  if (key === undefined) throw new Error(`no plain label in the ${locale} dictionary`);
+  return key;
+}
+
+const DESCRIPTION = "Keeps a list of fonts for every thread you open.";
+
+/**
+ * A bb with these plugins: `installed` for `plugins.list()`, `catalog` for
+ * `plugins.catalog.search()`, and the callbacks the plugin subscribed to
+ * `system:changed` with.
+ */
+async function loadWithPlugins(bbPlugins: { installed: unknown[]; catalog: unknown[] }) {
+  const changes: ((event: { changes: string[] }) => void)[] = [];
+  const host = createFakePluginHost({
+    pluginId: "i18n",
+    sdk: {
+      plugins: {
+        list: async () => ({ plugins: bbPlugins.installed }),
+        catalog: { search: async () => ({ results: bbPlugins.catalog, collections: [], categories: [] }) },
+      },
+      subscribe: (args: { event: string; callback: (event: never) => void }) => {
+        if (args.event === "system:changed") changes.push(args.callback as (event: { changes: string[] }) => void);
+        return () => undefined;
+      },
+    },
+  });
+  await plugin(host.bb);
+  return { ...host, changes };
+}
+
+const community = (pluginId: string, displayName: string, description = DESCRIPTION) => ({
+  pluginId,
+  entryId: pluginId,
+  displayName,
+  description,
+  marketplace: "bb-community",
+  source: `git:https://example.com/${pluginId}.git`,
+  listings: [{ marketplace: "bb-community" }],
+});
+
+type Names = { names: { name: string; ids: string[]; descriptions: string[] }[] };
+
+describe.each(REGISTRY)("names of third-party plugins, with a label of %s", (locale) => {
+  const label = translatedLabel(locale);
+
+  it("sends a third-party name a dictionary translates, with its ids and descriptions", async () => {
+    const { harness } = await loadWithPlugins({
+      installed: [
+        { id: "local", name: label, description: DESCRIPTION, provenance: "direct", source: "/home/me/local" },
+        { id: "git", name: "Git", description: null, provenance: "builtin", source: "builtin:git" },
+      ],
+      catalog: [
+        community("third-party", label),
+        community("unknown", "Zorblax Quarble Frobnicator"),
+        { ...community("official", label, "bb's own plugin that has the same name."), marketplace: "bb-official" },
+      ],
+    });
+    const { names } = (await harness.behavior.callRpc("pluginNames", null)) as Names;
+    expect(names).toEqual([{ name: label, ids: ["local", "third-party"], descriptions: [DESCRIPTION] }]);
+  });
+
+  it("names the plugin in bb i18n translate, unless the user dictionary has the text", async () => {
+    const bbPlugins = { installed: [], catalog: [community("third-party", label)] };
+    const { harness } = await loadWithPlugins(bbPlugins);
+    const result = await harness.behavior.runCli(["translate", "--locale", locale, label]);
+    expect(result.stdout).toContain(
+      "plugin name: stays English where bb shows it as the name of the plugin third-party",
+    );
+    const json = await harness.behavior.runCli(["translate", "--locale", locale, label, "--json"]);
+    expect(JSON.parse(json.stdout ?? "")).toMatchObject({ pluginName: { ids: ["third-party"] } });
+
+    const mine = createFakePluginHost({
+      pluginId: "i18n",
+      settings: { userDictionary: JSON.stringify({ [locale]: { [label]: "Mine" } }) },
+      sdk: {
+        plugins: {
+          list: async () => ({ plugins: [] }),
+          catalog: { search: async () => ({ results: bbPlugins.catalog, collections: [], categories: [] }) },
+        },
+      },
+    });
+    await plugin(mine.bb);
+    const override = await mine.harness.behavior.runCli(["translate", "--locale", locale, label]);
+    expect(override.stdout).toContain("translation: Mine");
+    expect(override.stdout).not.toContain("plugin name:");
+  });
+});
+
+describe("refreshing the names of third-party plugins", () => {
+  const label = translatedLabel(REGISTRY[0]!);
+
+  it("reads bb again when its plugins change and announces a new list", async () => {
+    const bbPlugins = { installed: [] as unknown[], catalog: [] as unknown[] };
+    const { harness, changes } = await loadWithPlugins(bbPlugins);
+    expect(changes).toHaveLength(1);
+    expect(await harness.behavior.callRpc("pluginNames", null)).toEqual({ names: [] });
+
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      bbPlugins.installed = [{ id: "local", name: label, description: DESCRIPTION, provenance: "direct" }];
+      // Other changes of bb do not concern plugin names.
+      changes[0]!({ changes: ["config-changed"] });
+      vi.advanceTimersByTime(5000);
+      // A burst of events is read once it settles.
+      changes[0]!({ changes: ["plugins-changed"] });
+      changes[0]!({ changes: ["plugin-install-jobs-changed", "plugins-changed"] });
+      vi.advanceTimersByTime(1000);
+    } finally {
+      vi.useRealTimers();
+    }
+    await vi.waitFor(() =>
+      expect(harness.inspection.realtimeSignals).toEqual([{ channel: "plugin-names", payload: {} }]),
+    );
+    const { names } = (await harness.behavior.callRpc("pluginNames", null)) as Names;
+    expect(names.map(({ name }) => name)).toEqual([label]);
+  });
+
+  it("answers with no names when bb cannot list its plugins, and says why in the log", async () => {
+    const { harness } = await load();
+    expect(await harness.behavior.callRpc("pluginNames", null)).toEqual({ names: [] });
+    const warnings = harness.inspection.logEntries.filter(({ level }) => level === "warn").map(({ message }) => message);
+    expect(warnings.some((message) => message.startsWith("plugin names: bb does not report plugin changes"))).toBe(true);
+    expect(warnings.some((message) => message.startsWith("plugin names: installed plugins:"))).toBe(true);
+    expect(warnings.some((message) => message.startsWith("plugin names: plugin catalog:"))).toBe(true);
   });
 });

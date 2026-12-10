@@ -17,6 +17,7 @@ import {
   pluginEntries,
   REGISTRY,
 } from "./engine.js";
+import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 
 /**
@@ -71,6 +72,13 @@ export interface Explanation {
    * everywhere.
    */
   readonly context?: readonly ContextExplanation[];
+  /**
+   * The text is the name of third-party plugins (src/plugin-names.ts): it
+   * stays English where bb shows it as one of theirs, `translation` is what
+   * it shows elsewhere. Absent when nothing would translate the text, and
+   * when the user dictionary has it.
+   */
+  readonly pluginName?: { readonly ids: readonly string[] };
 }
 
 const fileMaps = new Map<DictionaryLocale, ReadonlyMap<string, string>>();
@@ -110,12 +118,14 @@ const has = (entries: Readonly<Record<string, string>> | undefined, key: string)
 /**
  * Explains what the translator of `locale` does with `text`, with the user's
  * entries for that language (`overrides`) on top, as the frontend applies
- * them. A language without a dictionary is "no entry", not an error.
+ * them, and the discovered names of third-party plugins (`pluginNames`). A
+ * language without a dictionary is "no entry", not an error.
  */
 export function explain(
   locale: string,
   text: string,
   overrides?: Readonly<Record<string, string>>,
+  pluginNames: readonly PluginNameEntry[] = [],
 ): Explanation {
   if (!hasDictionary(locale)) {
     return {
@@ -140,11 +150,14 @@ export function explain(
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
+  const plugin = compilePluginNames(pluginNames, overrides)?.get(resolution.key);
+  const translated = resolution.output !== null || context.some((entry) => entry.translation !== null);
   const base = {
     locale,
     text,
     translation: resolution.output,
     ...(context.length > 0 ? { context } : {}),
+    ...(plugin !== undefined && translated ? { pluginName: { ids: [...plugin.ids].sort() } } : {}),
   };
   if (resolution.via === undefined) return { ...base, source: null, keptEnglish: false };
 
@@ -273,6 +286,12 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
       `${label}${shown}, ${describeCondition(entry)}, key ${JSON.stringify(entry.key)} (${entry.file})`,
     );
   });
+  if (explanation.pluginName !== undefined) {
+    const ids = explanation.pluginName.ids.join(", ");
+    lines.push(
+      `plugin name: stays English where bb shows it as the name of the plugin ${ids} (cards, plugin lists, its pages)`,
+    );
+  }
   if (options.userDictionaryIgnored) {
     lines.push("note:        the user dictionary has problems and is ignored; see Settings > Language");
   }

@@ -105,9 +105,15 @@ const target = resolveTarget(values);
 const { port } = target;
 let { base } = target;
 
-const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
+const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO_SELECTOR } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
+/**
+ * What the check does not score: the plugin's protected subtrees, and
+ * `translate="no"` (as a selector: a `translate="yes"` inside, which the
+ * plugin translates again, is not scored either).
+ */
+const UNSCORED_SELECTOR = `${PROTECTED_SELECTOR},${TRANSLATE_NO_SELECTOR}`;
 
 const locales = selectLocales(values.locale, registryLocales());
 
@@ -691,7 +697,7 @@ function scan(page, unclipped = null) {
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     return { left, translated, clipped };
-  }, [PROTECTED_SELECTOR, unclipped]);
+  }, [UNSCORED_SELECTOR, unclipped]);
 }
 
 async function checkLocale(browser, code, threads, menuThread) {

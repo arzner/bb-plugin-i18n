@@ -17,6 +17,13 @@ import {
   installPlaceholderStyle,
 } from "./placeholder-style.js";
 import {
+  MAX_DESCRIPTION_LENGTH,
+  pluginIdOfHref,
+  pluginIdOfPath,
+  type PluginIdentity,
+  type PluginNameRules,
+} from "./plugin-names.js";
+import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
@@ -46,6 +53,11 @@ export interface TranslatorOptions {
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /**
+   * Names of third-party plugins, kept English where a label shows that
+   * plugin (plugin-names.ts); the same for every language.
+   */
+  pluginNames?: PluginNameRules | null;
+  /**
    * Editor placeholder values to translate through a stylesheet;
    * `EDITOR_PLACEHOLDERS` by default, an empty list turns it off.
    */
@@ -72,10 +84,46 @@ const SIBLING_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 /** bb's settings section: its English title in an attribute we never touch. */
 const SETTINGS_SECTION = "section[data-settings-anchor]";
 
+/**
+ * How far above a label a plugin name looks for what shows the plugin: a
+ * marketplace card holds its description six levels above the name, a
+ * plugin's page five; two more allow for a wrapper bb may add.
+ */
+const PLUGIN_ITEM_DEPTH = 8;
+/** At most this many texts are read around one plugin name, nearest first. */
+const PLUGIN_ITEM_TEXTS = 500;
+
+const TRANSLATE_NO = /^no$/i;
+const TRANSLATE_YES = /^(?:yes)?$/i;
+
+/**
+ * The HTML `translate` attribute (https://html.spec.whatwg.org/#attr-translate):
+ * the nearest element with a valid value decides. "no" turns translation off
+ * for the element, its hints and what it holds; "yes" or an empty value turns
+ * it back on inside such a subtree; any other value inherits. Values compare
+ * ASCII case-insensitively.
+ */
+export function translationOff(element: Element | null): boolean {
+  let current = element?.closest("[translate]") ?? null;
+  while (current !== null) {
+    const value = current.getAttribute("translate") ?? "";
+    if (TRANSLATE_NO.test(value)) return true;
+    if (TRANSLATE_YES.test(value)) return false;
+    current = current.parentElement?.closest("[translate]") ?? null;
+  }
+  return false;
+}
+
+/** Translation is off for `element` and nothing inside can turn it back on. */
+function translationOffThroughout(element: Element): boolean {
+  return translationOff(element) && element.querySelector("[translate]") === null;
+}
+
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
   private readonly context: ContextRules | null;
+  private readonly pluginNames: PluginNameRules | null;
   private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
   private readonly onMissing: ((keys: readonly string[]) => void) | undefined;
@@ -118,6 +166,7 @@ export class Translator {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
     this.context = options.context ?? null;
+    this.pluginNames = options.pluginNames ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
     this.collectMissing = options.collectMissing ?? false;
@@ -243,6 +292,9 @@ export class Translator {
     // A weak boundary: inside an input there are still hints to translate,
     // and its content is cut off by the check on every text node.
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    // translate="no" may hold a translate="yes" further in; only a subtree
+    // without one is skipped whole, the rest is decided node by node.
+    if (translationOffThroughout(element)) return;
 
     this.translateAttributes(element);
 
@@ -252,7 +304,9 @@ export class Translator {
       {
         acceptNode: (candidate: Node) =>
           candidate.nodeType === Node.ELEMENT_NODE &&
-          (candidate as Element).matches(ATTRIBUTE_PROTECTED_SELECTOR)
+          ((candidate as Element).matches(ATTRIBUTE_PROTECTED_SELECTOR) ||
+            ((candidate as Element).hasAttribute("translate") &&
+              translationOffThroughout(candidate as Element)))
             ? NodeFilter.FILTER_REJECT
             : NodeFilter.FILTER_ACCEPT,
       },
@@ -271,12 +325,14 @@ export class Translator {
 
   private translateTextNode(node: Text): void {
     // Our own string, unchanged since: nothing to do, unless its key has
-    // context entries; then the node may have moved to another place.
+    // context entries or is a plugin name; then the node may have moved to
+    // another place.
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
-    if (english === undefined || (ours && !this.hasContext(english))) return;
+    if (english === undefined || (ours && !this.dependsOnPlace(english))) return;
     if (node.parentElement === null) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    if (translationOff(node.parentElement)) return;
 
     const resolution = resolveValue(
       this.dictionary,
@@ -286,7 +342,11 @@ export class Translator {
     );
     // A label of ours that needs no translation in its new place gets its
     // English back.
-    const next = resolution.output ?? (ours ? english : null);
+    const output =
+      resolution.output !== null && this.showsPlugin(resolution.key, node, node.parentElement)
+        ? null
+        : resolution.output;
+    const next = output ?? (ours ? english : null);
     if (next === null) {
       // An entry that keeps the label English is not a missing string.
       if (resolution.via === undefined) this.recordMissing(english);
@@ -304,15 +364,16 @@ export class Translator {
 
   private translateAttributes(element: Element): void {
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    if (translationOff(element)) return;
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
       if (value === null) continue;
       // As for text: our own value is looked at again only for a key with
-      // context entries.
+      // context entries or a plugin name.
       const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
-      if (english === undefined || english === null || (ours && !this.hasContext(english))) continue;
+      if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
       const resolution = resolveValue(
         this.dictionary,
@@ -320,7 +381,11 @@ export class Translator {
         this.templates,
         this.contextAt(element, element),
       );
-      const next = resolution.output ?? (ours ? english : null);
+      const output =
+        resolution.output !== null && this.showsPlugin(resolution.key, element, element)
+          ? null
+          : resolution.output;
+      const next = output ?? (ours ? english : null);
       if (next === null) {
         if (resolution.via === undefined) this.recordMissing(english);
         continue;
@@ -346,13 +411,107 @@ export class Translator {
     }
   }
 
-  /** Whether a label's English may have a context entry (its key, or the key without its mark). */
-  private hasContext(english: string): boolean {
-    if (this.context === null) return false;
+  /**
+   * Whether a label's translation may depend on where it is: its English has
+   * a context entry (its key, or the key without its mark) or is a plugin
+   * name.
+   */
+  private dependsOnPlace(english: string): boolean {
+    if (this.context === null && this.pluginNames === null) return false;
     const key = normalizeKey(english);
+    if (this.pluginNames?.has(key) === true) return true;
+    if (this.context === null) return false;
     if (this.context.has(key)) return true;
     const punctuation = TRAILING_PUNCTUATION.exec(key);
     return punctuation !== null && this.context.has(punctuation[1]!);
+  }
+
+  /**
+   * Whether the label `key` names a third-party plugin where it stands, so it
+   * stays English: `self` is its text node, or the element whose attribute it
+   * is, and `element` the label's element. Within `PLUGIN_ITEM_DEPTH` levels
+   * above the label, nearest first, it looks for
+   *
+   * - a link to the plugin's page (`…/plugins/<id>` on this page's origin),
+   * - the current page marker (`aria-current="page"`) while the window shows
+   *   the plugin's page,
+   * - the plugin's description as a text of its own, read as bb's English,
+   *   in the smallest element around the label that has one: the plugin's
+   *   card or header. That element must not read the name a second time, or
+   *   it holds more than one item (a heading over a grid of cards).
+   *
+   * The DOM is read only for a key that is a discovered name.
+   */
+  private showsPlugin(key: string, self: Node, element: Element | null): boolean {
+    const plugin = this.pluginNames?.get(key);
+    if (plugin === undefined || element === null) return false;
+    const view = element.ownerDocument.defaultView;
+    const base = element.ownerDocument.baseURI;
+    const here = view === null ? null : pluginIdOfPath(view.location.pathname);
+    let budget = PLUGIN_ITEM_TEXTS;
+    let inner: Node = self;
+    for (
+      let current: Element | null = element, depth = 0;
+      current !== null && depth < PLUGIN_ITEM_DEPTH;
+      inner = current, current = current === this.root ? null : current.parentElement, depth += 1
+    ) {
+      if (current.localName === "a") {
+        const href = current.getAttribute("href");
+        const id = href === null ? null : pluginIdOfHref(href, base);
+        if (id !== null && plugin.ids.has(id)) return true;
+      }
+      if (here !== null && plugin.ids.has(here) && current.getAttribute("aria-current") === "page") return true;
+      // The element of a hint is the label itself: its text may read the
+      // same and is not a second item.
+      if (plugin.descriptions.size === 0 || current === self) continue;
+      let described = false;
+      for (const child of current.childNodes) {
+        if (child === inner) continue;
+        const read = this.readItem(child, key, plugin, budget);
+        if (read === "same-name") return false;
+        if (read === "description") described = true;
+        else budget = read;
+        if (budget <= 0) return false;
+      }
+      if (described) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Reads the texts of `node` (itself, or the text nodes inside) as bb's
+   * English: "same-name" when one reads `key` (another item), otherwise
+   * "description" when one is the plugin's description, otherwise the budget
+   * left after the texts read.
+   */
+  private readItem(
+    node: Node,
+    key: string,
+    plugin: PluginIdentity,
+    budget: number,
+  ): "same-name" | "description" | number {
+    let described = false;
+    const read = (text: Text): "same-name" | undefined => {
+      const data = this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
+      // Longer than any description could be once its whitespace is collapsed.
+      if (data.length > MAX_DESCRIPTION_LENGTH * 2) return undefined;
+      const normalized = normalizeKey(data);
+      if (normalized === key) return "same-name";
+      if (plugin.descriptions.has(normalized)) described = true;
+      return undefined;
+    };
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (read(node as Text) !== undefined) return "same-name";
+      return described ? "description" : budget - 1;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return budget;
+    const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      if (read(current as Text) !== undefined) return "same-name";
+      budget -= 1;
+      if (budget <= 0) return budget;
+    }
+    return described ? "description" : budget;
   }
 
   /**

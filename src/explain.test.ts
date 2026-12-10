@@ -272,3 +272,25 @@ describe("explain", () => {
     );
   });
 });
+
+describe.each(REGISTRY)("bb i18n translate and the names of third-party plugins in %s", (locale) => {
+  const key = srcKey(locale);
+  const names = [
+    { name: key, ids: ["fonts-pro", "fonts"], descriptions: ["Keeps a list of fonts for every thread you open."] },
+  ];
+
+  it("says where a translated text stays English as a plugin's name", () => {
+    const result = explain(locale, key, undefined, names);
+    expect(result.translation).toBe(translateValue(DICTIONARIES[locale], key));
+    expect(result.pluginName).toEqual({ ids: ["fonts", "fonts-pro"] });
+    expect(formatExplanation(result, { active: false, userDictionaryIgnored: false })).toContain(
+      "plugin name: stays English where bb shows it as the name of the plugin fonts, fonts-pro (cards, plugin lists, its pages)\n",
+    );
+  });
+
+  it("says nothing for a text nothing translates, or one the user dictionary has", () => {
+    expect(explain(locale, MISS, undefined, [{ ...names[0]!, name: MISS }]).pluginName).toBeUndefined();
+    expect(explain(locale, key, { [key]: "Mine" }, names).pluginName).toBeUndefined();
+    expect(explain(locale, key).pluginName).toBeUndefined();
+  });
+});

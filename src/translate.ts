@@ -78,6 +78,15 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
+ * The standard HTML `translate="no"` (any case) as a selector, for tools that
+ * take a selector only (the live check). The translator honours the attribute
+ * as HTML defines it, with `translate="yes"` inside turning translation back
+ * on (`translationOff` in translator.ts); next to `[data-bb-i18n-skip]`, which
+ * has no way back, this selector is the attribute without that way back.
+ */
+export const TRANSLATE_NO_SELECTOR = '[translate="no" i]';
+
+/**
  * Attributes whose values the user sees. `data-placeholder` is how Tiptap and
  * a few other widgets carry a hint that CSS shows through
  * `content: attr(data-placeholder)`. Inside the prompt editor that attribute is
