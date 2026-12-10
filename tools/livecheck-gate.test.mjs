@@ -197,6 +197,23 @@ describe("coverage baseline", () => {
     expect(JSON.stringify(summary)).not.toContain("Settings");
   });
 
+  it("never counts the dialogs of a local run", () => {
+    const dialogs = {
+      width: 1500,
+      planned: ["thread-delete"],
+      threads: [],
+      locales: entries({ ru: 10, de: 5 }),
+    };
+    dialogs.locales.ru.clipped = [{ text: "Удалить тред", screen: "thread-delete", width: 40, needed: 80 }];
+    const plain = withPhone({ ru: 90, de: 88 }, { ru: 80, de: 70 });
+    const local = { ...plain, dialogs };
+    expect([...layouts(local).keys()]).toEqual(["ru", "de", "ru@390", "de@390"]);
+    expect(summarize(local, source)).toEqual(summarize(plain, source));
+    const baseline = summarize(plain, source);
+    expect(evaluate(local, baseline)).toEqual(evaluate(plain, baseline));
+    expect(evaluate(local, baseline).failures).toEqual([]);
+  });
+
   it("is no valid baseline without the phone layout or with a row missing", () => {
     expect(() => checkBaseline(summarize(desktopOnly({ ru: 90 })))).toThrow(/compact.width/);
     const partial = summarize(withPhone({ ru: 90, de: 88 }, { ru: 80 }));

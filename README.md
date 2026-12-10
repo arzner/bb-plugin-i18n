@@ -910,9 +910,13 @@ strings left and the translated labels that get clipped where the English
 text would have fitted, with screenshots. It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
-`<language>@390`. It never touches the bb you work in. `--base <url>` uses a
-running test bb instead, `--no-threads` skips the agent threads. See the
-header of `tools/livecheck.mjs` for all options.
+`<language>@390`. With agent threads it then opens bb's dialogs and menus
+in every language (a thread's delete and archive dialogs, the same for two
+threads, the Monaco editor's prompts, an agent's approval and question
+cards; `tools/livecheck-dialogs.mjs`) and reports them in a table of their
+own that CI never sees. It never touches the bb you work in. `--base <url>` uses a
+running test bb instead, `--no-threads` skips the agent threads and the
+dialogs. See the header of `tools/livecheck.mjs` for all options.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google

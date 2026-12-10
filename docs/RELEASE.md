@@ -177,6 +177,28 @@ CI repeats this check without agent threads on the pull request (one job per
 language, judged by the job `livecheck`, see step 5) and is the gate. The
 local run stays: it is faster, and only it sees the agent-thread screens.
 
+The dialogs are local-only too. After every screen of every language, the
+run with agent threads opens bb's dialogs and menus in each language
+(desktop, 1500px) and checks them like screens: a thread's context menu and
+its delete and archive dialogs with the child-thread sentence, the same for
+two selected threads, the Monaco editor's prompts (reload or open another
+file over unsaved edits, a save over a file changed on disk, "Disk version
+loaded."), and the cards of an agent that waits for an approval and for an
+answer. Screenshots are `<language>/dialog-*.png`. It makes what they need
+only then (placeholder threads with a child each, two files in the demo
+repository, the Monaco editor switched on until the end, a Claude Code
+thread that writes outside its workspace and waits for the approval), so
+the screens and the marketplace screenshots stay as they were, closes
+every dialog with Cancel, Escape or "Keep disk version", and at the end
+answers the question and denies the approval. `report.md` lists
+them in their own table, "Dialogs (local run only)": their coverage,
+English strings left and clipped labels are not part of the coverage
+above, and neither CI nor its baseline ever sees them (`--no-threads` opens
+none). A clipped label there is fixed like any other; English left there
+is listed in the pull request like on the screens. A dialog that could not
+be opened is listed under "Dialogs not checked" (`dialogs.problems` in
+`report.json`) and fails the run with exit code 1, like a screen.
+
 `--shots screenshots` refreshes the marketplace screenshots listed under
 `bbMarketplace.screenshots` in `package.json`. Look at them before committing:
 no e-mail addresses, home paths or other private data. Do not commit a

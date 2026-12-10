@@ -3,6 +3,28 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.9 (bb 0.51.0)
+
+- The local live check opens bb's dialogs (#127). With agent threads, after
+  every screen of every language, it checks in each language a thread's
+  context menu and its delete and archive dialogs with the child-thread
+  sentence (#73), the same for two selected threads (#74), the Monaco
+  editor's prompts (#101, #120: reload or open another file over unsaved
+  edits, a save over a file changed on disk, "Disk version loaded."), and
+  the cards of an agent that waits for an approval and for an answer. What
+  they need is made only then: placeholder threads with a child each, two
+  files in the demo repository, the Monaco editor switched on for the
+  dialogs, and a Claude Code thread that writes a file outside its
+  workspace and waits for the approval. Every dialog is closed with Cancel,
+  Escape or "Keep disk version"; at the end the question is answered and
+  the approval denied. Each dialog is a screen of its own
+  (`<language>/dialog-*.png`), counted inside the dialog only and reported
+  in "Dialogs (local run only)" (`dialogs` in `report.json`, with its own
+  "Dialogs not checked"): never part of the coverage of the screens, the
+  CI gate or the baseline of main. `--no-threads` (CI,
+  `livecheck:docker`, `livecheck:smoke`) opens none. The dictionaries are
+  unchanged.
+
 ## 0.11.8 (bb 0.51.0)
 
 - Names you gave are never translated, even when one equals a dictionary

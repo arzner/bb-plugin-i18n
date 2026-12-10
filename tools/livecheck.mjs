@@ -13,6 +13,14 @@
  * drawer and the long-press menu of a thread row. The phone numbers are
  * reported apart (`compact` in report.json, `<code>@390` in report.md).
  *
+ * With agent threads, after every screen of every language, it opens bb's
+ * dialogs and menus in each language (tools/livecheck-dialogs.mjs): thread
+ * delete and archive dialogs, the same for two threads, the Monaco editor's
+ * prompts, and the cards of agents that wait for an approval or an answer.
+ * They are reported apart too (`dialogs` in report.json, "Dialogs (local run
+ * only)" in report.md, screenshots <locale>/dialog-*.png) and never reach
+ * the coverage of the screens or the CI gate.
+ *
  * Usage:
  *   node tools/livecheck.mjs [options] [route…]
  *
@@ -24,7 +32,8 @@
  *   --port <n>           server port of the throwaway bb (default 39886; the
  *                        host daemon gets the next one)
  *   --out <dir>          report directory (default: livecheck-report)
- *   --no-threads         skip the agent threads (no provider login needed)
+ *   --no-threads         skip the agent threads and the dialogs (no provider
+ *                        login needed)
  *   --shots <dir>        also write marketplace screenshots to <dir>
  *   --keep               leave the throwaway bb running and keep its data
  *
@@ -71,6 +80,16 @@ import {
   resolveTarget,
   selectLocales,
 } from "./livecheck-report.mjs";
+import {
+  DIALOG_SCREENS,
+  DIALOG_VIEWPORT,
+  EDITOR_FILES,
+  FIXTURE_THREADS,
+  approvalThread,
+  checkDialogs,
+  pendingInteractions,
+  resolveCommand,
+} from "./livecheck-dialogs.mjs";
 import {
   LAYOUTS,
   PHONE_HEADER_SELECTOR,
@@ -164,6 +183,8 @@ const THREADS = [
     prompt:
       "Ask me one multiple-choice question with your question tool: which color do I " +
       "prefer, red or blue. Then wait for my answer.",
+    // Its card is also checked as a dialog, then answered (tools/livecheck-dialogs.mjs).
+    waitsFor: "question",
   },
 ];
 
@@ -173,6 +194,12 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const problems = [];
 const problem = (text) => {
   problems.push(text);
+  log(`problem: ${text}`);
+};
+/** The same for the dialogs: reported in their own section, and they fail the run too. */
+const dialogProblems = [];
+const dialogProblem = (text) => {
+  dialogProblems.push(text);
   log(`problem: ${text}`);
 };
 
@@ -507,7 +534,7 @@ function demoProject() {
   const machines = bbJson(["machine", "list"]);
   const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
   const project = bbJson(["project", "create", "--name", "demo", "--root", root, "--machine", machine]).id;
-  demo = { project, machine };
+  demo = { project, machine, root };
   return demo;
 }
 
@@ -533,6 +560,21 @@ function placeholderThread() {
   }
 }
 
+/** Waits until each thread is idle or `timeout` ("280s") is over, all at once. */
+function waitThreads(ids, timeout) {
+  return Promise.all(
+    ids.map(
+      (id) =>
+        new Promise((resolve) => {
+          const [command, argv] = bbCommand(["thread", "wait", id, "--timeout", timeout]);
+          const child = spawn(command, argv, { env: testEnv(), stdio: "ignore" });
+          child.on("exit", resolve);
+          child.on("error", resolve);
+        }),
+    ),
+  );
+}
+
 async function createThreads() {
   const { project, machine } = demoProject();
   try {
@@ -555,17 +597,7 @@ async function createThreads() {
   }
   // A thread that asks a question stays active until the timeout: that is fine,
   // its screen is what we want to see. A failed thread is a problem.
-  await Promise.all(
-    threads.map(
-      ({ id }) =>
-        new Promise((resolve) => {
-          const [command, argv] = bbCommand(["thread", "wait", id, "--timeout", "280s"]);
-          const child = spawn(command, argv, { env: testEnv(), stdio: "ignore" });
-          child.on("exit", resolve);
-          child.on("error", resolve);
-        }),
-    ),
-  );
+  await waitThreads(threads.map(({ id }) => id), "280s");
   for (const thread of threads) {
     thread.state = threadState(thread.id);
     log(`thread ${thread.id}: ${thread.state}`);
@@ -624,7 +656,11 @@ async function settle(page) {
 
 /**
  * Counts translated and English text nodes and finds clipped translations,
- * except inside `unclipped` (a selector, or null).
+ * except inside `unclipped` (a selector, or null). With `scope` (a selector)
+ * only what is inside the elements it matches counts: a dialog, not the
+ * screen behind it. There an element counts as shown when the browser
+ * renders it (a dialog is often `position: fixed`, which has no
+ * offsetParent); the screens keep their rule, so their numbers do not move.
  *
  * bb itself cuts some labels; a label counts as clipped only when the English
  * it replaced fits: the English goes back into every translated text node of
@@ -632,8 +668,8 @@ async function settle(page) {
  * translation is restored. Only an element's own text is checked: labels
  * whose words sit in child elements are not yet (issue #72).
  */
-function scan(page, unclipped = null) {
-  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped]) => {
+function scan(page, unclipped = null, scope = null) {
+  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope]) => {
     // What the check does not score: the plugin's protected subtrees, the
     // names a person gave (a thread's title: the check's own threads are
     // titled in English), and where the nearest valid `translate` attribute
@@ -655,20 +691,26 @@ function scan(page, unclipped = null) {
       element.closest(protectedSelector) !== null ||
       element.closest(userContentSelector) !== null ||
       translationOff(element);
+    const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
+    const shown = scope
+      ? (element) => element.getClientRects().length > 0 && element.checkVisibility({ visibilityProperty: true })
+      : (element) => Boolean(element.offsetParent) || element.tagName === "BODY";
     const left = [];
     let translated = 0;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const parent = node.parentElement;
-      if (!parent || unscored(parent)) continue;
-      if (!parent.offsetParent && parent.tagName !== "BODY") continue;
-      const text = node.data.replace(/\s+/g, " ").trim();
-      if (window.__i18nTranslated(text)) {
-        translated += 1;
-        continue;
+    for (const root of roots) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || unscored(parent)) continue;
+        if (!shown(parent)) continue;
+        const text = node.data.replace(/\s+/g, " ").trim();
+        if (window.__i18nTranslated(text)) {
+          translated += 1;
+          continue;
+        }
+        if (window.__i18nEnglish(text)) left.push(text);
       }
-      if (window.__i18nEnglish(text)) left.push(text);
     }
     const clippedBox = (element, style) =>
       window.__i18nClipped({
@@ -701,9 +743,12 @@ function scan(page, unclipped = null) {
       }
     };
     const clipped = [];
-    for (const element of document.querySelectorAll("body *")) {
+    const elements = scope
+      ? roots.flatMap((root) => [root, ...root.querySelectorAll("*")])
+      : [...document.querySelectorAll("body *")];
+    for (const element of elements) {
       // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
-      if (!element.offsetParent || element.clientWidth < 4) continue;
+      if (element === document.body || !shown(element) || element.clientWidth < 4) continue;
       if (unscored(element)) continue;
       if (unclipped && element.closest(unclipped)) continue;
       const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
@@ -719,7 +764,7 @@ function scan(page, unclipped = null) {
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     return { left, translated, clipped };
-  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped]);
+  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped, scope]);
 }
 
 async function checkLocale(browser, code, threads, menuThread) {
@@ -885,6 +930,174 @@ async function checkPhoneMenus(page, code, menuThread, record) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Dialogs (agent-thread mode only, after every screen; tools/livecheck-dialogs.mjs)
+// ---------------------------------------------------------------------------
+
+/** Pending interactions of a thread (`bb thread interactions list`); [] when unreadable. */
+function pendingOf(id) {
+  try {
+    return pendingInteractions(bbJson(["thread", "interactions", "list", id]));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * What the dialogs need, made after the screens so that none of it shows on
+ * them: placeholder threads with children, two files of the demo repository
+ * for the editor, and an agent thread that waits for an approval. The agent
+ * of the question is a thread of the screens ("Question").
+ */
+async function prepareDialogs(threads) {
+  const { project, machine, root: repo } = demoProject();
+  const pluginList = bbJson(["plugin", "list"]);
+  const monaco = (pluginList.plugins ?? pluginList).find(({ id }) => id === "monaco-editor");
+  if (!monaco) throw new Error("bb has no monaco-editor plugin");
+  const ids = {};
+  for (const { key, title, parent } of FIXTURE_THREADS) {
+    const created = bbJson([
+      "thread", "create", "--project", project, "--machine", machine,
+      "--provider", "pi", "--model", "livecheck-placeholder", "--title", title,
+      ...(parent ? ["--parent-thread", ids[parent]] : []),
+      "--prompt", "Reply with OK.",
+    ]);
+    ids[key] = created.id;
+  }
+  log(`dialogs: placeholder threads ${FIXTURE_THREADS.map(({ key }) => ids[key]).join(", ")}`);
+
+  const folder = join(repo, EDITOR_FILES.folder);
+  mkdirSync(folder, { recursive: true });
+  const edited = join(folder, EDITOR_FILES.edited);
+  writeFileSync(edited, "A file the live check edits in bb.\n");
+  writeFileSync(join(folder, EDITOR_FILES.other), "Another file of the live check.\n");
+  // bb ships the Monaco editor disabled; finishDialogs switches it off again.
+  const enableEditor = !monaco.enabled;
+  if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"], { stdio: "ignore" });
+
+  // The agent that waits for an approval; its screen is not one of the screens.
+  const outside = join(work ?? tmpdir(), "outside", "approval.txt");
+  const spec = approvalThread(outside);
+  const helpers = [];
+  let approval = null;
+  try {
+    const created = bbJson([
+      "thread", "create", "--project", project, "--machine", machine,
+      "--provider", spec.provider, "--title", spec.title, ...spec.args, "--prompt", spec.prompt,
+    ]);
+    const thread = { id: created.id, ...spec };
+    helpers.push(thread);
+    log(`dialogs: thread ${thread.id}: ${spec.provider} "${spec.title}"`);
+    // Until it waits for the approval, or ends without asking (then it cannot be checked).
+    for (let second = 0; second < 240 && !approval; second += 3) {
+      if (pendingOf(thread.id).length) approval = thread.id;
+      else if (/idle|error|fail/i.test(threadState(thread.id))) break;
+      else await sleep(3000);
+    }
+    thread.state = threadState(thread.id);
+    if (!approval) dialogProblem(`dialogs: thread "${spec.title}" did not wait for an approval (${thread.state})`);
+  } catch (error) {
+    dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+  }
+
+  const asking = threads.find(({ waitsFor }) => waitsFor === "question");
+  const question = asking && pendingOf(asking.id).length ? asking.id : null;
+  if (!question) dialogProblem(`dialogs: no thread waits for an answer${asking ? ` ("${asking.title}" is ${threadState(asking.id)})` : ""}`);
+
+  return {
+    parents: [ids.parent1, ids.parent2],
+    editor: {
+      thread: ids.parent2,
+      edited: `${EDITOR_FILES.folder}/${EDITOR_FILES.edited}`,
+      other: EDITOR_FILES.other,
+      open: async (path) => {
+        const opened = bbJson(["thread", "open", ids.parent2, path]);
+        if (!opened.delivered) throw new Error(`bb did not deliver ${path} to the page`);
+      },
+      write: async (text) => writeFileSync(edited, text),
+    },
+    approval,
+    question,
+    helpers,
+    enableEditor,
+  };
+}
+
+/** The dialogs of one language: a desktop page, counted apart from the screens. */
+async function checkLocaleDialogs(browser, code, fixtures) {
+  const dir = join(values.out, code);
+  mkdirSync(dir, { recursive: true });
+  const result = newLocaleResult();
+  const context = await browser.newContext({ viewport: { ...DIALOG_VIEWPORT } });
+  await prepareContext(context, code);
+  const page = await context.newPage();
+  const record = async (name) => {
+    await page.screenshot({ path: join(dir, `${name}.png`) });
+    const guide = await page.evaluate(coveringOverlay, overlaysFor(false));
+    if (guide) {
+      dialogProblem(`${code} ${name}: ${guide} covers the screen`);
+      return false;
+    }
+    const scanned = await scan(page, null, "[data-livecheck-dialog]");
+    if (!scanned.translated && !scanned.left.length) {
+      dialogProblem(`${code} ${name}: no label in the dialog`);
+      return false;
+    }
+    noteScan(result, name, scanned);
+    const share = coverage(scanned.translated, scanned.left.length);
+    log(`${code} ${name.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
+    return true;
+  };
+  const goto = async (route) => {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    if (!(await settle(page))) throw new Error(`no translated label appeared on ${route}`);
+  };
+  try {
+    await checkDialogs(page, { code, goto, record, problem: dialogProblem, fixtures });
+  } finally {
+    await context.close();
+  }
+  return result;
+}
+
+/**
+ * Lets the agents of the dialogs go on once every language has seen them:
+ * the question gets its first option, the approval is denied. Then they get
+ * two minutes to finish; their state goes into the log.
+ */
+async function finishDialogs(fixtures) {
+  const ids = [fixtures.approval, fixtures.question].filter(Boolean);
+  for (const id of ids) {
+    for (const interaction of pendingOf(id)) {
+      const command = resolveCommand(interaction, id);
+      if (!command) {
+        log(`dialogs: ${id}: interaction ${interaction.id} left as it is`);
+        continue;
+      }
+      try {
+        bbCli(command, { stdio: "ignore" });
+        log(`dialogs: ${id}: ${command[2]} ${interaction.id}`);
+      } catch (error) {
+        log(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${String(error.stderr ?? error).slice(0, 160)}`);
+      }
+    }
+  }
+  if (fixtures.enableEditor) {
+    try {
+      bbCli(["plugin", "disable", "monaco-editor"], { stdio: "ignore" });
+    } catch (error) {
+      log(`dialogs: monaco-editor not disabled again: ${String(error.stderr ?? error).slice(0, 160)}`);
+    }
+  }
+  await waitThreads(ids, "120s");
+  for (const id of ids) {
+    const state = threadState(id);
+    log(`dialogs: thread ${id}: ${state}`);
+    const helper = fixtures.helpers.find((thread) => thread.id === id);
+    if (helper) helper.state = state;
+  }
+}
+
 async function marketplaceShots(browser, threads) {
   mkdirSync(values.shots, { recursive: true });
   const shots = [
@@ -915,7 +1128,7 @@ async function marketplaceShots(browser, threads) {
 // Report
 // ---------------------------------------------------------------------------
 
-function writeReport(results, threads) {
+function writeReport(results, threads, dialogs) {
   const json = buildReport({
     bbApp: bbVersion,
     problems,
@@ -924,6 +1137,7 @@ function writeReport(results, threads) {
     threads,
     results,
     phoneWidth: PHONE_WIDTH,
+    dialogs: dialogs ?? undefined,
   });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
@@ -945,6 +1159,8 @@ let browser;
 let failed = false;
 const results = {};
 let threads = [];
+let fixtures = null;
+let dialogsMeta = null;
 try {
   if (!base) {
     await startBb();
@@ -964,13 +1180,27 @@ try {
   const menuThread = threads[0] ?? (bb ? placeholderThread() : null);
   for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread);
   if (values.shots) await marketplaceShots(browser, threads);
+  // The dialogs come after every screen and screenshot: what they need never
+  // shows on one.
+  if (!values["no-threads"]) {
+    dialogsMeta = { width: DIALOG_VIEWPORT.width, planned: DIALOG_SCREENS, threads: [], problems: dialogProblems };
+    fixtures = await prepareDialogs(threads).catch((error) => {
+      dialogProblem(`dialogs: not prepared: ${String(error?.stderr ?? error?.message ?? error).split("\n")[0].slice(0, 200)}`);
+      return null;
+    });
+    if (fixtures) {
+      for (const code of locales) results[code].dialogs = await checkLocaleDialogs(browser, code, fixtures);
+      await finishDialogs(fixtures);
+    }
+  }
 } catch (error) {
   failed = true;
   problem(`aborted: ${String(error?.stack ?? error).split("\n").slice(0, 3).join(" ")}`);
 } finally {
   await browser?.close().catch(() => {});
-  writeReport(results, threads);
+  if (dialogsMeta && fixtures) dialogsMeta.threads = fixtures.helpers;
+  writeReport(results, threads, dialogsMeta);
   if (!values.keep) await stopBb();
   else if (bb) log(`bb is still running on ${base}; stop it with: node ${join(bb.app, "dist", "bb-app.js")} stop --data-dir ${bb.dataDir}`);
 }
-process.exit(failed || problems.length ? 1 : 0);
+process.exit(failed || problems.length || dialogProblems.length ? 1 : 0);
