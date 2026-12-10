@@ -500,3 +500,85 @@ describe("approval cards and times on thread screens (#14)", () => {
     });
   }
 });
+
+describe("buttons of the Monaco prompts in every language", () => {
+  // After an edited file changes on disk (or before another file opens), the
+  // Monaco editor puts a discard button next to Cancel: one drops the edits,
+  // the other keeps them. Russian read «Отменить» next to «Отмена».
+  const commonPrefix = (a: string, b: string): number => {
+    let n = 0;
+    while (n < a.length && n < b.length && a[n] === b[n]) n++;
+    return n;
+  };
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: Discard and Discard and open do not read as Cancel`, () => {
+      // Every language translates all three; a lost entry falls back to
+      // English and would compare "Discard" with the translated Cancel.
+      const cancel = translateValue(dictionary, "Cancel");
+      expect(cancel, "Cancel").not.toBeNull();
+      for (const english of ["Discard", "Discard and open"]) {
+        const discard = translateValue(dictionary, english);
+        expect(discard, english).not.toBeNull();
+        const [a, b] = [discard ?? "", cancel ?? ""].map((text) => text.toLocaleLowerCase(locale));
+        expect(a, english).not.toContain(b);
+        // A shared stem («Отменить» / «Отмена») reads alike too.
+        expect(commonPrefix(a, b), `${english}: ${a} / ${b}`).toBeLessThan(4);
+      }
+    });
+  }
+
+  it("Russian discards the edits with «Отбросить»", () => {
+    expect(translateValue(DICTIONARIES.ru, "Discard")).toBe("Отбросить");
+    expect(translateValue(DICTIONARIES.ru, "Discard and open")).toBe("Отбросить и открыть");
+    expect(translateValue(DICTIONARIES.ru, "Reload from disk and discard your unsaved changes?")).toBe(
+      "Перезагрузить с диска и отбросить несохранённые изменения?",
+    );
+    expect(translateValue(DICTIONARIES.ru, "Cancel")).toBe("Отмена");
+  });
+
+  it("Russian, Ukrainian and Korean prompt texts use the Discard verb too", () => {
+    const tooltip = "Discard your edits and load the latest saved file";
+    expect(translateValue(DICTIONARIES.ru, tooltip)).toBe("Отбросить правки и загрузить последнюю сохранённую версию файла");
+    expect(translateValue(DICTIONARIES.uk, "Discard and open")).toBe("Відкинути й відкрити");
+    expect(translateValue(DICTIONARIES.uk, tooltip)).toBe("Відкинути твої правки й завантажити останній збережений файл");
+    expect(translateValue(DICTIONARIES.ko, "Discard and open")).toBe("변경 사항 버리고 열기");
+    expect(translateValue(DICTIONARIES.ko, tooltip)).toBe("편집 내용을 버리고 마지막으로 저장된 파일 불러오기");
+    // The question names the action of its Discard button, not Cancel (취소).
+    expect(translateValue(DICTIONARIES.ko, "Reload from disk and discard your unsaved changes?")).toBe(
+      "디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까?",
+    );
+  });
+});
+
+describe("unread thread statuses in every language", () => {
+  // bb's thread status map (keys unread-error and unread-success) labels a
+  // finished run the user has not seen yet; it is not the mark-unread action.
+  const expected: Record<string, readonly [failed: string, succeeded: string]> = {
+    de: ["Ungelesener Thread fehlgeschlagen", "Ungelesener Thread erfolgreich"],
+    es: ["Hilo no leído con error", "Hilo no leído terminado con éxito"],
+    ja: ["失敗した未読のスレッド", "成功した未読のスレッド"],
+    ko: ["스레드 실패(읽지 않음)", "스레드 완료(읽지 않음)"],
+    "pt-BR": ["A conversa não lida falhou", "A conversa não lida foi concluída com sucesso"],
+    ru: ["Непрочитанный тред завершён ошибкой", "Непрочитанный тред завершён успешно"],
+    uk: ["Непрочитаний тред завершився з помилкою", "Непрочитаний тред завершився успішно"],
+    "zh-CN": ["未读对话：失败", "未读对话：成功"],
+    "zh-TW": ["未讀對話：失敗", "未讀對話：成功"],
+  };
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: reports how the run ended, not the unread action`, () => {
+      const failed = translateValue(dictionary, "Unread thread failed");
+      const succeeded = translateValue(dictionary, "Unread thread succeeded");
+      expect([failed, succeeded]).toEqual(expected[locale]);
+      expect(failed).not.toBe(succeeded);
+
+      const markUnread = translateValue(dictionary, "Mark unread") ?? "Mark unread";
+      const markFailed = (translateValue(dictionary, "Failed to mark thread unread.") ?? "").replace(/[.。]$/u, "");
+      for (const status of [failed, succeeded]) {
+        expect(status).not.toContain(markUnread);
+        expect(status).not.toBe(markFailed);
+      }
+    });
+  }
+});

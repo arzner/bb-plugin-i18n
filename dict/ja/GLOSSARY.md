@@ -173,6 +173,7 @@ form (開く, 閉じる), as in Windows and macOS. With an object: 〜を削除,
 | Running | 実行中 |
 | Idle | 待機中 |
 | Unread | 未読 |
+| Unread thread failed / succeeded | 失敗した未読のスレッド / 成功した未読のスレッド: the status of a finished run the user has not seen yet, phrased like the other status rows (ユーザーの入力が必要なスレッド), never the mark-unread action (未読にする) |
 
 ## Plugin names
 

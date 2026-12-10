@@ -505,11 +505,11 @@
  },
  {
   "en": "Unread thread failed",
-  "pt-BR": "Falha ao marcar a conversa como não lida"
+  "pt-BR": "A conversa não lida falhou"
  },
  {
   "en": "Unread thread succeeded",
-  "pt-BR": "Conversa marcada como não lida"
+  "pt-BR": "A conversa não lida foi concluída com sucesso"
  },
  {
   "en": "Unsupported",

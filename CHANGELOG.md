@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.6 (bb 0.51.0)
+
+- Thread status indicator: "Unread thread failed" and "Unread thread
+  succeeded" now report how a run the user has not seen yet ended, in
+  Japanese (失敗した未読のスレッド / 成功した未読のスレッド) and Brazilian
+  Portuguese (A conversa não lida falhou / A conversa não lida foi concluída
+  com sucesso), as the other languages do; they read as the mark-unread
+  action before (#101).
+- Monaco prompts: the discard button no longer reads like Cancel next to it.
+  Russian "Discard" is «Отбросить» (it was «Отменить» next to «Отмена»), and
+  "Discard and open" is «Отбросить и открыть» in Russian, «Відкинути й
+  відкрити» in Ukrainian (it started with Cancel, «Скасувати») and 변경 사항
+  버리고 열기 in Korean (it started with Cancel, 취소). The Russian reload
+  question, the Korean reload question (it asked 취소하시겠습니까, the word
+  of the Cancel button) and the tooltip of "Keep disk version" in Russian,
+  Ukrainian and Korean use the discard verb too (#120).
+
 ## 0.11.5 (bb 0.51.0)
 
 - Sentences that bb renders as several text nodes are translated as one

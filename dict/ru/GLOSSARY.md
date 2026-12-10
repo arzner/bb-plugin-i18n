@@ -90,6 +90,7 @@ across the whole interface.
 | Stop | Остановить |
 | Retry | Повторить |
 | Cancel | Отмена |
+| Discard (edits) | Отбросить; «Отбросить и открыть». Never «Отменить»: the Monaco prompts put it next to Cancel (Отмена) |
 | Close | Закрыть |
 | Delete | Удалить |
 | Remove | Убрать |

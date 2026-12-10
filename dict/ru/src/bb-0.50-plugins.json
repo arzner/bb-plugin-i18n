@@ -1441,12 +1441,12 @@
  },
  {
   "en": "Discard",
-  "ru": "Отменить",
+  "ru": "Отбросить",
   "context": "plugin:monaco-editor/app · children"
  },
  {
   "en": "Discard and open",
-  "ru": "Отменить и открыть",
+  "ru": "Отбросить и открыть",
   "context": "plugin:monaco-editor/app · children"
  },
  {
@@ -1456,7 +1456,7 @@
  },
  {
   "en": "Discard your edits and load the latest saved file",
-  "ru": "Отменить правки и загрузить последнюю сохранённую версию файла",
+  "ru": "Отбросить правки и загрузить последнюю сохранённую версию файла",
   "context": "plugin:monaco-editor/app · title"
  },
  {
@@ -3411,7 +3411,7 @@
  },
  {
   "en": "Reload from disk and discard your unsaved changes?",
-  "ru": "Перезагрузить с диска и отменить несохранённые изменения?",
+  "ru": "Перезагрузить с диска и отбросить несохранённые изменения?",
   "context": "plugin:monaco-editor/app · children"
  },
  {

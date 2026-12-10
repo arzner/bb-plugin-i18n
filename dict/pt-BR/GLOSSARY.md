@@ -202,6 +202,7 @@ write them in Brazil: «Excluir», «Criar conversa».
 | Running | Em execução |
 | Idle | Ocioso |
 | Unread | Não lidas |
+| Unread thread failed / succeeded | A conversa não lida falhou / A conversa não lida foi concluída com sucesso: the status of a finished run the user has not seen yet, a sentence like the other status rows («A conversa falhou»), never the mark-unread action («Marcar como não lida») |
 
 ## Plugin names
 
