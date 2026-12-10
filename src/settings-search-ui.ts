@@ -14,8 +14,9 @@
  *   translations match the query, each as the user sees it in the interface,
  *   with its English words under it: plain buttons, reachable with Tab like
  *   any button. Six at first; "Load more" (bb's own words, from the
- *   dictionary) lists fifty more at a time, until all are listed. A hidden
- *   status tells screen readers how many there are.
+ *   dictionary) lists fifty more at a time, until all are listed. While bb
+ *   found nothing, a hidden status in the sidebar tells screen readers how
+ *   many there are.
  * - Choosing one puts its English words into bb's field the way typing
  *   does: the native value setter and an `input` event, so React takes it
  *   as the user's input. bb then searches them with its own index and lists
@@ -114,10 +115,14 @@ export class SettingsSearch {
   /** How many hits the list shows now. */
   private limit = INITIAL_HITS;
   private list: HTMLElement | null = null;
-  /** What the list shows now. */
-  private shown = "";
+  /** What the list shows now: whose hits, how many, and whether bb found nothing. */
+  private rendered: { readonly hits: readonly SettingsSearchHit[]; readonly count: number; readonly alone: boolean } | null =
+    null;
   private style: HTMLStyleElement | null = null;
   private status: HTMLElement | null = null;
+  /** Text for a status just created, applied once screen readers know it. */
+  private pendingText = "";
+  private statusTimer: ReturnType<typeof setTimeout> | null = null;
   private observer: MutationObserver | null = null;
   private observed: Element | null = null;
   private frame: Frame | null = null;
@@ -144,7 +149,7 @@ export class SettingsSearch {
     // A field that already holds a query (a language switch while searching)
     // or already has the focus (the user's entries changed).
     this.schedule();
-    this.guard(() => this.prebuild(this.doc.activeElement));
+    this.guard(() => this.prepare(this.doc.activeElement));
   }
 
   /** Removes the list, the stylesheet and every listener. */
@@ -159,8 +164,7 @@ export class SettingsSearch {
     this.hide();
     this.style?.remove();
     this.style = null;
-    this.status?.remove();
-    this.status = null;
+    this.removeStatus();
   }
 
   /** Whether an error switched the plugin's part of the search off. */
@@ -190,11 +194,14 @@ export class SettingsSearch {
    * typed before that builds it at once.
    */
   private readonly onFocusIn = (event: FocusEvent): void => {
-    this.guard(() => this.prebuild(event.target));
+    this.guard(() => this.prepare(event.target));
   };
 
-  private prebuild(target: EventTarget | null): void {
-    if (this.index !== null || this.idle !== null || !this.isField(target)) return;
+  /** The field has the focus: put the empty status in place and prebuild the index. */
+  private prepare(target: EventTarget | null): void {
+    if (!this.isField(target)) return;
+    this.ensureStatus(target);
+    if (this.index !== null || this.idle !== null) return;
     const view = this.doc.defaultView;
     const run = () => {
       this.idle = null;
@@ -285,6 +292,7 @@ export class SettingsSearch {
         this.cancel();
         this.cancelIdle();
         this.hide();
+        this.removeStatus();
       } catch {
         // Nothing more to undo.
       }
@@ -419,42 +427,91 @@ export class SettingsSearch {
     // remember it, and give it back once the list is in place.
     const focused = this.doc.activeElement;
     const focusAt = focused !== null && list.contains(focused) ? this.buttons().indexOf(focused as HTMLButtonElement) : -1;
-    const shown = JSON.stringify([this.query, alone, more, visible.map((hit) => [hit.query, hit.value])]);
-    if (shown !== this.shown) {
-      this.shown = shown;
+    const rendered = this.rendered;
+    const same = rendered !== null && rendered.hits === this.hits && rendered.alone === alone;
+    if (same && rendered.count < visible.length) {
+      // "Load more": the rows listed so far stay as they are (with the
+      // focus and the scroll position); the new ones go before the button.
+      const button = list.querySelector<HTMLElement>(":scope > [data-more]");
+      const rows = visible.slice(rendered.count).map((hit, at) => this.row(hit, rendered.count + at, false));
+      if (button === null) list.append(...rows);
+      else button.before(...rows);
+      if (more > 0) this.setMore(button ?? list.appendChild(this.moreButton(more)), more);
+      else button?.remove();
+    } else if (!same || rendered.count !== visible.length) {
       const rows = visible.map((hit, index) => this.row(hit, index, alone && index === 0));
       if (more > 0) rows.push(this.moreButton(more));
       list.replaceChildren(...rows);
     }
+    this.rendered = { hits: this.hits, count: visible.length, alone };
     if (anchor.nextElementSibling !== list) anchor.after(list);
     if (focusAt !== -1 && !list.contains(this.doc.activeElement)) {
       const buttons = this.buttons();
       buttons[Math.min(focusAt, buttons.length - 1)]?.focus();
     }
-    this.announce(`${this.listLabel}: ${this.hits.length}`);
+    // Only while bb found nothing: then the plugin's labels are all the
+    // results there are. Otherwise bb's own list speaks for itself.
+    this.announce(alone ? `${this.listLabel}: ${this.hits.length}` : "");
   }
 
   /**
-   * Tells screen readers how many labels match: bb's field stays collapsed
-   * and its "No settings found" is hidden while only the plugin found
-   * something. The status lives outside bb's sidebar, so React never
-   * re-renders it away, and it exists before its text changes, as live
-   * regions must.
+   * The hidden status that tells screen readers how many labels match while
+   * bb's field stays collapsed and its "No settings found" is hidden. It
+   * lives in bb's settings sidebar (so it goes with it, and stays inside the
+   * dialog bb puts the sidebar in on narrow screens) and is put in place,
+   * empty, as soon as the field gets focus: a live region must be known
+   * before its text changes.
    */
+  private ensureStatus(field: HTMLInputElement): HTMLElement | null {
+    const sidebar = field.closest(SIDEBAR_SELECTOR);
+    if (sidebar === null) return null;
+    const status = this.status;
+    if (status !== null && status.isConnected && sidebar.contains(status)) return status;
+    this.removeStatus();
+    this.installStyle();
+    const created = this.doc.createElement("div");
+    created.setAttribute(SETTINGS_SEARCH_STATUS_ATTRIBUTE, "");
+    created.setAttribute("data-bb-i18n-skip", "");
+    created.setAttribute("role", "status");
+    created.setAttribute("aria-live", "polite");
+    created.setAttribute("aria-atomic", "true");
+    sidebar.append(created);
+    this.status = created;
+    return created;
+  }
+
   private announce(text: string): void {
-    let status = this.status;
-    if (status === null || !status.isConnected) {
-      if (text.length === 0) return;
-      status = this.doc.createElement("div");
-      status.setAttribute(SETTINGS_SEARCH_STATUS_ATTRIBUTE, "");
-      status.setAttribute("data-bb-i18n-skip", "");
-      status.setAttribute("role", "status");
-      status.setAttribute("aria-live", "polite");
-      status.setAttribute("aria-atomic", "true");
-      this.doc.body.append(status);
-      this.status = status;
+    const field = this.field;
+    if (text.length === 0) {
+      this.pendingText = "";
+      if (this.status !== null && this.status.textContent !== "") this.status.textContent = "";
+      return;
     }
-    if (status.textContent !== text) status.textContent = text;
+    if (field === null) return;
+    const known = this.status;
+    const status = this.ensureStatus(field);
+    if (status === null) return;
+    if (status === known && this.statusTimer === null) {
+      if (status.textContent !== text) status.textContent = text;
+      return;
+    }
+    // Just created (bb rendered its sidebar anew): give screen readers a
+    // moment to register the empty region before it speaks.
+    this.pendingText = text;
+    this.statusTimer ??= setTimeout(() => {
+      this.statusTimer = null;
+      this.guard(() => {
+        if (this.status !== null && this.status.textContent !== this.pendingText) this.status.textContent = this.pendingText;
+      });
+    }, 100);
+  }
+
+  private removeStatus(): void {
+    if (this.statusTimer !== null) clearTimeout(this.statusTimer);
+    this.statusTimer = null;
+    this.pendingText = "";
+    this.status?.remove();
+    this.status = null;
   }
 
   private row(hit: SettingsSearchHit, index: number, isDefault: boolean): HTMLElement {
@@ -491,9 +548,14 @@ export class SettingsSearch {
     label.textContent = this.moreLabel;
     const number = this.doc.createElement("span");
     number.setAttribute("data-count", "");
-    number.textContent = `+${count}`;
     button.append(label, number);
+    this.setMore(button, count);
     return button;
+  }
+
+  private setMore(button: HTMLElement, count: number): void {
+    const number = button.querySelector("[data-count]");
+    if (number !== null) number.textContent = `+${count}`;
   }
 
   /** bb's magnifier from the field's label, so the rows read as searches. */
@@ -548,7 +610,7 @@ export class SettingsSearch {
 
   private removeList(): void {
     this.list?.remove();
-    this.shown = "";
+    this.rendered = null;
     this.announce("");
   }
 

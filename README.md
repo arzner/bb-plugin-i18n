@@ -245,7 +245,8 @@ Six are listed at first; "Load more" lists 50 more at a time, until all are
 listed. Pick one with a click, or from the keyboard: the rows are buttons,
 reachable with Tab, and while bb found nothing, Enter in the field picks the
 first row and ↓ moves into the list (↑ ↓ move on, Esc goes back to the
-field). A hidden status tells screen readers how many labels match. Its English words go into
+field). While bb found nothing, a hidden status tells screen readers how
+many labels match. Its English words go into
 bb's search field as if you had typed them, and bb lists its own results for
 them, translated as usual; Enter or a click opens one. When bb found
 something, every key in the field stays bb's. The field keeps whatever you

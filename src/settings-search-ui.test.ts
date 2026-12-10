@@ -279,24 +279,61 @@ describe("settings search in the sidebar", () => {
     expect(bb.field.value).toBe(hits[total - 1]!.query);
   });
 
-  it("tells screen readers how many labels match, in the interface language", () => {
+  it("tells screen readers how many labels match while bb found nothing", async () => {
     const bb = new FakeSidebar();
     start(locale);
+    // The empty status is in place as soon as the field has the focus, in
+    // bb's sidebar (and so in the dialog bb puts it in on narrow screens).
+    bb.field.focus();
+    expect(status()!.textContent).toBe("");
+    expect(status()!.closest('[data-testid="settings-sidebar-body"]')).not.toBeNull();
+    expect(status()!.getAttribute("role")).toBe("status");
+    expect(status()!.getAttribute("aria-live")).toBe("polite");
+    expect(status()!.hasAttribute("data-bb-i18n-skip")).toBe(true);
     bb.type(value);
     search!.flush();
     const count = index.search(value, Number.POSITIVE_INFINITY).length;
     const label = dictionaryFor(locale)[RESULTS_LABEL] ?? RESULTS_LABEL;
-    expect(status()!.getAttribute("role")).toBe("status");
-    expect(status()!.getAttribute("aria-live")).toBe("polite");
-    expect(status()!.hasAttribute("data-bb-i18n-skip")).toBe(true);
-    // Outside bb's sidebar, so React never renders it away.
-    expect(status()!.closest("section")).toBeNull();
     expect(status()!.textContent).toBe(`${label}: ${count}`);
+    // bb found something: its own list speaks, the status says nothing.
+    bb.titles = [value];
+    bb.type(`${value} `);
+    search!.flush();
+    expect(document.getElementById("native-results")).not.toBeNull();
+    expect(list()).not.toBeNull();
+    expect(status()!.textContent).toBe("");
     bb.type("");
     search!.flush();
     expect(status()!.textContent).toBe("");
+    // bb renders its sidebar anew: a new status, which speaks a moment later.
+    const again = new FakeSidebar();
+    again.type(value);
+    search!.flush();
+    expect(status()!.textContent).toBe("");
+    await vi.waitFor(() => expect(status()!.textContent).toBe(`${label}: ${count}`));
     search!.stop();
     expect(status()).toBeNull();
+  });
+
+  it("adds the rows of 'Load more' below the ones listed, which stay as they are", () => {
+    const bb = new FakeSidebar();
+    start(locale);
+    const word = Object.values(dictionaryFor(locale))
+      .flatMap((candidate) => candidate.split(/\s+/))
+      .map((candidate) => Array.from(candidate).slice(0, 2).join(""))
+      .find((candidate) => candidate.length === 2 && index.search(candidate, Number.POSITIVE_INFINITY).length > INITIAL_HITS + MORE_HITS);
+    bb.type(word!);
+    search!.flush();
+    more()!.focus();
+    more()!.click();
+    const focused = rows()[INITIAL_HITS]!;
+    expect(document.activeElement).toBe(focused);
+    const before = rows();
+    // A click with the mouse keeps the focus where it is.
+    more()!.click();
+    expect(rows()).toHaveLength(INITIAL_HITS + 2 * MORE_HITS);
+    expect(rows().slice(0, before.length).every((row, at) => row === before[at])).toBe(true);
+    expect(document.activeElement).toBe(focused);
   });
 
   it("keeps the focus on its row when bb renders its results above the list", async () => {
