@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
@@ -1005,6 +1006,5 @@
 | No review | Kein Review |  | `src/bb-0.50-10.json` |
 | No review ran | Kein Review ausgeführt |  | `src/bb-0.50-10.json` |
 | No reviewers | Keine Reviewer | plugin github (text) | `src/bb-0.50-31.json` |
-| No runs yet. | Noch keine Läufe. |  | `src/bb-0.50-28.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

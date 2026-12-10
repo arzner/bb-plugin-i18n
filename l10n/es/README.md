@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 64 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 28 |
+| sentences translated as one unit | 36 |
 | window titles | 14 |
 
 ## Strings
@@ -198,6 +198,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1:** Explorando │ `{n}` archivo<br>**1000000, 0, 2, 3:** Explorando │ `{n}` archivos | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Explorando │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorando │ `{n}` búsquedas | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Explorando │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorando │ `{n}` listas | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Se buscó │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Se buscó │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Buscando │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Buscando │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Archivos encontrados │ con el patrón «`{name}`» en `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Archivos encontrados │ con el patrón «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Buscando archivos │ con el patrón «`{name}`» en `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Buscando archivos │ con el patrón «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

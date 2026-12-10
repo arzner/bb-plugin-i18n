@@ -327,6 +327,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    serves the header as one text node (`patterns.json`). A header that counts
    several kinds ("Explored 2 files, 1 search") stays English after the verb:
    a template has one plural slot (#122).
+7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
+   "for …") reads as item 5; Glob: «Знайдено файли за шаблоном «{name}» у
+   {name2}» (done), «Шукає файли за шаблоном «{name}»» (in progress).
 
 ## Decisions
 

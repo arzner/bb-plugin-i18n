@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread was deleted. | 此对话已被删除。 | index (body) | `src/bb-0.51-06.json` |
 | This thread was forked from | 此对话分叉自 | thread-detail (bodyLead) | `src/bb-0.51-13.json` |
 | This thread's model options are still loading. | 此对话的模型选项仍在加载。 | thread-detail (text) | `src/bb-0.51-13.json` |
 | This thread’s machine was removed. You can still view its history. | 此对话所在的机器已被移除。你仍然可以查看其历史记录。 | plugin-frontend (removed) | `src/bb-0.51-08.json` |

@@ -414,6 +414,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    progress. The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2
    files, 1 search") stays English after the verb (#122).
+7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
+   "for …") reads as item 5; Glob: 已找到 {name2} 中符合「{name}」的檔案 (done),
+   正在尋找符合「{name}」的檔案 (in progress).
 
 ## Decisions
 

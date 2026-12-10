@@ -248,6 +248,34 @@ describe("rowSlotEntries", () => {
   });
 });
 
+describe("rowSlotEntries of search rows (#113)", () => {
+  const rows = [
+    { en: "__BB_NODE_A__Searched __BB_NODE_B__for {name}", text: "__BB_NODE_A__Выполнен поиск __BB_NODE_B__«{name}»" },
+    {
+      en: "__BB_NODE_A__Searched __BB_NODE_B__for {name} in {name2}",
+      text: "__BB_NODE_A__検索しました：__BB_NODE_B__{name2} 内の「{name}」",
+    },
+  ];
+  const slots = rowSlotEntries(rows);
+
+  it("counts a value in the language's quotes as translated", () => {
+    expect(slots).toContainEqual({ en: "for {name}", text: "«{name}»" });
+    const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(slots) });
+    expect(isTranslated("«useState»")).toBe(true);
+    expect(isTranslated("useState")).toBe(false);
+  });
+
+  it("accepts a translation that puts the numbers of two values in another order", () => {
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(slots),
+    });
+    expect(isTranslation("for TODO42 in lib/v2", "lib/v2 内の「TODO42」")).toBe(true);
+    expect(isTranslation("for TODO42 in lib/v2", "lib/v3 内の「TODO42」")).toBe(false);
+  });
+});
+
 describe("recordOriginals", () => {
   it("does nothing outside a page", () => {
     expect(recordOriginals(() => true)).toBeInstanceOf(WeakMap);

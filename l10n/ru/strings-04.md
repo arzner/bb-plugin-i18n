@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| No arguments | Без аргументов | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | No assignable users | Нет пользователей, которых можно назначить | plugin github (text) | `src/bb-0.50-plugins.json` |
 | No audio detected. Check your microphone or choose another. | Звук не обнаружен. Проверь микрофон или выбери другой. | plugin-frontend (text) | `src/bb-0.50.json` |
 | No audio detected. Try another mic. | Звук не обнаружен. Попробуй другой микрофон. | MicrophonePreferences (text) | `src/bb-0.50.json` |
@@ -1005,6 +1006,5 @@
 | Release notes | Примечания к релизу | ToolsView (label) | `src/batch4.json` |
 | Release readiness | Готовность к релизу |  | `src/bb-0.50-plugins.json` |
 | Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | Освобождать восстановимые сессии провайдеров после 30 минут простоя. Изменение может занять до пяти минут. |  | `src/wave2-06.json` |
-| Release, capabilities, and health live on | *not used: sentence fragment* |  | `src/wave3.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

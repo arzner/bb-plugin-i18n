@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 58 |
-| sentences translated as one unit | 28 |
+| sentences translated as one unit | 36 |
 | window titles | 15 |
 
 ## Strings
@@ -172,6 +172,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | 探索中： │ `{n}`個のファイル | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 探索中： │ `{n}`回の検索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 探索中： │ `{n}`件の一覧 | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | 検索しました： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | 検索しました： │ 「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | 検索中： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | 検索中： │ 「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | ファイルを見つけました： │ `{name2}` 内のパターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | ファイルを見つけました： │ パターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | ファイルを検索中： │ `{name2}` 内のパターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | ファイルを検索中： │ パターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

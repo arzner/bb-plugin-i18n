@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release, capabilities, and health live on | *not used: sentence fragment* |  | `src/wave3.json` |
 | released from | освобождён от | thread-detail (release) | `src/wave2-12.json` |
 | Relevance | Релевантность | ThreadSearchPaletteMode (label) | `src/bb-0.50.json` |
 | Reliability | Надёжность |  | `src/wave5.json` |
@@ -1005,6 +1006,5 @@
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
 | Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
-| Tell agents about remote access | Рассказывать агентам об удалённом доступе | plugin connect (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -679,7 +679,10 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   plugin name can only be a fixed slot, and whitespace there is never
   emptied: user content is never rewritten. A fixed piece the plugin had
   already translated alone gets its English back. A value a placeholder
-  takes over keeps bb's spelling, spaces included.
+  takes over keeps bb's spelling, spaces included. A piece with a `{name}`
+  matches only as bb wrote it: single spaces around the English words and
+  no space at its edges ("for foo<tab>in<tab>bar" is not a query and a
+  folder), else the row stays piece by piece.
 - When bb changes a piece of a translated row (the row turns into "Running
   ls"), or adds, removes or replaces a node in the row's element, the row
   dissolves: its pieces get their English back and are translated again,

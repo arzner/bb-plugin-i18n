@@ -182,7 +182,9 @@ export function rowSlotEntries(rows) {
       for (const form of text.split("|")) {
         slotsOf(form).forEach((slot, index) => {
           if (source[index]?.kind !== "NODE" || slot.kind !== "NODE") return;
-          if (!/\p{L}/u.test(slot.text.replace(/\{(?:n|name)\d*\}/g, ""))) return;
+          // A slot that is only a value would match any text; one that adds
+          // words or quotes around it («{name}», 「{name}」) is a translation.
+          if (!/[\p{L}«»„“”「」『』]/u.test(slot.text.replace(/\{(?:n|name)\d*\}/g, ""))) return;
           pairs.set(JSON.stringify([source[index].text, slot.text]), { en: source[index].text, text: slot.text });
         });
       }
@@ -241,7 +243,9 @@ export function translationMatcher({ entries, punctuation, templatePairs }) {
   const rule = new RegExp(punctuation);
   const pairs = templatePairs.map(([en, text]) => [new RegExp(en), new RegExp(text)]);
   const wide = { ".": "。", ":": "：", "!": "！", "?": "？", "...": "…", "…": "…" };
-  const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).join(" ");
+  // The same numbers, in any order: a translation may put the folder
+  // before the query ("src/v2 内の「TODO42」").
+  const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
   return (before, after) => {
     if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);

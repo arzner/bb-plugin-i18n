@@ -624,7 +624,7 @@ export class Translator {
       nodes.push(text);
       spaces.push(pending);
       pending = [];
-      pieces.push({ text: key, raw: english.trim(), locked: this.lockedPiece(text, parent, key) });
+      pieces.push({ text: key, raw: english, locked: this.lockedPiece(text, parent, key) });
     }
     return at < 0 ? null : { container, nodes, pieces, spaces, at };
   }

@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 58 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 28 |
+| sentences translated as one unit | 36 |
 | window titles | 15 |
 
 ## Strings
@@ -192,6 +192,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Досліджує │ `{n}` файл<br>**2, 3, 4:** Досліджує │ `{n}` файли<br>**0, 5, 6:** Досліджує │ `{n}` файлів<br>**0.5:** Досліджує │ `{n}` файлу | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Досліджує │ `{n}` пошук<br>**2, 3, 4:** Досліджує │ `{n}` пошуки<br>**0, 5, 6:** Досліджує │ `{n}` пошуків<br>**0.5:** Досліджує │ `{n}` пошуку | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Досліджує │ `{n}` список<br>**2, 3, 4:** Досліджує │ `{n}` списки<br>**0, 5, 6:** Досліджує │ `{n}` списків<br>**0.5:** Досліджує │ `{n}` списку | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Виконано пошук │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Виконано пошук │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Шукає │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Шукає │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Знайдено файли │ за шаблоном «`{name}`» у `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Знайдено файли │ за шаблоном «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Шукає файли │ за шаблоном «`{name}`» у `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Шукає файли │ за шаблоном «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

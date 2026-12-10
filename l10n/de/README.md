@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5529 |
+| translated | 5530 |
 | kept in English on purpose | 25 |
 | same as English | 126 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 57 |
-| sentences translated as one unit | 28 |
+| sentences translated as one unit | 36 |
 | window titles | 12 |
 
 ## Strings
@@ -61,11 +61,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Confirm cleanup |
-| [2](strings-02.md) | Confirm delete | Folder worktrees |
-| [3](strings-03.md) | Folder worktrees: | No runs yet. |
-| [4](strings-04.md) | No sandbox and no approvals — the agent… | Reset shortcut for Reload page |
-| [5](strings-05.md) | Reset shortcut for Rename thread | This environment is being archived. |
-| [6](strings-06.md) | This evening | 🧠 Extended |
+| [2](strings-02.md) | Confirm delete | Folder path |
+| [3](strings-03.md) | Folder worktrees | No reviewers |
+| [4](strings-04.md) | No runs yet. | Reset shortcut for Quick open file |
+| [5](strings-05.md) | Reset shortcut for Reload page | This environment has been archived. |
+| [6](strings-06.md) | This environment is being archived. | 🧠 Extended |
 
 ## Templates
 
@@ -175,6 +175,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1:** Wird erkundet: │ `{n}` Datei<br>**0, 2, 3:** Wird erkundet: │ `{n}` Dateien | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Wird erkundet: │ `{n}` Suche<br>**0, 2, 3:** Wird erkundet: │ `{n}` Suchen | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Wird erkundet: │ `{n}` Liste<br>**0, 2, 3:** Wird erkundet: │ `{n}` Listen | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Gesucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Gesucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Sucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Sucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Dateien gefunden │ passend zu „`{name}`“ in `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Dateien gefunden │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Sucht Dateien │ passend zu „`{name}`“ in `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Sucht Dateien │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 

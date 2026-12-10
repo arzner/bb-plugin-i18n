@@ -358,3 +358,44 @@ describe.each(REGISTRY)("search rows and exploration headers (#113, #117) in %s"
     }
   });
 });
+
+/**
+ * Tools with their own label (Claude Code's Grep and Glob) put it before
+ * bb's content piece: "Searched files" + "for Hello in README.md", "Found
+ * files" + "matching *.md in src".
+ */
+const TOOL_SHOWN: Record<string, readonly [grep: string, glob: string]> = {
+  ru: ["Выполнен поиск «Hello» в README.md", "Найдены файлы по шаблону «*.md» в src"],
+  uk: ["Виконано пошук «Hello» у README.md", "Знайдено файли за шаблоном «*.md» у src"],
+  de: ["Gesucht nach „Hello“ in README.md", "Dateien gefunden passend zu „*.md“ in src"],
+  es: ["Se buscó «Hello» en README.md", "Archivos encontrados con el patrón «*.md» en src"],
+  "pt-BR": ["Buscou “Hello” em README.md", "Arquivos encontrados com o padrão “*.md” em src"],
+  ja: ["検索しました：README.md 内の「Hello」", "ファイルを見つけました：src 内のパターン「*.md」"],
+  ko: ["검색함: README.md에서 “Hello”", "파일 찾음: src에서 패턴 “*.md”"],
+  "zh-CN": ["已搜索 README.md 中的“Hello”", "已找到 src 中匹配“*.md”的文件"],
+  "zh-TW": ["已搜尋 README.md 中的「Hello」", "已找到 src 中符合「*.md」的檔案"],
+};
+
+describe.each(REGISTRY)("search rows of tools with their own label in %s", (locale) => {
+  const timeline = (verb: string, content: string) => render([verb], " ", [content]);
+
+  it("read as one translated sentence", () => {
+    expect(TOOL_SHOWN[locale], `add ${locale} to TOOL_SHOWN`).toBeDefined();
+    const rows = [timeline("Searched files", "for Hello in README.md"), timeline("Found files", "matching *.md in src")];
+    start(locale);
+    expect(rows.map((element) => element.textContent)).toEqual(TOOL_SHOWN[locale]);
+  });
+
+  it("keep a query with tabs or spaces at its edges exactly as bb wrote it", () => {
+    const tabs = timeline("Searched", "for foo\tin\tbar");
+    const edges = timeline("Searched", "for  foo ");
+    const inner = timeline("Searched", "for a  b in src");
+    start(locale);
+    const content = (row: HTMLElement) => row.querySelectorAll("span")[1]!.textContent!;
+    // Never a query "foo" in a folder "bar": the tabs stay in the query.
+    expect(content(tabs)).toContain("foo\tin\tbar");
+    expect(content(edges)).toBe("for  foo ");
+    expect(content(inner)).toContain("a  b");
+    expect(content(inner)).not.toMatch(/^for /);
+  });
+});

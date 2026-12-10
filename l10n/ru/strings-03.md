@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Finish voice input first. | Сначала заверши голосовой ввод. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Finishing sign-in… | Завершение входа… | OnboardingFlow (text) | `src/bb-0.50.json` |
 | first cut · 00:42 | черновой монтаж · 00:42 | ToolsView (text) | `src/batch4.json` |
 | First-principles codebase simplification | Упрощение кодовой базы от первых принципов |  | `src/wave2-09.json` |
@@ -1006,6 +1007,5 @@
 | No apps are always allowed. | Ни одному приложению не разрешено всегда. | SettingsView (text) | `src/wave5.json` |
 | No archived threads match these filters. | Нет архивных тредов, соответствующих этим фильтрам. | SettingsView (text) | `src/wave2-03.json` |
 | No archived threads match your search. | Нет архивных тредов, соответствующих поиску. | SettingsView (text) | `src/wave2-09.json` |
-| No arguments | Без аргументов | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

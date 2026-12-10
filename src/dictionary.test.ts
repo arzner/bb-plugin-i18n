@@ -668,7 +668,8 @@ describe("exploration group headers (#117)", () => {
       for (const [english, translated] of Object.entries(expected)) {
         expect(matcher.translate(english), english).toBe(translated);
       }
-      const counted = Object.keys(dictionary).filter((key) => /^Explor(ed|ing) \d/.test(key));
+      // "Explored 14 commits" stays for older bb versions: 0.51.0 counts no commits.
+      const counted = Object.keys(dictionary).filter((key) => /^Explor(ed|ing) \d+ (files?|search(es)?|lists?)$/.test(key));
       expect(counted).toEqual([]);
     });
   }

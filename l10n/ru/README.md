@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5656 |
+| translated | 5657 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 58 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 28 |
+| sentences translated as one unit | 36 |
 | window titles | 15 |
 
 ## Strings
@@ -67,11 +67,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit messages |
-| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish voice input first. |
-| [3](strings-03.md) | Finishing sign-in… | No arguments |
-| [4](strings-04.md) | No assignable users | Release, capabilities, and health live o… |
-| [5](strings-05.md) | released from | Tell agents about remote access |
-| [6](strings-06.md) | Tell agents about the BB CLI, threads, a… | 🧠 Extended |
+| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish signing in on |
+| [3](strings-03.md) | Finish voice input first. | No archived threads match your search. |
+| [4](strings-04.md) | No arguments | Release restorable provider sessions aft… |
+| [5](strings-05.md) | Release, capabilities, and health live o… | Technical details |
+| [6](strings-06.md) | Tell agents about remote access | 🧠 Extended |
 
 ## Templates
 
@@ -195,6 +195,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Исследует │ `{n}` файл<br>**2, 3, 4:** Исследует │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследует │ `{n}` файлов | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Исследует │ `{n}` поиск<br>**2, 3, 4:** Исследует │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует │ `{n}` поисков | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Исследует │ `{n}` список<br>**2, 3, 4:** Исследует │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследует │ `{n}` списков | timeline: header of a running group of file listings |
+| Searched files │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
+| Searched files │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
+| Searching files │ for `{name}` in `{name2}` | Ищет │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
+| Searching files │ for `{name}` | Ищет │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query |
+| Found files │ matching `{name}` in `{name2}` | Найдены файлы │ по шаблону «`{name}`» в `{name2}` | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file |
+| Found files │ matching `{name}` | Найдены файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
+| Finding files │ matching `{name}` in `{name2}` | Ищет файлы │ по шаблону «`{name}`» в `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
+| Finding files │ matching `{name}` | Ищет файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 
 ## Window titles
 
