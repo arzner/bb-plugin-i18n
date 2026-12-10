@@ -32,8 +32,10 @@ const screenOf = ({ path, query }: Pick<TitleEntry, "path" | "query">): TitleLoc
 /** Screens whose title is user content: a thread's, a project's, a plugin panel's. */
 const USER_CONTENT_SCREENS = [
   "/threads/thr_1",
+  "/THREADS/thr_1",
   "/projects/prj_1",
   "/projects/prj_1/threads/thr_1",
+  "/Projects/prj_1/Threads/thr_1",
   "/plugins/tasks/tasks",
   "/plugins/i18n/settings",
 ];
@@ -42,7 +44,7 @@ const USER_CONTENT_SCREENS = [
  * Names bb may put where a template has `{name}`: a plugin, a skill, a
  * label-like word, a name with a no-break space, an automation's long name.
  */
-const NAMES = ["Interface Language", "my-skill", "Settings", "Browse", "Daily\u00a0digest", "Weekly report ".repeat(14).trim()];
+const NAMES = ["Interface Language", "my-skill", "Settings", "Browse", "Daily\u00a0digest", "Daily digest\u00a0", "Weekly report ".repeat(14).trim()];
 
 /** The English title with every placeholder filled. */
 const fill = (en: string, name: string) =>
@@ -102,6 +104,24 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
       const where = screenOf(entry);
       const below = `${where.pathname}/Browse`.replace(/^\/\//, "/");
       expect(rules!.translate(entry.en, { ...where, pathname: below }), `${entry.en} on ${below}`).not.toBe(entry.text);
+    }
+  });
+
+  it("translate on their screen in any case, as bb's router reads it", () => {
+    for (const entry of entries.filter(({ en }) => !en.includes("{"))) {
+      const where = screenOf(entry);
+      const upper = { ...where, pathname: where.pathname.toUpperCase() };
+      expect(rules!.translate(entry.en, upper), `${entry.en} on ${upper.pathname}`).toBe(entry.text);
+    }
+  });
+
+  it("hold a template on its own screen, not on the screens below", () => {
+    // Below an automation (…/history) bb lists the automations: "Installed ·
+    // Automations" there is the list, not an automation named "Installed".
+    for (const entry of entries.filter(({ en, path }) => en.includes("{") && !path.endsWith("/*"))) {
+      const where = screenOf(entry);
+      const below = { ...where, pathname: `${where.pathname}/history` };
+      expect(rules!.translate(fill(entry.en, "Installed"), below), `${entry.en} on ${below.pathname}`).toBeNull();
     }
   });
 

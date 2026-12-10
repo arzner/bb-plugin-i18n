@@ -69,7 +69,10 @@ const NAME_SLOT = /^name\d*$/;
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
 /** A `{name}` of labels in the page: 1 to 64 characters. */
 const NAME_LENGTH = 64;
-const nameSource = (length: number) => String.raw`(\S(?:[^\n]{0,${Math.max(0, length - 2)}}\S)?)`;
+/** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
+const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
+const nameSource = (length: number, edge: string) =>
+  String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${edge})?)`;
 
 export interface CompileOptions {
   /**
@@ -78,6 +81,12 @@ export interface CompileOptions {
    * characters.
    */
   readonly maxNameLength?: number;
+  /**
+   * The spaces a `{name}` may not start or end with: any (the default, for
+   * labels, whose text is trimmed of every space), or ASCII ones only (window
+   * titles: `document.title` keeps a no-break space at a name's edge).
+   */
+  readonly nameEdges?: keyof typeof NAME_EDGE;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -187,9 +196,9 @@ function compileAlternative(
 export function compilePatterns(
   locale: string,
   entries: readonly PatternEntry[],
-  { maxNameLength = NAME_LENGTH }: CompileOptions = {},
+  { maxNameLength = NAME_LENGTH, nameEdges = "any-space" }: CompileOptions = {},
 ): PatternMatcher {
-  const nameSlot = nameSource(maxNameLength);
+  const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
   const compiled: CompiledPattern[] = [];

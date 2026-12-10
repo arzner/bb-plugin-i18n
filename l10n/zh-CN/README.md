@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
-| window titles | 14 |
+| window titles | 15 |
 
 ## Strings
 
@@ -145,5 +145,6 @@ screen is the thread's title, which is never translated.
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 技能 | a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | 已安装 · 自动化 | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 浏览 · 自动化 | the Automations panel, catalog |
-| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · 自动化 | an automation: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 自动化 | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · 自动化 | an automation, also in its editor: its name, or its id while it loads |
 | Storage \& retention | `/plugins/bb--storage-retention/storage/*` | 存储与保留 | the panel of the experimental Storage \& retention plugin |

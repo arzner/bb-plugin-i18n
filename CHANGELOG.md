@@ -22,6 +22,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   plugin panel's screen fails the build. A title under `translate="no"` or
   `data-bb-i18n-skip` stays as bb wrote it, and a page that has no
   `<title>` yet or gets a second one keeps working.
+- Paths match like bb's router: in any case and against the decoded
+  address, so `/THREADS/…` is a thread's screen to the build's check and
+  `/SETTINGS/…` the settings page. A name may start or end with a no-break
+  space. An automation's title is translated on its card and in its editor
+  only; below them bb lists the automations, whose title stays English.
 
 ## 0.11.2 (bb 0.51.0)
 

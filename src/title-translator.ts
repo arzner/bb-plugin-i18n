@@ -40,6 +40,16 @@ function activeTitle(document: Document): Element | null {
   return null;
 }
 
+/** The text of a `<title>` as `document.title` reads it: ASCII spaces stripped and collapsed. */
+function readTitle(title: Element): string {
+  return (title.textContent ?? "").replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
+}
+
+/** Whether `records` show a write to the text of `title`. */
+function textChanged(title: Element, records: readonly MutationRecord[]): boolean {
+  return records.some((record) => record.target === title || record.target.parentNode === title);
+}
+
 /** The part of the Navigation API used here (not in every browser). */
 interface NavigationEvents {
   addEventListener(type: "currententrychange", listener: () => void): void;
@@ -75,7 +85,7 @@ export class TitleTranslator {
     this.guard(() => {
       this.observer = new MutationObserver((records) => {
         this.guard(() => {
-          if (this.rewritten(records)) this.sync(true);
+          if (this.rewritten(records)) this.sync(true, records);
         });
       });
       this.observe();
@@ -91,14 +101,7 @@ export class TitleTranslator {
   stop(): void {
     this.guard(() => {
       const pending = this.observer?.takeRecords() ?? [];
-      if (
-        this.written !== null &&
-        this.original !== null &&
-        !this.rewritten(pending) &&
-        this.document.title === this.written
-      ) {
-        this.document.title = this.original;
-      }
+      if (this.observed) this.release(this.observed, pending);
     });
     this.guard(() => this.observer?.disconnect());
     this.guard(() => this.unlisten?.());
@@ -123,18 +126,33 @@ export class TitleTranslator {
   private rewritten(records: readonly MutationRecord[]): boolean {
     if (this.observed === undefined) return false;
     if (activeTitle(this.document) !== this.observed) return true;
-    const observed = this.observed;
-    return observed !== null && records.some((record) => record.target === observed || record.target.parentNode === observed);
+    return this.observed !== null && textChanged(this.observed, records);
+  }
+
+  /**
+   * Puts bb's title back into `title` if it still shows our translation and
+   * `records` show no write to it since. Also for a `<title>` that is no
+   * longer the active one: one put before it for a moment leaves it as bb
+   * wrote it when it is active again.
+   */
+  private release(title: Element, records: readonly MutationRecord[]): void {
+    if (this.written === null || this.original === null) return;
+    if (textChanged(title, records) || readTitle(title) !== this.written) return;
+    title.textContent = this.original;
   }
 
   /**
    * Decides the title again. `foreign`: someone else (bb) wrote the title
    * since our last write, so the title shown is bb's even if it reads like
-   * our translation.
+   * our translation. `delivered`: the records the observer has just handed
+   * over.
    */
-  private sync(foreign: boolean): void {
+  private sync(foreign: boolean, delivered: readonly MutationRecord[] = []): void {
     if (this.observer === null) return;
-    if (this.rewritten(this.observer.takeRecords())) foreign = true;
+    const records = [...delivered, ...this.observer.takeRecords()];
+    if (this.rewritten(records)) foreign = true;
+    // Another <title> is the active one now: the one before gets bb's title back.
+    if (this.observed && activeTitle(this.document) !== this.observed) this.release(this.observed, records);
     this.observe();
     const location = this.document.defaultView?.location;
     const pathname = location?.pathname ?? "/";

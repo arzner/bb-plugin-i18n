@@ -13,7 +13,7 @@ import { TITLES } from "./dictionaries/index.js";
 import { REGISTRY, titlesFor } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { ADDRESS_POLL_MS, TitleTranslator } from "./title-translator.js";
-import { compileTitles, TITLE_NAME_LENGTH, type TitleEntry, type TitleRules } from "./titles.js";
+import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleEntry, type TitleRules } from "./titles.js";
 import { Translator } from "./translator.js";
 
 /** An address on the screen an entry names, with the search its query asks for. */
@@ -63,7 +63,7 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
         { en: "{name} · Plugins", text: made("{name} · Plugins"), path: "/plugins/:pluginId" },
         { en: "Installed · Plugins", text: made("Installed · Plugins"), path: "/plugins", query: { shelf: null } },
       ],
-      (entry) => compilePatterns(locale, [entry], { maxNameLength: TITLE_NAME_LENGTH }),
+      (entry) => compilePatterns(locale, [entry], TITLE_PATTERN_OPTIONS),
     )!;
   const start = (rules: TitleRules) => {
     translator = new TitleTranslator(document, rules);
@@ -254,6 +254,39 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
     await delivered();
     expect(shown.isTranslated()).toBe(true);
     shown.stop();
+    expect(document.title).toBe("Settings");
+  });
+
+  it("gives bb's title back to a <title> that a <title> put before it covered for a while", async () => {
+    go("/settings");
+    bbWrites("Settings");
+    const shown = start(madeUp());
+    const first = document.head.querySelector("title")!;
+    const other = document.createElement("title");
+    other.textContent = "Other";
+    document.head.prepend(other);
+    await delivered();
+    expect(document.title).toBe("Other");
+    expect(first.textContent).toBe("Settings");
+    other.remove();
+    await delivered();
+    expect(document.title).toBe(made("Settings"));
+    shown.stop();
+    expect(document.title).toBe("Settings");
+  });
+
+  it("gives bb's title back to a covered <title> when turned off before the cover is delivered", () => {
+    go("/settings");
+    bbWrites("Settings");
+    const shown = start(madeUp());
+    const first = document.head.querySelector("title")!;
+    const other = document.createElement("title");
+    other.textContent = "Other";
+    document.head.prepend(other);
+    shown.stop();
+    expect(document.title).toBe("Other");
+    other.remove();
+    expect(first.textContent).toBe("Settings");
     expect(document.title).toBe("Settings");
   });
 

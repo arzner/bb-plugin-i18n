@@ -341,9 +341,12 @@ through an entry that names its screen, in `dict/<lang>/titles.json`:
   and the title keeps it as it is.
 - `path` is bb's route of the screen, matched against the address:
   literal parts, `:param` for any one part, a trailing `*` for anything below
-  (nothing included). A title holds only on the screen its entry names, so a
-  plugin named "Browse" on its own page (`/plugins/browse`) keeps "Browse ·
-  Plugins" as its name, while the catalog's "Browse · Plugins" is translated.
+  (nothing included). Like bb's router, literal parts match in any case and
+  against the decoded address (`/SETTINGS/appearance` is the settings page),
+  so they are plain text without `%`. A title holds only on the screen its
+  entry names, so a plugin named "Browse" on its own page (`/plugins/browse`)
+  keeps "Browse · Plugins" as its name, while the catalog's "Browse ·
+  Plugins" is translated.
 - `query` (optional) adds conditions on the address's search parameters:
   `null` means the parameter must be absent, a string that it has this
   value. The catalog's titles need `"shelf": null`: with `?shelf=` bb puts
@@ -355,8 +358,8 @@ Exact titles are tried before templates, a template with more literal text
 first. A title without an entry for its screen stays as bb wrote it, and a
 language without `titles.json` keeps every title English. The title is read
 as `document.title` reads it (ASCII whitespace collapsed, a no-break space
-kept), and a `{name}` in a title may run to 400 characters: an automation's
-name may be 200 long.
+kept, also at the start or end of a name), and a `{name}` in a title may
+run to 400 characters: an automation's name may be 200 long.
 
 A path that can reach a screen whose title is user content fails
 `npm run dict`, checked by the shape of the path rather than by sample
@@ -382,7 +385,8 @@ page to a thread named "Settings") is decided again when the address
 changes: at once with the Navigation API of Chrome and the desktop app,
 within a second in a browser without it. The title follows the first
 `<title>` of the page, as `document.title` does; a `<title>` that appears
-later is watched too. Like the page's text, a title under `translate="no"`
+later is watched too, and one that another `<title>` put before it covers
+gets bb's title back. Like the page's text, a title under `translate="no"`
 (on the page or the `<title>`, unless `translate="yes"` is closer) or
 `data-bb-i18n-skip` stays as bb wrote it.
 
@@ -397,7 +401,8 @@ Screens and titles of bb 0.51.0:
 | `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
 | `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
-| `/plugins/automations/automations/:project/:automation` | `<automation name>` · Automations | the part after the name |
+| `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
+| `/plugins/automations/automations/:project/:automation/<anything else>` | Installed · Automations (bb lists the automations) | no |
 | `/plugins/bb--storage-retention/storage` (experimental plugin) | Storage & retention | yes |
 | `/plugins/<id>/<panel>` of other plugins | the panel's title (Plugin Guide, a third-party panel) | no |
 | `/threads/…`, `/projects/…/threads/…` | the thread's title, "Thread `<id>`" while it loads | never |

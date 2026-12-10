@@ -13,6 +13,7 @@ import {
   parseTitleEntries,
   routeMatches,
   TITLE_NAME_LENGTH,
+  TITLE_PATTERN_OPTIONS,
   type TitleEntry,
 } from "./titles.js";
 
@@ -40,6 +41,13 @@ describe("route patterns", () => {
     ["/plugins/automations/automations", "/plugins/tasks/tasks", false],
     ["/", "/", true],
     ["/", "/settings", false],
+    // bb's router ignores case and decodes the address.
+    ["/settings/*", "/SETTINGS/appearance", true],
+    ["/settings", "/Settings", true],
+    ["/settings", "/%73ettings", true],
+    ["/settings", "/%E0%A4%A", false],
+    ["/plugins/:pluginId", "/PLUGINS/My-Plugin", true],
+    ["/plugins/automations/automations", "/Plugins/Automations/AUTOMATIONS", true],
   ])("%s on %s: %s", (path, pathname, holds) => {
     expect(routeMatches(path, pathname)).toBe(holds);
   });
@@ -49,7 +57,7 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
   const source = `dict/${lang}/titles.json`;
   const parse = (entries: unknown) => parseTitleEntries(entries, { lang, source });
   const compile = (entries: readonly TitleEntry[], overrides?: Readonly<Record<string, string>>) =>
-    compileTitles(entries, (entry) => compilePatterns(lang, [entry], { maxNameLength: TITLE_NAME_LENGTH }), overrides);
+    compileTitles(entries, (entry) => compilePatterns(lang, [entry], TITLE_PATTERN_OPTIONS), overrides);
   const t = (text: string) => `${lang}:${text}`;
 
   it("are read with the language's field, normalized", () => {
@@ -131,10 +139,18 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     "/plugins/:pluginId/tasks",
     "/plugins/tasks/:panelPath",
     "/plugins/tasks/*",
+    "/THREADS/:threadId",
+    "/Threads/*",
+    "/PROJECTS/:projectId",
+    "/Plugins/:pluginId/*",
   ])("refuse the path %s, which reaches a screen whose title is user content", (path) => {
     expect(() => parse([{ en: "Settings", [lang]: "x", path }])).toThrow(/user content/);
     // compileTitles applies the same check: such an entry is skipped.
     expect(compile([{ en: "Settings", text: t("Settings"), path }])).toBeNull();
+  });
+
+  it("refuse a percent-encoded literal, which could hide a thread's screen", () => {
+    expect(() => parse([{ en: "Settings", [lang]: "x", path: "/%74hreads/:threadId" }])).toThrow(/is not a segment/);
   });
 
   it.each([
@@ -202,6 +218,8 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     ])!;
     expect(rules.translate("my\u00a0plugin · Plugins", { pathname: "/plugins/x" })).toBe(t("my\u00a0plugin · Plugins"));
     expect(rules.translate("my \t plugin  · Plugins", { pathname: "/plugins/x" })).toBe(t("my plugin · Plugins"));
+    expect(rules.translate("my plugin\u00a0 · Plugins", { pathname: "/plugins/x" })).toBe(t("my plugin\u00a0 · Plugins"));
+    expect(rules.translate("\u00a0my plugin · Plugins", { pathname: "/plugins/x" })).toBe(t("\u00a0my plugin · Plugins"));
     expect(rules.translate("Settings\u00a0", { pathname: "/settings" })).toBeNull();
     expect(rules.translate("\n Settings\t", { pathname: "/settings" })).toBe(t("Settings"));
   });

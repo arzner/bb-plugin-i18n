@@ -92,8 +92,14 @@
   {
     "en": "{name} · Automations",
     "zh-TW": "{name} · 自動化",
-    "path": "/plugins/automations/automations/:projectId/:automationId/*",
-    "note": "an automation: its name, or its id while it loads"
+    "path": "/plugins/automations/automations/:projectId/:automationId",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
+  },
+  {
+    "en": "{name} · Automations",
+    "zh-TW": "{name} · 自動化",
+    "path": "/plugins/automations/automations/:projectId/:automationId/edit",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
   },
   {
     "en": "Storage & retention",

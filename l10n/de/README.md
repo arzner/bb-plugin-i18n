@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 45 |
-| window titles | 11 |
+| window titles | 12 |
 
 ## Strings
 
@@ -144,5 +144,6 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | Meine Skills · Skills | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | Installed · Automations | `/plugins/automations/automations` | Installiert · Automatisierungen | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | Durchsuchen · Automatisierungen | the Automations panel, catalog |
-| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · Automatisierungen | an automation: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · Automatisierungen | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · Automatisierungen | an automation, also in its editor: its name, or its id while it loads |
 | Storage \& retention | `/plugins/bb--storage-retention/storage/*` | Speicher \& Aufbewahrung | the panel of the experimental Storage \& retention plugin |

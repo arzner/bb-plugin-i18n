@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
 | context-dependent translations | 2 |
-| window titles | 14 |
+| window titles | 15 |
 
 ## Strings
 
@@ -166,5 +166,6 @@ screen is the thread's title, which is never translated.
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Навыки | a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Установленные · Автоматизации | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | Обзор · Автоматизации | the Automations panel, catalog |
-| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · Автоматизации | an automation: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · Автоматизации | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · Автоматизации | an automation, also in its editor: its name, or its id while it loads |
 | Storage \& retention | `/plugins/bb--storage-retention/storage/*` | Хранилище и сроки хранения | the panel of the experimental Storage \& retention plugin |

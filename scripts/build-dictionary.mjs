@@ -63,7 +63,7 @@ import { fileURLToPath } from "node:url";
 
 import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
-import { parseTitleEntries } from "../src/titles.ts";
+import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
 import { translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
 
@@ -186,7 +186,7 @@ function readTitles(path, lang) {
   for (const { en, text } of entries) {
     if (placeholders(en).length === 0) continue;
     try {
-      compilePatterns(lang, [{ en, text }]);
+      compilePatterns(lang, [{ en, text }], TITLE_PATTERN_OPTIONS);
     } catch (error) {
       throw new Error(`${source}: ${error.message}`);
     }

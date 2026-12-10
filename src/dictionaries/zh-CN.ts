@@ -5666,6 +5666,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "{name} · Skills", text: "{name} · 技能", path: "/skills/registry/:registrySkillId", note: "a skill of the catalog: its name" },
   { en: "Installed · Automations", text: "已安装 · 自动化", path: "/plugins/automations/automations", note: "the Automations panel" },
   { en: "Browse · Automations", text: "浏览 · 自动化", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
-  { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
+  { en: "{name} · Automations", text: "{name} · 自动化", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "存储与保留", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
 ];

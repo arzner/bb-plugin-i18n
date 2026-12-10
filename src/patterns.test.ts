@@ -91,6 +91,17 @@ describe("templates with names", () => {
     expect(long.translate(`On ${"x".repeat(401)}`)).toBeNull();
   });
 
+  it.each(REGISTRY)("let a name start or end with a no-break space where the caller allows it (%s)", (locale) => {
+    const entry = { en: "{name} · Plugins", text: `${locale}: {name}` };
+    for (const name of ["My Plugin\u00a0", "\u00a0My Plugin"]) {
+      expect(compilePatterns(locale, [entry]).translate(`${name} · Plugins`)).toBeNull();
+      expect(compilePatterns(locale, [entry], { nameEdges: "ascii-space" }).translate(`${name} · Plugins`)).toBe(
+        `${locale}: ${name}`,
+      );
+    }
+    expect(compilePatterns(locale, [entry], { nameEdges: "ascii-space" }).translate(" My · Plugins")).toBeNull();
+  });
+
   it("match the whole string only", () => {
     expect(DE.translate("Turn it On studio")).toBeNull();
     expect(DE.translate("3 projects ago")).toBeNull();

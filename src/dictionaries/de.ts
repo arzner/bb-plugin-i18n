@@ -5605,6 +5605,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "My skills · Skills", text: "Meine Skills · Skills", path: "/skills", query: {"shelf":null}, note: "the skill library (?view=library); a ?shelf= collection puts its own name first" },
   { en: "Installed · Automations", text: "Installiert · Automatisierungen", path: "/plugins/automations/automations", note: "the Automations panel" },
   { en: "Browse · Automations", text: "Durchsuchen · Automatisierungen", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
-  { en: "{name} · Automations", text: "{name} · Automatisierungen", path: "/plugins/automations/automations/:projectId/:automationId/*", note: "an automation: its name, or its id while it loads" },
+  { en: "{name} · Automations", text: "{name} · Automatisierungen", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
+  { en: "{name} · Automations", text: "{name} · Automatisierungen", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
   { en: "Storage & retention", text: "Speicher & Aufbewahrung", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
 ];

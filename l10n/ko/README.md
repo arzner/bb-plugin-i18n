@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
 | context-dependent translations | 1 |
-| window titles | 14 |
+| window titles | 15 |
 
 ## Strings
 
@@ -163,5 +163,6 @@ screen is the thread's title, which is never translated.
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 스킬 | a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | 설치됨 · 자동화 | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 찾아보기 · 자동화 | the Automations panel, catalog |
-| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/*` | `{name}` · 자동화 | an automation: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 자동화 | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · 자동화 | an automation, also in its editor: its name, or its id while it loads |
 | Storage \& retention | `/plugins/bb--storage-retention/storage/*` | 저장 공간 및 보존 | the panel of the experimental Storage \& retention plugin |

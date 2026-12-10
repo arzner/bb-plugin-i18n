@@ -17,7 +17,8 @@
  *   bb wrote it, character for character: that is where the user content is.
  * - `path` is the screen: a pattern of bb's route, matched against the
  *   address's path. Literal segments, `:param` for any one segment, and a
- *   trailing `*` for whatever follows (nothing included).
+ *   trailing `*` for whatever follows (nothing included). Literals match in
+ *   any case and against the decoded address, as bb's router does.
  * - `query` (optional) narrows the screen by the address's search
  *   parameters: `null` for one that must be absent, a string for the value
  *   one must have. `"shelf": null` keeps "Browse · Plugins" off a catalog
@@ -82,6 +83,13 @@ export type CompileTemplate = (entry: { readonly en: string; readonly text: stri
  */
 export const TITLE_NAME_LENGTH = 400;
 
+/**
+ * The options of patterns.ts's compilePatterns for title templates: long
+ * names, and names that may start or end with a no-break space, which
+ * `document.title` keeps (it strips ASCII spaces only).
+ */
+export const TITLE_PATTERN_OPTIONS = { maxNameLength: TITLE_NAME_LENGTH, nameEdges: "ascii-space" } as const;
+
 /** `normalizeKey` of translate.ts: for the entries' English. */
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
 
@@ -97,12 +105,17 @@ const KNOWN_PLACEHOLDER = /^(?:n|name)\d*$/;
 
 const placeholdersOf = (value: string): string[] => [...value.matchAll(PLACEHOLDER)].map((match) => match[1]!);
 
-/** One segment of a route pattern: a literal, or `:param`. */
-const SEGMENT = /^(?::[A-Za-z][A-Za-z0-9]*|[A-Za-z0-9._~@!$&'()+,;=%-]+)$/;
+/**
+ * One segment of a route pattern: a literal, or `:param`. A literal is
+ * plain text, no percent-encoding: the address is decoded before it is
+ * compared.
+ */
+const SEGMENT = /^(?::[A-Za-z][A-Za-z0-9]*|[A-Za-z0-9._~@!$&'()+,;=-]+)$/;
 /** A search parameter's name in `query`. */
 const QUERY_NAME = /^[A-Za-z0-9._~-]+$/;
 
 interface PathPattern {
+  /** `:param`s, and literals in lower case (bb's router ignores case). */
   readonly segments: readonly string[];
   /** A trailing `*`: any further segments, or none. */
   readonly rest: boolean;
@@ -123,13 +136,27 @@ function parsePath(path: string): PathPattern {
       );
     }
   }
-  return { segments, rest };
+  return { segments: segments.map((segment) => (segment.startsWith(":") ? segment : segment.toLowerCase())), rest };
 }
 
-/** The segments of an address's path; a trailing slash is ignored. */
+/**
+ * The segments of an address's path as bb's router reads them: decoded,
+ * and literals compared without case (`/SETTINGS/appearance` is the
+ * settings page, `/THREADS/thr_1` a thread). A trailing slash is ignored.
+ */
 function segmentsOf(pathname: string): string[] {
   const trimmed = pathname.replace(/\/+$/, "");
-  return trimmed.length === 0 ? [] : trimmed.replace(/^\/+/, "").split("/");
+  if (trimmed.length === 0) return [];
+  return trimmed
+    .replace(/^\/+/, "")
+    .split("/")
+    .map((part) => {
+      try {
+        return decodeURIComponent(part);
+      } catch {
+        return part;
+      }
+    });
 }
 
 function pathHolds(pattern: PathPattern, pathname: string): boolean {
@@ -138,7 +165,7 @@ function pathHolds(pattern: PathPattern, pathname: string): boolean {
   if (pattern.rest ? parts.length < count : parts.length !== count) return false;
   return pattern.segments.every((segment, index) => {
     const part = parts[index]!;
-    return segment.startsWith(":") ? part.length > 0 : part === segment;
+    return segment.startsWith(":") ? part.length > 0 : part.toLowerCase() === segment;
   });
 }
 
@@ -153,8 +180,9 @@ export function routeMatches(path: string, pathname: string): boolean {
  *
  * - `/` alone is bb's start screen. Any other path starts with a literal:
  *   a `:param` or `*` there would reach every screen.
- * - Not `threads` or `projects`: a thread's screen shows its title, a
- *   project's its name, and every address below them is theirs.
+ * - Not `threads` or `projects`, in any case: a thread's screen shows its
+ *   title, a project's its name, and every address below them is theirs.
+ *   bb's router ignores case, and so do the literals here.
  * - Under `plugins`, a plugin's page (`/plugins/:pluginId`) is fine, but a
  *   panel (`/plugins/<plugin>/<panel>/…`) is reached only with both named
  *   literally: an open plugin or panel reaches any plugin's panel title.
