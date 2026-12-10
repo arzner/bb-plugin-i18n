@@ -831,7 +831,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Create the first commit in this checkout to create or switch branches.": "브랜치를 만들거나 전환하려면 이 작업 사본에 첫 커밋을 만드세요.",
   "Create the first task to start tracking work.": "작업 추적을 시작하려면 첫 작업을 만드세요.",
   "Create “": "만들기: “",
-  "Created": "생성일",
+  "Created": "생성",
   "Created at": "생성 시각",
   "Created task": "작업 만듦",
   "Creating": "만드는 중",
@@ -968,7 +968,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Disabled — no automatic GitHub credentials are sent to other machines.": "사용 안 함 — 자동 GitHub 자격 증명이 다른 머신에 전송되지 않습니다.",
   "Disabled. Not refreshed, and its plugins are hidden": "사용 안 함. 새로 고치지 않으며 플러그인이 숨겨집니다",
   "Disabling the marketplace failed": "마켓플레이스를 사용 중지하지 못했습니다",
-  "Discard": "취소",
+  "Discard": "변경 사항 버리기",
   "Discard and open": "취소하고 열기",
   "Discard changes": "변경 내용 취소",
   "Discard draft": "초안 삭제",
@@ -1655,7 +1655,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "List the threads after this thread ID, the last one of the previous page": "이전 페이지의 마지막 스레드인 이 스레드 ID 이후의 스레드 나열",
   "List threads in cold storage, newest first": "콜드 스토리지의 스레드를 최신순으로 나열",
   "List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened.": "읽지 않음 점이 표시된 스레드를 나머지보다 위에 나열하고, 각 그룹 안에서는 선택한 정렬을 유지합니다. 열려 있는 스레드는 다른 스레드를 열 때까지 자리를 유지합니다.",
-  "Listed": "목록 조회함",
   "Listed agents": "에이전트 목록 조회함",
   "Listed by": "등록자:",
   "Listed directory": "디렉터리 목록 조회함",
@@ -1931,7 +1930,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Network access": "네트워크 액세스",
   "Never": "안 함",
   "Never refreshed": "새로 고친 적 없음",
-  "New": "새로 만들기",
+  "New": "신규",
   "New annotation": "새 주석",
   "New automation": "새 자동화",
   "New bb skill": "새 bb 스킬",
@@ -3575,8 +3574,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unlink": "연결 해제",
   "Unpin": "고정 해제",
   "Unpin thread context": "스레드 컨텍스트 고정 해제",
-  "Unread thread failed": "스레드를 읽지 않음으로 표시하지 못함",
-  "Unread thread succeeded": "스레드를 읽지 않음으로 표시함",
+  "Unread thread failed": "스레드 실패(읽지 않음)",
+  "Unread thread succeeded": "스레드 완료(읽지 않음)",
   "Unsaved changes": "저장하지 않은 변경 사항",
   "Unstar": "별표 해제",
   "Unsupported": "지원되지 않음",
@@ -3718,6 +3717,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Warm retro earth tones": "따뜻한 레트로 어스 톤",
   "Warm worktrees": "준비된 워크트리",
   "Warm worktrees, multi-folder projects, and new agents": "준비된 워크트리, 다중 폴더 프로젝트, 새 에이전트",
+  "Web": "웹",
   "Web notifications": "웹 알림",
   "Weekly": "주간",
   "Weekly limit": "주간 한도",
@@ -3943,4 +3943,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "하위 스레드 {n}개 접기" },
 ];
 
-export const context: readonly ContextEntry[] = [];
+export const context: readonly ContextEntry[] = [
+  { en: "New", text: "새 메시지", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (신규)" },
+];

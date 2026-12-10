@@ -874,7 +874,7 @@
 | Create the first commit in this checkout to create or switch branches. | 브랜치를 만들거나 전환하려면 이 작업 사본에 첫 커밋을 만드세요. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Create the first task to start tracking work. | 작업 추적을 시작하려면 첫 작업을 만드세요. | plugin tasks (description) | `src/bb-0.51-08.json` |
 | Create “ | 만들기: “ | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Created | 생성일 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
+| Created | 생성 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 생성 시각 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | 작업 만듦 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | 만드는 중 | thread-detail (created, text) | `src/bb-0.51-02.json` |

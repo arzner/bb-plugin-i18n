@@ -15,7 +15,7 @@
 | Disabled — no automatic GitHub credentials are sent to other machines. | 사용 안 함 — 자동 GitHub 자격 증명이 다른 머신에 전송되지 않습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Disabled. Not refreshed, and its plugins are hidden | 사용 안 함. 새로 고치지 않으며 플러그인이 숨겨집니다 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Disabling the marketplace failed | 마켓플레이스를 사용 중지하지 못했습니다 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Discard | 취소 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Discard | 변경 사항 버리기 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard and open | 취소하고 열기 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Discard changes | 변경 내용 취소 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Discard draft | 초안 삭제 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -718,7 +718,7 @@
 | List the threads after this thread ID, the last one of the previous page | 이전 페이지의 마지막 스레드인 이 스레드 ID 이후의 스레드 나열 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List threads in cold storage, newest first | 콜드 스토리지의 스레드를 최신순으로 나열 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 | List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened. | 읽지 않음 점이 표시된 스레드를 나머지보다 위에 나열하고, 각 그룹 안에서는 선택한 정렬을 유지합니다. 열려 있는 스레드는 다른 스레드를 열 때까지 자리를 유지합니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Listed | 목록 조회함 | ToolsView, thread-detail (label, prefix) | `src/bb-0.51-03.json` |
+| Listed | *kept in English on purpose* | ToolsView, thread-detail (label, prefix) | `src/bb-0.51-03.json` |
 | Listed agents | 에이전트 목록 조회함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Listed by | 등록자: | ToolsView (text) | `src/bb-0.51-03.json` |
 | Listed directory | 디렉터리 목록 조회함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
@@ -1000,7 +1000,8 @@
 | Network access | 네트워크 액세스 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Never | 안 함 | ThreadInfoEntries, plugin storage-retention, thread-detail (text, description) | `src/bb-0.51-04.json` |
 | Never refreshed | 새로 고친 적 없음 | SettingsView (text) | `src/bb-0.51-04.json` |
-| New | 새로 만들기 | TimelineFileDiffBlock, plugin-ui, plugin environment-project-checkout +1 (accessibleLabel, caption, text +1) | `src/bb-0.51-04.json` |
+| New | 신규 | TimelineFileDiffBlock, plugin-ui, plugin environment-project-checkout +1 (accessibleLabel, caption, text +1) | `src/bb-0.51-04.json` |
+| New | 새 메시지<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (신규) | `context.json` |
 | New annotation | 새 주석 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | 새 자동화 |  | `src/bb-0.51-12.json` |
 | New bb skill | 새 bb 스킬 | ToolsView (label) | `src/bb-0.51-04.json` |

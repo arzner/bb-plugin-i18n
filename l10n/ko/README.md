@@ -41,6 +41,11 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/ko/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
@@ -51,6 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
+| context-dependent translations | 1 |
 
 ## Strings
 
@@ -119,3 +125,15 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Open workspace in `{name}` | `{name}`에서 작업 영역 열기 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 도구 `{n}`개 실행함 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 하위 스레드 `{n}`개 접기 |
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/ko/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| New | inside an element with aria-label "New messages" | 새 메시지 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (신규) |

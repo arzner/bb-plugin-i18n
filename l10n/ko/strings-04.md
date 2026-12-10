@@ -679,8 +679,8 @@
 | Unlink | 연결 해제 | plugin tasks (text, noneLabel) | `src/bb-0.51-10.json` |
 | Unpin | 고정 해제 | index (label) | `src/bb-0.51-07.json` |
 | Unpin thread context | 스레드 컨텍스트 고정 해제 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Unread thread failed | 스레드를 읽지 않음으로 표시하지 못함 | plugin-frontend (unread-error) | `src/bb-0.51-07.json` |
-| Unread thread succeeded | 스레드를 읽지 않음으로 표시함 | plugin-frontend (unread-success) | `src/bb-0.51-07.json` |
+| Unread thread failed | 스레드 실패(읽지 않음) | plugin-frontend (unread-error) | `src/bb-0.51-07.json` |
+| Unread thread succeeded | 스레드 완료(읽지 않음) | plugin-frontend (unread-success) | `src/bb-0.51-07.json` |
 | Unsaved changes | 저장하지 않은 변경 사항 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Unstar | 별표 해제 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
 | Unsupported | 지원되지 않음 | SettingsView (text) | `src/bb-0.51-07.json` |
@@ -825,7 +825,7 @@
 | Warm retro earth tones | 따뜻한 레트로 어스 톤 | index (description) | `src/bb-0.51-07.json` |
 | Warm worktrees | 준비된 워크트리 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
 | Warm worktrees, multi-folder projects, and new agents | 준비된 워크트리, 다중 폴더 프로젝트, 새 에이전트 | SettingsView (headline) | `src/bb-0.51-07.json` |
-| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web | 웹 | SettingsView (label) | `src/bb-0.51-07.json` |
 | Web notifications | 웹 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | 주간 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Weekly limit | 주간 한도 | plugin provider-codex (label) | `src/bb-0.51-11.json` |

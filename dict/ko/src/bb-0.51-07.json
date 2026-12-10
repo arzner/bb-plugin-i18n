@@ -505,11 +505,11 @@
  },
  {
   "en": "Unread thread failed",
-  "ko": "스레드를 읽지 않음으로 표시하지 못함"
+  "ko": "스레드 실패(읽지 않음)"
  },
  {
   "en": "Unread thread succeeded",
-  "ko": "스레드를 읽지 않음으로 표시함"
+  "ko": "스레드 완료(읽지 않음)"
  },
  {
   "en": "Unsupported",
@@ -917,7 +917,7 @@
  },
  {
   "en": "Web",
-  "ko": ""
+  "ko": "웹"
  },
  {
   "en": "What Enter does in the prompt box while the thread runs.",

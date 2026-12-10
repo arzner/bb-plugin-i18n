@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
+import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
 import { compilePatterns } from "./patterns.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
 
@@ -270,6 +270,27 @@ describe("delete dialog for one thread", () => {
       }
     });
   }
+});
+
+describe("Korean labels that look alike in English", () => {
+  it("keeps the two buttons of the reload dialog apart", () => {
+    // Monaco offers both after an edited file changed on disk: one drops the
+    // edits, the other keeps them.
+    expect(translateValue(DICTIONARIES.ko, "Discard")).toBe("변경 사항 버리기");
+    expect(translateValue(DICTIONARIES.ko, "Cancel")).toBe("취소");
+  });
+
+  it("reads New as an adjective, and as new messages above the unread divider", () => {
+    expect(translateValue(DICTIONARIES.ko, "New")).toBe("신규");
+    expect(CONTEXT.ko).toContainEqual(
+      expect.objectContaining({ en: "New", text: "새 메시지", condition: "ancestorAriaLabel", value: "New messages" }),
+    );
+  });
+
+  it("reports how an unread thread ended, not the unread action", () => {
+    expect(translateValue(DICTIONARIES.ko, "Unread thread failed")).toBe("스레드 실패(읽지 않음)");
+    expect(translateValue(DICTIONARIES.ko, "Unread thread succeeded")).toBe("스레드 완료(읽지 않음)");
+  });
 });
 
 describe("Russian dictionary", () => {

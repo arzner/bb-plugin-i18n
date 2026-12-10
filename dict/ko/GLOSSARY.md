@@ -175,7 +175,8 @@ spelled in Hangul next to its translation.
 | Send | 보내기 |
 | Stop | 중지 |
 | Retry | 다시 시도 |
-| Cancel | 취소 |
+| Cancel | 취소 (keeps what is there; never for Discard) |
+| Discard (edits) | 변경 사항 버리기: it sits next to Cancel in the reload dialog, so it must not read 취소 |
 | Close | 닫기 |
 | Delete | 삭제 |
 | Remove | 제거 |
@@ -185,6 +186,7 @@ spelled in Hangul next to its translation.
 | Save | 저장 |
 | Open | 열기 |
 | Create | 만들기 |
+| New (adjective, badge) | 신규; 새로 만들기 only where the label is clearly a create command ("New thread" is 새 스레드). Above unread messages it is 새 메시지 (`context.json`) |
 | Add | 추가 |
 | Update | 업데이트 |
 | Install | 설치 |
@@ -207,6 +209,7 @@ spelled in Hangul next to its translation.
 | Running | 실행 중 |
 | Idle | 대기 중 |
 | Unread | 읽지 않음 |
+| Unread thread failed / succeeded | 스레드 실패(읽지 않음) / 스레드 완료(읽지 않음): the status of a run the user has not seen yet, not the mark-unread action |
 
 With an object the noun follows it without a particle: "스레드 삭제",
 "프로젝트 추가", "GitHub에서 열기" (a postposition that does not change
@@ -376,6 +379,11 @@ format is described in the README ("Templates with numbers and names").
 11. Punctuation is Western (Typography, item 1): unlike Chinese and
     Japanese, Korean does not use full-width marks, so the engine keeps the
     ASCII mark after Hangul.
-12. "Listed" is one key for two places: the marketplace label and the
-    timeline prefix "Listed files in …"; it reads **목록 조회함**, the
-    timeline sense, like 검색함 for "Searched".
+12. "Listed" is one key for two places: the marketplace label before the
+    publication date and the timeline prefix "Listed files in …". No Korean
+    word fits both (등록일 / 목록 조회함), and neither place can be told
+    apart by a `context.json` condition (the sibling is a date or a path),
+    so it **stays English**, as in Brazilian Portuguese; the rest of that
+    timeline line ("files in …") is English anyway. "Created" is one key for
+    the project's creation date and the timeline prefix "Created <file>":
+    the neutral noun **생성** fits both.

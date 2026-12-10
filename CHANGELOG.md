@@ -14,7 +14,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   공급자, 설정), Western punctuation and the rule that no particle follows a
   placeholder: templates put the counter or the name where Korean needs no
   particle after it ("머신 5대 중 2대에 설치됨"). Browsers sending `ko` or any
-  regional tag (`ko-KR`, …) get it on Automatic.
+  regional tag (`ko-KR`, …) get it on Automatic. One context entry: the
+  divider above unread messages reads 새 메시지, while "New" elsewhere is 신규.
 - Hangul counts as translated text: the collection of untranslated strings
   skips it, as it does Cyrillic, Han and kana.
 - The plugin description names Korean in every language; the previous
