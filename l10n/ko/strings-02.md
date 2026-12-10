@@ -20,7 +20,7 @@
 | Discard changes | 변경 내용 취소 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Discard draft | 초안 삭제 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Discard recording | 녹음 삭제 | plugin-frontend (aria-label, text) | `src/bb-0.51-02.json` |
-| Discard your edits and load the latest saved file | 편집 내용을 취소하고 마지막으로 저장된 파일 불러오기 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
+| Discard your edits and load the latest saved file | 편집 내용을 버리고 마지막으로 저장된 파일 불러오기 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | 연결 끊김 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | bb용 플러그인을 찾아보세요. 설치하거나, 원하는 플러그인을 설명해 프롬프트로 만들 수 있습니다. | ToolsView (text) | `src/bb-0.51-02.json` |

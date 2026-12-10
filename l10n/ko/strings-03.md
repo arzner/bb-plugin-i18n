@@ -648,7 +648,7 @@
 | Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | 다시 불러오기 실패 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
 | Reload from disk | 디스크에서 다시 불러오기 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 취소하시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Reload page | 페이지 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
 | Reload provider usage | 공급자 사용량 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | 활성 내장 브라우저 페이지를 다시 불러옵니다. | index (text) | `src/bb-0.51-05.json` |

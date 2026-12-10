@@ -535,7 +535,7 @@
 | Discard changes | Отменить изменения | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Discard draft | Удалить черновик | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Discard recording | Удалить запись | plugin-frontend (aria-label, text) | `src/bb-0.50.json` |
-| Discard your edits and load the latest saved file | Отменить правки и загрузить последнюю сохранённую версию файла | plugin monaco-editor (title) | `src/bb-0.50-plugins.json` |
+| Discard your edits and load the latest saved file | Отбросить правки и загрузить последнюю сохранённую версию файла | plugin monaco-editor (title) | `src/bb-0.50-plugins.json` |
 | Disconnect | Отключить |  | `src/wave2-05.json` |
 | Disconnect your bb? | Отвязать свой bb? |  | `src/wave2-08.json` |
 | Disconnected | Отключено | SettingsView (text) | `src/bb-0.50.json` |

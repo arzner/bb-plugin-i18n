@@ -1418,7 +1418,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Discard changes": "Отменить изменения",
   "Discard draft": "Удалить черновик",
   "Discard recording": "Удалить запись",
-  "Discard your edits and load the latest saved file": "Отменить правки и загрузить последнюю сохранённую версию файла",
+  "Discard your edits and load the latest saved file": "Отбросить правки и загрузить последнюю сохранённую версию файла",
   "Disconnect": "Отключить",
   "Disconnect your bb?": "Отвязать свой bb?",
   "Disconnected": "Отключено",

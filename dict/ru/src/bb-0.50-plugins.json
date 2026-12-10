@@ -1456,7 +1456,7 @@
  },
  {
   "en": "Discard your edits and load the latest saved file",
-  "ru": "Отменить правки и загрузить последнюю сохранённую версию файла",
+  "ru": "Отбросить правки и загрузить последнюю сохранённую версию файла",
   "context": "plugin:monaco-editor/app · title"
  },
  {

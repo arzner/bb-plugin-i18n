@@ -513,11 +513,17 @@ describe("buttons of the Monaco prompts in every language", () => {
 
   for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
     it(`${locale}: Discard and Discard and open do not read as Cancel`, () => {
-      const cancel = (translateValue(dictionary, "Cancel") ?? "Cancel").toLocaleLowerCase(locale);
+      // Every language translates all three; a lost entry falls back to
+      // English and would compare "Discard" with the translated Cancel.
+      const cancel = translateValue(dictionary, "Cancel");
+      expect(cancel, "Cancel").not.toBeNull();
       for (const english of ["Discard", "Discard and open"]) {
-        const discard = (translateValue(dictionary, english) ?? english).toLocaleLowerCase(locale);
-        expect(discard, english).not.toContain(cancel);
-        expect(commonPrefix(discard, cancel), `${english}: ${discard} / ${cancel}`).toBeLessThan(4);
+        const discard = translateValue(dictionary, english);
+        expect(discard, english).not.toBeNull();
+        const [a, b] = [discard ?? "", cancel ?? ""].map((text) => text.toLocaleLowerCase(locale));
+        expect(a, english).not.toContain(b);
+        // A shared stem («Отменить» / «Отмена») reads alike too.
+        expect(commonPrefix(a, b), `${english}: ${a} / ${b}`).toBeLessThan(4);
       }
     });
   }
@@ -531,9 +537,17 @@ describe("buttons of the Monaco prompts in every language", () => {
     expect(translateValue(DICTIONARIES.ru, "Cancel")).toBe("Отмена");
   });
 
-  it("Ukrainian and Korean Discard and open use the Discard verb", () => {
+  it("Russian, Ukrainian and Korean prompt texts use the Discard verb too", () => {
+    const tooltip = "Discard your edits and load the latest saved file";
+    expect(translateValue(DICTIONARIES.ru, tooltip)).toBe("Отбросить правки и загрузить последнюю сохранённую версию файла");
     expect(translateValue(DICTIONARIES.uk, "Discard and open")).toBe("Відкинути й відкрити");
+    expect(translateValue(DICTIONARIES.uk, tooltip)).toBe("Відкинути твої правки й завантажити останній збережений файл");
     expect(translateValue(DICTIONARIES.ko, "Discard and open")).toBe("변경 사항 버리고 열기");
+    expect(translateValue(DICTIONARIES.ko, tooltip)).toBe("편집 내용을 버리고 마지막으로 저장된 파일 불러오기");
+    // The question names the action of its Discard button, not Cancel (취소).
+    expect(translateValue(DICTIONARIES.ko, "Reload from disk and discard your unsaved changes?")).toBe(
+      "디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까?",
+    );
   });
 });
 

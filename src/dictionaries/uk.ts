@@ -976,7 +976,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Discard changes": "Скасувати зміни",
   "Discard draft": "Видалити чернетку",
   "Discard recording": "Видалити запис",
-  "Discard your edits and load the latest saved file": "Скасувати твої правки й завантажити останній збережений файл",
+  "Discard your edits and load the latest saved file": "Відкинути твої правки й завантажити останній збережений файл",
   "Disconnected": "Від’єднано",
   "Discover plugins for bb. Install one, or describe your own and build it from a prompt.": "Знаходь плагіни для bb. Встанови готовий або опиши свій і створи його з промпту.",
   "Discovered from": "Знайдено в",
