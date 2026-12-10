@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "54a197a768e973b1efa3809a7a0ff753e2b100ed",
- "run": 48455606948,
- "date": "2026-12-10T02:25:21.038Z",
+ "commit": "2edc31d398258fed0f8ccad54530519e808c0ea1",
+ "run": 48461029392,
+ "date": "2026-12-10T03:05:59.026Z",
  "bbApp": "0.51.0",
  "locales": {
   "de": {
@@ -61,49 +61,49 @@
    "de": {
     "coverage": 76.6,
     "translatedNodes": 1066,
-    "englishNodes": 326,
+    "englishNodes": 325,
     "screens": 22,
     "clipped": 0
    },
    "es": {
     "coverage": 81,
     "translatedNodes": 1127,
-    "englishNodes": 265,
+    "englishNodes": 264,
     "screens": 22,
     "clipped": 0
    },
    "ja": {
-    "coverage": 84.8,
+    "coverage": 84.9,
     "translatedNodes": 1180,
-    "englishNodes": 211,
+    "englishNodes": 210,
     "screens": 22,
     "clipped": 0
    },
    "pt-BR": {
     "coverage": 79.7,
     "translatedNodes": 1109,
-    "englishNodes": 283,
+    "englishNodes": 282,
     "screens": 22,
     "clipped": 0
    },
    "ru": {
-    "coverage": 86.4,
+    "coverage": 86.5,
     "translatedNodes": 1202,
-    "englishNodes": 189,
+    "englishNodes": 188,
     "screens": 22,
     "clipped": 0
    },
    "uk": {
-    "coverage": 84.8,
+    "coverage": 84.9,
     "translatedNodes": 1180,
-    "englishNodes": 211,
+    "englishNodes": 210,
     "screens": 22,
     "clipped": 0
    },
    "zh-CN": {
-    "coverage": 86.3,
+    "coverage": 86.4,
     "translatedNodes": 1201,
-    "englishNodes": 190,
+    "englishNodes": 189,
     "screens": 22,
     "clipped": 0
    }
