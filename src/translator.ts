@@ -468,50 +468,53 @@ export class Translator {
       for (const child of current.childNodes) {
         if (child === inner) continue;
         const read = this.readItem(child, key, plugin, budget);
-        if (read === "same-name") return false;
-        if (read === "description") described = true;
-        else budget = read;
-        if (budget <= 0) return false;
+        if (read.found === "same-name") return false;
+        if (read.found === "description") described = true;
+        budget = read.budget;
+        if (budget <= 0) break;
       }
       if (described) return true;
+      if (budget <= 0) return false;
     }
     return false;
   }
 
   /**
    * Reads the texts of `node` (itself, or the text nodes inside) as bb's
-   * English: "same-name" when one reads `key` (another item), otherwise
-   * "description" when one is the plugin's description, otherwise the budget
-   * left after the texts read.
+   * English, at most `budget` of them: `found` is "same-name" when one reads
+   * `key` (another item), otherwise "description" when one is the plugin's
+   * description; `budget` is what is left.
    */
   private readItem(
     node: Node,
     key: string,
     plugin: PluginIdentity,
     budget: number,
-  ): "same-name" | "description" | number {
-    let described = false;
-    const read = (text: Text): "same-name" | undefined => {
+  ): { found: "same-name" | "description" | null; budget: number } {
+    let found: "same-name" | "description" | null = null;
+    let left = budget;
+    const read = (text: Text): boolean => {
+      left -= 1;
       const data = this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
       // Longer than any description could be once its whitespace is collapsed.
-      if (data.length > MAX_DESCRIPTION_LENGTH * 2) return undefined;
+      if (data.length > MAX_DESCRIPTION_LENGTH * 2) return false;
       const normalized = normalizeKey(data);
-      if (normalized === key) return "same-name";
-      if (plugin.descriptions.has(normalized)) described = true;
-      return undefined;
+      if (normalized === key) {
+        found = "same-name";
+        return true;
+      }
+      if (plugin.descriptions.has(normalized)) found = "description";
+      return false;
     };
     if (node.nodeType === Node.TEXT_NODE) {
-      if (read(node as Text) !== undefined) return "same-name";
-      return described ? "description" : budget - 1;
+      read(node as Text);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let current = walker.nextNode(); current !== null && left > 0; current = walker.nextNode()) {
+        if (read(current as Text)) break;
+      }
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) return budget;
-    const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
-      if (read(current as Text) !== undefined) return "same-name";
-      budget -= 1;
-      if (budget <= 0) return budget;
-    }
-    return described ? "description" : budget;
+    return { found, budget: left };
   }
 
   /**
