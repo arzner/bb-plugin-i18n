@@ -143,12 +143,15 @@ const THREADS = [
     title: "Edits and commands",
     args: ["--permission-mode", "accept-edits"],
     // `grep` gives the timeline a search row ("Searched for Hello in
-    // README.md", #113). Between the edits and `git status` it stays a row of
-    // its own instead of joining an exploration group.
+    // README.md", #113), the two `cat` an exploration group ("Explored 2
+    // files", #117). Commands of another kind between them (`git status`,
+    // `git diff --stat`) keep each a group of its own, so neither header
+    // counts several kinds.
     prompt:
       "In this repo: add a line 'Hello from the test.' to README.md, create notes.md " +
-      "with three short bullet points, then run `grep -n Hello README.md`, then run " +
-      "`git status` and `ls -la` as two separate commands, then run " +
+      "with three short bullet points, then run `grep -n Hello README.md`, then " +
+      "`git status`, then `cat README.md` and `cat notes.md`, then `git diff --stat`, " +
+      "then `ls -la`, each as a separate command, then run " +
       "`curl -sI https://example.com` and summarize in two sentences.",
   },
   {
