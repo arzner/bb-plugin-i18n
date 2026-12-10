@@ -1,9 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/uk/src/*.json + dict/uk/core.json
- * + dict/uk/patterns.json, build: npm run dict
+ * + dict/uk/patterns.json + dict/uk/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3935,4 +3936,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "::{name} directives", text: "Директиви ::{name}" },
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "Використати типову гілку репозиторію. Готових робочих дерев: {n}, тож тред запуститься одразу." },
   { en: "Open workspace in {name}", text: "Відкрити робочий простір у {name}" },
+];
+
+export const context: readonly ContextEntry[] = [
+  { en: "New", text: "Нові", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin" },
 ];

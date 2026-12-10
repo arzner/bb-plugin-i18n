@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { compileContext } from "./context.js";
 import { compilePatterns } from "./patterns.js";
 import { PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
 import { Translator } from "./translator.js";
@@ -173,6 +174,25 @@ describe("reverting to English", () => {
 
     const button = root.querySelector("button")!;
     expect(button.textContent).toBe("Settings");
+    expect(button.getAttribute("title")).toBe("Send");
+  });
+
+  it("restores the English bb wrote last into a node it reused", async () => {
+    html(`<button title="Settings">Settings</button>`);
+    const instance = start();
+    const button = root.querySelector("button")!;
+    const node = button.firstChild!;
+    node.nodeValue = "Send";
+    button.setAttribute("title", "Send");
+    await vi.waitFor(() => {
+      expect(node.nodeValue).toBe("Отправить");
+      expect(button.getAttribute("title")).toBe("Отправить");
+    });
+
+    instance.stop();
+    translator = null;
+
+    expect(node.nodeValue).toBe("Send");
     expect(button.getAttribute("title")).toBe("Send");
   });
 
@@ -394,5 +414,248 @@ describe("editor placeholder stylesheet", () => {
   it("is not added when no placeholder is translated", () => {
     start({ editorPlaceholders: [] });
     expect(styles()).toHaveLength(0);
+  });
+});
+
+describe("context entries", () => {
+  const CONTEXT_DICT = {
+    ...DICT,
+    New: "Новое",
+    "New messages": "Новые сообщения",
+    Default: "Стандарт",
+    Providers: "Провайдеры",
+    Mergeability: "Возможность слияния",
+  };
+  const rules = compileContext([
+    { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages" },
+    { en: "Clean", text: "Без конфликтов", condition: "siblingText", value: "Mergeability" },
+    { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
+    { en: "Send", text: "Send", condition: "siblingText", value: "Raw" },
+  ]);
+  const startWithContext = (options: Partial<ConstructorParameters<typeof Translator>[0]> = {}) =>
+    start({ dictionary: CONTEXT_DICT, context: rules, ...options });
+
+  it("reads an ancestor's aria-label as the English it replaced", () => {
+    // The tree walker reaches the divider's aria-label before the text inside:
+    // by then it reads "Новые сообщения", and the entry still matches.
+    html(`<div role="separator" aria-label="New messages"><span>New</span></div><p><span>New</span></p>`);
+    startWithContext();
+    const divider = root.querySelector('[role="separator"]')!;
+    expect(divider.getAttribute("aria-label")).toBe("Новые сообщения");
+    expect(divider.querySelector("span")?.textContent).toBe("Новые");
+    expect(root.querySelector("p span")?.textContent).toBe("Новое");
+  });
+
+  it("matches an aria-label the plugin translated in an earlier pass", async () => {
+    html(`<div aria-label="New messages" id="divider"></div>`);
+    startWithContext();
+    const divider = root.querySelector("#divider")!;
+    expect(divider.getAttribute("aria-label")).toBe("Новые сообщения");
+    const label = document.createElement("span");
+    label.textContent = "New";
+    divider.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новые"));
+  });
+
+  it("matches any ancestor, not only the parent, but not the element itself", () => {
+    html(
+      `<nav aria-label="New messages"><div><button><span>New</span></button></div></nav>` +
+        `<button aria-label="New messages" title="New">x</button>`,
+    );
+    startWithContext();
+    expect(root.querySelector("nav span")?.textContent).toBe("Новые");
+    expect(root.querySelector("button[title]")?.getAttribute("title")).toBe("Новое");
+  });
+
+  it("reads a sibling's text as the English it replaced", () => {
+    html(
+      `<div><span>Mergeability</span><span>Clean</span></div>` +
+        `<div><span><b>Mergeability</b></span> <span>Clean</span></div>` +
+        `<div><span>Clean</span></div>`,
+    );
+    startWithContext();
+    const rows = root.querySelectorAll("div");
+    expect(rows[0]!.textContent).toBe("Возможность слиянияБез конфликтов");
+    expect(rows[1]!.querySelector("span:last-child")?.textContent).toBe("Без конфликтов");
+    // Without the sibling, a key with no exact entry stays English.
+    expect(rows[2]!.textContent).toBe("Clean");
+  });
+
+  it("finds a sibling next to the label's element and next to the text itself", () => {
+    html(`<p>Clean<span>Mergeability</span></p><dl><dt>Mergeability</dt><dd><b>Clean</b></dd></dl>`);
+    startWithContext();
+    expect(root.querySelector("p")?.firstChild?.nodeValue).toBe("Без конфликтов");
+    // Two levels up is too far: "Clean" in <b>, whose parent <dd> sits next to <dt>.
+    expect(root.querySelector("dd b")?.textContent).toBe("Clean");
+  });
+
+  it("scopes an entry to bb's settings section by its English anchor", () => {
+    html(
+      `<section data-settings-anchor="Providers"><h2>Providers</h2><div><span>Codex</span><span>Default</span></div></section>` +
+        `<section data-settings-anchor="Appearance"><button aria-label="Default">Default</button></section>`,
+    );
+    startWithContext();
+    const [providers, appearance] = root.querySelectorAll("section");
+    expect(providers!.querySelector("h2")?.textContent).toBe("Провайдеры");
+    expect(providers!.querySelector("span:last-child")?.textContent).toBe("По умолчанию");
+    expect(appearance!.querySelector("button")?.textContent).toBe("Стандарт");
+    expect(appearance!.querySelector("button")?.getAttribute("aria-label")).toBe("Стандарт");
+  });
+
+  it("translates attributes in context too", () => {
+    html(`<section data-settings-anchor="Providers"><span title="Default">D</span></section>`);
+    startWithContext();
+    expect(root.querySelector("span")?.getAttribute("title")).toBe("По умолчанию");
+  });
+
+  it("never translates inside protected subtrees, whatever matches around them", () => {
+    html(
+      `<div aria-label="New messages"><div data-message-column=""><p>New</p></div><code>New</code></div>` +
+        `<section data-settings-anchor="Providers"><pre>Default</pre><textarea>Default</textarea></section>`,
+    );
+    startWithContext();
+    expect(root.querySelector("[data-message-column] p")?.textContent).toBe("New");
+    expect(root.querySelector("code")?.textContent).toBe("New");
+    expect(root.querySelector("pre")?.textContent).toBe("Default");
+    expect(root.querySelector("textarea")?.textContent).toBe("Default");
+  });
+
+  it("keeps a label English where an entry says so, and does not collect it", () => {
+    html(`<div><span>Raw</span><span>Send</span></div><button>Send</button>`);
+    const instance = startWithContext({ collectMissing: true });
+    expect(root.querySelector("div span:last-child")?.textContent).toBe("Send");
+    expect(root.querySelector("button")?.textContent).toBe("Отправить");
+    expect(instance.missingStrings()).toEqual([{ text: "Raw", count: 1 }]);
+  });
+
+  it("collects a key that only has context entries where none holds", () => {
+    html(`<span>Clean</span>`);
+    const instance = startWithContext({ collectMissing: true });
+    expect(instance.missingStrings().map((row) => row.text)).toEqual(["Clean"]);
+  });
+
+  it("translates again in context when React puts the English back", async () => {
+    html(`<div aria-label="New messages"><span>New</span></div>`);
+    startWithContext();
+    const span = root.querySelector("span")!;
+    expect(span.textContent).toBe("Новые");
+    span.firstChild!.nodeValue = "New";
+    await vi.waitFor(() => expect(span.textContent).toBe("Новые"));
+  });
+
+  it("restores context translations on turn-off like any other", () => {
+    html(
+      `<div aria-label="New messages"><span>New</span></div>` +
+        `<section data-settings-anchor="Providers"><span title="Default">Default</span></section>`,
+    );
+    const instance = startWithContext();
+    expect(instance.stats()).toMatchObject({ textNodes: 2, attributes: 2 });
+    instance.stop();
+    translator = null;
+    expect(root.querySelector("div")?.getAttribute("aria-label")).toBe("New messages");
+    expect(root.querySelector("div span")?.textContent).toBe("New");
+    expect(root.querySelector("section span")?.textContent).toBe("Default");
+    expect(root.querySelector("section span")?.getAttribute("title")).toBe("Default");
+  });
+
+  it("switches language through English: the next language sees the originals", () => {
+    html(`<div aria-label="New messages"><span>New</span></div><p>New</p>`);
+    const russian = startWithContext();
+    russian.stop();
+    translator = null;
+    const german = start({
+      dictionary: { New: "Neu", "New messages": "Neue Nachrichten" },
+      context: compileContext([{ en: "New", text: "Neue", condition: "ancestorAriaLabel", value: "New messages" }]),
+    });
+    expect(root.querySelector("div")?.getAttribute("aria-label")).toBe("Neue Nachrichten");
+    expect(root.querySelector("div span")?.textContent).toBe("Neue");
+    expect(root.querySelector("p")?.textContent).toBe("Neu");
+    german.stop();
+    translator = null;
+    expect(root.innerHTML).toBe(`<div aria-label="New messages"><span>New</span></div><p>New</p>`);
+  });
+
+  it("reads the English bb wrote last, not the first one (and restores that)", async () => {
+    html(`<div aria-label="Settings" id="divider"></div><p>Settings</p>`);
+    const instance = startWithContext();
+    const divider = root.querySelector("#divider")!;
+    const text = root.querySelector("p")!.firstChild as Text;
+    expect(divider.getAttribute("aria-label")).toBe("Настройки");
+    divider.setAttribute("aria-label", "New messages");
+    text.data = "Send";
+    await vi.waitFor(() => expect(divider.getAttribute("aria-label")).toBe("Новые сообщения"));
+    await vi.waitFor(() => expect(text.data).toBe("Отправить"));
+    const label = document.createElement("span");
+    label.textContent = "New";
+    divider.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новые"));
+    instance.stop();
+    translator = null;
+    expect(divider.getAttribute("aria-label")).toBe("New messages");
+    expect(text.data).toBe("Send");
+  });
+
+  it("translates a moved label for its new place", async () => {
+    html(`<div aria-label="New messages"><span id="moved">New</span></div><p id="plain"></p><section></section>`);
+    startWithContext();
+    const label = root.querySelector("#moved")!;
+    expect(label.textContent).toBe("Новые");
+    root.querySelector("#plain")!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новое"));
+    root.querySelector('[aria-label="Новые сообщения"]')!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Новые"));
+  });
+
+  it("gives a moved label its English back where it has no translation", async () => {
+    html(`<div><span>Mergeability</span><span id="clean">Clean</span></div><p id="plain"></p>`);
+    const instance = startWithContext();
+    const label = root.querySelector("#clean")!;
+    expect(label.textContent).toBe("Без конфликтов");
+    root.querySelector("#plain")!.append(label);
+    await vi.waitFor(() => expect(label.textContent).toBe("Clean"));
+    instance.stop();
+    translator = null;
+    expect(label.textContent).toBe("Clean");
+  });
+
+  it("looks at the same siblings for the text and the hint of one element", () => {
+    html(
+      `<div><span>Mergeability</span><div><button title="Clean">Clean</button></div></div>` +
+        `<div><span>Mergeability</span><button title="Clean">Clean</button></div>`,
+    );
+    startWithContext();
+    const [far, near] = root.querySelectorAll("button");
+    expect([far!.textContent, far!.getAttribute("title")]).toEqual(["Clean", "Clean"]);
+    expect([near!.textContent, near!.getAttribute("title")]).toEqual(["Без конфликтов", "Без конфликтов"]);
+  });
+
+  it("reads the rows of a list once per pass, not once per row", () => {
+    html(`<ul>${"<li>Clean</li>".repeat(200)}</ul>`);
+    const walkers = vi.spyOn(document, "createTreeWalker");
+    startWithContext();
+    // The pass's own walker plus one per row read as a sibling.
+    expect(walkers.mock.calls.length).toBeLessThanOrEqual(201);
+    walkers.mockRestore();
+    expect(root.querySelector("li")?.textContent).toBe("Clean");
+  });
+
+  it("does not read huge siblings", () => {
+    html(`<div><span>${"Mergeability ".repeat(100)}</span><span>Clean</span></div>`);
+    startWithContext();
+    expect(root.querySelector("span:last-child")?.textContent).toBe("Clean");
+  });
+
+  it("behaves exactly as without context when the language has none", () => {
+    const markup =
+      `<div aria-label="New messages"><span>New</span></div>` +
+      `<section data-settings-anchor="Providers"><span title="Default">Default</span></section>`;
+    html(markup);
+    const plain = start({ dictionary: CONTEXT_DICT });
+    const without = root.innerHTML;
+    plain.stop();
+    translator = null;
+    html(markup);
+    start({ dictionary: CONTEXT_DICT, context: compileContext([]) });
+    expect(root.innerHTML).toBe(without);
   });
 });

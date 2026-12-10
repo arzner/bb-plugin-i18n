@@ -112,13 +112,18 @@ const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION } = await import(
 const locales = selectLocales(values.locale, registryLocales());
 
 const dictionaries = {};
+const contextEntries = {};
 const templates = {};
 const templatePairs = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [] } = await import(
+  const { default: dictionary, patterns = [], context = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
+  // Translations of dict/<lang>/context.json count as translations too; an
+  // entry that keeps its label English in one place does not, or that label
+  // would count as translated everywhere.
+  contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
   templates[code] = templateSources(patterns);
   templatePairs[code] = templatePairSources(patterns);
 }
@@ -573,10 +578,14 @@ async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript({
     content: pageScript({
-      list: [...new Set(Object.values(dictionaries[code]))].filter(Boolean),
+      list: [
+        ...new Set([...Object.values(dictionaries[code]), ...contextEntries[code].map(([, text]) => text)]),
+      ].filter(Boolean),
       punctuation: TRAILING_PUNCTUATION.source,
       sources: templates[code],
-      entries: Object.entries(dictionaries[code]).filter(([english, text]) => text && text !== english),
+      entries: [...Object.entries(dictionaries[code]), ...contextEntries[code]].filter(
+        ([english, text]) => text && text !== english,
+      ),
       templatePairs: templatePairs[code],
     }),
   });

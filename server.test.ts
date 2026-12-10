@@ -2,7 +2,7 @@ import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
 import { describe, expect, it } from "vitest";
 
 import plugin from "./server.js";
-import { DICTIONARIES } from "./src/dictionaries/index.js";
+import { CONTEXT, DICTIONARIES } from "./src/dictionaries/index.js";
 import { REGISTRY } from "./src/engine.js";
 import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
 import { MAX_STRING_LENGTH } from "./src/translate.js";
@@ -331,6 +331,26 @@ describe("bb i18n translate", () => {
       source: "user",
       keptEnglish: true,
     });
+  });
+
+  it("lists the context entries of a key, and drops them under a user entry", async () => {
+    // Any language of the registry with context entries; none is fine too.
+    const withContext = REGISTRY.find((code) => CONTEXT[code].length > 0);
+    if (withContext === undefined) return;
+    const entry = CONTEXT[withContext][0]!;
+    const { harness } = await load({ userDictionary: JSON.stringify({ [withContext]: { Mine: "Meins" } }) });
+    const text = await harness.behavior.runCli(["translate", "--locale", withContext, entry.en]);
+    expect(text.stdout).toContain(`context:     ${entry.text}, `);
+    expect(text.stdout).toContain(`(dict/${withContext}/context.json)`);
+    const json = await harness.behavior.runCli(["translate", "--locale", withContext, entry.en, "--json"]);
+    expect(JSON.parse(json.stdout ?? "").context).toContainEqual(
+      expect.objectContaining({ key: entry.en, condition: entry.condition, value: entry.value }),
+    );
+
+    const overridden = await load({ userDictionary: JSON.stringify({ [withContext]: { [entry.en]: "Meins" } }) });
+    const mine = await overridden.harness.behavior.runCli(["translate", "--locale", withContext, entry.en, "--json"]);
+    expect(JSON.parse(mine.stdout ?? "")).toMatchObject({ translation: "Meins", source: "user" });
+    expect(JSON.parse(mine.stdout ?? "")).not.toHaveProperty("context");
   });
 
   it("ignores a user dictionary with problems, as the frontend does, and says so", async () => {

@@ -167,7 +167,7 @@ describe("layouts", () => {
 
 describe("translationMatcher", () => {
   const isTranslation = translationMatcher({
-    entries: [["Settings", "Einstellungen"], ["Error", "错误"]],
+    entries: [["Settings", "Einstellungen"], ["Error", "错误"], ["New", "Новое"], ["New", "Новые"]],
     punctuation: TRAILING_PUNCTUATION.source,
     templatePairs: templatePairSources([{ en: "{n} thread|{n} threads", text: "{n} Thread|{n} Threads" }]),
   });
@@ -178,6 +178,13 @@ describe("translationMatcher", () => {
     expect(isTranslation("Error:", "错误：")).toBe(true);
     expect(isTranslation("1 thread", "1 Thread")).toBe(true);
     expect(isTranslation("12 threads", "12 Threads")).toBe(true);
+  });
+
+  it("accepts every translation of a key that has context entries", () => {
+    expect(isTranslation("New", "Новое")).toBe(true);
+    expect(isTranslation("New", "Новые")).toBe(true);
+    expect(isTranslation("New:", "Новые:")).toBe(true);
+    expect(isTranslation("New", "Новая")).toBe(false);
   });
 
   it("rejects other text that only looks like a translation", () => {

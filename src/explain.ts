@@ -6,10 +6,18 @@
  * map of every language.
  */
 
+import { describeCondition, type ConditionKind } from "./context.js";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { dictionaryFor, hasDictionary, patternsFor, pluginEntries, REGISTRY } from "./engine.js";
-import { resolveValue } from "./translate.js";
+import {
+  contextFor,
+  dictionaryFor,
+  hasDictionary,
+  patternsFor,
+  pluginEntries,
+  REGISTRY,
+} from "./engine.js";
+import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 
 /**
  * Where a translation came from: the user dictionary, the plugin's own
@@ -17,6 +25,24 @@ import { resolveValue } from "./translate.js";
  * template in `dict/<lang>/patterns.json`.
  */
 export type TranslationSource = "user" | "plugin" | "core" | "src" | "template";
+
+/**
+ * A context entry (dict/<lang>/context.json) that gives the text another
+ * translation where its condition holds.
+ */
+export interface ContextExplanation {
+  /** What bb shows there; `null` when the entry keeps the label English. */
+  readonly translation: string | null;
+  /** The entry keeps the label English in that place. */
+  readonly keptEnglish: boolean;
+  /** The entry's key ("New" for the text "New:"). */
+  readonly key: string;
+  readonly condition: ConditionKind;
+  /** The English the condition compares with. */
+  readonly value: string;
+  /** The file of the entry, relative to the repository. */
+  readonly file: string;
+}
 
 export interface Explanation {
   readonly locale: string;
@@ -38,6 +64,13 @@ export interface Explanation {
   readonly keptEnglish: boolean;
   /** Why nothing was looked up. */
   readonly reason?: "no-dictionary" | "blank" | "too-long";
+  /**
+   * Context entries that translate the text differently in some places of
+   * bb; `translation` is what it shows everywhere else. Absent when there
+   * are none, and when the user dictionary has the key: a user entry applies
+   * everywhere.
+   */
+  readonly context?: readonly ContextExplanation[];
 }
 
 const fileMaps = new Map<DictionaryLocale, ReadonlyMap<string, string>>();
@@ -85,14 +118,34 @@ export function explain(
   overrides?: Readonly<Record<string, string>>,
 ): Explanation {
   if (!hasDictionary(locale)) {
-    return { locale, text, translation: null, source: null, keptEnglish: false, reason: "no-dictionary" };
+    return {
+      locale,
+      text,
+      translation: null,
+      source: null,
+      keptEnglish: false,
+      reason: "no-dictionary",
+    };
   }
-  const resolution = resolveValue(dictionaryFor(locale, overrides), text, patternsFor(locale));
-  const base = { locale, text, translation: resolution.output };
-
+  const dictionary = dictionaryFor(locale, overrides);
+  const resolution = resolveValue(dictionary, text, patternsFor(locale));
   if (resolution.skipped !== undefined) {
-    return { ...base, source: null, keptEnglish: false, reason: resolution.skipped };
+    return {
+      locale,
+      text,
+      translation: resolution.output,
+      source: null,
+      keptEnglish: false,
+      reason: resolution.skipped,
+    };
   }
+  const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
+  const base = {
+    locale,
+    text,
+    translation: resolution.output,
+    ...(context.length > 0 ? { context } : {}),
+  };
   if (resolution.via === undefined) return { ...base, source: null, keptEnglish: false };
 
   // An entry that maps a label to itself (or to nothing) keeps it English.
@@ -121,6 +174,42 @@ export function explain(
     ...(file === undefined ? {} : { file: `dict/${locale}/${file}` }),
     keptEnglish,
   };
+}
+
+/**
+ * The context entries that would translate `text`: those of its key, and of
+ * the key without a trailing mark unless the exact key comes first. Each is
+ * run through the engine's own lookup, as if its condition held.
+ */
+function contextEntriesOf(
+  locale: DictionaryLocale,
+  text: string,
+  key: string,
+  dictionary: Readonly<Record<string, string>>,
+  overrides: Readonly<Record<string, string>> | undefined,
+): ContextExplanation[] {
+  const rules = contextFor(locale, overrides);
+  if (rules === null) return [];
+  const punctuation = TRAILING_PUNCTUATION.exec(key);
+  const keys = punctuation === null ? [key] : [key, punctuation[1]!];
+  const found: ContextExplanation[] = [];
+  for (const candidate of keys) {
+    for (const entry of rules.entriesFor(candidate)) {
+      const resolution = resolveValue(dictionary, text, patternsFor(locale), (asked) =>
+        asked === entry.en ? entry.text : undefined,
+      );
+      if (resolution.via !== "context") continue;
+      found.push({
+        translation: resolution.output,
+        keptEnglish: resolution.output === null,
+        key: entry.en,
+        condition: entry.condition,
+        value: entry.value,
+        file: `dict/${locale}/context.json`,
+      });
+    }
+  }
+  return found;
 }
 
 export interface FormatOptions {
@@ -167,6 +256,8 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   ];
   if (explanation.reason !== undefined) {
     lines.push(`translation: ${REASONS[explanation.reason](explanation.locale)}`);
+  } else if (explanation.source === null && explanation.context !== undefined) {
+    lines.push("translation: no entry outside the places under context, bb shows the text unchanged");
   } else if (explanation.source === null) {
     lines.push("translation: no entry, bb shows the text unchanged");
   } else if (explanation.keptEnglish) {
@@ -175,6 +266,13 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
     lines.push(`translation: ${explanation.translation ?? ""}`);
   }
   if (explanation.reason === undefined) lines.push(`source:      ${describeSource(explanation)}`);
+  explanation.context?.forEach((entry, index) => {
+    const label = index === 0 ? "context:     " : "             ";
+    const shown = entry.keptEnglish ? "kept English" : (entry.translation ?? "");
+    lines.push(
+      `${label}${shown}, ${describeCondition(entry)}, key ${JSON.stringify(entry.key)} (${entry.file})`,
+    );
+  });
   if (options.userDictionaryIgnored) {
     lines.push("note:        the user dictionary has problems and is ignored; see Settings > Language");
   }

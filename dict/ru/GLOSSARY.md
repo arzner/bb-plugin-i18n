@@ -52,6 +52,8 @@ across the whole interface.
 | parent thread | родительский тред |
 | Parent (bare key in the thread info panel) | Родитель |
 | Default (an option) | Стандарт |
+| Default (badge of the default provider, Settings → Providers; `context.json`) | По умолчанию |
+| New (the divider above unread messages in a thread; `context.json`) | Новые |
 | System default | Как в системе |
 | Automatic (…) (a file viewer option) | Авто (…) |
 | route (how machines reach the server) | маршрут |

@@ -2,14 +2,36 @@
  * GENERATED FILE, do not edit by hand. Build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
-import de, { patterns as dePatterns } from "./de.js";
-import es, { patterns as esPatterns } from "./es.js";
-import ja, { patterns as jaPatterns } from "./ja.js";
-import ptBR, { patterns as ptBRPatterns } from "./pt-BR.js";
-import ru, { patterns as ruPatterns } from "./ru.js";
-import uk, { patterns as ukPatterns } from "./uk.js";
-import zhCN, { patterns as zhCNPatterns } from "./zh-CN.js";
+import de, {
+  context as deContext,
+  patterns as dePatterns,
+} from "./de.js";
+import es, {
+  context as esContext,
+  patterns as esPatterns,
+} from "./es.js";
+import ja, {
+  context as jaContext,
+  patterns as jaPatterns,
+} from "./ja.js";
+import ptBR, {
+  context as ptBRContext,
+  patterns as ptBRPatterns,
+} from "./pt-BR.js";
+import ru, {
+  context as ruContext,
+  patterns as ruPatterns,
+} from "./ru.js";
+import uk, {
+  context as ukContext,
+  patterns as ukPatterns,
+} from "./uk.js";
+import zhCN, {
+  context as zhCNContext,
+  patterns as zhCNPatterns,
+} from "./zh-CN.js";
 
 export const DICTIONARIES = {
   de,
@@ -32,6 +54,20 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
   ru: ruPatterns,
   uk: ukPatterns,
   "zh-CN": zhCNPatterns,
+};
+
+/**
+ * Translations that depend on where bb shows a label, per language
+ * (dict/<lang>/context.json; empty without one).
+ */
+export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>> = {
+  de: deContext,
+  es: esContext,
+  ja: jaContext,
+  "pt-BR": ptBRContext,
+  ru: ruContext,
+  uk: ukContext,
+  "zh-CN": zhCNContext,
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {

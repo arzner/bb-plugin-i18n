@@ -68,6 +68,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | desktop app | застосунок для ПК | "app" is «застосунок», not «додаток» |
 | safe mode (plugins) | безпечний режим | |
 | Default (an option) | Типово | not «За замовчуванням», a calque |
+| New (the divider above unread messages in a thread; `context.json`) | Нові | as in «Нові повідомлення»; «New» elsewhere stays «Нове» |
 | System default | Як у системі | |
 | Automatic (…) (a file viewer option) | Авто (…) | |
 | preset | пресет | |

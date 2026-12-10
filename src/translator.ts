@@ -10,6 +10,7 @@
  * to English without reloading the window.
  */
 
+import type { ContextProbe, ContextRules } from "./context.js";
 import {
   EDITOR_PLACEHOLDERS,
   buildPlaceholderCss,
@@ -18,9 +19,14 @@ import {
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_SELECTOR,
+  MAX_STRING_LENGTH,
   TRANSLATABLE_ATTRIBUTES,
+  TRAILING_PUNCTUATION,
   missingKey,
+  normalizeKey,
+  resolveValue,
   translateValue,
+  type ContextLookup,
   type TemplateMatcher,
 } from "./translate.js";
 
@@ -37,6 +43,8 @@ export interface TranslatorOptions {
   dictionary: Readonly<Record<string, string>>;
   /** Templates with numbers and names, compiled once per language. */
   templates?: TemplateMatcher | null;
+  /** Context entries (dict/<lang>/context.json), compiled once per language. */
+  context?: ContextRules | null;
   /**
    * Editor placeholder values to translate through a stylesheet;
    * `EDITOR_PLACEHOLDERS` by default, an empty list turns it off.
@@ -55,9 +63,19 @@ export interface TranslatorOptions {
 const MISSING_CAP = 2000;
 const TOUCHED_PRUNE_THRESHOLD = 4000;
 
+/**
+ * A sibling whose text runs longer than this cannot read as a label a
+ * context entry compares with; reading it stops there.
+ */
+const SIBLING_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+
+/** bb's settings section: its English title in an attribute we never touch. */
+const SETTINGS_SECTION = "section[data-settings-anchor]";
+
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
+  private readonly context: ContextRules | null;
   private readonly editorPlaceholders: readonly string[];
   private readonly root: Element;
   private readonly onMissing: ((keys: readonly string[]) => void) | undefined;
@@ -88,11 +106,18 @@ export class Translator {
   private missingTimer: ReturnType<typeof setTimeout> | null = null;
 
   private queue = new Set<Node>();
+  /**
+   * `childTexts` of the current pass. Within a pass only the plugin writes,
+   * and a write keeps the original, so the texts hold; the next pass starts
+   * empty.
+   */
+  private readonly childTextCache = new Map<Element, readonly (readonly [ChildNode, string | null])[]>();
   private flushHandle: number | null = null;
 
   constructor(options: TranslatorOptions) {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
+    this.context = options.context ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.root = options.root ?? document.body;
     this.collectMissing = options.collectMissing ?? false;
@@ -125,7 +150,11 @@ export class Translator {
     if (this.enabled) return;
     this.enabled = true;
     this.installPlaceholderStyle();
-    this.translateSubtree(this.root);
+    try {
+      this.translateSubtree(this.root);
+    } finally {
+      this.childTextCache.clear();
+    }
     this.flushMissingSoon();
 
     this.observer = new MutationObserver((records) => {
@@ -168,9 +197,13 @@ export class Translator {
     this.cancelFlush();
     const queued = this.queue;
     this.queue = new Set();
-    for (const node of queued) {
-      if (!node.isConnected) continue;
-      this.translateSubtree(node);
+    try {
+      for (const node of queued) {
+        if (!node.isConnected) continue;
+        this.translateSubtree(node);
+      }
+    } finally {
+      this.childTextCache.clear();
     }
     this.pruneTouched();
     this.flushMissingSoon();
@@ -237,19 +270,33 @@ export class Translator {
   }
 
   private translateTextNode(node: Text): void {
-    // Our own string, unchanged since: nothing to do.
-    if (this.writtenText.get(node) === node.data) return;
+    // Our own string, unchanged since: nothing to do, unless its key has
+    // context entries; then the node may have moved to another place.
+    const ours = this.writtenText.get(node) === node.data;
+    const english = ours ? this.originalText.get(node) : node.data;
+    if (english === undefined || (ours && !this.hasContext(english))) return;
     if (node.parentElement === null) return;
     if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
 
-    const next = translateValue(this.dictionary, node.data, this.templates);
+    const resolution = resolveValue(
+      this.dictionary,
+      english,
+      this.templates,
+      this.contextAt(node, node.parentElement),
+    );
+    // A label of ours that needs no translation in its new place gets its
+    // English back.
+    const next = resolution.output ?? (ours ? english : null);
     if (next === null) {
-      this.recordMissing(node.data);
+      // An entry that keeps the label English is not a missing string.
+      if (resolution.via === undefined) this.recordMissing(english);
       return;
     }
     if (next === node.data) return;
 
-    if (!this.originalText.has(node)) this.originalText.set(node, node.data);
+    // The English this write replaces, which bb may have changed since our
+    // last one: what a condition reads and what turning off restores.
+    this.originalText.set(node, english);
     node.data = next;
     this.writtenText.set(node, next);
     this.touchedText.add(node);
@@ -261,13 +308,21 @@ export class Translator {
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
       if (value === null) continue;
-      if (this.writtenAttributes.get(element)?.get(attribute) === value) {
-        continue;
-      }
+      // As for text: our own value is looked at again only for a key with
+      // context entries.
+      const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
+      const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
+      if (english === undefined || english === null || (ours && !this.hasContext(english))) continue;
 
-      const next = translateValue(this.dictionary, value, this.templates);
+      const resolution = resolveValue(
+        this.dictionary,
+        english,
+        this.templates,
+        this.contextAt(element, element),
+      );
+      const next = resolution.output ?? (ours ? english : null);
       if (next === null) {
-        this.recordMissing(value);
+        if (resolution.via === undefined) this.recordMissing(english);
         continue;
       }
       if (next === value) continue;
@@ -277,7 +332,7 @@ export class Translator {
         originals = new Map();
         this.originalAttributes.set(element, originals);
       }
-      if (!originals.has(attribute)) originals.set(attribute, value);
+      originals.set(attribute, english);
 
       element.setAttribute(attribute, next);
 
@@ -289,6 +344,119 @@ export class Translator {
       written.set(attribute, next);
       this.touchedAttributes.add(element);
     }
+  }
+
+  /** Whether a label's English may have a context entry (its key, or the key without its mark). */
+  private hasContext(english: string): boolean {
+    if (this.context === null) return false;
+    const key = normalizeKey(english);
+    if (this.context.has(key)) return true;
+    const punctuation = TRAILING_PUNCTUATION.exec(key);
+    return punctuation !== null && this.context.has(punctuation[1]!);
+  }
+
+  /**
+   * The context lookup of a label: `self` is its text node, or the element
+   * whose attribute it is, and `element` the label's element (the text's
+   * parent, or the element itself). The DOM is read only for a key that has
+   * context entries, and only as far as an entry needs.
+   */
+  private contextAt(self: Node, element: Element | null): ContextLookup | null {
+    const rules = this.context;
+    if (rules === null) return null;
+    let probe: ContextProbe | null = null;
+    return (key) => {
+      if (!rules.has(key)) return undefined;
+      probe ??= this.probe(self, element);
+      return rules.resolve(key, probe);
+    };
+  }
+
+  /**
+   * The surroundings of a label as bb's English: a translation of ours (an
+   * ancestor's aria-label, a sibling's text) is read as the original it
+   * replaced, so an entry's condition holds whether or not the plugin got
+   * there first.
+   */
+  private probe(self: Node, element: Element | null): ContextProbe {
+    return {
+      ancestorAriaLabels: () => this.ancestorAriaLabels(element === self ? element.parentElement : element),
+      siblingTexts: () => this.siblingTexts(self, element),
+      settingsSection: () => {
+        const title = element?.closest(SETTINGS_SECTION)?.getAttribute("data-settings-anchor");
+        return title === null || title === undefined ? null : normalizeKey(title);
+      },
+    };
+  }
+
+  private *ancestorAriaLabels(from: Element | null): Generator<string> {
+    for (let element = from; element !== null; element = element.parentElement) {
+      const label = this.originalAttribute(element, "aria-label");
+      if (label !== null) yield normalizeKey(label);
+    }
+  }
+
+  /**
+   * What is next to a label: the nodes beside its element and, for a text
+   * node, beside the text inside its element. Text and hint of one element
+   * look at the same siblings.
+   */
+  private *siblingTexts(self: Node, element: Element | null): Generator<string> {
+    if (element === null) return;
+    const levels: [Node, Element | null][] = [[element, element.parentElement]];
+    if (self !== element) levels.unshift([self, element]);
+    for (const [node, container] of levels) {
+      if (container === null) continue;
+      for (const [sibling, text] of this.childTexts(container)) {
+        if (sibling !== node && text !== null && text.length > 0) yield text;
+      }
+    }
+  }
+
+  /**
+   * The original texts of a container's children, read once per pass: a list
+   * of a hundred rows reads its rows once, not once per row.
+   */
+  private childTexts(container: Element): readonly (readonly [ChildNode, string | null])[] {
+    let texts = this.childTextCache.get(container);
+    if (texts === undefined) {
+      texts = [...container.childNodes].map((child) => [child, this.originalTextOf(child)] as const);
+      this.childTextCache.set(container, texts);
+    }
+    return texts;
+  }
+
+  /** An attribute as bb wrote it: our translation reads as its original. */
+  private originalAttribute(element: Element, attribute: string): string | null {
+    const value = element.getAttribute(attribute);
+    if (value === null) return null;
+    if (this.writtenAttributes.get(element)?.get(attribute) === value) {
+      return this.originalAttributes.get(element)?.get(attribute) ?? value;
+    }
+    return value;
+  }
+
+  /**
+   * The text of a node as bb wrote it, normalized: our translations inside
+   * read as their originals. `null` for text too long to be a label.
+   */
+  private originalTextOf(node: Node): string | null {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node as Text;
+      const data =
+        this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
+      return data.length > SIBLING_TEXT_LIMIT ? null : normalizeKey(data);
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    let joined = "";
+    const walker = node.ownerDocument!.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      const text = current as Text;
+      joined +=
+        this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
+      if (joined.length > SIBLING_TEXT_LIMIT) return null;
+    }
+    return normalizeKey(joined);
   }
 
   /**

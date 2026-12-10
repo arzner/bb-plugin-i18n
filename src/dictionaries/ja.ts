@@ -1,9 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/ja/src/*.json + dict/ja/core.json
- * + dict/ja/patterns.json, build: npm run dict
+ * + dict/ja/patterns.json + dict/ja/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -3939,3 +3940,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "リポジトリのデフォルトブランチを使います。準備済みワークツリーが{n}件あるので、スレッドはすぐに開始します。" },
   { en: "Open workspace in {name}", text: "{name} でワークスペースを開く" },
 ];
+
+export const context: readonly ContextEntry[] = [];

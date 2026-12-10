@@ -78,6 +78,12 @@ npm run strings -- --version X.Y.Z --todo pt-BR --out "$WORK/todo-pt-BR.json"
   shorter of two correct words.
 - A string that changed its English text but keeps its meaning: translate the
   new key; the old pair stays.
+- A string whose right translation depends on where bb shows it ("New" over
+  unread messages, "New" on a file): keep the general translation in
+  `src/` or `core.json` and add an entry with its place to
+  `dict/<lang>/context.json` (README, "Context-dependent translations").
+  `npm run dict` warns when a context entry's key or condition is no longer
+  among bb's strings: bb renamed it, and the entry needs the new English.
 
 Then:
 

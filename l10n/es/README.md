@@ -41,6 +41,11 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/es/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
@@ -51,6 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
+| context-dependent translations | 1 |
 
 ## Strings
 
@@ -121,3 +127,15 @@ examples of the numbers it is used for.
 | Open workspace in `{name}` | Abrir espacio de trabajo en `{name}` |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta ejecutada<br>**1000000, 0, 2, 3:** `{n}` herramientas ejecutadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** Contraer `{n}` hilo hijo<br>**1000000, 0, 2, 3:** Contraer `{n}` hilos hijo |
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/es/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| New | inside an element with aria-label "New messages" | Nuevos | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |

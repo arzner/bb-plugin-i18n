@@ -6,7 +6,9 @@ import {
   isCandidateString,
   missingKey,
   normalizeKey,
+  resolveValue,
   translateValue,
+  type ContextLookup,
 } from "./translate.js";
 
 const DICT = {
@@ -240,5 +242,43 @@ describe("translateValue: templates", () => {
 
   it("does nothing without templates", () => {
     expect(translateValue(DICT, "3 projects")).toBeNull();
+  });
+});
+
+describe("translateValue: context entries", () => {
+  // What the translator hands in for a label whose surroundings match an
+  // entry of "New" and of "Settings" (kept English in that place).
+  const context: ContextLookup = (key) =>
+    ({ New: "Новые", Settings: "Settings" })[key as "New" | "Settings"];
+  const dictionary = { ...DICT, New: "Новое" };
+
+  it("lets a matching entry win over the exact key", () => {
+    expect(translateValue(dictionary, " New ", null, context)).toBe(" Новые ");
+    expect(resolveValue(dictionary, "New", null, context)).toMatchObject({ via: "context", entry: "New" });
+  });
+
+  it("falls back to the exact key where no entry holds", () => {
+    expect(translateValue(dictionary, "New", null, () => undefined)).toBe("Новое");
+    expect(translateValue(dictionary, "New thread", null, context)).toBe("Новый тред");
+  });
+
+  it("carries a trailing mark over, as for exact keys", () => {
+    expect(translateValue(dictionary, "New:", null, context)).toBe("Новые:");
+    expect(resolveValue(dictionary, "New:", null, context)).toMatchObject({ via: "context", entry: "New" });
+  });
+
+  it("prefers the exact key with the mark over an entry of the key without it", () => {
+    expect(translateValue({ ...dictionary, "New:": "Новинка:" }, "New:", null, context)).toBe("Новинка:");
+  });
+
+  it("keeps a label English where an entry says so, without falling back", () => {
+    const resolution = resolveValue(DICT, "Settings", null, context);
+    expect(resolution).toMatchObject({ via: "context", output: null });
+    expect(translateValue(DICT, "Settings:", null, context)).toBeNull();
+  });
+
+  it("translates a key that only has context entries", () => {
+    expect(translateValue(DICT, "New", null, context)).toBe("Новые");
+    expect(translateValue(DICT, "New", null, null)).toBeNull();
   });
 });

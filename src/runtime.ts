@@ -7,7 +7,7 @@
  */
 
 import { DICTIONARY_SIZES } from "./dictionaries/index.js";
-import { dictionaryFor as engineDictionaryFor, patternsFor } from "./engine.js";
+import { contextFor, dictionaryFor as engineDictionaryFor, patternsFor } from "./engine.js";
 import {
   DEFAULT_PREFERENCE,
   isPreference,
@@ -155,6 +155,7 @@ function switchTo(next: Locale | null, force = false): void {
     translator = new Translator({
       dictionary: dictionaryFor(locale),
       templates: patternsFor(locale),
+      context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
       collectMissing: collecting,
       onMissing: (keys) => {
         const writes = collectingWrites;

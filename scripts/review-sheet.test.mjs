@@ -323,6 +323,75 @@ describe("renderReviewSheet", () => {
   });
 });
 
+describe("renderReviewSheet with context entries", () => {
+  const rows = [
+    { en: "Default", text: "Стандарт", file: "src/x.json", status: "translated" },
+    { en: "New", text: "Новое", file: "src/x.json", status: "translated" },
+    { en: "Open", text: "Открыть", file: "src/x.json", status: "translated" },
+  ];
+  const context = [
+    { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages", note: "the unread divider" },
+    { en: "Clean", text: "Без конфликтов", condition: "siblingText", value: "Mergeability" },
+    { en: "Code", text: "Code", condition: "settingsSection", value: "Editor" },
+  ];
+  const render = (extra = {}) =>
+    renderReviewSheet({
+      lang: "xx",
+      rows,
+      templates: [],
+      contexts: new Map([["Clean", { where: ["thread-detail"], as: ["text"] }]]),
+      bbVersion: "1.0.0",
+      hasGlossary: false,
+      context,
+      ...extra,
+    });
+
+  it("puts each entry right after the key's own row, marked with its condition", () => {
+    const pages = render()
+      .slice(1)
+      .map(({ content }) => content)
+      .join("\n");
+    const lines = pages.split("\n").filter((line) => line.startsWith("| ") && !line.startsWith("| English"));
+    expect(lines).toEqual([
+      "| Clean | Без конфликтов<br>*only next to \"Mergeability\"* | thread-detail (text) | `context.json` |",
+      "| Code | *kept in English in the settings section \"Editor\"* |  | `context.json` |",
+      "| Default | Стандарт |  | `src/x.json` |",
+      "| New | Новое |  | `src/x.json` |",
+      '| New | Новые<br>*only inside an element with aria-label "New messages"* | the unread divider | `context.json` |',
+      "| Open | Открыть |  | `src/x.json` |",
+    ]);
+  });
+
+  it("does not move the page breaks: an entry stays on the page of its key", () => {
+    const paths = (files) => files.map(({ path }) => path);
+    expect(paths(render({ pageSize: 2 }))).toEqual(paths(render({ pageSize: 2, context: [] })));
+    const [, first, second] = render({ pageSize: 2 }).map(({ content }) => content);
+    expect(first).toContain("| Clean | Без конфликтов<br>");
+    expect(first).toContain("| New | Новое |");
+    expect(first).toContain("| New | Новые<br>");
+    expect(second).toContain("| Open | Открыть |");
+  });
+
+  it("counts and lists the entries in the index", () => {
+    const readme = render()[0].content;
+    expect(readme).toContain("| context-dependent translations | 3 |");
+    expect(readme).toContain("## Context-dependent translations");
+    expect(readme).toContain(
+      '| New | inside an element with aria-label "New messages" | Новые | the unread divider |',
+    );
+    expect(readme).toContain('| Code | in the settings section "Editor" | *kept in English on purpose* |  |');
+    expect(readme).toContain("(#context-dependent-translations)");
+  });
+
+  it("leaves the sheet of a language without context entries as it was", () => {
+    const without = render({ context: [] });
+    expect(without.map(({ content }) => content).join("\n")).not.toMatch(/context\.json|Context-dependent/);
+    expect(render({ context: undefined }).map(({ content }) => content)).toEqual(
+      without.map(({ content }) => content),
+    );
+  });
+});
+
 describe("renderSheetIndex", () => {
   it("links every language", () => {
     const index = renderSheetIndex([

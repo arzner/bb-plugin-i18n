@@ -41,6 +41,11 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/ru/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
@@ -51,6 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
+| context-dependent translations | 2 |
 
 ## Strings
 
@@ -121,3 +127,16 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Директивы ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | Использовать ветку репозитория по умолчанию. Готовых рабочих деревьев: `{n}`, тред стартует сразу. |
 | Open workspace in `{name}` | Открыть рабочую область в `{name}` |
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/ru/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| New | inside an element with aria-label "New messages" | Новые | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
+| Default | in the settings section "Providers" | По умолчанию | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option |

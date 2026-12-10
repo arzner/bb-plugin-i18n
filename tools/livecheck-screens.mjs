@@ -192,21 +192,29 @@ export function templatePairSources(patterns) {
 
 /**
  * In the page: whether the plugin turns the English `before` into `after`.
- * `entries` are the dictionary's [English, translation] pairs. A dictionary
+ * `entries` are the dictionary's [English, translation] pairs, context
+ * entries included (a key may appear more than once). A dictionary
  * entry; an entry plus its trailing mark, kept or carried over full-width
  * after Chinese; or both sides of one template with the same numbers.
  */
 export function translationMatcher({ entries, punctuation, templatePairs }) {
-  const dictionary = new Map(entries);
+  // One English key may have several translations: the exact entry and its
+  // context entries (dict/<lang>/context.json).
+  const dictionary = new Map();
+  for (const [english, text] of entries) {
+    const texts = dictionary.get(english);
+    if (texts) texts.push(text);
+    else dictionary.set(english, [text]);
+  }
   const rule = new RegExp(punctuation);
   const pairs = templatePairs.map(([en, text]) => [new RegExp(en), new RegExp(text)]);
   const wide = { ".": "。", ":": "：", "!": "！", "?": "？", "...": "…", "…": "…" };
   const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).join(" ");
   return (before, after) => {
-    if (dictionary.get(before) === after) return true;
+    if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);
-    const base = match && dictionary.get(match[1]);
-    if (base && (after === base + match[2] || after === base + wide[match[2]])) return true;
+    const bases = (match && dictionary.get(match[1])) || [];
+    if (bases.some((base) => after === base + match[2] || after === base + wide[match[2]])) return true;
     return (
       numbers(before) === numbers(after) &&
       pairs.some(([en, text]) => en.test(before) && text.test(after))

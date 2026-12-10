@@ -7,6 +7,8 @@
  *   dict/<lang>/src/*.json   batches of strings extracted from bb sources
  *   dict/<lang>/core.json    hand-checked values; they override the batches
  *   dict/<lang>/patterns.json  templates with numbers and names (optional)
+ *   dict/<lang>/context.json   translations that depend on where bb shows a
+ *                              label (optional)
  *   dict/<lang>/GLOSSARY.md  fixed terminology for that language
  *
  * Every entry is `{ "en": "<English UI string>", "<lang>": "<translation>" }`.
@@ -19,6 +21,13 @@
  * only; a placeholder in any other file is an error, so a template never ends
  * up as an exact key that can never match. The format is checked here and
  * compiled by src/patterns.ts (the dictionary tests compile every template).
+ *
+ * Context entries carry one condition each, `ancestorAriaLabel`,
+ * `siblingText` or `settingsSection`, e.g. `{"en": "New", "ru": "Новые",
+ * "ancestorAriaLabel": "New messages"}`; see src/context.ts. An unknown
+ * field, an empty translation, a placeholder, no or two conditions, a key of
+ * dict/exclude.json, and the same key with the same condition twice fail the
+ * build.
  *
  * dict/exclude.json is shared by all languages: it lists English fragments of
  * sentences that bb splits with a link or inline code. Translating such a piece
@@ -44,6 +53,7 @@ import {
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
@@ -139,6 +149,18 @@ function readPatterns(path, lang) {
   return entries.filter(({ en }) => en.length > 0);
 }
 
+/** dict/<lang>/context.json, checked; `[]` when the language has none. */
+function readContext(path, lang) {
+  if (!existsSync(path)) return [];
+  return parseContextEntries(JSON.parse(readFileSync(path, "utf8")), {
+    lang,
+    source: relative(root, path).split(sep).join("/"),
+    normalize: normalizeKey,
+    clean: (value) => decodeEntities(value).trim(),
+    excluded,
+  });
+}
+
 /**
  * Where bb shows each string, from the snapshot of its strings
  * (dict/source/bb-app.jsonl): for the "Where in bb" column of the sheets.
@@ -228,14 +250,38 @@ for (const lang of languages) {
     .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
     .join("\n");
 
+  const contextEntries = readContext(join(langDir, "context.json"), lang);
+  // bb may rename what a condition looks for; the entry then never holds and
+  // the general translation shows. Strings seen only at runtime are missing
+  // from the snapshot too, so this warns instead of failing.
+  for (const { en, condition, value } of contextEntries) {
+    for (const text of [en, value]) {
+      if (!contexts.has(text)) {
+        console.warn(
+          `warning: dict/${lang}/context.json: "${en}" (${condition} ${JSON.stringify(value)}): ` +
+            `"${text}" is not in the strings of bb ${bbVersion}; check that bb still shows it`,
+        );
+      }
+    }
+  }
+  const contextBody = contextEntries
+    .map(
+      ({ en, text, condition, value, note }) =>
+        `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}, ` +
+        `condition: ${JSON.stringify(condition)}, value: ${JSON.stringify(value)}` +
+        `${note === undefined ? "" : `, note: ${JSON.stringify(note)}`} },`,
+    )
+    .join("\n");
+
   writeFileSync(
     join(outDir, `${lang}.ts`),
     `/**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/${lang}/src/*.json + dict/${lang}/core.json
- * + dict/${lang}/patterns.json, build: npm run dict
+ * + dict/${lang}/patterns.json + dict/${lang}/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -247,6 +293,8 @@ export default dictionary;
 export const patterns: readonly PatternEntry[] = [
 ${templateBody}
 ];
+
+export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n${contextBody}\n` : ""}];
 `,
     "utf8",
   );
@@ -257,6 +305,7 @@ ${templateBody}
     lang,
     rows,
     templates: allTemplates,
+    context: contextEntries,
     contexts,
     bbVersion,
     hasGlossary: existsSync(join(langDir, "GLOSSARY.md")),
@@ -273,6 +322,7 @@ ${templateBody}
   console.log(
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
       `from ${sources.length + 1} files ` +
+      `${contextEntries.length > 0 ? `and ${contextEntries.length} context ${contextEntries.length === 1 ? "entry" : "entries"} ` : ""}` +
       `(no translation: ${count("empty")}, same as English: ${count("same")}, ` +
       `excluded fragments: ${count("excluded")}); review sheet: ${sheet.length} files`,
   );
@@ -287,7 +337,7 @@ writeFileSync(
 const imports = languages
   .map(
     (lang) =>
-      `import ${binding(lang)}, { patterns as ${binding(lang)}Patterns } from "./${lang}.js";`,
+      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n} from "./${lang}.js";`,
   )
   .join("\n");
 
@@ -297,6 +347,7 @@ writeFileSync(
  * GENERATED FILE, do not edit by hand. Build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 ${imports}
 
@@ -311,6 +362,14 @@ export type DictionaryLocale = keyof typeof DICTIONARIES;
 /** Templates with numbers and names, per language (dict/<lang>/patterns.json). */
 export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join("\n")}
+};
+
+/**
+ * Translations that depend on where bb shows a label, per language
+ * (dict/<lang>/context.json; empty without one).
+ */
+export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>> = {
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Context,`).join("\n")}
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {

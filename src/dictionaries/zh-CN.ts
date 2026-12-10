@@ -1,9 +1,10 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/zh-CN/src/*.json + dict/zh-CN/core.json
- * + dict/zh-CN/patterns.json, build: npm run dict
+ * + dict/zh-CN/patterns.json + dict/zh-CN/context.json, build: npm run dict
  */
 
+import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -5645,3 +5646,5 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Use the repository's default branch. {n} warm worktree ready, so the thread starts right away.|Use the repository's default branch. {n} warm worktrees ready, so the thread starts right away.", text: "使用仓库的默认分支。{n} 个预热工作树已就绪，对话会立即开始。" },
   { en: "Open workspace in {name}", text: "在 {name} 中打开工作区" },
 ];
+
+export const context: readonly ContextEntry[] = [];

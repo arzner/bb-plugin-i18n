@@ -1,0 +1,14 @@
+[
+  {
+    "en": "New",
+    "ru": "Новые",
+    "ancestorAriaLabel": "New messages",
+    "note": "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin"
+  },
+  {
+    "en": "Default",
+    "ru": "По умолчанию",
+    "settingsSection": "Providers",
+    "note": "the badge of the default provider in Settings → Providers; elsewhere \"Default\" is an option"
+  }
+]

@@ -31,6 +31,13 @@ lives:
 - `the plugin's own strings`: the plugin's labels in `src/messages.ts`;
 - `none`: no entry, bb shows the text unchanged.
 
+`context:` lines (`context` in JSON) list the entries of
+`dict/<lang>/context.json` that translate the same text differently in one
+place of bb: next to an element's text (`next to "…"`), inside an element
+with an aria-label, or in a settings section. The translation above them is
+what bb shows everywhere else. A user dictionary entry for the text applies
+everywhere, so no context lines appear then.
+
 An entry whose value equals its key keeps the label English on purpose. A
 language without a dictionary, English included, is "no entry" as well.
 Without `--locale` the command uses the language of the bb window used last,
