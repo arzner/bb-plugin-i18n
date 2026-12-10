@@ -57,6 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 47 |
 | context-dependent translations | 1 |
+| window titles | 15 |
 
 ## Strings
 
@@ -137,3 +138,31 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | 新訊息 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (新) |
+
+## Window titles
+
+The title of bb's window or browser tab (`dict/zh-TW/titles.json`). An
+entry holds on one screen of bb, named by its address (`:pluginId` stands
+for any one part, `*` for anything below; `!shelf` means without the
+search parameter `shelf`, `view=installed` with that value). `{name}`
+is the name of a plugin, a skill or an automation and stays as bb writes
+it. On any other screen the title stays English: the title of a thread's
+screen is the thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+| Settings | `/settings/*` | 設定 | every settings page, also a plugin's, a project's and a machine's settings |
+| Browse · Plugins | `/plugins !shelf` | 瀏覽 · 外掛 | the plugin catalog; a ?shelf= collection puts its own name first |
+| Installed · Plugins | `/plugins !shelf` | 已安裝 · 外掛 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
+| Create a plugin · Plugins | `/plugins !shelf` | 建立外掛 · 外掛 | ?view=create; a ?shelf= collection puts its own name first |
+| `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · 外掛 | a plugin's page: its name, or its id when bb does not know it |
+| Browse · Skills | `/skills !shelf` | 瀏覽 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |
+| Browse · Skills | `/skills/registry !shelf` | 瀏覽 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |
+| My skills · Skills | `/skills !shelf` | 我的技能 · 技能 | the skill library (?view=library); a ?shelf= collection puts its own name first |
+| `{name}` · Skills | `/skills/library/:skillId` | `{name}` · 技能 | a skill of the library: its name |
+| `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 技能 | a skill of the catalog: its name |
+| Installed · Automations | `/plugins/automations/automations` | 已安裝 · 自動化 | the Automations panel |
+| Browse · Automations | `/plugins/automations/automations/browse` | 瀏覽 · 自動化 | the Automations panel, catalog |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 自動化 | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · 自動化 | an automation, also in its editor: its name, or its id while it loads |
+| Storage \& retention | `/plugins/bb--storage-retention/storage/*` | 儲存空間與保留 | the panel of the experimental Storage \& retention plugin |

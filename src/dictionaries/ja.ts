@@ -1,11 +1,13 @@
 /**
  * GENERATED FILE, do not edit by hand.
  * Source: dict/ja/src/*.json + dict/ja/core.json
- * + dict/ja/patterns.json + dict/ja/context.json, build: npm run dict
+ * + dict/ja/patterns.json + dict/ja/context.json
+ * + dict/ja/titles.json, build: npm run dict
  */
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "%残り",
@@ -3944,3 +3946,21 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const context: readonly ContextEntry[] = [];
+
+export const titles: readonly TitleEntry[] = [
+  { en: "Settings", text: "設定", path: "/settings/*", note: "every settings page, also a plugin's, a project's and a machine's settings" },
+  { en: "Browse · Plugins", text: "参照 · プラグイン", path: "/plugins", query: {"shelf":null}, note: "the plugin catalog; a ?shelf= collection puts its own name first" },
+  { en: "Installed · Plugins", text: "インストール済み · プラグイン", path: "/plugins", query: {"shelf":null}, note: "the installed plugins (?view=installed); a ?shelf= collection puts its own name first" },
+  { en: "Create a plugin · Plugins", text: "プラグインを作成 · プラグイン", path: "/plugins", query: {"shelf":null}, note: "?view=create; a ?shelf= collection puts its own name first" },
+  { en: "{name} · Plugins", text: "{name} · プラグイン", path: "/plugins/:pluginId", note: "a plugin's page: its name, or its id when bb does not know it" },
+  { en: "Browse · Skills", text: "参照 · スキル", path: "/skills", query: {"shelf":null}, note: "the skill catalog; a ?shelf= collection puts its own name first" },
+  { en: "Browse · Skills", text: "参照 · スキル", path: "/skills/registry", query: {"shelf":null}, note: "the skill catalog; a ?shelf= collection puts its own name first" },
+  { en: "My skills · Skills", text: "マイスキル · スキル", path: "/skills", query: {"shelf":null}, note: "the skill library (?view=library); a ?shelf= collection puts its own name first" },
+  { en: "{name} · Skills", text: "{name} · スキル", path: "/skills/library/:skillId", note: "a skill of the library: its name" },
+  { en: "{name} · Skills", text: "{name} · スキル", path: "/skills/registry/:registrySkillId", note: "a skill of the catalog: its name" },
+  { en: "Installed · Automations", text: "インストール済み · オートメーション", path: "/plugins/automations/automations", note: "the Automations panel" },
+  { en: "Browse · Automations", text: "参照 · オートメーション", path: "/plugins/automations/automations/browse", note: "the Automations panel, catalog" },
+  { en: "{name} · Automations", text: "{name} · オートメーション", path: "/plugins/automations/automations/:projectId/:automationId", note: "an automation, also in its editor: its name, or its id while it loads" },
+  { en: "{name} · Automations", text: "{name} · オートメーション", path: "/plugins/automations/automations/:projectId/:automationId/edit", note: "an automation, also in its editor: its name, or its id while it loads" },
+  { en: "Storage & retention", text: "ストレージと保持", path: "/plugins/bb--storage-retention/storage/*", note: "the panel of the experimental Storage & retention plugin" },
+];

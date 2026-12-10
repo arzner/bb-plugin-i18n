@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { TITLES } from "../src/dictionaries/index.ts";
+import { REGISTRY } from "../src/engine.ts";
+
 import {
   collectRows,
   compareKeys,
@@ -389,6 +392,52 @@ describe("renderReviewSheet with context entries", () => {
     expect(render({ context: undefined }).map(({ content }) => content)).toEqual(
       without.map(({ content }) => content),
     );
+  });
+});
+
+describe.each(REGISTRY)("renderReviewSheet with the window titles of %s", (lang) => {
+  const render = (titles) =>
+    renderReviewSheet({
+      lang,
+      rows: [{ en: "Open", text: "x", file: "src/x.json", status: "translated" }],
+      templates: [],
+      contexts: new Map(),
+      bbVersion: "1.0.0",
+      hasGlossary: false,
+      titles,
+    });
+
+  it("shows a query condition next to the path", () => {
+    const readme = render([
+      { en: "Browse · Plugins", text: "x", path: "/plugins", query: { shelf: null, view: "browse" } },
+    ])[0].content;
+    expect(readme).toContain("| Browse · Plugins | `/plugins !shelf view=browse` | x |");
+  });
+
+  it("lists every entry with its screen, and counts them", () => {
+    const titles = TITLES[lang];
+    const readme = render(titles)[0].content;
+    if (titles.length === 0) {
+      expect(readme).not.toContain("## Window titles");
+      return;
+    }
+    expect(readme).toContain(`| window titles | ${titles.length} |`);
+    expect(readme).toContain(`## Window titles`);
+    expect(readme).toContain(`(\`dict/${lang}/titles.json\`)`);
+    const section = readme.slice(readme.indexOf("## Window titles"));
+    const lines = section.split("\n").filter((line) => line.startsWith("| ") && !line.startsWith("| English"));
+    expect(lines).toHaveLength(titles.length);
+    titles.forEach((entry, index) => {
+      const query = Object.entries(entry.query ?? {}).map(([name, value]) => (value === null ? ` !${name}` : ` ${name}=${value}`));
+      expect(lines[index]).toContain(`| \`${entry.path}${query.join("")}\` |`);
+      expect(lines[index]).toContain(escapeCell(entry.text.split("{name}").at(-1).trim()));
+    });
+  });
+
+  it("leaves the sheet of a language without window titles as it was", () => {
+    const without = render([]);
+    expect(without[0].content).not.toMatch(/titles\.json|Window titles|window titles/);
+    expect(render(undefined).map(({ content }) => content)).toEqual(without.map(({ content }) => content));
   });
 });
 

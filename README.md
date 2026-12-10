@@ -108,7 +108,9 @@ reload.
 
 Labels that bb builds from a number or a name ("3 projects", "On studio-mac")
 are covered by [templates](#templates-with-numbers-and-names). Exact keys match
-at any length, so long settings descriptions are translated too.
+at any length, so long settings descriptions are translated too. The [window
+title](#window-title) of bb's own screens is translated as well; a thread's
+title never is.
 
 Two consequences worth knowing:
 
@@ -131,6 +133,7 @@ Matches are exact and only outside protected subtrees:
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
+| the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 
 An agent answering "Done" is an answer, not a "Done" button.
 
@@ -311,6 +314,99 @@ matches most labels. A language switch or a change of your own translations
 builds it anew. If anything in the plugin's part fails, it removes its
 list and stays out of the search until the window reloads; bb's search works
 as before.
+
+### Window title
+
+bb sets the title of its window (the browser tab, the desktop app's window)
+for each screen: "Settings", "Browse · Plugins", "Interface Language ·
+Plugins", or the title of the thread that is open. The title is one string,
+and the same text means different things on different screens: "Settings"
+is the settings page there, and a thread named "Settings" on a thread's
+screen. So a title is never looked up like a label. It is translated only
+through an entry that names its screen, in `dict/<lang>/titles.json`:
+
+```json
+[
+  { "en": "Settings", "ru": "Настройки", "path": "/settings/*" },
+  { "en": "Browse · Plugins", "ru": "Обзор · Плагины", "path": "/plugins",
+    "query": { "shelf": null } },
+  { "en": "{name} · Plugins", "ru": "{name} · Плагины", "path": "/plugins/:pluginId",
+    "note": "a plugin's page: its name, or its id when bb does not know it" }
+]
+```
+
+- `en` is the whole title, exact or a [template](#templates-with-numbers-and-names)
+  with `{name}` or `{n}`. What a placeholder stands for (a plugin's, a
+  skill's or an automation's name) is put back as bb wrote it: it is a name,
+  and the title keeps it as it is.
+- `path` is bb's route of the screen, matched against the address:
+  literal parts, `:param` for any one part, a trailing `*` for anything below
+  (nothing included). Like bb's router, literal parts match in any case and
+  against the decoded address (`/SETTINGS/appearance` is the settings page),
+  so they are plain text without `%`. A title holds only on the screen its
+  entry names, so a plugin named "Browse" on its own page (`/plugins/browse`)
+  keeps "Browse · Plugins" as its name, while the catalog's "Browse ·
+  Plugins" is translated.
+- `query` (optional) adds conditions on the address's search parameters:
+  `null` means the parameter must be absent, a string that it has this
+  value. The catalog's titles need `"shelf": null`: with `?shelf=` bb puts
+  the name of a catalog collection first, and a collection may be named
+  "Installed" like the view.
+- `note` (optional) says what the entry is for; the review sheet shows it.
+
+Exact titles are tried before templates, a template with more literal text
+first. A title without an entry for its screen stays as bb wrote it, and a
+language without `titles.json` keeps every title English. The title is read
+as `document.title` reads it (ASCII whitespace collapsed, a no-break space
+kept, also at the start or end of a name), and a `{name}` in a title may
+run to 400 characters: an automation's name may be 200 long.
+
+A path that can reach a screen whose title is user content fails
+`npm run dict`, checked by the shape of the path rather than by sample
+addresses: a path that starts with a parameter or reaches everything (`/*`),
+anything under `/threads` or `/projects` (a thread's title, a project's
+name), and under `/plugins` a panel unless the path names both the plugin
+and the panel (`/plugins/automations/automations/…` is fine,
+`/plugins/:pluginId/*` and `/plugins/tasks/:panel` are not). So do an
+unknown field, an empty translation, a malformed template or query and the
+same title for the same screen and query twice. The window skips an entry
+it cannot use and translates the rest.
+
+[Your own entries](#your-own-translations) apply to a title as a whole: an
+entry for "Settings" changes the title of the settings page too. The parts of
+"Browse · Plugins" are not looked up one by one, and your entries add no
+screen: a thread named "Settings" keeps its title.
+
+The plugin watches the `<title>` element: what bb writes is translated, and
+turning the plugin off or switching the language puts bb's title back. When
+bb writes a new title while a translation is shown, the new one is what
+comes back. A title bb keeps across a change of screen (from the settings
+page to a thread named "Settings") is decided again when the address
+changes: at once with the Navigation API of Chrome and the desktop app,
+within a second in a browser without it. The title follows the first
+`<title>` of the page, as `document.title` does; a `<title>` that appears
+later is watched too, and one that another `<title>` put before it covers
+gets bb's title back. Like the page's text, a title under `translate="no"`
+(on the page or the `<title>`, unless `translate="yes"` is closer) or
+`data-bb-i18n-skip` stays as bb wrote it.
+
+Screens and titles of bb 0.51.0:
+
+| Screen | Title | Translated |
+|---|---|---|
+| `/settings/*` (every section, a plugin's, project's or machine's settings; `/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | Settings | yes |
+| `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
+| `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | no |
+| `/plugins/:pluginId` | `<plugin name>` · Plugins | the part after the name |
+| `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
+| `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
+| `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
+| `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
+| `/plugins/automations/automations/:project/:automation/<anything else>` | Installed · Automations (bb lists the automations) | no |
+| `/plugins/bb--storage-retention/storage` (experimental plugin) | Storage & retention | yes |
+| `/plugins/<id>/<panel>` of other plugins | the panel's title (Plugin Guide, a third-party panel) | no |
+| `/threads/…`, `/projects/…/threads/…` | the thread's title, "Thread `<id>`" while it loads | never |
+| `/`, `/projects/…`, an unknown address | bb, BB | no (bb's name) |
 
 ## Growing a dictionary
 
@@ -564,6 +660,9 @@ item is done in that pull request unless it says otherwise.
      [context entries](#context-dependent-translations) of the other
      languages that the new language needs too, where its glossary settles
      the wording.
+   - `dict/<code>/titles.json` (optional): the [window titles](#window-title)
+     of the other languages, in the words the dictionary uses for the same
+     labels. A title equal to its English is left out.
    - `npm run dict`, then commit `src/dictionaries/` and the review sheet in
      `l10n/<code>/` with the sources.
 3. **Code.**
@@ -773,7 +872,8 @@ a notification; a disabled companion automation
 Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/patterns.ts` compiles templates, `src/context.ts` checks and matches
-context entries, `src/plugin-names.ts` holds the list of third-party plugin
+context entries, `src/titles.ts` checks and matches window title entries,
+`src/title-translator.ts` watches and restores the window title, `src/plugin-names.ts` holds the list of third-party plugin
 names the server sends and the window reads, `src/plugin-catalog.ts` reads
 and refreshes it on the server, `src/settings-search.ts` is the reverse index
 of the settings search and `src/settings-search-ui.ts` its list in the
@@ -793,6 +893,10 @@ section.
   `<span>`, the noun in the next) cannot be matched as a whole.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
+- The [window title](#window-title) is translated only on the screens listed
+  there. A name in it (a plugin's, a skill's, an automation's) stays as bb
+  writes it, also where the page shows a built-in plugin's translated name;
+  the title of a catalog category (`/plugins?shelf=…`) stays English.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
   bb shows it without a link, a description or the plugin's page around it,

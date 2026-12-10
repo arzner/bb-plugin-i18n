@@ -4,41 +4,51 @@
 
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
+import type { TitleEntry } from "../titles.js";
 import de, {
   context as deContext,
   patterns as dePatterns,
+  titles as deTitles,
 } from "./de.js";
 import es, {
   context as esContext,
   patterns as esPatterns,
+  titles as esTitles,
 } from "./es.js";
 import ja, {
   context as jaContext,
   patterns as jaPatterns,
+  titles as jaTitles,
 } from "./ja.js";
 import ko, {
   context as koContext,
   patterns as koPatterns,
+  titles as koTitles,
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
   patterns as ptBRPatterns,
+  titles as ptBRTitles,
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
   patterns as ruPatterns,
+  titles as ruTitles,
 } from "./ru.js";
 import uk, {
   context as ukContext,
   patterns as ukPatterns,
+  titles as ukTitles,
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
   patterns as zhCNPatterns,
+  titles as zhCNTitles,
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
   patterns as zhTWPatterns,
+  titles as zhTWTitles,
 } from "./zh-TW.js";
 
 export const DICTIONARIES = {
@@ -82,6 +92,22 @@ export const CONTEXT: Readonly<Record<DictionaryLocale, readonly ContextEntry[]>
   uk: ukContext,
   "zh-CN": zhCNContext,
   "zh-TW": zhTWContext,
+};
+
+/**
+ * Window titles, each for the screen its path names, per language
+ * (dict/<lang>/titles.json; empty without one).
+ */
+export const TITLES: Readonly<Record<DictionaryLocale, readonly TitleEntry[]>> = {
+  de: deTitles,
+  es: esTitles,
+  ja: jaTitles,
+  ko: koTitles,
+  "pt-BR": ptBRTitles,
+  ru: ruTitles,
+  uk: ukTitles,
+  "zh-CN": zhCNTitles,
+  "zh-TW": zhTWTitles,
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {

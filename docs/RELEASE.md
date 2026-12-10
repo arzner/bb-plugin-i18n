@@ -91,6 +91,12 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `dict/<lang>/context.json` (README, "Context-dependent translations").
   `npm run dict` warns when a context entry's key or condition is no longer
   among bb's strings: bb renamed it, and the entry needs the new English.
+- Window titles (`dict/<lang>/titles.json`, README "Window title"): a
+  release may rename a screen's title or move a screen to a new address.
+  Open the screens of the README's table in the throwaway bb of step 3 and
+  compare `document.title` and the address with the table; update the
+  entries of every language and the table. The live check does not read the
+  title.
 
 Then:
 

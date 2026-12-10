@@ -2,7 +2,8 @@
 
 - **Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish,
   Brazilian Portuguese, Korean and Traditional Chinese** across bb: the
-  sidebar, settings, dialogs, menus, tooltips and the built-in plugins. About
+  sidebar, settings, dialogs, menus, tooltips, the built-in plugins and the
+  window title of bb's own screens. About
   5,600 strings in Russian, German and Simplified Chinese, about 3,900 in
   Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean and Traditional
   Chinese.

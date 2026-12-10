@@ -1,0 +1,104 @@
+[
+  {
+    "en": "Settings",
+    "pt-BR": "Ajustes",
+    "path": "/settings/*",
+    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+  },
+  {
+    "en": "Browse · Plugins",
+    "pt-BR": "Procurar · Plugins",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "the plugin catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Installed · Plugins",
+    "pt-BR": "Instalados · Plugins",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "the installed plugins (?view=installed); a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Create a plugin · Plugins",
+    "pt-BR": "Criar um plugin · Plugins",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "?view=create; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Browse · Skills",
+    "pt-BR": "Procurar · Habilidades",
+    "path": "/skills",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Browse · Skills",
+    "pt-BR": "Procurar · Habilidades",
+    "path": "/skills/registry",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "My skills · Skills",
+    "pt-BR": "Minhas habilidades · Habilidades",
+    "path": "/skills",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill library (?view=library); a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "{name} · Skills",
+    "pt-BR": "{name} · Habilidades",
+    "path": "/skills/library/:skillId",
+    "note": "a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "pt-BR": "{name} · Habilidades",
+    "path": "/skills/registry/:registrySkillId",
+    "note": "a skill of the catalog: its name"
+  },
+  {
+    "en": "Installed · Automations",
+    "pt-BR": "Instaladas · Automações",
+    "path": "/plugins/automations/automations",
+    "note": "the Automations panel"
+  },
+  {
+    "en": "Browse · Automations",
+    "pt-BR": "Procurar · Automações",
+    "path": "/plugins/automations/automations/browse",
+    "note": "the Automations panel, catalog"
+  },
+  {
+    "en": "{name} · Automations",
+    "pt-BR": "{name} · Automações",
+    "path": "/plugins/automations/automations/:projectId/:automationId",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
+  },
+  {
+    "en": "{name} · Automations",
+    "pt-BR": "{name} · Automações",
+    "path": "/plugins/automations/automations/:projectId/:automationId/edit",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
+  },
+  {
+    "en": "Storage & retention",
+    "pt-BR": "Armazenamento e retenção",
+    "path": "/plugins/bb--storage-retention/storage/*",
+    "note": "the panel of the experimental Storage & retention plugin"
+  }
+]

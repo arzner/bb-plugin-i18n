@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.3 (bb 0.51.0)
+
+- The window title is translated on bb's own screens (#50): "Settings",
+  "Browse · Plugins", "Installed · Plugins", "Create a plugin · Plugins",
+  "<plugin> · Plugins", the skill and automation screens and the panel of
+  Storage & retention, in every language. Each title is an entry of the new
+  `dict/<lang>/titles.json` with the address of its screen, so a title is
+  translated only there: a thread named "Settings" keeps its title, and so
+  does any thread, project or plugin panel. A name inside a title (a
+  plugin's, a skill's, an automation's) stays as bb writes it. Turning the
+  plugin off or switching the language puts bb's title back, also after bb
+  changed it meanwhile. Your own entries apply to a title as a whole. The
+  review sheets list the titles of each language.
+- An entry can also require search parameters (`query`): the catalog's
+  titles hold only without `?shelf=`, where bb names a catalog collection
+  instead. A path that could reach a thread's, a project's or an unnamed
+  plugin panel's screen fails the build. A title under `translate="no"` or
+  `data-bb-i18n-skip` stays as bb wrote it, and a page that has no
+  `<title>` yet or gets a second one keeps working.
+- Paths match like bb's router: in any case and against the decoded
+  address, so `/THREADS/…` is a thread's screen to the build's check and
+  `/SETTINGS/…` the settings page. A name may start or end with a no-break
+  space. An automation's title is translated on its card and in its editor
+  only; below them bb lists the automations, whose title stays English.
+
 ## 0.11.2 (bb 0.51.0)
 
 - Settings search in the interface language: a query typed into bb's

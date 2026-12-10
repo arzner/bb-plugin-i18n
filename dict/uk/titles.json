@@ -1,0 +1,110 @@
+[
+  {
+    "en": "Settings",
+    "uk": "Налаштування",
+    "path": "/settings/*",
+    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+  },
+  {
+    "en": "Browse · Plugins",
+    "uk": "Огляд · Плагіни",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "the plugin catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Installed · Plugins",
+    "uk": "Встановлені · Плагіни",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "the installed plugins (?view=installed); a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Create a plugin · Plugins",
+    "uk": "Створити плагін · Плагіни",
+    "path": "/plugins",
+    "query": {
+      "shelf": null
+    },
+    "note": "?view=create; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "{name} · Plugins",
+    "uk": "{name} · Плагіни",
+    "path": "/plugins/:pluginId",
+    "note": "a plugin's page: its name, or its id when bb does not know it"
+  },
+  {
+    "en": "Browse · Skills",
+    "uk": "Огляд · Навички",
+    "path": "/skills",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Browse · Skills",
+    "uk": "Огляд · Навички",
+    "path": "/skills/registry",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill catalog; a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "My skills · Skills",
+    "uk": "Мої навички · Навички",
+    "path": "/skills",
+    "query": {
+      "shelf": null
+    },
+    "note": "the skill library (?view=library); a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "{name} · Skills",
+    "uk": "{name} · Навички",
+    "path": "/skills/library/:skillId",
+    "note": "a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "uk": "{name} · Навички",
+    "path": "/skills/registry/:registrySkillId",
+    "note": "a skill of the catalog: its name"
+  },
+  {
+    "en": "Installed · Automations",
+    "uk": "Встановлені · Автоматизації",
+    "path": "/plugins/automations/automations",
+    "note": "the Automations panel"
+  },
+  {
+    "en": "Browse · Automations",
+    "uk": "Огляд · Автоматизації",
+    "path": "/plugins/automations/automations/browse",
+    "note": "the Automations panel, catalog"
+  },
+  {
+    "en": "{name} · Automations",
+    "uk": "{name} · Автоматизації",
+    "path": "/plugins/automations/automations/:projectId/:automationId",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
+  },
+  {
+    "en": "{name} · Automations",
+    "uk": "{name} · Автоматизації",
+    "path": "/plugins/automations/automations/:projectId/:automationId/edit",
+    "note": "an automation, also in its editor: its name, or its id while it loads"
+  },
+  {
+    "en": "Storage & retention",
+    "uk": "Сховище й зберігання",
+    "path": "/plugins/bb--storage-retention/storage/*",
+    "note": "the panel of the experimental Storage & retention plugin"
+  }
+]

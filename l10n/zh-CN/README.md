@@ -51,6 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 45 |
+| window titles | 15 |
 
 ## Strings
 
@@ -119,3 +120,31 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | ::`{name}` directives | ::`{name}` 指令块 |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | 使用仓库的默认分支。`{n}` 个预热工作树已就绪，对话会立即开始。 |
 | Open workspace in `{name}` | 在 `{name}` 中打开工作区 |
+
+## Window titles
+
+The title of bb's window or browser tab (`dict/zh-CN/titles.json`). An
+entry holds on one screen of bb, named by its address (`:pluginId` stands
+for any one part, `*` for anything below; `!shelf` means without the
+search parameter `shelf`, `view=installed` with that value). `{name}`
+is the name of a plugin, a skill or an automation and stays as bb writes
+it. On any other screen the title stays English: the title of a thread's
+screen is the thread's title, which is never translated.
+
+| English | Screen | Translation | Note |
+|---|---|---|---|
+| Settings | `/settings/*` | 设置 | every settings page, also a plugin's, a project's and a machine's settings |
+| Browse · Plugins | `/plugins !shelf` | 浏览 · 插件 | the plugin catalog; a ?shelf= collection puts its own name first |
+| Installed · Plugins | `/plugins !shelf` | 已安装 · 插件 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
+| Create a plugin · Plugins | `/plugins !shelf` | 创建插件 · 插件 | ?view=create; a ?shelf= collection puts its own name first |
+| `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · 插件 | a plugin's page: its name, or its id when bb does not know it |
+| Browse · Skills | `/skills !shelf` | 浏览 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |
+| Browse · Skills | `/skills/registry !shelf` | 浏览 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |
+| My skills · Skills | `/skills !shelf` | 我的技能 · 技能 | the skill library (?view=library); a ?shelf= collection puts its own name first |
+| `{name}` · Skills | `/skills/library/:skillId` | `{name}` · 技能 | a skill of the library: its name |
+| `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 技能 | a skill of the catalog: its name |
+| Installed · Automations | `/plugins/automations/automations` | 已安装 · 自动化 | the Automations panel |
+| Browse · Automations | `/plugins/automations/automations/browse` | 浏览 · 自动化 | the Automations panel, catalog |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 自动化 | an automation, also in its editor: its name, or its id while it loads |
+| `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId/edit` | `{name}` · 自动化 | an automation, also in its editor: its name, or its id while it loads |
+| Storage \& retention | `/plugins/bb--storage-retention/storage/*` | 存储与保留 | the panel of the experimental Storage \& retention plugin |

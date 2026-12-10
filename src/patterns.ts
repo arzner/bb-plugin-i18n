@@ -67,7 +67,27 @@ const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
 
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
-const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,62}\S)?)`;
+/** A `{name}` of labels in the page: 1 to 64 characters. */
+const NAME_LENGTH = 64;
+/** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
+const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
+const nameSource = (length: number, edge: string) =>
+  String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${edge})?)`;
+
+export interface CompileOptions {
+  /**
+   * The longest text a `{name}` matches; 64 by default. Window titles take
+   * longer names (titles.ts): an automation's name may run to 200
+   * characters.
+   */
+  readonly maxNameLength?: number;
+  /**
+   * The spaces a `{name}` may not start or end with: any (the default, for
+   * labels, whose text is trimmed of every space), or ASCII ones only (window
+   * titles: `document.title` keeps a no-break space at a name's edge).
+   */
+  readonly nameEdges?: keyof typeof NAME_EDGE;
+}
 
 /** CLDR order of plural categories; forms in a translation follow it. */
 const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = [
@@ -104,6 +124,7 @@ function compileAlternative(
   template: string,
   en: string,
   forms: readonly string[],
+  nameSlot: string,
 ): CompiledPattern {
   const slots: string[] = [];
   let source = "^";
@@ -130,7 +151,7 @@ function compileAlternative(
       throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
     }
     addLiteral(en.slice(last, match.index));
-    source += kind === "number" ? NUMBER_SOURCE : NAME_SOURCE;
+    source += kind === "number" ? NUMBER_SOURCE : nameSlot;
     slots.push(name);
     last = match.index + match[0].length;
   }
@@ -175,7 +196,9 @@ function compileAlternative(
 export function compilePatterns(
   locale: string,
   entries: readonly PatternEntry[],
+  { maxNameLength = NAME_LENGTH, nameEdges = "any-space" }: CompileOptions = {},
 ): PatternMatcher {
+  const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
   const compiled: CompiledPattern[] = [];
@@ -197,7 +220,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(entry.en, alternative, forms);
+      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }
