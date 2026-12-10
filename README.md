@@ -135,9 +135,11 @@ Matches are exact and only outside protected subtrees:
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
+| names you gave: a thread's title, a section's, a project's or a branch's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 
-An agent answering "Done" is an answer, not a "Done" button.
+An agent answering "Done" is an answer, not a "Done" button, and a thread
+titled "Question" is a title, not the "Question" label.
 
 `translate="no"` follows the HTML standard: the nearest `translate` attribute
 decides (`no` turns translation off, `yes` or an empty value turns it on, any
@@ -173,6 +175,38 @@ attribute. The list of placeholders is `EDITOR_PLACEHOLDERS` in
 `src/placeholder-style.ts`; their translations come from the active
 dictionary. The stylesheet is rebuilt on a language switch and removed when
 translation is turned off.
+
+### Names you gave
+
+A thread's title (yours, or the one bb cloud wrote), a section's or a
+project's name is user content, and it may read exactly like a label: a
+thread titled "Question", a section "Today", a project "Docs". Translated,
+it becomes a name its owner no longer recognizes, so where bb marks a name,
+the name stays as bb wrote it, in every language:
+
+| Name | Where (bb 0.51) | DOM anchor |
+|---|---|---|
+| a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
+| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
+| a section's name | the section's header in the sidebar | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]` |
+| a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
+| a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
+
+The rules are those of `translate="no"`: the element, its hints and what it
+holds are never translated, a label of ours that bb moves into one gets its
+English back, and in a [sentence split into pieces](#sentences-split-into-pieces)
+such a piece is only ever a fixed slot. Unlike `translate="no"`, nothing
+inside turns translation back on. The list is `USER_CONTENT_SELECTOR` in
+`src/translate.ts`; the [live check](docs/RELEASE.md) does not count these
+places either, so its own threads' English titles are not "strings left".
+
+Only a marker that holds nothing but the name is used. bb's own labels next
+to a name are translated as before: the section header's buttons, bb's
+groups "Pinned" and "Threads", "detached HEAD" under the composer, "No
+project" in the picker, the branch picker's actions ("New branch",
+"Checkout"), and the Personal project, which bb names itself.
+Where bb 0.51 shows a name without such a marker, the name is still
+translated when it equals a key (see [Known limitations](#known-limitations)).
 
 ### Third-party plugin names
 
@@ -1024,4 +1058,22 @@ section.
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.
   A translated label moved into a `data-bb-i18n-skip` area keeps its
-  translation (#107); under `translate="no"` it gets its English back.
+  translation (#107); under `translate="no"` or into a
+  [name you gave](#names-you-gave) it gets its English back.
+- A [name you gave](#names-you-gave) is kept only where bb marks it. bb 0.51
+  shows names without a marker of their own in these places, where a name
+  that equals a key is still translated: the project in the composer's
+  project button and under a thread's or an automation's composer (the
+  same element shows bb's "No project" or an environment's "Project
+  checkout"), the project and branch rows of a thread's Info panel, the
+  project in the command palette's thread details (one element with the
+  time), the branch in the new-thread composer's branch button and the
+  branch picker's "Current:" row (an action row, like "New branch" and
+  "Checkout"), the branch picker of the git panel (its rows' values are the
+  bare branch names), a thread's title while it is dragged in the sidebar
+  (the same element shows bb's "3 threads" when several are dragged), an
+  environment's name (bb shows its own fallback names in the same place), an
+  automation's name (shared list and page elements), a machine's name in the
+  sidebar organized by machine, and the parent or fork link above a child
+  thread's composer. Common branch names (`main`, `dev`, `release`) equal no
+  key.

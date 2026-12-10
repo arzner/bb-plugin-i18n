@@ -54,6 +54,57 @@ export const PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
+ * Elements that hold a name a person gave (or bb cloud wrote for them): a
+ * thread's title, a section's, a project's or a branch's name. Such a name
+ * may read exactly like a label ("Question", "Settings", "Today"), so a
+ * dictionary hit there proves nothing, and a translated name is one its
+ * owner no longer recognizes.
+ *
+ * The element, its hints and everything inside stay as bb wrote them, as
+ * under `translate="no"`: a translation of ours found there gets its English
+ * back, and inside a row (rows.ts) such a piece is only ever a fixed slot.
+ * Unlike `translate="no"`, nothing inside turns translation back on.
+ *
+ * Only bb's own markers are listed, each where it holds nothing but the name:
+ * a container that also holds bb's labels (a sidebar section with its
+ * threads and menus) is never listed whole. README "What is never
+ * translated" lists what bb 0.51 renders without such a marker.
+ */
+export const USER_CONTENT_SELECTOR = [
+  // bb's ThreadTitle: sidebar rows, the thread header, the command palette,
+  // the phone's recent threads, child and archived threads. The class is
+  // bb's styling hook for the title; its `title` hint is the title as well.
+  ".bb-thread-title",
+  // The link over a thread's row in the sidebar: empty, its `aria-label` is
+  // "Open <title>" (or "Open <title> (unsubmitted draft)"). Kept whole: the
+  // title must neither be translated nor reach the untranslated strings.
+  "a[data-sidebar-thread-id]",
+  // The thread's title in the "Thread archived" notification and in its
+  // entry in the notification center: a button around the ThreadTitle,
+  // whose `title` hint is the title again.
+  '[data-testid="app-toast-description"] button:has(> .bb-thread-title)',
+  '[data-testid="notification-row"] button:has(> .bb-thread-title)',
+  // The name in the header of a section in the sidebar ("Today"), with its
+  // `title`. bb's own groups ("Pinned", "Threads") carry no section id; the
+  // header's buttons ("Collapse Today section") are not `span[title]`.
+  '[data-sidebar-section-id] > [data-sidebar="group-label"] span[title]',
+  // The name in the header of a project in the sidebar (organized by
+  // project). Personal is bb's own project, named by bb, and stays a label.
+  '[data-sidebar-project-id]:not([data-sidebar-project-id="proj_personal"]) > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]',
+  // A project in the composer's project picker: its value is the project's
+  // id. "All projects", "New project" and "No project" have other values.
+  '[role="option"][data-value^="proj_"]:not([data-value="proj_personal"])',
+  // The branch of a thread's workspace under its composer. Only a branch
+  // (or a detached commit) is a button, copied on click; "detached HEAD",
+  // "empty repo" and the like are a plain span.
+  "button[data-promptbox-hide-branch-compact]",
+  // An existing branch in the branch picker of a new thread's workspace
+  // (worktree and checkout), with its `title`. The picker's actions ("New
+  // branch", "Checkout", "Use …") and worktree rows have other values.
+  'button[data-branch-picker-row][data-value^="branch:"]',
+].join(",");
+
+/**
  * Attribute protection is narrower: an input's content must not be touched, but
  * its `placeholder` and `aria-label` are interface labels, the very thing the
  * plugin is installed for ("Search threads", "Reply…"). Only places where an

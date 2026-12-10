@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.8 (bb 0.51.0)
+
+- Names you gave are never translated, even when one equals a dictionary
+  key (#106): a thread titled "Question" no longer reads «Вопрос» or 問題.
+  Kept as bb wrote them, with their `title` hints: thread titles wherever
+  bb renders its ThreadTitle (`.bb-thread-title`: sidebar rows, the thread
+  header, the command palette, the phone's recent threads, child and
+  archived threads), the title in the "Thread archived" notification and
+  in the notification center, the link over a sidebar row ("Open …" for
+  screen readers, which also no longer reaches the untranslated strings
+  with the title in it), section
+  names in the sidebar, project names in the sidebar organized by project
+  and in the composer's project picker, the branch under a thread's
+  composer and existing branches in the branch picker of a new thread's
+  workspace. bb's own labels beside them ("Pinned", "Threads", the Personal
+  project, "detached HEAD", "No project", "New branch", "Checkout") stay
+  translated. The new `USER_CONTENT_SELECTOR` in
+  `src/translate.ts` follows the rules of `translate="no"`: a label of
+  ours that bb moves into such a name gets its English back, and in a row
+  entry such a piece is only a fixed slot. README "Names you gave" lists
+  the places bb 0.51 shows a name without a marker of its own.
+- A row whose fixed piece sits under `translate="no"` or in a name is no
+  longer taken apart and written again each time a pass walks over it or
+  the piece changes (a thread renamed).
+- A text node of ours that bb rewrites and moves under `translate="no"`
+  or into a name forgets our translation: a name typed later that reads
+  like it is no longer taken for ours and turned back into English.
+- The live check does not count names as labels (#105): its own threads'
+  English titles ("Edits and commands", "Plan only") are no longer listed
+  as English strings left, and the title "Question" no longer reads as
+  translated coverage.
+
 ## 0.11.7 (bb 0.51.0)
 
 - Timeline search rows read as one sentence in every language (#113): the

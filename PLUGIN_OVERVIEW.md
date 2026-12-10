@@ -8,7 +8,9 @@
   Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean and Traditional
   Chinese.
 - **Your content stays as it is.** Messages from you and the agents, code,
-  diffs, terminal output and everything you type are never translated.
+  diffs, terminal output and everything you type are never translated, and
+  neither are your thread titles or the names of your sections and projects
+  in the sidebar, even when one reads like a label.
 - **Switch in place.** Pick Automatic (follows the browser), Русский, Deutsch,
   简体中文, 日本語, Українська, Español, Português (Brasil), 한국어, 繁體中文 or English under Settings → Plugins → Interface Language. The interface changes
   without a reload, and English comes back exactly as it was.

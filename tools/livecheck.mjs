@@ -106,7 +106,7 @@ const target = resolveTarget(values);
 const { port } = target;
 let { base } = target;
 
-const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO, TRANSLATE_YES } = await import(
+const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO, TRANSLATE_YES, USER_CONTENT_SELECTOR } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
@@ -633,10 +633,12 @@ async function settle(page) {
  * whose words sit in child elements are not yet (issue #72).
  */
 function scan(page, unclipped = null) {
-  return page.evaluate(([protectedSelector, translateNo, translateYes, unclipped]) => {
-    // What the check does not score: the plugin's protected subtrees, and
-    // where the nearest valid `translate` attribute says "no", as the
-    // translator reads it (a `translate="yes"` inside is scored again).
+  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped]) => {
+    // What the check does not score: the plugin's protected subtrees, the
+    // names a person gave (a thread's title: the check's own threads are
+    // titled in English), and where the nearest valid `translate` attribute
+    // says "no", as the translator reads it (a `translate="yes"` inside is
+    // scored again).
     const off = new RegExp(translateNo, "i");
     const on = new RegExp(translateYes, "i");
     const translationOff = (element) => {
@@ -649,7 +651,10 @@ function scan(page, unclipped = null) {
       }
       return false;
     };
-    const unscored = (element) => element.closest(protectedSelector) !== null || translationOff(element);
+    const unscored = (element) =>
+      element.closest(protectedSelector) !== null ||
+      element.closest(userContentSelector) !== null ||
+      translationOff(element);
     const left = [];
     let translated = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -714,7 +719,7 @@ function scan(page, unclipped = null) {
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     return { left, translated, clipped };
-  }, [PROTECTED_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped]);
+  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped]);
 }
 
 async function checkLocale(browser, code, threads, menuThread) {

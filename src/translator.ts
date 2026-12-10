@@ -35,6 +35,7 @@ import {
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
   TRANSLATE_YES,
+  USER_CONTENT_SELECTOR,
   missingKey,
   normalizeKey,
   resolveValue,
@@ -210,6 +211,21 @@ const PLUGIN_ROW = "plugin-row-";
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
   return translationOff(element) && element.querySelector("[translate]") === null;
+}
+
+/**
+ * Whether `element` keeps its text and hints as bb wrote them: it is (or is
+ * inside) a name a person gave (`USER_CONTENT_SELECTOR`), or translation is
+ * off there (`translate="no"`). A translation of ours found in such a place
+ * gets its English back.
+ */
+export function keptAsWritten(element: Element | null): boolean {
+  return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
+}
+
+/** `keptAsWritten` for `element` and everything inside it. */
+function keptThroughout(element: Element): boolean {
+  return element.closest(USER_CONTENT_SELECTOR) !== null || translationOffThroughout(element);
 }
 
 export class Translator {
@@ -416,8 +432,9 @@ export class Translator {
     // and its content is cut off by the check on every text node.
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
     // translate="no" may hold a translate="yes" further in; only a subtree
-    // without one is skipped whole, the rest is decided node by node.
-    if (translationOffThroughout(element)) {
+    // without one is skipped whole, the rest is decided node by node. A
+    // name a person gave is skipped whole.
+    if (keptThroughout(element)) {
       this.restoreWithin(element);
       return;
     }
@@ -432,7 +449,10 @@ export class Translator {
           if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
           const candidateElement = candidate as Element;
           if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) return NodeFilter.FILTER_REJECT;
-          if (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) {
+          if (
+            (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
+            candidateElement.matches(USER_CONTENT_SELECTOR)
+          ) {
             this.restoreWithin(candidateElement);
             return NodeFilter.FILTER_REJECT;
           }
@@ -459,10 +479,16 @@ export class Translator {
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
     if (english === undefined || node.parentElement === null) return;
-    // A label of ours moved under translate="no" gets its English back.
-    if (translationOff(node.parentElement)) {
-      this.breakRow(node);
-      if (ours) this.restoreText(node);
+    // A label of ours moved under translate="no", or into a name a person
+    // gave, gets its English back.
+    if (keptAsWritten(node.parentElement)) {
+      // A fixed piece (a thread's title in a row) may change and the row
+      // holds; a piece the row wrote takes it apart.
+      if (!this.holdsRow(node)) this.breakRow(node);
+      // Our string goes back; one bb wrote over since stays, and the old
+      // pair is forgotten either way, so that a name typed later that reads
+      // like our old translation is not taken for ours.
+      this.restoreText(node);
       return;
     }
     const row = this.rowOf.get(node);
@@ -471,7 +497,7 @@ export class Translator {
       // (a command) may change and the row holds; any other change by bb
       // dissolves the row, and its pieces are looked at again.
       if (ours) return;
-      if (row.fixed.includes(node) && node.data.trim().length > 0) return;
+      if (this.holdsRow(node)) return;
       this.breakRow(node);
       if (this.writtenText.get(node) === node.data) return;
     }
@@ -511,7 +537,7 @@ export class Translator {
 
   private translateAttributes(element: Element): void {
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
-    if (translationOff(element)) {
+    if (keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
@@ -653,14 +679,14 @@ export class Translator {
 
   /**
    * Whether only a fixed slot may take this piece: it is in a protected
-   * subtree, translation is off there, or it is a plugin name where bb shows
-   * the plugin.
+   * subtree, a name a person gave, translation is off there, or it is a
+   * plugin name where bb shows the plugin.
    */
   private lockedPiece(text: Text, parent: Element, key: string | null): boolean {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (translationOff(parent)) return true;
+    if (keptAsWritten(parent)) return true;
     return key !== null && this.pluginNames?.has(key) === true && this.showsPlugin(key, text, parent);
   }
 
@@ -737,6 +763,14 @@ export class Translator {
   private breakRow(node: Text): void {
     const row = this.rowOf.get(node);
     if (row !== undefined) this.dissolveRow(row, node);
+  }
+
+  /**
+   * Whether `node` is a fixed piece of a row that still shows something: a
+   * change there (a command, a thread's title) leaves the row as it is.
+   */
+  private holdsRow(node: Text): boolean {
+    return this.rowOf.get(node)?.fixed.includes(node) === true && node.data.trim().length > 0;
   }
 
   /**
@@ -1046,8 +1080,11 @@ export class Translator {
     const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (current.nodeType === Node.TEXT_NODE) {
-        this.breakRow(current as Text);
-        this.restoreText(current as Text);
+        const text = current as Text;
+        // A row keeps a fixed piece here (a thread's title in a row): only
+        // a piece the row wrote takes the row apart.
+        if (!this.holdsRow(text)) this.breakRow(text);
+        this.restoreText(text);
       } else {
         this.restoreAttributes(current as Element);
       }
