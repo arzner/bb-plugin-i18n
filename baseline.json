@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "c18de2ca2ab3ad2ee1f4f06d958af081c6f29b81",
- "run": 48851883320,
- "date": "2026-12-11T18:58:43.584Z",
+ "commit": "076f566af0875159ea05dba3cb9fb3fc36b64d8c",
+ "run": 48863023533,
+ "date": "2026-12-11T20:06:13.057Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
