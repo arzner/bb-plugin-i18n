@@ -6,6 +6,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { compileRows } from "./rows.js";
@@ -300,13 +301,18 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
   });
 
   it("does not collect a title as missing, alone or in the row link's \"Open …\"", () => {
-    const instance = start(sidebarRow("Zzyzx Quarble Frobnicator") + `<span>Zzyzx Plain Label</span>`, {
-      collectMissing: true,
-    });
+    // Two of bb's strings no language translates: the collection keeps them,
+    // unless one is a thread's title.
+    const [title, plain] = BB_STRINGS.filter(
+      (text) =>
+        /^[A-Z][a-z]+ [a-z]+ [a-z]+$/.test(text) &&
+        REGISTRY.every((code) => !Object.hasOwn(DICTIONARIES[code], text) && patternsFor(code).match(text) === null),
+    );
+    const instance = start(sidebarRow(title!) + `<span>${plain}</span>`, { collectMissing: true });
     const missing = instance.missingStrings().map(({ text }) => text);
     // The collector did run.
-    expect(missing).toContain("Zzyzx Plain Label");
-    expect(missing.filter((text) => text.includes("Frobnicator"))).toEqual([]);
+    expect(missing).toContain(plain);
+    expect(missing.filter((text) => text.includes(title!))).toEqual([]);
   });
 
   it("puts nothing back on stop, since no title changed", () => {

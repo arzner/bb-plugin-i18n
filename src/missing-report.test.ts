@@ -5,6 +5,7 @@ import {
   issueBody,
   issueTitle,
   issueUrl,
+  isPattern,
   MAX_ISSUE_URL_LENGTH,
   missingTemplate,
   type MissingReport,
@@ -75,6 +76,27 @@ describe.each(LOCALES)("the report of untranslated strings in %s", (locale) => {
     expect(jsonOf(body)).toEqual(texts.map((en) => ({ en, [locale]: "" })));
     expect(body).not.toContain("left out");
     expect(url).not.toContain("+");
+  });
+
+  it("puts templates apart, for patterns.json", () => {
+    const mixed = ["Merge base", "Collapse {name} section", "{n} ahead of {name}"];
+    const body = issueBody(report({ texts: mixed, total: mixed.length }), mixed.length);
+    const blocks = [...body.matchAll(/^For `dict\/[^/]+\/([a-z]+\.json)`:\n\n(`{3,})json\n([\s\S]*?)\n\2$/gm)].map(
+      (match) => [match[1], JSON.parse(match[3]!)],
+    );
+    expect(blocks).toEqual([
+      ["core.json", [{ en: "Merge base", [locale]: "" }]],
+      [
+        "patterns.json",
+        [
+          { en: "Collapse {name} section", [locale]: "" },
+          { en: "{n} ahead of {name}", [locale]: "" },
+        ],
+      ],
+    ]);
+    expect(isPattern("Collapse {name} section")).toBe(true);
+    expect(isPattern("Use {braces} like this")).toBe(true);
+    expect(isPattern("Merge base")).toBe(false);
   });
 
   it("says when bb's version is unknown", () => {

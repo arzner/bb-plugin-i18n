@@ -51,8 +51,10 @@
  * sentences that bb splits with a link or inline code. Translating such a piece
  * on its own gives a half-English sentence, so it stays English everywhere.
  *
- * Output: src/dictionaries/<lang>.ts, src/dictionaries/index.ts and
- * src/dictionaries/sources.ts (the file each key comes from), and a
+ * Output: src/dictionaries/<lang>.ts, src/dictionaries/index.ts,
+ * src/dictionaries/sources.ts (the file each key comes from),
+ * src/dictionaries/bb-strings.ts (bb's English strings, for the
+ * untranslated-strings collection), and a
  * review sheet per language for native speakers in l10n/<lang>/ (see
  * scripts/review-sheet.mjs). Run with `npm run dict`. The output is committed:
  * a Git install of the plugin only runs `bb plugin build`, and a reviewer reads
@@ -75,7 +77,7 @@ import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { literalsOf, parseRowEntries } from "../src/rows.ts";
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
-import { translateValue } from "../src/translate.ts";
+import { MAX_STRING_LENGTH, translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -540,6 +542,42 @@ ${indexLines(keySources[lang].index)}
   )
   .join("\n")}
 };
+`,
+  "utf8",
+);
+
+// bb's strings, for the untranslated-strings collection (src/collection.ts):
+// it stores a string only if it is one of bb's, or one of bb's templates.
+// The snapshot as bb writes it, as long as a collected string may be,
+// without the fragments dict/exclude.json keeps English everywhere (never
+// missing). The strings of dict/source/not-ui.json stay: one collected has
+// reached the window after all, which is worth knowing.
+const bbStrings = [
+  ...new Set(
+    readFileSync(join(dictDir, "source", "bb-app.jsonl"), "utf8")
+      .split("\n")
+      .filter((line) => line.trim().length > 0)
+      .map((line) => normalizeKey(JSON.parse(line).en))
+      .filter(
+        (en) => en.length > 0 && en.length <= MAX_STRING_LENGTH && !excluded.has(en),
+      ),
+  ),
+].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+
+writeFileSync(
+  join(outDir, "bb-strings.ts"),
+  `/**
+ * GENERATED FILE, do not edit by hand. Build: npm run dict
+ *
+ * bb ${bbVersion}'s English strings as bb writes them
+ * (dict/source/bb-app.jsonl, up to MAX_STRING_LENGTH), without the
+ * fragments of dict/exclude.json: what the untranslated-strings collection
+ * keeps as it is (src/collector.ts).
+ */
+
+export const BB_STRINGS: readonly string[] = [
+${bbStrings.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
+];
 `,
   "utf8",
 );

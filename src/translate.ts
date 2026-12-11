@@ -105,6 +105,30 @@ export const USER_CONTENT_SELECTOR = [
 ].join(",");
 
 /**
+ * Where the untranslated-strings collection reads nothing: the places of
+ * `USER_CONTENT_SELECTOR` (the translator leaves them alone anyway), and
+ * places that show a name among labels the translation does translate. A
+ * name is no label of bb's, even one that reads like a label ("Release").
+ */
+export const UNCOLLECTED_SELECTOR = [
+  USER_CONTENT_SELECTOR,
+  // The composer's project button: the project's name, its `aria-label`
+  // "Project: <name>".
+  "[data-promptbox-project-control]",
+  // A thread's title under the pointer while it is dragged: onto another
+  // thread, and in the drag overlay.
+  "[data-sidebar-nest-drop-preview]",
+  "[data-sidebar-section-drag-overlay]",
+  // Every row of a branch picker: the Git panel's rows carry the branch's
+  // name in `data-value` and `title` without the "branch:" prefix.
+  "button[data-branch-picker-row]",
+  // A machine's and a project's row in the settings: the link's
+  // `aria-label` is "Open <name>"; it shows the name with bb's labels.
+  'a[href*="/settings/machines/"]',
+  'a[href*="/settings/projects/"]',
+].join(",");
+
+/**
  * Attribute protection is narrower: an input's content must not be touched, but
  * its `placeholder` and `aria-label` are interface labels, the very thing the
  * plugin is installed for ("Search threads", "Reply…"). Only places where an

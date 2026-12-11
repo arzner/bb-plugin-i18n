@@ -22,6 +22,8 @@
  */
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
+import { collectorFor } from "./src/collection.js";
+import { COLLECTION_FORMAT, isTemplate } from "./src/collector.js";
 import { REGISTRY } from "./src/engine.js";
 import { explain, formatExplanation } from "./src/explain.js";
 import { describeProblem, messagesFor } from "./src/messages.js";
@@ -45,15 +47,27 @@ import {
 /** Larger batches are refused. */
 const MAX_BATCH = 200;
 /**
- * Longer strings are not interface labels. The frontend's filter
- * (`missingKey`) drops them already; this guards the table against a client
- * that does not.
+ * Longer strings are not interface labels. The collector drops them
+ * already; this guards the table against a client that does not.
  */
 const MAX_TEXT_LENGTH = MAX_STRING_LENGTH;
 /** Upper bound per language, so the collection cannot grow forever. */
 const MAX_ROWS = MAX_COLLECTED_PER_LOCALE;
 
-const locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/);
+const LOCALE_CODE = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
+const locale = z.string().regex(LOCALE_CODE);
+/** First and last seen as the server writes them: `Date#toISOString`, a real date. */
+const isTimestamp = (value: unknown): boolean => {
+  if (typeof value !== "string" || value.length !== 24) return false;
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString() === value;
+};
+/**
+ * The languages whose strings are collected: those with a dictionary. Rows
+ * under any other code are none the server wrote.
+ */
+const collectedLocale = (value: unknown): value is string =>
+  typeof value === "string" && (REGISTRY as readonly string[]).includes(value);
 
 /**
  * The user dictionary's text: blank, or JSON that `parseUserDictionary`
@@ -87,7 +101,15 @@ export const rpcContract = defineRpcContract({
   /** The frontend reports strings the dictionary of `locale` does not have. */
   reportMissing: {
     input: z
-      .object({ locale, strings: z.array(z.string()).max(MAX_BATCH) })
+      .object({
+        locale,
+        strings: z.array(z.string()).max(MAX_BATCH),
+        /**
+         * The window's `COLLECTION_FORMAT`. A batch without it comes from a
+         * window of an older version that read names too.
+         */
+        format: z.string().max(8).optional(),
+      })
       .strict(),
     output: z
       .object({ accepted: z.number().int(), collecting: z.boolean() })
@@ -344,14 +366,21 @@ export default async function plugin(bb: BbPluginApi) {
   );
   const selectColumns = `SELECT locale, text, count, first_seen_at AS firstSeenAt, last_seen_at AS lastSeenAt
        FROM missing_strings`;
-  const selectTopAll = db.prepare<[number]>(
-    `${selectColumns} ORDER BY count DESC, locale ASC, text ASC LIMIT ?`,
-  );
-  const selectTopLocale = db.prepare<[string, number]>(
-    `${selectColumns} WHERE locale = ? ORDER BY count DESC, text ASC LIMIT ?`,
-  );
+  const selectAll = db.prepare(`${selectColumns} ORDER BY count DESC, locale ASC, text ASC`);
+  const selectLocale = db.prepare<[string]>(`${selectColumns} WHERE locale = ? ORDER BY count DESC, text ASC`);
+  const selectUnsorted = db.prepare(selectColumns);
+  const selectUnsortedLocale = db.prepare<[string]>(`${selectColumns} WHERE locale = ?`);
   const deleteAll = db.prepare(`DELETE FROM missing_strings`);
   const deleteLocale = db.prepare<[string]>(`DELETE FROM missing_strings WHERE locale = ?`);
+  const deleteRow = db.prepare<[string, string]>(`DELETE FROM missing_strings WHERE locale = ? AND text = ?`);
+  const mergeRow = db.prepare<[string, string, number, string, string]>(
+    `INSERT INTO missing_strings (locale, text, count, first_seen_at, last_seen_at)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(locale, text) DO UPDATE SET
+       count = count + excluded.count,
+       first_seen_at = MIN(first_seen_at, excluded.first_seen_at),
+       last_seen_at = MAX(last_seen_at, excluded.last_seen_at)`,
+  );
 
   const readState = db.prepare<[string]>(`SELECT value FROM state WHERE key = ?`);
   const writeState = db.prepare<[string, string | null]>(
@@ -363,27 +392,89 @@ export default async function plugin(bb: BbPluginApi) {
   const activeLocale = (): string | null | undefined =>
     (readState.get("activeLocale") as { value: string | null } | undefined)?.value;
 
-  const total = (code?: string): number =>
+  /** Rows in the table, whatever they hold: what `clear` removes, what fills `MAX_ROWS`. */
+  const stored = (code?: string): number =>
     ((code === undefined ? countAll.get() : countLocale.get(code)) as
       | { total: number }
       | undefined)?.total ?? 0;
 
-  const top = (code: string | undefined, limit: number): MissingRow[] =>
-    (code === undefined ? selectTopAll.all(limit) : selectTopLocale.all(code, limit)) as MissingRow[];
+  /**
+   * Whether a row may leave the plugin: one the collector keeps as it is
+   * (src/collector.ts), under a language code. Pure, so remembered.
+   */
+  /**
+   * Rows written before this format came from every label the window read,
+   * names included ("Accent", a thread's title): one stored as it is may be
+   * a name, and is dropped once. Templates hold none and stay; bb's strings
+   * come back as the window sees them again.
+   */
+  let legacyRows = (readState.get("collectionFormat") as { value: string | null } | undefined)?.value !== COLLECTION_FORMAT;
+  const fromName = (text: string): boolean => !isTemplate(text);
+
+  const allowedRows = new Map<string, boolean>();
+  const allowed = (row: { locale: string; text: string }): boolean => {
+    const id = `${row.locale}\n${row.text}`;
+    let verdict = allowedRows.get(id);
+    if (verdict === undefined) {
+      verdict =
+        collectedLocale(row.locale) &&
+        collectorFor(row.locale).normalize(row.text) === row.text &&
+        !(legacyRows && fromName(row.text));
+      if (allowedRows.size >= MAX_ROWS * 16) allowedRows.clear();
+      allowedRows.set(id, verdict);
+    }
+    return verdict;
+  };
+
+  /**
+   * The rows that may leave the plugin, most frequent first. Every export
+   * reads through this, so a row an older version stored, or one a failed
+   * sweep left, is never handed out, whatever the table holds.
+   */
+  /** A row as the server writes it: a count, ISO timestamps (SQLite takes any value). */
+  const wellFormed = (row: MissingRow): boolean =>
+    Number.isSafeInteger(row.count) &&
+    row.count >= 0 &&
+    isTimestamp(row.firstSeenAt) &&
+    isTimestamp(row.lastSeenAt);
+  const shown = (row: MissingRow): boolean =>
+    typeof row.locale === "string" && typeof row.text === "string" && allowed(row) && wellFormed(row);
+  const visible = (code?: string): MissingRow[] =>
+    ((code === undefined ? selectAll.all() : selectLocale.all(code)) as MissingRow[]).filter(shown);
+
+  /** How many rows `visible` hands out; read every few seconds, so unsorted. */
+  const visibleCount = (code?: string): number =>
+    ((code === undefined ? selectUnsorted.all() : selectUnsortedLocale.all(code)) as MissingRow[]).filter(shown)
+      .length;
+
+  /**
+   * `visibleCount()`, kept until the next write: the settings section asks
+   * every few seconds.
+   */
+  let missingCount: number | null = null;
 
   const clear = (code?: string): number => {
-    const removed = total(code);
+    const removed = stored(code);
     if (code === undefined) deleteAll.run();
     else deleteLocale.run(code);
+    missingCount = null;
     return removed;
   };
 
-  const insertBatch = db.transaction((code: string, texts: readonly string[]) => {
+  /**
+   * Stores what the collector keeps of `texts`: bb's own strings as they
+   * are, instances of bb's templates as the template, nothing else. Each
+   * string counts once, so two sections' "Collapse … section" count two.
+   */
+  const insertBatch = db.transaction((code: string, texts: readonly string[], legacy: boolean) => {
+    const collector = collectorFor(code);
     let accepted = 0;
-    let room = MAX_ROWS - total(code);
+    let room = MAX_ROWS - stored(code);
     for (const raw of texts) {
-      const text = raw.replace(/\s+/g, " ").trim();
-      if (text.length === 0 || text.length > MAX_TEXT_LENGTH) continue;
+      const text = collector.normalize(raw);
+      if (text === null || text.length > MAX_TEXT_LENGTH) continue;
+      // A window of an older version read names too: only its templates.
+      if (legacy && fromName(text)) continue;
       if (exists.get(code, text) === undefined) {
         if (room <= 0) continue;
         room -= 1;
@@ -394,6 +485,61 @@ export default async function plugin(bb: BbPluginApi) {
     }
     return accepted;
   });
+
+  const report = (code: string, texts: readonly string[], format: string | undefined): number => {
+    const accepted = insertBatch(code, texts, format !== COLLECTION_FORMAT);
+    if (accepted > 0) missingCount = null;
+    return accepted;
+  };
+
+  /**
+   * Runs what an older version stored through the collector: a row that is
+   * an instance of a template merges into it, counts added and first and
+   * last seen kept; a row the collector drops goes. Returns how many rows
+   * changed. Normalizing is idempotent, so a second sweep changes nothing.
+   */
+  const sweep = db.transaction((legacy: boolean): number => {
+    let changed = 0;
+    const merged = new Map<string, { locale: string; text: string; count: number; first: string; last: string }>();
+    for (const row of selectAll.all() as MissingRow[]) {
+      // A row the server did not write as it is goes, whatever it holds.
+      let text =
+        collectedLocale(row.locale) && typeof row.text === "string" && wellFormed(row)
+          ? collectorFor(row.locale).normalize(row.text)
+          : null;
+      if (legacy && text !== null && fromName(text)) text = null;
+      if (text === row.text) continue;
+      deleteRow.run(row.locale, row.text);
+      changed += 1;
+      if (text === null) continue;
+      const id = `${row.locale}\n${text}`;
+      const into = merged.get(id);
+      merged.set(id, {
+        locale: row.locale,
+        text,
+        count: (into?.count ?? 0) + row.count,
+        first: into === undefined || row.firstSeenAt < into.first ? row.firstSeenAt : into.first,
+        last: into === undefined || row.lastSeenAt > into.last ? row.lastSeenAt : into.last,
+      });
+    }
+    for (const row of merged.values()) mergeRow.run(row.locale, row.text, row.count, row.first, row.last);
+    return changed;
+  });
+
+  // What an older version stored is cleaned on load; rows of a version
+  // before this format, which read every label, also lose what a name
+  // could have built. Should that fail (a read-only database), `visible`
+  // still hands none of it out.
+  try {
+    const changed = sweep(legacyRows);
+    if (legacyRows) writeState.run("collectionFormat", COLLECTION_FORMAT);
+    legacyRows = false;
+    allowedRows.clear();
+    missingCount = null;
+    if (changed > 0) bb.log.info(`untranslated strings: ${changed} stored rows templated or dropped`);
+  } catch (error) {
+    bb.log.warn(`untranslated strings: cleaning failed: ${error instanceof Error ? error.message : String(error)}`);
+  }
 
   const readUserDictionary = async (): Promise<string> =>
     (await userDictionarySetting?.get())?.userDictionary ?? "";
@@ -446,16 +592,22 @@ export default async function plugin(bb: BbPluginApi) {
   };
 
   bb.rpc.register(rpcContract, {
-    async reportMissing({ locale: code, strings }) {
+    async reportMissing({ locale: code, strings, format }) {
       const { collectMissing } = await settings.get();
       // Collecting switched off is not an error: the frontend learns it from
       // the answer and stops sending batches.
       if (!collectMissing) return { accepted: 0, collecting: false };
-      return { accepted: insertBatch(code, strings), collecting: true };
+      // Only a language with a dictionary is translated, so collected.
+      if (!collectedLocale(code)) return { accepted: 0, collecting: true };
+      return { accepted: report(code, strings, format), collecting: true };
     },
     async status() {
       const { collectMissing } = await settings.get();
-      return { collecting: collectMissing, missingCount: total(), userDictionary: await readUserDictionary() };
+      return {
+        collecting: collectMissing,
+        missingCount: (missingCount ??= visibleCount()),
+        userDictionary: await readUserDictionary(),
+      };
     },
     saveUserDictionary({ text, base }) {
       // One save at a time: the check against `base` and the write must not
@@ -468,7 +620,8 @@ export default async function plugin(bb: BbPluginApi) {
       return run;
     },
     listMissing({ locale: code, limit }) {
-      return { rows: top(code, limit), total: total(code) };
+      const rows = visible(code);
+      return { rows: rows.slice(0, limit), total: rows.length };
     },
     reportLocale({ locale: code }) {
       writeState.run("activeLocale", code);
@@ -572,7 +725,7 @@ export default async function plugin(bb: BbPluginApi) {
       const howToEnable = "enable: bb plugin config i18n set collectMissing true\n";
 
       if (command === "stats") {
-        const payload = { collecting: collectMissing, missingCount: total(localeRaw) };
+        const payload = { collecting: collectMissing, missingCount: visibleCount(localeRaw) };
         if (json) return { exitCode: 0, stdout: JSON.stringify(payload) };
         return {
           exitCode: 0,
@@ -584,7 +737,7 @@ export default async function plugin(bb: BbPluginApi) {
       }
 
       if (command === "missing") {
-        const rows = top(localeRaw, limit);
+        const rows = visible(localeRaw).slice(0, limit);
         if (json) return { exitCode: 0, stdout: JSON.stringify({ rows }) };
         if (rows.length === 0) {
           return {

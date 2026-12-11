@@ -6,6 +6,8 @@
  * a round trip to the server.
  */
 
+import { createCollector } from "./collection.js";
+import { COLLECTION_FORMAT } from "./collector.js";
 import { DICTIONARY_SIZES } from "./dictionaries/index.js";
 import {
   contextFor,
@@ -189,11 +191,13 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       rows: rowsFor(locale, overridesFor(userDictionary.overrides, locale)),
       pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
       collectMissing: collecting,
+      collector: () => createCollector(locale, dictionary),
       onMissing: (keys) => {
         const writes = collectingWrites;
         void callRpc<{ accepted: number; collecting: boolean }>("reportMissing", {
           locale,
           strings: [...keys].slice(0, 200),
+          format: COLLECTION_FORMAT,
         }).then((result) => {
           if (result === null || writes !== collectingWrites) return;
           // The server owns the collecting switch: turned off there, we stop.

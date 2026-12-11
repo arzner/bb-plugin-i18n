@@ -103,6 +103,15 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   split into pieces"). `npm run dict` warns when a capitalized piece of a
   row entry is no longer among bb's strings; a changed row needs the new
   English in every language.
+- A new label that bb builds from a name the user gave (a thread title, a
+  section, project or branch name, the account) and whose words say so
+  ("Collapse … section", "… 's GitHub avatar"): add its shape to
+  `NAME_TEMPLATES` in `src/collector.ts`, so the untranslated-strings
+  collection stores it as a template; without one it does not collect the
+  label at all (README, "Strings seen at runtime"). A new element in which
+  bb shows such a name goes into `USER_CONTENT_SELECTOR` in
+  `src/translate.ts` when it holds nothing but the name, otherwise into
+  `UNCOLLECTED_SELECTOR`.
 
 Then:
 

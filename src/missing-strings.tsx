@@ -3,8 +3,9 @@
  * `collectMissing`, and what was collected for the active language (read
  * again while collecting), most frequent first, the way `bb i18n missing --locale <code>`
  * lists it (same server query, nothing filtered again here). The strings go
- * out as a `core.json` template on the clipboard or in a prefilled GitHub
- * issue.
+ * out as dictionary entries on the clipboard or in a prefilled GitHub issue
+ * (missing-report.ts: templates for `patterns.json`, the rest for
+ * `core.json`).
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { toast } from "sonner";

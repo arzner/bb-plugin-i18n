@@ -479,13 +479,14 @@ collected for the active language, most frequent first. Two buttons hand the
 list on:
 
 - **Copy as JSON** copies the whole collection (not only the 500 strings
-  shown) as `core.json` entries with an empty translation,
-  `[{"en": "…", "ru": ""}]`, ready to fill in.
+  shown) as dictionary entries with an empty translation,
+  `[{"en": "…", "ru": ""}]`, ready to fill in: an entry with a placeholder
+  (`{name}`, `{n}`) goes to `patterns.json`, the rest to `core.json`.
 - **Report on GitHub** opens a new issue in this repository prefilled with
-  the same template, the bb and plugin versions and the language. A link has
-  a length limit: when the list does not fit, the issue gets the most
-  frequent strings and says how many are left out; paste the copied JSON for
-  the rest.
+  the same entries (templates apart, for `patterns.json`), the bb and
+  plugin versions and the language. A link has a length limit: when the
+  list does not fit, the issue gets the most frequent strings and says how
+  many are left out; paste the copied JSON for the rest.
 
 While collecting is off, strings collected earlier stay listed, to copy or
 clear. The same from a terminal:
@@ -501,6 +502,51 @@ identifiers, strings over 240 characters and labels with counters
 (`Codex · 31% 5h`). Labels with counters are covered by templates instead.
 The settings section and `bb i18n missing` read the same collection in the
 same order.
+
+Collected strings are templated and contain no names or e-mail addresses:
+nothing you named or signed in with can end up in a copied list or a
+GitHub issue. The collection keeps only what is bb's (`src/collector.ts`):
+
+- **Kept as is:** one of bb's English strings as bb writes them, listed in
+  the snapshot of the bb version the dictionaries were checked against
+  (`dict/source/bb-app.jsonl`, which `npm run dict` turns into
+  `src/dictionaries/bb-strings.ts`, without the fragments of
+  `dict/exclude.json`), or with a trailing mark ("Settings:").
+- **Templated:** a label bb builds from a name is stored as its template,
+  and repeats merge with their counts added: "Collapse my-project section"
+  and "Collapse Clients section" are one row, "Collapse {name} section";
+  "Signed in as jane@example.com" is "Signed in as {name}". The shapes are
+  bb's: `NAME_TEMPLATES` and the templates of every language's
+  `patterns.json`. The dictionaries' keys do not count as bb's strings:
+  some were captured with a name in them ("Even with master" is stored as
+  "Even with {name}").
+- **Dropped:** everything else. A thread title, a section, project or
+  branch name, an e-mail address ("Codex jane@example.com"), text in
+  another language and the plugin's own toasts are none of bb's strings.
+  So is what the language translates already.
+
+The window sends only what the collection keeps, a template instead of the
+label it saw (once per name, so the server counts each). It never reads the
+names of [Names you gave](#names-you-gave), nor the composer's project
+button, a machine's or project's row in the settings, a thread title being
+dragged or the rows of a branch picker, nor a hint that repeats a name shown
+inside its element, nor a text that a label of its sidebar row holds as a
+name ("Accent" next to "Collapse Accent section"), so a thread called
+"Release" is not counted as a label. The server checks every string again
+before storing it and checks every row again when the settings section,
+"Copy as JSON", the GitHub issue or `bb i18n missing` reads the collection:
+a row no check would keep never leaves the plugin. What a version before
+0.11.10 collected read names too: on the first load the server keeps only
+its templates, and takes only templates from a window still running such
+a version; bb's own strings come back as the window sees them again.
+
+Limits: a label of a bb newer than the snapshot, or of an older one that is
+no longer in it, is not collected unless it fits a known template (the
+snapshot follows bb's releases, `docs/RELEASE.md`);
+a label whose name makes it word for word one of bb's strings (a machine
+called "release notes" in "Open release notes") is collected as that string
+where bb's markup does not say it holds a name. Neither holds anything that
+is not bb's.
 
 Then:
 

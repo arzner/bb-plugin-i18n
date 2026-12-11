@@ -1,7 +1,7 @@
 /**
  * What the settings section hands on from the untranslated strings it
- * collected: a `core.json` template to paste into a dictionary, and a link
- * that opens a prefilled GitHub issue with the same template.
+ * collected: dictionary entries to fill in, and a link that opens a
+ * prefilled GitHub issue with the same entries.
  *
  * The issue is written in English whatever the interface language: it goes
  * to the repository, where everything but dictionary values is English.
@@ -21,8 +21,10 @@ export const MAX_COLLECTED_PER_LOCALE = 5000;
 export const MAX_ISSUE_URL_LENGTH = 6000;
 
 /**
- * The strings as `dict/<locale>/core.json` entries with an empty translation:
- * the format of the dictionary sources, ready to be filled in and merged.
+ * The strings as dictionary entries with an empty translation: the format of
+ * the dictionary sources, ready to be filled in and merged. A string with a
+ * placeholder ("Collapse {name} section") is a template and goes to
+ * `dict/<locale>/patterns.json`, the rest to `core.json` (`isPattern`).
  */
 export function missingTemplate(locale: Locale, texts: readonly string[]): string {
   return JSON.stringify(
@@ -30,6 +32,11 @@ export function missingTemplate(locale: Locale, texts: readonly string[]): strin
     null,
     2,
   );
+}
+
+/** Whether a collected string is a template, for patterns.json. */
+export function isPattern(text: string): boolean {
+  return /\{[a-z][a-z0-9]*\}/.test(text);
 }
 
 export interface MissingReport {
@@ -56,20 +63,23 @@ function fenceFor(text: string): string {
 /** The issue text with the first `included` strings of the report. */
 export function issueBody(report: MissingReport, included: number): string {
   const { locale } = report;
-  const template = missingTemplate(locale, report.texts.slice(0, included));
-  const fence = fenceFor(template);
+  const texts = report.texts.slice(0, included);
   const left = Math.max(report.total, report.texts.length) - included;
   const lines = [
-    `Strings the plugin collected that the \`${locale}\` dictionary does not translate yet, most frequent first, as a template for \`dict/${locale}/core.json\`.`,
+    `Strings the plugin collected that the \`${locale}\` dictionary does not translate yet, most frequent first.`,
     "",
     `- bb: ${report.bbVersion ?? "unknown"}`,
     `- Plugin: ${report.pluginVersion}`,
     `- Locale: ${locale}`,
-    "",
-    `${fence}json`,
-    template,
-    fence,
   ];
+  const block = (file: string, entries: readonly string[]) => {
+    if (entries.length === 0) return;
+    const template = missingTemplate(locale, entries);
+    const fence = fenceFor(template);
+    lines.push("", `For \`dict/${locale}/${file}\`:`, "", `${fence}json`, template, fence);
+  };
+  block("core.json", texts.filter((text) => !isPattern(text)));
+  block("patterns.json", texts.filter(isPattern));
   if (left > 0) {
     lines.push(
       "",

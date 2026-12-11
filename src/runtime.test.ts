@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { CONTEXT, DICTIONARIES, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import { LOCALES } from "./locale.js";
 import { translateValue } from "./translate.js";
 import { messagesFor, sectionTitle } from "./messages.js";
+
+/** One of bb's strings no language translates: the window collects it. */
+const UNTRANSLATED_BB_STRING = BB_STRINGS.find(
+  (text) =>
+    /^[A-Z][a-z]+ [a-z]+ [a-z]+$/.test(text) &&
+    REGISTRY.every((code) => !Object.hasOwn(DICTIONARIES[code], text) && patternsFor(code).match(text) === null),
+)!;
 
 const PREFERENCE_KEY = "bb-plugin-i18n:language";
 
@@ -535,7 +543,7 @@ describe("collecting switched from the settings section", () => {
 
     // A label the dictionary does not know goes out in the next batch.
     const extra = document.createElement("span");
-    extra.textContent = "Zzyzx Quarble Frobnicator";
+    extra.textContent = UNTRANSLATED_BB_STRING;
     document.body.appendChild(extra);
     await vi.waitFor(() => expect(server.reports).toBe(1), { timeout: 5000 });
 

@@ -56,4 +56,8 @@ bb i18n missing --locale de --limit 50       # most frequent untranslated string
 bb i18n clear --locale de                    # clear a language's collection
 ```
 
+Collected strings are bb's own English strings or templates ("Collapse
+{name} section"): a name the user gave or the account's e-mail address is
+never collected.
+
 `clear` deletes the user's collection: run it only when asked.

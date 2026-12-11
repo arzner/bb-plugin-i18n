@@ -2,9 +2,13 @@ import { createFakePluginHost } from "@get-bb/plugin-sdk/testing";
 import { describe, expect, it, vi } from "vitest";
 
 import plugin from "./server.js";
+import { COLLECTION_FORMAT } from "./src/collector.js";
 import { CONTEXT, DICTIONARIES } from "./src/dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY } from "./src/engine.js";
-import { MAX_COLLECTED_PER_LOCALE } from "./src/missing-report.js";
+import type { Locale } from "./src/locale.js";
+import { issueUrl, MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./src/missing-report.js";
+import { PLUGIN_VERSION, REPOSITORY_URL } from "./src/plugin-info.js";
+import { BB_STRINGS } from "./src/dictionaries/bb-strings.js";
 import { MAX_STRING_LENGTH, translateValue } from "./src/translate.js";
 
 async function load(settings: Record<string, boolean | string> = {}) {
@@ -18,9 +22,9 @@ type Row = { locale: string; text: string; count: number };
 describe("collection of untranslated strings", () => {
   it("writes nothing while collecting is off", async () => {
     const { harness } = await load();
-    const result = await harness.behavior.callRpc("reportMissing", {
+    const result = await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["Merge base"],
+      strings: ["Case-sensitive search"],
     });
     expect(result).toEqual({ accepted: 0, collecting: false });
 
@@ -30,13 +34,13 @@ describe("collection of untranslated strings", () => {
 
   it("accumulates strings and counts repeats", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", {
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["Merge base", "Worktree", "Merge base"],
+      strings: ["Case-sensitive search", "Branch-name filter", "Case-sensitive search"],
     });
-    await harness.behavior.callRpc("reportMissing", {
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["Merge base"],
+      strings: ["Case-sensitive search"],
     });
 
     const { rows } = (await harness.behavior.callRpc("listMissing", {
@@ -45,20 +49,20 @@ describe("collection of untranslated strings", () => {
     })) as { rows: Row[] };
 
     expect(rows.map((row) => [row.text, row.count])).toEqual([
-      ["Merge base", 3],
-      ["Worktree", 1],
+      ["Case-sensitive search", 3],
+      ["Branch-name filter", 1],
     ]);
   });
 
   it("keeps languages apart", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", {
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["Worktree"],
+      strings: ["Branch-name filter"],
     });
-    await harness.behavior.callRpc("reportMissing", {
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "de",
-      strings: ["Worktree", "Merge base"],
+      strings: ["Branch-name filter", "Case-sensitive search"],
     });
 
     const ru = (await harness.behavior.callRpc("listMissing", {
@@ -73,30 +77,33 @@ describe("collection of untranslated strings", () => {
       limit: 10,
     })) as { rows: Row[] };
 
-    expect(ru.rows.map((row) => row.text)).toEqual(["Worktree"]);
-    expect(de.rows.map((row) => row.text).sort()).toEqual(["Merge base", "Worktree"]);
+    expect(ru.rows.map((row) => row.text)).toEqual(["Branch-name filter"]);
+    expect(de.rows.map((row) => row.text).sort()).toEqual(["Branch-name filter", "Case-sensitive search"]);
     expect(all.rows).toHaveLength(3);
     expect(all.rows.every((row) => row.count === 1)).toBe(true);
   });
 
   it("collapses whitespace and drops empty and too long strings", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", {
+    // The longest of bb's strings no language translates.
+    const longest = BB_STRINGS.reduce((long, text) => (text.length > long.length ? text : long));
+    expect(longest.length).toBeLessThanOrEqual(MAX_STRING_LENGTH);
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["  Merge   base ", "   ", "x".repeat(MAX_STRING_LENGTH + 1), "y".repeat(MAX_STRING_LENGTH)],
+      strings: ["  Case-sensitive   search ", "   ", `${longest} ${longest}`, longest],
     });
 
     const { rows } = (await harness.behavior.callRpc("listMissing", {
       limit: 10,
     })) as { rows: Row[] };
     // The same ceiling as the frontend's filter.
-    expect(rows.map((row) => row.text).sort()).toEqual(["Merge base", "y".repeat(MAX_STRING_LENGTH)]);
+    expect(rows.map((row) => row.text).sort()).toEqual(["Case-sensitive search", longest].sort());
   });
 
   it("says how many strings there are beyond the limit", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["A b", "C d", "E f"] });
-    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["G h"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Accent", "Checkbox", "Apostrophe"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Backspace"] });
     expect(await harness.behavior.callRpc("listMissing", { locale: "ru", limit: 2 })).toMatchObject({ total: 3 });
     expect(await harness.behavior.callRpc("listMissing", { limit: 1 })).toMatchObject({ total: 4 });
   });
@@ -116,7 +123,7 @@ describe("collection of untranslated strings", () => {
     const { harness } = await load();
     expect(await harness.behavior.callRpc("setCollecting", { collecting: true })).toEqual({ saved: true });
     expect(await harness.behavior.callRpc("status", null)).toMatchObject({ collecting: true });
-    expect(await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Merge base"] })).toEqual({
+    expect(await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Case-sensitive search"] })).toEqual({
       accepted: 1,
       collecting: true,
     });
@@ -126,8 +133,8 @@ describe("collection of untranslated strings", () => {
 
   it("clears one language or everything", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
-    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["Worktree"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Branch-name filter"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Branch-name filter"] });
 
     expect(await harness.behavior.callRpc("clearMissing", { locale: "de" })).toEqual({
       removed: 1,
@@ -146,7 +153,7 @@ describe("collection of untranslated strings", () => {
   it("refuses a batch over the limit at the schema boundary", async () => {
     const { harness } = await load({ collectMissing: true });
     await expect(
-      harness.behavior.callRpc("reportMissing", {
+      harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
         locale: "ru",
         strings: Array.from({ length: 201 }, (_, index) => `s${index}`),
       }),
@@ -156,8 +163,223 @@ describe("collection of untranslated strings", () => {
   it("refuses a malformed locale", async () => {
     const { harness } = await load({ collectMissing: true });
     await expect(
-      harness.behavior.callRpc("reportMissing", { locale: "../ru", strings: ["x"] }),
+      harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "../ru", strings: ["x"] }),
     ).rejects.toThrow();
+  });
+});
+
+describe("privacy of the collection", () => {
+  /** Synthetic user content of a bb: no part of it may reach an export. */
+  const SECTION = "terraform-provider-netbird";
+  const EMAIL = "jane.doe@example.com";
+  const USER = "jdoe-dev";
+  const SECRETS = [SECTION, EMAIL, "jane", "Jane", USER, "Windrush", "merlin", "Rue North", "Coordinator", "Acme"];
+  const leaks = (text: string) => SECRETS.filter((secret) => text.includes(secret));
+
+  /** Every way the collection leaves the plugin, as text. */
+  async function exports(harness: Awaited<ReturnType<typeof load>>["harness"], locale: string) {
+    const { rows, total } = (await harness.behavior.callRpc("listMissing", {
+      locale,
+      limit: MAX_COLLECTED_PER_LOCALE,
+    })) as { rows: Row[]; total: number };
+    const texts = rows.map((row) => row.text);
+    const report = issueUrl(REPOSITORY_URL, {
+      locale: locale as Locale,
+      texts,
+      total,
+      bbVersion: "0.51.0",
+      pluginVersion: PLUGIN_VERSION,
+    });
+    return {
+      texts,
+      outputs: [
+        missingTemplate(locale as Locale, texts),
+        decodeURIComponent(report.url),
+        (await harness.behavior.runCli(["missing", "--locale", locale, "--limit", "500"])).stdout ?? "",
+        (await harness.behavior.runCli(["missing", "--json", "--limit", "500"])).stdout ?? "",
+      ],
+    };
+  }
+
+  /** Labels bb builds from a name, and the template each is stored as. */
+  const TEMPLATED: [string, string][] = [
+    [`Collapse ${SECTION} section`, "Collapse {name} section"],
+    ["Collapse Acme Clients section", "Collapse {name} section"],
+    [`Expand ${SECTION} section`, "Expand {name} section"],
+    [`New thread in ${SECTION} section`, "New thread in {name} section"],
+    [`Collapse Coordinator: ${SECTION} threads`, "Collapse {name} threads"],
+    [`Signed in as ${EMAIL}`, "Signed in as {name}"],
+    [`${USER}'s GitHub avatar`, "{name}'s GitHub avatar"],
+    ["Open Client Windrush", "Open {name}"],
+  ];
+  /** Names, titles, addresses: nothing of bb's. */
+  const DROPPED = [
+    `Coordinator: ${SECTION}`,
+    `Codex ${EMAIL}`,
+    EMAIL,
+    'Codex "Rue North"@localhost',
+    "Project Windrush",
+    "Mention merlin in a review",
+    "Mention Jane in a review",
+    "Sprache der Oberfläche: Deutsch",
+  ];
+
+  it.each(REGISTRY)("hands no name, title or e-mail address to any export, %s", async (locale) => {
+    const { harness } = await load({ collectMissing: true });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
+      locale,
+      strings: [...TEMPLATED.map(([raw]) => raw), ...DROPPED, "Case-sensitive search"],
+    });
+
+    const { texts, outputs } = await exports(harness, locale);
+    for (const output of outputs) expect(leaks(output)).toEqual([]);
+    // A template the language has translates its labels: they are not missing.
+    const expected = TEMPLATED.filter(([raw]) => patternsFor(locale).match(raw) === null).map(([, text]) => text);
+    expect(texts.sort()).toEqual([...new Set([...expected, "Case-sensitive search"])].sort());
+    const { rows } = (await harness.behavior.callRpc("listMissing", { locale, limit: 50 })) as { rows: Row[] };
+    // Two sections' "Collapse … section" are one template, counted twice.
+    expect(rows.find((row) => row.text === "Collapse {name} section")?.count).toBe(2);
+  });
+
+  it("keeps only the templates of an older version, once, and of its windows", async () => {
+    const host = createFakePluginHost({ pluginId: "i18n", settings: { collectMissing: true } });
+    const db = host.bb.storage.database();
+    db.exec(`CREATE TABLE IF NOT EXISTS missing_strings (
+       locale TEXT NOT NULL, text TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1,
+       first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL, PRIMARY KEY (locale, text))`);
+    const insert = db.prepare(`INSERT INTO missing_strings VALUES ('de', ?, 3, '2026-01-01T00:00:00.000Z', '2026-01-02T00:00:00.000Z')`);
+    // 0.11.7 read every label: a machine called "release notes", threads
+    // called "Accent" and "Accent!", a section; and bb's own label.
+    insert.run("Open release notes");
+    insert.run("Accent");
+    insert.run("Accent!");
+    insert.run("Collapse Acme section");
+    insert.run("Case-sensitive search");
+    await plugin(host.bb);
+    const texts = async () =>
+      (((await host.harness.behavior.callRpc("listMissing", { locale: "de", limit: 10 })) as { rows: Row[] }).rows).map(
+        (row) => `${row.text} ${row.count}`,
+      );
+    expect(await texts()).toEqual(["Collapse {name} section 3"]);
+    expect(db.prepare(`SELECT value FROM state WHERE key = 'collectionFormat'`).get()).toEqual({ value: COLLECTION_FORMAT });
+
+    // A window still on the older version: its templates only.
+    await host.harness.behavior.callRpc("reportMissing", {
+      locale: "de",
+      strings: ["Accent", "Open release notes", "Collapse Beta section"],
+    });
+    expect(await texts()).toEqual(["Collapse {name} section 4"]);
+    // A window of this version skips names: bb's strings count again.
+    await host.harness.behavior.callRpc("reportMissing", {
+      format: COLLECTION_FORMAT,
+      locale: "de",
+      strings: ["Open release notes", "Case-sensitive search"],
+    });
+    expect((await texts()).sort()).toEqual(["Case-sensitive search 1", "Collapse {name} section 4", "Open release notes 1"]);
+  });
+
+  it("collects for the languages it translates only", async () => {
+    const { harness } = await load({ collectMissing: true });
+    expect(await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "qa", strings: ["Accent"] })).toEqual({
+      accepted: 0,
+      collecting: true,
+    });
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({ missingCount: 0 });
+  });
+
+  it("counts what it hands out after every write, as `stats` does", async () => {
+    const { bb, harness } = await load({ collectMissing: true });
+    const count = async () => {
+      const status = (await harness.behavior.callRpc("status", null)) as { missingCount: number };
+      const stats = JSON.parse((await harness.behavior.runCli(["stats", "--json"])).stdout ?? "") as {
+        missingCount: number;
+      };
+      expect(status.missingCount).toBe(stats.missingCount);
+      return status.missingCount;
+    };
+    expect(await count()).toBe(0);
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Accent", `Collapse ${SECTION} section`] });
+    expect(await count()).toBe(2);
+    // A row with a broken date, mended by the next report of its string.
+    bb.storage.database().prepare(`UPDATE missing_strings SET last_seen_at = 'never' WHERE text = 'Accent'`).run();
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Checkbox"] });
+    expect(await count()).toBe(2);
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Accent"] });
+    expect(await count()).toBe(3);
+    await harness.behavior.runCli(["clear", "--locale", "de"]);
+    expect(await count()).toBe(0);
+  });
+
+  it("cleans what an older version stored, before anything reads it", async () => {
+    const host = createFakePluginHost({ pluginId: "i18n", settings: { collectMissing: true } });
+    // The table as 0.11.7 left it: names, an address, a German status line.
+    const db = host.bb.storage.database();
+    db.exec(`CREATE TABLE IF NOT EXISTS missing_strings (
+       locale TEXT NOT NULL, text TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1,
+       first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL, PRIMARY KEY (locale, text))`);
+    const insert = db.prepare(`INSERT INTO missing_strings VALUES (?, ?, ?, ?, ?)`);
+    insert.run("de", `Collapse ${SECTION} section`, 3, "2026-01-02T00:00:00.000Z", "2026-01-05T00:00:00.000Z");
+    insert.run("de", "Collapse Acme section", 2, "2026-01-01T00:00:00.000Z", "2026-01-03T00:00:00.000Z");
+    insert.run("de", `Codex ${EMAIL}`, 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    insert.run("de", "Sprache der Oberfläche: Deutsch", 4, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    insert.run("de", "Case-sensitive search", 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    // bb's strings in rows the server did not write as they are.
+    insert.run("de", "Checkbox", EMAIL, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    insert.run("de", "Accent", 1, EMAIL, "2026-01-01T00:00:00.000Z");
+    insert.run(EMAIL, "Apostrophe", 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    insert.run("qa", "Backspace", 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
+    insert.run("de", "Branch-name filter", 1, "2026-99-99T88:77:66.000Z", "2026-01-01T00:00:00.000Z");
+    await plugin(host.bb);
+
+    const { rows } = (await host.harness.behavior.callRpc("listMissing", { locale: "de", limit: 10 })) as {
+      rows: (Row & { firstSeenAt: string; lastSeenAt: string })[];
+    };
+    expect(rows).toEqual([
+      {
+        locale: "de",
+        text: "Collapse {name} section",
+        count: 5,
+        firstSeenAt: "2026-01-01T00:00:00.000Z",
+        lastSeenAt: "2026-01-05T00:00:00.000Z",
+      },
+    ]);
+    // The table itself was cleaned, not only what is read from it: a string
+    // stored as it is by an older version may be a name, and went too.
+    const stored = db.prepare(`SELECT text, count FROM missing_strings ORDER BY text`).all();
+    expect(JSON.stringify(db.prepare(`SELECT * FROM missing_strings`).all())).not.toContain("jane");
+    expect(stored).toEqual([{ text: "Collapse {name} section", count: 5 }]);
+  });
+
+  it("hands out nothing the table holds that is not bb's, even when cleaning failed", async () => {
+    const { bb, harness } = await load({ collectMissing: true });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Case-sensitive search"] });
+    // Rows the sweep never saw: written behind the plugin's back.
+    const insert = bb.storage
+      .database()
+      .prepare(`INSERT INTO missing_strings VALUES (?, ?, ?, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`);
+    insert.run("de", `Codex ${EMAIL}`, 9);
+    insert.run("de", `Collapse ${SECTION} section`, 9);
+    insert.run("ru", "Project Windrush", 9);
+    // bb's strings, under what is no language code, or seen at no time.
+    insert.run(EMAIL, "Case-sensitive search", 9);
+    bb.storage
+      .database()
+      .prepare(`INSERT INTO missing_strings VALUES ('de', 'Accent', 9, ?, ?)`)
+      .run(EMAIL, "2026-01-01T00:00:00.000Z");
+    // SQLite takes text in an INTEGER column too.
+    insert.run("de", "Checkbox", EMAIL);
+
+    for (const locale of ["de", "ru"]) {
+      const { outputs } = await exports(harness, locale);
+      for (const output of outputs) expect(leaks(output)).toEqual([]);
+    }
+    expect(await harness.behavior.callRpc("listMissing", { locale: "de", limit: 10 })).toMatchObject({
+      rows: [{ text: "Case-sensitive search", count: 1 }],
+      total: 1,
+    });
+    expect(await harness.behavior.callRpc("status", null)).toMatchObject({ missingCount: 1 });
+    const stats = await harness.behavior.runCli(["stats", "--json"]);
+    expect(JSON.parse(stats.stdout ?? "")).toMatchObject({ missingCount: 1 });
   });
 });
 
@@ -172,39 +394,39 @@ describe("bb i18n", () => {
 
   it("prints collected strings by frequency", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", {
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
-      strings: ["Worktree", "Merge base", "Merge base"],
+      strings: ["Branch-name filter", "Case-sensitive search", "Case-sensitive search"],
     });
 
     const result = await harness.behavior.runCli(["missing", "--limit", "1"]);
     expect(result.exitCode).toBe(0);
-    expect(result.stdout).toContain("Merge base");
-    expect(result.stdout).not.toContain("Worktree");
+    expect(result.stdout).toContain("Case-sensitive search");
+    expect(result.stdout).not.toContain("Branch-name filter");
   });
 
   it("filters by language", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
-    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["Merge base"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Branch-name filter"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Case-sensitive search"] });
 
     const result = await harness.behavior.runCli(["missing", "--locale", "de"]);
-    expect(result.stdout).toContain("Merge base");
-    expect(result.stdout).not.toContain("Worktree");
+    expect(result.stdout).toContain("Case-sensitive search");
+    expect(result.stdout).not.toContain("Branch-name filter");
   });
 
   it("prints JSON on request", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Branch-name filter"] });
     const result = await harness.behavior.runCli(["missing", "--json"]);
     expect(JSON.parse(result.stdout ?? "")).toMatchObject({
-      rows: [{ locale: "ru", text: "Worktree", count: 1 }],
+      rows: [{ locale: "ru", text: "Branch-name filter", count: 1 }],
     });
   });
 
   it("clears the collection", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Branch-name filter"] });
     const result = await harness.behavior.runCli(["clear"]);
     expect(result.stdout).toContain("removed: 1");
   });
@@ -376,8 +598,8 @@ describe("bb i18n translate", () => {
 
   it("leaves -- to translate: clear after -- still reads its options", async () => {
     const { harness } = await load({ collectMissing: true });
-    await harness.behavior.callRpc("reportMissing", { locale: "ru", strings: ["Worktree"] });
-    await harness.behavior.callRpc("reportMissing", { locale: "de", strings: ["Worktree"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "ru", strings: ["Branch-name filter"] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Branch-name filter"] });
     const result = await harness.behavior.runCli(["clear", "--", "--locale", "ru"]);
     expect(result.stdout).toContain("removed: 1");
   });
