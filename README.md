@@ -271,37 +271,41 @@ up to eight levels above the label, bb names the plugin outright:
   plugin (the pressed or selected tab of a toolbar or tab list; a pressed
   filter elsewhere is no tab);
 
-or, failing that, in the nearest item that also shows
+or where bb writes the name in a place of its own that says nothing else
+about the plugin, the element holding the name and nothing else (bb 0.52):
 
-- the plugin's description (16 characters or more): a marketplace card, the
-  heading of the plugin's page;
-- within six levels only, the plugin's id as a text of its own: the row of
-  bb's install dialog, which shows the name next to the catalog entry's id;
-- within six levels only, one of bb's captions that stand next to nothing
-  but a plugin's name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`): the
-  titles of the notices about an install or an update ("Installing
-  plugin…", "Plugin installed", "Plugin updated", …), also in the
-  notification center, and the title of the banner over the plugins that
-  are not running ("1 plugin isn’t running", "2 plugins aren’t running");
+- the install dialog: in a dialog, the name right before the catalog
+  entry's id, and that id too where it reads the same as the name;
+- a notice about an install or an update: the description of a toast whose
+  title is one of bb's captions that stand next to nothing but a plugin's
+  name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`: "Installing plugin…",
+  "Plugin installed", "Plugin updated", …), and the same notice in the
+  notification center, right after that title;
+- the banner over the plugins that are not running: the name in a row
+  whose button is labelled "View details for <name>", under the banner's
+  title ("1 plugin isn’t running", "2 plugins aren’t running");
 
-as long as that item does not show the name a second time: a heading over a
-grid of cards is not a card. Text inside another item of a list (`li`,
-`role="listitem"`) belongs to that item and is not read: the next notice in
-the notification center or the stack of toasts, the next row of the banner.
-So a notice about one plugin never keeps the name in its neighbor English,
-and two plugins of the same name in the banner both keep theirs.
+or, failing that, in the nearest item that also shows the plugin's
+description (16 characters or more): a marketplace card, the heading of the
+plugin's page; as long as that item does not show the name a second time: a
+heading over a grid of cards is not a card.
 
 The install dialog, the notices and the banner name the plugin with no
 link, row id, description or page around it: a notice is a title and the
 bare name, the banner lists names with a fixed condition and a "View
-details" button that is no link. A caption does not say which plugin it is
-about, so it counts for any discovered name, and the short distance keeps
-it from reaching a label of bb's outside the notice or the banner. The
-captions are bb's English strings; a test checks those without a number
-against the strings of the current bb version, so a renamed caption shows
-up at the next release. The banner's title for several plugins ("{n} plugins aren’t
-running") is a template, which the snapshot does not hold; it is checked by
-hand against bb's bundle.
+details" button that is no link. So the rule reads bb's markup of exactly
+these places (the toast's `app-toast-title` and `app-toast-description`,
+the `notification-row`, the dialog role, the button's label), and a
+caption or an id anywhere else says nothing about a name: a notice about one
+plugin keeps no name English in the notice next to it, a label next to the
+banner is translated, and two plugins of the same name in the banner both
+keep theirs. Should bb change one of these places, the name there is
+translated until the rule follows; `docs/RELEASE.md` says what to check at
+a release. The captions are bb's English strings; a test checks those
+without a number against the strings of the current bb version, so a
+renamed caption shows up at the next release. The banner's title for
+several plugins ("{n} plugins aren’t running") is a template, which the
+snapshot does not hold; it is checked by hand against bb's bundle.
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
@@ -1177,15 +1181,13 @@ section.
   the title of a catalog category (`/plugins?shelf=…`) stays English.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
-  bb shows it without a link, a description, the plugin's id, its page or
-  one of bb's plugin captions around it, the name is translated. A caption
-  says that a name is a plugin's, not whose: a plugin of bb's own that
-  shares its name with a third-party plugin keeps the English name in the
-  notices about its install or update too. A plugin whose name is exactly
-  its id ("offline" with the id `offline`) is translated in the install
-  dialog: the id next to the name reads as the name a second time, and
-  taking it for the id would let any two equal labels side by side keep
-  each other English.
+  bb shows it without a link, a description or its page, and outside the
+  install dialog, bb's notices about an install or an update and the
+  banner of plugins that are not running, the name is translated. A
+  caption says that a name is a plugin's, not whose: a plugin of bb's own
+  that shares its name with a third-party plugin keeps the English name in
+  those notices and that banner too. These three places are read as bb
+  0.52 builds them.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

@@ -10,15 +10,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   languages say so. It already stayed English on its card, in the settings
   sidebar and on its page; now also in bb's install dialog, the notice
   after an install and the banner of plugins that are not running.
-- Third-party plugin names stay English in those places too, through the
-  same rules as on cards and plugin pages: the row of the install dialog
-  shows the catalog entry's id next to the name, and bb's notices about an
-  install or an update and the banner of plugins that are not running have
+- Third-party plugin names stay English in those places too: in the
+  install dialog the name right before the catalog entry's id, in bb's
+  notices about an install or an update the name under one of bb's
   captions that only ever stand next to a plugin's name ("Plugin
-  installed", "1 plugin isn’t running", …). A caption counts within six
-  levels of the name and only in the name's own item: the next notice in
-  the notification center or the next row of the banner lends nothing.
-  The same word elsewhere is translated as before.
+  installed", "Updating plugin…", …), in a toast and in the notification
+  center, and in the banner of plugins that are not running the name its
+  row's button is labelled with ("View details for …"). Only these places
+  count: the same word elsewhere, also in the next notice or beside the
+  banner, is translated as before.
 - `bb i18n translate` lists the install dialog and notices among the places
   where a plugin name stays English.
 - Removed the translations of the collect switch's old description, which

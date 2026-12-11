@@ -9,12 +9,13 @@
  * - This plugin's own name, "Interface Language", has no entry in any
  *   language, so it stays English in all of them without any rule.
  * - A third-party name that a language does translate stays English there
- *   too, through the plugin-name rules (plugin-names.ts), and is translated
- *   in the same kind of place when the place is not about a plugin.
+ *   too, through the plugin-name rules (plugin-names.ts and the translator's
+ *   `showsPlugin`), and is translated in the same kind of place when the
+ *   place is not about a plugin.
  *
  * The markup follows bb 0.52's components (ToolsView, PluginInstallJobsHost,
- * the app toast, NotificationCenterPanel): the same nesting, without the
- * classes.
+ * the app toast, NotificationCenterPanel): the same nesting, test ids and
+ * labels, without the classes.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -362,33 +363,91 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
     expect(subject()).toBe(translated);
   });
 
-  it("counts a caption only close to the label", () => {
-    const nested = (wrappers: number) => ({
-      path: "/plugins",
-      markup:
-        `<section><div>Plugin installed</div>${"<div>".repeat(wrappers)}` +
-        `<span id="subject">${escape(name)}</span>${"</div>".repeat(wrappers)}</section>`,
-    });
-    // The caption five levels above the name's element: still close.
-    start(locale, nested(4), discovered);
-    expect(subject()).toBe(name);
-    translator!.stop();
-    // Six levels above: too far, the name is a label again.
-    start(locale, nested(5), discovered);
-    expect(subject()).toBe(translated);
+  it("is translated next to a caption or the plugin's id outside bb's notices, dialog and banner", () => {
+    for (const markup of [
+      `<section><div>Plugin installed</div><span id="subject">${escape(name)}</span></section>`,
+      `<section><span>${plugin.id}</span><span id="subject">${escape(name)}</span></section>`,
+      `<div><span id="subject">${escape(name)}</span><span>${plugin.id}</span></div>`,
+      `<ul><li><p id="subject">${escape(name)}</p><button type="button" aria-label="View details for ${escape(name)}">View details</button></li></ul>`,
+      `<section><h2>Request failed</h2><ul><li><p id="subject">${escape(name)}</p>` +
+        `<button type="button" aria-label="View details for ${escape(name)}">View details</button></li></ul></section>`,
+    ]) {
+      start(locale, { path: "/plugins", markup }, discovered);
+      expect(subject(), markup).toBe(translated);
+      translator!.stop();
+    }
   });
 
-  it("counts the plugin's id only close to the label", () => {
-    const nested = (wrappers: number) => ({
-      path: "/plugins",
-      markup:
-        `<section><span>${plugin.id}</span>${"<div>".repeat(wrappers)}` +
-        `<span id="subject">${escape(name)}</span>${"</div>".repeat(wrappers)}</section>`,
-    });
-    start(locale, nested(4), discovered);
+  it("is translated outside the rows of a banner that names a plugin of the same name", () => {
+    const banner = notRunning([plugin]);
+    start(
+      locale,
+      {
+        path: banner.path,
+        markup:
+          `<div>${banner.markup}<button type="button" id="retry">${escape(name)}</button>` +
+          `<div role="tablist"><button type="button" role="tab" aria-selected="false" id="tab">${escape(name)}</button></div></div>`,
+      },
+      discovered,
+    );
     expect(subject()).toBe(name);
+    expect(document.getElementById("retry")?.textContent).toBe(translated);
+    expect(document.getElementById("tab")?.textContent).toBe(translated);
+  });
+
+  it("keeps a plugin named like the banner's button English in the banner, and the button translated", () => {
+    const button = "View details";
+    const translatedButton = translate(button);
+    expect(translatedButton).not.toBeNull();
+    const named: Plugin = { name: button, id: "view-details", description: "Shows the details of every thread you open." };
+    const names: PluginNameEntry[] = [
+      ...discovered,
+      { name: button, ids: [named.id], descriptions: [named.description] },
+    ];
+    start(locale, notRunning([named, plugin]), names);
+    expect(subject()).toBe(button);
+    expect([...document.querySelectorAll("li button")].map((element) => element.textContent)).toEqual([
+      translatedButton,
+      translatedButton,
+    ]);
     translator!.stop();
-    start(locale, nested(5), discovered);
+    // A broken plugin of another name: only "View details" is discovered.
+    start(locale, notRunning([plugin]), names.slice(1));
+    expect(document.querySelector("li button")?.textContent).toBe(translatedButton);
+  });
+
+  it("stays English over a list that shows the plugin's description", () => {
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup: `<article><h2 id="subject">${escape(name)}</h2><ul><li>${escape(plugin.description)}</li></ul></article>`,
+      },
+      discovered,
+    );
+    expect(subject()).toBe(name);
+  });
+
+  it("stays English twice in an install dialog when the plugin's id reads as its name", () => {
+    const named: Plugin = { ...plugin, id: name };
+    start(locale, installDialog(named), [{ name, ids: [name, `${COMMUNITY}/${name}`], descriptions: [] }]);
+    expect(subject()).toBe(name);
+    expect(document.querySelector("#subject + span")?.textContent).toBe(name);
+  });
+
+  it("is translated in a toast that holds more than one title", () => {
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup: toaster(
+          `<li data-sonner-toast=""><div><div data-testid="app-toast-title">Plugin installed</div>` +
+            `<div data-testid="app-toast-title">Request failed</div>` +
+            `<div><div data-testid="app-toast-description" id="subject">${escape(name)}</div></div></div></li>`,
+        ),
+      },
+      discovered,
+    );
     expect(subject()).toBe(translated);
   });
 

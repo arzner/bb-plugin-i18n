@@ -189,24 +189,24 @@ const SETTINGS_SECTION = "section[data-settings-anchor]";
  * plugin's page five; two more allow for a wrapper bb may add.
  */
 const PLUGIN_ITEM_DEPTH = 8;
-/**
- * How close to a label the plugin's id or a caption (`PLUGIN_CAPTIONS`)
- * counts, the label's element included: an id is short, and a caption does
- * not say which plugin it is about. bb's install dialog holds the id one
- * level above the name, its notices the caption three, the banner of plugins
- * that are not running four; one more allows for a wrapper bb may add.
- */
-const PLUGIN_NEAR_DEPTH = 6;
 /** At most this many texts are read around one plugin name, nearest first. */
 const PLUGIN_ITEM_TEXTS = 500;
 /**
- * An item of a list. Around a plugin name, a text inside another item of a
- * list belongs to that item: the next notice in the notification center or
- * the toast stack, the next row of the banner of plugins that are not
- * running. It neither shows the name a second time nor lends its
- * description, id or caption.
+ * bb 0.52's places that show a plugin's name with nothing around it that
+ * says whose it is but a caption of bb's (`PLUGIN_CAPTIONS`) or the
+ * plugin's id: a toast's title and description, a row of the notification
+ * center, a dialog (the install dialog), the button of a row of the banner
+ * of plugins that are not running (`VIEW_DETAILS_FOR` and the name).
  */
-const LIST_ITEM = 'li,[role="listitem"]';
+const TOAST_TITLE = '[data-testid="app-toast-title"]';
+const TOAST_DESCRIPTION = '[data-testid="app-toast-description"]';
+const NOTIFICATION_ROW = '[data-testid="notification-row"]';
+const DIALOG = '[role="dialog"],[role="alertdialog"]';
+const VIEW_DETAILS_FOR = "View details for ";
+/** A toast's title is three levels above its description; one more allows for a wrapper bb may add. */
+const TOAST_TITLE_DEPTH = 4;
+/** Longer than a plugin's name or a caption: the element holds more than that. */
+const SLOT_TEXT_LENGTH = 200;
 
 /**
  * The HTML `translate` attribute (https://html.spec.whatwg.org/#attr-translate):
@@ -242,16 +242,6 @@ function marksShown(element: Element): boolean {
 
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
-
-/** Whether `node` is an item of a list (`LIST_ITEM`) that does not hold `label`. */
-function otherItem(node: Node | null, label: Node): boolean {
-  return (
-    node !== null &&
-    node.nodeType === Node.ELEMENT_NODE &&
-    (node as Element).matches(LIST_ITEM) &&
-    !node.contains(label)
-  );
-}
 
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
@@ -870,18 +860,16 @@ export class Translator {
    *   the current page (`aria-current="page"`, the breadcrumb) or the
    *   pressed or selected tab of a toolbar (the right panel's tab).
    *
-   * Without one, nearest first, it looks for a text of its own, read as
-   * bb's English, in the smallest element around the label that has one:
+   * A text label is also the plugin's name where bb writes one with nothing
+   * around it that says whose it is (`inPluginSlot`): its install dialog,
+   * its notices about an install or an update, the banner of plugins that
+   * are not running.
    *
-   * - the plugin's description: the plugin's card or header;
-   * - within `PLUGIN_NEAR_DEPTH` levels only, the plugin's id (the row of
-   *   bb's install dialog) or one of bb's captions that only ever stand
-   *   next to a plugin's name (`PLUGIN_CAPTIONS`: a notice about an install
-   *   or an update, the banner of plugins that are not running).
-   *
-   * That element must not read the name a second time, or it holds more
-   * than one item (a heading over a grid of cards). Text in another item of
-   * a list (`LIST_ITEM`) is that item's and is not read at all.
+   * Otherwise, nearest first, it looks for the plugin's description as a
+   * text of its own, read as bb's English, in the smallest element around
+   * the label that has one: the plugin's card or header. That element must
+   * not read the name a second time, or it holds more than one item (a
+   * heading over a grid of cards).
    *
    * The DOM is read only for a key that is a discovered name.
    */
@@ -897,27 +885,25 @@ export class Translator {
       chain.push(current);
     }
     if (chain.some((current) => this.namesPlugin(current, plugin))) return true;
+    if (self !== element && this.inPluginSlot(key, element, plugin)) return true;
+    if (plugin.descriptions.size === 0) return false;
 
     let budget = PLUGIN_ITEM_TEXTS;
     let inner: Node = self;
-    for (const [level, current] of chain.entries()) {
-      // Further up only a description counts.
-      if (level >= PLUGIN_NEAR_DEPTH && plugin.descriptions.size === 0) return false;
+    for (const current of chain) {
       // The element of a hint is the label itself: its text may read the
       // same and is not a second item.
       if (current !== self) {
         let described = false;
-        let near = false;
         for (const child of current.childNodes) {
-          if (child === inner || otherItem(child, self)) continue;
-          const read = this.readItem(child, self, key, plugin, budget);
-          if (read.sameName) return false;
-          described ||= read.described;
-          near ||= read.near;
+          if (child === inner) continue;
+          const read = this.readItem(child, key, plugin, budget);
+          if (read.found === "same-name") return false;
+          if (read.found === "description") described = true;
           budget = read.budget;
           if (budget <= 0) break;
         }
-        if (described || (near && level < PLUGIN_NEAR_DEPTH)) return true;
+        if (described) return true;
         if (budget <= 0) return false;
       }
       inner = current;
@@ -941,37 +927,101 @@ export class Translator {
   }
 
   /**
+   * Whether `element`, which reads `key` and nothing else, is where bb 0.52
+   * writes a plugin's name with nothing around it that says whose it is but
+   * a caption of bb's (`PLUGIN_CAPTIONS`) or the plugin's id:
+   *
+   * - the description of a toast whose one title is a caption: a notice
+   *   about an install or an update;
+   * - a row of the notification center, right after its title, a caption;
+   * - in a dialog, the name right before the plugin's id (the install
+   *   dialog), or that id itself where it reads the same as the name;
+   * - outside a button, in a row of a list whose button is labelled "View
+   *   details for <name>" under a heading that is a caption: the banner of
+   *   plugins that are not running.
+   *
+   * Each place is matched as bb builds it, everything read as bb's English;
+   * should bb change one, the name there is translated until the place is
+   * matched anew. Nothing else around the name counts: a caption or an id
+   * elsewhere on the page says nothing about it.
+   */
+  private inPluginSlot(key: string, element: Element, plugin: PluginIdentity): boolean {
+    if (this.englishTextOf(element) !== key) return false;
+
+    const description = element.closest(TOAST_DESCRIPTION);
+    if (description !== null) {
+      let current = description.parentElement;
+      for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
+        const titles = current.querySelectorAll(TOAST_TITLE);
+        if (titles.length > 0) return titles.length === 1 && isPluginCaption(this.englishTextOf(titles[0]!));
+        current = current.parentElement;
+      }
+      return false;
+    }
+
+    if (element.closest(NOTIFICATION_ROW) !== null) {
+      const title = element.previousElementSibling;
+      return title !== null && isPluginCaption(this.englishTextOf(title));
+    }
+
+    if (element.closest(DIALOG) !== null) {
+      const next = element.nextElementSibling;
+      if (next !== null && plugin.ids.has(this.englishTextOf(next))) return true;
+      const previous = element.previousElementSibling;
+      return plugin.ids.has(key) && previous !== null && this.englishTextOf(previous) === key;
+    }
+
+    if (element.closest("button") !== null) return false;
+    const item = element.closest("li");
+    if (item === null) return false;
+    const label = `${VIEW_DETAILS_FOR}${key}`;
+    const button = [...item.querySelectorAll("button")].some(
+      (candidate) => normalizeKey(this.originalAttribute(candidate, "aria-label") ?? "") === label,
+    );
+    if (!button) return false;
+    const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
+    return heading != null && isPluginCaption(this.englishTextOf(heading));
+  }
+
+  /**
+   * The text of `element` as bb wrote it, normalized: our translations
+   * inside read as their originals. Empty for text longer than a name.
+   */
+  private englishTextOf(element: Element): string {
+    let text = "";
+    const walker = bbTextWalker(element);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      text += this.englishOf(current as Text);
+      if (text.length > SLOT_TEXT_LENGTH) return "";
+    }
+    return normalizeKey(text);
+  }
+
+  /**
    * Reads the texts of `node` (itself, or the text nodes inside) as bb's
-   * English, at most `budget` of them, leaving out those in another item of
-   * a list than the one of `label`: `sameName` when one reads `key` (another
-   * item; reading stops there), `described` when one is the plugin's
-   * description, `near` when one is the plugin's id or a caption of bb's
-   * that stands next to plugin names; `budget` is what is left.
+   * English, at most `budget` of them: `found` is "same-name" when one reads
+   * `key` (another item), otherwise "description" when one is the plugin's
+   * description; `budget` is what is left.
    */
   private readItem(
     node: Node,
-    label: Node,
     key: string,
     plugin: PluginIdentity,
     budget: number,
-  ): { sameName: boolean; described: boolean; near: boolean; budget: number } {
-    let sameName = false;
-    let described = false;
-    let near = false;
+  ): { found: "same-name" | "description" | null; budget: number } {
+    let found: "same-name" | "description" | null = null;
     let left = budget;
     const read = (text: Text): boolean => {
       left -= 1;
-      if (text.parentElement !== null && otherItem(text.parentElement.closest(LIST_ITEM), label)) return false;
       const data = this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
       // Longer than any description could be once its whitespace is collapsed.
       if (data.length > MAX_DESCRIPTION_LENGTH * 2) return false;
       const normalized = normalizeKey(data);
       if (normalized === key) {
-        sameName = true;
+        found = "same-name";
         return true;
       }
-      if (plugin.descriptions.has(normalized)) described = true;
-      else if (plugin.ids.has(normalized) || isPluginCaption(normalized)) near = true;
+      if (plugin.descriptions.has(normalized)) found = "description";
       return false;
     };
     if (node.nodeType === Node.TEXT_NODE) {
@@ -982,7 +1032,7 @@ export class Translator {
         if (read(current as Text)) break;
       }
     }
-    return { sameName, described, near, budget: left };
+    return { found, budget: left };
   }
 
   /**

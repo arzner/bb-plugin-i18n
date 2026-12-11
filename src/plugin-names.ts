@@ -61,9 +61,10 @@ export const MIN_DESCRIPTION_LENGTH = 16;
  * These places show the name without a link, a row id, a description or the
  * plugin's page, so the caption is what says that the text is a plugin's
  * name. It does not say which plugin's: a caption counts for every
- * discovered name, only close to the label and never from another item of
- * a list (translator.ts). `{n}` is a number, as in a template; the test
- * against bb's strings snapshot covers only the captions without one.
+ * discovered name, and only as the title of the notice or the banner that
+ * holds the name (the translator's `inPluginSlot`). `{n}` is a number, as
+ * in a template; the test against bb's strings snapshot covers only the
+ * captions without one.
  */
 export const PLUGIN_CAPTIONS: readonly string[] = [
   "Plugin installation queued",
