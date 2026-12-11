@@ -3,6 +3,17 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.2 (bb 0.52.0)
+
+- New screenshots of all nine languages, the README image and the social
+  preview, taken on bb 0.52.0 with synthetic data only: the plugin's name
+  shows in English, as bb shows it everywhere else.
+- The marketplace gallery shows the six most widely spoken languages:
+  Simplified Chinese, Spanish, Russian, Brazilian Portuguese, German and
+  Japanese, each on a different screen. Ukrainian, Korean and Traditional
+  Chinese are in the new "Screenshots" section of the README with the
+  others.
+
 ## 0.12.1 (bb 0.52.0)
 
 - The plugin's details page no longer shows the two settings twice (#129).

@@ -213,12 +213,15 @@ waiting, the editor still on), is listed under "Dialog problems"
 (`dialogs.problems` in `report.json`) and fails the run with exit code 1,
 like a screen.
 
-`--shots screenshots` refreshes the marketplace screenshots listed under
-`bbMarketplace.screenshots` in `package.json`. Look at them before committing:
-no e-mail addresses, home paths or other private data. Do not commit a
-screenshot that `package.json` does not reference. A new language adds its
-own screenshot (an entry in `marketplaceShots` in `tools/livecheck.mjs` and
-in `package.json`) in the pull request that adds it.
+`--shots screenshots` refreshes the screenshots of every language in
+`screenshots/`: the six of the marketplace gallery
+(`bbMarketplace.screenshots` in `package.json`) and the others of the
+README's "Screenshots" section. Look at them before committing: no e-mail
+addresses, home paths, host names, real project or thread names or other
+private data. Do not commit a screenshot that neither `package.json` nor the
+README references (`thread-de.png`, written when the demo threads exist, is
+one). A new language adds its own screenshot (an entry in `marketplaceShots`
+in `tools/livecheck.mjs` and in the README) in the pull request that adds it.
 
 ## 4. Release notes and version
 

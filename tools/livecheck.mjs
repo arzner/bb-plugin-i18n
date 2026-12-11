@@ -34,7 +34,8 @@
  *   --out <dir>          report directory (default: livecheck-report)
  *   --no-threads         skip the agent threads and the dialogs (no provider
  *                        login needed)
- *   --shots <dir>        also write marketplace screenshots to <dir>
+ *   --shots <dir>        also write the screenshot of each language to <dir>
+ *                        (marketplace gallery and the README's Screenshots)
  *   --keep               leave the throwaway bb running and keep its data
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
