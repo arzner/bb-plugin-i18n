@@ -21,7 +21,8 @@
   missing label in the same settings section; it applies right away.
 - **Help the dictionary grow.** Turn on collecting, and the settings section
   lists the labels still in English: copy them as JSON or open a prefilled
-  GitHub issue with them.
+  GitHub issue with them. Collected strings are templated and contain no
+  names or e-mail addresses.
 
 ## How it works
 

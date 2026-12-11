@@ -6,11 +6,19 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import { TRANSLATE_NO, TRANSLATE_YES, translateValue } from "./translate.js";
 import { Translator, translationOff } from "./translator.js";
 import { withOverrides } from "./user-dictionary.js";
+
+/** One of bb's strings no language translates: the window collects it. */
+const UNTRANSLATED_BB_STRING = BB_STRINGS.find(
+  (text) =>
+    /^[A-Z][a-z]+ [a-z]+ [a-z]+$/.test(text) &&
+    REGISTRY.every((code) => !Object.hasOwn(DICTIONARIES[code], text) && patternsFor(code).match(text) === null),
+)!;
 
 let translator: Translator | null = null;
 afterEach(() => {
@@ -179,7 +187,7 @@ describe.each(REGISTRY)('translate="no" in %s', (locale) => {
   });
 
   it("does not collect what it leaves alone as missing", () => {
-    const instance = start(`<div translate="no"><span>Zzyzx Quarble Frobnicator</span></div>`, {
+    const instance = start(`<div translate="no"><span>${UNTRANSLATED_BB_STRING}</span></div>`, {
       collectMissing: true,
     });
     expect(instance.missingStrings()).toEqual([]);

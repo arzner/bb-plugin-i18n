@@ -3,6 +3,39 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.11.10 (bb 0.51.0)
+
+- The untranslated-strings collection never keeps a name or an e-mail
+  address (#130). It keeps only bb's English strings (the snapshot of the
+  bb version the dictionaries were checked against) and stores a label bb
+  builds from a name as its template, repeats merged with their counts
+  added ("Collapse {name} section", "New thread in {name} section",
+  "{name}'s GitHub avatar", "Signed in as {name}"). Anything else, a
+  thread title, a section or project name, "Codex <e-mail>", is not
+  stored. So "Copy as JSON", the prefilled GitHub issue and
+  `bb i18n missing` hand on bb's strings and templates only.
+- The collection no longer counts text in the language itself: the German
+  list counted the plugin's own „Sprache der Oberfläche: Deutsch“.
+- The window sends only bb's strings and templates, a template once per
+  name it was seen with. Besides the names of 0.11.8 it skips the
+  composer's project button, the machine and project rows of the settings
+  with their menu buttons, a machine in the machine picker and on the
+  updates page, a found thread's project in the search (a highlighted
+  "Checkbox" of "Vega Checkbox"), a thread title being dragged, the rows of
+  a branch picker and a name that a label of its sidebar row holds (a
+  nested section's header), so a thread called "Release" is not collected
+  as a label. The server checks every batch and checks every row again
+  when it is read. bb's strings the old filter dropped for a slash or a
+  digit ("Mac/Linux") are collected now.
+- Known limit: a name that is word for word one of bb's strings, shown
+  where bb's markup does not mark it as a name, is counted as that string,
+  and a nested section named "Open …" adds one to `Open {name}`. Nothing
+  but bb's own text reaches the collection that way.
+- What an earlier version collected read names too: on the first load only
+  its templates are kept, and a window still on an earlier version adds
+  templates only. bb's own strings are collected again as they show up.
+- The prefilled GitHub issue lists templates apart, for `patterns.json`.
+
 ## 0.11.9 (bb 0.51.0)
 
 - The local live check opens bb's dialogs (#127). With agent threads, after

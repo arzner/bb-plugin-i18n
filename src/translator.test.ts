@@ -237,6 +237,195 @@ describe("collection of untranslated strings", () => {
       expect(onMissing).toHaveBeenCalledWith(["Merge base"]);
     });
   });
+
+  it("never reads the names bb marks as names, and keeps instances of its templates", async () => {
+    const onMissing = vi.fn();
+    // A section header, a thread row, the composer's project button and
+    // picker, a branch, and an archive toast, as bb 0.51 renders them.
+    html(
+      `<div data-sidebar-section-id="sec_1">` +
+        `<button aria-label="Collapse Acme Clients section"></button>` +
+        `<div data-sidebar="group-label"><span title="Acme Clients">Acme Clients</span></div>` +
+        `</div>` +
+        `<a data-sidebar-thread-id="thr_1" aria-label="Open Release"><span class="bb-thread-title">Release</span></a>` +
+        `<button data-promptbox-project-control="" aria-label="Project: BB"><span>BB</span></button>` +
+        `<div role="option" data-value="proj_abc"><span>Project Windrush</span></div>` +
+        `<button data-promptbox-hide-branch-compact=""><span>fix/login-bug</span></button>` +
+        `<li role="status"><button title="Release!"><span class="bb-thread-title">Release</span></button></li>` +
+        // A name with a digit, and labels bb writes with a slash and a digit.
+        `<button aria-label="Collapse release-2 section"></button>` +
+        `<span>Mac/Linux</span>`,
+    );
+    const instance = start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    const handed = onMissing.mock.calls.flatMap(([batch]) => batch as string[]);
+    // The template once per section, for the server to count both.
+    expect(handed.sort()).toEqual(["Collapse {name} section", "Collapse {name} section", "Mac/Linux"]);
+    expect(instance.missingStrings().map((row) => row.text).sort()).toEqual(["Collapse {name} section", "Mac/Linux"]);
+    for (const name of ["Acme", "release-2", "Release", "Windrush", "login-bug", "BB"]) {
+      expect(JSON.stringify(handed)).not.toContain(name);
+    }
+  });
+
+  it("sends nothing that is neither bb's nor one of bb's templates", async () => {
+    const onMissing = vi.fn();
+    html(
+      `<span>Fix the login bug</span><span>Codex jane.doe@example.com</span>` +
+        `<span>Zzyzx Quarble Frobnicator</span><button aria-label="Collapse Acme section"></button>`,
+    );
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Collapse {name} section"]);
+  });
+
+  it("hands every string on, in batches the server takes", async () => {
+    const onMissing = vi.fn();
+    html(
+      Array.from({ length: 201 }, (_, index) => `<button aria-label="Collapse release-${index} section"></button>`).join(
+        "",
+      ),
+    );
+    const instance = start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalledTimes(2));
+    expect(onMissing.mock.calls.map(([batch]) => (batch as string[]).length)).toEqual([200, 1]);
+    // 201 names take one place of the window's list, not 201.
+    expect(instance.missingStrings()).toEqual([{ text: "Collapse {name} section", count: 201 }]);
+  });
+
+  it("tells a machine's settings link from bb's button of the same words", async () => {
+    const onMissing = vi.fn();
+    // A machine called "release notes", and bb's own "Open release notes".
+    html(
+      `<a href="/settings/machines/host_1" aria-label="Open release notes"><span>release notes</span></a>` +
+        `<a href="/settings/projects/proj_1" aria-label="Open Windrush"><span>Windrush</span></a>` +
+        `<p><button aria-label="Open release notes"></button></p>`,
+    );
+    const instance = start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Open release notes"]);
+    expect(instance.missingStrings()).toEqual([{ text: "Open release notes", count: 1 }]);
+  });
+
+  it("counts a name once, whatever number goes with it", async () => {
+    const onMissing = vi.fn();
+    html(`<span>1 ahead of review-branch</span><span>2 ahead of review-branch</span><span>2 ahead of main</span>`);
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual([
+      "{n} ahead of {name}",
+      "{n} ahead of {name}",
+    ]);
+  });
+
+  it("never reads a nested section's name, nor a title being dragged", async () => {
+    const onMissing = vi.fn();
+    // bb 0.51's nested section header: the name in a plain span next to its
+    // toggle; and the drop preview of a thread dragged onto another.
+    html(
+      `<div data-sidebar-rename-row=""><span><span class="min-w-0 truncate">Accent</span>` +
+        `<button aria-label="Collapse Accent section"></button></span></div>` +
+        `<div aria-hidden="true" data-sidebar-nest-drop-preview="true"><span>Checkbox</span></div>` +
+        // bb's own label, outside any row.
+        `<p><span>Backspace</span></p>`,
+    );
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[]).sort()).toEqual([
+      "Backspace",
+      "Collapse {name} section",
+    ]);
+  });
+
+  it("reads a row's labels in English, even translated", async () => {
+    const onMissing = vi.fn();
+    // The toggle's label is translated by the time bb renders the name again.
+    html(
+      `<div data-sidebar-rename-row=""><span><span id="name">Accent</span>` +
+        `<button aria-label="Collapse Accent section"></button></span></div>`,
+    );
+    start({
+      collectMissing: true,
+      onMissing,
+      flushDelayMs: 1,
+      templates: { translate: (key) => (key === "Collapse Accent section" ? "Секцию Accent свернуть" : null) },
+    });
+    const button = root.querySelector("button")!;
+    expect(button.getAttribute("aria-label")).toBe("Секцию Accent свернуть");
+    root.querySelector("#name")!.replaceWith(Object.assign(document.createElement("span"), { textContent: "Accent" }));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).not.toContain("Accent");
+  });
+
+  it("never reads a title in the drag overlay, nor a branch of the Git panel's picker", async () => {
+    const onMissing = vi.fn();
+    html(
+      `<div data-sidebar-section-drag-overlay=""><span>Accent</span></div>` +
+        `<button data-branch-picker-row="" data-value="Checkbox" title="Checkbox"><span>Checkbox</span></button>` +
+        `<p><span>Backspace</span></p>`,
+    );
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Backspace"]);
+  });
+
+  it("never reads a name in the thread search, the machine picker, the updates page or a settings row", async () => {
+    const onMissing = vi.fn();
+    // Names that are word for word one of bb's strings, as bb 0.51 renders
+    // them: a project "Vega Checkbox" found by searching "Checkbox"; machines
+    // "Accent" (picker) and "Apostrophe" (updates page); a project and a
+    // machine called "Command palette" with their menu buttons.
+    html(
+      `<span data-palette-thread-metadata="" title="Vega Checkbox · 2h ago">` +
+        `<svg aria-hidden="true"></svg>Vega <mark>Checkbox</mark> · 2h ago</span>` +
+        `<div role="option" data-value="machine:host_1" aria-label="Accent">` +
+        `<span data-machine-target-content=""><span></span><span>Accent</span></span>` +
+        `<span>this machine</span></div>` +
+        `<div data-updates-machine="host_2"><div><span><span></span><span>` +
+        `<button aria-expanded="false" aria-controls="updates-machine-detail-host_2">Apostrophe</button>` +
+        `</span></span></div><div data-updates-machine-detail="">` +
+        `<button type="button">Update Apostrophe</button></div></div>` +
+        `<div data-project-row=""><a href="/settings/projects/proj_1" aria-label="Open Command palette">` +
+        `<span>Command palette</span></a><div><button aria-label="Command palette actions"></button></div></div>` +
+        `<div data-machine-row=""><a href="/settings/machines/host_3" aria-label="Open Command palette">` +
+        `<span>Command palette</span></a><div><button aria-label="Command palette actions"></button></div></div>` +
+        // bb's own label, outside any of them.
+        `<p><span>Backspace</span></p>`,
+    );
+    const instance = start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Backspace"]);
+    expect(instance.missingStrings()).toEqual([{ text: "Backspace", count: 1 }]);
+  });
+
+  it("counts names of different templates apart", async () => {
+    const onMissing = vi.fn();
+    // "Collapse {n} child threads", and a group called "# child".
+    html(`<span>Collapse 2 child threads</span><span>Collapse # child threads</span>`);
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[]).sort()).toEqual([
+      "Collapse {name} threads",
+      "Collapse {n} child threads",
+    ]);
+  });
+
+  it("counts a name once, however often bb renders it", async () => {
+    const onMissing = vi.fn();
+    html(`<button aria-label="Collapse Acme section"></button>`);
+    start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    // bb renders the header again: the same name.
+    root.innerHTML = `<button aria-label="Collapse Acme section"></button><button aria-label="Collapse Beta section"></button>`;
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalledTimes(2));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual([
+      "Collapse {name} section",
+      "Collapse {name} section",
+    ]);
+  });
 });
 
 describe("statistics", () => {

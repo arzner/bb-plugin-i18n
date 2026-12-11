@@ -10,6 +10,8 @@
  * to English without reloading the window.
  */
 
+import { bbStrings } from "./collection.js";
+import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -35,8 +37,8 @@ import {
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
   TRANSLATE_YES,
+  UNCOLLECTED_SELECTOR,
   USER_CONTENT_SELECTOR,
-  missingKey,
   normalizeKey,
   resolveValue,
   translateValue,
@@ -80,13 +82,29 @@ export interface TranslatorOptions {
   root?: Element;
   /** Collect strings that are not in the dictionary. */
   collectMissing?: boolean;
-  /** A batch of new untranslated strings, at most once per `flushDelayMs`. */
+  /**
+   * A batch of new untranslated strings, at most once per `flushDelayMs`:
+   * bb's strings and templates (collector.ts), a template once per name it
+   * was seen with.
+   */
   onMissing?: (keys: readonly string[]) => void;
   /** Delay before a batch of untranslated strings is sent, ms. */
   flushDelayMs?: number;
+  /**
+   * What the collection keeps of a string (collection.ts `createCollector`),
+   * built when collecting first needs it. Without it, bb's strings and
+   * templates less what `dictionary` and `templates` translate.
+   */
+  collector?: () => Collector;
 }
 
 const MISSING_CAP = 2000;
+/** The most strings one `onMissing` call hands on: the server's batch limit. */
+const MISSING_BATCH = 200;
+/** Strings whose collection check is remembered, before the memory starts over. */
+const MISSING_CHECKS = 4000;
+/** Names a template was counted with: each counts once, up to this many. */
+const COUNTED_NAMES = 10_000;
 const TOUCHED_PRUNE_THRESHOLD = 4000;
 
 /**
@@ -269,6 +287,12 @@ export class Translator {
 
   private readonly missing = new Map<string, number>();
   private pendingMissing: string[] = [];
+  private collector: Collector | null = null;
+  private readonly createCollector: (() => Collector) | undefined;
+  /** A raw string, and what is collected of it (`null`: nothing). */
+  private readonly missingChecks = new Map<string, string | null>();
+  /** The names a template was sent for, each once ("Collapse Acme section"). */
+  private readonly countedNames = new Set<string>();
   private missingTimer: ReturnType<typeof setTimeout> | null = null;
 
   private queue = new Set<Node>();
@@ -283,6 +307,7 @@ export class Translator {
   constructor(options: TranslatorOptions) {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
+    this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
     this.rows = options.rows ?? null;
@@ -522,7 +547,7 @@ export class Translator {
     const next = output ?? (ours ? english : null);
     if (next === null) {
       // An entry that keeps the label English is not a missing string.
-      if (resolution.via === undefined) this.recordMissing(english);
+      if (resolution.via === undefined) this.recordMissing(english, node.parentElement, false);
       return;
     }
     if (next === node.data) return;
@@ -565,7 +590,7 @@ export class Translator {
           : resolution.output;
       const next = output ?? (ours ? english : null);
       if (next === null) {
-        if (resolution.via === undefined) this.recordMissing(english);
+        if (resolution.via === undefined) this.recordMissing(english, element, true);
         continue;
       }
       if (next === value) continue;
@@ -1099,19 +1124,87 @@ export class Translator {
       .slice(0, limit);
   }
 
-  private recordMissing(raw: string): void {
+  /**
+   * `place`: the element the string is in (its text) or on (`hint`: one of
+   * its attributes). What is collected is what the server stores
+   * (collector.ts): one of bb's strings, or the template a label is an
+   * instance of, so a name never leaves the window. A template is sent once
+   * per name it is seen with, and the server counts each.
+   */
+  private recordMissing(raw: string, place: Element, hint: boolean): void {
     if (!this.collectMissing) return;
-    const key = missingKey(this.dictionary, raw);
-    if (key === null) return;
+    // A name a person gave is no label, even one that reads like a label.
+    if (place.closest(UNCOLLECTED_SELECTOR) !== null) return;
+    const stored = this.storedForm(raw);
+    if (stored === null) return;
+    const key = normalizeKey(raw);
+    const seen = this.missing.get(stored);
 
-    const seen = this.missing.get(key);
-    if (seen !== undefined) {
-      this.missing.set(key, seen + 1);
+    if (isTemplate(stored)) {
+      // A template holds no name: sent once per name it was seen with,
+      // whatever number goes with it.
+      const name = `${stored}\n${instanceOf(key)}`;
+      if (seen !== undefined) {
+        this.missing.set(stored, seen + 1);
+        if (this.countedNames.has(name) || this.countedNames.size >= COUNTED_NAMES) return;
+      } else {
+        if (this.missing.size >= MISSING_CAP) return;
+        this.missing.set(stored, 1);
+      }
+      if (this.countedNames.size < COUNTED_NAMES) this.countedNames.add(name);
+      this.pendingMissing.push(stored);
       return;
     }
+
+    // One of bb's strings, sent as it is: once, and not where it is a name
+    // that reads like a label. A hint that repeats a name its element shows
+    // (the `title` of a toast's button around a thread's title); a text
+    // that a label of its sidebar row holds as a name ("Accent" next to
+    // "Collapse Accent section").
+    if (seen !== undefined) {
+      this.missing.set(stored, seen + 1);
+      return;
+    }
+    if (hint ? repeatsName(place, key) : this.namedInRow(place, key)) return;
     if (this.missing.size >= MISSING_CAP) return;
-    this.missing.set(key, 1);
-    this.pendingMissing.push(key);
+    this.missing.set(stored, 1);
+    this.pendingMissing.push(stored);
+  }
+
+  /**
+   * Whether a label of the sidebar row `place` is in holds `text` as a name
+   * ("Accent" next to "Collapse Accent section"), read in bb's English even
+   * where we translated it.
+   */
+  private namedInRow(place: Element, text: string): boolean {
+    const row = place.closest("[data-sidebar-rename-row]");
+    if (row === null) return false;
+    for (const element of row.querySelectorAll("[aria-label]")) {
+      const label = normalizeKey(this.originalAttribute(element, "aria-label") ?? "");
+      if (label !== text && label.includes(text) && namesIn(label).includes(text)) return true;
+    }
+    return false;
+  }
+
+  /** What the collection stores of `raw`, or `null` (remembered per string). */
+  private storedForm(raw: string): string | null {
+    // Too long to be a label: not even remembered.
+    if (raw.length > MAX_STRING_LENGTH * 4) return null;
+    const known = this.missingChecks.get(raw);
+    if (known !== undefined) return known;
+    this.collector ??=
+      this.createCollector?.() ??
+      new Collector({
+        strings: bbStrings(),
+        dictionary: this.dictionary,
+        patterns: this.templates?.match === undefined ? null : { match: (key) => this.templates!.match!(key) },
+      });
+    const stored = this.collector.normalize(raw);
+    // A string too long to be a label is not remembered either.
+    if (stored === null && raw.length > MAX_STRING_LENGTH) return null;
+    if (this.missingChecks.size >= MISSING_CHECKS) this.missingChecks.clear();
+    this.missingChecks.set(raw, stored);
+    return stored;
   }
 
   private flushMissingSoon(): void {
@@ -1122,7 +1215,9 @@ export class Translator {
       this.missingTimer = null;
       const batch = this.pendingMissing;
       this.pendingMissing = [];
-      if (batch.length > 0) this.onMissing?.(batch);
+      for (let start = 0; start < batch.length; start += MISSING_BATCH) {
+        this.onMissing?.(batch.slice(start, start + MISSING_BATCH));
+      }
     }, this.flushDelayMs);
   }
 
@@ -1143,4 +1238,13 @@ export class Translator {
       }
     }
   }
+}
+
+/** Whether `hint` repeats the text of a name shown inside `element`. */
+function repeatsName(element: Element, hint: string): boolean {
+  for (const name of element.querySelectorAll(UNCOLLECTED_SELECTOR)) {
+    const text = normalizeKey(name.textContent ?? "");
+    if (text.length > 0 && hint.includes(text)) return true;
+  }
+  return false;
 }
