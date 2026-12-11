@@ -307,7 +307,7 @@ describe("buildReport", () => {
     expect(report.dialogs).toMatchObject({ problems: ["dialogs: not prepared: boom"], locales: {} });
     const text = renderMarkdown(report);
     expect(text).not.toContain("### Not checked");
-    expect(text).toContain("### Dialogs not checked\n\nThe dialog numbers are incomplete:\n\n- dialogs: not prepared: boom");
+    expect(text).toContain("### Dialog problems\n\nDialogs not checked, or left open by the run:\n\n- dialogs: not prepared: boom");
   });
 
   it("is incomplete with a problem, also when no language was checked", () => {

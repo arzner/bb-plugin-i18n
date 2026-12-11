@@ -12,9 +12,10 @@
  * changing anything: Cancel, Escape, or the editor's "Keep disk version".
  *
  * The in-page functions below (`markByLabel`, `markShown`, `markSeen`,
- * `markEditorPrompt`, `markRequestCard`) run in Chrome through
- * `page.evaluate`; they use nothing but their arguments and the page's
- * globals, so the unit tests run the same source in jsdom.
+ * `markEditorPrompt`, `markAgentText`, `coverOf`, `mentionsCount`,
+ * `markRequestCard`) run in Chrome through `page.evaluate`; they use nothing
+ * but their arguments and the page's globals, so the unit tests run the same
+ * source in jsdom.
  */
 
 import { LAYOUTS } from "./livecheck-screens.mjs";
@@ -101,6 +102,36 @@ export function resolveCommand(interaction, threadId) {
   }
   if (payload?.kind === "approval") return ["thread", "interactions", "deny", id, threadId];
   return null;
+}
+
+/**
+ * What the agent wrote into its question cards (`interactions` as from
+ * `pendingInteractions`): each question's prompt and short label, each
+ * option's label, description and preview, whitespace squeezed. The agent
+ * writes them in whatever language it likes, so they are no label of bb's:
+ * `markAgentText` keeps them out of the counts. The card's own labels
+ * ("Question", "Other…", "Submit answer") are bb's and stay counted.
+ */
+export function agentTexts(interactions) {
+  const texts = new Set();
+  const add = (value) => {
+    const text = typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+    if (text) texts.add(text);
+  };
+  for (const { payload } of interactions) {
+    if (payload?.kind !== "user_question") continue;
+    for (const question of payload.questions ?? []) {
+      add(question.prompt);
+      add(question.shortLabel);
+      add(question.header);
+      for (const option of question.options ?? []) {
+        add(option.label);
+        add(option.description);
+        add(option.preview);
+      }
+    }
+  }
+  return [...texts];
 }
 
 // ---------------------------------------------------------------------------
@@ -191,6 +222,75 @@ export function markEditorPrompt(buttons) {
   return true;
 }
 
+/**
+ * In the page: marks the elements of the marked dialog whose text the agent
+ * wrote (`texts`, see `agentTexts`) with `data-livecheck-agent`, which the
+ * count of the dialog skips; returns how many. A text the plugin translated
+ * is compared by its English (`window.__i18nOriginals`).
+ */
+export function markAgentText(texts) {
+  const wanted = new Set(texts);
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const originals = window.__i18nOriginals;
+  let marked = 0;
+  for (const root of document.querySelectorAll("[data-livecheck-dialog]")) {
+    const walker = document.createTreeWalker(root, 4);
+    let node;
+    while ((node = walker.nextNode())) {
+      const record = originals?.get(node);
+      const text = squeeze(record && record.written === node.data ? record.original : node.data);
+      if (!text || !wanted.has(text) || !node.parentElement) continue;
+      node.parentElement.setAttribute("data-livecheck-agent", "");
+      marked += 1;
+    }
+  }
+  return marked;
+}
+
+/**
+ * In the page: what covers the middle of the marked dialog (a short
+ * description of the element on top there), or null when the dialog itself
+ * is on top. "outside the window" when its middle is not in the window.
+ */
+export function coverOf() {
+  const root = document.querySelector("[data-livecheck-dialog]");
+  if (!root) return null;
+  const box = root.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return "outside the window";
+  const top = document.elementFromPoint(x, y);
+  if (!top || root.contains(top)) return null;
+  const covering = top.closest('[role], [data-testid], [aria-label]') ?? top;
+  const name = covering.getAttribute("data-testid") ?? covering.getAttribute("role") ?? covering.getAttribute("aria-label");
+  return `<${covering.tagName.toLowerCase()}${name ? ` ${name}` : ""}>`;
+}
+
+/**
+ * In the page: whether the text of the marked dialog, its title and buttons
+ * left out, names the number `count` ("Its 1 child thread will be deleted
+ * too.", in any language: the plugin keeps the digits). The title ("Delete 2
+ * threads?") and the buttons have numbers of their own.
+ */
+export function mentionsCount(count) {
+  const root = document.querySelector("[data-livecheck-dialog]");
+  if (!root) return false;
+  const titles = (root.getAttribute("aria-labelledby") ?? "")
+    .split(/\s+/)
+    .map((id) => id && document.getElementById(id))
+    .filter(Boolean);
+  const walker = document.createTreeWalker(root, 4);
+  const parts = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('h1, h2, h3, h4, h5, h6, [role="heading"], button')) continue;
+    if (titles.some((title) => title.contains(parent))) continue;
+    parts.push(node.data);
+  }
+  return new RegExp(`(^|[^0-9])${count}([^0-9]|$)`).test(parts.join(" "));
+}
+
 // ---------------------------------------------------------------------------
 // In Node: opening the dialogs
 // ---------------------------------------------------------------------------
@@ -259,7 +359,7 @@ async function closeAll(page) {
   }
   await page
     .evaluate(() => {
-      for (const name of ["data-livecheck-dialog", "data-livecheck-target", "data-livecheck-seen"]) {
+      for (const name of ["data-livecheck-dialog", "data-livecheck-target", "data-livecheck-seen", "data-livecheck-agent"]) {
         for (const element of document.querySelectorAll(`[${name}]`)) element.removeAttribute(name);
       }
     })
@@ -282,7 +382,8 @@ async function waitClosed(page, what) {
  * dialog (`[data-livecheck-dialog]`); `problem(text)`; `fixtures` from
  * tools/livecheck.mjs: `parents` (two thread ids, each with one child),
  * `editor` (`{ thread, edited, other, open(path), write(text) }`), and the
- * waiting agents `approval` and `question` (thread ids, or null).
+ * waiting agents `approval` and `question` (thread ids, or null) with
+ * `questionTexts`, what the agent wrote into its question (`agentTexts`).
  * A dialog that cannot be opened is a problem; the ones after it in the same
  * chain are then not checked either.
  */
@@ -305,11 +406,15 @@ export async function checkDialogs(page, ctx) {
     await waitShown(page, MENU, "the thread menu");
     await settleIn(page);
   };
-  const confirm = async (item, name) => {
+  // `children`: the child threads the dialog must name (one parent: 1, both: 2).
+  const confirm = async (item, name, children) => {
     await page.evaluate(markSeen, DIALOG);
     await clickLabel(page, MENU_ITEM, item, OPEN);
     await waitShown(page, DIALOG, `the dialog of "${item}"`);
     await settleIn(page);
+    if (!(await page.evaluate(mentionsCount, children))) {
+      throw new Error(`the dialog of "${item}" does not name the ${children} child thread(s)`);
+    }
     await ctx.record(name);
     await clickLabel(page, "button", "Cancel", OPEN);
     await waitClosed(page, `the dialog of "${item}"`);
@@ -324,10 +429,10 @@ export async function checkDialogs(page, ctx) {
     await openMenu(rowOf(first));
     await ctx.record("dialog-thread-menu");
     at("dialog-thread-delete");
-    await confirm("Delete", "dialog-thread-delete");
+    await confirm("Delete", "dialog-thread-delete", 1);
     at("dialog-thread-archive");
     await openMenu(rowOf(first));
-    await confirm("Archive", "dialog-thread-archive");
+    await confirm("Archive", "dialog-thread-archive", 1);
   });
   // Two threads: the open one and, with Shift and Ctrl, the other parent.
   await chain(async (at) => {
@@ -341,24 +446,26 @@ export async function checkDialogs(page, ctx) {
     await select();
     await ctx.record("dialog-bulk-menu");
     at("dialog-bulk-delete");
-    await confirm("Delete 2 threads", "dialog-bulk-delete");
+    await confirm("Delete 2 threads", "dialog-bulk-delete", 2);
     at("dialog-bulk-archive");
     await select();
-    await confirm("Archive 2 threads", "dialog-bulk-archive");
+    await confirm("Archive 2 threads", "dialog-bulk-archive", 2);
   });
   await chain((at) => checkEditor(page, ctx, at));
-  for (const [name, thread, testId] of [
-    ["dialog-approval", fixtures.approval, "approval-banner"],
-    ["dialog-question", fixtures.question, "user-question-banner"],
+  // The question's own words are the agent's: only bb's labels of the card count.
+  for (const [name, thread, testId, texts] of [
+    ["dialog-approval", fixtures.approval, "approval-banner", []],
+    ["dialog-question", fixtures.question, "user-question-banner", fixtures.questionTexts ?? []],
   ]) {
     await chain(async (at) => {
       at(name);
       if (!thread) throw new Error("no agent thread waits for it");
       await ctx.goto(`/threads/${thread}`);
       await page.waitForFunction(markRequestCard, testId, { timeout: 10000, polling: 300 }).catch(() => {
-        throw new Error(`the agent's card (${testId}) is not on the thread's screen`);
+        throw new Error(`the agent's card (${testId}) is not open on the thread's screen`);
       });
       await settleIn(page);
+      await page.evaluate(markAgentText, texts);
       await ctx.record(name);
     });
   }
@@ -436,15 +543,27 @@ async function checkEditor(page, ctx, at) {
 }
 
 /**
- * In the page: marks the cards of an agent that waits (`section` with
+ * In the page: marks the card of an agent that waits (`section` with
  * `data-testid` = `testId`: "approval-banner", "user-question-banner") with
- * `data-livecheck-dialog`; true when one is shown.
+ * `data-livecheck-dialog`; true when it is shown and open: its body with the
+ * decisions or the form (two buttons or more besides the card's own "Show
+ * details" toggle, the first `aria-expanded` button, in its header). A
+ * folded card is unfolded (its toggle clicked) and found on a later call.
  */
 export function markRequestCard(testId) {
   for (const element of document.querySelectorAll("[data-livecheck-dialog]")) element.removeAttribute("data-livecheck-dialog");
-  const cards = [...document.querySelectorAll(`section[data-testid="${testId}"]`)].filter(
-    (element) => element.getClientRects().length > 0,
-  );
-  for (const card of cards) card.setAttribute("data-livecheck-dialog", "");
-  return cards.length > 0;
+  const shown = (element) => element.getClientRects().length > 0;
+  const cards = [...document.querySelectorAll(`section[data-testid="${testId}"]`)].filter(shown);
+  for (const card of cards) {
+    const toggle = card.querySelector("button[aria-expanded]");
+    if (toggle?.getAttribute("aria-expanded") === "false") {
+      toggle.click();
+      continue;
+    }
+    const buttons = [...card.querySelectorAll("button")].filter((button) => button !== toggle && shown(button));
+    if (buttons.length < 2) continue;
+    card.setAttribute("data-livecheck-dialog", "");
+    return true;
+  }
+  return false;
 }

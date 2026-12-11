@@ -85,8 +85,10 @@ import {
   DIALOG_VIEWPORT,
   EDITOR_FILES,
   FIXTURE_THREADS,
+  agentTexts,
   approvalThread,
   checkDialogs,
+  coverOf,
   pendingInteractions,
   resolveCommand,
 } from "./livecheck-dialogs.mjs";
@@ -687,9 +689,11 @@ function scan(page, unclipped = null, scope = null) {
       }
       return false;
     };
+    // In a dialog, the agent's own words too (livecheck-dialogs.mjs markAgentText).
     const unscored = (element) =>
       element.closest(protectedSelector) !== null ||
       element.closest(userContentSelector) !== null ||
+      (scope !== null && element.closest("[data-livecheck-agent]") !== null) ||
       translationOff(element);
     const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
     const shown = scope
@@ -976,7 +980,8 @@ async function prepareDialogs(threads) {
   if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"], { stdio: "ignore" });
 
   // The agent that waits for an approval; its screen is not one of the screens.
-  const outside = join(work ?? tmpdir(), "outside", "approval.txt");
+  // The file is outside the demo repository, in this run's own temp directory.
+  const outside = join(dirname(repo), "outside", "approval.txt");
   const spec = approvalThread(outside);
   const helpers = [];
   let approval = null;
@@ -1001,7 +1006,8 @@ async function prepareDialogs(threads) {
   }
 
   const asking = threads.find(({ waitsFor }) => waitsFor === "question");
-  const question = asking && pendingOf(asking.id).length ? asking.id : null;
+  const asked = asking ? pendingOf(asking.id) : [];
+  const question = asked.length ? asking.id : null;
   if (!question) dialogProblem(`dialogs: no thread waits for an answer${asking ? ` ("${asking.title}" is ${threadState(asking.id)})` : ""}`);
 
   return {
@@ -1018,6 +1024,7 @@ async function prepareDialogs(threads) {
     },
     approval,
     question,
+    questionTexts: agentTexts(asked),
     helpers,
     enableEditor,
   };
@@ -1036,6 +1043,11 @@ async function checkLocaleDialogs(browser, code, fixtures) {
     const guide = await page.evaluate(coveringOverlay, overlaysFor(false));
     if (guide) {
       dialogProblem(`${code} ${name}: ${guide} covers the screen`);
+      return false;
+    }
+    const cover = await page.evaluate(coverOf);
+    if (cover) {
+      dialogProblem(`${code} ${name}: the dialog is not on top (${cover})`);
       return false;
     }
     const scanned = await scan(page, null, "[data-livecheck-dialog]");
@@ -1062,23 +1074,27 @@ async function checkLocaleDialogs(browser, code, fixtures) {
 
 /**
  * Lets the agents of the dialogs go on once every language has seen them:
- * the question gets its first option, the approval is denied. Then they get
- * two minutes to finish; their state goes into the log.
+ * the question gets its first option, the approval is denied, and the Monaco
+ * editor is switched off again if the check switched it on. Then the agents
+ * get two minutes to finish. What fails here (a command, an interaction
+ * still waiting, a thread not idle) is a problem of the dialogs: a bb kept
+ * with --keep or --base would be left with it.
  */
 async function finishDialogs(fixtures) {
   const ids = [fixtures.approval, fixtures.question].filter(Boolean);
+  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
   for (const id of ids) {
     for (const interaction of pendingOf(id)) {
       const command = resolveCommand(interaction, id);
       if (!command) {
-        log(`dialogs: ${id}: interaction ${interaction.id} left as it is`);
+        dialogProblem(`dialogs: ${id}: interaction ${interaction.id} (${interaction.payload?.kind}) cannot be answered`);
         continue;
       }
       try {
         bbCli(command, { stdio: "ignore" });
         log(`dialogs: ${id}: ${command[2]} ${interaction.id}`);
       } catch (error) {
-        log(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${String(error.stderr ?? error).slice(0, 160)}`);
+        dialogProblem(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${failure(error)}`);
       }
     }
   }
@@ -1086,13 +1102,16 @@ async function finishDialogs(fixtures) {
     try {
       bbCli(["plugin", "disable", "monaco-editor"], { stdio: "ignore" });
     } catch (error) {
-      log(`dialogs: monaco-editor not disabled again: ${String(error.stderr ?? error).slice(0, 160)}`);
+      dialogProblem(`dialogs: monaco-editor not switched off again: ${failure(error)}`);
     }
   }
   await waitThreads(ids, "120s");
   for (const id of ids) {
     const state = threadState(id);
-    log(`dialogs: thread ${id}: ${state}`);
+    const waiting = pendingOf(id).length;
+    log(`dialogs: thread ${id}: ${state}${waiting ? `, ${waiting} interaction(s) waiting` : ""}`);
+    if (waiting) dialogProblem(`dialogs: thread ${id} still waits for ${waiting} interaction(s)`);
+    else if (!/^idle$/i.test(state)) dialogProblem(`dialogs: thread ${id} did not finish (${state})`);
     const helper = fixtures.helpers.find((thread) => thread.id === id);
     if (helper) helper.state = state;
   }
@@ -1189,8 +1208,11 @@ try {
       return null;
     });
     if (fixtures) {
-      for (const code of locales) results[code].dialogs = await checkLocaleDialogs(browser, code, fixtures);
-      await finishDialogs(fixtures);
+      try {
+        for (const code of locales) results[code].dialogs = await checkLocaleDialogs(browser, code, fixtures);
+      } finally {
+        await finishDialogs(fixtures);
+      }
     }
   }
 } catch (error) {

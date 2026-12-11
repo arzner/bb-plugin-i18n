@@ -190,14 +190,19 @@ repository, the Monaco editor switched on until the end, a Claude Code
 thread that writes outside its workspace and waits for the approval), so
 the screens and the marketplace screenshots stay as they were, closes
 every dialog with Cancel, Escape or "Keep disk version", and at the end
-answers the question and denies the approval. `report.md` lists
-them in their own table, "Dialogs (local run only)": their coverage,
+answers the question and denies the approval. Only bb's labels count:
+the agent's own words in its question (prompt and options) do not.
+`report.md` lists them in their own table, "Dialogs (local run only)":
+their coverage,
 English strings left and clipped labels are not part of the coverage
 above, and neither CI nor its baseline ever sees them (`--no-threads` opens
 none). A clipped label there is fixed like any other; English left there
 is listed in the pull request like on the screens. A dialog that could not
-be opened is listed under "Dialogs not checked" (`dialogs.problems` in
-`report.json`) and fails the run with exit code 1, like a screen.
+be opened or is not on top (a delete or archive dialog must also name its
+child threads), and what the run could not undo at the end (an agent still
+waiting, the editor still on), is listed under "Dialog problems"
+(`dialogs.problems` in `report.json`) and fails the run with exit code 1,
+like a screen.
 
 `--shots screenshots` refreshes the marketplace screenshots listed under
 `bbMarketplace.screenshots` in `package.json`. Look at them before committing:

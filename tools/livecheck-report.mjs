@@ -246,7 +246,7 @@ export function renderMarkdown(report) {
       );
     }
     if (problems.length) {
-      lines.push("", "### Dialogs not checked", "", "The dialog numbers are incomplete:", "");
+      lines.push("", "### Dialog problems", "", "Dialogs not checked, or left open by the run:", "");
       for (const item of problems) lines.push(`- ${item}`);
     }
     for (const [code, data] of dialogs) details(`${code} dialogs`, data);

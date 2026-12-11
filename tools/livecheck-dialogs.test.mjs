@@ -8,12 +8,16 @@ import {
   DIALOG_SCREENS,
   DIALOG_VIEWPORT,
   FIXTURE_THREADS,
+  agentTexts,
   approvalThread,
+  coverOf,
+  markAgentText,
   markByLabel,
   markEditorPrompt,
   markRequestCard,
   markSeen,
   markShown,
+  mentionsCount,
   pendingInteractions,
   resolveCommand,
 } from "./livecheck-dialogs.mjs";
@@ -48,7 +52,7 @@ function page(html) {
     { window, document, MutationObserver: window.MutationObserver },
   );
   const run = (fn, argument) => runInNewContext(`(${fn})`, { window, document, NodeFilter: window.NodeFilter })(argument);
-  return { document, run };
+  return { window, document, run };
 }
 
 const marked = (document, name = "data-livecheck-target") =>
@@ -205,17 +209,139 @@ describe("markEditorPrompt", () => {
 });
 
 describe("markRequestCard", () => {
-  it("marks every shown card of an agent that waits", () => {
+  // bb 0.51's card: a header with the "Show details" toggle, then the body
+  // with the decisions (approval) or the form (question).
+  const card = (testId, id, { expanded = "true", body = "<button>Ablehnen</button><button>Erlauben</button>" } = {}) => `
+    <section data-testid="${testId}" id="${id}" aria-label="Freigabe nötig">
+      <div><span>Freigabe nötig</span><button aria-expanded="${expanded}" aria-label="Details"></button></div>
+      ${expanded === "true" ? `<div>${body}</div>` : ""}
+    </section>`;
+
+  it("marks the open card of an agent that waits, with its decisions", () => {
     const { document, run } = page(`
-      <section data-testid="approval-banner" id="a1">Freigabe nötig</section>
-      <section data-testid="approval-banner" id="a2">Freigabe nötig</section>
-      <div data-hidden><section data-testid="approval-banner" id="a3"></section></div>
-      <section data-testid="user-question-banner" id="q">Frage</section>`);
+      <div data-hidden>${card("approval-banner", "hidden")}</div>
+      ${card("approval-banner", "a1")}
+      ${card("user-question-banner", "q", { body: '<fieldset><button aria-pressed="false">Andere…</button></fieldset><button>Abbrechen</button><button>Antwort senden</button>' })}`);
     expect(run(markRequestCard, "approval-banner")).toBe(true);
-    expect(marked(document, "data-livecheck-dialog")).toEqual(["a1", "a2"]);
+    expect(marked(document, "data-livecheck-dialog")).toEqual(["a1"]);
     expect(run(markRequestCard, "user-question-banner")).toBe(true);
     expect(marked(document, "data-livecheck-dialog")).toEqual(["q"]);
     expect(run(markRequestCard, "plan-review-banner")).toBe(false);
+    expect(marked(document, "data-livecheck-dialog")).toEqual([]);
+  });
+
+  it("unfolds a folded card and marks it once it is open", () => {
+    const { document, run } = page(card("user-question-banner", "q", { expanded: "false" }));
+    const toggle = document.querySelector("button[aria-expanded]");
+    let clicks = 0;
+    toggle.addEventListener("click", () => {
+      clicks += 1;
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.parentElement.insertAdjacentHTML("afterend", "<div><button>Abbrechen</button><button>Antwort senden</button></div>");
+      for (const button of document.querySelectorAll("button")) button.getClientRects = () => [{ width: 10, height: 10 }];
+    });
+    expect(run(markRequestCard, "user-question-banner")).toBe(false);
+    expect(clicks).toBe(1);
+    expect(run(markRequestCard, "user-question-banner")).toBe(true);
+    expect(clicks).toBe(1);
+    expect(marked(document, "data-livecheck-dialog")).toEqual(["q"]);
+  });
+
+  it("does not take a card without its decisions or form", () => {
+    const { run } = page(`
+      <section data-testid="user-question-banner"><div><span>Frage</span></div></section>
+      ${card("approval-banner", "a", { body: "<p>Lädt…</p>" })}`);
+    expect(run(markRequestCard, "user-question-banner")).toBe(false);
+    expect(run(markRequestCard, "approval-banner")).toBe(false);
+  });
+});
+
+describe("agentTexts and markAgentText", () => {
+  const interaction = {
+    id: "pint_q",
+    status: "pending",
+    payload: {
+      kind: "user_question",
+      questions: [
+        {
+          id: "q1",
+          prompt: "Which  color do you prefer?",
+          options: [
+            { value: "o1", label: "Red", description: "You prefer red." },
+            { value: "o2", label: "Blue" },
+          ],
+          allowFreeText: true,
+        },
+      ],
+    },
+  };
+
+  it("collects what the agent wrote into its questions, nothing of an approval", () => {
+    expect(agentTexts([interaction])).toEqual(["Which color do you prefer?", "Red", "You prefer red.", "Blue"]);
+    expect(agentTexts([{ id: "pint_a", payload: { kind: "approval", title: "Path is outside" } }])).toEqual([]);
+    expect(agentTexts([])).toEqual([]);
+  });
+
+  it("marks the agent's words in the dialog, by their English when the plugin translated them", () => {
+    const { window, document, run } = page(`
+      <section data-livecheck-dialog>
+        <span id="title">Frage</span>
+        <fieldset><legend id="legend">Which color do you prefer?</legend>
+          <button aria-pressed="false"><span><span id="red">Rot</span><span id="description">You prefer red.</span></span></button>
+          <button aria-pressed="false"><span><span id="other">Andere…</span></span></button>
+        </fieldset>
+      </section>
+      <span id="outside">Blue</span>`);
+    const red = document.getElementById("red").firstChild;
+    window.__i18nOriginals.set(red, { original: "Red", written: "Rot" });
+    expect(run(markAgentText, agentTexts([interaction]))).toBe(3);
+    expect(marked(document, "data-livecheck-agent")).toEqual(["legend", "red", "description"]);
+  });
+});
+
+describe("coverOf", () => {
+  it("is null while the dialog is on top, and names what covers it", () => {
+    const { document, run } = page(
+      '<section data-livecheck-dialog id="card"><button id="inside">Ablehnen</button></section><div role="dialog" data-testid="other-modal" id="modal"><p id="p">x</p></div>',
+    );
+    document.elementFromPoint = () => document.getElementById("inside");
+    expect(run(coverOf)).toBeNull();
+    document.elementFromPoint = () => document.getElementById("p");
+    expect(run(coverOf)).toBe("<div other-modal>");
+    document.getElementById("card").getBoundingClientRect = () => ({ left: 0, top: 5000, width: 100, height: 40 });
+    expect(run(coverOf)).toBe("outside the window");
+  });
+
+  it("is null when no dialog is marked", () => {
+    const { run } = page("<p>x</p>");
+    expect(run(coverOf)).toBeNull();
+  });
+});
+
+describe("mentionsCount", () => {
+  const dialog = (description) => `
+    <div role="alertdialog" data-livecheck-dialog aria-labelledby="t" aria-describedby="d">
+      <h2 id="t">2 Threads löschen?</h2>
+      <p id="d">${description}</p>
+      <button>Abbrechen</button><button>2 Threads löschen</button>
+    </div>`;
+
+  it("finds the child threads the dialog names, in any language", () => {
+    const { run } = page(dialog('Ihre <span class="font-semibold">2 Unter-Threads</span> werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.'));
+    expect(run(mentionsCount, 2)).toBe(true);
+    expect(run(mentionsCount, 1)).toBe(false);
+  });
+
+  it("does not take the number of the title or a button", () => {
+    const { run } = page(dialog("Dies kann nicht rückgängig gemacht werden."));
+    expect(run(mentionsCount, 2)).toBe(false);
+  });
+
+  it("matches whole numbers only", () => {
+    const { run } = page(dialog("Ihre 12 Unter-Threads werden ebenfalls gelöscht."));
+    expect(run(mentionsCount, 1)).toBe(false);
+    expect(run(mentionsCount, 2)).toBe(false);
+    expect(run(mentionsCount, 12)).toBe(true);
   });
 });
 

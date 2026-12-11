@@ -18,9 +18,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   workspace and waits for the approval. Every dialog is closed with Cancel,
   Escape or "Keep disk version"; at the end the question is answered and
   the approval denied. Each dialog is a screen of its own
-  (`<language>/dialog-*.png`), counted inside the dialog only and reported
+  (`<language>/dialog-*.png`), counted inside the dialog only (bb's
+  labels, not the agent's own words in its question) and reported
   in "Dialogs (local run only)" (`dialogs` in `report.json`, with its own
-  "Dialogs not checked"): never part of the coverage of the screens, the
+  "Dialog problems"): never part of the coverage of the screens, the
   CI gate or the baseline of main. `--no-threads` (CI,
   `livecheck:docker`, `livecheck:smoke`) opens none. The dictionaries are
   unchanged. The first run checked all 12 dialogs in all nine languages
