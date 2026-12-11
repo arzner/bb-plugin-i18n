@@ -451,6 +451,52 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
     expect(subject()).toBe(translated);
   });
 
+  it("is translated in a dialog that shows the plugin's id without a catalog entry's row", () => {
+    // PluginBranchPicker: its title over a branch named like the plugin's id.
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup:
+          `<div role="dialog"><div><h2 id="subject">${escape(name)}</h2><button type="button">main</button></div>` +
+          `<div><span>${escape(name)}</span><span>main</span></div></div>`,
+      },
+      [{ name, ids: ["main"], descriptions: [] }],
+    );
+    expect(subject()).toBe(translated);
+    expect(document.querySelector("[role=dialog] > div + div > span")?.textContent).toBe(translated);
+  });
+
+  it("is translated as the time or the title of a row in the notification center", () => {
+    for (const markup of [
+      // A thread named "Plugin installed", archived: the time under it.
+      `<ul><li data-testid="notification-row"><div><svg></svg></div><div><div>Thread archived</div>` +
+        `<div>Plugin installed</div><div id="subject">${escape(name)}</div></div><div></div></li></ul>`,
+      // A row without a description: the time right after a caption.
+      `<ul><li data-testid="notification-row"><div><svg></svg></div><div><div>Plugin installed</div>` +
+        `<div id="subject">${escape(name)}</div></div><div></div></li></ul>`,
+      `<ul><li data-testid="notification-row"><div><svg></svg></div><div><div id="subject">${escape(name)}</div>` +
+        `<div>Plugin installed</div><div>just now</div></div><div></div></li></ul>`,
+    ]) {
+      start(locale, { path: "/plugins", markup }, discovered);
+      expect(subject(), markup).toBe(translated);
+      translator!.stop();
+    }
+  });
+
+  it("keeps a plugin named like the banner's condition English in the banner, and the condition translated", () => {
+    const condition = "The plugin couldn't start.";
+    const translatedCondition = translate(condition);
+    expect(translatedCondition).not.toBeNull();
+    const named: Plugin = { name: condition, id: "cannot-start", description: "Starts nothing at all, on purpose." };
+    start(locale, notRunning([named]), [
+      ...discovered,
+      { name: condition, ids: [named.id], descriptions: [named.description] },
+    ]);
+    expect(subject()).toBe(condition);
+    expect(document.querySelector("li p + p")?.textContent).toBe(translatedCondition);
+  });
+
   it("is translated next to a caption when the item shows the name twice", () => {
     start(
       locale,

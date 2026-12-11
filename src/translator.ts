@@ -195,13 +195,15 @@ const PLUGIN_ITEM_TEXTS = 500;
  * bb 0.52's places that show a plugin's name with nothing around it that
  * says whose it is but a caption of bb's (`PLUGIN_CAPTIONS`) or the
  * plugin's id: a toast's title and description, a row of the notification
- * center, a dialog (the install dialog), the button of a row of the banner
- * of plugins that are not running (`VIEW_DETAILS_FOR` and the name).
+ * center, a dialog and a catalog entry's icon (the install dialog), the
+ * button of a row of the banner of plugins that are not running
+ * (`VIEW_DETAILS_FOR` and the name).
  */
 const TOAST_TITLE = '[data-testid="app-toast-title"]';
 const TOAST_DESCRIPTION = '[data-testid="app-toast-description"]';
 const NOTIFICATION_ROW = '[data-testid="notification-row"]';
 const DIALOG = '[role="dialog"],[role="alertdialog"]';
+const ENTRY_ICON = "[data-catalog-entry-icon-glyph]";
 const VIEW_DETAILS_FOR = "View details for ";
 /** A toast's title is three levels above its description; one more allows for a wrapper bb may add. */
 const TOAST_TITLE_DEPTH = 4;
@@ -929,28 +931,31 @@ export class Translator {
   /**
    * Whether `element`, which reads `key` and nothing else, is where bb 0.52
    * writes a plugin's name with nothing around it that says whose it is but
-   * a caption of bb's (`PLUGIN_CAPTIONS`) or the plugin's id:
+   * a caption of bb's (`PLUGIN_CAPTIONS`) or the plugin's id. Each place is
+   * matched by its position as bb builds it:
    *
-   * - the description of a toast whose one title is a caption: a notice
-   *   about an install or an update;
-   * - a row of the notification center, right after its title, a caption;
-   * - in a dialog, the name right before the plugin's id (the install
-   *   dialog), or that id itself where it reads the same as the name;
-   * - outside a button, in a row of a list whose button is labelled "View
-   *   details for <name>" under a heading that is a caption: the banner of
-   *   plugins that are not running.
+   * - the app toast: its description, under its one title, a caption (a
+   *   notice about an install or an update);
+   * - NotificationCenterPanel: the second of the three texts of a row (title,
+   *   description, time), under a caption;
+   * - ToolsView's install dialog: in a dialog, the row of a catalog entry's
+   *   icon, its name and its id, the name where the id is the plugin's, or
+   *   the id itself where it reads the same as the name;
+   * - ToolsView's banner of plugins that are not running: the first text of
+   *   a row's details (name, condition), where the row's button is labelled
+   *   "View details for <name>" and the banner's heading is a caption.
    *
-   * Each place is matched as bb builds it, everything read as bb's English;
-   * should bb change one, the name there is translated until the place is
-   * matched anew. Nothing else around the name counts: a caption or an id
-   * elsewhere on the page says nothing about it.
+   * Everything is read as bb's English. Should bb change one of these
+   * places, the name there is translated until the place is matched anew.
+   * Nothing else counts: a caption or an id elsewhere on the page, or in
+   * another text of the same notice, row or banner, says nothing about it.
    */
   private inPluginSlot(key: string, element: Element, plugin: PluginIdentity): boolean {
-    if (this.englishTextOf(element) !== key) return false;
+    const parent = element.parentElement;
+    if (parent === null || this.englishTextOf(element) !== key) return false;
 
-    const description = element.closest(TOAST_DESCRIPTION);
-    if (description !== null) {
-      let current = description.parentElement;
+    if (element.matches(TOAST_DESCRIPTION)) {
+      let current: Element | null = parent;
       for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
         const titles = current.querySelectorAll(TOAST_TITLE);
         if (titles.length > 0) return titles.length === 1 && isPluginCaption(this.englishTextOf(titles[0]!));
@@ -959,26 +964,25 @@ export class Translator {
       return false;
     }
 
-    if (element.closest(NOTIFICATION_ROW) !== null) {
-      const title = element.previousElementSibling;
-      return title !== null && isPluginCaption(this.englishTextOf(title));
+    const texts = parent.children;
+    if (parent.parentElement?.matches(NOTIFICATION_ROW) === true) {
+      return texts.length === 3 && texts[1] === element && isPluginCaption(this.englishTextOf(texts[0]!));
     }
 
-    if (element.closest(DIALOG) !== null) {
-      const next = element.nextElementSibling;
-      if (next !== null && plugin.ids.has(this.englishTextOf(next))) return true;
-      const previous = element.previousElementSibling;
-      return plugin.ids.has(key) && previous !== null && this.englishTextOf(previous) === key;
+    if (texts.length === 3 && texts[0]!.matches(ENTRY_ICON) && parent.closest(DIALOG) !== null) {
+      const [, name, id] = texts;
+      if (element === name) return plugin.ids.has(this.englishTextOf(id!));
+      return element === id && plugin.ids.has(key) && this.englishTextOf(name!) === key;
     }
 
-    if (element.closest("button") !== null) return false;
-    const item = element.closest("li");
-    if (item === null) return false;
+    const item = parent.parentElement;
+    if (item?.localName !== "li" || texts[0] !== element || element.closest("button") !== null) return false;
     const label = `${VIEW_DETAILS_FOR}${key}`;
-    const button = [...item.querySelectorAll("button")].some(
-      (candidate) => normalizeKey(this.originalAttribute(candidate, "aria-label") ?? "") === label,
+    const named = [...item.querySelectorAll("button")].some(
+      (button) =>
+        !parent.contains(button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
     );
-    if (!button) return false;
+    if (!named) return false;
     const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
     return heading != null && isPluginCaption(this.englishTextOf(heading));
   }

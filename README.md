@@ -272,18 +272,22 @@ up to eight levels above the label, bb names the plugin outright:
   filter elsewhere is no tab);
 
 or where bb writes the name in a place of its own that says nothing else
-about the plugin, the element holding the name and nothing else (bb 0.52):
+about the plugin, at the very position bb gives it there (bb 0.52), the
+element holding the name and nothing else:
 
-- the install dialog: in a dialog, the name right before the catalog
-  entry's id, and that id too where it reads the same as the name;
+- the install dialog: in a dialog, the row of a catalog entry's icon, its
+  name and its id: the name where the id is the plugin's, and the id too
+  where it reads the same as the name;
 - a notice about an install or an update: the description of a toast whose
-  title is one of bb's captions that stand next to nothing but a plugin's
-  name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`: "Installing plugin…",
-  "Plugin installed", "Plugin updated", …), and the same notice in the
-  notification center, right after that title;
-- the banner over the plugins that are not running: the name in a row
-  whose button is labelled "View details for <name>", under the banner's
-  title ("1 plugin isn’t running", "2 plugins aren’t running");
+  one title is one of bb's captions that stand next to nothing but a
+  plugin's name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`: "Installing
+  plugin…", "Plugin installed", "Plugin updated", …), and the same notice
+  in the notification center: the second of the row's title, description
+  and time, under such a caption;
+- the banner over the plugins that are not running: the first text of a
+  row (name, then condition) whose button is labelled "View details for
+  <name>", under the banner's title ("1 plugin isn’t running", "2 plugins
+  aren’t running");
 
 or, failing that, in the nearest item that also shows the plugin's
 description (16 characters or more): a marketplace card, the heading of the
@@ -295,11 +299,13 @@ link, row id, description or page around it: a notice is a title and the
 bare name, the banner lists names with a fixed condition and a "View
 details" button that is no link. So the rule reads bb's markup of exactly
 these places (the toast's `app-toast-title` and `app-toast-description`,
-the `notification-row`, the dialog role, the button's label), and a
-caption or an id anywhere else says nothing about a name: a notice about one
-plugin keeps no name English in the notice next to it, a label next to the
-banner is translated, and two plugins of the same name in the banner both
-keep theirs. Should bb change one of these places, the name there is
+the `notification-row`, the dialog role and the catalog entry's icon, the
+button's label), and a caption or an id anywhere else says nothing about a
+name: a notice about one plugin keeps no name English in the notice next to
+it, a label next to the banner or another text of the same notice or row (a
+time, a condition, another dialog's title over a branch named like the id)
+is translated, and two plugins of the same name in the banner both keep
+theirs. Should bb change one of these places, the name there is
 translated until the rule follows; `docs/RELEASE.md` says what to check at
 a release. The captions are bb's English strings; a test checks those
 without a number against the strings of the current bb version, so a
