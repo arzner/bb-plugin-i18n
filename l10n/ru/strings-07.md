@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |
 | value === "light" \|\| value === "dark" \|\| value === "system", ); const themePreferenceAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
 | Value copied | Значение скопировано | plugin git, thread-detail (successMessage) | `src/wave2-07.json` |
 | Variable | Переменная |  | `src/pi-gateways.json` |

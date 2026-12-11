@@ -610,7 +610,7 @@
 | Parent thread | Батьківський тред | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | Батьківський тред недоступний | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | Передай --origin з адресою, за якою ти відкриваєш bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | Проходять | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Passing | Перевірки пройдено | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | Вставити | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 | Paste the address the browser ended on | Встав адресу, на якій зупинився браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Встав код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -748,7 +748,6 @@
 | Previous tab | Попередня вкладка | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Previous task | Попереднє завдання | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Previous thread | Попередній тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Print JSON | Вивести JSON | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вивести адресу й короткочасний токен, щоб вручну спрямувати MCP-клієнт на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | Вивести адресу, яку треба відкрити в браузері для входу на сервер підключення | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Пріоритет | plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
@@ -761,7 +760,7 @@
 | project default base — leave empty | типова база проєкту — залиш порожнім | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | Project deleted | Проєкт видалено | index (title) | `src/bb-0.51-05.json` |
 | Project deletion in progress | Триває видалення проєкту | index (title) | `src/bb-0.51-05.json` |
-| Project directory | Тека проєкту | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project directory | Каталог проєкту | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
 | Project ID | ID проєкту | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Project id, as \`bb project list\` prints it | ID проєкту, як його виводить \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Project ids whose rows are collapsed. | ID проєктів, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -858,7 +857,6 @@
 | Rate limited | Ліміт запитів | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
 | Raw | Без форматування | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Перевірити пул-реквест середовища на GitHub зараз, незалежно від віку збереженого рядка, і завершити, щойно рядок стане актуальним. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
-| Re-enter | Ввести знову | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Reach machines over several routes | Зв’язок із машинами кількома маршрутами |  | `src/bb-0.51-05.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Звертайся до цього bb приватно за адресою https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve, налаштування в один клік. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | Доступний у твоєму tailnet | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -1007,5 +1005,7 @@
 | Reply to several selected threads at once from the sidebar. | Відповідай одразу в кілька вибраних тредів із бічної панелі. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | Відповідь у кілька тредів | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | Відповісти в треди | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
+| Replying to | Відповідь на | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Report a bug | Повідомити про помилку | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

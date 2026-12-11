@@ -17,7 +17,7 @@
  },
  {
   "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
-  "de": "Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich bb-harness-Threads lesen, aber nicht fortsetzen."
+  "de": "Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich Threads von bb harness lesen, aber nicht fortsetzen."
  },
  {
   "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
@@ -70,10 +70,6 @@
  {
   "en": "Could not revoke that device.",
   "de": "Gerät konnte nicht widerrufen werden."
- },
- {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "de": "Die bb-Mobil-App konnte nicht mit ihrem Geräteschlüssel angemeldet werden"
  },
  {
   "en": "Default apps",
@@ -778,10 +774,6 @@
  {
   "en": "Quota used",
   "de": "Kontingent genutzt"
- },
- {
-  "en": "Re-enter",
-  "de": "Neu eingeben"
  },
  {
   "en": "Recipients",

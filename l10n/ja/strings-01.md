@@ -870,7 +870,6 @@
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
 | Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
-| Could not sign the bb mobile app in with its device key | デバイスキーで bb モバイルアプリにサインインできませんでした | index (text) | `src/bb-0.52-01.json` |
 | Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1006,5 +1005,6 @@
 | Cycle reasoning effort backward | 推論レベルを下げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 推論レベルを上げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Danger zone | 危険な操作 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | ダーク | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

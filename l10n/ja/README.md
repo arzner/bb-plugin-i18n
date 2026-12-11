@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4301 |
+| translated | 4299 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 66 |
+| templates | 71 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Danger zone |
-| [2](strings-02.md) | Dark | Loading worktrees... |
-| [3](strings-03.md) | Loading... | Reply to threads |
-| [4](strings-04.md) | Replying to | Transcription did not finish |
-| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -141,6 +141,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | `{n}`個のバックグラウンドエージェントを実行中 |
 | Running `{n}` background command<br>Running `{n}` background commands | `{n}`件のバックグラウンドコマンドを実行中 |
 | Running `{n}` background activities | `{n}`件のバックグラウンド処理を実行中 |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | `{n}`件のスレッドに送信（Enter） |
+| Sign in to `{name}` | `{name}` にサインイン |
+| Connections in `{name}` | `{name}` の接続 |
+| Who can use `{name}` | `{name}` の利用範囲 |
+| Signed in · until `{name}` | サインイン済み · `{name}` まで |
 
 ## Sentences translated as one unit
 

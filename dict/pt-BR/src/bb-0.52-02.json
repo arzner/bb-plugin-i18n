@@ -564,10 +564,6 @@
   "pt-BR": "Escolha exatamente uma opção de agendamento e um modo de execução: agente (--prompt) ou script (--script ou --script-file). Sem --provider e --model, valem os padrões da conversa que chama, do projeto ou do usuário/provedor."
  },
  {
-  "en": "Print JSON",
-  "pt-BR": "Imprimir JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "pt-BR": "Imprimir o endereço e um token de curta duração para apontar um cliente MCP para o gateway manualmente"
  },
@@ -830,5 +826,9 @@
  {
   "en": "bb MCP connections",
   "pt-BR": "Conexões MCP do bb"
+ },
+ {
+  "en": "Early access",
+  "pt-BR": "Acesso antecipado"
  }
 ]

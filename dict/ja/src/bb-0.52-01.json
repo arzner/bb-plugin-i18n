@@ -88,10 +88,6 @@
   "ja": "そのデバイスを取り消せませんでした。"
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "ja": "デバイスキーで bb モバイルアプリにサインインできませんでした"
- },
- {
   "en": "Default apps",
   "ja": "既定のアプリ"
  },
@@ -806,10 +802,6 @@
  {
   "en": "Quota used",
   "ja": "使用済みクォータ"
- },
- {
-  "en": "Re-enter",
-  "ja": "再入力"
  },
  {
   "en": "Recipients",

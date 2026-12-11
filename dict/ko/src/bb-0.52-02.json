@@ -564,10 +564,6 @@
   "ko": "일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다."
  },
  {
-  "en": "Print JSON",
-  "ko": "JSON 출력"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "ko": "MCP 클라이언트가 게이트웨이를 직접 가리키도록 주소와 단기 토큰 출력"
  },
@@ -830,5 +826,9 @@
  {
   "en": "bb MCP connections",
   "ko": "bb MCP 연결"
+ },
+ {
+  "en": "Early access",
+  "ko": "얼리 액세스"
  }
 ]

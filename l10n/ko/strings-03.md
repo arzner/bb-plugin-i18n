@@ -748,7 +748,6 @@
 | Previous tab | 이전 탭 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Previous task | 이전 작업 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Previous thread | 이전 스레드 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Print JSON | JSON 출력 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | MCP 클라이언트가 게이트웨이를 직접 가리키도록 주소와 단기 토큰 출력 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | 연결된 서버에 로그인하기 위해 브라우저에서 열 주소 출력 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | 우선순위 | plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
@@ -858,7 +857,6 @@
 | Rate limited | 속도 제한됨 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
 | Raw | 원본 | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 저장된 행이 얼마나 오래되었든 지금 GitHub에서 환경의 풀 리퀘스트를 다시 확인하고, 행이 최신이 되면 완료합니다. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
-| Re-enter | 다시 입력 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Reach machines over several routes | 여러 경로로 머신에 접속 |  | `src/bb-0.51-05.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Tailscale Serve를 통해 https://\<machine\>.\<tailnet\>.ts.net에서 이 bb에 비공개로 접속합니다. 클릭 한 번으로 설정됩니다. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | tailnet에서 접속 가능 | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -1007,5 +1005,7 @@
 | Reply to several selected threads at once from the sidebar. | 사이드바에서 선택한 여러 스레드에 한 번에 답장합니다. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | 여러 스레드에 답장 | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | 스레드에 답장 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
+| Replying to | 답장 대상: | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Report a bug | 버그 신고 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -224,7 +224,6 @@
 | Could not save — unsaved changes | Speichern fehlgeschlagen – ungespeicherte Änderungen | plugin monaco-editor (text) | `src/bb-0.50-31.json` |
 | Could not scan this machine. | Dieser Rechner konnte nicht durchsucht werden. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Diese Antwort konnte nicht gesendet werden. Versuche es erneut oder stoppe die Runde. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
-| Could not sign the bb mobile app in with its device key | Die bb-Mobil-App konnte nicht mit ihrem Geräteschlüssel angemeldet werden | index (text) | `src/bb-0.52-01.json` |
 | Could not start bb | bb konnte nicht gestartet werden |  | `src/bb-0.50-07.json` |
 | Could not start the download. | Der Download konnte nicht gestartet werden. | plugin-frontend (description) | `src/bb-0.50-16.json` |
 | Could not stop this turn. Try again. | Diese Runde konnte nicht gestoppt werden. Versuche es erneut. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
@@ -659,6 +658,7 @@
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | Jeder läuft über dein eigenes Abo: den Tarif des Anbieters, den du schon bezahlst – abgerechnet vom Anbieter, nicht von bb. |  | `src/bb-0.50-08.json` |
 | Each sidebar pane must reference one unique tab group | Jeder Bereich der Seitenleiste muss auf genau eine eigene Tab-Gruppe verweisen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Frühere Nachrichten bleiben zum Lesen im Thread. Der Agent sieht sie nicht. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Early access | Vorabzugang |  | `src/bb-0.52-02.json` |
 | Early adopter | Early Adopter | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | Early features that are off by default. Opt in to try them. | Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren. |  | `src/bb-0.50-20.json` |
 | Edit | Bearbeiten | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.50-19.json` |

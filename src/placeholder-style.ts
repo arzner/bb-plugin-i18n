@@ -33,10 +33,11 @@
  */
 
 /**
- * Values bb passes to its Tiptap editors as placeholders (bb-app 0.50.1).
- * Collected from dict/source/bb-app.jsonl and the bundles: the composer
- * default, the new-thread and follow-up composers, the edit-message composer,
- * the plugin-builder hero, and the docs and tasks editors.
+ * Values bb passes to its Tiptap editors as placeholders (bb-app 0.50.1 and
+ * 0.52.0). Collected from dict/source/bb-app.jsonl and the bundles: the
+ * composer default, the new-thread and follow-up composers, the edit-message
+ * composer, the plugin-builder hero, Bulk reply, and the docs and tasks
+ * editors.
  */
 export const EDITOR_PLACEHOLDERS: readonly string[] = [
   // New thread (plugin-frontend) and the composer's default.
@@ -46,10 +47,12 @@ export const EDITOR_PLACEHOLDERS: readonly string[] = [
   // Follow-up composer of a thread, by thread state (thread-detail).
   "Ask for a follow-up. @ to mention files, folders, sections, or threads",
   "Setting up workspace...",
+  "Setting up environment...", // bb 0.52
   "Starting thread...",
   "Queue a message to run after the stop",
   "Queue a message for when the host reconnects",
   "Retry by sending a follow-up message",
+  "Send a follow-up message", // bb 0.52, after an error
   // Its compact variants.
   "Ask a follow-up",
   "Setting up...",
@@ -57,6 +60,9 @@ export const EDITOR_PLACEHOLDERS: readonly string[] = [
   "Queue for after the stop",
   "Queue for when the host is back",
   "Send a follow-up",
+  // Bulk reply with one thread selected (bb 0.52); with more, the
+  // placeholder carries the number and is not covered here.
+  "Write a follow-up",
   // Editing a sent message.
   "Edit message",
   // Plugin builder on the Plugins page.

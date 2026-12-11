@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Dark | Oscuro | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Morado y rosa oscuros de alto contraste | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | Bases de datos, registros y archivos de hilos de las instancias de desarrollo locales en \~/.bb-dev. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | Fecha | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -177,6 +176,7 @@
 | Each project's labels, keyed by project id. Unknown projects have no labels. | Las etiquetas de cada proyecto, por id de proyecto. Los proyectos desconocidos no tienen etiquetas. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Each sidebar pane must reference one unique tab group | Cada panel de la barra lateral debe hacer referencia a un grupo de pestañas único | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Los mensajes anteriores siguen en el hilo para que los leas. El agente no los ve. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Early access | Acceso anticipado |  | `src/bb-0.52-02.json` |
 | Early adopter | Pruebas anticipadas | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Early features that are off by default. Opt in to try them. | Funciones tempranas desactivadas por defecto. Actívalas para probarlas. |  | `src/bb-0.51-02.json` |
 | Edit | Editar | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-02.json` |

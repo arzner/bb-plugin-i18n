@@ -70,7 +70,7 @@ describe("buildPlaceholderCss", () => {
     expect(css.split("\n").filter((line) => line.includes("display:none"))).toHaveLength(2);
   });
 
-  it("covers every editor placeholder bb 0.50.1 uses, in both languages", () => {
+  it("covers every editor placeholder bb 0.50.1 and 0.52.0 use, in every language", () => {
     for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
       const missing = EDITOR_PLACEHOLDERS.filter(
         (english) => translateValue(dictionary, english) === null,

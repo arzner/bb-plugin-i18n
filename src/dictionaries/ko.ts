@@ -825,7 +825,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Could not save — unsaved changes": "저장할 수 없음 — 저장하지 않은 변경 사항",
   "Could not scan this machine.": "이 머신을 스캔할 수 없습니다.",
   "Could not send this response. Try again or stop the turn.": "이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요.",
-  "Could not sign the bb mobile app in with its device key": "기기 키로 bb 모바일 앱에 로그인할 수 없습니다",
   "Could not start the download.": "다운로드를 시작할 수 없습니다.",
   "Could not stop this turn. Try again.": "이 턴을 중지할 수 없습니다. 다시 시도하세요.",
   "Couldn't cancel the move.": "이전을 취소할 수 없습니다.",
@@ -1125,6 +1124,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Each project's labels, keyed by project id. Unknown projects have no labels.": "프로젝트 ID별 각 프로젝트의 레이블입니다. 알 수 없는 프로젝트에는 레이블이 없습니다.",
   "Each sidebar pane must reference one unique tab group": "각 사이드바 창은 고유한 탭 그룹 하나를 참조해야 합니다",
   "Earlier messages stay in the thread for you to read. The agent doesn't see them.": "이전 메시지는 읽을 수 있도록 스레드에 남습니다. 에이전트는 이 메시지를 보지 못합니다.",
+  "Early access": "얼리 액세스",
   "Early adopter": "얼리 어답터",
   "Early features that are off by default. Opt in to try them.": "기본적으로 꺼져 있는 초기 기능입니다. 사용해 보려면 켜세요.",
   "Edit": "편집",
@@ -2666,7 +2666,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Previous tab": "이전 탭",
   "Previous task": "이전 작업",
   "Previous thread": "이전 스레드",
-  "Print JSON": "JSON 출력",
   "Print the address and a short-lived token for pointing an MCP client at the gateway by hand": "MCP 클라이언트가 게이트웨이를 직접 가리키도록 주소와 단기 토큰 출력",
   "Print the address to open in a browser to sign in to a connection's server": "연결된 서버에 로그인하기 위해 브라우저에서 열 주소 출력",
   "Priority": "우선순위",
@@ -2774,7 +2773,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Rate limited": "속도 제한됨",
   "Raw": "원본",
   "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.": "저장된 행이 얼마나 오래되었든 지금 GitHub에서 환경의 풀 리퀘스트를 다시 확인하고, 행이 최신이 되면 완료합니다.",
-  "Re-enter": "다시 입력",
   "Reach machines over several routes": "여러 경로로 머신에 접속",
   "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.": "Tailscale Serve를 통해 https://<machine>.<tailnet>.ts.net에서 이 bb에 비공개로 접속합니다. 클릭 한 번으로 설정됩니다.",
   "Reachable on your tailnet": "tailnet에서 접속 가능",
@@ -4387,6 +4385,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "백그라운드 에이전트 {n}개 실행 중" },
   { en: "Running {n} background command|Running {n} background commands", text: "백그라운드 명령 {n}개 실행 중" },
   { en: "Running {n} background activities", text: "백그라운드 작업 {n}개 실행 중" },
+  { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "스레드 {n}개에 보내기(Enter)" },
+  { en: "Sign in to {name}", text: "{name}에 로그인" },
+  { en: "Connections in {name}", text: "{name}의 연결" },
+  { en: "Who can use {name}", text: "{name} 사용 가능한 대상" },
+  { en: "Signed in · until {name}", text: "로그인됨 · {name}까지" },
 ];
 
 export const context: readonly ContextEntry[] = [

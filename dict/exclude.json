@@ -720,6 +720,10 @@
   "why": "Piece of a signed-in device row \"<browser> · used 2h ago\", before a relative time."
  },
  {
+  "en": "Re-enter",
+  "why": "Head of the MCP import card sentence (\"Re-enter <header names>. No values were copied from <agent>. Each value goes to <host> only; no agent sees it.\"); the rest of the sentence stays English, so the head does too. bb 0.52 uses \"Re-enter\" nowhere else."
+ },
+ {
   "en": ". No values were copied from",
   "why": "Piece of the MCP import card \"Re-enter X. No values were copied from <agent>. Each value goes to <host> only; …\", between values."
  },

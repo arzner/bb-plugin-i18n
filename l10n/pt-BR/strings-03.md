@@ -747,7 +747,6 @@
 | Previous tab | Aba anterior | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Previous task | Tarefa anterior | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Previous thread | Conversa anterior | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Print JSON | Imprimir JSON | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Imprimir o endereço e um token de curta duração para apontar um cliente MCP para o gateway manualmente | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | Imprimir o endereço a abrir em um navegador para entrar no servidor de uma conexão | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Prioridade | plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
@@ -857,7 +856,6 @@
 | Rate limited | Limite atingido | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
 | Raw | Bruto | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Verificar de novo agora o pull request do ambiente no GitHub, qualquer que seja a idade da linha salva, e resolver quando a linha estiver atualizada. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
-| Re-enter | Digitar de novo | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Reach machines over several routes | Alcance máquinas por várias rotas |  | `src/bb-0.51-05.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Acesse este bb de forma privada em https://\<machine\>.\<tailnet\>.ts.net pelo Tailscale Serve, configurado com um clique. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | Acessível na sua tailnet | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -1006,5 +1004,7 @@
 | Reply to several selected threads at once from the sidebar. | Responda a várias conversas selecionadas de uma vez pela barra lateral. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | Responder a várias conversas | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | Responder a conversas | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
+| Replying to | Respondendo a | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Report a bug | Relatar um bug | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

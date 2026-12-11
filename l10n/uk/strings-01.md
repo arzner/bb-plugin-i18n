@@ -870,7 +870,6 @@
 | Could not save — unsaved changes | Не вдалося зберегти — є незбережені зміни | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | Не вдалося просканувати цю машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Не вдалося надіслати цю відповідь. Спробуй ще раз або зупини хід. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not sign the bb mobile app in with its device key | Не вдалося виконати вхід у мобільний застосунок bb з ключем пристрою | index (text) | `src/bb-0.52-01.json` |
 | Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1006,5 +1005,6 @@
 | Cycle reasoning effort backward | Зменшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Збільшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Danger zone | Небезпечна зона | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | Темна | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

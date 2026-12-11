@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4259 |
+| translated | 4257 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 72 |
+| templates | 77 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Danger zone |
-| [2](strings-02.md) | Dark | Loading worktrees... |
-| [3](strings-03.md) | Loading... | Reply to threads |
-| [4](strings-04.md) | Replying to | Transcription did not finish |
-| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -155,6 +155,11 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | **1:** `{n}` agente en segundo plano en curso<br>**1000000, 0, 2, 3:** `{n}` agentes en segundo plano en curso |
 | Running `{n}` background command<br>Running `{n}` background commands | **1:** `{n}` comando en segundo plano en curso<br>**1000000, 0, 2, 3:** `{n}` comandos en segundo plano en curso |
 | Running `{n}` background activities | `{n}` actividades en segundo plano en curso |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **1:** Enviar a `{n}` hilo (Intro)<br>**1000000, 0, 2, 3:** Enviar a `{n}` hilos (Intro) |
+| Sign in to `{name}` | Iniciar sesión en `{name}` |
+| Connections in `{name}` | Conexiones en `{name}` |
+| Who can use `{name}` | Quién puede usar `{name}` |
+| Signed in · until `{name}` | Sesión iniciada · hasta `{name}` |
 
 ## Context-dependent translations
 

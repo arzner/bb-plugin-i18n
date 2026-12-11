@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Dark | ダーク | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | ダークでハイコントラストな紫とピンク | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev にあるローカル開発インスタンスのデータベース、ログ、スレッドのファイル。 | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | Date | 日付 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -177,6 +176,7 @@
 | Each project's labels, keyed by project id. Unknown projects have no labels. | 各プロジェクトのラベル（プロジェクト ID ごと）。不明なプロジェクトにはラベルがありません。 | plugin tasks (experimental\_description) | `src/bb-0.51-07.json` |
 | Each sidebar pane must reference one unique tab group | サイドバーの各ペインは、固有のタブグループを1つ参照する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | 以前のメッセージを閲覧用としてスレッドに残します。エージェントには見えません。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Early access | 早期アクセス |  | `src/bb-0.52-02.json` |
 | Early adopter | アーリーアダプター | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Early features that are off by default. Opt in to try them. | デフォルトではオフになっている先行機能です。オプトインして試せます。 |  | `src/bb-0.51-02.json` |
 | Edit | 編集 | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-02.json` |

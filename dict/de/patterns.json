@@ -63,5 +63,10 @@
   { "en": "Running {n} background script|Running {n} background scripts", "de": "{n} Hintergrundskript läuft|{n} Hintergrundskripte laufen" },
   { "en": "Running {n} background agent|Running {n} background agents", "de": "{n} Hintergrund-Agent läuft|{n} Hintergrund-Agents laufen" },
   { "en": "Running {n} background command|Running {n} background commands", "de": "{n} Hintergrundbefehl läuft|{n} Hintergrundbefehle laufen" },
-  { "en": "Running {n} background activities", "de": "{n} Hintergrundaktivitäten laufen" }
+  { "en": "Running {n} background activities", "de": "{n} Hintergrundaktivitäten laufen" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "de": "An {n} Thread senden (Enter)|An {n} Threads senden (Enter)" },
+  { "en": "Sign in to {name}", "de": "Bei {name} anmelden" },
+  { "en": "Connections in {name}", "de": "Verbindungen in {name}" },
+  { "en": "Who can use {name}", "de": "Wer {name} nutzen kann" },
+  { "en": "Signed in · until {name}", "de": "Angemeldet · bis {name}" }
 ]

@@ -817,7 +817,6 @@
 | price unknown | Preis unbekannt |  | `src/bb-0.50-11.json` |
 | Prices appear once the connection is tested — the list above is what models.json holds today. | Preise erscheinen, sobald die Verbindung getestet ist – die Liste oben ist das, was models.json heute enthält. |  | `src/bb-0.50-11.json` |
 | Primary | Primär |  | `src/bb-0.50-11.json` |
-| Print JSON | JSON ausgeben | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Adresse und ein kurzlebiges Token ausgeben, um einen MCP-Client von Hand auf das Gateway zu richten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | Adresse ausgeben, die man im Browser öffnet, um sich beim Server einer Verbindung anzumelden | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Priorität | plugin tasks (text, label, priority) | `src/bb-0.50-27.json` |
@@ -1005,6 +1004,7 @@
 | Raw | Rohtext | FilePreview (text) | `src/bb-0.50-01.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Den Pull Request der Umgebung jetzt auf GitHub erneut prüfen, unabhängig vom Alter des gespeicherten Eintrags, und abschließen, sobald der Eintrag aktuell ist. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
 | Re-checked the stack trace | Stacktrace erneut geprüft |  | `src/bb-0.50-12.json` |
-| Re-enter | Neu eingeben | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
+| Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

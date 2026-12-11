@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4252 |
+| translated | 4250 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 68 |
+| templates | 73 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
 
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Danger zone |
-| [2](strings-02.md) | Dark | Loading worktrees... |
-| [3](strings-03.md) | Loading... | Reply to threads |
-| [4](strings-04.md) | Replying to | Transcription did not finish |
-| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -145,6 +145,11 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | **0, 1:** Executando `{n}` agente em segundo plano<br>**1000000, 2, 3, 4:** Executando `{n}` agentes em segundo plano |
 | Running `{n}` background command<br>Running `{n}` background commands | **0, 1:** Executando `{n}` comando em segundo plano<br>**1000000, 2, 3, 4:** Executando `{n}` comandos em segundo plano |
 | Running `{n}` background activities | Executando `{n}` atividades em segundo plano |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **0, 1:** Enviar para `{n}` conversa (Enter)<br>**1000000, 2, 3, 4:** Enviar para `{n}` conversas (Enter) |
+| Sign in to `{name}` | Entrar em `{name}` |
+| Connections in `{name}` | Conexões em `{name}` |
+| Who can use `{name}` | Quem pode usar `{name}` |
+| Signed in · until `{name}` | Conectado · até `{name}` |
 
 ## Sentences translated as one unit
 

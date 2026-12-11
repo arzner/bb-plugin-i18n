@@ -33,7 +33,7 @@
  },
  {
   "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
-  "de": "Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder bb-harness-Thread nutzt sie, egal wer ihn startet."
+  "de": "Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder Thread von bb harness nutzt sie, egal wer ihn startet."
  },
  {
   "en": "The server asks you to sign in.",
@@ -544,10 +544,6 @@
   "de": "Wähle genau ein Zeitplan-Flag und einen Ausführungsmodus: Agent (--prompt) oder Skript (--script oder --script-file). Ohne --provider und --model gelten die Vorgaben des aufrufenden Threads, des Projekts oder von Nutzer bzw. Anbieter."
  },
  {
-  "en": "Print JSON",
-  "de": "JSON ausgeben"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "de": "Adresse und ein kurzlebiges Token ausgeben, um einen MCP-Client von Hand auf das Gateway zu richten"
  },
@@ -789,7 +785,7 @@
  },
  {
   "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
-  "de": "Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen."
+  "de": "Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner Adresse von bb connect; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen."
  },
  {
   "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
@@ -810,5 +806,9 @@
  {
   "en": "bb MCP connections",
   "de": "bb-MCP-Verbindungen"
+ },
+ {
+  "en": "Early access",
+  "de": "Vorabzugang"
  }
 ]

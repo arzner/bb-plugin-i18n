@@ -68,5 +68,10 @@
   { "en": "Running {n} background script|Running {n} background scripts", "zh-TW": "正在執行 {n} 個背景指令碼" },
   { "en": "Running {n} background agent|Running {n} background agents", "zh-TW": "正在執行 {n} 個背景代理程式" },
   { "en": "Running {n} background command|Running {n} background commands", "zh-TW": "正在執行 {n} 個背景命令" },
-  { "en": "Running {n} background activities", "zh-TW": "正在執行 {n} 項背景活動" }
+  { "en": "Running {n} background activities", "zh-TW": "正在執行 {n} 項背景活動" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "zh-TW": "傳送到 {n} 個對話（Enter）" },
+  { "en": "Sign in to {name}", "zh-TW": "登入 {name}" },
+  { "en": "Connections in {name}", "zh-TW": "{name} 中的連線" },
+  { "en": "Who can use {name}", "zh-TW": "誰可以使用 {name}" },
+  { "en": "Signed in · until {name}", "zh-TW": "已登入 · 有效期至 {name}" }
 ]

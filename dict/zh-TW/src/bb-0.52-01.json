@@ -88,10 +88,6 @@
   "zh-TW": "無法撤銷該裝置。"
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "zh-TW": "無法用裝置金鑰登入 bb 行動應用程式"
- },
- {
   "en": "Default apps",
   "zh-TW": "預設應用程式"
  },
@@ -169,7 +165,7 @@
  },
  {
   "en": "Get a code",
-  "zh-TW": "取得代碼"
+  "zh-TW": "取得配對碼"
  },
  {
   "en": "Get a new code, then scan it or enter it on the other device.",
@@ -473,7 +469,7 @@
  },
  {
   "en": "Too many wrong codes. Wait a few minutes, then try again.",
-  "zh-TW": "錯誤代碼過多。請等待幾分鐘後再試一次。"
+  "zh-TW": "配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。"
  },
  {
   "en": "Turn failed",
@@ -806,10 +802,6 @@
  {
   "en": "Quota used",
   "zh-TW": "已用配額"
- },
- {
-  "en": "Re-enter",
-  "zh-TW": "重新輸入"
  },
  {
   "en": "Recipients",

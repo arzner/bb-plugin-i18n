@@ -544,10 +544,6 @@
   "ru": "Выбери ровно один флаг расписания и один режим выполнения: агент (--prompt) или скрипт (--script или --script-file). Без --provider и --model наследуются значения вызывающего треда, проекта или пользователя и провайдера."
  },
  {
-  "en": "Print JSON",
-  "ru": "Вывести JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "ru": "Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз"
  },
@@ -810,5 +806,9 @@
  {
   "en": "bb MCP connections",
   "ru": "MCP-подключения bb"
+ },
+ {
+  "en": "Early access",
+  "ru": "Ранний доступ"
  }
 ]

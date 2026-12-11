@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
-| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees removed | Worktrees entfernt | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |

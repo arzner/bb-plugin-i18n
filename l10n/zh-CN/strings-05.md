@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reconnecting to this tab | 正在重新连接此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
-| Reconnecting… | 正在重新连接… | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Record shortcut for Archive thread, current shortcut unassigned | 为“归档对话”录制快捷键，当前未分配 |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close focused chat pane, current shortcut Ctrl + Shift + X | 为“关闭当前聊天窗格”录制快捷键，当前为 Ctrl + Shift + X |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close panel tab, current shortcut Ctrl + W | 为“关闭面板标签页”录制快捷键，当前为 Ctrl + W |  | `src/bb-0.51-04.json` |
@@ -1006,5 +1004,7 @@
 | Stop. That last message did not land: re-pitch it. | 停。上一条消息没说到点上：重新阐述一下。 |  | `src/bb-0.51-04.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
+| Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

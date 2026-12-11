@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5932 |
+| translated | 5930 |
 | kept in English on purpose | 25 |
 | same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 65 |
+| templates | 70 |
 | sentences translated as one unit | 36 |
 | window titles | 34 |
 
@@ -63,10 +63,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command finished without reporting succe… |
 | [2](strings-02.md) | Command Line | Faster large threads and a long list of… |
 | [3](strings-03.md) | Faster loading, lighter live updates, an… | Name |
-| [4](strings-04.md) | Name cannot be empty. | Re-enter |
-| [5](strings-05.md) | Re-pair | Start side chat |
-| [6](strings-06.md) | Start terminal | Worktree Setup |
-| [7](strings-07.md) | Worktree Setup settings | 🧠 Extended |
+| [4](strings-04.md) | Name cannot be empty. | Reach machines over several routes |
+| [5](strings-05.md) | Reach this bb at its next address (beta) | Start thread |
+| [6](strings-06.md) | Start using bb | Worktrees |
+| [7](strings-07.md) | Worktrees by project | 🧠 Extended |
 
 ## Templates
 
@@ -144,6 +144,11 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | **1:** `{n}` Hintergrund-Agent läuft<br>**0, 2, 3:** `{n}` Hintergrund-Agents laufen |
 | Running `{n}` background command<br>Running `{n}` background commands | **1:** `{n}` Hintergrundbefehl läuft<br>**0, 2, 3:** `{n}` Hintergrundbefehle laufen |
 | Running `{n}` background activities | `{n}` Hintergrundaktivitäten laufen |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **1:** An `{n}` Thread senden (Enter)<br>**0, 2, 3:** An `{n}` Threads senden (Enter) |
+| Sign in to `{name}` | Bei `{name}` anmelden |
+| Connections in `{name}` | Verbindungen in `{name}` |
+| Who can use `{name}` | Wer `{name}` nutzen kann |
+| Signed in · until `{name}` | Angemeldet · bis `{name}` |
 
 ## Sentences translated as one unit
 

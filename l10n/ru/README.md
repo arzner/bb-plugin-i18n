@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6063 |
+| translated | 6061 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 66 |
+| templates | 71 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Codex account could not be saved. Start… |
 | [2](strings-02.md) | Codex and Claude Code updates available | Failed to remove folder. |
 | [3](strings-03.md) | Failed to remove project. | Message not found |
-| [4](strings-04.md) | Message queue edge cases: | Prompt mentions |
-| [5](strings-05.md) | Prompt mode | Show the next question without submittin… |
-| [6](strings-06.md) | Show the previous question on a card wit… | Using the parent Account Pooler |
-| [7](strings-07.md) | Utilities | 🧠 Extended |
+| [4](strings-04.md) | Message queue edge cases: | Prompt mode |
+| [5](strings-05.md) | Prompt preview | Show the pull request's status, Mark rea… |
+| [6](strings-06.md) | Show the reviewer's work | Value |
+| [7](strings-07.md) | value === "light" \|\| value === "dark" \|\|… | 🧠 Extended |
 
 ## Templates
 
@@ -151,6 +151,11 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | Выполняются фоновые агенты: `{n}` |
 | Running `{n}` background command<br>Running `{n}` background commands | Выполняются фоновые команды: `{n}` |
 | Running `{n}` background activities | Выполняются фоновые действия: `{n}` |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Отправить в треды: `{n}` (Enter) |
+| Sign in to `{name}` | Войти в `{name}` |
+| Connections in `{name}` | Подключения в `{name}` |
+| Who can use `{name}` | Кто может пользоваться `{name}` |
+| Signed in · until `{name}` | Вход выполнен · до `{name}` |
 
 ## Context-dependent translations
 

@@ -88,10 +88,6 @@
   "pt-BR": "Não foi possível revogar esse dispositivo."
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "pt-BR": "Não foi possível entrar no app do bb para celular com a chave do dispositivo"
- },
- {
   "en": "Default apps",
   "pt-BR": "Apps padrão"
  },
@@ -806,10 +802,6 @@
  {
   "en": "Quota used",
   "pt-BR": "Cota usada"
- },
- {
-  "en": "Re-enter",
-  "pt-BR": "Digitar de novo"
  },
  {
   "en": "Recipients",

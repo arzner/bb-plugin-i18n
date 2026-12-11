@@ -544,10 +544,6 @@
   "zh-CN": "请恰好选择一个计划标志和一种执行模式：智能体（--prompt）或脚本（--script 或 --script-file）。省略的 --provider 和 --model 会继承调用对话、项目或用户/提供商的默认值。"
  },
  {
-  "en": "Print JSON",
-  "zh-CN": "输出 JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "zh-CN": "输出地址和短期令牌，用于手动将 MCP 客户端指向网关"
  },
@@ -810,5 +806,9 @@
  {
   "en": "bb MCP connections",
   "zh-CN": "bb MCP 连接"
+ },
+ {
+  "en": "Early access",
+  "zh-CN": "抢先体验"
  }
 ]

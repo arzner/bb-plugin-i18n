@@ -818,7 +818,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Could not save — unsaved changes": "No se pudo guardar: hay cambios sin guardar",
   "Could not scan this machine.": "No se pudo escanear esta máquina.",
   "Could not send this response. Try again or stop the turn.": "No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno.",
-  "Could not sign the bb mobile app in with its device key": "No se pudo iniciar sesión en la app móvil de bb con su clave de dispositivo",
   "Could not start the download.": "No se pudo iniciar la descarga.",
   "Could not stop this turn. Try again.": "No se pudo detener este turno. Inténtalo de nuevo.",
   "Couldn't cancel the move.": "No se pudo cancelar el traslado.",
@@ -1114,6 +1113,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Each project's labels, keyed by project id. Unknown projects have no labels.": "Las etiquetas de cada proyecto, por id de proyecto. Los proyectos desconocidos no tienen etiquetas.",
   "Each sidebar pane must reference one unique tab group": "Cada panel de la barra lateral debe hacer referencia a un grupo de pestañas único",
   "Earlier messages stay in the thread for you to read. The agent doesn't see them.": "Los mensajes anteriores siguen en el hilo para que los leas. El agente no los ve.",
+  "Early access": "Acceso anticipado",
   "Early adopter": "Pruebas anticipadas",
   "Early features that are off by default. Opt in to try them.": "Funciones tempranas desactivadas por defecto. Actívalas para probarlas.",
   "Edit": "Editar",
@@ -2635,7 +2635,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Previous tab": "Pestaña anterior",
   "Previous task": "Tarea anterior",
   "Previous thread": "Hilo anterior",
-  "Print JSON": "Imprimir JSON",
   "Print the address and a short-lived token for pointing an MCP client at the gateway by hand": "Imprimir la dirección y un token de corta duración para apuntar a mano un cliente MCP a la pasarela",
   "Print the address to open in a browser to sign in to a connection's server": "Imprimir la dirección que hay que abrir en un navegador para iniciar sesión en el servidor de una conexión",
   "Priority": "Prioridad",
@@ -2739,7 +2738,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Rate limited": "Límite alcanzado",
   "Raw": "Sin formato",
   "Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current.": "Vuelve a comprobar ahora en GitHub la pull request del entorno, sea cual sea la antigüedad de la fila guardada, y termina cuando la fila esté al día.",
-  "Re-enter": "Volver a introducir",
   "Reach machines over several routes": "Llegar a las máquinas por varias rutas",
   "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.": "Accede a este bb de forma privada en https://<machine>.<tailnet>.ts.net mediante Tailscale Serve, configurado con un clic.",
   "Reachable on your tailnet": "Accesible en tu tailnet",
@@ -4347,6 +4345,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "{n} agente en segundo plano en curso|{n} agentes en segundo plano en curso" },
   { en: "Running {n} background command|Running {n} background commands", text: "{n} comando en segundo plano en curso|{n} comandos en segundo plano en curso" },
   { en: "Running {n} background activities", text: "{n} actividades en segundo plano en curso" },
+  { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "Enviar a {n} hilo (Intro)|Enviar a {n} hilos (Intro)" },
+  { en: "Sign in to {name}", text: "Iniciar sesión en {name}" },
+  { en: "Connections in {name}", text: "Conexiones en {name}" },
+  { en: "Who can use {name}", text: "Quién puede usar {name}" },
+  { en: "Signed in · until {name}", text: "Sesión iniciada · hasta {name}" },
 ];
 
 export const context: readonly ContextEntry[] = [

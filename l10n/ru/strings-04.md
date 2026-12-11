@@ -744,7 +744,7 @@
 | parsePersistedPluginPanelParams(tab.paramsJson), \[tab.paramsJson\], ); if (action === null) return | *kept in English on purpose* |  | `src/wave2-07.json` |
 | part !== null); return ( | *same as English* |  | `src/wave2-12.json` |
 | Pass --origin with the address you open bb at. | Передай --origin с адресом, по которому ты открываешь bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | Проходят | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Passing | Проверки прошли | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Password | Пароль |  | `src/wave2-10.json` |
 | Paste | Вставить | ThreadTerminalView (text, label) | `src/bb-0.50.json` |
 | Paste code#state here | Вставь сюда code#state |  | `src/bb-0.50-plugins.json` |
@@ -957,7 +957,6 @@
 | price unknown | цена неизвестна |  | `src/pi-gateways.json` |
 | Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
 | Primary | Основная |  | `src/batch3.json` |
-| Print JSON | Вывести JSON | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Приоритет | plugin tasks (text, label, priority) | `src/wave6.json` |
@@ -1007,5 +1006,6 @@
 | Prompt cache expired | Кеш промпта истёк | thread-detail (label) | `src/bb-0.50.json` |
 | Prompt Library | Библиотека промптов | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-plugins.json` |
 | Prompt mentions | Упоминания в промптах | thread-detail (label) | `src/wave2-06.json` |
+| Prompt mode | Режим промпта |  | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

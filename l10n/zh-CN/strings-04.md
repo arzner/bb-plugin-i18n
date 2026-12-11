@@ -770,7 +770,6 @@
 | price unknown | 价格未知 |  | `src/bb-0.51-03.json` |
 | Prices appear once the connection is tested — the list above is what models.json holds today. | 测试连接后会显示价格 — 上面的列表是 models.json 当前包含的内容。 |  | `src/bb-0.51-03.json` |
 | Primary | 主要 |  | `src/bb-0.51-03.json` |
-| Print JSON | 输出 JSON | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | 输出地址和短期令牌，用于手动将 MCP 客户端指向网关 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | 输出需要在浏览器中打开的地址，用于登录连接的服务器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | 优先级 | plugin tasks (text, label, priority) | `src/bb-0.51-11.json` |
@@ -958,7 +957,6 @@
 | Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 立即在 GitHub 上重新检查环境的 Pull Request（无论已保存记录有多旧），记录更新后完成。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
 | Re-checked the stack trace | 已重新检查堆栈跟踪 |  | `src/bb-0.51-04.json` |
-| Re-enter | 重新输入 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
 | Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
@@ -1006,5 +1004,7 @@
 | Reconnect machine | 重新连接机器 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Reconnected | 已重新连接 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Reconnecting to bb… | 正在重新连接 bb… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Reconnecting to this tab | 正在重新连接此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
+| Reconnecting… | 正在重新连接… | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

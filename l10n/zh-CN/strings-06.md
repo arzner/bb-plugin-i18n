@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
 | Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 | Stopping run... | 正在停止运行… |  | `src/bb-0.51-04.json` |
@@ -486,7 +484,7 @@
 | Tomorrow | 明天 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Tomorrow morning | 明天上午 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-12.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 来自此网络的登录尝试过多。请等待一分钟后重试。 | plugin bb-account (rate\_limited) | `src/bb-0.51-08.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | 错误代码过多。请等待几分钟后重试。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Too many wrong codes. Wait a few minutes, then try again. | 配对码输错次数过多。请等待几分钟后重试。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 工具参数 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
 | Tool execution interrupted | 工具执行被中断 |  | `src/bb-0.51-05.json` |
 | Tool name, such as linear\_\_create\_issue | 工具名称，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1006,5 +1004,7 @@
 | Your queued message edit is in the composer | 你对排队消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Your threads, settings and plugin data move to | 你的对话、设置和插件数据将迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | You’re on the list. We’ll be in touch. | 你已加入名单，我们会与你联系。 |  | `src/bb-0.51-05.json` |
+| You’re running a newer build than the latest published release | 你正在运行的构建比最新发布的版本更新 |  | `src/bb-0.51-13.json` |
+| You’re up to date | 已是最新版本 |  | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

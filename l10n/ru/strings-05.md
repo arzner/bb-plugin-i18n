@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Prompt mode | Режим промпта |  | `src/wave2-02.json` |
 | Prompt preview | Превью промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Prompt required | Нужен промпт |  | `src/bb-0.50-plugins.json` |
 | Prompt title | Название промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
@@ -155,7 +154,6 @@
 | rawStringLocalStorage.getItem(CHANGELOG\_DISMISSED\_VERSION\_STORAGE\_KEY, ""), ); const \[dismissal, setDismissal\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Перепроверить пул-реквест окружения на GitHub сейчас, независимо от возраста сохранённой записи, и завершиться, когда запись станет актуальной. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
 | Re-checked the stack trace | Трассировка стека перепроверена |  | `src/wave2-06.json` |
-| Re-enter | Ввести заново | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Re-pair | Повторить сопряжение |  | `src/wave2-06.json` |
 | Reach machines over several routes | Связь с машинами по нескольким маршрутам |  | `src/bb-0.51.json` |
 | Reach this bb at its next address (beta) | Доступ к этому bb по адресу next (бета) |  | `src/bb-0.50-plugins.json` |
@@ -1006,5 +1004,7 @@
 | Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
 | Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
 | Show the next question without submitting. | Показать следующий вопрос без отправки. | app-command-metadata (text) | `src/wave5.json` |
+| Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

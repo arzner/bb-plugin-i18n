@@ -178,7 +178,7 @@
 | Generated image | 已生成图片 | plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-10.json` |
 | Generating | 正在生成 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Generating image | 正在生成图片 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-10.json` |
-| Get a code | 获取代码 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Get a code | 获取配对码 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 获取新代码 | SettingsView, plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Get a new code, then scan it or enter it on the other device. | 获取新代码，然后在另一台设备上扫描或输入。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 获取新命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 深色高對比的紫色與粉紅色 | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev 中本機開發執行個體的資料庫、記錄和對話檔案。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | 日期 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -177,6 +176,7 @@
 | Each project's labels, keyed by project id. Unknown projects have no labels. | 各專案的標籤，依專案 ID 索引。未知專案沒有標籤。 | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Each sidebar pane must reference one unique tab group | 每個側邊欄窗格必須參照一個唯一的分頁群組 | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | 之前的訊息仍保留在對話中供你閱讀，但代理程式看不到它們。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Early access | 搶先體驗 |  | `src/bb-0.52-02.json` |
 | Early adopter | 早期體驗者 | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Early features that are off by default. Opt in to try them. | 預設關閉的早期功能。開啟後即可試用。 |  | `src/bb-0.51-02.json` |
 | Edit | 編輯 | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-02.json` |
@@ -592,7 +592,7 @@
 | Generated image | 已生成圖片 | plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-03.json` |
 | Generating | 正在生成 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Generating image | 正在生成圖片 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-03.json` |
-| Get a code | 取得代碼 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Get a code | 取得配對碼 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 取得新代碼 | SettingsView, plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Get a new code, then scan it or enter it on the other device. | 取得新代碼，然後在另一台裝置上掃描或輸入。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 取得新命令 | AddMachineDialog (text) | `src/bb-0.51-03.json` |

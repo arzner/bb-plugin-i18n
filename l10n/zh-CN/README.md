@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5995 |
+| translated | 5993 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 68 |
+| templates | 73 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -63,10 +63,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit created |
 | [2](strings-02.md) | Commit failed | File Editor, quick palette, and agent pr… |
 | [3](strings-03.md) | File extensions | New features, improvements, and fixes in… |
-| [4](strings-04.md) | New folder | Reconnecting to bb… |
-| [5](strings-05.md) | Reconnecting to this tab | Stopped manually |
-| [6](strings-06.md) | Stopped shell | You’re on the list. We’ll be in touch. |
-| [7](strings-07.md) | You’re running a newer build than the la… | 🧠 Extended |
+| [4](strings-04.md) | New folder | Reconnecting… |
+| [5](strings-05.md) | Record shortcut for Archive thread, curr… | Stopped task |
+| [6](strings-06.md) | Stopped — host daemon restarted | You’re up to date |
+| [7](strings-07.md) | Zoom | 🧠 Extended |
 
 ## Templates
 
@@ -145,6 +145,11 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | 正在运行 `{n}` 个后台智能体 |
 | Running `{n}` background command<br>Running `{n}` background commands | 正在运行 `{n}` 条后台命令 |
 | Running `{n}` background activities | 正在运行 `{n}` 项后台活动 |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 发送到 `{n}` 个对话（Enter） |
+| Sign in to `{name}` | 登录 `{name}` |
+| Connections in `{name}` | `{name}` 中的连接 |
+| Who can use `{name}` | 谁可以使用 `{name}` |
+| Signed in · until `{name}` | 已登录 · 有效期至 `{name}` |
 
 ## Sentences translated as one unit
 

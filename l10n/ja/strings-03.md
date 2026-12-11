@@ -747,7 +747,6 @@
 | Previous tab | 前のタブ | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-04.json` |
 | Previous task | 前のタスク | plugin tasks (aria-label) | `src/bb-0.51-08.json` |
 | Previous thread | 前のスレッド | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Print JSON | JSON を出力 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | MCP クライアントを手動でゲートウェイに向けるためのアドレスと短期トークンを出力 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | 接続先サーバーにサインインするためにブラウザーで開くアドレスを出力 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | 優先度 | plugin tasks (text, label, priority) | `src/bb-0.51-08.json` |
@@ -857,7 +856,6 @@
 | Rate limited | レート制限中 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
 | Raw | 生データ | FilePreview (text) | `src/bb-0.51-04.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 保存されている行の古さにかかわらず、環境のプルリクエストを GitHub で今すぐ確認し直し、行が最新になったら完了します。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-04.json` |
-| Re-enter | 再入力 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Reach machines over several routes | 複数のルートでマシンに接続 |  | `src/bb-0.51-04.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Tailscale Serve を通じて https://\<machine\>.\<tailnet\>.ts.net でこの bb にプライベートに接続できます。設定はワンクリックです。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-08.json` |
 | Reachable on your tailnet | tailnet 上で接続可能 | plugin tailscale (title) | `src/bb-0.51-08.json` |
@@ -1006,5 +1004,7 @@
 | Reply to several selected threads at once from the sidebar. | サイドバーで選択した複数のスレッドに一度に返信します。 | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | 複数のスレッドに返信 | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | スレッドに返信 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
+| Replying to | 返信先： | plugin side-chat (text) | `src/bb-0.51-08.json` |
+| Report a bug | バグを報告 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

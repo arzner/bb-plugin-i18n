@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4299 |
+| translated | 4297 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 66 |
+| templates | 71 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Danger zone |
-| [2](strings-02.md) | Dark | Loading worktrees... |
-| [3](strings-03.md) | Loading... | Reply to threads |
-| [4](strings-04.md) | Replying to | Transcription did not finish |
-| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -149,6 +149,11 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | Виконуються фонові агенти: `{n}` |
 | Running `{n}` background command<br>Running `{n}` background commands | Виконуються фонові команди: `{n}` |
 | Running `{n}` background activities | Виконуються фонові дії: `{n}` |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Надіслати в треди: `{n}` (Enter) |
+| Sign in to `{name}` | Увійти в `{name}` |
+| Connections in `{name}` | Підключення в `{name}` |
+| Who can use `{name}` | Хто може користуватися `{name}` |
+| Signed in · until `{name}` | Вхід виконано · до `{name}` |
 
 ## Context-dependent translations
 

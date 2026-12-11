@@ -870,7 +870,6 @@
 | Could not save — unsaved changes | 저장할 수 없음 — 저장하지 않은 변경 사항 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not sign the bb mobile app in with its device key | 기기 키로 bb 모바일 앱에 로그인할 수 없습니다 | index (text) | `src/bb-0.52-01.json` |
 | Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | 이 턴을 중지할 수 없습니다. 다시 시도하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 이전을 취소할 수 없습니다. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1006,5 +1005,6 @@
 | Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 추론 수준 높이기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Danger zone | 위험 영역 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | 다크 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

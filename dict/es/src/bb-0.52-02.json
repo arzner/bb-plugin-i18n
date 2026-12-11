@@ -564,10 +564,6 @@
   "es": "Elige exactamente una opción de programación y un modo de ejecución: agente (--prompt) o script (--script o --script-file). Si se omiten --provider y --model, se heredan los valores por defecto del hilo que llama, del proyecto o del usuario o proveedor."
  },
  {
-  "en": "Print JSON",
-  "es": "Imprimir JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "es": "Imprimir la dirección y un token de corta duración para apuntar a mano un cliente MCP a la pasarela"
  },
@@ -830,5 +826,9 @@
  {
   "en": "bb MCP connections",
   "es": "Conexiones MCP de bb"
+ },
+ {
+  "en": "Early access",
+  "es": "Acceso anticipado"
  }
 ]

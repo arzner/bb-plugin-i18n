@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
 | Show the reviewer's work | Показать работу ревьюера |  | `core.json` |
 | Show thread info panel | Показать панель информации о треде |  | `core.json` |
 | Show unhandled provider events | Показывать необработанные события провайдера |  | `src/wave2-04.json` |
@@ -1006,5 +1004,7 @@
 | User messages | Сообщения пользователя |  | `src/wave6.json` |
 | using a terminal? | предпочитаешь терминал? |  | `src/wave2-12.json` |
 | Using the parent Account Pooler | Используется родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
+| Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

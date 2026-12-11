@@ -870,7 +870,6 @@
 | Could not save — unsaved changes | 無法儲存 — 有未儲存的變更 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | 無法掃描這台機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 無法傳送此回覆。請重試或停止本回合。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not sign the bb mobile app in with its device key | 無法用裝置金鑰登入 bb 行動應用程式 | index (text) | `src/bb-0.52-01.json` |
 | Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1006,5 +1005,6 @@
 | Cycle reasoning effort backward | 降低推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 提高推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Danger zone | 危險區域 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

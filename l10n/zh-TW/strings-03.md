@@ -748,7 +748,6 @@
 | Previous tab | 上一個分頁 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Previous task | 上一個任務 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Previous thread | 上一個對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Print JSON | 輸出 JSON | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | 輸出位址和短期權杖，用於手動將 MCP 用戶端指向閘道 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | 輸出需要在瀏覽器中開啟的位址，用於登入連線的伺服器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | 優先順序 | plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
@@ -858,7 +857,6 @@
 | Rate limited | 已觸發速率限制 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
 | Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 立即在 GitHub 上重新檢查環境的 Pull Request（無論已儲存記錄有多舊），記錄更新後完成。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
-| Re-enter | 重新輸入 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Reach machines over several routes | 透過多條路由連線到機器 |  | `src/bb-0.51-05.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 透過 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密連線到此 bb，一鍵完成設定。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | 可在你的 tailnet 中連線 | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -1007,5 +1005,7 @@
 | Reply to several selected threads at once from the sidebar. | 從側邊欄一次回覆多個選取的對話。 | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | 回覆多個對話 | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | 回覆對話 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
+| Replying to | 回覆 | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Report a bug | 回報錯誤 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

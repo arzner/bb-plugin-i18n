@@ -72,10 +72,6 @@
   "zh-CN": "无法撤销该设备。"
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "zh-CN": "无法用设备密钥登录 bb 移动应用"
- },
- {
   "en": "Default apps",
   "zh-CN": "默认应用"
  },
@@ -153,7 +149,7 @@
  },
  {
   "en": "Get a code",
-  "zh-CN": "获取代码"
+  "zh-CN": "获取配对码"
  },
  {
   "en": "Get a new code, then scan it or enter it on the other device.",
@@ -453,7 +449,7 @@
  },
  {
   "en": "Too many wrong codes. Wait a few minutes, then try again.",
-  "zh-CN": "错误代码过多。请等待几分钟后重试。"
+  "zh-CN": "配对码输错次数过多。请等待几分钟后重试。"
  },
  {
   "en": "Turn failed",
@@ -778,10 +774,6 @@
  {
   "en": "Quota used",
   "zh-CN": "已用配额"
- },
- {
-  "en": "Re-enter",
-  "zh-CN": "重新输入"
  },
  {
   "en": "Recipients",

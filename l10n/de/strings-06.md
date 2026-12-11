@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
-| Start thread | Thread starten | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | bb verwenden | OnboardingFirstRun (primaryLabel) | `src/bb-0.50-04.json` |
 | Start voice input | Spracheingabe starten | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.50-17.json` |
 | Start voice input · Right-click for voice preferences | Spracheingabe starten · Rechtsklick für Spracheinstellungen | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -249,7 +247,7 @@
 | The message left the queue before the edit was saved. | Die Nachricht hat die Warteschlange verlassen, bevor die Änderung gespeichert wurde. | thread-detail (description) | `src/bb-0.51.json` |
 | The message to send | Die zu sendende Nachricht | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | Die Modal-App, in der die Sandboxes erstellt werden. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
-| The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder bb-harness-Thread nutzt sie, egal wer ihn startet. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder Thread von bb harness nutzt sie, egal wer ihn startet. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | Die meisten Skripte, die dieser bb-Server gleichzeitig ausführt, über alle Threads, Hintergrundskripte eingeschlossen. Jedes ist ein Worker-Thread mit eigener JavaScript-Engine. Ein Skript über dem Limit wird abgelehnt. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | Der Umzug wurde gestoppt, bevor er abgeschlossen war. | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
 | The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working. | Der neue Rechner verbindet sich mit deinem bb-Server. Lass den Server-Rechner eingeschaltet, damit der neue Rechner weiterarbeiten kann. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -943,7 +941,7 @@
 | Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
 | While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |
 | While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über dein bb-Konto an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse direkt verwenden. |  | `src/bb-0.50-35.json` |
-| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen. | plugin mcp (description) | `src/bb-0.52-02.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner Adresse von bb connect; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen. | plugin mcp (description) | `src/bb-0.52-02.json` |
 | While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Während du bb auf dem Handy, im Browser oder in der Desktop-App nutzt, wird diese Geräteart sofort benachrichtigt und die anderen 90 Sekunden später, nur wenn der Thread dann noch ungelesen ist. | plugin push-notifications (description) | `src/bb-0.51.json` |
 | Who can use it | Wer es nutzen kann | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
 | Window and layout | Fenster und Layout | app-command-metadata (label) | `src/bb-0.50-04.json` |
@@ -1006,5 +1004,7 @@
 | Worktree removed | Worktree entfernt | plugin storage-retention (completed, text) | `src/bb-0.50-33.json` |
 | Worktree settings | Worktree-Einstellungen | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
+| Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
+| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

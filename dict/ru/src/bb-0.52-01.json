@@ -72,10 +72,6 @@
   "ru": "Не удалось отозвать это устройство."
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "ru": "Не удалось выполнить вход в мобильное приложение bb с ключом устройства"
- },
- {
   "en": "Default apps",
   "ru": "Приложения по умолчанию"
  },
@@ -753,7 +749,7 @@
  },
  {
   "en": "Passing",
-  "ru": "Проходят"
+  "ru": "Проверки прошли"
  },
  {
   "en": "Paste the address the browser ended on",
@@ -778,10 +774,6 @@
  {
   "en": "Quota used",
   "ru": "Использовано квоты"
- },
- {
-  "en": "Re-enter",
-  "ru": "Ввести заново"
  },
  {
   "en": "Recipients",

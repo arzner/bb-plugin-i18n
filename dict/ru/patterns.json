@@ -64,5 +64,10 @@
   { "en": "Running {n} background script|Running {n} background scripts", "ru": "Выполняются фоновые скрипты: {n}" },
   { "en": "Running {n} background agent|Running {n} background agents", "ru": "Выполняются фоновые агенты: {n}" },
   { "en": "Running {n} background command|Running {n} background commands", "ru": "Выполняются фоновые команды: {n}" },
-  { "en": "Running {n} background activities", "ru": "Выполняются фоновые действия: {n}" }
+  { "en": "Running {n} background activities", "ru": "Выполняются фоновые действия: {n}" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ru": "Отправить в треды: {n} (Enter)" },
+  { "en": "Sign in to {name}", "ru": "Войти в {name}" },
+  { "en": "Connections in {name}", "ru": "Подключения в {name}" },
+  { "en": "Who can use {name}", "ru": "Кто может пользоваться {name}" },
+  { "en": "Signed in · until {name}", "ru": "Вход выполнен · до {name}" }
 ]

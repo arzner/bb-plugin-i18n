@@ -88,10 +88,6 @@
   "ko": "해당 기기를 해지할 수 없습니다."
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "ko": "기기 키로 bb 모바일 앱에 로그인할 수 없습니다"
- },
- {
   "en": "Default apps",
   "ko": "기본 앱"
  },
@@ -806,10 +802,6 @@
  {
   "en": "Quota used",
   "ko": "할당량 사용"
- },
- {
-  "en": "Re-enter",
-  "ko": "다시 입력"
  },
  {
   "en": "Recipients",

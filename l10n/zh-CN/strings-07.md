@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| You’re running a newer build than the latest published release | 你正在运行的构建比最新发布的版本更新 |  | `src/bb-0.51-13.json` |
-| You’re up to date | 已是最新版本 |  | `src/bb-0.51-13.json` |
 | Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
 | Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
 | Zoom in | 放大 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |

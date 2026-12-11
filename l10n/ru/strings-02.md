@@ -271,7 +271,6 @@
 | Could not save — unsaved changes | Не удалось сохранить — есть несохранённые изменения | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Could not scan this machine. | Не удалось просканировать эту машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Не удалось отправить этот ответ. Попробуй снова или останови ход. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
-| Could not sign the bb mobile app in with its device key | Не удалось выполнить вход в мобильное приложение bb с ключом устройства | index (text) | `src/bb-0.52-01.json` |
 | Could not start bb | Не удалось запустить bb |  | `src/wave6.json` |
 | Could not start the download. | Не удалось начать загрузку. | plugin-frontend (description) | `src/bb-0.50.json` |
 | Could not stop this turn. Try again. | Не удалось остановить этот ход. Попробуй снова. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
@@ -713,6 +712,7 @@
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | Каждый работает по твоей собственной подписке: тариф провайдера, который ты уже оплачиваешь; счёта выставляет провайдер, а не bb. |  | `src/wave2-08.json` |
 | Each sidebar pane must reference one unique tab group | Каждая область боковой панели должна ссылаться на одну уникальную группу вкладок | ThreadSecondaryPanel (message) | `src/wave2-05.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Ранние сообщения остаются в треде для тебя. Агент их не видит. | SettingsView (description) | `src/wave5.json` |
+| Early access | Ранний доступ |  | `src/bb-0.52-02.json` |
 | Early adopter | Ранний последователь | SettingsView, thread-detail (text, title) | `src/wave5.json` |
 | Early features that are off by default. Opt in to try them. | Ранние функции, отключённые по умолчанию. Включи их, чтобы опробовать. |  | `src/wave2-05.json` |
 | EDGE\_EPSILON\_PX; const canScrollRight = isScrollable \&\& scrollLeft | *kept in English on purpose* |  | `src/wave2-08.json` |

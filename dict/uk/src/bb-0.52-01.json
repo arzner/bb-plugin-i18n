@@ -88,10 +88,6 @@
   "uk": "Не вдалося відкликати цей пристрій."
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "uk": "Не вдалося виконати вхід у мобільний застосунок bb з ключем пристрою"
- },
- {
   "en": "Default apps",
   "uk": "Типові застосунки"
  },
@@ -677,7 +673,7 @@
  },
  {
   "en": "Include a project directory",
-  "uk": "Указати теку проєкту"
+  "uk": "Указати каталог проєкту"
  },
  {
   "en": "It did not come back to bb",
@@ -781,7 +777,7 @@
  },
  {
   "en": "Passing",
-  "uk": "Проходять"
+  "uk": "Перевірки пройдено"
  },
  {
   "en": "Paste the address the browser ended on",
@@ -801,15 +797,11 @@
  },
  {
   "en": "Project directory",
-  "uk": "Тека проєкту"
+  "uk": "Каталог проєкту"
  },
  {
   "en": "Quota used",
   "uk": "Використано квоти"
- },
- {
-  "en": "Re-enter",
-  "uk": "Ввести знову"
  },
  {
   "en": "Recipients",

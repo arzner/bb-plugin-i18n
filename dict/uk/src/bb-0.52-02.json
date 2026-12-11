@@ -564,10 +564,6 @@
   "uk": "Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера."
  },
  {
-  "en": "Print JSON",
-  "uk": "Вивести JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "uk": "Вивести адресу й короткочасний токен, щоб вручну спрямувати MCP-клієнт на шлюз"
  },
@@ -830,5 +826,9 @@
  {
   "en": "bb MCP connections",
   "uk": "MCP-підключення bb"
+ },
+ {
+  "en": "Early access",
+  "uk": "Ранній доступ"
  }
 ]

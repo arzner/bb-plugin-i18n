@@ -88,10 +88,6 @@
   "es": "No se pudo revocar ese dispositivo."
  },
  {
-  "en": "Could not sign the bb mobile app in with its device key",
-  "es": "No se pudo iniciar sesión en la app móvil de bb con su clave de dispositivo"
- },
- {
   "en": "Default apps",
   "es": "Apps predeterminadas"
  },
@@ -806,10 +802,6 @@
  {
   "en": "Quota used",
   "es": "Cuota usada"
- },
- {
-  "en": "Re-enter",
-  "es": "Volver a introducir"
  },
  {
   "en": "Recipients",

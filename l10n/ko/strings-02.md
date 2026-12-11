@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Dark | 다크 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 어둡고 대비가 강한 보라색과 분홍색 | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev에 있는 로컬 개발 인스턴스의 데이터베이스, 로그, 스레드 파일입니다. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | 날짜 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -177,6 +176,7 @@
 | Each project's labels, keyed by project id. Unknown projects have no labels. | 프로젝트 ID별 각 프로젝트의 레이블입니다. 알 수 없는 프로젝트에는 레이블이 없습니다. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Each sidebar pane must reference one unique tab group | 각 사이드바 창은 고유한 탭 그룹 하나를 참조해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | 이전 메시지는 읽을 수 있도록 스레드에 남습니다. 에이전트는 이 메시지를 보지 못합니다. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Early access | 얼리 액세스 |  | `src/bb-0.52-02.json` |
 | Early adopter | 얼리 어답터 | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Early features that are off by default. Opt in to try them. | 기본적으로 꺼져 있는 초기 기능입니다. 사용해 보려면 켜세요. |  | `src/bb-0.51-02.json` |
 | Edit | 편집 | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-02.json` |

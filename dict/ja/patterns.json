@@ -64,5 +64,10 @@
   { "en": "Running {n} background script|Running {n} background scripts", "ja": "{n}個のバックグラウンドスクリプトを実行中" },
   { "en": "Running {n} background agent|Running {n} background agents", "ja": "{n}個のバックグラウンドエージェントを実行中" },
   { "en": "Running {n} background command|Running {n} background commands", "ja": "{n}件のバックグラウンドコマンドを実行中" },
-  { "en": "Running {n} background activities", "ja": "{n}件のバックグラウンド処理を実行中" }
+  { "en": "Running {n} background activities", "ja": "{n}件のバックグラウンド処理を実行中" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ja": "{n}件のスレッドに送信（Enter）" },
+  { "en": "Sign in to {name}", "ja": "{name} にサインイン" },
+  { "en": "Connections in {name}", "ja": "{name} の接続" },
+  { "en": "Who can use {name}", "ja": "{name} の利用範囲" },
+  { "en": "Signed in · until {name}", "ja": "サインイン済み · {name} まで" }
 ]

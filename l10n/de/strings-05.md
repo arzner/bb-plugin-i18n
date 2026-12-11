@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
-| Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
 | Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Erreiche dieses bb privat unter https://\<machine\>.\<tailnet\>.ts.net über Tailscale Serve, mit einem Klick eingerichtet. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51.json` |
 | Reachable on your tailnet | In deinem Tailnet erreichbar | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -1006,5 +1004,7 @@
 | Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
 | Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
+| Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
+| Start thread | Thread starten | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

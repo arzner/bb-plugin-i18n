@@ -564,10 +564,6 @@
   "zh-TW": "請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。"
  },
  {
-  "en": "Print JSON",
-  "zh-TW": "輸出 JSON"
- },
- {
   "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
   "zh-TW": "輸出位址和短期權杖，用於手動將 MCP 用戶端指向閘道"
  },
@@ -830,5 +826,9 @@
  {
   "en": "bb MCP connections",
   "zh-TW": "bb MCP 連線"
+ },
+ {
+  "en": "Early access",
+  "zh-TW": "搶先體驗"
  }
 ]

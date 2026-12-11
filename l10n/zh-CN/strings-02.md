@@ -208,7 +208,6 @@
 | Could not save — unsaved changes | 无法保存 — 有未保存的更改 | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Could not scan this machine. | 无法扫描这台机器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 无法发送此回复。请重试或停止本轮次。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-09.json` |
-| Could not sign the bb mobile app in with its device key | 无法用设备密钥登录 bb 移动应用 | index (text) | `src/bb-0.52-01.json` |
 | Could not start bb | 无法启动 bb |  | `src/bb-0.51-01.json` |
 | Could not start the download. | 无法开始下载。 | plugin-frontend (description) | `src/bb-0.51-07.json` |
 | Could not stop this turn. Try again. | 无法停止本轮次，请重试。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-09.json` |
@@ -635,6 +634,7 @@
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | 每个都使用你自己的订阅：即你已在付费的提供商套餐，由提供商计费，而不是 bb。 |  | `src/bb-0.51-02.json` |
 | Each sidebar pane must reference one unique tab group | 每个侧边栏窗格必须引用一个唯一的标签页分组 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | 之前的消息仍保留在对话中供你阅读，但智能体看不到它们。 | SettingsView (description) | `src/bb-0.51-12.json` |
+| Early access | 抢先体验 |  | `src/bb-0.52-02.json` |
 | Early adopter | 早期体验者 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Early features that are off by default. Opt in to try them. | 默认关闭的早期功能。开启后即可试用。 |  | `src/bb-0.51-12.json` |
 | Edit | 编辑 | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-12.json` |

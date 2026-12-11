@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Dark | Темна | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Темна висококонтрастна, фіолетова й рожева | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | Бази даних, журнали й файли тредів із локальних екземплярів розробки в \~/.bb-dev. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | Дата | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -177,6 +176,7 @@
 | Each project's labels, keyed by project id. Unknown projects have no labels. | Мітки кожного проєкту за ID проєкту. Невідомі проєкти не мають міток. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Each sidebar pane must reference one unique tab group | Кожна область бічної панелі має посилатися на одну унікальну групу вкладок | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Попередні повідомлення лишаються в треді, щоб ти міг їх прочитати. Агент їх не бачить. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Early access | Ранній доступ |  | `src/bb-0.52-02.json` |
 | Early adopter | Ранній користувач | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Early features that are off by default. Opt in to try them. | Ранні функції, типово вимкнені. Увімкни, щоб спробувати. |  | `src/bb-0.51-02.json` |
 | Edit | Редагувати | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.51-02.json` |
@@ -739,7 +739,7 @@
 | In Review | На рев’ю | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Вхідні | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Налагодження інциденту |  | `src/bb-0.51-03.json` |
-| Include a project directory | Указати теку проєкту | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Include a project directory | Указати каталог проєкту | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Включати хости, додані в майбутньому. Підтримуються лише хости macOS і Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Включено |  | `src/bb-0.51-03.json` |
 | Included in plugin | Входить до плагіна |  | `src/bb-0.51-03.json` |

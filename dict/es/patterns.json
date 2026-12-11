@@ -70,5 +70,10 @@
   { "en": "Running {n} background script|Running {n} background scripts", "es": "{n} script en segundo plano en curso|{n} scripts en segundo plano en curso" },
   { "en": "Running {n} background agent|Running {n} background agents", "es": "{n} agente en segundo plano en curso|{n} agentes en segundo plano en curso" },
   { "en": "Running {n} background command|Running {n} background commands", "es": "{n} comando en segundo plano en curso|{n} comandos en segundo plano en curso" },
-  { "en": "Running {n} background activities", "es": "{n} actividades en segundo plano en curso" }
+  { "en": "Running {n} background activities", "es": "{n} actividades en segundo plano en curso" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "es": "Enviar a {n} hilo (Intro)|Enviar a {n} hilos (Intro)" },
+  { "en": "Sign in to {name}", "es": "Iniciar sesión en {name}" },
+  { "en": "Connections in {name}", "es": "Conexiones en {name}" },
+  { "en": "Who can use {name}", "es": "Quién puede usar {name}" },
+  { "en": "Signed in · until {name}", "es": "Sesión iniciada · hasta {name}" }
 ]
