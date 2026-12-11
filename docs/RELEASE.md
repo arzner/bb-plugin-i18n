@@ -39,6 +39,13 @@ git diff --stat dict/source/
 The snapshot diff is the list of strings bb added or removed. Keep removed
 strings in the dictionaries: users on older bb versions still see them.
 
+`PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
+to a plugin's name (the install and update notices, the banner of plugins
+that are not running); a test checks them against the snapshot. When it
+fails, find the new wording in bb's bundle and put it in place of the old
+caption; to keep the old one for older bb versions, give it an exception in
+that test.
+
 For every language:
 
 ```sh
