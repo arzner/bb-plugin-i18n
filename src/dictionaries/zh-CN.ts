@@ -6206,4 +6206,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__已找到__BB_NODE_B__匹配“{name}”的文件", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__正在查找 __BB_NODE_B__{name2} 中匹配“{name}”的文件", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__正在查找__BB_NODE_B__匹配“{name}”的文件", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__新__BB_NODE_B__分支", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

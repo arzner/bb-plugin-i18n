@@ -59,6 +59,14 @@ const file = (locale: string) => join(dirname(fileURLToPath(import.meta.url)), "
 /** Counts that reach every plural form of the languages: one, few, many, other. */
 const COUNTS = [1, 2, 5, 21];
 
+/**
+ * English words a language's glossary keeps on purpose, so a translated slot
+ * may show them: Brazilian Portuguese says "branch" («Nova branch»).
+ */
+const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
+  "pt-BR": ["branch"],
+};
+
 describe.each(REGISTRY)("row entries of %s", (locale) => {
   const entries = ROWS[locale];
 
@@ -103,6 +111,7 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
               const words = before[index * 2]!.match(/[A-Za-z]{3,}/g) ?? [];
               for (const word of words) {
                 if (word === "src" || word === "app") continue;
+                if (KEPT_ENGLISH[locale]?.includes(word)) continue;
                 expect(shown.has(word), `${label}: "${word}" in "${text}"`).toBe(false);
               }
             }
@@ -397,5 +406,56 @@ describe.each(REGISTRY)("search rows of tools with their own label in %s", (loca
     expect(content(edges)).toBe("for  foo ");
     expect(content(inner)).toContain("a  b");
     expect(content(inner)).not.toMatch(/^for /);
+  });
+});
+
+/**
+ * The branch picker's "New branch" (#116): bb renders it as
+ * `<span class="flex … gap-1"><span>New</span><span class="… text-muted-foreground">branch</span></span>`,
+ * two pieces without a text node between them, spaced by the CSS gap: the
+ * picker's item under "Start from:" (bb 0.52.0 passes "New branch" to that
+ * label only there; the composer's button reads "New branch from: <base>").
+ */
+const NEW_BRANCH_SHOWN: Record<string, readonly [string, string]> = {
+  ru: ["Новая", "ветка"],
+  de: ["Neuer", "Branch"],
+  "zh-CN": ["新", "分支"],
+  ja: ["新しい", "ブランチ"],
+  uk: ["Нова", "гілка"],
+  es: ["Nueva", "rama"],
+  "pt-BR": ["Nova", "branch"],
+  ko: ["새", "브랜치"],
+  "zh-TW": ["新", "分支"],
+};
+
+describe.each(REGISTRY)("the branch picker's New branch (#116) in %s", (locale) => {
+  function newBranch(): HTMLElement {
+    const label = document.createElement("span");
+    label.className = "flex min-w-0 items-baseline gap-1";
+    const word = document.createElement("span");
+    word.textContent = "New";
+    const muted = document.createElement("span");
+    muted.className = "shrink-0 text-muted-foreground";
+    muted.textContent = "branch";
+    label.append(word, muted);
+    const item = document.createElement("div");
+    item.setAttribute("role", "option");
+    item.title = "New branch";
+    item.append(label);
+    document.body.append(item);
+    return item;
+  }
+
+  it("translates both pieces as one label, never half English", () => {
+    const expected = NEW_BRANCH_SHOWN[locale];
+    expect(expected, `add ${locale} to NEW_BRANCH_SHOWN`).toBeDefined();
+    const item = newBranch();
+    const tr = start(locale);
+    const pieces = [...item.querySelectorAll("span span")].map((span) => span.textContent);
+    expect(pieces).toEqual(expected);
+    expect(item.title).toBe(dictionaryFor(locale)["New branch"]);
+    tr.stop();
+    translator = null;
+    expect([...item.querySelectorAll("span span")].map((span) => span.textContent)).toEqual(["New", "branch"]);
   });
 });

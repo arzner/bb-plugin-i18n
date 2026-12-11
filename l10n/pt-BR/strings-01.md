@@ -244,7 +244,7 @@
 | Approve this machine | Aprovar esta máquina | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Archive | Arquivar | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Arquivar conversas inativas | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
-| Archive the existing bb data at | Arquivar os dados atuais do bb em | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
+| Archive the existing bb data at | Arquivar os dados do bb que estão em | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Archive the focused thread. | Arquivar a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Archive thread | Arquivar conversa | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Archive thread? | Arquivar conversa? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |
@@ -711,7 +711,7 @@
 | Collect untranslated strings | Coletar strings não traduzidas |  | `src/bb-0.51-12.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | coleta logs, deploys recentes e checagens com falha antes de propor a menor correção |  | `src/bb-0.51-07.json` |
 | Color | Cor | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-08.json` |
-| comma, separated | separado, por vírgula | plugin memory (placeholder) | `src/bb-0.51-11.json` |
+| comma, separated | trabalho, teste | plugin memory (placeholder) | `src/bb-0.51-11.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Lista de "owner/repo" separada por vírgulas para acompanhar além dos repositórios encontrados nos projetos do BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | Comando | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | Descrições dos comandos | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |

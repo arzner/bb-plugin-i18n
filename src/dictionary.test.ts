@@ -429,8 +429,8 @@ describe("Traditional Chinese labels that look alike in English", () => {
 
   it("keeps text that bb parses or completes usable", () => {
     const tw = DICTIONARIES["zh-TW"];
-    // bb splits Memory tags on ",", so the example must use a half-width comma.
-    expect(translateValue(tw, "comma, separated")).toBe("工作, 測試");
+    // bb splits Memory tags on "," and accepts only lowercase ASCII tags (#115).
+    expect(translateValue(tw, "comma, separated")).toBe("work, test");
     // bb prints the name and the closing ” after this piece.
     expect(translateValue(tw, "Create “")).toBe("建立“");
     // Checking out a branch is an action, not the project's copy.
@@ -808,5 +808,62 @@ describe("Russian \"Desktop\" (#92)", () => {
   // type next to Laptop, Server and Cloud: a computer, never the desktop screen.
   it("reads «ПК», short enough for the keyboard badge", () => {
     expect(translateValue(DICTIONARIES.ru, "Desktop")).toBe("ПК");
+  });
+});
+
+describe("Memory tags placeholder bb accepts (#115)", () => {
+  // plugin:memory splits the tags field on ","; bb's server (validateTags)
+  // trims and lowercases each tag, keeps at most 20 distinct ones and checks
+  // each against this pattern. A placeholder that shows the input format as
+  // a list must be a value a user can copy and save. A description without a
+  // comma ("через запятую", "カンマ区切り") is no list.
+  const TAG = /^[a-z0-9][a-z0-9._-]{0,39}$/;
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: shows tags bb's server accepts, or describes the format`, () => {
+      const placeholder = translateValue(dictionary, "comma, separated") ?? "comma, separated";
+      expect(placeholder, "a full-width comma is no separator for bb").not.toMatch(/[，、]/);
+      if (!placeholder.includes(",")) return;
+      const tags = new Set(placeholder.split(",").map((part) => part.trim().toLowerCase()));
+      expect(tags.size, placeholder).toBeLessThanOrEqual(20);
+      for (const tag of tags) expect(tag, placeholder).toMatch(TAG);
+    });
+  }
+
+  it("zh-TW and pt-BR show an example, es keeps its valid wording", () => {
+    expect(translateValue(DICTIONARIES["zh-TW"], "comma, separated")).toBe("work, test");
+    expect(translateValue(DICTIONARIES["pt-BR"], "comma, separated")).toBe("trabalho, teste");
+    expect(translateValue(DICTIONARIES.es, "comma, separated")).toBe("separadas, por, comas");
+  });
+});
+
+describe("server move: the path is where the existing data is (#115)", () => {
+  // bb renders "Archive the existing bb data at " and the path as two text
+  // nodes of one span; bb renames the folder at that path to a backup next to
+  // it. The translation names the path as where the data comes from, so it
+  // never reads as the destination ("archive to <path>", "archive here").
+  it("de and pt-BR name the path as the data's source", () => {
+    expect(translateValue(DICTIONARIES.de, "Archive the existing bb data at")).toBe(
+      "Die vorhandenen bb-Daten aus diesem Verzeichnis archivieren:",
+    );
+    expect(translateValue(DICTIONARIES["pt-BR"], "Archive the existing bb data at")).toBe(
+      "Arquivar os dados do bb que estão em",
+    );
+  });
+});
+
+describe("thread details label column (#116)", () => {
+  // The Info panel's label column fits about six full-width characters; the
+  // HEAD row ("Checkout" with a detached HEAD, an empty repository or an
+  // unknown checkout) and "Git status" clipped in Russian and Japanese.
+  it("ru: the bare Checkout is the short Git noun of the HEAD row and the picker item", () => {
+    expect(translateValue(DICTIONARIES.ru, "Checkout")).toBe("Чекаут");
+    // The picker's prefix stays the action.
+    expect(translateValue(DICTIONARIES.ru, "Checkout:")).toBe("Переключиться на:");
+  });
+
+  it("ja: Git status is Git 状態 as a row label, Git ステータス in sentences", () => {
+    expect(translateValue(DICTIONARIES.ja, "Git status")).toBe("Git 状態");
+    expect(translateValue(DICTIONARIES.ja, "Git status unavailable")).toBe("Git ステータスを取得できません");
   });
 });

@@ -772,7 +772,7 @@
 | Checking whether branch changes are available… | Проверка, доступны ли изменения ветки… | plugin environment-project-checkout (guidance) | `src/bb-0.50-plugins.json` |
 | Checking… | Проверка… | MachineRenameDialog, MachineSettingsView, ProjectsSettingsSection +1 (text) | `src/batch2.json` |
 | Checklist | Чек-лист | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Checkout | Переключиться | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/batch2.json` |
+| Checkout | Чекаут | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/batch2.json` |
 | Checkout an existing branch | Переключиться на существующую ветку | plugin environment-project-checkout (title) | `src/wave2-08.json` |
 | Checkout blocked before the first commit | Переключение заблокировано до первого коммита | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
 | Checkout blocked by uncommitted changes | Переключение заблокировано незакоммиченными изменениями | plugin environment-project-checkout (reason) | `src/wave2-01.json` |

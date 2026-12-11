@@ -551,7 +551,7 @@
  },
  {
   "en": "Checkout",
-  "ru": "Переключиться",
+  "ru": "Чекаут",
   "context": "components/pickers/BranchPicker.tsx"
  },
  {

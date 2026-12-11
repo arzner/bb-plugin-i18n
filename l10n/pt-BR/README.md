@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 94 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 36 |
+| sentences translated as one unit | 37 |
 | window titles | 36 |
 
 ## Strings
@@ -237,6 +237,7 @@ Lines of the English column are spellings of the same sentence.
 | Found files │ matching `{name}` | Arquivos encontrados │ com o padrão “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
 | Finding files │ matching `{name}` in `{name2}` | Procurando arquivos │ com o padrão “`{name}`” em `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | Procurando arquivos │ com o padrão “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
+| New │ branch | Nova │ branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 
 ## Window titles
 

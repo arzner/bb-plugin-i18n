@@ -34,5 +34,6 @@
   {"en": "__BB_NODE_A__Found files __BB_NODE_B__matching {name} in {name2}", "de": "__BB_NODE_A__Dateien gefunden __BB_NODE_B__passend zu „{name}“ in {name2}", "note": "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file"},
   {"en": "__BB_NODE_A__Found files __BB_NODE_B__matching {name}", "de": "__BB_NODE_A__Dateien gefunden __BB_NODE_B__passend zu „{name}“", "note": "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern"},
   {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name} in {name2}", "de": "__BB_NODE_A__Sucht Dateien __BB_NODE_B__passend zu „{name}“ in {name2}", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file"},
-  {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name}", "de": "__BB_NODE_A__Sucht Dateien __BB_NODE_B__passend zu „{name}“", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern"}
+  {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name}", "de": "__BB_NODE_A__Sucht Dateien __BB_NODE_B__passend zu „{name}“", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern"},
+  {"en": "__BB_NODE_A__New __BB_NODE_B__branch", "de": "__BB_NODE_A__Neuer __BB_NODE_B__Branch", "note": "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans"}
 ]

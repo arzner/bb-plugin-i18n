@@ -352,8 +352,10 @@ finds it: "語言 · Language" (`languageWord` in `src/messages.ts`).
 7. **Keys, shortcuts, file names, commands and code** in backticks stay as
    they are: "在機器上執行 `codex` 登入。"
 8. **Separators the user types stay half-width.** A placeholder that shows
-   the input format shows what bb parses: the Memory tags field splits on
-   ",", so its placeholder is "工作, 測試", not "工作，測試".
+   the input format shows what bb accepts: the Memory tags field splits on
+   ",", lowercases each tag and accepts only ASCII tags (`a-z`, `0-9`, `.`,
+   `_`, `-`), so its placeholder is "work, test", not "工作，測試" or
+   "工作, 測試".
 9. **No sentence-final period in headings, buttons and menu items.** Full
    sentences keep a 。 when the original has a period.
 

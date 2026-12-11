@@ -356,7 +356,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Archive": "Archivieren",
   "Archive inactive threads": "Inaktive Threads archivieren",
   "Archive or delete inactive threads across all projects. Changes save automatically.": "Inaktive Threads in allen Projekten archivieren oder löschen. Änderungen werden automatisch gespeichert.",
-  "Archive the existing bb data at": "Die vorhandenen bb-Daten archivieren unter",
+  "Archive the existing bb data at": "Die vorhandenen bb-Daten aus diesem Verzeichnis archivieren:",
   "Archive the focused thread.": "Den fokussierten Thread archivieren.",
   "Archive thread": "Thread archivieren",
   "Archive thread?": "Thread archivieren?",
@@ -6136,4 +6136,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Dateien gefunden __BB_NODE_B__passend zu „{name}“", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__Sucht Dateien __BB_NODE_B__passend zu „{name}“ in {name2}", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Sucht Dateien __BB_NODE_B__passend zu „{name}“", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Neuer __BB_NODE_B__Branch", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
 ];
