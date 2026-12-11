@@ -875,7 +875,6 @@
 | This only takes a moment. | Solo tardará un momento. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | Este panel no tiene panel derecho. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | Esta vista del panel no está disponible. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This permanently deletes the database, settings and plugin data | Esto elimina para siempre la base de datos, los ajustes y los datos de los plugins | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | This phone | Este teléfono | SettingsSidebar (text) | `src/bb-0.51-06.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Este teléfono ya no tiene sesión iniciada en este bb. Abre Ajustes → Servidores en la app y elige Volver a iniciar sesión. | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | Este plugin no se describe a sí mismo. | ToolsView (description) | `src/bb-0.51-06.json` |
@@ -1006,5 +1005,6 @@
 | Tool arguments | Argumentos de la herramienta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
 | Tool name, such as linear\_\_create\_issue | Nombre de la herramienta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | Herramienta: | thread-detail (text) | `src/bb-0.51-07.json` |
+| Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

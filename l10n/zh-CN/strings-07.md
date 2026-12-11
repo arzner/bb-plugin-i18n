@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： |  | `src/bb-0.51-05.json` |
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |

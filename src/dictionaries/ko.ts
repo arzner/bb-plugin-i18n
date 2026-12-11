@@ -3773,7 +3773,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "잠시면 끝납니다.",
   "This pane has no right panel.": "이 창에는 오른쪽 패널이 없습니다.",
   "This panel view is unavailable.": "이 패널 보기를 사용할 수 없습니다.",
-  "This permanently deletes the database, settings and plugin data": "데이터베이스, 설정, 플러그인 데이터가 영구적으로 삭제됩니다",
   "This phone": "이 휴대폰",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "이 휴대폰은 더 이상 이 bb에 로그인되어 있지 않습니다. 앱의 설정 → 서버를 열고 다시 로그인을 선택하세요.",
   "This plugin does not describe itself.": "이 플러그인에는 설명이 없습니다.",

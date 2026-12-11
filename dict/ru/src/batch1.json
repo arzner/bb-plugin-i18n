@@ -516,8 +516,8 @@
  },
  {
   "en": "Desktop",
-  "ru": "Рабочий стол",
-  "context": "components/settings/KeyboardSettingsSection.tsx"
+  "ru": "ПК",
+  "context": "SettingsView: Keyboard badge and Web/Desktop labels, Updates card title; MachineSettingsView: machine type"
  },
  {
   "en": "Diff view mode",

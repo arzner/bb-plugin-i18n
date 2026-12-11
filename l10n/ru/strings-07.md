@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 | Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
 | Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6082 |
+| translated | 6081 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to open file externally | Merged |
 | [4](strings-04.md) | Merged Pull Request | Project source has no commits. Create an… |
 | [5](strings-05.md) | Project source unavailable | Show right panel |
-| [6](strings-06.md) | Show right panel (Ctrl + J) | Use the parent Account Pooler |
-| [7](strings-07.md) | Use the repository's default branch | 🧠 Extended |
+| [6](strings-06.md) | Show right panel (Ctrl + J) | Use the repository's default branch |
+| [7](strings-07.md) | Use the repository’s default branch | 🧠 Extended |
 
 ## Templates
 

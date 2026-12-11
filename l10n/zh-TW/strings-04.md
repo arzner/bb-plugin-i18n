@@ -877,7 +877,6 @@
 | This only takes a moment. | 只需片刻。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | 此窗格沒有右側面板。 | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | 此面板檢視無法使用。 | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This permanently deletes the database, settings and plugin data | 這將永久刪除資料庫、設定和外掛資料 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | This phone | 此手機 | SettingsSidebar (text) | `src/bb-0.51-06.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | 這支手機已不再登入此 bb。請開啟應用程式的「設定 → 伺服器」，然後選擇「重新登入」。 | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | 此外掛沒有提供描述。 | ToolsView (description) | `src/bb-0.51-06.json` |
@@ -1006,5 +1005,6 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 來自此網路的登入嘗試過多。請等待一分鐘後重試。 | plugin bb-account (rate\_limited) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 工具引數 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | 工具名稱，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

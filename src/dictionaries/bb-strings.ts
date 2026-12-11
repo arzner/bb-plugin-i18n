@@ -5576,7 +5576,6 @@ export const BB_STRINGS: readonly string[] = [
   "This only takes a moment.",
   "This pane has no right panel.",
   "This panel view is unavailable.",
-  "This permanently deletes the database, settings and plugin data",
   "This phone",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
   "This placeholder panel is enabled by default in development and disabled by default in production.",

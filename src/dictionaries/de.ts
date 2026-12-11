@@ -5145,7 +5145,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "Das dauert nur einen Moment.",
   "This pane has no right panel.": "Dieser Bereich hat keinen rechten Bereich.",
   "This panel view is unavailable.": "Diese Bereichsansicht ist nicht verfügbar.",
-  "This permanently deletes the database, settings and plugin data": "Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten endgültig gelöscht",
   "This phone": "Dieses Handy",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "Dieses Handy ist nicht mehr bei diesem bb angemeldet. Öffne in der App Einstellungen → Server und wähle „Erneut anmelden“.",
   "This plugin does not describe itself.": "Dieses Plugin beschreibt sich nicht selbst.",

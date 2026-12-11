@@ -232,6 +232,7 @@
 | Never | Nunca | ThreadInfoEntries, plugin storage-retention, thread-detail (text, description) | `src/bb-0.51-04.json` |
 | Never refreshed | Nunca atualizado | SettingsView (text) | `src/bb-0.51-04.json` |
 | New | Novo | TimelineFileDiffBlock, plugin-ui, plugin environment-project-checkout +1 (accessibleLabel, caption, text +1) | `src/bb-0.51-04.json` |
+| New | Novas<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread | `context.json` |
 | New annotation | Nova anotação | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | Nova automação |  | `src/bb-0.51-12.json` |
 | New bb skill | Nova habilidade do bb |  | `src/bb-0.51-04.json` |

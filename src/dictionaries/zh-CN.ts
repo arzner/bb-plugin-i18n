@@ -5219,7 +5219,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "只需片刻。",
   "This pane has no right panel.": "此窗格没有右侧面板。",
   "This panel view is unavailable.": "此面板视图不可用。",
-  "This permanently deletes the database, settings and plugin data": "这将永久删除数据库、设置和插件数据",
   "This phone": "此手机",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "这部手机已不再登录此 bb。请打开应用的“设置 → 服务器”，然后选择“重新登录”。",
   "This plugin does not describe itself.": "此插件没有提供描述。",

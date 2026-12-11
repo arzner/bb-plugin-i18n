@@ -556,7 +556,7 @@
 | Description — rich text, round-trips as markdown for agents | Описание — форматированный текст, для агентов передаётся как markdown | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Design Changelog Page | Дизайн страницы changelog |  | `src/wave2-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Желаемые изменения: \[Опишите, чем новый навык должен отличаться от образца.\] |  | `src/wave2-05.json` |
-| Desktop | Рабочий стол | SettingsView, index (text, desktop, label) | `src/batch1.json` |
+| Desktop | ПК | SettingsView, index (text, desktop, label) | `src/batch1.json` |
 | Desktop notifications | Уведомления на ПК | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Desktop updates haven't been checked yet. | Обновления приложения для ПК ещё не проверялись. | SettingsView (text) | `src/bb-0.50.json` |
 | Desloppify High-Priority Worker | Desloppify-воркер высокого приоритета |  | `src/wave2-08.json` |

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nivel superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista superior | plugin navigation (title) | `src/bb-0.51-10.json` |
 | Top threads needing you on the homepage: errors, pending input, unread finished turns. | Los hilos que más te necesitan, en la página de inicio: errores, respuestas pendientes, turnos terminados sin leer. |  | `src/bb-0.51-12.json` |

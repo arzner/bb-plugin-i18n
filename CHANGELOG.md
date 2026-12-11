@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.5 (bb 0.52.0)
+
+- All languages: the warning before deleting the old copy of a server after
+  a server move ("This permanently deletes the database, settings and
+  plugin data <machine> kept when the server moved to <host>. …") reads
+  whole in English. Its first piece was translated while the rest stayed
+  English, which gave a half-translated destructive confirmation; the piece
+  joins the other fragments in `dict/exclude.json` (#96).
+- pt-BR: the divider above unread messages in a thread reads «Novas», in
+  agreement with its label «Novas mensagens»; a bare "New" elsewhere stays
+  «Novo» (#99).
+- ru: "Desktop" reads «ПК» instead of «Рабочий стол»: bb means the desktop
+  app (Settings → Keyboard, the Updates card) or, since bb 0.52.0, the
+  machine type in machine settings, never the desktop screen (#92).
+
 ## 0.12.4 (bb 0.52.0)
 
 - Labels found by collecting untranslated strings on a live bb (#131), in

@@ -877,7 +877,6 @@
 | This only takes a moment. | 잠시면 끝납니다. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | 이 창에는 오른쪽 패널이 없습니다. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | 이 패널 보기를 사용할 수 없습니다. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This permanently deletes the database, settings and plugin data | 데이터베이스, 설정, 플러그인 데이터가 영구적으로 삭제됩니다 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | This phone | 이 휴대폰 | SettingsSidebar (text) | `src/bb-0.51-06.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | 이 휴대폰은 더 이상 이 bb에 로그인되어 있지 않습니다. 앱의 설정 → 서버를 열고 다시 로그인을 선택하세요. | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | 이 플러그인에는 설명이 없습니다. | ToolsView (description) | `src/bb-0.51-06.json` |
@@ -1006,5 +1005,6 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요. | plugin bb-account (rate\_limited) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 도구 인수 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | 도구 이름(예: linear\_\_create\_issue) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

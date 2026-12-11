@@ -609,7 +609,6 @@
 | This only takes a moment. | Это займёт всего мгновение. | SettingsView (text) | `src/bb-0.50.json` |
 | This pane has no right panel. | В этой области нет правой панели. | workspace-route (text) | `src/batch4.json` |
 | This panel view is unavailable. | Этот вид панели недоступен. | ThreadSecondaryPanel (text) | `src/batch4.json` |
-| This permanently deletes the database, settings and plugin data | Это безвозвратно удалит базу данных, настройки и данные плагинов | MachineSettingsView (text) | `src/bb-0.50.json` |
 | This phone | Этот телефон | SettingsSidebar (text) | `src/wave5.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Этот телефон больше не авторизован в этом bb. Открой в приложении «Настройки» → «Серверы» и выбери «Войти снова». | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | Этот плагин не содержит описания. | ToolsView (description) | `src/batch4.json` |
@@ -1006,5 +1005,6 @@
 | Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
+| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
