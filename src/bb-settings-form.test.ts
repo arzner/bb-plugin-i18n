@@ -114,4 +114,27 @@ describe("bb's form of the declared settings next to the settings section", () =
     expect(hidden(document.getElementById("wrapper")!)).toBe(false);
     expect(document.querySelector(`[${RELEASED_ANCHOR}]`)).toBeNull();
   });
+
+  it("does not move a search bb did not run: a back navigation keeps the anchor in its state", () => {
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { value: scrollIntoView, configurable: true });
+    window.history.replaceState({ usr: { settingsSearchAnchor: SETTING_ANCHORS.userDictionary } }, "");
+    const { card, section } = detailsPage(FORM);
+    hideBbSettingsForm(section);
+    expect(hidden(card)).toBe(true);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it("gives the anchors back when bb moves its form next to the section", async () => {
+    const { card, section } = detailsPage(FORM);
+    hideBbSettingsForm(section);
+    expect(hidden(card)).toBe(true);
+    const branch = section.parentElement!;
+    const wrapper = document.createElement("div");
+    branch.replaceWith(wrapper);
+    wrapper.append(card, branch);
+    await flush();
+    expect(hidden(wrapper)).toBe(false);
+    expect(document.querySelector(`[${RELEASED_ANCHOR}]`)).toBeNull();
+  });
 });

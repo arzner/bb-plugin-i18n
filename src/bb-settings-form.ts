@@ -74,6 +74,13 @@ function searchedLabel(window: Window | null): string | null {
   return typeof label === "string" ? label : null;
 }
 
+function giveBack(row: Element): void {
+  const label = row.getAttribute(RELEASED_ANCHOR);
+  if (label === null) return;
+  row.setAttribute("data-settings-anchor", label);
+  row.removeAttribute(RELEASED_ANCHOR);
+}
+
 /**
  * Hides bb's form of the declared settings next to `section` (the root of the
  * plugin's settings section) and takes over its search anchors. Returns a
@@ -81,8 +88,8 @@ function searchedLabel(window: Window | null): string | null {
  *
  * Only rows in another child of the details container than the section's
  * are taken: if both sat in one wrapper, hiding it would hide the section.
- * When bb's search went to such a row before the section was mounted, it is
- * taken to the section's control with the same anchor.
+ * When bb's search went to such a row before the section was mounted (bb
+ * flashed it), it is taken to the section's control with the same anchor.
  */
 export function hideBbSettingsForm(section: Element): () => void {
   const document = section.ownerDocument;
@@ -93,19 +100,27 @@ export function hideBbSettingsForm(section: Element): () => void {
   let searchMoved = false;
   const release = () => {
     const branch = Array.from(detail.children).find((child) => child.contains(section));
-    const labels = new Set<string>();
+    // A row bb moved next to the section (into one wrapper) gets its anchor
+    // back: the rule would hide the wrapper, and the section with it.
+    for (const row of released) {
+      if (branch !== undefined && !branch.contains(row) && detail.contains(row)) continue;
+      giveBack(row);
+      released.delete(row);
+    }
+    const hit = new Set<string>();
     for (const row of Array.from(detail.querySelectorAll("[data-settings-anchor]"))) {
       if (branch === undefined || branch.contains(row)) continue;
       const label = row.getAttribute("data-settings-anchor");
       if (label === null || !LABELS.includes(label)) continue;
       row.setAttribute(RELEASED_ANCHOR, label);
       row.removeAttribute("data-settings-anchor");
+      // bb flashes the row its search scrolled to (not on a back navigation).
+      if (row.classList.contains(SEARCH_FLASH)) hit.add(label);
       row.classList.remove(SEARCH_FLASH);
       released.add(row);
-      labels.add(label);
     }
     const searched = searchedLabel(document.defaultView);
-    if (searchMoved || searched === null || !labels.has(searched)) return;
+    if (searchMoved || searched === null || !hit.has(searched)) return;
     const target = Array.from(section.querySelectorAll<HTMLElement>("[data-settings-anchor]")).find(
       (element) => element.dataset.settingsAnchor === searched,
     );
@@ -121,12 +136,7 @@ export function hideBbSettingsForm(section: Element): () => void {
   observer.observe(detail, { childList: true, subtree: true });
   return () => {
     observer.disconnect();
-    for (const row of released) {
-      const label = row.getAttribute(RELEASED_ANCHOR);
-      if (label === null) continue;
-      row.setAttribute("data-settings-anchor", label);
-      row.removeAttribute(RELEASED_ANCHOR);
-    }
+    for (const row of released) giveBack(row);
     released.clear();
   };
 }

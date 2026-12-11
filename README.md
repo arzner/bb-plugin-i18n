@@ -608,11 +608,14 @@ hides bb's form (the raw `collectMissing` toggle and `userDictionary` field)
 and bb's settings search lands on the section's own controls: the section is
 the one place to edit both, its collect switch in every language. The settings
 stay declared, so `bb plugin config i18n` and the stored values are unchanged;
-where bb's page looks different, the form stays and its fields point to the
-Language section. Saves from the section and from `bb plugin config` are not
-one transaction: the section refuses a save when the stored text changed since
-you started editing, but a write that lands while the section's save is in
-flight is overwritten. Between them, the last save wins.
+where bb's page looks different (an older bb such as 0.39, whose form rows
+carry no search anchors), the form stays and its fields point to the Language
+section.
+Saves from the section and from `bb plugin config` or such a form are not one
+transaction: the section refuses a save when the stored text changed since you
+started editing, but bb's form saves its own draft without that check, and a
+write that lands while the section's save is in flight is overwritten. Between
+them, the last save wins.
 
 Your own entries have no conditions: a translation that depends on where bb
 shows a label needs bb's English around it (an aria-label screen readers
