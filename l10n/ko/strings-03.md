@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading... | 불러오는 중… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | 불러오는 중… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | 로컬 | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | 환경과 비교할 로컬 및 원격 브랜치입니다. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -935,7 +934,6 @@
 | Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 사용량 데이터 다시 불러오는 중 |  | `src/bb-0.51-10.json` |
 | Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | 현재 언어의 사전에 아직 없는 인터페이스 레이블을 기록합니다. 확인하려면 \`bb i18n missing\`을 실행하세요. |  | `src/bb-0.51-12.json` |
 | Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1007,5 +1005,7 @@
 | Reply to threads | 스레드에 답장 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
 | Replying to | 답장 대상: | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Report a bug | 버그 신고 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
+| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb가 작업할 수 있는 리포지토리입니다. 끌어서 사이드바에 표시되는 프로젝트 순서를 바꾸세요. |  | `src/bb-0.51-05.json` |
+| Repository | 리포지토리 | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

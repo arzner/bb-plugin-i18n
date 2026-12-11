@@ -17,7 +17,11 @@
  * - it is the current page marker (`aria-current="page"`, the breadcrumb)
  *   while the window shows that plugin's page, or
  * - the plugin's description is a text of its own nearby (marketplace cards,
- *   the installed list, a plugin's detail and settings pages).
+ *   the installed list, a plugin's detail and settings pages), or, close to
+ *   the label, the plugin's id (the install dialog) or one of bb's captions
+ *   that only ever stand next to a plugin's name (`PLUGIN_CAPTIONS`: the
+ *   notices about an install or an update, the banner of plugins that are
+ *   not running).
  *
  * Pure: the DOM side is in translator.ts, the discovery in plugin-catalog.ts.
  */
@@ -43,6 +47,48 @@ export interface PluginNameEntry {
  * nothing about a plugin. Catalog descriptions run 25 characters and more.
  */
 export const MIN_DESCRIPTION_LENGTH = 16;
+
+/**
+ * bb's own words that stand next to a plugin's name and next to nothing
+ * else, as bb writes them in English (bb 0.51 and 0.52):
+ *
+ * - the titles of its notices about installing and updating a plugin
+ *   (PluginInstallJobsHost, PluginUpdateJobsHost), whose description is the
+ *   plugin's name; the notification center repeats both;
+ * - the title of the banner over the installed plugins that are not running
+ *   (ToolsView), which lists their names.
+ *
+ * These places show the name without a link, a row id, a description or the
+ * plugin's page, so the caption is what says that the text is a plugin's
+ * name. It does not say which plugin's: a caption counts for every
+ * discovered name, and only close to the label (translator.ts). `{n}` is a
+ * number, as in a template.
+ */
+export const PLUGIN_CAPTIONS: readonly string[] = [
+  "Plugin installation queued",
+  "Installing plugin…",
+  "Cancelling installation…",
+  "Plugin installed",
+  "Plugin install cancelled",
+  "Plugin update queued",
+  "Updating plugin…",
+  "Plugin updated",
+  "Plugin is up to date",
+  "1 plugin isn’t running",
+  "{n} plugins aren’t running",
+];
+
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const EXACT_CAPTIONS: ReadonlySet<string> = new Set(PLUGIN_CAPTIONS.filter((caption) => !caption.includes("{n}")));
+const CAPTION_TEMPLATES: readonly RegExp[] = PLUGIN_CAPTIONS.filter((caption) => caption.includes("{n}")).map(
+  (caption) => new RegExp(`^${caption.split("{n}").map(escapeRegExp).join(String.raw`\d{1,12}`)}$`),
+);
+
+/** Whether a text, normalized like a dictionary key, is one of `PLUGIN_CAPTIONS`. */
+export function isPluginCaption(text: string): boolean {
+  return EXACT_CAPTIONS.has(text) || CAPTION_TEMPLATES.some((template) => template.test(text));
+}
 
 /** Upper bounds of what the server sends and the frontend accepts. */
 export const MAX_PLUGIN_NAMES = 2000;

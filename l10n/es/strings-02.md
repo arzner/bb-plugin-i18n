@@ -789,7 +789,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interface Language | Idioma de la interfaz |  | `core.json` |
 | Interrupt (Control C) | Interrumpir (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | Interrupted fetch: | Obtención interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Generación de imagen interrumpida | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1006,5 +1005,6 @@
 | Loading usage… | Cargando uso… |  | `src/bb-0.51-09.json` |
 | Loading vaults… | Cargando bóvedas… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Loading worktrees... | Cargando worktrees... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | Cargando... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

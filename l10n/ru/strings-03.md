@@ -575,7 +575,6 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/wave3.json` |
 | Interactive preview of the bb app | Интерактивный предпросмотр приложения bb |  | `src/wave2-03.json` |
 | Interface | Интерфейс | SettingsView (title) | `src/wave5.json` |
-| Interface Language | Язык интерфейса |  | `core.json` |
 | Interrupt (Control C) | Прервать (Control C) | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | Interrupted fetch: | Прерванное получение: | thread-detail (text) | `src/wave2-09.json` |
 | Interrupted image generation | Генерация изображения прервана | thread-detail (text) | `src/bb-0.50.json` |
@@ -1006,5 +1005,6 @@
 | Message link copied | Ссылка на сообщение скопирована | thread-detail (text) | `src/wave6.json` |
 | Message metadata | Метаданные сообщения | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50.json` |
 | Message not found | Сообщение не найдено | thread-detail (text) | `src/bb-0.50.json` |
+| Message queue edge cases: | Краевые случаи очереди сообщений: |  | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -22,6 +22,7 @@ import {
   installPlaceholderStyle,
 } from "./placeholder-style.js";
 import {
+  isPluginCaption,
   MAX_DESCRIPTION_LENGTH,
   pluginIdOfHref,
   pluginIdOfPath,
@@ -188,6 +189,14 @@ const SETTINGS_SECTION = "section[data-settings-anchor]";
  * plugin's page five; two more allow for a wrapper bb may add.
  */
 const PLUGIN_ITEM_DEPTH = 8;
+/**
+ * How close to a label the plugin's id or a caption (`PLUGIN_CAPTIONS`)
+ * counts, the label's element included: an id is short, and a caption does
+ * not say which plugin it is about. bb's install dialog holds the id one
+ * level above the name, its notices the caption three, the banner of plugins
+ * that are not running four; one more allows for a wrapper bb may add.
+ */
+const PLUGIN_NEAR_DEPTH = 6;
 /** At most this many texts are read around one plugin name, nearest first. */
 const PLUGIN_ITEM_TEXTS = 500;
 
@@ -843,11 +852,17 @@ export class Translator {
    *   the current page (`aria-current="page"`, the breadcrumb) or the
    *   pressed or selected tab of a toolbar (the right panel's tab).
    *
-   * Without one, nearest first, it looks for the plugin's description as a
-   * text of its own, read as bb's English, in the smallest element around
-   * the label that has one: the plugin's card or header. That element must
-   * not read the name a second time, or it holds more than one item (a
-   * heading over a grid of cards).
+   * Without one, nearest first, it looks for a text of its own, read as
+   * bb's English, in the smallest element around the label that has one:
+   *
+   * - the plugin's description: the plugin's card or header;
+   * - within `PLUGIN_NEAR_DEPTH` levels only, the plugin's id (the row of
+   *   bb's install dialog) or one of bb's captions that only ever stand
+   *   next to a plugin's name (`PLUGIN_CAPTIONS`: a notice about an install
+   *   or an update, the banner of plugins that are not running).
+   *
+   * That element must not read the name a second time, or it holds more
+   * than one item (a heading over a grid of cards).
    *
    * The DOM is read only for a key that is a discovered name.
    */
@@ -863,24 +878,25 @@ export class Translator {
       chain.push(current);
     }
     if (chain.some((current) => this.namesPlugin(current, plugin))) return true;
-    if (plugin.descriptions.size === 0) return false;
 
     let budget = PLUGIN_ITEM_TEXTS;
     let inner: Node = self;
-    for (const current of chain) {
+    for (const [level, current] of chain.entries()) {
       // The element of a hint is the label itself: its text may read the
       // same and is not a second item.
       if (current !== self) {
         let described = false;
+        let near = false;
         for (const child of current.childNodes) {
           if (child === inner) continue;
           const read = this.readItem(child, key, plugin, budget);
-          if (read.found === "same-name") return false;
-          if (read.found === "description") described = true;
+          if (read.sameName) return false;
+          described ||= read.described;
+          near ||= read.near;
           budget = read.budget;
           if (budget <= 0) break;
         }
-        if (described) return true;
+        if (described || (near && level < PLUGIN_NEAR_DEPTH)) return true;
         if (budget <= 0) return false;
       }
       inner = current;
@@ -905,17 +921,20 @@ export class Translator {
 
   /**
    * Reads the texts of `node` (itself, or the text nodes inside) as bb's
-   * English, at most `budget` of them: `found` is "same-name" when one reads
-   * `key` (another item), otherwise "description" when one is the plugin's
-   * description; `budget` is what is left.
+   * English, at most `budget` of them: `sameName` when one reads `key`
+   * (another item; reading stops there), `described` when one is the
+   * plugin's description, `near` when one is the plugin's id or a caption
+   * of bb's that stands next to plugin names; `budget` is what is left.
    */
   private readItem(
     node: Node,
     key: string,
     plugin: PluginIdentity,
     budget: number,
-  ): { found: "same-name" | "description" | null; budget: number } {
-    let found: "same-name" | "description" | null = null;
+  ): { sameName: boolean; described: boolean; near: boolean; budget: number } {
+    let sameName = false;
+    let described = false;
+    let near = false;
     let left = budget;
     const read = (text: Text): boolean => {
       left -= 1;
@@ -924,10 +943,11 @@ export class Translator {
       if (data.length > MAX_DESCRIPTION_LENGTH * 2) return false;
       const normalized = normalizeKey(data);
       if (normalized === key) {
-        found = "same-name";
+        sameName = true;
         return true;
       }
-      if (plugin.descriptions.has(normalized)) found = "description";
+      if (plugin.descriptions.has(normalized)) described = true;
+      else if (plugin.ids.has(normalized) || isPluginCaption(normalized)) near = true;
       return false;
     };
     if (node.nodeType === Node.TEXT_NODE) {
@@ -938,7 +958,7 @@ export class Translator {
         if (read(current as Text)) break;
       }
     }
-    return { found, budget: left };
+    return { sameName, described, near, budget: left };
   }
 
   /**

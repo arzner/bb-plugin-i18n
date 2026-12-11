@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
-| Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees removed | Worktrees entfernt | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |
 | Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Vorab eingerichtete Worktrees, damit neue Threads auf dem Standard-Branch sofort starten. Jeder Rechner übernimmt die Anzahl des Projekts, sofern du ihm keine eigene gibst. | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Wrap diff lines | Diff-Zeilen umbrechen |  | `src/bb-0.50-15.json` |

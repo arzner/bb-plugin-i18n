@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
-| Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 | Stopping run... | 正在停止运行… |  | `src/bb-0.51-04.json` |
 | Stopping running work | 正在停止运行中的工作 | server-move (text) | `src/bb-0.51-06.json` |
 | Stopping shell | 正在停止 shell | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -1006,5 +1004,7 @@
 | You’re on the list. We’ll be in touch. | 你已加入名单，我们会与你联系。 |  | `src/bb-0.51-05.json` |
 | You’re running a newer build than the latest published release | 你正在运行的构建比最新发布的版本更新 |  | `src/bb-0.51-13.json` |
 | You’re up to date | 已是最新版本 |  | `src/bb-0.51-13.json` |
+| Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
+| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

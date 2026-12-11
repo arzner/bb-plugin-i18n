@@ -789,7 +789,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Інтерфейс | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interface Language | Мова інтерфейсу |  | `core.json` |
 | Interrupt (Control C) | Перервати (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | Interrupted fetch: | Перерване отримання: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Генерацію зображення перервано | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1006,5 +1005,6 @@
 | Loading usage… | Завантаження використання… |  | `src/bb-0.51-09.json` |
 | Loading vaults… | Завантаження сховищ… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Loading worktrees... | Завантаження робочих дерев... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | Завантаження... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start using bb | bb verwenden | OnboardingFirstRun (primaryLabel) | `src/bb-0.50-04.json` |
-| Start voice input | Spracheingabe starten | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.50-17.json` |
 | Start voice input · Right-click for voice preferences | Spracheingabe starten · Rechtsklick für Spracheinstellungen | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Start writing… | Fang an zu schreiben… | plugin docs (placeholder) | `src/bb-0.50-29.json` |
 | Started | Gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
@@ -1006,5 +1004,7 @@
 | Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
 | Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
 | Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

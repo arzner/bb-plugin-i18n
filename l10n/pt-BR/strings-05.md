@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tree truncated at 5,000 entries. | Árvore truncada em 5.000 entradas. | plugin docs (text) | `src/bb-0.51-10.json` |
-| Trending agent skills from | Habilidades de agentes em alta de |  | `src/bb-0.51-07.json` |
 | Triage user reports into fixes without leaving bb. | Transforme relatos de usuários em correções sem sair do bb. | thread-detail (hook) | `src/bb-0.51-07.json` |
 | Try again | Tentar de novo | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +6 (text) | `src/bb-0.51-07.json` |
 | Try again. | Tente de novo. | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |

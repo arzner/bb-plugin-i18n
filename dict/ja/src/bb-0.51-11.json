@@ -280,10 +280,6 @@
   "ja": "未翻訳の文字列を収集"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "ja": "現在の言語の辞書にまだない表示テキストを記録します。確認するには `bb i18n missing` を実行してください。"
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "ja": "bb の表示テキストを翻訳します。ウィンドウを再読み込みせずにその場で切り替わります。"
  },

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading... | Carregando... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | Carregando… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | *same as English* | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | Branches locais e remotas para comparar um ambiente. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -934,7 +933,6 @@
 | Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Recarregando dados de uso |  | `src/bb-0.51-10.json` |
 | Reloading… | Recarregando… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | Guardar os rótulos da interface que o dicionário do idioma atual ainda não conhece. Execute \`bb i18n missing\` para vê-los. |  | `src/bb-0.51-12.json` |
 | Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | O acesso remoto e os serviços hospedados começam quando isso acontecer. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1006,5 +1004,7 @@
 | Reply to threads | Responder a conversas | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
 | Replying to | Respondendo a | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Report a bug | Relatar um bug | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
+| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | Repositórios onde o bb pode trabalhar. Arraste para mudar a ordem em que os projetos aparecem na barra lateral. |  | `src/bb-0.51-05.json` |
+| Repository | Repositório | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading... | 読み込み中… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-03.json` |
 | Loading… | 読み込み中… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-03.json` |
 | Local | ローカル | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-03.json` |
 | Local and remote branches to compare an environment against. | 環境の比較対象にできるローカルブランチとリモートブランチ。 | thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
@@ -934,7 +933,6 @@
 | Reloading file | ファイルを再読み込み中 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Reloading usage data | 使用量のデータを再読み込み中 |  | `src/bb-0.51-08.json` |
 | Reloading… | 再読み込みしています… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | 現在の言語の辞書にまだない表示テキストを記録します。確認するには \`bb i18n missing\` を実行してください。 |  | `src/bb-0.51-11.json` |
 | Remote | リモート | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | リモートアクセス | plugin connect (label) | `src/bb-0.51-10.json` |
 | Remote access and hosted services start once it does. | 完了すると、リモートアクセスとホスト型サービスが開始されます。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -1006,5 +1004,7 @@
 | Reply to threads | スレッドに返信 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
 | Replying to | 返信先： | plugin side-chat (text) | `src/bb-0.51-08.json` |
 | Report a bug | バグを報告 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
+| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb が作業できるリポジトリです。ドラッグしてサイドバーでのプロジェクトの表示順を変更できます。 |  | `src/bb-0.51-05.json` |
+| Repository | リポジトリ | plugin github (aria-label, placeholder) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

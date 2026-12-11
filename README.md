@@ -244,11 +244,12 @@ the installed plugins (`bb.sdk.plugins.list()`) and the marketplace catalog
 (`bb.sdk.plugins.catalog.search()`). No outside service is asked. bb's own
 plugins (built in, or listed in the `bb-official` marketplace) are not
 third-party: their names are translated as the glossaries say. Every other
-plugin is, this one included: "Interface Language" is treated like any other
-community plugin. A name with a trailing tag ("Shadcn UI [Example]") counts
-with and without the tag. Only names that some language would translate are
-sent to the window, and the list applies to every language at once, like a
-runtime `dict/exclude.json`.
+plugin is, this one included: "Interface Language" goes through the same
+rules as any other community plugin, and no dictionary has an entry for it,
+so it stays English everywhere. A name with a trailing tag ("Shadcn UI
+[Example]") counts with and without the tag. Only names that some language
+would translate are sent to the window, and the list applies to every
+language at once, like a runtime `dict/exclude.json`.
 
 **A name stays English only where bb shows it as the name of that plugin.**
 Excluding the names everywhere would be simpler, but plugins are named
@@ -270,9 +271,28 @@ up to eight levels above the label, bb names the plugin outright:
   plugin (the pressed or selected tab of a toolbar or tab list; a pressed
   filter elsewhere is no tab);
 
-or, failing that, in the nearest item that also shows the plugin's
-description (16 characters or more), as long as that item does not show the
-name a second time: a heading over a grid of cards is not a card.
+or, failing that, in the nearest item that also shows
+
+- the plugin's description (16 characters or more): a marketplace card, the
+  heading of the plugin's page;
+- within six levels only, the plugin's id as a text of its own: the row of
+  bb's install dialog, which shows the name next to the catalog entry's id;
+- within six levels only, one of bb's captions that stand next to nothing
+  but a plugin's name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`): the
+  titles of the notices about an install or an update ("Installing
+  plugin…", "Plugin installed", "Plugin updated", …), also in the
+  notification center, and the title of the banner over the plugins that
+  are not running ("1 plugin isn’t running", "2 plugins aren’t running");
+
+as long as that item does not show the name a second time: a heading over a
+grid of cards is not a card. The install dialog, the notices and the banner
+name the plugin with no link, row id, description or page around it: a
+notice is a title and the bare name, the banner lists names with a fixed
+condition and a "View details" button that is no link. A caption does not say which plugin it is about, so
+it counts for any discovered name, and the short distance keeps it from
+reaching a label of bb's outside the notice or the banner. The captions are
+bb's English strings; a test checks them against the strings of the current
+bb version, so a renamed caption shows up at the next release.
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
@@ -1148,9 +1168,11 @@ section.
   the title of a catalog category (`/plugins?shelf=…`) stays English.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
-  bb shows it without a link, a description or the plugin's page around it,
-  the name is translated: the row of the install confirmation dialog, the
-  notice after an install and the banner of plugins that are not running.
+  bb shows it without a link, a description, the plugin's id, its page or
+  one of bb's plugin captions around it, the name is translated. A caption
+  says that a name is a plugin's, not whose: a plugin of bb's own that
+  shares its name with a third-party plugin keeps the English name in the
+  notices about its install or update too.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

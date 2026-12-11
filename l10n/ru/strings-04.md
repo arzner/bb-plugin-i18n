@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Message queue edge cases: | Краевые случаи очереди сообщений: |  | `src/wave5.json` |
 | Message this thread | Написать в этот тред |  | `src/wave2-09.json` |
 | Messaged agent | Сообщение агенту отправлено | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Messages above send together | Сообщения выше отправляются вместе | QueuedMessagesList (aria-label, text) | `src/batch1.json` |
@@ -1007,5 +1006,6 @@
 | Prompt Library | Библиотека промптов | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-plugins.json` |
 | Prompt mentions | Упоминания в промптах | thread-detail (label) | `src/wave2-06.json` |
 | Prompt mode | Режим промпта |  | `src/wave2-02.json` |
+| Prompt preview | Превью промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

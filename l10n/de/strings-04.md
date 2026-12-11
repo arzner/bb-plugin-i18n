@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Name cannot be empty. | Der Name darf nicht leer sein. | index, plugin thread-list (text) | `src/bb-0.50-05.json` |
 | Native Windows support, service tiers, and faster conversations | Native Windows-Unterstützung, Service-Stufen und schnellere Unterhaltungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Navigate to threads on creation | Beim Erstellen zu Threads wechseln | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | Navigation | *same as English* | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.50-21.json` |
@@ -1006,5 +1005,6 @@
 | Re-checked the stack trace | Stacktrace erneut geprüft |  | `src/bb-0.50-12.json` |
 | Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
 | Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
+| Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -232,10 +232,12 @@ name goes in single quotes: ‘메모리’ 제거.
 
 Third-party plugins, those neither built into bb nor from its `bb-official`
 marketplace, keep their English names where bb shows them as plugins: their
-cards, plugin lists, the settings sidebar and their own pages. The plugin
-does this by itself (README, "Third-party plugin names"), so they need no
-entry. This plugin is one of them: its row below applies only where bb shows
-the name otherwise, in a sentence or a notice.
+cards, plugin lists, the settings sidebar, their own pages, the install
+dialog, the notices about an install or an update and the banner of plugins
+that are not running. The plugin does this by itself (README, "Third-party
+plugin names"), so they need no entry. This plugin is one of them, and its
+own name, "Interface Language", has no entry at all: it stays English
+everywhere, also inside a sentence or a notice of bb's.
 
 | English | Korean |
 |---|---|
@@ -254,7 +256,6 @@ the name otherwise, in a sentence or a notice.
 | GitHub PR Status | GitHub PR 상태 |
 | GitHub Star | GitHub 스타 |
 | Inline visualizations | 인라인 시각화 |
-| Interface Language (this plugin) | 인터페이스 언어 |
 | Keep Awake | 절전 방지 |
 | Memory | 메모리 |
 | PDF preview | PDF 미리 보기 |

@@ -300,10 +300,6 @@
   "de": "Lade das Plugin neu. Wenn es weiterhin fehlschlägt, starte bb neu."
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "de": "Oberflächentexte merken, die das Wörterbuch der aktuellen Sprache noch nicht kennt. Mit `bb i18n missing` werden sie angezeigt."
- },
- {
   "en": "Remote access isn't ready yet.",
   "de": "Der Fernzugriff ist noch nicht bereit."
  },

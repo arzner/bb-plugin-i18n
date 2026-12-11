@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import {
   compilePluginNames,
+  isPluginCaption,
   MAX_PLUGIN_NAMES,
   MIN_DESCRIPTION_LENGTH,
   parsePluginNames,
   pluginIdOfHref,
+  PLUGIN_CAPTIONS,
   pluginIdOfPath,
   type PluginNameEntry,
 } from "./plugin-names.js";
@@ -57,6 +60,38 @@ describe("compiled plugin names", () => {
 
   it("ignore a blank name", () => {
     expect(compilePluginNames([entry("   ", ["x"])])).toBeNull();
+  });
+});
+
+describe("bb's captions next to a plugin's name", () => {
+  it("are bb's own English strings of the current snapshot, numbers as {n}", () => {
+    const strings = new Set(BB_STRINGS);
+    for (const caption of PLUGIN_CAPTIONS) {
+      if (caption.includes("{n}")) continue;
+      // bb renamed or dropped one: look for the new wording in the bundle
+      // (PluginInstallJobsHost, PluginUpdateJobsHost, ToolsView).
+      expect(strings.has(caption), caption).toBe(true);
+    }
+  });
+
+  it("match a caption exactly, with any number for {n}", () => {
+    expect(isPluginCaption("Plugin installed")).toBe(true);
+    expect(isPluginCaption("Installing plugin…")).toBe(true);
+    expect(isPluginCaption("1 plugin isn’t running")).toBe(true);
+    expect(isPluginCaption("2 plugins aren’t running")).toBe(true);
+    expect(isPluginCaption("12 plugins aren’t running")).toBe(true);
+  });
+
+  it("match nothing else: no part, no other number, no other text", () => {
+    expect(isPluginCaption("Plugin installed!")).toBe(false);
+    expect(isPluginCaption("plugin installed")).toBe(false);
+    expect(isPluginCaption("Plugin")).toBe(false);
+    expect(isPluginCaption("Plugins")).toBe(false);
+    expect(isPluginCaption("n plugins aren’t running")).toBe(false);
+    expect(isPluginCaption("{n} plugins aren’t running")).toBe(false);
+    expect(isPluginCaption("2 plugins aren’t running.")).toBe(false);
+    expect(isPluginCaption("Plugin installation failed")).toBe(false);
+    expect(isPluginCaption("")).toBe(false);
   });
 });
 

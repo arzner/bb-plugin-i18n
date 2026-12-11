@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4257 |
+| translated | 4255 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -67,10 +67,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
-| [3](strings-03.md) | Loading... | Report a bug |
-| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
-| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
+| [3](strings-03.md) | Loading… | Repository |
+| [4](strings-04.md) | Request failed | Trending agent skills from |
+| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
 
 ## Templates
 

@@ -296,10 +296,6 @@
   "zh-CN": "重新加载插件。如果仍然失败，请重启 bb。"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "zh-CN": "记住当前语言的词典中尚未收录的界面文字。运行 `bb i18n missing` 查看。"
- },
- {
   "en": "Remote access is off",
   "zh-CN": "远程访问已关闭"
  },

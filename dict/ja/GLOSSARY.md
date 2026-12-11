@@ -193,10 +193,12 @@ plugin name goes in corner brackets: 「メモリ」をアンインストール.
 
 Third-party plugins, those neither built into bb nor from its `bb-official`
 marketplace, keep their English names where bb shows them as plugins: their
-cards, plugin lists, the settings sidebar and their own pages. The plugin
-does this by itself (README, "Third-party plugin names"), so they need no
-entry. This plugin is one of them: its row below applies only where bb shows
-the name otherwise, in a sentence or a notice.
+cards, plugin lists, the settings sidebar, their own pages, the install
+dialog, the notices about an install or an update and the banner of plugins
+that are not running. The plugin does this by itself (README, "Third-party
+plugin names"), so they need no entry. This plugin is one of them, and its
+own name, "Interface Language", has no entry at all: it stays English
+everywhere, also inside a sentence or a notice of bb's.
 
 | English | Japanese |
 |---|---|
@@ -215,7 +217,6 @@ the name otherwise, in a sentence or a notice.
 | GitHub PR Status | GitHub PR ステータス |
 | GitHub Star | GitHub スター |
 | Inline visualizations | インライン可視化 |
-| Interface Language (this plugin) | 表示言語 |
 | Keep Awake | スリープ防止 |
 | Memory | メモリ |
 | PDF preview | PDF プレビュー |

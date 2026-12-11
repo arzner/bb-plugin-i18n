@@ -224,10 +224,6 @@
   "uk": "Збирати неперекладені рядки"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "uk": "Запам’ятовувати підписи інтерфейсу, яких словник поточної мови ще не знає. Виконай `bb i18n missing`, щоб їх переглянути."
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "uk": "Переклад підписів інтерфейсу bb. Перемикається на місці, без перезавантаження вікна."
  },

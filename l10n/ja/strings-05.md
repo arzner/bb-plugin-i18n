@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tree truncated at 5,000 entries. | ツリーは5,000件で打ち切られています。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Trending agent skills from | 注目のエージェントスキル。提供元： |  | `src/bb-0.51-06.json` |
 | Triage user reports into fixes without leaving bb. | bb から離れずに、ユーザーからの報告を仕分けて修正につなげます。 | thread-detail (hook) | `src/bb-0.51-06.json` |
 | Try again | 再試行 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +6 (text) | `src/bb-0.51-06.json` |
 | Try again. | もう一度お試しください。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-06.json` |

@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5930 |
+| translated | 5928 |
 | kept in English on purpose | 25 |
 | same as English | 130 |
 | not used: sentence fragment | 1 |
@@ -62,11 +62,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Command finished without reporting succe… |
 | [2](strings-02.md) | Command Line | Faster large threads and a long list of… |
-| [3](strings-03.md) | Faster loading, lighter live updates, an… | Name |
-| [4](strings-04.md) | Name cannot be empty. | Reach machines over several routes |
-| [5](strings-05.md) | Reach this bb at its next address (beta) | Start thread |
-| [6](strings-06.md) | Start using bb | Worktrees |
-| [7](strings-07.md) | Worktrees by project | 🧠 Extended |
+| [3](strings-03.md) | Faster loading, lighter live updates, an… | Name cannot be empty. |
+| [4](strings-04.md) | Native Windows support, service tiers, a… | Reach this bb at its next address (beta) |
+| [5](strings-05.md) | Reach this bb privately at https://\<mach… | Start voice input |
+| [6](strings-06.md) | Start voice input · Right-click for voic… | Worktrees created outside BB |
+| [7](strings-07.md) | Worktrees removed | 🧠 Extended |
 
 ## Templates
 

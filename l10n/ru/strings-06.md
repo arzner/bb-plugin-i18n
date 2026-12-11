@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show the reviewer's work | Показать работу ревьюера |  | `core.json` |
-| Show thread info panel | Показать панель информации о треде |  | `core.json` |
 | Show unhandled provider events | Показывать необработанные события провайдера |  | `src/wave2-04.json` |
 | Show value | Показать значение | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Показать, включён ли плагин «Не давать уснуть» и какие хосты он использует | plugin keep-awake (summary) | `core.json` |
@@ -1006,5 +1004,7 @@
 | Using the parent Account Pooler | Используется родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
 | Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |
+| value === "light" \|\| value === "dark" \|\| value === "system", ); const themePreferenceAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
+| Value copied | Значение скопировано | plugin git, thread-detail (successMessage) | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

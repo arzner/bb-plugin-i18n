@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tree truncated at 5,000 entries. | Дерево обрізано до 5 000 записів. | plugin docs (text) | `src/bb-0.51-10.json` |
-| Trending agent skills from | Популярні навички агентів із |  | `src/bb-0.51-07.json` |
 | Triage user reports into fixes without leaving bb. | Перетворюй звіти користувачів на виправлення, не виходячи з bb. | thread-detail (hook) | `src/bb-0.51-07.json` |
 | Try again | Спробувати ще раз | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +6 (text) | `src/bb-0.51-07.json` |
 | Try again. | Спробуй ще раз. | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |
