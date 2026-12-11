@@ -307,8 +307,12 @@ describe.each(REGISTRY)("settings search in %s", (locale) => {
         .find((candidate) => !english.includes(candidate));
       if (part === undefined) continue;
       const hits = index.search(part, 1000);
+      // The search offers each key once as bb compares it: "Threads
+      // archived" and "Threads · Archived" are one, under either translation.
       expect(
-        hits.some((hit) => fold(hit.value, locale) === fold(value, locale)),
+        hits.some(
+          (hit) => fold(hit.value, locale) === fold(value, locale) || fold(hit.key, "en") === fold(key, "en"),
+        ),
         `${part} should find ${key} → ${value}`,
       ).toBe(true);
     }
