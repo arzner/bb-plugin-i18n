@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 92 |
+| templates | 94 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
@@ -102,6 +102,8 @@ examples of the numbers it is used for.
 | Archive `{n}` threads? | Arquivar `{n}` conversas? |
 | Delete `{n}` threads? | Excluir `{n}` conversas? |
 | Delete `{n}` thread<br>Delete `{n}` threads | **0, 1:** Excluir `{n}` conversa<br>**1000000, 2, 3, 4:** Excluir `{n}` conversas |
+| Archive `{n}` thread<br>Archive `{n}` threads | **0, 1:** Arquivar `{n}` conversa<br>**1000000, 2, 3, 4:** Arquivar `{n}` conversas |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | **0, 1:** Desarquivar `{n}` conversa<br>**1000000, 2, 3, 4:** Desarquivar `{n}` conversas |
 | Mention `{n}` threads | Mencionar `{n}` conversas |
 | `{n}` threads updated | Conversas atualizadas: `{n}` |
 | Show `{n}` more | Mostrar mais `{n}` |

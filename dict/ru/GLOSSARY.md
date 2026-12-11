@@ -236,7 +236,7 @@ format is described in the README ("Templates with numbers and names").
    only needed for fractions; without it the last form is used.
 2. **Avoid agreement where it gets awkward.** After a verb or a preposition
    the noun changes case; a label with a colon or parentheses reads well and
-   needs one form: «Машин не в сети: {n}», «Свернуть треды ({n})».
+   needs one form: «Машин не в сети: {n}», «Свернуть дочерние треды ({n})».
 3. **With two numbers** the form agrees with the last one, as in English
    («Установлен на {n} из {n2} машины|…машин|…машин»: из 1, 21 машины; из 2,
    5 машин).

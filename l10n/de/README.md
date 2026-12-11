@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 92 |
+| templates | 93 |
 | sentences translated as one unit | 36 |
 | window titles | 34 |
 
@@ -93,11 +93,11 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | `{n}` Plugins laufen nicht |
 | `{n}` thread running<br>`{n}` threads running | **1:** `{n}` Thread läuft<br>**0, 2, 3:** `{n}` Threads laufen |
 | Updates when all threads are idle (`{n}` running) | **1:** Update, sobald alle Threads inaktiv sind (`{n}` läuft)<br>**0, 2, 3:** Update, sobald alle Threads inaktiv sind (`{n}` laufen) |
-| Expand `{n}` threads | `{n}` Threads aufklappen |
-| Collapse `{n}` threads | `{n}` Threads einklappen |
 | Archive `{n}` threads? | `{n}` Threads archivieren? |
 | Delete `{n}` threads? | `{n}` Threads löschen? |
 | Delete `{n}` thread<br>Delete `{n}` threads | **1:** `{n}` Thread löschen<br>**0, 2, 3:** `{n}` Threads löschen |
+| Archive `{n}` thread<br>Archive `{n}` threads | **1:** `{n}` Thread archivieren<br>**0, 2, 3:** `{n}` Threads archivieren |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | **1:** `{n}` Thread aus dem Archiv holen<br>**0, 2, 3:** `{n}` Threads aus dem Archiv holen |
 | Mention `{n}` threads | `{n}` Threads erwähnen |
 | `{n}` threads updated | `{n}` Threads aktualisiert |
 | Show `{n}` more | `{n}` weitere anzeigen |
@@ -165,6 +165,7 @@ examples of the numbers it is used for.
 | Ran `{name}` | `{name}` ausgeführt |
 | Ran `{n}` command<br>Ran `{n}` commands | **1:** Ausgeführt: `{n}` Befehl<br>**0, 2, 3:** Ausgeführt: `{n}` Befehle |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1:** Ausgeführt: `{n}` Tool<br>**0, 2, 3:** Ausgeführt: `{n}` Tools |
+| Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** `{n}` Unter-Thread einklappen<br>**0, 2, 3:** `{n}` Unter-Threads einklappen |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ausgeführt: `{n}` Plugin-Schritt<br>**0, 2, 3:** Ausgeführt: `{n}` Plugin-Schritte |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nichts zu aktualisieren auf den erreichbaren Rechnern (`{n}`). Offline: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Worktree aus `{name}` erstellen, dazu Worktrees von `{name2}` aus ihren Standard-Branches |

@@ -18,6 +18,8 @@
   { "en": "Archive {n} threads?", "ko": "스레드 {n}개를 보관하시겠습니까?" },
   { "en": "Delete {n} threads?", "ko": "스레드 {n}개를 삭제하시겠습니까?" },
   { "en": "Delete {n} thread|Delete {n} threads", "ko": "스레드 {n}개 삭제" },
+  { "en": "Archive {n} thread|Archive {n} threads", "ko": "스레드 {n}개 보관" },
+  { "en": "Unarchive {n} thread|Unarchive {n} threads", "ko": "스레드 {n}개 보관 해제" },
   { "en": "Mention {n} threads", "ko": "스레드 {n}개 멘션" },
   { "en": "{n} threads updated", "ko": "스레드 {n}개 업데이트됨" },
   { "en": "Show {n} more", "ko": "{n}개 더 보기" },

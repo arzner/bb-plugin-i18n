@@ -3,6 +3,25 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.6 (bb 0.52.0)
+
+- The bulk thread menu's "Archive 2 threads" and "Unarchive 2 threads" are
+  translated in all nine languages (#74), worded like the "Archive 2
+  threads?" dialog that "Archive" opens.
+- "Collapse 3 child threads" (a thread's child threads card) is translated
+  in ru, de, zh-CN, ja and uk (#91); es, pt-BR, ko and zh-TW had it. "Ran 3
+  tools" already had a template in every language; the tests now cover it
+  in each.
+  A thread titled "3 child" gets the same label from bb in the sidebar
+  ("Collapse 3 child threads") and is now read as the count, as es, pt-BR,
+  ko and zh-TW already did (#154).
+- The sidebar's "Expand <title> threads" and "Collapse <title> threads"
+  take a thread title or an environment name, never a count (#97). ru, de,
+  zh-CN, ja, uk and es dropped their count templates, which a title made of
+  digits ("1") matched and turned into a count («Развернуть треды (1)»);
+  the name templates of 0.12.4 now translate such a title too (up to the
+  64 characters a `{name}` takes).
+
 ## 0.12.5 (bb 0.52.0)
 
 - All languages: the warning before deleting the old copy of a server after

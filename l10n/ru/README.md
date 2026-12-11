@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 93 |
+| templates | 94 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -99,11 +99,11 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | Не запущено плагинов: `{n}` |
 | `{n}` thread running<br>`{n}` threads running | **1, 21, 31:** Выполняется `{n}` тред<br>**2, 3, 4:** Выполняются `{n}` треда<br>**0, 5, 6, 0.5:** Выполняются `{n}` тредов |
 | Updates when all threads are idle (`{n}` running) | Обновление, когда все треды будут простаивать (выполняется: `{n}`) |
-| Expand `{n}` threads | Развернуть треды (`{n}`) |
-| Collapse `{n}` threads | Свернуть треды (`{n}`) |
 | Archive `{n}` threads? | Перенести треды в архив (`{n}`)? |
 | Delete `{n}` threads? | Удалить треды (`{n}`)? |
 | Delete `{n}` thread<br>Delete `{n}` threads | Удалить треды (`{n}`) |
+| Archive `{n}` thread<br>Archive `{n}` threads | Перенести треды в архив (`{n}`) |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | Вернуть треды из архива (`{n}`) |
 | Mention `{n}` threads | Упомянуть треды (`{n}`) |
 | `{n}` threads updated | Обновлено тредов: `{n}` |
 | Show `{n}` more | Показать ещё `{n}` |
@@ -172,6 +172,7 @@ examples of the numbers it is used for.
 | Ran `{name}` | Выполнено: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Выполнено: `{n}` команда<br>**2, 3, 4:** Выполнено: `{n}` команды<br>**0, 5, 6, 0.5:** Выполнено: `{n}` команд |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Выполнено: `{n}` инструмент<br>**2, 3, 4:** Выполнено: `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполнено: `{n}` инструментов |
+| Collapse `{n}` child thread<br>Collapse `{n}` child threads | Свернуть дочерние треды (`{n}`) |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Выполнено: `{n}` шаг плагина<br>**2, 3, 4:** Выполнено: `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполнено: `{n}` шагов плагина |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Нечего обновлять на машинах в сети (`{n}`). Не в сети: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Создать рабочее дерево из `{name}`, а для `{name2}` — рабочие деревья из их веток по умолчанию |

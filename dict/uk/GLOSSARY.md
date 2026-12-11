@@ -309,7 +309,7 @@ format is described in the README ("Templates with numbers and names").
    fractional may stop at three forms.
 2. **Avoid agreement where it gets awkward.** After a verb or a preposition
    the noun changes case; a label with a colon or parentheses reads well and
-   needs one form: «Машин не в мережі: {n}», «Згорнути треди ({n})».
+   needs one form: «Машин не в мережі: {n}», «Згорнути дочірні треди ({n})».
 3. **With two numbers** the form agrees with the last one, as in English
    («Встановлено на {n} з {n2} машини|…машин|…машин»).
 4. **Relative times:** "5m ago" → «{n} хв тому», "11h ago" → «{n} год

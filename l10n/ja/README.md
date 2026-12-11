@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 93 |
+| templates | 94 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -89,11 +89,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | `{n}`個のプラグインが実行されていません |
 | `{n}` thread running<br>`{n}` threads running | `{n}`件のスレッドが実行中 |
 | Updates when all threads are idle (`{n}` running) | すべてのスレッドが待機中になったら更新（`{n}`件実行中） |
-| Expand `{n}` threads | `{n}`件のスレッドを展開 |
-| Collapse `{n}` threads | `{n}`件のスレッドを折りたたむ |
 | Archive `{n}` threads? | `{n}`件のスレッドをアーカイブしますか？ |
 | Delete `{n}` threads? | `{n}`件のスレッドを削除しますか？ |
 | Delete `{n}` thread<br>Delete `{n}` threads | `{n}`件のスレッドを削除 |
+| Archive `{n}` thread<br>Archive `{n}` threads | `{n}`件のスレッドをアーカイブ |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | `{n}`件のスレッドのアーカイブを解除 |
 | Mention `{n}` threads | `{n}`件のスレッドをメンション |
 | `{n}` threads updated | `{n}`件のスレッドを更新しました |
 | Show `{n}` more | さらに`{n}`件を表示 |
@@ -162,6 +162,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Ran `{name}` | `{name}` を実行しました |
 | Ran `{n}` command<br>Ran `{n}` commands | 実行しました：`{n}`件のコマンド |
 | Ran `{n}` tool<br>Ran `{n}` tools | 実行しました：`{n}`個のツール |
+| Collapse `{n}` child thread<br>Collapse `{n}` child threads | `{n}`件の子スレッドを折りたたむ |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 実行しました：`{n}`件のプラグインステップ |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | オンラインのマシン（`{n}`）に更新はありません。オフライン：`{n2}`。 |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | `{name}` からワークツリーを作成し、`{name2}` はそれぞれのデフォルトブランチからワークツリーを作成 |
