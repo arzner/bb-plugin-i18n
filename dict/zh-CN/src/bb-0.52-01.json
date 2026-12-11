@@ -1,0 +1,806 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "zh-CN": "一次性代码，10 分钟内有效。"
+ },
+ {
+  "en": "About environment variables",
+  "zh-CN": "关于环境变量"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "zh-CN": "关于插件市场"
+ },
+ {
+  "en": "Agent chooses",
+  "zh-CN": "由智能体选择"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "zh-CN": "一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。"
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "zh-CN": "自动应用对话文件夹内的编辑。超出这些文件夹的操作会先询问你。"
+ },
+ {
+  "en": "Available through TestFlight.",
+  "zh-CN": "通过 TestFlight 获取。"
+ },
+ {
+  "en": "Background script",
+  "zh-CN": "后台脚本"
+ },
+ {
+  "en": "Background scripts",
+  "zh-CN": "后台脚本"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "zh-CN": "将它们的登录会话导入 bb 浏览器，让预览和智能体标签页打开时已处于登录状态。"
+ },
+ {
+  "en": "Browsers on this machine",
+  "zh-CN": "这台机器上的浏览器"
+ },
+ {
+  "en": "Change clone destination",
+  "zh-CN": "更改克隆位置"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "zh-CN": "选择其他应用打开文件夹"
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "zh-CN": "只需将 MCP 服务器连接到 bb 一次，智能体即可使用它的工具。使用 bb mcp-gateway 管理连接；API 密钥等请求头的值会加密保存在此服务器上，且不再显示。"
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "zh-CN": "无法更改 bb 是否要求登录。"
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "zh-CN": "无法生成配对码。"
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "zh-CN": "无法连接到此 bb。请重试。"
+ },
+ {
+  "en": "Could not revoke that device.",
+  "zh-CN": "无法撤销该设备。"
+ },
+ {
+  "en": "Default apps",
+  "zh-CN": "默认应用"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "zh-CN": "此网络中的设备可以登录，但流量未加密。请仅在你信任的网络中添加。"
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "zh-CN": "适用于 Android 手机的直接下载。"
+ },
+ {
+  "en": "Download the latest Android app",
+  "zh-CN": "下载最新 Android 应用"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "zh-CN": "在另一台设备的登录界面输入此代码。"
+ },
+ {
+  "en": "Environment creation failed",
+  "zh-CN": "环境创建失败"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "zh-CN": "环境尚不可用。"
+ },
+ {
+  "en": "Environment is still starting.",
+  "zh-CN": "环境仍在启动。"
+ },
+ {
+  "en": "Environment is unavailable.",
+  "zh-CN": "环境不可用。"
+ },
+ {
+  "en": "Environment no longer exists.",
+  "zh-CN": "环境已不存在。"
+ },
+ {
+  "en": "Environment setup failed",
+  "zh-CN": "环境设置失败"
+ },
+ {
+  "en": "Environment setup failed.",
+  "zh-CN": "环境设置失败。"
+ },
+ {
+  "en": "Environment starting",
+  "zh-CN": "环境启动中"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "zh-CN": "无法恢复环境。"
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "zh-CN": "无法重试该轮次。"
+ },
+ {
+  "en": "Failed tool:",
+  "zh-CN": "工具失败："
+ },
+ {
+  "en": "Failed turn",
+  "zh-CN": "失败的轮次"
+ },
+ {
+  "en": "Files and terminal",
+  "zh-CN": "文件和终端"
+ },
+ {
+  "en": "Files and terminals in",
+  "zh-CN": "文件和终端位于"
+ },
+ {
+  "en": "Get a code",
+  "zh-CN": "获取配对码"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "zh-CN": "获取新代码，然后在另一台设备上扫描或输入。"
+ },
+ {
+  "en": "Get the latest app",
+  "zh-CN": "获取最新应用"
+ },
+ {
+  "en": "Git status unavailable",
+  "zh-CN": "Git 状态不可用"
+ },
+ {
+  "en": "Git status unavailable.",
+  "zh-CN": "Git 状态不可用。"
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "zh-CN": "全局变量可供每台已连接机器上由 bb 管理的进程使用。在项目中工作时，项目变量会覆盖它们。"
+ },
+ {
+  "en": "Help",
+  "zh-CN": "帮助"
+ },
+ {
+  "en": "Help & community",
+  "zh-CN": "帮助与社区"
+ },
+ {
+  "en": "How marketplaces work",
+  "zh-CN": "市场的工作方式"
+ },
+ {
+  "en": "How variables apply",
+  "zh-CN": "变量的生效方式"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "zh-CN": "HTML 文件的内联可视化会携带其引用的图片、样式表、脚本和媒体，因此通过 bb connect 使用 bb 时也能加载。文件多或大的页面需要更长时间才能显示。"
+ },
+ {
+  "en": "Installed by",
+  "zh-CN": "安装者"
+ },
+ {
+  "en": "Interrupted tool:",
+  "zh-CN": "工具已中断："
+ },
+ {
+  "en": "Invalid voice recording",
+  "zh-CN": "无效的语音录音"
+ },
+ {
+  "en": "Load more threads",
+  "zh-CN": "加载更多对话"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "zh-CN": "在使用默认排序和分组时，在桌面端和移动端分页加载自定义对话列表。置顶对话始终显示。"
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "zh-CN": "更低的 CPU 占用、更快的启动和更稳定的轮次——另有 bb harness、MCP 连接、设备登录和批量回复"
+ },
+ {
+  "en": "MCP connections",
+  "zh-CN": "MCP 连接"
+ },
+ {
+  "en": "Machine type",
+  "zh-CN": "机器类型"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "zh-CN": "机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。"
+ },
+ {
+  "en": "Making a code…",
+  "zh-CN": "正在生成代码…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "zh-CN": "多条服务器路由和设备登录"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "zh-CN": "没有其他已登录的设备。"
+ },
+ {
+  "en": "Not delivered",
+  "zh-CN": "未送达"
+ },
+ {
+  "en": "Nothing printed yet",
+  "zh-CN": "尚无输出"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "zh-CN": "关闭：任何能访问 bb 的人都拥有完全访问权限。"
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "zh-CN": "仅在 bb 桌面应用中可用。"
+ },
+ {
+  "en": "Open Folder",
+  "zh-CN": "打开文件夹"
+ },
+ {
+  "en": "Open TestFlight",
+  "zh-CN": "打开 TestFlight"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "zh-CN": "在 GitHub 上提交 issue 来报告问题或请求功能。"
+ },
+ {
+  "en": "Open folder in…",
+  "zh-CN": "打开文件夹方式…"
+ },
+ {
+  "en": "Open the bb app download",
+  "zh-CN": "打开 bb 应用下载页"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "zh-CN": "在 TestFlight 中打开 bb 应用"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "zh-CN": "在首选编辑器或终端中打开对话的文件夹。"
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "zh-CN": "其他设备使用配对码登录一次即可。"
+ },
+ {
+  "en": "QR code to sign another device in",
+  "zh-CN": "用于登录另一台设备的二维码"
+ },
+ {
+  "en": "Ran tool:",
+  "zh-CN": "已运行工具："
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "zh-CN": "正在重新连接 bb…"
+ },
+ {
+  "en": "Removed",
+  "zh-CN": "已移除"
+ },
+ {
+  "en": "Reply to several threads",
+  "zh-CN": "回复多个对话"
+ },
+ {
+  "en": "Require sign-in",
+  "zh-CN": "要求登录"
+ },
+ {
+  "en": "Resend",
+  "zh-CN": "重新发送"
+ },
+ {
+  "en": "Restore environment",
+  "zh-CN": "恢复环境"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "zh-CN": "撤销在要求登录后生效。"
+ },
+ {
+  "en": "Running background script:",
+  "zh-CN": "正在运行后台脚本："
+ },
+ {
+  "en": "Running in background:",
+  "zh-CN": "正在后台运行："
+ },
+ {
+  "en": "Said",
+  "zh-CN": "消息"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "zh-CN": "同样的文件夹沙箱，请求会自动审核。高风险操作仍可能交给你决定。"
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "zh-CN": "在另一台设备上扫描，或在其登录界面输入代码。"
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "zh-CN": "在新的面板标签页中搜索对话的文件。"
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "zh-CN": "在侧边栏中选择对话，然后选择“回复 N 个对话”，即可在一个输入框中向所有对话发送同一条追问。正在工作的对话会按你的追问设置将其排队或立即接收。"
+ },
+ {
+  "en": "Send a follow-up message",
+  "zh-CN": "发送追问"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "zh-CN": "设置机器的图标以及离线时是否提醒。bb 会根据硬件识别类型。"
+ },
+ {
+  "en": "Setting up",
+  "zh-CN": "设置中"
+ },
+ {
+  "en": "Setting up environment...",
+  "zh-CN": "正在设置环境…"
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "zh-CN": "在远程内联可视化中显示图片"
+ },
+ {
+  "en": "Sidebar pagination",
+  "zh-CN": "侧边栏分页"
+ },
+ {
+  "en": "Sign in again from the app",
+  "zh-CN": "请在应用中重新登录"
+ },
+ {
+  "en": "Sign in another device",
+  "zh-CN": "登录另一台设备"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "zh-CN": "在此 bb 上登录其他浏览器、手机和电脑。"
+ },
+ {
+  "en": "Sign in to this bb",
+  "zh-CN": "登录此 bb"
+ },
+ {
+  "en": "Sign-in",
+  "zh-CN": "登录"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "zh-CN": "登录失败。请重试。"
+ },
+ {
+  "en": "Signed-in devices",
+  "zh-CN": "已登录的设备"
+ },
+ {
+  "en": "Signing in…",
+  "zh-CN": "正在登录…"
+ },
+ {
+  "en": "Start thread",
+  "zh-CN": "开始对话"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "zh-CN": "TestFlight 会安装 bb 应用的新版本。"
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "zh-CN": "该代码错误、已过期或已使用。请生成新代码后重试。"
+ },
+ {
+  "en": "The agent never received this message.",
+  "zh-CN": "智能体从未收到这条消息。"
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "zh-CN": "智能体在完成本轮之前停止了。"
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "zh-CN": "此浏览器通过 HTTPS 登录，因此无法在这个普通 HTTP 地址上使用该登录。请打开 HTTPS 地址，或在此重新登录。"
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "zh-CN": "此代码只能使用一次。在下方撤销设备即可将其退出登录。"
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "zh-CN": "这部手机已不再登录此 bb。请打开应用的“设置 → 服务器”，然后选择“重新登录”。"
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "zh-CN": "此登录是通过 HTTPS 进行的。请打开 HTTPS 地址，或在此重新登录。"
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "zh-CN": "此版本的 bb 应用无法自行登录 bb。"
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "zh-CN": "配对码输错次数过多。请等待几分钟后重试。"
+ },
+ {
+  "en": "Turn failed",
+  "zh-CN": "轮次失败"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "zh-CN": "在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。"
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "zh-CN": "更新后，在要求登录时也能继续使用 bb。"
+ },
+ {
+  "en": "Update the bb app",
+  "zh-CN": "更新 bb 应用"
+ },
+ {
+  "en": "Waiting for",
+  "zh-CN": "正在等待"
+ },
+ {
+  "en": "Waiting for environment",
+  "zh-CN": "正在等待环境"
+ },
+ {
+  "en": "Warn when offline",
+  "zh-CN": "离线时提醒"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "zh-CN": "开启后，旧版移动应用只能通过 bb connect 连接，直接调用 bb API 的插件会被拒绝，直到它们更新。"
+ },
+ {
+  "en": "bb app update",
+  "zh-CN": "bb 应用更新"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "zh-CN": "为 bb 调校的运行框架，基于 pi-durable：在 bb 服务器内运行的智能体，没有自己的机器。"
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "zh-CN": "已关闭的工具对所有智能体隐藏。"
+ },
+ {
+  "en": "Absolute path on this machine",
+  "zh-CN": "这台机器上的绝对路径"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "zh-CN": "添加仅用于此项目的连接"
+ },
+ {
+  "en": "Add connection",
+  "zh-CN": "添加连接"
+ },
+ {
+  "en": "Address withheld",
+  "zh-CN": "地址已隐藏"
+ },
+ {
+  "en": "Agents in these projects:",
+  "zh-CN": "这些项目中的智能体："
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "zh-CN": "智能体会立即失去它的工具。已保存的请求头会被删除。"
+ },
+ {
+  "en": "Already connected",
+  "zh-CN": "已连接"
+ },
+ {
+  "en": "Available in",
+  "zh-CN": "可用范围"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "zh-CN": "浏览 skills.sh 上的智能体技能，并管理 bb 中智能体可用的技能。"
+ },
+ {
+  "en": "Bulk reply",
+  "zh-CN": "批量回复"
+ },
+ {
+  "en": "Can't reach",
+  "zh-CN": "无法访问"
+ },
+ {
+  "en": "Cancel reply",
+  "zh-CN": "取消回复"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "zh-CN": "按工作树列出更改 · 点击一行会在“差异”标签页中打开"
+ },
+ {
+  "en": "Checking the server…",
+  "zh-CN": "正在检查服务器…"
+ },
+ {
+  "en": "Client ID",
+  "zh-CN": "客户端 ID"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "zh-CN": "客户端密钥（如有）"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "zh-CN": "将 MCP 服务器连接到 bb 一次，即可在每个智能体中使用。"
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "zh-CN": "连接一次 MCP 服务器，bb 中的每个智能体都能使用它的工具。"
+ },
+ {
+  "en": "Connections",
+  "zh-CN": "连接"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "zh-CN": "无法检查需要重新输入哪些密钥。"
+ },
+ {
+  "en": "Could not list the machines.",
+  "zh-CN": "无法列出机器。"
+ },
+ {
+  "en": "Could not save the keys.",
+  "zh-CN": "无法保存密钥。"
+ },
+ {
+  "en": "Could not scan this machine.",
+  "zh-CN": "无法扫描这台机器。"
+ },
+ {
+  "en": "Default · off",
+  "zh-CN": "默认 · 关"
+ },
+ {
+  "en": "Default · on",
+  "zh-CN": "默认 · 开"
+ },
+ {
+  "en": "Enter values",
+  "zh-CN": "输入值"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "zh-CN": "每个项目中的每个智能体。"
+ },
+ {
+  "en": "Finish",
+  "zh-CN": "完成"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "zh-CN": "请在打开的标签页中完成登录。"
+ },
+ {
+  "en": "Finishing…",
+  "zh-CN": "正在完成…"
+ },
+ {
+  "en": "Found on",
+  "zh-CN": "发现于"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "zh-CN": "为每个没有项目的对话在机器上提供各自的个人文件夹"
+ },
+ {
+  "en": "Header",
+  "zh-CN": "请求头"
+ },
+ {
+  "en": "Hide value",
+  "zh-CN": "隐藏值"
+ },
+ {
+  "en": "Import failed.",
+  "zh-CN": "导入失败。"
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "zh-CN": "一次最多导入 50 个。"
+ },
+ {
+  "en": "Importing…",
+  "zh-CN": "正在导入…"
+ },
+ {
+  "en": "Include a project directory",
+  "zh-CN": "包含项目目录"
+ },
+ {
+  "en": "It did not come back to bb",
+  "zh-CN": "未返回 bb"
+ },
+ {
+  "en": "It says:",
+  "zh-CN": "服务器消息："
+ },
+ {
+  "en": "Key to re-enter",
+  "zh-CN": "需重新输入的密钥"
+ },
+ {
+  "en": "Later version",
+  "zh-CN": "后续版本"
+ },
+ {
+  "en": "Loading the connections…",
+  "zh-CN": "正在加载连接…"
+ },
+ {
+  "en": "Loading the tools…",
+  "zh-CN": "正在加载工具…"
+ },
+ {
+  "en": "Local command",
+  "zh-CN": "本地命令"
+ },
+ {
+  "en": "Looking for servers…",
+  "zh-CN": "正在查找服务器…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "zh-CN": "MCP 连接 [抢先体验]"
+ },
+ {
+  "en": "MCP in",
+  "zh-CN": "MCP："
+ },
+ {
+  "en": "Model sign-ins",
+  "zh-CN": "模型登录"
+ },
+ {
+  "en": "Needs a key",
+  "zh-CN": "需要密钥"
+ },
+ {
+  "en": "Needs sign-in",
+  "zh-CN": "需要登录"
+ },
+ {
+  "en": "No connections yet.",
+  "zh-CN": "还没有连接。"
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "zh-CN": "还没有连接。添加 MCP 服务器后，bb 中的每个智能体都能使用它的工具。"
+ },
+ {
+  "en": "No online machines",
+  "zh-CN": "没有在线的机器"
+ },
+ {
+  "en": "No server definitions found.",
+  "zh-CN": "未找到服务器定义。"
+ },
+ {
+  "en": "Not tested",
+  "zh-CN": "未测试"
+ },
+ {
+  "en": "Off until I turn it on",
+  "zh-CN": "在我开启之前保持关闭"
+ },
+ {
+  "en": "Off until turned on",
+  "zh-CN": "开启前保持关闭"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "zh-CN": "一条消息，作为追问发送到每个对话。"
+ },
+ {
+  "en": "One project only",
+  "zh-CN": "仅一个项目"
+ },
+ {
+  "en": "Only some projects",
+  "zh-CN": "仅部分项目"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "zh-CN": "再次打开登录页面"
+ },
+ {
+  "en": "Opening…",
+  "zh-CN": "正在打开…"
+ },
+ {
+  "en": "Passing",
+  "zh-CN": "通过"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "zh-CN": "粘贴浏览器最终停留的地址"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "zh-CN": "粘贴密钥；bb 会以 Bearer 方式发送"
+ },
+ {
+  "en": "Personal folder",
+  "zh-CN": "个人文件夹"
+ },
+ {
+  "en": "Pick them.",
+  "zh-CN": "请选择项目。"
+ },
+ {
+  "en": "Project directory",
+  "zh-CN": "项目目录"
+ },
+ {
+  "en": "Quota used",
+  "zh-CN": "已用配额"
+ },
+ {
+  "en": "Recipients",
+  "zh-CN": "收件人"
+ },
+ {
+  "en": "Registry skill",
+  "zh-CN": "注册表技能"
+ },
+ {
+  "en": "Remote server",
+  "zh-CN": "远程服务器"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "zh-CN": "从侧边栏一次回复多个选中的对话。"
+ },
+ {
+  "en": "Reply to threads",
+  "zh-CN": "回复对话"
+ },
+ {
+  "en": "Request headers",
+  "zh-CN": "请求头"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "zh-CN": "已密封在此 bb 服务器上。不再显示，也绝不会发送给智能体。"
+ }
+]

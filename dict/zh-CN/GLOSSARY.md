@@ -92,6 +92,15 @@ English rather than get the wrong script.
 | sign in / sign out | 登录 / 退出登录 | |
 | repository | 仓库 | |
 | phone | 手机 | |
+| device (a browser, phone or computer signed in to this bb) | 设备 | |
+| sign-in (noun; device sign-in) | 登录；“已登录的设备” | |
+| Require sign-in (the switch in Settings → Devices) | 要求登录 | |
+| revoke (a signed-in device) | 撤销 | |
+| MCP connection (an MCP server connected to bb) | MCP 连接 | |
+| header (HTTP request header) | 请求头 | |
+| script (bb harness, background script) | 脚本；“后台脚本” | |
+| gateway (MCP gateway) | 网关 | |
+| Early access (tag after a plugin name) | 抢先体验 | |
 
 ## Permission modes
 
@@ -205,8 +214,11 @@ the name otherwise, in a sentence or a notice.
 | Tasks | 任务 |
 | Theme Preview | 主题预览 |
 | Workflows | 工作流 |
+| Bulk reply | 批量回复 |
+| MCP connections | MCP 连接 |
+| Personal folder (formerly Personal workspace) | 个人文件夹 |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: "Modal Sandbox [实验性]". Third-party plugin names stay as they

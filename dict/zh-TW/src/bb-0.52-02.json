@@ -1,0 +1,834 @@
+[
+ {
+  "en": "Reply to threads",
+  "zh-TW": "回覆對話"
+ },
+ {
+  "en": "Request headers",
+  "zh-TW": "要求標頭"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "zh-TW": "已密封在此 bb 伺服器上。不會再顯示，也絕不會傳送給代理程式。"
+ },
+ {
+  "en": "Short name",
+  "zh-TW": "簡短名稱"
+ },
+ {
+  "en": "Show diff",
+  "zh-TW": "顯示差異"
+ },
+ {
+  "en": "Show value",
+  "zh-TW": "顯示值"
+ },
+ {
+  "en": "Sign in again",
+  "zh-TW": "重新登入"
+ },
+ {
+  "en": "Signed in",
+  "zh-TW": "已登入"
+ },
+ {
+  "en": "Signed in · a tool needs more access",
+  "zh-TW": "已登入 · 某個工具需要更多權限"
+ },
+ {
+  "en": "Signed in · renews by itself",
+  "zh-TW": "已登入 · 自動續期"
+ },
+ {
+  "en": "Start again",
+  "zh-TW": "重新開始"
+ },
+ {
+  "en": "Switch it on per project or thread.",
+  "zh-TW": "依專案或對話開啟。"
+ },
+ {
+  "en": "That choice is not offered. Pick another one.",
+  "zh-TW": "不提供該選項。請選擇其他選項。"
+ },
+ {
+  "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+  "zh-TW": "此代理程式可以使用的模型。整個 bb 伺服器共用一組：無論由誰啟動，每個 bb harness 對話都使用它們。"
+ },
+ {
+  "en": "The server asks you to sign in.",
+  "zh-TW": "伺服器要求你登入。"
+ },
+ {
+  "en": "The sign-in ended. Sign in again.",
+  "zh-TW": "登入已結束。請重新登入。"
+ },
+ {
+  "en": "The total counts the worktrees bb can read now. A paused machine is listed, not counted.",
+  "zh-TW": "總數只計算 bb 目前能讀取的工作樹。已暫停的機器會列出，但不計入。"
+ },
+ {
+  "en": "This project only",
+  "zh-TW": "僅此專案"
+ },
+ {
+  "en": "This replaces every stored header. Leave the value empty to send none.",
+  "zh-TW": "這會取代所有已儲存的標頭。將值留空則不傳送任何標頭。"
+ },
+ {
+  "en": "This server offers no tools.",
+  "zh-TW": "此伺服器不提供任何工具。"
+ },
+ {
+  "en": "This sign-in request is invalid.",
+  "zh-TW": "此登入要求無效。"
+ },
+ {
+  "en": "To",
+  "zh-TW": "收件者"
+ },
+ {
+  "en": "Tools",
+  "zh-TW": "工具"
+ },
+ {
+  "en": "Use Test to check this server.",
+  "zh-TW": "使用「測試」檢查此伺服器。"
+ },
+ {
+  "en": "Use an API key or header",
+  "zh-TW": "使用 API 金鑰或標頭"
+ },
+ {
+  "en": "Use my own OAuth app",
+  "zh-TW": "使用我自己的 OAuth 應用程式"
+ },
+ {
+  "en": "Use your own OAuth app in Settings",
+  "zh-TW": "在設定中使用你自己的 OAuth 應用程式"
+ },
+ {
+  "en": "Warnings",
+  "zh-TW": "警告"
+ },
+ {
+  "en": "Which connections agents can use in this project. A thread can still switch one off for itself.",
+  "zh-TW": "此專案中代理程式可以使用哪些連線。對話仍可為自己關閉其中任何一個。"
+ },
+ {
+  "en": "Who can use it",
+  "zh-TW": "誰可以使用"
+ },
+ {
+  "en": "Worktrees",
+  "zh-TW": "工作樹"
+ },
+ {
+  "en": "Write a follow-up",
+  "zh-TW": "寫一則追問"
+ },
+ {
+  "en": "bb checks the address when you add it.",
+  "zh-TW": "bb 會在新增時檢查位址。"
+ },
+ {
+  "en": "bb copies the definition only. Nothing runs and no token is copied. Your agents' own settings stay as they are.",
+  "zh-TW": "bb 只複製定義。不會執行任何內容，也不會複製權杖。你的代理程式本身的設定保持不變。"
+ },
+ {
+  "en": "bb keeps the token; the agent never sees it.",
+  "zh-TW": "權杖由 bb 保管；代理程式永遠看不到它。"
+ },
+ {
+  "en": "A connection's short name or id, from `bb mcp-gateway list`",
+  "zh-TW": "連線的簡短名稱或 ID，來自 `bb mcp-gateway list`"
+ },
+ {
+  "en": "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token",
+  "zh-TW": "隨每個要求傳送的標頭，格式為 \"Name: value\"。可重複以新增多個。權杖建議使用 --bearer-stdin"
+ },
+ {
+  "en": "A remote machine's bb proxy replaces Authorization with its host key, so the hub reads this machine's token from its own header",
+  "zh-TW": "遠端機器的 bb Proxy 會用其主機金鑰取代 Authorization，因此中樞從這台機器自己的標頭讀取其權杖"
+ },
+ {
+  "en": "A scripted model for development that needs no sign-in: it repeats the message.",
+  "zh-TW": "用於開發的指令碼化模型，無需登入：它會重複訊息。"
+ },
+ {
+  "en": "A thread to send to; repeat for each thread",
+  "zh-TW": "要傳送到的對話；每個對話重複一次"
+ },
+ {
+  "en": "Add connections switched off",
+  "zh-TW": "以關閉狀態新增連線"
+ },
+ {
+  "en": "Already connected.",
+  "zh-TW": "已連線。"
+ },
+ {
+  "en": "Also look in this absolute project directory on that machine",
+  "zh-TW": "同時在那台機器上的這個絕對專案目錄中尋找"
+ },
+ {
+  "en": "Asked to add an MCP connection",
+  "zh-TW": "已要求新增 MCP 連線"
+ },
+ {
+  "en": "Asked to remove an MCP connection",
+  "zh-TW": "已要求移除 MCP 連線"
+ },
+ {
+  "en": "Asked to sign in to an MCP connection",
+  "zh-TW": "已要求登入 MCP 連線"
+ },
+ {
+  "en": "Asking to add an MCP connection",
+  "zh-TW": "正在要求新增 MCP 連線"
+ },
+ {
+  "en": "Asking to remove an MCP connection",
+  "zh-TW": "正在要求移除 MCP 連線"
+ },
+ {
+  "en": "Asking to sign in to an MCP connection",
+  "zh-TW": "正在要求登入 MCP 連線"
+ },
+ {
+  "en": "Authentication successful",
+  "zh-TW": "驗證成功"
+ },
+ {
+  "en": "Browser login (default)",
+  "zh-TW": "瀏覽器登入（預設）"
+ },
+ {
+  "en": "Call a tool by the name `bb mcp-gateway tools` shows",
+  "zh-TW": "依 `bb mcp-gateway tools` 顯示的名稱呼叫工具"
+ },
+ {
+  "en": "Called an MCP tool",
+  "zh-TW": "已呼叫 MCP 工具"
+ },
+ {
+  "en": "Calling an MCP tool",
+  "zh-TW": "正在呼叫 MCP 工具"
+ },
+ {
+  "en": "Change a connection",
+  "zh-TW": "變更連線"
+ },
+ {
+  "en": "Changed an MCP connection",
+  "zh-TW": "已變更 MCP 連線"
+ },
+ {
+  "en": "Changing an MCP connection",
+  "zh-TW": "正在變更 MCP 連線"
+ },
+ {
+  "en": "Check that a connection's server answers",
+  "zh-TW": "檢查連線的伺服器是否回應"
+ },
+ {
+  "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+  "zh-TW": "Claude Code 使用 API 金鑰、雲端提供者或 `claude setup-token` 權杖登入，無法讀取方案用量。"
+ },
+ {
+  "en": "Claude Code sandbox turned off",
+  "zh-TW": "Claude Code 沙箱已關閉"
+ },
+ {
+  "en": "Claude session failed to initialize",
+  "zh-TW": "Claude 工作階段初始化失敗"
+ },
+ {
+  "en": "Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.",
+  "zh-TW": "僅程式碼模式：代理程式撰寫呼叫工具的指令碼。兩者：它也可以直接呼叫每個工具。僅直接：不使用指令碼。變更從對話的下一則訊息開始生效。"
+ },
+ {
+  "en": "Compact a resting thread above this many tokens",
+  "zh-TW": "閒置對話超過此 token 數時壓縮"
+ },
+ {
+  "en": "Complete login in your browser, or paste the authorization code / redirect URL here:",
+  "zh-TW": "請在瀏覽器中完成登入，或在此貼上授權碼 / 重新導向 URL："
+ },
+ {
+  "en": "Complete login in your browser, or paste the final redirect URL here:",
+  "zh-TW": "請在瀏覽器中完成登入，或在此貼上最終的重新導向 URL："
+ },
+ {
+  "en": "Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
+  "zh-TW": "請在瀏覽器中完成登入，或在此貼上授權碼 / 重新導向 URL："
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent",
+  "zh-TW": "將 MCP 伺服器連線到 bb 一次，即可在每個代理程式中使用"
+ },
+ {
+  "en": "Connect a remote MCP server",
+  "zh-TW": "連線遠端 MCP 伺服器"
+ },
+ {
+  "en": "Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project",
+  "zh-TW": "複製時連線的歸屬：global（預設）或專案 ID；在對話中，project 指對話所屬的專案"
+ },
+ {
+  "en": "Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here:",
+  "zh-TW": "請在瀏覽器中繼續使用 Google 登入。如果瀏覽器在另一台機器上，請在此貼上其網址列中的最終 URL："
+ },
+ {
+  "en": "Copy code login (headless)",
+  "zh-TW": "複製代碼登入（無介面）"
+ },
+ {
+  "en": "Copy every importable definition",
+  "zh-TW": "複製所有可匯入的定義"
+ },
+ {
+  "en": "Copy the whole address from the browser's address bar, starting with http.",
+  "zh-TW": "從瀏覽器網址列複製完整位址，以 http 開頭。"
+ },
+ {
+  "en": "Copy this key from the scan (repeat or give additional keys)",
+  "zh-TW": "從掃描結果中複製此金鑰（可重複或提供其他金鑰）"
+ },
+ {
+  "en": "Could not read the folder's branch",
+  "zh-TW": "無法讀取資料夾的分支"
+ },
+ {
+  "en": "Destination machine name or ID (required for a thread without a host)",
+  "zh-TW": "目標機器的名稱或 ID（沒有主機的對話必須提供）"
+ },
+ {
+  "en": "Device authorization expired.",
+  "zh-TW": "裝置授權已過期。"
+ },
+ {
+  "en": "Device authorization was denied.",
+  "zh-TW": "裝置授權遭拒。"
+ },
+ {
+  "en": "Device code login (headless)",
+  "zh-TW": "裝置代碼登入（無介面）"
+ },
+ {
+  "en": "Display name; defaults to the server's host name",
+  "zh-TW": "顯示名稱；預設為伺服器的主機名稱"
+ },
+ {
+  "en": "Enabling Meta Model API access...",
+  "zh-TW": "正在啟用 Meta Model API 存取…"
+ },
+ {
+  "en": "Enabling models...",
+  "zh-TW": "正在啟用模型…"
+ },
+ {
+  "en": "Enter Anthropic API key",
+  "zh-TW": "輸入 Anthropic API 金鑰"
+ },
+ {
+  "en": "Enter Cloudflare AI Gateway ID",
+  "zh-TW": "輸入 Cloudflare AI Gateway ID"
+ },
+ {
+  "en": "Enter Cloudflare API key",
+  "zh-TW": "輸入 Cloudflare API 金鑰"
+ },
+ {
+  "en": "Enter Cloudflare account ID",
+  "zh-TW": "輸入 Cloudflare 帳號 ID"
+ },
+ {
+  "en": "Enter Stand-in API key",
+  "zh-TW": "輸入 Stand-in API 金鑰"
+ },
+ {
+  "en": "Every thread",
+  "zh-TW": "每個對話"
+ },
+ {
+  "en": "Exchanging authorization code for an API key...",
+  "zh-TW": "正在用授權碼換取 API 金鑰…"
+ },
+ {
+  "en": "Exchanging authorization code for tokens...",
+  "zh-TW": "正在用授權碼換取權杖…"
+ },
+ {
+  "en": "Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host)",
+  "zh-TW": "現有環境 ID，或呼叫對話所在機器上的資料夾路徑（沒有主機的對話必須傳入 --host）"
+ },
+ {
+  "en": "Extra high",
+  "zh-TW": "超高"
+ },
+ {
+  "en": "Finish a sign-in from the address the browser ended on, when the browser could not reach bb",
+  "zh-TW": "當瀏覽器無法連到 bb 時，透過瀏覽器最後停留的位址完成登入"
+ },
+ {
+  "en": "Finishing sign-in...",
+  "zh-TW": "正在完成登入…"
+ },
+ {
+  "en": "For example: bb mcp-gateway access linear --project proj_abc --set off",
+  "zh-TW": "例如：bb mcp-gateway access linear --project proj_abc --set off"
+ },
+ {
+  "en": "For example: bb mcp-gateway tool linear delete_issue off",
+  "zh-TW": "例如：bb mcp-gateway tool linear delete_issue off"
+ },
+ {
+  "en": "GitHub Enterprise URL/domain (blank for github.com)",
+  "zh-TW": "GitHub Enterprise URL/網域（github.com 留空）"
+ },
+ {
+  "en": "Give the server's full address, for example https://mcp.example.com/mcp.",
+  "zh-TW": "請提供伺服器的完整位址，例如 https://mcp.example.com/mcp。"
+ },
+ {
+  "en": "HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode",
+  "zh-TW": "上游金鑰的 HTTP(S) URL；switchThreshold 為大於 0 且不超過 1 的數（從該配額比例起優先使用其他帳號）；accountSelection 為 stay、first、spread 或 expiring-first；parentMode 為 proxy 或 isolate"
+ },
+ {
+  "en": "Headers supplied by a command cannot be imported.",
+  "zh-TW": "無法匯入由命令提供的標頭。"
+ },
+ {
+  "en": "Host holding --script-file or a new/path environment; required when the calling thread has no environment",
+  "zh-TW": "存放 --script-file 或新建／路徑環境的主機；呼叫對話沒有環境時必填"
+ },
+ {
+  "en": "Host holding the local directory; required for file operations from a thread without an environment",
+  "zh-TW": "存放本機目錄的主機；從沒有環境的對話執行檔案操作時必填"
+ },
+ {
+  "en": "How long the token lasts, from 1s to 24h. Defaults to 1h",
+  "zh-TW": "權杖有效期，從 1s 到 24h。預設為 1h"
+ },
+ {
+  "en": "How the agent calls tools",
+  "zh-TW": "代理程式呼叫工具的方式"
+ },
+ {
+  "en": "Kimi Code device authorization expired. Please restart login.",
+  "zh-TW": "Kimi Code 裝置授權已過期。請重新登入。"
+ },
+ {
+  "en": "Kimi Code login was denied.",
+  "zh-TW": "Kimi Code 登入遭拒。"
+ },
+ {
+  "en": "Leave --home out for every project, or pass --home project.",
+  "zh-TW": "省略 --home 表示所有專案，或傳入 --home project。"
+ },
+ {
+  "en": "Legacy HTTP+SSE is not supported.",
+  "zh-TW": "不支援舊版 HTTP+SSE。"
+ },
+ {
+  "en": "List servers in your agents’ settings or copy selected definitions to bb",
+  "zh-TW": "列出代理程式設定中的伺服器，或將選取的定義複製到 bb"
+ },
+ {
+  "en": "List the MCP servers connected to bb, or which are on in one project or thread",
+  "zh-TW": "列出已連線到 bb 的 MCP 伺服器，或在某個專案或對話中開啟的伺服器"
+ },
+ {
+  "en": "List the connections of this project, each on or off there",
+  "zh-TW": "列出此專案的連線，以及各自在此是否開啟"
+ },
+ {
+  "en": "List the connections of this thread, each on or off there",
+  "zh-TW": "列出此對話的連線，以及各自在此是否開啟"
+ },
+ {
+  "en": "List the header names still missing from an imported connection (no scan)",
+  "zh-TW": "列出匯入的連線仍缺少的標頭名稱（不掃描）"
+ },
+ {
+  "en": "List the tools agents can call",
+  "zh-TW": "列出代理程式可以呼叫的工具"
+ },
+ {
+  "en": "Listed MCP connections",
+  "zh-TW": "已列出 MCP 連線"
+ },
+ {
+  "en": "Listing MCP connections",
+  "zh-TW": "正在列出 MCP 連線"
+ },
+ {
+  "en": "Live authentication setup failed.",
+  "zh-TW": "即時驗證設定失敗。"
+ },
+ {
+  "en": "Local UTF-8 file containing the complete proposed Markdown",
+  "zh-TW": "包含完整建議 Markdown 的本機 UTF-8 檔案"
+ },
+ {
+  "en": "Local commands come in a later version (phase 2).",
+  "zh-TW": "本機命令將在後續版本中提供（第 2 階段）。"
+ },
+ {
+  "en": "Looked for MCP servers to import",
+  "zh-TW": "已尋找可匯入的 MCP 伺服器"
+ },
+ {
+  "en": "Looking for MCP servers to import",
+  "zh-TW": "正在尋找可匯入的 MCP 伺服器"
+ },
+ {
+  "en": "MCP HTTP request failed",
+  "zh-TW": "MCP HTTP 要求失敗"
+ },
+ {
+  "en": "Machine name or id (defaults to the server, or first online machine)",
+  "zh-TW": "機器名稱或 ID（預設為伺服器或第一台線上機器）"
+ },
+ {
+  "en": "Meta device authorization expired. Please restart login.",
+  "zh-TW": "Meta 裝置授權已過期。請重新登入。"
+ },
+ {
+  "en": "Meta login was denied.",
+  "zh-TW": "Meta 登入遭拒。"
+ },
+ {
+  "en": "Model id the provider accepts; defaults to the calling thread, project, or provider default",
+  "zh-TW": "提供者接受的模型 ID；預設取自呼叫對話、專案或提供者預設值"
+ },
+ {
+  "en": "More keys to copy with --apply",
+  "zh-TW": "要透過 --apply 複製的更多金鑰"
+ },
+ {
+  "en": "New display name",
+  "zh-TW": "新的顯示名稱"
+ },
+ {
+  "en": "No thread received the message.",
+  "zh-TW": "沒有對話收到該訊息。"
+ },
+ {
+  "en": "Nobody until switched on",
+  "zh-TW": "開啟前無人可用"
+ },
+ {
+  "en": "Off until turned on for a project or thread (`bb mcp-gateway access`)",
+  "zh-TW": "在為專案或對話開啟之前保持關閉（`bb mcp-gateway access`）"
+ },
+ {
+  "en": "Offer a connection's tools to agents again",
+  "zh-TW": "重新向代理程式提供連線的工具"
+ },
+ {
+  "en": "Only a plugin can ask the Account Pooler for a route.",
+  "zh-TW": "只有外掛可以向 Account Pooler 要求路由。"
+ },
+ {
+  "en": "Only from a thread: a header whose value the person types into a masked card, as \"Name\" or \"Name=what it is\"",
+  "zh-TW": "僅限在對話中：一個由使用者在遮罩卡片中輸入值的標頭，格式為 \"Name\" 或 \"Name=說明\""
+ },
+ {
+  "en": "Only from a thread: propose it for this thread only. The person can change it on the card",
+  "zh-TW": "僅限在對話中：建議僅用於此對話。使用者可以在卡片上變更"
+ },
+ {
+  "en": "Only from a thread: propose the copies for this thread only. The person can change it on the card",
+  "zh-TW": "僅限在對話中：建議副本僅用於此對話。使用者可以在卡片上變更"
+ },
+ {
+  "en": "Only this connection's tools",
+  "zh-TW": "僅此連線的工具"
+ },
+ {
+  "en": "Pass --origin with the address you open bb at.",
+  "zh-TW": "用 --origin 傳入你開啟 bb 的位址。"
+ },
+ {
+  "en": "Paste the code",
+  "zh-TW": "貼上代碼"
+ },
+ {
+  "en": "Paste the code Anthropic shows after you sign in:",
+  "zh-TW": "貼上 Anthropic 在你登入後顯示的代碼："
+ },
+ {
+  "en": "Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults.",
+  "zh-TW": "請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。"
+ },
+ {
+  "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
+  "zh-TW": "輸出位址和短期權杖，用於手動將 MCP 用戶端指向閘道"
+ },
+ {
+  "en": "Print the address to open in a browser to sign in to a connection's server",
+  "zh-TW": "輸出需要在瀏覽器中開啟的位址，用於登入連線的伺服器"
+ },
+ {
+  "en": "Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older",
+  "zh-TW": "使用的通訊協定版本：auto 會探測伺服器，modern 為 2026-07-28，legacy 為 2025-11-25 及更早"
+ },
+ {
+  "en": "Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default",
+  "zh-TW": "提供者 ID，例如 claude-code 或 codex；預設取自呼叫對話、專案或使用者預設值"
+ },
+ {
+  "en": "Queue behind a running turn, or steer it into the running turn",
+  "zh-TW": "排在執行中的回合之後，或引導進執行中的回合"
+ },
+ {
+  "en": "Ran script",
+  "zh-TW": "已執行指令碼"
+ },
+ {
+  "en": "Remove a connection and its stored headers",
+  "zh-TW": "移除連線及其已儲存的標頭"
+ },
+ {
+  "en": "Remove every stored header",
+  "zh-TW": "移除所有已儲存的標頭"
+ },
+ {
+  "en": "Request timed out.",
+  "zh-TW": "要求逾時。"
+ },
+ {
+  "en": "Requests on the Google AI Ultra plan follow Google's Unpaid Services terms: Google may log and review prompts and responses.",
+  "zh-TW": "Google AI Ultra 方案的要求遵循 Google 的無償服務條款（Unpaid Services）：Google 可能會記錄並審查提示詞和回覆。"
+ },
+ {
+  "en": "Run `bb mcp-gateway add --help` for the accepted values.",
+  "zh-TW": "執行 `bb mcp-gateway add --help` 查看可接受的值。"
+ },
+ {
+  "en": "Run `bb mcp-gateway list` to see the connections.",
+  "zh-TW": "執行 `bb mcp-gateway list` 查看連線。"
+ },
+ {
+  "en": "Run bb mcp-gateway import --help.",
+  "zh-TW": "執行 bb mcp-gateway import --help。"
+ },
+ {
+  "en": "Run the command from a thread, or pass the value with --header or --bearer-stdin.",
+  "zh-TW": "從對話中執行該命令，或透過 --header 或 --bearer-stdin 傳入值。"
+ },
+ {
+  "en": "Run the command with --help for the accepted values.",
+  "zh-TW": "使用 --help 執行該命令以查看可接受的值。"
+ },
+ {
+  "en": "Running script",
+  "zh-TW": "正在執行指令碼"
+ },
+ {
+  "en": "Scripts running at once",
+  "zh-TW": "同時執行的指令碼數"
+ },
+ {
+  "en": "Searched MCP tools",
+  "zh-TW": "已搜尋 MCP 工具"
+ },
+ {
+  "en": "Searched bb tools",
+  "zh-TW": "已搜尋 bb 工具"
+ },
+ {
+  "en": "Searching MCP tools",
+  "zh-TW": "正在搜尋 MCP 工具"
+ },
+ {
+  "en": "Searching bb tools",
+  "zh-TW": "正在搜尋 bb 工具"
+ },
+ {
+  "en": "Select Anthropic login method:",
+  "zh-TW": "選擇 Anthropic 登入方式："
+ },
+ {
+  "en": "Select OpenAI Codex login method:",
+  "zh-TW": "選擇 OpenAI Codex 登入方式："
+ },
+ {
+  "en": "Send a follow-up to every --thread, in order",
+  "zh-TW": "依序向每個 --thread 傳送追問"
+ },
+ {
+  "en": "Send one message to several threads",
+  "zh-TW": "向多個對話傳送同一則訊息"
+ },
+ {
+  "en": "Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name",
+  "zh-TW": "作為伺服器工具名稱前綴的簡短名稱，如 linear__create_issue：小寫字母、數字和單個底線，最多 32 個字元。預設依名稱產生"
+ },
+ {
+  "en": "Show an environment's git status",
+  "zh-TW": "顯示環境的 Git 狀態"
+ },
+ {
+  "en": "Show who can use a connection, or switch it on or off for one project or thread",
+  "zh-TW": "顯示誰可以使用某個連線，或為某個專案或對話開啟或關閉它"
+ },
+ {
+  "en": "Sign in with browser (recommended)",
+  "zh-TW": "使用瀏覽器登入（建議）"
+ },
+ {
+  "en": "Sign in with device code (when signing in from another device)",
+  "zh-TW": "使用裝置代碼登入（從另一台裝置登入時）"
+ },
+ {
+  "en": "Sign out of a connection's server and delete the stored token",
+  "zh-TW": "登出連線的伺服器並刪除已儲存的權杖"
+ },
+ {
+  "en": "Stop offering a connection's tools without removing it",
+  "zh-TW": "停止提供連線的工具，但不移除連線"
+ },
+ {
+  "en": "Stops at the first thread that fails, so the threads before it have the message and the rest do not.",
+  "zh-TW": "在第一個失敗的對話處停止，因此之前的對話已收到訊息，其餘的沒有。"
+ },
+ {
+  "en": "Switch one tool of a connection on or off for every agent",
+  "zh-TW": "為所有代理程式開啟或關閉連線的某個工具"
+ },
+ {
+  "en": "Tested an MCP connection",
+  "zh-TW": "已測試 MCP 連線"
+ },
+ {
+  "en": "Testing an MCP connection",
+  "zh-TW": "正在測試 MCP 連線"
+ },
+ {
+  "en": "That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list",
+  "zh-TW": "該 OAuth 應用程式的用戶端密碼（如有）。用 --client-secret-stdin 以管道傳入，避免出現在處理程序清單中"
+ },
+ {
+  "en": "The account new threads use",
+  "zh-TW": "新對話使用的帳號"
+ },
+ {
+  "en": "The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine",
+  "zh-TW": "你開啟 bb 的位址，登入完成後會返回此處，例如 https://you.getbb.app。預設為 bb 的公開位址或這台機器"
+ },
+ {
+  "en": "The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself",
+  "zh-TW": "你在伺服器登入服務中註冊的 OAuth 應用程式的用戶端 ID，適用於不允許 bb 自行註冊的服務"
+ },
+ {
+  "en": "The definition changed or is no longer available.",
+  "zh-TW": "定義已變更或無法再使用。"
+ },
+ {
+  "en": "The full address the browser ended on after you signed in",
+  "zh-TW": "登入後瀏覽器最後停留的完整位址"
+ },
+ {
+  "en": "The gateway cannot set these headers.",
+  "zh-TW": "閘道無法設定這些標頭。"
+ },
+ {
+  "en": "The message to send",
+  "zh-TW": "要傳送的訊息"
+ },
+ {
+  "en": "The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused.",
+  "zh-TW": "此 bb 伺服器在所有對話中同時執行的指令碼數上限，包括背景指令碼。每個指令碼是一個擁有獨立 JavaScript 引擎的工作執行緒。超出上限啟動的指令碼會被拒絕。"
+ },
+ {
+  "en": "The personal folder's machine is unknown",
+  "zh-TW": "個人資料夾所在的機器不明"
+ },
+ {
+  "en": "The project to switch it for",
+  "zh-TW": "要切換的專案"
+ },
+ {
+  "en": "The removed checkout had no branch checked out, so there is no branch to restore it on.",
+  "zh-TW": "已移除的工作副本沒有簽出分支，因此沒有可用於還原它的分支。"
+ },
+ {
+  "en": "The server's MCP address (http or https)",
+  "zh-TW": "伺服器的 MCP 位址（http 或 https）"
+ },
+ {
+  "en": "The sign-in did not finish",
+  "zh-TW": "登入未完成"
+ },
+ {
+  "en": "The thread the client works for; defaults to the calling thread, or none",
+  "zh-TW": "用戶端服務的對話；預設為呼叫對話或不指定"
+ },
+ {
+  "en": "The thread to switch it for",
+  "zh-TW": "要切換的對話"
+ },
+ {
+  "en": "The tool's own name, as the server calls it",
+  "zh-TW": "工具本身的名稱，即伺服器使用的名稱"
+ },
+ {
+  "en": "This gateway token is not valid for the calling machine or owner",
+  "zh-TW": "此閘道權杖對呼叫的機器或擁有者無效"
+ },
+ {
+  "en": "This thread only",
+  "zh-TW": "僅此對話"
+ },
+ {
+  "en": "Tool name, such as linear__create_issue",
+  "zh-TW": "工具名稱，例如 linear__create_issue"
+ },
+ {
+  "en": "Unknown folder resolution failure",
+  "zh-TW": "不明的資料夾解析錯誤"
+ },
+ {
+  "en": "Unpaid Services terms",
+  "zh-TW": "Unpaid Services 條款"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card",
+  "zh-TW": "連線所在位置：\"global\" 表示所有專案（預設），專案 ID 表示僅該專案。在對話中，\"project\" 指對話所屬的專案，使用者可以在卡片上變更"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project, or a project id for that project only",
+  "zh-TW": "連線所在位置：\"global\" 表示所有專案，專案 ID 表示僅該專案"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
+  "zh-TW": "啟用此外掛後，bb 會提供 Model Context Protocol 端點。遠端應用程式透過你的 bb account 登入，並透過你的 bb connect 位址存取；這台機器上的應用程式可以使用本機位址和這台機器的本機權杖。"
+ },
+ {
+  "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
+  "zh-TW": "來源資料夾中的工作流程檔案；相對路徑從 CLI 的工作目錄解析"
+ },
+ {
+  "en": "Write a header as \"Name: value\", for example --header \"X-Api-Key: abc\".",
+  "zh-TW": "請將標頭寫成 \"Name: value\"，例如 --header \"X-Api-Key: abc\"。"
+ },
+ {
+  "en": "Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push.",
+  "zh-TW": "將範圍寫入帶有 .bb-docs-state.json 資訊清單的本機目錄。用一般工具編輯檔案，然後執行 bb docs status 和 bb docs push。"
+ },
+ {
+  "en": "Your Codex session expired. Run `codex login` on the primary machine to sign in",
+  "zh-TW": "你的 Codex 工作階段已過期。請在主要機器上執行 `codex login` 登入"
+ },
+ {
+  "en": "bb MCP connections",
+  "zh-TW": "bb MCP 連線"
+ },
+ {
+  "en": "Early access",
+  "zh-TW": "搶先體驗"
+ }
+]

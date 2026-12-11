@@ -56,5 +56,18 @@
   { "en": "Explored {n} list|Explored {n} lists", "ru": "Исследовано: {n} список|Исследовано: {n} списка|Исследовано: {n} списков" },
   { "en": "Exploring {n} file|Exploring {n} files", "ru": "Исследует {n} файл|Исследует {n} файла|Исследует {n} файлов" },
   { "en": "Exploring {n} search|Exploring {n} searches", "ru": "Исследует {n} поиск|Исследует {n} поиска|Исследует {n} поисков" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "ru": "Исследует {n} список|Исследует {n} списка|Исследует {n} списков" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "ru": "Исследует {n} список|Исследует {n} списка|Исследует {n} списков" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "ru": "Ответить в треды ({n})" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "ru": "Отправлено в треды: {n}" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "ru": "Не удалось отправить в треды: {n}" },
+  { "en": "Write a follow-up for all {n} threads", "ru": "Напиши уточнение для всех тредов ({n})" },
+  { "en": "Running {n} background script|Running {n} background scripts", "ru": "Выполняются фоновые скрипты: {n}" },
+  { "en": "Running {n} background agent|Running {n} background agents", "ru": "Выполняются фоновые агенты: {n}" },
+  { "en": "Running {n} background command|Running {n} background commands", "ru": "Выполняются фоновые команды: {n}" },
+  { "en": "Running {n} background activities", "ru": "Выполняются фоновые действия: {n}" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ru": "Отправить в треды: {n} (Enter)" },
+  { "en": "Sign in to {name}", "ru": "Войти в {name}" },
+  { "en": "Connections in {name}", "ru": "Подключения в {name}" },
+  { "en": "Who can use {name}", "ru": "Кто может пользоваться {name}" },
+  { "en": "Signed in · until {name}", "ru": "Вход выполнен · до {name}" }
 ]

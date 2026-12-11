@@ -1,0 +1,826 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "zh-TW": "一次性代碼，10 分鐘內有效。"
+ },
+ {
+  "en": "About environment variables",
+  "zh-TW": "關於環境變數"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "zh-TW": "關於外掛市集"
+ },
+ {
+  "en": "Agent chooses",
+  "zh-TW": "由代理程式選擇"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "zh-TW": "一個在 bb 伺服器內執行、透過自身工具存取你的機器的代理程式，因此對話無需專案和機器即可開始。會把 bb harness 加入模型選擇器；請在「設定 → 外掛 → bb harness」中登入模型提供者。關閉時，bb harness 對話可以檢視，但無法繼續。"
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "zh-TW": "自動套用對話資料夾內的編輯。超出這些資料夾的操作會先詢問你。"
+ },
+ {
+  "en": "Available through TestFlight.",
+  "zh-TW": "透過 TestFlight 取得。"
+ },
+ {
+  "en": "Background script",
+  "zh-TW": "背景指令碼"
+ },
+ {
+  "en": "Background scripts",
+  "zh-TW": "背景指令碼"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "zh-TW": "將它們的登入工作階段匯入 bb 瀏覽器，讓預覽和代理程式分頁開啟時已處於登入狀態。"
+ },
+ {
+  "en": "Browsers on this machine",
+  "zh-TW": "這台機器上的瀏覽器"
+ },
+ {
+  "en": "Change",
+  "zh-TW": "變更"
+ },
+ {
+  "en": "Change clone destination",
+  "zh-TW": "變更 clone 位置"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "zh-TW": "選擇其他應用程式開啟資料夾"
+ },
+ {
+  "en": "Code expired",
+  "zh-TW": "代碼已過期"
+ },
+ {
+  "en": "Code expires in",
+  "zh-TW": "代碼到期時間"
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "zh-TW": "只要將 MCP 伺服器連線到 bb 一次，代理程式就能使用它的工具。使用 bb mcp-gateway 管理連線；API 金鑰等標頭值會加密儲存在此伺服器上，且不會再顯示。"
+ },
+ {
+  "en": "Copy pairing code",
+  "zh-TW": "複製配對碼"
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "zh-TW": "無法變更 bb 是否要求登入。"
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "zh-TW": "無法產生配對碼。"
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "zh-TW": "無法連線到此 bb。請再試一次。"
+ },
+ {
+  "en": "Could not revoke that device.",
+  "zh-TW": "無法撤銷該裝置。"
+ },
+ {
+  "en": "Default apps",
+  "zh-TW": "預設應用程式"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "zh-TW": "此網路中的裝置可以登入，但流量未加密。請只在你信任的網路中新增。"
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "zh-TW": "適用於 Android 手機的直接下載。"
+ },
+ {
+  "en": "Download the latest Android app",
+  "zh-TW": "下載最新 Android 應用程式"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "zh-TW": "在另一台裝置的登入畫面輸入此代碼。"
+ },
+ {
+  "en": "Environment creation failed",
+  "zh-TW": "環境建立失敗"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "zh-TW": "環境尚無法使用。"
+ },
+ {
+  "en": "Environment is still starting.",
+  "zh-TW": "環境仍在啟動。"
+ },
+ {
+  "en": "Environment is unavailable.",
+  "zh-TW": "環境無法使用。"
+ },
+ {
+  "en": "Environment no longer exists.",
+  "zh-TW": "環境已不存在。"
+ },
+ {
+  "en": "Environment setup failed",
+  "zh-TW": "環境設定失敗"
+ },
+ {
+  "en": "Environment setup failed.",
+  "zh-TW": "環境設定失敗。"
+ },
+ {
+  "en": "Environment starting",
+  "zh-TW": "環境啟動中"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "zh-TW": "無法還原環境。"
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "zh-TW": "無法重試該回合。"
+ },
+ {
+  "en": "Failed tool:",
+  "zh-TW": "工具失敗："
+ },
+ {
+  "en": "Failed turn",
+  "zh-TW": "失敗的回合"
+ },
+ {
+  "en": "Files and terminal",
+  "zh-TW": "檔案和終端機"
+ },
+ {
+  "en": "Files and terminals in",
+  "zh-TW": "檔案和終端機位於"
+ },
+ {
+  "en": "Get a code",
+  "zh-TW": "取得配對碼"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "zh-TW": "取得新代碼，然後在另一台裝置上掃描或輸入。"
+ },
+ {
+  "en": "Get the latest app",
+  "zh-TW": "取得最新應用程式"
+ },
+ {
+  "en": "Git status unavailable",
+  "zh-TW": "Git 狀態無法使用"
+ },
+ {
+  "en": "Git status unavailable.",
+  "zh-TW": "Git 狀態無法使用。"
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "zh-TW": "全域變數可供每台已連線機器上由 bb 管理的處理程序使用。在專案中工作時，專案變數會覆寫它們。"
+ },
+ {
+  "en": "Help",
+  "zh-TW": "說明"
+ },
+ {
+  "en": "Help & community",
+  "zh-TW": "說明與社群"
+ },
+ {
+  "en": "How marketplaces work",
+  "zh-TW": "市集的運作方式"
+ },
+ {
+  "en": "How variables apply",
+  "zh-TW": "變數的套用方式"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "zh-TW": "HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。"
+ },
+ {
+  "en": "Installed by",
+  "zh-TW": "安裝者"
+ },
+ {
+  "en": "Interrupted tool:",
+  "zh-TW": "工具已中斷："
+ },
+ {
+  "en": "Invalid voice recording",
+  "zh-TW": "無效的語音錄音"
+ },
+ {
+  "en": "Load more threads",
+  "zh-TW": "載入更多對話"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "zh-TW": "使用預設排序和分組時，在桌面版和行動版分頁載入自訂對話清單。釘選的對話一律顯示。"
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "zh-TW": "更低的 CPU 用量、更快的啟動和更穩定的回合——另有 bb harness、MCP 連線、裝置登入和批次回覆"
+ },
+ {
+  "en": "MCP connections",
+  "zh-TW": "MCP 連線"
+ },
+ {
+  "en": "Machine type",
+  "zh-TW": "機器類型"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "zh-TW": "機器會取得「設定 → 機器」中的每條路由（例如 bb connect、Tailscale、本機網路或你自己的位址），並依你設定的順序透過第一條有回應的路由連線。新增「設定 → 裝置」，可在其中登入其他瀏覽器、手機和電腦，並要求登入（本機網路路由需要此項）。關閉此項也會關閉「要求登入」。"
+ },
+ {
+  "en": "Making a code…",
+  "zh-TW": "正在產生代碼…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "zh-TW": "多條伺服器路由和裝置登入"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "zh-TW": "沒有其他已登入的裝置。"
+ },
+ {
+  "en": "Not delivered",
+  "zh-TW": "未送達"
+ },
+ {
+  "en": "Nothing printed yet",
+  "zh-TW": "尚無輸出"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "zh-TW": "關閉：任何能連到 bb 的人都擁有完整存取權。"
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "zh-TW": "僅在 bb 桌面應用程式中可用。"
+ },
+ {
+  "en": "Open Folder",
+  "zh-TW": "開啟資料夾"
+ },
+ {
+  "en": "Open TestFlight",
+  "zh-TW": "開啟 TestFlight"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "zh-TW": "在 GitHub 上提交 issue 來回報錯誤或要求功能。"
+ },
+ {
+  "en": "Open folder in…",
+  "zh-TW": "開啟資料夾方式…"
+ },
+ {
+  "en": "Open the bb app download",
+  "zh-TW": "開啟 bb 應用程式下載頁"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "zh-TW": "在 TestFlight 中開啟 bb 應用程式"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "zh-TW": "在偏好的編輯器或終端機中開啟對話的資料夾。"
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "zh-TW": "其他裝置使用配對碼登入一次即可。"
+ },
+ {
+  "en": "QR code to sign another device in",
+  "zh-TW": "用於登入另一台裝置的 QR 碼"
+ },
+ {
+  "en": "Ran tool:",
+  "zh-TW": "已執行工具："
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "zh-TW": "正在重新連線 bb…"
+ },
+ {
+  "en": "Removed",
+  "zh-TW": "已移除"
+ },
+ {
+  "en": "Reply to several threads",
+  "zh-TW": "回覆多個對話"
+ },
+ {
+  "en": "Require sign-in",
+  "zh-TW": "要求登入"
+ },
+ {
+  "en": "Resend",
+  "zh-TW": "重新傳送"
+ },
+ {
+  "en": "Restore environment",
+  "zh-TW": "還原環境"
+ },
+ {
+  "en": "Revoke",
+  "zh-TW": "撤銷"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "zh-TW": "撤銷會在要求登入後生效。"
+ },
+ {
+  "en": "Running background script:",
+  "zh-TW": "正在執行背景指令碼："
+ },
+ {
+  "en": "Running in background:",
+  "zh-TW": "正在背景執行："
+ },
+ {
+  "en": "Said",
+  "zh-TW": "訊息"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "zh-TW": "同樣的資料夾沙箱，要求會自動審查。高風險操作仍可能交給你決定。"
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "zh-TW": "在另一台裝置上掃描，或在其登入畫面輸入代碼。"
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "zh-TW": "在新的面板分頁中搜尋對話的檔案。"
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "zh-TW": "在側邊欄中選取對話，然後選擇「回覆 N 個對話」，即可在一個輸入框中向所有對話傳送同一則追問。正在工作的對話會依你的追問設定將其排入佇列或立即接收。"
+ },
+ {
+  "en": "Send a follow-up message",
+  "zh-TW": "傳送追問"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "zh-TW": "設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。"
+ },
+ {
+  "en": "Setting up",
+  "zh-TW": "設定中"
+ },
+ {
+  "en": "Setting up environment...",
+  "zh-TW": "正在設定環境…"
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "zh-TW": "在遠端內嵌視覺化中顯示圖片"
+ },
+ {
+  "en": "Sidebar pagination",
+  "zh-TW": "側邊欄分頁載入"
+ },
+ {
+  "en": "Sign in again from the app",
+  "zh-TW": "請在應用程式中重新登入"
+ },
+ {
+  "en": "Sign in another device",
+  "zh-TW": "登入另一台裝置"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "zh-TW": "在此 bb 上登入其他瀏覽器、手機和電腦。"
+ },
+ {
+  "en": "Sign in to this bb",
+  "zh-TW": "登入此 bb"
+ },
+ {
+  "en": "Sign-in",
+  "zh-TW": "登入"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "zh-TW": "登入失敗。請再試一次。"
+ },
+ {
+  "en": "Signed-in devices",
+  "zh-TW": "已登入的裝置"
+ },
+ {
+  "en": "Signing in…",
+  "zh-TW": "正在登入…"
+ },
+ {
+  "en": "Start thread",
+  "zh-TW": "開始對話"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "zh-TW": "TestFlight 會安裝 bb 應用程式的新版本。"
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "zh-TW": "該代碼錯誤、已過期或已使用。請產生新代碼後再試一次。"
+ },
+ {
+  "en": "The agent never received this message.",
+  "zh-TW": "代理程式從未收到這則訊息。"
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "zh-TW": "代理程式在完成本回合之前停止了。"
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "zh-TW": "此瀏覽器透過 HTTPS 登入，因此無法在這個一般 HTTP 位址上使用該登入。請開啟 HTTPS 位址，或在此重新登入。"
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "zh-TW": "此代碼只能使用一次。在下方撤銷裝置即可將其登出。"
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "zh-TW": "這支手機已不再登入此 bb。請開啟應用程式的「設定 → 伺服器」，然後選擇「重新登入」。"
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "zh-TW": "此登入是透過 HTTPS 進行的。請開啟 HTTPS 位址，或在此重新登入。"
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "zh-TW": "此版本的 bb 應用程式無法自行登入 bb。"
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "zh-TW": "配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。"
+ },
+ {
+  "en": "Turn failed",
+  "zh-TW": "回合失敗"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "zh-TW": "在透過本機網路路由、Tailscale 或 Proxy 向其他裝置開放 bb 之前，請先開啟「要求登入」。這台電腦永遠不需要登入。"
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "zh-TW": "更新後，在要求登入時也能繼續使用 bb。"
+ },
+ {
+  "en": "Update the bb app",
+  "zh-TW": "更新 bb 應用程式"
+ },
+ {
+  "en": "Waiting for",
+  "zh-TW": "正在等待"
+ },
+ {
+  "en": "Waiting for environment",
+  "zh-TW": "正在等待環境"
+ },
+ {
+  "en": "Warn when offline",
+  "zh-TW": "離線時警告"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "zh-TW": "開啟時，舊版行動應用程式只能透過 bb connect 連線，直接呼叫 bb API 的外掛會被拒絕，直到它們更新。"
+ },
+ {
+  "en": "bb app update",
+  "zh-TW": "bb 應用程式更新"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "zh-TW": "為 bb 調校的執行框架，以 pi-durable 為基礎：在 bb 伺服器內執行的代理程式，沒有自己的機器。"
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "zh-TW": "已關閉的工具對所有代理程式隱藏。"
+ },
+ {
+  "en": "Absolute path on this machine",
+  "zh-TW": "這台機器上的絕對路徑"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "zh-TW": "新增僅用於此專案的連線"
+ },
+ {
+  "en": "Add connection",
+  "zh-TW": "新增連線"
+ },
+ {
+  "en": "Address withheld",
+  "zh-TW": "位址已隱藏"
+ },
+ {
+  "en": "Advanced",
+  "zh-TW": "進階"
+ },
+ {
+  "en": "Agents in these projects:",
+  "zh-TW": "這些專案中的代理程式："
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "zh-TW": "代理程式會立即失去它的工具。已儲存的標頭會被刪除。"
+ },
+ {
+  "en": "Already connected",
+  "zh-TW": "已連線"
+ },
+ {
+  "en": "Available in",
+  "zh-TW": "可用範圍"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "zh-TW": "瀏覽 skills.sh 上的代理程式技能，並管理 bb 中代理程式可用的技能。"
+ },
+ {
+  "en": "Bulk reply",
+  "zh-TW": "批次回覆"
+ },
+ {
+  "en": "Can't reach",
+  "zh-TW": "無法連線"
+ },
+ {
+  "en": "Cancel reply",
+  "zh-TW": "取消回覆"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "zh-TW": "依工作樹列出變更 · 點選一列會在「差異」分頁中開啟"
+ },
+ {
+  "en": "Checking the server…",
+  "zh-TW": "正在檢查伺服器…"
+ },
+ {
+  "en": "Client ID",
+  "zh-TW": "用戶端 ID"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "zh-TW": "用戶端密碼（如有）"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "zh-TW": "將 MCP 伺服器連線到 bb 一次，即可在每個代理程式中使用。"
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "zh-TW": "連線一次 MCP 伺服器，bb 中的每個代理程式都能使用它的工具。"
+ },
+ {
+  "en": "Connection",
+  "zh-TW": "連線"
+ },
+ {
+  "en": "Connections",
+  "zh-TW": "連線"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "zh-TW": "無法檢查需要重新輸入哪些金鑰。"
+ },
+ {
+  "en": "Could not list the machines.",
+  "zh-TW": "無法列出機器。"
+ },
+ {
+  "en": "Could not save the keys.",
+  "zh-TW": "無法儲存金鑰。"
+ },
+ {
+  "en": "Could not scan this machine.",
+  "zh-TW": "無法掃描這台機器。"
+ },
+ {
+  "en": "Default · off",
+  "zh-TW": "預設 · 關"
+ },
+ {
+  "en": "Default · on",
+  "zh-TW": "預設 · 開"
+ },
+ {
+  "en": "Enter values",
+  "zh-TW": "輸入值"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "zh-TW": "每個專案中的每個代理程式。"
+ },
+ {
+  "en": "Finish",
+  "zh-TW": "完成"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "zh-TW": "請在開啟的分頁中完成登入。"
+ },
+ {
+  "en": "Finishing…",
+  "zh-TW": "正在完成…"
+ },
+ {
+  "en": "Found on",
+  "zh-TW": "發現於"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "zh-TW": "為每個沒有專案的對話在機器上提供各自的個人資料夾"
+ },
+ {
+  "en": "Header",
+  "zh-TW": "標頭"
+ },
+ {
+  "en": "Hide value",
+  "zh-TW": "隱藏值"
+ },
+ {
+  "en": "Import failed.",
+  "zh-TW": "匯入失敗。"
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "zh-TW": "一次最多匯入 50 個。"
+ },
+ {
+  "en": "Importing…",
+  "zh-TW": "正在匯入…"
+ },
+ {
+  "en": "Include a project directory",
+  "zh-TW": "包含專案目錄"
+ },
+ {
+  "en": "It did not come back to bb",
+  "zh-TW": "未返回 bb"
+ },
+ {
+  "en": "It says:",
+  "zh-TW": "伺服器訊息："
+ },
+ {
+  "en": "Key to re-enter",
+  "zh-TW": "需重新輸入的金鑰"
+ },
+ {
+  "en": "Later version",
+  "zh-TW": "後續版本"
+ },
+ {
+  "en": "Loading the connections…",
+  "zh-TW": "正在載入連線…"
+ },
+ {
+  "en": "Loading the tools…",
+  "zh-TW": "正在載入工具…"
+ },
+ {
+  "en": "Local command",
+  "zh-TW": "本機命令"
+ },
+ {
+  "en": "Looking for servers…",
+  "zh-TW": "正在尋找伺服器…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "zh-TW": "MCP 連線 [搶先體驗]"
+ },
+ {
+  "en": "MCP in",
+  "zh-TW": "MCP："
+ },
+ {
+  "en": "Model sign-ins",
+  "zh-TW": "模型登入"
+ },
+ {
+  "en": "Needs a key",
+  "zh-TW": "需要金鑰"
+ },
+ {
+  "en": "Needs sign-in",
+  "zh-TW": "需要登入"
+ },
+ {
+  "en": "No connections yet.",
+  "zh-TW": "還沒有連線。"
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "zh-TW": "還沒有連線。新增 MCP 伺服器後，bb 中的每個代理程式都能使用它的工具。"
+ },
+ {
+  "en": "No online machines",
+  "zh-TW": "沒有線上的機器"
+ },
+ {
+  "en": "No server definitions found.",
+  "zh-TW": "找不到伺服器定義。"
+ },
+ {
+  "en": "Not tested",
+  "zh-TW": "未測試"
+ },
+ {
+  "en": "Off until I turn it on",
+  "zh-TW": "在我開啟之前保持關閉"
+ },
+ {
+  "en": "Off until turned on",
+  "zh-TW": "開啟前保持關閉"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "zh-TW": "一則訊息，作為追問傳送到每個對話。"
+ },
+ {
+  "en": "One project only",
+  "zh-TW": "僅一個專案"
+ },
+ {
+  "en": "Only some projects",
+  "zh-TW": "僅部分專案"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "zh-TW": "再次開啟登入頁面"
+ },
+ {
+  "en": "Opening…",
+  "zh-TW": "正在開啟…"
+ },
+ {
+  "en": "Passing",
+  "zh-TW": "通過"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "zh-TW": "貼上瀏覽器最後停留的位址"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "zh-TW": "貼上金鑰；bb 會以 Bearer 方式傳送"
+ },
+ {
+  "en": "Personal folder",
+  "zh-TW": "個人資料夾"
+ },
+ {
+  "en": "Pick them.",
+  "zh-TW": "請選擇專案。"
+ },
+ {
+  "en": "Project directory",
+  "zh-TW": "專案目錄"
+ },
+ {
+  "en": "Quota used",
+  "zh-TW": "已用配額"
+ },
+ {
+  "en": "Recipients",
+  "zh-TW": "收件對話"
+ },
+ {
+  "en": "Registry skill",
+  "zh-TW": "登錄庫技能"
+ },
+ {
+  "en": "Remote server",
+  "zh-TW": "遠端伺服器"
+ },
+ {
+  "en": "Replace",
+  "zh-TW": "取代"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "zh-TW": "從側邊欄一次回覆多個選取的對話。"
+ }
+]

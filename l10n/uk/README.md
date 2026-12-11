@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3883 |
+| translated | 4297 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 58 |
+| templates | 71 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
-| window titles | 15 |
+| window titles | 37 |
 
 ## Strings
 
@@ -66,10 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New bb skill |
-| [3](strings-03.md) | New branch | Send test notification |
-| [4](strings-04.md) | Send time removed | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -140,6 +141,19 @@ examples of the numbers it is used for.
 | Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Досліджує `{n}` файл<br>**2, 3, 4:** Досліджує `{n}` файли<br>**0, 5, 6:** Досліджує `{n}` файлів<br>**0.5:** Досліджує `{n}` файлу |
 | Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Досліджує `{n}` пошук<br>**2, 3, 4:** Досліджує `{n}` пошуки<br>**0, 5, 6:** Досліджує `{n}` пошуків<br>**0.5:** Досліджує `{n}` пошуку |
 | Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Досліджує `{n}` список<br>**2, 3, 4:** Досліджує `{n}` списки<br>**0, 5, 6:** Досліджує `{n}` списків<br>**0.5:** Досліджує `{n}` списку |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | Відповісти в треди (`{n}`) |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | Надіслано в треди: `{n}` |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | Не вдалося надіслати в треди: `{n}` |
+| Write a follow-up for all `{n}` threads | Напиши уточнення для всіх тредів (`{n}`) |
+| Running `{n}` background script<br>Running `{n}` background scripts | Виконуються фонові скрипти: `{n}` |
+| Running `{n}` background agent<br>Running `{n}` background agents | Виконуються фонові агенти: `{n}` |
+| Running `{n}` background command<br>Running `{n}` background commands | Виконуються фонові команди: `{n}` |
+| Running `{n}` background activities | Виконуються фонові дії: `{n}` |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Надіслати в треди: `{n}` (Enter) |
+| Sign in to `{name}` | Увійти в `{name}` |
+| Connections in `{name}` | Підключення в `{name}` |
+| Who can use `{name}` | Хто може користуватися `{name}` |
+| Signed in · until `{name}` | Вхід виконано · до `{name}` |
 
 ## Context-dependent translations
 
@@ -213,7 +227,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | Налаштування | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | Налаштування | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | Загальні · Налаштування | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | Загальні · Налаштування | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | Провайдери · Налаштування | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | Сервіси ШІ · Налаштування | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | Вигляд · Налаштування | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | Клавіатура · Налаштування | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | Браузер · Налаштування | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | Файли · Налаштування | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | Проєкти · Налаштування | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | Машини · Налаштування | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | Мобільні · Налаштування | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | Пристрої · Налаштування | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | Змінні середовища · Налаштування | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | Оновлення · Налаштування | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | Встановлені плагіни · Налаштування | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | Маркетплейси плагінів · Налаштування | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | Експерименти · Налаштування | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | Довідка й спільнота · Налаштування | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | Архів тредів · Налаштування | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Налаштування | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Налаштування | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Налаштування | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | Огляд · Плагіни | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Встановлені · Плагіни | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Створити плагін · Плагіни | ?view=create; a ?shelf= collection puts its own name first |

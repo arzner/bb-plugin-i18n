@@ -60,5 +60,18 @@
   { "en": "Explored {n} list|Explored {n} lists", "ko": "탐색함: 목록 {n}개" },
   { "en": "Exploring {n} file|Exploring {n} files", "ko": "탐색 중: 파일 {n}개" },
   { "en": "Exploring {n} search|Exploring {n} searches", "ko": "탐색 중: 검색 {n}회" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "ko": "탐색 중: 목록 {n}개" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "ko": "탐색 중: 목록 {n}개" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "ko": "스레드 {n}개에 답장" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "ko": "스레드 {n}개에 보냄" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "ko": "스레드 {n}개에 보내지 못했습니다" },
+  { "en": "Write a follow-up for all {n} threads", "ko": "스레드 {n}개 모두에 보낼 후속 메시지 작성" },
+  { "en": "Running {n} background script|Running {n} background scripts", "ko": "백그라운드 스크립트 {n}개 실행 중" },
+  { "en": "Running {n} background agent|Running {n} background agents", "ko": "백그라운드 에이전트 {n}개 실행 중" },
+  { "en": "Running {n} background command|Running {n} background commands", "ko": "백그라운드 명령 {n}개 실행 중" },
+  { "en": "Running {n} background activities", "ko": "백그라운드 작업 {n}개 실행 중" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ko": "스레드 {n}개에 보내기(Enter)" },
+  { "en": "Sign in to {name}", "ko": "{name}에 로그인" },
+  { "en": "Connections in {name}", "ko": "{name}의 연결" },
+  { "en": "Who can use {name}", "ko": "{name} 사용 가능한 대상" },
+  { "en": "Signed in · until {name}", "ko": "로그인됨 · {name}까지" }
 ]

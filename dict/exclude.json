@@ -698,5 +698,45 @@
  {
   "en": "via",
   "why": "Start of \"via <route name>\" in the machine connection status; the route name is a separate node (\"via Manual\" would become \"через Вручную\")."
+ },
+ {
+  "en": "On the server machine run",
+  "why": "Start of the pairing screen's sentence \"On the server machine run `bb access pair`, or open Settings → Devices …\", split by inline code."
+ },
+ {
+  "en": ", or open Settings → Devices on a device that is already signed in, then enter the code.",
+  "why": "Tail of the same pairing-screen sentence, after the inline code `bb access pair`."
+ },
+ {
+  "en": "and it signs in for you, or enter a code below.",
+  "why": "Tail of \"<update reason> Get the latest app and it signs in for you, …\" on the pairing screen, after a link."
+ },
+ {
+  "en": "and files named",
+  "why": "Piece of the plugin page's viewer row \".md, .txt and files named README\", between two values."
+ },
+ {
+  "en": "· used",
+  "why": "Piece of a signed-in device row \"<browser> · used 2h ago\", before a relative time."
+ },
+ {
+  "en": "Re-enter",
+  "why": "Head of the MCP import card sentence (\"Re-enter <header names>. No values were copied from <agent>. Each value goes to <host> only; no agent sees it.\"); the rest of the sentence stays English, so the head does too. bb 0.52 uses \"Re-enter\" nowhere else."
+ },
+ {
+  "en": ". No values were copied from",
+  "why": "Piece of the MCP import card \"Re-enter X. No values were copied from <agent>. Each value goes to <host> only; …\", between values."
+ },
+ {
+  "en": ". Each value goes to",
+  "why": "Piece of the same MCP import card sentence, before a host name."
+ },
+ {
+  "en": "only; no agent sees it.",
+  "why": "Tail of the same MCP import card sentence, after a host name."
+ },
+ {
+  "en": "· the start of every tool name, as in",
+  "why": "Piece of the MCP connection form's short-name hint, between a name and an example tool name."
  }
 ]

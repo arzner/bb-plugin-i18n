@@ -56,5 +56,18 @@
   { "en": "Explored {n} list|Explored {n} lists", "ja": "探索しました：{n}件の一覧" },
   { "en": "Exploring {n} file|Exploring {n} files", "ja": "探索中：{n}個のファイル" },
   { "en": "Exploring {n} search|Exploring {n} searches", "ja": "探索中：{n}回の検索" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "ja": "探索中：{n}件の一覧" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "ja": "探索中：{n}件の一覧" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "ja": "{n}件のスレッドに返信" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "ja": "{n}件のスレッドに送信しました" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "ja": "{n}件のスレッドに送信できませんでした" },
+  { "en": "Write a follow-up for all {n} threads", "ja": "{n}件のスレッドすべてへのフォローアップを入力" },
+  { "en": "Running {n} background script|Running {n} background scripts", "ja": "{n}個のバックグラウンドスクリプトを実行中" },
+  { "en": "Running {n} background agent|Running {n} background agents", "ja": "{n}個のバックグラウンドエージェントを実行中" },
+  { "en": "Running {n} background command|Running {n} background commands", "ja": "{n}件のバックグラウンドコマンドを実行中" },
+  { "en": "Running {n} background activities", "ja": "{n}件のバックグラウンド処理を実行中" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ja": "{n}件のスレッドに送信（Enter）" },
+  { "en": "Sign in to {name}", "ja": "{name} にサインイン" },
+  { "en": "Connections in {name}", "ja": "{name} の接続" },
+  { "en": "Who can use {name}", "ja": "{name} の利用範囲" },
+  { "en": "Signed in · until {name}", "ja": "サインイン済み · {name} まで" }
 ]

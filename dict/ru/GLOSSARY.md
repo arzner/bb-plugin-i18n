@@ -64,6 +64,15 @@ across the whole interface.
 | rail (strip beside the conversation) | полоса |
 | directive (Markdown) | директива |
 | tailnet | tailnet |
+| device (a browser, phone or computer signed in to this bb) | устройство |
+| sign-in (noun; device sign-in) | вход; «Вход в этот bb», «Устройства с выполненным входом» |
+| Require sign-in (the switch in Settings → Devices) | Требовать вход |
+| revoke (a signed-in device) | отозвать; «Отозвать», «Отзыв» |
+| MCP connection (an MCP server connected to bb) | MCP-подключение |
+| header (HTTP request header) | заголовок |
+| script (bb harness, background script) | скрипт; «Фоновый скрипт» |
+| gateway (MCP gateway) | шлюз |
+| Early access (tag after a plugin name) | Бета-доступ |
 
 ## Git and VCS
 
@@ -163,8 +172,11 @@ the name otherwise, in a sentence or a notice.
 | Tasks | Задачи |
 | Theme Preview | Предпросмотр темы |
 | Workflows | Воркфлоу |
+| Bulk reply | Массовый ответ |
+| MCP connections | MCP-подключения |
+| Personal folder (formerly Personal workspace) | Личная папка |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a
 tag next to a product name is translated: «Modal Sandbox [Экспериментально]».

@@ -3,6 +3,41 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.0 (bb 0.52.0)
+
+- Dictionaries checked against bb 0.52.0 (snapshot +785 / −257 candidate
+  strings; removed strings stay for older bb versions). New strings: 404 in
+  Russian, German and Simplified Chinese, 414 in Japanese, Ukrainian,
+  Spanish, Brazilian Portuguese, Korean and Traditional Chinese (ten of them
+  were already in the first three). They cover device sign-in (Settings →
+  Devices, pairing codes, Require sign-in; the pairing screen of a device
+  that is not signed in yet comes before bb loads plugins and stays
+  English), the MCP connections plugin and its timeline rows, Bulk reply,
+  bb harness (its settings, model sign-ins and login prompts), background
+  scripts, failed and undelivered turns, environment states, Open folder
+  in…, sidebar pagination, the Help & community section, the new
+  experiments and the 0.52 update headline.
+- Thirteen new templates in every language: "Reply to {n} threads", "Sent
+  to {n} threads", "Send to {n} threads (Enter)", "Couldn't send to {n}
+  threads", "Write a follow-up for all {n} threads" (Bulk reply), "Running
+  {n} background scripts / agents / commands / activities", and the MCP
+  connections labels "Sign in to {name}", "Connections in {name}", "Who can
+  use {name}" and "Signed in · until {name}".
+- The "Early access" tag of a plugin name is translated on its own, as bb
+  shows it apart from the name.
+- Editor placeholders of bb 0.52: "Setting up environment...", "Send a
+  follow-up message" (follow-up composer) and "Write a follow-up" (Bulk
+  reply with one thread).
+- Window titles: bb 0.52 names the settings section first ("Appearance ·
+  Settings"); every language translates the section titles, and a plugin's,
+  project's or machine's settings page keeps the name and translates
+  "· Settings". The plain "Settings" stays for older bb versions.
+- `dict/exclude.json`: ten sentence pieces of the pairing screen, the
+  plugin page's viewer row, a signed-in device row and the MCP import card.
+- Glossaries of all languages: device, sign-in, Require sign-in, revoke,
+  MCP connection, header, script, gateway; plugin names Bulk reply, MCP
+  connections, Personal folder; bb harness kept English.
+
 ## 0.11.10 (bb 0.51.0)
 
 - The untranslated-strings collection never keeps a name or an e-mail

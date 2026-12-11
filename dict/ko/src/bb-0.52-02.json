@@ -1,0 +1,834 @@
+[
+ {
+  "en": "Reply to threads",
+  "ko": "스레드에 답장"
+ },
+ {
+  "en": "Request headers",
+  "ko": "요청 헤더"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "ko": "이 bb 서버에 봉인됩니다. 다시 표시되지 않으며 에이전트에게 전송되지 않습니다."
+ },
+ {
+  "en": "Short name",
+  "ko": "짧은 이름"
+ },
+ {
+  "en": "Show diff",
+  "ko": "diff 표시"
+ },
+ {
+  "en": "Show value",
+  "ko": "값 표시"
+ },
+ {
+  "en": "Sign in again",
+  "ko": "다시 로그인"
+ },
+ {
+  "en": "Signed in",
+  "ko": "로그인됨"
+ },
+ {
+  "en": "Signed in · a tool needs more access",
+  "ko": "로그인됨 · 도구에 추가 액세스 필요"
+ },
+ {
+  "en": "Signed in · renews by itself",
+  "ko": "로그인됨 · 자동 갱신"
+ },
+ {
+  "en": "Start again",
+  "ko": "처음부터 다시"
+ },
+ {
+  "en": "Switch it on per project or thread.",
+  "ko": "프로젝트나 스레드별로 켜세요."
+ },
+ {
+  "en": "That choice is not offered. Pick another one.",
+  "ko": "제공되지 않는 선택입니다. 다른 항목을 선택하세요."
+ },
+ {
+  "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+  "ko": "이 에이전트가 사용할 수 있는 모델입니다. bb 서버 전체에 하나의 세트이며, 누가 시작했든 모든 bb harness 스레드가 이 모델을 사용합니다."
+ },
+ {
+  "en": "The server asks you to sign in.",
+  "ko": "서버에서 로그인을 요청합니다."
+ },
+ {
+  "en": "The sign-in ended. Sign in again.",
+  "ko": "로그인이 종료되었습니다. 다시 로그인하세요."
+ },
+ {
+  "en": "The total counts the worktrees bb can read now. A paused machine is listed, not counted.",
+  "ko": "합계는 bb가 지금 읽을 수 있는 워크트리를 셉니다. 일시 중지된 머신은 목록에 표시되지만 세지 않습니다."
+ },
+ {
+  "en": "This project only",
+  "ko": "이 프로젝트만"
+ },
+ {
+  "en": "This replaces every stored header. Leave the value empty to send none.",
+  "ko": "저장된 모든 헤더를 바꿉니다. 아무것도 보내지 않으려면 값을 비워 두세요."
+ },
+ {
+  "en": "This server offers no tools.",
+  "ko": "이 서버는 도구를 제공하지 않습니다."
+ },
+ {
+  "en": "This sign-in request is invalid.",
+  "ko": "이 로그인 요청이 잘못되었습니다."
+ },
+ {
+  "en": "To",
+  "ko": "받는 사람"
+ },
+ {
+  "en": "Tools",
+  "ko": "도구"
+ },
+ {
+  "en": "Use Test to check this server.",
+  "ko": "테스트로 이 서버를 확인하세요."
+ },
+ {
+  "en": "Use an API key or header",
+  "ko": "API 키 또는 헤더 사용"
+ },
+ {
+  "en": "Use my own OAuth app",
+  "ko": "내 OAuth 앱 사용"
+ },
+ {
+  "en": "Use your own OAuth app in Settings",
+  "ko": "설정에서 자체 OAuth 앱을 사용하세요"
+ },
+ {
+  "en": "Warnings",
+  "ko": "경고"
+ },
+ {
+  "en": "Which connections agents can use in this project. A thread can still switch one off for itself.",
+  "ko": "이 프로젝트에서 에이전트가 사용할 수 있는 연결입니다. 스레드는 여전히 스스로 연결을 끌 수 있습니다."
+ },
+ {
+  "en": "Who can use it",
+  "ko": "사용 가능한 대상"
+ },
+ {
+  "en": "Worktrees",
+  "ko": "워크트리"
+ },
+ {
+  "en": "Write a follow-up",
+  "ko": "후속 메시지 작성"
+ },
+ {
+  "en": "bb checks the address when you add it.",
+  "ko": "bb가 추가할 때 주소를 확인합니다."
+ },
+ {
+  "en": "bb copies the definition only. Nothing runs and no token is copied. Your agents' own settings stay as they are.",
+  "ko": "bb는 정의만 복사합니다. 아무것도 실행되지 않고 토큰도 복사되지 않습니다. 에이전트 자체 설정은 그대로 유지됩니다."
+ },
+ {
+  "en": "bb keeps the token; the agent never sees it.",
+  "ko": "토큰은 bb가 보관하며 에이전트는 볼 수 없습니다."
+ },
+ {
+  "en": "A connection's short name or id, from `bb mcp-gateway list`",
+  "ko": "`bb mcp-gateway list`에 표시되는 연결의 짧은 이름 또는 ID"
+ },
+ {
+  "en": "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token",
+  "ko": "모든 요청과 함께 보내는 헤더(\"Name: value\" 형식). 여러 개면 반복합니다. 토큰에는 --bearer-stdin을 권장합니다"
+ },
+ {
+  "en": "A remote machine's bb proxy replaces Authorization with its host key, so the hub reads this machine's token from its own header",
+  "ko": "원격 머신의 bb 프록시가 Authorization을 호스트 키로 바꾸므로, 허브는 이 머신의 토큰을 별도 헤더에서 읽습니다"
+ },
+ {
+  "en": "A scripted model for development that needs no sign-in: it repeats the message.",
+  "ko": "로그인이 필요 없는 개발용 스크립트 모델입니다. 메시지를 그대로 반복합니다."
+ },
+ {
+  "en": "A thread to send to; repeat for each thread",
+  "ko": "보낼 스레드. 스레드마다 반복합니다"
+ },
+ {
+  "en": "Add connections switched off",
+  "ko": "연결을 꺼진 상태로 추가"
+ },
+ {
+  "en": "Already connected.",
+  "ko": "이미 연결되어 있습니다."
+ },
+ {
+  "en": "Also look in this absolute project directory on that machine",
+  "ko": "해당 머신의 이 절대 경로 프로젝트 디렉터리도 검색"
+ },
+ {
+  "en": "Asked to add an MCP connection",
+  "ko": "MCP 연결 추가 요청함"
+ },
+ {
+  "en": "Asked to remove an MCP connection",
+  "ko": "MCP 연결 제거 요청함"
+ },
+ {
+  "en": "Asked to sign in to an MCP connection",
+  "ko": "MCP 연결 로그인 요청함"
+ },
+ {
+  "en": "Asking to add an MCP connection",
+  "ko": "MCP 연결 추가 요청 중"
+ },
+ {
+  "en": "Asking to remove an MCP connection",
+  "ko": "MCP 연결 제거 요청 중"
+ },
+ {
+  "en": "Asking to sign in to an MCP connection",
+  "ko": "MCP 연결 로그인 요청 중"
+ },
+ {
+  "en": "Authentication successful",
+  "ko": "인증 성공"
+ },
+ {
+  "en": "Browser login (default)",
+  "ko": "브라우저 로그인(기본값)"
+ },
+ {
+  "en": "Call a tool by the name `bb mcp-gateway tools` shows",
+  "ko": "`bb mcp-gateway tools`에 표시되는 이름으로 도구 호출"
+ },
+ {
+  "en": "Called an MCP tool",
+  "ko": "MCP 도구 호출함"
+ },
+ {
+  "en": "Calling an MCP tool",
+  "ko": "MCP 도구 호출 중"
+ },
+ {
+  "en": "Change a connection",
+  "ko": "연결 변경"
+ },
+ {
+  "en": "Changed an MCP connection",
+  "ko": "MCP 연결 변경함"
+ },
+ {
+  "en": "Changing an MCP connection",
+  "ko": "MCP 연결 변경 중"
+ },
+ {
+  "en": "Check that a connection's server answers",
+  "ko": "연결된 서버가 응답하는지 확인"
+ },
+ {
+  "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+  "ko": "Claude Code가 API 키, 클라우드 공급자 또는 `claude setup-token` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다."
+ },
+ {
+  "en": "Claude Code sandbox turned off",
+  "ko": "Claude Code 샌드박스 꺼짐"
+ },
+ {
+  "en": "Claude session failed to initialize",
+  "ko": "Claude 세션을 초기화하지 못했습니다"
+ },
+ {
+  "en": "Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.",
+  "ko": "코드 모드만: 에이전트가 도구를 호출하는 스크립트를 작성합니다. 둘 다: 각 도구를 직접 호출할 수도 있습니다. 직접만: 스크립트를 사용하지 않습니다. 변경 사항은 스레드의 다음 메시지부터 적용됩니다."
+ },
+ {
+  "en": "Compact a resting thread above this many tokens",
+  "ko": "쉬고 있는 스레드가 이 토큰 수를 넘으면 압축"
+ },
+ {
+  "en": "Complete login in your browser, or paste the authorization code / redirect URL here:",
+  "ko": "브라우저에서 로그인을 완료하거나, 인증 코드 / 리디렉션 URL을 여기에 붙여넣으세요:"
+ },
+ {
+  "en": "Complete login in your browser, or paste the final redirect URL here:",
+  "ko": "브라우저에서 로그인을 완료하거나, 최종 리디렉션 URL을 여기에 붙여넣으세요:"
+ },
+ {
+  "en": "Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
+  "ko": "브라우저에서 로그인을 완료하거나, 인증 코드 / 리디렉션 URL을 여기에 붙여넣으세요:"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent",
+  "ko": "MCP 서버를 bb에 한 번 연결하고 모든 에이전트에서 사용"
+ },
+ {
+  "en": "Connect a remote MCP server",
+  "ko": "원격 MCP 서버 연결"
+ },
+ {
+  "en": "Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project",
+  "ko": "복사할 때 연결이 속할 위치: global(기본값) 또는 프로젝트 ID. 스레드에서 실행하면 project는 해당 스레드의 프로젝트입니다"
+ },
+ {
+  "en": "Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here:",
+  "ko": "브라우저에서 Google로 계속하세요. 브라우저가 다른 머신에 있으면 주소 표시줄의 최종 URL을 여기에 붙여넣으세요:"
+ },
+ {
+  "en": "Copy code login (headless)",
+  "ko": "코드 복사 로그인(헤드리스)"
+ },
+ {
+  "en": "Copy every importable definition",
+  "ko": "가져올 수 있는 정의 모두 복사"
+ },
+ {
+  "en": "Copy the whole address from the browser's address bar, starting with http.",
+  "ko": "브라우저 주소 표시줄에서 http로 시작하는 전체 주소를 복사하세요."
+ },
+ {
+  "en": "Copy this key from the scan (repeat or give additional keys)",
+  "ko": "스캔 결과에서 이 키 복사(반복하거나 추가 키 지정)"
+ },
+ {
+  "en": "Could not read the folder's branch",
+  "ko": "폴더의 브랜치를 읽을 수 없습니다"
+ },
+ {
+  "en": "Destination machine name or ID (required for a thread without a host)",
+  "ko": "대상 머신 이름 또는 ID(호스트가 없는 스레드에서는 필수)"
+ },
+ {
+  "en": "Device authorization expired.",
+  "ko": "기기 인증이 만료되었습니다."
+ },
+ {
+  "en": "Device authorization was denied.",
+  "ko": "기기 인증이 거부되었습니다."
+ },
+ {
+  "en": "Device code login (headless)",
+  "ko": "기기 코드 로그인(헤드리스)"
+ },
+ {
+  "en": "Display name; defaults to the server's host name",
+  "ko": "표시 이름. 기본값은 서버의 호스트 이름입니다"
+ },
+ {
+  "en": "Enabling Meta Model API access...",
+  "ko": "Meta Model API 액세스를 사용 설정하는 중…"
+ },
+ {
+  "en": "Enabling models...",
+  "ko": "모델을 사용 설정하는 중…"
+ },
+ {
+  "en": "Enter Anthropic API key",
+  "ko": "Anthropic API 키 입력"
+ },
+ {
+  "en": "Enter Cloudflare AI Gateway ID",
+  "ko": "Cloudflare AI Gateway ID 입력"
+ },
+ {
+  "en": "Enter Cloudflare API key",
+  "ko": "Cloudflare API 키 입력"
+ },
+ {
+  "en": "Enter Cloudflare account ID",
+  "ko": "Cloudflare 계정 ID 입력"
+ },
+ {
+  "en": "Enter Stand-in API key",
+  "ko": "Stand-in API 키 입력"
+ },
+ {
+  "en": "Every thread",
+  "ko": "모든 스레드"
+ },
+ {
+  "en": "Exchanging authorization code for an API key...",
+  "ko": "인증 코드를 API 키로 교환하는 중…"
+ },
+ {
+  "en": "Exchanging authorization code for tokens...",
+  "ko": "인증 코드를 토큰으로 교환하는 중…"
+ },
+ {
+  "en": "Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host)",
+  "ko": "기존 환경 ID 또는 호출한 스레드의 머신에 있는 폴더 경로(호스트가 없는 스레드는 --host 필요)"
+ },
+ {
+  "en": "Extra high",
+  "ko": "매우 높음"
+ },
+ {
+  "en": "Finish a sign-in from the address the browser ended on, when the browser could not reach bb",
+  "ko": "브라우저가 bb에 연결하지 못했을 때, 브라우저가 마지막으로 도착한 주소로 로그인 완료"
+ },
+ {
+  "en": "Finishing sign-in...",
+  "ko": "로그인을 마무리하는 중…"
+ },
+ {
+  "en": "For example: bb mcp-gateway access linear --project proj_abc --set off",
+  "ko": "예: bb mcp-gateway access linear --project proj_abc --set off"
+ },
+ {
+  "en": "For example: bb mcp-gateway tool linear delete_issue off",
+  "ko": "예: bb mcp-gateway tool linear delete_issue off"
+ },
+ {
+  "en": "GitHub Enterprise URL/domain (blank for github.com)",
+  "ko": "GitHub Enterprise URL/도메인(github.com이면 비워 두기)"
+ },
+ {
+  "en": "Give the server's full address, for example https://mcp.example.com/mcp.",
+  "ko": "서버의 전체 주소를 입력하세요. 예: https://mcp.example.com/mcp."
+ },
+ {
+  "en": "HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode",
+  "ko": "업스트림 키용 HTTP(S) URL, switchThreshold에는 0보다 크고 1 이하인 숫자(다른 계정을 우선하기 시작하는 할당량 비율), accountSelection에는 stay, first, spread, expiring-first 중 하나, parentMode에는 proxy 또는 isolate"
+ },
+ {
+  "en": "Headers supplied by a command cannot be imported.",
+  "ko": "명령이 제공하는 헤더는 가져올 수 없습니다."
+ },
+ {
+  "en": "Host holding --script-file or a new/path environment; required when the calling thread has no environment",
+  "ko": "--script-file 또는 새 환경/경로 환경이 있는 호스트. 호출한 스레드에 환경이 없으면 필수입니다"
+ },
+ {
+  "en": "Host holding the local directory; required for file operations from a thread without an environment",
+  "ko": "로컬 디렉터리가 있는 호스트. 환경이 없는 스레드에서 파일 작업을 할 때 필수입니다"
+ },
+ {
+  "en": "How long the token lasts, from 1s to 24h. Defaults to 1h",
+  "ko": "토큰 유효 기간(1s~24h). 기본값은 1h"
+ },
+ {
+  "en": "How the agent calls tools",
+  "ko": "에이전트의 도구 호출 방식"
+ },
+ {
+  "en": "Kimi Code device authorization expired. Please restart login.",
+  "ko": "Kimi Code 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요."
+ },
+ {
+  "en": "Kimi Code login was denied.",
+  "ko": "Kimi Code 로그인이 거부되었습니다."
+ },
+ {
+  "en": "Leave --home out for every project, or pass --home project.",
+  "ko": "모든 프로젝트를 대상으로 하려면 --home을 생략하거나 --home project를 지정하세요."
+ },
+ {
+  "en": "Legacy HTTP+SSE is not supported.",
+  "ko": "레거시 HTTP+SSE는 지원되지 않습니다."
+ },
+ {
+  "en": "List servers in your agents’ settings or copy selected definitions to bb",
+  "ko": "에이전트 설정에 있는 서버를 나열하거나 선택한 정의를 bb로 복사"
+ },
+ {
+  "en": "List the MCP servers connected to bb, or which are on in one project or thread",
+  "ko": "bb에 연결된 MCP 서버 또는 한 프로젝트나 스레드에서 켜진 서버 나열"
+ },
+ {
+  "en": "List the connections of this project, each on or off there",
+  "ko": "이 프로젝트의 연결과 각 연결의 켜짐/꺼짐 나열"
+ },
+ {
+  "en": "List the connections of this thread, each on or off there",
+  "ko": "이 스레드의 연결과 각 연결의 켜짐/꺼짐 나열"
+ },
+ {
+  "en": "List the header names still missing from an imported connection (no scan)",
+  "ko": "가져온 연결에 아직 없는 헤더 이름 나열(스캔 없음)"
+ },
+ {
+  "en": "List the tools agents can call",
+  "ko": "에이전트가 호출할 수 있는 도구 나열"
+ },
+ {
+  "en": "Listed MCP connections",
+  "ko": "MCP 연결 나열함"
+ },
+ {
+  "en": "Listing MCP connections",
+  "ko": "MCP 연결 나열 중"
+ },
+ {
+  "en": "Live authentication setup failed.",
+  "ko": "라이브 인증을 설정하지 못했습니다."
+ },
+ {
+  "en": "Local UTF-8 file containing the complete proposed Markdown",
+  "ko": "제안할 전체 Markdown이 담긴 로컬 UTF-8 파일"
+ },
+ {
+  "en": "Local commands come in a later version (phase 2).",
+  "ko": "로컬 명령은 이후 버전(2단계)에서 지원됩니다."
+ },
+ {
+  "en": "Looked for MCP servers to import",
+  "ko": "가져올 MCP 서버 찾음"
+ },
+ {
+  "en": "Looking for MCP servers to import",
+  "ko": "가져올 MCP 서버 찾는 중"
+ },
+ {
+  "en": "MCP HTTP request failed",
+  "ko": "MCP HTTP 요청 실패"
+ },
+ {
+  "en": "Machine name or id (defaults to the server, or first online machine)",
+  "ko": "머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신)"
+ },
+ {
+  "en": "Meta device authorization expired. Please restart login.",
+  "ko": "Meta 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요."
+ },
+ {
+  "en": "Meta login was denied.",
+  "ko": "Meta 로그인이 거부되었습니다."
+ },
+ {
+  "en": "Model id the provider accepts; defaults to the calling thread, project, or provider default",
+  "ko": "공급자가 허용하는 모델 ID. 기본값은 호출한 스레드, 프로젝트 또는 공급자 기본값입니다"
+ },
+ {
+  "en": "More keys to copy with --apply",
+  "ko": "--apply로 복사할 추가 키"
+ },
+ {
+  "en": "New display name",
+  "ko": "새 표시 이름"
+ },
+ {
+  "en": "No thread received the message.",
+  "ko": "메시지를 받은 스레드가 없습니다."
+ },
+ {
+  "en": "Nobody until switched on",
+  "ko": "켤 때까지 아무도 사용 안 함"
+ },
+ {
+  "en": "Off until turned on for a project or thread (`bb mcp-gateway access`)",
+  "ko": "프로젝트나 스레드에서 켤 때까지 끔(`bb mcp-gateway access`)"
+ },
+ {
+  "en": "Offer a connection's tools to agents again",
+  "ko": "연결의 도구를 에이전트에 다시 제공"
+ },
+ {
+  "en": "Only a plugin can ask the Account Pooler for a route.",
+  "ko": "Account Pooler에 경로를 요청할 수 있는 것은 플러그인뿐입니다."
+ },
+ {
+  "en": "Only from a thread: a header whose value the person types into a masked card, as \"Name\" or \"Name=what it is\"",
+  "ko": "스레드에서만: 사용자가 마스킹된 카드에 값을 입력하는 헤더(\"Name\" 또는 \"Name=설명\" 형식)"
+ },
+ {
+  "en": "Only from a thread: propose it for this thread only. The person can change it on the card",
+  "ko": "스레드에서만: 이 스레드 전용으로 제안합니다. 사용자는 카드에서 변경할 수 있습니다"
+ },
+ {
+  "en": "Only from a thread: propose the copies for this thread only. The person can change it on the card",
+  "ko": "스레드에서만: 복사본을 이 스레드 전용으로 제안합니다. 사용자는 카드에서 변경할 수 있습니다"
+ },
+ {
+  "en": "Only this connection's tools",
+  "ko": "이 연결의 도구만"
+ },
+ {
+  "en": "Pass --origin with the address you open bb at.",
+  "ko": "bb를 여는 주소를 --origin으로 전달하세요."
+ },
+ {
+  "en": "Paste the code",
+  "ko": "코드 붙여넣기"
+ },
+ {
+  "en": "Paste the code Anthropic shows after you sign in:",
+  "ko": "로그인 후 Anthropic이 표시하는 코드를 붙여넣으세요:"
+ },
+ {
+  "en": "Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults.",
+  "ko": "일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다."
+ },
+ {
+  "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
+  "ko": "MCP 클라이언트가 게이트웨이를 직접 가리키도록 주소와 단기 토큰 출력"
+ },
+ {
+  "en": "Print the address to open in a browser to sign in to a connection's server",
+  "ko": "연결된 서버에 로그인하기 위해 브라우저에서 열 주소 출력"
+ },
+ {
+  "en": "Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older",
+  "ko": "사용할 프로토콜 세대: auto는 서버를 조사하고, modern은 2026-07-28, legacy는 2025-11-25 이전입니다"
+ },
+ {
+  "en": "Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default",
+  "ko": "공급자 ID(예: claude-code 또는 codex). 기본값은 호출한 스레드, 프로젝트 또는 사용자 기본값입니다"
+ },
+ {
+  "en": "Queue behind a running turn, or steer it into the running turn",
+  "ko": "실행 중인 턴 뒤의 대기열에 넣거나, 실행 중인 턴에 끼어들기"
+ },
+ {
+  "en": "Ran script",
+  "ko": "스크립트 실행함"
+ },
+ {
+  "en": "Remove a connection and its stored headers",
+  "ko": "연결과 저장된 헤더 제거"
+ },
+ {
+  "en": "Remove every stored header",
+  "ko": "저장된 헤더 모두 제거"
+ },
+ {
+  "en": "Request timed out.",
+  "ko": "요청 시간이 초과되었습니다."
+ },
+ {
+  "en": "Requests on the Google AI Ultra plan follow Google's Unpaid Services terms: Google may log and review prompts and responses.",
+  "ko": "Google AI Ultra 요금제의 요청에는 Google의 무료 서비스 약관(Unpaid Services)이 적용됩니다. Google이 프롬프트와 응답을 기록하고 검토할 수 있습니다."
+ },
+ {
+  "en": "Run `bb mcp-gateway add --help` for the accepted values.",
+  "ko": "허용되는 값은 `bb mcp-gateway add --help`를 실행해 확인하세요."
+ },
+ {
+  "en": "Run `bb mcp-gateway list` to see the connections.",
+  "ko": "연결을 보려면 `bb mcp-gateway list`를 실행하세요."
+ },
+ {
+  "en": "Run bb mcp-gateway import --help.",
+  "ko": "bb mcp-gateway import --help를 실행하세요."
+ },
+ {
+  "en": "Run the command from a thread, or pass the value with --header or --bearer-stdin.",
+  "ko": "스레드에서 명령을 실행하거나 --header 또는 --bearer-stdin으로 값을 전달하세요."
+ },
+ {
+  "en": "Run the command with --help for the accepted values.",
+  "ko": "허용되는 값은 --help를 붙여 명령을 실행해 확인하세요."
+ },
+ {
+  "en": "Running script",
+  "ko": "스크립트 실행 중"
+ },
+ {
+  "en": "Scripts running at once",
+  "ko": "동시 실행 스크립트 수"
+ },
+ {
+  "en": "Searched MCP tools",
+  "ko": "MCP 도구 검색함"
+ },
+ {
+  "en": "Searched bb tools",
+  "ko": "bb 도구 검색함"
+ },
+ {
+  "en": "Searching MCP tools",
+  "ko": "MCP 도구 검색 중"
+ },
+ {
+  "en": "Searching bb tools",
+  "ko": "bb 도구 검색 중"
+ },
+ {
+  "en": "Select Anthropic login method:",
+  "ko": "Anthropic 로그인 방법 선택:"
+ },
+ {
+  "en": "Select OpenAI Codex login method:",
+  "ko": "OpenAI Codex 로그인 방법 선택:"
+ },
+ {
+  "en": "Send a follow-up to every --thread, in order",
+  "ko": "모든 --thread에 순서대로 후속 메시지 보내기"
+ },
+ {
+  "en": "Send one message to several threads",
+  "ko": "여러 스레드에 메시지 하나 보내기"
+ },
+ {
+  "en": "Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name",
+  "ko": "서버 도구 이름 앞에 붙는 짧은 이름(예: linear__create_issue). 소문자, 숫자, 단일 밑줄로 최대 32자입니다. 기본값은 이름에서 만듭니다"
+ },
+ {
+  "en": "Show an environment's git status",
+  "ko": "환경의 Git 상태 표시"
+ },
+ {
+  "en": "Show who can use a connection, or switch it on or off for one project or thread",
+  "ko": "연결을 사용할 수 있는 대상을 표시하거나, 한 프로젝트나 스레드에서 켜거나 끄기"
+ },
+ {
+  "en": "Sign in with browser (recommended)",
+  "ko": "브라우저로 로그인(권장)"
+ },
+ {
+  "en": "Sign in with device code (when signing in from another device)",
+  "ko": "기기 코드로 로그인(다른 기기에서 로그인할 때)"
+ },
+ {
+  "en": "Sign out of a connection's server and delete the stored token",
+  "ko": "연결된 서버에서 로그아웃하고 저장된 토큰 삭제"
+ },
+ {
+  "en": "Stop offering a connection's tools without removing it",
+  "ko": "연결을 제거하지 않고 도구 제공 중지"
+ },
+ {
+  "en": "Stops at the first thread that fails, so the threads before it have the message and the rest do not.",
+  "ko": "처음 실패한 스레드에서 멈추므로, 그 앞의 스레드는 메시지를 받고 나머지는 받지 않습니다."
+ },
+ {
+  "en": "Switch one tool of a connection on or off for every agent",
+  "ko": "모든 에이전트에 대해 연결의 도구 하나를 켜거나 끄기"
+ },
+ {
+  "en": "Tested an MCP connection",
+  "ko": "MCP 연결 테스트함"
+ },
+ {
+  "en": "Testing an MCP connection",
+  "ko": "MCP 연결 테스트 중"
+ },
+ {
+  "en": "That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list",
+  "ko": "해당 OAuth 앱의 클라이언트 시크릿(있는 경우). 프로세스 목록에 남지 않도록 --client-secret-stdin으로 파이프하세요"
+ },
+ {
+  "en": "The account new threads use",
+  "ko": "새 스레드가 사용하는 계정"
+ },
+ {
+  "en": "The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine",
+  "ko": "bb를 여는 주소이며 로그인 후 이곳으로 돌아옵니다(예: https://you.getbb.app). 기본값은 bb의 공개 주소 또는 이 머신입니다"
+ },
+ {
+  "en": "The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself",
+  "ko": "서버의 로그인 서비스에 등록한 OAuth 앱의 클라이언트 ID. bb가 직접 등록할 수 없는 서비스용입니다"
+ },
+ {
+  "en": "The definition changed or is no longer available.",
+  "ko": "정의가 변경되었거나 더 이상 사용할 수 없습니다."
+ },
+ {
+  "en": "The full address the browser ended on after you signed in",
+  "ko": "로그인 후 브라우저가 마지막으로 도착한 전체 주소"
+ },
+ {
+  "en": "The gateway cannot set these headers.",
+  "ko": "게이트웨이에서 이 헤더를 설정할 수 없습니다."
+ },
+ {
+  "en": "The message to send",
+  "ko": "보낼 메시지"
+ },
+ {
+  "en": "The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused.",
+  "ko": "이 bb 서버가 모든 스레드에서 동시에 실행하는 최대 스크립트 수입니다(백그라운드 스크립트 포함). 각 스크립트는 자체 JavaScript 엔진이 있는 워커 스레드입니다. 한도를 넘어 시작된 스크립트는 거부됩니다."
+ },
+ {
+  "en": "The personal folder's machine is unknown",
+  "ko": "개인 폴더의 머신을 알 수 없습니다"
+ },
+ {
+  "en": "The project to switch it for",
+  "ko": "전환할 프로젝트"
+ },
+ {
+  "en": "The removed checkout had no branch checked out, so there is no branch to restore it on.",
+  "ko": "제거된 작업 사본에 체크아웃된 브랜치가 없어서 복원할 브랜치가 없습니다."
+ },
+ {
+  "en": "The server's MCP address (http or https)",
+  "ko": "서버의 MCP 주소(http 또는 https)"
+ },
+ {
+  "en": "The sign-in did not finish",
+  "ko": "로그인이 완료되지 않음"
+ },
+ {
+  "en": "The thread the client works for; defaults to the calling thread, or none",
+  "ko": "클라이언트가 작업하는 스레드. 기본값은 호출한 스레드 또는 없음입니다"
+ },
+ {
+  "en": "The thread to switch it for",
+  "ko": "전환할 스레드"
+ },
+ {
+  "en": "The tool's own name, as the server calls it",
+  "ko": "서버가 부르는 도구 자체의 이름"
+ },
+ {
+  "en": "This gateway token is not valid for the calling machine or owner",
+  "ko": "이 게이트웨이 토큰은 호출한 머신 또는 소유자에게 유효하지 않습니다"
+ },
+ {
+  "en": "This thread only",
+  "ko": "이 스레드만"
+ },
+ {
+  "en": "Tool name, such as linear__create_issue",
+  "ko": "도구 이름(예: linear__create_issue)"
+ },
+ {
+  "en": "Unknown folder resolution failure",
+  "ko": "알 수 없는 폴더 확인 오류"
+ },
+ {
+  "en": "Unpaid Services terms",
+  "ko": "Unpaid Services 약관"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card",
+  "ko": "연결이 있는 위치: \"global\"은 모든 프로젝트(기본값), 프로젝트 ID는 해당 프로젝트만입니다. 스레드에서 실행하면 \"project\"는 해당 스레드의 프로젝트이며, 사용자는 카드에서 변경할 수 있습니다"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project, or a project id for that project only",
+  "ko": "연결이 있는 위치: \"global\"은 모든 프로젝트, 프로젝트 ID는 해당 프로젝트만입니다"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
+  "ko": "이 플러그인을 사용하는 동안 bb는 Model Context Protocol 엔드포인트를 제공합니다. 원격 앱은 bb account로 로그인하고 bb connect 주소로 접근합니다. 이 머신의 앱은 로컬 주소와 이 머신의 로컬 토큰을 사용할 수 있습니다."
+ },
+ {
+  "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
+  "ko": "원본 폴더 안의 워크플로 파일. 상대 경로는 CLI 작업 디렉터리를 기준으로 합니다"
+ },
+ {
+  "en": "Write a header as \"Name: value\", for example --header \"X-Api-Key: abc\".",
+  "ko": "헤더는 \"Name: value\" 형식으로 쓰세요. 예: --header \"X-Api-Key: abc\"."
+ },
+ {
+  "en": "Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push.",
+  "ko": ".bb-docs-state.json 매니페스트와 함께 범위를 로컬 디렉터리에 씁니다. 일반 도구로 파일을 편집한 다음 bb docs status와 bb docs push를 실행하세요."
+ },
+ {
+  "en": "Your Codex session expired. Run `codex login` on the primary machine to sign in",
+  "ko": "Codex 세션이 만료되었습니다. 로그인하려면 기본 머신에서 `codex login`을 실행하세요"
+ },
+ {
+  "en": "bb MCP connections",
+  "ko": "bb MCP 연결"
+ },
+ {
+  "en": "Early access",
+  "ko": "얼리 액세스"
+ }
+]

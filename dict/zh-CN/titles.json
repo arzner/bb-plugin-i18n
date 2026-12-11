@@ -3,7 +3,139 @@
     "en": "Settings",
     "zh-CN": "设置",
     "path": "/settings/*",
-    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+    "note": "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)"
+  },
+  {
+    "en": "General · Settings",
+    "zh-CN": "常规 · 设置",
+    "path": "/settings",
+    "note": "bb 0.52: the settings page opens on its General section"
+  },
+  {
+    "en": "General · Settings",
+    "zh-CN": "常规 · 设置",
+    "path": "/settings/general",
+    "note": "bb 0.52: the General section of the settings"
+  },
+  {
+    "en": "Providers · Settings",
+    "zh-CN": "提供商 · 设置",
+    "path": "/settings/providers",
+    "note": "bb 0.52: the Providers section of the settings"
+  },
+  {
+    "en": "AI services · Settings",
+    "zh-CN": "AI 服务 · 设置",
+    "path": "/settings/ai-services",
+    "note": "bb 0.52: the AI services section of the settings"
+  },
+  {
+    "en": "Appearance · Settings",
+    "zh-CN": "外观 · 设置",
+    "path": "/settings/appearance",
+    "note": "bb 0.52: the Appearance section of the settings"
+  },
+  {
+    "en": "Keyboard · Settings",
+    "zh-CN": "键盘 · 设置",
+    "path": "/settings/keyboard",
+    "note": "bb 0.52: the Keyboard section of the settings"
+  },
+  {
+    "en": "Browser · Settings",
+    "zh-CN": "浏览器 · 设置",
+    "path": "/settings/browser",
+    "note": "bb 0.52: the Browser section of the settings"
+  },
+  {
+    "en": "Files · Settings",
+    "zh-CN": "文件 · 设置",
+    "path": "/settings/files",
+    "note": "bb 0.52: the Files section of the settings"
+  },
+  {
+    "en": "Projects · Settings",
+    "zh-CN": "项目 · 设置",
+    "path": "/settings/projects",
+    "note": "bb 0.52: the Projects section of the settings"
+  },
+  {
+    "en": "Machines · Settings",
+    "zh-CN": "机器 · 设置",
+    "path": "/settings/machines",
+    "note": "bb 0.52: the Machines section of the settings"
+  },
+  {
+    "en": "Mobile · Settings",
+    "zh-CN": "移动端 · 设置",
+    "path": "/settings/mobile",
+    "note": "bb 0.52: the Mobile section of the settings"
+  },
+  {
+    "en": "Devices · Settings",
+    "zh-CN": "设备 · 设置",
+    "path": "/settings/devices",
+    "note": "bb 0.52: the Devices section of the settings"
+  },
+  {
+    "en": "Environment variables · Settings",
+    "zh-CN": "环境变量 · 设置",
+    "path": "/settings/environment-variables",
+    "note": "bb 0.52: the Environment variables section of the settings"
+  },
+  {
+    "en": "Updates · Settings",
+    "zh-CN": "更新 · 设置",
+    "path": "/settings/updates",
+    "note": "bb 0.52: the Updates section of the settings"
+  },
+  {
+    "en": "Installed plugins · Settings",
+    "zh-CN": "已安装的插件 · 设置",
+    "path": "/settings/plugins",
+    "note": "bb 0.52: the Installed plugins section of the settings"
+  },
+  {
+    "en": "Plugin marketplaces · Settings",
+    "zh-CN": "插件市场 · 设置",
+    "path": "/settings/marketplaces",
+    "note": "bb 0.52: the Plugin marketplaces section of the settings"
+  },
+  {
+    "en": "Experiments · Settings",
+    "zh-CN": "实验功能 · 设置",
+    "path": "/settings/experiments",
+    "note": "bb 0.52: the Experiments section of the settings"
+  },
+  {
+    "en": "Help & community · Settings",
+    "zh-CN": "帮助与社区 · 设置",
+    "path": "/settings/community",
+    "note": "bb 0.52: the Help & community section of the settings"
+  },
+  {
+    "en": "Archived threads · Settings",
+    "zh-CN": "已归档的对话 · 设置",
+    "path": "/settings/archived",
+    "note": "bb 0.52: the Archived threads section of the settings"
+  },
+  {
+    "en": "{name} · Settings",
+    "zh-CN": "{name} · 设置",
+    "path": "/settings/plugins/:pluginId",
+    "note": "bb 0.52: a plugin's settings: the plugin's name"
+  },
+  {
+    "en": "{name} · Settings",
+    "zh-CN": "{name} · 设置",
+    "path": "/settings/projects/:projectId",
+    "note": "bb 0.52: a project's settings: the project's name, kept as it is"
+  },
+  {
+    "en": "{name} · Settings",
+    "zh-CN": "{name} · 设置",
+    "path": "/settings/machines/:hostId",
+    "note": "bb 0.52: a machine's settings: the machine's name, kept as it is"
   },
   {
     "en": "Browse · Plugins",

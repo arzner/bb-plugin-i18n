@@ -3,7 +3,139 @@
     "en": "Settings",
     "es": "Ajustes",
     "path": "/settings/*",
-    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+    "note": "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)"
+  },
+  {
+    "en": "General · Settings",
+    "es": "General · Ajustes",
+    "path": "/settings",
+    "note": "bb 0.52: the settings page opens on its General section"
+  },
+  {
+    "en": "General · Settings",
+    "es": "General · Ajustes",
+    "path": "/settings/general",
+    "note": "bb 0.52: the General section of the settings"
+  },
+  {
+    "en": "Providers · Settings",
+    "es": "Proveedores · Ajustes",
+    "path": "/settings/providers",
+    "note": "bb 0.52: the Providers section of the settings"
+  },
+  {
+    "en": "AI services · Settings",
+    "es": "Servicios de IA · Ajustes",
+    "path": "/settings/ai-services",
+    "note": "bb 0.52: the AI services section of the settings"
+  },
+  {
+    "en": "Appearance · Settings",
+    "es": "Apariencia · Ajustes",
+    "path": "/settings/appearance",
+    "note": "bb 0.52: the Appearance section of the settings"
+  },
+  {
+    "en": "Keyboard · Settings",
+    "es": "Teclado · Ajustes",
+    "path": "/settings/keyboard",
+    "note": "bb 0.52: the Keyboard section of the settings"
+  },
+  {
+    "en": "Browser · Settings",
+    "es": "Navegador · Ajustes",
+    "path": "/settings/browser",
+    "note": "bb 0.52: the Browser section of the settings"
+  },
+  {
+    "en": "Files · Settings",
+    "es": "Archivos · Ajustes",
+    "path": "/settings/files",
+    "note": "bb 0.52: the Files section of the settings"
+  },
+  {
+    "en": "Projects · Settings",
+    "es": "Proyectos · Ajustes",
+    "path": "/settings/projects",
+    "note": "bb 0.52: the Projects section of the settings"
+  },
+  {
+    "en": "Machines · Settings",
+    "es": "Máquinas · Ajustes",
+    "path": "/settings/machines",
+    "note": "bb 0.52: the Machines section of the settings"
+  },
+  {
+    "en": "Mobile · Settings",
+    "es": "Móvil · Ajustes",
+    "path": "/settings/mobile",
+    "note": "bb 0.52: the Mobile section of the settings"
+  },
+  {
+    "en": "Devices · Settings",
+    "es": "Dispositivos · Ajustes",
+    "path": "/settings/devices",
+    "note": "bb 0.52: the Devices section of the settings"
+  },
+  {
+    "en": "Environment variables · Settings",
+    "es": "Variables de entorno · Ajustes",
+    "path": "/settings/environment-variables",
+    "note": "bb 0.52: the Environment variables section of the settings"
+  },
+  {
+    "en": "Updates · Settings",
+    "es": "Actualizaciones · Ajustes",
+    "path": "/settings/updates",
+    "note": "bb 0.52: the Updates section of the settings"
+  },
+  {
+    "en": "Installed plugins · Settings",
+    "es": "Plugins instalados · Ajustes",
+    "path": "/settings/plugins",
+    "note": "bb 0.52: the Installed plugins section of the settings"
+  },
+  {
+    "en": "Plugin marketplaces · Settings",
+    "es": "Marketplaces de plugins · Ajustes",
+    "path": "/settings/marketplaces",
+    "note": "bb 0.52: the Plugin marketplaces section of the settings"
+  },
+  {
+    "en": "Experiments · Settings",
+    "es": "Experimentos · Ajustes",
+    "path": "/settings/experiments",
+    "note": "bb 0.52: the Experiments section of the settings"
+  },
+  {
+    "en": "Help & community · Settings",
+    "es": "Ayuda y comunidad · Ajustes",
+    "path": "/settings/community",
+    "note": "bb 0.52: the Help & community section of the settings"
+  },
+  {
+    "en": "Archived threads · Settings",
+    "es": "Hilos archivados · Ajustes",
+    "path": "/settings/archived",
+    "note": "bb 0.52: the Archived threads section of the settings"
+  },
+  {
+    "en": "{name} · Settings",
+    "es": "{name} · Ajustes",
+    "path": "/settings/plugins/:pluginId",
+    "note": "bb 0.52: a plugin's settings: the plugin's name"
+  },
+  {
+    "en": "{name} · Settings",
+    "es": "{name} · Ajustes",
+    "path": "/settings/projects/:projectId",
+    "note": "bb 0.52: a project's settings: the project's name, kept as it is"
+  },
+  {
+    "en": "{name} · Settings",
+    "es": "{name} · Ajustes",
+    "path": "/settings/machines/:hostId",
+    "note": "bb 0.52: a machine's settings: the machine's name, kept as it is"
   },
   {
     "en": "Browse · Plugins",

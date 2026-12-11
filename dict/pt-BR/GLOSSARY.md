@@ -127,6 +127,15 @@ conectar», «Ela se fecha sozinha».
 | file | arquivo | |
 | app | app | o app, os apps |
 | string (this plugin's own interface) | string | a string, as strings |
+| device (a browser, phone or computer signed in to this bb) | dispositivo | |
+| sign-in (noun; device sign-in) | login; «Dispositivos conectados» | |
+| Require sign-in (the switch in Settings → Devices) | Exigir login | |
+| revoke (a signed-in device) | revogar | |
+| MCP connection (an MCP server connected to bb) | conexão MCP | |
+| header (HTTP request header) | cabeçalho | |
+| script (bb harness, background script) | script; «Script em segundo plano» | |
+| gateway (MCP gateway) | gateway (o gateway) | |
+| Early access (tag after a plugin name) | Acesso prévio | short: the tag shares the settings sidebar row with the plugin name; the full «Acesso antecipado» stays in the plugin name |
 
 ## Permission modes
 
@@ -255,8 +264,11 @@ the name otherwise, in a sentence or a notice.
 | Theme Preview | Prévia do tema |
 | Workflows | Fluxos de trabalho |
 | Worktree | Worktree |
+| Bulk reply | Resposta em massa |
+| MCP connections | Conexões MCP |
+| Personal folder (formerly Personal workspace) | Pasta pessoal |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: «Modal Sandbox [Experimental]». Third-party plugin names stay as

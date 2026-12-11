@@ -95,6 +95,15 @@ at the end. The dictionary awaits a review by a native speaker.
 | browser | браузер | |
 | editor | редактор | |
 | file | файл | |
+| device (a browser, phone or computer signed in to this bb) | пристрій | |
+| sign-in (noun; device sign-in) | вхід; «Пристрої з виконаним входом» | |
+| Require sign-in (the switch in Settings → Devices) | Вимагати вхід | |
+| revoke (a signed-in device) | відкликати; «Відкликання» | |
+| MCP connection (an MCP server connected to bb) | MCP-підключення | |
+| header (HTTP request header) | заголовок | |
+| script (bb harness, background script) | скрипт; «Фоновий скрипт» | |
+| gateway (MCP gateway) | шлюз | |
+| Early access (tag after a plugin name) | Бета | short: the tag shares the settings sidebar row with the plugin name; the full «Ранній доступ» stays in the plugin name |
 
 ## Permission modes
 
@@ -220,8 +229,11 @@ the name otherwise, in a sentence or a notice.
 | Theme Preview | Перегляд теми |
 | Workflows | Робочі процеси |
 | Worktree | Робоче дерево |
+| Bulk reply | Масова відповідь |
+| MCP connections | MCP-підключення |
+| Personal folder (formerly Personal workspace) | Особиста тека |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: «Modal Sandbox [Експериментально]». Third-party plugin names stay

@@ -15,15 +15,15 @@ you type are never touched.
 
 | Language | State |
 |---|---|
-| Русский | full dictionary, ~5650 strings |
-| Deutsch | full dictionary, ~5500 strings |
-| 简体中文 | full dictionary, ~5600 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
-| 日本語 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
-| Українська | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
-| Español | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
-| Português (Brasil) | ~3850 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
-| 한국어 | ~3900 strings (bb 0.51.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
-| 繁體中文 | ~3900 strings (bb 0.51.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
+| Русский | full dictionary, ~6050 strings |
+| Deutsch | full dictionary, ~5900 strings |
+| 简体中文 | full dictionary, ~6000 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
+| 日本語 | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
+| Українська | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
+| Español | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
+| Português (Brasil) | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
+| 한국어 | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
+| 繁體中文 | ~4300 strings (bb 0.52.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -426,11 +426,12 @@ gets bb's title back. Like the page's text, a title under `translate="no"`
 (on the page or the `<title>`, unless `translate="yes"` is closer) or
 `data-bb-i18n-skip` stays as bb wrote it.
 
-Screens and titles of bb 0.51.0:
+Screens and titles of bb 0.52.0:
 
 | Screen | Title | Translated |
 |---|---|---|
-| `/settings/*` (every section, a plugin's, project's or machine's settings; `/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | Settings | yes |
+| `/settings`, `/settings/:section` (`/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | `<section>` · Settings: General · Settings, Appearance · Settings, Archived threads · Settings, … (bb 0.51: Settings) | yes |
+| `/settings/plugins/:pluginId`, `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<plugin, project or machine name>` · Settings | the part after the name |
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | no |
 | `/plugins/:pluginId` | `<plugin name>` · Plugins | the part after the name |

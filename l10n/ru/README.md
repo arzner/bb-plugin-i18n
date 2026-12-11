@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5657 |
+| translated | 6061 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 58 |
+| templates | 71 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 36 |
-| window titles | 15 |
+| window titles | 37 |
 
 ## Strings
 
@@ -66,12 +66,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit messages |
-| [2](strings-02.md) | Commit or stash the uncommitted changes… | Finish signing in on |
-| [3](strings-03.md) | Finish voice input first. | No archived threads match your search. |
-| [4](strings-04.md) | No arguments | Release restorable provider sessions aft… |
-| [5](strings-05.md) | Release, capabilities, and health live o… | Technical details |
-| [6](strings-06.md) | Tell agents about remote access | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
+| [2](strings-02.md) | Codex and Claude Code updates available | Failed to remove folder. |
+| [3](strings-03.md) | Failed to remove project. | Message not found |
+| [4](strings-04.md) | Message queue edge cases: | Prompt mode |
+| [5](strings-05.md) | Prompt preview | Show the pull request's status, Mark rea… |
+| [6](strings-06.md) | Show the reviewer's work | Value |
+| [7](strings-07.md) | value === "light" \|\| value === "dark" \|\|… | 🧠 Extended |
 
 ## Templates
 
@@ -142,6 +143,19 @@ examples of the numbers it is used for.
 | Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Исследует `{n}` файл<br>**2, 3, 4:** Исследует `{n}` файла<br>**0, 5, 6, 0.5:** Исследует `{n}` файлов |
 | Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Исследует `{n}` поиск<br>**2, 3, 4:** Исследует `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует `{n}` поисков |
 | Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Исследует `{n}` список<br>**2, 3, 4:** Исследует `{n}` списка<br>**0, 5, 6, 0.5:** Исследует `{n}` списков |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | Ответить в треды (`{n}`) |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | Отправлено в треды: `{n}` |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | Не удалось отправить в треды: `{n}` |
+| Write a follow-up for all `{n}` threads | Напиши уточнение для всех тредов (`{n}`) |
+| Running `{n}` background script<br>Running `{n}` background scripts | Выполняются фоновые скрипты: `{n}` |
+| Running `{n}` background agent<br>Running `{n}` background agents | Выполняются фоновые агенты: `{n}` |
+| Running `{n}` background command<br>Running `{n}` background commands | Выполняются фоновые команды: `{n}` |
+| Running `{n}` background activities | Выполняются фоновые действия: `{n}` |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Отправить в треды: `{n}` (Enter) |
+| Sign in to `{name}` | Войти в `{name}` |
+| Connections in `{name}` | Подключения в `{name}` |
+| Who can use `{name}` | Кто может пользоваться `{name}` |
+| Signed in · until `{name}` | Вход выполнен · до `{name}` |
 
 ## Context-dependent translations
 
@@ -216,7 +230,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | Настройки | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | Настройки | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | Общие · Настройки | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | Общие · Настройки | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | Провайдеры · Настройки | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | ИИ-сервисы · Настройки | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | Внешний вид · Настройки | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | Клавиатура · Настройки | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | Браузер · Настройки | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | Файлы · Настройки | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | Проекты · Настройки | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | Машины · Настройки | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | Мобильное · Настройки | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | Устройства · Настройки | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | Переменные окружения · Настройки | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | Обновления · Настройки | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | Установленные плагины · Настройки | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | Маркетплейсы плагинов · Настройки | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | Эксперименты · Настройки | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | Помощь и сообщество · Настройки | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | Архив тредов · Настройки | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Настройки | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Настройки | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Настройки | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | Обзор · Плагины | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Установленные · Плагины | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Создать плагин · Плагины | ?view=create; a ?shelf= collection puts its own name first |

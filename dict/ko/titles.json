@@ -3,7 +3,139 @@
     "en": "Settings",
     "ko": "설정",
     "path": "/settings/*",
-    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+    "note": "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)"
+  },
+  {
+    "en": "General · Settings",
+    "ko": "일반 · 설정",
+    "path": "/settings",
+    "note": "bb 0.52: the settings page opens on its General section"
+  },
+  {
+    "en": "General · Settings",
+    "ko": "일반 · 설정",
+    "path": "/settings/general",
+    "note": "bb 0.52: the General section of the settings"
+  },
+  {
+    "en": "Providers · Settings",
+    "ko": "공급자 · 설정",
+    "path": "/settings/providers",
+    "note": "bb 0.52: the Providers section of the settings"
+  },
+  {
+    "en": "AI services · Settings",
+    "ko": "AI 서비스 · 설정",
+    "path": "/settings/ai-services",
+    "note": "bb 0.52: the AI services section of the settings"
+  },
+  {
+    "en": "Appearance · Settings",
+    "ko": "모양 · 설정",
+    "path": "/settings/appearance",
+    "note": "bb 0.52: the Appearance section of the settings"
+  },
+  {
+    "en": "Keyboard · Settings",
+    "ko": "키보드 · 설정",
+    "path": "/settings/keyboard",
+    "note": "bb 0.52: the Keyboard section of the settings"
+  },
+  {
+    "en": "Browser · Settings",
+    "ko": "브라우저 · 설정",
+    "path": "/settings/browser",
+    "note": "bb 0.52: the Browser section of the settings"
+  },
+  {
+    "en": "Files · Settings",
+    "ko": "파일 · 설정",
+    "path": "/settings/files",
+    "note": "bb 0.52: the Files section of the settings"
+  },
+  {
+    "en": "Projects · Settings",
+    "ko": "프로젝트 · 설정",
+    "path": "/settings/projects",
+    "note": "bb 0.52: the Projects section of the settings"
+  },
+  {
+    "en": "Machines · Settings",
+    "ko": "머신 · 설정",
+    "path": "/settings/machines",
+    "note": "bb 0.52: the Machines section of the settings"
+  },
+  {
+    "en": "Mobile · Settings",
+    "ko": "모바일 · 설정",
+    "path": "/settings/mobile",
+    "note": "bb 0.52: the Mobile section of the settings"
+  },
+  {
+    "en": "Devices · Settings",
+    "ko": "기기 · 설정",
+    "path": "/settings/devices",
+    "note": "bb 0.52: the Devices section of the settings"
+  },
+  {
+    "en": "Environment variables · Settings",
+    "ko": "환경 변수 · 설정",
+    "path": "/settings/environment-variables",
+    "note": "bb 0.52: the Environment variables section of the settings"
+  },
+  {
+    "en": "Updates · Settings",
+    "ko": "업데이트 · 설정",
+    "path": "/settings/updates",
+    "note": "bb 0.52: the Updates section of the settings"
+  },
+  {
+    "en": "Installed plugins · Settings",
+    "ko": "설치된 플러그인 · 설정",
+    "path": "/settings/plugins",
+    "note": "bb 0.52: the Installed plugins section of the settings"
+  },
+  {
+    "en": "Plugin marketplaces · Settings",
+    "ko": "플러그인 마켓플레이스 · 설정",
+    "path": "/settings/marketplaces",
+    "note": "bb 0.52: the Plugin marketplaces section of the settings"
+  },
+  {
+    "en": "Experiments · Settings",
+    "ko": "실험 기능 · 설정",
+    "path": "/settings/experiments",
+    "note": "bb 0.52: the Experiments section of the settings"
+  },
+  {
+    "en": "Help & community · Settings",
+    "ko": "도움말 및 커뮤니티 · 설정",
+    "path": "/settings/community",
+    "note": "bb 0.52: the Help & community section of the settings"
+  },
+  {
+    "en": "Archived threads · Settings",
+    "ko": "보관된 스레드 · 설정",
+    "path": "/settings/archived",
+    "note": "bb 0.52: the Archived threads section of the settings"
+  },
+  {
+    "en": "{name} · Settings",
+    "ko": "{name} · 설정",
+    "path": "/settings/plugins/:pluginId",
+    "note": "bb 0.52: a plugin's settings: the plugin's name"
+  },
+  {
+    "en": "{name} · Settings",
+    "ko": "{name} · 설정",
+    "path": "/settings/projects/:projectId",
+    "note": "bb 0.52: a project's settings: the project's name, kept as it is"
+  },
+  {
+    "en": "{name} · Settings",
+    "ko": "{name} · 설정",
+    "path": "/settings/machines/:hostId",
+    "note": "bb 0.52: a machine's settings: the machine's name, kept as it is"
   },
   {
     "en": "Browse · Plugins",

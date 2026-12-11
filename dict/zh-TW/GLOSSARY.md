@@ -182,6 +182,15 @@ a few Taiwanese words read better there than Simplified characters or English.
 | schedule / scheduled | 排程 | |
 | in the background | 在背景 | |
 | week | 週 | "1w ago" → 1 週前 |
+| device (a browser, phone or computer signed in to this bb) | 裝置 | |
+| sign-in (noun; device sign-in) | 登入；「已登入的裝置」 | |
+| Require sign-in (the switch in Settings → Devices) | 要求登入 | |
+| revoke (a signed-in device) | 撤銷 | |
+| MCP connection (an MCP server connected to bb) | MCP 連線 | |
+| header (HTTP request header) | 標頭 | |
+| script (bb harness, background script) | 指令碼；「背景指令碼」 | |
+| gateway (MCP gateway) | 閘道 | |
+| Early access (tag after a plugin name) | 搶先體驗 | |
 
 ## Permission modes
 
@@ -304,8 +313,11 @@ the name otherwise, in a sentence or a notice.
 | Tasks | 任務 |
 | Theme Preview | 主題預覽 |
 | Workflows | 工作流程 |
+| Bulk reply | 批次回覆 |
+| MCP connections | MCP 連線 |
+| Personal folder (formerly Personal workspace) | 個人資料夾 |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: "Modal Sandbox [實驗性]". Third-party plugin names stay as they

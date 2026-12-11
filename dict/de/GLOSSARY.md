@@ -73,6 +73,15 @@ interface.
 | directive (Markdown) | Direktive | |
 | tailnet | Tailnet | |
 | phone | Handy | |
+| device (a browser, phone or computer signed in to this bb) | Gerät | |
+| sign-in (noun; device sign-in) | Anmeldung; „Angemeldete Geräte“ | |
+| Require sign-in (the switch in Settings → Devices) | Anmeldung verlangen | |
+| revoke (a signed-in device) | widerrufen | |
+| MCP connection (an MCP server connected to bb) | MCP-Verbindung | |
+| header (HTTP request header) | Header | |
+| script (bb harness, background script) | Skript; „Hintergrundskript“ | |
+| gateway (MCP gateway) | Gateway | |
+| Early access (tag after a plugin name) | Vorabzugang | |
 
 ## Permission modes
 
@@ -169,8 +178,11 @@ the name otherwise, in a sentence or a notice.
 | Server switcher | Serverwechsler |
 | Side chat | Nebenchat |
 | Theme Preview | Theme-Vorschau |
+| Bulk reply | Sammelantwort |
+| MCP connections | MCP-Verbindungen |
+| Personal folder (formerly Personal workspace) | Persönlicher Ordner |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Secrets also
 stays „Secrets“, the usual word among German developers.

@@ -58,5 +58,18 @@
   { "en": "Explored {n} list|Explored {n} lists", "pt-BR": "Explorou {n} lista|Explorou {n} listas" },
   { "en": "Exploring {n} file|Exploring {n} files", "pt-BR": "Explorando {n} arquivo|Explorando {n} arquivos" },
   { "en": "Exploring {n} search|Exploring {n} searches", "pt-BR": "Explorando {n} busca|Explorando {n} buscas" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "pt-BR": "Explorando {n} lista|Explorando {n} listas" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "pt-BR": "Explorando {n} lista|Explorando {n} listas" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "pt-BR": "Responder a {n} conversa|Responder a {n} conversas" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "pt-BR": "Enviado para {n} conversa|Enviado para {n} conversas" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "pt-BR": "Não foi possível enviar para {n} conversa|Não foi possível enviar para {n} conversas" },
+  { "en": "Write a follow-up for all {n} threads", "pt-BR": "Escreva uma continuação para as {n} conversas" },
+  { "en": "Running {n} background script|Running {n} background scripts", "pt-BR": "Executando {n} script em segundo plano|Executando {n} scripts em segundo plano" },
+  { "en": "Running {n} background agent|Running {n} background agents", "pt-BR": "Executando {n} agente em segundo plano|Executando {n} agentes em segundo plano" },
+  { "en": "Running {n} background command|Running {n} background commands", "pt-BR": "Executando {n} comando em segundo plano|Executando {n} comandos em segundo plano" },
+  { "en": "Running {n} background activities", "pt-BR": "Executando {n} atividades em segundo plano" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "pt-BR": "Enviar para {n} conversa (Enter)|Enviar para {n} conversas (Enter)" },
+  { "en": "Sign in to {name}", "pt-BR": "Entrar em {name}" },
+  { "en": "Connections in {name}", "pt-BR": "Conexões em {name}" },
+  { "en": "Who can use {name}", "pt-BR": "Quem pode usar {name}" },
+  { "en": "Signed in · until {name}", "pt-BR": "Conectado · até {name}" }
 ]

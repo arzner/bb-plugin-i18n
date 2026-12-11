@@ -1,0 +1,33 @@
+<!-- GENERATED FILE, do not edit by hand. Source: dict/zh-CN/, build: npm run dict -->
+
+# zh-CN review sheet: page 7 of 7
+
+[Index](README.md) · [← Page 6](strings-06.md)
+
+| English | Translation | Where in bb | File |
+|---|---|---|---|
+| Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
+| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
+| Zoom in | 放大 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
+| Zoom out | 缩小 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
+| · attached | · 已关联 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| · forwards to | · 转发到 | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| · locked | · 已锁定 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| · provisioning failed | · 预配失败 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
+| · prunable | · 可清理 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| · refreshing… | · 正在刷新… |  | `src/bb-0.51-01.json` |
+| — bb keeps retrying, and remote access starts once it does. | — bb 会持续重试，成功后远程访问即会启动。 |  | `src/bb-0.51-01.json` |
+| — check which account this bb uses under bb account. | — 请在 bb account 中查看此 bb 使用的是哪个账号。 |  | `src/bb-0.51-01.json` |
+| — check your connection, then try again. | — 请检查网络连接，然后重试。 |  | `src/bb-0.51-01.json` |
+| — each code works once. | — 每个代码只能使用一次。 |  | `src/bb-0.51-01.json` |
+| — nothing was checked, so this is not an approval. | — 未进行任何检查，因此这不算批准。 |  | `src/bb-0.51-01.json` |
+| — they only last 10 minutes. | — 有效期仅 10 分钟。 |  | `src/bb-0.51-01.json` |
+| — turn bb account on under Plugins, then try again. | — 请在“插件”中开启 bb account，然后重试。 |  | `src/bb-0.51-01.json` |
+| — use the tab's Open with menu to choose another viewer. | — 使用标签页的“打开方式”菜单选择其他查看器。 | plugin docs (errorHint) | `src/bb-0.51-08.json` |
+| ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-09.json` |
+| → compare side by side | → 并排比较 | ToolsView (text) | `src/bb-0.51-14.json` |
+| → fix thread opened | → 已打开修复对话 | ToolsView (text) | `src/bb-0.51-14.json` |
+| → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-14.json` |
+| 🧠 Extended | 🧠 扩展 |  | `src/bb-0.51-01.json` |
+
+[Index](README.md) · [← Page 6](strings-06.md)

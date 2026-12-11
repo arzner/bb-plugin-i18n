@@ -1,0 +1,834 @@
+[
+ {
+  "en": "Reply to threads",
+  "ja": "スレッドに返信"
+ },
+ {
+  "en": "Request headers",
+  "ja": "リクエストヘッダー"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "ja": "この bb サーバーで封印されます。再表示されず、エージェントに送信されることもありません。"
+ },
+ {
+  "en": "Short name",
+  "ja": "短い名前"
+ },
+ {
+  "en": "Show diff",
+  "ja": "差分を表示"
+ },
+ {
+  "en": "Show value",
+  "ja": "値を表示"
+ },
+ {
+  "en": "Sign in again",
+  "ja": "もう一度サインイン"
+ },
+ {
+  "en": "Signed in",
+  "ja": "サインイン済み"
+ },
+ {
+  "en": "Signed in · a tool needs more access",
+  "ja": "サインイン済み · ツールに追加のアクセス権が必要"
+ },
+ {
+  "en": "Signed in · renews by itself",
+  "ja": "サインイン済み · 自動で更新"
+ },
+ {
+  "en": "Start again",
+  "ja": "最初からやり直す"
+ },
+ {
+  "en": "Switch it on per project or thread.",
+  "ja": "プロジェクトまたはスレッドごとにオンにします。"
+ },
+ {
+  "en": "That choice is not offered. Pick another one.",
+  "ja": "その選択肢はありません。別のものを選んでください。"
+ },
+ {
+  "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+  "ja": "このエージェントが使えるモデルです。bb サーバー全体で1セットで、誰が開始したかに関係なく、bb harness のすべてのスレッドがこれを使います。"
+ },
+ {
+  "en": "The server asks you to sign in.",
+  "ja": "サーバーからサインインを求められています。"
+ },
+ {
+  "en": "The sign-in ended. Sign in again.",
+  "ja": "サインインが終了しました。もう一度サインインしてください。"
+ },
+ {
+  "en": "The total counts the worktrees bb can read now. A paused machine is listed, not counted.",
+  "ja": "合計は、bb が現在読み取れるワークツリーを数えたものです。一時停止中のマシンは一覧に表示されますが、数えられません。"
+ },
+ {
+  "en": "This project only",
+  "ja": "このプロジェクトのみ"
+ },
+ {
+  "en": "This replaces every stored header. Leave the value empty to send none.",
+  "ja": "保存されているすべてのヘッダーを置き換えます。何も送信しない場合は値を空のままにしてください。"
+ },
+ {
+  "en": "This server offers no tools.",
+  "ja": "このサーバーはツールを提供していません。"
+ },
+ {
+  "en": "This sign-in request is invalid.",
+  "ja": "このサインインリクエストは無効です。"
+ },
+ {
+  "en": "To",
+  "ja": "宛先"
+ },
+ {
+  "en": "Tools",
+  "ja": "ツール"
+ },
+ {
+  "en": "Use Test to check this server.",
+  "ja": "このサーバーを確認するには「テスト」を使ってください。"
+ },
+ {
+  "en": "Use an API key or header",
+  "ja": "API キーまたはヘッダーを使う"
+ },
+ {
+  "en": "Use my own OAuth app",
+  "ja": "独自の OAuth アプリを使う"
+ },
+ {
+  "en": "Use your own OAuth app in Settings",
+  "ja": "設定で独自の OAuth アプリを使ってください"
+ },
+ {
+  "en": "Warnings",
+  "ja": "警告"
+ },
+ {
+  "en": "Which connections agents can use in this project. A thread can still switch one off for itself.",
+  "ja": "このプロジェクトでエージェントが使える接続です。スレッドごとに個別にオフにすることもできます。"
+ },
+ {
+  "en": "Who can use it",
+  "ja": "利用範囲"
+ },
+ {
+  "en": "Worktrees",
+  "ja": "ワークツリー"
+ },
+ {
+  "en": "Write a follow-up",
+  "ja": "フォローアップを入力"
+ },
+ {
+  "en": "bb checks the address when you add it.",
+  "ja": "bb は追加時にアドレスを確認します。"
+ },
+ {
+  "en": "bb copies the definition only. Nothing runs and no token is copied. Your agents' own settings stay as they are.",
+  "ja": "bb は定義だけをコピーします。何も実行されず、トークンもコピーされません。エージェント自身の設定はそのままです。"
+ },
+ {
+  "en": "bb keeps the token; the agent never sees it.",
+  "ja": "トークンは bb が保管し、エージェントには見えません。"
+ },
+ {
+  "en": "A connection's short name or id, from `bb mcp-gateway list`",
+  "ja": "`bb mcp-gateway list` に表示される接続の短い名前または ID"
+ },
+ {
+  "en": "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token",
+  "ja": "すべてのリクエストで送信するヘッダー（\"Name: value\" 形式）。複数ある場合は繰り返します。トークンには --bearer-stdin を推奨します"
+ },
+ {
+  "en": "A remote machine's bb proxy replaces Authorization with its host key, so the hub reads this machine's token from its own header",
+  "ja": "リモートマシンの bb プロキシは Authorization をホストキーに置き換えるため、ハブはこのマシンのトークンを専用のヘッダーから読み取ります"
+ },
+ {
+  "en": "A scripted model for development that needs no sign-in: it repeats the message.",
+  "ja": "サインイン不要の開発用スクリプトモデルです。メッセージを繰り返します。"
+ },
+ {
+  "en": "A thread to send to; repeat for each thread",
+  "ja": "送信先のスレッド。スレッドごとに繰り返します"
+ },
+ {
+  "en": "Add connections switched off",
+  "ja": "接続をオフの状態で追加"
+ },
+ {
+  "en": "Already connected.",
+  "ja": "接続済みです。"
+ },
+ {
+  "en": "Also look in this absolute project directory on that machine",
+  "ja": "そのマシン上のこの絶対パスのプロジェクトディレクトリも検索"
+ },
+ {
+  "en": "Asked to add an MCP connection",
+  "ja": "MCP 接続の追加を依頼しました"
+ },
+ {
+  "en": "Asked to remove an MCP connection",
+  "ja": "MCP 接続の削除を依頼しました"
+ },
+ {
+  "en": "Asked to sign in to an MCP connection",
+  "ja": "MCP 接続へのサインインを依頼しました"
+ },
+ {
+  "en": "Asking to add an MCP connection",
+  "ja": "MCP 接続の追加を依頼中"
+ },
+ {
+  "en": "Asking to remove an MCP connection",
+  "ja": "MCP 接続の削除を依頼中"
+ },
+ {
+  "en": "Asking to sign in to an MCP connection",
+  "ja": "MCP 接続へのサインインを依頼中"
+ },
+ {
+  "en": "Authentication successful",
+  "ja": "認証に成功しました"
+ },
+ {
+  "en": "Browser login (default)",
+  "ja": "ブラウザーでログイン（デフォルト）"
+ },
+ {
+  "en": "Call a tool by the name `bb mcp-gateway tools` shows",
+  "ja": "`bb mcp-gateway tools` に表示される名前でツールを呼び出す"
+ },
+ {
+  "en": "Called an MCP tool",
+  "ja": "MCP ツールを呼び出しました"
+ },
+ {
+  "en": "Calling an MCP tool",
+  "ja": "MCP ツールを呼び出し中"
+ },
+ {
+  "en": "Change a connection",
+  "ja": "接続を変更"
+ },
+ {
+  "en": "Changed an MCP connection",
+  "ja": "MCP 接続を変更しました"
+ },
+ {
+  "en": "Changing an MCP connection",
+  "ja": "MCP 接続を変更中"
+ },
+ {
+  "en": "Check that a connection's server answers",
+  "ja": "接続先のサーバーが応答するか確認"
+ },
+ {
+  "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+  "ja": "Claude Code は API キー、クラウドプロバイダー、または `claude setup-token` のトークンでサインインしているため、プランの使用量を読み取れません。"
+ },
+ {
+  "en": "Claude Code sandbox turned off",
+  "ja": "Claude Code のサンドボックスがオフになりました"
+ },
+ {
+  "en": "Claude session failed to initialize",
+  "ja": "Claude のセッションを初期化できませんでした"
+ },
+ {
+  "en": "Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.",
+  "ja": "コードモードのみ：エージェントはツールを呼び出すスクリプトを書きます。両方：各ツールを直接呼び出すこともできます。直接のみ：スクリプトを使いません。変更はスレッドの次のメッセージから適用されます。"
+ },
+ {
+  "en": "Compact a resting thread above this many tokens",
+  "ja": "待機中のスレッドをこのトークン数を超えたら圧縮"
+ },
+ {
+  "en": "Complete login in your browser, or paste the authorization code / redirect URL here:",
+  "ja": "ブラウザーでログインを完了するか、認可コード / リダイレクト URL をここに貼り付けてください："
+ },
+ {
+  "en": "Complete login in your browser, or paste the final redirect URL here:",
+  "ja": "ブラウザーでログインを完了するか、最終的なリダイレクト URL をここに貼り付けてください："
+ },
+ {
+  "en": "Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
+  "ja": "ブラウザーでサインインを完了するか、認可コード / リダイレクト URL をここに貼り付けてください："
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent",
+  "ja": "MCP サーバーを一度 bb に接続し、すべてのエージェントから使う"
+ },
+ {
+  "en": "Connect a remote MCP server",
+  "ja": "リモートの MCP サーバーを接続"
+ },
+ {
+  "en": "Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project",
+  "ja": "コピー時の接続の所属先：global（デフォルト）またはプロジェクト ID。スレッドからの場合、project はそのスレッドのプロジェクトです"
+ },
+ {
+  "en": "Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here:",
+  "ja": "ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください："
+ },
+ {
+  "en": "Copy code login (headless)",
+  "ja": "コードをコピーしてログイン（ヘッドレス）"
+ },
+ {
+  "en": "Copy every importable definition",
+  "ja": "インポート可能な定義をすべてコピー"
+ },
+ {
+  "en": "Copy the whole address from the browser's address bar, starting with http.",
+  "ja": "ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。"
+ },
+ {
+  "en": "Copy this key from the scan (repeat or give additional keys)",
+  "ja": "スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定）"
+ },
+ {
+  "en": "Could not read the folder's branch",
+  "ja": "フォルダーのブランチを読み取れませんでした"
+ },
+ {
+  "en": "Destination machine name or ID (required for a thread without a host)",
+  "ja": "送信先マシンの名前または ID（ホストのないスレッドでは必須）"
+ },
+ {
+  "en": "Device authorization expired.",
+  "ja": "デバイスの認可が期限切れになりました。"
+ },
+ {
+  "en": "Device authorization was denied.",
+  "ja": "デバイスの認可が拒否されました。"
+ },
+ {
+  "en": "Device code login (headless)",
+  "ja": "デバイスコードでログイン（ヘッドレス）"
+ },
+ {
+  "en": "Display name; defaults to the server's host name",
+  "ja": "表示名。デフォルトはサーバーのホスト名です"
+ },
+ {
+  "en": "Enabling Meta Model API access...",
+  "ja": "Meta Model API へのアクセスを有効化中…"
+ },
+ {
+  "en": "Enabling models...",
+  "ja": "モデルを有効化中…"
+ },
+ {
+  "en": "Enter Anthropic API key",
+  "ja": "Anthropic の API キーを入力"
+ },
+ {
+  "en": "Enter Cloudflare AI Gateway ID",
+  "ja": "Cloudflare AI Gateway の ID を入力"
+ },
+ {
+  "en": "Enter Cloudflare API key",
+  "ja": "Cloudflare の API キーを入力"
+ },
+ {
+  "en": "Enter Cloudflare account ID",
+  "ja": "Cloudflare のアカウント ID を入力"
+ },
+ {
+  "en": "Enter Stand-in API key",
+  "ja": "Stand-in の API キーを入力"
+ },
+ {
+  "en": "Every thread",
+  "ja": "すべてのスレッド"
+ },
+ {
+  "en": "Exchanging authorization code for an API key...",
+  "ja": "認可コードを API キーと交換中…"
+ },
+ {
+  "en": "Exchanging authorization code for tokens...",
+  "ja": "認可コードをトークンと交換中…"
+ },
+ {
+  "en": "Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host)",
+  "ja": "既存の環境 ID、または呼び出し元スレッドのマシン上のフォルダーパス（ホストのないスレッドは --host が必要）"
+ },
+ {
+  "en": "Extra high",
+  "ja": "非常に高い"
+ },
+ {
+  "en": "Finish a sign-in from the address the browser ended on, when the browser could not reach bb",
+  "ja": "ブラウザーが bb に到達できなかった場合に、ブラウザーが最後に表示したアドレスからサインインを完了する"
+ },
+ {
+  "en": "Finishing sign-in...",
+  "ja": "サインインを完了中…"
+ },
+ {
+  "en": "For example: bb mcp-gateway access linear --project proj_abc --set off",
+  "ja": "例：bb mcp-gateway access linear --project proj_abc --set off"
+ },
+ {
+  "en": "For example: bb mcp-gateway tool linear delete_issue off",
+  "ja": "例：bb mcp-gateway tool linear delete_issue off"
+ },
+ {
+  "en": "GitHub Enterprise URL/domain (blank for github.com)",
+  "ja": "GitHub Enterprise の URL/ドメイン（github.com の場合は空欄）"
+ },
+ {
+  "en": "Give the server's full address, for example https://mcp.example.com/mcp.",
+  "ja": "サーバーの完全なアドレスを指定してください（例：https://mcp.example.com/mcp）。"
+ },
+ {
+  "en": "HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode",
+  "ja": "上流キーの HTTP(S) URL、switchThreshold には0より大きく1以下の数（他のアカウントを優先し始めるクォータの割合）、accountSelection には stay、first、spread、expiring-first のいずれか、parentMode には proxy または isolate"
+ },
+ {
+  "en": "Headers supplied by a command cannot be imported.",
+  "ja": "コマンドが提供するヘッダーはインポートできません。"
+ },
+ {
+  "en": "Host holding --script-file or a new/path environment; required when the calling thread has no environment",
+  "ja": "--script-file または新規/パスの環境があるホスト。呼び出し元のスレッドに環境がない場合は必須です"
+ },
+ {
+  "en": "Host holding the local directory; required for file operations from a thread without an environment",
+  "ja": "ローカルディレクトリがあるホスト。環境のないスレッドからファイル操作を行う場合は必須です"
+ },
+ {
+  "en": "How long the token lasts, from 1s to 24h. Defaults to 1h",
+  "ja": "トークンの有効期間（1s〜24h）。デフォルトは 1h"
+ },
+ {
+  "en": "How the agent calls tools",
+  "ja": "エージェントのツール呼び出し方法"
+ },
+ {
+  "en": "Kimi Code device authorization expired. Please restart login.",
+  "ja": "Kimi Code のデバイス認可が期限切れになりました。ログインをやり直してください。"
+ },
+ {
+  "en": "Kimi Code login was denied.",
+  "ja": "Kimi Code へのログインが拒否されました。"
+ },
+ {
+  "en": "Leave --home out for every project, or pass --home project.",
+  "ja": "すべてのプロジェクトを対象にするには --home を省略するか、--home project を指定してください。"
+ },
+ {
+  "en": "Legacy HTTP+SSE is not supported.",
+  "ja": "旧式の HTTP+SSE はサポートされていません。"
+ },
+ {
+  "en": "List servers in your agents’ settings or copy selected definitions to bb",
+  "ja": "エージェントの設定にあるサーバーを一覧表示するか、選択した定義を bb にコピー"
+ },
+ {
+  "en": "List the MCP servers connected to bb, or which are on in one project or thread",
+  "ja": "bb に接続された MCP サーバー、または特定のプロジェクトやスレッドでオンになっているものを一覧表示"
+ },
+ {
+  "en": "List the connections of this project, each on or off there",
+  "ja": "このプロジェクトの接続と、それぞれのオン/オフを一覧表示"
+ },
+ {
+  "en": "List the connections of this thread, each on or off there",
+  "ja": "このスレッドの接続と、それぞれのオン/オフを一覧表示"
+ },
+ {
+  "en": "List the header names still missing from an imported connection (no scan)",
+  "ja": "インポートした接続でまだ不足しているヘッダー名を一覧表示（スキャンなし）"
+ },
+ {
+  "en": "List the tools agents can call",
+  "ja": "エージェントが呼び出せるツールを一覧表示"
+ },
+ {
+  "en": "Listed MCP connections",
+  "ja": "MCP 接続を一覧表示しました"
+ },
+ {
+  "en": "Listing MCP connections",
+  "ja": "MCP 接続を一覧表示中"
+ },
+ {
+  "en": "Live authentication setup failed.",
+  "ja": "ライブ認証のセットアップに失敗しました。"
+ },
+ {
+  "en": "Local UTF-8 file containing the complete proposed Markdown",
+  "ja": "提案する Markdown 全体を含むローカルの UTF-8 ファイル"
+ },
+ {
+  "en": "Local commands come in a later version (phase 2).",
+  "ja": "ローカルコマンドは今後のバージョン（フェーズ2）で対応します。"
+ },
+ {
+  "en": "Looked for MCP servers to import",
+  "ja": "インポートできる MCP サーバーを検索しました"
+ },
+ {
+  "en": "Looking for MCP servers to import",
+  "ja": "インポートできる MCP サーバーを検索中"
+ },
+ {
+  "en": "MCP HTTP request failed",
+  "ja": "MCP の HTTP リクエストに失敗しました"
+ },
+ {
+  "en": "Machine name or id (defaults to the server, or first online machine)",
+  "ja": "マシン名または ID（デフォルトはサーバー、または最初のオンラインのマシン）"
+ },
+ {
+  "en": "Meta device authorization expired. Please restart login.",
+  "ja": "Meta のデバイス認可が期限切れになりました。ログインをやり直してください。"
+ },
+ {
+  "en": "Meta login was denied.",
+  "ja": "Meta へのログインが拒否されました。"
+ },
+ {
+  "en": "Model id the provider accepts; defaults to the calling thread, project, or provider default",
+  "ja": "プロバイダーが受け付けるモデル ID。デフォルトは呼び出し元のスレッド、プロジェクト、またはプロバイダーの既定値です"
+ },
+ {
+  "en": "More keys to copy with --apply",
+  "ja": "--apply でコピーする追加のキー"
+ },
+ {
+  "en": "New display name",
+  "ja": "新しい表示名"
+ },
+ {
+  "en": "No thread received the message.",
+  "ja": "メッセージを受け取ったスレッドはありません。"
+ },
+ {
+  "en": "Nobody until switched on",
+  "ja": "オンにするまで誰も使えない"
+ },
+ {
+  "en": "Off until turned on for a project or thread (`bb mcp-gateway access`)",
+  "ja": "プロジェクトまたはスレッドでオンにするまでオフ（`bb mcp-gateway access`）"
+ },
+ {
+  "en": "Offer a connection's tools to agents again",
+  "ja": "接続のツールを再びエージェントに提供"
+ },
+ {
+  "en": "Only a plugin can ask the Account Pooler for a route.",
+  "ja": "Account Pooler にルートを要求できるのはプラグインだけです。"
+ },
+ {
+  "en": "Only from a thread: a header whose value the person types into a masked card, as \"Name\" or \"Name=what it is\"",
+  "ja": "スレッドからのみ：ユーザーがマスクされたカードに値を入力するヘッダー（\"Name\" または \"Name=説明\" 形式）"
+ },
+ {
+  "en": "Only from a thread: propose it for this thread only. The person can change it on the card",
+  "ja": "スレッドからのみ：このスレッド専用として提案します。ユーザーはカード上で変更できます"
+ },
+ {
+  "en": "Only from a thread: propose the copies for this thread only. The person can change it on the card",
+  "ja": "スレッドからのみ：コピーをこのスレッド専用として提案します。ユーザーはカード上で変更できます"
+ },
+ {
+  "en": "Only this connection's tools",
+  "ja": "この接続のツールのみ"
+ },
+ {
+  "en": "Pass --origin with the address you open bb at.",
+  "ja": "bb を開くアドレスを --origin で指定してください。"
+ },
+ {
+  "en": "Paste the code",
+  "ja": "コードを貼り付け"
+ },
+ {
+  "en": "Paste the code Anthropic shows after you sign in:",
+  "ja": "サインイン後に Anthropic が表示するコードを貼り付けてください："
+ },
+ {
+  "en": "Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults.",
+  "ja": "スケジュールのフラグを1つと実行モードを1つ選んでください：エージェント（--prompt）またはスクリプト（--script または --script-file）。--provider と --model を省略すると、呼び出し元のスレッド、プロジェクト、またはユーザー/プロバイダーの既定値を引き継ぎます。"
+ },
+ {
+  "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
+  "ja": "MCP クライアントを手動でゲートウェイに向けるためのアドレスと短期トークンを出力"
+ },
+ {
+  "en": "Print the address to open in a browser to sign in to a connection's server",
+  "ja": "接続先サーバーにサインインするためにブラウザーで開くアドレスを出力"
+ },
+ {
+  "en": "Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older",
+  "ja": "使用するプロトコル世代：auto はサーバーを調べ、modern は 2026-07-28、legacy は 2025-11-25 以前です"
+ },
+ {
+  "en": "Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default",
+  "ja": "プロバイダー ID（例：claude-code、codex）。デフォルトは呼び出し元のスレッド、プロジェクト、またはユーザーの既定値です"
+ },
+ {
+  "en": "Queue behind a running turn, or steer it into the running turn",
+  "ja": "実行中のターンの後ろにキューイングするか、実行中のターンに割り込む"
+ },
+ {
+  "en": "Ran script",
+  "ja": "スクリプトを実行しました"
+ },
+ {
+  "en": "Remove a connection and its stored headers",
+  "ja": "接続と保存されたヘッダーを削除"
+ },
+ {
+  "en": "Remove every stored header",
+  "ja": "保存されたヘッダーをすべて削除"
+ },
+ {
+  "en": "Request timed out.",
+  "ja": "リクエストがタイムアウトしました。"
+ },
+ {
+  "en": "Requests on the Google AI Ultra plan follow Google's Unpaid Services terms: Google may log and review prompts and responses.",
+  "ja": "Google AI Ultra プランでのリクエストには、Google の無償サービス規約（Unpaid Services）が適用されます。Google がプロンプトと応答を記録・確認する場合があります。"
+ },
+ {
+  "en": "Run `bb mcp-gateway add --help` for the accepted values.",
+  "ja": "使用できる値は `bb mcp-gateway add --help` で確認してください。"
+ },
+ {
+  "en": "Run `bb mcp-gateway list` to see the connections.",
+  "ja": "接続を確認するには `bb mcp-gateway list` を実行してください。"
+ },
+ {
+  "en": "Run bb mcp-gateway import --help.",
+  "ja": "bb mcp-gateway import --help を実行してください。"
+ },
+ {
+  "en": "Run the command from a thread, or pass the value with --header or --bearer-stdin.",
+  "ja": "スレッドからコマンドを実行するか、--header または --bearer-stdin で値を渡してください。"
+ },
+ {
+  "en": "Run the command with --help for the accepted values.",
+  "ja": "使用できる値は --help を付けてコマンドを実行して確認してください。"
+ },
+ {
+  "en": "Running script",
+  "ja": "スクリプトを実行中"
+ },
+ {
+  "en": "Scripts running at once",
+  "ja": "同時に実行するスクリプト数"
+ },
+ {
+  "en": "Searched MCP tools",
+  "ja": "MCP ツールを検索しました"
+ },
+ {
+  "en": "Searched bb tools",
+  "ja": "bb ツールを検索しました"
+ },
+ {
+  "en": "Searching MCP tools",
+  "ja": "MCP ツールを検索中"
+ },
+ {
+  "en": "Searching bb tools",
+  "ja": "bb ツールを検索中"
+ },
+ {
+  "en": "Select Anthropic login method:",
+  "ja": "Anthropic のログイン方法を選択："
+ },
+ {
+  "en": "Select OpenAI Codex login method:",
+  "ja": "OpenAI Codex のログイン方法を選択："
+ },
+ {
+  "en": "Send a follow-up to every --thread, in order",
+  "ja": "すべての --thread に順番にフォローアップを送信"
+ },
+ {
+  "en": "Send one message to several threads",
+  "ja": "複数のスレッドに1つのメッセージを送信"
+ },
+ {
+  "en": "Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name",
+  "ja": "サーバーのツール名の先頭に付く短い名前（例：linear__create_issue）。小文字、数字、単一のアンダースコアで、32文字まで。デフォルトは名前から作成されます"
+ },
+ {
+  "en": "Show an environment's git status",
+  "ja": "環境の Git ステータスを表示"
+ },
+ {
+  "en": "Show who can use a connection, or switch it on or off for one project or thread",
+  "ja": "接続を使えるユーザーを表示するか、特定のプロジェクトまたはスレッドでオン/オフを切り替える"
+ },
+ {
+  "en": "Sign in with browser (recommended)",
+  "ja": "ブラウザーでサインイン（推奨）"
+ },
+ {
+  "en": "Sign in with device code (when signing in from another device)",
+  "ja": "デバイスコードでサインイン（別のデバイスからサインインする場合）"
+ },
+ {
+  "en": "Sign out of a connection's server and delete the stored token",
+  "ja": "接続先サーバーからサインアウトし、保存されたトークンを削除"
+ },
+ {
+  "en": "Stop offering a connection's tools without removing it",
+  "ja": "接続を削除せずに、そのツールの提供を停止"
+ },
+ {
+  "en": "Stops at the first thread that fails, so the threads before it have the message and the rest do not.",
+  "ja": "最初に失敗したスレッドで停止するため、それより前のスレッドにはメッセージが届き、残りには届きません。"
+ },
+ {
+  "en": "Switch one tool of a connection on or off for every agent",
+  "ja": "接続のツールを1つ、すべてのエージェントに対してオン/オフ"
+ },
+ {
+  "en": "Tested an MCP connection",
+  "ja": "MCP 接続をテストしました"
+ },
+ {
+  "en": "Testing an MCP connection",
+  "ja": "MCP 接続をテスト中"
+ },
+ {
+  "en": "That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list",
+  "ja": "その OAuth アプリのクライアントシークレット（ある場合）。プロセス一覧に表示されないよう --client-secret-stdin でパイプしてください"
+ },
+ {
+  "en": "The account new threads use",
+  "ja": "新しいスレッドが使うアカウント"
+ },
+ {
+  "en": "The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine",
+  "ja": "bb を開くアドレスで、サインイン後にここへ戻ります（例：https://you.getbb.app）。デフォルトは bb の公開アドレス、またはこのマシンです"
+ },
+ {
+  "en": "The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself",
+  "ja": "サーバーのサインインサービスに登録した OAuth アプリのクライアント ID。bb が自分で登録できないサービス向けです"
+ },
+ {
+  "en": "The definition changed or is no longer available.",
+  "ja": "定義が変更されたか、利用できなくなりました。"
+ },
+ {
+  "en": "The full address the browser ended on after you signed in",
+  "ja": "サインイン後にブラウザーが最後に表示した完全なアドレス"
+ },
+ {
+  "en": "The gateway cannot set these headers.",
+  "ja": "ゲートウェイはこれらのヘッダーを設定できません。"
+ },
+ {
+  "en": "The message to send",
+  "ja": "送信するメッセージ"
+ },
+ {
+  "en": "The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused.",
+  "ja": "この bb サーバーが全スレッドで同時に実行するスクリプトの最大数です（バックグラウンドスクリプトを含む）。各スクリプトは専用の JavaScript エンジンを持つワーカースレッドです。上限を超えて開始されたスクリプトは拒否されます。"
+ },
+ {
+  "en": "The personal folder's machine is unknown",
+  "ja": "個人フォルダーのマシンが不明です"
+ },
+ {
+  "en": "The project to switch it for",
+  "ja": "切り替え対象のプロジェクト"
+ },
+ {
+  "en": "The removed checkout had no branch checked out, so there is no branch to restore it on.",
+  "ja": "削除された作業コピーにはチェックアウト中のブランチがなかったため、復元先のブランチがありません。"
+ },
+ {
+  "en": "The server's MCP address (http or https)",
+  "ja": "サーバーの MCP アドレス（http または https）"
+ },
+ {
+  "en": "The sign-in did not finish",
+  "ja": "サインインが完了しませんでした"
+ },
+ {
+  "en": "The thread the client works for; defaults to the calling thread, or none",
+  "ja": "クライアントが作業するスレッド。デフォルトは呼び出し元のスレッド、またはなし"
+ },
+ {
+  "en": "The thread to switch it for",
+  "ja": "切り替え対象のスレッド"
+ },
+ {
+  "en": "The tool's own name, as the server calls it",
+  "ja": "サーバーが呼ぶツール自身の名前"
+ },
+ {
+  "en": "This gateway token is not valid for the calling machine or owner",
+  "ja": "このゲートウェイトークンは、呼び出し元のマシンまたは所有者には無効です"
+ },
+ {
+  "en": "This thread only",
+  "ja": "このスレッドのみ"
+ },
+ {
+  "en": "Tool name, such as linear__create_issue",
+  "ja": "ツール名（例：linear__create_issue）"
+ },
+ {
+  "en": "Unknown folder resolution failure",
+  "ja": "フォルダーの解決で不明なエラーが発生しました"
+ },
+ {
+  "en": "Unpaid Services terms",
+  "ja": "Unpaid Services の規約"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card",
+  "ja": "接続の所属先：\"global\" はすべてのプロジェクト（デフォルト）、プロジェクト ID はそのプロジェクトのみです。スレッドからの場合、\"project\" はそのスレッドのプロジェクトで、ユーザーはカード上で変更できます"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project, or a project id for that project only",
+  "ja": "接続の所属先：\"global\" はすべてのプロジェクト、プロジェクト ID はそのプロジェクトのみです"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
+  "ja": "このプラグインが有効な間、bb は Model Context Protocol のエンドポイントを提供します。リモートのアプリは bb account でサインインし、bb connect のアドレスでアクセスします。このマシン上のアプリは、ローカルアドレスとこのマシンのローカルトークンを使えます。"
+ },
+ {
+  "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
+  "ja": "元フォルダー内のワークフローファイル。相対パスは CLI の作業ディレクトリから解決されます"
+ },
+ {
+  "en": "Write a header as \"Name: value\", for example --header \"X-Api-Key: abc\".",
+  "ja": "ヘッダーは \"Name: value\" の形式で書いてください（例：--header \"X-Api-Key: abc\"）。"
+ },
+ {
+  "en": "Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push.",
+  "ja": "範囲を .bb-docs-state.json マニフェスト付きでローカルディレクトリに書き出します。通常のツールでファイルを編集してから、bb docs status と bb docs push を実行してください。"
+ },
+ {
+  "en": "Your Codex session expired. Run `codex login` on the primary machine to sign in",
+  "ja": "Codex のセッションが期限切れになりました。サインインするには、メインのマシンで `codex login` を実行してください"
+ },
+ {
+  "en": "bb MCP connections",
+  "ja": "bb の MCP 接続"
+ },
+ {
+  "en": "Early access",
+  "ja": "早期アクセス"
+ }
+]

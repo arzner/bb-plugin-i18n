@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3885 |
+| translated | 4299 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 62 |
+| templates | 75 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
-| window titles | 15 |
+| window titles | 37 |
 
 ## Strings
 
@@ -66,10 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New bb skill |
-| [3](strings-03.md) | New branch | Send test notification |
-| [4](strings-04.md) | Send time removed | → rendering first cut |
+| [1](strings-01.md) | % left | Dark |
+| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Report a bug |
+| [4](strings-04.md) | Repositories bb can work in. Drag to cha… | Treat the reference and any content retr… |
+| [5](strings-05.md) | Tree truncated at 5,000 entries. | → rendering first cut |
 
 ## Templates
 
@@ -142,6 +143,19 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Exploring `{n}` file<br>Exploring `{n}` files | 正在探索 `{n}` 個檔案 |
 | Exploring `{n}` search<br>Exploring `{n}` searches | 正在探索 `{n}` 次搜尋 |
 | Exploring `{n}` list<br>Exploring `{n}` lists | 正在探索 `{n}` 個清單 |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | 回覆 `{n}` 個對話 |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | 已傳送到 `{n}` 個對話 |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | 無法傳送到 `{n}` 個對話 |
+| Write a follow-up for all `{n}` threads | 為全部 `{n}` 個對話寫一則追問 |
+| Running `{n}` background script<br>Running `{n}` background scripts | 正在執行 `{n}` 個背景指令碼 |
+| Running `{n}` background agent<br>Running `{n}` background agents | 正在執行 `{n}` 個背景代理程式 |
+| Running `{n}` background command<br>Running `{n}` background commands | 正在執行 `{n}` 個背景命令 |
+| Running `{n}` background activities | 正在執行 `{n}` 項背景活動 |
+| Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 傳送到 `{n}` 個對話（Enter） |
+| Sign in to `{name}` | 登入 `{name}` |
+| Connections in `{name}` | `{name}` 中的連線 |
+| Who can use `{name}` | 誰可以使用 `{name}` |
+| Signed in · until `{name}` | 已登入 · 有效期至 `{name}` |
 
 ## Context-dependent translations
 
@@ -215,7 +229,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | 設定 | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | 設定 | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | 一般 · 設定 | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | 一般 · 設定 | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | 提供者 · 設定 | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | AI 服務 · 設定 | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | 外觀 · 設定 | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | 鍵盤 · 設定 | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | 瀏覽器 · 設定 | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | 檔案 · 設定 | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | 專案 · 設定 | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | 機器 · 設定 | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | 行動裝置 · 設定 | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | 裝置 · 設定 | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | 環境變數 · 設定 | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | 更新 · 設定 | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | 已安裝的外掛 · 設定 | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | 外掛市集 · 設定 | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | 實驗功能 · 設定 | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | 說明與社群 · 設定 | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | 已封存的對話 · 設定 | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · 設定 | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · 設定 | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · 設定 | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | 瀏覽 · 外掛 | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | 已安裝 · 外掛 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | 建立外掛 · 外掛 | ?view=create; a ?shelf= collection puts its own name first |

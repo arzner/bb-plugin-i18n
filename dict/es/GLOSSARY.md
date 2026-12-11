@@ -107,6 +107,15 @@ end. The dictionary awaits a review by a native speaker.
 | editor | editor | |
 | file | archivo | |
 | app | app | la app, las apps |
+| device (a browser, phone or computer signed in to this bb) | dispositivo | |
+| sign-in (noun; device sign-in) | inicio de sesión; «Dispositivos con sesión iniciada» | |
+| Require sign-in (the switch in Settings → Devices) | Exigir inicio de sesión | |
+| revoke (a signed-in device) | revocar | |
+| MCP connection (an MCP server connected to bb) | conexión MCP | |
+| header (HTTP request header) | encabezado | |
+| script (bb harness, background script) | script; «Script en segundo plano» | |
+| gateway (MCP gateway) | pasarela | |
+| Early access (tag after a plugin name) | Acceso previo | short: the tag shares the settings sidebar row with the plugin name; the full «Acceso anticipado» stays in the plugin name |
 
 ## Permission modes
 
@@ -235,8 +244,11 @@ the name otherwise, in a sentence or a notice.
 | Theme Preview | Vista previa del tema |
 | Workflows | Flujos de trabajo |
 | Worktree | Worktree |
+| Bulk reply | Respuesta masiva |
+| MCP connections | Conexiones MCP |
+| Personal folder (formerly Personal workspace) | Carpeta personal |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: «Modal Sandbox [Experimental]». Third-party plugin names stay as

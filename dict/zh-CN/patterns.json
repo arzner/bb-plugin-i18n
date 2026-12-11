@@ -58,5 +58,18 @@
   { "en": "Explored {n} list|Explored {n} lists", "zh-CN": "已探索 {n} 个列表" },
   { "en": "Exploring {n} file|Exploring {n} files", "zh-CN": "正在探索 {n} 个文件" },
   { "en": "Exploring {n} search|Exploring {n} searches", "zh-CN": "正在探索 {n} 次搜索" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "zh-CN": "正在探索 {n} 个列表" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "zh-CN": "正在探索 {n} 个列表" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "zh-CN": "回复 {n} 个对话" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "zh-CN": "已发送到 {n} 个对话" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "zh-CN": "无法发送到 {n} 个对话" },
+  { "en": "Write a follow-up for all {n} threads", "zh-CN": "为全部 {n} 个对话写一条追问" },
+  { "en": "Running {n} background script|Running {n} background scripts", "zh-CN": "正在运行 {n} 个后台脚本" },
+  { "en": "Running {n} background agent|Running {n} background agents", "zh-CN": "正在运行 {n} 个后台智能体" },
+  { "en": "Running {n} background command|Running {n} background commands", "zh-CN": "正在运行 {n} 条后台命令" },
+  { "en": "Running {n} background activities", "zh-CN": "正在运行 {n} 项后台活动" },
+  { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "zh-CN": "发送到 {n} 个对话（Enter）" },
+  { "en": "Sign in to {name}", "zh-CN": "登录 {name}" },
+  { "en": "Connections in {name}", "zh-CN": "{name} 中的连接" },
+  { "en": "Who can use {name}", "zh-CN": "谁可以使用 {name}" },
+  { "en": "Signed in · until {name}", "zh-CN": "已登录 · 有效期至 {name}" }
 ]
