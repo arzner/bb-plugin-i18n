@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Prompt preview | Превью промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Prompt required | Нужен промпт |  | `src/bb-0.50-plugins.json` |
 | Prompt title | Название промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | promptBoxRef.current?.getTextBeforeCursor(), \[promptBoxRef\], ); const transcribeAfterCompletionTransition = useCallback( async (args: Parameters | *same as English* |  | `src/wave2-12.json` |
@@ -294,7 +293,6 @@
 | Reloading file | Перезагрузка файла | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
 | Reloading usage data | Обновление данных о расходе |  | `src/wave2-10.json` |
 | Reloading… | Перезагрузка… | ToolsView (label) | `src/bb-0.50.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | Запоминать подписи интерфейса, которых ещё нет в словаре текущего языка. Посмотреть их: \`bb i18n missing\`. |  | `core.json` |
 | Remote | *same as English* | plugin-frontend (text) | `src/wave3.json` |
 | Remote access | Удалённый доступ | plugin connect (label) | `core.json` |
 | Remote access and hosted services start once it does. | Удалённый доступ и облачные сервисы запустятся, как только это произойдёт. | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
@@ -1006,5 +1004,7 @@
 | Show the next question without submitting. | Показать следующий вопрос без отправки. | app-command-metadata (text) | `src/wave5.json` |
 | Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
+| Show the reviewer's work | Показать работу ревьюера |  | `core.json` |
+| Show thread info panel | Показать панель информации о треде |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

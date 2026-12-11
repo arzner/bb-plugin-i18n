@@ -488,7 +488,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51.json` |
 | Interactive preview of the bb app | Interaktive Vorschau der bb-App |  | `src/bb-0.50-09.json` |
 | Interface | Oberfläche | SettingsView (title) | `src/bb-0.50-20.json` |
-| Interface Language | Oberflächensprache |  | `core.json` |
 | Interrupt (Control C) | Unterbrechen (Control C) | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | Interrupted fetch: | Abruf unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Interrupted image generation | Bilderzeugung unterbrochen | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -1006,5 +1005,6 @@
 | Muted | Stumm | plugin push-notifications (muted) | `src/bb-0.50-32.json` |
 | My skills | Meine Skills | plugin skills (label, text) | `src/bb-0.50-03.json` |
 | Name | *same as English* | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.50-29.json` |
+| Name cannot be empty. | Der Name darf nicht leer sein. | index, plugin thread-list (text) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

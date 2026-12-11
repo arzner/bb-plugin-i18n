@@ -154,10 +154,12 @@ goes in German quotes: „Wach halten“ deinstallieren.
 
 Third-party plugins, those neither built into bb nor from its `bb-official`
 marketplace, keep their English names where bb shows them as plugins: their
-cards, plugin lists, the settings sidebar and their own pages. The plugin
-does this by itself (README, "Third-party plugin names"), so they need no
-entry. This plugin is one of them: its row below applies only where bb shows
-the name otherwise, in a sentence or a notice.
+cards, plugin lists, the settings sidebar, their own pages, the install
+dialog, the notices about an install or an update and the banner of plugins
+that are not running. The plugin does this by itself (README, "Third-party
+plugin names"), so they need no entry. This plugin is one of them, and its
+own name, "Interface Language", has no entry at all: it stays English
+everywhere, also inside a sentence or a notice of bb's.
 
 | English | German |
 |---|---|
@@ -167,7 +169,6 @@ the name otherwise, in a sentence or a notice.
 | Concurrency limit | Parallelitätslimit |
 | GitHub PR Status | GitHub-PR-Status |
 | GitHub Star | GitHub-Stern |
-| Interface Language (this plugin) | Oberflächensprache |
 | Keep Awake | Wach halten |
 | Memory | Erinnerungen |
 | PDF preview | PDF-Vorschau |

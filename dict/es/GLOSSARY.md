@@ -202,10 +202,12 @@ A sentence uses exactly the name the plugin itself shows.
 
 Third-party plugins, those neither built into bb nor from its `bb-official`
 marketplace, keep their English names where bb shows them as plugins: their
-cards, plugin lists, the settings sidebar and their own pages. The plugin
-does this by itself (README, "Third-party plugin names"), so they need no
-entry. This plugin is one of them: its row below applies only where bb shows
-the name otherwise, in a sentence or a notice.
+cards, plugin lists, the settings sidebar, their own pages, the install
+dialog, the notices about an install or an update and the banner of plugins
+that are not running. The plugin does this by itself (README, "Third-party
+plugin names"), so they need no entry. This plugin is one of them, and its
+own name, "Interface Language", has no entry at all: it stays English
+everywhere, also inside a sentence or a notice of bb's.
 
 | English | Spanish |
 |---|---|
@@ -224,7 +226,6 @@ the name otherwise, in a sentence or a notice.
 | GitHub PR Status | Estado de PR en GitHub |
 | GitHub Star | Estrella de GitHub |
 | Inline visualizations | Visualizaciones integradas |
-| Interface Language (this plugin) | Idioma de la interfaz |
 | Keep Awake | Mantener despierto |
 | Memory | Memoria |
 | PDF preview | Vista previa de PDF |

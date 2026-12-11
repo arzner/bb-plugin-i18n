@@ -224,10 +224,6 @@
   "zh-TW": "收集未翻譯的字串"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "zh-TW": "記住目前語言的字典中尚未收錄的介面文字。執行 `bb i18n missing` 即可檢視。"
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "zh-TW": "bb 介面文字的翻譯。原地切換，無需重新載入視窗。"
  },

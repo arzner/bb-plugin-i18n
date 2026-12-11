@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Record shortcut for Archive thread, current shortcut unassigned | 为“归档对话”录制快捷键，当前未分配 |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close focused chat pane, current shortcut Ctrl + Shift + X | 为“关闭当前聊天窗格”录制快捷键，当前为 Ctrl + Shift + X |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close panel tab, current shortcut Ctrl + W | 为“关闭面板标签页”录制快捷键，当前为 Ctrl + W |  | `src/bb-0.51-04.json` |
 | Record shortcut for Cycle model backward, current shortcut Alt + Shift + M | 为“上一个模型”录制快捷键，当前为 Alt + Shift + M |  | `src/bb-0.51-04.json` |
@@ -92,7 +91,6 @@
 | Reloading file | 正在重新加载文件 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
 | Reloading usage data | 正在重新加载用量数据 |  | `src/bb-0.51-10.json` |
 | Reloading… | 正在重新加载… | ToolsView (label) | `src/bb-0.51-14.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | 记住当前语言的词典中尚未收录的界面文字。运行 \`bb i18n missing\` 查看。 |  | `src/bb-0.51-04.json` |
 | Remote | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Remote access | 远程访问 | plugin connect (label) | `src/bb-0.51-08.json` |
 | Remote access and hosted services start once it does. | 完成后，远程访问和托管服务即会启动。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -1006,5 +1004,7 @@
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
 | Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
+| Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

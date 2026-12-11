@@ -458,7 +458,6 @@
 | Instructions | 指令 | plugin tasks (text, label) | `src/bb-0.51-11.json` |
 | Interactive preview of the bb app | bb 应用的交互式预览 |  | `src/bb-0.51-02.json` |
 | Interface | 界面 | SettingsView (title) | `src/bb-0.51-12.json` |
-| Interface Language | 界面语言 |  | `core.json` |
 | Interrupt (Control C) | 中断（Control C） | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
 | Interrupted fetch: | 获取被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Interrupted image generation | 图片生成被中断 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1006,5 +1005,6 @@
 | NEW divider before final assistant message: | 最终助手消息前的“新”分隔线： |  | `src/bb-0.51-03.json` |
 | New experiments | 新实验 |  | `src/bb-0.51-03.json` |
 | New features, improvements, and fixes in every bb release. | 每个 bb 版本中的新功能、改进和修复。 |  | `src/bb-0.51-03.json` |
+| New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

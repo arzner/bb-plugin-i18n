@@ -224,10 +224,6 @@
   "ko": "번역되지 않은 문자열 수집"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "ko": "현재 언어의 사전에 아직 없는 인터페이스 레이블을 기록합니다. 확인하려면 `bb i18n missing`을 실행하세요."
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "ko": "bb 인터페이스 레이블을 번역합니다. 창을 다시 불러오지 않고 그 자리에서 전환됩니다."
  },

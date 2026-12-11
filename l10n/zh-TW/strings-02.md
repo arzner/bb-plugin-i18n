@@ -789,7 +789,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | 介面 | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interface Language | 介面語言 |  | `core.json` |
 | Interrupt (Control C) | 中斷（Control C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | Interrupted fetch: | 取得被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1006,5 +1005,6 @@
 | Loading usage… | 正在載入用量… |  | `src/bb-0.51-09.json` |
 | Loading vaults… | 正在載入保管庫… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Loading worktrees... | 正在載入工作樹… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | 正在載入… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

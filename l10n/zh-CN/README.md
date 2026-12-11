@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5993 |
+| translated | 5991 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -62,11 +62,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Commit created |
 | [2](strings-02.md) | Commit failed | File Editor, quick palette, and agent pr… |
-| [3](strings-03.md) | File extensions | New features, improvements, and fixes in… |
-| [4](strings-04.md) | New folder | Reconnecting… |
-| [5](strings-05.md) | Record shortcut for Archive thread, curr… | Stopped task |
-| [6](strings-06.md) | Stopped — host daemon restarted | You’re up to date |
-| [7](strings-07.md) | Zoom | 🧠 Extended |
+| [3](strings-03.md) | File extensions | New folder |
+| [4](strings-04.md) | New folder name | Record shortcut for Archive thread, curr… |
+| [5](strings-05.md) | Record shortcut for Close focused chat p… | Stopped — provider turn stopped respondi… |
+| [6](strings-06.md) | Stopping run... | Zoom and pan images in the lightbox, and… |
+| [7](strings-07.md) | Zoom in | 🧠 Extended |
 
 ## Templates
 

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
 | Zoom in | 放大 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | Zoom out | 缩小 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | · attached | · 已关联 | plugin tasks (text) | `src/bb-0.51-11.json` |

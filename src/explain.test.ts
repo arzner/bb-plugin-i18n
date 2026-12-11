@@ -285,7 +285,7 @@ describe.each(REGISTRY)("bb i18n translate and the names of third-party plugins 
     expect(result.translation).toBe(translateValue(DICTIONARIES[locale], key));
     expect(result.pluginName).toEqual({ ids: ["fonts", "fonts-pro"] });
     expect(formatExplanation(result, { active: false, userDictionaryIgnored: false })).toContain(
-      "plugin name: stays English where bb shows it as the name of the plugin fonts, fonts-pro (cards, plugin lists, its pages)\n",
+      "plugin name: stays English where bb shows it as the name of the plugin fonts, fonts-pro (cards, plugin lists, its pages, its install dialog and notices)\n",
     );
   });
 

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 | New folder name | 新文件夹名称 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-12.json` |
 | New folder… | 新建文件夹… | plugin tasks (text) | `src/bb-0.51-11.json` |
 | New issue | 新建 Issue | plugin github (text) | `src/bb-0.51-09.json` |
@@ -1006,5 +1005,6 @@
 | Reconnecting to bb… | 正在重新连接 bb… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Reconnecting to this tab | 正在重新连接此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
 | Reconnecting… | 正在重新连接… | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Record shortcut for Archive thread, current shortcut unassigned | 为“归档对话”录制快捷键，当前未分配 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

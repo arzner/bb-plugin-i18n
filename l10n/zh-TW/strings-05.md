@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tree truncated at 5,000 entries. | 目錄樹已在 5,000 項處截斷。 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Trending agent skills from | 熱門代理程式技能，來自 |  | `src/bb-0.51-07.json` |
 | Triage user reports into fixes without leaving bb. | 不離開 bb 就能將使用者回報分類並修正。 | thread-detail (hook) | `src/bb-0.51-07.json` |
 | Try again | 重試 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +6 (text) | `src/bb-0.51-07.json` |
 | Try again. | 請重試。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |

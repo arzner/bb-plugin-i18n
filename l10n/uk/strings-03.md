@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading... | Завантаження... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | Завантаження… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | Локально | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | Локальні й віддалені гілки для порівняння із середовищем. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -935,7 +934,6 @@
 | Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Оновлення даних про використання |  | `src/bb-0.51-10.json` |
 | Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | Запам’ятовувати підписи інтерфейсу, яких словник поточної мови ще не знає. Виконай \`bb i18n missing\`, щоб їх переглянути. |  | `src/bb-0.51-12.json` |
 | Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1007,5 +1005,7 @@
 | Reply to threads | Відповісти в треди | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
 | Replying to | Відповідь на | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Report a bug | Повідомити про помилку | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
+| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | Репозиторії, у яких може працювати bb. Перетягуй, щоб змінити порядок проєктів на бічній панелі. |  | `src/bb-0.51-05.json` |
+| Repository | Репозиторій | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

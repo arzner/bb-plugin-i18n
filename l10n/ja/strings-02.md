@@ -789,7 +789,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | インターフェース | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interface Language | 表示言語 |  | `core.json` |
 | Interrupt (Control C) | 中断（Ctrl+C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | Interrupted fetch: | 取得が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 画像の生成が中断されました | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1006,5 +1005,6 @@
 | Loading usage… | 使用量を読み込み中… |  | `src/bb-0.51-08.json` |
 | Loading vaults… | 保管庫を読み込み中… | plugin docs (text) | `src/bb-0.51-08.json` |
 | Loading worktrees... | ワークツリーを読み込み中… | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Loading... | 読み込み中… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

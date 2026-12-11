@@ -224,10 +224,6 @@
   "pt-BR": "Coletar strings não traduzidas"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "pt-BR": "Guardar os rótulos da interface que o dicionário do idioma atual ainda não conhece. Execute `bb i18n missing` para vê-los."
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "pt-BR": "Tradução dos rótulos da interface do bb. Troca na hora, sem recarregar a janela."
  },

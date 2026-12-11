@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tree truncated at 5,000 entries. | 트리가 항목 5,000개에서 잘렸습니다. | plugin docs (text) | `src/bb-0.51-10.json` |
-| Trending agent skills from | 인기 에이전트 스킬 출처: |  | `src/bb-0.51-07.json` |
 | Triage user reports into fixes without leaving bb. | bb를 떠나지 않고 사용자 보고를 분류해 수정으로 이어 가세요. | thread-detail (hook) | `src/bb-0.51-07.json` |
 | Try again | 다시 시도 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +6 (text) | `src/bb-0.51-07.json` |
 | Try again. | 다시 시도하세요. | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |

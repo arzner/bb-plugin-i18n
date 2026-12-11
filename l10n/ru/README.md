@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6061 |
+| translated | 6059 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Codex account could not be saved. Start… |
 | [2](strings-02.md) | Codex and Claude Code updates available | Failed to remove folder. |
-| [3](strings-03.md) | Failed to remove project. | Message not found |
-| [4](strings-04.md) | Message queue edge cases: | Prompt mode |
-| [5](strings-05.md) | Prompt preview | Show the pull request's status, Mark rea… |
-| [6](strings-06.md) | Show the reviewer's work | Value |
-| [7](strings-07.md) | value === "light" \|\| value === "dark" \|\|… | 🧠 Extended |
+| [3](strings-03.md) | Failed to remove project. | Message queue edge cases: |
+| [4](strings-04.md) | Message this thread | Prompt preview |
+| [5](strings-05.md) | Prompt required | Show thread info panel |
+| [6](strings-06.md) | Show unhandled provider events | Value copied |
+| [7](strings-07.md) | Variable | 🧠 Extended |
 
 ## Templates
 

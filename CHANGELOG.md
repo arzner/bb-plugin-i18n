@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.3 (bb 0.52.0)
+
+- This plugin's name, "Interface Language", is never translated (#128): no
+  dictionary has an entry for it any more, and the glossaries of all nine
+  languages say so. It already stayed English on its card, in the settings
+  sidebar and on its page; now also in bb's install dialog, the notice
+  after an install and the banner of plugins that are not running.
+- Third-party plugin names stay English in those places too: in the
+  install dialog the name right before the catalog entry's id, in bb's
+  notices about an install or an update the name under one of bb's
+  captions that only ever stand next to a plugin's name ("Plugin
+  installed", "Updating plugin…", …), in a toast and in the notification
+  center, and in the banner of plugins that are not running the name its
+  row's button is labelled with ("View details for …"). Only these places
+  count: the same word elsewhere, also in the next notice or beside the
+  banner, is translated as before.
+- `bb i18n translate` lists the install dialog and notices among the places
+  where a plugin name stays English.
+- Removed the translations of the collect switch's old description, which
+  no screen shows since 0.12.1.
+
 ## 0.12.2 (bb 0.52.0)
 
 - New screenshots of all nine languages, the README image and the social

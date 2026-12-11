@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| value === "light" \|\| value === "dark" \|\| value === "system", ); const themePreferenceAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
-| Value copied | Значение скопировано | plugin git, thread-detail (successMessage) | `src/wave2-07.json` |
 | Variable | Переменная |  | `src/pi-gateways.json` |
 | Variable name already exists. | Переменная с таким именем уже существует. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Vault | Хранилище | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |

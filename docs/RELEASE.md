@@ -39,6 +39,33 @@ git diff --stat dict/source/
 The snapshot diff is the list of strings bb added or removed. Keep removed
 strings in the dictionaries: users on older bb versions still see them.
 
+`PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
+to a plugin's name (the install and update notices, the banner of plugins
+that are not running); a test checks those without a number against the
+snapshot. When it fails, find the new wording in bb's bundle and put it in
+place of the old caption; to keep the old one for older bb versions, give
+it an exception in that test. The snapshot holds no templates, so check the
+banner's "{n} plugins aren’t running" in the bundle by hand (`ToolsView`).
+
+The translator finds a plugin's name in these places by bb's markup
+(`inPluginSlot` in `src/translator.ts`), which no strings diff shows: a
+renamed test id or a new wrapper leaves the snapshot as it was. So at every
+bb update, compare these four components in the new bundle with the markup
+in `src/plugin-name-surfaces.test.ts` and follow a change in both:
+
+- the app toast (`index-*.js`): `data-testid="app-toast-title"` and
+  `"app-toast-description"` in separate branches, and within four levels
+  above the description an element that holds it and exactly one title
+  (three levels in bb 0.52);
+- `NotificationCenterPanel-*.js`: `li[data-testid="notification-row"]`, its
+  body with the title, the description and the time;
+- the install dialog in `ToolsView-*.js`: the row of the entry's icon
+  (`data-catalog-entry-icon-glyph`), its `displayName` and its `entryId`,
+  and the entry's `source` right after that row (`builtin:…` for bb's own);
+- the banner in `ToolsView-*.js`: `section > h2` with the title, each
+  `li > div > p` (name, condition) and the button labelled
+  `View details for <name>`.
+
 For every language:
 
 ```sh

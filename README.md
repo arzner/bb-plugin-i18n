@@ -244,11 +244,12 @@ the installed plugins (`bb.sdk.plugins.list()`) and the marketplace catalog
 (`bb.sdk.plugins.catalog.search()`). No outside service is asked. bb's own
 plugins (built in, or listed in the `bb-official` marketplace) are not
 third-party: their names are translated as the glossaries say. Every other
-plugin is, this one included: "Interface Language" is treated like any other
-community plugin. A name with a trailing tag ("Shadcn UI [Example]") counts
-with and without the tag. Only names that some language would translate are
-sent to the window, and the list applies to every language at once, like a
-runtime `dict/exclude.json`.
+plugin is, this one included: "Interface Language" goes through the same
+rules as any other community plugin, and no dictionary has an entry for it,
+so it stays English everywhere. A name with a trailing tag ("Shadcn UI
+[Example]") counts with and without the tag. Only names that some language
+would translate are sent to the window, and the list applies to every
+language at once, like a runtime `dict/exclude.json`.
 
 **A name stays English only where bb shows it as the name of that plugin.**
 Excluding the names everywhere would be simpler, but plugins are named
@@ -270,9 +271,48 @@ up to eight levels above the label, bb names the plugin outright:
   plugin (the pressed or selected tab of a toolbar or tab list; a pressed
   filter elsewhere is no tab);
 
+or where bb writes the name in a place of its own that says nothing else
+about the plugin, at the very position bb gives it there (bb 0.52), the
+element holding the name and nothing else:
+
+- the install dialog: in a dialog, the row of a catalog entry's icon, its
+  name and its id: the name where the id is the plugin's, and the id too
+  where it reads the same as the name; not for a plugin bundled with bb,
+  whose source under the row reads `builtin:…`;
+- a notice about an install or an update: the description of a toast whose
+  one title is one of bb's captions that stand next to nothing but a
+  plugin's name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`: "Installing
+  plugin…", "Plugin installed", "Plugin updated", …), and the same notice
+  in the notification center: the second of the row's title, description
+  and time, under such a caption;
+- the banner over the plugins that are not running: the first text of a
+  row (name, then condition) whose button is labelled "View details for
+  <name>", under the banner's title ("1 plugin isn’t running", "2 plugins
+  aren’t running");
+
 or, failing that, in the nearest item that also shows the plugin's
-description (16 characters or more), as long as that item does not show the
-name a second time: a heading over a grid of cards is not a card.
+description (16 characters or more): a marketplace card, the heading of the
+plugin's page; as long as that item does not show the name a second time: a
+heading over a grid of cards is not a card.
+
+The install dialog, the notices and the banner name the plugin with no
+link, row id, description or page around it: a notice is a title and the
+bare name, the banner lists names with a fixed condition and a "View
+details" button that is no link. So the rule reads bb's markup of exactly
+these places (the toast's `app-toast-title` and `app-toast-description`,
+the `notification-row`, the dialog role and the catalog entry's icon, the
+button's label), and a caption or an id anywhere else says nothing about a
+name: a notice about one plugin keeps no name English in the notice next to
+it, a label next to the banner or another text of the same notice or row (a
+time, a condition, another dialog's title over a branch named like the id)
+is translated, and two plugins of the same name in the banner both keep
+theirs. Should bb change one of these places, the name there is
+translated until the rule follows; `docs/RELEASE.md` says what to check at
+a release. The captions are bb's English strings; a test checks those
+without a number against the strings of the current bb version, so a
+renamed caption shows up at the next release. The banner's title for
+several plugins ("{n} plugins aren’t running") is a template, which the
+snapshot does not hold; it is checked by hand against bb's bundle.
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
@@ -1148,9 +1188,15 @@ section.
   the title of a catalog category (`/plugins?shelf=…`) stays English.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
-  bb shows it without a link, a description or the plugin's page around it,
-  the name is translated: the row of the install confirmation dialog, the
-  notice after an install and the banner of plugins that are not running.
+  bb shows it without a link, a description or its page, and outside the
+  install dialog, bb's notices about an install or an update and the
+  banner of plugins that are not running, the name is translated. A
+  caption says that a name is a plugin's, not whose: a plugin of bb's own
+  that shares its name with a third-party plugin keeps the English name in
+  those notices and that banner too, and in its install dialog when its
+  catalog entry also has the third-party entry's id, unless it is bundled
+  with bb (`builtin:…`). These three places are read as bb 0.52 builds
+  them.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Erreiche dieses bb privat unter https://\<machine\>.\<tailnet\>.ts.net über Tailscale Serve, mit einem Klick eingerichtet. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51.json` |
 | Reachable on your tailnet | In deinem Tailnet erreichbar | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reaches a different bb server | Führt zu einem anderen bb-Server | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -140,7 +139,6 @@
 | Reloading file | Datei wird neu geladen | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
 | Reloading usage data | Nutzungsdaten werden neu geladen |  | `src/bb-0.50-32.json` |
 | Reloading… | Wird neu geladen… | ToolsView (label) | `src/bb-0.50-25.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | Oberflächentexte merken, die das Wörterbuch der aktuellen Sprache noch nicht kennt. Mit \`bb i18n missing\` werden sie angezeigt. |  | `src/bb-0.50-12.json` |
 | Remote | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51.json` |
 | Remote access | Fernzugriff | plugin connect (label) | `src/bb-0.50-35.json` |
 | Remote access and hosted services start once it does. | Fernzugriff und gehostete Dienste starten, sobald das passiert. | plugin bb-account (text) | `src/bb-0.50-28.json` |
@@ -1006,5 +1004,7 @@
 | Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
 | Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
 | Start thread | Thread starten | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | bb verwenden | OnboardingFirstRun (primaryLabel) | `src/bb-0.50-04.json` |
+| Start voice input | Spracheingabe starten | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

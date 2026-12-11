@@ -789,7 +789,6 @@
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | 인터페이스 | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interface Language | 인터페이스 언어 |  | `core.json` |
 | Interrupt (Control C) | 중단(Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | Interrupted fetch: | 가져오기 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 이미지 생성 중단됨 | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1006,5 +1005,6 @@
 | Loading usage… | 사용량 불러오는 중… |  | `src/bb-0.51-09.json` |
 | Loading vaults… | 보관소 불러오는 중… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Loading worktrees... | 워크트리 불러오는 중… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | 불러오는 중… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -224,10 +224,6 @@
   "es": "Recoger cadenas sin traducir"
  },
  {
-  "en": "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
-  "es": "Recuerda las etiquetas de la interfaz que el diccionario del idioma actual aún no conoce. Ejecuta `bb i18n missing` para verlas."
- },
- {
   "en": "Translation of bb's interface labels. Switches in place, without reloading the window.",
   "es": "Traducción de las etiquetas de la interfaz de bb. Cambia en el sitio, sin recargar la ventana."
  },

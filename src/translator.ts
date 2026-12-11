@@ -22,6 +22,7 @@ import {
   installPlaceholderStyle,
 } from "./placeholder-style.js";
 import {
+  isPluginCaption,
   MAX_DESCRIPTION_LENGTH,
   pluginIdOfHref,
   pluginIdOfPath,
@@ -190,6 +191,26 @@ const SETTINGS_SECTION = "section[data-settings-anchor]";
 const PLUGIN_ITEM_DEPTH = 8;
 /** At most this many texts are read around one plugin name, nearest first. */
 const PLUGIN_ITEM_TEXTS = 500;
+/**
+ * bb 0.52's places that show a plugin's name with nothing around it that
+ * says whose it is but a caption of bb's (`PLUGIN_CAPTIONS`) or the
+ * plugin's id: a toast's title and description, a row of the notification
+ * center, a dialog and a catalog entry's icon (the install dialog), the
+ * button of a row of the banner of plugins that are not running
+ * (`VIEW_DETAILS_FOR` and the name).
+ */
+const TOAST_TITLE = '[data-testid="app-toast-title"]';
+const TOAST_DESCRIPTION = '[data-testid="app-toast-description"]';
+const NOTIFICATION_ROW = '[data-testid="notification-row"]';
+const DIALOG = '[role="dialog"],[role="alertdialog"]';
+const ENTRY_ICON = "[data-catalog-entry-icon-glyph]";
+/** The source of a plugin bundled with bb, as its install dialog shows it. */
+const BUILTIN_SOURCE = "builtin:";
+const VIEW_DETAILS_FOR = "View details for ";
+/** A toast's title is three levels above its description; one more allows for a wrapper bb may add. */
+const TOAST_TITLE_DEPTH = 4;
+/** Longer than a plugin's name or a caption: the element holds more than that. */
+const SLOT_TEXT_LENGTH = 200;
 
 /**
  * The HTML `translate` attribute (https://html.spec.whatwg.org/#attr-translate):
@@ -843,7 +864,12 @@ export class Translator {
    *   the current page (`aria-current="page"`, the breadcrumb) or the
    *   pressed or selected tab of a toolbar (the right panel's tab).
    *
-   * Without one, nearest first, it looks for the plugin's description as a
+   * A text label is also the plugin's name where bb writes one with nothing
+   * around it that says whose it is (`inPluginSlot`): its install dialog,
+   * its notices about an install or an update, the banner of plugins that
+   * are not running.
+   *
+   * Otherwise, nearest first, it looks for the plugin's description as a
    * text of its own, read as bb's English, in the smallest element around
    * the label that has one: the plugin's card or header. That element must
    * not read the name a second time, or it holds more than one item (a
@@ -863,6 +889,7 @@ export class Translator {
       chain.push(current);
     }
     if (chain.some((current) => this.namesPlugin(current, plugin))) return true;
+    if (self !== element && this.inPluginSlot(key, element, plugin)) return true;
     if (plugin.descriptions.size === 0) return false;
 
     let budget = PLUGIN_ITEM_TEXTS;
@@ -901,6 +928,84 @@ export class Translator {
     const path = element.ownerDocument.defaultView?.location.pathname;
     const here = path === undefined ? null : pluginIdOfPath(path);
     return here !== null && plugin.ids.has(here);
+  }
+
+  /**
+   * Whether `element`, which reads `key` and nothing else, is where bb 0.52
+   * writes a plugin's name with nothing around it that says whose it is but
+   * a caption of bb's (`PLUGIN_CAPTIONS`) or the plugin's id. Each place is
+   * matched by its position as bb builds it:
+   *
+   * - the app toast: its description, under its one title, a caption (a
+   *   notice about an install or an update);
+   * - NotificationCenterPanel: the second of the three texts of a row (title,
+   *   description, time), under a caption;
+   * - ToolsView's install dialog: in a dialog, the row of a catalog entry's
+   *   icon, its name and its id, the name where the id is the plugin's, or
+   *   the id itself where it reads the same as the name, unless the source
+   *   under the row is bb's own (`builtin:…`);
+   * - ToolsView's banner of plugins that are not running: the first text of
+   *   a row's details (name, condition), where the row's button is labelled
+   *   "View details for <name>" and the banner's heading is a caption.
+   *
+   * Everything is read as bb's English. Should bb change one of these
+   * places, the name there is translated until the place is matched anew.
+   * Nothing else counts: a caption or an id elsewhere on the page, or in
+   * another text of the same notice, row or banner, says nothing about it.
+   */
+  private inPluginSlot(key: string, element: Element, plugin: PluginIdentity): boolean {
+    const parent = element.parentElement;
+    if (parent === null || this.englishTextOf(element) !== key) return false;
+
+    if (element.matches(TOAST_DESCRIPTION)) {
+      let current: Element | null = parent;
+      for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
+        const titles = current.querySelectorAll(TOAST_TITLE);
+        if (titles.length > 0) return titles.length === 1 && isPluginCaption(this.englishTextOf(titles[0]!));
+        current = current.parentElement;
+      }
+      return false;
+    }
+
+    const texts = parent.children;
+    if (parent.parentElement?.matches(NOTIFICATION_ROW) === true) {
+      return texts.length === 3 && texts[1] === element && isPluginCaption(this.englishTextOf(texts[0]!));
+    }
+
+    if (texts.length === 3 && texts[0]!.matches(ENTRY_ICON) && parent.closest(DIALOG) !== null) {
+      // The entry's source under the row: one bundled with bb is bb's own
+      // plugin, whatever third-party entry shares its id.
+      const source = parent.nextElementSibling;
+      if (source !== null && this.englishTextOf(source).startsWith(BUILTIN_SOURCE)) return false;
+      const [, name, id] = texts;
+      if (element === name) return plugin.ids.has(this.englishTextOf(id!));
+      return element === id && plugin.ids.has(key) && this.englishTextOf(name!) === key;
+    }
+
+    const item = parent.parentElement;
+    if (item?.localName !== "li" || texts[0] !== element || element.closest("button") !== null) return false;
+    const label = `${VIEW_DETAILS_FOR}${key}`;
+    const named = [...item.querySelectorAll("button")].some(
+      (button) =>
+        !parent.contains(button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
+    );
+    if (!named) return false;
+    const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
+    return heading != null && isPluginCaption(this.englishTextOf(heading));
+  }
+
+  /**
+   * The text of `element` as bb wrote it, normalized: our translations
+   * inside read as their originals. Empty for text longer than a name.
+   */
+  private englishTextOf(element: Element): string {
+    let text = "";
+    const walker = bbTextWalker(element);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      text += this.englishOf(current as Text);
+      if (text.length > SLOT_TEXT_LENGTH) return "";
+    }
+    return normalizeKey(text);
   }
 
   /**

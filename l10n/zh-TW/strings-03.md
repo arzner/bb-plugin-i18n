@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading... | 正在載入… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | 正在載入… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | 本機 | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | 可與環境進行比較的本機和遠端分支。 | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -935,7 +934,6 @@
 | Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 正在重新載入用量資料 |  | `src/bb-0.51-10.json` |
 | Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remember interface labels that the dictionary of the current language does not know yet. Run \`bb i18n missing\` to see them. | 記住目前語言的字典中尚未收錄的介面文字。執行 \`bb i18n missing\` 即可檢視。 |  | `src/bb-0.51-12.json` |
 | Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1007,5 +1005,7 @@
 | Reply to threads | 回覆對話 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
 | Replying to | 回覆 | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Report a bug | 回報錯誤 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
+| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb 可以工作的存放庫。拖曳可變更專案在側邊欄中的順序。 |  | `src/bb-0.51-05.json` |
+| Repository | 存放庫 | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

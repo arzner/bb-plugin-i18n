@@ -293,7 +293,7 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   if (explanation.pluginName !== undefined) {
     const ids = explanation.pluginName.ids.join(", ");
     lines.push(
-      `plugin name: stays English where bb shows it as the name of the plugin ${ids} (cards, plugin lists, its pages)`,
+      `plugin name: stays English where bb shows it as the name of the plugin ${ids} (cards, plugin lists, its pages, its install dialog and notices)`,
     );
   }
   if (options.userDictionaryIgnored) {
