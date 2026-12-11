@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -45,14 +45,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5530 |
+| translated | 5932 |
 | kept in English on purpose | 25 |
-| same as English | 126 |
+| same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 57 |
+| templates | 65 |
 | sentences translated as one unit | 36 |
-| window titles | 12 |
+| window titles | 34 |
 
 ## Strings
 
@@ -60,12 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Confirm cleanup |
-| [2](strings-02.md) | Confirm delete | Folder path |
-| [3](strings-03.md) | Folder worktrees | No reviewers |
-| [4](strings-04.md) | No runs yet. | Reset shortcut for Quick open file |
-| [5](strings-05.md) | Reset shortcut for Reload page | This environment has been archived. |
-| [6](strings-06.md) | This environment is being archived. | 🧠 Extended |
+| [1](strings-01.md) | % left | Command finished without reporting succe… |
+| [2](strings-02.md) | Command Line | Faster large threads and a long list of… |
+| [3](strings-03.md) | Faster loading, lighter live updates, an… | Name |
+| [4](strings-04.md) | Name cannot be empty. | Re-enter |
+| [5](strings-05.md) | Re-pair | Start side chat |
+| [6](strings-06.md) | Start terminal | Worktree Setup |
+| [7](strings-07.md) | Worktree Setup settings | 🧠 Extended |
 
 ## Templates
 
@@ -135,6 +136,14 @@ examples of the numbers it is used for.
 | Exploring `{n}` file<br>Exploring `{n}` files | **1:** Wird erkundet: `{n}` Datei<br>**0, 2, 3:** Wird erkundet: `{n}` Dateien |
 | Exploring `{n}` search<br>Exploring `{n}` searches | **1:** Wird erkundet: `{n}` Suche<br>**0, 2, 3:** Wird erkundet: `{n}` Suchen |
 | Exploring `{n}` list<br>Exploring `{n}` lists | **1:** Wird erkundet: `{n}` Liste<br>**0, 2, 3:** Wird erkundet: `{n}` Listen |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | **1:** `{n}` Thread antworten<br>**0, 2, 3:** `{n}` Threads antworten |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | **1:** An `{n}` Thread gesendet<br>**0, 2, 3:** An `{n}` Threads gesendet |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | **1:** Senden an `{n}` Thread fehlgeschlagen<br>**0, 2, 3:** Senden an `{n}` Threads fehlgeschlagen |
+| Write a follow-up for all `{n}` threads | Nachfrage an alle `{n}` Threads schreiben |
+| Running `{n}` background script<br>Running `{n}` background scripts | **1:** `{n}` Hintergrundskript läuft<br>**0, 2, 3:** `{n}` Hintergrundskripte laufen |
+| Running `{n}` background agent<br>Running `{n}` background agents | **1:** `{n}` Hintergrund-Agent läuft<br>**0, 2, 3:** `{n}` Hintergrund-Agents laufen |
+| Running `{n}` background command<br>Running `{n}` background commands | **1:** `{n}` Hintergrundbefehl läuft<br>**0, 2, 3:** `{n}` Hintergrundbefehle laufen |
+| Running `{n}` background activities | `{n}` Hintergrundaktivitäten laufen |
 
 ## Sentences translated as one unit
 
@@ -196,7 +205,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | Einstellungen | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | Einstellungen | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | Allgemein · Einstellungen | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | Allgemein · Einstellungen | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | Anbieter · Einstellungen | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | KI-Dienste · Einstellungen | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | Darstellung · Einstellungen | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | Tastatur · Einstellungen | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | Browser · Einstellungen | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | Dateien · Einstellungen | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | Projekte · Einstellungen | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | Rechner · Einstellungen | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | Mobil · Einstellungen | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | Geräte · Einstellungen | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | Umgebungsvariablen · Einstellungen | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | Updates · Einstellungen | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | Installierte Plugins · Einstellungen | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | Plugin-Marktplätze · Einstellungen | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | Experimente · Einstellungen | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | Hilfe \& Community · Einstellungen | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | Archivierte Threads · Einstellungen | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Einstellungen | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Einstellungen | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Einstellungen | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | Durchsuchen · Plugins | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Installiert · Plugins | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Plugin erstellen · Plugins | ?view=create; a ?shelf= collection puts its own name first |

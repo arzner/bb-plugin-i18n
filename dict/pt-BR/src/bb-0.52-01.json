@@ -1,0 +1,834 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "pt-BR": "Um código de uso único, válido por 10 minutos."
+ },
+ {
+  "en": "About environment variables",
+  "pt-BR": "Sobre variáveis de ambiente"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "pt-BR": "Sobre marketplaces de plugins"
+ },
+ {
+  "en": "Agent chooses",
+  "pt-BR": "O agente escolhe"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "pt-BR": "Um agente que roda dentro do servidor do bb e alcança suas máquinas pelas ferramentas dele, então uma conversa não precisa de projeto nem de máquina para começar. Adiciona o bb harness ao seletor de modelos; entre em um provedor de modelos em Ajustes → Plugins → bb harness. Enquanto estiver desativado, as conversas do bb harness podem ser lidas, mas não continuadas."
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "pt-BR": "Aplica edições dentro das pastas da conversa automaticamente. Para qualquer coisa além delas, pergunta a você antes."
+ },
+ {
+  "en": "Available through TestFlight.",
+  "pt-BR": "Disponível pelo TestFlight."
+ },
+ {
+  "en": "Background script",
+  "pt-BR": "Script em segundo plano"
+ },
+ {
+  "en": "Background scripts",
+  "pt-BR": "Scripts em segundo plano"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "pt-BR": "Traz as sessões conectadas deles para o navegador do bb, para que prévias e abas de agentes abram já com login."
+ },
+ {
+  "en": "Browsers on this machine",
+  "pt-BR": "Navegadores nesta máquina"
+ },
+ {
+  "en": "Change",
+  "pt-BR": "Alterar"
+ },
+ {
+  "en": "Change clone destination",
+  "pt-BR": "Alterar destino do clone"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "pt-BR": "Escolher outro app para abrir a pasta"
+ },
+ {
+  "en": "Code expired",
+  "pt-BR": "O código expirou"
+ },
+ {
+  "en": "Code expires in",
+  "pt-BR": "O código expira em"
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "pt-BR": "Conecte um servidor MCP ao bb uma vez e as ferramentas dele ficam disponíveis para os agentes. Gerencie as conexões com bb mcp-gateway; valores de cabeçalho, como chaves de API, ficam guardados criptografados neste servidor e nunca são mostrados de novo."
+ },
+ {
+  "en": "Copy pairing code",
+  "pt-BR": "Copiar código de pareamento"
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "pt-BR": "Não foi possível alterar se o bb exige login."
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "pt-BR": "Não foi possível criar um código de pareamento."
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "pt-BR": "Não foi possível alcançar este bb. Tente de novo."
+ },
+ {
+  "en": "Could not revoke that device.",
+  "pt-BR": "Não foi possível revogar esse dispositivo."
+ },
+ {
+  "en": "Could not sign the bb mobile app in with its device key",
+  "pt-BR": "Não foi possível entrar no app do bb para celular com a chave do dispositivo"
+ },
+ {
+  "en": "Default apps",
+  "pt-BR": "Apps padrão"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "pt-BR": "Dispositivos nesta rede entram, mas o tráfego não é criptografado. Adicione-a só em uma rede confiável."
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "pt-BR": "Download direto para celulares Android."
+ },
+ {
+  "en": "Download the latest Android app",
+  "pt-BR": "Baixar o app mais recente para Android"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "pt-BR": "Digite este código na tela de login do outro dispositivo."
+ },
+ {
+  "en": "Environment creation failed",
+  "pt-BR": "Falha ao criar o ambiente"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "pt-BR": "O ambiente ainda não está disponível."
+ },
+ {
+  "en": "Environment is still starting.",
+  "pt-BR": "O ambiente ainda está iniciando."
+ },
+ {
+  "en": "Environment is unavailable.",
+  "pt-BR": "O ambiente está indisponível."
+ },
+ {
+  "en": "Environment no longer exists.",
+  "pt-BR": "O ambiente não existe mais."
+ },
+ {
+  "en": "Environment setup failed",
+  "pt-BR": "Falha na configuração do ambiente"
+ },
+ {
+  "en": "Environment setup failed.",
+  "pt-BR": "Falha na configuração do ambiente."
+ },
+ {
+  "en": "Environment starting",
+  "pt-BR": "Iniciando ambiente"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "pt-BR": "Não foi possível restaurar o ambiente."
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "pt-BR": "Não foi possível repetir o turno."
+ },
+ {
+  "en": "Failed tool:",
+  "pt-BR": "Ferramenta com falha:"
+ },
+ {
+  "en": "Failed turn",
+  "pt-BR": "Turno com falha"
+ },
+ {
+  "en": "Files and terminal",
+  "pt-BR": "Arquivos e terminal"
+ },
+ {
+  "en": "Files and terminals in",
+  "pt-BR": "Arquivos e terminais em"
+ },
+ {
+  "en": "Get a code",
+  "pt-BR": "Obter código"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "pt-BR": "Obtenha um novo código e depois escaneie ou digite no outro dispositivo."
+ },
+ {
+  "en": "Get the latest app",
+  "pt-BR": "Baixar o app mais recente"
+ },
+ {
+  "en": "Git status unavailable",
+  "pt-BR": "Status do Git indisponível"
+ },
+ {
+  "en": "Git status unavailable.",
+  "pt-BR": "Status do Git indisponível."
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "pt-BR": "Variáveis globais ficam disponíveis para processos gerenciados pelo bb em todas as máquinas conectadas. Variáveis do projeto as substituem no trabalho desse projeto."
+ },
+ {
+  "en": "Help",
+  "pt-BR": "Ajuda"
+ },
+ {
+  "en": "Help & community",
+  "pt-BR": "Ajuda e comunidade"
+ },
+ {
+  "en": "How marketplaces work",
+  "pt-BR": "Como funcionam os marketplaces"
+ },
+ {
+  "en": "How variables apply",
+  "pt-BR": "Como as variáveis se aplicam"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "pt-BR": "Visualizações embutidas de arquivos HTML levam junto as imagens, folhas de estilo, scripts e mídias que referenciam, para que carreguem quando você usa o bb pelo bb connect. Uma página com muitos arquivos ou arquivos grandes demora mais para aparecer."
+ },
+ {
+  "en": "Installed by",
+  "pt-BR": "Instalado por"
+ },
+ {
+  "en": "Interrupted tool:",
+  "pt-BR": "Ferramenta interrompida:"
+ },
+ {
+  "en": "Invalid voice recording",
+  "pt-BR": "Gravação de voz inválida"
+ },
+ {
+  "en": "Load more threads",
+  "pt-BR": "Carregar mais conversas"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "pt-BR": "Carrega a lista personalizada de conversas em páginas no desktop e no celular ao usar a ordenação e o agrupamento padrão. Conversas fixadas aparecem sempre."
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "pt-BR": "Menos CPU, inicialização mais rápida e turnos mais estáveis — além de bb harness, conexões MCP, login de dispositivos e resposta em massa"
+ },
+ {
+  "en": "MCP connections",
+  "pt-BR": "Conexões MCP"
+ },
+ {
+  "en": "Machine type",
+  "pt-BR": "Tipo de máquina"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "pt-BR": "As máquinas aprendem todas as rotas em Ajustes → Máquinas (como bb connect, Tailscale, a rede local ou seu próprio endereço) e se conectam pela mais alta da sua ordem que responder. Adiciona Ajustes → Dispositivos, onde você conecta outros navegadores, celulares e computadores e pode exigir login, necessário para a rota de rede local. Desativar isto também desativa Exigir login."
+ },
+ {
+  "en": "Making a code…",
+  "pt-BR": "Criando código…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "pt-BR": "Várias rotas para o servidor e login de dispositivos"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "pt-BR": "Nenhum outro dispositivo conectado."
+ },
+ {
+  "en": "Not delivered",
+  "pt-BR": "Não entregue"
+ },
+ {
+  "en": "Nothing printed yet",
+  "pt-BR": "Nada impresso ainda"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "pt-BR": "Desativado: qualquer pessoa que alcance o bb tem acesso total."
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "pt-BR": "Disponível só no app do bb para desktop."
+ },
+ {
+  "en": "Open Folder",
+  "pt-BR": "Abrir pasta"
+ },
+ {
+  "en": "Open TestFlight",
+  "pt-BR": "Abrir o TestFlight"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "pt-BR": "Abra uma issue no GitHub para relatar um bug ou pedir um recurso."
+ },
+ {
+  "en": "Open folder in…",
+  "pt-BR": "Abrir pasta em…"
+ },
+ {
+  "en": "Open the bb app download",
+  "pt-BR": "Abrir o download do app do bb"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "pt-BR": "Abrir o app do bb no TestFlight"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "pt-BR": "Abre a pasta da conversa no editor ou terminal preferido."
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "pt-BR": "Outros dispositivos entram uma vez com um código de pareamento."
+ },
+ {
+  "en": "QR code to sign another device in",
+  "pt-BR": "QR code para conectar outro dispositivo"
+ },
+ {
+  "en": "Ran tool:",
+  "pt-BR": "Executou ferramenta:"
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "pt-BR": "Reconectando ao bb…"
+ },
+ {
+  "en": "Removed",
+  "pt-BR": "Removido"
+ },
+ {
+  "en": "Reply to several threads",
+  "pt-BR": "Responder a várias conversas"
+ },
+ {
+  "en": "Require sign-in",
+  "pt-BR": "Exigir login"
+ },
+ {
+  "en": "Resend",
+  "pt-BR": "Reenviar"
+ },
+ {
+  "en": "Restore environment",
+  "pt-BR": "Restaurar ambiente"
+ },
+ {
+  "en": "Revoke",
+  "pt-BR": "Revogar"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "pt-BR": "A revogação vale quando o login é exigido."
+ },
+ {
+  "en": "Running background script:",
+  "pt-BR": "Executando script em segundo plano:"
+ },
+ {
+  "en": "Running in background:",
+  "pt-BR": "Em segundo plano:"
+ },
+ {
+  "en": "Said",
+  "pt-BR": "Mensagem"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "pt-BR": "O mesmo sandbox de pastas, com solicitações revisadas automaticamente. Ações de alto risco ainda podem voltar para você."
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "pt-BR": "Escaneie isto no outro dispositivo ou digite o código na tela de login dele."
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "pt-BR": "Buscar nos arquivos da conversa em uma nova aba do painel."
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "pt-BR": "Selecione conversas na barra lateral e escolha Responder a N conversas para enviar uma mesma continuação a todas em uma só caixa de mensagem. Conversas em andamento colocam na fila ou recebem na hora, conforme seu ajuste de continuação."
+ },
+ {
+  "en": "Send a follow-up message",
+  "pt-BR": "Enviar continuação"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "pt-BR": "Define o ícone da máquina e se ela avisa quando fica offline. O bb detecta pelo hardware."
+ },
+ {
+  "en": "Setting up",
+  "pt-BR": "Configurando"
+ },
+ {
+  "en": "Setting up environment...",
+  "pt-BR": "Configurando ambiente..."
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "pt-BR": "Mostrar imagens em visualizações embutidas remotas"
+ },
+ {
+  "en": "Sidebar pagination",
+  "pt-BR": "Paginação da barra lateral"
+ },
+ {
+  "en": "Sign in again from the app",
+  "pt-BR": "Entre de novo pelo app"
+ },
+ {
+  "en": "Sign in another device",
+  "pt-BR": "Conectar outro dispositivo"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "pt-BR": "Conecte outros navegadores, celulares e computadores a este bb."
+ },
+ {
+  "en": "Sign in to this bb",
+  "pt-BR": "Entrar neste bb"
+ },
+ {
+  "en": "Sign-in",
+  "pt-BR": "Login"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "pt-BR": "Falha no login. Tente de novo."
+ },
+ {
+  "en": "Signed-in devices",
+  "pt-BR": "Dispositivos conectados"
+ },
+ {
+  "en": "Signing in…",
+  "pt-BR": "Entrando…"
+ },
+ {
+  "en": "Start thread",
+  "pt-BR": "Iniciar conversa"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "pt-BR": "O TestFlight instala novas versões do app do bb."
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "pt-BR": "Esse código está errado, expirou ou já foi usado. Crie um novo código e tente de novo."
+ },
+ {
+  "en": "The agent never received this message.",
+  "pt-BR": "O agente nunca recebeu esta mensagem."
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "pt-BR": "O agente parou antes de terminar este turno."
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "pt-BR": "Este navegador entrou por HTTPS, então não pode usar esse login neste endereço HTTP simples. Abra o endereço HTTPS ou entre de novo aqui."
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "pt-BR": "Este código funciona uma vez. Revogue um dispositivo abaixo para desconectá-lo."
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "pt-BR": "Este celular não está mais conectado a este bb. Abra Ajustes → Servidores no app e escolha Entrar de novo."
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "pt-BR": "Este login foi feito por HTTPS. Abra o endereço HTTPS ou entre de novo aqui."
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "pt-BR": "Esta versão do app do bb não consegue entrar no bb sozinha."
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "pt-BR": "Códigos errados demais. Aguarde alguns minutos e tente de novo."
+ },
+ {
+  "en": "Turn failed",
+  "pt-BR": "O turno falhou"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "pt-BR": "Ative Exigir login antes de abrir o bb para outros dispositivos pela rota de rede local, pelo Tailscale ou por um proxy. Este computador nunca precisa entrar."
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "pt-BR": "Atualize para continuar usando o bb quando o login for exigido."
+ },
+ {
+  "en": "Update the bb app",
+  "pt-BR": "Atualizar o app do bb"
+ },
+ {
+  "en": "Waiting for",
+  "pt-BR": "Aguardando"
+ },
+ {
+  "en": "Waiting for environment",
+  "pt-BR": "Aguardando o ambiente"
+ },
+ {
+  "en": "Warn when offline",
+  "pt-BR": "Avisar quando offline"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "pt-BR": "Enquanto estiver ativado, apps para celular antigos só se conectam pelo bb connect, e plugins que chamam a API do bb diretamente são recusados até serem atualizados."
+ },
+ {
+  "en": "bb app update",
+  "pt-BR": "Atualização do app do bb"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "pt-BR": "Um ambiente de agente ajustado para o bb, baseado no pi-durable: um agente que roda dentro do servidor do bb, sem máquina própria."
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "pt-BR": "Uma ferramenta desativada fica oculta para todos os agentes."
+ },
+ {
+  "en": "Absolute path on this machine",
+  "pt-BR": "Caminho absoluto nesta máquina"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "pt-BR": "Adicionar uma conexão só para este projeto"
+ },
+ {
+  "en": "Add connection",
+  "pt-BR": "Adicionar conexão"
+ },
+ {
+  "en": "Address withheld",
+  "pt-BR": "Endereço oculto"
+ },
+ {
+  "en": "Advanced",
+  "pt-BR": "Avançado"
+ },
+ {
+  "en": "Agents in these projects:",
+  "pt-BR": "Agentes nestes projetos:"
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "pt-BR": "Os agentes perdem as ferramentas dela na hora. Os cabeçalhos guardados são excluídos."
+ },
+ {
+  "en": "Already connected",
+  "pt-BR": "Já conectado"
+ },
+ {
+  "en": "Available in",
+  "pt-BR": "Disponível em"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "pt-BR": "Explore habilidades de agentes do skills.sh e gerencie as habilidades disponíveis para seus agentes no bb."
+ },
+ {
+  "en": "Bulk reply",
+  "pt-BR": "Resposta em massa"
+ },
+ {
+  "en": "Can't reach",
+  "pt-BR": "Inacessível"
+ },
+ {
+  "en": "Cancel reply",
+  "pt-BR": "Cancelar resposta"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "pt-BR": "Alterações por worktree · uma linha abre a aba Diff nele"
+ },
+ {
+  "en": "Checking the server…",
+  "pt-BR": "Verificando o servidor…"
+ },
+ {
+  "en": "Client ID",
+  "pt-BR": "ID do cliente"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "pt-BR": "Segredo do cliente, se houver"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "pt-BR": "Conecte servidores MCP ao bb uma vez e use-os em qualquer agente."
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "pt-BR": "Conecte um servidor MCP uma vez. Qualquer agente no bb pode usar as ferramentas dele."
+ },
+ {
+  "en": "Connection",
+  "pt-BR": "Conexão"
+ },
+ {
+  "en": "Connections",
+  "pt-BR": "Conexões"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "pt-BR": "Não foi possível verificar quais chaves digitar de novo."
+ },
+ {
+  "en": "Could not list the machines.",
+  "pt-BR": "Não foi possível listar as máquinas."
+ },
+ {
+  "en": "Could not save the keys.",
+  "pt-BR": "Não foi possível salvar as chaves."
+ },
+ {
+  "en": "Could not scan this machine.",
+  "pt-BR": "Não foi possível escanear esta máquina."
+ },
+ {
+  "en": "Default · off",
+  "pt-BR": "Padrão · desativado"
+ },
+ {
+  "en": "Default · on",
+  "pt-BR": "Padrão · ativado"
+ },
+ {
+  "en": "Enter values",
+  "pt-BR": "Digitar valores"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "pt-BR": "Qualquer agente, em qualquer projeto."
+ },
+ {
+  "en": "Finish",
+  "pt-BR": "Concluir"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "pt-BR": "Conclua o login na aba que abriu."
+ },
+ {
+  "en": "Finishing…",
+  "pt-BR": "Concluindo…"
+ },
+ {
+  "en": "Found on",
+  "pt-BR": "Encontrado em"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "pt-BR": "Dá a cada conversa sem projeto a própria pasta pessoal na máquina"
+ },
+ {
+  "en": "Header",
+  "pt-BR": "Cabeçalho"
+ },
+ {
+  "en": "Hide value",
+  "pt-BR": "Ocultar valor"
+ },
+ {
+  "en": "Import failed.",
+  "pt-BR": "Falha na importação."
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "pt-BR": "Importe até 50 de cada vez."
+ },
+ {
+  "en": "Importing…",
+  "pt-BR": "Importando…"
+ },
+ {
+  "en": "Include a project directory",
+  "pt-BR": "Incluir um diretório de projeto"
+ },
+ {
+  "en": "It did not come back to bb",
+  "pt-BR": "Não voltou para o bb"
+ },
+ {
+  "en": "It says:",
+  "pt-BR": "Resposta:"
+ },
+ {
+  "en": "Key to re-enter",
+  "pt-BR": "Chave a digitar de novo"
+ },
+ {
+  "en": "Later version",
+  "pt-BR": "Versão futura"
+ },
+ {
+  "en": "Loading the connections…",
+  "pt-BR": "Carregando as conexões…"
+ },
+ {
+  "en": "Loading the tools…",
+  "pt-BR": "Carregando as ferramentas…"
+ },
+ {
+  "en": "Local command",
+  "pt-BR": "Comando local"
+ },
+ {
+  "en": "Looking for servers…",
+  "pt-BR": "Procurando servidores…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "pt-BR": "Conexões MCP [Acesso antecipado]"
+ },
+ {
+  "en": "MCP in",
+  "pt-BR": "MCP em"
+ },
+ {
+  "en": "Model sign-ins",
+  "pt-BR": "Logins de modelos"
+ },
+ {
+  "en": "Needs a key",
+  "pt-BR": "Precisa de uma chave"
+ },
+ {
+  "en": "Needs sign-in",
+  "pt-BR": "Precisa de login"
+ },
+ {
+  "en": "No connections yet.",
+  "pt-BR": "Nenhuma conexão ainda."
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "pt-BR": "Nenhuma conexão ainda. Adicione um servidor MCP e qualquer agente no bb poderá usar as ferramentas dele."
+ },
+ {
+  "en": "No online machines",
+  "pt-BR": "Nenhuma máquina online"
+ },
+ {
+  "en": "No server definitions found.",
+  "pt-BR": "Nenhuma definição de servidor encontrada."
+ },
+ {
+  "en": "Not tested",
+  "pt-BR": "Não testado"
+ },
+ {
+  "en": "Off until I turn it on",
+  "pt-BR": "Desativado até eu ativar"
+ },
+ {
+  "en": "Off until turned on",
+  "pt-BR": "Desativado até ser ativado"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "pt-BR": "Uma mensagem, enviada a cada conversa como continuação."
+ },
+ {
+  "en": "One project only",
+  "pt-BR": "Só um projeto"
+ },
+ {
+  "en": "Only some projects",
+  "pt-BR": "Só alguns projetos"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "pt-BR": "Abrir a página de login de novo"
+ },
+ {
+  "en": "Opening…",
+  "pt-BR": "Abrindo…"
+ },
+ {
+  "en": "Passing",
+  "pt-BR": "Aprovadas"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "pt-BR": "Cole o endereço em que o navegador parou"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "pt-BR": "Cole a chave; o bb a envia como Bearer"
+ },
+ {
+  "en": "Personal folder",
+  "pt-BR": "Pasta pessoal"
+ },
+ {
+  "en": "Pick them.",
+  "pt-BR": "Escolha-os."
+ },
+ {
+  "en": "Project directory",
+  "pt-BR": "Diretório do projeto"
+ },
+ {
+  "en": "Quota used",
+  "pt-BR": "Cota usada"
+ },
+ {
+  "en": "Re-enter",
+  "pt-BR": "Digitar de novo"
+ },
+ {
+  "en": "Recipients",
+  "pt-BR": "Destinatários"
+ },
+ {
+  "en": "Registry skill",
+  "pt-BR": "Habilidade do registro"
+ },
+ {
+  "en": "Remote server",
+  "pt-BR": "Servidor remoto"
+ },
+ {
+  "en": "Replace",
+  "pt-BR": "Substituir"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "pt-BR": "Responda a várias conversas selecionadas de uma vez pela barra lateral."
+ }
+]

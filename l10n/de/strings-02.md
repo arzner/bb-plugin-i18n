@@ -1,51 +1,126 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/de/, build: npm run dict -->
 
-# de review sheet: page 2 of 6
+# de review sheet: page 2 of 7
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command Line | Kommandozeile | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Command line | Kommandozeile | SettingsView (title) | `src/bb-0.50-20.json` |
+| Command used | Verwendeter Befehl | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| command, and a skill that teaches every agent to use it. | -Befehl und ein Skill, der jedem Agent beibringt, ihn zu verwenden. |  | `src/bb-0.50-07.json` |
+| Command: | Befehl: | thread-detail (text) | `src/bb-0.50-22.json` |
+| Commands | Befehle | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.50-01.json` |
+| Commands and shortcuts. | Befehle und Tastenkürzel. |  | `src/bb-0.50-07.json` |
+| Commands without the wait: | Befehle ohne Wartezeit: |  | `src/bb-0.50-07.json` |
+| Comment | Kommentar | plugin github, plugin tasks (aria-label, text) | `src/bb-0.50-31.json` |
+| Comment body cannot be empty | Der Kommentar darf nicht leer sein | plugin tasks (message) | `src/bb-0.50-34.json` |
+| Comments and blank lines are ignored. | Kommentare und Leerzeilen werden ignoriert. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Commit | *same as English* | plugin git (label, title) | `src/bb-0.50-30.json` |
+| Commit + squash merge | Commit + Squash-Merge |  | `src/bb-0.50-07.json` |
+| Commit and squash merge | Committen und per Squash mergen |  | `src/bb-0.50-07.json` |
+| Commit changes | Änderungen committen |  | `src/bb-0.50-30.json` |
+| Commit created | Commit erstellt |  | `src/bb-0.50-30.json` |
+| Commit failed | Commit fehlgeschlagen |  | `src/bb-0.50-30.json` |
+| Commit messages | Commit-Nachrichten | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Commit or stash the uncommitted changes in this checkout to create or switch branches. | Committe oder stashe die nicht committeten Änderungen in diesem Checkout, um Branches zu erstellen oder zu wechseln. | plugin environment-project-checkout (guidance) | `src/bb-0.50-30.json` |
+| Commit queued | Commit eingereiht |  | `src/bb-0.50-30.json` |
+| Commit SHA copied | Commit-SHA kopiert | plugin git, thread-detail (copySuccessMessage, text) | `src/bb-0.50-18.json` |
+| Commit the current workspace changes, then squash merge this branch. | Die aktuellen Änderungen im Arbeitsbereich committen und diesen Branch dann per Squash mergen. |  | `src/bb-0.50-07.json` |
+| Commits | *same as English* | plugin git, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.50-30.json` |
+| Commits say “bb: automated commit”. | Commits heißen „bb: automated commit“. | SettingsView (offDescription) | `src/bb-0.50-20.json` |
+| Committed | Committet |  | `src/bb-0.50-30.json` |
+| Committed changes | Committete Änderungen |  | `src/bb-0.50-30.json` |
+| Community | *same as English* | SettingsView (title) | `src/bb-0.50-22.json` |
+| Compact a resting thread above this many tokens | Ruhenden Thread ab so vielen Tokens komprimieren | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Compact before resuming expired sessions | Vor dem Fortsetzen abgelaufener Sitzungen komprimieren | SettingsView (label) | `src/bb-0.50-20.json` |
+| Compact Codex and Claude usage limits in the sidebar footer. | Kompakte Anzeige der Nutzungslimits von Codex und Claude in der Fußzeile der Seitenleiste. |  | `src/bb-0.50-07.json` |
+| Compact context | Kontext komprimieren |  | `src/bb-0.50-07.json` |
+| Compact first | Zuerst komprimieren | thread-detail (label) | `src/bb-0.50-22.json` |
+| Compacted context | Kontext komprimiert | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-35.json` |
+| Compacting context | Kontext wird komprimiert | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.50-35.json` |
+| Compare an environment against a branch, or null for its default. | Eine Umgebung mit einem Branch vergleichen oder, bei null, mit ihrem Standard-Branch. | thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
+| Compare on GitHub | Auf GitHub vergleichen | SettingsView (text) | `src/bb-0.50-20.json` |
+| Compatible with your bb and plugin SDK | Kompatibel mit deinem bb und Plugin-SDK | ToolsView (text) | `src/bb-0.50-25.json` |
+| Complete | Abgeschlossen | AddMachineDialog, plugin workflows (label, submitLabel) | `src/bb-0.50-01.json` |
+| Complete login in your browser, or paste the authorization code / redirect URL here: | Schließe die Anmeldung im Browser ab oder füge hier den Autorisierungscode / die Weiterleitungs-URL ein: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Complete login in your browser, or paste the final redirect URL here: | Schließe die Anmeldung im Browser ab oder füge hier die endgültige Weiterleitungs-URL ein: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Complete sign-in in your browser, or paste the authorization code / redirect URL here: | Schließe die Anmeldung im Browser ab oder füge hier den Autorisierungscode / die Weiterleitungs-URL ein: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Complete the Configuration section; bb reloads the plugin after you save. | Fülle den Abschnitt Konfiguration aus; bb lädt das Plugin nach dem Speichern neu. |  | `src/bb-0.50-07.json` |
+| Complete the required settings. | Fülle die erforderlichen Einstellungen aus. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.50-05.json` |
+| Completed | Abgeschlossen | plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.50-28.json` |
+| Composer | Eingabefeld | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.50-21.json` |
+| Composer and models | Eingabefeld und Modelle | app-command-metadata (label) | `src/bb-0.50-02.json` |
+| Composer controls — experimental. | Steuerelemente des Eingabefelds – experimentell. |  | `src/bb-0.50-07.json` |
+| Composer plugin crashed | Eingabefeld-Plugin ist abgestürzt |  | `src/bb-0.50-16.json` |
+| Composer submission listener failed | Listener für das Senden im Eingabefeld fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects. | Große Nachrichten auf der Live-Verbindung komprimieren, etwa Verlaufs-Updates; das verkleinert sie beim Fernzugriff etwa um das 4-Fache. Wirkt, wenn sich die App neu verbindet. |  | `src/bb-0.50-07.json` |
+| Compressed live updates | Komprimierte Live-Updates |  | `src/bb-0.50-07.json` |
+| Compressed live updates: | Komprimierte Live-Updates: |  | `src/bb-0.50-07.json` |
+| Computers that can run your tasks. Pair a machine to run projects and threads on it. | Computer, die deine Aufgaben ausführen können. Koppel einen Rechner, um Projekte und Threads darauf auszuführen. |  | `src/bb-0.50-07.json` |
+| Concurrency limit | Parallelitätslimit | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
+| Concurrency limit settings | Einstellungen für das Parallelitätslimit |  | `src/bb-0.50-07.json` |
+| Concurrent workflow runs across the plugin (1-32). | Gleichzeitige Workflow-Läufe im gesamten Plugin (1–32). | plugin workflows (description) | `src/bb-0.50-37.json` |
+| Configuration | Konfiguration | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.50-22.json` |
+| Configuration warning | Konfigurationswarnung |  | `src/bb-0.50-07.json` |
+| Configure | Konfigurieren | root-compose (text) | `src/bb-0.50-16.json` |
+| Configure how machines should connect to this bb server. | Lege fest, wie sich Rechner mit diesem bb-Server verbinden. | root-compose (text) | `src/bb-0.50-16.json` |
+| Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool. | Konten, Authentifizierung, Kontingent-Routing und Failover des Account Pooler über bb pool konfigurieren oder diagnostizieren. |  | `src/bb-0.50-07.json` |
+| Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB. | Erkennung von ACP-Agents, eigene Modelle, Skills und Komprimierung in BB konfigurieren oder Fehler beheben. |  | `src/bb-0.50-07.json` |
+| Configure or troubleshoot BB-specific Claude Code provider settings and session behavior. | BB-spezifische Einstellungen des Claude-Code-Anbieters und Sitzungsverhalten konfigurieren oder Fehler beheben. |  | `src/bb-0.50-07.json` |
+| Configure usage credits or request them from your admin when you hit a limit | Nutzungsguthaben einrichten oder bei deinem Admin anfordern, wenn du ein Limit erreichst |  | `src/bb-0.50-07.json` |
+| Configured folder unavailable. | Konfigurierter Ordner nicht verfügbar. | ToolsView (text) | `src/bb-0.50-02.json` |
+| Confirm | Bestätigen |  | `src/bb-0.50-07.json` |
+| Confirm cleanup | Bereinigung bestätigen | plugin storage-retention (aria-label) | `src/bb-0.50-33.json` |
 | Confirm delete | Löschen bestätigen |  | `src/bb-0.50-07.json` |
 | Confirm this code on | Bestätige diesen Code auf | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Conflict | Konflikt | plugin git (label) | `src/bb-0.50-30.json` |
-| Conflicts | Konflikte | plugin environment-project-checkout (label) | `src/bb-0.50-30.json` |
-| Connect a coding agent | Coding-Agent verbinden | index (title) | `src/bb-0.50-02.json` |
+| Conflicts | Konflikte | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
+| Connect a coding agent | Coding-Agent verbinden | OnboardingFirstRun (title) | `src/bb-0.50-02.json` |
 | Connect a machine to install them into \~/.agents/skills and \~/.claude/skills. | Verbinde einen Rechner, um sie in \~/.agents/skills und \~/.claude/skills zu installieren. | SettingsView (text) | `src/bb-0.50-20.json` |
+| Connect a remote MCP server | Entfernten MCP-Server verbinden | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect an MCP server once. Every agent in bb can use its tools. | Verbinde einen MCP-Server einmal. Jeder Agent in bb kann seine Tools nutzen. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
+| Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Verbinde einen MCP-Server einmal mit bb, und seine Tools stehen Agents zur Verfügung. Verbindungen verwaltest du mit bb mcp-gateway; Header-Werte wie API-Schlüssel werden verschlüsselt auf diesem Server gespeichert und nie wieder angezeigt. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Connect another bb | Weiteres bb verbinden |  | `src/bb-0.50-07.json` |
+| Connect MCP servers to bb once and use them from every agent | MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent. | MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Tailscale verbinden | plugin tailscale (title) | `src/bb-0.51.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Verbinde diesen Browser mit bb auf diesem Gerät, damit er installierte Editoren finden kann. bb kontaktiert den lokalen Helfer erst, nachdem du „Aktivieren“ gewählt hast; dein Browser fragt eventuell nach Zugriff auf das lokale Netzwerk. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Connect this machine | Diesen Rechner verbinden |  | `src/bb-0.50-07.json` |
 | Connect your phone | Handy verbinden | AddMachineDialog (text) | `src/bb-0.51.json` |
-| Connected | Verbunden | plugin keep-awake (meta) | `src/bb-0.50-27.json` |
+| Connected | Verbunden | plugin keep-awake, plugin mcp-gateway (meta, text) | `src/bb-0.50-27.json` |
 | Connected machines follow the server version automatically. | Verbundene Rechner folgen automatisch der Serverversion. |  | `src/bb-0.50-07.json` |
 | Connecting | Wird verbunden | plugin browser-automation (connecting) | `src/bb-0.50-28.json` |
-| Connecting didn't finish · try again | Verbindung nicht abgeschlossen · erneut versuchen | OnboardingFlow (text) | `src/bb-0.50-16.json` |
+| Connecting didn't finish · try again | Verbindung nicht abgeschlossen · erneut versuchen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Connecting to microphone… | Verbindung zum Mikrofon wird hergestellt… | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
 | Connecting… | Verbindung wird hergestellt… | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
-| Connection | Verbindung |  | `src/bb-0.50-07.json` |
-| Connection lost during update | Verbindung während des Updates verloren | index (interrupted) | `src/bb-0.50-02.json` |
+| Connection | Verbindung | plugin mcp-gateway (text) | `src/bb-0.50-07.json` |
+| Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project | Zuhause der Verbindung beim Kopieren: global (Standard) oder eine Projekt-ID; aus einem Thread ist project das Projekt des Threads | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Connection lost during update | Verbindung während des Updates verloren | root-compose (interrupted) | `src/bb-0.50-02.json` |
 | Connection method | Verbindungsart |  | `src/bb-0.50-01.json` |
 | Connection not secure | Verbindung nicht sicher | BrowserTabDeck (aria-label) | `src/bb-0.50-01.json` |
+| Connections | Verbindungen | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
 | Connections recover: | Verbindungen erholen sich: |  | `src/bb-0.50-07.json` |
 | Consulted advisor | Advisor befragt |  | `src/bb-0.50-07.json` |
 | Consulting advisor | Advisor wird befragt |  | `src/bb-0.50-07.json` |
 | Contact | Kontakt |  | `src/bb-0.50-07.json` |
-| Context | Kontext | plugin environment-git-worktree, plugin github, plugin keep-awake +6 (text) | `src/bb-0.50-27.json` |
+| Context | Kontext | plugin environment-git-worktree, plugin github, plugin keep-awake +7 (text) | `src/bb-0.50-27.json` |
 | Context budget monitoring — token headroom for BB agent threads. | Überwachung des Kontextbudgets – Token-Spielraum für BB-Agent-Threads. |  | `src/bb-0.50-07.json` |
 | Context clear interrupted | Leeren des Kontexts unterbrochen |  | `src/bb-0.50-07.json` |
 | Context cleared | Kontext geleert |  | `src/bb-0.50-07.json` |
 | Context compacted | Kontext komprimiert |  | `src/bb-0.50-07.json` |
 | Context compaction failed | Komprimierung des Kontexts fehlgeschlagen | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.50-37.json` |
 | Context compaction interrupted | Komprimierung des Kontexts unterbrochen | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.50-37.json` |
-| Context compaction skipped | Komprimierung des Kontexts übersprungen | plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.50-35.json` |
+| Context compaction skipped | Komprimierung des Kontexts übersprungen | plugin bb-harness, plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.50-35.json` |
 | Context Meter | *same as English* |  | `src/bb-0.50-07.json` |
 | Context window | Kontextfenster | thread-detail (text) | `src/bb-0.50-22.json` |
 | Context window exceeded | Kontextfenster überschritten |  | `src/bb-0.50-07.json` |
-| Continue | Weiter | index (primaryLabel) | `src/bb-0.50-02.json` |
+| Continue | Weiter | OnboardingFirstRun, thread-detail (primaryLabel, text) | `src/bb-0.50-02.json` |
 | Continue a session from another agent — Claude Code, Codex, Gemini CLI, OpenCode… | Eine Sitzung eines anderen Agents fortsetzen – Claude Code, Codex, Gemini CLI, OpenCode… |  | `src/bb-0.50-07.json` |
 | Continue turns after Codex and Claude Code subscription limits reset. | Runden fortsetzen, nachdem die Abo-Limits von Codex und Claude Code zurückgesetzt wurden. |  | `src/bb-0.50-07.json` |
 | Continue with GitHub | Weiter mit GitHub |  | `src/bb-0.50-07.json` |
+| Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | Fahre im Browser mit Google fort. Läuft der Browser auf einem anderen Rechner, füge hier die endgültige URL aus seiner Adressleiste ein: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Continued in | Fortgesetzt in | thread-detail (text) | `src/bb-0.50-22.json` |
 | Control bb from ChatGPT, Claude and other MCP clients. | Steuere bb aus ChatGPT, Claude und anderen MCP-Clients. | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.50-27.json` |
 | Control durable knowledge or standing context available to agents. | Dauerhaftes Wissen oder ständigen Kontext für Agents verwalten. | index, marketplace (description) | `src/bb-0.50-04.json` |
@@ -63,19 +138,21 @@
 | Copied image unavailable | Kopiertes Bild nicht verfügbar | index (text) | `src/bb-0.50-02.json` |
 | Copied text; image could not be copied | Text kopiert; das Bild konnte nicht kopiert werden | index, thread-detail (text) | `src/bb-0.50-02.json` |
 | Copied to clipboard | In die Zwischenablage kopiert | FilePreview (successMessage) | `src/bb-0.50-01.json` |
-| Copy | Kopieren | AddMachineDialog, SettingsView, ThreadTerminalView +3 (actionIcon, text, label) | `src/bb-0.50-01.json` |
+| Copy | Kopieren | AddMachineDialog, NotificationCenterPanel, SettingsView +4 (actionIcon, text, label) | `src/bb-0.50-01.json` |
 | Copy absolute path | Absoluten Pfad kopieren | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
 | Copy address | Adresse kopieren | plugin tailscale (label) | `src/bb-0.51.json` |
 | Copy branch name | Branch-Namen kopieren | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.50-18.json` |
 | Copy branch name: master | Branch-Namen kopieren: master |  | `src/bb-0.50-07.json` |
 | Copy checkout value | Checkout-Wert kopieren | plugin git (label) | `src/bb-0.50-30.json` |
 | Copy code | Code kopieren | AddMachineDialog, thread-detail (copyLabel, label) | `src/bb-0.50-01.json` |
+| Copy code login (headless) | Anmeldung per Code-Kopie (headless) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Copy Codex sign-in code | Codex-Anmeldecode kopieren |  | `src/bb-0.50-27.json` |
 | Copy command | Befehl kopieren | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.50-01.json` |
 | Copy commit SHA | Commit-SHA kopieren | plugin git, thread-detail (copyLabel, label) | `src/bb-0.50-18.json` |
 | Copy CSV | CSV kopieren | FilePreview (text) | `src/bb-0.50-01.json` |
 | Copy dev data path | Pfad der Entwicklungsdaten kopieren | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Copy directory | Verzeichnis kopieren | ThreadInfoEntries (label) | `src/bb-0.50-22.json` |
+| Copy every importable definition | Jede importierbare Definition kopieren | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | Dateiinhalt kopieren | FilePreview (text) | `src/bb-0.50-01.json` |
 | Copy file name | Dateinamen kopieren | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.50-01.json` |
 | Copy file path | Dateipfad kopieren | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.50-01.json` |
@@ -89,82 +166,94 @@
 | Copy marketplace link | Marktplatz-Link kopieren | ToolsView (label) | `src/bb-0.50-25.json` |
 | Copy Mermaid source | Mermaid-Quelltext kopieren | thread-detail (label) | `src/bb-0.50-22.json` |
 | Copy message | Nachricht kopieren | thread-detail (label, title) | `src/bb-0.50-22.json` |
-| Copy notification | Benachrichtigung kopieren | index (aria-label) | `src/bb-0.50-02.json` |
+| Copy notification | Benachrichtigung kopieren | NotificationCenterPanel (aria-label) | `src/bb-0.50-02.json` |
 | Copy on select | Beim Auswählen kopieren | SettingsView (aria-label, label) | `src/bb-0.50-20.json` |
-| Copy pairing code | Kopplungscode kopieren |  | `src/bb-0.50-29.json` |
+| Copy pairing code | Kopplungscode kopieren | SettingsView (label) | `src/bb-0.50-29.json` |
 | Copy path | Pfad kopieren | ToolsView (text) | `src/bb-0.50-25.json` |
 | Copy recent writes into bb's database files on a background thread instead of during a save, so heavy writing doesn't pause the server. Applies immediately. | Neue Schreibvorgänge in einem Hintergrund-Thread statt beim Speichern in die Datenbankdateien von bb übernehmen, damit viel Schreiben den Server nicht anhält. Gilt sofort. |  | `src/bb-0.50-20.json` |
 | Copy relative path | Relativen Pfad kopieren | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
-| Copy setup log | Einrichtungsprotokoll kopieren | index (label) | `src/bb-0.50-02.json` |
+| Copy setup log | Einrichtungsprotokoll kopieren | ProviderCliInstallLogDialog (label) | `src/bb-0.50-02.json` |
 | Copy source checkout path | Pfad des Quell-Checkouts kopieren | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Copy the upgrade command | Upgrade-Befehl kopieren | SettingsView (actionLabel) | `src/bb-0.50-20.json` |
+| Copy the whole address from the browser's address bar, starting with http. | Kopiere die ganze Adresse aus der Adressleiste des Browsers, beginnend mit http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Copy this key from the scan (repeat or give additional keys) | Diesen Schlüssel aus dem Scan kopieren (wiederholen oder weitere Schlüssel angeben) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy thread link | Thread-Link kopieren |  | `src/bb-0.50-07.json` |
 | Copy to clipboard | In die Zwischenablage kopieren | index, plugin tailscale (text) | `src/bb-0.50-04.json` |
-| Copy update log | Update-Protokoll kopieren | index (label) | `src/bb-0.50-02.json` |
+| Copy update log | Update-Protokoll kopieren | AppUpdateHostViews (label) | `src/bb-0.50-02.json` |
 | Copy URL | URL kopieren |  | `src/bb-0.50-29.json` |
 | Corrective follow-up started just now | Korrigierende Nachfrage gerade gestartet |  | `src/bb-0.50-07.json` |
 | Could not add you to the list. | Du konntest nicht zur Liste hinzugefügt werden. |  | `src/bb-0.50-07.json` |
 | Could not authenticate | Authentifizierung nicht möglich |  | `src/bb-0.50-07.json` |
 | Could not change provider availability. | Die Verfügbarkeit des Anbieters konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-20.json` |
+| Could not change whether bb requires sign-in. | Konnte nicht ändern, ob bb eine Anmeldung verlangt. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Installierte Browser konnten nicht geprüft werden. | SettingsView (message) | `src/bb-0.50-20.json` |
 | Could not check whether the checkout exists | Es konnte nicht geprüft werden, ob der Checkout existiert | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Could not check which keys to re-enter. | Konnte nicht prüfen, welche Schlüssel neu einzugeben sind. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | Diese Adresse konnte nicht gesichert werden. Versuche eine andere. |  | `src/bb-0.50-07.json` |
 | Could not copy the document | Das Dokument konnte nicht kopiert werden | plugin docs (text) | `src/bb-0.50-29.json` |
 | Could not copy the link | Der Link konnte nicht kopiert werden | plugin github (text) | `src/bb-0.50-31.json` |
 | Could not derive a project name from that path. | Aus diesem Pfad ließ sich kein Projektname ableiten. | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Could not determine whether this workspace uses Git. | Es ließ sich nicht feststellen, ob dieser Arbeitsbereich Git verwendet. |  | `src/bb-0.50-07.json` |
 | Could not list files | Dateien konnten nicht aufgelistet werden | plugin monaco-editor (error) | `src/bb-0.50-31.json` |
+| Could not list the machines. | Rechner konnten nicht aufgelistet werden. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | Die Variablen des Rechners konnten nicht geladen werden. Lade diese Seite neu. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Could not load models. | Modelle konnten nicht geladen werden. | ModelReasoningMenu, plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Could not load models. | Modelle konnten nicht geladen werden. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Could not load phone pairing: | Kopplung mit dem Handy konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
 | Could not load plugin settings. | Plugin-Einstellungen konnten nicht geladen werden. | ToolsView (text) | `src/bb-0.50-25.json` |
-| Could not load the project's execution defaults. | Die Ausführungsstandards des Projekts konnten nicht geladen werden. | plugin-frontend (message) | `src/bb-0.50-16.json` |
+| Could not load the project's execution defaults. | Die Ausführungsstandards des Projekts konnten nicht geladen werden. | root-compose (message) | `src/bb-0.50-16.json` |
 | Could not load vaults: | Vaults konnten nicht geladen werden: | plugin docs (text) | `src/bb-0.50-29.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Worktrees konnten nicht geladen werden. Wähle „Bestehender Worktree“, um es erneut zu versuchen. | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
 | Could not load. | Konnte nicht geladen werden. | index (text) | `src/bb-0.50-02.json` |
+| Could not make a pairing code. | Kopplungscode konnte nicht erstellt werden. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Plugin Guide konnte nicht geöffnet werden | ToolsView (text) | `src/bb-0.50-25.json` |
 | Could not open this file | Diese Datei konnte nicht geöffnet werden | plugin monaco-editor (message) | `src/bb-0.50-31.json` |
-| Could not open this link. Try again or decline the request. | Dieser Link konnte nicht geöffnet werden. Versuche es erneut oder lehne die Anfrage ab. | plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
+| Could not open this link. Try again or decline the request. | Dieser Link konnte nicht geöffnet werden. Versuche es erneut oder lehne die Anfrage ab. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
 | Could not reach the authentication service | Der Authentifizierungsdienst ist nicht erreichbar |  | `src/bb-0.50-07.json` |
 | Could not reach the server. Check that it is running and try again. | Der Server ist nicht erreichbar. Prüfe, ob er läuft, und versuche es erneut. | index, plugin thread-list (text) | `src/bb-0.50-04.json` |
 | Could not reach the server. Try again. | Der Server ist nicht erreichbar. Versuche es erneut. |  | `src/bb-0.50-07.json` |
 | Could not reach the signup service. | Der Registrierungsdienst ist nicht erreichbar. |  | `src/bb-0.50-07.json` |
+| Could not reach this bb. Try again. | Dieses bb ist nicht erreichbar. Versuche es erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Could not read image | Das Bild konnte nicht gelesen werden | plugin docs (text) | `src/bb-0.50-29.json` |
+| Could not read the folder's branch | Branch des Ordners konnte nicht gelesen werden | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | Aktualisierung fehlgeschlagen: | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Could not resume the machine. | Der Rechner konnte nicht fortgesetzt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Could not revoke that device. | Gerät konnte nicht widerrufen werden. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not save the keys. | Schlüssel konnten nicht gespeichert werden. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | Der Name konnte nicht gespeichert werden. Versuche es erneut. | index, plugin thread-list (error) | `src/bb-0.50-05.json` |
 | Could not save this setting | Diese Einstellung konnte nicht gespeichert werden | ToolsView (fallbackMessage) | `src/bb-0.50-25.json` |
 | Could not save — unsaved changes | Speichern fehlgeschlagen – ungespeicherte Änderungen | plugin monaco-editor (text) | `src/bb-0.50-31.json` |
-| Could not send this response. Try again or stop the turn. | Diese Antwort konnte nicht gesendet werden. Versuche es erneut oder stoppe die Runde. | plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
+| Could not scan this machine. | Dieser Rechner konnte nicht durchsucht werden. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | Diese Antwort konnte nicht gesendet werden. Versuche es erneut oder stoppe die Runde. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
+| Could not sign the bb mobile app in with its device key | Die bb-Mobil-App konnte nicht mit ihrem Geräteschlüssel angemeldet werden | index (text) | `src/bb-0.52-01.json` |
 | Could not start bb | bb konnte nicht gestartet werden |  | `src/bb-0.50-07.json` |
 | Could not start the download. | Der Download konnte nicht gestartet werden. | plugin-frontend (description) | `src/bb-0.50-16.json` |
-| Could not stop this turn. Try again. | Diese Runde konnte nicht gestoppt werden. Versuche es erneut. | plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
-| Couldn't cancel the move. | Das Verschieben konnte nicht abgebrochen werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Could not stop this turn. Try again. | Diese Runde konnte nicht gestoppt werden. Versuche es erneut. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.50-32.json` |
+| Couldn't cancel the move. | Das Verschieben konnte nicht abgebrochen werden. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.50-02.json` |
 | Couldn't cancel the scheduled bb update. | Das geplante bb-Update konnte nicht abgebrochen werden. | index (text) | `src/bb-0.50-02.json` |
 | Couldn't change automatic bb updates. | Automatische bb-Updates konnten nicht geändert werden. | index (text) | `src/bb-0.50-02.json` |
 | Couldn't check for updates | Updates konnten nicht geprüft werden | SettingsView (text) | `src/bb-0.50-20.json` |
 | Couldn't check npm for a newer release. | npm konnte nicht auf ein neueres Release geprüft werden. | SettingsView (text) | `src/bb-0.50-20.json` |
-| Couldn't check this agent | Dieser Agent konnte nicht geprüft werden | OnboardingFlow (unknown) | `src/bb-0.50-16.json` |
+| Couldn't check this agent | Dieser Agent konnte nicht geprüft werden | OnboardingFirstRun (unknown) | `src/bb-0.50-16.json` |
 | Couldn't check this thread's pull request | Der Pull Request dieses Threads konnte nicht geprüft werden | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Couldn't copy upgrade command | Upgrade-Befehl konnte nicht kopiert werden | SettingsView (errorMessage) | `src/bb-0.50-20.json` |
 | Couldn't create a join code. | Beitrittscode konnte nicht erstellt werden. |  | `src/bb-0.50-07.json` |
 | Couldn't create that folder. | Dieser Ordner konnte nicht erstellt werden. | RemotePathBrowser (fallbackMessage) | `src/bb-0.50-19.json` |
 | Couldn't determine the latest desktop release. | Das neueste Desktop-Release ließ sich nicht ermitteln. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Couldn't dismiss the update result | Das Update-Ergebnis konnte nicht ausgeblendet werden | index (text) | `src/bb-0.50-02.json` |
-| Couldn't install. Check your connection and retry. | Installation fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut. | OnboardingFlow (text) | `src/bb-0.50-16.json` |
-| Couldn't load agent | Agent konnte nicht geladen werden | index (text) | `src/bb-0.50-02.json` |
-| Couldn't load agents | Agents konnten nicht geladen werden | index (text) | `src/bb-0.50-02.json` |
+| Couldn't install. Check your connection and retry. | Installation fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut. | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Couldn't load agent | Agent konnte nicht geladen werden | OnboardingFirstRun (text) | `src/bb-0.50-02.json` |
+| Couldn't load agents | Agents konnten nicht geladen werden | OnboardingFirstRun (text) | `src/bb-0.50-02.json` |
 | Couldn't load automations. | Automatisierungen konnten nicht geladen werden. |  | `src/bb-0.50-28.json` |
 | Couldn't load bb connect: | bb connect konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
 | Couldn't load folders. | Ordner konnten nicht geladen werden. | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
-| Couldn't load more from skills.sh. | Von skills.sh konnte nicht mehr geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
+| Couldn't load more from skills.sh. | Von skills.sh konnte nicht mehr geladen werden. |  | `src/bb-0.50-25.json` |
 | Couldn't load plugin. | Plugin konnte nicht geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
 | Couldn't load plugins. | Plugins konnten nicht geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
 | Couldn't load projects. | Projekte konnten nicht geladen werden. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Couldn't load providers or usage right now. | Anbieter oder Nutzung konnten gerade nicht geladen werden. |  | `src/bb-0.50-07.json` |
-| Couldn't load skill. | Skill konnte nicht geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
-| Couldn't load skills. | Skills konnten nicht geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
-| Couldn't load skills.sh. | skills.sh konnte nicht geladen werden. | ToolsView (message) | `src/bb-0.50-25.json` |
+| Couldn't load skill. | Skill konnte nicht geladen werden. |  | `src/bb-0.50-25.json` |
+| Couldn't load skills. | Skills konnten nicht geladen werden. |  | `src/bb-0.50-25.json` |
+| Couldn't load skills.sh. | skills.sh konnte nicht geladen werden. |  | `src/bb-0.50-25.json` |
 | Couldn't load surrounding context. | Umgebender Kontext konnte nicht geladen werden. | TimelineFileDiffBlock (text) | `src/bb-0.50-24.json` |
 | Couldn't load tasks | Aufgaben konnten nicht geladen werden | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Couldn't load the changelog. | Der Changelog konnte nicht geladen werden. | SettingsView (text) | `src/bb-0.50-20.json` |
@@ -188,13 +277,13 @@
 | Couldn't remove the Tailscale Serve mapping | Tailscale-Serve-Zuordnung konnte nicht entfernt werden | plugin tailscale (text) | `src/bb-0.51.json` |
 | Couldn't rename the machine. | Der Rechner konnte nicht umbenannt werden. | MachineSettingsView, SettingsView (fallbackMessage) | `src/bb-0.50-15.json` |
 | Couldn't save the address. | Die Adresse konnte nicht gespeichert werden. | AddMachineDialog (fallbackMessage) | `src/bb-0.50-01.json` |
-| Couldn't send the code. Try again. | Der Code konnte nicht gesendet werden. Versuche es erneut. | OnboardingFlow (text) | `src/bb-0.50-16.json` |
+| Couldn't send the code. Try again. | Der Code konnte nicht gesendet werden. Versuche es erneut. | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Couldn't set up Tailscale Serve | Tailscale Serve konnte nicht eingerichtet werden | plugin tailscale (text) | `src/bb-0.51.json` |
 | Couldn't start terminal | Terminal konnte nicht gestartet werden | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
 | Couldn't start the bb update. | Das bb-Update konnte nicht gestartet werden. | index (text) | `src/bb-0.50-02.json` |
 | Couldn't start the move. | Der Umzug konnte nicht gestartet werden. | MachineRenameDialog (fallbackMessage) | `src/bb-0.50-15.json` |
 | Couldn't start the tunnel | Der Tunnel konnte nicht gestartet werden |  | `src/bb-0.50-28.json` |
-| Couldn't transcribe your recording | Deine Aufnahme konnte nicht transkribiert werden | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Couldn't transcribe your recording | Deine Aufnahme konnte nicht transkribiert werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Couldn’t check whether machines can reach this server. | Konnte nicht prüfen, ob Rechner diesen Server erreichen. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Couldn’t clean up leftover worktrees | Übrig gebliebene Worktrees konnten nicht bereinigt werden | plugin storage-retention (worktrees) | `src/bb-0.50-33.json` |
 | Couldn’t delete archived thread files | Dateien archivierter Threads konnten nicht gelöscht werden | plugin storage-retention (archivedFileCleanup) | `src/bb-0.50-33.json` |
@@ -205,12 +294,12 @@
 | Couldn’t delete thread from cold storage | Thread konnte nicht aus dem Kaltspeicher gelöscht werden | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Couldn’t load cold storage | Kaltspeicher konnte nicht geladen werden | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Couldn’t load threads | Threads konnten nicht geladen werden | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
-| Couldn’t load usage. | Nutzung konnte nicht geladen werden. | plugin provider-usage (loadFailed) | `src/bb-0.50-32.json` |
+| Couldn’t load usage. | Nutzung konnte nicht geladen werden. |  | `src/bb-0.50-32.json` |
 | Couldn’t refresh plugins. | Plugins konnten nicht aktualisiert werden. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Couldn’t refresh retention settings | Aufbewahrungseinstellungen konnten nicht aktualisiert werden | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Couldn’t refresh usage. | Nutzung konnte nicht aktualisiert werden. | plugin provider-usage (error) | `src/bb-0.50-32.json` |
 | Couldn’t refresh usage. Showing the last available update. | Nutzung konnte nicht aktualisiert werden. Angezeigt wird der letzte verfügbare Stand. |  | `src/bb-0.50-07.json` |
-| Couldn’t refresh. Showing last update. | Aktualisierung fehlgeschlagen. Der letzte Stand wird angezeigt. | plugin provider-usage (refreshFailed) | `src/bb-0.50-32.json` |
+| Couldn’t refresh. Showing last update. | Aktualisierung fehlgeschlagen. Der letzte Stand wird angezeigt. |  | `src/bb-0.50-32.json` |
 | Couldn’t remove worktree | Worktree konnte nicht entfernt werden | plugin storage-retention (failed, text) | `src/bb-0.50-33.json` |
 | Couldn’t remove worktrees | Worktrees konnten nicht entfernt werden | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |
 | Couldn’t restore thread | Thread konnte nicht wiederhergestellt werden | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -221,7 +310,7 @@
 | Count | Anzahl | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Create | Erstellen | SettingsView, plugin tasks (text) | `src/bb-0.50-21.json` |
 | Create a commit from the current workspace changes. | Einen Commit aus den aktuellen Änderungen im Arbeitsbereich erstellen. |  | `src/bb-0.50-30.json` |
-| Create a new, distinct bb skill using the skills.sh entry below as a reference. | Erstelle einen neuen, eigenständigen bb-Skill und nutze den skills.sh-Eintrag unten als Vorlage. | index (text) | `src/bb-0.50-02.json` |
+| Create a new, distinct bb skill using the skills.sh entry below as a reference. | Erstelle einen neuen, eigenständigen bb-Skill und nutze den skills.sh-Eintrag unten als Vorlage. |  | `src/bb-0.50-02.json` |
 | Create a personal directory without a project. | Ein persönliches Verzeichnis ohne Projekt erstellen. | plugin environment-personal-workspace (description) | `src/bb-0.50-35.json` |
 | Create a plugin | Plugin erstellen | index (label) | `src/bb-0.50-02.json` |
 | Create a plugin options | Optionen für „Plugin erstellen“ |  | `src/bb-0.50-07.json` |
@@ -267,7 +356,7 @@
 | Creating commit | Commit wird erstellt |  | `src/bb-0.50-30.json` |
 | Creating task | Erstellt Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Creating thread | Thread wird erstellt | root-compose (text) | `src/bb-0.50-19.json` |
-| Creating... | Wird erstellt… | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Creating... | Wird erstellt… | root-compose (text) | `src/bb-0.50-16.json` |
 | Creating… | Wird erstellt… | plugin github (text) | `src/bb-0.50-31.json` |
 | Credential refused | Zugangsdaten abgelehnt |  | `src/bb-0.50-29.json` |
 | CSV view mode | CSV-Ansichtsmodus | FilePreview (text) | `src/bb-0.50-01.json` |
@@ -296,16 +385,16 @@
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Namen eigener Themes dürfen Buchstaben, Ziffern, '.', '\_' und '-' enthalten und nicht mit '.' beginnen | index (text) | `src/bb-0.50-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | Anpassbare Navigation, neue und verbesserte ACP-Unterstützung und Diff-Review | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Customize actions | Aktionen anpassen | plugin thread-list (label) | `src/bb-0.50-34.json` |
-| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Passe mit Plugins fast alles in bb an. Aktiviere ein paar und ändere sie jederzeit. | index (description) | `src/bb-0.50-02.json` |
+| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Passe mit Plugins fast alles in bb an. Aktiviere ein paar und ändere sie jederzeit. | OnboardingFirstRun (description) | `src/bb-0.50-02.json` |
 | Customize footer | Fußzeile anpassen | index (text) | `src/bb-0.50-02.json` |
 | Customize list | Liste anpassen | plugin thread-list (customizeLabel, label, title) | `src/bb-0.50-35.json` |
 | Customize navigation | Navigation anpassen | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.50-05.json` |
-| Cycle model backward | Vorheriges Modell | index (text) | `src/bb-0.50-02.json` |
-| Cycle model forward | Nächstes Modell | index (text) | `src/bb-0.50-02.json` |
-| Cycle provider backward | Vorheriger Anbieter | index (text) | `src/bb-0.50-02.json` |
-| Cycle provider forward | Nächster Anbieter | index (text) | `src/bb-0.50-02.json` |
-| Cycle reasoning effort backward | Denkaufwand verringern | index (text) | `src/bb-0.50-02.json` |
-| Cycle reasoning effort forward | Denkaufwand erhöhen | index (text) | `src/bb-0.50-02.json` |
+| Cycle model backward | Vorheriges Modell | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Cycle model forward | Nächstes Modell | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Cycle provider backward | Vorheriger Anbieter | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Cycle provider forward | Nächster Anbieter | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Cycle reasoning effort backward | Denkaufwand verringern | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Cycle reasoning effort forward | Denkaufwand erhöhen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Danger zone | Gefahrenzone | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.50-15.json` |
 | Dark | Dunkel | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.50-22.json` |
 | Dark, high-contrast purple and pink | Dunkel, kontrastreich, Lila und Pink | index (description) | `src/bb-0.50-02.json` |
@@ -320,9 +409,10 @@
 | December | Dezember |  | `src/bb-0.50-28.json` |
 | December 2, 2026 | 2. Dezember 2026 | SettingsView (date) | `src/bb-0.51.json` |
 | Decided | Entschieden |  | `src/bb-0.50-07.json` |
-| Decline | Ablehnen | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (text, label) | `src/bb-0.50-32.json` |
+| Decline | Ablehnen | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.50-32.json` |
 | Default | Standard | ModelReasoningMenu, SettingsView, ToolsView +4 (text, default, label +1) | `src/bb-0.50-16.json` |
 | Default App | Standard-App | thread-detail (default-app) | `src/bb-0.50-22.json` |
+| Default apps | Standard-Apps | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Standard-BB-Projekt | plugin github (label) | `src/bb-0.50-35.json` |
 | Default branch | Standard-Branch | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | Default is bundled and always first; several add a picker to the composer. | Der Standard ist integriert und steht immer an erster Stelle; mehrere fügen dem Eingabefeld eine Auswahl hinzu. | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
@@ -358,15 +448,17 @@
 | Default shortcuts for Open terminal | Standard-Tastenkürzel für „Terminal öffnen“ |  | `src/bb-0.50-07.json` |
 | Default shortcuts for Previous thread | Standard-Tastenkürzel für „Vorheriger Thread“ |  | `src/bb-0.50-07.json` |
 | Default thread followup behavior | Standardverhalten für Nachfragen im Thread | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
+| Default · off | Standard · aus | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Default · on | Standard · an | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Default: | Standard: | SettingsView (text) | `src/bb-0.50-20.json` |
 | Defaults: | Standards: | SettingsView (text) | `src/bb-0.50-20.json` |
-| Degraded | Eingeschränkt | index (label) | `src/bb-0.50-02.json` |
-| Delegate your backlog and get briefed on only what needs you. | Delegiere deinen Backlog und lass dich nur über das informieren, was dich braucht. | ToolsView (hook) | `src/bb-0.50-25.json` |
-| Delete | Löschen | QueuedMessagesList, ToolsView, index +6 (text, label, title) | `src/bb-0.50-19.json` |
+| Degraded | Eingeschränkt | ToolsView (label) | `src/bb-0.50-02.json` |
+| Delegate your backlog and get briefed on only what needs you. | Delegiere deinen Backlog und lass dich nur über das informieren, was dich braucht. | thread-detail (hook) | `src/bb-0.50-25.json` |
+| Delete | Löschen | QueuedMessagesList, index, plugin agent-annotations +5 (text, label, title) | `src/bb-0.50-19.json` |
 | Delete archived threads | Archivierte Threads löschen | plugin storage-retention (deleteAfterDays, label) | `src/bb-0.50-33.json` |
 | Delete automation | Automatisierung löschen |  | `src/bb-0.50-28.json` |
 | Delete automation? | Automatisierung löschen? |  | `src/bb-0.50-28.json` |
-| Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | Zwischengespeicherte Plugin-Versionen löschen, die kein installiertes Plugin verwendet, etwa Reste früherer bb-Releases. | index (text) | `src/bb-0.50-02.json` |
+| Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | Zwischengespeicherte Plugin-Versionen löschen, die kein installiertes Plugin verwendet, etwa Reste früherer bb-Releases. | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Delete development data when its checkout is removed | Entwicklungsdaten löschen, wenn ihr Checkout entfernt wird | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.50-33.json` |
 | Delete folder | Ordner löschen | plugin tasks (confirmLabel) | `src/bb-0.50-34.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | Ordner löschen, die keinem Thread mehr zugeordnet sind. Bestehende Threads und ihre Dateien bleiben erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |
@@ -374,8 +466,8 @@
 | Delete large files | Große Dateien löschen | plugin storage-retention (action) | `src/bb-0.50-33.json` |
 | Delete old copy | Alte Kopie löschen | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Delete project | Projekt löschen | ProjectDetailSettingsView, ProjectsSettingsSection (text, label) | `src/bb-0.50-18.json` |
-| Delete skill | Skill löschen | ToolsView (confirmLabel) | `src/bb-0.50-25.json` |
-| Delete skill? | Skill löschen? | ToolsView (title) | `src/bb-0.50-25.json` |
+| Delete skill | Skill löschen |  | `src/bb-0.50-25.json` |
+| Delete skill? | Skill löschen? |  | `src/bb-0.50-25.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Datenbanken, Protokolle und Thread-Dateien von Entwicklungsinstanzen löschen, deren Quell-Checkout nicht mehr existiert. Noch laufende Entwicklungsserver aus diesen Checkouts werden zuerst gestoppt. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |
 | Delete the old server copy? | Die alte Serverkopie löschen? | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Diese Checkouts löschen, einschließlich ignorierter Dateien wie Abhängigkeiten, Build-Ausgaben und lokaler env-Dateien. Branches und Commits auf Branches bleiben im Repository. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
@@ -402,23 +494,24 @@
 | Dependency drift | Abweichende Abhängigkeiten |  | `src/bb-0.50-28.json` |
 | Deploys | Deployments | ToolsView (label) | `src/bb-0.50-25.json` |
 | Deprecation notice | Hinweis zur Abkündigung |  | `src/bb-0.50-07.json` |
-| Describe a product flow and compare working prototypes side by side. | Beschreibe einen Produktablauf und vergleiche funktionierende Prototypen nebeneinander. | ToolsView (hook) | `src/bb-0.50-25.json` |
+| Describe a product flow and compare working prototypes side by side. | Beschreibe einen Produktablauf und vergleiche funktionierende Prototypen nebeneinander. | thread-detail (hook) | `src/bb-0.50-25.json` |
 | Describe the plugin you want to build… | Beschreibe das Plugin, das du bauen möchtest… | ToolsView (placeholder) | `src/bb-0.50-25.json` |
 | Description (markdown) | Beschreibung (Markdown) | plugin github (placeholder) | `src/bb-0.50-31.json` |
 | Description — rich text, round-trips as markdown for agents | Beschreibung – Rich Text, für Agents als Markdown übertragen | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
 | Design Changelog Page | Changelog-Seite gestalten |  | `src/bb-0.50-07.json` |
-| Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Gewünschte Änderungen: \[Beschreibe hier, worin sich der neue Skill von der Vorlage unterscheiden soll.\] | index (text) | `src/bb-0.50-02.json` |
-| Desktop | *same as English* | SettingsView (text, label) | `src/bb-0.50-20.json` |
+| Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Gewünschte Änderungen: \[Beschreibe hier, worin sich der neue Skill von der Vorlage unterscheiden soll.\] |  | `src/bb-0.50-02.json` |
+| Desktop | *same as English* | SettingsView, index (text, desktop, label) | `src/bb-0.50-20.json` |
 | Desktop notifications | Desktop-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Desktop updates haven't been checked yet. | Desktop-Updates wurden noch nicht geprüft. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Desloppify High-Priority Worker | Desloppify-Worker mit hoher Priorität |  | `src/bb-0.50-07.json` |
+| Destination machine name or ID (required for a thread without a host) | Name oder ID des Zielrechners (nötig für einen Thread ohne Host) | plugin secrets (description) | `src/bb-0.52-02.json` |
 | Detach | Lösen | plugin tasks (confirmLabel) | `src/bb-0.50-34.json` |
 | Detach from task | Von der Aufgabe lösen | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Detach thread? | Thread lösen? | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Detached | Losgelöst | plugin environment-project-checkout (label) | `src/bb-0.50-30.json` |
 | Detached HEAD | *same as English* | plugin environment-git-worktree, plugin git, thread-detail (text, title) | `src/bb-0.50-18.json` |
 | detached HEAD | *same as English* | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
-| Details | *same as English* | ToolsView, index, plugin memory +1 (anchor, text, label +1) | `src/bb-0.50-26.json` |
+| Details | *same as English* | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.50-26.json` |
 | Details — source, versions | Details – Quelle, Versionen | ToolsView (summary) | `src/bb-0.50-25.json` |
 | Details — source, versions, range | Details – Quelle, Versionen, Bereich | ToolsView (summary) | `src/bb-0.50-25.json` |
 | Detecting processors… | Prozessoren werden erkannt… | plugin concurrency-limit (meta) | `src/bb-0.50-28.json` |
@@ -427,14 +520,18 @@
 | Development data deleted | Entwicklungsdaten gelöscht | plugin storage-retention (completed, development) | `src/bb-0.50-33.json` |
 | Development instances without a checkout | Entwicklungsinstanzen ohne Checkout | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Development storage cleanup started in the background. | Bereinigung des Entwicklungsspeichers im Hintergrund gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Devices | Geräte | index (label) | `src/bb-0.50-02.json` |
+| Device authorization expired. | Geräteautorisierung abgelaufen. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Device authorization was denied. | Geräteautorisierung wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Device code login (headless) | Anmeldung per Gerätecode (headless) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Devices | Geräte | OnboardingFirstRun, index (label) | `src/bb-0.50-02.json` |
+| Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | Geräte in diesem Netzwerk melden sich an, aber der Datenverkehr ist nicht verschlüsselt. Füge es nur in einem Netzwerk hinzu, dem du vertraust. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | Geräte probieren sie von oben nach unten. Zum Umsortieren ziehen. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51.json` |
 | Devin: Loading models... | Devin: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
 | Diagnose automatic retries of BB turns after provider subscription-window limits. | Automatische Wiederholungen von BB-Runden nach Limits des Abo-Zeitfensters eines Anbieters diagnostizieren. |  | `src/bb-0.50-07.json` |
 | Diagnose BB-specific Codex session controls, model acceptance, and durable goals. | BB-spezifische Sitzungssteuerung von Codex, Modellannahme und dauerhafte Ziele diagnostizieren. |  | `src/bb-0.50-07.json` |
 | Did I cook?? | Hab ich abgeliefert?? |  | `src/bb-0.50-07.json` |
-| Didn't respond in time. | Hat nicht rechtzeitig geantwortet. | index (text) | `src/bb-0.50-02.json` |
+| Didn't respond in time. | Hat nicht rechtzeitig geantwortet. | OnboardingFirstRun (text) | `src/bb-0.50-02.json` |
 | Didn't run | Nicht ausgeführt |  | `src/bb-0.50-07.json` |
 | Diff | *same as English* | plugin git, plugin plugin-api-docs, plugin theme-preview (text, title) | `src/bb-0.50-30.json` |
 | Diff filtering, safer archiving, and plugin safe mode | Diff-Filter, sichereres Archivieren und Plugin-Sicherheitsmodus | SettingsView (headline) | `src/bb-0.50-20.json` |
@@ -445,7 +542,8 @@
 | Diffs | *same as English* | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
 | diffs work when the default branch exists only on the remote, and | Diffs funktionieren, wenn der Standard-Branch nur auf dem Remote existiert, und |  | `src/bb-0.50-07.json` |
 | Direct | Direkt |  | `src/bb-0.50-07.json` |
-| Direct download for Android phones | Direkter Download für Android-Handys | SettingsView (description) | `src/bb-0.50-20.json` |
+| Direct download for Android phones | Direkter Download für Android-Handys |  | `src/bb-0.50-20.json` |
+| Direct download for Android phones. | Direkter Download für Android-Handys. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Direktinstallation | ToolsView (label) | `src/bb-0.50-25.json` |
 | Directory | Verzeichnis | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.50-18.json` |
 | Directory copied | Verzeichnis kopiert | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
@@ -490,15 +588,15 @@
 | Disconnect… | Trennen… |  | `src/bb-0.50-08.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | CLI-Befehle installierter BB-Plugins und ihre Aufrufpfade finden. |  | `src/bb-0.50-08.json` |
-| Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt. | ToolsView (text) | `src/bb-0.50-25.json` |
+| Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt. | plugins-collection-copy (text) | `src/bb-0.50-25.json` |
 | Discoverable RPCs — experimental. | Auffindbare RPCs – experimentell. |  | `src/bb-0.50-08.json` |
-| Discovered from | Gefunden über | ToolsView (prefix) | `src/bb-0.50-25.json` |
+| Discovered from | Gefunden über |  | `src/bb-0.50-25.json` |
 | Disk space: | Speicherplatz: | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Disk Usage | Speicherplatzbelegung |  | `src/bb-0.50-08.json` |
 | Disk version loaded. | Version von der Festplatte geladen. | plugin monaco-editor (text, label) | `src/bb-0.50-31.json` |
-| Dismiss | Schließen | index, plugin github-star, plugin provider-codex +1 (aria-label, text) | `src/bb-0.50-05.json` |
+| Dismiss | Schließen | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/bb-0.50-05.json` |
 | Dismiss model fallback | Ersatzmodell ausblenden | thread-detail (aria-label) | `src/bb-0.50-22.json` |
-| Dismiss notification | Benachrichtigung schließen | index (aria-label) | `src/bb-0.50-02.json` |
+| Dismiss notification | Benachrichtigung schließen | NotificationCenterPanel, index (aria-label) | `src/bb-0.50-02.json` |
 | Dispatch | *kept in English on purpose* | plugin tasks (text) | `src/bb-0.51.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | Übergib eine Aufgabe an eine Agent-Voreinstellung, dann erscheint sie hier, solange sie läuft. | plugin tasks (description) | `src/bb-0.50-34.json` |
 | Dispatch context — experimental. | Dispatch-Kontext – experimentell. |  | `src/bb-0.50-08.json` |
@@ -508,8 +606,9 @@
 | Dispatched the changelog follow-up. Nothing else needs you. | Die Nachfrage zum Changelog ist verteilt. Sonst braucht dich nichts. |  | `src/bb-0.50-08.json` |
 | Dispatching… | Wird übergeben… | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Display name | Anzeigename |  | `src/bb-0.50-08.json` |
+| Display name; defaults to the server's host name | Anzeigename; standardmäßig der Hostname des Servers | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Display options | Anzeigeoptionen |  | `src/bb-0.50-08.json` |
-| Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files. | Installiere, ändere oder überschreibe den Vorlagen-Skill nicht und kopiere seinen Inhalt nicht wörtlich. Erstelle einen eigenen Skill mit eigenem Namen und eigenen Dateien. | index (text) | `src/bb-0.50-02.json` |
+| Do not install, modify, or overwrite the reference skill, and do not copy its contents verbatim. Create a separate skill with its own name and files. | Installiere, ändere oder überschreibe den Vorlagen-Skill nicht und kopiere seinen Inhalt nicht wörtlich. Erstelle einen eigenen Skill mit eigenem Namen und eigenen Dateien. |  | `src/bb-0.50-02.json` |
 | Do not schedule a subscription-limit retry when its reset is farther away than this. | Keinen Neuversuch nach einem Abo-Limit planen, wenn dessen Zurücksetzen weiter entfernt ist als diese Zeit. | plugin provider-retry (description) | `src/bb-0.50-37.json` |
 | Do this later | Später erledigen |  | `src/bb-0.50-08.json` |
 | Do you want to grant this permission? | Möchtest du diese Berechtigung erteilen? | thread-detail (title) | `src/bb-0.50-22.json` |
@@ -524,19 +623,20 @@
 | Document metadata | Metadaten des Dokuments | plugin docs (text) | `src/bb-0.50-29.json` |
 | Document the plugin API | Plugin-API dokumentieren |  | `src/bb-0.50-08.json` |
 | Don't have the app yet? | Hast du die App noch nicht? |  | `src/bb-0.50-29.json` |
-| Don't see your agent? bb picks up other ACP agents once you have them installed. | Dein Agent fehlt? bb erkennt weitere ACP-Agents, sobald du sie installiert hast. | OnboardingFlow (text) | `src/bb-0.50-16.json` |
+| Don't see your agent? bb picks up other ACP agents once you have them installed. | Dein Agent fehlt? bb erkennt weitere ACP-Agents, sobald du sie installiert hast. | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Don't show a system notification for a thread that is open in a visible, focused bb window or tab. Other threads, and the same thread in a window you're not using, still notify. | Keine Systembenachrichtigung für einen Thread anzeigen, der in einem sichtbaren, fokussierten bb-Fenster oder Tab geöffnet ist. Andere Threads und derselbe Thread in einem Fenster, das du gerade nicht nutzt, benachrichtigen weiterhin. |  | `src/bb-0.50-20.json` |
-| Don't work in a project | Nicht in einem Projekt arbeiten | plugin-frontend (text) | `src/bb-0.50-16.json` |
-| Done | Fertig | MachineRenameDialog, ServerMoveOverlayView, index +2 (aria-label, text, done +1) | `src/bb-0.50-15.json` |
+| Don't work in a project | Nicht in einem Projekt arbeiten | root-compose (text) | `src/bb-0.50-16.json` |
+| Done | Fertig | MachineRenameDialog, ServerMoveOverlayController, SettingsView +4 (aria-label, text, done +1) | `src/bb-0.50-15.json` |
 | Done. Tasks is live, and your agents can use it. | Fertig. Tasks läuft, und deine Agents können es verwenden. |  | `src/bb-0.50-08.json` |
 | Dotenv files with multiline quoted values cannot be reconciled safely. | Dotenv-Dateien mit mehrzeiligen Werten in Anführungszeichen lassen sich nicht sicher abgleichen. | plugin secrets (text) | `src/bb-0.50-32.json` |
-| Download | Herunterladen | FilePreview, ToolsView, index +4 (aria-label, text) | `src/bb-0.50-01.json` |
+| Download | Herunterladen | FilePreview, SettingsView, SidebarUpdatesBadge +4 (actionIcon, actionTooltip, aria-label +1) | `src/bb-0.50-01.json` |
 | Download Android APK | Android-APK herunterladen | SettingsView (text) | `src/bb-0.50-20.json` |
 | Download failed | Download fehlgeschlagen | SettingsView (reason) | `src/bb-0.50-20.json` |
 | Download for macOS | Für macOS herunterladen |  | `src/bb-0.50-08.json` |
 | Download size | Downloadgröße | SettingsView (text) | `src/bb-0.50-20.json` |
 | Download Tailscale | Tailscale herunterladen | plugin tailscale (text) | `src/bb-0.51.json` |
 | Download the APK and open it on your phone to install. Allow installation from your browser if prompted. | Lade die APK herunter und öffne sie zum Installieren auf deinem Handy. Erlaube bei Nachfrage die Installation aus deinem Browser. | SettingsView (text) | `src/bb-0.50-20.json` |
+| Download the latest Android app | Neueste Android-App herunterladen | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
 | Download the update and restart bb | Update herunterladen und bb neu starten | SettingsView (actionLabel) | `src/bb-0.50-20.json` |
 | Downloaded | Heruntergeladen | update-state (label) | `src/bb-0.50-26.json` |
 | Draft | Entwurf | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.50-29.json` |
@@ -549,7 +649,7 @@
 | Drag up to open the queue workspace | Nach oben ziehen, um den Arbeitsbereich der Warteschlange zu öffnen |  | `src/bb-0.50-08.json` |
 | Drive | Laufwerk | RemotePathBrowser (mobileTitle) | `src/bb-0.50-19.json` |
 | Drop an environment's cached git reads and refresh every view of them, for example after a commit. | Zwischengespeicherte Git-Lesevorgänge einer Umgebung verwerfen und alle Ansichten davon aktualisieren, etwa nach einem Commit. | thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Drop in raw clips and let agents assemble a polished first cut. | Wirf Rohclips hinein und lass Agents einen polierten ersten Schnitt zusammenstellen. | ToolsView (hook) | `src/bb-0.50-25.json` |
+| Drop in raw clips and let agents assemble a polished first cut. | Wirf Rohclips hinein und lass Agents einen polierten ersten Schnitt zusammenstellen. | thread-detail (hook) | `src/bb-0.50-25.json` |
 | Dubai-PC is offline | Dubai-PC ist offline |  | `src/bb-0.50-08.json` |
 | Due date | Fälligkeitsdatum | plugin tasks (aria-label, text, due) | `src/bb-0.50-34.json` |
 | e.g. Sonnet · high | z. B. Sonnet · high | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
@@ -560,7 +660,7 @@
 | Each sidebar pane must reference one unique tab group | Jeder Bereich der Seitenleiste muss auf genau eine eigene Tab-Gruppe verweisen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Frühere Nachrichten bleiben zum Lesen im Thread. Der Agent sieht sie nicht. | SettingsView (description) | `src/bb-0.50-20.json` |
 | Early adopter | Early Adopter | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
-| Early features that are off by default. Opt in to try them. | Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Early features that are off by default. Opt in to try them. | Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren. |  | `src/bb-0.50-20.json` |
 | Edit | Bearbeiten | QueuedMessagesList, ToolsView, plugin github +1 (text, label) | `src/bb-0.50-19.json` |
 | Edit a sent message and replace the conversation from that point. Workspace changes are kept. | Eine gesendete Nachricht bearbeiten und die Unterhaltung ab dieser Stelle ersetzen. Änderungen im Arbeitsbereich bleiben erhalten. |  | `src/bb-0.50-08.json` |
 | Edit address | Adresse bearbeiten | AddMachineDialog (aria-label, label) | `src/bb-0.51.json` |
@@ -608,6 +708,8 @@
 | Enable the new first-run guide for agent setup and project selection. | Den neuen Einstiegsleitfaden für die Agent-Einrichtung und Projektauswahl aktivieren. |  | `src/bb-0.50-08.json` |
 | Enable this plugin | Dieses Plugin aktivieren |  | `src/bb-0.50-08.json` |
 | Enable this plugin to edit its settings. | Aktiviere dieses Plugin, um seine Einstellungen zu bearbeiten. | ToolsView (text) | `src/bb-0.50-25.json` |
+| Enabling Meta Model API access... | Zugriff auf die Meta Model API wird aktiviert… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Enabling models... | Modelle werden aktiviert… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enabling the marketplace failed | Marktplatz konnte nicht aktiviert werden | SettingsView (text) | `src/bb-0.51.json` |
 | Enabling… | Wird aktiviert… | SettingsView (text) | `src/bb-0.50-20.json` |
 | End of input (Control D) | Ende der Eingabe (Control D) | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
@@ -616,7 +718,7 @@
 | Enter a finite number | Gib eine endliche Zahl ein | ToolsView (text) | `src/bb-0.50-25.json` |
 | Enter a finite number. | Gib eine endliche Zahl ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter a folder name. | Gib einen Ordnernamen ein. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
-| Enter a prompt or attach a file. | Gib einen Prompt ein oder hänge eine Datei an. | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Enter a prompt or attach a file. | Gib einen Prompt ein oder hänge eine Datei an. | root-compose (text) | `src/bb-0.50-16.json` |
 | Enter a text value. | Gib einen Textwert ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter a URL | URL eingeben | BrowserTabDeck (placeholder) | `src/bb-0.50-01.json` |
 | Enter a valid email address. | Gib eine gültige E-Mail-Adresse ein. |  | `src/bb-0.50-08.json` |
@@ -624,24 +726,39 @@
 | Enter a variable name. | Gib einen Variablennamen ein. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Enter a whole number. | Gib eine ganze Zahl ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter fügt eine Nachfrage hinzu, die läuft, sobald der Agent stoppt. Command+Enter (Ctrl+Enter unter Windows und Linux) lenkt den Lauf. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Enter Anthropic API key | Anthropic-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Enter Cloudflare account ID | Cloudflare-Konto-ID eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Enter Cloudflare AI Gateway ID | Cloudflare-AI-Gateway-ID eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Enter Cloudflare API key | Cloudflare-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Enter Stand-in API key | Stand-in-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter lenkt den Lauf sofort. Command+Enter (Ctrl+Enter unter Windows und Linux) fügt eine Nachfrage für später hinzu. | SettingsView (description) | `src/bb-0.50-20.json` |
-| Enter this code | Gib diesen Code ein | OnboardingFlow (text) | `src/bb-0.50-16.json` |
+| Enter this code | Gib diesen Code ein | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Enter this code on the other device's sign-in screen. | Gib diesen Code auf dem Anmeldebildschirm des anderen Geräts ein. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Enter values | Werte eingeben | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Enter your name | Gib deinen Namen ein |  | `src/bb-0.50-08.json` |
 | Entered plan mode | Planmodus aktiviert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Entered worktree | Worktree betreten | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Entering plan mode | Aktiviert Planmodus | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Entering worktree | Betritt Worktree | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Environment | Umgebung | ThreadInfoEntries, plugin-frontend, plugin tasks +3 (aria-label, text, label +1) | `src/bb-0.50-17.json` |
+| Environment | Umgebung | ThreadInfoEntries, plugin-frontend, plugin tasks +4 (aria-label, text, label +1) | `src/bb-0.50-17.json` |
 | Environment actions | Aktionen für die Umgebung | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.50-35.json` |
 | Environment archived | Umgebung archiviert |  | `src/bb-0.50-08.json` |
+| Environment creation failed | Erstellen der Umgebung fehlgeschlagen | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | Inhalt der Umgebungsdatei | ProjectsSettingsSection (aria-label) | `src/bb-0.50-18.json` |
 | Environment ids whose rows are collapsed. | IDs der Umgebungen, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Environment is not available yet. | Umgebung ist noch nicht verfügbar. | index (body) | `src/bb-0.52-01.json` |
+| Environment is still starting. | Umgebung startet noch. | index (body) | `src/bb-0.52-01.json` |
+| Environment is unavailable. | Umgebung ist nicht verfügbar. | index (body) | `src/bb-0.52-01.json` |
 | Environment name | Name der Umgebung | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Environment no longer exists. | Umgebung existiert nicht mehr. | index (body) | `src/bb-0.52-01.json` |
 | Environment not found | Umgebung nicht gefunden | index, plugin git (message, text) | `src/bb-0.50-05.json` |
-| Environment unavailable | Umgebung nicht verfügbar | index, plugin-frontend, plugin git +1 (label, message, text) | `src/bb-0.50-04.json` |
+| Environment setup failed | Einrichtung der Umgebung fehlgeschlagen | index (title) | `src/bb-0.52-01.json` |
+| Environment setup failed. | Einrichtung der Umgebung fehlgeschlagen. | index (body) | `src/bb-0.52-01.json` |
+| Environment starting | Umgebung startet | index (title) | `src/bb-0.52-01.json` |
+| Environment unavailable | Umgebung nicht verfügbar | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.50-04.json` |
 | Environment unavailable. You can still view this thread’s history. | Umgebung nicht verfügbar. Du kannst den Verlauf dieses Threads weiterhin ansehen. | thread-detail (description) | `src/bb-0.50-22.json` |
 | Environment update requires at least one field | Für ein Update der Umgebung ist mindestens ein Feld nötig |  | `src/bb-0.50-08.json` |
-| Environment variables | Umgebungsvariablen | ProjectsSettingsSection, index (label, title) | `src/bb-0.50-18.json` |
+| Environment variables | Umgebungsvariablen | index (label) | `src/bb-0.50-18.json` |
 | Environment variables settings | Einstellungen für Umgebungsvariablen |  | `src/bb-0.50-08.json` |
 | Environment: Project checkout | Umgebung: Projekt-Checkout |  | `src/bb-0.50-08.json` |
 | Environment: Working locally | Umgebung: Lokal arbeiten |  | `src/bb-0.50-08.json` |
@@ -656,6 +773,7 @@
 | Every 10 min | Alle 10 Minuten |  | `src/bb-0.50-08.json` |
 | Every 15 min | Alle 15 Minuten |  | `src/bb-0.50-08.json` |
 | Every 5 min | Alle 5 Minuten |  | `src/bb-0.50-08.json` |
+| Every agent, in every project. | Jeder Agent, in jedem Projekt. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | Jede abgeschlossene Runde, jeder Fehler und jede Blockade | ThreadInfoEntries (description) | `src/bb-0.50-02.json` |
 | Every free model | Alle kostenlosen Modelle |  | `src/bb-0.50-08.json` |
 | every free model | alle kostenlosen Modelle |  | `src/bb-0.50-08.json` |
@@ -664,17 +782,21 @@
 | Every machine is offline. Bring one online to browse its folders. | Alle Rechner sind offline. Bring einen online, um seine Ordner zu durchsuchen. | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | Jedes Secret muss ein nicht leerer einzeiliger Wert von höchstens 16 KiB sein. | plugin secrets (text) | `src/bb-0.50-32.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | Alle Aufgaben, die zu den Filtern passen, ohne Seitenaufteilung, für Ansichten, die ein ganzes Projekt oder einen Filter zeigen. | plugin tasks (experimental\_description) | `src/bb-0.50-34.json` |
+| Every thread | Jeder Thread | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | Everything after that message stays out of the handoff. | Alles nach dieser Nachricht bleibt außerhalb der Übergabe. |  | `src/bb-0.50-08.json` |
-| Examples | Beispiele | ToolsView, resource-list (label, mobileTitle) | `src/bb-0.50-26.json` |
+| Examples | Beispiele | resource-list, thread-detail (label, mobileTitle) | `src/bb-0.50-26.json` |
+| Exchanging authorization code for an API key... | Autorisierungscode wird gegen einen API-Schlüssel getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Exchanging authorization code for tokens... | Autorisierungscode wird gegen Tokens getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Execution environment | Ausführungsumgebung | plugin tasks (aria-label, label) | `src/bb-0.50-34.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden. | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-27.json` |
+| Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID einer bestehenden Umgebung oder ein Ordnerpfad auf dem Rechner des aufrufenden Threads (Threads ohne Host müssen --host angeben) | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing thread | Bestehender Thread |  | `src/bb-0.50-28.json` |
 | Existing worktree | Bestehender Worktree | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
 | Existing worktree: | Bestehender Worktree: | plugin environment-git-worktree (label) | `src/bb-0.50-29.json` |
 | exit code | Exit-Code | TerminalOutputBlock (text) | `src/bb-0.50-22.json` |
 | Exit Full Screen | Vollbild beenden | workspace-route (label, text) | `src/bb-0.50-26.json` |
-| Exit handoff | Übergabe verlassen | plugin-frontend, thread-detail (aria-label) | `src/bb-0.50-17.json` |
+| Exit handoff | Übergabe verlassen | thread-and-compose, thread-detail (aria-label) | `src/bb-0.50-17.json` |
 | Exit plan mode | Planmodus verlassen | thread-detail (label) | `src/bb-0.50-22.json` |
 | Expand | Aufklappen | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.50-24.json` |
 | Expand a one-liner and route it to the right project as a new thread. | Einen Einzeiler ausarbeiten und als neuen Thread an das richtige Projekt leiten. |  | `src/bb-0.50-08.json` |
@@ -682,7 +804,7 @@
 | Expand browser preview | Browser-Vorschau vergrößern | plugin browser-automation (aria-label) | `src/bb-0.50-28.json` |
 | Expand context | Kontext erweitern | TimelineFileDiffBlock (text) | `src/bb-0.50-24.json` |
 | Expand queued messages | Nachrichten in der Warteschlange ausklappen |  | `src/bb-0.50-08.json` |
-| Expand the right panel over the conversation, or restore the conversation. | Den rechten Bereich über die Unterhaltung erweitern oder die Unterhaltung wiederherstellen. | index (text) | `src/bb-0.50-02.json` |
+| Expand the right panel over the conversation, or restore the conversation. | Den rechten Bereich über die Unterhaltung erweitern oder die Unterhaltung wiederherstellen. | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Expanded image | Vergrößertes Bild | thread-detail (imageAlt) | `src/bb-0.50-22.json` |
 | Expanded image preview | Vergrößerte Bildvorschau | thread-detail (title) | `src/bb-0.50-22.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Vergrößerte Vorschau des Mermaid-Diagramms mit Zoom- und Verschiebesteuerung. | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -692,8 +814,8 @@
 | Expected pull request merge action response. | Antwort auf die Merge-Aktion des Pull Requests erwartet. |  | `src/bb-0.50-08.json` |
 | Expected pull request ready action response. | Antwort auf die Aktion „Pull Request bereit“ erwartet. |  | `src/bb-0.50-08.json` |
 | Expected squash merge action response. | Antwort auf die Squash-Merge-Aktion erwartet. |  | `src/bb-0.50-08.json` |
-| Experimental | Experimentell | plugin-ui (label) | `src/bb-0.50-17.json` |
-| Experiments | Experimente | SettingsView, index (label, title) | `src/bb-0.50-22.json` |
+| Experimental | Experimentell | plugin-display-name (label) | `src/bb-0.50-17.json` |
+| Experiments | Experimente | index (label) | `src/bb-0.50-22.json` |
 | Expired automation; edit to reschedule | Abgelaufene Automatisierung; zum Neuplanen bearbeiten |  | `src/bb-0.50-28.json` |
 | Expired — edit to reschedule | Abgelaufen – zum Neuplanen bearbeiten |  | `src/bb-0.50-28.json` |
 | Expires in | Läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -704,13 +826,14 @@
 | Explored 14 commits | 14 Commits erkundet |  | `src/bb-0.50-08.json` |
 | Exploring | Wird erkundet |  | `src/bb-0.50-08.json` |
 | Expo push relay URL | URL des Expo-Push-Relays | plugin push-notifications (label) | `src/bb-0.50-37.json` |
-| Exporting server data | Serverdaten werden exportiert | index (text) | `src/bb-0.50-02.json` |
+| Exporting server data | Serverdaten werden exportiert | server-move (text) | `src/bb-0.50-02.json` |
 | Expose | Freigeben |  | `src/bb-0.50-29.json` |
 | Expose a port | Port freigeben |  | `src/bb-0.50-29.json` |
 | Extended | Erweitert |  | `src/bb-0.50-08.json` |
 | Extensions | Erweiterungen |  | `src/bb-0.50-08.json` |
 | Extensions Page and Plugin Marketplaces | Erweiterungsseite und Plugin-Marktplätze | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Extra High | Sehr hoch | plugin-frontend, plugin provider-claude-code, plugin provider-codex +1 (label, xhigh) | `src/bb-0.50-17.json` |
+| Extra High | Sehr hoch | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.50-17.json` |
+| Extra high | Sehr hoch | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Extra instructions prepended to dispatched threads | Zusätzliche Anweisungen, die übergebenen Threads vorangestellt werden | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
 | Extra repositories | Zusätzliche Repositorys | plugin github (label) | `src/bb-0.50-35.json` |
 | Extra usage available | Zusätzliche Nutzung verfügbar |  | `src/bb-0.50-27.json` |
@@ -719,9 +842,9 @@
 | Fade inactive splits | Inaktive Bereiche abblenden | SettingsView, plugin theme-preview, thread-detail (aria-label, text, title) | `src/bb-0.50-21.json` |
 | Fade out splits that do not have focus. | Bereiche ohne Fokus abblenden. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.50-22.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000). | plugin workflows (description) | `src/bb-0.50-37.json` |
-| Failed | Fehlgeschlagen | ServerMoveOverlayView, ToolsView, index +4 (text, label) | `src/bb-0.50-19.json` |
+| Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.50-19.json` |
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.51.json` |
+| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden | pierre-worker-pool (text) | `src/bb-0.50-16.json` |
 | Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -733,11 +856,11 @@
 | Failed to archive thread. | Thread konnte nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
 | Failed to archive threads. | Threads konnten nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
 | Failed to assign parent thread. | Übergeordneter Thread konnte nicht zugewiesen werden. | ThreadInfoEntries (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to change folder. | Ordner konnte nicht geändert werden. | index (errorMessage) | `src/bb-0.51.json` |
+| Failed to change folder. | Ordner konnte nicht geändert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to change parent notifications for some threads. | Benachrichtigungen an den übergeordneten Thread konnten für einige Threads nicht geändert werden. | index (text) | `src/bb-0.50-02.json` |
 | Failed to change parent notifications. | Benachrichtigungen an den übergeordneten Thread konnten nicht geändert werden. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to change the agent option. | Die Agent-Option konnte nicht geändert werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
 | Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
@@ -762,21 +885,21 @@
 | Failed to create thread | Thread konnte nicht erstellt werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to create thread. | Thread konnte nicht erstellt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to delete plugin | Plugin konnte nicht gelöscht werden |  | `src/bb-0.50-08.json` |
-| Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to delete queued message. | Nachricht aus der Warteschlange konnte nicht gelöscht werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to delete skill. | Skill konnte nicht gelöscht werden. | ToolsView (errorMessage) | `src/bb-0.50-25.json` |
+| Failed to delete skill. | Skill konnte nicht gelöscht werden. |  | `src/bb-0.50-25.json` |
 | Failed to delete thread. | Thread konnte nicht gelöscht werden. | index (errorMessage, text) | `src/bb-0.50-02.json` |
 | Failed to delete threads. | Threads konnten nicht gelöscht werden. | index (text) | `src/bb-0.50-02.json` |
 | Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
 | Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
 | Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load | Laden fehlgeschlagen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
 | Failed to load commands | Befehle konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
 | Failed to load connect next status: | Status von connect next konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
@@ -787,7 +910,7 @@
 | Failed to load git diff | Git-Diff konnte nicht geladen werden |  | `src/bb-0.50-30.json` |
 | Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
 | Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to load models | Modelle konnten nicht geladen werden | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to load PDF: | PDF konnte nicht geladen werden: | plugin pdf-preview (text) | `src/bb-0.50-31.json` |
 | Failed to load projects. | Projekte konnten nicht geladen werden. | root-compose (text) | `src/bb-0.50-19.json` |
 | Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
@@ -801,7 +924,7 @@
 | Failed to load thread. | Thread konnte nicht geladen werden. | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to mark thread read. | Thread konnte nicht als gelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -821,31 +944,33 @@
 | Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
 | Failed to regenerate title. | Titel konnte nicht neu erzeugt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
-| Failed to remove folder. | Ordner konnte nicht entfernt werden. | index (errorMessage) | `src/bb-0.51.json` |
+| Failed to remove folder. | Ordner konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
 | Failed to remove section. | Abschnitt konnte nicht entfernt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to remove source. | Quelle konnte nicht entfernt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to rename section. | Abschnitt konnte nicht umbenannt werden. |  | `src/bb-0.50-08.json` |
 | Failed to rename terminal. | Terminal konnte nicht umbenannt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to rename thread. | Thread konnte nicht umbenannt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to reorder pinned thread. | Reihenfolge des angehefteten Threads konnte nicht geändert werden. | plugin thread-list (fallbackMessage) | `src/bb-0.50-35.json` |
 | Failed to reorder pinned threads. | Angeheftete Threads konnten nicht umsortiert werden. |  | `src/bb-0.50-08.json` |
-| Failed to reorder project. | Projekt konnte nicht umsortiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to reorder project. | Projekt konnte nicht umsortiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to reorder queued message. | Nachricht in der Warteschlange konnte nicht verschoben werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve pending interaction | Ausstehende Interaktion konnte nicht aufgelöst werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve pending interaction. | Ausstehende Interaktion konnte nicht aufgelöst werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve plan review | Plan-Review konnte nicht abgeschlossen werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to restore archived threads | Archivierte Threads konnten nicht wiederhergestellt werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to restore environment. | Umgebung konnte nicht wiederhergestellt werden. | index (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. |  | `src/bb-0.50-02.json` |
+| Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
 | Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to start git action | Git-Aktion konnte nicht gestartet werden |  | `src/bb-0.50-30.json` |
 | Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
 | Failed to stop thread | Thread konnte nicht gestoppt werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to stop thread. | Thread konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
@@ -858,153 +983,28 @@
 | Failed to unpin and move thread. | Thread konnte nicht gelöst und verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to unpin thread. | Thread konnte nicht gelöst werden. | index, plugin thread-list (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to unpin threads. | Threads konnten nicht gelöst werden. | index (text) | `src/bb-0.50-02.json` |
-| Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
-| Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index (text) | `src/bb-0.50-04.json` |
 | Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden |  | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
-| Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. |  | `src/bb-0.50-30.json` |
 | Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed · try again | Fehlgeschlagen · erneut versuchen | index (text) | `src/bb-0.50-02.json` |
+| Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
 | Fast | Schnell | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.50-36.json` |
 | Fast mode | Schneller Modus |  | `src/bb-0.50-08.json` |
 | Faster large threads and a long list of fixes | Schnellere große Threads und eine lange Liste von Fehlerbehebungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Faster loading, lighter live updates, and a long list of fixes | Schnelleres Laden, leichtere Live-Updates und eine lange Liste von Fehlerbehebungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Faster responses on supported Opus models at a higher cost per token. | Schnellere Antworten auf unterstützten Opus-Modellen zu höheren Kosten pro Token. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Faster styles inside plugins | Schnellere Styles in Plugins |  | `src/bb-0.50-20.json` |
-| Favicon color | Favicon-Farbe | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.50-21.json` |
-| Favorite Models | Lieblingsmodelle |  | `src/bb-0.50-08.json` |
-| Favorite Models settings | Einstellungen für Lieblingsmodelle |  | `src/bb-0.50-08.json` |
-| February | Februar |  | `src/bb-0.50-28.json` |
-| Fetched | Abgerufen | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
-| Fetched page | Seite abgerufen | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Fetched: | Abgerufen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Fetching | Ruft ab | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
-| Fetching page | Ruft Seite ab | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
-| Fetching URL | URL wird abgerufen |  | `src/bb-0.50-08.json` |
-| Fetching: | Wird abgerufen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Fewer models | Weniger Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| Fewest first | Wenigste zuerst | ToolsView (asc) | `src/bb-0.50-25.json` |
-| File | Datei | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.50-01.json` |
-| File actions | Dateiaktionen | FilePreview (aria-label, mobileTitle) | `src/bb-0.50-01.json` |
-| File attachment | Dateianhang | ThreadOutline (text) | `src/bb-0.50-22.json` |
-| File changed on disk, edits not saved. | Datei auf der Festplatte geändert, Bearbeitungen nicht gespeichert. | plugin monaco-editor (text, label) | `src/bb-0.50-31.json` |
-| File changes pending approval | Dateiänderungen warten auf Freigabe | thread-detail (text) | `src/bb-0.50-22.json` |
-| File default | Datei-Standard | SettingsView (label) | `src/bb-0.50-20.json` |
-| File diffs in threads, the diff panel, and plugin views. | Datei-Diffs in Threads, im Diff-Bereich und in Plugin-Ansichten. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| File Editor | Dateieditor | marketplace, plugin monaco-editor, plugin plugin-api-docs (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
-| File Editor, quick palette, and agent providers | Dateieditor, Schnellpalette und Agent-Anbieter | SettingsView (headline) | `src/bb-0.50-20.json` |
-| File extensions | Dateiendungen |  | `src/bb-0.50-30.json` |
-| File Manager | Dateimanager | thread-detail (file-manager) | `src/bb-0.50-22.json` |
-| File name copied | Dateiname kopiert | ExperimentalFileLinkMenu, thread-detail (successMessage) | `src/bb-0.50-01.json` |
-| File not found. | Datei nicht gefunden. | FilePreview (message) | `src/bb-0.50-01.json` |
-| File opener | Dateiöffner | ToolsView (label) | `src/bb-0.50-25.json` |
-| File openers | Dateiöffner | thread-detail (text, title) | `src/bb-0.50-21.json` |
-| File path copied | Dateipfad kopiert | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (successMessage, text) | `src/bb-0.50-01.json` |
-| File Preferences | Dateieinstellungen |  | `src/bb-0.50-08.json` |
-| File preferences | Dateieinstellungen | SettingsView, thread-detail (title) | `src/bb-0.50-21.json` |
-| file saves on machines are atomic, so a crash or full disk can't leave a half-written file, and updates and plugin downloads are checksum-verified. | Dateien werden auf den Rechnern atomar gespeichert, sodass ein Absturz oder eine volle Festplatte keine halb geschriebene Datei hinterlassen kann, und Updates und Plugin-Downloads werden per Prüfsumme verifiziert. |  | `src/bb-0.50-08.json` |
-| File search results | Dateisuchergebnisse |  | `src/bb-0.50-08.json` |
-| File Viewers \& Editors | Datei-Viewer \& Editoren | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Filename copied | Dateiname kopiert | plugin monaco-editor (text) | `src/bb-0.50-31.json` |
-| Files | Dateien | NewTabPage, ToolsView, index +1 (text, files, label) | `src/bb-0.50-16.json` |
-| Files changed | Geänderte Dateien | plugin git (label) | `src/bb-0.50-30.json` |
-| Files left behind by deleted threads. BB cleans these up automatically while idle. | Dateien, die gelöschte Threads hinterlassen haben. BB bereinigt sie automatisch im Leerlauf. | plugin storage-retention (description) | `src/bb-0.50-33.json` |
-| Files marked Viewed for an environment and diff target. | Als angesehen markierte Dateien für eine Umgebung und ein Diff-Ziel. | thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Filter | *same as English* | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.50-24.json` |
-| Filter \& sort | Filtern \& sortieren | ToolsView (text, label) | `src/bb-0.50-25.json` |
-| Filter and sort | Filtern und sortieren | ThreadSearchPaletteMode (mobileTitle) | `src/bb-0.50-24.json` |
-| Filter changed files by path | Geänderte Dateien nach Pfad filtern |  | `src/bb-0.50-30.json` |
-| Filter development storage | Entwicklungsspeicher filtern | plugin storage-retention (aria-label) | `src/bb-0.50-33.json` |
-| Filter files | Dateien filtern | plugin monaco-editor (aria-label) | `src/bb-0.50-30.json` |
-| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | Dateien filtern, z. B. \*.md, docs/\*\*, !\*.test.ts |  | `src/bb-0.50-30.json` |
-| Filter files… | Dateien filtern… | plugin monaco-editor (placeholder) | `src/bb-0.50-31.json` |
-| Filter plugins by category | Plugins nach Kategorie filtern | ToolsView (mobileTitle) | `src/bb-0.50-25.json` |
-| Filter plugins by category: All categories | Plugins nach Kategorie filtern: Alle Kategorien |  | `src/bb-0.50-08.json` |
-| Filter the diff panel | Diff-Bereich filtern |  | `src/bb-0.50-08.json` |
-| Filter — is:open assignee:@me label:bug, or plain text | Filter – is:open assignee:@me label:bug oder einfacher Text | plugin github (placeholder) | `src/bb-0.50-31.json` |
-| Filters | Filter | resource-list (text) | `src/bb-0.50-17.json` |
-| Filters: All | Filter: Alle | resource-list (tooltip) | `src/bb-0.50-17.json` |
-| Find and restore archived threads from across your projects. | Archivierte Threads aus all deinen Projekten finden und wiederherstellen. | SettingsView (text) | `src/bb-0.50-20.json` |
-| Find in page | Auf Seite suchen | BrowserTabDeck, index (aria-label, placeholder, text) | `src/bb-0.50-01.json` |
-| Find in terminal | Im Terminal suchen | ThreadTerminalView, index (aria-label, text) | `src/bb-0.50-24.json` |
-| Find in window | Im Fenster suchen | index (text) | `src/bb-0.50-02.json` |
-| Find repos touched in the last 30 days | Repos finden, die in den letzten 30 Tagen bearbeitet wurden |  | `src/bb-0.50-08.json` |
-| Find, identify, organize, or archive threads. | Threads finden, erkennen, ordnen oder archivieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Finding files | Sucht Dateien | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Finish signing in on | Schließe die Anmeldung ab auf |  | `src/bb-0.50-29.json` |
-| Finish voice input first. | Beende zuerst die Spracheingabe. | plugin-frontend (text) | `src/bb-0.50-28.json` |
-| Finishing sign-in… | Anmeldung wird abgeschlossen… | OnboardingFlow (text) | `src/bb-0.50-16.json` |
-| first cut · 00:42 | erster Schnitt · 00:42 | ToolsView (text) | `src/bb-0.50-25.json` |
-| First-principles codebase simplification | Vereinfachung der Codebasis nach ersten Prinzipien |  | `src/bb-0.50-08.json` |
-| Fit image to screen | Bild an Bildschirm anpassen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
-| Fix | Beheben | AddMachineDialog (text) | `src/bb-0.51.json` |
-| Fix auth bug | Auth-Bug beheben |  | `src/bb-0.50-08.json` |
-| Fix auth bug assigned to parent | Auth-Bug beheben, dem übergeordneten Thread zugewiesen |  | `src/bb-0.50-08.json` |
-| Fix before moving | Vor dem Umzug beheben | MachineRenameDialog (heading) | `src/bb-0.50-15.json` |
-| Fix CI on main | CI auf main reparieren |  | `src/bb-0.50-08.json` |
-| Fix copying a file-path link, which now gives a plain path, and inline code, which now stays inline code. | Kopieren eines Dateipfad-Links ergibt jetzt einen einfachen Pfad, und Inline-Code bleibt beim Kopieren Inline-Code. |  | `src/bb-0.50-08.json` |
-| Fix failed plugin actions showing two error toasts. | Fehlgeschlagene Plugin-Aktionen zeigen nicht mehr zwei Fehlermeldungen. |  | `src/bb-0.50-08.json` |
-| Fix find in page snapping back while a scrolled-up thread is streaming, and the timeline's scroll height being wrong after its hidden pane is shown again. | „Auf Seite suchen“ springt nicht mehr zurück, während ein hochgescrollter Thread streamt, und die Scrollhöhe des Verlaufs stimmt wieder, nachdem sein ausgeblendeter Bereich erneut angezeigt wird. |  | `src/bb-0.50-08.json` |
-| Fix in new turn | In neuer Runde beheben |  | `src/bb-0.50-08.json` |
-| Fix the composer resetting when the window resizes across the compact breakpoint. | Das Eingabefeld wird nicht mehr zurückgesetzt, wenn die Fenstergröße den kompakten Umbruchpunkt überschreitet. |  | `src/bb-0.50-08.json` |
-| Fix the desktop "Show right panel" button sometimes not responding. | Die Desktop-Schaltfläche „Rechten Bereich anzeigen“ reagiert wieder zuverlässig. |  | `src/bb-0.50-08.json` |
-| Fix the plugin, then reload it. | Korrigiere das Plugin und lade es dann neu. |  | `src/bb-0.50-08.json` |
-| Fix the plugin, then reload. | Korrigiere das Plugin und lade dann neu. | index (text) | `src/bb-0.50-02.json` |
-| Fix the voice waveform staying still with reduced motion on. | Die Sprachwellenform bewegt sich jetzt auch bei reduzierter Bewegung. |  | `src/bb-0.50-08.json` |
-| Fixed by the service you picked | Vom gewählten Dienst festgelegt |  | `src/bb-0.50-08.json` |
-| Fixes and improvements | Fehlerbehebungen und Verbesserungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Fixes and performance | Fehlerbehebungen und Leistung |  | `src/bb-0.50-08.json` |
-| Focus chat pane 1 | Chatbereich 1 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 1 in reading order. | Chatbereich 1 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 2 | Chatbereich 2 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 2 in reading order. | Chatbereich 2 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 3 | Chatbereich 3 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 3 in reading order. | Chatbereich 3 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 4 | Chatbereich 4 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 4 in reading order. | Chatbereich 4 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 5 | Chatbereich 5 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 5 in reading order. | Chatbereich 5 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 6 | Chatbereich 6 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 6 in reading order. | Chatbereich 6 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 7 | Chatbereich 7 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 7 in reading order. | Chatbereich 7 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane 8 | Chatbereich 8 fokussieren |  | `src/bb-0.50-08.json` |
-| Focus chat pane 8 in reading order. | Chatbereich 8 in Lesereihenfolge fokussieren. |  | `src/bb-0.50-08.json` |
-| Focus chat pane down | Chatbereich unten fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus chat pane left | Chatbereich links fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus chat pane right | Chatbereich rechts fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus chat pane up | Chatbereich oben fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus composer | Eingabefeld fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus location | Adressleiste fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus next chat pane | Nächsten Chatbereich fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus previous chat pane | Vorherigen Chatbereich fokussieren | index (text) | `src/bb-0.50-02.json` |
-| Focus split | Bereich fokussieren | index (label) | `src/bb-0.50-02.json` |
-| Focus the active composer's input and move the caret to the end. | Das aktive Eingabefeld fokussieren und den Cursor ans Ende setzen. | index (text) | `src/bb-0.50-02.json` |
-| Focus the chat pane above the current pane. | Den Chatbereich über dem aktuellen fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the chat pane below the current pane. | Den Chatbereich unter dem aktuellen fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the chat pane to the left of the current pane. | Den Chatbereich links vom aktuellen fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the chat pane to the right of the current pane. | Den Chatbereich rechts vom aktuellen fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the embedded browser address bar. | Die Adressleiste des integrierten Browsers fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the next chat pane in reading order. | Den nächsten Chatbereich in Lesereihenfolge fokussieren. | index (text) | `src/bb-0.50-02.json` |
-| Focus the next search, action, or recent item on the selected New tab page. | Die nächste Suche, Aktion oder den nächsten zuletzt verwendeten Eintrag auf der ausgewählten Seite „Neuer Tab“ fokussieren. | index (text) | `src/bb-0.50-03.json` |
-| Focus the previous chat pane in reading order. | Den vorherigen Chatbereich in Lesereihenfolge fokussieren. | index (text) | `src/bb-0.50-03.json` |
-| Focus the previous search, action, or recent item on the selected New tab page. | Die vorherige Suche, Aktion oder den vorherigen zuletzt verwendeten Eintrag auf der ausgewählten Seite „Neuer Tab“ fokussieren. | index (text) | `src/bb-0.50-03.json` |
-| Focus the search field on the Settings page. | Das Suchfeld auf der Einstellungsseite fokussieren. | index (text) | `src/bb-0.51.json` |
-| Focus the sidebar thread search. | Die Thread-Suche in der Seitenleiste fokussieren. |  | `src/bb-0.50-08.json` |
-| Folder | Ordner | ToolsView, index, plugin-frontend +2 (aria-label, label, text) | `src/bb-0.50-26.json` |
-| Folder name | Ordnername | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.50-19.json` |
-| Folder names can't contain slashes. | Ordnernamen dürfen keine Schrägstriche enthalten. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
-| Folder path | Ordnerpfad | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -1,0 +1,834 @@
+[
+ {
+  "en": "Reply to threads",
+  "uk": "Відповісти в треди"
+ },
+ {
+  "en": "Request headers",
+  "uk": "Заголовки запиту"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "uk": "Запечатано на цьому сервері bb. Більше не показується й ніколи не надсилається агенту."
+ },
+ {
+  "en": "Short name",
+  "uk": "Коротка назва"
+ },
+ {
+  "en": "Show diff",
+  "uk": "Показати диф"
+ },
+ {
+  "en": "Show value",
+  "uk": "Показати значення"
+ },
+ {
+  "en": "Sign in again",
+  "uk": "Увійти знову"
+ },
+ {
+  "en": "Signed in",
+  "uk": "Вхід виконано"
+ },
+ {
+  "en": "Signed in · a tool needs more access",
+  "uk": "Вхід виконано · інструменту потрібно більше доступу"
+ },
+ {
+  "en": "Signed in · renews by itself",
+  "uk": "Вхід виконано · подовжується сам"
+ },
+ {
+  "en": "Start again",
+  "uk": "Почати знову"
+ },
+ {
+  "en": "Switch it on per project or thread.",
+  "uk": "Вмикай його для проєкту чи треду."
+ },
+ {
+  "en": "That choice is not offered. Pick another one.",
+  "uk": "Цей варіант недоступний. Вибери інший."
+ },
+ {
+  "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+  "uk": "Моделі, якими може користуватися цей агент. Один набір на весь сервер bb: ним користується кожен тред bb harness, хоч би хто його запустив."
+ },
+ {
+  "en": "The server asks you to sign in.",
+  "uk": "Сервер просить виконати вхід."
+ },
+ {
+  "en": "The sign-in ended. Sign in again.",
+  "uk": "Сеанс входу завершився. Увійди знову."
+ },
+ {
+  "en": "The total counts the worktrees bb can read now. A paused machine is listed, not counted.",
+  "uk": "У сумі враховано робочі дерева, які bb може прочитати зараз. Призупинену машину показано, але не враховано."
+ },
+ {
+  "en": "This project only",
+  "uk": "Лише цей проєкт"
+ },
+ {
+  "en": "This replaces every stored header. Leave the value empty to send none.",
+  "uk": "Це замінить усі збережені заголовки. Залиш значення порожнім, щоб не надсилати жодного."
+ },
+ {
+  "en": "This server offers no tools.",
+  "uk": "Цей сервер не пропонує інструментів."
+ },
+ {
+  "en": "This sign-in request is invalid.",
+  "uk": "Цей запит на вхід недійсний."
+ },
+ {
+  "en": "To",
+  "uk": "Кому"
+ },
+ {
+  "en": "Tools",
+  "uk": "Інструменти"
+ },
+ {
+  "en": "Use Test to check this server.",
+  "uk": "Натисни «Перевірити», щоб перевірити цей сервер."
+ },
+ {
+  "en": "Use an API key or header",
+  "uk": "Використати API-ключ або заголовок"
+ },
+ {
+  "en": "Use my own OAuth app",
+  "uk": "Використати власний OAuth-застосунок"
+ },
+ {
+  "en": "Use your own OAuth app in Settings",
+  "uk": "Використай власний OAuth-застосунок у налаштуваннях"
+ },
+ {
+  "en": "Warnings",
+  "uk": "Попередження"
+ },
+ {
+  "en": "Which connections agents can use in this project. A thread can still switch one off for itself.",
+  "uk": "Якими підключеннями агенти можуть користуватися в цьому проєкті. Тред однаково може вимкнути будь-яке з них для себе."
+ },
+ {
+  "en": "Who can use it",
+  "uk": "Хто може користуватися"
+ },
+ {
+  "en": "Worktrees",
+  "uk": "Робочі дерева"
+ },
+ {
+  "en": "Write a follow-up",
+  "uk": "Напиши уточнення"
+ },
+ {
+  "en": "bb checks the address when you add it.",
+  "uk": "bb перевіряє адресу під час додавання."
+ },
+ {
+  "en": "bb copies the definition only. Nothing runs and no token is copied. Your agents' own settings stay as they are.",
+  "uk": "bb копіює лише визначення. Нічого не запускається, і токени не копіюються. Власні налаштування твоїх агентів залишаються як є."
+ },
+ {
+  "en": "bb keeps the token; the agent never sees it.",
+  "uk": "Токен зберігає bb; агент його ніколи не бачить."
+ },
+ {
+  "en": "A connection's short name or id, from `bb mcp-gateway list`",
+  "uk": "Коротка назва або ID підключення з `bb mcp-gateway list`"
+ },
+ {
+  "en": "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token",
+  "uk": "Заголовок, що надсилається з кожним запитом, у вигляді \"Name: value\". Повтори для кількох. Для токена краще --bearer-stdin"
+ },
+ {
+  "en": "A remote machine's bb proxy replaces Authorization with its host key, so the hub reads this machine's token from its own header",
+  "uk": "bb-проксі віддаленої машини замінює Authorization своїм ключем хоста, тому хаб читає токен цієї машини з її власного заголовка"
+ },
+ {
+  "en": "A scripted model for development that needs no sign-in: it repeats the message.",
+  "uk": "Скриптова модель для розробки, якій не потрібен вхід: вона повторює повідомлення."
+ },
+ {
+  "en": "A thread to send to; repeat for each thread",
+  "uk": "Тред, куди надіслати; повтори для кожного треду"
+ },
+ {
+  "en": "Add connections switched off",
+  "uk": "Додати підключення вимкненими"
+ },
+ {
+  "en": "Already connected.",
+  "uk": "Уже під’єднано."
+ },
+ {
+  "en": "Also look in this absolute project directory on that machine",
+  "uk": "Також шукати в цій абсолютній теці проєкту на тій машині"
+ },
+ {
+  "en": "Asked to add an MCP connection",
+  "uk": "Запитано додавання MCP-підключення"
+ },
+ {
+  "en": "Asked to remove an MCP connection",
+  "uk": "Запитано видалення MCP-підключення"
+ },
+ {
+  "en": "Asked to sign in to an MCP connection",
+  "uk": "Запитано вхід у MCP-підключення"
+ },
+ {
+  "en": "Asking to add an MCP connection",
+  "uk": "Запит на додавання MCP-підключення"
+ },
+ {
+  "en": "Asking to remove an MCP connection",
+  "uk": "Запит на видалення MCP-підключення"
+ },
+ {
+  "en": "Asking to sign in to an MCP connection",
+  "uk": "Запит на вхід у MCP-підключення"
+ },
+ {
+  "en": "Authentication successful",
+  "uk": "Автентифікацію виконано"
+ },
+ {
+  "en": "Browser login (default)",
+  "uk": "Вхід через браузер (типово)"
+ },
+ {
+  "en": "Call a tool by the name `bb mcp-gateway tools` shows",
+  "uk": "Викликати інструмент за назвою, яку показує `bb mcp-gateway tools`"
+ },
+ {
+  "en": "Called an MCP tool",
+  "uk": "Викликано інструмент MCP"
+ },
+ {
+  "en": "Calling an MCP tool",
+  "uk": "Виклик інструмента MCP"
+ },
+ {
+  "en": "Change a connection",
+  "uk": "Змінити підключення"
+ },
+ {
+  "en": "Changed an MCP connection",
+  "uk": "Змінено MCP-підключення"
+ },
+ {
+  "en": "Changing an MCP connection",
+  "uk": "Зміна MCP-підключення"
+ },
+ {
+  "en": "Check that a connection's server answers",
+  "uk": "Перевірити, чи відповідає сервер підключення"
+ },
+ {
+  "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+  "uk": "Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном `claude setup-token`, а так використання за планом прочитати не можна."
+ },
+ {
+  "en": "Claude Code sandbox turned off",
+  "uk": "Пісочницю Claude Code вимкнено"
+ },
+ {
+  "en": "Claude session failed to initialize",
+  "uk": "Не вдалося ініціалізувати сеанс Claude"
+ },
+ {
+  "en": "Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.",
+  "uk": "Лише режим коду: агент пише скрипти, які викликають інструменти. Обидва: він також може викликати кожен інструмент напряму. Лише напряму: без скриптів. Зміна застосовується з наступного повідомлення треду."
+ },
+ {
+  "en": "Compact a resting thread above this many tokens",
+  "uk": "Стискати тред у спокої понад стільки токенів"
+ },
+ {
+  "en": "Complete login in your browser, or paste the authorization code / redirect URL here:",
+  "uk": "Заверши вхід у браузері або встав сюди код авторизації / URL переспрямування:"
+ },
+ {
+  "en": "Complete login in your browser, or paste the final redirect URL here:",
+  "uk": "Заверши вхід у браузері або встав сюди остаточний URL переспрямування:"
+ },
+ {
+  "en": "Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
+  "uk": "Заверши вхід у браузері або встав сюди код авторизації / URL переспрямування:"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent",
+  "uk": "Під’єднай MCP-сервери до bb один раз і використовуй їх з будь-якого агента"
+ },
+ {
+  "en": "Connect a remote MCP server",
+  "uk": "Під’єднати віддалений MCP-сервер"
+ },
+ {
+  "en": "Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project",
+  "uk": "Де буде підключення під час копіювання: global (типово) або ID проєкту; з треду project — це проєкт треду"
+ },
+ {
+  "en": "Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here:",
+  "uk": "Продовж із Google у браузері. Якщо браузер на іншій машині, встав сюди остаточний URL з його адресного рядка:"
+ },
+ {
+  "en": "Copy code login (headless)",
+  "uk": "Вхід із копіюванням коду (без інтерфейсу)"
+ },
+ {
+  "en": "Copy every importable definition",
+  "uk": "Скопіювати всі визначення, які можна імпортувати"
+ },
+ {
+  "en": "Copy the whole address from the browser's address bar, starting with http.",
+  "uk": "Скопіюй усю адресу з адресного рядка браузера, починаючи з http."
+ },
+ {
+  "en": "Copy this key from the scan (repeat or give additional keys)",
+  "uk": "Скопіювати цей ключ із результатів сканування (повтори або вкажи додаткові ключі)"
+ },
+ {
+  "en": "Could not read the folder's branch",
+  "uk": "Не вдалося прочитати гілку теки"
+ },
+ {
+  "en": "Destination machine name or ID (required for a thread without a host)",
+  "uk": "Назва або ID цільової машини (обов’язково для треду без хоста)"
+ },
+ {
+  "en": "Device authorization expired.",
+  "uk": "Термін авторизації пристрою минув."
+ },
+ {
+  "en": "Device authorization was denied.",
+  "uk": "В авторизації пристрою відмовлено."
+ },
+ {
+  "en": "Device code login (headless)",
+  "uk": "Вхід за кодом пристрою (без інтерфейсу)"
+ },
+ {
+  "en": "Display name; defaults to the server's host name",
+  "uk": "Назва для показу; типово — ім’я хоста сервера"
+ },
+ {
+  "en": "Enabling Meta Model API access...",
+  "uk": "Увімкнення доступу до Meta Model API..."
+ },
+ {
+  "en": "Enabling models...",
+  "uk": "Увімкнення моделей..."
+ },
+ {
+  "en": "Enter Anthropic API key",
+  "uk": "Введи API-ключ Anthropic"
+ },
+ {
+  "en": "Enter Cloudflare AI Gateway ID",
+  "uk": "Введи ID Cloudflare AI Gateway"
+ },
+ {
+  "en": "Enter Cloudflare API key",
+  "uk": "Введи API-ключ Cloudflare"
+ },
+ {
+  "en": "Enter Cloudflare account ID",
+  "uk": "Введи ID облікового запису Cloudflare"
+ },
+ {
+  "en": "Enter Stand-in API key",
+  "uk": "Введи API-ключ Stand-in"
+ },
+ {
+  "en": "Every thread",
+  "uk": "Кожен тред"
+ },
+ {
+  "en": "Exchanging authorization code for an API key...",
+  "uk": "Обмін коду авторизації на API-ключ..."
+ },
+ {
+  "en": "Exchanging authorization code for tokens...",
+  "uk": "Обмін коду авторизації на токени..."
+ },
+ {
+  "en": "Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host)",
+  "uk": "ID наявного середовища або шлях до теки на машині треду, що викликає (треди без хоста мають передати --host)"
+ },
+ {
+  "en": "Extra high",
+  "uk": "Дуже високий"
+ },
+ {
+  "en": "Finish a sign-in from the address the browser ended on, when the browser could not reach bb",
+  "uk": "Завершити вхід за адресою, на якій зупинився браузер, якщо браузер не зміг зв’язатися з bb"
+ },
+ {
+  "en": "Finishing sign-in...",
+  "uk": "Завершення входу..."
+ },
+ {
+  "en": "For example: bb mcp-gateway access linear --project proj_abc --set off",
+  "uk": "Наприклад: bb mcp-gateway access linear --project proj_abc --set off"
+ },
+ {
+  "en": "For example: bb mcp-gateway tool linear delete_issue off",
+  "uk": "Наприклад: bb mcp-gateway tool linear delete_issue off"
+ },
+ {
+  "en": "GitHub Enterprise URL/domain (blank for github.com)",
+  "uk": "URL або домен GitHub Enterprise (порожньо для github.com)"
+ },
+ {
+  "en": "Give the server's full address, for example https://mcp.example.com/mcp.",
+  "uk": "Вкажи повну адресу сервера, наприклад https://mcp.example.com/mcp."
+ },
+ {
+  "en": "HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode",
+  "uk": "HTTP(S)-URL для висхідних ключів; для switchThreshold — число більше 0 і не більше 1 (частка квоти, з якої перевага надається іншим обліковим записам); для accountSelection — stay, first, spread або expiring-first; для parentMode — proxy або isolate"
+ },
+ {
+  "en": "Headers supplied by a command cannot be imported.",
+  "uk": "Заголовки, які задає команда, імпортувати не можна."
+ },
+ {
+  "en": "Host holding --script-file or a new/path environment; required when the calling thread has no environment",
+  "uk": "Хост із --script-file або з новим середовищем чи середовищем за шляхом; обов’язковий, якщо в треду, що викликає, немає середовища"
+ },
+ {
+  "en": "Host holding the local directory; required for file operations from a thread without an environment",
+  "uk": "Хост із локальною текою; обов’язковий для операцій із файлами з треду без середовища"
+ },
+ {
+  "en": "How long the token lasts, from 1s to 24h. Defaults to 1h",
+  "uk": "Термін дії токена, від 1s до 24h. Типово 1h"
+ },
+ {
+  "en": "How the agent calls tools",
+  "uk": "Як агент викликає інструменти"
+ },
+ {
+  "en": "Kimi Code device authorization expired. Please restart login.",
+  "uk": "Термін авторизації пристрою Kimi Code минув. Почни вхід заново."
+ },
+ {
+  "en": "Kimi Code login was denied.",
+  "uk": "Вхід у Kimi Code відхилено."
+ },
+ {
+  "en": "Leave --home out for every project, or pass --home project.",
+  "uk": "Не вказуй --home, щоб підключення було для всіх проєктів, або передай --home project."
+ },
+ {
+  "en": "Legacy HTTP+SSE is not supported.",
+  "uk": "Застарілий HTTP+SSE не підтримується."
+ },
+ {
+  "en": "List servers in your agents’ settings or copy selected definitions to bb",
+  "uk": "Показати сервери в налаштуваннях твоїх агентів або скопіювати вибрані визначення в bb"
+ },
+ {
+  "en": "List the MCP servers connected to bb, or which are on in one project or thread",
+  "uk": "Показати MCP-сервери, під’єднані до bb, або які з них увімкнено в одному проєкті чи треді"
+ },
+ {
+  "en": "List the connections of this project, each on or off there",
+  "uk": "Показати підключення цього проєкту й чи ввімкнено кожне в ньому"
+ },
+ {
+  "en": "List the connections of this thread, each on or off there",
+  "uk": "Показати підключення цього треду й чи ввімкнено кожне в ньому"
+ },
+ {
+  "en": "List the header names still missing from an imported connection (no scan)",
+  "uk": "Показати назви заголовків, яких ще бракує імпортованому підключенню (без сканування)"
+ },
+ {
+  "en": "List the tools agents can call",
+  "uk": "Показати інструменти, які можуть викликати агенти"
+ },
+ {
+  "en": "Listed MCP connections",
+  "uk": "Отримано список MCP-підключень"
+ },
+ {
+  "en": "Listing MCP connections",
+  "uk": "Отримання списку MCP-підключень"
+ },
+ {
+  "en": "Live authentication setup failed.",
+  "uk": "Не вдалося налаштувати живу автентифікацію."
+ },
+ {
+  "en": "Local UTF-8 file containing the complete proposed Markdown",
+  "uk": "Локальний файл UTF-8 з повним запропонованим Markdown"
+ },
+ {
+  "en": "Local commands come in a later version (phase 2).",
+  "uk": "Локальні команди з’являться в наступній версії (етап 2)."
+ },
+ {
+  "en": "Looked for MCP servers to import",
+  "uk": "Виконано пошук MCP-серверів для імпорту"
+ },
+ {
+  "en": "Looking for MCP servers to import",
+  "uk": "Пошук MCP-серверів для імпорту"
+ },
+ {
+  "en": "MCP HTTP request failed",
+  "uk": "Помилка HTTP-запиту MCP"
+ },
+ {
+  "en": "Machine name or id (defaults to the server, or first online machine)",
+  "uk": "Назва або ID машини (типово сервер або перша машина в мережі)"
+ },
+ {
+  "en": "Meta device authorization expired. Please restart login.",
+  "uk": "Термін авторизації пристрою Meta минув. Почни вхід заново."
+ },
+ {
+  "en": "Meta login was denied.",
+  "uk": "Вхід у Meta відхилено."
+ },
+ {
+  "en": "Model id the provider accepts; defaults to the calling thread, project, or provider default",
+  "uk": "ID моделі, який приймає провайдер; типово від треду, що викликає, проєкту або провайдера"
+ },
+ {
+  "en": "More keys to copy with --apply",
+  "uk": "Додаткові ключі для копіювання з --apply"
+ },
+ {
+  "en": "New display name",
+  "uk": "Нова назва для показу"
+ },
+ {
+  "en": "No thread received the message.",
+  "uk": "Жоден тред не отримав повідомлення."
+ },
+ {
+  "en": "Nobody until switched on",
+  "uk": "Ніхто, доки не ввімкнуть"
+ },
+ {
+  "en": "Off until turned on for a project or thread (`bb mcp-gateway access`)",
+  "uk": "Вимкнено, доки не ввімкнуть для проєкту чи треду (`bb mcp-gateway access`)"
+ },
+ {
+  "en": "Offer a connection's tools to agents again",
+  "uk": "Знову пропонувати агентам інструменти підключення"
+ },
+ {
+  "en": "Only a plugin can ask the Account Pooler for a route.",
+  "uk": "Лише плагін може запросити маршрут в Account Pooler."
+ },
+ {
+  "en": "Only from a thread: a header whose value the person types into a masked card, as \"Name\" or \"Name=what it is\"",
+  "uk": "Лише з треду: заголовок, значення якого людина вводить у приховане поле картки, у вигляді \"Name\" або \"Name=що це\""
+ },
+ {
+  "en": "Only from a thread: propose it for this thread only. The person can change it on the card",
+  "uk": "Лише з треду: запропонувати його лише для цього треду. Людина може змінити це в картці"
+ },
+ {
+  "en": "Only from a thread: propose the copies for this thread only. The person can change it on the card",
+  "uk": "Лише з треду: запропонувати копії лише для цього треду. Людина може змінити це в картці"
+ },
+ {
+  "en": "Only this connection's tools",
+  "uk": "Лише інструменти цього підключення"
+ },
+ {
+  "en": "Pass --origin with the address you open bb at.",
+  "uk": "Передай --origin з адресою, за якою ти відкриваєш bb."
+ },
+ {
+  "en": "Paste the code",
+  "uk": "Встав код"
+ },
+ {
+  "en": "Paste the code Anthropic shows after you sign in:",
+  "uk": "Встав код, який Anthropic покаже після входу:"
+ },
+ {
+  "en": "Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults.",
+  "uk": "Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера."
+ },
+ {
+  "en": "Print JSON",
+  "uk": "Вивести JSON"
+ },
+ {
+  "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
+  "uk": "Вивести адресу й короткочасний токен, щоб вручну спрямувати MCP-клієнт на шлюз"
+ },
+ {
+  "en": "Print the address to open in a browser to sign in to a connection's server",
+  "uk": "Вивести адресу, яку треба відкрити в браузері для входу на сервер підключення"
+ },
+ {
+  "en": "Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older",
+  "uk": "Версія протоколу: auto опитує сервер, modern — 2026-07-28, legacy — 2025-11-25 і старші"
+ },
+ {
+  "en": "Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default",
+  "uk": "ID провайдера, наприклад claude-code або codex; типово від треду, що викликає, проєкту або користувача"
+ },
+ {
+  "en": "Queue behind a running turn, or steer it into the running turn",
+  "uk": "Стати в чергу за поточним ходом або скерувати його в поточний хід"
+ },
+ {
+  "en": "Ran script",
+  "uk": "Скрипт виконано"
+ },
+ {
+  "en": "Remove a connection and its stored headers",
+  "uk": "Видалити підключення та його збережені заголовки"
+ },
+ {
+  "en": "Remove every stored header",
+  "uk": "Видалити всі збережені заголовки"
+ },
+ {
+  "en": "Request timed out.",
+  "uk": "Час очікування запиту минув."
+ },
+ {
+  "en": "Requests on the Google AI Ultra plan follow Google's Unpaid Services terms: Google may log and review prompts and responses.",
+  "uk": "Запити на плані Google AI Ultra підпадають під умови Google для безоплатних сервісів (Unpaid Services): Google може записувати й переглядати промпти та відповіді."
+ },
+ {
+  "en": "Run `bb mcp-gateway add --help` for the accepted values.",
+  "uk": "Виконай `bb mcp-gateway add --help`, щоб побачити допустимі значення."
+ },
+ {
+  "en": "Run `bb mcp-gateway list` to see the connections.",
+  "uk": "Виконай `bb mcp-gateway list`, щоб побачити підключення."
+ },
+ {
+  "en": "Run bb mcp-gateway import --help.",
+  "uk": "Виконай bb mcp-gateway import --help."
+ },
+ {
+  "en": "Run the command from a thread, or pass the value with --header or --bearer-stdin.",
+  "uk": "Запусти команду з треду або передай значення через --header чи --bearer-stdin."
+ },
+ {
+  "en": "Run the command with --help for the accepted values.",
+  "uk": "Запусти команду з --help, щоб побачити допустимі значення."
+ },
+ {
+  "en": "Running script",
+  "uk": "Виконується скрипт"
+ },
+ {
+  "en": "Scripts running at once",
+  "uk": "Скриптів одночасно"
+ },
+ {
+  "en": "Searched MCP tools",
+  "uk": "Виконано пошук інструментів MCP"
+ },
+ {
+  "en": "Searched bb tools",
+  "uk": "Виконано пошук інструментів bb"
+ },
+ {
+  "en": "Searching MCP tools",
+  "uk": "Пошук інструментів MCP"
+ },
+ {
+  "en": "Searching bb tools",
+  "uk": "Пошук інструментів bb"
+ },
+ {
+  "en": "Select Anthropic login method:",
+  "uk": "Вибери спосіб входу в Anthropic:"
+ },
+ {
+  "en": "Select OpenAI Codex login method:",
+  "uk": "Вибери спосіб входу в OpenAI Codex:"
+ },
+ {
+  "en": "Send a follow-up to every --thread, in order",
+  "uk": "Надіслати уточнення в кожен --thread по черзі"
+ },
+ {
+  "en": "Send one message to several threads",
+  "uk": "Надіслати одне повідомлення в кілька тредів"
+ },
+ {
+  "en": "Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name",
+  "uk": "Коротка назва, з якої починаються назви інструментів сервера, як у linear__create_issue: малі літери, цифри й поодинокі підкреслення, не більше 32 символів. Типово складається з назви"
+ },
+ {
+  "en": "Show an environment's git status",
+  "uk": "Показати статус Git середовища"
+ },
+ {
+  "en": "Show who can use a connection, or switch it on or off for one project or thread",
+  "uk": "Показати, хто може користуватися підключенням, або ввімкнути чи вимкнути його для одного проєкту чи треду"
+ },
+ {
+  "en": "Sign in with browser (recommended)",
+  "uk": "Увійти через браузер (рекомендовано)"
+ },
+ {
+  "en": "Sign in with device code (when signing in from another device)",
+  "uk": "Увійти за кодом пристрою (під час входу з іншого пристрою)"
+ },
+ {
+  "en": "Sign out of a connection's server and delete the stored token",
+  "uk": "Вийти із сервера підключення й видалити збережений токен"
+ },
+ {
+  "en": "Stop offering a connection's tools without removing it",
+  "uk": "Припинити пропонувати інструменти підключення, не видаляючи його"
+ },
+ {
+  "en": "Stops at the first thread that fails, so the threads before it have the message and the rest do not.",
+  "uk": "Зупиняється на першому треді з помилкою: треди до нього отримують повідомлення, решта — ні."
+ },
+ {
+  "en": "Switch one tool of a connection on or off for every agent",
+  "uk": "Увімкнути чи вимкнути один інструмент підключення для всіх агентів"
+ },
+ {
+  "en": "Tested an MCP connection",
+  "uk": "MCP-підключення перевірено"
+ },
+ {
+  "en": "Testing an MCP connection",
+  "uk": "Перевірка MCP-підключення"
+ },
+ {
+  "en": "That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list",
+  "uk": "Секрет клієнта цього OAuth-застосунку, якщо є. Передай його через --client-secret-stdin, щоб він не потрапив у список процесів"
+ },
+ {
+  "en": "The account new threads use",
+  "uk": "Обліковий запис для нових тредів"
+ },
+ {
+  "en": "The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine",
+  "uk": "Адреса, за якою ти відкриваєш bb і куди повертається вхід, наприклад https://you.getbb.app. Типово публічна адреса bb або ця машина"
+ },
+ {
+  "en": "The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself",
+  "uk": "ID клієнта OAuth-застосунку, який ти зареєстрував у службі входу сервера, — для служб, які не дають bb зареєструватися самому"
+ },
+ {
+  "en": "The definition changed or is no longer available.",
+  "uk": "Визначення змінилося або більше недоступне."
+ },
+ {
+  "en": "The full address the browser ended on after you signed in",
+  "uk": "Повна адреса, на якій зупинився браузер після входу"
+ },
+ {
+  "en": "The gateway cannot set these headers.",
+  "uk": "Шлюз не може задати ці заголовки."
+ },
+ {
+  "en": "The message to send",
+  "uk": "Повідомлення для надсилання"
+ },
+ {
+  "en": "The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused.",
+  "uk": "Найбільша кількість скриптів, які цей сервер bb виконує одночасно в усіх тредах, зокрема фонові. Кожен — робочий потік із власним рушієм JavaScript. Скрипт понад ліміт відхиляється."
+ },
+ {
+  "en": "The personal folder's machine is unknown",
+  "uk": "Машина особистої теки невідома"
+ },
+ {
+  "en": "The project to switch it for",
+  "uk": "Проєкт, для якого перемкнути"
+ },
+ {
+  "en": "The removed checkout had no branch checked out, so there is no branch to restore it on.",
+  "uk": "У видаленій робочій копії не було активної гілки, тож немає гілки, на якій її відновити."
+ },
+ {
+  "en": "The server's MCP address (http or https)",
+  "uk": "MCP-адреса сервера (http або https)"
+ },
+ {
+  "en": "The sign-in did not finish",
+  "uk": "Вхід не завершився"
+ },
+ {
+  "en": "The thread the client works for; defaults to the calling thread, or none",
+  "uk": "Тред, на який працює клієнт; типово тред, що викликає, або жоден"
+ },
+ {
+  "en": "The thread to switch it for",
+  "uk": "Тред, для якого перемкнути"
+ },
+ {
+  "en": "The tool's own name, as the server calls it",
+  "uk": "Власна назва інструмента, як її називає сервер"
+ },
+ {
+  "en": "This gateway token is not valid for the calling machine or owner",
+  "uk": "Цей токен шлюзу недійсний для машини, що викликає, або власника"
+ },
+ {
+  "en": "This thread only",
+  "uk": "Лише цей тред"
+ },
+ {
+  "en": "Tool name, such as linear__create_issue",
+  "uk": "Назва інструмента, наприклад linear__create_issue"
+ },
+ {
+  "en": "Unknown folder resolution failure",
+  "uk": "Невідома помилка визначення теки"
+ },
+ {
+  "en": "Unpaid Services terms",
+  "uk": "Умови Unpaid Services"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card",
+  "uk": "Де існує підключення: \"global\" — для всіх проєктів (типово) або ID проєкту — лише для нього. З треду \"project\" — це проєкт треду, і людина може змінити це в картці"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project, or a project id for that project only",
+  "uk": "Де існує підключення: \"global\" — для всіх проєктів або ID проєкту — лише для нього"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
+  "uk": "Поки цей плагін увімкнено, bb надає ендпоінт Model Context Protocol. Віддалені застосунки входять через твій bb account і звертаються до нього за твоєю адресою bb connect; застосунки на цій машині можуть використовувати локальну адресу з локальним токеном цієї машини."
+ },
+ {
+  "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
+  "uk": "Файл робочого процесу всередині вихідної теки; відносні шляхи відраховуються від робочого каталогу CLI"
+ },
+ {
+  "en": "Write a header as \"Name: value\", for example --header \"X-Api-Key: abc\".",
+  "uk": "Запиши заголовок у вигляді \"Name: value\", наприклад --header \"X-Api-Key: abc\"."
+ },
+ {
+  "en": "Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push.",
+  "uk": "Записує область у локальний каталог із маніфестом .bb-docs-state.json. Зміни файли звичайними інструментами, а тоді виконай bb docs status і bb docs push."
+ },
+ {
+  "en": "Your Codex session expired. Run `codex login` on the primary machine to sign in",
+  "uk": "Сеанс Codex завершився. Виконай `codex login` на основній машині, щоб увійти"
+ },
+ {
+  "en": "bb MCP connections",
+  "uk": "MCP-підключення bb"
+ }
+]

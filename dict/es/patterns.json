@@ -62,5 +62,13 @@
   { "en": "Explored {n} list|Explored {n} lists", "es": "Explorado: {n} lista|Explorado: {n} listas" },
   { "en": "Exploring {n} file|Exploring {n} files", "es": "Explorando {n} archivo|Explorando {n} archivos" },
   { "en": "Exploring {n} search|Exploring {n} searches", "es": "Explorando {n} búsqueda|Explorando {n} búsquedas" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "es": "Explorando {n} lista|Explorando {n} listas" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "es": "Explorando {n} lista|Explorando {n} listas" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "es": "Responder a {n} hilo|Responder a {n} hilos" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "es": "Enviado a {n} hilo|Enviado a {n} hilos" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "es": "No se pudo enviar a {n} hilo|No se pudo enviar a {n} hilos" },
+  { "en": "Write a follow-up for all {n} threads", "es": "Escribe un seguimiento para los {n} hilos" },
+  { "en": "Running {n} background script|Running {n} background scripts", "es": "{n} script en segundo plano en curso|{n} scripts en segundo plano en curso" },
+  { "en": "Running {n} background agent|Running {n} background agents", "es": "{n} agente en segundo plano en curso|{n} agentes en segundo plano en curso" },
+  { "en": "Running {n} background command|Running {n} background commands", "es": "{n} comando en segundo plano en curso|{n} comandos en segundo plano en curso" },
+  { "en": "Running {n} background activities", "es": "{n} actividades en segundo plano en curso" }
 ]

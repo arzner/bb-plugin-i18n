@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -45,14 +45,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5589 |
+| translated | 5995 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 60 |
+| templates | 68 |
 | sentences translated as one unit | 36 |
-| window titles | 15 |
+| window titles | 37 |
 
 ## Strings
 
@@ -60,12 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Connecting to microphone… |
-| [2](strings-02.md) | Connecting… | Forked from … |
-| [3](strings-03.md) | Forks | Not found |
-| [4](strings-04.md) | Not found on this machine. | Resume threads interrupted by an update,… |
-| [5](strings-05.md) | Resumed agent | This thread is unavailable while machine… |
-| [6](strings-06.md) | This thread was deleted. | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit created |
+| [2](strings-02.md) | Commit failed | File Editor, quick palette, and agent pr… |
+| [3](strings-03.md) | File extensions | New features, improvements, and fixes in… |
+| [4](strings-04.md) | New folder | Reconnecting to bb… |
+| [5](strings-05.md) | Reconnecting to this tab | Stopped manually |
+| [6](strings-06.md) | Stopped shell | You’re on the list. We’ll be in touch. |
+| [7](strings-07.md) | You’re running a newer build than the la… | 🧠 Extended |
 
 ## Templates
 
@@ -136,6 +137,14 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Exploring `{n}` file<br>Exploring `{n}` files | 正在探索 `{n}` 个文件 |
 | Exploring `{n}` search<br>Exploring `{n}` searches | 正在探索 `{n}` 次搜索 |
 | Exploring `{n}` list<br>Exploring `{n}` lists | 正在探索 `{n}` 个列表 |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | 回复 `{n}` 个对话 |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | 已发送到 `{n}` 个对话 |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | 无法发送到 `{n}` 个对话 |
+| Write a follow-up for all `{n}` threads | 为全部 `{n}` 个对话写一条追问 |
+| Running `{n}` background script<br>Running `{n}` background scripts | 正在运行 `{n}` 个后台脚本 |
+| Running `{n}` background agent<br>Running `{n}` background agents | 正在运行 `{n}` 个后台智能体 |
+| Running `{n}` background command<br>Running `{n}` background commands | 正在运行 `{n}` 条后台命令 |
+| Running `{n}` background activities | 正在运行 `{n}` 项后台活动 |
 
 ## Sentences translated as one unit
 
@@ -197,7 +206,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | 设置 | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | 设置 | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | 常规 · 设置 | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | 常规 · 设置 | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | 提供商 · 设置 | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | AI 服务 · 设置 | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | 外观 · 设置 | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | 键盘 · 设置 | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | 浏览器 · 设置 | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | 文件 · 设置 | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | 项目 · 设置 | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | 机器 · 设置 | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | 移动端 · 设置 | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | 设备 · 设置 | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | 环境变量 · 设置 | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | 更新 · 设置 | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | 已安装的插件 · 设置 | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | 插件市场 · 设置 | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | 实验功能 · 设置 | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | 帮助与社区 · 设置 | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | 已归档的对话 · 设置 | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · 设置 | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · 设置 | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · 设置 | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | 浏览 · 插件 | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | 已安装 · 插件 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | 创建插件 · 插件 | ?view=create; a ?shelf= collection puts its own name first |

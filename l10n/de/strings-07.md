@@ -1,0 +1,98 @@
+<!-- GENERATED FILE, do not edit by hand. Source: dict/de/, build: npm run dict -->
+
+# de review sheet: page 7 of 7
+
+[Index](README.md) · [← Page 6](strings-06.md)
+
+| English | Translation | Where in bb | File |
+|---|---|---|---|
+| Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
+| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Worktrees removed | Worktrees entfernt | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Vorab eingerichtete Worktrees, damit neue Threads auf dem Standard-Branch sofort starten. Jeder Rechner übernimmt die Anzahl des Projekts, sofern du ihm keine eigene gibst. | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Wrap diff lines | Diff-Zeilen umbrechen |  | `src/bb-0.50-15.json` |
+| Wrap lines | Zeilen umbrechen | thread-detail (text) | `src/bb-0.50-18.json` |
+| Wrap long lines | Lange Zeilen umbrechen |  | `src/bb-0.50-15.json` |
+| Write 1 path | 1 Pfad schreiben | thread-detail (text) | `src/bb-0.50-24.json` |
+| Write a follow-up | Nachfrage schreiben | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Schreibe einen Header als "Name: value", zum Beispiel --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write it back | Zurückschreiben |  | `src/bb-0.50-15.json` |
+| Write release notes | Release Notes schreiben |  | `src/bb-0.50-15.json` |
+| Write something … | Schreib etwas … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-28.json` |
+| Write to | Schreiben nach |  | `src/bb-0.50-15.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Schreibt den Bereich mit einem Manifest .bb-docs-state.json in einen lokalen Ordner. Bearbeite die Dateien mit normalen Tools, dann führe bb docs status und bb docs push aus. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md. |  | `src/bb-0.50-15.json` |
+| Writing file | Schreibt Datei | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Writing files | Schreibt Dateien | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
+| Writing plan | Schreibt Plan | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Writing visualization… | Visualisierung wird geschrieben… | plugin inline-vis (text) | `src/bb-0.50-31.json` |
+| Written in models.json | Steht in models.json |  | `src/bb-0.50-15.json` |
+| Written when you use the Commit action. | Wird geschrieben, wenn du die Aktion „Commit“ verwendest. | SettingsView (hint) | `src/bb-0.50-21.json` |
+| Wrote | Geschrieben |  | `src/bb-0.50-15.json` |
+| Wrote a failing test | Einen fehlschlagenden Test geschrieben |  | `src/bb-0.50-15.json` |
+| Wrote file | Datei geschrieben | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Wrote files | Dateien geschrieben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
+| Wrote plan | Plan geschrieben | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| wrote plugin: tasks | Plugin geschrieben: tasks |  | `src/bb-0.50-15.json` |
+| XHigh | Sehr hoch | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| Yellow | Gelb | SettingsView, plugin tasks (label, yellow) | `src/bb-0.50-21.json` |
+| Yes | Ja | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.50-18.json` |
+| Yesterday | Gestern | plugin-frontend, plugin theme-preview (text) | `src/bb-0.50-05.json` |
+| You | Du | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.50-34.json` |
+| You can close this window. | Du kannst dieses Fenster schließen. | index (message) | `src/bb-0.50-04.json` |
+| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | Du kannst jeden Rechner jederzeit im connect-Dashboard widerrufen. Mit dem Widerruf ist seine Adresse sofort ungültig. |  | `src/bb-0.50-15.json` |
+| You decided not to fix it | Du hast entschieden, es nicht zu beheben |  | `src/bb-0.50-15.json` |
+| You dismissed it | Du hast es verworfen |  | `src/bb-0.50-15.json` |
+| You do not have permission to rename this item. | Du darfst dieses Element nicht umbenennen. | index, plugin thread-list (error) | `src/bb-0.50-05.json` |
+| You marked it fixed | Du hast es als behoben markiert |  | `src/bb-0.50-15.json` |
+| You said it isn't an issue | Du hast gesagt, es sei kein Problem |  | `src/bb-0.50-15.json` |
+| You're all caught up | Du bist auf dem neuesten Stand |  | `src/bb-0.50-15.json` |
+| You've already claimed an address on this account. | Du hast für dieses Konto bereits eine Adresse gesichert. |  | `src/bb-0.50-15.json` |
+| Your bb will be reachable again at: | Dein bb ist wieder erreichbar unter: |  | `src/bb-0.50-29.json` |
+| Your bb will live at | Dein bb wird erreichbar sein unter |  | `src/bb-0.50-15.json` |
+| Your bb, reachable anywhere | Dein bb, überall erreichbar |  | `src/bb-0.50-15.json` |
+| Your bbs | Deine bbs |  | `src/bb-0.50-15.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Dein Browser hat den Zugriff auf bb auf diesem Gerät blockiert. Erlaube dieser Website in den Browsereinstellungen den Zugriff auf das lokale Netzwerk und lade bb dann neu. | SettingsView (text) | `src/bb-0.50-21.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell. |  | `src/bb-0.50-27.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell. |  | `src/bb-0.50-27.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Deine Codex-Sitzung ist abgelaufen. Führe \`codex login\` auf dem primären Rechner aus, um dich anzumelden | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Your enabled plugins are running again. | Deine aktivierten Plugins laufen wieder. | index (description) | `src/bb-0.50-04.json` |
+| Your GitHub account details: name, email address, GitHub login, and avatar URL. | Deine GitHub-Kontodaten: Name, E-Mail-Adresse, GitHub-Login und Avatar-URL. |  | `src/bb-0.50-15.json` |
+| Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself. | Dein Handle und ein Eintrag für jeden Rechner und Server, den du registrierst: sein Name, seine Subdomain und ein Hash seiner Zugangsdaten. Die Zugangsdaten selbst speichern wir nicht. |  | `src/bb-0.50-15.json` |
+| Your message edit is in the composer | Deine Änderung der Nachricht ist im Eingabefeld | thread-detail (text) | `src/bb-0.51.json` |
+| Your messages | Deine Nachrichten | ThreadOutline (label) | `src/bb-0.50-24.json` |
+| Your phone reaches bb over the same routes as your machines. | Dein Handy erreicht bb über dieselben Routen wie deine Rechner. | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Your provider subscription usage. | Die Nutzung deines Anbieter-Abos. |  | `src/bb-0.50-32.json` |
+| Your queued message edit is in the composer | Deine Änderung der eingereihten Nachricht ist im Eingabefeld | thread-detail (text) | `src/bb-0.51.json` |
+| Your threads, settings and plugin data move to | Deine Threads, Einstellungen und Plugin-Daten ziehen um auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| You’re on the list. We’ll be in touch. | Du stehst auf der Liste. Wir melden uns. |  | `src/bb-0.50-15.json` |
+| You’re running a newer build than the latest published release | Du verwendest einen neueren Build als das neueste veröffentlichte Release |  | `src/bb-0.50-21.json` |
+| You’re up to date | Du bist auf dem neuesten Stand |  | `src/bb-0.50-21.json` |
+| Zoom | *same as English* | DesktopZoomToolbar (aria-label) | `src/bb-0.50-04.json` |
+| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | Bilder in der Lightbox zoomen und verschieben, und die rechte Seitenleiste merkt sich ihre Breite für jeden Thread und jede Plugin-Seite. |  | `src/bb-0.50-15.json` |
+| Zoom in | Vergrößern | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.50-05.json` |
+| Zoom out | Verkleinern | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.50-05.json` |
+| · attached | · angehängt | plugin tasks (text) | `src/bb-0.50-33.json` |
+| · forwards to | · leitet weiter an | plugin tailscale (text) | `src/bb-0.51.json` |
+| · locked | · gesperrt | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
+| · provisioning failed | · Bereitstellung fehlgeschlagen | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
+| · prunable | · bereinigbar | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
+| · refreshing… | · wird aktualisiert… |  | `src/bb-0.50-27.json` |
+| — bb keeps retrying, and remote access starts once it does. | — bb versucht es weiter, und der Fernzugriff startet, sobald es klappt. |  | `src/bb-0.50-29.json` |
+| — check which account this bb uses under bb account. | — prüfe unter bb account, welches Konto dieses bb verwendet. |  | `src/bb-0.50-29.json` |
+| — check your connection, then try again. | — prüfe deine Verbindung und versuche es dann erneut. |  | `src/bb-0.50-29.json` |
+| — each code works once. | — jeder Code funktioniert nur einmal. |  | `src/bb-0.50-29.json` |
+| — nothing was checked, so this is not an approval. | – es wurde nichts geprüft, also ist das keine Freigabe. |  | `src/bb-0.50-05.json` |
+| — they only last 10 minutes. | — sie gelten nur 10 Minuten. |  | `src/bb-0.50-29.json` |
+| — turn bb account on under Plugins, then try again. | — schalte bb account unter Plugins ein und versuche es dann erneut. |  | `src/bb-0.50-29.json` |
+| — use the tab's Open with menu to choose another viewer. | — wähle über das Menü „Öffnen mit“ des Tabs einen anderen Viewer. | plugin docs (errorHint) | `src/bb-0.50-29.json` |
+| ← Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
+| → compare side by side | → nebeneinander vergleichen | ToolsView (text) | `src/bb-0.50-24.json` |
+| → fix thread opened | → Thread für die Korrektur geöffnet | ToolsView (text) | `src/bb-0.50-24.json` |
+| → rendering first cut | → erster Entwurf wird gerendert | ToolsView (text) | `src/bb-0.50-24.json` |
+| 🧠 Extended | 🧠 Erweitert |  | `src/bb-0.50-05.json` |
+
+[Index](README.md) · [← Page 6](strings-06.md)

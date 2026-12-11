@@ -129,6 +129,14 @@ Decided before translating, and binding for every string:
 | file | 파일 | |
 | label | 레이블 | |
 | string (UI text) | 문자열 | |
+| device (a browser, phone or computer signed in to this bb) | 기기 | |
+| sign-in (noun; device sign-in) | 로그인; "로그인된 기기" | |
+| Require sign-in (the switch in Settings → Devices) | 로그인 필수 | |
+| revoke (a signed-in device) | 해지 (not 취소, which is Cancel) | |
+| MCP connection (an MCP server connected to bb) | MCP 연결 | |
+| header (HTTP request header) | 헤더 | |
+| script (bb harness, background script) | 스크립트; "백그라운드 스크립트" | |
+| gateway (MCP gateway) | 게이트웨이 | |
 
 ## Permission modes
 
@@ -265,8 +273,11 @@ the name otherwise, in a sentence or a notice.
 | Theme Preview | 테마 미리 보기 |
 | Workflows | 워크플로 |
 | Worktree | 워크트리 |
+| Bulk reply | 일괄 답장 |
+| MCP connections | MCP 연결 |
+| Personal folder (formerly Personal workspace) | 개인 폴더 |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official,
 Tailscale (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a
 product name is translated: "Modal Sandbox [실험적]". Third-party plugin

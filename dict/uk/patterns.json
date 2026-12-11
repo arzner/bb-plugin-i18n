@@ -56,5 +56,13 @@
   { "en": "Explored {n} list|Explored {n} lists", "uk": "Досліджено: {n} список|Досліджено: {n} списки|Досліджено: {n} списків|Досліджено: {n} списку" },
   { "en": "Exploring {n} file|Exploring {n} files", "uk": "Досліджує {n} файл|Досліджує {n} файли|Досліджує {n} файлів|Досліджує {n} файлу" },
   { "en": "Exploring {n} search|Exploring {n} searches", "uk": "Досліджує {n} пошук|Досліджує {n} пошуки|Досліджує {n} пошуків|Досліджує {n} пошуку" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "uk": "Досліджує {n} список|Досліджує {n} списки|Досліджує {n} списків|Досліджує {n} списку" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "uk": "Досліджує {n} список|Досліджує {n} списки|Досліджує {n} списків|Досліджує {n} списку" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "uk": "Відповісти в треди ({n})" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "uk": "Надіслано в треди: {n}" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "uk": "Не вдалося надіслати в треди: {n}" },
+  { "en": "Write a follow-up for all {n} threads", "uk": "Напиши уточнення для всіх тредів ({n})" },
+  { "en": "Running {n} background script|Running {n} background scripts", "uk": "Виконуються фонові скрипти: {n}" },
+  { "en": "Running {n} background agent|Running {n} background agents", "uk": "Виконуються фонові агенти: {n}" },
+  { "en": "Running {n} background command|Running {n} background commands", "uk": "Виконуються фонові команди: {n}" },
+  { "en": "Running {n} background activities", "uk": "Виконуються фонові дії: {n}" }
 ]

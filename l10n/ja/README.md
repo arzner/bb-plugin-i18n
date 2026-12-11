@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -45,14 +45,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3885 |
+| translated | 4301 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 58 |
+| templates | 66 |
 | sentences translated as one unit | 36 |
-| window titles | 15 |
+| window titles | 37 |
 
 ## Strings
 
@@ -60,10 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New bb skill |
-| [3](strings-03.md) | New branch | Send test notification |
-| [4](strings-04.md) | Send time removed | → rendering first cut |
+| [1](strings-01.md) | % left | Danger zone |
+| [2](strings-02.md) | Dark | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Reply to threads |
+| [4](strings-04.md) | Replying to | Transcription did not finish |
+| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
 
 ## Templates
 
@@ -132,6 +133,14 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Exploring `{n}` file<br>Exploring `{n}` files | 探索中：`{n}`個のファイル |
 | Exploring `{n}` search<br>Exploring `{n}` searches | 探索中：`{n}`回の検索 |
 | Exploring `{n}` list<br>Exploring `{n}` lists | 探索中：`{n}`件の一覧 |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | `{n}`件のスレッドに返信 |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | `{n}`件のスレッドに送信しました |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | `{n}`件のスレッドに送信できませんでした |
+| Write a follow-up for all `{n}` threads | `{n}`件のスレッドすべてへのフォローアップを入力 |
+| Running `{n}` background script<br>Running `{n}` background scripts | `{n}`個のバックグラウンドスクリプトを実行中 |
+| Running `{n}` background agent<br>Running `{n}` background agents | `{n}`個のバックグラウンドエージェントを実行中 |
+| Running `{n}` background command<br>Running `{n}` background commands | `{n}`件のバックグラウンドコマンドを実行中 |
+| Running `{n}` background activities | `{n}`件のバックグラウンド処理を実行中 |
 
 ## Sentences translated as one unit
 
@@ -193,7 +202,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | 設定 | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | 設定 | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | 一般 · 設定 | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | 一般 · 設定 | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | プロバイダー · 設定 | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | AI サービス · 設定 | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | 外観 · 設定 | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | キーボード · 設定 | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | ブラウザー · 設定 | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | ファイル · 設定 | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | プロジェクト · 設定 | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | マシン · 設定 | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | モバイル · 設定 | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | デバイス · 設定 | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | 環境変数 · 設定 | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | アップデート · 設定 | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | インストール済みプラグイン · 設定 | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | プラグインマーケットプレイス · 設定 | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | 試験運用機能 · 設定 | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | ヘルプとコミュニティ · 設定 | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | アーカイブ済みスレッド · 設定 | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · 設定 | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · 設定 | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · 設定 | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | 参照 · プラグイン | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | インストール済み · プラグイン | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | プラグインを作成 · プラグイン | ?view=create; a ?shelf= collection puts its own name first |

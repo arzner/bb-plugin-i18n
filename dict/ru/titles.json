@@ -3,7 +3,139 @@
     "en": "Settings",
     "ru": "Настройки",
     "path": "/settings/*",
-    "note": "every settings page, also a plugin's, a project's and a machine's settings"
+    "note": "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)"
+  },
+  {
+    "en": "General · Settings",
+    "ru": "Общие · Настройки",
+    "path": "/settings",
+    "note": "bb 0.52: the settings page opens on its General section"
+  },
+  {
+    "en": "General · Settings",
+    "ru": "Общие · Настройки",
+    "path": "/settings/general",
+    "note": "bb 0.52: the General section of the settings"
+  },
+  {
+    "en": "Providers · Settings",
+    "ru": "Провайдеры · Настройки",
+    "path": "/settings/providers",
+    "note": "bb 0.52: the Providers section of the settings"
+  },
+  {
+    "en": "AI services · Settings",
+    "ru": "ИИ-сервисы · Настройки",
+    "path": "/settings/ai-services",
+    "note": "bb 0.52: the AI services section of the settings"
+  },
+  {
+    "en": "Appearance · Settings",
+    "ru": "Внешний вид · Настройки",
+    "path": "/settings/appearance",
+    "note": "bb 0.52: the Appearance section of the settings"
+  },
+  {
+    "en": "Keyboard · Settings",
+    "ru": "Клавиатура · Настройки",
+    "path": "/settings/keyboard",
+    "note": "bb 0.52: the Keyboard section of the settings"
+  },
+  {
+    "en": "Browser · Settings",
+    "ru": "Браузер · Настройки",
+    "path": "/settings/browser",
+    "note": "bb 0.52: the Browser section of the settings"
+  },
+  {
+    "en": "Files · Settings",
+    "ru": "Файлы · Настройки",
+    "path": "/settings/files",
+    "note": "bb 0.52: the Files section of the settings"
+  },
+  {
+    "en": "Projects · Settings",
+    "ru": "Проекты · Настройки",
+    "path": "/settings/projects",
+    "note": "bb 0.52: the Projects section of the settings"
+  },
+  {
+    "en": "Machines · Settings",
+    "ru": "Машины · Настройки",
+    "path": "/settings/machines",
+    "note": "bb 0.52: the Machines section of the settings"
+  },
+  {
+    "en": "Mobile · Settings",
+    "ru": "Мобильное · Настройки",
+    "path": "/settings/mobile",
+    "note": "bb 0.52: the Mobile section of the settings"
+  },
+  {
+    "en": "Devices · Settings",
+    "ru": "Устройства · Настройки",
+    "path": "/settings/devices",
+    "note": "bb 0.52: the Devices section of the settings"
+  },
+  {
+    "en": "Environment variables · Settings",
+    "ru": "Переменные окружения · Настройки",
+    "path": "/settings/environment-variables",
+    "note": "bb 0.52: the Environment variables section of the settings"
+  },
+  {
+    "en": "Updates · Settings",
+    "ru": "Обновления · Настройки",
+    "path": "/settings/updates",
+    "note": "bb 0.52: the Updates section of the settings"
+  },
+  {
+    "en": "Installed plugins · Settings",
+    "ru": "Установленные плагины · Настройки",
+    "path": "/settings/plugins",
+    "note": "bb 0.52: the Installed plugins section of the settings"
+  },
+  {
+    "en": "Plugin marketplaces · Settings",
+    "ru": "Маркетплейсы плагинов · Настройки",
+    "path": "/settings/marketplaces",
+    "note": "bb 0.52: the Plugin marketplaces section of the settings"
+  },
+  {
+    "en": "Experiments · Settings",
+    "ru": "Эксперименты · Настройки",
+    "path": "/settings/experiments",
+    "note": "bb 0.52: the Experiments section of the settings"
+  },
+  {
+    "en": "Help & community · Settings",
+    "ru": "Помощь и сообщество · Настройки",
+    "path": "/settings/community",
+    "note": "bb 0.52: the Help & community section of the settings"
+  },
+  {
+    "en": "Archived threads · Settings",
+    "ru": "Архив тредов · Настройки",
+    "path": "/settings/archived",
+    "note": "bb 0.52: the Archived threads section of the settings"
+  },
+  {
+    "en": "{name} · Settings",
+    "ru": "{name} · Настройки",
+    "path": "/settings/plugins/:pluginId",
+    "note": "bb 0.52: a plugin's settings: the plugin's name"
+  },
+  {
+    "en": "{name} · Settings",
+    "ru": "{name} · Настройки",
+    "path": "/settings/projects/:projectId",
+    "note": "bb 0.52: a project's settings: the project's name, kept as it is"
+  },
+  {
+    "en": "{name} · Settings",
+    "ru": "{name} · Настройки",
+    "path": "/settings/machines/:hostId",
+    "note": "bb 0.52: a machine's settings: the machine's name, kept as it is"
   },
   {
     "en": "Browse · Plugins",

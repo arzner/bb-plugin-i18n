@@ -1,0 +1,814 @@
+[
+ {
+  "en": "Short name",
+  "de": "Kurzname"
+ },
+ {
+  "en": "Show diff",
+  "de": "Diff anzeigen"
+ },
+ {
+  "en": "Show value",
+  "de": "Wert anzeigen"
+ },
+ {
+  "en": "Signed in",
+  "de": "Angemeldet"
+ },
+ {
+  "en": "Signed in · a tool needs more access",
+  "de": "Angemeldet · ein Tool braucht mehr Zugriff"
+ },
+ {
+  "en": "Signed in · renews by itself",
+  "de": "Angemeldet · erneuert sich selbst"
+ },
+ {
+  "en": "Switch it on per project or thread.",
+  "de": "Pro Projekt oder Thread einschalten."
+ },
+ {
+  "en": "That choice is not offered. Pick another one.",
+  "de": "Diese Auswahl wird nicht angeboten. Wähle eine andere."
+ },
+ {
+  "en": "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+  "de": "Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder bb-harness-Thread nutzt sie, egal wer ihn startet."
+ },
+ {
+  "en": "The server asks you to sign in.",
+  "de": "Der Server verlangt eine Anmeldung."
+ },
+ {
+  "en": "The sign-in ended. Sign in again.",
+  "de": "Die Anmeldung ist abgelaufen. Melde dich erneut an."
+ },
+ {
+  "en": "The total counts the worktrees bb can read now. A paused machine is listed, not counted.",
+  "de": "Die Summe zählt die Worktrees, die bb gerade lesen kann. Ein pausierter Rechner wird aufgeführt, aber nicht mitgezählt."
+ },
+ {
+  "en": "This project only",
+  "de": "Nur dieses Projekt"
+ },
+ {
+  "en": "This replaces every stored header. Leave the value empty to send none.",
+  "de": "Das ersetzt alle gespeicherten Header. Lass den Wert leer, um keinen zu senden."
+ },
+ {
+  "en": "This server offers no tools.",
+  "de": "Dieser Server bietet keine Tools an."
+ },
+ {
+  "en": "This sign-in request is invalid.",
+  "de": "Diese Anmeldeanfrage ist ungültig."
+ },
+ {
+  "en": "To",
+  "de": "An"
+ },
+ {
+  "en": "Tools",
+  "de": "Tools"
+ },
+ {
+  "en": "Use Test to check this server.",
+  "de": "Prüfe diesen Server mit „Testen“."
+ },
+ {
+  "en": "Use an API key or header",
+  "de": "API-Schlüssel oder Header verwenden"
+ },
+ {
+  "en": "Use my own OAuth app",
+  "de": "Eigene OAuth-App verwenden"
+ },
+ {
+  "en": "Use your own OAuth app in Settings",
+  "de": "Eigene OAuth-App in den Einstellungen verwenden"
+ },
+ {
+  "en": "Warnings",
+  "de": "Warnungen"
+ },
+ {
+  "en": "Which connections agents can use in this project. A thread can still switch one off for itself.",
+  "de": "Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten."
+ },
+ {
+  "en": "Who can use it",
+  "de": "Wer es nutzen kann"
+ },
+ {
+  "en": "Worktrees",
+  "de": "Worktrees"
+ },
+ {
+  "en": "Write a follow-up",
+  "de": "Nachfrage schreiben"
+ },
+ {
+  "en": "bb checks the address when you add it.",
+  "de": "bb prüft die Adresse beim Hinzufügen."
+ },
+ {
+  "en": "bb copies the definition only. Nothing runs and no token is copied. Your agents' own settings stay as they are.",
+  "de": "bb kopiert nur die Definition. Nichts wird ausgeführt und kein Token kopiert. Die eigenen Einstellungen deiner Agents bleiben, wie sie sind."
+ },
+ {
+  "en": "bb keeps the token; the agent never sees it.",
+  "de": "bb verwahrt das Token; der Agent sieht es nie."
+ },
+ {
+  "en": "A connection's short name or id, from `bb mcp-gateway list`",
+  "de": "Kurzname oder ID einer Verbindung aus `bb mcp-gateway list`"
+ },
+ {
+  "en": "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token",
+  "de": "Ein Header, der mit jeder Anfrage gesendet wird, als \"Name: value\". Für mehrere wiederholen. Für ein Token besser --bearer-stdin"
+ },
+ {
+  "en": "A remote machine's bb proxy replaces Authorization with its host key, so the hub reads this machine's token from its own header",
+  "de": "Der bb-Proxy eines entfernten Rechners ersetzt Authorization durch seinen Host-Schlüssel, daher liest der Hub das Token dieses Rechners aus einem eigenen Header"
+ },
+ {
+  "en": "A scripted model for development that needs no sign-in: it repeats the message.",
+  "de": "Ein geskriptetes Modell für die Entwicklung ohne Anmeldung: Es wiederholt die Nachricht."
+ },
+ {
+  "en": "A thread to send to; repeat for each thread",
+  "de": "Ein Thread als Empfänger; für jeden Thread wiederholen"
+ },
+ {
+  "en": "Add connections switched off",
+  "de": "Verbindungen ausgeschaltet hinzufügen"
+ },
+ {
+  "en": "Already connected.",
+  "de": "Bereits verbunden."
+ },
+ {
+  "en": "Also look in this absolute project directory on that machine",
+  "de": "Auch in diesem absoluten Projektordner auf jenem Rechner suchen"
+ },
+ {
+  "en": "Asked to add an MCP connection",
+  "de": "Hinzufügen einer MCP-Verbindung angefragt"
+ },
+ {
+  "en": "Asked to remove an MCP connection",
+  "de": "Entfernen einer MCP-Verbindung angefragt"
+ },
+ {
+  "en": "Asked to sign in to an MCP connection",
+  "de": "Anmeldung bei einer MCP-Verbindung angefragt"
+ },
+ {
+  "en": "Asking to add an MCP connection",
+  "de": "Frage nach Hinzufügen einer MCP-Verbindung"
+ },
+ {
+  "en": "Asking to remove an MCP connection",
+  "de": "Frage nach Entfernen einer MCP-Verbindung"
+ },
+ {
+  "en": "Asking to sign in to an MCP connection",
+  "de": "Frage nach Anmeldung bei einer MCP-Verbindung"
+ },
+ {
+  "en": "Authentication successful",
+  "de": "Authentifizierung erfolgreich"
+ },
+ {
+  "en": "Browser login (default)",
+  "de": "Anmeldung im Browser (Standard)"
+ },
+ {
+  "en": "Call a tool by the name `bb mcp-gateway tools` shows",
+  "de": "Ein Tool unter dem Namen aufrufen, den `bb mcp-gateway tools` zeigt"
+ },
+ {
+  "en": "Called an MCP tool",
+  "de": "MCP-Tool aufgerufen"
+ },
+ {
+  "en": "Calling an MCP tool",
+  "de": "Rufe MCP-Tool auf"
+ },
+ {
+  "en": "Change a connection",
+  "de": "Verbindung ändern"
+ },
+ {
+  "en": "Changed an MCP connection",
+  "de": "MCP-Verbindung geändert"
+ },
+ {
+  "en": "Changing an MCP connection",
+  "de": "Ändere MCP-Verbindung"
+ },
+ {
+  "en": "Check that a connection's server answers",
+  "de": "Prüfen, ob der Server einer Verbindung antwortet"
+ },
+ {
+  "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+  "de": "Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus `claude setup-token` angemeldet, damit lässt sich die Tarifnutzung nicht lesen."
+ },
+ {
+  "en": "Claude Code sandbox turned off",
+  "de": "Claude-Code-Sandbox ausgeschaltet"
+ },
+ {
+  "en": "Claude session failed to initialize",
+  "de": "Claude-Sitzung konnte nicht initialisiert werden"
+ },
+ {
+  "en": "Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.",
+  "de": "Nur Code-Modus: Der Agent schreibt Skripte, die die Tools aufrufen. Beides: Er kann jedes Tool auch direkt aufrufen. Nur direkt: keine Skripte. Eine Änderung gilt ab der nächsten Nachricht eines Threads."
+ },
+ {
+  "en": "Compact a resting thread above this many tokens",
+  "de": "Ruhenden Thread ab so vielen Tokens komprimieren"
+ },
+ {
+  "en": "Complete login in your browser, or paste the authorization code / redirect URL here:",
+  "de": "Schließe die Anmeldung im Browser ab oder füge hier den Autorisierungscode / die Weiterleitungs-URL ein:"
+ },
+ {
+  "en": "Complete login in your browser, or paste the final redirect URL here:",
+  "de": "Schließe die Anmeldung im Browser ab oder füge hier die endgültige Weiterleitungs-URL ein:"
+ },
+ {
+  "en": "Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
+  "de": "Schließe die Anmeldung im Browser ab oder füge hier den Autorisierungscode / die Weiterleitungs-URL ein:"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent",
+  "de": "MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen"
+ },
+ {
+  "en": "Connect a remote MCP server",
+  "de": "Entfernten MCP-Server verbinden"
+ },
+ {
+  "en": "Connection home when copying: global (the default) or a project id; from a thread, project is the thread's project",
+  "de": "Zuhause der Verbindung beim Kopieren: global (Standard) oder eine Projekt-ID; aus einem Thread ist project das Projekt des Threads"
+ },
+ {
+  "en": "Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here:",
+  "de": "Fahre im Browser mit Google fort. Läuft der Browser auf einem anderen Rechner, füge hier die endgültige URL aus seiner Adressleiste ein:"
+ },
+ {
+  "en": "Copy code login (headless)",
+  "de": "Anmeldung per Code-Kopie (headless)"
+ },
+ {
+  "en": "Copy every importable definition",
+  "de": "Jede importierbare Definition kopieren"
+ },
+ {
+  "en": "Copy the whole address from the browser's address bar, starting with http.",
+  "de": "Kopiere die ganze Adresse aus der Adressleiste des Browsers, beginnend mit http."
+ },
+ {
+  "en": "Copy this key from the scan (repeat or give additional keys)",
+  "de": "Diesen Schlüssel aus dem Scan kopieren (wiederholen oder weitere Schlüssel angeben)"
+ },
+ {
+  "en": "Could not read the folder's branch",
+  "de": "Branch des Ordners konnte nicht gelesen werden"
+ },
+ {
+  "en": "Destination machine name or ID (required for a thread without a host)",
+  "de": "Name oder ID des Zielrechners (nötig für einen Thread ohne Host)"
+ },
+ {
+  "en": "Device authorization expired.",
+  "de": "Geräteautorisierung abgelaufen."
+ },
+ {
+  "en": "Device authorization was denied.",
+  "de": "Geräteautorisierung wurde abgelehnt."
+ },
+ {
+  "en": "Device code login (headless)",
+  "de": "Anmeldung per Gerätecode (headless)"
+ },
+ {
+  "en": "Display name; defaults to the server's host name",
+  "de": "Anzeigename; standardmäßig der Hostname des Servers"
+ },
+ {
+  "en": "Enabling Meta Model API access...",
+  "de": "Zugriff auf die Meta Model API wird aktiviert…"
+ },
+ {
+  "en": "Enabling models...",
+  "de": "Modelle werden aktiviert…"
+ },
+ {
+  "en": "Enter Anthropic API key",
+  "de": "Anthropic-API-Schlüssel eingeben"
+ },
+ {
+  "en": "Enter Cloudflare AI Gateway ID",
+  "de": "Cloudflare-AI-Gateway-ID eingeben"
+ },
+ {
+  "en": "Enter Cloudflare API key",
+  "de": "Cloudflare-API-Schlüssel eingeben"
+ },
+ {
+  "en": "Enter Cloudflare account ID",
+  "de": "Cloudflare-Konto-ID eingeben"
+ },
+ {
+  "en": "Enter Stand-in API key",
+  "de": "Stand-in-API-Schlüssel eingeben"
+ },
+ {
+  "en": "Every thread",
+  "de": "Jeder Thread"
+ },
+ {
+  "en": "Exchanging authorization code for an API key...",
+  "de": "Autorisierungscode wird gegen einen API-Schlüssel getauscht…"
+ },
+ {
+  "en": "Exchanging authorization code for tokens...",
+  "de": "Autorisierungscode wird gegen Tokens getauscht…"
+ },
+ {
+  "en": "Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host)",
+  "de": "ID einer bestehenden Umgebung oder ein Ordnerpfad auf dem Rechner des aufrufenden Threads (Threads ohne Host müssen --host angeben)"
+ },
+ {
+  "en": "Extra high",
+  "de": "Sehr hoch"
+ },
+ {
+  "en": "Finish a sign-in from the address the browser ended on, when the browser could not reach bb",
+  "de": "Eine Anmeldung über die Adresse abschließen, bei der der Browser gelandet ist, wenn er bb nicht erreichen konnte"
+ },
+ {
+  "en": "Finishing sign-in...",
+  "de": "Anmeldung wird abgeschlossen…"
+ },
+ {
+  "en": "For example: bb mcp-gateway access linear --project proj_abc --set off",
+  "de": "Beispiel: bb mcp-gateway access linear --project proj_abc --set off"
+ },
+ {
+  "en": "For example: bb mcp-gateway tool linear delete_issue off",
+  "de": "Beispiel: bb mcp-gateway tool linear delete_issue off"
+ },
+ {
+  "en": "GitHub Enterprise URL/domain (blank for github.com)",
+  "de": "GitHub-Enterprise-URL/-Domain (leer für github.com)"
+ },
+ {
+  "en": "Give the server's full address, for example https://mcp.example.com/mcp.",
+  "de": "Gib die volle Adresse des Servers an, zum Beispiel https://mcp.example.com/mcp."
+ },
+ {
+  "en": "HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode",
+  "de": "HTTP(S)-URL für die Upstream-Schlüssel, eine Zahl über 0 und höchstens 1 für switchThreshold (der Kontingentanteil, ab dem andere Konten bevorzugt werden), stay, first, spread oder expiring-first für accountSelection, proxy oder isolate für parentMode"
+ },
+ {
+  "en": "Headers supplied by a command cannot be imported.",
+  "de": "Header, die ein Befehl liefert, können nicht importiert werden."
+ },
+ {
+  "en": "Host holding --script-file or a new/path environment; required when the calling thread has no environment",
+  "de": "Host mit --script-file oder einer neuen bzw. Pfad-Umgebung; nötig, wenn der aufrufende Thread keine Umgebung hat"
+ },
+ {
+  "en": "Host holding the local directory; required for file operations from a thread without an environment",
+  "de": "Host mit dem lokalen Ordner; nötig für Dateioperationen aus einem Thread ohne Umgebung"
+ },
+ {
+  "en": "How long the token lasts, from 1s to 24h. Defaults to 1h",
+  "de": "Wie lange das Token gilt, von 1s bis 24h. Standard: 1h"
+ },
+ {
+  "en": "How the agent calls tools",
+  "de": "Wie der Agent Tools aufruft"
+ },
+ {
+  "en": "Kimi Code device authorization expired. Please restart login.",
+  "de": "Geräteautorisierung für Kimi Code abgelaufen. Starte die Anmeldung neu."
+ },
+ {
+  "en": "Kimi Code login was denied.",
+  "de": "Anmeldung bei Kimi Code wurde abgelehnt."
+ },
+ {
+  "en": "Leave --home out for every project, or pass --home project.",
+  "de": "Lass --home für alle Projekte weg oder gib --home project an."
+ },
+ {
+  "en": "Legacy HTTP+SSE is not supported.",
+  "de": "Altes HTTP+SSE wird nicht unterstützt."
+ },
+ {
+  "en": "List servers in your agents’ settings or copy selected definitions to bb",
+  "de": "Server in den Einstellungen deiner Agents auflisten oder ausgewählte Definitionen nach bb kopieren"
+ },
+ {
+  "en": "List the MCP servers connected to bb, or which are on in one project or thread",
+  "de": "Die mit bb verbundenen MCP-Server auflisten oder welche in einem Projekt oder Thread an sind"
+ },
+ {
+  "en": "List the connections of this project, each on or off there",
+  "de": "Die Verbindungen dieses Projekts auflisten, jeweils an oder aus"
+ },
+ {
+  "en": "List the connections of this thread, each on or off there",
+  "de": "Die Verbindungen dieses Threads auflisten, jeweils an oder aus"
+ },
+ {
+  "en": "List the header names still missing from an imported connection (no scan)",
+  "de": "Header-Namen auflisten, die einer importierten Verbindung noch fehlen (ohne Scan)"
+ },
+ {
+  "en": "List the tools agents can call",
+  "de": "Die Tools auflisten, die Agents aufrufen können"
+ },
+ {
+  "en": "Listed MCP connections",
+  "de": "MCP-Verbindungen aufgelistet"
+ },
+ {
+  "en": "Listing MCP connections",
+  "de": "Liste MCP-Verbindungen auf"
+ },
+ {
+  "en": "Live authentication setup failed.",
+  "de": "Einrichtung der Live-Authentifizierung fehlgeschlagen."
+ },
+ {
+  "en": "Local UTF-8 file containing the complete proposed Markdown",
+  "de": "Lokale UTF-8-Datei mit dem vollständigen vorgeschlagenen Markdown"
+ },
+ {
+  "en": "Local commands come in a later version (phase 2).",
+  "de": "Lokale Befehle kommen in einer späteren Version (Phase 2)."
+ },
+ {
+  "en": "Looked for MCP servers to import",
+  "de": "Nach importierbaren MCP-Servern gesucht"
+ },
+ {
+  "en": "Looking for MCP servers to import",
+  "de": "Suche nach importierbaren MCP-Servern"
+ },
+ {
+  "en": "MCP HTTP request failed",
+  "de": "MCP-HTTP-Anfrage fehlgeschlagen"
+ },
+ {
+  "en": "Machine name or id (defaults to the server, or first online machine)",
+  "de": "Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online)"
+ },
+ {
+  "en": "Meta device authorization expired. Please restart login.",
+  "de": "Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu."
+ },
+ {
+  "en": "Meta login was denied.",
+  "de": "Anmeldung bei Meta wurde abgelehnt."
+ },
+ {
+  "en": "Model id the provider accepts; defaults to the calling thread, project, or provider default",
+  "de": "Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter"
+ },
+ {
+  "en": "More keys to copy with --apply",
+  "de": "Weitere Schlüssel zum Kopieren mit --apply"
+ },
+ {
+  "en": "New display name",
+  "de": "Neuer Anzeigename"
+ },
+ {
+  "en": "No thread received the message.",
+  "de": "Kein Thread hat die Nachricht erhalten."
+ },
+ {
+  "en": "Nobody until switched on",
+  "de": "Niemand, bis eingeschaltet"
+ },
+ {
+  "en": "Off until turned on for a project or thread (`bb mcp-gateway access`)",
+  "de": "Aus, bis für ein Projekt oder einen Thread eingeschaltet (`bb mcp-gateway access`)"
+ },
+ {
+  "en": "Offer a connection's tools to agents again",
+  "de": "Die Tools einer Verbindung den Agents wieder anbieten"
+ },
+ {
+  "en": "Only a plugin can ask the Account Pooler for a route.",
+  "de": "Nur ein Plugin kann den Account Pooler nach einer Route fragen."
+ },
+ {
+  "en": "Only from a thread: a header whose value the person types into a masked card, as \"Name\" or \"Name=what it is\"",
+  "de": "Nur aus einem Thread: ein Header, dessen Wert die Person in eine maskierte Karte tippt, als \"Name\" oder \"Name=was es ist\""
+ },
+ {
+  "en": "Only from a thread: propose it for this thread only. The person can change it on the card",
+  "de": "Nur aus einem Thread: nur für diesen Thread vorschlagen. Die Person kann es auf der Karte ändern"
+ },
+ {
+  "en": "Only from a thread: propose the copies for this thread only. The person can change it on the card",
+  "de": "Nur aus einem Thread: die Kopien nur für diesen Thread vorschlagen. Die Person kann es auf der Karte ändern"
+ },
+ {
+  "en": "Only this connection's tools",
+  "de": "Nur die Tools dieser Verbindung"
+ },
+ {
+  "en": "Pass --origin with the address you open bb at.",
+  "de": "Gib mit --origin die Adresse an, unter der du bb öffnest."
+ },
+ {
+  "en": "Paste the code",
+  "de": "Code einfügen"
+ },
+ {
+  "en": "Paste the code Anthropic shows after you sign in:",
+  "de": "Füge den Code ein, den Anthropic nach der Anmeldung zeigt:"
+ },
+ {
+  "en": "Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults.",
+  "de": "Wähle genau ein Zeitplan-Flag und einen Ausführungsmodus: Agent (--prompt) oder Skript (--script oder --script-file). Ohne --provider und --model gelten die Vorgaben des aufrufenden Threads, des Projekts oder von Nutzer bzw. Anbieter."
+ },
+ {
+  "en": "Print JSON",
+  "de": "JSON ausgeben"
+ },
+ {
+  "en": "Print the address and a short-lived token for pointing an MCP client at the gateway by hand",
+  "de": "Adresse und ein kurzlebiges Token ausgeben, um einen MCP-Client von Hand auf das Gateway zu richten"
+ },
+ {
+  "en": "Print the address to open in a browser to sign in to a connection's server",
+  "de": "Adresse ausgeben, die man im Browser öffnet, um sich beim Server einer Verbindung anzumelden"
+ },
+ {
+  "en": "Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older",
+  "de": "Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter"
+ },
+ {
+  "en": "Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default",
+  "de": "Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer"
+ },
+ {
+  "en": "Queue behind a running turn, or steer it into the running turn",
+  "de": "Hinter einer laufenden Runde einreihen oder in die laufende Runde lenken"
+ },
+ {
+  "en": "Ran script",
+  "de": "Skript ausgeführt"
+ },
+ {
+  "en": "Remove a connection and its stored headers",
+  "de": "Verbindung und ihre gespeicherten Header entfernen"
+ },
+ {
+  "en": "Remove every stored header",
+  "de": "Alle gespeicherten Header entfernen"
+ },
+ {
+  "en": "Request timed out.",
+  "de": "Zeitüberschreitung der Anfrage."
+ },
+ {
+  "en": "Requests on the Google AI Ultra plan follow Google's Unpaid Services terms: Google may log and review prompts and responses.",
+  "de": "Anfragen im Google-AI-Ultra-Tarif unterliegen Googles Bedingungen für unbezahlte Dienste (Unpaid Services): Google darf Prompts und Antworten protokollieren und prüfen."
+ },
+ {
+  "en": "Run `bb mcp-gateway add --help` for the accepted values.",
+  "de": "Führe `bb mcp-gateway add --help` aus, um die zulässigen Werte zu sehen."
+ },
+ {
+  "en": "Run `bb mcp-gateway list` to see the connections.",
+  "de": "Führe `bb mcp-gateway list` aus, um die Verbindungen zu sehen."
+ },
+ {
+  "en": "Run bb mcp-gateway import --help.",
+  "de": "Führe bb mcp-gateway import --help aus."
+ },
+ {
+  "en": "Run the command from a thread, or pass the value with --header or --bearer-stdin.",
+  "de": "Führe den Befehl aus einem Thread aus oder gib den Wert mit --header oder --bearer-stdin an."
+ },
+ {
+  "en": "Run the command with --help for the accepted values.",
+  "de": "Führe den Befehl mit --help aus, um die zulässigen Werte zu sehen."
+ },
+ {
+  "en": "Running script",
+  "de": "Führe Skript aus"
+ },
+ {
+  "en": "Scripts running at once",
+  "de": "Gleichzeitige Skripte"
+ },
+ {
+  "en": "Searched MCP tools",
+  "de": "MCP-Tools durchsucht"
+ },
+ {
+  "en": "Searched bb tools",
+  "de": "bb-Tools durchsucht"
+ },
+ {
+  "en": "Searching MCP tools",
+  "de": "Durchsuche MCP-Tools"
+ },
+ {
+  "en": "Searching bb tools",
+  "de": "Durchsuche bb-Tools"
+ },
+ {
+  "en": "Select Anthropic login method:",
+  "de": "Anmeldemethode für Anthropic wählen:"
+ },
+ {
+  "en": "Select OpenAI Codex login method:",
+  "de": "Anmeldemethode für OpenAI Codex wählen:"
+ },
+ {
+  "en": "Send a follow-up to every --thread, in order",
+  "de": "Eine Nachfrage an jeden --thread senden, der Reihe nach"
+ },
+ {
+  "en": "Send one message to several threads",
+  "de": "Eine Nachricht an mehrere Threads senden"
+ },
+ {
+  "en": "Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name",
+  "de": "Kurzname, der den Tools des Servers vorangestellt wird, wie in linear__create_issue: Kleinbuchstaben, Ziffern und einzelne Unterstriche, höchstens 32 Zeichen. Standardmäßig aus dem Namen gebildet"
+ },
+ {
+  "en": "Show an environment's git status",
+  "de": "Git-Status einer Umgebung anzeigen"
+ },
+ {
+  "en": "Show who can use a connection, or switch it on or off for one project or thread",
+  "de": "Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten"
+ },
+ {
+  "en": "Sign in with browser (recommended)",
+  "de": "Im Browser anmelden (empfohlen)"
+ },
+ {
+  "en": "Sign in with device code (when signing in from another device)",
+  "de": "Mit Gerätecode anmelden (bei Anmeldung von einem anderen Gerät)"
+ },
+ {
+  "en": "Sign out of a connection's server and delete the stored token",
+  "de": "Beim Server einer Verbindung abmelden und das gespeicherte Token löschen"
+ },
+ {
+  "en": "Stop offering a connection's tools without removing it",
+  "de": "Die Tools einer Verbindung nicht mehr anbieten, ohne sie zu entfernen"
+ },
+ {
+  "en": "Stops at the first thread that fails, so the threads before it have the message and the rest do not.",
+  "de": "Hält beim ersten fehlgeschlagenen Thread an: Die Threads davor haben die Nachricht, die übrigen nicht."
+ },
+ {
+  "en": "Switch one tool of a connection on or off for every agent",
+  "de": "Ein Tool einer Verbindung für alle Agents an- oder ausschalten"
+ },
+ {
+  "en": "Tested an MCP connection",
+  "de": "MCP-Verbindung getestet"
+ },
+ {
+  "en": "Testing an MCP connection",
+  "de": "Teste MCP-Verbindung"
+ },
+ {
+  "en": "That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list",
+  "de": "Client-Secret dieser OAuth-App, falls vorhanden. Mit --client-secret-stdin übergeben, damit es nicht in der Prozessliste steht"
+ },
+ {
+  "en": "The account new threads use",
+  "de": "Das Konto, das neue Threads nutzen"
+ },
+ {
+  "en": "The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine",
+  "de": "Die Adresse, unter der du bb öffnest und zu der die Anmeldung zurückkehrt, etwa https://you.getbb.app. Standard: die öffentliche Adresse von bb oder dieser Rechner"
+ },
+ {
+  "en": "The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself",
+  "de": "Die Client-ID einer OAuth-App, die du beim Anmeldedienst des Servers registriert hast, für Dienste, bei denen sich bb nicht selbst registrieren kann"
+ },
+ {
+  "en": "The definition changed or is no longer available.",
+  "de": "Die Definition hat sich geändert oder ist nicht mehr verfügbar."
+ },
+ {
+  "en": "The full address the browser ended on after you signed in",
+  "de": "Die vollständige Adresse, bei der der Browser nach der Anmeldung gelandet ist"
+ },
+ {
+  "en": "The gateway cannot set these headers.",
+  "de": "Das Gateway kann diese Header nicht setzen."
+ },
+ {
+  "en": "The message to send",
+  "de": "Die zu sendende Nachricht"
+ },
+ {
+  "en": "The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused.",
+  "de": "Die meisten Skripte, die dieser bb-Server gleichzeitig ausführt, über alle Threads, Hintergrundskripte eingeschlossen. Jedes ist ein Worker-Thread mit eigener JavaScript-Engine. Ein Skript über dem Limit wird abgelehnt."
+ },
+ {
+  "en": "The personal folder's machine is unknown",
+  "de": "Der Rechner des persönlichen Ordners ist unbekannt"
+ },
+ {
+  "en": "The project to switch it for",
+  "de": "Das Projekt, für das umgeschaltet wird"
+ },
+ {
+  "en": "The removed checkout had no branch checked out, so there is no branch to restore it on.",
+  "de": "Der entfernte Checkout hatte keinen Branch ausgecheckt, daher gibt es keinen Branch, auf dem er wiederhergestellt werden kann."
+ },
+ {
+  "en": "The server's MCP address (http or https)",
+  "de": "Die MCP-Adresse des Servers (http oder https)"
+ },
+ {
+  "en": "The sign-in did not finish",
+  "de": "Die Anmeldung wurde nicht abgeschlossen"
+ },
+ {
+  "en": "The thread the client works for; defaults to the calling thread, or none",
+  "de": "Der Thread, für den der Client arbeitet; standardmäßig der aufrufende Thread oder keiner"
+ },
+ {
+  "en": "The thread to switch it for",
+  "de": "Der Thread, für den umgeschaltet wird"
+ },
+ {
+  "en": "The tool's own name, as the server calls it",
+  "de": "Der eigene Name des Tools, wie der Server es nennt"
+ },
+ {
+  "en": "This gateway token is not valid for the calling machine or owner",
+  "de": "Dieses Gateway-Token gilt nicht für den aufrufenden Rechner oder Besitzer"
+ },
+ {
+  "en": "This thread only",
+  "de": "Nur dieser Thread"
+ },
+ {
+  "en": "Tool name, such as linear__create_issue",
+  "de": "Tool-Name, etwa linear__create_issue"
+ },
+ {
+  "en": "Unknown folder resolution failure",
+  "de": "Unbekannter Fehler beim Auflösen des Ordners"
+ },
+ {
+  "en": "Unpaid Services terms",
+  "de": "Bedingungen für Unpaid Services"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card",
+  "de": "Wo die Verbindung existiert: \"global\" für jedes Projekt (Standard) oder eine Projekt-ID nur für dieses Projekt. Aus einem Thread ist \"project\" das Projekt des Threads, und die Person kann es auf der Karte ändern"
+ },
+ {
+  "en": "Where the connection exists: \"global\" for every project, or a project id for that project only",
+  "de": "Wo die Verbindung existiert: \"global\" für jedes Projekt oder eine Projekt-ID nur für dieses Projekt"
+ },
+ {
+  "en": "While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token.",
+  "de": "Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen."
+ },
+ {
+  "en": "Workflow file inside the origin folder; relative paths resolve from the CLI working directory",
+  "de": "Workflow-Datei im Ursprungsordner; relative Pfade gelten ab dem Arbeitsverzeichnis der CLI"
+ },
+ {
+  "en": "Write a header as \"Name: value\", for example --header \"X-Api-Key: abc\".",
+  "de": "Schreibe einen Header als \"Name: value\", zum Beispiel --header \"X-Api-Key: abc\"."
+ },
+ {
+  "en": "Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push.",
+  "de": "Schreibt den Bereich mit einem Manifest .bb-docs-state.json in einen lokalen Ordner. Bearbeite die Dateien mit normalen Tools, dann führe bb docs status und bb docs push aus."
+ },
+ {
+  "en": "Your Codex session expired. Run `codex login` on the primary machine to sign in",
+  "de": "Deine Codex-Sitzung ist abgelaufen. Führe `codex login` auf dem primären Rechner aus, um dich anzumelden"
+ },
+ {
+  "en": "bb MCP connections",
+  "de": "bb-MCP-Verbindungen"
+ }
+]

@@ -100,6 +100,14 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | folder / directory | フォルダー / ディレクトリ | |
 | browser | ブラウザー | |
 | editor | エディター | |
+| device (a browser, phone or computer signed in to this bb) | デバイス | |
+| sign-in (noun; device sign-in) | サインイン；「サインイン済みのデバイス」 | |
+| Require sign-in (the switch in Settings → Devices) | サインインを必須にする | |
+| revoke (a signed-in device) | 取り消す | |
+| MCP connection (an MCP server connected to bb) | MCP 接続 | |
+| header (HTTP request header) | ヘッダー | |
+| script (bb harness, background script) | スクリプト；「バックグラウンドスクリプト」 | |
+| gateway (MCP gateway) | ゲートウェイ | |
 
 ## Permission modes
 
@@ -226,8 +234,11 @@ the name otherwise, in a sentence or a notice.
 | Theme Preview | テーマプレビュー |
 | Workflows | ワークフロー |
 | Worktree | ワークツリー |
+| Bulk reply | 一括返信 |
+| MCP connections | MCP 接続 |
+| Personal folder (formerly Personal workspace) | 個人フォルダー |
 
-Kept in English (product names): bb account, bb cloud AI, bb connect,
+Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a tag next to a product name is
 translated: "Modal Sandbox [試験運用]". Third-party plugin names stay as they

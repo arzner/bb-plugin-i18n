@@ -1,0 +1,834 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "ja": "1回限りのコードで、10分間有効です。"
+ },
+ {
+  "en": "About environment variables",
+  "ja": "環境変数について"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "ja": "プラグインのマーケットプレイスについて"
+ },
+ {
+  "en": "Agent chooses",
+  "ja": "エージェントが選択"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "ja": "bb サーバー内で動作し、自身のツールでマシンにアクセスするエージェントです。そのため、スレッドの開始にプロジェクトやマシンは不要です。モデル選択に bb harness が追加されます。モデルプロバイダーへのサインインは「設定 → プラグイン → bb harness」で行います。オフの間、bb harness のスレッドは閲覧できますが、続行はできません。"
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "ja": "スレッドのフォルダー内の編集は自動で適用します。それ以外の操作は事前に確認します。"
+ },
+ {
+  "en": "Available through TestFlight.",
+  "ja": "TestFlight から入手できます。"
+ },
+ {
+  "en": "Background script",
+  "ja": "バックグラウンドスクリプト"
+ },
+ {
+  "en": "Background scripts",
+  "ja": "バックグラウンドスクリプト"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "ja": "それらのサインイン済みセッションを bb のブラウザーに取り込み、プレビューやエージェントのタブをログイン済みの状態で開きます。"
+ },
+ {
+  "en": "Browsers on this machine",
+  "ja": "このマシン上のブラウザー"
+ },
+ {
+  "en": "Change",
+  "ja": "変更"
+ },
+ {
+  "en": "Change clone destination",
+  "ja": "クローン先を変更"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "ja": "フォルダーを開く別のアプリを選択"
+ },
+ {
+  "en": "Code expired",
+  "ja": "コードの有効期限が切れました"
+ },
+ {
+  "en": "Code expires in",
+  "ja": "コードの残り時間："
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "ja": "MCP サーバーを一度 bb に接続すると、そのツールをエージェントが使えるようになります。接続は bb mcp-gateway で管理します。API キーなどのヘッダーの値は、このサーバーに暗号化して保存され、再表示されません。"
+ },
+ {
+  "en": "Copy pairing code",
+  "ja": "ペアリングコードをコピー"
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "ja": "bb でサインインを必須にするかどうかを変更できませんでした。"
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "ja": "ペアリングコードを作成できませんでした。"
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "ja": "この bb に接続できませんでした。もう一度お試しください。"
+ },
+ {
+  "en": "Could not revoke that device.",
+  "ja": "そのデバイスを取り消せませんでした。"
+ },
+ {
+  "en": "Could not sign the bb mobile app in with its device key",
+  "ja": "デバイスキーで bb モバイルアプリにサインインできませんでした"
+ },
+ {
+  "en": "Default apps",
+  "ja": "既定のアプリ"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "ja": "このネットワーク上のデバイスはサインインできますが、通信は暗号化されません。信頼できるネットワークでのみ追加してください。"
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "ja": "Android スマートフォン向けの直接ダウンロードです。"
+ },
+ {
+  "en": "Download the latest Android app",
+  "ja": "最新の Android アプリをダウンロード"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "ja": "このコードを他のデバイスのサインイン画面に入力してください。"
+ },
+ {
+  "en": "Environment creation failed",
+  "ja": "環境の作成に失敗しました"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "ja": "環境はまだ利用できません。"
+ },
+ {
+  "en": "Environment is still starting.",
+  "ja": "環境はまだ起動中です。"
+ },
+ {
+  "en": "Environment is unavailable.",
+  "ja": "環境を利用できません。"
+ },
+ {
+  "en": "Environment no longer exists.",
+  "ja": "環境はもう存在しません。"
+ },
+ {
+  "en": "Environment setup failed",
+  "ja": "環境のセットアップに失敗しました"
+ },
+ {
+  "en": "Environment setup failed.",
+  "ja": "環境のセットアップに失敗しました。"
+ },
+ {
+  "en": "Environment starting",
+  "ja": "環境を起動中"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "ja": "環境を復元できませんでした。"
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "ja": "ターンを再試行できませんでした。"
+ },
+ {
+  "en": "Failed tool:",
+  "ja": "失敗したツール："
+ },
+ {
+  "en": "Failed turn",
+  "ja": "失敗したターン"
+ },
+ {
+  "en": "Files and terminal",
+  "ja": "ファイルとターミナル"
+ },
+ {
+  "en": "Files and terminals in",
+  "ja": "ファイルとターミナルの場所："
+ },
+ {
+  "en": "Get a code",
+  "ja": "コードを取得"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "ja": "新しいコードを取得し、他のデバイスでスキャンするか入力してください。"
+ },
+ {
+  "en": "Get the latest app",
+  "ja": "最新のアプリを入手"
+ },
+ {
+  "en": "Git status unavailable",
+  "ja": "Git ステータスを取得できません"
+ },
+ {
+  "en": "Git status unavailable.",
+  "ja": "Git ステータスを取得できません。"
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "ja": "グローバル変数は、接続されているすべてのマシンで bb が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。"
+ },
+ {
+  "en": "Help",
+  "ja": "ヘルプ"
+ },
+ {
+  "en": "Help & community",
+  "ja": "ヘルプとコミュニティ"
+ },
+ {
+  "en": "How marketplaces work",
+  "ja": "マーケットプレイスの仕組み"
+ },
+ {
+  "en": "How variables apply",
+  "ja": "変数の適用方法"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "ja": "HTML ファイルのインライン可視化は、参照する画像、スタイルシート、スクリプト、メディアを一緒に運ぶため、bb connect 経由で bb を使うときも読み込まれます。ファイルが多いか大きいページは表示に時間がかかります。"
+ },
+ {
+  "en": "Installed by",
+  "ja": "インストール元"
+ },
+ {
+  "en": "Interrupted tool:",
+  "ja": "中断されたツール："
+ },
+ {
+  "en": "Invalid voice recording",
+  "ja": "無効な音声録音です"
+ },
+ {
+  "en": "Load more threads",
+  "ja": "スレッドをさらに読み込む"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "ja": "既定の並べ替えとグループ化を使っている場合、デスクトップとモバイルでカスタムのスレッド一覧をページ単位で読み込みます。ピン留めしたスレッドは常に表示されます。"
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "ja": "CPU 使用率の低下、起動の高速化、ターンの安定化 — さらに bb harness、MCP 接続、デバイスのサインイン、一括返信"
+ },
+ {
+  "en": "MCP connections",
+  "ja": "MCP 接続"
+ },
+ {
+  "en": "Machine type",
+  "ja": "マシンの種類"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "ja": "マシンは「設定 → マシン」のすべてのルート（bb connect、Tailscale、ローカルネットワーク、独自のアドレスなど）を受け取り、設定した順序で応答した最上位のルートで接続します。「設定 → デバイス」が追加され、他のブラウザー、スマートフォン、コンピューターをサインインさせたり、ローカルネットワークのルートに必要なサインインの必須化を設定したりできます。これをオフにすると「サインインを必須にする」もオフになります。"
+ },
+ {
+  "en": "Making a code…",
+  "ja": "コードを作成中…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "ja": "複数のサーバールートとデバイスのサインイン"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "ja": "サインイン済みの他のデバイスはありません。"
+ },
+ {
+  "en": "Not delivered",
+  "ja": "未配信"
+ },
+ {
+  "en": "Nothing printed yet",
+  "ja": "まだ出力はありません"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "ja": "オフ：bb にアクセスできる人は誰でもフルアクセスを得ます。"
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "ja": "bb デスクトップアプリでのみ利用できます。"
+ },
+ {
+  "en": "Open Folder",
+  "ja": "フォルダーを開く"
+ },
+ {
+  "en": "Open TestFlight",
+  "ja": "TestFlight を開く"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "ja": "GitHub で issue を作成して、バグの報告や機能のリクエストを行えます。"
+ },
+ {
+  "en": "Open folder in…",
+  "ja": "フォルダーを開くアプリ…"
+ },
+ {
+  "en": "Open the bb app download",
+  "ja": "bb アプリのダウンロードを開く"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "ja": "TestFlight で bb アプリを開く"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "ja": "スレッドのフォルダーを優先エディターまたはターミナルで開きます。"
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "ja": "他のデバイスはペアリングコードで一度だけサインインします。"
+ },
+ {
+  "en": "QR code to sign another device in",
+  "ja": "他のデバイスをサインインさせる QR コード"
+ },
+ {
+  "en": "Ran tool:",
+  "ja": "実行したツール："
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "ja": "bb に再接続中…"
+ },
+ {
+  "en": "Removed",
+  "ja": "削除済み"
+ },
+ {
+  "en": "Reply to several threads",
+  "ja": "複数のスレッドに返信"
+ },
+ {
+  "en": "Require sign-in",
+  "ja": "サインインを必須にする"
+ },
+ {
+  "en": "Resend",
+  "ja": "再送信"
+ },
+ {
+  "en": "Restore environment",
+  "ja": "環境を復元"
+ },
+ {
+  "en": "Revoke",
+  "ja": "取り消す"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "ja": "取り消しは、サインインが必須になった時点で有効になります。"
+ },
+ {
+  "en": "Running background script:",
+  "ja": "バックグラウンドスクリプトを実行中："
+ },
+ {
+  "en": "Running in background:",
+  "ja": "バックグラウンドで実行中："
+ },
+ {
+  "en": "Said",
+  "ja": "メッセージ"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "ja": "同じフォルダーのサンドボックスで、リクエストは自動で審査されます。リスクの高い操作は確認を求められる場合があります。"
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "ja": "他のデバイスでこれをスキャンするか、そのサインイン画面にコードを入力してください。"
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "ja": "新しいパネルタブでスレッドのファイルを検索します。"
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "ja": "サイドバーでスレッドを選択し、「N件のスレッドに返信」を選ぶと、1つの入力欄からすべてのスレッドに同じフォローアップを送信できます。作業中のスレッドは、フォローアップの設定に従ってキューに入れるか、すぐに受け取ります。"
+ },
+ {
+  "en": "Send a follow-up message",
+  "ja": "フォローアップを送信"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "ja": "マシンのアイコンと、オフライン時に警告するかどうかを設定します。bb はハードウェアから種類を判別します。"
+ },
+ {
+  "en": "Setting up",
+  "ja": "セットアップ中"
+ },
+ {
+  "en": "Setting up environment...",
+  "ja": "環境をセットアップ中…"
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "ja": "リモートのインライン可視化で画像を表示"
+ },
+ {
+  "en": "Sidebar pagination",
+  "ja": "サイドバーのページ分割"
+ },
+ {
+  "en": "Sign in again from the app",
+  "ja": "アプリからもう一度サインインしてください"
+ },
+ {
+  "en": "Sign in another device",
+  "ja": "他のデバイスをサインイン"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "ja": "他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。"
+ },
+ {
+  "en": "Sign in to this bb",
+  "ja": "この bb にサインイン"
+ },
+ {
+  "en": "Sign-in",
+  "ja": "サインイン"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "ja": "サインインに失敗しました。もう一度お試しください。"
+ },
+ {
+  "en": "Signed-in devices",
+  "ja": "サインイン済みのデバイス"
+ },
+ {
+  "en": "Signing in…",
+  "ja": "サインイン中…"
+ },
+ {
+  "en": "Start thread",
+  "ja": "スレッドを開始"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "ja": "TestFlight が bb アプリの新しいバージョンをインストールします。"
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "ja": "コードが間違っているか、期限切れか、すでに使用されています。新しいコードを作成してもう一度お試しください。"
+ },
+ {
+  "en": "The agent never received this message.",
+  "ja": "エージェントはこのメッセージを受け取っていません。"
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "ja": "エージェントはこのターンを終える前に停止しました。"
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "ja": "このブラウザーは HTTPS でサインインしたため、このプレーンな HTTP アドレスではそのサインインを使えません。HTTPS のアドレスを開くか、ここでもう一度サインインしてください。"
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "ja": "このコードは1回だけ使えます。デバイスをサインアウトさせるには、下で取り消してください。"
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "ja": "このスマートフォンはこの bb にサインインしていません。アプリの「設定 → サーバー」を開き、「もう一度サインイン」を選んでください。"
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "ja": "このサインインは HTTPS で行われました。HTTPS のアドレスを開くか、ここでもう一度サインインしてください。"
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "ja": "このバージョンの bb アプリは、単独では bb にサインインできません。"
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "ja": "間違ったコードが多すぎます。数分待ってからもう一度お試しください。"
+ },
+ {
+  "en": "Turn failed",
+  "ja": "ターンが失敗しました"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "ja": "ローカルネットワークのルート、Tailscale、プロキシを通じて bb を他のデバイスに公開する前に、「サインインを必須にする」をオンにしてください。このコンピューターはサインイン不要です。"
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "ja": "サインインが必須の場合も bb を使い続けるには、アプリを更新してください。"
+ },
+ {
+  "en": "Update the bb app",
+  "ja": "bb アプリを更新"
+ },
+ {
+  "en": "Waiting for",
+  "ja": "待機対象"
+ },
+ {
+  "en": "Waiting for environment",
+  "ja": "環境を待機中"
+ },
+ {
+  "en": "Warn when offline",
+  "ja": "オフライン時に警告"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "ja": "オンの間、古いモバイルアプリは bb connect 経由でのみ接続でき、bb の API を直接呼び出すプラグインは更新されるまで拒否されます。"
+ },
+ {
+  "en": "bb app update",
+  "ja": "bb アプリの更新"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "ja": "bb 向けに調整された、pi-durable ベースのハーネスです。bb サーバー内で動作し、専用のマシンを持たないエージェントです。"
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "ja": "オフのツールはすべてのエージェントから隠されます。"
+ },
+ {
+  "en": "Absolute path on this machine",
+  "ja": "このマシン上の絶対パス"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "ja": "このプロジェクト専用の接続を追加"
+ },
+ {
+  "en": "Add connection",
+  "ja": "接続を追加"
+ },
+ {
+  "en": "Address withheld",
+  "ja": "アドレス非表示"
+ },
+ {
+  "en": "Advanced",
+  "ja": "詳細設定"
+ },
+ {
+  "en": "Agents in these projects:",
+  "ja": "次のプロジェクトのエージェント："
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "ja": "エージェントはすぐにそのツールを使えなくなります。保存されたヘッダーは削除されます。"
+ },
+ {
+  "en": "Already connected",
+  "ja": "接続済み"
+ },
+ {
+  "en": "Available in",
+  "ja": "利用範囲"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "ja": "skills.sh のエージェントスキルを閲覧し、bb でエージェントが使えるスキルを管理します。"
+ },
+ {
+  "en": "Bulk reply",
+  "ja": "一括返信"
+ },
+ {
+  "en": "Can't reach",
+  "ja": "接続できません"
+ },
+ {
+  "en": "Cancel reply",
+  "ja": "返信をキャンセル"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "ja": "ワークツリーごとの変更 · 行を選ぶと差分タブで開きます"
+ },
+ {
+  "en": "Checking the server…",
+  "ja": "サーバーを確認中…"
+ },
+ {
+  "en": "Client ID",
+  "ja": "クライアント ID"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "ja": "クライアントシークレット（ある場合）"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "ja": "MCP サーバーを一度 bb に接続し、すべてのエージェントから使えます。"
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "ja": "MCP サーバーを一度接続すれば、bb のすべてのエージェントがそのツールを使えます。"
+ },
+ {
+  "en": "Connection",
+  "ja": "接続"
+ },
+ {
+  "en": "Connections",
+  "ja": "接続"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "ja": "再入力が必要なキーを確認できませんでした。"
+ },
+ {
+  "en": "Could not list the machines.",
+  "ja": "マシンを一覧表示できませんでした。"
+ },
+ {
+  "en": "Could not save the keys.",
+  "ja": "キーを保存できませんでした。"
+ },
+ {
+  "en": "Could not scan this machine.",
+  "ja": "このマシンをスキャンできませんでした。"
+ },
+ {
+  "en": "Default · off",
+  "ja": "デフォルト · オフ"
+ },
+ {
+  "en": "Default · on",
+  "ja": "デフォルト · オン"
+ },
+ {
+  "en": "Enter values",
+  "ja": "値を入力"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "ja": "すべてのプロジェクトのすべてのエージェント。"
+ },
+ {
+  "en": "Finish",
+  "ja": "完了"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "ja": "開いたタブでサインインを完了してください。"
+ },
+ {
+  "en": "Finishing…",
+  "ja": "完了処理中…"
+ },
+ {
+  "en": "Found on",
+  "ja": "検出したマシン"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "ja": "プロジェクトのないスレッドごとに、マシン上の個人フォルダーを用意します"
+ },
+ {
+  "en": "Header",
+  "ja": "ヘッダー"
+ },
+ {
+  "en": "Hide value",
+  "ja": "値を隠す"
+ },
+ {
+  "en": "Import failed.",
+  "ja": "インポートに失敗しました。"
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "ja": "一度に50件までインポートできます。"
+ },
+ {
+  "en": "Importing…",
+  "ja": "インポート中…"
+ },
+ {
+  "en": "Include a project directory",
+  "ja": "プロジェクトのディレクトリを含める"
+ },
+ {
+  "en": "It did not come back to bb",
+  "ja": "bb に戻ってこなかった場合"
+ },
+ {
+  "en": "It says:",
+  "ja": "サーバーからのメッセージ："
+ },
+ {
+  "en": "Key to re-enter",
+  "ja": "再入力するキー"
+ },
+ {
+  "en": "Later version",
+  "ja": "今後のバージョン"
+ },
+ {
+  "en": "Loading the connections…",
+  "ja": "接続を読み込み中…"
+ },
+ {
+  "en": "Loading the tools…",
+  "ja": "ツールを読み込み中…"
+ },
+ {
+  "en": "Local command",
+  "ja": "ローカルコマンド"
+ },
+ {
+  "en": "Looking for servers…",
+  "ja": "サーバーを検索中…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "ja": "MCP 接続 [早期アクセス]"
+ },
+ {
+  "en": "MCP in",
+  "ja": "MCP："
+ },
+ {
+  "en": "Model sign-ins",
+  "ja": "モデルのサインイン"
+ },
+ {
+  "en": "Needs a key",
+  "ja": "キーが必要"
+ },
+ {
+  "en": "Needs sign-in",
+  "ja": "サインインが必要"
+ },
+ {
+  "en": "No connections yet.",
+  "ja": "接続はまだありません。"
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "ja": "接続はまだありません。MCP サーバーを追加すると、bb のすべてのエージェントがそのツールを使えます。"
+ },
+ {
+  "en": "No online machines",
+  "ja": "オンラインのマシンがありません"
+ },
+ {
+  "en": "No server definitions found.",
+  "ja": "サーバー定義が見つかりませんでした。"
+ },
+ {
+  "en": "Not tested",
+  "ja": "未テスト"
+ },
+ {
+  "en": "Off until I turn it on",
+  "ja": "自分でオンにするまでオフ"
+ },
+ {
+  "en": "Off until turned on",
+  "ja": "オンにするまでオフ"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "ja": "1つのメッセージを、フォローアップとして各スレッドに送信します。"
+ },
+ {
+  "en": "One project only",
+  "ja": "1つのプロジェクトのみ"
+ },
+ {
+  "en": "Only some projects",
+  "ja": "一部のプロジェクトのみ"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "ja": "サインインページをもう一度開く"
+ },
+ {
+  "en": "Opening…",
+  "ja": "開いています…"
+ },
+ {
+  "en": "Passing",
+  "ja": "成功"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "ja": "ブラウザーが最後に表示したアドレスを貼り付け"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "ja": "キーを貼り付けてください。bb は Bearer として送信します"
+ },
+ {
+  "en": "Personal folder",
+  "ja": "個人フォルダー"
+ },
+ {
+  "en": "Pick them.",
+  "ja": "プロジェクトを選択します。"
+ },
+ {
+  "en": "Project directory",
+  "ja": "プロジェクトのディレクトリ"
+ },
+ {
+  "en": "Quota used",
+  "ja": "使用済みクォータ"
+ },
+ {
+  "en": "Re-enter",
+  "ja": "再入力"
+ },
+ {
+  "en": "Recipients",
+  "ja": "宛先"
+ },
+ {
+  "en": "Registry skill",
+  "ja": "レジストリのスキル"
+ },
+ {
+  "en": "Remote server",
+  "ja": "リモートサーバー"
+ },
+ {
+  "en": "Replace",
+  "ja": "置き換え"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "ja": "サイドバーで選択した複数のスレッドに一度に返信します。"
+ }
+]

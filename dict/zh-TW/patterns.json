@@ -60,5 +60,13 @@
   { "en": "Explored {n} list|Explored {n} lists", "zh-TW": "已探索 {n} 個清單" },
   { "en": "Exploring {n} file|Exploring {n} files", "zh-TW": "正在探索 {n} 個檔案" },
   { "en": "Exploring {n} search|Exploring {n} searches", "zh-TW": "正在探索 {n} 次搜尋" },
-  { "en": "Exploring {n} list|Exploring {n} lists", "zh-TW": "正在探索 {n} 個清單" }
+  { "en": "Exploring {n} list|Exploring {n} lists", "zh-TW": "正在探索 {n} 個清單" },
+  { "en": "Reply to {n} thread|Reply to {n} threads", "zh-TW": "回覆 {n} 個對話" },
+  { "en": "Sent to {n} thread|Sent to {n} threads", "zh-TW": "已傳送到 {n} 個對話" },
+  { "en": "Couldn't send to {n} thread|Couldn't send to {n} threads", "zh-TW": "無法傳送到 {n} 個對話" },
+  { "en": "Write a follow-up for all {n} threads", "zh-TW": "為全部 {n} 個對話寫一則追問" },
+  { "en": "Running {n} background script|Running {n} background scripts", "zh-TW": "正在執行 {n} 個背景指令碼" },
+  { "en": "Running {n} background agent|Running {n} background agents", "zh-TW": "正在執行 {n} 個背景代理程式" },
+  { "en": "Running {n} background command|Running {n} background commands", "zh-TW": "正在執行 {n} 個背景命令" },
+  { "en": "Running {n} background activities", "zh-TW": "正在執行 {n} 項背景活動" }
 ]

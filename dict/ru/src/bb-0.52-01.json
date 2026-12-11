@@ -1,0 +1,814 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "ru": "Одноразовый код, действует 10 минут."
+ },
+ {
+  "en": "About environment variables",
+  "ru": "О переменных окружения"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "ru": "О маркетплейсах плагинов"
+ },
+ {
+  "en": "Agent chooses",
+  "ru": "На выбор агента"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "ru": "Агент, который работает внутри сервера bb и достаёт до твоих машин через свои инструменты, поэтому для старта треду не нужны ни проект, ни машина. Добавляет bb harness в выбор модели; войти к провайдеру модели можно в «Настройки» → «Плагины» → bb harness. Пока это выключено, треды bb harness можно читать, но не продолжать."
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "ru": "Автоматически применяет правки внутри папок треда. Для всего, что за их пределами, сначала спрашивает тебя."
+ },
+ {
+  "en": "Available through TestFlight.",
+  "ru": "Доступно через TestFlight."
+ },
+ {
+  "en": "Background script",
+  "ru": "Фоновый скрипт"
+ },
+ {
+  "en": "Background scripts",
+  "ru": "Фоновые скрипты"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "ru": "Переносит их сессии с выполненным входом в браузер bb, чтобы превью и вкладки агентов открывались уже авторизованными."
+ },
+ {
+  "en": "Browsers on this machine",
+  "ru": "Браузеры на этой машине"
+ },
+ {
+  "en": "Change clone destination",
+  "ru": "Изменить папку для клона"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "ru": "Выбрать другое приложение для папки"
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "ru": "Подключи MCP-сервер к bb один раз, и его инструменты станут доступны агентам. Подключениями управляет bb mcp-gateway; значения заголовков, например API-ключи, хранятся на этом сервере в зашифрованном виде и больше не показываются."
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "ru": "Не удалось изменить, требует ли bb вход."
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "ru": "Не удалось создать код сопряжения."
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "ru": "Не удалось связаться с этим bb. Попробуй ещё раз."
+ },
+ {
+  "en": "Could not revoke that device.",
+  "ru": "Не удалось отозвать это устройство."
+ },
+ {
+  "en": "Could not sign the bb mobile app in with its device key",
+  "ru": "Не удалось выполнить вход в мобильное приложение bb с ключом устройства"
+ },
+ {
+  "en": "Default apps",
+  "ru": "Приложения по умолчанию"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "ru": "Устройства в этой сети входят в bb, но трафик не шифруется. Добавляй её, только если доверяешь этой сети."
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "ru": "Прямая загрузка для телефонов на Android."
+ },
+ {
+  "en": "Download the latest Android app",
+  "ru": "Скачать последнее приложение для Android"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "ru": "Введи этот код на экране входа другого устройства."
+ },
+ {
+  "en": "Environment creation failed",
+  "ru": "Не удалось создать окружение"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "ru": "Окружение ещё недоступно."
+ },
+ {
+  "en": "Environment is still starting.",
+  "ru": "Окружение ещё запускается."
+ },
+ {
+  "en": "Environment is unavailable.",
+  "ru": "Окружение недоступно."
+ },
+ {
+  "en": "Environment no longer exists.",
+  "ru": "Окружение больше не существует."
+ },
+ {
+  "en": "Environment setup failed",
+  "ru": "Не удалось настроить окружение"
+ },
+ {
+  "en": "Environment setup failed.",
+  "ru": "Не удалось настроить окружение."
+ },
+ {
+  "en": "Environment starting",
+  "ru": "Окружение запускается"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "ru": "Не удалось восстановить окружение."
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "ru": "Не удалось повторить ход."
+ },
+ {
+  "en": "Failed tool:",
+  "ru": "Ошибка инструмента:"
+ },
+ {
+  "en": "Failed turn",
+  "ru": "Ход с ошибкой"
+ },
+ {
+  "en": "Files and terminal",
+  "ru": "Файлы и терминал"
+ },
+ {
+  "en": "Files and terminals in",
+  "ru": "Файлы и терминалы в"
+ },
+ {
+  "en": "Get a code",
+  "ru": "Получить код"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "ru": "Получи новый код, затем отсканируй его или введи на другом устройстве."
+ },
+ {
+  "en": "Get the latest app",
+  "ru": "Скачать новое приложение"
+ },
+ {
+  "en": "Git status unavailable",
+  "ru": "Статус Git недоступен"
+ },
+ {
+  "en": "Git status unavailable.",
+  "ru": "Статус Git недоступен."
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "ru": "Глобальные переменные доступны процессам под управлением bb на каждой подключённой машине. Переменные проекта переопределяют их для работы в этом проекте."
+ },
+ {
+  "en": "Help",
+  "ru": "Помощь"
+ },
+ {
+  "en": "Help & community",
+  "ru": "Помощь и сообщество"
+ },
+ {
+  "en": "How marketplaces work",
+  "ru": "Как работают маркетплейсы"
+ },
+ {
+  "en": "How variables apply",
+  "ru": "Как применяются переменные"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "ru": "Встроенные визуализации HTML-файлов несут с собой изображения, стили, скрипты и медиа, на которые ссылаются, поэтому они загружаются, когда ты пользуешься bb через bb connect. Страница с множеством файлов или крупными файлами появляется дольше."
+ },
+ {
+  "en": "Installed by",
+  "ru": "Кем установлен"
+ },
+ {
+  "en": "Interrupted tool:",
+  "ru": "Инструмент прерван:"
+ },
+ {
+  "en": "Invalid voice recording",
+  "ru": "Недопустимая голосовая запись"
+ },
+ {
+  "en": "Load more threads",
+  "ru": "Загрузить ещё треды"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "ru": "Загружать пользовательский список тредов по страницам на ПК и телефоне при стандартной сортировке и группировке. Закреплённые треды показываются всегда."
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "ru": "Меньше нагрузка на CPU, быстрее запуск и стабильнее ходы — а ещё bb harness, MCP-подключения, вход устройств и массовый ответ"
+ },
+ {
+  "en": "MCP connections",
+  "ru": "MCP-подключения"
+ },
+ {
+  "en": "Machine type",
+  "ru": "Тип машины"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "ru": "Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход»."
+ },
+ {
+  "en": "Making a code…",
+  "ru": "Создание кода…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "ru": "Несколько маршрутов к серверу и вход устройств"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "ru": "Других устройств с выполненным входом нет."
+ },
+ {
+  "en": "Not delivered",
+  "ru": "Не доставлено"
+ },
+ {
+  "en": "Nothing printed yet",
+  "ru": "Пока ничего не выведено"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "ru": "Выкл.: любой, кто может связаться с bb, получает полный доступ."
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "ru": "Доступно только в приложении bb для ПК."
+ },
+ {
+  "en": "Open Folder",
+  "ru": "Открыть папку"
+ },
+ {
+  "en": "Open TestFlight",
+  "ru": "Открыть TestFlight"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "ru": "Создай issue на GitHub, чтобы сообщить об ошибке или предложить функцию."
+ },
+ {
+  "en": "Open folder in…",
+  "ru": "Открыть папку в…"
+ },
+ {
+  "en": "Open the bb app download",
+  "ru": "Открыть загрузку приложения bb"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "ru": "Открыть приложение bb в TestFlight"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "ru": "Открыть папку треда в предпочитаемом редакторе или терминале."
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "ru": "Другие устройства входят один раз с кодом сопряжения."
+ },
+ {
+  "en": "QR code to sign another device in",
+  "ru": "QR-код для входа на другом устройстве"
+ },
+ {
+  "en": "Ran tool:",
+  "ru": "Выполнен инструмент:"
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "ru": "Повторное подключение к bb…"
+ },
+ {
+  "en": "Removed",
+  "ru": "Удалено"
+ },
+ {
+  "en": "Reply to several threads",
+  "ru": "Ответ в несколько тредов"
+ },
+ {
+  "en": "Require sign-in",
+  "ru": "Требовать вход"
+ },
+ {
+  "en": "Resend",
+  "ru": "Отправить снова"
+ },
+ {
+  "en": "Restore environment",
+  "ru": "Восстановить окружение"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "ru": "Отзыв вступает в силу, когда вход обязателен."
+ },
+ {
+  "en": "Running background script:",
+  "ru": "Выполняется фоновый скрипт:"
+ },
+ {
+  "en": "Running in background:",
+  "ru": "Выполняется в фоне:"
+ },
+ {
+  "en": "Said",
+  "ru": "Сообщение"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "ru": "Та же песочница по папкам, но запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе."
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "ru": "Отсканируй это на другом устройстве или введи код на его экране входа."
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "ru": "Искать по файлам треда в новой вкладке панели."
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "ru": "Выбери треды в боковой панели и нажми «Ответить в N тредов», чтобы отправить всем одно уточнение из одного поля ввода. Работающие треды ставят его в очередь или принимают сразу — по твоей настройке уточнений."
+ },
+ {
+  "en": "Send a follow-up message",
+  "ru": "Отправить уточнение"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "ru": "Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию."
+ },
+ {
+  "en": "Setting up",
+  "ru": "Настройка"
+ },
+ {
+  "en": "Setting up environment...",
+  "ru": "Настройка окружения…"
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "ru": "Показывать изображения в удалённых встроенных визуализациях"
+ },
+ {
+  "en": "Sidebar pagination",
+  "ru": "Пагинация боковой панели"
+ },
+ {
+  "en": "Sign in again from the app",
+  "ru": "Войди снова из приложения"
+ },
+ {
+  "en": "Sign in another device",
+  "ru": "Вход на другом устройстве"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "ru": "Вход в этот bb с других браузеров, телефонов и компьютеров."
+ },
+ {
+  "en": "Sign in to this bb",
+  "ru": "Вход в этот bb"
+ },
+ {
+  "en": "Sign-in",
+  "ru": "Вход"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "ru": "Не удалось войти. Попробуй ещё раз."
+ },
+ {
+  "en": "Signed-in devices",
+  "ru": "Устройства с выполненным входом"
+ },
+ {
+  "en": "Signing in…",
+  "ru": "Вход…"
+ },
+ {
+  "en": "Start thread",
+  "ru": "Начать тред"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "ru": "TestFlight устанавливает новые версии приложения bb."
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "ru": "Код неверный, истёк или уже использован. Создай новый код и попробуй ещё раз."
+ },
+ {
+  "en": "The agent never received this message.",
+  "ru": "Агент не получил это сообщение."
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "ru": "Агент остановился, не закончив этот ход."
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "ru": "Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново."
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "ru": "Этот код работает один раз. Отзови устройство ниже, чтобы выполнить на нём выход."
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "ru": "Этот телефон больше не авторизован в этом bb. Открой в приложении «Настройки» → «Серверы» и выбери «Войти снова»."
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "ru": "Этот вход выполнен по HTTPS. Открой адрес HTTPS или войди здесь заново."
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "ru": "Эта версия приложения bb не может сама войти в bb."
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "ru": "Слишком много неверных кодов. Подожди несколько минут и попробуй ещё раз."
+ },
+ {
+  "en": "Turn failed",
+  "ru": "Ход завершился с ошибкой"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "ru": "Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда."
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "ru": "Обнови его, чтобы пользоваться bb, когда вход обязателен."
+ },
+ {
+  "en": "Update the bb app",
+  "ru": "Обновить приложение bb"
+ },
+ {
+  "en": "Waiting for",
+  "ru": "Ожидает"
+ },
+ {
+  "en": "Waiting for environment",
+  "ru": "Ожидание окружения"
+ },
+ {
+  "en": "Warn when offline",
+  "ru": "Предупреждать, когда не в сети"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "ru": "Пока это включено, старые мобильные приложения подключаются только через bb connect, а плагины, которые обращаются к API bb напрямую, получают отказ, пока их не обновят."
+ },
+ {
+  "en": "bb app update",
+  "ru": "Обновление приложения bb"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "ru": "Среда агента, настроенная для bb, на основе pi-durable: агент, который работает внутри сервера bb, без своей машины."
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "ru": "Выключенный инструмент скрыт от всех агентов."
+ },
+ {
+  "en": "Absolute path on this machine",
+  "ru": "Абсолютный путь на этой машине"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "ru": "Добавить подключение только для этого проекта"
+ },
+ {
+  "en": "Add connection",
+  "ru": "Добавить подключение"
+ },
+ {
+  "en": "Address withheld",
+  "ru": "Адрес скрыт"
+ },
+ {
+  "en": "Agents in these projects:",
+  "ru": "Агенты в этих проектах:"
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "ru": "Агенты сразу потеряют его инструменты. Сохранённые заголовки будут удалены."
+ },
+ {
+  "en": "Already connected",
+  "ru": "Уже подключено"
+ },
+ {
+  "en": "Available in",
+  "ru": "Доступно в"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "ru": "Просматривай навыки агентов из skills.sh и управляй навыками, доступными твоим агентам в bb."
+ },
+ {
+  "en": "Bulk reply",
+  "ru": "Массовый ответ"
+ },
+ {
+  "en": "Can't reach",
+  "ru": "Нет связи"
+ },
+ {
+  "en": "Cancel reply",
+  "ru": "Отменить ответ"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "ru": "Изменения по рабочим деревьям · строка открывает на нём вкладку «Дифф»"
+ },
+ {
+  "en": "Checking the server…",
+  "ru": "Проверка сервера…"
+ },
+ {
+  "en": "Client ID",
+  "ru": "ID клиента"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "ru": "Секрет клиента, если есть"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "ru": "Подключи MCP-серверы к bb один раз и используй их из любого агента."
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "ru": "Подключи MCP-сервер один раз. Его инструментами сможет пользоваться любой агент в bb."
+ },
+ {
+  "en": "Connections",
+  "ru": "Подключения"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "ru": "Не удалось проверить, какие ключи нужно ввести заново."
+ },
+ {
+  "en": "Could not list the machines.",
+  "ru": "Не удалось получить список машин."
+ },
+ {
+  "en": "Could not save the keys.",
+  "ru": "Не удалось сохранить ключи."
+ },
+ {
+  "en": "Could not scan this machine.",
+  "ru": "Не удалось просканировать эту машину."
+ },
+ {
+  "en": "Default · off",
+  "ru": "По умолчанию · выкл."
+ },
+ {
+  "en": "Default · on",
+  "ru": "По умолчанию · вкл."
+ },
+ {
+  "en": "Enter values",
+  "ru": "Ввести значения"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "ru": "Любой агент в любом проекте."
+ },
+ {
+  "en": "Finish",
+  "ru": "Завершить"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "ru": "Заверши вход во вкладке, которая открылась."
+ },
+ {
+  "en": "Finishing…",
+  "ru": "Завершение…"
+ },
+ {
+  "en": "Found on",
+  "ru": "Найдено на"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "ru": "Даёт каждому треду без проекта свою личную папку на машине"
+ },
+ {
+  "en": "Header",
+  "ru": "Заголовок"
+ },
+ {
+  "en": "Hide value",
+  "ru": "Скрыть значение"
+ },
+ {
+  "en": "Import failed.",
+  "ru": "Импорт не удался."
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "ru": "Импортируй до 50 за раз."
+ },
+ {
+  "en": "Importing…",
+  "ru": "Импорт…"
+ },
+ {
+  "en": "Include a project directory",
+  "ru": "Указать папку проекта"
+ },
+ {
+  "en": "It did not come back to bb",
+  "ru": "Не вернулось в bb"
+ },
+ {
+  "en": "It says:",
+  "ru": "Ответ:"
+ },
+ {
+  "en": "Key to re-enter",
+  "ru": "Ключ для повторного ввода"
+ },
+ {
+  "en": "Later version",
+  "ru": "В следующей версии"
+ },
+ {
+  "en": "Loading the connections…",
+  "ru": "Загрузка подключений…"
+ },
+ {
+  "en": "Loading the tools…",
+  "ru": "Загрузка инструментов…"
+ },
+ {
+  "en": "Local command",
+  "ru": "Локальная команда"
+ },
+ {
+  "en": "Looking for servers…",
+  "ru": "Поиск серверов…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "ru": "MCP-подключения [Ранний доступ]"
+ },
+ {
+  "en": "MCP in",
+  "ru": "MCP в"
+ },
+ {
+  "en": "Model sign-ins",
+  "ru": "Вход к провайдерам моделей"
+ },
+ {
+  "en": "Needs a key",
+  "ru": "Нужен ключ"
+ },
+ {
+  "en": "Needs sign-in",
+  "ru": "Нужен вход"
+ },
+ {
+  "en": "No connections yet.",
+  "ru": "Подключений пока нет."
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "ru": "Подключений пока нет. Добавь MCP-сервер, и его инструментами сможет пользоваться любой агент в bb."
+ },
+ {
+  "en": "No online machines",
+  "ru": "Нет машин в сети"
+ },
+ {
+  "en": "No server definitions found.",
+  "ru": "Определения серверов не найдены."
+ },
+ {
+  "en": "Not tested",
+  "ru": "Не проверено"
+ },
+ {
+  "en": "Off until I turn it on",
+  "ru": "Выключено, пока я не включу"
+ },
+ {
+  "en": "Off until turned on",
+  "ru": "Выключено, пока не включат"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "ru": "Одно сообщение, отправленное в каждый тред как уточнение."
+ },
+ {
+  "en": "One project only",
+  "ru": "Только один проект"
+ },
+ {
+  "en": "Only some projects",
+  "ru": "Только некоторые проекты"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "ru": "Снова открыть страницу входа"
+ },
+ {
+  "en": "Opening…",
+  "ru": "Открытие…"
+ },
+ {
+  "en": "Passing",
+  "ru": "Проходят"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "ru": "Вставь адрес, на котором остановился браузер"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "ru": "Вставь ключ; bb отправит его как Bearer"
+ },
+ {
+  "en": "Personal folder",
+  "ru": "Личная папка"
+ },
+ {
+  "en": "Pick them.",
+  "ru": "Выбери их."
+ },
+ {
+  "en": "Project directory",
+  "ru": "Папка проекта"
+ },
+ {
+  "en": "Quota used",
+  "ru": "Использовано квоты"
+ },
+ {
+  "en": "Re-enter",
+  "ru": "Ввести заново"
+ },
+ {
+  "en": "Recipients",
+  "ru": "Получатели"
+ },
+ {
+  "en": "Registry skill",
+  "ru": "Навык из реестра"
+ },
+ {
+  "en": "Remote server",
+  "ru": "Удалённый сервер"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "ru": "Отвечай сразу в несколько выбранных тредов из боковой панели."
+ },
+ {
+  "en": "Reply to threads",
+  "ru": "Ответить в треды"
+ },
+ {
+  "en": "Request headers",
+  "ru": "Заголовки запроса"
+ },
+ {
+  "en": "Sealed on this bb server. Never shown again and never sent to an agent.",
+  "ru": "Запечатано на этом сервере bb. Больше не показывается и никогда не передаётся агенту."
+ }
+]

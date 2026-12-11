@@ -1,0 +1,834 @@
+[
+ {
+  "en": "A one-time code, valid for 10 minutes.",
+  "uk": "Одноразовий код, дійсний 10 хвилин."
+ },
+ {
+  "en": "About environment variables",
+  "uk": "Про змінні середовища"
+ },
+ {
+  "en": "About plugin marketplaces",
+  "uk": "Про маркетплейси плагінів"
+ },
+ {
+  "en": "Agent chooses",
+  "uk": "На вибір агента"
+ },
+ {
+  "en": "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
+  "uk": "Агент, який працює всередині сервера bb і дістається до твоїх машин через свої інструменти, тож для старту треду не потрібні ні проєкт, ні машина. Додає bb harness до вибору моделі; увійти до провайдера моделі можна в Налаштування → Плагіни → bb harness. Поки це вимкнено, треди bb harness можна читати, але не продовжувати."
+ },
+ {
+  "en": "Applies edits inside the thread's folders automatically. Anything beyond them asks you first.",
+  "uk": "Автоматично застосовує правки всередині тек треду. Для всього поза ними спершу питає тебе."
+ },
+ {
+  "en": "Available through TestFlight.",
+  "uk": "Доступно через TestFlight."
+ },
+ {
+  "en": "Background script",
+  "uk": "Фоновий скрипт"
+ },
+ {
+  "en": "Background scripts",
+  "uk": "Фонові скрипти"
+ },
+ {
+  "en": "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+  "uk": "Переносить їхні сеанси з виконаним входом у браузер bb, щоб попередні перегляди й вкладки агентів відкривалися вже авторизованими."
+ },
+ {
+  "en": "Browsers on this machine",
+  "uk": "Браузери на цій машині"
+ },
+ {
+  "en": "Change",
+  "uk": "Змінити"
+ },
+ {
+  "en": "Change clone destination",
+  "uk": "Змінити теку для клону"
+ },
+ {
+  "en": "Choose another app to open folder",
+  "uk": "Вибрати інший застосунок для теки"
+ },
+ {
+  "en": "Code expired",
+  "uk": "Термін дії коду минув"
+ },
+ {
+  "en": "Code expires in",
+  "uk": "Код спливає через"
+ },
+ {
+  "en": "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
+  "uk": "Під’єднай MCP-сервер до bb один раз, і його інструменти стануть доступні агентам. Підключеннями керує bb mcp-gateway; значення заголовків, як-от API-ключі, зберігаються на цьому сервері в зашифрованому вигляді й більше не показуються."
+ },
+ {
+  "en": "Copy pairing code",
+  "uk": "Копіювати код сполучення"
+ },
+ {
+  "en": "Could not change whether bb requires sign-in.",
+  "uk": "Не вдалося змінити, чи вимагає bb вхід."
+ },
+ {
+  "en": "Could not make a pairing code.",
+  "uk": "Не вдалося створити код сполучення."
+ },
+ {
+  "en": "Could not reach this bb. Try again.",
+  "uk": "Не вдалося зв’язатися з цим bb. Спробуй ще раз."
+ },
+ {
+  "en": "Could not revoke that device.",
+  "uk": "Не вдалося відкликати цей пристрій."
+ },
+ {
+  "en": "Could not sign the bb mobile app in with its device key",
+  "uk": "Не вдалося виконати вхід у мобільний застосунок bb з ключем пристрою"
+ },
+ {
+  "en": "Default apps",
+  "uk": "Типові застосунки"
+ },
+ {
+  "en": "Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.",
+  "uk": "Пристрої в цій мережі входять, але трафік не шифрується. Додавай її, лише якщо довіряєш цій мережі."
+ },
+ {
+  "en": "Direct download for Android phones.",
+  "uk": "Пряме завантаження для телефонів на Android."
+ },
+ {
+  "en": "Download the latest Android app",
+  "uk": "Завантажити найновіший застосунок для Android"
+ },
+ {
+  "en": "Enter this code on the other device's sign-in screen.",
+  "uk": "Введи цей код на екрані входу іншого пристрою."
+ },
+ {
+  "en": "Environment creation failed",
+  "uk": "Не вдалося створити середовище"
+ },
+ {
+  "en": "Environment is not available yet.",
+  "uk": "Середовище ще недоступне."
+ },
+ {
+  "en": "Environment is still starting.",
+  "uk": "Середовище ще запускається."
+ },
+ {
+  "en": "Environment is unavailable.",
+  "uk": "Середовище недоступне."
+ },
+ {
+  "en": "Environment no longer exists.",
+  "uk": "Середовища більше не існує."
+ },
+ {
+  "en": "Environment setup failed",
+  "uk": "Не вдалося налаштувати середовище"
+ },
+ {
+  "en": "Environment setup failed.",
+  "uk": "Не вдалося налаштувати середовище."
+ },
+ {
+  "en": "Environment starting",
+  "uk": "Середовище запускається"
+ },
+ {
+  "en": "Failed to restore environment.",
+  "uk": "Не вдалося відновити середовище."
+ },
+ {
+  "en": "Failed to retry the turn.",
+  "uk": "Не вдалося повторити хід."
+ },
+ {
+  "en": "Failed tool:",
+  "uk": "Помилка інструмента:"
+ },
+ {
+  "en": "Failed turn",
+  "uk": "Хід із помилкою"
+ },
+ {
+  "en": "Files and terminal",
+  "uk": "Файли й термінал"
+ },
+ {
+  "en": "Files and terminals in",
+  "uk": "Файли й термінали в"
+ },
+ {
+  "en": "Get a code",
+  "uk": "Отримати код"
+ },
+ {
+  "en": "Get a new code, then scan it or enter it on the other device.",
+  "uk": "Отримай новий код, а тоді відскануй його або введи на іншому пристрої."
+ },
+ {
+  "en": "Get the latest app",
+  "uk": "Завантажити новий застосунок"
+ },
+ {
+  "en": "Git status unavailable",
+  "uk": "Статус Git недоступний"
+ },
+ {
+  "en": "Git status unavailable.",
+  "uk": "Статус Git недоступний."
+ },
+ {
+  "en": "Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project.",
+  "uk": "Глобальні змінні доступні процесам під керуванням bb на кожній під’єднаній машині. Змінні проєкту перевизначають їх для роботи в цьому проєкті."
+ },
+ {
+  "en": "Help",
+  "uk": "Довідка"
+ },
+ {
+  "en": "Help & community",
+  "uk": "Довідка й спільнота"
+ },
+ {
+  "en": "How marketplaces work",
+  "uk": "Як працюють маркетплейси"
+ },
+ {
+  "en": "How variables apply",
+  "uk": "Як застосовуються змінні"
+ },
+ {
+  "en": "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
+  "uk": "Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше."
+ },
+ {
+  "en": "Installed by",
+  "uk": "Ким встановлено"
+ },
+ {
+  "en": "Interrupted tool:",
+  "uk": "Інструмент перервано:"
+ },
+ {
+  "en": "Invalid voice recording",
+  "uk": "Недійсний голосовий запис"
+ },
+ {
+  "en": "Load more threads",
+  "uk": "Завантажити ще треди"
+ },
+ {
+  "en": "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
+  "uk": "Завантажувати власний список тредів посторінково на ПК і телефоні за типового сортування й групування. Закріплені треди показуються завжди."
+ },
+ {
+  "en": "Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply",
+  "uk": "Менше навантаження на CPU, швидший запуск і стабільніші ходи — а ще bb harness, MCP-підключення, вхід пристроїв і масова відповідь"
+ },
+ {
+  "en": "MCP connections",
+  "uk": "MCP-підключення"
+ },
+ {
+  "en": "Machine type",
+  "uk": "Тип машини"
+ },
+ {
+  "en": "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
+  "uk": "Машини дізнаються всі маршрути з Налаштування → Машини (як-от bb connect, Tailscale, локальна мережа чи власна адреса) і під’єднуються найвищим у твоєму порядку, який відповідає. Додає Налаштування → Пристрої, де можна виконати вхід в інших браузерах, на телефонах і комп’ютерах та зробити вхід обов’язковим, що потрібно маршруту «Локальна мережа». Вимкнення цього параметра вимикає й «Вимагати вхід»."
+ },
+ {
+  "en": "Making a code…",
+  "uk": "Створення коду…"
+ },
+ {
+  "en": "Multiple server routes and device sign-in",
+  "uk": "Кілька маршрутів до сервера й вхід пристроїв"
+ },
+ {
+  "en": "No other devices are signed in.",
+  "uk": "Інших пристроїв із виконаним входом немає."
+ },
+ {
+  "en": "Not delivered",
+  "uk": "Не доставлено"
+ },
+ {
+  "en": "Nothing printed yet",
+  "uk": "Поки нічого не виведено"
+ },
+ {
+  "en": "Off: anyone who can reach bb gets full access.",
+  "uk": "Вимк.: будь-хто, хто може зв’язатися з bb, отримує повний доступ."
+ },
+ {
+  "en": "Only available in the bb desktop app.",
+  "uk": "Доступно лише в застосунку bb для ПК."
+ },
+ {
+  "en": "Open Folder",
+  "uk": "Відкрити теку"
+ },
+ {
+  "en": "Open TestFlight",
+  "uk": "Відкрити TestFlight"
+ },
+ {
+  "en": "Open a GitHub issue to report a bug or request a feature.",
+  "uk": "Створи issue на GitHub, щоб повідомити про помилку або запропонувати функцію."
+ },
+ {
+  "en": "Open folder in…",
+  "uk": "Відкрити теку в…"
+ },
+ {
+  "en": "Open the bb app download",
+  "uk": "Відкрити завантаження застосунку bb"
+ },
+ {
+  "en": "Open the bb app in TestFlight",
+  "uk": "Відкрити застосунок bb у TestFlight"
+ },
+ {
+  "en": "Open the thread's folder in the preferred editor or terminal.",
+  "uk": "Відкрити теку треду в бажаному редакторі чи терміналі."
+ },
+ {
+  "en": "Other devices sign in once with a pairing code.",
+  "uk": "Інші пристрої входять один раз із кодом сполучення."
+ },
+ {
+  "en": "QR code to sign another device in",
+  "uk": "QR-код для входу на іншому пристрої"
+ },
+ {
+  "en": "Ran tool:",
+  "uk": "Виконано інструмент:"
+ },
+ {
+  "en": "Reconnecting to bb…",
+  "uk": "Повторне під’єднання до bb…"
+ },
+ {
+  "en": "Removed",
+  "uk": "Видалено"
+ },
+ {
+  "en": "Reply to several threads",
+  "uk": "Відповідь у кілька тредів"
+ },
+ {
+  "en": "Require sign-in",
+  "uk": "Вимагати вхід"
+ },
+ {
+  "en": "Resend",
+  "uk": "Надіслати знову"
+ },
+ {
+  "en": "Restore environment",
+  "uk": "Відновити середовище"
+ },
+ {
+  "en": "Revoke",
+  "uk": "Відкликати"
+ },
+ {
+  "en": "Revoking takes effect once sign-in is required.",
+  "uk": "Відкликання набуває чинності, коли вхід обов’язковий."
+ },
+ {
+  "en": "Running background script:",
+  "uk": "Виконується фоновий скрипт:"
+ },
+ {
+  "en": "Running in background:",
+  "uk": "Виконується у фоні:"
+ },
+ {
+  "en": "Said",
+  "uk": "Повідомлення"
+ },
+ {
+  "en": "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you.",
+  "uk": "Та сама пісочниця за теками, але запити перевіряються автоматично. Дії з високим ризиком однаково можуть повернутися до тебе."
+ },
+ {
+  "en": "Scan this on the other device, or enter the code on its sign-in screen.",
+  "uk": "Відскануй це на іншому пристрої або введи код на його екрані входу."
+ },
+ {
+  "en": "Search the thread's files in a new panel tab.",
+  "uk": "Шукати у файлах треду в новій вкладці панелі."
+ },
+ {
+  "en": "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
+  "uk": "Вибери треди на бічній панелі й натисни «Відповісти в N тредів», щоб надіслати всім одне уточнення з одного поля введення. Треди, що працюють, ставлять його в чергу або приймають одразу — за твоїм налаштуванням уточнень."
+ },
+ {
+  "en": "Send a follow-up message",
+  "uk": "Надіслати уточнення"
+ },
+ {
+  "en": "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+  "uk": "Задає значок машини й чи попереджати, коли вона не в мережі. bb визначає тип за обладнанням."
+ },
+ {
+  "en": "Setting up",
+  "uk": "Налаштовується"
+ },
+ {
+  "en": "Setting up environment...",
+  "uk": "Налаштування середовища..."
+ },
+ {
+  "en": "Show images in remote inline visualizations",
+  "uk": "Показувати зображення у віддалених вбудованих візуалізаціях"
+ },
+ {
+  "en": "Sidebar pagination",
+  "uk": "Посторінкова бічна панель"
+ },
+ {
+  "en": "Sign in again from the app",
+  "uk": "Увійди знову із застосунку"
+ },
+ {
+  "en": "Sign in another device",
+  "uk": "Вхід на іншому пристрої"
+ },
+ {
+  "en": "Sign in other browsers, phones and computers to this bb.",
+  "uk": "Вхід у цей bb з інших браузерів, телефонів і комп’ютерів."
+ },
+ {
+  "en": "Sign in to this bb",
+  "uk": "Вхід у цей bb"
+ },
+ {
+  "en": "Sign-in",
+  "uk": "Вхід"
+ },
+ {
+  "en": "Sign-in failed. Try again.",
+  "uk": "Не вдалося увійти. Спробуй ще раз."
+ },
+ {
+  "en": "Signed-in devices",
+  "uk": "Пристрої з виконаним входом"
+ },
+ {
+  "en": "Signing in…",
+  "uk": "Вхід…"
+ },
+ {
+  "en": "Start thread",
+  "uk": "Почати тред"
+ },
+ {
+  "en": "TestFlight installs new versions of the bb app.",
+  "uk": "TestFlight встановлює нові версії застосунку bb."
+ },
+ {
+  "en": "That code is wrong, expired or already used. Make a new code and try again.",
+  "uk": "Код неправильний, прострочений або вже використаний. Створи новий код і спробуй ще раз."
+ },
+ {
+  "en": "The agent never received this message.",
+  "uk": "Агент так і не отримав це повідомлення."
+ },
+ {
+  "en": "The agent stopped before finishing this turn.",
+  "uk": "Агент зупинився, не завершивши цей хід."
+ },
+ {
+  "en": "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+  "uk": "Цей браузер увійшов через HTTPS, тож не може використати цей вхід на адресі зі звичайним HTTP. Відкрий адресу HTTPS або увійди тут знову."
+ },
+ {
+  "en": "This code works once. Revoke a device below to sign it out.",
+  "uk": "Цей код працює один раз. Відклич пристрій нижче, щоб вийти на ньому."
+ },
+ {
+  "en": "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+  "uk": "Цей телефон більше не авторизований у цьому bb. Відкрий у застосунку Налаштування → Сервери й вибери «Увійти знову»."
+ },
+ {
+  "en": "This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here.",
+  "uk": "Цей вхід виконано через HTTPS. Відкрий адресу HTTPS або увійди тут знову."
+ },
+ {
+  "en": "This version of the bb app can't sign in to bb on its own.",
+  "uk": "Ця версія застосунку bb не може сама увійти в bb."
+ },
+ {
+  "en": "Too many wrong codes. Wait a few minutes, then try again.",
+  "uk": "Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз."
+ },
+ {
+  "en": "Turn failed",
+  "uk": "Хід завершився з помилкою"
+ },
+ {
+  "en": "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+  "uk": "Увімкни «Вимагати вхід», перш ніж відкривати bb іншим пристроям через маршрут «Локальна мережа», Tailscale чи проксі. Цьому комп’ютеру входити не потрібно ніколи."
+ },
+ {
+  "en": "Update it to keep using bb when sign-in is required.",
+  "uk": "Онови його, щоб і далі користуватися bb, коли вхід обов’язковий."
+ },
+ {
+  "en": "Update the bb app",
+  "uk": "Оновити застосунок bb"
+ },
+ {
+  "en": "Waiting for",
+  "uk": "Очікує"
+ },
+ {
+  "en": "Waiting for environment",
+  "uk": "Очікування середовища"
+ },
+ {
+  "en": "Warn when offline",
+  "uk": "Попереджати, коли не в мережі"
+ },
+ {
+  "en": "While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated.",
+  "uk": "Поки це ввімкнено, старі мобільні застосунки під’єднуються лише через bb connect, а плагіни, що звертаються до API bb напряму, отримують відмову, доки їх не оновлять."
+ },
+ {
+  "en": "bb app update",
+  "uk": "Оновлення застосунку bb"
+ },
+ {
+  "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
+  "uk": "Середовище агента, налаштоване для bb, на основі pi-durable: агент, що працює всередині сервера bb, без власної машини."
+ },
+ {
+  "en": "A tool that is off is hidden from every agent.",
+  "uk": "Вимкнений інструмент приховано від усіх агентів."
+ },
+ {
+  "en": "Absolute path on this machine",
+  "uk": "Абсолютний шлях на цій машині"
+ },
+ {
+  "en": "Add a connection for this project only",
+  "uk": "Додати підключення лише для цього проєкту"
+ },
+ {
+  "en": "Add connection",
+  "uk": "Додати підключення"
+ },
+ {
+  "en": "Address withheld",
+  "uk": "Адресу приховано"
+ },
+ {
+  "en": "Advanced",
+  "uk": "Додатково"
+ },
+ {
+  "en": "Agents in these projects:",
+  "uk": "Агенти в цих проєктах:"
+ },
+ {
+  "en": "Agents lose its tools at once. Its stored headers are deleted.",
+  "uk": "Агенти одразу втратять його інструменти. Збережені заголовки буде видалено."
+ },
+ {
+  "en": "Already connected",
+  "uk": "Уже під’єднано"
+ },
+ {
+  "en": "Available in",
+  "uk": "Доступно в"
+ },
+ {
+  "en": "Browse agent skills from skills.sh and manage the skills available to your agents in bb.",
+  "uk": "Переглядай навички агентів зі skills.sh і керуй навичками, доступними твоїм агентам у bb."
+ },
+ {
+  "en": "Bulk reply",
+  "uk": "Масова відповідь"
+ },
+ {
+  "en": "Can't reach",
+  "uk": "Немає зв’язку"
+ },
+ {
+  "en": "Cancel reply",
+  "uk": "Скасувати відповідь"
+ },
+ {
+  "en": "Changes by worktree · a row opens the Diff tab on it",
+  "uk": "Зміни за робочими деревами · рядок відкриває на ньому вкладку «Диф»"
+ },
+ {
+  "en": "Checking the server…",
+  "uk": "Перевірка сервера…"
+ },
+ {
+  "en": "Client ID",
+  "uk": "ID клієнта"
+ },
+ {
+  "en": "Client secret, if it has one",
+  "uk": "Секрет клієнта, якщо є"
+ },
+ {
+  "en": "Connect MCP servers to bb once and use them from every agent.",
+  "uk": "Під’єднай MCP-сервери до bb один раз і використовуй їх з будь-якого агента."
+ },
+ {
+  "en": "Connect an MCP server once. Every agent in bb can use its tools.",
+  "uk": "Під’єднай MCP-сервер один раз. Його інструментами зможе користуватися будь-який агент у bb."
+ },
+ {
+  "en": "Connection",
+  "uk": "Підключення"
+ },
+ {
+  "en": "Connections",
+  "uk": "Підключення"
+ },
+ {
+  "en": "Could not check which keys to re-enter.",
+  "uk": "Не вдалося перевірити, які ключі треба ввести знову."
+ },
+ {
+  "en": "Could not list the machines.",
+  "uk": "Не вдалося отримати список машин."
+ },
+ {
+  "en": "Could not save the keys.",
+  "uk": "Не вдалося зберегти ключі."
+ },
+ {
+  "en": "Could not scan this machine.",
+  "uk": "Не вдалося просканувати цю машину."
+ },
+ {
+  "en": "Default · off",
+  "uk": "Типово · вимк."
+ },
+ {
+  "en": "Default · on",
+  "uk": "Типово · увімк."
+ },
+ {
+  "en": "Enter values",
+  "uk": "Ввести значення"
+ },
+ {
+  "en": "Every agent, in every project.",
+  "uk": "Будь-який агент у будь-якому проєкті."
+ },
+ {
+  "en": "Finish",
+  "uk": "Завершити"
+ },
+ {
+  "en": "Finish signing in in the tab that opened.",
+  "uk": "Заверши вхід у вкладці, що відкрилася."
+ },
+ {
+  "en": "Finishing…",
+  "uk": "Завершення…"
+ },
+ {
+  "en": "Found on",
+  "uk": "Знайдено на"
+ },
+ {
+  "en": "Give every thread without a project its own personal folder on the machine",
+  "uk": "Дає кожному треду без проєкту власну особисту теку на машині"
+ },
+ {
+  "en": "Header",
+  "uk": "Заголовок"
+ },
+ {
+  "en": "Hide value",
+  "uk": "Приховати значення"
+ },
+ {
+  "en": "Import failed.",
+  "uk": "Не вдалося імпортувати."
+ },
+ {
+  "en": "Import up to 50 at a time.",
+  "uk": "Імпортуй до 50 за раз."
+ },
+ {
+  "en": "Importing…",
+  "uk": "Імпорт…"
+ },
+ {
+  "en": "Include a project directory",
+  "uk": "Указати теку проєкту"
+ },
+ {
+  "en": "It did not come back to bb",
+  "uk": "Не повернулося в bb"
+ },
+ {
+  "en": "It says:",
+  "uk": "Відповідь:"
+ },
+ {
+  "en": "Key to re-enter",
+  "uk": "Ключ для повторного введення"
+ },
+ {
+  "en": "Later version",
+  "uk": "У наступній версії"
+ },
+ {
+  "en": "Loading the connections…",
+  "uk": "Завантаження підключень…"
+ },
+ {
+  "en": "Loading the tools…",
+  "uk": "Завантаження інструментів…"
+ },
+ {
+  "en": "Local command",
+  "uk": "Локальна команда"
+ },
+ {
+  "en": "Looking for servers…",
+  "uk": "Пошук серверів…"
+ },
+ {
+  "en": "MCP connections [Early access]",
+  "uk": "MCP-підключення [Ранній доступ]"
+ },
+ {
+  "en": "MCP in",
+  "uk": "MCP у"
+ },
+ {
+  "en": "Model sign-ins",
+  "uk": "Вхід до провайдерів моделей"
+ },
+ {
+  "en": "Needs a key",
+  "uk": "Потрібен ключ"
+ },
+ {
+  "en": "Needs sign-in",
+  "uk": "Потрібен вхід"
+ },
+ {
+  "en": "No connections yet.",
+  "uk": "Підключень поки немає."
+ },
+ {
+  "en": "No connections yet. Add an MCP server and every agent in bb can use its tools.",
+  "uk": "Підключень поки немає. Додай MCP-сервер, і його інструментами зможе користуватися будь-який агент у bb."
+ },
+ {
+  "en": "No online machines",
+  "uk": "Немає машин у мережі"
+ },
+ {
+  "en": "No server definitions found.",
+  "uk": "Визначень серверів не знайдено."
+ },
+ {
+  "en": "Not tested",
+  "uk": "Не перевірено"
+ },
+ {
+  "en": "Off until I turn it on",
+  "uk": "Вимкнено, поки я не ввімкну"
+ },
+ {
+  "en": "Off until turned on",
+  "uk": "Вимкнено, поки не ввімкнуть"
+ },
+ {
+  "en": "One message, sent to each thread as a follow-up.",
+  "uk": "Одне повідомлення, надіслане в кожен тред як уточнення."
+ },
+ {
+  "en": "One project only",
+  "uk": "Лише один проєкт"
+ },
+ {
+  "en": "Only some projects",
+  "uk": "Лише деякі проєкти"
+ },
+ {
+  "en": "Open the sign-in page again",
+  "uk": "Знову відкрити сторінку входу"
+ },
+ {
+  "en": "Opening…",
+  "uk": "Відкриття…"
+ },
+ {
+  "en": "Passing",
+  "uk": "Проходять"
+ },
+ {
+  "en": "Paste the address the browser ended on",
+  "uk": "Встав адресу, на якій зупинився браузер"
+ },
+ {
+  "en": "Paste the key; bb sends it as Bearer",
+  "uk": "Встав ключ; bb надішле його як Bearer"
+ },
+ {
+  "en": "Personal folder",
+  "uk": "Особиста тека"
+ },
+ {
+  "en": "Pick them.",
+  "uk": "Вибери їх."
+ },
+ {
+  "en": "Project directory",
+  "uk": "Тека проєкту"
+ },
+ {
+  "en": "Quota used",
+  "uk": "Використано квоти"
+ },
+ {
+  "en": "Re-enter",
+  "uk": "Ввести знову"
+ },
+ {
+  "en": "Recipients",
+  "uk": "Одержувачі"
+ },
+ {
+  "en": "Registry skill",
+  "uk": "Навичка з реєстру"
+ },
+ {
+  "en": "Remote server",
+  "uk": "Віддалений сервер"
+ },
+ {
+  "en": "Replace",
+  "uk": "Замінити"
+ },
+ {
+  "en": "Reply to several selected threads at once from the sidebar.",
+  "uk": "Відповідай одразу в кілька вибраних тредів із бічної панелі."
+ }
+]

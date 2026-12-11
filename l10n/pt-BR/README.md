@@ -31,7 +31,7 @@ generated from the dictionary files named in the column File by
   Such a string can still be translated through a related entry ("Checkout:"
   through "Checkout") or a template; then the row shows that text and says
   *shown through a related entry or a template*.
-- **Where in bb**: the parts of bb 0.51.0 that contain the string, from
+- **Where in bb**: the parts of bb 0.52.0 that contain the string, from
   the string snapshot `dict/source/bb-app.jsonl`: a part of the app
   (`SettingsView`, `thread-detail`, `index` for the main bundle) or
   `plugin <name>` for a built-in plugin; in parentheses the kind of text
@@ -45,14 +45,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 3837 |
+| translated | 4252 |
 | kept in English on purpose | 53 |
-| same as English | 43 |
+| same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 60 |
+| templates | 68 |
 | sentences translated as one unit | 36 |
-| window titles | 14 |
+| window titles | 36 |
 
 ## Strings
 
@@ -60,10 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Disable |
-| [2](strings-02.md) | Disable 1M context | New bb skill |
-| [3](strings-03.md) | New branch | Send test notification |
-| [4](strings-04.md) | Send time removed | → rendering first cut |
+| [1](strings-01.md) | % left | Danger zone |
+| [2](strings-02.md) | Dark | Loading worktrees... |
+| [3](strings-03.md) | Loading... | Reply to threads |
+| [4](strings-04.md) | Replying to | Transcription did not finish |
+| [5](strings-05.md) | Translation of bb's interface labels. Sw… | → rendering first cut |
 
 ## Templates
 
@@ -136,6 +137,14 @@ examples of the numbers it is used for.
 | Exploring `{n}` file<br>Exploring `{n}` files | **0, 1:** Explorando `{n}` arquivo<br>**1000000, 2, 3, 4:** Explorando `{n}` arquivos |
 | Exploring `{n}` search<br>Exploring `{n}` searches | **0, 1:** Explorando `{n}` busca<br>**1000000, 2, 3, 4:** Explorando `{n}` buscas |
 | Exploring `{n}` list<br>Exploring `{n}` lists | **0, 1:** Explorando `{n}` lista<br>**1000000, 2, 3, 4:** Explorando `{n}` listas |
+| Reply to `{n}` thread<br>Reply to `{n}` threads | **0, 1:** Responder a `{n}` conversa<br>**1000000, 2, 3, 4:** Responder a `{n}` conversas |
+| Sent to `{n}` thread<br>Sent to `{n}` threads | **0, 1:** Enviado para `{n}` conversa<br>**1000000, 2, 3, 4:** Enviado para `{n}` conversas |
+| Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | **0, 1:** Não foi possível enviar para `{n}` conversa<br>**1000000, 2, 3, 4:** Não foi possível enviar para `{n}` conversas |
+| Write a follow-up for all `{n}` threads | Escreva uma continuação para as `{n}` conversas |
+| Running `{n}` background script<br>Running `{n}` background scripts | **0, 1:** Executando `{n}` script em segundo plano<br>**1000000, 2, 3, 4:** Executando `{n}` scripts em segundo plano |
+| Running `{n}` background agent<br>Running `{n}` background agents | **0, 1:** Executando `{n}` agente em segundo plano<br>**1000000, 2, 3, 4:** Executando `{n}` agentes em segundo plano |
+| Running `{n}` background command<br>Running `{n}` background commands | **0, 1:** Executando `{n}` comando em segundo plano<br>**1000000, 2, 3, 4:** Executando `{n}` comandos em segundo plano |
+| Running `{n}` background activities | Executando `{n}` atividades em segundo plano |
 
 ## Sentences translated as one unit
 
@@ -197,7 +206,29 @@ screen is the thread's title, which is never translated.
 
 | English | Screen | Translation | Note |
 |---|---|---|---|
-| Settings | `/settings/*` | Ajustes | every settings page, also a plugin's, a project's and a machine's settings |
+| Settings | `/settings/*` | Ajustes | every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below) |
+| General · Settings | `/settings` | Geral · Ajustes | bb 0.52: the settings page opens on its General section |
+| General · Settings | `/settings/general` | Geral · Ajustes | bb 0.52: the General section of the settings |
+| Providers · Settings | `/settings/providers` | Provedores · Ajustes | bb 0.52: the Providers section of the settings |
+| AI services · Settings | `/settings/ai-services` | Serviços de IA · Ajustes | bb 0.52: the AI services section of the settings |
+| Appearance · Settings | `/settings/appearance` | Aparência · Ajustes | bb 0.52: the Appearance section of the settings |
+| Keyboard · Settings | `/settings/keyboard` | Teclado · Ajustes | bb 0.52: the Keyboard section of the settings |
+| Browser · Settings | `/settings/browser` | Navegador · Ajustes | bb 0.52: the Browser section of the settings |
+| Files · Settings | `/settings/files` | Arquivos · Ajustes | bb 0.52: the Files section of the settings |
+| Projects · Settings | `/settings/projects` | Projetos · Ajustes | bb 0.52: the Projects section of the settings |
+| Machines · Settings | `/settings/machines` | Máquinas · Ajustes | bb 0.52: the Machines section of the settings |
+| Mobile · Settings | `/settings/mobile` | Celular · Ajustes | bb 0.52: the Mobile section of the settings |
+| Devices · Settings | `/settings/devices` | Dispositivos · Ajustes | bb 0.52: the Devices section of the settings |
+| Environment variables · Settings | `/settings/environment-variables` | Variáveis de ambiente · Ajustes | bb 0.52: the Environment variables section of the settings |
+| Updates · Settings | `/settings/updates` | Atualizações · Ajustes | bb 0.52: the Updates section of the settings |
+| Installed plugins · Settings | `/settings/plugins` | Plugins instalados · Ajustes | bb 0.52: the Installed plugins section of the settings |
+| Plugin marketplaces · Settings | `/settings/marketplaces` | Marketplaces de plugins · Ajustes | bb 0.52: the Plugin marketplaces section of the settings |
+| Experiments · Settings | `/settings/experiments` | Experimentos · Ajustes | bb 0.52: the Experiments section of the settings |
+| Help \& community · Settings | `/settings/community` | Ajuda e comunidade · Ajustes | bb 0.52: the Help \& community section of the settings |
+| Archived threads · Settings | `/settings/archived` | Conversas arquivadas · Ajustes | bb 0.52: the Archived threads section of the settings |
+| `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Ajustes | bb 0.52: a plugin's settings: the plugin's name |
+| `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Ajustes | bb 0.52: a project's settings: the project's name, kept as it is |
+| `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Ajustes | bb 0.52: a machine's settings: the machine's name, kept as it is |
 | Browse · Plugins | `/plugins !shelf` | Procurar · Plugins | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Instalados · Plugins | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Criar um plugin · Plugins | ?view=create; a ?shelf= collection puts its own name first |
