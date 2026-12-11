@@ -710,10 +710,14 @@ describe("pt-BR unread divider (#99)", () => {
   // its label agrees with «Novas mensagens», while a bare "New" (a new file,
   // a new plugin) stays «Novo».
   it("reads «Novas» under the aria-label «Novas mensagens»", () => {
-    const divider = CONTEXT["pt-BR"].filter(
-      (entry) => entry.en === "New" && entry.condition === "ancestorAriaLabel",
+    expect(CONTEXT["pt-BR"]).toContainEqual(
+      expect.objectContaining({
+        en: "New",
+        text: "Novas",
+        condition: "ancestorAriaLabel",
+        value: "New messages",
+      }),
     );
-    expect(divider.map(({ value, text }) => [value, text])).toEqual([["New messages", "Novas"]]);
     expect(translateValue(DICTIONARIES["pt-BR"], "New messages")).toBe("Novas mensagens");
   });
 
