@@ -108,6 +108,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | header (HTTP request header) | ヘッダー | |
 | script (bb harness, background script) | スクリプト；「バックグラウンドスクリプト」 | |
 | gateway (MCP gateway) | ゲートウェイ | |
+| Early access (tag after a plugin name) | 早期アクセス | |
 
 ## Permission modes
 

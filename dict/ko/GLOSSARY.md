@@ -137,6 +137,7 @@ Decided before translating, and binding for every string:
 | header (HTTP request header) | 헤더 | |
 | script (bb harness, background script) | 스크립트; "백그라운드 스크립트" | |
 | gateway (MCP gateway) | 게이트웨이 | |
+| Early access (tag after a plugin name) | 얼리 액세스 | |
 
 ## Permission modes
 

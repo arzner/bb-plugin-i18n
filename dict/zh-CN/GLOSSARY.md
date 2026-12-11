@@ -100,6 +100,7 @@ English rather than get the wrong script.
 | header (HTTP request header) | 请求头 | |
 | script (bb harness, background script) | 脚本；“后台脚本” | |
 | gateway (MCP gateway) | 网关 | |
+| Early access (tag after a plugin name) | 抢先体验 | |
 
 ## Permission modes
 

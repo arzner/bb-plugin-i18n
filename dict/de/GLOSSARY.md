@@ -81,6 +81,7 @@ interface.
 | header (HTTP request header) | Header | |
 | script (bb harness, background script) | Skript; „Hintergrundskript“ | |
 | gateway (MCP gateway) | Gateway | |
+| Early access (tag after a plugin name) | Vorabzugang | |
 
 ## Permission modes
 

@@ -190,6 +190,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | header (HTTP request header) | 標頭 | |
 | script (bb harness, background script) | 指令碼；「背景指令碼」 | |
 | gateway (MCP gateway) | 閘道 | |
+| Early access (tag after a plugin name) | 搶先體驗 | |
 
 ## Permission modes
 

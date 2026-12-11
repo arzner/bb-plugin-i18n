@@ -135,6 +135,7 @@ conectar», «Ela se fecha sozinha».
 | header (HTTP request header) | cabeçalho | |
 | script (bb harness, background script) | script; «Script em segundo plano» | |
 | gateway (MCP gateway) | gateway (o gateway) | |
+| Early access (tag after a plugin name) | Acesso prévio | short: the tag shares the settings sidebar row with the plugin name; the full «Acesso antecipado» stays in the plugin name |
 
 ## Permission modes
 

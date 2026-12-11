@@ -1109,7 +1109,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Each project's labels, keyed by project id. Unknown projects have no labels.": "As etiquetas de cada projeto, por id de projeto. Projetos desconhecidos não têm etiquetas.",
   "Each sidebar pane must reference one unique tab group": "Cada painel da barra lateral deve referenciar um grupo de abas único",
   "Earlier messages stay in the thread for you to read. The agent doesn't see them.": "As mensagens anteriores ficam na conversa para você ler. O agente não as vê.",
-  "Early access": "Acesso antecipado",
+  "Early access": "Acesso prévio",
   "Early adopter": "Pioneiro",
   "Early features that are off by default. Opt in to try them.": "Recursos iniciais desativados por padrão. Ative para experimentar.",
   "Edit": "Editar",

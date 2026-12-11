@@ -115,6 +115,7 @@ end. The dictionary awaits a review by a native speaker.
 | header (HTTP request header) | encabezado | |
 | script (bb harness, background script) | script; «Script en segundo plano» | |
 | gateway (MCP gateway) | pasarela | |
+| Early access (tag after a plugin name) | Acceso previo | short: the tag shares the settings sidebar row with the plugin name; the full «Acceso anticipado» stays in the plugin name |
 
 ## Permission modes
 

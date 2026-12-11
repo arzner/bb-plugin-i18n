@@ -1585,7 +1585,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb.": "Каждый работает по твоей собственной подписке: тариф провайдера, который ты уже оплачиваешь; счёта выставляет провайдер, а не bb.",
   "Each sidebar pane must reference one unique tab group": "Каждая область боковой панели должна ссылаться на одну уникальную группу вкладок",
   "Earlier messages stay in the thread for you to read. The agent doesn't see them.": "Ранние сообщения остаются в треде для тебя. Агент их не видит.",
-  "Early access": "Ранний доступ",
+  "Early access": "Бета-доступ",
   "Early adopter": "Ранний последователь",
   "Early features that are off by default. Opt in to try them.": "Ранние функции, отключённые по умолчанию. Включи их, чтобы опробовать.",
   "Edit": "Изменить",

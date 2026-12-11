@@ -72,6 +72,7 @@ across the whole interface.
 | header (HTTP request header) | заголовок |
 | script (bb harness, background script) | скрипт; «Фоновый скрипт» |
 | gateway (MCP gateway) | шлюз |
+| Early access (tag after a plugin name) | Бета-доступ |
 
 ## Git and VCS
 

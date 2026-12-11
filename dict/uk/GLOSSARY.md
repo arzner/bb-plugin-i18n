@@ -103,6 +103,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | header (HTTP request header) | заголовок | |
 | script (bb harness, background script) | скрипт; «Фоновий скрипт» | |
 | gateway (MCP gateway) | шлюз | |
+| Early access (tag after a plugin name) | Бета-доступ | short: the tag shares the settings sidebar row with the plugin name; the full «Ранній доступ» stays in the plugin name |
 
 ## Permission modes
 
