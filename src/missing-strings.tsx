@@ -13,6 +13,7 @@ import { Button } from "../components/ui/button";
 import type { Locale } from "./locale";
 import type { Messages } from "./messages";
 import { issueUrl, MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./missing-report";
+import { SETTING_ANCHORS } from "./bb-settings-form";
 import { PLUGIN_VERSION, REPOSITORY_URL } from "./plugin-info";
 import type { MissingRow } from "./runtime";
 
@@ -53,6 +54,45 @@ export async function copyText(text: string, container: HTMLElement = document.b
   }
 }
 
+export interface CollectSwitchProps {
+  t: Messages;
+  /** The setting `collectMissing`. */
+  collecting: boolean;
+  /** Writes the setting; returns why it failed, or `null`. */
+  setCollecting: (next: boolean) => Promise<string | null>;
+}
+
+/**
+ * The switch of the setting `collectMissing`, in every language: it is the
+ * only one on the details page, where bb's own form is hidden, and it also
+ * turns collecting off for the windows shown in another language. It carries
+ * the setting's search anchor (bb-settings-form.ts).
+ */
+export function CollectSwitch({ t, collecting, setCollecting }: CollectSwitchProps) {
+  const [switching, setSwitching] = useState(false);
+  const toggle = (next: boolean) => {
+    setSwitching(true);
+    void setCollecting(next).then((error) => {
+      setSwitching(false);
+      if (error !== null) toast.error(t.collectFailed(error));
+    });
+  };
+  return (
+    <label
+      className="flex w-fit cursor-pointer items-center gap-2"
+      data-settings-anchor={SETTING_ANCHORS.collectMissing}
+    >
+      <input
+        type="checkbox"
+        checked={collecting}
+        disabled={switching}
+        onChange={(event) => toggle(event.currentTarget.checked)}
+      />
+      <span>{t.collectLabel}</span>
+    </label>
+  );
+}
+
 export interface MissingStringsProps {
   t: Messages;
   /** The language bb is shown in; its collection is listed. */
@@ -88,7 +128,6 @@ export function MissingStrings({
 }: MissingStringsProps) {
   const [collected, setCollected] = useState<Collected | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [switching, setSwitching] = useState(false);
   // Answers of reads started before a newer read or a clear are dropped.
   const reads = useRef(0);
 
@@ -137,14 +176,6 @@ export function MissingStrings({
     [active, texts, shown, bbVersion],
   );
 
-  const toggle = (next: boolean) => {
-    setSwitching(true);
-    void setCollecting(next).then((error) => {
-      setSwitching(false);
-      if (error !== null) toast.error(t.collectFailed(error));
-    });
-  };
-
   const copyJson = (event: MouseEvent<HTMLButtonElement>) => {
     if (shown === null) return;
     const container = event.currentTarget.parentElement ?? undefined;
@@ -178,15 +209,7 @@ export function MissingStrings({
   return (
     <div className="space-y-2">
       <div className="font-medium">{t.missingButton}</div>
-      <label className="flex w-fit cursor-pointer items-center gap-2">
-        <input
-          type="checkbox"
-          checked={collecting}
-          disabled={switching}
-          onChange={(event) => toggle(event.currentTarget.checked)}
-        />
-        <span>{t.collectLabel}</span>
-      </label>
+      <CollectSwitch t={t} collecting={collecting} setCollecting={setCollecting} />
       {collecting ? null : (
         <p className="text-muted-foreground">
           {t.collectingOff}

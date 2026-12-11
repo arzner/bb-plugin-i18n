@@ -8,7 +8,9 @@ vi.mock("sonner", () => ({ toast }));
 import { LOCALES, type Locale } from "./locale.js";
 import { messagesFor } from "./messages.js";
 import { MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./missing-report.js";
+import { SETTING_ANCHORS } from "./bb-settings-form.js";
 import {
+  CollectSwitch,
   ENABLE_COMMAND,
   MISSING_LIMIT,
   MISSING_POLL_MS,
@@ -265,5 +267,22 @@ describe.each(LOCALES)("the untranslated strings in %s", (locale) => {
     expect(screen.queryByText("Merge base")).toBeNull();
     release({ rows: [row(other, "Other label", 2)], total: 1 });
     expect(await screen.findByText("Other label")).toBeTruthy();
+  });
+});
+
+describe("the collect switch without a translated language", () => {
+  const t = messagesFor(null);
+
+  it("turns collecting off in English too, and is where bb's settings search lands", async () => {
+    const setCollecting = vi.fn(async () => null);
+    render(<CollectSwitch t={t} collecting={true} setCollecting={setCollecting} />);
+    const checkbox = screen.getByRole("checkbox", { name: t.collectLabel }) as HTMLInputElement;
+    expect(checkbox.closest("[data-settings-anchor]")?.getAttribute("data-settings-anchor")).toBe(
+      SETTING_ANCHORS.collectMissing,
+    );
+    fireEvent.click(checkbox);
+    await waitFor(() => expect(setCollecting).toHaveBeenCalledWith(false));
+    await waitFor(() => expect(checkbox.disabled).toBe(false));
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

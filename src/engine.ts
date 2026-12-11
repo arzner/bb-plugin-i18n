@@ -27,8 +27,8 @@ export const REGISTRY: readonly DictionaryLocale[] = (
 
 /**
  * The plugin's own strings that bb renders (the settings section title, bb's
- * form field of the user dictionary setting). They come from the message
- * catalog rather than from the bb dictionaries and win over them.
+ * form fields of the plugin's settings on its details page). They come from
+ * the message catalog rather than from the bb dictionaries and win over them.
  */
 export function pluginEntries(locale: DictionaryLocale): Readonly<Record<string, string>> {
   const en = messagesFor(null);
@@ -37,6 +37,8 @@ export function pluginEntries(locale: DictionaryLocale): Readonly<Record<string,
     [SECTION_TITLE]: sectionTitle(locale),
     [en.ownLabel]: t.ownLabel,
     [en.ownSettingDescription]: t.ownSettingDescription,
+    [en.collectLabel]: t.collectLabel,
+    [en.collectSettingDescription]: t.collectSettingDescription,
   };
 }
 

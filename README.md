@@ -593,14 +593,29 @@ stored anyway, none of it applies. A save is refused when the saved text
 changed elsewhere since you started editing, so a stale window never wipes
 entries saved in another one.
 
-The entries are the plugin setting `userDictionary` (bb also shows it as a
-plain field among the plugin's settings), so a script can set them too; a
-window picks a change up when it loads, gets focus back, or while its settings
-section is open:
+The entries are the plugin setting `userDictionary`, so a script can set them
+too; a window picks a change up when it loads, gets focus back, or while its
+settings section is open:
 
 ```sh
 bb plugin config i18n set userDictionary '{"de": {"Settings": "Optionen"}}'
 ```
+
+bb renders every setting a plugin declares as a form on the plugin's details
+page, above the plugin's own settings section, and the Plugin SDK has no flag
+to leave a setting out of it. So while the Language section is shown there, it
+hides bb's form (the raw `collectMissing` toggle and `userDictionary` field)
+and bb's settings search lands on the section's own controls: the section is
+the one place to edit both, its collect switch in every language. The settings
+stay declared, so `bb plugin config i18n` and the stored values are unchanged;
+where bb's page looks different (an older bb such as 0.39, whose form rows
+carry no search anchors), the form stays and its fields point to the Language
+section.
+Saves from the section and from `bb plugin config` or such a form are not one
+transaction: the section refuses a save when the stored text changed since you
+started editing, but bb's form saves its own draft without that check, and a
+write that lands while the section's save is in flight is overwritten. Between
+them, the last save wins.
 
 Your own entries have no conditions: a translation that depends on where bb
 shows a label needs bb's English around it (an aria-label screen readers

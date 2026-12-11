@@ -6,7 +6,7 @@
  * untranslated strings. React and the SDK come from bb itself;
  * `bb plugin build` bundles this file into dist/app.js.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { definePluginApp, useRealtime } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -32,8 +32,9 @@ import {
   stats,
   subscribe,
 } from "./src/runtime";
+import { hideBbSettingsForm } from "./src/bb-settings-form";
 import { useBbVersion } from "./src/bb-version";
-import { MissingStrings } from "./src/missing-strings";
+import { CollectSwitch, MissingStrings } from "./src/missing-strings";
 import { UserDictionaryEditor } from "./src/user-dictionary-editor";
 import { HAS_UPDATE_API, VersionLine } from "./src/version-line";
 
@@ -68,6 +69,12 @@ function SettingsSection() {
   const current = stats();
   const collecting = isCollecting();
   const bbVersion = useBbVersion(collecting && active !== null);
+  const root = useRef<HTMLDivElement>(null);
+
+  // On the plugin's details page this section is the one place to edit the
+  // settings: bb's own form of them above it is hidden, and its search anchors
+  // move here (src/bb-settings-form.ts).
+  useEffect(() => (root.current === null ? undefined : hideBbSettingsForm(root.current)), []);
 
   // The user dictionary may change elsewhere: bb's own form field of the
   // setting on this page, `bb plugin config`, another window.
@@ -92,7 +99,7 @@ function SettingsSection() {
 
   return (
     // The section is already in the right language; the translator stays out.
-    <div className="space-y-4 text-sm" data-bb-i18n-skip="">
+    <div ref={root} className="space-y-4 text-sm" data-bb-i18n-skip="">
       <div className="space-y-2">
         <div className="font-medium">{t.languageLabel}</div>
         <div className="flex flex-wrap items-center gap-2">
@@ -142,7 +149,13 @@ function SettingsSection() {
         }}
       />
 
-      {active === null ? null : (
+      {active === null ? (
+        // No collection to list in English; the switch stays (bb-settings-form.ts).
+        <div className="space-y-2">
+          <div className="font-medium">{t.missingButton}</div>
+          <CollectSwitch t={t} collecting={collecting} setCollecting={setCollecting} />
+        </div>
+      ) : (
         <MissingStrings
           t={t}
           active={active}

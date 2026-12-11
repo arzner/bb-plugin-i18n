@@ -6,6 +6,7 @@ import { COLLECTION_FORMAT } from "./src/collector.js";
 import { CONTEXT, DICTIONARIES } from "./src/dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY } from "./src/engine.js";
 import type { Locale } from "./src/locale.js";
+import { messagesFor, SECTION_TITLE } from "./src/messages.js";
 import { issueUrl, MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./src/missing-report.js";
 import { PLUGIN_VERSION, REPOSITORY_URL } from "./src/plugin-info.js";
 import { BB_STRINGS } from "./src/dictionaries/bb-strings.js";
@@ -676,6 +677,51 @@ describe("user dictionary setting", () => {
     );
     await harness.behavior.setSettings({ userDictionary: text });
     expect(await stored(harness)).toBe(text);
+  });
+});
+
+describe("bb's form on the plugin's details page", () => {
+  it("points both fields to the settings section, in the catalog's words", async () => {
+    const en = messagesFor(null);
+    const { harness } = await load();
+    const descriptors = harness.inspection.registrations.settingsDescriptors;
+    expect(Object.keys(descriptors).sort()).toEqual(["collectMissing", "userDictionary"]);
+    expect(descriptors.collectMissing).toMatchObject({
+      label: en.collectLabel,
+      description: en.collectSettingDescription,
+    });
+    expect(descriptors.userDictionary).toMatchObject({
+      label: en.ownLabel,
+      description: en.ownSettingDescription,
+    });
+    for (const { description } of Object.values(descriptors)) {
+      expect(description).toContain(`${SECTION_TITLE} section`);
+    }
+  });
+
+  it("shares the values with the settings section: a stale section draft is refused, a form save is kept", async () => {
+    const { harness } = await load();
+    const section = `{"de": {"Settings": "Optionen"}}`;
+    const form = `{"de": {"Settings": "Einstellungen"}}`;
+    const status = async () =>
+      (await harness.behavior.callRpc("status", null)) as { collecting: boolean; userDictionary: string };
+
+    expect(await harness.behavior.callRpc("saveUserDictionary", { text: section, base: "" })).toEqual({
+      saved: true,
+    });
+    // bb's form field writes without a base: what it saves last is kept.
+    await harness.behavior.setSettings({ userDictionary: form });
+    expect((await status()).userDictionary).toBe(form);
+    // The section's draft from before that save is refused, not written over it.
+    expect(
+      await harness.behavior.callRpc("saveUserDictionary", { text: `{"de": {"Settings": "X"}}`, base: section }),
+    ).toMatchObject({ saved: false, conflict: true });
+    expect((await status()).userDictionary).toBe(form);
+
+    await harness.behavior.setSettings({ collectMissing: true });
+    expect((await status()).collecting).toBe(true);
+    expect(await harness.behavior.callRpc("setCollecting", { collecting: false })).toEqual({ saved: true });
+    expect((await status()).collecting).toBe(false);
   });
 });
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { patternsFor, REGISTRY } from "./engine.js";
+import { patternsFor, pluginEntries, REGISTRY } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { normalizeKey, translateValue } from "./translate.js";
@@ -25,7 +25,7 @@ function srcKey(locale: DictionaryLocale): string {
     (candidate) =>
       shippedFile(locale, candidate)?.startsWith("src/") === true &&
       /^[A-Z][A-Za-z ]+$/.test(candidate) &&
-      candidate !== SECTION_TITLE,
+      !(candidate in pluginEntries(locale)),
   );
   if (key === undefined) throw new Error(`${locale}: no plain key from src/`);
   return key;
@@ -70,7 +70,8 @@ describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
   it("names core.json for every core entry", () => {
     // A new language may start with an empty core.json: then there is nothing to check.
     for (const [en, text] of coreEntries(locale)) {
-      if (en === SECTION_TITLE) continue;
+      // The plugin's own strings come from its message catalog and win.
+      if (en in pluginEntries(locale)) continue;
       expect(explain(locale, en)).toMatchObject({
         translation: text,
         source: "core",
