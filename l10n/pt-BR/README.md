@@ -237,7 +237,7 @@ Lines of the English column are spellings of the same sentence.
 | Found files │ matching `{name}` | Arquivos encontrados │ com o padrão “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
 | Finding files │ matching `{name}` in `{name2}` | Procurando arquivos │ com o padrão “`{name}`” em `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | Procurando arquivos │ com o padrão “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
-| New │ branch | Nova │ branch | branch picker (project checkout, under "Start from:") and the composer's branch button: bb renders "New" and a muted "branch" as two spans |
+| New │ branch | Nova │ branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 
 ## Window titles
 

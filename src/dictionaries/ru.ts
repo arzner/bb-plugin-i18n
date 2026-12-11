@@ -6275,5 +6275,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Найдены файлы __BB_NODE_B__по шаблону «{name}»", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__Ищет файлы __BB_NODE_B__по шаблону «{name}» в {name2}", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Ищет файлы __BB_NODE_B__по шаблону «{name}»", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
-  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Новая __BB_NODE_B__ветка", note: "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Новая __BB_NODE_B__ветка", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

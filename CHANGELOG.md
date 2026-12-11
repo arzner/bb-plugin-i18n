@@ -5,8 +5,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.12.7 (bb 0.52.0)
 
-- Branch picker: "New branch" (the item under "Start from:" and the
-  composer's branch button) reads whole in every language (#116). bb
+- Branch picker: "New branch" (the item under "Start from:") reads whole
+  in every language (#116). bb
   renders it as "New" and a muted "branch" in two pieces, so only "New" was
   translated: 新 branch, 新規 branch, 신규 branch, «Новое branch», „Neu
   branch“. A row entry now translates both pieces as one label (新 + 分支,
@@ -18,13 +18,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   reads Git 状態 instead of the clipped Git ステータス; sentences keep
   Git ステータス.
 - Memory: the zh-TW tags placeholder is "work, test" and the pt-BR one
-  «trabalho, teste» (#115): bb accepts only lowercase ASCII tags, so neither
-  Han tags nor «vírgula» could be saved. A test checks every language's
+  «trabalho, teste» (#115): bb lowercases each tag and accepts only ASCII
+  letters, digits, dots, underscores and hyphens, so neither Han tags nor
+  «vírgula» could be saved. A test checks every language's
   placeholder against bb's tag pattern.
 - Server move: "Archive the existing bb data at <path>" names the path as
-  the place where the data is, not where it goes, in de („Die vorhandenen
-  bb-Daten an diesem Ort archivieren:“) and pt-BR («Arquivar os dados
-  atuais do bb neste local:») (#115).
+  the place the data comes from, not where it goes, in de („Die vorhandenen
+  bb-Daten aus diesem Verzeichnis archivieren:“) and pt-BR («Arquivar os
+  dados do bb que estão em») (#115).
 
 ## 0.12.6 (bb 0.52.0)
 

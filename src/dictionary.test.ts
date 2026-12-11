@@ -812,8 +812,9 @@ describe("Russian \"Desktop\" (#92)", () => {
 });
 
 describe("Memory tags placeholder bb accepts (#115)", () => {
-  // plugin:memory splits the tags field on "," and bb's server validates each
-  // trimmed tag (validateTags): a placeholder that shows the input format as
+  // plugin:memory splits the tags field on ","; bb's server (validateTags)
+  // trims and lowercases each tag, keeps at most 20 distinct ones and checks
+  // each against this pattern. A placeholder that shows the input format as
   // a list must be a value a user can copy and save. A description without a
   // comma ("через запятую", "カンマ区切り") is no list.
   const TAG = /^[a-z0-9][a-z0-9._-]{0,39}$/;
@@ -823,7 +824,9 @@ describe("Memory tags placeholder bb accepts (#115)", () => {
       const placeholder = translateValue(dictionary, "comma, separated") ?? "comma, separated";
       expect(placeholder, "a full-width comma is no separator for bb").not.toMatch(/[，、]/);
       if (!placeholder.includes(",")) return;
-      for (const tag of placeholder.split(",").map((part) => part.trim())) expect(tag, placeholder).toMatch(TAG);
+      const tags = new Set(placeholder.split(",").map((part) => part.trim().toLowerCase()));
+      expect(tags.size, placeholder).toBeLessThanOrEqual(20);
+      for (const tag of tags) expect(tag, placeholder).toMatch(TAG);
     });
   }
 
@@ -837,14 +840,14 @@ describe("Memory tags placeholder bb accepts (#115)", () => {
 describe("server move: the path is where the existing data is (#115)", () => {
   // bb renders "Archive the existing bb data at " and the path as two text
   // nodes of one span; bb renames the folder at that path to a backup next to
-  // it. The translation ties the path to the existing data with a colon, so
-  // it never reads as the destination ("archive to <path>").
-  it("de and pt-BR name the data's location, then the path", () => {
+  // it. The translation names the path as where the data comes from, so it
+  // never reads as the destination ("archive to <path>", "archive here").
+  it("de and pt-BR name the path as the data's source", () => {
     expect(translateValue(DICTIONARIES.de, "Archive the existing bb data at")).toBe(
-      "Die vorhandenen bb-Daten an diesem Ort archivieren:",
+      "Die vorhandenen bb-Daten aus diesem Verzeichnis archivieren:",
     );
     expect(translateValue(DICTIONARIES["pt-BR"], "Archive the existing bb data at")).toBe(
-      "Arquivar os dados atuais do bb neste local:",
+      "Arquivar os dados do bb que estão em",
     );
   });
 });

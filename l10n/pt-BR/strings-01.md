@@ -244,7 +244,7 @@
 | Approve this machine | Aprovar esta máquina | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Archive | Arquivar | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Arquivar conversas inativas | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
-| Archive the existing bb data at | Arquivar os dados atuais do bb neste local: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
+| Archive the existing bb data at | Arquivar os dados do bb que estão em | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Archive the focused thread. | Arquivar a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Archive thread | Arquivar conversa | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Archive thread? | Arquivar conversa? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.51-01.json` |

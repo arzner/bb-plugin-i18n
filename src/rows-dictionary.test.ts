@@ -412,9 +412,9 @@ describe.each(REGISTRY)("search rows of tools with their own label in %s", (loca
 /**
  * The branch picker's "New branch" (#116): bb renders it as
  * `<span class="flex … gap-1"><span>New</span><span class="… text-muted-foreground">branch</span></span>`,
- * two pieces without a text node between them, spaced by the CSS gap. The
- * same element is the picker's item under "Start from:" and the label of the
- * composer's branch button.
+ * two pieces without a text node between them, spaced by the CSS gap: the
+ * picker's item under "Start from:" (bb 0.52.0 passes "New branch" to that
+ * label only there; the composer's button reads "New branch from: <base>").
  */
 const NEW_BRANCH_SHOWN: Record<string, readonly [string, string]> = {
   ru: ["Новая", "ветка"],

@@ -360,7 +360,7 @@
 | Archive | Archivieren | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.50-24.json` |
 | Archive inactive threads | Inaktive Threads archivieren | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.50-32.json` |
 | Archive or delete inactive threads across all projects. Changes save automatically. | Inaktive Threads in allen Projekten archivieren oder löschen. Änderungen werden automatisch gespeichert. |  | `src/bb-0.50-32.json` |
-| Archive the existing bb data at | Die vorhandenen bb-Daten an diesem Ort archivieren: | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Archive the existing bb data at | Die vorhandenen bb-Daten aus diesem Verzeichnis archivieren: | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Archive the focused thread. | Den fokussierten Thread archivieren. | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Archive thread | Thread archivieren | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Archive thread? | Thread archivieren? | ThreadArchiveDialog, plugin theme-preview (text) | `src/bb-0.50-24.json` |
