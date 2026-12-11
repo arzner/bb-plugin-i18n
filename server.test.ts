@@ -85,8 +85,10 @@ describe("collection of untranslated strings", () => {
 
   it("collapses whitespace and drops empty and too long strings", async () => {
     const { harness } = await load({ collectMissing: true });
-    // The longest of bb's strings no language translates.
-    const longest = BB_STRINGS.reduce((long, text) => (text.length > long.length ? text : long));
+    // The longest of bb's strings the Russian dictionary does not translate.
+    const longest = BB_STRINGS.filter((text) => translateValue(DICTIONARIES.ru, text) === null).reduce(
+      (long, text) => (text.length > long.length ? text : long),
+    );
     expect(longest.length).toBeLessThanOrEqual(MAX_STRING_LENGTH);
     await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT,
       locale: "ru",
