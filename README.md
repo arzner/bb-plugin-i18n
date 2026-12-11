@@ -277,7 +277,8 @@ element holding the name and nothing else:
 
 - the install dialog: in a dialog, the row of a catalog entry's icon, its
   name and its id: the name where the id is the plugin's, and the id too
-  where it reads the same as the name;
+  where it reads the same as the name; not for a plugin bundled with bb,
+  whose source under the row reads `builtin:…`;
 - a notice about an install or an update: the description of a toast whose
   one title is one of bb's captions that stand next to nothing but a
   plugin's name (`PLUGIN_CAPTIONS` in `src/plugin-names.ts`: "Installing
@@ -1192,8 +1193,10 @@ section.
   banner of plugins that are not running, the name is translated. A
   caption says that a name is a plugin's, not whose: a plugin of bb's own
   that shares its name with a third-party plugin keeps the English name in
-  those notices and that banner too. These three places are read as bb
-  0.52 builds them.
+  those notices and that banner too, and in its install dialog when its
+  catalog entry also has the third-party entry's id, unless it is bundled
+  with bb (`builtin:…`). These three places are read as bb 0.52 builds
+  them.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

@@ -85,14 +85,18 @@ const pageHeading = ({ name, id, description }: Plugin): Surface => ({
  * ToolsView's install dialog of a catalog entry: the name next to the
  * entry's id, the source below; no link, no description.
  */
-const installDialog = ({ name, id }: Plugin, shownId = id): Surface => ({
+const installDialog = (
+  { name, id }: Plugin,
+  shownId = id,
+  source = `git:https://github.com/arzner/bb-plugin-${shownId}.git@semver:>=0.2.0`,
+): Surface => ({
   path: "/plugins",
   markup:
     `<div role="dialog" aria-modal="true"><div><h2>Install ${escape(name)}?</h2>` +
     `<p>Install this community plugin from its listed source repository.</p></div>` +
     `<div><div><div><span aria-hidden="true" data-catalog-entry-icon-glyph=""><svg></svg></span>` +
     `<span id="subject">${escape(name)}</span><span>${escape(shownId)}</span></div>` +
-    `<p>git:https://github.com/arzner/bb-plugin-${escape(shownId)}.git@semver:&gt;=0.2.0</p></div>` +
+    `<p>${escape(source)}</p></div>` +
     `<div><p>Listed by <span>bb Community</span>, a third-party marketplace that BB does not review.</p>` +
     `<dl><div><dt>author</dt><dd>arzner</dd></div></dl></div></div>` +
     `<div><button type="button">Cancel</button><button type="button">Install ${escape(name)}</button></div></div>`,
@@ -448,6 +452,12 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
       },
       discovered,
     );
+    expect(subject()).toBe(translated);
+  });
+
+  it("is translated in the install dialog of a plugin bundled with bb that shares the entry's id", () => {
+    // bb's "Docs" (plugin id simple-notes) is the catalog entry `docs`.
+    start(locale, installDialog(plugin, plugin.id, `builtin:${plugin.id}`), discovered);
     expect(subject()).toBe(translated);
   });
 

@@ -204,6 +204,8 @@ const TOAST_DESCRIPTION = '[data-testid="app-toast-description"]';
 const NOTIFICATION_ROW = '[data-testid="notification-row"]';
 const DIALOG = '[role="dialog"],[role="alertdialog"]';
 const ENTRY_ICON = "[data-catalog-entry-icon-glyph]";
+/** The source of a plugin bundled with bb, as its install dialog shows it. */
+const BUILTIN_SOURCE = "builtin:";
 const VIEW_DETAILS_FOR = "View details for ";
 /** A toast's title is three levels above its description; one more allows for a wrapper bb may add. */
 const TOAST_TITLE_DEPTH = 4;
@@ -940,7 +942,8 @@ export class Translator {
    *   description, time), under a caption;
    * - ToolsView's install dialog: in a dialog, the row of a catalog entry's
    *   icon, its name and its id, the name where the id is the plugin's, or
-   *   the id itself where it reads the same as the name;
+   *   the id itself where it reads the same as the name, unless the source
+   *   under the row is bb's own (`builtin:…`);
    * - ToolsView's banner of plugins that are not running: the first text of
    *   a row's details (name, condition), where the row's button is labelled
    *   "View details for <name>" and the banner's heading is a caption.
@@ -970,6 +973,10 @@ export class Translator {
     }
 
     if (texts.length === 3 && texts[0]!.matches(ENTRY_ICON) && parent.closest(DIALOG) !== null) {
+      // The entry's source under the row: one bundled with bb is bb's own
+      // plugin, whatever third-party entry shares its id.
+      const source = parent.nextElementSibling;
+      if (source !== null && this.englishTextOf(source).startsWith(BUILTIN_SOURCE)) return false;
       const [, name, id] = texts;
       if (element === name) return plugin.ids.has(this.englishTextOf(id!));
       return element === id && plugin.ids.has(key) && this.englishTextOf(name!) === key;

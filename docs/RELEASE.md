@@ -54,12 +54,14 @@ bb update, compare these four components in the new bundle with the markup
 in `src/plugin-name-surfaces.test.ts` and follow a change in both:
 
 - the app toast (`index-*.js`): `data-testid="app-toast-title"` and
-  `"app-toast-description"`, the title at most four levels above the
-  description;
+  `"app-toast-description"` in separate branches, and within four levels
+  above the description an element that holds it and exactly one title
+  (three levels in bb 0.52);
 - `NotificationCenterPanel-*.js`: `li[data-testid="notification-row"]`, its
   body with the title, the description and the time;
 - the install dialog in `ToolsView-*.js`: the row of the entry's icon
-  (`data-catalog-entry-icon-glyph`), its `displayName` and its `entryId`;
+  (`data-catalog-entry-icon-glyph`), its `displayName` and its `entryId`,
+  and the entry's `source` right after that row (`builtin:…` for bb's own);
 - the banner in `ToolsView-*.js`: `section > h2` with the title, each
   `li > div > p` (name, condition) and the button labelled
   `View details for <name>`.
