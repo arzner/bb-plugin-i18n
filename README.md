@@ -285,14 +285,23 @@ or, failing that, in the nearest item that also shows
   are not running ("1 plugin isn’t running", "2 plugins aren’t running");
 
 as long as that item does not show the name a second time: a heading over a
-grid of cards is not a card. The install dialog, the notices and the banner
-name the plugin with no link, row id, description or page around it: a
-notice is a title and the bare name, the banner lists names with a fixed
-condition and a "View details" button that is no link. A caption does not say which plugin it is about, so
-it counts for any discovered name, and the short distance keeps it from
-reaching a label of bb's outside the notice or the banner. The captions are
-bb's English strings; a test checks them against the strings of the current
-bb version, so a renamed caption shows up at the next release.
+grid of cards is not a card. Text inside another item of a list (`li`,
+`role="listitem"`) belongs to that item and is not read: the next notice in
+the notification center or the stack of toasts, the next row of the banner.
+So a notice about one plugin never keeps the name in its neighbor English,
+and two plugins of the same name in the banner both keep theirs.
+
+The install dialog, the notices and the banner name the plugin with no
+link, row id, description or page around it: a notice is a title and the
+bare name, the banner lists names with a fixed condition and a "View
+details" button that is no link. A caption does not say which plugin it is
+about, so it counts for any discovered name, and the short distance keeps
+it from reaching a label of bb's outside the notice or the banner. The
+captions are bb's English strings; a test checks those without a number
+against the strings of the current bb version, so a renamed caption shows
+up at the next release. The banner's title for several plugins ("{n} plugins aren’t
+running") is a template, which the snapshot does not hold; it is checked by
+hand against bb's bundle.
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
@@ -1172,7 +1181,11 @@ section.
   one of bb's plugin captions around it, the name is translated. A caption
   says that a name is a plugin's, not whose: a plugin of bb's own that
   shares its name with a third-party plugin keeps the English name in the
-  notices about its install or update too.
+  notices about its install or update too. A plugin whose name is exactly
+  its id ("offline" with the id `offline`) is translated in the install
+  dialog: the id next to the name reads as the name a second time, and
+  taking it for the id would let any two equal labels side by side keep
+  each other English.
 - A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
   from an element after rendering it does not translate or restore that
   element again; the attribute decides when the text is rendered or moved.

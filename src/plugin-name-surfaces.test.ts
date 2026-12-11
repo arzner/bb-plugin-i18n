@@ -97,27 +97,34 @@ const installDialog = ({ name, id }: Plugin, shownId = id): Surface => ({
     `<div><button type="button">Cancel</button><button type="button">Install ${escape(name)}</button></div></div>`,
 });
 
-/** bb's app toast inside sonner's list: a title, the name as its description, an action. */
+/** One toast of sonner's list: bb's app toast with a title, the name as its description, an action. */
+const toastItem = (name: string, title: string, ids: { title?: string; subject?: string } = {}) =>
+  `<li data-sonner-toast=""><div><div><div><svg aria-hidden="true"></svg></div><div>` +
+  `<div><div><div data-testid="app-toast-title"${ids.title ? ` id="${ids.title}"` : ""}>${escape(title)}</div></div></div>` +
+  `<div><div><div data-testid="app-toast-description"${ids.subject ? ` id="${ids.subject}"` : ""}>${escape(name)}</div></div>` +
+  `<div><button type="button">Open plugin</button></div></div>` +
+  `</div><button type="button" aria-label="Dismiss notification"><svg></svg></button></div></div></li>`;
+
+const toaster = (items: string) =>
+  `<section aria-label="Notifications alt+T"><ol data-sonner-toaster="">${items}</ol></section>`;
+
+/** bb's toast after an install, alone in sonner's list. */
 const toast = ({ name }: Plugin, title = "Plugin installed"): Surface => ({
   path: "/plugins",
-  markup:
-    `<section aria-label="Notifications alt+T"><ol data-sonner-toaster=""><li data-sonner-toast="">` +
-    `<div><div><div><svg aria-hidden="true"></svg></div><div>` +
-    `<div><div><div data-testid="app-toast-title" id="title">${escape(title)}</div></div></div>` +
-    `<div><div><div data-testid="app-toast-description" id="subject">${escape(name)}</div></div>` +
-    `<div><button type="button">Open plugin</button></div></div>` +
-    `</div><button type="button" aria-label="Dismiss notification"><svg></svg></button></div></div>` +
-    `</li></ol></section>`,
+  markup: toaster(toastItem(name, title, { title: "title", subject: "subject" })),
 });
+
+/** One row of the notification center. */
+const notificationItem = (name: string, title: string, subject = false) =>
+  `<li data-testid="notification-row"><div><svg></svg></div>` +
+  `<div><div>${escape(title)}</div><div${subject ? ' id="subject"' : ""}>${escape(name)}</div><div>just now</div></div>` +
+  `<div><button type="button" aria-label="Copy notification"></button>` +
+  `<button type="button" aria-label="Dismiss notification"></button></div></li>`;
 
 /** The same notice in the notification center. */
 const notificationRow = ({ name }: Plugin, title = "Plugin installed"): Surface => ({
   path: "/plugins",
-  markup:
-    `<ul><li data-testid="notification-row"><div><svg></svg></div>` +
-    `<div><div>${escape(title)}</div><div id="subject">${escape(name)}</div><div>just now</div></div>` +
-    `<div><button type="button" aria-label="Copy notification"></button>` +
-    `<button type="button" aria-label="Dismiss notification"></button></div></li></ul>`,
+  markup: `<ul>${notificationItem(name, title, true)}</ul>`,
 });
 
 /**
@@ -288,6 +295,66 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
   it("stays English in the banner of several plugins that are not running", () => {
     start(locale, notRunning([plugin, other]), discovered);
     expect(subject()).toBe(name);
+  });
+
+  it("is translated in a notice next to a notice about a plugin", () => {
+    // A heading over the list reads the name too: the panel's title.
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup:
+          `<div role="dialog"><div><h2 id="heading">${escape(name)}</h2></div><ul>` +
+          notificationItem(name, "Request failed", true) +
+          notificationItem(other.name, "Plugin installed") +
+          `</ul></div>`,
+      },
+      discovered,
+    );
+    expect(subject()).toBe(translated);
+    expect(document.getElementById("heading")?.textContent).toBe(translated);
+    translator!.stop();
+
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup: toaster(
+          toastItem(name, "Request failed", { subject: "subject" }) + toastItem(other.name, "Plugin installed"),
+        ),
+      },
+      discovered,
+    );
+    expect(subject()).toBe(translated);
+  });
+
+  it("stays English in a notice next to another notice about the same plugin", () => {
+    start(
+      locale,
+      {
+        path: "/plugins",
+        markup: `<ul>${notificationItem(name, "Plugin updated", true)}${notificationItem(name, "Plugin installed")}</ul>`,
+      },
+      discovered,
+    );
+    expect(subject()).toBe(name);
+  });
+
+  it("stays English in the banner of two plugins of the same name", () => {
+    start(locale, notRunning([plugin, { ...plugin, id: "fork" }]), discovered);
+    expect(subject()).toBe(name);
+    expect(document.querySelectorAll("li p:first-child")[1]?.textContent).toBe(name);
+  });
+
+  it("is translated in a heading over a list of the plugin's cards", () => {
+    const item = `<li><div><span>${escape(name)}</span></div><p>${escape(plugin.description)}</p></li>`;
+    start(
+      locale,
+      { path: "/plugins", markup: `<section><h2 id="subject">${escape(name)}</h2><ul>${item}${item}</ul></section>` },
+      discovered,
+    );
+    expect(subject()).toBe(translated);
+    for (const card of document.querySelectorAll("li span")) expect(card.textContent).toBe(name);
   });
 
   it("is translated in an install dialog that shows another plugin's id", () => {

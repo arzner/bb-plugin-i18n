@@ -41,10 +41,11 @@ strings in the dictionaries: users on older bb versions still see them.
 
 `PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
 to a plugin's name (the install and update notices, the banner of plugins
-that are not running); a test checks them against the snapshot. When it
-fails, find the new wording in bb's bundle and put it in place of the old
-caption; to keep the old one for older bb versions, give it an exception in
-that test.
+that are not running); a test checks those without a number against the
+snapshot. When it fails, find the new wording in bb's bundle and put it in
+place of the old caption; to keep the old one for older bb versions, give
+it an exception in that test. The snapshot holds no templates, so check the
+banner's "{n} plugins aren’t running" in the bundle by hand (`ToolsView`).
 
 For every language:
 

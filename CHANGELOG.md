@@ -16,7 +16,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   install or an update and the banner of plugins that are not running have
   captions that only ever stand next to a plugin's name ("Plugin
   installed", "1 plugin isn’t running", …). A caption counts within six
-  levels of the name. The same word elsewhere is translated as before.
+  levels of the name and only in the name's own item: the next notice in
+  the notification center or the next row of the banner lends nothing.
+  The same word elsewhere is translated as before.
 - `bb i18n translate` lists the install dialog and notices among the places
   where a plugin name stays English.
 - Removed the translations of the collect switch's old description, which

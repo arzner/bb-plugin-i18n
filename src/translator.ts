@@ -199,6 +199,14 @@ const PLUGIN_ITEM_DEPTH = 8;
 const PLUGIN_NEAR_DEPTH = 6;
 /** At most this many texts are read around one plugin name, nearest first. */
 const PLUGIN_ITEM_TEXTS = 500;
+/**
+ * An item of a list. Around a plugin name, a text inside another item of a
+ * list belongs to that item: the next notice in the notification center or
+ * the toast stack, the next row of the banner of plugins that are not
+ * running. It neither shows the name a second time nor lends its
+ * description, id or caption.
+ */
+const LIST_ITEM = 'li,[role="listitem"]';
 
 /**
  * The HTML `translate` attribute (https://html.spec.whatwg.org/#attr-translate):
@@ -234,6 +242,16 @@ function marksShown(element: Element): boolean {
 
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
+
+/** Whether `node` is an item of a list (`LIST_ITEM`) that does not hold `label`. */
+function otherItem(node: Node | null, label: Node): boolean {
+  return (
+    node !== null &&
+    node.nodeType === Node.ELEMENT_NODE &&
+    (node as Element).matches(LIST_ITEM) &&
+    !node.contains(label)
+  );
+}
 
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
@@ -862,7 +880,8 @@ export class Translator {
    *   or an update, the banner of plugins that are not running).
    *
    * That element must not read the name a second time, or it holds more
-   * than one item (a heading over a grid of cards).
+   * than one item (a heading over a grid of cards). Text in another item of
+   * a list (`LIST_ITEM`) is that item's and is not read at all.
    *
    * The DOM is read only for a key that is a discovered name.
    */
@@ -890,8 +909,8 @@ export class Translator {
         let described = false;
         let near = false;
         for (const child of current.childNodes) {
-          if (child === inner) continue;
-          const read = this.readItem(child, key, plugin, budget);
+          if (child === inner || otherItem(child, self)) continue;
+          const read = this.readItem(child, self, key, plugin, budget);
           if (read.sameName) return false;
           described ||= read.described;
           near ||= read.near;
@@ -923,13 +942,15 @@ export class Translator {
 
   /**
    * Reads the texts of `node` (itself, or the text nodes inside) as bb's
-   * English, at most `budget` of them: `sameName` when one reads `key`
-   * (another item; reading stops there), `described` when one is the
-   * plugin's description, `near` when one is the plugin's id or a caption
-   * of bb's that stands next to plugin names; `budget` is what is left.
+   * English, at most `budget` of them, leaving out those in another item of
+   * a list than the one of `label`: `sameName` when one reads `key` (another
+   * item; reading stops there), `described` when one is the plugin's
+   * description, `near` when one is the plugin's id or a caption of bb's
+   * that stands next to plugin names; `budget` is what is left.
    */
   private readItem(
     node: Node,
+    label: Node,
     key: string,
     plugin: PluginIdentity,
     budget: number,
@@ -940,6 +961,7 @@ export class Translator {
     let left = budget;
     const read = (text: Text): boolean => {
       left -= 1;
+      if (text.parentElement !== null && otherItem(text.parentElement.closest(LIST_ITEM), label)) return false;
       const data = this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
       // Longer than any description could be once its whitespace is collapsed.
       if (data.length > MAX_DESCRIPTION_LENGTH * 2) return false;
