@@ -882,6 +882,8 @@ export class Translator {
     let budget = PLUGIN_ITEM_TEXTS;
     let inner: Node = self;
     for (const [level, current] of chain.entries()) {
+      // Further up only a description counts.
+      if (level >= PLUGIN_NEAR_DEPTH && plugin.descriptions.size === 0) return false;
       // The element of a hint is the label itself: its text may read the
       // same and is not a second item.
       if (current !== self) {
