@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4323 |
+| translated | 4769 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 94 |
-| sentences translated as one unit | 37 |
+| templates | 97 |
+| sentences translated as one unit | 39 |
 | window titles | 37 |
 
 ## Strings
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle provider backward |
-| [2](strings-02.md) | Cycle provider forward | Loading terminal |
-| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
-| [4](strings-04.md) | Reopen closed panel tab | Tool name, such as linear\_\_create\_issue |
-| [5](strings-05.md) | Tool: | → rendering first cut |
+| [1](strings-01.md) | % left | Couldn't check npm for a newer release. |
+| [2](strings-02.md) | Couldn't check this agent | Invalid task link. Expected a task key l… |
+| [3](strings-03.md) | Invalid voice recording | Preparing an enrollment command… |
+| [4](strings-04.md) | Presented plan | Stopped manually |
+| [5](strings-05.md) | Stopped shell | → rendering first cut |
 
 ## Templates
 
@@ -169,6 +169,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Steer current run (Enter), `{name}` to queue | 実行中のターンに割り込み（Enter）、`{name}` でキューに追加 |
 | Steer when ready (Enter), `{name}` to queue | 準備ができたら割り込み（Enter）、`{name}` でキューに追加 |
 | Queue follow-up (Enter), `{name}` to steer | フォローアップをキューに追加（Enter）、`{name}` で割り込み |
+| When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 有効にすると、localhost の URL が、BB を開くときに使っているホストまたは IP アドレスに書き換えられます。例：`{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | `{n}`件のスレッドをアーカイブしました |
+| Plugin: `{name}` | プラグイン：`{name}` |
 
 ## Sentences translated as one unit
 
@@ -218,6 +221,8 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | ファイルを検索中： │ `{name2}` 内のパターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | ファイルを検索中： │ パターン「`{name}`」 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 新しい │ ブランチ | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び │ `{name}` でアクセスできます │ 。 | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
 
 ## Window titles
 

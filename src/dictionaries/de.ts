@@ -6058,6 +6058,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Steer current run (Enter), {name} to queue", text: "Aktuellen Lauf lenken (Enter), {name} zum Einreihen" },
   { en: "Steer when ready (Enter), {name} to queue", text: "Lenken, sobald bereit (Enter), {name} zum Einreihen" },
   { en: "Queue follow-up (Enter), {name} to steer", text: "Nachfrage einreihen (Enter), {name} zum Lenken" },
+  { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: {name} → {name2}" },
 ];
 
 export const context: readonly ContextEntry[] = [];

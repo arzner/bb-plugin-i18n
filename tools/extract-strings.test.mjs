@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { extract, looksLikePhrase, looksLikeText, tierOf } from "./extract-strings.mjs";
+import { extract, importsOf, looksLikePhrase, looksLikeText, tierOf } from "./extract-strings.mjs";
 
 describe("looksLikeText", () => {
   it.each([
@@ -58,6 +58,41 @@ describe("tierOf", () => {
   });
 });
 
+describe("importsOf", () => {
+  it("finds static, lazy, re-export and side-effect imports of relative modules", () => {
+    const source = [
+      'import{a as b}from"./chunks/chunk-AAAA1111.js";',
+      'const lazy=()=>import("./chunks/chunk-BBBB2222.js");',
+      "export*from'../shared.js';",
+      'import"./side-effect.js";',
+      'import{jsx}from"react";import"./styles.css";const s="./not-an-import.js";',
+    ].join("");
+    expect(importsOf(source, "/p/dist")).toEqual([
+      "/p/dist/chunks/chunk-AAAA1111.js",
+      "/p/dist/chunks/chunk-BBBB2222.js",
+      "/p/shared.js",
+      "/p/dist/side-effect.js",
+    ]);
+  });
+
+  it("reads code, not comments or strings", () => {
+    const source = [
+      '// import "./chunks/chunk-ORPHAN01.js"\n',
+      '/* export*from"./chunks/chunk-ORPHAN02.js" */',
+      'const doc="import(\'./chunks/chunk-ORPHAN03.js\')";',
+      'const tpl=`from "./chunks/chunk-ORPHAN04.js"`;',
+      'const panel=()=>import(/* panel */ "./chunks/chunk-PANEL001.js");',
+    ].join("");
+    expect(importsOf(source, "/p/dist")).toEqual(["/p/dist/chunks/chunk-PANEL001.js"]);
+  });
+
+  it("finds a lazy import after a regular expression with a backtick", () => {
+    // ts.preProcessFile loses this one; composer's app.js of bb 0.52.0 has the shape.
+    const source = 'const r=/`/g;async function f(){return(await import("./chunks/chunk-AWAIT001.js")).x}';
+    expect(importsOf(source, "/p/dist")).toEqual(["/p/dist/chunks/chunk-AWAIT001.js"]);
+  });
+});
+
 describe("extract", () => {
   let dir;
 
@@ -106,6 +141,26 @@ describe("extract", () => {
       "server/dist/builtin-plugins/git/dist/server.js",
       "export const s={label:`Show Commit button`,detail:`Internal detail`};throw new Error(`Spawn failed badly`);",
     );
+    // Since bb 0.51 a built-in plugin's interface may live in shared chunks
+    // that its entries import statically or lazily (bb 0.52.0: account-pool,
+    // automations, bb-harness, composer, connect, git, provider-usage, skills).
+    const connect = "server/dist/builtin-plugins/connect/dist";
+    file(
+      `${connect}/app.js`,
+      'import{a as A}from"./chunks/chunk-AAAA1111.js";export const x=()=>import("./chunks/chunk-BBBB2222.js");',
+    );
+    file(
+      `${connect}/chunks/chunk-AAAA1111.js`,
+      'import{c}from"./chunk-CCCC3333.js";export const a={children:`Pair your phone`};',
+    );
+    file(`${connect}/chunks/chunk-BBBB2222.js`, "export const b={children:`Phone paired`};");
+    file(`${connect}/chunks/chunk-CCCC3333.js`, "export const c={title:`Shared ports`};");
+    file(`${connect}/chunks/chunk-DDDD4444.js`, "export const d={children:`Orphan chunk label`};");
+    file(`${connect}/server.js`, 'import{e}from"./chunks/chunk-EEEE5555.js";');
+    file(
+      `${connect}/chunks/chunk-EEEE5555.js`,
+      "export const e={label:`Remote access turned off`,children:`Server chunk children`};",
+    );
   });
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -144,6 +199,23 @@ describe("extract", () => {
     ]) {
       expect(texts.has(absent), absent).toBe(false);
     }
+  });
+
+  it("reads the chunks a plugin's entries reach, under the entry's name", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    // Static import, lazy import(), and a chunk imported by another chunk.
+    for (const text of ["Pair your phone", "Phone paired", "Shared ports"]) {
+      expect(byText.get(text)?.where, text).toEqual(["plugin:connect/app"]);
+      expect(tierOf(byText.get(text)), text).toBe(2);
+    }
+    // A chunk of the server entry is filtered like server.js itself.
+    expect(byText.get("Remote access turned off")?.where).toEqual(["plugin:connect/server"]);
+    expect(byText.has("Server chunk children")).toBe(false);
+    // No entry loads it, so bb never shows it.
+    expect(byText.has("Orphan chunk label")).toBe(false);
+    // The chunk's hash never reaches the snapshot.
+    const where = extract(dir).flatMap((entry) => entry.where);
+    expect(where.filter((name) => /chunk/.test(name))).toEqual([]);
   });
 
   it("returns a sorted, stable list", () => {

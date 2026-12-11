@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.8 (bb 0.52.0)
+
+- Strings: since bb 0.51 eight built-in plugins (Account Pooler, Automations,
+  bb harness, Composer, bb connect, Git, Provider usage, Skills) keep most
+  of their interface in shared chunks (`dist/chunks/chunk-<hash>.js`),
+  which `npm run strings` did not read. It now follows each plugin entry's
+  imports into its chunks and files the strings under the entry
+  (`plugin:git/app`); the 0.52.0 snapshot gains 438 strings and the
+  "where" of 275 more (#79). ru, de and zh-CN carried most of them from
+  bb 0.50; the other languages had none.
+- All languages: the hint under Settings → General → Links ("When enabled,
+  localhost URLs are rewritten to use the same host or IP address you use
+  to open BB. For example: http://localhost:3000/ → …") is translated. bb
+  builds it from a template literal with two URLs, so it is a template in
+  `patterns.json`, not a snapshot key; a URL longer than 64 characters (a
+  host name over 51) leaves it English, the limit of a template's name
+  (#141) (#79).
+- ja: the strings of those chunks (288: the Account Pooler and bb connect
+  settings, the Git panel, Automations, Skills, bb harness sign-in), and
+  158 runtime strings that ru, de or zh-CN translate and that bb 0.52.0
+  still renders: thread status rows sent by the bb server ("Context
+  compacted", "Provider rate limit reached", …), labels from filtered
+  properties ("Show full diff", "Open file"), and the hints bb builds
+  around its own labels (shortcut actions in Settings → Keyboard, adding,
+  removing and moving every sidebar footer item, task statuses). Hints
+  around a plugin's name ("Open Memory details") stay English: a
+  third-party plugin may share the name (#162). bb connect's "This bb stays
+  signed in … Turn remote access on to reach it again at <address>." reads
+  as one sentence (`rows.json`). Templates for the bulk-archive notice
+  ("Archived 3 threads") and the command palette's "Plugin: <id>" line.
+  Strings of older bb versions stay out (#78).
+
 ## 0.12.7 (bb 0.52.0)
 
 - Branch picker: "New branch" (the item under "Start from:") reads whole

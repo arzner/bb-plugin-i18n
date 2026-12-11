@@ -70,8 +70,8 @@ export interface RowPiece {
    * bb's English as written, whitespace at its edges included: a value a
    * placeholder takes over is read from it, so "./a  b" keeps its two
    * spaces, and a slot with a `{name}` matches only where this text has
-   * the English's single spaces and no space at its edges. Matching uses
-   * `text`; without `raw` the values come from it.
+   * the English's single spaces and no space at the edge of a name.
+   * Matching uses `text`; without `raw` the values come from it.
    */
   readonly raw?: string;
   /**
@@ -217,6 +217,19 @@ interface CompiledSlot {
   readonly names: readonly string[];
   /** Length of the slot's English without placeholders. */
   readonly length: number;
+  /**
+   * Whether the slot's English starts or ends with a `{name…}`: there, bb's
+   * whitespace belongs to the name and must stay; elsewhere it is around a
+   * word of bb's and may go.
+   */
+  readonly nameAtStart: boolean;
+  readonly nameAtEnd: boolean;
+}
+
+/** bb's text of a piece without the whitespace at an edge where the slot has a word, not a name. */
+function edgesOf(raw: string, slot: CompiledSlot): string {
+  const start = slot.nameAtStart ? raw : raw.trimStart();
+  return slot.nameAtEnd ? start : start.trimEnd();
 }
 
 interface CompiledAlternative {
@@ -236,7 +249,17 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   const text = normalizeKey(slot.raw);
   if (slot.kind === "FIXED") {
     if (text.length > 0) throw new Error(`${where}: fixed slot ${slot.letter} must be empty, has "${text}"`);
-    return { kind: "FIXED", literal: null, regex: null, rawRegex: null, hint: "", names: [], length: 0 };
+    return {
+      kind: "FIXED",
+      literal: null,
+      regex: null,
+      rawRegex: null,
+      hint: "",
+      names: [],
+      length: 0,
+      nameAtStart: false,
+      nameAtEnd: false,
+    };
   }
   if (text.length === 0) throw new Error(`${where}: slot ${slot.letter} has no English text`);
   if (text.length > MAX_SLOT_LENGTH) {
@@ -267,7 +290,17 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   }
   const length = text.replace(PLACEHOLDER, "").length;
   if (names.length === 0) {
-    return { kind: "NODE", literal: text, regex: null, rawRegex: null, hint: "", names, length };
+    return {
+      kind: "NODE",
+      literal: text,
+      regex: null,
+      rawRegex: null,
+      hint: "",
+      names,
+      length,
+      nameAtStart: false,
+      nameAtEnd: false,
+    };
   }
   const tail = text.slice(last);
   if (tail.trim().length > hint.length) hint = tail.trim();
@@ -281,6 +314,8 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
     hint,
     names,
     length,
+    nameAtStart: /^\{name\d*\}/.test(text),
+    nameAtEnd: /\{name\d*\}$/.test(text),
   };
 }
 
@@ -468,13 +503,15 @@ export function compileRows(
       if (userTranslates(piece.text)) return null;
       // Values come from bb's text as written: a path keeps its spaces. A
       // slot with a {name} takes bb's text only as it is, single spaces
-      // around the words and none at the edges: a query "foo\tin\tbar" or
-      // " foo " must not turn into a query and a folder or lose its spaces,
-      // so such a piece leaves the row.
+      // around the words and none at the edge of a name: a query
+      // "foo\tin\tbar" or " foo " must not turn into a query and a folder
+      // or lose its spaces, so such a piece leaves the row. Whitespace at an
+      // edge where the slot has a word of bb's (" at me.getbb.app" for
+      // "at {name}") is bb's spacing, not the name's, and goes.
       let raw: RegExpExecArray | null = null;
       if (piece.raw !== undefined) {
         raw = slot.names.some((name) => NAME_SLOT.test(name))
-          ? slot.regex!.exec(piece.raw)
+          ? slot.regex!.exec(edgesOf(piece.raw, slot))
           : slot.rawRegex!.exec(piece.raw.trim());
         if (raw === null) return null;
       }

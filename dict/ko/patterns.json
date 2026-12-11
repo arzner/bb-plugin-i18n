@@ -94,5 +94,6 @@
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "ko": "{name}에서 워크트리를 만들고, {name2}는 각각의 기본 브랜치에서 워크트리 만들기" },
   { "en": "Steer current run (Enter), {name} to queue", "ko": "실행 중인 턴에 끼어들기(Enter), 대기열에 추가는 {name}" },
   { "en": "Steer when ready (Enter), {name} to queue", "ko": "준비되면 끼어들기(Enter), 대기열에 추가는 {name}" },
-  { "en": "Queue follow-up (Enter), {name} to steer", "ko": "후속 메시지 대기열에 추가(Enter), 끼어들기는 {name}" }
+  { "en": "Queue follow-up (Enter), {name} to steer", "ko": "후속 메시지 대기열에 추가(Enter), 끼어들기는 {name}" },
+  { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "ko": "켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: {name} → {name2}" }
 ]

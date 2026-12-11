@@ -4435,6 +4435,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Steer current run (Enter), {name} to queue", text: "引導目前執行（Enter），{name} 排入佇列" },
   { en: "Steer when ready (Enter), {name} to queue", text: "就緒時引導（Enter），{name} 排入佇列" },
   { en: "Queue follow-up (Enter), {name} to steer", text: "追問排入佇列（Enter），{name} 引導" },
+  { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：{name} → {name2}" },
 ];
 
 export const context: readonly ContextEntry[] = [

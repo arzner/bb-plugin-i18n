@@ -3,9 +3,10 @@
  * Extracts candidate interface strings from a bb release.
  *
  * bb ships to npm as `bb-app` (MIT). Its frontend chunks and the bundles of
- * its built-in plugins contain every English label as a string literal. This
- * tool parses those bundles, keeps literals that look like interface text, and
- * writes a sorted snapshot that is committed to the repository:
+ * its built-in plugins (each entry and the shared chunks it imports) contain
+ * every English label as a string literal. This tool parses those bundles,
+ * keeps literals that look like interface text, and writes a sorted snapshot
+ * that is committed to the repository:
  *
  *   dict/source/bb-app.jsonl   one candidate per line: { en, where, as }
  *   dict/source/meta.json      the bb-app version the snapshot was taken from
@@ -209,14 +210,95 @@ function listBundles(appDir) {
   for (const plugin of readdirSync(plugins).sort()) {
     const dist = join(plugins, plugin, "dist");
     if (!existsSync(dist)) continue;
-    for (const file of readdirSync(dist).sort()) {
-      if (file.endsWith(".js"))
-        bundles.push({
-          where: `plugin:${plugin}/${file.replace(/\.js$/, "")}`,
-          path: join(dist, file),
-          app: false,
-        });
+    const entries = readdirSync(dist)
+      .filter((file) => file.endsWith(".js"))
+      .sort();
+    for (const file of entries) {
+      bundles.push({
+        where: `plugin:${plugin}/${file.replace(/\.js$/, "")}`,
+        path: join(dist, file),
+        app: false,
+      });
     }
+    bundles.push(...chunkBundles(plugin, dist, entries));
+  }
+  return bundles;
+}
+
+/** A module bb loads from a bundle of its own: `./x.js`, `../x.js`. */
+const RELATIVE_JS = /^\.\.?\/.*\.js$/;
+
+/**
+ * The relative modules a bundle imports, as paths: `import … from "./x.js"`,
+ * `export … from "./x.js"`, `import "./x.js"` and `import("./x.js")`. Read
+ * from the syntax tree, so an import in a comment or a string is none, and a
+ * comment inside `import( … )` does not hide one. (`ts.preProcessFile` is
+ * not enough: its scanner loses `await import(…)` in minified bundles.)
+ */
+export function importsOf(source, fromDir) {
+  const file = ts.createSourceFile("bundle.js", source, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
+  const found = [];
+  const visit = (node) => {
+    let specifier = null;
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier !== undefined &&
+      ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+      specifier = node.moduleSpecifier.text;
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments.length > 0 &&
+      ts.isStringLiteralLike(node.arguments[0])
+    ) {
+      specifier = node.arguments[0].text;
+    }
+    if (specifier !== null && RELATIVE_JS.test(specifier)) found.push(join(fromDir, specifier));
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return found;
+}
+
+/**
+ * Since bb 0.51 a built-in plugin's code may be split into shared chunks,
+ * `dist/chunks/chunk-<hash>.js`, which its entries (`app.js`, `server.js`,
+ * `host.js`) import statically or lazily. A chunk is read as part of every
+ * entry that reaches it, under that entry's name: the hash changes with every
+ * release, the entry does not, so the snapshot diff stays readable and a
+ * chunk of the interface is ranked and filtered like `app.js`. A chunk that
+ * no entry reaches is never loaded and is skipped.
+ */
+function chunkBundles(plugin, dist, entries) {
+  const chunksDir = join(dist, "chunks");
+  if (!existsSync(chunksDir)) return [];
+  const chunks = new Set(
+    readdirSync(chunksDir)
+      .filter((file) => file.endsWith(".js"))
+      .map((file) => join(chunksDir, file)),
+  );
+  const importsCache = new Map();
+  const importsFrom = (path) => {
+    if (!importsCache.has(path)) {
+      importsCache.set(path, importsOf(readFileSync(path, "utf8"), dirname(path)));
+    }
+    return importsCache.get(path);
+  };
+  const bundles = [];
+  for (const file of entries) {
+    const where = `plugin:${plugin}/${file.replace(/\.js$/, "")}`;
+    const reached = new Set();
+    const queue = [join(dist, file)];
+    while (queue.length > 0) {
+      for (const target of importsFrom(queue.shift())) {
+        if (chunks.has(target) && !reached.has(target)) {
+          reached.add(target);
+          queue.push(target);
+        }
+      }
+    }
+    for (const path of [...reached].sort()) bundles.push({ where, path, app: false });
   }
   return bundles;
 }
@@ -364,7 +446,8 @@ function extractFrom(bundle, found) {
     }
     // Template literals with substitutions are skipped: bb renders them as one
     // text node with variable content, which an exact-match dictionary cannot
-    // translate anyway.
+    // translate anyway. Such a label gets a template in
+    // dict/<lang>/patterns.json (the Links hint of #79, "Delete 3 threads?").
     ts.forEachChild(node, visit);
   };
   visit(file);

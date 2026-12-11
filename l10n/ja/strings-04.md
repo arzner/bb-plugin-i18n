@@ -6,9 +6,315 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Presented plan | プランを提示しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Presenting plan | プランを提示中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Preset | プリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Presets | プリセット | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Presets available when dispatching a task to an agent. | タスクをエージェントに割り当てるときに使えるプリセット。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Presets pick the provider, model, and guardrails for dispatched threads. | プリセットは、割り当てたスレッドのプロバイダー、モデル、ガードレールを決めます。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Press a non-modifier key. | 修飾キー以外のキーを押してください。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Press keys | キーを押す | SettingsView (text) | `src/bb-0.51-04.json` |
+| Press the question card's Cancel button. | 質問カードの「キャンセル」ボタンを押します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Press the question card's Next or Submit button. | 質問カードの「次へ」または「送信」ボタンを押します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Press ⌘C | ⌘C を押してください | plugin connect (text) | `src/bb-0.52-03.json` |
+| Prevent Codex from starting native subagents so agents use bb for delegation. | Codex が独自のサブエージェントを起動しないようにし、エージェントが bb を使って委任するようにします。 | plugin provider-codex (description) | `src/bb-0.51-10.json` |
+| Prevent idle sleep | アイドルスリープを防止 | plugin keep-awake (title) | `src/bb-0.51-08.json` |
+| Preview | プレビュー | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.51-04.json` |
+| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | 代表的なアプリ画面、コンポーネント、オーバーレイ、スタイルトークン、コントラストチェックで bb のテーマをプレビュー・検証します。 | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.51-08.json` |
+| Preview PDF files with the browser's built-in viewer. | ブラウザーの組み込みビューアーで PDF ファイルをプレビューします。 | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.51-08.json` |
+| Previous | 前へ | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.52-03.json` |
+| Previous image | 前の画像 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-04.json` |
+| Previous match | 前の一致 | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.51-04.json` |
+| Previous New tab item | 新規タブの前の項目 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Previous panel tab | 前のパネルタブ | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Previous question | 前の質問 | app-command-metadata, thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| Previous slide | 前のスライド | ToolsView (text) | `src/bb-0.51-04.json` |
+| Previous tab | 前のタブ | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-04.json` |
+| Previous task | 前のタスク | plugin tasks (aria-label) | `src/bb-0.51-08.json` |
+| Previous thread | 前のスレッド | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | MCP クライアントを手動でゲートウェイに向けるためのアドレスと短期トークンを出力 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Print the address to open in a browser to sign in to a connection's server | 接続先サーバーにサインインするためにブラウザーで開くアドレスを出力 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Priority | 優先度 | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-08.json` |
+| Privacy \& diagnostics | プライバシーと診断 | SettingsView (title) | `src/bb-0.51-04.json` |
+| Progress update | 進捗の更新 |  | `src/bb-0.52-04.json` |
+| Project | プロジェクト | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-04.json` |
+| Project checkout | プロジェクトの作業コピー | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | プロジェクトの作業コピーはディスクに残りますが、環境は読み取り専用の履歴になり、再びペアリングするまで新しい作業は実行できません。 | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
+| Project commands | プロジェクトのコマンド | plugin-frontend (project-command) | `src/bb-0.51-04.json` |
+| Project default | プロジェクトのデフォルト | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-08.json` |
+| project default base — leave empty | プロジェクトのデフォルトのベース — 空欄のままにします | plugin tasks (placeholder) | `src/bb-0.51-09.json` |
+| Project deleted | プロジェクトを削除しました | index (title) | `src/bb-0.51-04.json` |
+| Project deletion in progress | プロジェクトを削除中 | index (title) | `src/bb-0.51-04.json` |
+| Project directory | プロジェクトのディレクトリ | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project ID | プロジェクト ID | ProjectDetailSettingsView (label) | `src/bb-0.51-04.json` |
+| Project id, as \`bb project list\` prints it | プロジェクト ID（\`bb project list\` が表示するもの） | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Project ids whose rows are collapsed. | 行が折りたたまれているプロジェクトの ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Project information | プロジェクト情報 | ProjectDetailSettingsView (title) | `src/bb-0.51-04.json` |
+| Project name | プロジェクト名 | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Project name: | プロジェクト名： | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| Project path | プロジェクトのパス | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-04.json` |
+| Project path must be an absolute path. | プロジェクトのパスは絶対パスにしてください。 | index (text) | `src/bb-0.51-04.json` |
+| Project path must point to a project directory, not the filesystem root. | プロジェクトのパスは、ファイルシステムのルートではなくプロジェクトのディレクトリを指す必要があります。 | index (text) | `src/bb-0.51-04.json` |
+| Project settings | プロジェクト設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-04.json` |
+| Project worktree counts on this machine | このマシンのプロジェクトごとのワークツリー数 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Project: Personal | プロジェクト：個人 |  | `core.json` |
+| Projects | プロジェクト | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-04.json` |
+| Projects group tasks under a shared key prefix. | プロジェクトは、共通のキーのプレフィックスでタスクをまとめます。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Prompt | プロンプト | plugin automations (text) | `src/bb-0.52-03.json` |
+| Prompt actions | プロンプトの操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Prompt cache expired | プロンプトキャッシュの有効期限が切れました | thread-detail (label) | `src/bb-0.51-04.json` |
+| Prompt Library | プロンプトライブラリ | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-08.json` |
+| Prompt mentions | プロンプトのメンション | thread-detail (label) | `src/bb-0.51-04.json` |
+| Prompt preview | プロンプトのプレビュー | plugin prompt-library (aria-label) | `src/bb-0.51-08.json` |
+| Prompt required | プロンプトが必要です | plugin automations (text) | `src/bb-0.52-03.json` |
+| Prompt title | プロンプトのタイトル | plugin prompt-library (aria-label) | `src/bb-0.51-08.json` |
+| Prompts | プロンプト | plugin prompt-library (aria-label) | `src/bb-0.51-08.json` |
+| Prompts… | プロンプト… | plugin prompt-library (label) | `src/bb-0.51-08.json` |
+| Properties | プロパティ | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Proposed deletion | 削除の提案 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Protect credentials or prevent unsafe code. | 認証情報を保護し、安全でないコードを防ぎます。 | index, marketplace (description) | `src/bb-0.51-04.json` |
+| Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 使用するプロトコル世代：auto はサーバーを調べ、modern は 2026-07-28、legacy は 2025-11-25 以前です | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Prototyping lab | プロトタイピングラボ | thread-detail (title) | `src/bb-0.51-04.json` |
+| Provider | プロバイダー | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-04.json` |
+| Provider authorization failed | プロバイダーの認証に失敗しました |  | `src/bb-0.52-04.json` |
+| Provider billing issue | プロバイダーの請求に問題があります |  | `src/bb-0.52-04.json` |
+| Provider budget exceeded | プロバイダーの予算を超えました |  | `src/bb-0.52-04.json` |
+| Provider CLI install did not finish | プロバイダー CLI のインストールが完了しませんでした | index, root-compose (text) | `src/bb-0.51-04.json` |
+| Provider CLIs | プロバイダー CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Provider connection failed | プロバイダーに接続できませんでした |  | `src/bb-0.52-04.json` |
+| Provider error | プロバイダーのエラー | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-10.json` |
+| Provider failed after too many attempts | 試行回数が多すぎるため、プロバイダーの処理が失敗しました |  | `src/bb-0.52-04.json` |
+| Provider icons | プロバイダーのアイコン | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | プロバイダー ID（例：claude-code、codex）。デフォルトは呼び出し元のスレッド、プロジェクト、またはユーザーの既定値です | plugin automations (description) | `src/bb-0.52-02.json` |
+| Provider internal error | プロバイダーの内部エラー |  | `src/bb-0.52-04.json` |
+| Provider output token limit reached | プロバイダーの出力トークン数の上限に達しました |  | `src/bb-0.52-04.json` |
+| Provider overloaded | プロバイダーが過負荷です | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
+| Provider plugin failed to load | プロバイダーのプラグインを読み込めませんでした | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| Provider policy blocked request | プロバイダーのポリシーによってリクエストがブロックされました |  | `src/bb-0.52-04.json` |
+| Provider rate limit reached | プロバイダーのレート制限に達しました |  | `src/bb-0.52-04.json` |
+| Provider rejected request | プロバイダーがリクエストを拒否しました |  | `src/bb-0.52-04.json` |
+| Provider retry | プロバイダーの再試行 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Provider sandbox error | プロバイダーのサンドボックスエラー |  | `src/bb-0.52-04.json` |
+| Provider session was replaced; provider-side context was lost. | プロバイダーのセッションが置き換えられたため、プロバイダー側のコンテキストは失われました。 |  | `src/bb-0.52-04.json` |
+| Provider stream disconnected | プロバイダーのストリームが切断されました |  | `src/bb-0.52-04.json` |
+| Provider turn stopped responding | プロバイダーのターンが応答しなくなりました |  | `src/bb-0.52-04.json` |
+| Provider unavailable | プロバイダーを利用できません | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
+| Provider usage | プロバイダーの使用量 | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.51-08.json` |
+| Provider usage could not be loaded. | プロバイダーの使用量を読み込めませんでした。 | plugin provider-usage (text) | `src/bb-0.51-08.json` |
+| Provider usage refresh failed | プロバイダーの使用量を更新できませんでした | plugin provider-usage (text) | `src/bb-0.51-08.json` |
+| Provider, model and reasoning | プロバイダー、モデル、推論 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| Provider, model, and reasoning | プロバイダー、モデル、推論 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | プロバイダーに依存しない、エージェント用の永続的なメモリです。このプラグインを使うときは、プロバイダー独自のメモリ機能を無効にすることをおすすめします。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-08.json` |
+| Providers | プロバイダー | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-04.json` |
+| Provisioned thread | 準備済みスレッド |  | `src/bb-0.51-11.json` |
+| Provisioning | プロビジョニング中 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-04.json` |
+| Provisioning thread | スレッドを準備中 |  | `src/bb-0.52-04.json` |
+| Provisioning thread failed | スレッドの準備に失敗しました |  | `src/bb-0.52-04.json` |
+| Provisioning thread interrupted | スレッドの準備が中断されました |  | `src/bb-0.52-04.json` |
+| Proxied | プロキシ経由 | plugin account-pool (label) | `src/bb-0.51-10.json` |
+| Public on the internet (Funnel is on) | インターネットに公開中（Funnel がオン） | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| Published | 公開日 | ToolsView (recently-added) | `src/bb-0.51-04.json` |
+| Pull request | プルリクエスト | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-08.json` |
+| Pull request actions | プルリクエストの操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-08.json` |
+| Pull request was not merged | プルリクエストはマージされませんでした | plugin github-pr-status (fallback) | `src/bb-0.51-08.json` |
+| Pull request was not updated | プルリクエストは更新されませんでした | plugin github-pr-status (fallback) | `src/bb-0.51-08.json` |
+| Pull requests | プルリクエスト | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-08.json` |
+| Purple | 紫 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-04.json` |
+| Push notifications | プッシュ通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Put the numbers your team actually checks on the bb homepage. | チームが実際に確認している数値を bb のホームページに表示します。 | thread-detail (hook) | `src/bb-0.51-04.json` |
+| QR code to pair the bb mobile app | bb モバイルアプリをペアリングする QR コード | plugin connect (alt) | `src/bb-0.52-03.json` |
+| QR code to sign another device in | 他のデバイスをサインインさせる QR コード | SettingsView (alt) | `src/bb-0.52-01.json` |
+| Question | 質問 | thread-detail (text) | `src/bb-0.51-04.json` |
+| Question timeout | 質問のタイムアウト | plugin ask-user-question (label) | `src/bb-0.51-10.json` |
+| Questions | 質問 | app-command-metadata (label) | `src/bb-0.51-04.json` |
+| Queue | キュー | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-04.json` |
+| Queue a message for when the host reconnects | ホストの再接続後に送るメッセージをキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queue a message to run after the stop | 停止後に実行するメッセージをキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queue behind a running turn, or steer it into the running turn | 実行中のターンの後ろにキューイングするか、実行中のターンに割り込む | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | フォローアップをキューに追加（Enter） |  | `core.json` |
+| Queue for after the stop | 停止後に実行するようキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queue for after the stop (Enter) | 停止後に実行するようキューに追加（Enter） | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queue for when the host is back | ホストの復帰後に送るようキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queued | キュー済み | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.51-04.json` |
+| Queued message | キュー内のメッセージ | thread-detail (text) | `src/bb-0.51-04.json` |
+| Queued message failed to send | キュー内のメッセージを送信できませんでした | plugin-frontend (queued-failed) | `src/bb-0.51-04.json` |
+| Queued message not found | キュー内のメッセージが見つかりません |  | `src/bb-0.52-04.json` |
+| Queued messages | キュー内のメッセージ | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.51-04.json` |
+| Queued to merge | マージ待ちのキューに追加済み | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Quick open file | ファイルをクイックオープン | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Quick palette | クイックパレット | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.51-04.json` |
+| QuickCreateProjectProvider is required | *kept in English on purpose* | index (text) | `src/bb-0.51-04.json` |
+| Quieter updates and safer approvals | 静かなアップデートとより安全な承認 | SettingsView (headline) | `src/bb-0.51-04.json` |
+| Quit the browser first so its cookie database can be read. | Cookie のデータベースを読み取るため、先にブラウザーを終了してください。 | plugin-frontend (browserRunning) | `src/bb-0.51-04.json` |
+| Quota switch threshold | クォータ切り替えのしきい値 | plugin account-pool (aria-label, label) | `src/bb-0.52-03.json` |
+| Quota used | 使用済みクォータ | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | 引用 | plugin tasks, thread-detail (label, text) | `src/bb-0.51-04.json` |
+| Rail | レール | plugin navigation (title) | `src/bb-0.51-08.json` |
+| Ran | 実行しました | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran an automation | オートメーションを実行しました | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran background agent: | バックグラウンドエージェントを実行： | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran background command: | バックグラウンドコマンドを実行： | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran command | コマンドを実行しました | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Ran JavaScript | JavaScript を実行しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Ran script | スクリプトを実行しました | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
+| Ran skill | スキルを実行しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Ran subagent: | サブエージェントを実行： | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran tool | ツールを実行しました | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-04.json` |
+| Ran tool: | 実行したツール： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Ran web search: | Web 検索を実行： | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ran workflow: | ワークフローを実行： | thread-detail (text) | `src/bb-0.51-04.json` |
+| Rate limited | レート制限中 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
+| Raw | 生データ | FilePreview (text) | `src/bb-0.51-04.json` |
+| Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 保存されている行の古さにかかわらず、環境のプルリクエストを GitHub で今すぐ確認し直し、行が最新になったら完了します。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-04.json` |
+| Reach machines over several routes | 複数のルートでマシンに接続 |  | `src/bb-0.51-04.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Tailscale Serve を通じて https://\<machine\>.\<tailnet\>.ts.net でこの bb にプライベートに接続できます。設定はワンクリックです。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-08.json` |
+| Reachable on your tailnet | tailnet 上で接続可能 | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| Reaches a different bb server | 別の bb サーバーにつながっています | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| Reactions coming soon | リアクションは近日公開 | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Read | 読み取りました | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-04.json` |
+| Read 1 path | 1件のパスを読み取りました | thread-detail (text) | `src/bb-0.51-04.json` |
+| Read file | ファイルを読み取りました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read shell output | シェルの出力を読み取りました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task | タスクを読み取りました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task output | タスクの出力を読み取りました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read todos | ToDo を読み取りました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read-only shared skill | 読み取り専用の共有スキル | plugin skills (text) | `src/bb-0.51-04.json` |
+| Reading | 読み取り中 | thread-detail (prefix, text) | `src/bb-0.51-04.json` |
+| Reading and decrypting cookies. macOS may ask for Keychain access. | Cookie を読み取って復号しています。macOS がキーチェーンへのアクセスを求める場合があります。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Reading file | ファイルを読み取り中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading shell output | シェルの出力を読み取り中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading task | タスクを読み取り中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading task output | タスクの出力を読み取り中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading todos | ToDo を読み取り中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Ready | 準備完了 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-04.json` |
+| Ready routes | 利用可能なルート | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Ready to code? | コーディングを始めますか？ | thread-detail (text) | `src/bb-0.51-04.json` |
+| Ready to merge | マージ可能 | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
+| Reasoning | 推論 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Rebase | リベース | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Rebase and merge | リベースしてマージ | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
+| Rebase merging pull request | プルリクエストをリベースマージしています | plugin github-pr-status (rebase) | `src/bb-0.51-08.json` |
+| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-04.json` |
+| Recently visited | 最近のアクセス | BrowserTabDeck (aria-label, label) | `src/bb-0.51-04.json` |
+| Recheck | 再確認 | SettingsView (actionLabel) | `src/bb-0.51-04.json` |
+| Recipients | 宛先 | plugin bulk-reply (aria-label) | `src/bb-0.52-01.json` |
+| Reconnect | 再接続 | MachineRenameDialog (label) | `src/bb-0.51-04.json` |
+| Reconnect machine | マシンを再接続 | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
+| Reconnected | 再接続しました | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Reconnecting to bb… | bb に再接続中… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Reconnecting to this tab | このタブに再接続中 | BrowserTabDeck (title) | `src/bb-0.51-04.json` |
+| Reconnecting… | 再接続しています… | ThreadTerminalView, plugin connect (text) | `src/bb-0.51-04.json` |
+| Recording | 録音中 | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-04.json` |
+| Recording too short (minimum 1 second) | 録音が短すぎます（最低1秒） | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| Red | 赤 | SettingsView, plugin tasks (label, red) | `src/bb-0.51-04.json` |
+| Redo | やり直す | plugin docs (label) | `src/bb-0.51-08.json` |
+| Refresh | 更新 | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-04.json` |
+| Refresh file | ファイルを更新 | FilePreview (aria-label, text) | `src/bb-0.51-04.json` |
+| Refresh GitHub data | GitHub のデータを更新 | plugin github (aria-label) | `src/bb-0.51-08.json` |
+| Refresh tasks | タスクを更新 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Refresh usage | 使用量を更新 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Refreshing file | ファイルを更新中 | FilePreview (aria-label, text) | `src/bb-0.51-04.json` |
+| Refreshing the marketplace failed | マーケットプレイスを更新できませんでした | SettingsView (text) | `src/bb-0.51-04.json` |
+| refreshing usage… | 使用量を更新中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Refreshing… | 更新しています… | plugin provider-acp (text) | `src/bb-0.51-08.json` |
+| Regenerate title | タイトルを再生成 | index (label, title) | `src/bb-0.51-04.json` |
+| Regenerating title | タイトルを再生成しています | index (text) | `src/bb-0.51-04.json` |
+| Registry skill | レジストリのスキル | plugin skills (text) | `src/bb-0.52-01.json` |
+| Reinstall from its source. | ソースから再インストールしてください。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Reject | 拒否 | plugin docs (label) | `src/bb-0.51-08.json` |
+| Relative path copied | 相対パスをコピーしました | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Relaunch | 再起動 | SettingsView (buttonLabel) | `src/bb-0.51-04.json` |
+| Relaunch bb to finish updating | bb を再起動してアップデートを完了 | SettingsView (actionLabel) | `src/bb-0.51-04.json` |
+| Relaunch failed | 再起動に失敗しました | SettingsView (text) | `src/bb-0.51-04.json` |
+| Release details are unavailable. You can still download the APK. | リリースの詳細を取得できません。APK は引き続きダウンロードできます。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Release idle agent sessions | アイドル状態のエージェントセッションを解放 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-04.json` |
+| Release notes | リリースノート | plugin skills (label) | `src/bb-0.51-04.json` |
+| Release readiness | リリース準備状況 | plugin automations (label) | `src/bb-0.52-03.json` |
+| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| Relevance | 関連度 | ThreadSearchPaletteMode (label) | `src/bb-0.51-04.json` |
+| Reload | 再読み込み | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-04.json` |
+| Reload bb | bb を再読み込み | index (text) | `src/bb-0.51-05.json` |
+| Reload failed | 再読み込みに失敗しました | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Reload from disk | ディスクから再読み込み | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Reload from disk and discard your unsaved changes? | ディスクから再読み込みして、未保存の変更を破棄しますか？ | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Reload page | ページを再読み込み | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload provider usage | プロバイダーの使用量を再読み込み | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
+| Reload the active embedded browser page. | アクティブな埋め込みブラウザーのページを再読み込みします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | キャッシュを使わずに、現在の bb デスクトップウィンドウを再読み込みします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | 現在の bb デスクトップウィンドウを再読み込みします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload usage data | 使用量のデータを再読み込み | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
+| Reload window | ウィンドウを再読み込み | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | ファイルを再読み込み中 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Reloading usage data | 使用量のデータを再読み込み中 | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
+| Reloading… | 再読み込みしています… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | リモート | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | リモートアクセス | plugin connect (label) | `src/bb-0.51-10.json` |
+| Remote access and hosted services start once it does. | 完了すると、リモートアクセスとホスト型サービスが開始されます。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
+| Remote access and hosted services use this account. | リモートアクセスとホスト型サービスはこのアカウントを使います。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
+| Remote access is off | リモートアクセスはオフです | plugin connect (text) | `src/bb-0.52-03.json` |
+| Remote access turned off | リモートアクセスをオフにしました | plugin connect (text) | `src/bb-0.52-03.json` |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like | リモートアクセスには bb アカウントを使います。サインインすると、この bb に次のようなプライベート URL が割り当てられます： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app 経由のリモートアクセス — この bb に https://\<handle\>.getbb.app で接続できるようになります。無効にすると、すべてのリモートアクセスが遮断されます。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-08.json` |
+| Remote devices can't reach this bb right now. Local access is unaffected. | 現在、リモートデバイスからこの bb に接続できません。ローカルからのアクセスには影響ありません。 | plugin connect (note) | `src/bb-0.52-03.json` |
+| Remote server | リモートサーバー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Remove | 削除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
+| Remove a connection and its stored headers | 接続と保存されたヘッダーを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Remove all | すべて削除 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Remove anyway | それでも削除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | 添付ファイルを削除しますか？ | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Remove attachments over the 25 MB limit before creating the task. | タスクを作成する前に、25 MB の上限を超える添付ファイルを削除してください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Remove checkout | 作業コピーを削除 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove due date | 期日を削除 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Remove every stored header | 保存されたヘッダーをすべて削除 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | フォルダーを外す | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | bb から削除 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Remove instance | インスタンスを削除 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
+| Remove instances | インスタンスを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |
+| Remove machine | マシンを削除 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
+| Remove Mobile apps from footer | 「モバイルアプリ」をフッターから削除 |  | `src/bb-0.52-04.json` |
+| Remove orphans | 孤立したファイルを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |
+| Remove plugin from bb? | プラグインを bb から削除しますか？ | ToolsView (title) | `src/bb-0.51-05.json` |
+| Remove project | プロジェクトを削除 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove project? | プロジェクトを削除しますか？ | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
+| Remove Provider usage from footer | 「プロバイダーの使用量」をフッターから削除 |  | `src/bb-0.52-04.json` |
+| Remove Report a bug from footer | 「バグを報告」をフッターから削除 |  | `src/bb-0.52-04.json` |
+| Remove section | セクションを削除 | plugin thread-list (confirmLabel) | `src/bb-0.51-08.json` |
+| Remove section? | セクションを削除しますか？ | plugin thread-list (title) | `src/bb-0.51-08.json` |
+| Remove selected | 選択した項目を削除 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Remove send time | 送信時刻を削除 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Remove Servers from footer | 「サーバー」をフッターから削除 |  | `src/bb-0.52-04.json` |
+| Remove Settings from footer | 「設定」をフッターから削除 |  | `src/bb-0.52-04.json` |
+| Remove source | ソースを削除 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove source? | ソースを削除しますか？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
+| Remove split | 分割を解除 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
+| Remove the Tailscale Serve mapping bb created | bb が作成した Tailscale Serve のマッピングを削除 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
+| Remove worktree | ワークツリーを削除 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
+| Remove worktrees | ワークツリーを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |
+| Removed | 削除済み | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | 削除中 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
+| Removing bb's Tailscale Serve mapping… | bb の Tailscale Serve のマッピングを削除しています… | plugin tailscale (text) | `src/bb-0.51-08.json` |
+| Removing the marketplace failed | マーケットプレイスを削除できませんでした | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing… | 削除しています… | SettingsView (text) | `src/bb-0.51-05.json` |
+| Rename | 名前を変更 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
+| Rename machine | マシンの名前を変更 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Rename the focused thread. | フォーカス中のスレッドの名前を変更します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Rename thread | スレッドの名前を変更 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Renamed | 名前を変更済み | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
+| Renaming | 名前を変更中 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
+| Rendering diagram... | 図を描画しています… | thread-detail (text) | `src/bb-0.51-05.json` |
+| Rendering PDF… | PDF を描画しています… | plugin pdf-preview (text) | `src/bb-0.51-08.json` |
+| Renders a custom interaction inside a thread. | スレッド内にカスタムの操作 UI を描画します。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders app-wide floating interface content. | アプリ全体に表示されるフローティング UI を描画します。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders plugin-provided content inside thread messages. | スレッドのメッセージ内にプラグインのコンテンツを描画します。 | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | アシスタントのメッセージ内で、これらのフェンス付きコードブロックを描画します。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | 閉じたパネルタブを開き直す | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Issue を再オープン | plugin github (text) | `src/bb-0.51-08.json` |
 | Reopen the most recently closed secondary panel tab. | 最後に閉じたサブパネルのタブを開き直します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reorder Mobile apps | 「モバイルアプリ」を並べ替え |  | `src/bb-0.52-04.json` |
+| Reorder Provider usage | 「プロバイダーの使用量」を並べ替え |  | `src/bb-0.52-04.json` |
+| Reorder Report a bug | 「バグを報告」を並べ替え |  | `src/bb-0.52-04.json` |
+| Reorder Servers | 「サーバー」を並べ替え |  | `src/bb-0.52-04.json` |
+| Reorder Settings | 「設定」を並べ替え |  | `src/bb-0.52-04.json` |
 | Replace | 置き換え | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Replace binding | キー割り当てを置き換え | SettingsView (text) | `src/bb-0.51-05.json` |
 | Replace the saved file with your edits | 保存済みのファイルを編集内容で置き換える | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
@@ -45,7 +351,39 @@
 | Resend | 再送信 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Reset | リセット | DesktopZoomToolbar (text) | `src/bb-0.51-05.json` |
 | Reset all | すべてリセット | SettingsView (text) | `src/bb-0.51-05.json` |
+| Reset filters | フィルターをリセット | plugin git (text) | `src/bb-0.52-03.json` |
 | Reset JavaScript session | JavaScript のセッションをリセットしました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Reset shortcut for Archive thread | 「スレッドをアーカイブ」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Close focused chat pane | 「フォーカス中のチャットペインを閉じる」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Close panel tab | 「パネルタブを閉じる」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle model backward | 「前のモデルに切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle model forward | 「次のモデルに切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle provider backward | 「前のプロバイダーに切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle provider forward | 「次のプロバイダーに切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle reasoning effort backward | 「推論レベルを下げる」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Cycle reasoning effort forward | 「推論レベルを上げる」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Focus composer | 「入力欄にフォーカス」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Focus location | 「アドレスバーにフォーカス」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Focus next chat pane | 「次のチャットペインにフォーカス」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Focus previous chat pane | 「前のチャットペインにフォーカス」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for New panel tab | 「新しいパネルタブ」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for New thread | 「新しいスレッド」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for New window | 「新しいウィンドウ」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Next thread | 「次のスレッド」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Open in preferred app | 「優先アプリで開く」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Open server settings | 「サーバー設定を開く」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Open settings | 「設定を開く」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Open terminal | 「ターミナルを開く」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Previous thread | 「前のスレッド」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Quick open file | 「ファイルをクイックオープン」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Reload page | 「ページを再読み込み」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Rename thread | 「スレッドの名前を変更」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Search threads | 「スレッドを検索」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Toggle diff | 「差分表示を切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Toggle focused chat pane size | 「フォーカス中のチャットペインのサイズを切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Toggle model picker | 「モデル選択を開く / 閉じる」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Toggle panel | 「パネルの表示を切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
+| Reset shortcut for Toggle sidebar | 「サイドバーの表示を切り替え」のショートカットをリセット |  | `src/bb-0.52-04.json` |
 | Reset time not reported | リセット時刻は報告されていません | plugin provider-usage (text) | `src/bb-0.51-08.json` |
 | Reset time not reported. | リセット時刻は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-08.json` |
 | Reset view | ビューをリセット | thread-detail (aria-label) | `src/bb-0.51-05.json` |
@@ -79,20 +417,23 @@
 | Restoring... | 復元中… | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | 復元中… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | 結果 | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Resume | 再開 | MachineRenameDialog, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Results pagination | 結果のページ送り | plugin automations (aria-label) | `src/bb-0.52-03.json` |
+| Resume | 再開 | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume automation | オートメーションを再開 | plugin automations (label) | `src/bb-0.52-03.json` |
 | Resume interrupted threads after a restart | 再起動後に中断されたスレッドを再開 | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | アップデート・クラッシュ・再起動で中断されたスレッドを再開し、中断内容をエージェントに伝えます。キュー内のメッセージはその後に送信されます。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Resumed agent | エージェントを再開しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Resuming | 再開中 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Resuming | 再開中 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | エージェントを再開中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Retention (days) | データ保持期間（日） | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Retention days | 保持日数 | plugin workflows (label) | `src/bb-0.51-10.json` |
-| Retry | 再試行 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +13 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
+| Retry | 再試行 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
 | Retry all | すべて再試行 | SettingsView (visibleLabel) | `src/bb-0.51-05.json` |
 | Retry by sending a follow-up message | フォローアップのメッセージを送って再試行 |  | `src/bb-0.51-05.json` |
 | Retry cleanup | クリーンアップを再試行 | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retry loading | 再読み込み | plugin thread-list, root-compose (text) | `src/bb-0.51-08.json` |
 | Retry response | 応答を再試行 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Retry resume | 再開を再試行 | plugin git (text) | `src/bb-0.52-03.json` |
 | Retry the desktop release check | デスクトップ版のリリース確認を再試行 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the download | ダウンロードを再試行 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the release check | リリースの確認を再試行 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
@@ -109,6 +450,7 @@
 | Returning structured result | 構造化された結果を返しています | plugin workflows (pending) | `src/bb-0.51-10.json` |
 | Reuse | 再利用 | root-compose (compactModeLabel, modeLabel) | `src/bb-0.51-05.json` |
 | Reuse an existing environment | 既存の環境を再利用 | root-compose (aria-label, heading) | `src/bb-0.51-05.json` |
+| Reuse environment | 環境を再利用 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Reuse existing | 既存を再利用 | root-compose (text) | `src/bb-0.51-05.json` |
 | Reuse: | 再利用： | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Reveal the bb data directory in the system file manager. | bb のデータディレクトリをシステムのファイルマネージャーで表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -123,13 +465,15 @@
 | Review stored files and free up space on this machine. | 保存されているファイルを確認し、このマシンの空き容量を増やします。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Review with agent | エージェントでレビュー | plugin github (text) | `src/bb-0.51-09.json` |
 | Reviewers | レビュアー | plugin github (text) | `src/bb-0.51-09.json` |
-| reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | GitHub の PR をレビューし、変更されたファイルを確認し、対象を絞ったテストを実行して、ブロッカーとなる指摘から先に返します |  | `src/bb-0.51-07.json` |
-| Revoke | 取り消す | SettingsView (text) | `src/bb-0.52-01.json` |
+| reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | GitHub の PR をレビューし、変更されたファイルを確認し、対象を絞ったテストを実行して、ブロッカーとなる指摘から先に返します | plugin skills (description) | `src/bb-0.51-07.json` |
+| Revoke | 取り消す | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Revoke a device you no longer use | 使わなくなったデバイスを取り消す | plugin connect (text) | `src/bb-0.52-03.json` |
 | Revoking takes effect once sign-in is required. | 取り消しは、サインインが必須になった時点で有効になります。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | localhost リンクを自動書き換え | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | 右パネル | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |
 | Right panel views | 右パネルのビュー | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Right-click or press Shift+F10 for voice preferences | 右クリックするか Shift+F10 を押すと音声設定が開きます | plugin-frontend (aria-description) | `src/bb-0.51-05.json` |
+| Rotate | ローテーション | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Routed through the Account Pooler hub | Account Pooler のハブ経由で振り分け | plugin account-pool (reason) | `src/bb-0.51-10.json` |
 | Routes | ルート | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Claude と Codex の API トラフィックを、プロバイダーのアカウントプール間で振り分けます。 | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-09.json` |
@@ -152,10 +496,13 @@
 | Run details | 実行の詳細 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Run durable, provider-independent agent workflows. | プロバイダーに依存しない、永続的なエージェントのワークフローを実行します。 | marketplace, plugin workflows (description, manifest.description) | `src/bb-0.51-09.json` |
 | Run in PowerShell | PowerShell で実行 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Run now | 今すぐ実行 | plugin automations (text, label) | `src/bb-0.52-03.json` |
+| Run once, at startup | 起動時に1回実行 | plugin automations (text) | `src/bb-0.52-03.json` |
+| Run started | 実行を開始しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | スレッドからコマンドを実行するか、--header または --bearer-stdin で値を渡してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用できる値は --help を付けてコマンドを実行して確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Running | 実行中 | ToolsView, plugin theme-preview, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Running | 実行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | エージェント実行中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Running background agent | バックグラウンドエージェントを実行中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Running background agent: | バックグラウンドエージェントを実行中： | thread-detail (runningPrefix, text) | `src/bb-0.51-05.json` |
@@ -174,7 +521,9 @@
 | Running web search: | Web 検索を実行中： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Running workflow | ワークフローを実行中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Running workflow: | ワークフローを実行中： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Runs | 実行履歴 | plugin automations (label) | `src/bb-0.52-03.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 環境のマシンで Git を実行します。「差分」タブと同じように、ファイルを確認済みにします。 | plugin git (description) | `src/bb-0.51-10.json` |
+| Runs unavailable. | 実行履歴を利用できません。 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Said | メッセージ | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | デフォルトと同じ | plugin push-notifications (inherit) | `src/bb-0.51-09.json` |
 | same environment | 同じ環境 | plugin composer (same-environment) | `src/bb-0.51-09.json` |
@@ -182,7 +531,7 @@
 | same parent | 同じ親 | plugin composer (same-parent) | `src/bb-0.51-09.json` |
 | Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 同じワークスペースのサンドボックスで、リクエストは自動で審査されます。リスクの高い操作は確認を求められることがあります。 |  | `src/bb-0.51-05.json` |
 | Sandbox sizes | サンドボックスのサイズ | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Save | 保存 | AddMachineDialog, QueuedMessagesList, plugin agent-annotations +4 (text, label, submitLabel) | `src/bb-0.51-05.json` |
+| Save | 保存 | AddMachineDialog, QueuedMessagesList, plugin account-pool +6 (text, label, submitLabel) | `src/bb-0.51-05.json` |
 | Save a composer draft as a manually sent queued message. | 入力欄の下書きを、手動で送信するキュー内のメッセージとして保存します。 | marketplace, plugin drafts (description, manifest.description) | `src/bb-0.51-09.json` |
 | Save a copy | コピーを保存 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Save changes | 変更を保存 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
@@ -192,10 +541,12 @@
 | Save my edits | 自分の編集を保存 | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Save path | パスを保存 | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Save preset | プリセットを保存 | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Save Prompt | プロンプトを保存 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Save title | タイトルを保存 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Save variables | 変数を保存 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saved | 保存済み | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Saved drafts, browser annotations, and live browser previews | 保存された下書き、ブラウザーの注釈、ブラウザーのライブプレビュー | SettingsView (headline) | `src/bb-0.51-05.json` |
+| Saved prompt | 保存済みのプロンプト | plugin automations (aria-label) | `src/bb-0.52-03.json` |
 | Saved secret · enter to replace | 保存済みのシークレット · 入力すると置き換え | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | 名前を保存中 | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Saving… | 保存しています… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
@@ -204,12 +555,16 @@
 | Scan all | すべてスキャン | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan failed: | スキャンに失敗しました： | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan machine | マシンをスキャン | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Scan or enter a code. | コードをスキャンするか入力してください。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan. | このマシンをスキャンして、スレッドのファイルのサイズを測り、クリーンアップできるストレージを見つけます。スキャン中に削除されるものはありません。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan this on the other device, or enter the code on its sign-in screen. | 他のデバイスでこれをスキャンするか、そのサインイン画面にコードを入力してください。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Scan this with the bb mobile app, or enter the code by hand. | bb モバイルアプリでこれをスキャンするか、コードを手動で入力してください。 | plugin connect (text) | `src/bb-0.52-03.json` |
+| Scan with your phone's camera. | スマートフォンのカメラでスキャンしてください。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Scanned | スキャン済み | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scanning in the background. Large directories may take a few minutes. | バックグラウンドでスキャンしています。大きなディレクトリでは数分かかる場合があります。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scanning this machine | このマシンをスキャンしています | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scanning… | スキャンしています… | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Schedule | スケジュール | plugin automations (iconLabel) | `src/bb-0.52-03.json` |
 | Schedule recurring and one-shot agent or script work. | 定期的または1回限りのエージェントやスクリプトの作業をスケジュールします。 | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-09.json` |
 | Schedule send | 予約送信 | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
 | Schedule the current composer draft to send at a later time. | 現在の入力欄の下書きを、後で送信するよう予約します。 | marketplace, plugin scheduled-send (description, manifest.description) | `src/bb-0.51-09.json` |
@@ -221,6 +576,9 @@
 | Scheduling wake-up | ウェイクアップを予約中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Scheduling… | 予約しています… | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
 | Scope | 範囲 | ProjectsSettingsSection, plugin memory (text, label) | `src/bb-0.51-05.json` |
+| Script | スクリプト | plugin automations (text) | `src/bb-0.52-03.json` |
+| Script content unavailable. | スクリプトの内容を利用できません。 | plugin automations (text) | `src/bb-0.52-03.json` |
+| Script contents | スクリプトの内容 | plugin automations (aria-label) | `src/bb-0.52-03.json` |
 | Scripts running at once | 同時に実行するスクリプト数 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Scroll tabs left | タブを左にスクロール | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Scroll tabs right | タブを右にスクロール | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
@@ -232,12 +590,14 @@
 | Search and run bb commands from the keyboard. | キーボードから bb のコマンドを検索・実行します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search archived threads | アーカイブ済みスレッドを検索 | SettingsView (aria-label) | `src/bb-0.51-05.json` |
 | Search archived threads… | アーカイブ済みのスレッドを検索… | SettingsView (placeholder) | `src/bb-0.51-05.json` |
+| Search automations | オートメーションを検索 | plugin automations (searchPlaceholder) | `src/bb-0.52-03.json` |
 | Search branches | ブランチを検索 | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (ariaLabel, placeholder, text) | `src/bb-0.51-05.json` |
 | Search cold storage | コールドストレージを検索 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Search commands | コマンドを検索 | PaletteInputBand, plugin plugin-api-docs (aria-label, label, triggered) | `src/bb-0.51-05.json` |
 | Search commands… | コマンドを検索… | PaletteInputBand (placeholder) | `src/bb-0.51-05.json` |
 | Search environments | 環境を検索 | root-compose (aria-label, label, placeholder) | `src/bb-0.51-05.json` |
 | Search failed. | 検索に失敗しました。 | NewTabPage (message) | `src/bb-0.51-05.json` |
+| Search filenames | ファイル名を検索 | plugin git (aria-label) | `src/bb-0.52-03.json` |
 | Search files | ファイルを検索 | NewTabPage, ThreadInfoEntries, thread-detail (aria-label, placeholder, text) | `src/bb-0.51-05.json` |
 | Search files and actions | ファイルと操作を検索 | NewTabPage (text) | `src/bb-0.51-05.json` |
 | Search installed plugins | インストール済みプラグインを検索 | ToolsView (searchPlaceholder) | `src/bb-0.51-05.json` |
@@ -255,7 +615,7 @@
 | Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Search settings | 設定を検索 | SettingsSidebar, app-command-metadata (aria-label, text) | `src/bb-0.51-05.json` |
 | Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
-| Search skills | スキルを検索 |  | `src/bb-0.51-05.json` |
+| Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
 | Search tasks | タスクを検索 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Search the focused terminal scrollback. | フォーカス中のターミナルのスクロールバックを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search the text shown in the current bb desktop window. | 現在の bb デスクトップウィンドウに表示されているテキストを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -285,6 +645,7 @@
 | Searching the web | Web を検索中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Searching threads | スレッドを検索中 | ThreadSearchPaletteMode (text) | `src/bb-0.51-05.json` |
 | Searching tools | ツールを検索中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Secondary limit | 副次的な上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Secrets | シークレット | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Secrets will be written directly to | シークレットの書き込み先： | plugin secrets (text) | `src/bb-0.51-09.json` |
 | Section | セクション | index (text) | `src/bb-0.51-05.json` |
@@ -371,10 +732,11 @@
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
-| Set priority | 優先度を設定 | plugin tasks (mobileTitle) | `src/bb-0.51-09.json` |
+| Set priority | 優先度を設定 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-09.json` |
 | Set priority to… | 優先度を設定… | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Set priority… | 優先度を設定… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 1台のマシンの作業コピーだけに数を設定（\`bb host list\` が表示する ID） | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
-| Set up | セットアップ | AddMachineDialog, ProjectDetailSettingsView, plugin tailscale +1 (text) | `src/bb-0.51-05.json` |
+| Set up | セットアップ | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
 | Set up by bb | bb が設定 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Set up machine access | マシンへのアクセスを設定 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-05.json` |
 | Set up outside bb, so bb won't remove it | bb の外で設定されているため、bb は削除しません | plugin tailscale (text) | `src/bb-0.51-09.json` |
@@ -395,13 +757,14 @@
 | Setup method | セットアップ方法 | root-compose (aria-label) | `src/bb-0.51-05.json` |
 | Setup steps | セットアップ手順 | OnboardingFirstRun (aria-label) | `src/bb-0.51-05.json` |
 | Share anonymous usage data | 匿名の利用データを共有 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Shared | 共有 |  | `src/bb-0.51-05.json` |
-| Shared · project | 共有 · プロジェクト |  | `src/bb-0.51-05.json` |
-| Shared · user | 共有 · ユーザー |  | `src/bb-0.51-05.json` |
+| Shared | 共有 | plugin skills (label, text) | `src/bb-0.51-05.json` |
+| Shared ports | 共有中のポート | plugin connect (text) | `src/bb-0.52-03.json` |
+| Shared · project | 共有 · プロジェクト | plugin skills (shared-project) | `src/bb-0.51-05.json` |
+| Shared · user | 共有 · ユーザー | plugin skills (shared-user) | `src/bb-0.51-05.json` |
 | Shelf not found. | シェルフが見つかりません。 | ToolsView (message) | `src/bb-0.51-05.json` |
 | Ship a board your agents move cards across while they work. | 作業中のエージェントがカードを動かすボードを用意しましょう。 | thread-detail (hook) | `src/bb-0.51-05.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | ダウンロード可能なバイナリとしてのみ提供されています。自分でインストールしてから、「カスタムエージェント」にコマンドとともに追加してください。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Ships with bb | bb に同梱 |  | `src/bb-0.51-05.json` |
+| Ships with bb | bb に同梱 | plugin skills (tooltip) | `src/bb-0.51-05.json` |
 | Short name | 短い名前 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | サーバーのツール名の先頭に付く短い名前（例：linear\_\_create\_issue）。小文字、数字、単一のアンダースコアで、32文字まで。デフォルトは名前から作成されます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | このショートカットは次で使用中： | SettingsView (text) | `src/bb-0.51-05.json` |
@@ -416,31 +779,33 @@
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | フルアクセスでも Claude Code 独自の承認プロンプト（permissions.ask のルール、ask と応答する PreToolUse フック、Claude Code 組み込みの安全チェック）を表示します。オフにするとすべてのリクエストを承認するため、無人のスレッドが待たされることはありません。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Show Commit button | 「コミット」ボタンを表示 | plugin git (label) | `src/bb-0.51-10.json` |
 | Show Commit in the thread header and actions menu. | スレッドヘッダーとアクションメニューに「コミット」を表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
-| Show details | 詳細を表示 | OnboardingFirstRun, SettingsView, thread-and-compose +1 (text, expandLabel) | `src/bb-0.51-05.json` |
+| Show details | 詳細を表示 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-05.json` |
 | Show diagnostic events | 診断イベントを表示 | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Show diff | 差分を表示 | plugin git (text) | `src/bb-0.52-02.json` |
 | Show each thread's agent provider icon before its title. | 各スレッドのタイトルの前に、エージェントのプロバイダーのアイコンを表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show fewer | 表示を減らす | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Show fewer | 表示を減らす | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Show fewer machines | 表示するマシンを減らす | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
 | Show footer | フッターを表示 | index (text) | `src/bb-0.51-05.json` |
 | Show full description | 説明をすべて表示 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Show full diff | 差分全体を表示 |  | `src/bb-0.52-04.json` |
 | Show full message | メッセージ全体を表示 | plugin side-chat (title) | `src/bb-0.51-09.json` |
 | Show Git changes above the composer | 入力欄の上に Git の変更を表示 | plugin git (label) | `src/bb-0.51-10.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 返信内のフェンス付きブロックで書かれた、またはワークスペースやスレッドのストレージのファイルから読み込んだ HTML の可視化と、ファイルの Markdown ドキュメントを、アシスタントのメッセージ内にインライン表示します。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-09.json` |
 | Show images in remote inline visualizations | リモートのインライン可視化で画像を表示 | SettingsView (label) | `src/bb-0.52-01.json` |
 | Show in files | ファイル一覧で表示 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
 | Show keyboard hints when holding CMD / Control | CMD / Control 長押しでショートカットヒントを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Show less | 折りたたむ | NewTabPage, ToolsView, plugin-frontend +3 (text, label) | `src/bb-0.51-05.json` |
+| Show less | 折りたたむ | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-05.json` |
 | Show machines | マシンを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show Mermaid source | Mermaid ソースを表示 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
 | Show messages from before a context clear | コンテキストクリア前のメッセージを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Show more | もっと見る | ThreadSearchPaletteMode, index, plugin inline-vis +3 (text, label) | `src/bb-0.51-05.json` |
+| Show more | もっと見る | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-05.json` |
 | Show more archived threads | アーカイブ済みのスレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
 | Show more threads | スレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
 | Show or hide keyboard | キーボードの表示／非表示 | ThreadTerminalView (label) | `src/bb-0.51-05.json` |
 | Show or hide the app sidebar. | アプリのサイドバーを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Show or hide the secondary panel. | サブパネルを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Show or replace the Keep Awake host selection | 「スリープ防止」のホスト選択を表示または置き換えます | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
+| Show pairing code | ペアリングコードを表示 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Show plugin metadata, such as pull request status, on each thread row. | プルリクエストのステータスなど、プラグインのメタデータを各スレッドの行に表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Show project groups that have no visible threads when organized by project. | プロジェクト別に整理するとき、表示されるスレッドがないプロジェクトのグループも表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Show projects that keep warm worktrees | 準備済みワークツリーを用意しているプロジェクトを表示 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -479,33 +844,44 @@
 | Sidebar tab group keys must match their IDs | サイドバーのタブグループのキーは ID と一致する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
 | Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
 | Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
-| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +1 (text) | `src/bb-0.51-05.json` |
-| Sign in again | もう一度サインイン | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
+| Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in other browsers, phones and computers to this bb. | 他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | サインイン先： | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
+| Sign in to | サインイン先： | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Sign in to bb Connect again… | bb Connect に再度サインイン… | index (unauthorized) | `src/bb-0.51-05.json` |
 | Sign in to bb Connect… | bb Connect にサインイン… | index (no-credential) | `src/bb-0.51-05.json` |
+| Sign in to Claude | Claude にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in to Codex | Codex にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Sign in to your bb account to use bb connect | bb connect を使うには bb アカウントにサインインしてください |  | `src/bb-0.51-11.json` |
 | Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | サインアウト | SettingsView, plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
+| Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
+| Sign out of | サインアウト： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Sign-in | サインイン | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | サインインコード | plugin bb-account (aria-label) | `src/bb-0.51-09.json` |
+| Sign-in code | サインインコード | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-09.json` |
+| Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
-| Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Sign-in failed. Try again. | サインインに失敗しました。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | サインイン済み | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in | サインイン済み | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | 再サインインしました： | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Signed in with a subscription | サブスクリプションでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Signed in with an API key | API キーでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Signed in · a tool needs more access | サインイン済み · ツールに追加のアクセス権が必要 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | サインイン済み · 自動で更新 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in. Remote access is starting… | サインインしました。リモートアクセスを開始しています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
 | Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
@@ -515,13 +891,13 @@
 | Skill | スキル | index, plugin skills (text) | `src/bb-0.51-05.json` |
 | Skill creator skill | スキル作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Skill install did not finish | スキルのインストールが完了しませんでした | index (text) | `src/bb-0.51-05.json` |
-| Skill name | スキル名 |  | `src/bb-0.51-05.json` |
-| Skill not found. | スキルが見つかりません。 |  | `src/bb-0.51-05.json` |
+| Skill name | スキル名 | plugin skills (label) | `src/bb-0.51-05.json` |
+| Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
 | Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
 | Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
 | Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Skip this version | このバージョンをスキップ | SettingsView (label) | `src/bb-0.51-05.json` |
-| Skipped | スキップ済み | ServerMoveOverlayController (text, label) | `src/bb-0.51-05.json` |
+| Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
 | Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
@@ -529,13 +905,14 @@
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
 | Some threads are limited by a parent thread | 一部のスレッドは親スレッドによって制限されています | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Something went wrong. Please close this window and try again. | 問題が発生しました。このウィンドウを閉じて、もう一度お試しください。 | index (message) | `src/bb-0.51-05.json` |
+| Sonnet 7 day | Sonnet 7日間 | plugin account-pool (sonnet) | `src/bb-0.52-03.json` |
 | Soothing pastel — Latte light, Mocha dark | やさしいパステル — ライトは Latte、ダークは Mocha | index (description) | `src/bb-0.51-05.json` |
-| Sort | 並べ替え | ToolsView, plugin tasks, plugin thread-list +1 (aria-label, text, label +1) | `src/bb-0.51-05.json` |
+| Sort | 並べ替え | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-05.json` |
 | Sort by | 並べ替え | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-05.json` |
 | Sort field for the chronological organization. | 時系列で整理するときの並べ替えの項目。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Sort order for the chronological sidebar organization. | サイドバーを時系列で整理するときの並び順。 | index (text) | `src/bb-0.51-05.json` |
 | Sort tasks | タスクを並べ替え | plugin tasks (mobileTitle) | `src/bb-0.51-09.json` |
-| Source | ソース | ToolsView (label) | `src/bb-0.51-05.json` |
+| Source | ソース | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-05.json` |
 | Source access denied. Check repository permissions. | ソースへのアクセスが拒否されました。リポジトリの権限を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Source checkout | ソースの作業コピー | SettingsView (text) | `src/bb-0.51-05.json` |
 | Source checkout could not be determined | ソースの作業コピーを特定できませんでした | plugin storage-retention (description) | `src/bb-0.51-09.json` |
@@ -553,11 +930,15 @@
 | Specific hosts | 特定のホスト | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
 | Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-05.json` |
 | Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
 | Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
 | Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
+| Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
+| Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
 | Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
@@ -565,13 +946,16 @@
 | Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 | Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Start again | 最初からやり直す | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
 | Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
 | Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
 | Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
@@ -585,15 +969,18 @@
 | Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
 | Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Starting sign in… | サインインを開始しています… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-05.json` |
+| Starting sign-in… | サインインを開始中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Starting terminal | ターミナルを起動中 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-05.json` |
 | Starting terminal… | ターミナルを起動しています… | ThreadTerminalPanel (text) | `src/bb-0.51-05.json` |
 | Starting the new server | 新しいサーバーを起動しています | server-move (text) | `src/bb-0.51-05.json` |
+| Starting the sign-in… | サインインを開始中… | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Starting thread... | スレッドを開始しています… | root-compose, thread-detail (text) | `src/bb-0.51-05.json` |
 | Starting workflow | ワークフローを開始中 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
 | Starting... | 開始しています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Starting… | 起動しています… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-05.json` |
-| Status | ステータス | ToolsView, plugin github, plugin mcp-gateway +2 (text, label, title) | `src/bb-0.51-05.json` |
+| Status | ステータス | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-05.json` |
 | Status unavailable | ステータスを取得できません | MachineSettingsView (text) | `src/bb-0.51-05.json` |
+| Stay until limit | 上限まで継続 | plugin account-pool (stay) | `src/bb-0.52-03.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb が停止しても、このプラグインをオフにしてもオンのままです。「削除」でオフになります。 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Steer | 割り込み送信 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-05.json` |
 | Steer current run (Enter) | 実行中のターンに割り込み（Enter） |  | `core.json` |
@@ -618,393 +1005,6 @@
 | Stop turn | ターンを停止 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-05.json` |
 | Stop workflow | ワークフローを停止 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Stopped | 停止済み | ToolsView (label) | `src/bb-0.51-05.json` |
-| Stopped shell | シェルを停止しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Stopped task | タスクを停止しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Stopping running work | 実行中の作業を停止しています | server-move (text) | `src/bb-0.51-05.json` |
-| Stopping shell | シェルを停止中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Stopping task | タスクを停止中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Stopping… | 停止しています… | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Stops at the first thread that fails, so the threads before it have the message and the rest do not. | 最初に失敗したスレッドで停止するため、それより前のスレッドにはメッセージが届き、残りには届きません。 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| Storage | ストレージ | index, plugin plugin-api-docs (text, title) | `src/bb-0.51-05.json` |
-| Storage \& retention | ストレージと保持 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Storage \& retention \[Experimental\] | ストレージと保持 \[試験運用\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Storage breakdown | ストレージの内訳 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
-| Storage by category | カテゴリ別のストレージ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Storage scan completed | ストレージのスキャンが完了しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Storage scan failed | ストレージのスキャンに失敗しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Storage scan started | ストレージのスキャンを開始しました | plugin storage-retention (completed) | `src/bb-0.51-09.json` |
-| Storage was restarted before this cleanup finished. Scan the machine to see what was removed | このクリーンアップが完了する前にストレージが再起動されました。何が削除されたかは、マシンをスキャンして確認してください | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Streamer mode | 配信者モード | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Sub-task of | 親タスク： | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Sub-tasks completed | 完了したサブタスク | plugin tasks (title) | `src/bb-0.51-09.json` |
-| Subagent finished | サブエージェントが完了しました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Subdirectory (optional) | サブディレクトリ（任意） | SettingsView (text) | `src/bb-0.51-05.json` |
-| Sublime Text | *kept in English on purpose* | thread-detail (sublime-text) | `src/bb-0.51-05.json` |
-| Submit | 送信 | plugin ask-user-question, plugin plugin-api-docs, plugin provider-codex +2 (text) | `src/bb-0.51-05.json` |
-| Submit (Enter) | 送信（Enter） | plugin composer, root-compose, thread-detail (text) | `src/bb-0.51-05.json` |
-| Submit answer | 回答を送信 | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
-| Submit answers or go to the next question | 回答を送信するか次の質問へ進む | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Submit edit (Enter) | 編集を送信（Enter） | thread-detail (submitTitle) | `src/bb-0.51-05.json` |
-| Submit response | 応答を送信 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Submitting... | 送信しています… | plugin-frontend, root-compose, thread-detail (text) | `src/bb-0.51-05.json` |
-| Succeeded | 成功 | ToolsView (label) | `src/bb-0.51-05.json` |
-| Suggestions | 候補 | plugin composer, plugin tasks, root-compose (label, text) | `src/bb-0.51-05.json` |
-| Summarize shell commands | シェルコマンドを要約表示 | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
-| Summarize the history, then send. | 履歴を要約してから送信します。 | thread-detail (description) | `src/bb-0.51-05.json` |
-| Summary | 要約 | plugin memory (text) | `src/bb-0.51-09.json` |
-| Support inbox | サポートの受信トレイ | thread-detail (title) | `src/bb-0.51-05.json` |
-| Suspend | 一時停止 | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
-| Swap chats | チャットを入れ替え | index (label) | `src/bb-0.51-05.json` |
-| Switch | 切り替え | plugin keep-awake, plugin mcp-gateway, plugin memory +4 (text) | `src/bb-0.51-05.json` |
-| Switch it on per project or thread. | プロジェクトまたはスレッドごとにオンにします。 | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
-| Switch one tool of a connection on or off for every agent | 接続のツールを1つ、すべてのエージェントに対してオン/オフ | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | bb のデスクトップ版とモバイルアプリのサイドバーのフッターから、サーバーの切り替え・追加や bb Connect へのサインインができます。 | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-09.json` |
-| Switch to that window to keep browsing. | 閲覧を続けるには、そのウィンドウに切り替えてください。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
-| Switched mode | モードを切り替えました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
-| Switching machines over | マシンを切り替えています | server-move (text) | `src/bb-0.51-05.json` |
-| Switching mode | モードを切り替え中 | plugin provider-acp (pending) | `src/bb-0.51-10.json` |
-| Sync failed — check \`gh auth status\` | 同期に失敗しました — \`gh auth status\` を確認してください | plugin github (text) | `src/bb-0.51-09.json` |
-| Syncing GitHub data | GitHub のデータを同期しています | plugin github (aria-label) | `src/bb-0.51-09.json` |
-| Syncing… | 同期しています… | plugin github (text) | `src/bb-0.51-09.json` |
-| Syntax highlighting and gutters from the bb code theme. | bb のコードテーマによるシンタックスハイライトとガター。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| System | システム | SettingsView (label, system) | `src/bb-0.51-05.json` |
-| System default | システムに従う | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-05.json` |
-| System Message | システムメッセージ | thread-detail (text) | `src/bb-0.51-05.json` |
-| System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | ここではシステム通知を利用できません。対応しているブラウザーで HTTPS または localhost を使ってください。 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Tags | タグ | plugin memory (text) | `src/bb-0.51-09.json` |
-| Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-09.json` |
-| Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | https:// のアドレスで bb を提供するには、Tailscale に HTTPS 証明書が必要です。同じ DNS 設定にあります。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Tailscale needs MagicDNS to give this machine a ts.net name. | このマシンに ts.net の名前を付けるには、Tailscale で MagicDNS が必要です。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Tailscale Serve is set up, but the address isn't answering yet | Tailscale Serve は設定済みですが、アドレスがまだ応答しません | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Tailscale Serve is set up, but the address reaches a different bb server | Tailscale Serve は設定済みですが、アドレスが別の bb サーバーにつながっています | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Tailscale Serve mapping removed | Tailscale Serve のマッピングを削除しました | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Take over | 引き継ぐ | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Target | 対象 | index (text) | `src/bb-0.51-05.json` |
-| Task | タスク | plugin tasks, workspace-route (text, title) | `src/bb-0.51-05.json` |
-| Task keys use this prefix, e.g. TSK-12. Uppercase, unique. | タスクキーはこのプレフィックスを使います（例：TSK-12）。英大文字で、重複不可です。 | plugin tasks (hint) | `src/bb-0.51-09.json` |
-| Task not found — deleted, or its key changed | タスクが見つかりません — 削除されたか、キーが変更されました | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Task title | タスクのタイトル | plugin tasks (aria-label, description, placeholder) | `src/bb-0.51-09.json` |
-| Tasks | タスク | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-09.json` |
-| Tasks \& Workflows | タスクとワークフロー | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Teal | ティール | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-05.json` |
-| Technical details | 技術的な詳細 | ToolsView (summary) | `src/bb-0.51-05.json` |
-| Tell agents about remote access | エージェントにリモートアクセスについて伝える | plugin connect (label) | `src/bb-0.51-10.json` |
-| Tell agents about the BB CLI, threads, and clickable links. Applies to new agent sessions. | BB CLI、スレッド、クリック可能なリンクについてエージェントに伝えます。新しいエージェントのセッションに適用されます。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
-| Terminal | ターミナル | NewTabPage, ThreadTerminalPanel, index +4 (aria-label, background-command, command-line +4) | `src/bb-0.51-05.json` |
-| Terminal disconnected | ターミナルが切断されました | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
-| Terminal exited | ターミナルが終了しました | ThreadTerminalPanel, ThreadTerminalView (text) | `src/bb-0.51-05.json` |
-| Terminal keyboard controls | ターミナルのキーボードコントロール | ThreadTerminalView (aria-label) | `src/bb-0.51-05.json` |
-| Terminal output can disguise a link destination. Check the address before opening it. | ターミナル出力ではリンク先を偽装できる場合があります。開く前にアドレスを確認してください。 | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
-| Terminal received an invalid server message | ターミナルが無効なサーバーメッセージを受信しました | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
-| Terminals | ターミナル | SettingsView (title) | `src/bb-0.51-05.json` |
-| Test | テスト | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Tested an MCP connection | MCP 接続をテストしました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| TestFlight installs new versions of the bb app. | TestFlight が bb アプリの新しいバージョンをインストールします。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Testing an MCP connection | MCP 接続をテスト中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Testing… | テストしています… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Text | テキスト | plugin composer, plugin docs, plugin tasks (text) | `src/bb-0.51-09.json` |
-| That browser is no longer available to import from. | そのブラウザーからはもうインポートできません。 | plugin-frontend (unknownSource) | `src/bb-0.51-05.json` |
-| That browser profile no longer exists. | そのブラウザーのプロファイルはもう存在しません。 | plugin-frontend (unknownSourceProfile) | `src/bb-0.51-05.json` |
-| That choice is not offered. Pick another one. | その選択肢はありません。別のものを選んでください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| That code has expired. Get a new one from the getbb.app dashboard. | そのコードは期限切れです。getbb.app のダッシュボードで新しいコードを取得してください。 | plugin bb-account (expired\_code) | `src/bb-0.51-09.json` |
-| That code is invalid or has expired. Get a new one from the getbb.app dashboard. | そのコードは無効か期限切れです。getbb.app のダッシュボードで新しいコードを取得してください。 | plugin bb-account (invalid\_code) | `src/bb-0.51-09.json` |
-| That code is wrong, expired or already used. Make a new code and try again. | コードが間違っているか、期限切れか、すでに使用されています。新しいコードを作成してもう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| That code was already used. Get a new one from the getbb.app dashboard. | そのコードはすでに使用されています。getbb.app のダッシュボードで新しいコードを取得してください。 | plugin bb-account (already\_used) | `src/bb-0.51-09.json` |
-| That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history. | 履歴が増えても bb を高速に保てます。移されたスレッドはアーカイブと検索から外れます。復元すると、完全な履歴とともに戻ります。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| That OAuth app's client secret, if it has one. Pipe it with --client-secret-stdin to keep it out of the process list | その OAuth アプリのクライアントシークレット（ある場合）。プロセス一覧に表示されないよう --client-secret-stdin でパイプしてください | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| That option has passed. Choose another time. | その時刻は過ぎています。別の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| That parent thread no longer exists. | その親スレッドはもう存在しません。 | index (body) | `src/bb-0.51-05.json` |
-| That parent thread was deleted. | その親スレッドは削除されました。 | index (body) | `src/bb-0.51-05.json` |
-| That prefix is already used by another project. | そのプレフィックスは別のプロジェクトですでに使われています。 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| That time has just passed. Pick another. | その時刻はちょうど過ぎました。別の時刻を選んでください。 | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
-| The account new threads use | 新しいスレッドが使うアカウント | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| The ACP agent exited while its session was being restored; the session was restored before continuing. | セッションの復元中に ACP エージェントが終了しました。続行する前にセッションを復元しました。 | plugin provider-acp (reason) | `src/bb-0.51-10.json` |
-| The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb を開くアドレスで、サインイン後にここへ戻ります（例：https://you.getbb.app）。デフォルトは bb の公開アドレス、またはこのマシンです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
-| The agent stopped before finishing this turn. | エージェントはこのターンを終える前に停止しました。 | thread-detail (text) | `src/bb-0.52-01.json` |
-| The app name must not be blank. | アプリ名を空にすることはできません。 | plugin environment-modal-sandbox (message) | `src/bb-0.51-10.json` |
-| The author catalog is not available. | 作者のカタログを利用できません。 | ToolsView (message) | `src/bb-0.51-05.json` |
-| The browser cannot convert the clipboard image | ブラウザーがクリップボードの画像を変換できません | index (text) | `src/bb-0.51-05.json` |
-| The browser cannot encode the clipboard image | ブラウザーがクリップボードの画像をエンコードできません | index (text) | `src/bb-0.51-05.json` |
-| The browser could not load this page. Try reloading or opening it externally. | ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| The browser could not open the PDF viewer. | ブラウザーで PDF ビューアーを開けませんでした。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
-| The browser's cookie database could not be read. | ブラウザーの Cookie データベースを読み取れませんでした。 | plugin-frontend (readFailed) | `src/bb-0.51-05.json` |
-| The changelog has no releases | 変更履歴にリリースがありません | SettingsView (text) | `src/bb-0.51-05.json` |
-| The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 作業コピーは、無視されたファイルも含めて削除されます。ブランチは残ります。この操作は元に戻せません。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | サーバーのサインインサービスに登録した OAuth アプリのクライアント ID。bb が自分で登録できないサービス向けです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The composer couldn't load. | 入力欄を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
-| The compute and its saved snapshots are deleted. Its environments remain as read-only history. | コンピューティングリソースと保存されたスナップショットは削除されます。環境は読み取り専用の履歴として残ります。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| The copied image could not be attached | コピーした画像を添付できませんでした | plugin composer (text) | `src/bb-0.51-09.json` |
-| The current Account Pooler account is temporarily rate limited. | 現在の Account Pooler のアカウントは、一時的にレート制限されています。 | plugin account-pool (message) | `src/bb-0.51-10.json` |
-| The definition changed or is no longer available. | 定義が変更されたか、利用できなくなりました。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| The Expo push relay endpoint used for mobile delivery. | モバイルへの配信に使う Expo のプッシュリレーのエンドポイント。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| The file response was not a PDF. | ファイルの応答が PDF ではありませんでした。 | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| The file target is not available on its declared host. | ファイルの対象が、宣言されたホストで利用できません。 | AppFileExternalNavigationDispatcher (description) | `src/bb-0.51-06.json` |
-| The first check runs within the hour. | 最初の確認は1時間以内に実行されます。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| The focused pane must exist | フォーカス中のペインが存在する必要があります | index (message) | `src/bb-0.51-06.json` |
-| The focused sidebar pane must exist | フォーカス中のサイドバーのペインが存在する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| The folder is empty. | フォルダーは空です。 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| The full address the browser ended on after you signed in | サインイン後にブラウザーが最後に表示した完全なアドレス | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The gateway cannot set these headers. | ゲートウェイはこれらのヘッダーを設定できません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| The getbb.app account this bb is signed in to. | この bb がサインインしている getbb.app のアカウント。 | plugin bb-account (description) | `src/bb-0.51-09.json` |
-| The GitHub PR Status plugin returned no pull request | 「GitHub PR ステータス」プラグインからプルリクエストが返されませんでした | index (message) | `src/bb-0.51-05.json` |
-| The GitHub pull request for each environment's current branch, keyed by environment id. | 各環境の現在のブランチの GitHub プルリクエスト（環境 ID ごと）。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
-| The in-app web browser runs in the bb desktop app. Open this thread there to browse the web. | アプリ内 Web ブラウザーは bb のデスクトップアプリで動作します。Web を閲覧するには、デスクトップアプリでこのスレッドを開いてください。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
-| the interaction failed | *kept in English on purpose* | plugin provider-claude-code, plugin provider-pi (message) | `src/bb-0.51-10.json` |
-| The latest search failed. The page shows saved catalog results. | 最新の検索に失敗しました。このページには保存されたカタログの結果が表示されています。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| The message being edited is no longer available. | 編集中のメッセージはもう利用できません。 | thread-detail (description, text) | `src/bb-0.51-06.json` |
-| The message left the queue before the edit was saved. | 編集を保存する前に、メッセージがキューから出ました。 | thread-detail (description) | `src/bb-0.51-06.json` |
-| The message to send | 送信するメッセージ | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| The Modal app the sandboxes are created in. | サンドボックスを作成する Modal のアプリ。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
-| The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | このエージェントが使えるモデルです。bb サーバー全体で1セットで、誰が開始したかに関係なく、bb harness のすべてのスレッドがこれを使います。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | この bb サーバーが全スレッドで同時に実行するスクリプトの最大数です（バックグラウンドスクリプトを含む）。各スクリプトは専用の JavaScript エンジンを持つワーカースレッドです。上限を超えて開始されたスクリプトは拒否されます。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| The move stopped before it finished. | 移行は完了前に停止しました。 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working. | 新しいマシンは bb サーバーに接続します。新しいマシンが作業を続けられるよう、サーバーのマシンは電源を入れたままにしてください。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
-| The next queued message changed. | キュー内の次のメッセージが変更されました。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| The old or new side of one changed file, for expanding diff context. | 差分のコンテキストを展開するための、変更されたファイルの変更前または変更後の内容。 | thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
-| The outline of your messages beside a thread. | スレッドの横に表示される、自分のメッセージのアウトライン。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| The personal folder's machine is unknown | 個人フォルダーのマシンが不明です | plugin environment-personal-workspace (message) | `src/bb-0.52-02.json` |
-| The plugin catalog is not available. | プラグインカタログは利用できません。 | ToolsView (message) | `src/bb-0.51-06.json` |
-| The plugin couldn't start. | プラグインを起動できませんでした。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| The plugin form crashed. | プラグインフォームがクラッシュしました。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| The plugin form is unavailable. | プラグインフォームは利用できません。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| The plugin is starting. | プラグインを起動しています。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| The plugin search is not available. | プラグイン検索は利用できません。 | ToolsView (message) | `src/bb-0.51-06.json` |
-| The plugins installed on this bb host. Turn one on or off, apply updates, or open it for settings and details. | この bb ホストにインストールされているプラグインです。オン／オフの切り替え、アップデートの適用、設定や詳細の表示ができます。 | plugins-collection-copy (text) | `src/bb-0.51-06.json` |
-| The previous token keeps working for ten minutes. Tokens are never printed. | 以前のトークンは10分間使えます。トークンが表示されることはありません。 | plugin account-pool (description) | `src/bb-0.51-10.json` |
-| The project and its threads are removed from bb. This cannot be undone. | プロジェクトとそのスレッドは bb から削除されます。この操作は元に戻せません。 | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| The project to switch it for | 切り替え対象のプロジェクト | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The project's warm worktrees on a machine also get a worktree of each listed project folder on that machine, with setup finished, and are handed only to new threads that branch exactly those folders. Folders are set per machine because each machine's checkout has its own folder paths. List none to stop branching folders. Members made with other folders are replaced. | マシン上のプロジェクトの準備済みワークツリーには、そのマシンで指定した各プロジェクトフォルダーのワークツリーもセットアップ済みで含まれ、それらのフォルダーをちょうど分岐する新しいスレッドにだけ渡されます。マシンごとの作業コピーでフォルダーのパスが異なるため、フォルダーはマシンごとに設定します。何も指定しなければフォルダーの分岐を止めます。ほかのフォルダーで作られたものは置き換えられます。 | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
-| The prompt box in threads, the New thread screen, and message editors. | スレッド、新規スレッド画面、メッセージエディターの入力欄。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| The provider cleans up resources it owns. Its environments remain as read-only history. | プロバイダーが自身のリソースをクリーンアップします。環境は読み取り専用の履歴として残ります。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| The removed checkout had no branch checked out, so there is no branch to restore it on. | 削除された作業コピーにはチェックアウト中のブランチがなかったため、復元先のブランチがありません。 | plugin environment-project-checkout (message) | `src/bb-0.52-02.json` |
-| The removed workspace had no branch checked out, so there is no branch to restore it on. | 削除されたワークスペースではブランチがチェックアウトされていなかったため、復元先のブランチがありません。 |  | `src/bb-0.51-10.json` |
-| The removed worktree had no branch checked out, so there is no branch to restore it on. | 削除されたワークツリーではブランチがチェックアウトされていなかったため、復元先のブランチがありません。 | plugin environment-git-worktree (message) | `src/bb-0.51-10.json` |
-| The request failed | リクエストに失敗しました | SettingsView (text) | `src/bb-0.51-06.json` |
-| The response contains fields that were not requested. | 応答に要求していないフィールドが含まれています。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| The restored version can keep running. Try again when a compatible update becomes available. | 復元したバージョンは引き続き動作します。互換性のあるアップデートが出たら、もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| The scan ran out of time, so some repos may be missing. | スキャンが時間切れになったため、一部のリポジトリが漏れている可能性があります。 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
-| The selected model is still loading. | 選択したモデルはまだ読み込み中です。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| The selection is not valid. | 選択が無効です。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| The sender thread is archived. | 送信元のスレッドはアーカイブされています。 | index (body) | `src/bb-0.51-06.json` |
-| The sender thread no longer exists. | 送信元のスレッドはもう存在しません。 | index (body) | `src/bb-0.51-06.json` |
-| The sender thread was deleted. | 送信元のスレッドは削除されました。 | index (body) | `src/bb-0.51-06.json` |
-| The server asks you to sign in. | サーバーからサインインを求められています。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| The server keeps running where it was. | サーバーは元の場所で動作を続けます。 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| The server machine can't be removed. | サーバーのマシンは削除できません。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| The server machine can't be removed. Move the server to another machine first. | サーバーのマシンは削除できません。先にサーバーを別のマシンに移行してください。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| The server's MCP address (http or https) | サーバーの MCP アドレス（http または https） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The server’s GitHub login will be used after saving. | 保存後はサーバーの GitHub ログインが使われます。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| The sign-in did not finish | サインインが完了しませんでした | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
-| The sign-in ended. Sign in again. | サインインが終了しました。もう一度サインインしてください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | この bb ホスト上のスキルです。自分のスキル、プロバイダーのスキル、プラグインに同梱のスキルがあり、bb で使うすべてのエージェントで動作します。 |  | `src/bb-0.51-06.json` |
-| The source does not include SKILL.md content. | ソースに SKILL.md の内容が含まれていません。 |  | `src/bb-0.51-06.json` |
-| The standard bb look | 標準の bb の外観 | index (description) | `src/bb-0.51-06.json` |
-| The system keyring could not be reached. Make sure it is running and unlocked, then try again. | システムのキーリングに接続できませんでした。キーリングが動作中でロック解除されていることを確認してから、もう一度お試しください。 | plugin-frontend (keychainUnavailable) | `src/bb-0.51-06.json` |
-| The tab opens again as soon as bb reconnects. | bb が再接続するとすぐに、このタブは再び開きます。 | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
-| The text is appended to the instructions bb already gives every agent on this host. | このテキストは、bb がこのホストのすべてのエージェントにすでに与えている指示の後に追加されます。 | plugin custom-instructions (description) | `src/bb-0.51-10.json` |
-| The thread is already running. | スレッドはすでに実行中です。 | index (body) | `src/bb-0.51-06.json` |
-| The thread is not running. | スレッドは実行されていません。 | index (body) | `src/bb-0.51-06.json` |
-| The thread is still starting. | スレッドはまだ開始中です。 | index (body) | `src/bb-0.51-06.json` |
-| The thread is stopping. | スレッドを停止しています。 | index (body) | `src/bb-0.51-06.json` |
-| The thread the client works for; defaults to the calling thread, or none | クライアントが作業するスレッド。デフォルトは呼び出し元のスレッド、またはなし | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The thread title at the top of a thread. | スレッドの上部に表示されるスレッドのタイトル。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| The thread to switch it for | 切り替え対象のスレッド | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The thread's name, renamed in place. | その場で名前を変更できるスレッド名。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| The token id half of a Modal API token (modal token new writes one to \~/.modal.toml). | Modal API トークンのトークン ID 部分（modal token new で \~/.modal.toml に書き込まれます）。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
-| The token secret half of the same Modal API token. | 同じ Modal API トークンのトークンシークレット部分。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
-| The tool's own name, as the server calls it | サーバーが呼ぶツール自身の名前 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| The total counts the worktrees bb can read now. A paused machine is listed, not counted. | 合計は、bb が現在読み取れるワークツリーを数えたものです。一時停止中のマシンは一覧に表示されますが、数えられません。 | plugin git (text) | `src/bb-0.52-02.json` |
-| The unified diff, file list and shortstat for one environment and target. | 1つの環境と比較対象についての統合差分、ファイル一覧、shortstat。 | thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
-| The update check did not complete. | アップデートの確認が完了しませんでした。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| The update couldn’t be completed. | アップデートを完了できませんでした。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| The worktree has commits that are not on any branch | このワークツリーには、どのブランチにも含まれないコミットがあります | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
-| the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-10.json` |
-| The worktree has uncommitted changes | このワークツリーにはコミットされていない変更があります | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
-| The worktree is locked | このワークツリーはロックされています | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
-| Theme | テーマ | SettingsView, plugin theme-preview, thread-detail (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Theme Preview | テーマプレビュー | marketplace, plugin plugin-api-docs, plugin theme-preview (displayName, firstParty, manifest.name +1) | `src/bb-0.51-11.json` |
-| Themes \& Appearance | テーマと外観 | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Then reload. | その後、再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| There is no new message to schedule or attach data to. | スケジュールやデータの添付ができる新しいメッセージがありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| There is nothing to send right now. | 現在送信できるものはありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-06.json` |
-| This action cannot be undone. | この操作は取り消せません。 | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
-| This app does not report its build number. Download the latest APK to check for updates. | このアプリはビルド番号を報告しません。最新の APK をダウンロードしてアップデートを確認してください。 |  | `src/bb-0.51-06.json` |
-| This application link is blocked or invalid. | このアプリのリンクはブロックされているか、無効です。 | index (text) | `src/bb-0.51-06.json` |
-| This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying. | この bb は getbb.app とペアリング済みですが、まだアカウントを読み込めていません。再試行を続けています。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
-| This BB is running from this instance | この BB はこのインスタンスから実行されています | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| This browser | このブラウザー | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| This browser can't use a mic. | このブラウザーではマイクを使えません。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| This browser does not expose microphone devices. | このブラウザーはマイクデバイスを公開していません。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | このブラウザーは HTTPS でサインインしたため、このプレーンな HTTP アドレスではそのサインインを使えません。HTTPS のアドレスを開くか、ここでもう一度サインインしてください。 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| This build includes changes since | このビルドには、次のバージョン以降の変更が含まれます： | SettingsView (text) | `src/bb-0.51-06.json` |
-| This code works once. Revoke a device below to sign it out. | このコードは1回だけ使えます。デバイスをサインアウトさせるには、下で取り消してください。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| This composer can't submit right now. | この入力欄は現在送信できません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This composer cannot submit programmatically. | この入力欄はプログラムから送信できません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This composer has no pickers to set. | この入力欄には設定できる選択項目がありません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This composer is no longer available. | この入力欄はもう利用できません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This composer is not ready to submit yet. | この入力欄はまだ送信の準備ができていません。 | root-compose (text) | `src/bb-0.51-06.json` |
-| This composer is not ready yet. | この入力欄はまだ準備ができていません。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| This composer isn't on screen. | この入力欄は画面に表示されていません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This computer | このコンピューター | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
-| This desktop app | このデスクトップアプリ | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| This device | このデバイス | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |
-| This document changed elsewhere while you were editing. | 編集中に、このドキュメントがほかの場所で変更されました。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| This document changed elsewhere. | このドキュメントはほかの場所で変更されました。 | plugin docs (message, text) | `src/bb-0.51-09.json` |
-| This document changed. Ask for an updated proposal before accepting. | このドキュメントは変更されました。承認する前に、更新された提案を依頼してください。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| This document was moved or deleted elsewhere. | このドキュメントはほかの場所で移動または削除されました。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| This document was moved or deleted. | このドキュメントは移動または削除されました。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| This evening | 今晩 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-06.json` |
-| This field is required. | この項目は必須です。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| This file is not text | このファイルはテキストではありません | plugin monaco-editor (reason) | `src/bb-0.51-10.json` |
-| This file is too large to preview. | このファイルは大きすぎてプレビューできません。 | FilePreview (text) | `src/bb-0.51-06.json` |
-| This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview. | このファイルオープナーは利用できません。プラグインがまだ読み込み中か、無効化または削除された可能性があります。組み込みのプレビューを使うには、ファイルを開き直してください。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| This file type can't be previewed. | このファイルの種類はプレビューできません。 | FilePreview (text) | `src/bb-0.51-06.json` |
-| This file was deleted. | このファイルは削除されました。 | TimelineFileDiffBlock (text) | `src/bb-0.51-06.json` |
-| This folder is empty. | このフォルダーは空です。 | RemotePathBrowser (message) | `src/bb-0.51-06.json` |
-| This form uses fields or constraints BB cannot display. | このフォームは、BB が表示できないフィールドや制約を使っています。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.51-10.json` |
-| This gateway token is not valid for the calling machine or owner | このゲートウェイトークンは、呼び出し元のマシンまたは所有者には無効です | plugin mcp-gateway (message) | `src/bb-0.52-02.json` |
-| This item no longer exists. | この項目はもう存在しません。 | index, plugin thread-list (error) | `src/bb-0.51-06.json` |
-| This label isn't used by any tasks. | このラベルはどのタスクにも使われていません。 | plugin tasks (description) | `src/bb-0.51-09.json` |
-| This link is not a valid HTTP or HTTPS URL, or its request identifier is missing. | このリンクは有効な HTTP または HTTPS の URL ではないか、リクエスト ID がありません。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.51-10.json` |
-| This machine | このマシン | MachineSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| this machine | このマシン | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
-| This machine is offline. Scanning and cleanup are available once it reconnects. | このマシンはオフラインです。再接続すると、スキャンとクリーンアップができるようになります。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| This machine is waiting for approval in your tailnet. | このマシンは tailnet での承認を待っています。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| This only takes a moment. | すぐに完了します。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| This pane has no right panel. | このペインには右パネルがありません。 | workspace-route (text) | `src/bb-0.51-06.json` |
-| This panel view is unavailable. | このパネルのビューは利用できません。 | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This phone | このスマートフォン | SettingsSidebar (text) | `src/bb-0.51-06.json` |
-| This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | このスマートフォンはこの bb にサインインしていません。アプリの「設定 → サーバー」を開き、「もう一度サインイン」を選んでください。 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| This plugin does not describe itself. | このプラグインには説明がありません。 | ToolsView (description) | `src/bb-0.51-06.json` |
-| This plugin is not installed. | このプラグインはインストールされていません。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed. | このプラグインは実行されていないため、コマンド、設定、エージェントのツール、アプリの表示領域、スレッドとの連携を一覧表示できません。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| This plugin panel is not available. The plugin may have been disabled or removed. | このプラグインのパネルは利用できません。プラグインが無効化または削除された可能性があります。 | workspace-route (text) | `src/bb-0.51-06.json` |
-| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | このプラグインはプロバイダー間でメモリを共有します。重複や競合を避けるため、「設定 → プラグイン → Claude Code プロバイダー」と「Codex プロバイダー」でプロバイダー独自のメモリを無効にすることをおすすめします。 | plugin memory (text) | `src/bb-0.51-09.json` |
-| This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | このプラグインのタブは利用できません。プラグインがまだ読み込み中か、無効化または削除された可能性があります。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| This prefix cannot start a valid git branch name. | このプレフィックスでは有効な Git ブランチ名を始められません。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| This project is being deleted. | このプロジェクトは削除中です。 | index (body) | `src/bb-0.51-06.json` |
-| This project no longer exists. | このプロジェクトはもう存在しません。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
-| This project only | このプロジェクトのみ | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| This project was deleted. | このプロジェクトは削除されました。 | index (body) | `src/bb-0.51-06.json` |
-| This question could not be displayed. | この質問を表示できませんでした。 | plugin ask-user-question, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| This registry skill could not be loaded. | このレジストリのスキルを読み込めませんでした。 |  | `src/bb-0.51-06.json` |
-| This registry skill is no longer available from its source. | このレジストリのスキルは、ソースから利用できなくなりました。 |  | `src/bb-0.51-06.json` |
-| This replaces every stored header. Leave the value empty to send none. | 保存されているすべてのヘッダーを置き換えます。何も送信しない場合は値を空のままにしてください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This request could not be displayed. | このリクエストを表示できませんでした。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
-| This secret request is invalid. | このシークレットのリクエストは無効です。 | plugin secrets (text) | `src/bb-0.51-09.json` |
-| This server | このサーバー | plugin bb-account (label) | `src/bb-0.51-09.json` |
-| This server already listens on every network, so devices here can reach it now. | このサーバーはすでにすべてのネットワークで待ち受けているため、ここにあるデバイスからすぐに接続できます。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
-| This server offers no tools. | このサーバーはツールを提供していません。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This side chat tab is missing its thread reference. | このサイドチャットのタブには、スレッドへの参照がありません。 | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| This side of the file is not available | ファイルのこちら側は利用できません | plugin git (message) | `src/bb-0.51-10.json` |
-| This sign-in request is invalid. | このサインインリクエストは無効です。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here. | このサインインは HTTPS で行われました。HTTPS のアドレスを開くか、ここでもう一度サインインしてください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| This tab is open in another bb window | このタブは別の bb ウィンドウで開かれています | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
-| This tab is open in the bb desktop app. | このタブは bb のデスクトップアプリで開かれています。 | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
-| This tab is open on another computer | このタブは別のコンピューターで開かれています | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
-| This thread failed and cannot continue. | このスレッドは失敗したため、続行できません。 | index (body) | `src/bb-0.51-06.json` |
-| This thread is a child of | このスレッドの親： | thread-detail (bodyLead) | `src/bb-0.51-06.json` |
-| This thread is no longer available. | このスレッドはもう利用できません。 | PluginThreadChat (text) | `src/bb-0.51-06.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | マシンの削除中は、このスレッドを利用できません。履歴は保持されます。 | plugin-frontend (removing) | `src/bb-0.51-06.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | マシンのクリーンアップが保留中のため、このスレッドを利用できません。マシンの設定でクリーンアップを再試行するか、マシンがもう存在しない場合はクリーンアップせずに削除してください。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-06.json` |
-| This thread only | このスレッドのみ | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | このスレッドは削除されました。 | index (body) | `src/bb-0.51-06.json` |
-| This thread was forked from | このスレッドのフォーク元： | thread-detail (bodyLead) | `src/bb-0.51-06.json` |
-| This thread's model options are still loading. | このスレッドのモデルのオプションはまだ読み込み中です。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| This thread’s machine was removed. You can still view its history. | このスレッドのマシンは削除されました。履歴は引き続き表示できます。 | plugin-frontend (removed) | `src/bb-0.51-06.json` |
-| This version is incompatible with bb. | このバージョンは bb と互換性がありません。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| This version of the bb app can't sign in to bb on its own. | このバージョンの bb アプリは、単独では bb にサインインできません。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | このデバイスでアプリケーションが開きます。 | ApplicationUrlDialogView (text) | `src/bb-0.51-06.json` |
-| This will stop current work. | 現在の作業が停止します。 | ThreadArchiveDialog (text) | `src/bb-0.51-06.json` |
-| This workflow panel has invalid run parameters. | このワークフローパネルの実行パラメーターが無効です。 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Thought | 思考 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-06.json` |
-| Thread | スレッド | index, plugin plugin-api-docs, plugin prompt-library +1 (text, label, thread +1) | `src/bb-0.51-06.json` |
-| Thread actions | スレッドの操作 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-06.json` |
-| Thread already running | スレッドはすでに実行中です | index (title) | `src/bb-0.51-06.json` |
-| Thread archive confirmation | スレッドアーカイブ時の確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Thread archived | スレッドをアーカイブしました | index (text, title) | `src/bb-0.51-06.json` |
-| Thread Content | スレッドのコンテンツ | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Thread context | スレッドのコンテキスト | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-06.json` |
-| Thread context before sending | 送信前のスレッドのコンテキスト | thread-detail (ariaLabel) | `src/bb-0.51-06.json` |
-| Thread defaults | スレッドのデフォルト | ProjectDetailSettingsView (title) | `src/bb-0.51-06.json` |
-| Thread deleted | スレッドを削除しました | index (title) | `src/bb-0.51-06.json` |
-| Thread deleted from cold storage | コールドストレージからスレッドを削除しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Thread details | スレッドの詳細 | thread-detail (drawerLabel) | `src/bb-0.51-06.json` |
-| Thread failed | スレッドが失敗しました | index (title) | `src/bb-0.51-06.json` |
-| Thread file links are only available when the thread has an environment. | スレッドのファイルリンクは、スレッドに環境がある場合のみ利用できます。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thread file links must use absolute file paths. | スレッドのファイルリンクには絶対パスを使う必要があります。 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thread files deleted | スレッドのファイルを削除しました | plugin storage-retention (completed) | `src/bb-0.51-09.json` |
-| Thread has a message waiting to send | 送信待ちのメッセージがあるスレッド | plugin-frontend (queued-waiting) | `src/bb-0.51-06.json` |
-| Thread has unsubmitted draft | 未送信の下書きがあるスレッド | plugin-frontend (draft) | `src/bb-0.51-06.json` |
-| Thread header title | スレッドのヘッダーのタイトル | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-06.json` |
-| Thread history | スレッドの履歴 | thread-detail (ariaLabel) | `src/bb-0.51-06.json` |
-| Thread ids whose child threads are collapsed. | 子スレッドが折りたたまれているスレッドの ID。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Thread info | スレッド情報 | index (tooltip) | `src/bb-0.51-06.json` |
-| Thread is archived | スレッドはアーカイブ済みです | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 一覧に表示するスレッドの状態：アクティブ、アーカイブ済み、またはその両方。少なくとも1つが必要です。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Thread link copied | スレッドのリンクをコピーしました | index (text) | `src/bb-0.51-06.json` |
-| Thread list | スレッド一覧 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-06.json` |
-| Thread list couldn't load. | スレッド一覧を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
-| Thread Management | スレッドの管理 | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Thread name | スレッド名 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-06.json` |
-| Thread needs user input | ユーザーの入力が必要なスレッド | plugin-frontend (waiting-for-input) | `src/bb-0.51-06.json` |
-| Thread nesting is limited to 4 levels. | スレッドの入れ子は4階層までです。 | index (body) | `src/bb-0.51-06.json` |
-| Thread not running | スレッドは実行されていません | index (title) | `src/bb-0.51-06.json` |
-| Thread outline | スレッドのアウトライン | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-06.json` |
-| Thread restored | スレッドを復元しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Thread starting | スレッドを開始中 | index (title) | `src/bb-0.51-06.json` |
-| Thread stopping | スレッドを停止中 | index (title) | `src/bb-0.51-06.json` |
-| Thread storage | スレッドのストレージ | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-06.json` |
-| Thread table of contents | スレッドの目次 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-06.json` |
-| Thread timeline renderer context is missing | スレッドのタイムラインのレンダラーのコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thread timeline turn-state context is missing | スレッドのタイムラインのターン状態のコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
-| Thread titles | スレッドタイトル | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-09.json` |
-| Thread working | スレッド実行中 | plugin-frontend (runtime) | `src/bb-0.51-06.json` |
-| Thread working with unsubmitted draft | 未送信の下書きがあるスレッドが実行中 | plugin-frontend (working-draft) | `src/bb-0.51-06.json` |
-| ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-06.json` |
-| Threads | スレッド | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-06.json` |
-| Threads \& editing | スレッドと編集 |  | `src/bb-0.51-06.json` |
-| Threads actions | 「スレッド」セクションの操作 |  | `core.json` |
-| Threads archived | スレッドをアーカイブしました | index (text) | `src/bb-0.51-06.json` |
-| Threads in this section will move back to Threads. | このセクションのスレッドは「スレッド」に戻ります。 | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Threads unavailable | スレッドを利用できません | plugin thread-list (message) | `src/bb-0.51-09.json` |
-| Threads using the most storage | ストレージを最も多く使っているスレッド | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Threads · Archived | スレッド · アーカイブ済み | index (text) | `src/bb-0.51-06.json` |
-| Throughput | スループット | ToolsView (text) | `src/bb-0.51-06.json` |
-| Tier | ティア | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Time | 時刻 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
-| Timed out | タイムアウト | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Timeline image preview | タイムラインの画像プレビュー | thread-detail (title) | `src/bb-0.51-06.json` |
-| Tint browser tabs to tell instances apart. | ブラウザーのタブに色を付けて、インスタンスを見分けます。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-06.json` |
-| Title | タイトル | plugin github (text, placeholder) | `src/bb-0.51-09.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Bash コマンドの行のタイトルに、コマンドそのものではなく Claude によるコマンドの短い説明を表示します。承認プロンプトには引き続きコマンドが表示されます。各スレッドの次のメッセージから適用され、既存の行のタイトルはそのままです。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Titles use the start of the prompt. | タイトルはプロンプトの冒頭を使用します。 | SettingsView (offDescription) | `src/bb-0.51-06.json` |
-| To | 宛先 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | サーバーを実行するマシンを変更するには、下にあるほかのマシンの ⋯ メニューを開いて次を選んでください： | SettingsView (text) | `src/bb-0.51-06.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | ドラッグできる項目を持ち上げるにはスペースキーを押します。ドラッグ中は矢印キーで項目を移動します。もう一度スペースキーを押すと新しい位置に置かれ、Esc キーでキャンセルします。 | plugin thread-list (draggable) | `src/bb-0.51-09.json` |
-| To-do list | ToDo リスト | thread-detail (ariaLabel) | `src/bb-0.51-06.json` |
-| Today | 今日 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-06.json` |
-| Todo | ToDo | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-06.json` |
-| Toggle diff | 差分表示を切り替え | plugin git (title) | `src/bb-0.51-09.json` |
-| Toggle focused chat pane size | フォーカス中のチャットペインのサイズを切り替え | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Toggle model picker | モデル選択を開く / 閉じる | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Toggle panel | パネルの表示を切り替え | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Toggle panel full screen | パネルの全画面表示を切り替え | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Toggle queued messages | キュー内のメッセージの表示を切り替え | QueuedMessagesList (aria-label) | `src/bb-0.51-06.json` |
-| Toggle Sidebar | サイドバーの表示を切り替え | index (text) | `src/bb-0.51-06.json` |
-| Toggle sidebar | サイドバーの表示を切り替え | app-command-metadata, index (text) | `src/bb-0.51-06.json` |
-| Token Usage \& Limits | トークンの使用量と上限 | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Tomorrow | 明日 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Tomorrow morning | 明日の朝 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-06.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | このネットワークからのサインインの試行が多すぎます。1分待ってから、もう一度お試しください。 | plugin bb-account (rate\_limited) | `src/bb-0.51-09.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | 間違ったコードが多すぎます。数分待ってからもう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | ツールの引数 | plugin provider-codex (aria-label) | `src/bb-0.51-09.json` |
-| Tool name, such as linear\_\_create\_issue | ツール名（例：linear\_\_create\_issue） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Stopped manually | 手動で停止しました |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

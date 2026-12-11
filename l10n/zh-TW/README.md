@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 96 |
+| templates | 97 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 37 |
 | window titles | 37 |
@@ -177,6 +177,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Steer current run (Enter), `{name}` to queue | 引導目前執行（Enter），`{name}` 排入佇列 |
 | Steer when ready (Enter), `{name}` to queue | 就緒時引導（Enter），`{name}` 排入佇列 |
 | Queue follow-up (Enter), `{name}` to steer | 追問排入佇列（Enter），`{name}` 引導 |
+| When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：`{name}` → `{name2}` |
 
 ## Context-dependent translations
 

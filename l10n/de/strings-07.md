@@ -16,7 +16,7 @@
 | Workspace status unavailable | Status des Arbeitsbereichs nicht verfügbar |  | `src/bb-0.50-04.json` |
 | Workspace status unavailable. | Status des Arbeitsbereichs nicht verfügbar. |  | `src/bb-0.50-18.json` |
 | Workspace unavailable | Arbeitsbereich nicht verfügbar |  | `src/bb-0.50-05.json` |
-| Worktree | *same as English* | marketplace, plugin environment-git-worktree, plugin plugin-api-docs +2 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
+| Worktree | *same as English* | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
 | Worktree actions | Worktree-Aktionen |  | `src/bb-0.50-15.json` |
 | Worktree group | Worktree-Gruppe | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Worktree removal started. | Entfernen des Worktrees gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
@@ -24,13 +24,13 @@
 | Worktree settings | Worktree-Einstellungen | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
 | Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
-| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
+| Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees removed | Worktrees entfernt | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |
 | Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Vorab eingerichtete Worktrees, damit neue Threads auf dem Standard-Branch sofort starten. Jeder Rechner übernimmt die Anzahl des Projekts, sofern du ihm keine eigene gibst. | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Wrap diff lines | Diff-Zeilen umbrechen |  | `src/bb-0.50-15.json` |
-| Wrap lines | Zeilen umbrechen | thread-detail (text) | `src/bb-0.50-18.json` |
+| Wrap lines | Zeilen umbrechen | plugin git, thread-detail (text) | `src/bb-0.50-18.json` |
 | Wrap long lines | Lange Zeilen umbrechen |  | `src/bb-0.50-15.json` |
 | Write 1 path | 1 Pfad schreiben | thread-detail (text) | `src/bb-0.50-24.json` |
 | Write a follow-up | Nachfrage schreiben | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
@@ -67,13 +67,13 @@
 | You said it isn't an issue | Du hast gesagt, es sei kein Problem |  | `src/bb-0.50-15.json` |
 | You're all caught up | Du bist auf dem neuesten Stand |  | `src/bb-0.50-15.json` |
 | You've already claimed an address on this account. | Du hast für dieses Konto bereits eine Adresse gesichert. |  | `src/bb-0.50-15.json` |
-| Your bb will be reachable again at: | Dein bb ist wieder erreichbar unter: |  | `src/bb-0.50-29.json` |
+| Your bb will be reachable again at: | Dein bb ist wieder erreichbar unter: | plugin connect (text) | `src/bb-0.50-29.json` |
 | Your bb will live at | Dein bb wird erreichbar sein unter |  | `src/bb-0.50-15.json` |
 | Your bb, reachable anywhere | Dein bb, überall erreichbar |  | `src/bb-0.50-15.json` |
 | Your bbs | Deine bbs |  | `src/bb-0.50-15.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Dein Browser hat den Zugriff auf bb auf diesem Gerät blockiert. Erlaube dieser Website in den Browsereinstellungen den Zugriff auf das lokale Netzwerk und lade bb dann neu. | SettingsView (text) | `src/bb-0.50-21.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell. |  | `src/bb-0.50-27.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell. |  | `src/bb-0.50-27.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Deine Codex-Sitzung ist abgelaufen. Führe \`codex login\` auf dem primären Rechner aus, um dich anzumelden | plugin provider-codex (message) | `src/bb-0.52-02.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Your enabled plugins are running again. | Deine aktivierten Plugins laufen wieder. | index (description) | `src/bb-0.50-04.json` |
@@ -82,7 +82,7 @@
 | Your message edit is in the composer | Deine Änderung der Nachricht ist im Eingabefeld | thread-detail (text) | `src/bb-0.51.json` |
 | Your messages | Deine Nachrichten | ThreadOutline (label) | `src/bb-0.50-24.json` |
 | Your phone reaches bb over the same routes as your machines. | Dein Handy erreicht bb über dieselben Routen wie deine Rechner. | AddMachineDialog (text) | `src/bb-0.51.json` |
-| Your provider subscription usage. | Die Nutzung deines Anbieter-Abos. |  | `src/bb-0.50-32.json` |
+| Your provider subscription usage. | Die Nutzung deines Anbieter-Abos. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Your queued message edit is in the composer | Deine Änderung der eingereihten Nachricht ist im Eingabefeld | thread-detail (text) | `src/bb-0.51.json` |
 | Your threads, settings and plugin data move to | Deine Threads, Einstellungen und Plugin-Daten ziehen um auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | You’re on the list. We’ll be in touch. | Du stehst auf der Liste. Wir melden uns. |  | `src/bb-0.50-15.json` |
@@ -97,14 +97,14 @@
 | · locked | · gesperrt | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
 | · provisioning failed | · Bereitstellung fehlgeschlagen | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
 | · prunable | · bereinigbar | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
-| · refreshing… | · wird aktualisiert… |  | `src/bb-0.50-27.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb versucht es weiter, und der Fernzugriff startet, sobald es klappt. |  | `src/bb-0.50-29.json` |
-| — check which account this bb uses under bb account. | — prüfe unter bb account, welches Konto dieses bb verwendet. |  | `src/bb-0.50-29.json` |
-| — check your connection, then try again. | — prüfe deine Verbindung und versuche es dann erneut. |  | `src/bb-0.50-29.json` |
-| — each code works once. | — jeder Code funktioniert nur einmal. |  | `src/bb-0.50-29.json` |
+| · refreshing… | · wird aktualisiert… | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| — bb keeps retrying, and remote access starts once it does. | — bb versucht es weiter, und der Fernzugriff startet, sobald es klappt. | plugin connect (tail) | `src/bb-0.50-29.json` |
+| — check which account this bb uses under bb account. | — prüfe unter bb account, welches Konto dieses bb verwendet. | plugin connect (tail) | `src/bb-0.50-29.json` |
+| — check your connection, then try again. | — prüfe deine Verbindung und versuche es dann erneut. | plugin connect (tail) | `src/bb-0.50-29.json` |
+| — each code works once. | — jeder Code funktioniert nur einmal. | plugin connect (tail) | `src/bb-0.50-29.json` |
 | — nothing was checked, so this is not an approval. | – es wurde nichts geprüft, also ist das keine Freigabe. |  | `src/bb-0.50-05.json` |
-| — they only last 10 minutes. | — sie gelten nur 10 Minuten. |  | `src/bb-0.50-29.json` |
-| — turn bb account on under Plugins, then try again. | — schalte bb account unter Plugins ein und versuche es dann erneut. |  | `src/bb-0.50-29.json` |
+| — they only last 10 minutes. | — sie gelten nur 10 Minuten. | plugin connect (tail) | `src/bb-0.50-29.json` |
+| — turn bb account on under Plugins, then try again. | — schalte bb account unter Plugins ein und versuche es dann erneut. | plugin connect (tail) | `src/bb-0.50-29.json` |
 | — use the tab's Open with menu to choose another viewer. | — wähle über das Menü „Öffnen mit“ des Tabs einen anderen Viewer. | plugin docs (errorHint) | `src/bb-0.50-29.json` |
 | ← Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
 | → compare side by side | → nebeneinander vergleichen | ToolsView (text) | `src/bb-0.50-24.json` |

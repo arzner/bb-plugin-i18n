@@ -92,5 +92,6 @@
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "ru": "Создать рабочее дерево из {name}, а для {name2} — рабочие деревья из их веток по умолчанию" },
   { "en": "Steer current run (Enter), {name} to queue", "ru": "Направить текущий запуск (Enter), {name} — в очередь" },
   { "en": "Steer when ready (Enter), {name} to queue", "ru": "Направить, когда будет готово (Enter), {name} — в очередь" },
-  { "en": "Queue follow-up (Enter), {name} to steer", "ru": "В очередь уточнения (Enter), {name} — направить" }
+  { "en": "Queue follow-up (Enter), {name} to steer", "ru": "В очередь уточнения (Enter), {name} — направить" },
+  { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "ru": "Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: {name} → {name2}" }
 ]

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 94 |
+| templates | 95 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 37 |
 | window titles | 37 |
@@ -179,6 +179,7 @@ examples of the numbers it is used for.
 | Steer current run (Enter), `{name}` to queue | Направить текущий запуск (Enter), `{name}` — в очередь |
 | Steer when ready (Enter), `{name}` to queue | Направить, когда будет готово (Enter), `{name}` — в очередь |
 | Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
+| When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
 
 ## Context-dependent translations
 
