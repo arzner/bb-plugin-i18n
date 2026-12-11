@@ -1,70 +1,70 @@
 {
  "schema": 1,
- "commit": "33b8190a1b633beb8368edff90b3585aaf4dff8b",
- "run": 48746140168,
- "date": "2026-12-11T08:42:32.334Z",
+ "commit": "4b7a8f8c6c032b958a6e1e812dd0cbd2064d2d6f",
+ "run": 48777961472,
+ "date": "2026-12-11T12:05:00.904Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 71.3,
-   "translatedNodes": 1221,
-   "englishNodes": 491,
+   "coverage": 71.4,
+   "translatedNodes": 1222,
+   "englishNodes": 489,
    "screens": 20,
    "clipped": 0
   },
   "es": {
-   "coverage": 73.9,
-   "translatedNodes": 1265,
-   "englishNodes": 447,
+   "coverage": 74,
+   "translatedNodes": 1266,
+   "englishNodes": 445,
    "screens": 20,
    "clipped": 0
   },
   "ja": {
-   "coverage": 77.2,
-   "translatedNodes": 1321,
-   "englishNodes": 391,
+   "coverage": 77.3,
+   "translatedNodes": 1322,
+   "englishNodes": 389,
    "screens": 20,
    "clipped": 0
   },
   "ko": {
-   "coverage": 78.3,
-   "translatedNodes": 1341,
-   "englishNodes": 371,
+   "coverage": 78.4,
+   "translatedNodes": 1342,
+   "englishNodes": 369,
    "screens": 20,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 72.9,
-   "translatedNodes": 1248,
-   "englishNodes": 464,
+   "coverage": 73,
+   "translatedNodes": 1249,
+   "englishNodes": 462,
    "screens": 20,
    "clipped": 0
   },
   "ru": {
-   "coverage": 78.5,
-   "translatedNodes": 1344,
-   "englishNodes": 368,
+   "coverage": 78.6,
+   "translatedNodes": 1345,
+   "englishNodes": 366,
    "screens": 20,
    "clipped": 0
   },
   "uk": {
-   "coverage": 77.2,
-   "translatedNodes": 1321,
-   "englishNodes": 391,
+   "coverage": 77.3,
+   "translatedNodes": 1322,
+   "englishNodes": 389,
    "screens": 20,
    "clipped": 0
   },
   "zh-CN": {
-   "coverage": 78.4,
-   "translatedNodes": 1342,
-   "englishNodes": 370,
+   "coverage": 78.5,
+   "translatedNodes": 1343,
+   "englishNodes": 368,
    "screens": 20,
    "clipped": 0
   },
   "zh-TW": {
-   "coverage": 78.3,
-   "translatedNodes": 1341,
-   "englishNodes": 371,
+   "coverage": 78.4,
+   "translatedNodes": 1342,
+   "englishNodes": 369,
    "screens": 20,
    "clipped": 0
   }
@@ -73,65 +73,65 @@
   "width": 390,
   "locales": {
    "de": {
-    "coverage": 76.6,
-    "translatedNodes": 1110,
-    "englishNodes": 339,
+    "coverage": 76.8,
+    "translatedNodes": 1111,
+    "englishNodes": 336,
     "screens": 22,
     "clipped": 0
    },
    "es": {
-    "coverage": 79.9,
-    "translatedNodes": 1158,
-    "englishNodes": 291,
+    "coverage": 80.1,
+    "translatedNodes": 1159,
+    "englishNodes": 288,
     "screens": 22,
     "clipped": 0
    },
    "ja": {
-    "coverage": 83.6,
-    "translatedNodes": 1212,
-    "englishNodes": 237,
+    "coverage": 83.8,
+    "translatedNodes": 1213,
+    "englishNodes": 234,
     "screens": 22,
     "clipped": 0
    },
    "ko": {
-    "coverage": 85,
-    "translatedNodes": 1232,
-    "englishNodes": 217,
+    "coverage": 85.2,
+    "translatedNodes": 1233,
+    "englishNodes": 214,
     "screens": 22,
     "clipped": 0
    },
    "pt-BR": {
-    "coverage": 78.7,
-    "translatedNodes": 1141,
-    "englishNodes": 308,
+    "coverage": 78.9,
+    "translatedNodes": 1142,
+    "englishNodes": 305,
     "screens": 22,
     "clipped": 0
    },
    "ru": {
-    "coverage": 85.2,
-    "translatedNodes": 1234,
-    "englishNodes": 215,
+    "coverage": 85.3,
+    "translatedNodes": 1235,
+    "englishNodes": 212,
     "screens": 22,
     "clipped": 0
    },
    "uk": {
-    "coverage": 83.6,
-    "translatedNodes": 1212,
-    "englishNodes": 237,
+    "coverage": 83.8,
+    "translatedNodes": 1213,
+    "englishNodes": 234,
     "screens": 22,
     "clipped": 0
    },
    "zh-CN": {
-    "coverage": 85.1,
-    "translatedNodes": 1233,
-    "englishNodes": 216,
+    "coverage": 85.3,
+    "translatedNodes": 1234,
+    "englishNodes": 213,
     "screens": 22,
     "clipped": 0
    },
    "zh-TW": {
-    "coverage": 85,
-    "translatedNodes": 1232,
-    "englishNodes": 217,
+    "coverage": 85.2,
+    "translatedNodes": 1233,
+    "englishNodes": 214,
     "screens": 22,
     "clipped": 0
    }
