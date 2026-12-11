@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { hideBbSettingsForm, hidingRule, RELEASED_ANCHOR, SETTING_ANCHORS } from "./bb-settings-form.js";
 
@@ -33,6 +33,7 @@ const searchTarget = (label: string) =>
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 afterEach(() => {
+  window.history.replaceState(null, "");
   document.head.innerHTML = "";
   document.body.innerHTML = "";
 });
@@ -74,5 +75,43 @@ describe("bb's form of the declared settings next to the settings section", () =
 
     document.body.innerHTML = `<div data-testid="plugin-detail-memory"><div id="other">${FORM}</div><div></div></div>`;
     expect(hidden(document.getElementById("other")!)).toBe(false);
+  });
+
+  it("moves a search that reached bb's row before the section was mounted", async () => {
+    const scrolled: Element[] = [];
+    const scrollIntoView = vi.fn(function (this: Element) {
+      scrolled.push(this);
+    });
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { value: scrollIntoView, configurable: true });
+    const label = SETTING_ANCHORS.userDictionary;
+    // As bb 0.52 navigates from its settings search (react-router location state).
+    window.history.replaceState({ usr: { settingsSearchAnchor: label }, key: "k", idx: 1 }, "");
+    const { card, section } = detailsPage(FORM);
+    const row = card.querySelector(`[data-settings-anchor="${label}"]`)!;
+    row.classList.add("bb-search-flash");
+
+    hideBbSettingsForm(section);
+    const target = section.querySelector(`[data-settings-anchor="${label}"]`)!;
+    expect(scrolled).toEqual([target]);
+    expect(target.classList.contains("bb-search-flash")).toBe(true);
+    expect(row.classList.contains("bb-search-flash")).toBe(false);
+    // Once per mount, not on every later render of bb's rows.
+    card.innerHTML = FORM;
+    await flush();
+    expect(card.querySelector(`[${RELEASED_ANCHOR}="${label}"]`)).not.toBeNull();
+    expect(scrolled).toHaveLength(1);
+  });
+
+  it("hides nothing when bb's form and the section share one wrapper", () => {
+    document.body.innerHTML = `
+      <div data-testid="plugin-detail-i18n">
+        <div id="wrapper">
+          <div id="card">${FORM}</div>
+          <div id="section"><div data-settings-anchor="${SETTING_ANCHORS.userDictionary}"></div></div>
+        </div>
+      </div>`;
+    hideBbSettingsForm(document.getElementById("section")!);
+    expect(hidden(document.getElementById("wrapper")!)).toBe(false);
+    expect(document.querySelector(`[${RELEASED_ANCHOR}]`)).toBeNull();
   });
 });

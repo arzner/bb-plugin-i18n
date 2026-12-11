@@ -102,8 +102,8 @@ export interface Messages {
   /**
    * bb's own form field of the setting `collectMissing`: its label is
    * `collectLabel`, this its description, a pointer to the settings section
-   * (which shows the switch while a translated language is chosen). The
-   * English one is the descriptor's.
+   * (which shows the switch always and the list while a translated language
+   * is chosen). The English one is the descriptor's.
    */
   collectSettingDescription: string;
   /** Problems of the user dictionary's text (see user-dictionary.ts). */
@@ -188,7 +188,7 @@ const en: Messages = {
   ownSettingDescription:
     'Raw JSON, e.g. {"de": {"Settings": "Optionen"}}. Better edit it in the Language section of the plugin settings: it checks the JSON and warns when the saved text changed since you started editing.',
   collectSettingDescription:
-    'Also in the Language section of the plugin settings while a translated language is chosen, with the collected strings. In a terminal: `bb i18n missing`.',
+    'Also in the Language section of the plugin settings, which lists the collected strings while a translated language is chosen. In a terminal: `bb i18n missing`.',
   problemSyntax: (detail) => `Not valid JSON: ${detail}`,
   problemTooLong: (max) => `Too long: at most ${max} characters.`,
   problemShape: (locale) =>
@@ -273,7 +273,7 @@ const ru: Messages = {
   ownSettingDescription:
     'JSON как есть, например {"ru": {"Settings": "Опции"}}. Удобнее править в разделе «Язык · Language» настроек плагина: он проверяет JSON и предупреждает, если сохранённый текст изменился с начала правки.',
   collectSettingDescription:
-    'Есть и в разделе «Язык · Language» настроек плагина, пока выбран язык перевода, вместе со списком собранных строк. В терминале: `bb i18n missing`.',
+    'Есть и в разделе «Язык · Language» настроек плагина; там же, пока выбран язык перевода, список собранных строк. В терминале: `bb i18n missing`.',
   problemSyntax: (detail) => `Это не JSON: ${detail}`,
   problemTooLong: (max) => `Слишком длинно: не больше ${max} символов.`,
   problemShape: (locale) =>
@@ -360,7 +360,7 @@ const de: Messages = {
   ownSettingDescription:
     'Roh-JSON, z. B. {"de": {"Settings": "Optionen"}}. Bearbeite es besser im Abschnitt „Sprache · Language“ der Plugin-Einstellungen: Er prüft das JSON und warnt, wenn sich der gespeicherte Text seit Beginn der Bearbeitung geändert hat.',
   collectSettingDescription:
-    'Auch im Abschnitt „Sprache · Language“ der Plugin-Einstellungen, solange eine übersetzte Sprache gewählt ist, mit den gesammelten Texten. Im Terminal: `bb i18n missing`.',
+    'Auch im Abschnitt „Sprache · Language“ der Plugin-Einstellungen, der bei einer übersetzten Sprache die gesammelten Texte zeigt. Im Terminal: `bb i18n missing`.',
   problemSyntax: (detail) => `Kein gültiges JSON: ${detail}`,
   problemTooLong: (max) => `Zu lang: höchstens ${max} Zeichen.`,
   problemShape: (locale) =>
@@ -445,7 +445,7 @@ const zhCN: Messages = {
   ownSettingDescription:
     '原始 JSON，例如 {"zh-CN": {"Settings": "设定"}}。建议在插件设置的“语言 · Language”部分编辑：它会检查 JSON，并在开始编辑后已保存的文本发生变化时提醒你。',
   collectSettingDescription:
-    '选择翻译语言后，插件设置的“语言 · Language”部分也有此开关，并列出收集到的字符串。在终端中：`bb i18n missing`。',
+    '插件设置的“语言 · Language”部分也有此开关；选择翻译语言后，那里还会列出收集到的字符串。在终端中：`bb i18n missing`。',
   problemSyntax: (detail) => `不是有效的 JSON：${detail}`,
   problemTooLong: (max) => `太长：最多 ${max} 个字符。`,
   problemShape: (locale) =>
@@ -530,7 +530,7 @@ const ja: Messages = {
   ownSettingDescription:
     '生の JSON。例：{"ja": {"Settings": "環境設定"}}。プラグイン設定の「言語 · Language」セクションで編集してください。JSON を検証し、編集を始めてから保存済みのテキストが変わった場合は警告します。',
   collectSettingDescription:
-    '翻訳言語を選んでいる間は、プラグイン設定の「言語 · Language」セクションにもあり、収集した文字列も表示されます。ターミナルでは `bb i18n missing`。',
+    'プラグイン設定の「言語 · Language」セクションにもあります。翻訳言語を選んでいる間は、収集した文字列もそこに表示されます。ターミナルでは `bb i18n missing`。',
   problemSyntax: (detail) => `有効な JSON ではありません：${detail}`,
   problemTooLong: (max) => `長すぎます：最大${max}文字です。`,
   problemShape: (locale) =>
@@ -614,7 +614,7 @@ const uk: Messages = {
   ownSettingDescription:
     'Сирий JSON, наприклад {"uk": {"Settings": "Параметри"}}. Зручніше редагувати в розділі «Мова · Language» налаштувань плагіна: він перевіряє JSON і попереджає, якщо збережений текст змінився від початку редагування.',
   collectSettingDescription:
-    'Є й у розділі «Мова · Language» налаштувань плагіна, поки вибрано мову перекладу, разом зі списком зібраних рядків. У терміналі: `bb i18n missing`.',
+    'Є й у розділі «Мова · Language» налаштувань плагіна; там же, поки вибрано мову перекладу, список зібраних рядків. У терміналі: `bb i18n missing`.',
   problemSyntax: (detail) => `Це не JSON: ${detail}`,
   problemTooLong: (max) => `Задовго: не більше ${max} символів.`,
   problemShape: (locale) =>
@@ -701,7 +701,7 @@ const es: Messages = {
   ownSettingDescription:
     'JSON sin procesar, p. ej., {"es": {"Settings": "Opciones"}}. Mejor edítalo en la sección «Idioma · Language» de los ajustes del plugin: comprueba el JSON y avisa si el texto guardado cambió desde que empezaste a editar.',
   collectSettingDescription:
-    'También está en la sección «Idioma · Language» de los ajustes del plugin mientras haya un idioma traducido elegido, con las cadenas recogidas. En una terminal: `bb i18n missing`.',
+    'También está en la sección «Idioma · Language» de los ajustes del plugin, que lista las cadenas recogidas cuando hay un idioma traducido elegido. En una terminal: `bb i18n missing`.',
   problemSyntax: (detail) => `No es JSON válido: ${detail}`,
   problemTooLong: (max) => `Demasiado largo: como máximo ${max} caracteres.`,
   problemShape: (locale) =>
@@ -788,7 +788,7 @@ const ptBR: Messages = {
   ownSettingDescription:
     'JSON bruto, ex.: {"pt-BR": {"Settings": "Opções"}}. Prefira editar na seção “Idioma · Language” dos ajustes do plugin: ela verifica o JSON e avisa se o texto salvo mudou desde que você começou a editar.',
   collectSettingDescription:
-    'Também fica na seção “Idioma · Language” dos ajustes do plugin enquanto um idioma traduzido estiver escolhido, com as strings coletadas. No terminal: `bb i18n missing`.',
+    'Também fica na seção “Idioma · Language” dos ajustes do plugin, que lista as strings coletadas quando um idioma traduzido está escolhido. No terminal: `bb i18n missing`.',
   problemSyntax: (detail) => `Não é um JSON válido: ${detail}`,
   problemTooLong: (max) => `Longo demais: no máximo ${max} caracteres.`,
   problemShape: (locale) =>
@@ -873,7 +873,7 @@ const ko: Messages = {
   ownSettingDescription:
     '원시 JSON, 예: {"ko": {"Settings": "환경설정"}}. 플러그인 설정의 ‘언어 · Language’ 섹션에서 편집하세요. JSON을 검사하고, 편집을 시작한 뒤 저장된 텍스트가 바뀌었으면 알려 줍니다.',
   collectSettingDescription:
-    '번역 언어를 선택한 동안 플러그인 설정의 ‘언어 · Language’ 섹션에도 있으며, 수집된 문자열도 표시됩니다. 터미널에서는 `bb i18n missing`.',
+    '플러그인 설정의 ‘언어 · Language’ 섹션에도 있습니다. 번역 언어를 선택한 동안에는 수집된 문자열도 그곳에 표시됩니다. 터미널에서는 `bb i18n missing`.',
   problemSyntax: (detail) => `올바른 JSON이 아닙니다: ${detail}`,
   problemTooLong: (max) => `너무 깁니다: 최대 ${max}자입니다.`,
   problemShape: (locale) =>
@@ -954,7 +954,7 @@ const zhTW: Messages = {
   ownSettingDescription:
     '原始 JSON，例如 {"zh-TW": {"Settings": "偏好設定"}}。建議在外掛設定的「語言 · Language」區段編輯：它會檢查 JSON，並在開始編輯後已儲存的文字有變更時提醒你。',
   collectSettingDescription:
-    '選擇翻譯語言後，外掛設定的「語言 · Language」區段也有此開關，並列出收集到的字串。在終端機中：`bb i18n missing`。',
+    '外掛設定的「語言 · Language」區段也有此開關；選擇翻譯語言後，那裡也會列出收集到的字串。在終端機中：`bb i18n missing`。',
   problemSyntax: (detail) => `不是有效的 JSON：${detail}`,
   problemTooLong: (max) => `太長：最多 ${max} 個字元。`,
   problemShape: (locale) =>

@@ -14,7 +14,10 @@
  *   `data-settings-anchor` is the setting's label. While the section is
  *   mounted, bb's rows of these two settings in the same details container
  *   give theirs up (RELEASED_ANCHOR); the section's own controls carry them
- *   (SETTING_ANCHORS).
+ *   (SETTING_ANCHORS). A search that reached bb's row first moves on to
+ *   the section.
+ * - bb versions whose rows have no anchors (0.39) keep the form; there the
+ *   descriptions point to the section and the last save wins (README).
  * - A style rule hides the card that holds such a row. A card bb renders
  *   instead (settings unavailable) or anything else stays visible, and the
  *   rule stops matching once the section is gone and the anchors are back.
@@ -57,10 +60,29 @@ function ensureStyle(document: Document): void {
   document.head.appendChild(style);
 }
 
+/** bb 0.52's settings search: its location state and the flash of the target. */
+const SEARCH_STATE_KEY = "settingsSearchAnchor";
+const SEARCH_FLASH = "bb-search-flash";
+const SEARCH_FLASH_MS = 1700;
+
+/** The label bb's settings search is heading for, from the router's history state. */
+function searchedLabel(window: Window | null): string | null {
+  const state: unknown = window?.history.state;
+  const location = state !== null && typeof state === "object" ? (state as { usr?: unknown }).usr : null;
+  if (location === null || typeof location !== "object") return null;
+  const label = (location as Record<string, unknown>)[SEARCH_STATE_KEY];
+  return typeof label === "string" ? label : null;
+}
+
 /**
  * Hides bb's form of the declared settings next to `section` (the root of the
- * plugin's settings section) and takes over its
- * search anchors. Returns a function that gives the anchors back.
+ * plugin's settings section) and takes over its search anchors. Returns a
+ * function that gives the anchors back.
+ *
+ * Only rows in another child of the details container than the section's
+ * are taken: if both sat in one wrapper, hiding it would hide the section.
+ * When bb's search went to such a row before the section was mounted, it is
+ * taken to the section's control with the same anchor.
  */
 export function hideBbSettingsForm(section: Element): () => void {
   const document = section.ownerDocument;
@@ -68,15 +90,30 @@ export function hideBbSettingsForm(section: Element): () => void {
   const detail = section.closest(PLUGIN_DETAIL_SELECTOR);
   if (detail === null) return () => undefined;
   const released = new Set<Element>();
+  let searchMoved = false;
   const release = () => {
+    const branch = Array.from(detail.children).find((child) => child.contains(section));
+    const labels = new Set<string>();
     for (const row of Array.from(detail.querySelectorAll("[data-settings-anchor]"))) {
-      if (section.contains(row)) continue;
+      if (branch === undefined || branch.contains(row)) continue;
       const label = row.getAttribute("data-settings-anchor");
       if (label === null || !LABELS.includes(label)) continue;
       row.setAttribute(RELEASED_ANCHOR, label);
       row.removeAttribute("data-settings-anchor");
+      row.classList.remove(SEARCH_FLASH);
       released.add(row);
+      labels.add(label);
     }
+    const searched = searchedLabel(document.defaultView);
+    if (searchMoved || searched === null || !labels.has(searched)) return;
+    const target = Array.from(section.querySelectorAll<HTMLElement>("[data-settings-anchor]")).find(
+      (element) => element.dataset.settingsAnchor === searched,
+    );
+    if (target === undefined) return;
+    searchMoved = true;
+    target.scrollIntoView({ block: "center" });
+    target.classList.add(SEARCH_FLASH);
+    setTimeout(() => target.classList.remove(SEARCH_FLASH), SEARCH_FLASH_MS);
   };
   release();
   // bb renders its rows when its settings arrive, and again on a reload.
