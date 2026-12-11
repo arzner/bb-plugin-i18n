@@ -97,6 +97,30 @@ bb plugin install i18n@bb-community
 untranslated strings. The language choice is kept: it is stored in the
 browser.
 
+## Screenshots
+
+One screen of bb per language, taken on a throwaway bb with synthetic data.
+The first six are the gallery of the marketplace listing
+(`bbMarketplace.screenshots` in `package.json`).
+
+<table>
+  <tr>
+    <td><a href="screenshots/settings-providers-zh-CN.png"><img src="screenshots/settings-providers-zh-CN.png" width="280" alt="Settings, Providers in Simplified Chinese"></a><br>简体中文: Settings → Providers</td>
+    <td><a href="screenshots/settings-keyboard-es.png"><img src="screenshots/settings-keyboard-es.png" width="280" alt="Settings, Keyboard in Spanish"></a><br>Español: Settings → Keyboard</td>
+    <td><a href="screenshots/settings-plugin-ru.png"><img src="screenshots/settings-plugin-ru.png" width="280" alt="This plugin's page with the language switch in Russian"></a><br>Русский: this plugin's page</td>
+  </tr>
+  <tr>
+    <td><a href="screenshots/settings-experiments-pt-BR.png"><img src="screenshots/settings-experiments-pt-BR.png" width="280" alt="Settings, Experiments in Brazilian Portuguese"></a><br>Português (Brasil): Settings → Experiments</td>
+    <td><a href="screenshots/settings-appearance-de.png"><img src="screenshots/settings-appearance-de.png" width="280" alt="Settings, Appearance in German"></a><br>Deutsch: Settings → Appearance</td>
+    <td><a href="screenshots/plugins-ja.png"><img src="screenshots/plugins-ja.png" width="280" alt="Plugins, Browse in Japanese"></a><br>日本語: Plugins → Browse</td>
+  </tr>
+  <tr>
+    <td><a href="screenshots/settings-uk.png"><img src="screenshots/settings-uk.png" width="280" alt="Settings, General in Ukrainian"></a><br>Українська: Settings → General</td>
+    <td><a href="screenshots/settings-files-ko.png"><img src="screenshots/settings-files-ko.png" width="280" alt="Settings, Files in Korean"></a><br>한국어: Settings → Files</td>
+    <td><a href="screenshots/settings-community-zh-TW.png"><img src="screenshots/settings-community-zh-TW.png" width="280" alt="Settings, Help and community in Traditional Chinese"></a><br>繁體中文: Settings → Help &amp; community</td>
+  </tr>
+</table>
+
 ## How it works
 
 bb has no i18n layer: strings are written straight into JSX. So the plugin
@@ -891,10 +915,13 @@ item is done in that pull request unless it says otherwise.
    the coverage from `report.md` into the pull request. `main` has no
    coverage for the new language yet, so its first pull request is not
    compared; after the merge a drop of more than two points fails CI.
-6. **Marketplace screenshot.** Add a shot of the language to
-   `marketplaceShots` in `tools/livecheck.mjs`, generate it with
+6. **Screenshot.** Add a shot of the language to `marketplaceShots` in
+   `tools/livecheck.mjs`, generate it with
    `npm run livecheck -- --shots screenshots`, check it for private data, and
-   list it under `bbMarketplace.screenshots` in `package.json`.
+   add it to the "Screenshots" section of this README. The marketplace
+   gallery (`bbMarketplace.screenshots` in `package.json`) holds six
+   languages, the most widely spoken, each on a different screen; a new
+   language replaces one there only if it is spoken more widely.
 7. **Language lists.**
    - `package.json`: `description`, `bb.description`, `keywords`.
    - `PLUGIN_OVERVIEW.md`: "What you get", the languages of the switch, and
