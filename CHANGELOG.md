@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.1 (bb 0.52.0)
+
+- The plugin's details page no longer shows the two settings twice (#129).
+  bb renders every declared setting as a form above the plugin's Language
+  section, and the Plugin SDK cannot leave one out; the Language section
+  now hides that form while it is shown, so it is the one place to edit the
+  collect switch and your own translations; bb's settings search lands on
+  the section's controls. `bb plugin config i18n` and the stored values are
+  unchanged.
+- The section shows the collect switch in English too (without a list), so
+  collecting can be turned off from any window.
+- The descriptions of those settings (in `bb plugin config i18n`, and in
+  bb's form where it still shows) point to the Language section, in every
+  language.
+
 ## 0.12.0 (bb 0.52.0)
 
 - Dictionaries checked against bb 0.52.0 (snapshot +785 / −257 candidate

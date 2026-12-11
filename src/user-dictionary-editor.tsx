@@ -11,6 +11,7 @@
  */
 import { useMemo, useState } from "react";
 import { Button } from "../components/ui/button";
+import { SETTING_ANCHORS } from "./bb-settings-form";
 import { isLocale, NATIVE_NAMES, type Locale } from "./locale";
 import { describeProblem, type Messages } from "./messages";
 import { overridesFor, parseUserDictionary } from "./user-dictionary";
@@ -81,7 +82,8 @@ export function UserDictionaryEditor({ t, active, saved, loaded, onSave }: UserD
   };
 
   return (
-    <div className="space-y-2">
+    // bb's settings search lands here (bb-settings-form.ts).
+    <div className="space-y-2" data-settings-anchor={SETTING_ANCHORS.userDictionary}>
       <div className="font-medium">{t.ownLabel}</div>
       <p className="text-muted-foreground">{t.ownHint}</p>
       <textarea

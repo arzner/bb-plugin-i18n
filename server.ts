@@ -181,9 +181,17 @@ export const rpcContract = defineRpcContract({
   },
 });
 
-/** English, and the runtime dictionary translates bb's form field with them. */
+/**
+ * English, and the runtime dictionary translates bb's form fields with them.
+ * bb renders every declared setting as a form on the plugin's details page
+ * and the SDK cannot leave one out; the settings section hides that form
+ * (src/bb-settings-form.ts), and where it cannot, and in `bb plugin config`,
+ * the descriptions point to the section (README, "Your own translations").
+ */
 const USER_DICTIONARY_LABEL = messagesFor(null).ownLabel;
 const USER_DICTIONARY_DESCRIPTION = messagesFor(null).ownSettingDescription;
+const COLLECT_LABEL = messagesFor(null).collectLabel;
+const COLLECT_DESCRIPTION = messagesFor(null).collectSettingDescription;
 
 /**
  * The `userDictionary` setting, defined on its own: bb validates descriptors
@@ -283,9 +291,8 @@ export default async function plugin(bb: BbPluginApi) {
   const settings = bb.settings.define({
     collectMissing: {
       type: "boolean",
-      label: "Collect untranslated strings",
-      description:
-        "Remember interface labels that the dictionary of the current language does not know yet. Run `bb i18n missing` to see them.",
+      label: COLLECT_LABEL,
+      description: COLLECT_DESCRIPTION,
       default: false,
     },
   });

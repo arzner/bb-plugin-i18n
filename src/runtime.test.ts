@@ -495,17 +495,25 @@ describe("user dictionary edge cases", () => {
     }
   });
 
-  it("translates bb's own form field of the setting in every language", async () => {
+  it("translates bb's own form fields of the settings in every language", async () => {
     const en = messagesFor(null);
-    document.body.innerHTML = `<label>${en.ownLabel}</label><p>${en.ownSettingDescription}</p>`;
+    document.body.innerHTML =
+      `<label id="own">${en.ownLabel}</label><p id="own-hint">${en.ownSettingDescription}</p>` +
+      `<label id="collect">${en.collectLabel}</label><p id="collect-hint">${en.collectSettingDescription}</p>`;
     fakeServer("");
     const runtime = await loadRuntime();
     unmount = runtime.mount();
+    const text = (id: string) => document.getElementById(id)?.textContent;
     for (const code of LOCALES) {
       runtime.setPreference(code);
-      expect(document.querySelector("label")?.textContent).toBe(messagesFor(code).ownLabel);
-      expect(document.querySelector("p")?.textContent).toBe(messagesFor(code).ownSettingDescription);
-      expect(messagesFor(code).ownSettingDescription).toContain(sectionTitle(code));
+      const t = messagesFor(code);
+      expect(text("own")).toBe(t.ownLabel);
+      expect(text("own-hint")).toBe(t.ownSettingDescription);
+      expect(text("collect")).toBe(t.collectLabel);
+      expect(text("collect-hint")).toBe(t.collectSettingDescription);
+      // Both point to the settings section, the one place to edit them.
+      expect(t.ownSettingDescription).toContain(sectionTitle(code));
+      expect(t.collectSettingDescription).toContain(sectionTitle(code));
     }
   });
 });
