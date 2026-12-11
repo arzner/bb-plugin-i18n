@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： |  | `src/bb-0.51-05.json` |
+| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
+| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
+| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Your enabled plugins are running again. | 你启用的插件已重新运行。 | index (description) | `src/bb-0.51-07.json` |
+| Your GitHub account details: name, email address, GitHub login, and avatar URL. | 你的 GitHub 账号信息：姓名、电子邮件地址、GitHub 登录名和头像 URL。 |  | `src/bb-0.51-05.json` |
+| Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself. | 你的用户名，以及你注册的每台机器和服务器的记录：名称、子域名和凭据的哈希值。我们不会存储凭据本身。 |  | `src/bb-0.51-05.json` |
+| Your message edit is in the composer | 你对消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Your messages | 你的消息 | ThreadOutline (label) | `src/bb-0.51-14.json` |
+| Your phone reaches bb over the same routes as your machines. | 你的手机通过与机器相同的路由访问 bb。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Your provider subscription usage. | 你的提供商订阅用量。 |  | `src/bb-0.51-10.json` |
+| Your queued message edit is in the composer | 你对排队消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Your threads, settings and plugin data move to | 你的对话、设置和插件数据将迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| You’re on the list. We’ll be in touch. | 你已加入名单，我们会与你联系。 |  | `src/bb-0.51-05.json` |
+| You’re running a newer build than the latest published release | 你正在运行的构建比最新发布的版本更新 |  | `src/bb-0.51-13.json` |
+| You’re up to date | 已是最新版本 |  | `src/bb-0.51-13.json` |
+| Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
+| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
 | Zoom in | 放大 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | Zoom out | 缩小 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | · attached | · 已关联 | plugin tasks (text) | `src/bb-0.51-11.json` |

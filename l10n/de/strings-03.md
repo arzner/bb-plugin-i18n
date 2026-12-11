@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. |  | `src/bb-0.50-30.json` |
+| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
+| Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
+| Fast | Schnell | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Fast mode | Schneller Modus |  | `src/bb-0.50-08.json` |
+| Faster large threads and a long list of fixes | Schnellere große Threads und eine lange Liste von Fehlerbehebungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Faster loading, lighter live updates, and a long list of fixes | Schnelleres Laden, leichtere Live-Updates und eine lange Liste von Fehlerbehebungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Faster responses on supported Opus models at a higher cost per token. | Schnellere Antworten auf unterstützten Opus-Modellen zu höheren Kosten pro Token. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
 | Faster styles inside plugins | Schnellere Styles in Plugins |  | `src/bb-0.50-20.json` |
@@ -76,6 +85,7 @@
 | Finish signing in in the tab that opened. | Schließe die Anmeldung im geöffneten Tab ab. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | Schließe die Anmeldung ab auf |  | `src/bb-0.50-29.json` |
 | Finish voice input first. | Beende zuerst die Spracheingabe. | plugin-frontend (text) | `src/bb-0.50-28.json` |
+| finished | fertig |  | `core.json` |
 | Finishing sign-in... | Anmeldung wird abgeschlossen… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | Anmeldung wird abgeschlossen… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Finishing… | Wird abgeschlossen… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -327,6 +337,7 @@
 | High risk | Hohes Risiko | plugin provider-codex (text) | `src/bb-0.50-32.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Höchster Berechtigungsmodus, mit dem Threads auf dem gewählten Rechner laufen dürfen. Threads, die mehr verlangen, werden darauf herabgestuft, und ein Anbieter, der nichts so Niedriges unterstützt, kann hier nicht laufen. | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Highlights | *same as English* |  | `src/bb-0.50-09.json` |
+| Home | Startseite | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | Abschnitt der Startseite | thread-detail (label) | `src/bb-0.50-25.json` |
 | Host | *same as English* | plugin docs, thread-detail (text) | `src/bb-0.50-18.json` |
 | Host disconnected | Host getrennt |  | `src/bb-0.50-09.json` |
@@ -995,16 +1006,5 @@
 | Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
 | Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
-| Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
-| Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. |  | `src/bb-0.50-27.json` |
-| Must be at most 1. | Darf höchstens 1 sein. |  | `src/bb-0.50-27.json` |
-| Must be greater than 0 and at most 1. | Muss größer als 0 und höchstens 1 sein. |  | `src/bb-0.50-27.json` |
-| Must be greater than 0. | Muss größer als 0 sein. |  | `src/bb-0.50-27.json` |
-| Must fix | Muss behoben werden |  | `src/bb-0.50-10.json` |
-| Muted | Stumm | plugin push-notifications (muted) | `src/bb-0.50-32.json` |
-| My skills | Meine Skills | plugin skills (label, text) | `src/bb-0.50-03.json` |
-| Name | *same as English* | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.50-29.json` |
-| Name cannot be empty. | Der Name darf nicht leer sein. | index, plugin thread-list (text) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

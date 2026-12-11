@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
 | Command Line | Kommandozeile | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Command line | Kommandozeile | SettingsView (title) | `src/bb-0.50-20.json` |
 | Command used | Verwendeter Befehl | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -319,6 +322,7 @@
 | Create a section for threads. | Einen Abschnitt für Threads erstellen. | plugin thread-list (text) | `src/bb-0.50-34.json` |
 | Create a task with a title, description, attributes, and attachments. | Erstelle eine Aufgabe mit Titel, Beschreibung, Eigenschaften und Anhängen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Create a worktree for this thread | Einen Worktree für diesen Thread erstellen | plugin environment-git-worktree (title) | `src/bb-0.50-29.json` |
+| Create a worktree from default | Worktree aus dem Standard-Branch erstellen |  | `core.json` |
 | Create an account | Konto erstellen |  | `src/bb-0.50-07.json` |
 | Create an isolated Git worktree for your changes. | Einen isolierten Git-Worktree für deine Änderungen erstellen. | plugin environment-git-worktree (description) | `src/bb-0.50-35.json` |
 | Create and change BB plugins and SDK extensions. | BB-Plugins und SDK-Erweiterungen erstellen und ändern. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
@@ -760,6 +764,7 @@
 | Environment update requires at least one field | Für ein Update der Umgebung ist mindestens ein Feld nötig |  | `src/bb-0.50-08.json` |
 | Environment variables | Umgebungsvariablen | index (label) | `src/bb-0.50-18.json` |
 | Environment variables settings | Einstellungen für Umgebungsvariablen |  | `src/bb-0.50-08.json` |
+| Environment: Personal folder | Umgebung: Persönlicher Ordner |  | `core.json` |
 | Environment: Project checkout | Umgebung: Projekt-Checkout |  | `src/bb-0.50-08.json` |
 | Environment: Working locally | Umgebung: Lokal arbeiten |  | `src/bb-0.50-08.json` |
 | Environments | Umgebungen | marketplace (displayName) | `src/bb-0.50-26.json` |
@@ -803,8 +808,11 @@
 | Expand all files | Alle Dateien aufklappen |  | `src/bb-0.50-30.json` |
 | Expand browser preview | Browser-Vorschau vergrößern | plugin browser-automation (aria-label) | `src/bb-0.50-28.json` |
 | Expand context | Kontext erweitern | TimelineFileDiffBlock (text) | `src/bb-0.50-24.json` |
+| Expand Personal section | Abschnitt „Persönlich“ aufklappen |  | `core.json` |
+| Expand Pinned section | Abschnitt „Angeheftet“ aufklappen |  | `core.json` |
 | Expand queued messages | Nachrichten in der Warteschlange ausklappen |  | `src/bb-0.50-08.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Den rechten Bereich über die Unterhaltung erweitern oder die Unterhaltung wiederherstellen. | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Expand Threads section | Abschnitt „Threads“ aufklappen |  | `core.json` |
 | Expanded image | Vergrößertes Bild | thread-detail (imageAlt) | `src/bb-0.50-22.json` |
 | Expanded image preview | Vergrößerte Bildvorschau | thread-detail (title) | `src/bb-0.50-22.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Vergrößerte Vorschau des Mermaid-Diagramms mit Zoom- und Verschiebesteuerung. | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -843,6 +851,7 @@
 | Fade out splits that do not have focus. | Bereiche ohne Fokus abblenden. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.50-22.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.50-19.json` |
+| failed | fehlgeschlagen |  | `core.json` |
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -997,14 +1006,5 @@
 | Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. |  | `src/bb-0.50-30.json` |
-| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
-| Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
-| Fast | Schnell | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.50-36.json` |
-| Fast mode | Schneller Modus |  | `src/bb-0.50-08.json` |
-| Faster large threads and a long list of fixes | Schnellere große Threads und eine lange Liste von Fehlerbehebungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

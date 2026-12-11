@@ -46,5 +46,113 @@
   {
     "en": "Exploring",
     "ja": "探索中"
+  },
+  {
+    "en": "Collapse Threads section",
+    "ja": "「スレッド」セクションを折りたたむ"
+  },
+  {
+    "en": "Expand Threads section",
+    "ja": "「スレッド」セクションを展開"
+  },
+  {
+    "en": "New thread in Threads",
+    "ja": "「スレッド」セクションに新しいスレッド"
+  },
+  {
+    "en": "Threads actions",
+    "ja": "「スレッド」セクションの操作"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "ja": "「ピン留め」セクションを折りたたむ"
+  },
+  {
+    "en": "Expand Pinned section",
+    "ja": "「ピン留め」セクションを展開"
+  },
+  {
+    "en": "New thread in Pinned",
+    "ja": "「ピン留め」セクションに新しいスレッド"
+  },
+  {
+    "en": "Pinned actions",
+    "ja": "「ピン留め」セクションの操作"
+  },
+  {
+    "en": "Collapse Personal section",
+    "ja": "「個人」セクションを折りたたむ"
+  },
+  {
+    "en": "Expand Personal section",
+    "ja": "「個人」セクションを展開"
+  },
+  {
+    "en": "New thread in Personal",
+    "ja": "「個人」セクションに新しいスレッド"
+  },
+  {
+    "en": "Personal actions",
+    "ja": "「個人」セクションの操作"
+  },
+  {
+    "en": "Project: Personal",
+    "ja": "プロジェクト：個人"
+  },
+  {
+    "en": "Environment: Worktree",
+    "ja": "環境：ワークツリー"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "ja": "環境：プロジェクトの作業コピー"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "ja": "環境：個人フォルダー"
+  },
+  {
+    "en": "Create a worktree from default",
+    "ja": "デフォルトブランチからワークツリーを作成"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "ja": "実行中のターンに割り込み（Enter）"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "ja": "準備ができたら割り込み（Enter）"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "ja": "フォローアップをキューに追加（Enter）"
+  },
+  {
+    "en": "needs attention",
+    "ja": "対応が必要"
+  },
+  {
+    "en": "finished",
+    "ja": "完了"
+  },
+  {
+    "en": "failed",
+    "ja": "失敗"
+  },
+  {
+    "en": "was interrupted",
+    "ja": "中断されました"
+  },
+  {
+    "en": "assigned to you",
+    "ja": "あなたに割り当て"
+  },
+  {
+    "en": "unassigned",
+    "ja": "割り当て解除"
+  },
+  {
+    "en": "Home",
+    "ja": "ホーム"
   }
 ]

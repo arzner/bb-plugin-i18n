@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
+| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
+| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
+| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
+| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
+| Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
+| Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
+| Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
+| Show the next question without submitting. | Показать следующий вопрос без отправки. | app-command-metadata (text) | `src/wave5.json` |
+| Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
+| Show the reviewer's work | Показать работу ревьюера |  | `core.json` |
+| Show thread info panel | Показать панель информации о треде |  | `core.json` |
 | Show unhandled provider events | Показывать необработанные события провайдера |  | `src/wave2-04.json` |
 | Show value | Показать значение | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Показать, включён ли плагин «Не давать уснуть» и какие хосты он использует | plugin keep-awake (summary) | `core.json` |
@@ -212,6 +231,7 @@
 | Steer pending | Направление ожидает | thread-detail (text) | `src/bb-0.50.json` |
 | Steer running threads on Enter | Отправлять инструкции выполняющимся тредам по Enter |  | `src/wave2-04.json` |
 | Steer when ready | Направить, когда будет готово | QueuedMessagesList (text) | `src/bb-0.50.json` |
+| Steer when ready (Enter) | Направить, когда будет готово (Enter) |  | `core.json` |
 | Stop | Остановить | BrowserTabDeck, thread-detail (text) | `core.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Останавливать агентов, простаивающих дольше этого срока, для освобождения памяти. Треды сохраняют историю и продолжаются с твоего следующего сообщения. Проверка каждые 5 минут. | SettingsView (description) | `src/wave5.json` |
 | Stop all and move | Остановить всё и перенести | MachineRenameDialog (text) | `src/bb-0.50.json` |
@@ -656,7 +676,7 @@
 | Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
 | Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread details | Сведения о треде | thread-detail (drawerLabel) | `src/wave2-11.json` |
-| Thread details: Project checkout | Детали треда: Чек-аут проекта |  | `src/wave6.json` |
+| Thread details: Project checkout | Детали треда: Чекаут проекта |  | `src/wave6.json` |
 | Thread failed | Тред завершился с ошибкой | index (title) | `src/wave2-02.json` |
 | Thread file links are only available when the thread has an environment. | Ссылки на файлы треда доступны, только когда у треда есть окружение. | thread-detail (text) | `src/wave2-04.json` |
 | Thread file links must use absolute file paths. | В ссылках на файлы треда нужно указывать абсолютные пути. | thread-detail (text) | `src/wave2-04.json` |
@@ -702,6 +722,7 @@
 | thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |
 | Threads | Треды | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `core.json` |
 | Threads \& editing | Треды и редактирование |  | `src/wave5.json` |
+| Threads actions | Действия с разделом «Треды» |  | `core.json` |
 | Threads archived | Треды перенесены в архив | index (text) | `src/bb-0.50.json` |
 | threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | треды получают данные и рантайм поля ввода вместе со страницей, а не после неё, и код, нужный лишь части плагинов, больше не задерживает поле ввода и боковую панель. После перезагрузки плагин открытой вкладки панели грузится первым. |  | `src/wave5.json` |
 | Threads in this section will move back to Threads. | Треды из этого раздела вернутся в «Треды». | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
@@ -824,6 +845,7 @@
 | Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
 | Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Unassigned | Не назначено | SettingsView (text) | `core.json` |
+| unassigned | назначение снято |  | `core.json` |
 | Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
 | Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
 | Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
@@ -984,27 +1006,5 @@
 | Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
-| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
-| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
-| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
-| Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
-| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
-| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
-| Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
-| Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
-| User | Пользовательские | thread-detail (text) | `src/wave2-01.json` |
-| User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
-| User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |
-| User decided | Решение пользователя |  | `core.json` |
-| User messages | Сообщения пользователя |  | `src/wave6.json` |
-| using a terminal? | предпочитаешь терминал? |  | `src/wave2-12.json` |
-| Using the parent Account Pooler | Используется родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
-| Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |
-| value === "light" \|\| value === "dark" \|\| value === "system", ); const themePreferenceAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
-| Value copied | Значение скопировано | plugin git, thread-detail (successMessage) | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

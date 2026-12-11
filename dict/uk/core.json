@@ -46,5 +46,113 @@
   {
     "en": "Exploring",
     "uk": "Досліджує"
+  },
+  {
+    "en": "Collapse Threads section",
+    "uk": "Згорнути розділ «Треди»"
+  },
+  {
+    "en": "Expand Threads section",
+    "uk": "Розгорнути розділ «Треди»"
+  },
+  {
+    "en": "New thread in Threads",
+    "uk": "Новий тред у розділі «Треди»"
+  },
+  {
+    "en": "Threads actions",
+    "uk": "Дії з розділом «Треди»"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "uk": "Згорнути розділ «Закріплені»"
+  },
+  {
+    "en": "Expand Pinned section",
+    "uk": "Розгорнути розділ «Закріплені»"
+  },
+  {
+    "en": "New thread in Pinned",
+    "uk": "Новий тред у розділі «Закріплені»"
+  },
+  {
+    "en": "Pinned actions",
+    "uk": "Дії з розділом «Закріплені»"
+  },
+  {
+    "en": "Collapse Personal section",
+    "uk": "Згорнути розділ «Особисте»"
+  },
+  {
+    "en": "Expand Personal section",
+    "uk": "Розгорнути розділ «Особисте»"
+  },
+  {
+    "en": "New thread in Personal",
+    "uk": "Новий тред у розділі «Особисте»"
+  },
+  {
+    "en": "Personal actions",
+    "uk": "Дії з розділом «Особисте»"
+  },
+  {
+    "en": "Project: Personal",
+    "uk": "Проєкт: Особисте"
+  },
+  {
+    "en": "Environment: Worktree",
+    "uk": "Середовище: Робоче дерево"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "uk": "Середовище: Робоча копія проєкту"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "uk": "Середовище: Особиста тека"
+  },
+  {
+    "en": "Create a worktree from default",
+    "uk": "Створити робоче дерево з типової гілки"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "uk": "Скерувати поточний хід (Enter)"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "uk": "Скерувати, коли буде готово (Enter)"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "uk": "Уточнення в чергу (Enter)"
+  },
+  {
+    "en": "needs attention",
+    "uk": "потребує уваги"
+  },
+  {
+    "en": "finished",
+    "uk": "завершено"
+  },
+  {
+    "en": "failed",
+    "uk": "завершено з помилкою"
+  },
+  {
+    "en": "was interrupted",
+    "uk": "перервано"
+  },
+  {
+    "en": "assigned to you",
+    "uk": "призначено тобі"
+  },
+  {
+    "en": "unassigned",
+    "uk": "призначення знято"
+  },
+  {
+    "en": "Home",
+    "uk": "Головна"
   }
 ]

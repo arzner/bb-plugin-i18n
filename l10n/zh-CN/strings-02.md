@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit changes | 提交更改 |  | `src/bb-0.51-01.json` |
+| Commit created | 提交已创建 |  | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 |  | `src/bb-0.51-01.json` |
 | Commit messages | 提交信息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Commit or stash the uncommitted changes in this checkout to create or switch branches. | 请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
@@ -303,6 +306,7 @@
 | Create a section for threads. | 为对话创建分区。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Create a task with a title, description, attributes, and attachments. | 创建包含标题、描述、属性和附件的任务。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Create a worktree for this thread | 为此对话创建工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | 从默认分支创建工作树 |  | `core.json` |
 | Create an account | 创建账号 |  | `src/bb-0.51-02.json` |
 | Create an isolated Git worktree for your changes. | 为你的更改创建一个隔离的 Git 工作树。 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
 | Create and change BB plugins and SDK extensions. | 创建和修改 BB 插件及 SDK 扩展。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
@@ -735,8 +739,10 @@
 | Environment update requires at least one field | 更新环境至少需要一个字段 |  | `src/bb-0.51-02.json` |
 | Environment variables | 环境变量 | index (label) | `src/bb-0.51-12.json` |
 | Environment variables settings | 环境变量设置 |  | `src/bb-0.51-02.json` |
+| Environment: Personal folder | 环境：个人文件夹 |  | `core.json` |
 | Environment: Project checkout | 环境：项目工作副本 |  | `src/bb-0.51-02.json` |
 | Environment: Working locally | 环境：本地工作 |  | `src/bb-0.51-02.json` |
+| Environment: Worktree | 环境：工作树 |  | `core.json` |
 | Environments | 环境 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Environments \& Cloud | 环境与云 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Error | 错误 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -778,8 +784,11 @@
 | Expand all files | 展开所有文件 |  | `src/bb-0.51-02.json` |
 | Expand browser preview | 展开浏览器预览 | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | 展开上下文 | TimelineFileDiffBlock (text) | `src/bb-0.51-14.json` |
+| Expand Personal section | 展开“个人”分区 |  | `core.json` |
+| Expand Pinned section | 展开“已置顶”分区 |  | `core.json` |
 | Expand queued messages | 展开排队消息 |  | `src/bb-0.51-02.json` |
 | Expand the right panel over the conversation, or restore the conversation. | 将右侧面板展开覆盖对话，或恢复对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Expand Threads section | 展开“对话”分区 |  | `core.json` |
 | Expanded image | 放大的图片 | thread-detail (imageAlt) | `src/bb-0.51-13.json` |
 | Expanded image preview | 放大的图片预览 | thread-detail (title) | `src/bb-0.51-13.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | 放大的 Mermaid 图表预览，带缩放和平移控件。 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -818,6 +827,7 @@
 | Fade out splits that do not have focus. | 淡化没有焦点的分屏。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-12.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 工作流总时长超过此毫秒数即判为失败（60000–604800000）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 失败 | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-12.json` |
+| failed | 失败 |  | `core.json` |
 | Failed subagent: | 子智能体失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to add folder. | 无法添加文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to add local source. | 无法添加本地源。 | index (errorMessage) | `src/bb-0.51-06.json` |
@@ -996,15 +1006,5 @@
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
-| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
-| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
-| File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
-| File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
-| File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
-| File default | 文件默认 | SettingsView (label) | `src/bb-0.51-12.json` |
-| File diffs in threads, the diff panel, and plugin views. | 对话、差异面板和插件视图中的文件差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| File Editor | 文件编辑器 | marketplace, plugin monaco-editor, plugin plugin-api-docs (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
-| File Editor, quick palette, and agent providers | 文件编辑器、快速面板和智能体提供商 | SettingsView (headline) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -46,5 +46,113 @@
   {
     "en": "Exploring",
     "zh-TW": "正在探索"
+  },
+  {
+    "en": "Collapse Threads section",
+    "zh-TW": "收合「對話」區段"
+  },
+  {
+    "en": "Expand Threads section",
+    "zh-TW": "展開「對話」區段"
+  },
+  {
+    "en": "New thread in Threads",
+    "zh-TW": "在「對話」區段中建立新對話"
+  },
+  {
+    "en": "Threads actions",
+    "zh-TW": "「對話」區段操作"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "zh-TW": "收合「已釘選」區段"
+  },
+  {
+    "en": "Expand Pinned section",
+    "zh-TW": "展開「已釘選」區段"
+  },
+  {
+    "en": "New thread in Pinned",
+    "zh-TW": "在「已釘選」區段中建立新對話"
+  },
+  {
+    "en": "Pinned actions",
+    "zh-TW": "「已釘選」區段操作"
+  },
+  {
+    "en": "Collapse Personal section",
+    "zh-TW": "收合「個人」區段"
+  },
+  {
+    "en": "Expand Personal section",
+    "zh-TW": "展開「個人」區段"
+  },
+  {
+    "en": "New thread in Personal",
+    "zh-TW": "在「個人」區段中建立新對話"
+  },
+  {
+    "en": "Personal actions",
+    "zh-TW": "「個人」區段操作"
+  },
+  {
+    "en": "Project: Personal",
+    "zh-TW": "專案：個人"
+  },
+  {
+    "en": "Environment: Worktree",
+    "zh-TW": "環境：工作樹"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "zh-TW": "環境：專案工作副本"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "zh-TW": "環境：個人資料夾"
+  },
+  {
+    "en": "Create a worktree from default",
+    "zh-TW": "從預設分支建立工作樹"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "zh-TW": "引導目前執行（Enter）"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "zh-TW": "就緒時引導（Enter）"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "zh-TW": "追問排入佇列（Enter）"
+  },
+  {
+    "en": "needs attention",
+    "zh-TW": "需要關注"
+  },
+  {
+    "en": "finished",
+    "zh-TW": "已完成"
+  },
+  {
+    "en": "failed",
+    "zh-TW": "失敗"
+  },
+  {
+    "en": "was interrupted",
+    "zh-TW": "已中斷"
+  },
+  {
+    "en": "assigned to you",
+    "zh-TW": "已指派給你"
+  },
+  {
+    "en": "unassigned",
+    "zh-TW": "已取消指派"
+  },
+  {
+    "en": "Home",
+    "zh-TW": "首頁"
   }
 ]

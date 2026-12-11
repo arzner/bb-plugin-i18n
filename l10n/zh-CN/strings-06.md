@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
+| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
+| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
+| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
+| Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
+| Stop. That last message did not land: re-pitch it. | 停。上一条消息没说到点上：重新阐述一下。 |  | `src/bb-0.51-04.json` |
+| Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
+| Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
+| Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
+| Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 | Stopping run... | 正在停止运行… |  | `src/bb-0.51-04.json` |
 | Stopping running work | 正在停止运行中的工作 | server-move (text) | `src/bb-0.51-06.json` |
 | Stopping shell | 正在停止 shell | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -447,6 +467,7 @@
 | Thread working with unsubmitted draft | 对话进行中，有未提交的草稿 | plugin-frontend (working-draft) | `src/bb-0.51-08.json` |
 | Threads | 对话 | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-05.json` |
 | Threads \& editing | 对话与编辑 |  | `src/bb-0.51-13.json` |
+| Threads actions | “对话”分区操作 |  | `core.json` |
 | Threads archived | 对话已归档 | index (text) | `src/bb-0.51-07.json` |
 | Threads in this section will move back to Threads. | 此分区中的对话将移回“对话”。 | plugin thread-list (description) | `src/bb-0.51-11.json` |
 | Threads in this section will move back to Unorganized. | 此分区中的对话将移回“未整理”。 |  | `src/bb-0.51-05.json` |
@@ -560,6 +581,7 @@
 | Unarchiving... | 正在取消归档… | thread-detail (pendingLabel) | `src/bb-0.51-13.json` |
 | Unassign me | 取消分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
 | Unassigned | 未分配 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unassigned | 已取消分配 |  | `core.json` |
 | Unavailable | 不可用 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | 不适用于此版本的 BB。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Unavailable method | 不可用的方式 |  | `src/bb-0.51-05.json` |
@@ -826,6 +848,7 @@
 | Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
 | Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
 | Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 已中断 |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
 | We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
 | We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
@@ -983,28 +1006,5 @@
 | You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
 | You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
 | You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
-| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： |  | `src/bb-0.51-05.json` |
-| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
-| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
-| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Your enabled plugins are running again. | 你启用的插件已重新运行。 | index (description) | `src/bb-0.51-07.json` |
-| Your GitHub account details: name, email address, GitHub login, and avatar URL. | 你的 GitHub 账号信息：姓名、电子邮件地址、GitHub 登录名和头像 URL。 |  | `src/bb-0.51-05.json` |
-| Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself. | 你的用户名，以及你注册的每台机器和服务器的记录：名称、子域名和凭据的哈希值。我们不会存储凭据本身。 |  | `src/bb-0.51-05.json` |
-| Your message edit is in the composer | 你对消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Your messages | 你的消息 | ThreadOutline (label) | `src/bb-0.51-14.json` |
-| Your phone reaches bb over the same routes as your machines. | 你的手机通过与机器相同的路由访问 bb。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Your provider subscription usage. | 你的提供商订阅用量。 |  | `src/bb-0.51-10.json` |
-| Your queued message edit is in the composer | 你对排队消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Your threads, settings and plugin data move to | 你的对话、设置和插件数据将迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| You’re on the list. We’ll be in touch. | 你已加入名单，我们会与你联系。 |  | `src/bb-0.51-05.json` |
-| You’re running a newer build than the latest published release | 你正在运行的构建比最新发布的版本更新 |  | `src/bb-0.51-13.json` |
-| You’re up to date | 已是最新版本 |  | `src/bb-0.51-13.json` |
-| Zoom | 缩放 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom and pan images in the lightbox, and the right sidebar remembers its width for each thread and plugin page. | 在灯箱中缩放和平移图片；右侧边栏会为每个对话和插件页面记住其宽度。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

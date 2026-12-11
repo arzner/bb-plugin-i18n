@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
+| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
+| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
+| MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
+| Message actions | Действия с сообщением | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `core.json` |
+| Message from | Сообщение от | thread-detail (text) | `src/wave2-03.json` |
+| Message from Agent | Сообщение от агента |  | `src/wave5.json` |
+| Message link copied | Ссылка на сообщение скопирована | thread-detail (text) | `src/wave6.json` |
+| Message metadata | Метаданные сообщения | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50.json` |
+| Message not found | Сообщение не найдено | thread-detail (text) | `src/bb-0.50.json` |
+| Message queue edge cases: | Краевые случаи очереди сообщений: |  | `src/wave5.json` |
 | Message this thread | Написать в этот тред |  | `src/wave2-09.json` |
 | Messaged agent | Сообщение агенту отправлено | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Messages above send together | Сообщения выше отправляются вместе | QueuedMessagesList (aria-label, text) | `src/batch1.json` |
@@ -119,6 +131,7 @@
 | Navigation rail, reusable prompts, and notification controls | Навигационная полоса, повторно используемые промпты и управление уведомлениями | SettingsView (headline) | `src/bb-0.50.json` |
 | Needs a key | Нужен ключ | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | Требует внимания | ToolsView (label) | `src/wave2-01.json` |
+| needs attention | требует внимания |  | `core.json` |
 | Needs configuration | Требует настройки | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/wave2-01.json` |
 | Needs input | Требуется ввод | thread-detail (aria-label) | `src/batch3.json` |
 | Needs input only | Запрос ввода | plugin push-notifications (input-only) | `src/bb-0.50-plugins.json` |
@@ -179,7 +192,10 @@
 | New thread (Ctrl + Shift + O) | Новый тред (Ctrl + Shift + O) |  | `core.json` |
 | New thread (⇧ ⌘ O) | Новый тред (⇧ ⌘ O) |  | `src/wave5.json` |
 | New thread in environment | Новый тред в окружении | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/wave5.json` |
+| New thread in Personal | Новый тред в разделе «Личное» |  | `core.json` |
+| New thread in Pinned | Новый тред в разделе «Закреплённые» |  | `core.json` |
 | New thread in this environment | Новый тред в этом окружении | thread-detail (aria-label, text) | `src/wave5.json` |
+| New thread in Threads | Новый тред в разделе «Треды» |  | `core.json` |
 | New thread options | Опции нового треда |  | `src/wave5.json` |
 | New thread — open in split | Новый тред — открыть рядом |  | `src/batch3.json` |
 | New to this local Cloud? | Впервые в этом локальном облаке? |  | `src/wave2-09.json` |
@@ -789,6 +805,7 @@
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 | Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
 | Personal | Личное | plugin docs (placeholder) | `src/bb-0.50-plugins.json` |
+| Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
 | Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
@@ -826,6 +843,7 @@
 | Pin thread context | Закрепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
 | Pink | Розовый | SettingsView, plugin tasks (label, pink) | `core.json` |
 | Pinned | Закреплённые | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/batch3.json` |
+| Pinned actions | Действия с разделом «Закреплённые» |  | `core.json` |
 | Pinned memory | Закреплённое воспоминание | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Pinned threads are never archived or deleted. | Закреплённые треды никогда не архивируются и не удаляются. |  | `src/bb-0.50-plugins.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -989,23 +1007,5 @@
 | Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
 | Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
 | Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
-| Project Sources | Источники проекта |  | `src/batch3.json` |
-| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Project: BB | Проект: BB |  | `src/wave2-10.json` |
-| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
-| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `core.json` |
-| Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Projects settings | Настройки проектов |  | `src/wave6.json` |
-| Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
-| Projects, sections, and nested threads. | Проекты, разделы и вложенные треды. |  | `src/batch4.json` |
-| Promise | *kept in English on purpose* |  | `src/wave2-01.json` |
-| Prompt | Промпт |  | `src/bb-0.50-plugins.json` |
-| Prompt actions | Действия с промптом | plugin composer (aria-label, mobileTitle) | `core.json` |
-| Prompt cache expired | Кеш промпта истёк | thread-detail (label) | `src/bb-0.50.json` |
-| Prompt Library | Библиотека промптов | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-plugins.json` |
-| Prompt mentions | Упоминания в промптах | thread-detail (label) | `src/wave2-06.json` |
-| Prompt mode | Режим промпта |  | `src/wave2-02.json` |
-| Prompt preview | Превью промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

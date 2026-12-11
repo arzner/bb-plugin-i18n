@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6059 |
+| translated | 6082 |
 | kept in English on purpose | 85 |
 | same as English | 188 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 71 |
+| templates | 93 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -67,12 +67,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Codex account could not be saved. Start… |
-| [2](strings-02.md) | Codex and Claude Code updates available | Failed to remove folder. |
-| [3](strings-03.md) | Failed to remove project. | Message queue edge cases: |
-| [4](strings-04.md) | Message this thread | Prompt preview |
-| [5](strings-05.md) | Prompt required | Show thread info panel |
-| [6](strings-06.md) | Show unhandled provider events | Value copied |
-| [7](strings-07.md) | Variable | 🧠 Extended |
+| [2](strings-02.md) | Codex and Claude Code updates available | Failed to move threads. |
+| [3](strings-03.md) | Failed to open file externally | Merged |
+| [4](strings-04.md) | Merged Pull Request | Project source has no commits. Create an… |
+| [5](strings-05.md) | Project source unavailable | Show right panel |
+| [6](strings-06.md) | Show right panel (Ctrl + J) | Use the parent Account Pooler |
+| [7](strings-07.md) | Use the repository's default branch | 🧠 Extended |
 
 ## Templates
 
@@ -156,6 +156,28 @@ examples of the numbers it is used for.
 | Connections in `{name}` | Подключения в `{name}` |
 | Who can use `{name}` | Кто может пользоваться `{name}` |
 | Signed in · until `{name}` | Вход выполнен · до `{name}` |
+| Collapse `{name}` section | Свернуть раздел «`{name}`» |
+| Expand `{name}` section | Развернуть раздел «`{name}`» |
+| New thread in `{name}` section | Новый тред в разделе «`{name}`» |
+| `{name}` section actions | Действия с разделом «`{name}`» |
+| Collapse `{name}` threads | Свернуть треды «`{name}`» |
+| Expand `{name}` threads | Развернуть треды «`{name}`» |
+| Project: `{name}` | Проект: `{name}` |
+| Environment: `{name}` | Окружение: `{name}` |
+| Nothing to update on `{name}`. | Нечего обновлять на `{name}`. |
+| Nothing to update on all `{n}` machines. | Нечего обновлять на всех машинах (`{n}`). |
+| Usage machine: `{name}` | Машина для расхода: `{name}` |
+| `{name}` usage for all accounts | Расход `{name}` по всем аккаунтам |
+| Create a worktree from `{name}` | Создать рабочее дерево из `{name}` |
+| Ran `{name}` | Выполнено: `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Выполнено: `{n}` команда<br>**2, 3, 4:** Выполнено: `{n}` команды<br>**0, 5, 6, 0.5:** Выполнено: `{n}` команд |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Выполнено: `{n}` инструмент<br>**2, 3, 4:** Выполнено: `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполнено: `{n}` инструментов |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Выполнено: `{n}` шаг плагина<br>**2, 3, 4:** Выполнено: `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполнено: `{n}` шагов плагина |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Нечего обновлять на машинах в сети (`{n}`). Не в сети: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Создать рабочее дерево из `{name}`, а для `{name2}` — рабочие деревья из их веток по умолчанию |
+| Steer current run (Enter), `{name}` to queue | Направить текущий запуск (Enter), `{name}` — в очередь |
+| Steer when ready (Enter), `{name}` to queue | Направить, когда будет готово (Enter), `{name}` — в очередь |
+| Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
 
 ## Context-dependent translations
 

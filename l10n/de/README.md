@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5928 |
+| translated | 5950 |
 | kept in English on purpose | 25 |
 | same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 70 |
+| templates | 92 |
 | sentences translated as one unit | 36 |
 | window titles | 34 |
 
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command finished without reporting succe… |
-| [2](strings-02.md) | Command Line | Faster large threads and a long list of… |
-| [3](strings-03.md) | Faster loading, lighter live updates, an… | Name cannot be empty. |
-| [4](strings-04.md) | Native Windows support, service tiers, a… | Reach this bb at its next address (beta) |
-| [5](strings-05.md) | Reach this bb privately at https://\<mach… | Start voice input |
-| [6](strings-06.md) | Start voice input · Right-click for voic… | Worktrees created outside BB |
-| [7](strings-07.md) | Worktrees removed | 🧠 Extended |
+| [1](strings-01.md) | % left | Command descriptions |
+| [2](strings-02.md) | Command expired | Failed to update thread. |
+| [3](strings-03.md) | Failed to update Viewed. | Multi-machine workflows and bb Connect |
+| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran security\_scan |
+| [5](strings-05.md) | Ran skill | Starred |
+| [6](strings-06.md) | Start | Workspace is being cleaned up. |
+| [7](strings-07.md) | Workspace is not available yet. | 🧠 Extended |
 
 ## Templates
 
@@ -149,6 +149,28 @@ examples of the numbers it is used for.
 | Connections in `{name}` | Verbindungen in `{name}` |
 | Who can use `{name}` | Wer `{name}` nutzen kann |
 | Signed in · until `{name}` | Angemeldet · bis `{name}` |
+| Collapse `{name}` section | Abschnitt „`{name}`“ einklappen |
+| Expand `{name}` section | Abschnitt „`{name}`“ aufklappen |
+| New thread in `{name}` section | Neuer Thread im Abschnitt „`{name}`“ |
+| `{name}` section actions | Aktionen für Abschnitt „`{name}`“ |
+| Collapse `{name}` threads | Threads von „`{name}`“ einklappen |
+| Expand `{name}` threads | Threads von „`{name}`“ aufklappen |
+| Project: `{name}` | Projekt: `{name}` |
+| Environment: `{name}` | Umgebung: `{name}` |
+| Nothing to update on `{name}`. | Nichts zu aktualisieren auf `{name}`. |
+| Nothing to update on all `{n}` machines. | Nichts zu aktualisieren auf allen `{n}` Rechnern. |
+| Usage machine: `{name}` | Rechner für die Nutzung: `{name}` |
+| `{name}` usage for all accounts | Nutzung von `{name}` für alle Konten |
+| Create a worktree from `{name}` | Worktree aus `{name}` erstellen |
+| Ran `{name}` | `{name}` ausgeführt |
+| Ran `{n}` command<br>Ran `{n}` commands | **1:** Ausgeführt: `{n}` Befehl<br>**0, 2, 3:** Ausgeführt: `{n}` Befehle |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1:** Ausgeführt: `{n}` Tool<br>**0, 2, 3:** Ausgeführt: `{n}` Tools |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ausgeführt: `{n}` Plugin-Schritt<br>**0, 2, 3:** Ausgeführt: `{n}` Plugin-Schritte |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nichts zu aktualisieren auf den erreichbaren Rechnern (`{n}`). Offline: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Worktree aus `{name}` erstellen, dazu Worktrees von `{name2}` aus ihren Standard-Branches |
+| Steer current run (Enter), `{name}` to queue | Aktuellen Lauf lenken (Enter), `{name}` zum Einreihen |
+| Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
+| Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
 
 ## Sentences translated as one unit
 

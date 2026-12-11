@@ -284,6 +284,7 @@
 | Assign parent thread | 指定父對話 | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 指派給我 | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to you | 已指派給你 |  | `core.json` |
 | Assignee | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 助理 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | 收合已完成的回合 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | 收合機器狀態 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 收合父對話 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | 收合「個人」區段 |  | `core.json` |
+| Collapse Pinned section | 收合「已釘選」區段 |  | `core.json` |
 | Collapse prompt box | 收合提示詞框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收合提供者用量 | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | 收合已排入佇列的訊息 | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | 收合「對話」區段 |  | `core.json` |
 | Collapse to-do list | 收合待辦清單 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在伺服器以 --perf-diagnostics 啟動期間收集 CPU 效能分析和詳細的效能記錄。關閉後停止收集；已儲存的分析會保留。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | 收集未翻譯的字串 |  | `src/bb-0.51-12.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | 為對話建立區段。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Create a task with a title, description, attributes, and attachments. | 建立包含標題、描述、屬性和附件的任務。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create a worktree for this thread | 為此對話建立工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | 從預設分支建立工作樹 |  | `core.json` |
 | Create an isolated Git worktree for your changes. | 為你的變更建立一個隔離的 Git 工作樹。 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | 建立和修改 BB 外掛及 SDK 擴充功能。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | 建立和改進 BB 技能。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 下一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 上一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | 下一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | 降低推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | 提高推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | 危險區域 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

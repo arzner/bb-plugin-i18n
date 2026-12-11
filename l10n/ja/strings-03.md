@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | 変更履歴を読み込み中… | SettingsView (text) | `src/bb-0.51-03.json` |
+| Loading the connections… | 接続を読み込み中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | プロジェクトの実行時のデフォルトを読み込み中… | root-compose (text) | `src/bb-0.51-03.json` |
+| Loading the registry… | レジストリを読み込み中… | plugin provider-acp (text) | `src/bb-0.51-08.json` |
+| Loading the tools… | ツールを読み込み中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | スレッドを読み込み中 | index (aria-label) | `src/bb-0.51-03.json` |
+| Loading thread info | スレッド情報を読み込み中 | index (aria-label) | `src/bb-0.51-03.json` |
+| Loading threads | スレッドを読み込み中 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-03.json` |
+| Loading threads… | スレッドを読み込み中… | ThreadInfoEntries (label) | `src/bb-0.51-03.json` |
+| Loading turn details... | ターンの詳細を読み込み中… | thread-detail (text) | `src/bb-0.51-03.json` |
+| Loading usage… | 使用量を読み込み中… |  | `src/bb-0.51-08.json` |
+| Loading vaults… | 保管庫を読み込み中… | plugin docs (text) | `src/bb-0.51-08.json` |
+| Loading worktrees... | ワークツリーを読み込み中… | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Loading... | 読み込み中… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-03.json` |
 | Loading… | 読み込み中… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-03.json` |
 | Local | ローカル | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-03.json` |
 | Local and remote branches to compare an environment against. | 環境の比較対象にできるローカルブランチとリモートブランチ。 | thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
@@ -206,6 +220,7 @@
 | Navigation rail, reusable prompts, and notification controls | ナビゲーションレール、再利用できるプロンプト、通知の管理 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | Needs a key | キーが必要 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 対応が必要 | ToolsView (label) | `src/bb-0.51-04.json` |
+| needs attention | 対応が必要 |  | `core.json` |
 | Needs configuration | 設定が必要 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-04.json` |
 | Needs input | 入力が必要 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | 入力待ちのみ | plugin push-notifications (input-only) | `src/bb-0.51-08.json` |
@@ -243,7 +258,10 @@
 | New task | 新しいタスク | plugin tasks (aria-label, text, title) | `src/bb-0.51-08.json` |
 | New thread | 新しいスレッド | app-command-metadata, index, plugin plugin-api-docs +4 (text, label, submitLabel) | `src/bb-0.51-04.json` |
 | New thread in environment | 環境内に新しいスレッド | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| New thread in Personal | 「個人」セクションに新しいスレッド |  | `core.json` |
+| New thread in Pinned | 「ピン留め」セクションに新しいスレッド |  | `core.json` |
 | New thread in this environment | この環境に新しいスレッド | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| New thread in Threads | 「スレッド」セクションに新しいスレッド |  | `core.json` |
 | New window | 新しいウィンドウ | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 新しいワークツリー | plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-08.json` |
 | Newest first | 新しい順 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -637,6 +655,7 @@
 | Permission: Network access | 権限：ネットワークアクセス |  | `core.json` |
 | Permissions | 権限 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Personal | 個人 | plugin docs (placeholder) | `src/bb-0.51-08.json` |
+| Personal actions | 「個人」セクションの操作 |  | `core.json` |
 | Personal folder | 個人フォルダー | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | 個人ワークスペース |  | `src/bb-0.51-08.json` |
 | Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
@@ -654,6 +673,7 @@
 | Pin thread context | スレッドのコンテキストをピン留め | thread-detail (text) | `src/bb-0.51-04.json` |
 | Pink | ピンク | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-04.json` |
 | Pinned | ピン留め | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
+| Pinned actions | 「ピン留め」セクションの操作 |  | `core.json` |
 | Pinned memory | ピン留めしたメモリ | plugin memory (aria-label) | `src/bb-0.51-08.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | ピン留めしたスレッドが、アーカイブ、コールドストレージへの移動、削除の対象になることはありません。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | plugin thread-list (description) | `src/bb-0.51-08.json` |
@@ -770,6 +790,7 @@
 | Project path must point to a project directory, not the filesystem root. | プロジェクトのパスは、ファイルシステムのルートではなくプロジェクトのディレクトリを指す必要があります。 | index (text) | `src/bb-0.51-04.json` |
 | Project settings | プロジェクト設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-04.json` |
 | Project worktree counts on this machine | このマシンのプロジェクトごとのワークツリー数 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Project: Personal | プロジェクト：個人 |  | `core.json` |
 | Projects | プロジェクト | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.51-04.json` |
 | Projects group tasks under a shared key prefix. | プロジェクトは、共通のキーのプレフィックスでタスクをまとめます。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Prompt actions | プロンプトの操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
@@ -823,6 +844,7 @@
 | Queue a message for when the host reconnects | ホストの再接続後に送るメッセージをキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Queue a message to run after the stop | 停止後に実行するメッセージをキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Queue behind a running turn, or steer it into the running turn | 実行中のターンの後ろにキューイングするか、実行中のターンに割り込む | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | フォローアップをキューに追加（Enter） |  | `core.json` |
 | Queue for after the stop | 停止後に実行するようキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Queue for after the stop (Enter) | 停止後に実行するようキューに追加（Enter） | thread-detail (text) | `src/bb-0.51-04.json` |
 | Queue for when the host is back | ホストの復帰後に送るようキューに追加 | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -984,27 +1006,5 @@
 | Renders app-wide floating interface content. | アプリ全体に表示されるフローティング UI を描画します。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | スレッドのメッセージ内にプラグインのコンテンツを描画します。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | アシスタントのメッセージ内で、これらのフェンス付きコードブロックを描画します。 | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | 閉じたパネルタブを開き直す | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reopen issue | Issue を再オープン | plugin github (text) | `src/bb-0.51-08.json` |
-| Reopen the most recently closed secondary panel tab. | 最後に閉じたサブパネルのタブを開き直します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Replace | 置き換え | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Replace binding | キー割り当てを置き換え | SettingsView (text) | `src/bb-0.51-05.json` |
-| Replace the saved file with your edits | 保存済みのファイルを編集内容で置き換える | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
-| Replace this chat | このチャットを置き換え | index (label) | `src/bb-0.51-05.json` |
-| Replaces how diffs are displayed everywhere in the app. | アプリ全体で差分の表示方法を置き換えます。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces how source code is displayed everywhere in the app. | アプリ全体でソースコードの表示方法を置き換えます。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the global value; remove it to inherit again. | グローバルの値を置き換えます。削除するとグローバルの値に戻ります。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Replaces the thread outline beside the conversation. | 会話の横のスレッドのアウトラインを置き換えます。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the thread title in the thread header. | スレッドのヘッダーのスレッドタイトルを置き換えます。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| reply drafted | 返信を下書き済み | ToolsView (text) | `src/bb-0.51-07.json` |
-| Reply in side chat | サイドチャットで返信 | plugin side-chat (label, title) | `src/bb-0.51-08.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | スレッドのパネルに表示される、非表示のサイドチャットのフォークでメッセージに返信します。 | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-08.json` |
-| Reply to several selected threads at once from the sidebar. | サイドバーで選択した複数のスレッドに一度に返信します。 | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
-| Reply to several threads | 複数のスレッドに返信 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Reply to threads | スレッドに返信 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
-| Replying to | 返信先： | plugin side-chat (text) | `src/bb-0.51-08.json` |
-| Report a bug | バグを報告 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
-| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb が作業できるリポジトリです。ドラッグしてサイドバーでのプロジェクトの表示順を変更できます。 |  | `src/bb-0.51-05.json` |
-| Repository | リポジトリ | plugin github (aria-label, placeholder) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

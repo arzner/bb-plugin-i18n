@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
+| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool: | Tool ausgeführt: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Ran web search: | Websuche ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran workflow: | Workflow ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Rate limited | Ratenlimit erreicht | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
+| Raw | Rohtext | FilePreview (text) | `src/bb-0.50-01.json` |
+| Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Den Pull Request der Umgebung jetzt auf GitHub erneut prüfen, unabhängig vom Alter des gespeicherten Eintrags, und abschließen, sobald der Eintrag aktuell ist. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
+| Re-checked the stack trace | Stacktrace erneut geprüft |  | `src/bb-0.50-12.json` |
+| Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
+| Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
+| Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Erreiche dieses bb privat unter https://\<machine\>.\<tailnet\>.ts.net über Tailscale Serve, mit einem Klick eingerichtet. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51.json` |
 | Reachable on your tailnet | In deinem Tailnet erreichbar | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reaches a different bb server | Führt zu einem anderen bb-Server | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -988,23 +1006,5 @@
 | Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
 | Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
 | Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
-| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
-| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
-| Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
-| Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Start again | Neu beginnen | plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Start fresh context in this thread | Frischen Kontext in diesem Thread beginnen |  | `src/bb-0.50-13.json` |
-| Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
-| Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
-| Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
-| Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
-| Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
-| Start thread | Thread starten | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | bb verwenden | OnboardingFirstRun (primaryLabel) | `src/bb-0.50-04.json` |
-| Start voice input | Spracheingabe starten | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

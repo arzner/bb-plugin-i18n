@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
+| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
+| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
+| Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
+| Failed to queue message. | Не удалось поставить сообщение в очередь. |  | `src/wave2-09.json` |
+| Failed to regenerate title. | Не удалось заново сгенерировать название. | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to reload plugin | Не удалось перезагрузить плагин | ToolsView (text) | `src/wave2-09.json` |
+| Failed to remove folder. | Не удалось убрать папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to remove project. | Не удалось удалить проект. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/wave2-09.json` |
 | Failed to remove section. | Не удалось удалить раздел. | plugin thread-list (text) | `src/wave2-09.json` |
 | Failed to remove source. | Не удалось удалить источник. | ProjectsSettingsSection (errorMessage) | `src/wave2-09.json` |
@@ -139,6 +149,7 @@
 | Finish signing in in the tab that opened. | Заверши вход во вкладке, которая открылась. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | Заверши вход на |  | `src/bb-0.50-plugins.json` |
 | Finish voice input first. | Сначала заверши голосовой ввод. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
+| finished | завершено |  | `core.json` |
 | Finishing sign-in... | Завершение входа… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | Завершение входа… | OnboardingFirstRun (text) | `src/bb-0.50.json` |
 | Finishing… | Завершение… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -406,6 +417,7 @@
 | High risk | Высокий риск | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Максимальный режим доступа для тредов на выбранной машине. Для тредов, запрашивающих больше, он понижается до этого уровня, а неподдерживающие его провайдеры не смогут здесь работать. | MachineSettingsView (text) | `src/wave2-09.json` |
 | Highlights | Основное |  | `src/wave5.json` |
+| Home | Главная | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | Раздел главной страницы | thread-detail (label) | `src/wave2-05.json` |
 | Host | Хост | plugin docs, thread-detail (text) | `src/bb-0.50.json` |
 | Host disconnected | Хост отключён |  | `src/wave2-02.json` |
@@ -994,17 +1006,5 @@
 | Mergeable | Можно влить |  | `src/wave2-09.json` |
 | MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
 | Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
-| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
-| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
-| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
-| MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
-| Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
-| Message actions | Действия с сообщением | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `core.json` |
-| Message from | Сообщение от | thread-detail (text) | `src/wave2-03.json` |
-| Message from Agent | Сообщение от агента |  | `src/wave5.json` |
-| Message link copied | Ссылка на сообщение скопирована | thread-detail (text) | `src/wave6.json` |
-| Message metadata | Метаданные сообщения | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50.json` |
-| Message not found | Сообщение не найдено | thread-detail (text) | `src/bb-0.50.json` |
-| Message queue edge cases: | Краевые случаи очереди сообщений: |  | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

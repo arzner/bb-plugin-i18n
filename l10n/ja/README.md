@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4297 |
+| translated | 4324 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 71 |
+| templates | 93 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading terminal |
+| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
+| [4](strings-04.md) | Reopen closed panel tab | Tool arguments |
+| [5](strings-05.md) | Tool name, such as linear\_\_create\_issue | → rendering first cut |
 
 ## Templates
 
@@ -146,6 +146,28 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Connections in `{name}` | `{name}` の接続 |
 | Who can use `{name}` | `{name}` の利用範囲 |
 | Signed in · until `{name}` | サインイン済み · `{name}` まで |
+| Collapse `{name}` section | 「`{name}`」セクションを折りたたむ |
+| Expand `{name}` section | 「`{name}`」セクションを展開 |
+| New thread in `{name}` section | 「`{name}`」セクションに新しいスレッド |
+| `{name}` section actions | 「`{name}`」セクションの操作 |
+| Collapse `{name}` threads | 「`{name}`」のスレッドを折りたたむ |
+| Expand `{name}` threads | 「`{name}`」のスレッドを展開 |
+| Project: `{name}` | プロジェクト：`{name}` |
+| Environment: `{name}` | 環境：`{name}` |
+| Nothing to update on `{name}`. | `{name}` には更新がありません。 |
+| Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |
+| Usage machine: `{name}` | 使用量を取得するマシン：`{name}` |
+| `{name}` usage for all accounts | `{name}` のすべてのアカウントの使用量 |
+| Create a worktree from `{name}` | `{name}` からワークツリーを作成 |
+| Ran `{name}` | `{name}` を実行しました |
+| Ran `{n}` command<br>Ran `{n}` commands | 実行しました：`{n}`件のコマンド |
+| Ran `{n}` tool<br>Ran `{n}` tools | 実行しました：`{n}`個のツール |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 実行しました：`{n}`件のプラグインステップ |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | オンラインのマシン（`{n}`）に更新はありません。オフライン：`{n2}`。 |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | `{name}` からワークツリーを作成し、`{name2}` はそれぞれのデフォルトブランチからワークツリーを作成 |
+| Steer current run (Enter), `{name}` to queue | 実行中のターンに割り込み（Enter）、`{name}` でキューに追加 |
+| Steer when ready (Enter), `{name}` to queue | 準備ができたら割り込み（Enter）、`{name}` でキューに追加 |
+| Queue follow-up (Enter), `{name}` to steer | フォローアップをキューに追加（Enter）、`{name}` で割り込み |
 
 ## Sentences translated as one unit
 

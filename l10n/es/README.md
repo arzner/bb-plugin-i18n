@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4255 |
+| translated | 4280 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 77 |
+| templates | 98 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading the changelog… |
+| [3](strings-03.md) | Loading the connections… | Reopen issue |
+| [4](strings-04.md) | Reopen the most recently closed secondar… | Tool: |
+| [5](strings-05.md) | Tools | → rendering first cut |
 
 ## Templates
 
@@ -160,6 +160,27 @@ examples of the numbers it is used for.
 | Connections in `{name}` | Conexiones en `{name}` |
 | Who can use `{name}` | Quién puede usar `{name}` |
 | Signed in · until `{name}` | Sesión iniciada · hasta `{name}` |
+| Collapse `{name}` section | Contraer la sección «`{name}`» |
+| Expand `{name}` section | Expandir la sección «`{name}`» |
+| New thread in `{name}` section | Nuevo hilo en la sección «`{name}`» |
+| `{name}` section actions | Acciones de la sección «`{name}`» |
+| Collapse `{name}` threads | Contraer los hilos de «`{name}`» |
+| Expand `{name}` threads | Expandir los hilos de «`{name}`» |
+| Project: `{name}` | Proyecto: `{name}` |
+| Environment: `{name}` | Entorno: `{name}` |
+| Nothing to update on `{name}`. | No hay nada que actualizar en `{name}`. |
+| Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
+| Usage machine: `{name}` | Máquina del uso: `{name}` |
+| `{name}` usage for all accounts | Uso de `{name}` en todas las cuentas |
+| Create a worktree from `{name}` | Crear un worktree desde `{name}` |
+| Ran `{name}` | Ejecutado: `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | **1:** `{n}` comando ejecutado<br>**1000000, 0, 2, 3:** `{n}` comandos ejecutados |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** `{n}` paso de plugin ejecutado<br>**1000000, 0, 2, 3:** `{n}` pasos de plugin ejecutados |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | No hay nada que actualizar en las máquinas conectadas (`{n}`). Sin conexión: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Crear un worktree desde `{name}`, y worktrees de `{name2}` desde sus ramas predeterminadas |
+| Steer current run (Enter), `{name}` to queue | Guiar la ejecución actual (Intro), `{name}` para poner en cola |
+| Steer when ready (Enter), `{name}` to queue | Guiar cuando esté listo (Intro), `{name}` para poner en cola |
+| Queue follow-up (Enter), `{name}` to steer | Poner el seguimiento en cola (Intro), `{name}` para guiar |
 
 ## Context-dependent translations
 

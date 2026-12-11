@@ -61,6 +61,9 @@ across the whole interface.
 | warm (badge next to a count) | готово |
 | cold storage (archived threads moved to files) | холодное хранилище |
 | thread outline | оглавление треда |
+| section (a group in the sidebar, "Collapse … section") | раздел |
+| Home (the start page, first button of the navigation rail) | Главная |
+| needs attention (a child thread's status after its title, coordinator's timeline) | требует внимания; also «завершено», «завершено с ошибкой», «прервано», «назначено тебе», «назначение снято» |
 | rail (strip beside the conversation) | полоса |
 | directive (Markdown) | директива |
 | tailnet | tailnet |
@@ -238,6 +241,9 @@ format is described in the README ("Templates with numbers and names").
    5 машин).
 4. **`{name}` is someone's data** (a machine, a version): never decline it,
    build the phrase around it («На {name}», «bb обновлен до {name}»).
+5. **A name in a sidebar hint** goes in «» quotes: «Свернуть раздел «{name}»»,
+   «Свернуть треды «{name}»». bb's own groups are named as the sidebar shows
+   them: «Свернуть раздел «Треды»», «Действия с разделом «Закреплённые»».
 
 ## Sentences split into pieces (rows.json)
 

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider forward | 次のプロバイダーに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort backward | 推論レベルを下げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort forward | 推論レベルを上げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Danger zone | 危険な操作 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | ダーク | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | ダークでハイコントラストな紫とピンク | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev にあるローカル開発インスタンスのデータベース、ログ、スレッドのファイル。 | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | Date | 日付 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -255,6 +260,9 @@
 | Environment unavailable | 環境を利用できません | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境を利用できません。このスレッドの履歴は引き続き表示できます。 | thread-detail (description) | `src/bb-0.51-02.json` |
 | Environment variables | 環境変数 | index (label) | `src/bb-0.51-02.json` |
+| Environment: Personal folder | 環境：個人フォルダー |  | `core.json` |
+| Environment: Project checkout | 環境：プロジェクトの作業コピー |  | `core.json` |
+| Environment: Worktree | 環境：ワークツリー |  | `core.json` |
 | Environments | 環境 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Environments \& Cloud | 環境とクラウド | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Error | エラー | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -284,7 +292,10 @@
 | Expand | 展開 | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.51-02.json` |
 | Expand browser preview | ブラウザープレビューを拡大 | plugin browser-automation (aria-label) | `src/bb-0.51-07.json` |
 | Expand context | コンテキストを展開 | TimelineFileDiffBlock (text) | `src/bb-0.51-02.json` |
+| Expand Personal section | 「個人」セクションを展開 |  | `core.json` |
+| Expand Pinned section | 「ピン留め」セクションを展開 |  | `core.json` |
 | Expand the right panel over the conversation, or restore the conversation. | 右パネルを会話の上に広げるか、会話の表示に戻します。 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Expand Threads section | 「スレッド」セクションを展開 |  | `core.json` |
 | Expanded image | 拡大画像 | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | 拡大画像のプレビュー | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | ズームとパンの操作ができる、拡大した Mermaid 図のプレビュー。 | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -307,6 +318,7 @@
 | Fade out splits that do not have focus. | フォーカスされていない分割ペインを少し薄く表示します。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 合計実行時間がこのミリ秒数を超えたら、ワークフローを失敗にします（60000〜604800000）。 | plugin workflows (description) | `src/bb-0.51-10.json` |
 | Failed | 失敗 | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-02.json` |
+| failed | 失敗 |  | `core.json` |
 | Failed subagent: | サブエージェントが失敗しました： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | フォルダーを追加できませんでした。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | ローカルのソースを追加できませんでした。 | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -507,6 +519,7 @@
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | ブラウザーが bb に到達できなかった場合に、ブラウザーが最後に表示したアドレスからサインインを完了する | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | 開いたタブでサインインを完了してください。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish voice input first. | 先に音声入力を終えてください。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| finished | 完了 |  | `core.json` |
 | Finishing sign-in... | サインインを完了中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | サインインを完了しています… | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Finishing… | 完了処理中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -682,6 +695,7 @@
 | High | 高 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | 高リスク | plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 選択したマシン上のスレッドが使える最も高い権限モードです。これより高い権限を求めるスレッドはこのモードに引き下げられ、これほど低いモードに対応していないプロバイダーはここでは実行できません。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | ホーム | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | ホームページのセクション | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | ホスト | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host file preview target is incomplete | ホストのファイルプレビューの対象が不完全です | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
@@ -992,19 +1006,5 @@
 | Loading storage | ストレージを読み込み中 | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Loading subagent activity... | サブエージェントのアクティビティを読み込み中… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading terminal | ターミナルを読み込み中 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
-| Loading the changelog… | 変更履歴を読み込み中… | SettingsView (text) | `src/bb-0.51-03.json` |
-| Loading the connections… | 接続を読み込み中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | プロジェクトの実行時のデフォルトを読み込み中… | root-compose (text) | `src/bb-0.51-03.json` |
-| Loading the registry… | レジストリを読み込み中… | plugin provider-acp (text) | `src/bb-0.51-08.json` |
-| Loading the tools… | ツールを読み込み中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading thread | スレッドを読み込み中 | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading thread info | スレッド情報を読み込み中 | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading threads | スレッドを読み込み中 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-03.json` |
-| Loading threads… | スレッドを読み込み中… | ThreadInfoEntries (label) | `src/bb-0.51-03.json` |
-| Loading turn details... | ターンの詳細を読み込み中… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading usage… | 使用量を読み込み中… |  | `src/bb-0.51-08.json` |
-| Loading vaults… | 保管庫を読み込み中… | plugin docs (text) | `src/bb-0.51-08.json` |
-| Loading worktrees... | ワークツリーを読み込み中… | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Loading... | 読み込み中… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

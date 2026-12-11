@@ -284,6 +284,7 @@
 | Assign parent thread | Призначити батьківський тред | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | Призначити мені | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to you | призначено тобі |  | `core.json` |
 | Assignee | Виконавець | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Виконавці | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Асистент | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | Згортати завершені ходи | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | Згорнути статус машини | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | Згорнути батьківський тред | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | Згорнути розділ «Особисте» |  | `core.json` |
+| Collapse Pinned section | Згорнути розділ «Закріплені» |  | `core.json` |
 | Collapse prompt box | Згорнути поле промпту | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | Згорнути використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | Згорнути повідомлення в черзі | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | Згорнути розділ «Треди» |  | `core.json` |
 | Collapse to-do list | Згорнути список завдань | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Збирати профілі CPU й докладні журнали продуктивності, поки сервер запущено з --perf-diagnostics. Вимкнення зупиняє збирання; збережені профілі лишаються. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | Збирати неперекладені рядки |  | `src/bb-0.51-12.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | Створи розділ для тредів. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Create a task with a title, description, attributes, and attachments. | Створи завдання з назвою, описом, атрибутами й вкладеннями. | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create a worktree for this thread | Створити робоче дерево для цього треду | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | Створити робоче дерево з типової гілки |  | `core.json` |
 | Create an isolated Git worktree for your changes. | Створити ізольоване робоче дерево Git для твоїх змін. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | Створюй і змінюй плагіни BB та розширення SDK. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | Створюй і покращуй навички BB. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Наступна модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Попередній провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | Наступний провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | Зменшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | Збільшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | Небезпечна зона | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | Темна | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

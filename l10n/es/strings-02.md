@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort backward | Bajar el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort forward | Subir el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Danger zone | Zona de peligro | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | Oscuro | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Morado y rosa oscuros de alto contraste | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | Bases de datos, registros y archivos de hilos de las instancias de desarrollo locales en \~/.bb-dev. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | Fecha | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -255,6 +260,8 @@
 | Environment unavailable | Entorno no disponible | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | Entorno no disponible. Aún puedes ver el historial de este hilo. | thread-detail (description) | `src/bb-0.51-02.json` |
 | Environment variables | Variables de entorno | index (label) | `src/bb-0.51-02.json` |
+| Environment: Personal folder | Entorno: Carpeta personal |  | `core.json` |
+| Environment: Project checkout | Entorno: Copia del proyecto |  | `core.json` |
 | Environments | Entornos | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | Entornos y nube | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | *same as English* | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -284,7 +291,10 @@
 | Expand | Expandir | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.51-02.json` |
 | Expand browser preview | Ampliar vista previa del navegador | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | Expandir contexto | TimelineFileDiffBlock (text) | `src/bb-0.51-02.json` |
+| Expand Personal section | Expandir la sección «Personal» |  | `core.json` |
+| Expand Pinned section | Expandir la sección «Fijados» |  | `core.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Expande el panel derecho sobre la conversación o restaura la conversación. | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Expand Threads section | Expandir la sección «Hilos» |  | `core.json` |
 | Expanded image | Imagen ampliada | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | Vista ampliada de la imagen | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Vista ampliada del diagrama Mermaid con controles de zoom y desplazamiento. | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -307,6 +317,7 @@
 | Fade out splits that do not have focus. | Atenúa las divisiones que no tienen el foco. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Hace fallar un flujo de trabajo tras esta duración total en milisegundos (60000-604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | Error | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-02.json` |
+| failed | falló |  | `core.json` |
 | Failed subagent: | Subagente con error: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | No se pudo añadir la carpeta. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | No se pudo añadir el origen local. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -507,6 +518,7 @@
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | Terminar un inicio de sesión desde la dirección en la que terminó el navegador, cuando este no pudo llegar a bb | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | Termina de iniciar sesión en la pestaña que se abrió. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish voice input first. | Termina primero la entrada de voz. | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| finished | terminó |  | `core.json` |
 | Finishing sign-in... | Terminando el inicio de sesión... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | Terminando el inicio de sesión… | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Finishing… | Terminando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -682,6 +694,7 @@
 | High | Alto | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | Riesgo alto | plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Modo de permisos más alto con el que puede ejecutarse cualquier hilo en la máquina elegida. Los hilos que piden más se reducen a él, y un proveedor que no admite nada tan bajo no puede ejecutarse aquí. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | Inicio | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | Sección de la página de inicio | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | *same as English* | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host file preview target is incomplete | El destino de la vista previa del archivo del host está incompleto | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
@@ -993,18 +1006,5 @@
 | Loading subagent activity... | Cargando actividad del subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading terminal | Cargando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading the changelog… | Cargando novedades… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading the connections… | Cargando las conexiones… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | Cargando los valores de ejecución por defecto del proyecto... | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading the registry… | Cargando el registro… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Loading the tools… | Cargando las herramientas… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading thread | Cargando hilo | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading thread info | Cargando info del hilo | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading threads | Cargando hilos | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
-| Loading threads… | Cargando hilos… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
-| Loading turn details... | Cargando detalles del turno... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading usage… | Cargando uso… |  | `src/bb-0.51-09.json` |
-| Loading vaults… | Cargando bóvedas… | plugin docs (text) | `src/bb-0.51-09.json` |
-| Loading worktrees... | Cargando worktrees... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Loading... | Cargando... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

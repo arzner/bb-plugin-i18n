@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider forward | 下一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort backward | 降低推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort forward | 提高推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Danger zone | 危險區域 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 深色高對比的紫色與粉紅色 | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev 中本機開發執行個體的資料庫、記錄和對話檔案。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | 日期 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -255,6 +260,9 @@
 | Environment unavailable | 環境無法使用 | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境無法使用。你仍然可以檢視此對話的歷史。 | thread-detail (description) | `src/bb-0.51-02.json` |
 | Environment variables | 環境變數 | index (label) | `src/bb-0.51-02.json` |
+| Environment: Personal folder | 環境：個人資料夾 |  | `core.json` |
+| Environment: Project checkout | 環境：專案工作副本 |  | `core.json` |
+| Environment: Worktree | 環境：工作樹 |  | `core.json` |
 | Environments | 環境 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | 環境與雲端 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | 錯誤 | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -284,7 +292,10 @@
 | Expand | 展開 | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.51-02.json` |
 | Expand browser preview | 展開瀏覽器預覽 | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | 展開上下文 | TimelineFileDiffBlock (text) | `src/bb-0.51-02.json` |
+| Expand Personal section | 展開「個人」區段 |  | `core.json` |
+| Expand Pinned section | 展開「已釘選」區段 |  | `core.json` |
 | Expand the right panel over the conversation, or restore the conversation. | 將右側面板展開覆蓋對話，或還原對話。 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Expand Threads section | 展開「對話」區段 |  | `core.json` |
 | Expanded image | 放大的圖片 | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | 放大的圖片預覽 | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | 放大的 Mermaid 圖表預覽，帶縮放和平移控制項。 | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -307,6 +318,7 @@
 | Fade out splits that do not have focus. | 淡化沒有焦點的分割畫面。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 工作流程總時長超過此毫秒數即判為失敗（60000–604800000）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 失敗 | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-02.json` |
+| failed | 失敗 |  | `core.json` |
 | Failed subagent: | 子代理程式失敗： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 無法新增資料夾。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 無法新增本機來源。 | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -507,6 +519,7 @@
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | 當瀏覽器無法連到 bb 時，透過瀏覽器最後停留的位址完成登入 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | 請在開啟的分頁中完成登入。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish voice input first. | 請先完成語音輸入。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| finished | 已完成 |  | `core.json` |
 | Finishing sign-in... | 正在完成登入… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | 正在完成登入… | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Finishing… | 正在完成… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -682,6 +695,7 @@
 | High | 高 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | 高風險 | plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 所選機器上的任何對話可使用的最高權限模式。請求更高權限的對話會被降級到此模式，不支援這麼低權限的提供者無法在此執行。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | 首頁 | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | 首頁區段 | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | 主機 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host file preview target is incomplete | 主機檔案預覽目標不完整 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
@@ -992,19 +1006,5 @@
 | Loading storage | 正在載入儲存空間 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | 正在載入子代理程式活動… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading terminal | 正在載入終端機 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading the changelog… | 正在載入更新記錄… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading the connections… | 正在載入連線… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | 正在載入專案的執行預設值… | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading the registry… | 正在載入登錄庫… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Loading the tools… | 正在載入工具… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading thread | 正在載入對話 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading thread info | 正在載入對話資訊 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading threads | 正在載入對話 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
-| Loading threads… | 正在載入對話… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
-| Loading turn details... | 正在載入回合詳細資訊… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading usage… | 正在載入用量… |  | `src/bb-0.51-09.json` |
-| Loading vaults… | 正在載入保管庫… | plugin docs (text) | `src/bb-0.51-09.json` |
-| Loading worktrees... | 正在載入工作樹… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Loading... | 正在載入… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -129,6 +129,24 @@ const ROW_PIECES = 16;
 const ROW_NODES = 64;
 /** A piece longer than this is a value, never a translated slot. */
 const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+/**
+ * A row of bb's sidebar: a thread, or the header of a group (a section, a
+ * project, bb's own "Threads"). Its buttons' hints repeat the name the row
+ * shows ("Collapse Today section", "Collapse <title> threads").
+ */
+const SIDEBAR_ROW = "[data-sidebar-rename-row]";
+/** No exact keys: a hint that holds a name is translated by templates only. */
+const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
+/** A thread's row in the sidebar holds its link. */
+const THREAD_LINK = "a[data-sidebar-thread-id]";
+/** Around a section's header: the section's id, also for a nested section. */
+const SECTION_GROUP = "[data-sidebar-section-id]";
+/** Around a project's header (organized by project). */
+const PROJECT_GROUP = "[data-sidebar-project-id]";
+/** bb's own project, named by bb. */
+const PERSONAL_PROJECT = "proj_personal";
+/** The name in a group's header: bb's truncated label span. */
+const GROUP_NAME = "span[title], span.truncate";
 /** Text in these is never seen, so it is no piece of a sentence. */
 const INVISIBLE = "svg,style,script,noscript,template";
 /** Edge whitespace of a text: kept around what a slot writes. */
@@ -597,12 +615,27 @@ export class Translator {
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
       if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
-      const resolution = resolveValue(
+      let resolution = resolveValue(
         this.dictionary,
         english,
         this.templates,
         this.contextAt(element, element),
       );
+      // In the header of a group a person named (a section, a project), a
+      // hint that holds the name is translated by a template that puts the
+      // name back whole, or not at all: an entry for the whole label is
+      // bb's wording for its own group ("Collapse Threads section"), and a
+      // shorter template would cut the name ("QA section actions" of a
+      // project "QA section").
+      if (resolution.via !== undefined) {
+        const name = personNamedGroup(element);
+        if (name !== null && holdsWord(resolution.key, name)) {
+          if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+          if (resolution.output !== null && !resolution.output.includes(name)) {
+            resolution = { ...resolution, output: null };
+          }
+        }
+      }
       const output =
         resolution.output !== null &&
         this.pluginNames?.userEntry(resolution.entry) === false &&
@@ -1343,6 +1376,37 @@ export class Translator {
       }
     }
   }
+}
+
+/**
+ * The name of the sidebar group whose header holds `element`, when a person
+ * named that group: a section (at any depth) or a project other than
+ * Personal. `null` for bb's own groups ("Threads", "Pinned", Personal), for
+ * a thread's row (its title is in "Open <title>", kept whole, and in
+ * templates only) and outside the sidebar.
+ */
+function personNamedGroup(element: Element): string | null {
+  const row = element.closest(SIDEBAR_ROW);
+  if (row === null) return null;
+  const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
+  if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
+  const project = row.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
+  if (row.closest(SECTION_GROUP) === null && (project === undefined || project === PERSONAL_PROJECT)) return null;
+  // The header's name: with its `title` in a top-level header, without one
+  // in a section nested in a project.
+  const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
+  const name = normalizeKey(label?.getAttribute("title") || label?.textContent || "");
+  return name.length > 0 ? name : null;
+}
+
+function holdsWord(text: string, word: string): boolean {
+  for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
+    const before = at === 0 || /\s/.test(text[at - 1]!);
+    const end = at + word.length;
+    const after = end === text.length || /\s/.test(text[end]!);
+    if (before && after) return true;
+  }
+  return false;
 }
 
 /** Whether `hint` repeats the text of a name shown inside `element`. */

@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
+| Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
+| Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. |  | `src/bb-0.50-27.json` |
+| Must be at most 1. | Darf höchstens 1 sein. |  | `src/bb-0.50-27.json` |
+| Must be greater than 0 and at most 1. | Muss größer als 0 und höchstens 1 sein. |  | `src/bb-0.50-27.json` |
+| Must be greater than 0. | Muss größer als 0 sein. |  | `src/bb-0.50-27.json` |
+| Must fix | Muss behoben werden |  | `src/bb-0.50-10.json` |
+| Muted | Stumm | plugin push-notifications (muted) | `src/bb-0.50-32.json` |
+| My skills | Meine Skills | plugin skills (label, text) | `src/bb-0.50-03.json` |
+| Name | *same as English* | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.50-29.json` |
+| Name cannot be empty. | Der Name darf nicht leer sein. | index, plugin thread-list (text) | `src/bb-0.50-05.json` |
 | Native Windows support, service tiers, and faster conversations | Native Windows-Unterstützung, Service-Stufen und schnellere Unterhaltungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Navigate to threads on creation | Beim Erstellen zu Threads wechseln | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | Navigation | *same as English* | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.50-21.json` |
@@ -13,6 +24,7 @@
 | Navigation rail, reusable prompts, and notification controls | Navigationsleiste, wiederverwendbare Prompts und Steuerung der Benachrichtigungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Needs a key | Schlüssel nötig | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | Erfordert Aufmerksamkeit | ToolsView (label) | `src/bb-0.50-03.json` |
+| needs attention | braucht Aufmerksamkeit |  | `core.json` |
 | Needs configuration | Konfiguration erforderlich | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.50-05.json` |
 | Needs input | Eingabe erforderlich | thread-detail (aria-label) | `src/bb-0.50-23.json` |
 | Needs input only | Nur bei benötigter Eingabe | plugin push-notifications (input-only) | `src/bb-0.50-32.json` |
@@ -66,7 +78,10 @@
 | New thread (Ctrl + Shift + O) | Neuer Thread (Ctrl + Shift + O) |  | `src/bb-0.50-10.json` |
 | New thread (⇧ ⌘ O) | Neuer Thread (⇧ ⌘ O) |  | `src/bb-0.50-10.json` |
 | New thread in environment | Neuer Thread in der Umgebung | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.50-05.json` |
+| New thread in Personal | Neuer Thread im Abschnitt „Persönlich“ |  | `core.json` |
+| New thread in Pinned | Neuer Thread im Abschnitt „Angeheftet“ |  | `core.json` |
 | New thread in this environment | Neuer Thread in dieser Umgebung | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
+| New thread in Threads | Neuer Thread im Abschnitt „Threads“ |  | `core.json` |
 | New thread options | Optionen für neuen Thread |  | `src/bb-0.50-10.json` |
 | New thread — open in split | Neuer Thread – in geteilter Ansicht öffnen |  | `src/bb-0.50-10.json` |
 | New to this local Cloud? | Neu in dieser lokalen Cloud? |  | `src/bb-0.50-10.json` |
@@ -651,6 +666,7 @@
 | Permission: Network access | Berechtigung: Netzwerkzugriff |  | `core.json` |
 | Permissions | Berechtigungen | plugin tasks (text, label) | `src/bb-0.50-34.json` |
 | Personal | Persönlich | plugin docs (placeholder) | `src/bb-0.50-28.json` |
+| Personal actions | Aktionen für Abschnitt „Persönlich“ |  | `core.json` |
 | Personal folder | Persönlicher Ordner | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | Persönlicher Arbeitsbereich |  | `src/bb-0.50-26.json` |
 | Personalize how bb looks and feels. | Aussehen und Bedienung von bb anpassen. | index, marketplace (description) | `src/bb-0.50-04.json` |
@@ -686,6 +702,7 @@
 | Pin thread context | Thread-Kontext anheften | thread-detail (text) | `src/bb-0.50-17.json` |
 | Pink | *same as English* | SettingsView, plugin tasks (label, pink) | `src/bb-0.50-21.json` |
 | Pinned | Angeheftet | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.50-31.json` |
+| Pinned actions | Aktionen für Abschnitt „Angeheftet“ |  | `core.json` |
 | Pinned memory | Angeheftete Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Pinned threads are never archived or deleted. | Angeheftete Threads werden nie archiviert oder gelöscht. |  | `src/bb-0.50-33.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Angeheftete Threads werden nie archiviert, in den Kaltspeicher verschoben oder gelöscht. | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -854,6 +871,7 @@
 | Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Project: BB | Projekt: BB |  | `src/bb-0.50-11.json` |
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
+| Project: Personal | Projekt: Persönlich |  | `core.json` |
 | Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
 | Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
@@ -988,23 +1006,5 @@
 | Ran progressive\_skill\_used | progressive\_skill\_used ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran script | Skript ausgeführt | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
 | Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
-| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool: | Tool ausgeführt: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Ran web search: | Websuche ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran workflow: | Workflow ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Rate limited | Ratenlimit erreicht | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
-| Raw | Rohtext | FilePreview (text) | `src/bb-0.50-01.json` |
-| Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Den Pull Request der Umgebung jetzt auf GitHub erneut prüfen, unabhängig vom Alter des gespeicherten Eintrags, und abschließen, sobald der Eintrag aktuell ist. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
-| Re-checked the stack trace | Stacktrace erneut geprüft |  | `src/bb-0.50-12.json` |
-| Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
-| Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
-| Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

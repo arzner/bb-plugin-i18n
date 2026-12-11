@@ -206,8 +206,9 @@ describe("privacy of the collection", () => {
 
   /** Labels bb builds from a name, and the template each is stored as. */
   const TEMPLATED: [string, string][] = [
+    [`Show threads under ${SECTION}`, "Show threads under {name}"],
+    ["Show threads under Acme Clients", "Show threads under {name}"],
     [`Collapse ${SECTION} section`, "Collapse {name} section"],
-    ["Collapse Acme Clients section", "Collapse {name} section"],
     [`Expand ${SECTION} section`, "Expand {name} section"],
     [`New thread in ${SECTION} section`, "New thread in {name} section"],
     [`Collapse Coordinator: ${SECTION} threads`, "Collapse {name} threads"],
@@ -240,8 +241,8 @@ describe("privacy of the collection", () => {
     const expected = TEMPLATED.filter(([raw]) => patternsFor(locale).match(raw) === null).map(([, text]) => text);
     expect(texts.sort()).toEqual([...new Set([...expected, "Case-sensitive search"])].sort());
     const { rows } = (await harness.behavior.callRpc("listMissing", { locale, limit: 50 })) as { rows: Row[] };
-    // Two sections' "Collapse … section" are one template, counted twice.
-    expect(rows.find((row) => row.text === "Collapse {name} section")?.count).toBe(2);
+    // Two groups' "Show threads under …" are one template, counted twice.
+    expect(rows.find((row) => row.text === "Show threads under {name}")?.count).toBe(2);
   });
 
   it("keeps only the templates of an older version, once, and of its windows", async () => {
@@ -256,29 +257,29 @@ describe("privacy of the collection", () => {
     insert.run("Open release notes");
     insert.run("Accent");
     insert.run("Accent!");
-    insert.run("Collapse Acme section");
+    insert.run("Show threads under Acme");
     insert.run("Case-sensitive search");
     await plugin(host.bb);
     const texts = async () =>
       (((await host.harness.behavior.callRpc("listMissing", { locale: "de", limit: 10 })) as { rows: Row[] }).rows).map(
         (row) => `${row.text} ${row.count}`,
       );
-    expect(await texts()).toEqual(["Collapse {name} section 3"]);
+    expect(await texts()).toEqual(["Show threads under {name} 3"]);
     expect(db.prepare(`SELECT value FROM state WHERE key = 'collectionFormat'`).get()).toEqual({ value: COLLECTION_FORMAT });
 
     // A window still on the older version: its templates only.
     await host.harness.behavior.callRpc("reportMissing", {
       locale: "de",
-      strings: ["Accent", "Open release notes", "Collapse Beta section"],
+      strings: ["Accent", "Open release notes", "Show threads under Beta"],
     });
-    expect(await texts()).toEqual(["Collapse {name} section 4"]);
+    expect(await texts()).toEqual(["Show threads under {name} 4"]);
     // A window of this version skips names: bb's strings count again.
     await host.harness.behavior.callRpc("reportMissing", {
       format: COLLECTION_FORMAT,
       locale: "de",
       strings: ["Open release notes", "Case-sensitive search"],
     });
-    expect((await texts()).sort()).toEqual(["Case-sensitive search 1", "Collapse {name} section 4", "Open release notes 1"]);
+    expect((await texts()).sort()).toEqual(["Case-sensitive search 1", "Open release notes 1", "Show threads under {name} 4"]);
   });
 
   it("collects for the languages it translates only", async () => {
@@ -301,7 +302,7 @@ describe("privacy of the collection", () => {
       return status.missingCount;
     };
     expect(await count()).toBe(0);
-    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Accent", `Collapse ${SECTION} section`] });
+    await harness.behavior.callRpc("reportMissing", { format: COLLECTION_FORMAT, locale: "de", strings: ["Accent", `Show threads under ${SECTION}`] });
     expect(await count()).toBe(2);
     // A row with a broken date, mended by the next report of its string.
     bb.storage.database().prepare(`UPDATE missing_strings SET last_seen_at = 'never' WHERE text = 'Accent'`).run();
@@ -321,8 +322,8 @@ describe("privacy of the collection", () => {
        locale TEXT NOT NULL, text TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1,
        first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL, PRIMARY KEY (locale, text))`);
     const insert = db.prepare(`INSERT INTO missing_strings VALUES (?, ?, ?, ?, ?)`);
-    insert.run("de", `Collapse ${SECTION} section`, 3, "2026-01-02T00:00:00.000Z", "2026-01-05T00:00:00.000Z");
-    insert.run("de", "Collapse Acme section", 2, "2026-01-01T00:00:00.000Z", "2026-01-03T00:00:00.000Z");
+    insert.run("de", `Show threads under ${SECTION}`, 3, "2026-01-02T00:00:00.000Z", "2026-01-05T00:00:00.000Z");
+    insert.run("de", "Show threads under Acme", 2, "2026-01-01T00:00:00.000Z", "2026-01-03T00:00:00.000Z");
     insert.run("de", `Codex ${EMAIL}`, 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
     insert.run("de", "Sprache der Oberfläche: Deutsch", 4, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
     insert.run("de", "Case-sensitive search", 1, "2026-01-01T00:00:00.000Z", "2026-01-01T00:00:00.000Z");
@@ -340,7 +341,7 @@ describe("privacy of the collection", () => {
     expect(rows).toEqual([
       {
         locale: "de",
-        text: "Collapse {name} section",
+        text: "Show threads under {name}",
         count: 5,
         firstSeenAt: "2026-01-01T00:00:00.000Z",
         lastSeenAt: "2026-01-05T00:00:00.000Z",
@@ -350,7 +351,7 @@ describe("privacy of the collection", () => {
     // stored as it is by an older version may be a name, and went too.
     const stored = db.prepare(`SELECT text, count FROM missing_strings ORDER BY text`).all();
     expect(JSON.stringify(db.prepare(`SELECT * FROM missing_strings`).all())).not.toContain("jane");
-    expect(stored).toEqual([{ text: "Collapse {name} section", count: 5 }]);
+    expect(stored).toEqual([{ text: "Show threads under {name}", count: 5 }]);
   });
 
   it("hands out nothing the table holds that is not bb's, even when cleaning failed", async () => {
@@ -361,7 +362,7 @@ describe("privacy of the collection", () => {
       .database()
       .prepare(`INSERT INTO missing_strings VALUES (?, ?, ?, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`);
     insert.run("de", `Codex ${EMAIL}`, 9);
-    insert.run("de", `Collapse ${SECTION} section`, 9);
+    insert.run("de", `Show threads under ${SECTION}`, 9);
     insert.run("ru", "Project Windrush", 9);
     // bb's strings, under what is no language code, or seen at no time.
     insert.run(EMAIL, "Case-sensitive search", 9);

@@ -88,6 +88,9 @@ export const USER_CONTENT_SELECTOR = [
   // `title`. bb's own groups ("Pinned", "Threads") carry no section id; the
   // header's buttons ("Collapse Today section") are not `span[title]`.
   '[data-sidebar-section-id] > [data-sidebar="group-label"] span[title]',
+  // The same name in the header of a section nested in a project: bb's
+  // header row there has no group label and its name span no `title`.
+  "[data-sidebar-section-id] > [data-sidebar-rename-row] > span > span.truncate",
   // The name in the header of a project in the sidebar (organized by
   // project). Personal is bb's own project, named by bb, and stays a label.
   '[data-sidebar-project-id]:not([data-sidebar-project-id="proj_personal"]) > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]',

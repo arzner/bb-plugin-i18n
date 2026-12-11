@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the connections… | Cargando las conexiones… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | Cargando los valores de ejecución por defecto del proyecto... | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading the registry… | Cargando el registro… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
+| Loading the tools… | Cargando las herramientas… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | Cargando hilo | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading thread info | Cargando info del hilo | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading threads | Cargando hilos | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
+| Loading threads… | Cargando hilos… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
+| Loading turn details... | Cargando detalles del turno... | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading usage… | Cargando uso… |  | `src/bb-0.51-09.json` |
+| Loading vaults… | Cargando bóvedas… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Loading worktrees... | Cargando worktrees... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | Cargando... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | Cargando… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | *same as English* | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | Ramas locales y remotas con las que comparar un entorno. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -206,6 +219,7 @@
 | Navigation rail, reusable prompts, and notification controls | Franja de navegación, prompts reutilizables y control de notificaciones | SettingsView (headline) | `src/bb-0.51-04.json` |
 | Needs a key | Necesita una clave | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | Requiere atención | ToolsView (label) | `src/bb-0.51-04.json` |
+| needs attention | necesita atención |  | `core.json` |
 | Needs configuration | Requiere configuración | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-04.json` |
 | Needs input | Requiere respuesta | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | Solo si requiere respuesta | plugin push-notifications (input-only) | `src/bb-0.51-09.json` |
@@ -244,7 +258,10 @@
 | New task | Nueva tarea | plugin tasks (aria-label, text, title) | `src/bb-0.51-09.json` |
 | New thread | Nuevo hilo | app-command-metadata, index, plugin plugin-api-docs +4 (text, label, submitLabel) | `src/bb-0.51-04.json` |
 | New thread in environment | Nuevo hilo en el entorno | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| New thread in Personal | Nuevo hilo en la sección «Personal» |  | `core.json` |
+| New thread in Pinned | Nuevo hilo en la sección «Fijados» |  | `core.json` |
 | New thread in this environment | Nuevo hilo en este entorno | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| New thread in Threads | Nuevo hilo en la sección «Hilos» |  | `core.json` |
 | New window | Nueva ventana | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Nuevo worktree | plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest first | Más recientes primero | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -638,6 +655,7 @@
 | Permission: Network access | Permiso: acceso a la red |  | `core.json` |
 | Permissions | Permisos | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | *same as English* | plugin docs (placeholder) | `src/bb-0.51-09.json` |
+| Personal actions | Acciones de la sección «Personal» |  | `core.json` |
 | Personal folder | Carpeta personal | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | Espacio personal |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | Personaliza el aspecto y la sensación de bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
@@ -655,6 +673,7 @@
 | Pin thread context | Fijar contexto del hilo | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | Fijados | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Acciones de la sección «Fijados» |  | `core.json` |
 | Pinned memory | Recuerdo fijado | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Los hilos fijados nunca se archivan, se mueven al almacenamiento en frío ni se eliminan. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados. | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -824,6 +843,7 @@
 | Queue a message for when the host reconnects | Poner un mensaje en cola para cuando el host se reconecte | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue a message to run after the stop | Poner un mensaje en cola para después de detener | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue behind a running turn, or steer it into the running turn | Ponerse en cola tras un turno en curso o guiarlo hacia el turno en curso | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | Poner el seguimiento en cola (Intro) |  | `core.json` |
 | Queue for after the stop | En cola para después de detener | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for after the stop (Enter) | En cola para después de detener (Intro) | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for when the host is back | En cola para cuando vuelva el host | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -987,25 +1007,5 @@
 | Renders these fenced code blocks inside assistant messages. | Muestra estos bloques de código delimitados dentro de los mensajes del asistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | Reabrir pestaña cerrada del panel | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Reabrir incidencia | plugin github (text) | `src/bb-0.51-10.json` |
-| Reopen the most recently closed secondary panel tab. | Reabre la última pestaña cerrada del panel secundario. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Replace | Reemplazar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Replace binding | Sustituir asignación | SettingsView (text) | `src/bb-0.51-05.json` |
-| Replace the saved file with your edits | Sustituir el archivo guardado por tus ediciones | plugin monaco-editor (title) | `src/bb-0.51-10.json` |
-| Replace this chat | Sustituir este chat | index (label) | `src/bb-0.51-05.json` |
-| Replaces how diffs are displayed everywhere in the app. | Sustituye cómo se muestran los diffs en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces how source code is displayed everywhere in the app. | Sustituye cómo se muestra el código fuente en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the global value; remove it to inherit again. | Sustituye el valor global; quítalo para volver a heredarlo. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Replaces the thread outline beside the conversation. | Sustituye el índice del hilo junto a la conversación. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the thread title in the thread header. | Sustituye el título del hilo en su cabecera. | ToolsView (text) | `src/bb-0.51-05.json` |
-| reply drafted | respuesta redactada | ToolsView (text) | `src/bb-0.51-07.json` |
-| Reply in side chat | Responder en el chat lateral | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | Responde a mensajes en forks ocultos de chat lateral que se muestran en un panel del hilo. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
-| Reply to several selected threads at once from the sidebar. | Responde a varios hilos seleccionados a la vez desde la barra lateral. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
-| Reply to several threads | Responder a varios hilos | SettingsView (label) | `src/bb-0.52-01.json` |
-| Reply to threads | Responder a hilos | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
-| Replying to | Respondiendo a | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Report a bug | Informar de un error | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
-| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | Repositorios en los que bb puede trabajar. Arrastra para cambiar el orden de los proyectos en la barra lateral. |  | `src/bb-0.51-05.json` |
-| Repository | Repositorio | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

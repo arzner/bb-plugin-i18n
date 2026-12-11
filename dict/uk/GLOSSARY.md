@@ -83,6 +83,9 @@ at the end. The dictionary awaits a review by a native speaker.
 | warm worktrees (set up ahead of time) | готові робочі дерева | the badge "3 warm" → «3 готові» |
 | cold storage (archived threads moved to files) | холодне сховище | |
 | thread outline | зміст треду | |
+| section (a group in the sidebar, "Collapse … section") | розділ | |
+| Home (the start page, first button of the navigation rail) | Головна | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | потребує уваги; also «завершено», «завершено з помилкою», «перервано», «призначено тобі», «призначення знято» | |
 | rail (strip beside the conversation) | смуга | |
 | directive (Markdown) | директива | |
 | instructions | інструкції | "Custom instructions" → «Власні інструкції» |
@@ -313,6 +316,9 @@ format is described in the README ("Templates with numbers and names").
    тому», "1d ago" → «{n} дн. тому», "2w ago" → «{n} тиж. тому».
 5. **`{name}` is someone's data** (a machine, a version): never decline it,
    build the phrase around it («На {name}», «bb оновлено до {name}»).
+6. **A name in a sidebar hint** goes in «» quotes: «Згорнути розділ «{name}»»,
+   «Згорнути треди «{name}»». bb's own groups are named as the sidebar shows
+   them: «Згорнути розділ «Треди»».
 
 ## Sentences split into pieces (rows.json)
 

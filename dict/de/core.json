@@ -34,5 +34,93 @@
   {
     "en": "Permission: Network access",
     "de": "Berechtigung: Netzwerkzugriff"
+  },
+  {
+    "en": "Collapse Threads section",
+    "de": "Abschnitt „Threads“ einklappen"
+  },
+  {
+    "en": "Expand Threads section",
+    "de": "Abschnitt „Threads“ aufklappen"
+  },
+  {
+    "en": "New thread in Threads",
+    "de": "Neuer Thread im Abschnitt „Threads“"
+  },
+  {
+    "en": "Threads actions",
+    "de": "Aktionen für Abschnitt „Threads“"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "de": "Abschnitt „Angeheftet“ einklappen"
+  },
+  {
+    "en": "Expand Pinned section",
+    "de": "Abschnitt „Angeheftet“ aufklappen"
+  },
+  {
+    "en": "New thread in Pinned",
+    "de": "Neuer Thread im Abschnitt „Angeheftet“"
+  },
+  {
+    "en": "Pinned actions",
+    "de": "Aktionen für Abschnitt „Angeheftet“"
+  },
+  {
+    "en": "Collapse Personal section",
+    "de": "Abschnitt „Persönlich“ einklappen"
+  },
+  {
+    "en": "Expand Personal section",
+    "de": "Abschnitt „Persönlich“ aufklappen"
+  },
+  {
+    "en": "New thread in Personal",
+    "de": "Neuer Thread im Abschnitt „Persönlich“"
+  },
+  {
+    "en": "Personal actions",
+    "de": "Aktionen für Abschnitt „Persönlich“"
+  },
+  {
+    "en": "Project: Personal",
+    "de": "Projekt: Persönlich"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "de": "Umgebung: Persönlicher Ordner"
+  },
+  {
+    "en": "Create a worktree from default",
+    "de": "Worktree aus dem Standard-Branch erstellen"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "de": "Lenken, sobald bereit (Enter)"
+  },
+  {
+    "en": "needs attention",
+    "de": "braucht Aufmerksamkeit"
+  },
+  {
+    "en": "finished",
+    "de": "fertig"
+  },
+  {
+    "en": "failed",
+    "de": "fehlgeschlagen"
+  },
+  {
+    "en": "was interrupted",
+    "de": "unterbrochen"
+  },
+  {
+    "en": "unassigned",
+    "de": "Zuweisung aufgehoben"
+  },
+  {
+    "en": "Home",
+    "de": "Startseite"
   }
 ]

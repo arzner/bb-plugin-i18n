@@ -46,5 +46,109 @@
   {
     "en": "Exploring",
     "pt-BR": "Explorando"
+  },
+  {
+    "en": "Collapse Threads section",
+    "pt-BR": "Recolher a seção “Conversas”"
+  },
+  {
+    "en": "Expand Threads section",
+    "pt-BR": "Expandir a seção “Conversas”"
+  },
+  {
+    "en": "New thread in Threads",
+    "pt-BR": "Nova conversa na seção “Conversas”"
+  },
+  {
+    "en": "Threads actions",
+    "pt-BR": "Ações da seção “Conversas”"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "pt-BR": "Recolher a seção “Fixada”"
+  },
+  {
+    "en": "Expand Pinned section",
+    "pt-BR": "Expandir a seção “Fixada”"
+  },
+  {
+    "en": "New thread in Pinned",
+    "pt-BR": "Nova conversa na seção “Fixada”"
+  },
+  {
+    "en": "Pinned actions",
+    "pt-BR": "Ações da seção “Fixada”"
+  },
+  {
+    "en": "Collapse Personal section",
+    "pt-BR": "Recolher a seção “Pessoal”"
+  },
+  {
+    "en": "Expand Personal section",
+    "pt-BR": "Expandir a seção “Pessoal”"
+  },
+  {
+    "en": "New thread in Personal",
+    "pt-BR": "Nova conversa na seção “Pessoal”"
+  },
+  {
+    "en": "Personal actions",
+    "pt-BR": "Ações da seção “Pessoal”"
+  },
+  {
+    "en": "Project: Personal",
+    "pt-BR": "Projeto: Pessoal"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "pt-BR": "Ambiente: Cópia do projeto"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "pt-BR": "Ambiente: Pasta pessoal"
+  },
+  {
+    "en": "Create a worktree from default",
+    "pt-BR": "Criar um worktree a partir da branch padrão"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "pt-BR": "Guiar a execução atual (Enter)"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "pt-BR": "Guiar quando pronto (Enter)"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "pt-BR": "Pôr a continuação na fila (Enter)"
+  },
+  {
+    "en": "needs attention",
+    "pt-BR": "precisa de atenção"
+  },
+  {
+    "en": "finished",
+    "pt-BR": "terminou"
+  },
+  {
+    "en": "failed",
+    "pt-BR": "falhou"
+  },
+  {
+    "en": "was interrupted",
+    "pt-BR": "foi interrompida"
+  },
+  {
+    "en": "assigned to you",
+    "pt-BR": "foi atribuída a você"
+  },
+  {
+    "en": "unassigned",
+    "pt-BR": "atribuição removida"
+  },
+  {
+    "en": "Home",
+    "pt-BR": "Início"
   }
 ]

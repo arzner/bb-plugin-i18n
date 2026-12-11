@@ -84,6 +84,9 @@ English rather than get the wrong script.
 | warm worktrees (set up ahead of time) | 预热工作树 | the badge "3 warm" → 3 个已就绪 |
 | cold storage (archived threads moved to files) | 冷存储 | |
 | thread outline | 对话大纲 | |
+| section (a group in the sidebar, "Collapse … section") | 分区 | |
+| Home (the start page, first button of the navigation rail) | 首页 | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | 需要关注; also 已完成, 失败, 已中断, 分配给你, 已取消分配 | |
 | rail (strip beside the conversation) | 侧轨 | |
 | directive (Markdown) | 指令块 | "instructions" is 指令 |
 | instructions | 指令 | "Custom instructions" → 自定义指令 |
@@ -284,6 +287,9 @@ format is described in the README ("Templates with numbers and names").
 3. **Relative times:** "11h ago" → "11 小时前", "1d ago" → "1 天前".
 4. **`{name}` is someone's data** (a machine, a version): build the phrase
    around it with spaces against Latin text ("在 {name} 上").
+5. **A name in a sidebar hint** goes in Chinese quotes: 收起“{name}”分区,
+   收起“{name}”的对话. bb's own groups are named as the sidebar shows them:
+   收起“对话”分区.
 
 ## Sentences split into pieces (rows.json)
 

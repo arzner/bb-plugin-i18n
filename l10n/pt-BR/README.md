@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4248 |
+| translated | 4274 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 73 |
+| templates | 92 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
 
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading the changelog… |
+| [3](strings-03.md) | Loading the connections… | Reopen closed panel tab |
+| [4](strings-04.md) | Reopen issue | Tool name, such as linear\_\_create\_issue |
+| [5](strings-05.md) | Tool: | → rendering first cut |
 
 ## Templates
 
@@ -91,8 +91,8 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | Plugins parados: `{n}` |
 | `{n}` thread running<br>`{n}` threads running | **0, 1:** `{n}` conversa em execução<br>**1000000, 2, 3, 4:** `{n}` conversas em execução |
 | Updates when all threads are idle (`{n}` running) | Atualiza quando todas as conversas estiverem ociosas (`{n}` em execução) |
-| Expand `{name}` threads | Expandir conversas de `{name}` |
-| Collapse `{name}` threads | Recolher conversas de `{name}` |
+| Expand `{name}` threads | Expandir as conversas de “`{name}`” |
+| Collapse `{name}` threads | Recolher as conversas de “`{name}`” |
 | Archive `{n}` threads? | Arquivar `{n}` conversas? |
 | Delete `{n}` threads? | Excluir `{n}` conversas? |
 | Delete `{n}` thread<br>Delete `{n}` threads | **0, 1:** Excluir `{n}` conversa<br>**1000000, 2, 3, 4:** Excluir `{n}` conversas |
@@ -150,6 +150,25 @@ examples of the numbers it is used for.
 | Connections in `{name}` | Conexões em `{name}` |
 | Who can use `{name}` | Quem pode usar `{name}` |
 | Signed in · until `{name}` | Conectado · até `{name}` |
+| Collapse `{name}` section | Recolher a seção “`{name}`” |
+| Expand `{name}` section | Expandir a seção “`{name}`” |
+| New thread in `{name}` section | Nova conversa na seção “`{name}`” |
+| `{name}` section actions | Ações da seção “`{name}`” |
+| Project: `{name}` | Projeto: `{name}` |
+| Environment: `{name}` | Ambiente: `{name}` |
+| Nothing to update on `{name}`. | Nada a atualizar em `{name}`. |
+| Nothing to update on all `{n}` machines. | Nada a atualizar nas `{n}` máquinas. |
+| Usage machine: `{name}` | Máquina de uso: `{name}` |
+| `{name}` usage for all accounts | Uso de `{name}` em todas as contas |
+| Create a worktree from `{name}` | Criar um worktree a partir de `{name}` |
+| Ran `{name}` | Executado: `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | **0, 1:** `{n}` comando executado<br>**1000000, 2, 3, 4:** `{n}` comandos executados |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **0, 1:** `{n}` etapa de plugin executada<br>**1000000, 2, 3, 4:** `{n}` etapas de plugin executadas |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nada a atualizar nas máquinas online (`{n}`). Offline: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Criar um worktree a partir de `{name}`, e worktrees de `{name2}` a partir das branches padrão deles |
+| Steer current run (Enter), `{name}` to queue | Guiar a execução atual (Enter), `{name}` para pôr na fila |
+| Steer when ready (Enter), `{name}` to queue | Guiar quando pronto (Enter), `{name}` para pôr na fila |
+| Queue follow-up (Enter), `{name}` to steer | Pôr a continuação na fila (Enter), `{name}` para guiar |
 
 ## Sentences translated as one unit
 

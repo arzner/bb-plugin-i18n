@@ -94,6 +94,9 @@ end. The dictionary awaits a review by a native speaker.
 | warm worktrees (set up ahead of time) | worktrees listos | the separate badge suffix "warm" after a number → «en reserva», the same for one and many |
 | cold storage (archived threads moved to files) | almacenamiento en frío | |
 | thread outline | índice del hilo | |
+| section (a group in the sidebar, "Collapse … section") | sección | |
+| Home (the start page, first button of the navigation rail) | Inicio | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | necesita atención; also «terminó», «falló», «se interrumpió», «se te asignó», «se quitó la asignación» | |
 | rail (strip beside the conversation) | franja | |
 | directive (Markdown) | directiva | |
 | instructions | instrucciones | "Custom instructions" → «Instrucciones propias» |
@@ -333,6 +336,9 @@ format is described in the README ("Templates with numbers and names").
    "1d ago" → «hace {n} d», "2w ago" → «hace {n} sem».
 5. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it («En {name}», «bb actualizado a {name}»).
+6. **A name in a sidebar hint** goes in «» quotes: «Contraer la sección
+   «{name}»», «Contraer los hilos de «{name}»». bb's own groups are named as
+   the sidebar shows them: «Contraer la sección «Hilos»».
 
 ## Sentences split into pieces (rows.json)
 

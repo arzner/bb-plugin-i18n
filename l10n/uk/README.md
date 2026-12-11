@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4295 |
+| translated | 4322 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 71 |
+| templates | 93 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading terminal |
+| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
+| [4](strings-04.md) | Reopen closed panel tab | Tool arguments |
+| [5](strings-05.md) | Tool name, such as linear\_\_create\_issue | → rendering first cut |
 
 ## Templates
 
@@ -154,6 +154,28 @@ examples of the numbers it is used for.
 | Connections in `{name}` | Підключення в `{name}` |
 | Who can use `{name}` | Хто може користуватися `{name}` |
 | Signed in · until `{name}` | Вхід виконано · до `{name}` |
+| Collapse `{name}` section | Згорнути розділ «`{name}`» |
+| Expand `{name}` section | Розгорнути розділ «`{name}`» |
+| New thread in `{name}` section | Новий тред у розділі «`{name}`» |
+| `{name}` section actions | Дії з розділом «`{name}`» |
+| Collapse `{name}` threads | Згорнути треди «`{name}`» |
+| Expand `{name}` threads | Розгорнути треди «`{name}`» |
+| Project: `{name}` | Проєкт: `{name}` |
+| Environment: `{name}` | Середовище: `{name}` |
+| Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
+| Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |
+| Usage machine: `{name}` | Машина для використання: `{name}` |
+| `{name}` usage for all accounts | Використання `{name}` для всіх облікових записів |
+| Create a worktree from `{name}` | Створити робоче дерево з `{name}` |
+| Ran `{name}` | Виконано: `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Виконано: `{n}` інструмент<br>**2, 3, 4:** Виконано: `{n}` інструменти<br>**0, 5, 6:** Виконано: `{n}` інструментів<br>**0.5:** Виконано: `{n}` інструмента |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Виконано: `{n}` крок плагіна<br>**2, 3, 4:** Виконано: `{n}` кроки плагіна<br>**0, 5, 6:** Виконано: `{n}` кроків плагіна<br>**0.5:** Виконано: `{n}` кроку плагіна |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | На машинах у мережі (`{n}`) нічого оновлювати. Не в мережі: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Створити робоче дерево з `{name}`, а для `{name2}` — робочі дерева з їхніх гілок за замовчуванням |
+| Steer current run (Enter), `{name}` to queue | Скерувати поточний хід (Enter), `{name}` — у чергу |
+| Steer when ready (Enter), `{name}` to queue | Скерувати, коли буде готово (Enter), `{name}` — у чергу |
+| Queue follow-up (Enter), `{name}` to steer | Уточнення в чергу (Enter), `{name}` — скерувати |
 
 ## Context-dependent translations
 

@@ -46,5 +46,113 @@
   {
     "en": "Exploring",
     "ko": "탐색 중"
+  },
+  {
+    "en": "Collapse Threads section",
+    "ko": "‘스레드’ 섹션 접기"
+  },
+  {
+    "en": "Expand Threads section",
+    "ko": "‘스레드’ 섹션 펼치기"
+  },
+  {
+    "en": "New thread in Threads",
+    "ko": "‘스레드’ 섹션에 새 스레드"
+  },
+  {
+    "en": "Threads actions",
+    "ko": "‘스레드’ 섹션 작업"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "ko": "‘고정됨’ 섹션 접기"
+  },
+  {
+    "en": "Expand Pinned section",
+    "ko": "‘고정됨’ 섹션 펼치기"
+  },
+  {
+    "en": "New thread in Pinned",
+    "ko": "‘고정됨’ 섹션에 새 스레드"
+  },
+  {
+    "en": "Pinned actions",
+    "ko": "‘고정됨’ 섹션 작업"
+  },
+  {
+    "en": "Collapse Personal section",
+    "ko": "‘개인’ 섹션 접기"
+  },
+  {
+    "en": "Expand Personal section",
+    "ko": "‘개인’ 섹션 펼치기"
+  },
+  {
+    "en": "New thread in Personal",
+    "ko": "‘개인’ 섹션에 새 스레드"
+  },
+  {
+    "en": "Personal actions",
+    "ko": "‘개인’ 섹션 작업"
+  },
+  {
+    "en": "Project: Personal",
+    "ko": "프로젝트: 개인"
+  },
+  {
+    "en": "Environment: Worktree",
+    "ko": "환경: 워크트리"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "ko": "환경: 프로젝트 작업 사본"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "ko": "환경: 개인 폴더"
+  },
+  {
+    "en": "Create a worktree from default",
+    "ko": "기본 브랜치에서 워크트리 만들기"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "ko": "실행 중인 턴에 끼어들기(Enter)"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "ko": "준비되면 끼어들기(Enter)"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "ko": "후속 메시지 대기열에 추가(Enter)"
+  },
+  {
+    "en": "needs attention",
+    "ko": "확인 필요"
+  },
+  {
+    "en": "finished",
+    "ko": "완료됨"
+  },
+  {
+    "en": "failed",
+    "ko": "실패함"
+  },
+  {
+    "en": "was interrupted",
+    "ko": "중단됨"
+  },
+  {
+    "en": "assigned to you",
+    "ko": "나에게 할당됨"
+  },
+  {
+    "en": "unassigned",
+    "ko": "할당 해제됨"
+  },
+  {
+    "en": "Home",
+    "ko": "홈"
   }
 ]

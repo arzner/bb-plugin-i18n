@@ -113,6 +113,9 @@ conectar», «Ela se fecha sozinha».
 | warm worktrees (set up ahead of time) | worktrees prontos | the separate badge suffix "warm" after a number → «de reserva», the same for one and many |
 | cold storage (archived threads moved to files) | armazenamento frio | |
 | thread outline | índice da conversa | |
+| section (a group in the sidebar, "Collapse … section") | seção | |
+| Home (the start page, first button of the navigation rail) | Início | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | precisa de atenção; also “terminou”, “falhou”, “foi interrompida”, “foi atribuída a você”, “atribuição removida” | |
 | rail (strip beside the conversation) | faixa | |
 | directive (Markdown) | diretiva | |
 | instructions | instruções | "Custom instructions" → «Instruções próprias» |
@@ -365,6 +368,9 @@ the format is described in the README ("Templates with numbers and names").
    «Recolher conversas de {name}».
 7. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it («Em {name}», «bb atualizado para {name}»).
+8. **A name in a sidebar hint** goes in “” quotes: «Recolher a seção
+   “{name}”», «Recolher as conversas de “{name}”». bb's own groups are named
+   as the sidebar shows them: «Recolher a seção “Conversas”».
 
 ## Sentences split into pieces (rows.json)
 

@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
+| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
+| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
+| Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
+| Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Start again | Neu beginnen | plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
+| Start fresh context in this thread | Frischen Kontext in diesem Thread beginnen |  | `src/bb-0.50-13.json` |
+| Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
+| Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
+| Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
+| Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
+| Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
+| Start thread | Thread starten | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | bb verwenden | OnboardingFirstRun (primaryLabel) | `src/bb-0.50-04.json` |
+| Start voice input | Spracheingabe starten | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.50-17.json` |
 | Start voice input · Right-click for voice preferences | Spracheingabe starten · Rechtsklick für Spracheinstellungen | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Start writing… | Fang an zu schreiben… | plugin docs (placeholder) | `src/bb-0.50-29.json` |
 | Started | Gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
@@ -33,6 +51,7 @@
 | Steer pending | Lenken ausstehend | thread-detail (text) | `src/bb-0.50-23.json` |
 | Steer running threads on Enter | Laufende Threads mit Enter lenken |  | `src/bb-0.50-13.json` |
 | Steer when ready | Lenken, sobald bereit | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
+| Steer when ready (Enter) | Lenken, sobald bereit (Enter) |  | `core.json` |
 | Stop | Stoppen | BrowserTabDeck, thread-detail (text) | `src/bb-0.50-01.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Agents stoppen, die so lange inaktiv waren, um Arbeitsspeicher freizugeben. Threads behalten ihren Verlauf und machen bei deiner nächsten Nachricht weiter. Wird alle 5 Minuten geprüft. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Stop all and move | Alles stoppen und umziehen | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
@@ -503,6 +522,7 @@
 | Thread working with unsubmitted draft | Thread arbeitet, nicht gesendeter Entwurf vorhanden | plugin-frontend (working-draft) | `src/bb-0.50-17.json` |
 | Threads | *same as English* | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.50-01.json` |
 | Threads \& editing | Threads \& Bearbeiten |  | `src/bb-0.50-21.json` |
+| Threads actions | Aktionen für Abschnitt „Threads“ |  | `core.json` |
 | Threads archived | Threads archiviert | index (text) | `src/bb-0.50-04.json` |
 | threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
 | Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
@@ -622,6 +642,7 @@
 | Unarchiving... | Wird aus dem Archiv geholt… | thread-detail (pendingLabel) | `src/bb-0.50-23.json` |
 | Unassign me | Mich entfernen | plugin github (text) | `src/bb-0.50-31.json` |
 | Unassigned | Nicht zugewiesen | SettingsView (text) | `src/bb-0.50-21.json` |
+| unassigned | Zuweisung aufgehoben |  | `core.json` |
 | Unavailable | Nicht verfügbar | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.50-01.json` |
 | Unavailable for this version of BB. | Für diese Version von BB nicht verfügbar. | ToolsView (text) | `src/bb-0.50-26.json` |
 | Unavailable method | Nicht verfügbare Verbindungsart |  | `src/bb-0.50-01.json` |
@@ -888,6 +909,7 @@
 | Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
 | Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | unterbrochen |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
 | We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
 | We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
@@ -984,27 +1006,5 @@
 | Workspace and navigation | Arbeitsbereich und Navigation |  | `src/bb-0.50-15.json` |
 | Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
 | Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
-| Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
-| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
-| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
-| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
-| Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
-| Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
-| Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |
-| Workspace starting | Arbeitsbereich wird gestartet |  | `src/bb-0.50-04.json` |
-| Workspace status unavailable | Status des Arbeitsbereichs nicht verfügbar |  | `src/bb-0.50-04.json` |
-| Workspace status unavailable. | Status des Arbeitsbereichs nicht verfügbar. |  | `src/bb-0.50-18.json` |
-| Workspace unavailable | Arbeitsbereich nicht verfügbar |  | `src/bb-0.50-05.json` |
-| Worktree | *same as English* | marketplace, plugin environment-git-worktree, plugin plugin-api-docs +2 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
-| Worktree actions | Worktree-Aktionen |  | `src/bb-0.50-15.json` |
-| Worktree group | Worktree-Gruppe | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Worktree removal started. | Entfernen des Worktrees gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Worktree removed | Worktree entfernt | plugin storage-retention (completed, text) | `src/bb-0.50-33.json` |
-| Worktree settings | Worktree-Einstellungen | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
-| Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
-| Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
-| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
-| Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -284,6 +284,7 @@
 | Assign parent thread | Asignar hilo padre | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | Asignarme | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to you | se te asignó |  | `core.json` |
 | Assignee | Responsable | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Responsables | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Asistente | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | Contraer turnos terminados | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | Contraer estado de la máquina | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | Contraer hilo padre | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | Contraer la sección «Personal» |  | `core.json` |
+| Collapse Pinned section | Contraer la sección «Fijados» |  | `core.json` |
 | Collapse prompt box | Contraer cuadro del prompt | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | Contraer uso de proveedores | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | Contraer mensajes en cola | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | Contraer la sección «Hilos» |  | `core.json` |
 | Collapse to-do list | Contraer lista de tareas | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Recoge perfiles de CPU y registros de rendimiento detallados mientras el servidor se inició con --perf-diagnostics. Al desactivarlo se detiene la recogida; los perfiles guardados se conservan. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | Recoger cadenas sin traducir |  | `src/bb-0.51-12.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | Crea una sección para hilos. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Create a task with a title, description, attributes, and attachments. | Crea una tarea con título, descripción, atributos y adjuntos. | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create a worktree for this thread | Crear un worktree para este hilo | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | Crear un worktree desde la rama predeterminada |  | `core.json` |
 | Create an isolated Git worktree for your changes. | Crea un worktree de Git aislado para tus cambios. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | Crea y cambia plugins de BB y extensiones del SDK. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | Crea y mejora habilidades de BB. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Modelo siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Proveedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | Bajar el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | Subir el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | Zona de peligro | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | Oscuro | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

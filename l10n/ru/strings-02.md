@@ -33,9 +33,12 @@
 | Collapse finished turns | Сворачивать завершённые ходы | SettingsView (text) | `src/wave5.json` |
 | Collapse machine status | Свернуть статус машины | thread-detail (collapseLabel) | `src/bb-0.50.json` |
 | Collapse parent thread | Свернуть родительский тред | thread-detail (collapseLabel) | `src/bb-0.50.json` |
+| Collapse Personal section | Свернуть раздел «Личное» |  | `core.json` |
+| Collapse Pinned section | Свернуть раздел «Закреплённые» |  | `core.json` |
 | Collapse prompt box | Свернуть поле ввода | plugin composer (aria-label) | `src/batch1.json` |
 | Collapse provider usage | Свернуть расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
 | Collapse queued messages | Свернуть сообщения в очереди | QueuedMessagesList (label) | `src/wave2-01.json` |
+| Collapse Threads section | Свернуть раздел «Треды» |  | `core.json` |
 | Collapse to-do list | Свернуть список задач | thread-detail (collapseLabel) | `src/bb-0.50.json` |
 | Collapsed thread list | Свёрнутый список тредов |  | `src/wave5.json` |
 | collapsedSplitIndicator.miniMap ? ( | *same as English* |  | `src/wave2-12.json` |
@@ -366,6 +369,7 @@
 | Create a section for threads. | Создать раздел для тредов. | plugin thread-list (text) | `src/wave2-05.json` |
 | Create a task with a title, description, attributes, and attachments. | Создай задачу с названием, описанием, атрибутами и вложениями. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Create a worktree for this thread | Создать рабочее дерево для этого треда | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Create a worktree from default | Создать рабочее дерево из ветки по умолчанию |  | `core.json` |
 | Create an account | Создать аккаунт |  | `src/wave2-08.json` |
 | Create an isolated Git worktree for your changes. | Создать изолированное git-рабочее дерево для твоих изменений. | plugin environment-git-worktree (description) | `src/bb-0.50-plugins.json` |
 | Create and change BB plugins and SDK extensions. | Создавай и меняй плагины BB и расширения SDK. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
@@ -818,8 +822,10 @@
 | Environment update requires at least one field | Для обновления окружения нужно хотя бы одно поле |  | `src/wave2-08.json` |
 | Environment variables | Переменные окружения | index (label) | `src/wave5.json` |
 | Environment variables settings | Настройки переменных окружения |  | `src/wave5.json` |
-| Environment: Project checkout | Окружение: Чек-аут проекта |  | `src/wave6.json` |
+| Environment: Personal folder | Окружение: Личная папка |  | `core.json` |
+| Environment: Project checkout | Окружение: Чекаут проекта |  | `src/wave6.json` |
 | Environment: Working locally | Окружение: локальная работа |  | `src/wave2-08.json` |
+| Environment: Worktree | Окружение: Рабочее дерево |  | `core.json` |
 | environmentLabel ? ( | *same as English* |  | `src/wave2-12.json` |
 | Environments | Окружения | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Environments \& Cloud | Окружения и облако | marketplace (displayName) | `src/bb-0.50-plugins.json` |
@@ -863,8 +869,11 @@
 | Expand all files | Развернуть все файлы |  | `src/wave2-08.json` |
 | Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
 | Expand context | Развернуть контекст | TimelineFileDiffBlock (text) | `src/wave2-01.json` |
+| Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
+| Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
 | Expand queued messages | Развернуть сообщения в очереди |  | `src/wave2-01.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Развернуть правую панель поверх переписки или вернуть переписку. | app-command-metadata (text) | `src/wave5.json` |
+| Expand Threads section | Развернуть раздел «Треды» |  | `core.json` |
 | Expanded image | Развёрнутое изображение | thread-detail (imageAlt) | `src/wave2-08.json` |
 | Expanded image preview | Развёрнутый просмотр изображения | thread-detail (title) | `src/batch3.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Развёрнутый просмотр диаграммы Mermaid с масштабированием и панорамированием. | thread-detail (text) | `src/batch3.json` |
@@ -905,6 +914,7 @@
 | Fade out splits that do not have focus. | Затенять неактивные области. | SettingsView, plugin theme-preview (description, text) | `src/wave2-03.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершать воркфлоу с ошибкой после такой общей длительности в миллисекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
 | Failed | Ошибка | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/batch1.json` |
+| failed | завершено с ошибкой |  | `core.json` |
 | Failed subagent: | Ошибка субагента: | thread-detail (text) | `src/wave2-05.json` |
 | Failed to add folder. | Не удалось добавить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Не удалось добавить локальный источник. | index (errorMessage) | `src/wave2-08.json` |
@@ -997,15 +1007,5 @@
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 | Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
-| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
-| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
-| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
-| Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
-| Failed to queue message. | Не удалось поставить сообщение в очередь. |  | `src/wave2-09.json` |
-| Failed to regenerate title. | Не удалось заново сгенерировать название. | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to reload plugin | Не удалось перезагрузить плагин | ToolsView (text) | `src/wave2-09.json` |
-| Failed to remove folder. | Не удалось убрать папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
