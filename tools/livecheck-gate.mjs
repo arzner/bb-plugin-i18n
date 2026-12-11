@@ -50,7 +50,9 @@ export const BASELINE_SCHEMA = 1;
 
 /**
  * Every checked layout of a report, keyed `<code>` (desktop) and
- * `<code>@<width>` (phone layout, `report.compact`).
+ * `<code>@<width>` (phone layout, `report.compact`). Never the dialogs of a
+ * local run (`report.dialogs`): they are counted apart, so neither the
+ * verdict nor the baseline of main sees them.
  * @returns {Map<string, object>}
  */
 export function layouts(report) {

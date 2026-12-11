@@ -118,29 +118,52 @@ function localeEntry(result) {
   };
 }
 
+const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, state });
+
 /**
  * report.json: `results` maps each checked language to its `newLocaleResult`;
  * the run is complete when nothing landed in `problems`. A result with a
  * `compact` result (the phone layout, `phoneWidth` wide) adds the section
  * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
  * `<code>@<width>`.
+ *
+ * `dialogs` (`{ width, planned, threads, problems }`, given when the local
+ * run with agent threads opened bb's dialogs and menus, see
+ * tools/livecheck-dialogs.mjs) adds the section `dialogs: { width, planned,
+ * threads, problems, locales }`, with the `dialogs` result of each language:
+ * `planned` names the dialog screens of a language, `threads` the agent
+ * threads only the dialogs use, `problems` what of them could not be
+ * checked. All of it is kept apart from `locales`, `compact`, `problems` and
+ * `complete`, so the coverage stays comparable with the baseline of main and
+ * the gate never reads it; tools/livecheck.mjs still exits with 1 on a
+ * dialog problem.
  */
-export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth }) {
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs }) {
   const json = {
     bbApp,
     complete: problems.length === 0,
     problems,
     routes,
     threadsPlanned,
-    threads: threads.map(({ id, provider, title, state }) => ({ id, provider, title, state })),
+    threads: threads.map(threadEntry),
     locales: {},
   };
+  if (dialogs) {
+    json.dialogs = {
+      width: dialogs.width ?? null,
+      planned: [...(dialogs.planned ?? [])],
+      threads: (dialogs.threads ?? []).map(threadEntry),
+      problems: [...(dialogs.problems ?? [])],
+      locales: {},
+    };
+  }
   for (const [code, result] of Object.entries(results)) {
     json.locales[code] = localeEntry(result);
     if (result.compact) {
       json.compact ??= { width: phoneWidth, locales: {} };
       json.compact.locales[code] = localeEntry(result.compact);
     }
+    if (result.dialogs && json.dialogs) json.dialogs.locales[code] = localeEntry(result.dialogs);
   }
   return json;
 }
@@ -187,18 +210,46 @@ export function renderMarkdown(report) {
     lines.push("", "### Not checked", "", "The numbers above are incomplete:", "");
     for (const item of report.problems) lines.push(`- ${item}`);
   }
-  for (const [code, data] of locales) {
+  const details = (label, data) => {
     if (data.clipped?.length) {
-      lines.push("", `### ${code}: clipped labels`, "");
+      lines.push("", `### ${label}: clipped labels`, "");
       for (const item of data.clipped) {
         lines.push(`- "${item.text}" on ${item.screen} (${item.width}px, needs ${item.needed}px)`);
       }
     }
-    lines.push("", `<details><summary>${code}: most frequent English strings left</summary>`, "");
+    lines.push("", `<details><summary>${label}: most frequent English strings left</summary>`, "");
     for (const item of (data.english ?? []).slice(0, 40)) {
       lines.push(`- ${item.count}× ${item.text.slice(0, 100).replace(/[|<>]/g, " ")}`);
     }
     lines.push("", "</details>");
+  };
+  for (const [code, data] of locales) details(code, data);
+  if (report.dialogs) {
+    const dialogs = Object.entries(report.dialogs.locales ?? {});
+    const { planned = [], threads = [], problems = [], width } = report.dialogs;
+    const helpers = threads.length ? `, ${threads.length} agent thread(s) of their own` : "";
+    lines.push(
+      "",
+      "## Dialogs (local run only)",
+      "",
+      `${planned.length} dialogs and menus per language${width ? ` at ${width}px` : ""}${helpers}, ` +
+        "opened by the local run with agent threads. Counted apart: not in the coverage above and " +
+        "never in the CI gate or the baseline of main.",
+      "",
+      "| Language | Dialogs checked | Coverage of dialog labels | English strings left | Clipped labels |",
+      "|---|---|---|---|---|",
+    );
+    for (const [code, data] of dialogs) {
+      lines.push(
+        `| ${code} | ${data.screens?.length ?? 0} of ${planned.length} | ${share(data).toFixed(1)} % | ` +
+          `${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} |`,
+      );
+    }
+    if (problems.length) {
+      lines.push("", "### Dialog problems", "", "Dialogs not checked, or left open by the run:", "");
+      for (const item of problems) lines.push(`- ${item}`);
+    }
+    for (const [code, data] of dialogs) details(`${code} dialogs`, data);
   }
   return lines.join("\n") + "\n";
 }
@@ -208,7 +259,9 @@ export function renderMarkdown(report) {
  * `expected` lists the languages that must be there; a missing one is a
  * problem, so the merged report is incomplete and the gate fails. `broken`
  * lists `{ locale, error }` of reports that could not be read: a problem of
- * that language, while the others are still reported.
+ * that language, while the others are still reported. The dialogs of a
+ * local run (`dialogs`) are not merged: CI opens none, and the gate must not
+ * count them.
  */
 export function mergeReports(reports, expected = [], broken = []) {
   const merged = {

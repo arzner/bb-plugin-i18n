@@ -233,6 +233,83 @@ describe("buildReport", () => {
     expect(report.locales.de.coverage).toBe(66.7);
   });
 
+  it("keeps the dialogs of a local run in a section of their own", () => {
+    const dialogs = newLocaleResult();
+    noteScan(dialogs, "thread-delete", { translated: 3, left: ["Its"], clipped: [{ text: "Löschen", width: 30, needed: 50 }] });
+    const plain = { ...collected(), compact: phone() };
+    const report = buildReport({
+      bbApp: "0.51.0",
+      problems: [],
+      routes: 1,
+      threadsPlanned: 3,
+      threads: [],
+      results: { de: { ...plain, dialogs } },
+      phoneWidth: 390,
+      dialogs: {
+        width: 1500,
+        planned: ["thread-delete", "approval"],
+        threads: [{ id: "thr_2", provider: "claude-code", title: "Approval", state: "active", prompt: "x" }],
+        problems: [],
+      },
+    });
+    const without = buildReport({
+      bbApp: "0.51.0", problems: [], routes: 1, threadsPlanned: 3, threads: [], results: { de: plain }, phoneWidth: 390,
+    });
+    expect(without.dialogs).toBeUndefined();
+    expect(report.locales).toEqual(without.locales);
+    expect(report.compact).toEqual(without.compact);
+    expect(report.complete).toBe(true);
+    expect(report.dialogs).toEqual({
+      width: 1500,
+      planned: ["thread-delete", "approval"],
+      threads: [{ id: "thr_2", provider: "claude-code", title: "Approval", state: "active" }],
+      problems: [],
+      locales: {
+        de: {
+          coverage: 75,
+          translatedNodes: 3,
+          englishNodes: 1,
+          screens: [{ screen: "thread-delete", translated: 3, english: 1 }],
+          english: [{ text: "Its", count: 1, screens: ["thread-delete"] }],
+          clipped: [{ text: "Löschen", width: 30, needed: 50, screen: "thread-delete" }],
+        },
+      },
+    });
+    const text = renderMarkdown(report);
+    expect(text).toContain("## Dialogs (local run only)");
+    expect(text).toContain("2 dialogs and menus per language at 1500px, 1 agent thread(s) of their own");
+    expect(text).toContain("| de | 1 of 2 | 75.0 % | 1 | 1 |");
+    expect(text).toContain('### de dialogs: clipped labels\n\n- "Löschen" on thread-delete (30px, needs 50px)');
+    expect(text).toContain("<details><summary>de dialogs: most frequent English strings left</summary>\n\n- 1× Its");
+    // The main table comes first and is the same with or without dialogs.
+    expect(text.startsWith(renderMarkdown(without).split("\n<details>")[0])).toBe(true);
+    expect(renderMarkdown(without)).not.toContain("Dialogs");
+    expect(text).not.toContain("Not checked");
+    // The gate never sees them: the same verdict as without the dialogs.
+    expect(evaluate(report, null)).toEqual(evaluate(without, null));
+  });
+
+  it("lists the dialogs that could not be checked in their section, apart from the screens", () => {
+    const report = buildReport({
+      bbApp: "0.51.0",
+      problems: [],
+      routes: 1,
+      threadsPlanned: 3,
+      threads: [],
+      results: { de: { ...collected(), compact: phone() } },
+      phoneWidth: 390,
+      dialogs: { width: 1500, planned: ["dialog-approval"], threads: [], problems: ["dialogs: not prepared: boom"] },
+    });
+    // The screens were all checked: the gate judges them alone.
+    expect(report.complete).toBe(true);
+    expect(report.problems).toEqual([]);
+    expect(evaluate(report, null).failures).toEqual(["de: 1 clipped label(s)"]);
+    expect(report.dialogs).toMatchObject({ problems: ["dialogs: not prepared: boom"], locales: {} });
+    const text = renderMarkdown(report);
+    expect(text).not.toContain("### Not checked");
+    expect(text).toContain("### Dialog problems\n\nDialogs not checked, or left open by the run:\n\n- dialogs: not prepared: boom");
+  });
+
   it("is incomplete with a problem, also when no language was checked", () => {
     const report = buildReport({
       bbApp: "0.51.0",
@@ -334,6 +411,13 @@ describe("mergeReports", () => {
     const merged = mergeReports([one("de"), one("ru", { bbApp: "0.50.1" })]);
     expect(merged.problems).toEqual(["ru: checked on bb 0.50.1, not 0.51.0"]);
     expect(merged.complete).toBe(false);
+  });
+
+  it("leaves the dialogs of a local run out of the merged report", () => {
+    const dialogs = { width: 1500, planned: ["thread-delete"], threads: [], locales: { de: entry({ coverage: 10 }) } };
+    const merged = mergeReports([one("de", { dialogs }), one("ru")], ["de", "ru"]);
+    expect(merged.dialogs).toBeUndefined();
+    expect(merged).toEqual(mergeReports([one("de"), one("ru")], ["de", "ru"]));
   });
 
   it("keeps the coverage comparison per language", () => {
