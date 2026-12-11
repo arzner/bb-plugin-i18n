@@ -40,7 +40,7 @@ across the whole interface.
 | permission mode | режим доступа |
 | usage | расход |
 | limit | лимит |
-| checkout (noun: a project's copy on a machine) | рабочая копия; the branch picker's "Checkout" / "Checkout:" and the HEAD row "Checkout" are the action (see Git) |
+| checkout (noun: a project's copy on a machine) | рабочая копия; the branch picker's "Checkout:" is the action, the bare "Checkout" is «Чекаут» (see Git) |
 | steer (a running turn) | направить |
 | follow-up | уточнение |
 | handoff | передача |
@@ -93,7 +93,8 @@ across the whole interface.
 | fork (verb) | форкнуть |
 | stash | стеш |
 | rebase | ребейз |
-| checkout | переключиться; the branch picker: «Переключиться» / «Переключиться на:», also the HEAD row label |
+| checkout | переключиться; the branch picker's "Checkout:" is «Переключиться на:» |
+| Checkout (the bare label) | Чекаут: one key names the branch picker's branch-switch item and the HEAD row of the Git panel and the thread details ("Checkout · detached 21332a9"), so it is a Git noun, not a command; «Переключиться» is clipped in the thread-details label column (#116) |
 
 ## Actions (buttons: imperative, no period)
 

@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 96 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 36 |
+| sentences translated as one unit | 37 |
 | window titles | 37 |
 
 ## Strings
@@ -237,6 +237,7 @@ Lines of the English column are spellings of the same sentence.
 | Found files │ matching `{name}` | 已找到 │ 符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern |
 | Finding files │ matching `{name}` in `{name2}` | 正在尋找 │ `{name2}` 中符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | 正在尋找 │ 符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
+| New │ branch | 新 │ 分支 | branch picker (project checkout, under "Start from:") and the composer's branch button: bb renders "New" and a muted "branch" as two spans |
 
 ## Window titles
 

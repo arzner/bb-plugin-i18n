@@ -4518,4 +4518,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__파일 찾음: __BB_NODE_B__패턴 “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__파일 찾는 중: __BB_NODE_B__{name2}에서 패턴 “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__파일 찾는 중: __BB_NODE_B__패턴 “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__새 __BB_NODE_B__브랜치", note: "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

@@ -241,7 +241,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Approve this machine": "Aprovar esta máquina",
   "Archive": "Arquivar",
   "Archive inactive threads": "Arquivar conversas inativas",
-  "Archive the existing bb data at": "Arquivar os dados atuais do bb em",
+  "Archive the existing bb data at": "Arquivar os dados atuais do bb neste local:",
   "Archive the focused thread.": "Arquivar a conversa em foco.",
   "Archive thread": "Arquivar conversa",
   "Archive thread?": "Arquivar conversa?",
@@ -4233,7 +4233,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "checks running": "checagens rodando",
   "child thread": "conversa filha",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "coleta logs, deploys recentes e checagens com falha antes de propor a menor correção",
-  "comma, separated": "separado, por vírgula",
+  "comma, separated": "trabalho, teste",
   "detached HEAD": "HEAD desanexado",
   "e.g. Sonnet · high": "ex.: Sonnet · high",
   "e.g. Tasks Plugin": "ex.: Plugin de tarefas",
@@ -4465,4 +4465,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Arquivos encontrados __BB_NODE_B__com o padrão “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__Procurando arquivos __BB_NODE_B__com o padrão “{name}” em {name2}", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Procurando arquivos __BB_NODE_B__com o padrão “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Nova __BB_NODE_B__branch", note: "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

@@ -4282,7 +4282,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "checks running": "檢查執行中",
   "child thread": "子對話",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "先收集記錄、最近的部署和失敗的檢查，再提出最小的修正方案",
-  "comma, separated": "工作, 測試",
+  "comma, separated": "work, test",
   "detached HEAD": "分離的 HEAD",
   "e.g. Sonnet · high": "例如 Sonnet · high",
   "e.g. Tasks Plugin": "例如 Tasks Plugin",
@@ -4518,4 +4518,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__已找到__BB_NODE_B__符合「{name}」的檔案", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__正在尋找 __BB_NODE_B__{name2} 中符合「{name}」的檔案", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__正在尋找__BB_NODE_B__符合「{name}」的檔案", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__新__BB_NODE_B__分支", note: "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

@@ -711,7 +711,7 @@
 | Collect untranslated strings | 收集未翻譯的字串 |  | `src/bb-0.51-12.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集記錄、最近的部署和失敗的檢查，再提出最小的修正方案 |  | `src/bb-0.51-07.json` |
 | Color | 顏色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-08.json` |
-| comma, separated | 工作, 測試 | plugin memory (placeholder) | `src/bb-0.51-11.json` |
+| comma, separated | work, test | plugin memory (placeholder) | `src/bb-0.51-11.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗號分隔的「owner/repo」清單，作為從 BB 專案中發現的存放庫之外的額外追蹤存放庫。 | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | 命令 | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |

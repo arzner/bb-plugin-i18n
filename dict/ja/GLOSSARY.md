@@ -142,6 +142,7 @@ Japanese VS Code. "PR" stays as it is.
 | rebase | リベース |
 | checkout (verb) | チェックアウト; also the branch picker's "Checkout:" (チェックアウト：) |
 | Checkout (the bare label) | kept English on purpose (empty translation): one key names the branch picker's branch-switch item and the HEAD row of the thread details and the Git panel ("Checkout · detached 21332a9"). チェックアウト is clipped to チェックア… in the thread-details label column, where the English fits; the HEAD row already shows English ("detached 21332a9"); 切り替え would read as `git switch` in the HEAD row, and 作業コピー is the noun #108 fixed. A native reviewer may overrule (#77) |
+| Git status (the row label of the thread details) | Git 状態: Git ステータス is clipped to Git ステータ… in the thread-details label column (#116); sentences keep Git ステータス (Git ステータスを取得できません) |
 | staged / unstaged | ステージ済み / 未ステージ |
 | remote | リモート |
 | upstream | アップストリーム |

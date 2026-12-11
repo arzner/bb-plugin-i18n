@@ -617,7 +617,7 @@
 | Getting a sign-in code… | サインインコードを取得しています… | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Git remote | Git リモート | ProjectDetailSettingsView (label) | `src/bb-0.51-03.json` |
 | Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none. | 環境の Git リポジトリ：メインフォルダー、追加フォルダー、それらの中にあるリポジトリ。ない場合は空です。 | thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
-| Git status | Git ステータス | plugin git (label) | `src/bb-0.51-08.json` |
+| Git status | Git 状態 | plugin git (label) | `src/bb-0.51-08.json` |
 | Git status of each environment's workspace, keyed by environment id. Branch comparison uses the environment's merge base. | 各環境のワークスペースの Git ステータス（環境 ID ごと）。ブランチの比較には環境のマージベースを使います。 |  | `src/bb-0.51-03.json` |
 | Git status of one environment's workspace, compared with mergeBaseBranch when given. | 1つの環境のワークスペースの Git ステータス。mergeBaseBranch が指定されている場合はそれと比較します。 |  | `src/bb-0.51-03.json` |
 | Git status unavailable | Git ステータスを取得できません | index (text) | `src/bb-0.52-01.json` |

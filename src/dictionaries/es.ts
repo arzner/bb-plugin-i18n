@@ -4475,4 +4475,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Found files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Archivos encontrados __BB_NODE_B__con el patrón «{name}»", note: "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__Buscando archivos __BB_NODE_B__con el patrón «{name}» en {name2}", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Buscando archivos __BB_NODE_B__con el patrón «{name}»", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
+  { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Nueva __BB_NODE_B__rama", note: "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans" },
 ];

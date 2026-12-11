@@ -34,5 +34,6 @@
   {"en": "__BB_NODE_A__Found files __BB_NODE_B__matching {name} in {name2}", "zh-TW": "__BB_NODE_A__已找到 __BB_NODE_B__{name2} 中符合「{name}」的檔案", "note": "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern, {name2} the folder or file"},
   {"en": "__BB_NODE_A__Found files __BB_NODE_B__matching {name}", "zh-TW": "__BB_NODE_A__已找到__BB_NODE_B__符合「{name}」的檔案", "note": "timeline: a file search by pattern (Claude Code's Glob), finished; {name} is the pattern"},
   {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name} in {name2}", "zh-TW": "__BB_NODE_A__正在尋找 __BB_NODE_B__{name2} 中符合「{name}」的檔案", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file"},
-  {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name}", "zh-TW": "__BB_NODE_A__正在尋找__BB_NODE_B__符合「{name}」的檔案", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern"}
+  {"en": "__BB_NODE_A__Finding files __BB_NODE_B__matching {name}", "zh-TW": "__BB_NODE_A__正在尋找__BB_NODE_B__符合「{name}」的檔案", "note": "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern"},
+  {"en": "__BB_NODE_A__New __BB_NODE_B__branch", "zh-TW": "__BB_NODE_A__新__BB_NODE_B__分支", "note": "branch picker (project checkout, under \"Start from:\") and the composer's branch button: bb renders \"New\" and a muted \"branch\" as two spans"}
 ]

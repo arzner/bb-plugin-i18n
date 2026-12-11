@@ -3,6 +3,29 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.7 (bb 0.52.0)
+
+- Branch picker: "New branch" (the item under "Start from:" and the
+  composer's branch button) reads whole in every language (#116). bb
+  renders it as "New" and a muted "branch" in two pieces, so only "New" was
+  translated: 新 branch, 新規 branch, 신규 branch, «Новое branch», „Neu
+  branch“. A row entry now translates both pieces as one label (新 + 分支,
+  新しい + ブランチ, 새 + 브랜치, «Новая ветка», „Neuer Branch“, …).
+- Thread details (Info panel): shorter labels for its narrow label column
+  (#116). ru: the bare "Checkout" (the HEAD row with a detached HEAD, and
+  the branch picker's item) reads «Чекаут», like uk, instead of the clipped
+  «Переключиться»; "Checkout:" stays «Переключиться на:». ja: "Git status"
+  reads Git 状態 instead of the clipped Git ステータス; sentences keep
+  Git ステータス.
+- Memory: the zh-TW tags placeholder is "work, test" and the pt-BR one
+  «trabalho, teste» (#115): bb accepts only lowercase ASCII tags, so neither
+  Han tags nor «vírgula» could be saved. A test checks every language's
+  placeholder against bb's tag pattern.
+- Server move: "Archive the existing bb data at <path>" names the path as
+  the place where the data is, not where it goes, in de („Die vorhandenen
+  bb-Daten an diesem Ort archivieren:“) and pt-BR («Arquivar os dados
+  atuais do bb neste local:») (#115).
+
 ## 0.12.6 (bb 0.52.0)
 
 - The bulk thread menu's "Archive 2 threads" and "Unarchive 2 threads" are

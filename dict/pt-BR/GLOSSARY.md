@@ -301,6 +301,11 @@ por».
 4. **Ellipsis:** keep the single `…` of the original («Carregando…»).
 5. **Keys, shortcuts, file names, commands and code** in backticks stay as
    they are: «Execute `codex login` na máquina.»
+6. **A placeholder that shows an input format shows what bb accepts.** The
+   Memory tags field splits on "," and takes only lowercase ASCII tags
+   (`a-z`, `0-9`, `.`, `_`, `-`), so its placeholder is «trabalho, teste»:
+   no accents and no spaces inside a tag, which rule 2 would otherwise ask
+   for («separado, por vírgula» cannot be saved as tags).
 
 ## Rules
 
