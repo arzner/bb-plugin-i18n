@@ -97,11 +97,11 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | Plugins sin ejecutar: `{n}` |
 | `{n}` thread running<br>`{n}` threads running | **1:** `{n}` hilo en curso<br>**1000000, 0, 2, 3:** `{n}` hilos en curso |
 | Updates when all threads are idle (`{n}` running) | Se actualiza cuando todos los hilos estén inactivos (`{n}` en curso) |
-| Expand `{n}` threads | Expandir `{n}` hilos |
-| Collapse `{n}` threads | Contraer `{n}` hilos |
 | Archive `{n}` threads? | ¿Archivar `{n}` hilos? |
 | Delete `{n}` threads? | ¿Eliminar `{n}` hilos? |
 | Delete `{n}` thread<br>Delete `{n}` threads | **1:** Eliminar `{n}` hilo<br>**1000000, 0, 2, 3:** Eliminar `{n}` hilos |
+| Archive `{n}` thread<br>Archive `{n}` threads | **1:** Archivar `{n}` hilo<br>**1000000, 0, 2, 3:** Archivar `{n}` hilos |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | **1:** Desarchivar `{n}` hilo<br>**1000000, 0, 2, 3:** Desarchivar `{n}` hilos |
 | Mention `{n}` threads | Mencionar `{n}` hilos |
 | `{n}` threads updated | Hilos actualizados: `{n}` |
 | Show `{n}` more | Mostrar `{n}` más |

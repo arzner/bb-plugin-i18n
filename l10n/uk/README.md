@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 93 |
+| templates | 94 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -97,11 +97,11 @@ examples of the numbers it is used for.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | Не запущено плагінів: `{n}` |
 | `{n}` thread running<br>`{n}` threads running | **1, 21, 31:** Виконується `{n}` тред<br>**2, 3, 4:** Виконуються `{n}` треди<br>**0, 5, 6:** Виконуються `{n}` тредів<br>**0.5:** Виконується `{n}` треду |
 | Updates when all threads are idle (`{n}` running) | Оновлення, коли всі треди простоюватимуть (виконується: `{n}`) |
-| Expand `{n}` threads | Розгорнути треди (`{n}`) |
-| Collapse `{n}` threads | Згорнути треди (`{n}`) |
 | Archive `{n}` threads? | Архівувати треди (`{n}`)? |
 | Delete `{n}` threads? | Видалити треди (`{n}`)? |
 | Delete `{n}` thread<br>Delete `{n}` threads | Видалити треди (`{n}`) |
+| Archive `{n}` thread<br>Archive `{n}` threads | Архівувати треди (`{n}`) |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | Розархівувати треди (`{n}`) |
 | Mention `{n}` threads | Згадати треди (`{n}`) |
 | `{n}` threads updated | Оновлено тредів: `{n}` |
 | Show `{n}` more | Показати ще `{n}` |
@@ -170,6 +170,7 @@ examples of the numbers it is used for.
 | Ran `{name}` | Виконано: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Виконано: `{n}` інструмент<br>**2, 3, 4:** Виконано: `{n}` інструменти<br>**0, 5, 6:** Виконано: `{n}` інструментів<br>**0.5:** Виконано: `{n}` інструмента |
+| Collapse `{n}` child thread<br>Collapse `{n}` child threads | Згорнути дочірні треди (`{n}`) |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Виконано: `{n}` крок плагіна<br>**2, 3, 4:** Виконано: `{n}` кроки плагіна<br>**0, 5, 6:** Виконано: `{n}` кроків плагіна<br>**0.5:** Виконано: `{n}` кроку плагіна |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | На машинах у мережі (`{n}`) нічого оновлювати. Не в мережі: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Створити робоче дерево з `{name}`, а для `{name2}` — робочі дерева з їхніх гілок за замовчуванням |

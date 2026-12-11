@@ -4308,6 +4308,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Archive {n} threads?", text: "Arquivar {n} conversas?" },
   { en: "Delete {n} threads?", text: "Excluir {n} conversas?" },
   { en: "Delete {n} thread|Delete {n} threads", text: "Excluir {n} conversa|Excluir {n} conversas" },
+  { en: "Archive {n} thread|Archive {n} threads", text: "Arquivar {n} conversa|Arquivar {n} conversas" },
+  { en: "Unarchive {n} thread|Unarchive {n} threads", text: "Desarquivar {n} conversa|Desarquivar {n} conversas" },
   { en: "Mention {n} threads", text: "Mencionar {n} conversas" },
   { en: "{n} threads updated", text: "Conversas atualizadas: {n}" },
   { en: "Show {n} more", text: "Mostrar mais {n}" },

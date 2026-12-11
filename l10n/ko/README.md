@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 94 |
+| templates | 96 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -100,6 +100,8 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Archive `{n}` threads? | 스레드 `{n}`개를 보관하시겠습니까? |
 | Delete `{n}` threads? | 스레드 `{n}`개를 삭제하시겠습니까? |
 | Delete `{n}` thread<br>Delete `{n}` threads | 스레드 `{n}`개 삭제 |
+| Archive `{n}` thread<br>Archive `{n}` threads | 스레드 `{n}`개 보관 |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | 스레드 `{n}`개 보관 해제 |
 | Mention `{n}` threads | 스레드 `{n}`개 멘션 |
 | `{n}` threads updated | 스레드 `{n}`개 업데이트됨 |
 | Show `{n}` more | `{n}`개 더 보기 |

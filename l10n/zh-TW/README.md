@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 94 |
+| templates | 96 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -100,6 +100,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Archive `{n}` threads? | 封存 `{n}` 個對話？ |
 | Delete `{n}` threads? | 刪除 `{n}` 個對話？ |
 | Delete `{n}` thread<br>Delete `{n}` threads | 刪除 `{n}` 個對話 |
+| Archive `{n}` thread<br>Archive `{n}` threads | 封存 `{n}` 個對話 |
+| Unarchive `{n}` thread<br>Unarchive `{n}` threads | 取消封存 `{n}` 個對話 |
 | Mention `{n}` threads | 提及 `{n}` 個對話 |
 | `{n}` threads updated | 已更新 `{n}` 個對話 |
 | Show `{n}` more | 再顯示 `{n}` 個 |

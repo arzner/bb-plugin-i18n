@@ -18,6 +18,8 @@
   { "en": "Archive {n} threads?", "pt-BR": "Arquivar {n} conversas?" },
   { "en": "Delete {n} threads?", "pt-BR": "Excluir {n} conversas?" },
   { "en": "Delete {n} thread|Delete {n} threads", "pt-BR": "Excluir {n} conversa|Excluir {n} conversas" },
+  { "en": "Archive {n} thread|Archive {n} threads", "pt-BR": "Arquivar {n} conversa|Arquivar {n} conversas" },
+  { "en": "Unarchive {n} thread|Unarchive {n} threads", "pt-BR": "Desarquivar {n} conversa|Desarquivar {n} conversas" },
   { "en": "Mention {n} threads", "pt-BR": "Mencionar {n} conversas" },
   { "en": "{n} threads updated", "pt-BR": "Conversas atualizadas: {n}" },
   { "en": "Show {n} more", "pt-BR": "Mostrar mais {n}" },

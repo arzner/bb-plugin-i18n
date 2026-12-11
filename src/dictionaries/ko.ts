@@ -4358,6 +4358,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Archive {n} threads?", text: "스레드 {n}개를 보관하시겠습니까?" },
   { en: "Delete {n} threads?", text: "스레드 {n}개를 삭제하시겠습니까?" },
   { en: "Delete {n} thread|Delete {n} threads", text: "스레드 {n}개 삭제" },
+  { en: "Archive {n} thread|Archive {n} threads", text: "스레드 {n}개 보관" },
+  { en: "Unarchive {n} thread|Unarchive {n} threads", text: "스레드 {n}개 보관 해제" },
   { en: "Mention {n} threads", text: "스레드 {n}개 멘션" },
   { en: "{n} threads updated", text: "스레드 {n}개 업데이트됨" },
   { en: "Show {n} more", text: "{n}개 더 보기" },

@@ -4358,6 +4358,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Archive {n} threads?", text: "封存 {n} 個對話？" },
   { en: "Delete {n} threads?", text: "刪除 {n} 個對話？" },
   { en: "Delete {n} thread|Delete {n} threads", text: "刪除 {n} 個對話" },
+  { en: "Archive {n} thread|Archive {n} threads", text: "封存 {n} 個對話" },
+  { en: "Unarchive {n} thread|Unarchive {n} threads", text: "取消封存 {n} 個對話" },
   { en: "Mention {n} threads", text: "提及 {n} 個對話" },
   { en: "{n} threads updated", text: "已更新 {n} 個對話" },
   { en: "Show {n} more", text: "再顯示 {n} 個" },
