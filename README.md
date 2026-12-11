@@ -232,6 +232,19 @@ project" in the picker, the branch picker's actions ("New branch",
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 
+The buttons of a sidebar row repeat its name in their hints for screen
+readers: "Collapse Today section", "Today section actions", "Collapse
+<title> threads". Such a hint is translated by a
+[template](#templates-with-numbers-and-names), which puts the name back as
+bb wrote it. bb's own groups get whole entries ("Collapse Threads section",
+"New thread in Pinned", "Personal actions"), so that they name the group as
+the sidebar shows it, and a section or a project someone named "Threads"
+would get the same hint. So where the row (`[data-sidebar-rename-row]`)
+shows a name of the table above and the hint holds that name as a word, no
+whole entry applies, only a template: the section "Threads" keeps its name
+in «Свернуть раздел «Threads»», bb's group reads «Свернуть раздел
+«Треды»». A hint no template covers stays English there.
+
 ### Third-party plugin names
 
 The marketplace lists plugins by other authors, and some are named with
@@ -1180,6 +1193,13 @@ section.
   ("Explored 3 files", "Explored 2 searches"); one that counts several
   ("Explored 2 files, 1 search") stays English after the verb, since a
   template takes its plural form from one number (#122).
+- A sidebar hint with a name is translated only while the name is 64
+  characters or shorter, the limit of `{name}`: a longer thread title leaves
+  "Collapse <title> threads" English. The link over a thread's row ("Open
+  <title>", "Open <title> (unsubmitted draft)") stays English on purpose
+  (see [Names you gave](#names-you-gave)). The menu and the new-thread
+  button of a project's or a machine's group ("<project> actions", "New
+  thread in <project>") have no template yet and stay English.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

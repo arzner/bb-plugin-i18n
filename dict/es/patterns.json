@@ -75,5 +75,22 @@
   { "en": "Sign in to {name}", "es": "Iniciar sesión en {name}" },
   { "en": "Connections in {name}", "es": "Conexiones en {name}" },
   { "en": "Who can use {name}", "es": "Quién puede usar {name}" },
-  { "en": "Signed in · until {name}", "es": "Sesión iniciada · hasta {name}" }
+  { "en": "Signed in · until {name}", "es": "Sesión iniciada · hasta {name}" },
+  { "en": "Collapse {name} section", "es": "Contraer la sección «{name}»" },
+  { "en": "Expand {name} section", "es": "Expandir la sección «{name}»" },
+  { "en": "New thread in {name} section", "es": "Nuevo hilo en la sección «{name}»" },
+  { "en": "{name} section actions", "es": "Acciones de la sección «{name}»" },
+  { "en": "Collapse {name} threads", "es": "Contraer los hilos de «{name}»" },
+  { "en": "Expand {name} threads", "es": "Expandir los hilos de «{name}»" },
+  { "en": "Project: {name}", "es": "Proyecto: {name}" },
+  { "en": "Environment: {name}", "es": "Entorno: {name}" },
+  { "en": "Nothing to update on {name}.", "es": "No hay nada que actualizar en {name}." },
+  { "en": "Nothing to update on all {n} machines.", "es": "No hay nada que actualizar en las {n} máquinas." },
+  { "en": "Usage machine: {name}", "es": "Máquina del uso: {name}" },
+  { "en": "{name} usage for all accounts", "es": "Uso de {name} en todas las cuentas" },
+  { "en": "Create a worktree from {name}", "es": "Crear un worktree desde {name}" },
+  { "en": "Ran {name}", "es": "Ejecutado: {name}" },
+  { "en": "Steer current run (Enter), {name} to queue", "es": "Guiar la ejecución actual (Intro), {name} para poner en cola" },
+  { "en": "Steer when ready (Enter), {name} to queue", "es": "Guiar cuando esté listo (Intro), {name} para poner en cola" },
+  { "en": "Queue follow-up (Enter), {name} to steer", "es": "Poner el seguimiento en cola (Intro), {name} para guiar" }
 ]

@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
+| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
+| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
+| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
+| Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
+| Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
+| Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |
+| Workspace starting | Arbeitsbereich wird gestartet |  | `src/bb-0.50-04.json` |
+| Workspace status unavailable | Status des Arbeitsbereichs nicht verfügbar |  | `src/bb-0.50-04.json` |
+| Workspace status unavailable. | Status des Arbeitsbereichs nicht verfügbar. |  | `src/bb-0.50-18.json` |
+| Workspace unavailable | Arbeitsbereich nicht verfügbar |  | `src/bb-0.50-05.json` |
+| Worktree | *same as English* | marketplace, plugin environment-git-worktree, plugin plugin-api-docs +2 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
+| Worktree actions | Worktree-Aktionen |  | `src/bb-0.50-15.json` |
+| Worktree group | Worktree-Gruppe | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Worktree removal started. | Entfernen des Worktrees gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Worktree removed | Worktree entfernt | plugin storage-retention (completed, text) | `src/bb-0.50-33.json` |
+| Worktree settings | Worktree-Einstellungen | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
+| Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
+| Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
+| Worktrees | *same as English* | plugin git (label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees removed | Worktrees entfernt | plugin storage-retention (externalWorktrees) | `src/bb-0.50-33.json` |
 | Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Vorab eingerichtete Worktrees, damit neue Threads auf dem Standard-Branch sofort starten. Jeder Rechner übernimmt die Anzahl des Projekts, sofern du ihm keine eigene gibst. | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Wrap diff lines | Diff-Zeilen umbrechen |  | `src/bb-0.50-15.json` |

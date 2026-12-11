@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | 변경 로그 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading the connections… | 연결 불러오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | 프로젝트의 기본 실행 설정 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading the registry… | 레지스트리 불러오는 중… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
+| Loading the tools… | 도구 불러오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | 스레드 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading thread info | 스레드 정보 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading threads | 스레드 불러오는 중 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
+| Loading threads… | 스레드 불러오는 중… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
+| Loading turn details... | 턴 세부 정보 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading usage… | 사용량 불러오는 중… |  | `src/bb-0.51-09.json` |
+| Loading vaults… | 보관소 불러오는 중… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Loading worktrees... | 워크트리 불러오는 중… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | 불러오는 중… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | 불러오는 중… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | 로컬 | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | 환경과 비교할 로컬 및 원격 브랜치입니다. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -206,6 +220,7 @@
 | Navigation rail, reusable prompts, and notification controls | 탐색 레일, 재사용 가능한 프롬프트, 알림 제어 | SettingsView (headline) | `src/bb-0.51-04.json` |
 | Needs a key | 키 필요 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 확인 필요 | ToolsView (label) | `src/bb-0.51-04.json` |
+| needs attention | 확인 필요 |  | `core.json` |
 | Needs configuration | 구성 필요 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-04.json` |
 | Needs input | 입력 필요 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | 입력 필요만 | plugin push-notifications (input-only) | `src/bb-0.51-09.json` |
@@ -244,7 +259,10 @@
 | New task | 새 작업 | plugin tasks (aria-label, text, title) | `src/bb-0.51-09.json` |
 | New thread | 새 스레드 | app-command-metadata, index, plugin plugin-api-docs +4 (text, label, submitLabel) | `src/bb-0.51-04.json` |
 | New thread in environment | 환경에 새 스레드 | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| New thread in Personal | ‘개인’ 섹션에 새 스레드 |  | `core.json` |
+| New thread in Pinned | ‘고정됨’ 섹션에 새 스레드 |  | `core.json` |
 | New thread in this environment | 이 환경에 새 스레드 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| New thread in Threads | ‘스레드’ 섹션에 새 스레드 |  | `core.json` |
 | New window | 새 창 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 새 워크트리 | plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest first | 최신순 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -638,6 +656,7 @@
 | Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
 | Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | 개인 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
+| Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
 | Personal folder | 개인 폴더 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
@@ -655,6 +674,7 @@
 | Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
 | Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드입니다. | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -771,6 +791,7 @@
 | Project path must point to a project directory, not the filesystem root. | 프로젝트 경로는 파일 시스템 루트가 아닌 프로젝트 디렉터리를 가리켜야 합니다. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | 프로젝트 설정 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | 이 머신의 프로젝트별 워크트리 수 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Personal | 프로젝트: 개인 |  | `core.json` |
 | Projects | 프로젝트 | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | 프로젝트는 공통 키 접두사 아래에 작업을 묶습니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | 프롬프트 작업 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -824,6 +845,7 @@
 | Queue a message for when the host reconnects | 호스트가 다시 연결되면 보낼 메시지를 대기열에 추가 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue a message to run after the stop | 중지 후 실행할 메시지를 대기열에 추가 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue behind a running turn, or steer it into the running turn | 실행 중인 턴 뒤의 대기열에 넣거나, 실행 중인 턴에 끼어들기 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | 후속 메시지 대기열에 추가(Enter) |  | `core.json` |
 | Queue for after the stop | 중지 후 실행하도록 대기열에 추가 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for after the stop (Enter) | 중지 후 실행하도록 대기열에 추가(Enter) | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for when the host is back | 호스트가 돌아오면 보내도록 대기열에 추가 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -985,27 +1007,5 @@
 | Renders app-wide floating interface content. | 앱 전체에 떠 있는 인터페이스 콘텐츠를 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | 스레드 메시지 안에 플러그인이 제공하는 콘텐츠를 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | 어시스턴트 메시지 안의 이 펜스 코드 블록을 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | 닫은 패널 탭 다시 열기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reopen issue | 이슈 다시 열기 | plugin github (text) | `src/bb-0.51-10.json` |
-| Reopen the most recently closed secondary panel tab. | 가장 최근에 닫은 보조 패널 탭을 다시 엽니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Replace | 바꾸기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Replace binding | 바인딩 바꾸기 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Replace the saved file with your edits | 저장된 파일을 편집 내용으로 바꾸기 | plugin monaco-editor (title) | `src/bb-0.51-10.json` |
-| Replace this chat | 이 채팅 바꾸기 | index (label) | `src/bb-0.51-05.json` |
-| Replaces how diffs are displayed everywhere in the app. | 앱 전체에서 diff를 표시하는 방식을 바꿉니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces how source code is displayed everywhere in the app. | 앱 전체에서 소스 코드를 표시하는 방식을 바꿉니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the global value; remove it to inherit again. | 전역 값을 대체합니다. 다시 상속하려면 제거하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Replaces the thread outline beside the conversation. | 대화 옆의 스레드 개요를 대체합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the thread title in the thread header. | 스레드 헤더의 스레드 제목을 대체합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| reply drafted | 답장 초안 작성됨 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Reply in side chat | 사이드 채팅에서 답장 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | 스레드 패널에 표시되는 숨겨진 사이드 채팅 포크에서 메시지에 답장합니다. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
-| Reply to several selected threads at once from the sidebar. | 사이드바에서 선택한 여러 스레드에 한 번에 답장합니다. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
-| Reply to several threads | 여러 스레드에 답장 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Reply to threads | 스레드에 답장 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
-| Replying to | 답장 대상: | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Report a bug | 버그 신고 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
-| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb가 작업할 수 있는 리포지토리입니다. 끌어서 사이드바에 표시되는 프로젝트 순서를 바꾸세요. |  | `src/bb-0.51-05.json` |
-| Repository | 리포지토리 | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

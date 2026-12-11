@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5991 |
+| translated | 6014 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 73 |
+| templates | 90 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | File Editor, quick palette, and agent pr… |
-| [3](strings-03.md) | File extensions | New folder |
-| [4](strings-04.md) | New folder name | Record shortcut for Archive thread, curr… |
-| [5](strings-05.md) | Record shortcut for Close focused chat p… | Stopped — provider turn stopped respondi… |
-| [6](strings-06.md) | Stopping run... | Zoom and pan images in the lightbox, and… |
-| [7](strings-07.md) | Zoom in | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit + squash merge |
+| [2](strings-02.md) | Commit and squash merge | Fewer models |
+| [3](strings-03.md) | Fewest first | New automation |
+| [4](strings-04.md) | New automation options | Ready |
+| [5](strings-05.md) | Ready routes | Stop and add text |
+| [6](strings-06.md) | Stop and add to draft | You've already claimed an address on thi… |
+| [7](strings-07.md) | Your bb will be reachable again at: | 🧠 Extended |
 
 ## Templates
 
@@ -150,6 +150,23 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Connections in `{name}` | `{name}` 中的连接 |
 | Who can use `{name}` | 谁可以使用 `{name}` |
 | Signed in · until `{name}` | 已登录 · 有效期至 `{name}` |
+| Collapse `{name}` section | 收起“`{name}`”分区 |
+| Expand `{name}` section | 展开“`{name}`”分区 |
+| New thread in `{name}` section | 在“`{name}`”分区中新建对话 |
+| `{name}` section actions | “`{name}`”分区操作 |
+| Collapse `{name}` threads | 收起“`{name}`”的对话 |
+| Expand `{name}` threads | 展开“`{name}`”的对话 |
+| Project: `{name}` | 项目：`{name}` |
+| Environment: `{name}` | 环境：`{name}` |
+| Nothing to update on `{name}`. | `{name}` 上没有需要更新的内容。 |
+| Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |
+| Usage machine: `{name}` | 用量所在机器：`{name}` |
+| `{name}` usage for all accounts | `{name}` 所有账号的用量 |
+| Create a worktree from `{name}` | 从 `{name}` 创建工作树 |
+| Ran `{name}` | 已运行 `{name}` |
+| Steer current run (Enter), `{name}` to queue | 引导当前运行（Enter），`{name}` 排队 |
+| Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
+| Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
 
 ## Sentences translated as one unit
 

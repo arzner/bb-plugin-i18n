@@ -975,9 +975,12 @@
 | Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 | Collapse parent thread | 收起父对话 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
+| Collapse Personal section | 收起“个人”分区 |  | `core.json` |
+| Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
 | Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
+| Collapse Threads section | 收起“对话”分区 |  | `core.json` |
 | Collapse to-do list | 收起待办清单 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 | Collapsed thread list | 已折叠的对话列表 |  | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在服务器以 --perf-diagnostics 启动期间收集 CPU 性能分析和详细的性能日志。关闭后停止收集；已保存的分析会保留。 | SettingsView (description) | `src/bb-0.51-12.json` |
@@ -1003,8 +1006,5 @@
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit changes | 提交更改 |  | `src/bb-0.51-01.json` |
-| Commit created | 提交已创建 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

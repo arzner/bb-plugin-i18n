@@ -129,6 +129,14 @@ const ROW_PIECES = 16;
 const ROW_NODES = 64;
 /** A piece longer than this is a value, never a translated slot. */
 const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
+/**
+ * A row of bb's sidebar: a thread, or the header of a group (a section, a
+ * project, bb's own "Threads"). Its buttons' hints repeat the name the row
+ * shows ("Collapse Today section", "Collapse <title> threads").
+ */
+const SIDEBAR_ROW = "[data-sidebar-rename-row]";
+/** No exact keys: a hint that holds a name is translated by templates only. */
+const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
 /** Text in these is never seen, so it is no piece of a sentence. */
 const INVISIBLE = "svg,style,script,noscript,template";
 /** Edge whitespace of a text: kept around what a slot writes. */
@@ -597,12 +605,24 @@ export class Translator {
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
       if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
-      const resolution = resolveValue(
+      let resolution = resolveValue(
         this.dictionary,
         english,
         this.templates,
         this.contextAt(element, element),
       );
+      // An entry for a whole label is bb's wording only where the label
+      // holds no name a person gave: "Collapse Threads section" is bb's own
+      // group, or a section someone named "Threads". Where the row shows
+      // such a name and the hint holds it, only a template translates the
+      // hint, and the name stays as bb wrote it.
+      if (
+        resolution.via !== undefined &&
+        resolution.via !== "template" &&
+        holdsRowName(element, resolution.key)
+      ) {
+        resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+      }
       const output =
         resolution.output !== null &&
         this.pluginNames?.userEntry(resolution.entry) === false &&
@@ -1343,6 +1363,35 @@ export class Translator {
       }
     }
   }
+}
+
+/**
+ * Whether `key`, a hint of `element`, holds as a word a name a person gave
+ * that the sidebar row of `element` shows: the name of a section or a
+ * project in its header, a thread's title in its row
+ * (`USER_CONTENT_SELECTOR`). A row's own names only: a section's header
+ * row holds its threads' rows, whose titles are theirs.
+ */
+function holdsRowName(element: Element, key: string): boolean {
+  const row = element.closest(SIDEBAR_ROW);
+  if (row === null) return false;
+  for (const name of row.querySelectorAll(USER_CONTENT_SELECTOR)) {
+    if (name.closest(SIDEBAR_ROW) !== row) continue;
+    const text = normalizeKey(name.textContent || name.getAttribute("title") || "");
+    if (text.length > 0 && holdsWord(key, text)) return true;
+  }
+  return false;
+}
+
+/** Whether `text` holds `word` between spaces or its ends. */
+function holdsWord(text: string, word: string): boolean {
+  for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
+    const before = at === 0 || /\s/.test(text[at - 1]!);
+    const end = at + word.length;
+    const after = end === text.length || /\s/.test(text[end]!);
+    if (before && after) return true;
+  }
+  return false;
 }
 
 /** Whether `hint` repeats the text of a name shown inside `element`. */

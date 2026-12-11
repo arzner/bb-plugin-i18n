@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort forward | 추론 수준 높이기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Danger zone | 위험 영역 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | 다크 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 어둡고 대비가 강한 보라색과 분홍색 | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | \~/.bb-dev에 있는 로컬 개발 인스턴스의 데이터베이스, 로그, 스레드 파일입니다. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | 날짜 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -255,6 +260,9 @@
 | Environment unavailable | 환경을 사용할 수 없음 | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 환경을 사용할 수 없습니다. 이 스레드의 기록은 계속 볼 수 있습니다. | thread-detail (description) | `src/bb-0.51-02.json` |
 | Environment variables | 환경 변수 | index (label) | `src/bb-0.51-02.json` |
+| Environment: Personal folder | 환경: 개인 폴더 |  | `core.json` |
+| Environment: Project checkout | 환경: 프로젝트 작업 사본 |  | `core.json` |
+| Environment: Worktree | 환경: 워크트리 |  | `core.json` |
 | Environments | 환경 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | 환경 및 클라우드 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | 오류 | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -284,7 +292,10 @@
 | Expand | 펼치기 | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.51-02.json` |
 | Expand browser preview | 브라우저 미리 보기 확대 | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | 컨텍스트 펼치기 | TimelineFileDiffBlock (text) | `src/bb-0.51-02.json` |
+| Expand Personal section | ‘개인’ 섹션 펼치기 |  | `core.json` |
+| Expand Pinned section | ‘고정됨’ 섹션 펼치기 |  | `core.json` |
 | Expand the right panel over the conversation, or restore the conversation. | 오른쪽 패널을 대화 위로 펼치거나 대화를 다시 표시합니다. | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Expand Threads section | ‘스레드’ 섹션 펼치기 |  | `core.json` |
 | Expanded image | 확대된 이미지 | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | 확대된 이미지 미리 보기 | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | 확대/축소와 이동이 가능한 확대된 Mermaid 다이어그램 미리 보기입니다. | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -307,6 +318,7 @@
 | Fade out splits that do not have focus. | 포커스가 없는 분할 창을 흐리게 표시합니다. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 총 실행 시간이 이 밀리초를 넘으면 워크플로를 실패 처리합니다(60000-604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 실패 | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-02.json` |
+| failed | 실패함 |  | `core.json` |
 | Failed subagent: | 하위 에이전트 실패: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 폴더를 추가하지 못했습니다. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 로컬 소스를 추가하지 못했습니다. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -507,6 +519,7 @@
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | 브라우저가 bb에 연결하지 못했을 때, 브라우저가 마지막으로 도착한 주소로 로그인 완료 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | 열린 탭에서 로그인을 완료하세요. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish voice input first. | 먼저 음성 입력을 끝내세요. | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| finished | 완료됨 |  | `core.json` |
 | Finishing sign-in... | 로그인을 마무리하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | 로그인을 마무리하는 중… | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Finishing… | 완료하는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -682,6 +695,7 @@
 | High | 높음 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | 높은 위험 | plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 선택한 머신의 스레드가 실행될 수 있는 가장 높은 권한 모드입니다. 더 높은 권한을 요청하는 스레드는 이 모드로 낮춰지며, 이만큼 낮은 모드를 지원하지 않는 공급자는 여기서 실행할 수 없습니다. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | 홈 | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | 홈페이지 섹션 | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | 호스트 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host file preview target is incomplete | 호스트 파일 미리 보기 대상이 불완전합니다 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
@@ -992,19 +1006,5 @@
 | Loading storage | 저장 공간 불러오는 중 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | 하위 에이전트 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading terminal | 터미널 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading the changelog… | 변경 로그 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading the connections… | 연결 불러오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | 프로젝트의 기본 실행 설정 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading the registry… | 레지스트리 불러오는 중… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Loading the tools… | 도구 불러오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading thread | 스레드 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading thread info | 스레드 정보 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading threads | 스레드 불러오는 중 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
-| Loading threads… | 스레드 불러오는 중… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
-| Loading turn details... | 턴 세부 정보 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading usage… | 사용량 불러오는 중… |  | `src/bb-0.51-09.json` |
-| Loading vaults… | 보관소 불러오는 중… | plugin docs (text) | `src/bb-0.51-09.json` |
-| Loading worktrees... | 워크트리 불러오는 중… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Loading... | 불러오는 중… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

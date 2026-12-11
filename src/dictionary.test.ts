@@ -189,8 +189,8 @@ describe("templates from live thread screens", () => {
       "Ran 4 tools": "4 ferramentas executadas",
       "Collapse 1 child thread": "Recolher 1 conversa filha",
       "Collapse 3 child threads": "Recolher 3 conversas filhas",
-      "Collapse frontend threads": "Recolher conversas de frontend",
-      "Expand 1 threads": "Expandir conversas de 1",
+      "Collapse frontend threads": "Recolher as conversas de “frontend”",
+      "Expand 1 threads": "Expandir as conversas de “1”",
     },
     // One form for every count, the counted noun first; no particle follows a
     // value (see dict/ko/GLOSSARY.md, Templates).
@@ -210,7 +210,7 @@ describe("templates from live thread screens", () => {
       "Installed on 2 of 5 machines": "머신 5대 중 2대에 설치됨",
       "Ran 4 tools": "도구 4개 실행함",
       "Collapse 3 child threads": "하위 스레드 3개 접기",
-      "Collapse frontend threads": "frontend 스레드 접기",
+      "Collapse frontend threads": "“frontend” 스레드 접기",
       "Updated bb to 0.52.0": "bb를 0.52.0 버전으로 업데이트함",
       "Open workspace in Cursor": "Cursor에서 작업 영역 열기",
     },
@@ -231,7 +231,7 @@ describe("templates from live thread screens", () => {
       "Installed on 2 of 5 machines": "已安裝在 2/5 台機器上",
       "Ran 4 tools": "已執行 4 個工具",
       "Collapse 3 child threads": "收合 3 個子對話",
-      "Collapse frontend threads": "收合 frontend 對話",
+      "Collapse frontend threads": "收合「frontend」的對話",
       "Open workspace in Cursor": "在 Cursor 中開啟工作區",
     },
   };

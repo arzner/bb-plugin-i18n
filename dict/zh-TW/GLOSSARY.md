@@ -100,6 +100,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | warm worktrees (set up ahead of time) | 預熱工作樹 | the badge "3 warm" → 3 個已就緒 |
 | cold storage (archived threads moved to files) | 冷儲存 | |
 | thread outline | 對話大綱 | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | 需要關注; also 已完成, 失敗, 已中斷, 已指派給你, 已取消指派 | |
 | rail (strip beside the conversation) | 側軌 | |
 | directive (Markdown) | 指令區塊 | "instructions" is 指令 |
 | instructions | 指令 | "Custom instructions" → 自訂指令 |
@@ -162,7 +163,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | Keychain (macOS) | 鑰匙圈 | Apple's Taiwanese name (鑰匙圈存取); 鑰匙串 is mainland |
 | submit | 送出 | 提交 is a Git commit |
 | crash | 當掉 | |
-| section (of a list or a settings page) | 區段 | OpenCC's 分割槽 is a disk partition |
+| section (of a list, a settings page or the sidebar) | 區段 | OpenCC's 分割槽 is a disk partition |
 | split (view) / layout | 分割畫面 / 版面配置 | |
 | row | 列 | "Adds a row" → 新增一列 |
 | item | 項目 | |
@@ -170,7 +171,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | current | 目前 | 當前 is mainland |
 | active (in use) | 使用中 | "active child threads" → 進行中的子對話 |
 | background (process) | 背景 | |
-| home page | 首頁 | |
+| home page (also "Home", the first button of the navigation rail) | 首頁 | |
 | underscore / space bar | 底線 / 空白鍵 | |
 | general (a settings group) | 一般 | |
 | advanced | 進階 | |
@@ -395,6 +396,8 @@ format is described in the README ("Templates with numbers and names").
    "1w ago" → "1 週前".
 4. **`{name}` is someone's data** (a machine, a version): build the phrase
    around it with spaces against Latin text ("在 {name} 上").
+5. **A name in a sidebar hint** goes in 「」: 收合「{name}」區段, 收合「{name}」的對話. bb's
+   own groups are named as the sidebar shows them: 收合「對話」區段.
 
 ## Context-dependent entries (context.json)
 

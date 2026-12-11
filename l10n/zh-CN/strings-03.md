@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
+| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
+| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
+| File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
+| File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
+| File default | 文件默认 | SettingsView (label) | `src/bb-0.51-12.json` |
+| File diffs in threads, the diff panel, and plugin views. | 对话、差异面板和插件视图中的文件差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| File Editor | 文件编辑器 | marketplace, plugin monaco-editor, plugin plugin-api-docs (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
+| File Editor, quick palette, and agent providers | 文件编辑器、快速面板和智能体提供商 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | File extensions | 文件扩展名 |  | `src/bb-0.51-02.json` |
 | File Manager | 文件管理器 | thread-detail (file-manager) | `src/bb-0.51-13.json` |
 | File name copied | 文件名已复制 | ExperimentalFileLinkMenu, thread-detail (successMessage) | `src/bb-0.51-05.json` |
@@ -50,6 +60,7 @@
 | Finish signing in in the tab that opened. | 请在打开的标签页中完成登录。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | 请在以下位置完成登录： |  | `src/bb-0.51-02.json` |
 | Finish voice input first. | 请先完成语音输入。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| finished | 已完成 |  | `core.json` |
 | Finishing sign-in... | 正在完成登录… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | 正在完成登录… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
 | Finishing… | 正在完成… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -299,6 +310,7 @@
 | High risk | 高风险 | plugin provider-codex (text) | `src/bb-0.51-10.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 所选机器上的任何对话可使用的最高权限模式。请求更高权限的对话会被降级到此模式，不支持这么低权限的提供商无法在此运行。 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | Highlights | 亮点 |  | `src/bb-0.51-02.json` |
+| Home | 首页 | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | 主页分区 | thread-detail (label) | `src/bb-0.51-14.json` |
 | Host | 主机 | plugin docs, thread-detail (text) | `src/bb-0.51-08.json` |
 | Host disconnected | 主机已断开连接 |  | `src/bb-0.51-02.json` |
@@ -976,6 +988,7 @@
 | Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
+| needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 | Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
@@ -993,18 +1006,5 @@
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 |  | `src/bb-0.51-03.json` |
-| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
-| New bb skill | 新建 bb 技能 |  | `src/bb-0.51-14.json` |
-| New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
-| New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch from: | 新分支来源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| New branch prefix | 新分支前缀 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
-| New branches are unavailable right now. | 当前无法新建分支。 |  | `src/bb-0.51-03.json` |
-| New display name | 新的显示名称 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| NEW divider before final assistant message | 最终助手消息前的“新”分隔线 |  | `src/bb-0.51-03.json` |
-| NEW divider before final assistant message: | 最终助手消息前的“新”分隔线： |  | `src/bb-0.51-03.json` |
-| New experiments | 新实验 |  | `src/bb-0.51-03.json` |
-| New features, improvements, and fixes in every bb release. | 每个 bb 版本中的新功能、改进和修复。 |  | `src/bb-0.51-03.json` |
-| New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

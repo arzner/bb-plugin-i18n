@@ -284,6 +284,7 @@
 | Assign parent thread | 親スレッドを割り当て | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 自分に割り当て | plugin github (text) | `src/bb-0.51-07.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-06.json` |
+| assigned to you | あなたに割り当て |  | `core.json` |
 | Assignee | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |
 | Assignees | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |
 | Assistant | アシスタント | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | 完了したターンを折りたたむ | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | マシンのステータスを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 親スレッドを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | 「個人」セクションを折りたたむ |  | `core.json` |
+| Collapse Pinned section | 「ピン留め」セクションを折りたたむ |  | `core.json` |
 | Collapse prompt box | プロンプト入力欄を折りたたむ | plugin composer (aria-label) | `src/bb-0.51-07.json` |
 | Collapse provider usage | プロバイダーの使用量を折りたたむ | plugin provider-usage (aria-label) | `src/bb-0.51-07.json` |
 | Collapse queued messages | キュー内のメッセージを折りたたむ | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | 「スレッド」セクションを折りたたむ |  | `core.json` |
 | Collapse to-do list | ToDo リストを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | サーバーが --perf-diagnostics 付きで起動されている間、CPU プロファイルと詳細なパフォーマンスログを収集します。オフにすると収集は停止しますが、保存済みのプロファイルは残ります。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | 未翻訳の文字列を収集 |  | `src/bb-0.51-11.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | スレッド用のセクションを作成します。 | plugin thread-list (text) | `src/bb-0.51-07.json` |
 | Create a task with a title, description, attributes, and attachments. | タイトル、説明、属性、添付ファイルを持つタスクを作成します。 | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Create a worktree for this thread | このスレッド用にワークツリーを作成 | plugin environment-git-worktree (title) | `src/bb-0.51-07.json` |
+| Create a worktree from default | デフォルトブランチからワークツリーを作成 |  | `core.json` |
 | Create an isolated Git worktree for your changes. | 変更用に、隔離された Git ワークツリーを作成します。 | plugin environment-git-worktree (description) | `src/bb-0.51-09.json` |
 | Create and change BB plugins and SDK extensions. | BB のプラグインと SDK の拡張機能を作成・変更します。 | plugin bb-guide (description) | `src/bb-0.51-09.json` |
 | Create and improve BB skills. | BB のスキルを作成・改善します。 | plugin bb-guide (description) | `src/bb-0.51-09.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | 前のモデルに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 次のモデルに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 前のプロバイダーに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | 次のプロバイダーに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | 推論レベルを下げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | 推論レベルを上げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | 危険な操作 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | ダーク | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

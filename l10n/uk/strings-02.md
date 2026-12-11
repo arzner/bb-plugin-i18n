@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider forward | Наступний провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort backward | Зменшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Cycle reasoning effort forward | Збільшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Danger zone | Небезпечна зона | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
+| Dark | Темна | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Темна висококонтрастна, фіолетова й рожева | index (description) | `src/bb-0.51-02.json` |
 | Databases, logs, and thread files from local development instances in \~/.bb-dev. | Бази даних, журнали й файли тредів із локальних екземплярів розробки в \~/.bb-dev. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Date | Дата | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
@@ -255,6 +260,9 @@
 | Environment unavailable | Середовище недоступне | index, plugin-frontend, plugin git +1 (label, message, text +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | Середовище недоступне. Історію цього треду все одно можна переглядати. | thread-detail (description) | `src/bb-0.51-02.json` |
 | Environment variables | Змінні середовища | index (label) | `src/bb-0.51-02.json` |
+| Environment: Personal folder | Середовище: Особиста тека |  | `core.json` |
+| Environment: Project checkout | Середовище: Робоча копія проєкту |  | `core.json` |
+| Environment: Worktree | Середовище: Робоче дерево |  | `core.json` |
 | Environments | Середовища | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | Середовища й хмара | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | Помилка | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -284,7 +292,10 @@
 | Expand | Розгорнути | TimelineFileDiffBlock, plugin browser-automation, plugin github +1 (text, title) | `src/bb-0.51-02.json` |
 | Expand browser preview | Розгорнути перегляд браузера | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | Розгорнути контекст | TimelineFileDiffBlock (text) | `src/bb-0.51-02.json` |
+| Expand Personal section | Розгорнути розділ «Особисте» |  | `core.json` |
+| Expand Pinned section | Розгорнути розділ «Закріплені» |  | `core.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Розгорнути праву панель поверх розмови або повернути розмову. | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Expand Threads section | Розгорнути розділ «Треди» |  | `core.json` |
 | Expanded image | Розгорнуте зображення | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | Розгорнутий перегляд зображення | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Розгорнутий перегляд діаграми Mermaid із масштабуванням і прокручуванням. | thread-detail (text) | `src/bb-0.51-02.json` |
@@ -307,6 +318,7 @@
 | Fade out splits that do not have focus. | Приглушувати області без фокуса. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершувати робочий процес помилкою після цієї загальної тривалості в мілісекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | Помилка | ServerMoveOverlayController, ToolsView, plugin-frontend +4 (text, label) | `src/bb-0.51-02.json` |
+| failed | завершено з помилкою |  | `core.json` |
 | Failed subagent: | Помилка субагента: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | Не вдалося додати теку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | Не вдалося додати локальне джерело. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -507,6 +519,7 @@
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | Завершити вхід за адресою, на якій зупинився браузер, якщо браузер не зміг зв’язатися з bb | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | Заверши вхід у вкладці, що відкрилася. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish voice input first. | Спершу заверши голосове введення. | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| finished | завершено |  | `core.json` |
 | Finishing sign-in... | Завершення входу... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Finishing sign-in… | Завершення входу… | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Finishing… | Завершення… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -682,6 +695,7 @@
 | High | Високий | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | Високий ризик | plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Найвищий режим доступу, з яким може працювати будь-який тред на вибраній машині. Треди, що просять більше, отримують цей рівень, а провайдер, який не підтримує жодного такого низького режиму, тут не запуститься. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | Головна | ThreadTerminalView, index, plugin-frontend +11 (text, label) | `core.json` |
 | Homepage section | Розділ головної сторінки | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | Хост | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host file preview target is incomplete | Ціль перегляду файлу на хості вказано не повністю | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
@@ -992,19 +1006,5 @@
 | Loading storage | Завантаження сховища | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | Завантаження активності субагента... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading terminal | Завантаження термінала | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading the changelog… | Завантаження журналу змін… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading the connections… | Завантаження підключень… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | Завантаження типових параметрів виконання проєкту... | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading the registry… | Завантаження реєстру… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Loading the tools… | Завантаження інструментів… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading thread | Завантаження треду | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading thread info | Завантаження відомостей про тред | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading threads | Завантаження тредів | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
-| Loading threads… | Завантаження тредів… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
-| Loading turn details... | Завантаження подробиць ходу... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading usage… | Завантаження використання… |  | `src/bb-0.51-09.json` |
-| Loading vaults… | Завантаження сховищ… | plugin docs (text) | `src/bb-0.51-09.json` |
-| Loading worktrees... | Завантаження робочих дерев... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Loading... | Завантаження... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

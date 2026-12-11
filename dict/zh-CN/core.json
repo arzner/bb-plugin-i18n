@@ -34,5 +34,97 @@
   {
     "en": "Permission: Network access",
     "zh-CN": "权限：网络访问"
+  },
+  {
+    "en": "Collapse Threads section",
+    "zh-CN": "收起“对话”分区"
+  },
+  {
+    "en": "Expand Threads section",
+    "zh-CN": "展开“对话”分区"
+  },
+  {
+    "en": "New thread in Threads",
+    "zh-CN": "在“对话”分区中新建对话"
+  },
+  {
+    "en": "Threads actions",
+    "zh-CN": "“对话”分区操作"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "zh-CN": "收起“已置顶”分区"
+  },
+  {
+    "en": "Expand Pinned section",
+    "zh-CN": "展开“已置顶”分区"
+  },
+  {
+    "en": "New thread in Pinned",
+    "zh-CN": "在“已置顶”分区中新建对话"
+  },
+  {
+    "en": "Pinned actions",
+    "zh-CN": "“已置顶”分区操作"
+  },
+  {
+    "en": "Collapse Personal section",
+    "zh-CN": "收起“个人”分区"
+  },
+  {
+    "en": "Expand Personal section",
+    "zh-CN": "展开“个人”分区"
+  },
+  {
+    "en": "New thread in Personal",
+    "zh-CN": "在“个人”分区中新建对话"
+  },
+  {
+    "en": "Personal actions",
+    "zh-CN": "“个人”分区操作"
+  },
+  {
+    "en": "Project: Personal",
+    "zh-CN": "项目：个人"
+  },
+  {
+    "en": "Environment: Worktree",
+    "zh-CN": "环境：工作树"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "zh-CN": "环境：个人文件夹"
+  },
+  {
+    "en": "Create a worktree from default",
+    "zh-CN": "从默认分支创建工作树"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "zh-CN": "就绪时引导（Enter）"
+  },
+  {
+    "en": "needs attention",
+    "zh-CN": "需要关注"
+  },
+  {
+    "en": "finished",
+    "zh-CN": "已完成"
+  },
+  {
+    "en": "failed",
+    "zh-CN": "失败"
+  },
+  {
+    "en": "was interrupted",
+    "zh-CN": "已中断"
+  },
+  {
+    "en": "unassigned",
+    "zh-CN": "已取消分配"
+  },
+  {
+    "en": "Home",
+    "zh-CN": "首页"
   }
 ]

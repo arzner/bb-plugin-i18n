@@ -989,9 +989,12 @@
 | Collapse finished turns | Abgeschlossene Runden einklappen | SettingsView (text) | `src/bb-0.50-20.json` |
 | Collapse machine status | Rechnerstatus einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
+| Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
+| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 | Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
+| Collapse Threads section | Abschnitt „Threads“ einklappen |  | `core.json` |
 | Collapse to-do list | To-do-Liste einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapsed thread list | Eingeklappte Thread-Liste |  | `src/bb-0.50-07.json` |
 | collapsing a tool call, resizing, restoring a thread, or an idle scroll no longer leaves you just above the latest message with the jump-to-bottom button showing. | Einklappen eines Tool-Aufrufs, Größenänderung, Wiederherstellen eines Threads oder Scrollen im Leerlauf lassen dich nicht mehr knapp über der neuesten Nachricht mit sichtbarer Schaltfläche „Nach unten“ stehen. |  | `src/bb-0.50-07.json` |
@@ -1003,8 +1006,5 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
-| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -46,5 +46,105 @@
   {
     "en": "Exploring",
     "es": "Explorando"
+  },
+  {
+    "en": "Collapse Threads section",
+    "es": "Contraer la sección «Hilos»"
+  },
+  {
+    "en": "Expand Threads section",
+    "es": "Expandir la sección «Hilos»"
+  },
+  {
+    "en": "New thread in Threads",
+    "es": "Nuevo hilo en la sección «Hilos»"
+  },
+  {
+    "en": "Threads actions",
+    "es": "Acciones de la sección «Hilos»"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "es": "Contraer la sección «Fijados»"
+  },
+  {
+    "en": "Expand Pinned section",
+    "es": "Expandir la sección «Fijados»"
+  },
+  {
+    "en": "New thread in Pinned",
+    "es": "Nuevo hilo en la sección «Fijados»"
+  },
+  {
+    "en": "Pinned actions",
+    "es": "Acciones de la sección «Fijados»"
+  },
+  {
+    "en": "Collapse Personal section",
+    "es": "Contraer la sección «Personal»"
+  },
+  {
+    "en": "Expand Personal section",
+    "es": "Expandir la sección «Personal»"
+  },
+  {
+    "en": "New thread in Personal",
+    "es": "Nuevo hilo en la sección «Personal»"
+  },
+  {
+    "en": "Personal actions",
+    "es": "Acciones de la sección «Personal»"
+  },
+  {
+    "en": "Environment: Project checkout",
+    "es": "Entorno: Copia del proyecto"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "es": "Entorno: Carpeta personal"
+  },
+  {
+    "en": "Create a worktree from default",
+    "es": "Crear un worktree desde la rama predeterminada"
+  },
+  {
+    "en": "Steer current run (Enter)",
+    "es": "Guiar la ejecución actual (Intro)"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "es": "Guiar cuando esté listo (Intro)"
+  },
+  {
+    "en": "Queue follow-up (Enter)",
+    "es": "Poner el seguimiento en cola (Intro)"
+  },
+  {
+    "en": "needs attention",
+    "es": "necesita atención"
+  },
+  {
+    "en": "finished",
+    "es": "terminó"
+  },
+  {
+    "en": "failed",
+    "es": "falló"
+  },
+  {
+    "en": "was interrupted",
+    "es": "se interrumpió"
+  },
+  {
+    "en": "assigned to you",
+    "es": "se te asignó"
+  },
+  {
+    "en": "unassigned",
+    "es": "se quitó la asignación"
+  },
+  {
+    "en": "Home",
+    "es": "Inicio"
   }
 ]

@@ -284,6 +284,7 @@
 | Assign parent thread | 상위 스레드 지정 | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 나에게 할당 | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to you | 나에게 할당됨 |  | `core.json` |
 | Assignee | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 어시스턴트 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | 완료된 턴 접기 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | 머신 상태 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 상위 스레드 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | ‘개인’ 섹션 접기 |  | `core.json` |
+| Collapse Pinned section | ‘고정됨’ 섹션 접기 |  | `core.json` |
 | Collapse prompt box | 프롬프트 입력란 접기 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 공급자 사용량 접기 | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | 대기 중인 메시지 접기 | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | ‘스레드’ 섹션 접기 |  | `core.json` |
 | Collapse to-do list | 할 일 목록 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 서버가 --perf-diagnostics로 시작된 동안 CPU 프로필과 자세한 성능 로그를 수집합니다. 끄면 수집이 중지되며 저장된 프로필은 남습니다. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | 번역되지 않은 문자열 수집 |  | `src/bb-0.51-12.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | 스레드용 섹션을 만듭니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Create a task with a title, description, attributes, and attachments. | 제목, 설명, 속성, 첨부 파일이 있는 작업을 만듭니다. | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create a worktree for this thread | 이 스레드용 워크트리 만들기 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | 기본 브랜치에서 워크트리 만들기 |  | `core.json` |
 | Create an isolated Git worktree for your changes. | 변경 사항을 위한 격리된 Git 워크트리를 만듭니다. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | BB 플러그인과 SDK 확장을 만들고 변경합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | BB 스킬을 만들고 개선합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 다음 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 이전 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | 추론 수준 높이기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | 위험 영역 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | 다크 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

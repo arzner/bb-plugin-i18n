@@ -115,6 +115,9 @@ Decided before translating, and binding for every string:
 | warm worktrees (set up ahead of time) | 준비된 워크트리 | |
 | cold storage | 콜드 스토리지 | |
 | thread outline | 스레드 개요 | |
+| section (a group in the sidebar, "Collapse … section") | 섹션 | |
+| Home (the start page, first button of the navigation rail) | 홈 | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | 확인 필요; also 완료됨, 실패함, 중단됨, 나에게 할당됨, 할당 해제됨 | |
 | rail (strip beside the conversation) | 레일 | |
 | directive (Markdown) | 디렉티브 | "instructions" is 지침 |
 | instructions | 지침 | "Custom instructions" → 사용자 지정 지침 |
@@ -372,6 +375,9 @@ format is described in the README ("Templates with numbers and names").
    after a colon, or inside parentheses, never before a variable particle
    ("자동: 브라우저 언어는 Deutsch입니다." takes 입니다, which attaches to
    any noun).
+7. **A name in a sidebar hint**: a name of the user's data goes in “”:
+   “{name}” 섹션 접기, “{name}” 스레드 접기; bb's own groups, menu names, go in ‘’ as
+   the sidebar shows them: ‘스레드’ 섹션 접기.
 
 ## Sentences split into pieces (rows.json)
 

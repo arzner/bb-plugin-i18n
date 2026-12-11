@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | Завантаження журналу змін… | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading the connections… | Завантаження підключень… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | Завантаження типових параметрів виконання проєкту... | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading the registry… | Завантаження реєстру… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
+| Loading the tools… | Завантаження інструментів… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | Завантаження треду | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading thread info | Завантаження відомостей про тред | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading threads | Завантаження тредів | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
+| Loading threads… | Завантаження тредів… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
+| Loading turn details... | Завантаження подробиць ходу... | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading usage… | Завантаження використання… |  | `src/bb-0.51-09.json` |
+| Loading vaults… | Завантаження сховищ… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Loading worktrees... | Завантаження робочих дерев... | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | Завантаження... | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | Завантаження… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | Локально | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | Локальні й віддалені гілки для порівняння із середовищем. | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -206,6 +220,7 @@
 | Navigation rail, reusable prompts, and notification controls | Смуга навігації, повторно використовувані промпти й керування сповіщеннями | SettingsView (headline) | `src/bb-0.51-04.json` |
 | Needs a key | Потрібен ключ | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | Потребує уваги | ToolsView (label) | `src/bb-0.51-04.json` |
+| needs attention | потребує уваги |  | `core.json` |
 | Needs configuration | Потребує налаштування | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-04.json` |
 | Needs input | Потрібне введення | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | Лише запити введення | plugin push-notifications (input-only) | `src/bb-0.51-09.json` |
@@ -244,7 +259,10 @@
 | New task | Нове завдання | plugin tasks (aria-label, text, title) | `src/bb-0.51-09.json` |
 | New thread | Новий тред | app-command-metadata, index, plugin plugin-api-docs +4 (text, label, submitLabel) | `src/bb-0.51-04.json` |
 | New thread in environment | Новий тред у середовищі | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| New thread in Personal | Новий тред у розділі «Особисте» |  | `core.json` |
+| New thread in Pinned | Новий тред у розділі «Закріплені» |  | `core.json` |
 | New thread in this environment | Новий тред у цьому середовищі | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| New thread in Threads | Новий тред у розділі «Треди» |  | `core.json` |
 | New window | Нове вікно | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Нове робоче дерево | plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest first | Спершу нові | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -638,6 +656,7 @@
 | Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
 | Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | Особисте | plugin docs (placeholder) | `src/bb-0.51-09.json` |
+| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
 | Personal folder | Особиста тека | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
@@ -655,6 +674,7 @@
 | Pin thread context | Закріпити контекст треду | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | Рожевий | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
 | Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -771,6 +791,7 @@
 | Project path must point to a project directory, not the filesystem root. | Шлях до проєкту має вказувати на каталог проєкту, а не на корінь файлової системи. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | Налаштування проєкту | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | Кількість робочих дерев проєктів на цій машині | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Personal | Проєкт: Особисте |  | `core.json` |
 | Projects | Проєкти | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | Проєкти групують завдання під спільним префіксом ключа. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | Дії з промптом | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -824,6 +845,7 @@
 | Queue a message for when the host reconnects | Поставити повідомлення в чергу до повторного під’єднання хоста | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue a message to run after the stop | Поставити повідомлення в чергу на запуск після зупинки | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue behind a running turn, or steer it into the running turn | Стати в чергу за поточним ходом або скерувати його в поточний хід | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | Уточнення в чергу (Enter) |  | `core.json` |
 | Queue for after the stop | У чергу після зупинки | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for after the stop (Enter) | У чергу після зупинки (Enter) | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for when the host is back | У чергу до повернення хоста | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -985,27 +1007,5 @@
 | Renders app-wide floating interface content. | Відображає плаваючий інтерфейс поверх усього застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | Відображає вміст від плагіна в повідомленнях треду. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | Відображає ці блоки коду в повідомленнях асистента. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | Знову відкрити закриту вкладку панелі | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reopen issue | Знову відкрити задачу | plugin github (text) | `src/bb-0.51-10.json` |
-| Reopen the most recently closed secondary panel tab. | Знову відкрити нещодавно закриту вкладку додаткової панелі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Replace | Замінити | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Replace binding | Замінити прив’язку | SettingsView (text) | `src/bb-0.51-05.json` |
-| Replace the saved file with your edits | Замінити збережений файл твоїми правками | plugin monaco-editor (title) | `src/bb-0.51-10.json` |
-| Replace this chat | Замінити цей чат | index (label) | `src/bb-0.51-05.json` |
-| Replaces how diffs are displayed everywhere in the app. | Замінює відображення дифів у всьому застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces how source code is displayed everywhere in the app. | Замінює відображення вихідного коду в усьому застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the global value; remove it to inherit again. | Замінює глобальне значення; прибери його, щоб знову успадковувати. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Replaces the thread outline beside the conversation. | Замінює зміст треду поруч із розмовою. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the thread title in the thread header. | Замінює назву треду в його заголовку. | ToolsView (text) | `src/bb-0.51-05.json` |
-| reply drafted | чернетку відповіді готово | ToolsView (text) | `src/bb-0.51-07.json` |
-| Reply in side chat | Відповісти в бічному чаті | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | Відповідай на повідомлення в прихованих форках бічного чату, що відображаються в панелі треду. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
-| Reply to several selected threads at once from the sidebar. | Відповідай одразу в кілька вибраних тредів із бічної панелі. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
-| Reply to several threads | Відповідь у кілька тредів | SettingsView (label) | `src/bb-0.52-01.json` |
-| Reply to threads | Відповісти в треди | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
-| Replying to | Відповідь на | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Report a bug | Повідомити про помилку | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
-| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | Репозиторії, у яких може працювати bb. Перетягуй, щоб змінити порядок проєктів на бічній панелі. |  | `src/bb-0.51-05.json` |
-| Repository | Репозиторій | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

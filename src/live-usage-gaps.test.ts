@@ -1,0 +1,179 @@
+// @vitest-environment jsdom
+/**
+ * Labels found by collecting untranslated strings on a live bb (#131):
+ * sidebar sections, thread rows, status labels and hints. Every language of
+ * the registry translates each family, keeps the names in it as bb wrote
+ * them, and names bb's own groups as its dictionary names them on screen.
+ */
+import { afterEach, describe, expect, it } from "vitest";
+
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { translateValue } from "./translate.js";
+import { Translator } from "./translator.js";
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
+
+/** Labels bb builds from a name, and the names in them. */
+const TEMPLATED: readonly (readonly [string, readonly string[]])[] = [
+  ["Collapse Acme Clients section", ["Acme Clients"]],
+  ["Expand Acme Clients section", ["Acme Clients"]],
+  ["New thread in Acme Clients section", ["Acme Clients"]],
+  ["Acme Clients section actions", ["Acme Clients"]],
+  ["Collapse Fix the login bug threads", ["Fix the login bug"]],
+  ["Expand Fix the login bug threads", ["Fix the login bug"]],
+  ["Project: bb-plugin-i18n", ["bb-plugin-i18n"]],
+  ["Environment: studio-mac", ["studio-mac"]],
+  ["Environment: Modal Sandbox", ["Modal Sandbox"]],
+  ["Nothing to update on studio-mac.", ["studio-mac"]],
+  ["Nothing to update on all 3 machines.", ["3"]],
+  ["Usage machine: studio-mac", ["studio-mac"]],
+  ["Codex usage for all accounts", ["Codex"]],
+  ["Claude Code usage for all accounts", ["Claude Code"]],
+  ["Create a worktree from feat/live-usage-gaps", ["feat/live-usage-gaps"]],
+  ["Ran Bash", ["Bash"]],
+  ["Ran mcp__bb-bridge__bb_workflow_run", ["mcp__bb-bridge__bb_workflow_run"]],
+  ["Steer current run (Enter), Ctrl + Enter to queue", ["Ctrl + Enter"]],
+  ["Steer current run (Enter), ⌘ Enter to queue", ["⌘ Enter"]],
+  ["Steer when ready (Enter), Ctrl + Enter to queue", ["Ctrl + Enter"]],
+  ["Queue follow-up (Enter), Ctrl + Enter to steer", ["Ctrl + Enter"]],
+];
+
+/** bb's own groups in the sidebar, by the label the dictionary shows for them. */
+const BUILT_IN_GROUPS = ["Threads", "Pinned", "Personal"] as const;
+
+/** Whole labels: no name in them. */
+const EXACT = [
+  "Create a worktree from default",
+  "Steer current run (Enter)",
+  "Steer when ready (Enter)",
+  "Queue follow-up (Enter)",
+  "needs attention",
+  "finished",
+  "failed",
+  "was interrupted",
+  "assigned to you",
+  "unassigned",
+  "Home",
+] as const;
+
+describe.each(REGISTRY)("labels from live usage (#131) in %s", (locale) => {
+  const dictionary = dictionaryFor(locale);
+  const templates = patternsFor(locale);
+  const translated = (english: string) => translateValue(dictionary, english, templates);
+  /** The group's label as the sidebar shows it in this language. */
+  const shown = (english: string) => translated(english) ?? english;
+
+  it.each(TEMPLATED)("translates %j and keeps its names", (english, names) => {
+    const output = translated(english);
+    expect(output).not.toBeNull();
+    expect(output).not.toBe(english);
+    for (const name of names) expect(output).toContain(name);
+  });
+
+  it.each(BUILT_IN_GROUPS)("names bb's group %j in its labels as the sidebar shows it", (group) => {
+    for (const english of [`Collapse ${group} section`, `Expand ${group} section`, `New thread in ${group}`, `${group} actions`]) {
+      const output = translated(english);
+      expect(output, english).not.toBeNull();
+      expect(output, english).toContain(shown(group));
+    }
+  });
+
+  it("names a built-in environment as the thread's header shows it", () => {
+    for (const environment of ["Worktree", "Project checkout", "Personal folder"]) {
+      const output = translated(`Environment: ${environment}`);
+      expect(output, environment).not.toBeNull();
+      expect(output, environment).toContain(shown(environment));
+    }
+    expect(translated("Project: Personal")).toContain(shown("Personal"));
+  });
+
+  it.each(EXACT)("translates %j", (english) => {
+    const output = translated(english);
+    expect(output).not.toBeNull();
+    expect(output).not.toBe(english);
+  });
+});
+
+/**
+ * The header of a group in the sidebar, in the shape bb 0.52's thread-list
+ * renders it: a section (`section`, with its id), a project, or one of bb's
+ * own groups (no id), with a thread row inside.
+ */
+function groupHeader(kind: "section" | "project" | "builtin", name: string, id: string, threadTitle = "Today") {
+  const labels =
+    kind === "section"
+      ? [`Collapse ${name} section`, `New thread in ${name} section`, `${name} section actions`]
+      : [`Collapse ${name} section`, `New thread in ${name}`, `${name} actions`];
+  const header =
+    `<div data-sidebar-sticky-group="" data-sidebar-rename-row=""${kind === "section" ? ` data-sidebar-section-id="${id}"` : ""}>` +
+    `<div data-sidebar="group-label"><span><span title="${name}">${name}</span>` +
+    `<button type="button" id="${id}-toggle" data-sidebar-rename-anchor="" aria-label="${labels[0]}"></button></span>` +
+    `<span data-sidebar-trailing-controls=""><button type="button" id="${id}-new" aria-label="${labels[1]}"></button>` +
+    `<button type="button" id="${id}-menu" data-sidebar-rename-anchor="" aria-label="${labels[2]}"></button></span></div>` +
+    `<div class="mt-1"><div data-sidebar-rename-row="">` +
+    `<a href="/threads/t1" data-sidebar-thread-id="t1" aria-label="Open ${threadTitle}"></a>` +
+    `<span class="bb-thread-title" title="${threadTitle}"><span>${threadTitle}</span></span>` +
+    `<button type="button" id="${id}-archive" aria-label="Archive"></button></div></div></div>`;
+  return kind === "project"
+    ? `<div data-sidebar-project-id="${id}">${header}</div>`
+    : header;
+}
+
+describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", (locale) => {
+  const dictionary = dictionaryFor(locale);
+  const templates = patternsFor(locale);
+  const exact = (english: string) => translateValue(dictionary, english, null);
+  const byTemplate = (english: string) => templates.translate(english);
+  const label = (id: string) => document.getElementById(id)!.getAttribute("aria-label");
+
+  function start(markup: string) {
+    document.body.innerHTML = markup;
+    translator = new Translator({
+      dictionary,
+      templates,
+      context: contextFor(locale),
+      rows: rowsFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+  }
+
+  it("translates bb's own group by its entry, even with a thread titled like it inside", () => {
+    start(groupHeader("builtin", "Threads", "builtin", "Threads"));
+    expect(label("builtin-toggle")).toBe(exact("Collapse Threads section"));
+    expect(label("builtin-new")).toBe(exact("New thread in Threads"));
+    expect(label("builtin-menu")).toBe(exact("Threads actions"));
+    expect(label("builtin-archive")).toBe(exact("Archive"));
+  });
+
+  it("keeps a section named like bb's group in its labels, through the templates", () => {
+    start(groupHeader("section", "Threads", "sec_1"));
+    expect(label("sec_1-toggle")).toBe(byTemplate("Collapse Threads section"));
+    expect(label("sec_1-toggle")).toContain("Threads");
+    expect(label("sec_1-new")).toBe(byTemplate("New thread in Threads section"));
+    expect(label("sec_1-menu")).toBe(byTemplate("Threads section actions"));
+    expect(label("sec_1-archive")).toBe(exact("Archive"));
+  });
+
+  it("keeps a project named like bb's group in its labels, and leaves what no template covers", () => {
+    start(groupHeader("project", "Pinned", "proj_3mctpjujc7"));
+    expect(label("proj_3mctpjujc7-toggle")).toBe(byTemplate("Collapse Pinned section"));
+    expect(label("proj_3mctpjujc7-toggle")).toContain("Pinned");
+    // "New thread in <project>" and "<project> actions" have no template:
+    // English, rather than bb's group in place of the project's name.
+    expect(label("proj_3mctpjujc7-new")).toBe("New thread in Pinned");
+    expect(label("proj_3mctpjujc7-menu")).toBe("Pinned actions");
+  });
+
+  it("translates the Personal project, which bb names itself, by its entries", () => {
+    start(groupHeader("project", "Personal", "proj_personal"));
+    expect(label("proj_personal-toggle")).toBe(exact("Collapse Personal section"));
+    expect(label("proj_personal-menu")).toBe(exact("Personal actions"));
+  });
+});

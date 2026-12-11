@@ -89,6 +89,9 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | warm worktrees (set up ahead of time) | 準備済みワークツリー | the badge "3 warm" → 3件準備済み |
 | cold storage (archived threads moved to files) | コールドストレージ | |
 | thread outline | スレッドのアウトライン | |
+| section (a group in the sidebar, "Collapse … section") | セクション | |
+| Home (the start page, first button of the navigation rail) | ホーム | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | 対応が必要; also 完了, 失敗, 中断されました, あなたに割り当て, 割り当て解除 | |
 | rail (strip beside the conversation) | レール | |
 | directive (Markdown) | ディレクティブ | "instructions" is 指示 |
 | instructions | 指示 | "Custom instructions" → カスタム指示 |
@@ -316,6 +319,9 @@ format is described in the README ("Templates with numbers and names").
    "5m ago" → "5分前", "2w ago" → "2週間前".
 4. **`{name}` is someone's data** (a machine, a version): build the phrase
    around it with a space against Latin text ("{name} 上").
+5. **A name in a sidebar hint** goes in 「」: 「{name}」セクションを折りたたむ,
+   「{name}」のスレッドを折りたたむ. bb's own groups are named as the sidebar shows them:
+   「スレッド」セクションを折りたたむ.
 
 ## Sentences split into pieces (rows.json)
 

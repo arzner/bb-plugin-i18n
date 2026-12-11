@@ -284,6 +284,7 @@
 | Assign parent thread | Definir conversa mãe | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | Atribuir a mim | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to you | foi atribuída a você |  | `core.json` |
 | Assignee | Responsável | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Responsáveis | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Assistente | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -699,9 +700,12 @@
 | Collapse finished turns | Recolher turnos concluídos | SettingsView (text) | `src/bb-0.51-01.json` |
 | Collapse machine status | Recolher status da máquina | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | Recolher conversa mãe | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
+| Collapse Personal section | Recolher a seção “Pessoal” |  | `core.json` |
+| Collapse Pinned section | Recolher a seção “Fixada” |  | `core.json` |
 | Collapse prompt box | Recolher caixa de prompt | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | Recolher uso de provedores | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | Recolher mensagens na fila | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse Threads section | Recolher a seção “Conversas” |  | `core.json` |
 | Collapse to-do list | Recolher lista de tarefas | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Coletar perfis de CPU e logs de desempenho detalhados enquanto o servidor foi iniciado com --perf-diagnostics. Desativar isto interrompe a coleta; os perfis salvos permanecem. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Collect untranslated strings | Coletar strings não traduzidas |  | `src/bb-0.51-12.json` |
@@ -950,6 +954,7 @@
 | Create a section for threads. | Crie uma seção para conversas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Create a task with a title, description, attributes, and attachments. | Crie uma tarefa com título, descrição, atributos e anexos. | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Create a worktree for this thread | Criar um worktree para esta conversa | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | Criar um worktree a partir da branch padrão |  | `core.json` |
 | Create an isolated Git worktree for your changes. | Criar um worktree Git isolado para as suas alterações. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | Criar e alterar plugins do BB e extensões do SDK. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | Criar e melhorar habilidades do BB. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -1001,10 +1006,5 @@
 | Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Próximo modelo | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Provedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider forward | Próximo provedor | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort backward | Esforço de raciocínio anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle reasoning effort forward | Próximo esforço de raciocínio | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Danger zone | Zona de perigo | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
-| Dark | Escuro | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

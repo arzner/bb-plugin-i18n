@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4297 |
+| translated | 4324 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 75 |
+| templates | 90 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading terminal |
+| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
+| [4](strings-04.md) | Reopen closed panel tab | Tool arguments |
+| [5](strings-05.md) | Tool name, such as linear\_\_create\_issue | → rendering first cut |
 
 ## Templates
 
@@ -95,8 +95,8 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | 실행 중이 아닌 플러그인 `{n}`개 |
 | `{n}` thread running<br>`{n}` threads running | 스레드 `{n}`개 실행 중 |
 | Updates when all threads are idle (`{n}` running) | 모든 스레드가 대기 중이면 업데이트(`{n}`개 실행 중) |
-| Expand `{name}` threads | `{name}` 스레드 펼치기 |
-| Collapse `{name}` threads | `{name}` 스레드 접기 |
+| Expand `{name}` threads | “`{name}`” 스레드 펼치기 |
+| Collapse `{name}` threads | “`{name}`” 스레드 접기 |
 | Archive `{n}` threads? | 스레드 `{n}`개를 보관하시겠습니까? |
 | Delete `{n}` threads? | 스레드 `{n}`개를 삭제하시겠습니까? |
 | Delete `{n}` thread<br>Delete `{n}` threads | 스레드 `{n}`개 삭제 |
@@ -156,6 +156,21 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Connections in `{name}` | `{name}`의 연결 |
 | Who can use `{name}` | `{name}` 사용 가능한 대상 |
 | Signed in · until `{name}` | 로그인됨 · `{name}`까지 |
+| Collapse `{name}` section | “`{name}`” 섹션 접기 |
+| Expand `{name}` section | “`{name}`” 섹션 펼치기 |
+| New thread in `{name}` section | “`{name}`” 섹션에 새 스레드 |
+| `{name}` section actions | “`{name}`” 섹션 작업 |
+| Project: `{name}` | 프로젝트: `{name}` |
+| Environment: `{name}` | 환경: `{name}` |
+| Nothing to update on `{name}`. | `{name}`에는 업데이트할 항목이 없습니다. |
+| Nothing to update on all `{n}` machines. | 머신 `{n}`대 모두 업데이트할 항목이 없습니다. |
+| Usage machine: `{name}` | 사용량 머신: `{name}` |
+| `{name}` usage for all accounts | `{name}` 모든 계정 사용량 |
+| Create a worktree from `{name}` | `{name}`에서 워크트리 만들기 |
+| Ran `{name}` | `{name}` 실행함 |
+| Steer current run (Enter), `{name}` to queue | 실행 중인 턴에 끼어들기(Enter), 대기열에 추가는 `{name}` |
+| Steer when ready (Enter), `{name}` to queue | 준비되면 끼어들기(Enter), 대기열에 추가는 `{name}` |
+| Queue follow-up (Enter), `{name}` to steer | 후속 메시지 대기열에 추가(Enter), 끼어들기는 `{name}` |
 
 ## Context-dependent translations
 

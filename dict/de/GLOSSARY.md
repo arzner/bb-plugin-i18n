@@ -69,6 +69,9 @@ interface.
 | warm worktrees | vorbereitete Worktrees | „warme Worktrees“ is not German; the badge „3 warm“ is „3 bereit“ |
 | cold storage | Kaltspeicher | archived threads moved out of the database into files |
 | thread outline | Thread-Gliederung | |
+| section (a group in the sidebar, "Collapse … section") | Abschnitt | |
+| Home (the start page, first button of the navigation rail) | Startseite | |
+| needs attention (a child thread's status after its title, coordinator's timeline) | braucht Aufmerksamkeit; also „fertig“, „fehlgeschlagen“, „unterbrochen“, „dir zugewiesen“, „Zuweisung aufgehoben“ | |
 | rail (strip beside the conversation) | Leiste | |
 | directive (Markdown) | Direktive | |
 | tailnet | Tailnet | |
@@ -227,6 +230,9 @@ format is described in the README ("Templates with numbers and names").
 3. **Percent with a space,** as DIN 5008 asks: „zu {n} % belegt“.
 4. **`{name}` is someone's data** (a machine, a version): never inflect it,
    build the phrase around it („Auf {name}“, „bb auf {name} aktualisiert“).
+5. **A name in a sidebar hint** goes in German quotes: „Abschnitt „{name}“
+   einklappen“, „Threads von „{name}“ einklappen“. bb's own groups are named
+   as the sidebar shows them: „Abschnitt „Angeheftet“ einklappen“.
 
 ## Sentences split into pieces (rows.json)
 

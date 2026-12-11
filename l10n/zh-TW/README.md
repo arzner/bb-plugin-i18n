@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4297 |
+| translated | 4324 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 75 |
+| templates | 90 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Dark |
-| [2](strings-02.md) | Dark, high-contrast purple and pink | Loading... |
-| [3](strings-03.md) | Loading… | Repository |
-| [4](strings-04.md) | Request failed | Trending agent skills from |
-| [5](strings-05.md) | Triage user reports into fixes without l… | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle provider backward |
+| [2](strings-02.md) | Cycle provider forward | Loading terminal |
+| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
+| [4](strings-04.md) | Reopen closed panel tab | Tool arguments |
+| [5](strings-05.md) | Tool name, such as linear\_\_create\_issue | → rendering first cut |
 
 ## Templates
 
@@ -95,8 +95,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` plugins aren’t running<br>`{n}` plugins are not running | `{n}` 個外掛未執行 |
 | `{n}` thread running<br>`{n}` threads running | `{n}` 個對話執行中 |
 | Updates when all threads are idle (`{n}` running) | 所有對話閒置時更新（`{n}` 個執行中） |
-| Expand `{name}` threads | 展開 `{name}` 對話 |
-| Collapse `{name}` threads | 收合 `{name}` 對話 |
+| Expand `{name}` threads | 展開「`{name}`」的對話 |
+| Collapse `{name}` threads | 收合「`{name}`」的對話 |
 | Archive `{n}` threads? | 封存 `{n}` 個對話？ |
 | Delete `{n}` threads? | 刪除 `{n}` 個對話？ |
 | Delete `{n}` thread<br>Delete `{n}` threads | 刪除 `{n}` 個對話 |
@@ -156,6 +156,21 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Connections in `{name}` | `{name}` 中的連線 |
 | Who can use `{name}` | 誰可以使用 `{name}` |
 | Signed in · until `{name}` | 已登入 · 有效期至 `{name}` |
+| Collapse `{name}` section | 收合「`{name}`」區段 |
+| Expand `{name}` section | 展開「`{name}`」區段 |
+| New thread in `{name}` section | 在「`{name}`」區段中建立新對話 |
+| `{name}` section actions | 「`{name}`」區段操作 |
+| Project: `{name}` | 專案：`{name}` |
+| Environment: `{name}` | 環境：`{name}` |
+| Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
+| Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |
+| Usage machine: `{name}` | 用量所在機器：`{name}` |
+| `{name}` usage for all accounts | `{name}` 所有帳號的用量 |
+| Create a worktree from `{name}` | 從 `{name}` 建立工作樹 |
+| Ran `{name}` | 已執行 `{name}` |
+| Steer current run (Enter), `{name}` to queue | 引導目前執行（Enter），`{name}` 排入佇列 |
+| Steer when ready (Enter), `{name}` to queue | 就緒時引導（Enter），`{name}` 排入佇列 |
+| Queue follow-up (Enter), `{name}` to steer | 追問排入佇列（Enter），`{name}` 引導 |
 
 ## Context-dependent translations
 

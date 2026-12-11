@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
+| New bb skill | 新建 bb 技能 |  | `src/bb-0.51-14.json` |
+| New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
+| New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| New branch from: | 新分支来源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| New branch prefix | 新分支前缀 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
+| New branches are unavailable right now. | 当前无法新建分支。 |  | `src/bb-0.51-03.json` |
+| New display name | 新的显示名称 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| NEW divider before final assistant message | 最终助手消息前的“新”分隔线 |  | `src/bb-0.51-03.json` |
+| NEW divider before final assistant message: | 最终助手消息前的“新”分隔线： |  | `src/bb-0.51-03.json` |
+| New experiments | 新实验 |  | `src/bb-0.51-03.json` |
+| New features, improvements, and fixes in every bb release. | 每个 bb 版本中的新功能、改进和修复。 |  | `src/bb-0.51-03.json` |
+| New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 | New folder name | 新文件夹名称 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-12.json` |
 | New folder… | 新建文件夹… | plugin tasks (text) | `src/bb-0.51-11.json` |
 | New issue | 新建 Issue | plugin github (text) | `src/bb-0.51-09.json` |
@@ -29,7 +42,10 @@
 | New thread (Ctrl + Shift + O) | 新对话（Ctrl + Shift + O） |  | `src/bb-0.51-03.json` |
 | New thread (⇧ ⌘ O) | 新对话（⇧ ⌘ O） |  | `src/bb-0.51-03.json` |
 | New thread in environment | 在环境中新建对话 | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| New thread in Personal | 在“个人”分区中新建对话 |  | `core.json` |
+| New thread in Pinned | 在“已置顶”分区中新建对话 |  | `core.json` |
 | New thread in this environment | 在此环境中新建对话 | thread-detail (aria-label, text) | `src/bb-0.51-13.json` |
+| New thread in Threads | 在“对话”分区中新建对话 |  | `core.json` |
 | New thread options | 新对话选项 |  | `src/bb-0.51-03.json` |
 | New thread — open in split | 新对话 — 在分屏中打开 |  | `src/bb-0.51-03.json` |
 | New to this local Cloud? | 初次使用这个本地 Cloud？ |  | `src/bb-0.51-03.json` |
@@ -606,6 +622,7 @@
 | Permission: Network access | 权限：网络访问 |  | `core.json` |
 | Permissions | 权限 | plugin tasks (text, label) | `src/bb-0.51-11.json` |
 | Personal | 个人 | plugin docs (placeholder) | `src/bb-0.51-08.json` |
+| Personal actions | “个人”分区操作 |  | `core.json` |
 | Personal folder | 个人文件夹 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | 个人工作区 |  | `src/bb-0.51-07.json` |
 | Personalize how bb looks and feels. | 个性化 bb 的外观和使用感受。 | index, marketplace (description) | `src/bb-0.51-06.json` |
@@ -640,6 +657,7 @@
 | Pin thread context | 固定对话上下文 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Pink | 粉色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-12.json` |
 | Pinned | 已置顶 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | “已置顶”分区操作 |  | `core.json` |
 | Pinned memory | 置顶的记忆 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived or deleted. | 置顶的对话永远不会被归档或删除。 |  | `src/bb-0.51-03.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已置顶的对话永远不会被归档、移入冷存储或删除。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -807,6 +825,7 @@
 | Project worktree counts on this machine | 这台机器上各项目的工作树数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Project: BB | 项目：BB |  | `src/bb-0.51-03.json` |
 | Project: No project | 项目：无项目 |  | `src/bb-0.51-03.json` |
+| Project: Personal | 项目：个人 |  | `core.json` |
 | Projects | 项目 | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.51-07.json` |
 | Projects group tasks under a shared key prefix. | 项目将任务归入同一个编号前缀下。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Projects settings | 项目设置 |  | `src/bb-0.51-03.json` |
@@ -987,24 +1006,5 @@
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Ready | 就绪 | OnboardingFirstRun, plugin github-pr-status, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
-| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
-| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
-| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
-| Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
-| Recheck | 重新检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
-| Recipients | 收件人 | plugin bulk-reply (aria-label) | `src/bb-0.52-01.json` |
-| Reconnect | 重新连接 | MachineRenameDialog (label) | `src/bb-0.51-07.json` |
-| Reconnect machine | 重新连接机器 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Reconnected | 已重新连接 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Reconnecting to bb… | 正在重新连接 bb… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Reconnecting to this tab | 正在重新连接此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
-| Reconnecting… | 正在重新连接… | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Record shortcut for Archive thread, current shortcut unassigned | 为“归档对话”录制快捷键，当前未分配 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

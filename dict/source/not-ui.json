@@ -537,7 +537,6 @@
  "Headers cannot be blank",
  "Hide whitespace-only changes (git -w)",
  "High reasoning effort",
- "Home",
  "Homebrew",
  "Host holding --script-file; defaults to the thread's environment host, else the server host",
  "Host holding the workspace directory; defaults to the thread environment's host",

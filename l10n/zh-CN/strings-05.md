@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
+| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
+| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
+| Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
+| Recheck | 重新检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
+| Recipients | 收件人 | plugin bulk-reply (aria-label) | `src/bb-0.52-01.json` |
+| Reconnect | 重新连接 | MachineRenameDialog (label) | `src/bb-0.51-07.json` |
+| Reconnect machine | 重新连接机器 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Reconnected | 已重新连接 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Reconnecting to bb… | 正在重新连接 bb… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Reconnecting to this tab | 正在重新连接此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
+| Reconnecting… | 正在重新连接… | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Record shortcut for Archive thread, current shortcut unassigned | 为“归档对话”录制快捷键，当前未分配 |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close focused chat pane, current shortcut Ctrl + Shift + X | 为“关闭当前聊天窗格”录制快捷键，当前为 Ctrl + Shift + X |  | `src/bb-0.51-04.json` |
 | Record shortcut for Close panel tab, current shortcut Ctrl + W | 为“关闭面板标签页”录制快捷键，当前为 Ctrl + W |  | `src/bb-0.51-04.json` |
 | Record shortcut for Cycle model backward, current shortcut Alt + Shift + M | 为“上一个模型”录制快捷键，当前为 Alt + Shift + M |  | `src/bb-0.51-04.json` |
@@ -982,29 +1001,10 @@
 | Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
 | Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
+| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
-| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
-| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
-| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
-| Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Stop. That last message did not land: re-pitch it. | 停。上一条消息没说到点上：重新阐述一下。 |  | `src/bb-0.51-04.json` |
-| Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
-| Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
-| Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
-| Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

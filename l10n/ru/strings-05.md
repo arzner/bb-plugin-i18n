@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
+| Project Sources | Источники проекта |  | `src/batch3.json` |
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Project: BB | Проект: BB |  | `src/wave2-10.json` |
+| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
+| Project: Personal | Проект: Личное |  | `core.json` |
+| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `core.json` |
+| Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Projects settings | Настройки проектов |  | `src/wave6.json` |
+| Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
+| Projects, sections, and nested threads. | Проекты, разделы и вложенные треды. |  | `src/batch4.json` |
+| Promise | *kept in English on purpose* |  | `src/wave2-01.json` |
+| Prompt | Промпт |  | `src/bb-0.50-plugins.json` |
+| Prompt actions | Действия с промптом | plugin composer (aria-label, mobileTitle) | `core.json` |
+| Prompt cache expired | Кеш промпта истёк | thread-detail (label) | `src/bb-0.50.json` |
+| Prompt Library | Библиотека промптов | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-plugins.json` |
+| Prompt mentions | Упоминания в промптах | thread-detail (label) | `src/wave2-06.json` |
+| Prompt mode | Режим промпта |  | `src/wave2-02.json` |
+| Prompt preview | Превью промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Prompt required | Нужен промпт |  | `src/bb-0.50-plugins.json` |
 | Prompt title | Название промпта | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | promptBoxRef.current?.getTextBeforeCursor(), \[promptBoxRef\], ); const transcribeAfterCompletionTransition = useCallback( async (args: Parameters | *same as English* |  | `src/wave2-12.json` |
@@ -987,24 +1006,5 @@
 | Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
 | Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
-| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
-| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
-| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
-| Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
-| Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
-| Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
-| Show the next question without submitting. | Показать следующий вопрос без отправки. | app-command-metadata (text) | `src/wave5.json` |
-| Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
-| Show the reviewer's work | Показать работу ревьюера |  | `core.json` |
-| Show thread info panel | Показать панель информации о треде |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

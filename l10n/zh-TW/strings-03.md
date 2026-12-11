@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | 正在載入更新記錄… | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading the connections… | 正在載入連線… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | 正在載入專案的執行預設值… | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading the registry… | 正在載入登錄庫… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
+| Loading the tools… | 正在載入工具… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | 正在載入對話 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading thread info | 正在載入對話資訊 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading threads | 正在載入對話 | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.51-04.json` |
+| Loading threads… | 正在載入對話… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
+| Loading turn details... | 正在載入回合詳細資訊… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading usage… | 正在載入用量… |  | `src/bb-0.51-09.json` |
+| Loading vaults… | 正在載入保管庫… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Loading worktrees... | 正在載入工作樹… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Loading... | 正在載入… | plugin tailscale, plugin tasks, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading… | 正在載入… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +12 (text, message, placeholder +1) | `src/bb-0.51-04.json` |
 | Local | 本機 | ToolsView, plugin-frontend (category, text) | `src/bb-0.51-04.json` |
 | Local and remote branches to compare an environment against. | 可與環境進行比較的本機和遠端分支。 | thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -206,6 +220,7 @@
 | Navigation rail, reusable prompts, and notification controls | 導覽側軌、可重複使用的提示詞和通知控制 | SettingsView (headline) | `src/bb-0.51-04.json` |
 | Needs a key | 需要金鑰 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要注意 | ToolsView (label) | `src/bb-0.51-04.json` |
+| needs attention | 需要關注 |  | `core.json` |
 | Needs configuration | 需要設定 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-04.json` |
 | Needs input | 需要輸入 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Needs input only | 僅在需要輸入時 | plugin push-notifications (input-only) | `src/bb-0.51-09.json` |
@@ -244,7 +259,10 @@
 | New task | 新增任務 | plugin tasks (aria-label, text, title) | `src/bb-0.51-09.json` |
 | New thread | 新對話 | app-command-metadata, index, plugin plugin-api-docs +4 (text, label, submitLabel) | `src/bb-0.51-04.json` |
 | New thread in environment | 在環境中建立新對話 | ThreadInfoEntries, index, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| New thread in Personal | 在「個人」區段中建立新對話 |  | `core.json` |
+| New thread in Pinned | 在「已釘選」區段中建立新對話 |  | `core.json` |
 | New thread in this environment | 在此環境中建立新對話 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
+| New thread in Threads | 在「對話」區段中建立新對話 |  | `core.json` |
 | New window | 新增視窗 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 新增工作樹 | plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest first | 最新的在前 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -638,6 +656,7 @@
 | Permission: Network access | 權限：網路存取 |  | `core.json` |
 | Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Personal | 個人 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
+| Personal actions | 「個人」區段操作 |  | `core.json` |
 | Personal folder | 個人資料夾 | marketplace, plugin environment-personal-workspace, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.52-01.json` |
 | Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
@@ -655,6 +674,7 @@
 | Pin thread context | 釘選對話上下文 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | 粉紅色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | 已釘選 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | 「已釘選」區段操作 |  | `core.json` |
 | Pinned memory | 釘選的記憶 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已釘選的對話永遠不會被封存、移入冷儲存或刪除。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 釘選對話、自訂區段、專案、機器和巢狀對話。 | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -771,6 +791,7 @@
 | Project path must point to a project directory, not the filesystem root. | 專案路徑必須指向專案目錄，而不是檔案系統根目錄。 | index (text) | `src/bb-0.51-05.json` |
 | Project settings | 專案設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | 這台機器上各專案的工作樹數量 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Personal | 專案：個人 |  | `core.json` |
 | Projects | 專案 | MachineSettingsView, OnboardingFirstRun, index +6 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | 專案將任務歸入同一個編號前綴下。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | 提示詞操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -824,6 +845,7 @@
 | Queue a message for when the host reconnects | 將訊息排入佇列，待主機重新連線後傳送 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue a message to run after the stop | 將訊息排入佇列，在停止後執行 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue behind a running turn, or steer it into the running turn | 排在執行中的回合之後，或引導進執行中的回合 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | 追問排入佇列（Enter） |  | `core.json` |
 | Queue for after the stop | 排入佇列，停止後執行 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for after the stop (Enter) | 排入佇列，停止後執行（Enter） | thread-detail (text) | `src/bb-0.51-05.json` |
 | Queue for when the host is back | 排入佇列，待主機恢復後執行 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -985,27 +1007,5 @@
 | Renders app-wide floating interface content. | 呈現應用程式層級的浮動介面內容。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | 在對話訊息中呈現外掛提供的內容。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | 在助理訊息中呈現這些圍欄程式碼區塊。 | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | 重新開啟已關閉的面板分頁 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reopen issue | 重新開啟 Issue | plugin github (text) | `src/bb-0.51-10.json` |
-| Reopen the most recently closed secondary panel tab. | 重新開啟最近關閉的次要面板分頁。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Replace | 取代 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Replace binding | 取代繫結 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Replace the saved file with your edits | 用你的編輯取代已儲存的檔案 | plugin monaco-editor (title) | `src/bb-0.51-10.json` |
-| Replace this chat | 取代此對話 | index (label) | `src/bb-0.51-05.json` |
-| Replaces how diffs are displayed everywhere in the app. | 取代應用程式中所有位置的差異顯示方式。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces how source code is displayed everywhere in the app. | 取代應用程式中所有位置的原始碼顯示方式。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the global value; remove it to inherit again. | 取代全域值；移除後將重新繼承。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Replaces the thread outline beside the conversation. | 取代對話旁的對話大綱。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Replaces the thread title in the thread header. | 取代對話標題列中的對話標題。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| reply drafted | 已起草回覆 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Reply in side chat | 在側邊對話中回覆 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | 回覆在對話面板中顯示的隱藏側邊對話分叉中的訊息。 | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
-| Reply to several selected threads at once from the sidebar. | 從側邊欄一次回覆多個選取的對話。 | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
-| Reply to several threads | 回覆多個對話 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Reply to threads | 回覆對話 | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
-| Replying to | 回覆 | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Report a bug | 回報錯誤 | SettingsView, index, thread-detail (label, openLabel, title) | `src/bb-0.51-05.json` |
-| Repositories bb can work in. Drag to change the order projects appear in the sidebar. | bb 可以工作的存放庫。拖曳可變更專案在側邊欄中的順序。 |  | `src/bb-0.51-05.json` |
-| Repository | 存放庫 | plugin github (aria-label, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

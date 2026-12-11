@@ -3,6 +3,35 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.4 (bb 0.52.0)
+
+- Labels found by collecting untranslated strings on a live bb (#131), in
+  all nine languages:
+  - the sidebar's section hints for screen readers: "Collapse <section>
+    section", "Expand …", "New thread in <section> section", "<section>
+    section actions", and the same hints of bb's own groups ("Threads",
+    "Pinned") and of the Personal project, which name the group as the
+    sidebar shows it;
+  - "Collapse <title> threads" and "Expand <title> threads" on a thread
+    with children;
+  - status and hint labels: "Project: <name>", "Environment: <name>" (bb's
+    environments Worktree, Project checkout and Personal folder named as the
+    thread's header shows them), "Nothing to update on <machine>.",
+    "Usage machine: <machine>", "<provider> usage for all accounts",
+    "Create a worktree from <branch>" (and "from default"), "Ran <tool>",
+    the composer's send hints ("Steer current run (Enter), Ctrl + Enter to
+    queue" and the like), "Home" in the navigation rail;
+  - a child thread's status in its coordinator's timeline ("needs
+    attention", "finished", "failed", …).
+- A sidebar hint that holds the name of the row's section, project or
+  thread is translated only through a template, so the name stays as bb
+  wrote it: a section named "Threads" keeps its name in "Collapse Threads
+  section", which bb's own group translates by its entry.
+- pt-BR, ko, zh-TW: "Collapse <title> threads" puts the title in quotes,
+  like the section hints.
+- ru: "Environment: Project checkout" and "Thread details: Project
+  checkout" spell «Чекаут проекта» as the label next to them does.
+
 ## 0.12.3 (bb 0.52.0)
 
 - This plugin's name, "Interface Language", is never translated (#128): no

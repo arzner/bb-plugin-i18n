@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
+| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
+| Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
+| Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
+| Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| User | Пользовательские | thread-detail (text) | `src/wave2-01.json` |
+| User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
+| User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |
+| User decided | Решение пользователя |  | `core.json` |
+| User messages | Сообщения пользователя |  | `src/wave6.json` |
+| using a terminal? | предпочитаешь терминал? |  | `src/wave2-12.json` |
+| Using the parent Account Pooler | Используется родительский Account Pooler |  | `src/bb-0.50-plugins.json` |
+| Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |
+| value === "light" \|\| value === "dark" \|\| value === "system", ); const themePreferenceAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
+| Value copied | Значение скопировано | plugin git, thread-detail (successMessage) | `src/wave2-07.json` |
 | Variable | Переменная |  | `src/pi-gateways.json` |
 | Variable name already exists. | Переменная с таким именем уже существует. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Vault | Хранилище | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
@@ -141,6 +163,7 @@
 | Warm worktrees, multi-folder projects, and new agents | Готовые рабочие деревья, проекты из нескольких папок и новые агенты | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Предупреждать, когда не в сети | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
 | Warnings | Предупреждения | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | прервано |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Мы не читаем и не храним твои промпты, код и разговоры с агентами, а также не обучаемся на них. |  | `src/wave2-11.json` |
 | We do not sell your data. | Мы не продаём твои данные. |  | `src/wave2-11.json` |
 | We do not share it with advertisers. | Мы не передаём их рекламодателям. |  | `src/wave2-11.json` |

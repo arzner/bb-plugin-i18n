@@ -1290,5 +1290,97 @@
   {
     "en": "Permission: Network access",
     "ru": "Разрешение: доступ к сети"
+  },
+  {
+    "en": "Collapse Threads section",
+    "ru": "Свернуть раздел «Треды»"
+  },
+  {
+    "en": "Expand Threads section",
+    "ru": "Развернуть раздел «Треды»"
+  },
+  {
+    "en": "New thread in Threads",
+    "ru": "Новый тред в разделе «Треды»"
+  },
+  {
+    "en": "Threads actions",
+    "ru": "Действия с разделом «Треды»"
+  },
+  {
+    "en": "Collapse Pinned section",
+    "ru": "Свернуть раздел «Закреплённые»"
+  },
+  {
+    "en": "Expand Pinned section",
+    "ru": "Развернуть раздел «Закреплённые»"
+  },
+  {
+    "en": "New thread in Pinned",
+    "ru": "Новый тред в разделе «Закреплённые»"
+  },
+  {
+    "en": "Pinned actions",
+    "ru": "Действия с разделом «Закреплённые»"
+  },
+  {
+    "en": "Collapse Personal section",
+    "ru": "Свернуть раздел «Личное»"
+  },
+  {
+    "en": "Expand Personal section",
+    "ru": "Развернуть раздел «Личное»"
+  },
+  {
+    "en": "New thread in Personal",
+    "ru": "Новый тред в разделе «Личное»"
+  },
+  {
+    "en": "Personal actions",
+    "ru": "Действия с разделом «Личное»"
+  },
+  {
+    "en": "Project: Personal",
+    "ru": "Проект: Личное"
+  },
+  {
+    "en": "Environment: Worktree",
+    "ru": "Окружение: Рабочее дерево"
+  },
+  {
+    "en": "Environment: Personal folder",
+    "ru": "Окружение: Личная папка"
+  },
+  {
+    "en": "Create a worktree from default",
+    "ru": "Создать рабочее дерево из ветки по умолчанию"
+  },
+  {
+    "en": "Steer when ready (Enter)",
+    "ru": "Направить, когда будет готово (Enter)"
+  },
+  {
+    "en": "needs attention",
+    "ru": "требует внимания"
+  },
+  {
+    "en": "finished",
+    "ru": "завершено"
+  },
+  {
+    "en": "failed",
+    "ru": "завершено с ошибкой"
+  },
+  {
+    "en": "was interrupted",
+    "ru": "прервано"
+  },
+  {
+    "en": "unassigned",
+    "ru": "назначение снято"
+  },
+  {
+    "en": "Home",
+    "ru": "Главная"
   }
 ]
