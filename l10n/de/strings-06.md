@@ -411,7 +411,6 @@
 | This only takes a moment. | Das dauert nur einen Moment. | SettingsView (text) | `src/bb-0.50-21.json` |
 | This pane has no right panel. | Dieser Bereich hat keinen rechten Bereich. | workspace-route (text) | `src/bb-0.50-26.json` |
 | This panel view is unavailable. | Diese Bereichsansicht ist nicht verfügbar. | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
-| This permanently deletes the database, settings and plugin data | Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten endgültig gelöscht | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | This phone | Dieses Handy | SettingsSidebar (text) | `src/bb-0.50-19.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Dieses Handy ist nicht mehr bei diesem bb angemeldet. Öffne in der App Einstellungen → Server und wähle „Erneut anmelden“. | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | Dieses Plugin beschreibt sich nicht selbst. | ToolsView (description) | `src/bb-0.50-26.json` |
@@ -1006,5 +1005,6 @@
 | Workspace and navigation | Arbeitsbereich und Navigation |  | `src/bb-0.50-15.json` |
 | Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
 | Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
+| Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

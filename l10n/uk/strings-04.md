@@ -877,7 +877,6 @@
 | This only takes a moment. | Це займе лише мить. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | У цій області немає правої панелі. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | Це подання панелі недоступне. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This permanently deletes the database, settings and plugin data | Це остаточно видалить базу даних, налаштування й дані плагінів | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | This phone | Цей телефон | SettingsSidebar (text) | `src/bb-0.51-06.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Цей телефон більше не авторизований у цьому bb. Відкрий у застосунку Налаштування → Сервери й вибери «Увійти знову». | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | Цей плагін не має опису. | ToolsView (description) | `src/bb-0.51-06.json` |
@@ -1006,5 +1005,6 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account (rate\_limited) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Аргументи інструмента | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | Назва інструмента, наприклад linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

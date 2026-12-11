@@ -877,7 +877,6 @@
 | This only takes a moment. | すぐに完了します。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | このペインには右パネルがありません。 | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | このパネルのビューは利用できません。 | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
-| This permanently deletes the database, settings and plugin data | データベース、設定、プラグインのデータが完全に削除されます | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | This phone | このスマートフォン | SettingsSidebar (text) | `src/bb-0.51-06.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | このスマートフォンはこの bb にサインインしていません。アプリの「設定 → サーバー」を開き、「もう一度サインイン」を選んでください。 | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | このプラグインには説明がありません。 | ToolsView (description) | `src/bb-0.51-06.json` |
@@ -1006,5 +1005,6 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | このネットワークからのサインインの試行が多すぎます。1分待ってから、もう一度お試しください。 | plugin bb-account (rate\_limited) | `src/bb-0.51-09.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 間違ったコードが多すぎます。数分待ってからもう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | ツールの引数 | plugin provider-codex (aria-label) | `src/bb-0.51-09.json` |
+| Tool name, such as linear\_\_create\_issue | ツール名（例：linear\_\_create\_issue） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -1328,10 +1328,6 @@
   "ko": "이 패널 보기를 사용할 수 없습니다."
  },
  {
-  "en": "This permanently deletes the database, settings and plugin data",
-  "ko": "데이터베이스, 설정, 플러그인 데이터가 영구적으로 삭제됩니다"
- },
- {
   "en": "This phone",
   "ko": "이 휴대폰"
  },

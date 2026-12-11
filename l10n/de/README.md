@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5950 |
+| translated | 5949 |
 | kept in English on purpose | 25 |
 | same as English | 130 |
 | not used: sentence fragment | 1 |
@@ -65,8 +65,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to update Viewed. | Multi-machine workflows and bb Connect |
 | [4](strings-04.md) | Multiple server routes and device sign-i… | Ran security\_scan |
 | [5](strings-05.md) | Ran skill | Starred |
-| [6](strings-06.md) | Start | Workspace is being cleaned up. |
-| [7](strings-07.md) | Workspace is not available yet. | 🧠 Extended |
+| [6](strings-06.md) | Start | Workspace is not available yet. |
+| [7](strings-07.md) | Workspace is still starting. | 🧠 Extended |
 
 ## Templates
 

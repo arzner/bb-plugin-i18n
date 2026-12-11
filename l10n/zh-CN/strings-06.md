@@ -356,7 +356,6 @@
 | This only takes a moment. | 只需片刻。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | This pane has no right panel. | 此窗格没有右侧面板。 | workspace-route (text) | `src/bb-0.51-15.json` |
 | This panel view is unavailable. | 此面板视图不可用。 | ThreadSecondaryPanel (text) | `src/bb-0.51-14.json` |
-| This permanently deletes the database, settings and plugin data | 这将永久删除数据库、设置和插件数据 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | This phone | 此手机 | SettingsSidebar (text) | `src/bb-0.51-12.json` |
 | This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | 这部手机已不再登录此 bb。请打开应用的“设置 → 服务器”，然后选择“重新登录”。 | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This plugin does not describe itself. | 此插件没有提供描述。 | ToolsView (description) | `src/bb-0.51-14.json` |
@@ -1006,5 +1005,6 @@
 | You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
 | You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
 | You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
+| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

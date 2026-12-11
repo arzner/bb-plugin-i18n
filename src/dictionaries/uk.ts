@@ -3771,7 +3771,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "Це займе лише мить.",
   "This pane has no right panel.": "У цій області немає правої панелі.",
   "This panel view is unavailable.": "Це подання панелі недоступне.",
-  "This permanently deletes the database, settings and plugin data": "Це остаточно видалить базу даних, налаштування й дані плагінів",
   "This phone": "Цей телефон",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "Цей телефон більше не авторизований у цьому bb. Відкрий у застосунку Налаштування → Сервери й вибери «Увійти знову».",
   "This plugin does not describe itself.": "Цей плагін не має опису.",

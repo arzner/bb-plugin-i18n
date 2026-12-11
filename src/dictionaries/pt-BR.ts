@@ -3729,7 +3729,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "Isto leva só um instante.",
   "This pane has no right panel.": "Este painel não tem painel direito.",
   "This panel view is unavailable.": "Esta visualização de painel está indisponível.",
-  "This permanently deletes the database, settings and plugin data": "Isto exclui permanentemente o banco de dados, os ajustes e os dados dos plugins",
   "This phone": "Este celular",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "Este celular não está mais conectado a este bb. Abra Ajustes → Servidores no app e escolha Entrar de novo.",
   "This plugin does not describe itself.": "Este plugin não se descreve.",
@@ -4384,7 +4383,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "Pôr a continuação na fila (Enter), {name} para guiar" },
 ];
 
-export const context: readonly ContextEntry[] = [];
+export const context: readonly ContextEntry[] = [
+  { en: "New", text: "Novas", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread" },
+];
 
 export const titles: readonly TitleEntry[] = [
   { en: "Settings", text: "Ajustes", path: "/settings/*", note: "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)" },

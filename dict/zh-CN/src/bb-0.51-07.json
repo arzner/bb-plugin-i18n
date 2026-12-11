@@ -564,10 +564,6 @@
   "zh-CN": "此机器"
  },
  {
-  "en": "This permanently deletes the database, settings and plugin data",
-  "zh-CN": "这将永久删除数据库、设置和插件数据"
- },
- {
   "en": "Unavailable while offline",
   "zh-CN": "离线时不可用"
  },

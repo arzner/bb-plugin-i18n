@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4280 |
+| translated | 4279 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -69,8 +69,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cycle provider backward |
 | [2](strings-02.md) | Cycle provider forward | Loading the changelog… |
 | [3](strings-03.md) | Loading the connections… | Reopen issue |
-| [4](strings-04.md) | Reopen the most recently closed secondar… | Tool: |
-| [5](strings-05.md) | Tools | → rendering first cut |
+| [4](strings-04.md) | Reopen the most recently closed secondar… | Tools |
+| [5](strings-05.md) | Top level | → rendering first cut |
 
 ## Templates
 

@@ -41,16 +41,22 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/pt-BR/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
 |---|---|
-| translated | 4274 |
+| translated | 4273 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 92 |
+| context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
 
@@ -63,8 +69,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cycle provider backward |
 | [2](strings-02.md) | Cycle provider forward | Loading the changelog… |
 | [3](strings-03.md) | Loading the connections… | Reopen closed panel tab |
-| [4](strings-04.md) | Reopen issue | Tool name, such as linear\_\_create\_issue |
-| [5](strings-05.md) | Tool: | → rendering first cut |
+| [4](strings-04.md) | Reopen issue | Tool: |
+| [5](strings-05.md) | Tools | → rendering first cut |
 
 ## Templates
 
@@ -169,6 +175,18 @@ examples of the numbers it is used for.
 | Steer current run (Enter), `{name}` to queue | Guiar a execução atual (Enter), `{name}` para pôr na fila |
 | Steer when ready (Enter), `{name}` to queue | Guiar quando pronto (Enter), `{name}` para pôr na fila |
 | Queue follow-up (Enter), `{name}` to steer | Pôr a continuação na fila (Enter), `{name}` para guiar |
+
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/pt-BR/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| New | inside an element with aria-label "New messages" | Novas | the divider above unread messages in a thread |
 
 ## Sentences translated as one unit
 

@@ -492,10 +492,6 @@
   "de": "Status nicht verfügbar"
  },
  {
-  "en": "This permanently deletes the database, settings and plugin data",
-  "de": "Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten endgültig gelöscht"
- },
- {
   "en": "Unavailable while offline",
   "de": "Offline nicht verfügbar"
  },

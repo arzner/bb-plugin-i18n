@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6014 |
+| translated | 6013 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -65,8 +65,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Fewest first | New automation |
 | [4](strings-04.md) | New automation options | Ready |
 | [5](strings-05.md) | Ready routes | Stop and add text |
-| [6](strings-06.md) | Stop and add to draft | You've already claimed an address on thi… |
-| [7](strings-07.md) | Your bb will be reachable again at: | 🧠 Extended |
+| [6](strings-06.md) | Stop and add to draft | Your bb will be reachable again at: |
+| [7](strings-07.md) | Your bb will live at | 🧠 Extended |
 
 ## Templates
 

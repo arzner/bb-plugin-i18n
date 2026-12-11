@@ -4335,11 +4335,6 @@
   "context": "SettingsView · children"
  },
  {
-  "en": "This permanently deletes the database, settings and plugin data",
-  "ru": "Это безвозвратно удалит базу данных, настройки и данные плагинов",
-  "context": "MachineSettingsView · children"
- },
- {
   "en": "This prefix cannot start a valid git branch name.",
   "ru": "С этого префикса не может начинаться допустимое имя git-ветки.",
   "context": "SettingsView · children"

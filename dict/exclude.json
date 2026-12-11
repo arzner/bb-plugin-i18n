@@ -738,5 +738,9 @@
  {
   "en": "· the start of every tool name, as in",
   "why": "Piece of the MCP connection form's short-name hint, between a name and an example tool name."
+ },
+ {
+  "en": "This permanently deletes the database, settings and plugin data",
+  "why": "Start of the server-move warning \"This permanently deletes the database, settings and plugin data <machine> kept when the server moved to <host>. The server on <host> is not affected.\" (#96); the rest is excluded, so translating only this piece gives a half-English destructive confirmation."
  }
 ]

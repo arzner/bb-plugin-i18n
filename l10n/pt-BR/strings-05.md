@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tool: | Ferramenta: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Ferramentas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nível superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista no topo | plugin navigation (title) | `src/bb-0.51-10.json` |

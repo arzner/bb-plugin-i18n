@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Tool name, such as linear\_\_create\_issue | ツール名（例：linear\_\_create\_issue） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | ツール： | thread-detail (text) | `src/bb-0.51-06.json` |
 | Tools | ツール | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 最上位 | plugin tasks (text) | `src/bb-0.51-09.json` |

@@ -3773,7 +3773,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "This only takes a moment.": "すぐに完了します。",
   "This pane has no right panel.": "このペインには右パネルがありません。",
   "This panel view is unavailable.": "このパネルのビューは利用できません。",
-  "This permanently deletes the database, settings and plugin data": "データベース、設定、プラグインのデータが完全に削除されます",
   "This phone": "このスマートフォン",
   "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.": "このスマートフォンはこの bb にサインインしていません。アプリの「設定 → サーバー」を開き、「もう一度サインイン」を選んでください。",
   "This plugin does not describe itself.": "このプラグインには説明がありません。",

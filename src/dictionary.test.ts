@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import EXCLUDED from "../dict/exclude.json";
 import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
 import { compilePatterns } from "./patterns.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
@@ -673,4 +674,59 @@ describe("exploration group headers (#117)", () => {
       expect(counted).toEqual([]);
     });
   }
+});
+
+describe("server-move warning stays English in every language (#96)", () => {
+  // bb assembles the old-copy warning from text nodes around two names:
+  // "This permanently deletes the database, settings and plugin data <machine>
+  // kept when the server moved to <host>. The server on <host> is not
+  // affected." Every piece is in dict/exclude.json, so the warning reads whole
+  // in English instead of starting in the interface language and going on in
+  // English.
+  const pieces = [
+    "This permanently deletes the database, settings and plugin data",
+    "kept when the server moved to",
+    ". The server on",
+    "is not affected.",
+  ];
+
+  it("lists every piece in dict/exclude.json", () => {
+    const excluded = new Set(EXCLUDED.map(({ en }) => normalizeKey(en)));
+    for (const piece of pieces) expect(excluded.has(normalizeKey(piece)), piece).toBe(true);
+  });
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: translates none of the pieces`, () => {
+      const templates = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      for (const piece of pieces) {
+        expect(translateValue(dictionary, piece, templates), piece).toBeNull();
+      }
+    });
+  }
+});
+
+describe("pt-BR unread divider (#99)", () => {
+  // The divider is <div role="separator" aria-label="New messages"><span>New</span>;
+  // its label agrees with «Novas mensagens», while a bare "New" (a new file,
+  // a new plugin) stays «Novo».
+  it("reads «Novas» under the aria-label «Novas mensagens»", () => {
+    const divider = CONTEXT["pt-BR"].filter(
+      (entry) => entry.en === "New" && entry.condition === "ancestorAriaLabel",
+    );
+    expect(divider.map(({ value, text }) => [value, text])).toEqual([["New messages", "Novas"]]);
+    expect(translateValue(DICTIONARIES["pt-BR"], "New messages")).toBe("Novas mensagens");
+  });
+
+  it("keeps «Novo» for a bare \"New\" elsewhere", () => {
+    expect(translateValue(DICTIONARIES["pt-BR"], "New")).toBe("Novo");
+  });
+});
+
+describe("Russian \"Desktop\" (#92)", () => {
+  // bb 0.52.0 shows a bare "Desktop" for the desktop app (Settings → Keyboard
+  // badge and Web/Desktop labels, the Updates card title) and for the machine
+  // type next to Laptop, Server and Cloud: a computer, never the desktop screen.
+  it("reads «ПК», short enough for the keyboard badge", () => {
+    expect(translateValue(DICTIONARIES.ru, "Desktop")).toBe("ПК");
+  });
 });

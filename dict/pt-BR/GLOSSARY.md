@@ -46,6 +46,7 @@ conectar», «Ela se fecha sozinha».
 |---|---|---|
 | thread | conversa | a conversa, as conversas; see Decisions |
 | new thread | nova conversa | the button "New thread" → «Nova conversa» |
+| New (the divider above unread messages in a thread; `context.json`) | Novas | agrees with the aria-label «Novas mensagens»; elsewhere "New" stays «Novo» |
 | child thread / parent thread | conversa filha / conversa mãe | the bare key "Parent" is «Mãe» |
 | conversation | conversa | the same word: in bb a thread is a conversation |
 | side chat | chat lateral | also the plugin name |

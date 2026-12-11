@@ -48,6 +48,7 @@ across the whole interface.
 | toast | уведомление |
 | server move | перенос сервера |
 | desktop app | приложение для ПК |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | ПК |
 | safe mode (plugins) | безопасный режим |
 | parent thread | родительский тред |
 | Parent (bare key in the thread info panel) | Родитель |
