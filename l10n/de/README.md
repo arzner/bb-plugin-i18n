@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 87 |
+| templates | 92 |
 | sentences translated as one unit | 36 |
 | window titles | 34 |
 
@@ -163,6 +163,11 @@ examples of the numbers it is used for.
 | `{name}` usage for all accounts | Nutzung von `{name}` für alle Konten |
 | Create a worktree from `{name}` | Worktree aus `{name}` erstellen |
 | Ran `{name}` | `{name}` ausgeführt |
+| Ran `{n}` command<br>Ran `{n}` commands | **1:** Ausgeführt: `{n}` Befehl<br>**0, 2, 3:** Ausgeführt: `{n}` Befehle |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1:** Ausgeführt: `{n}` Tool<br>**0, 2, 3:** Ausgeführt: `{n}` Tools |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ausgeführt: `{n}` Plugin-Schritt<br>**0, 2, 3:** Ausgeführt: `{n}` Plugin-Schritte |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nichts zu aktualisieren auf den erreichbaren Rechnern (`{n}`). Offline: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Worktree aus `{name}` erstellen, dazu Worktrees von `{name2}` aus ihren Standard-Branches |
 | Steer current run (Enter), `{name}` to queue | Aktuellen Lauf lenken (Enter), `{name}` zum Einreihen |
 | Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |

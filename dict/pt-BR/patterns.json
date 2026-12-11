@@ -84,6 +84,10 @@
   { "en": "{name} usage for all accounts", "pt-BR": "Uso de {name} em todas as contas" },
   { "en": "Create a worktree from {name}", "pt-BR": "Criar um worktree a partir de {name}" },
   { "en": "Ran {name}", "pt-BR": "Executado: {name}" },
+  { "en": "Ran {n} command|Ran {n} commands", "pt-BR": "{n} comando executado|{n} comandos executados" },
+  { "en": "Ran {n} plugin step|Ran {n} plugin steps", "pt-BR": "{n} etapa de plugin executada|{n} etapas de plugin executadas" },
+  { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "pt-BR": "Nada a atualizar nas máquinas online ({n}). Offline: {n2}." },
+  { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "pt-BR": "Criar um worktree a partir de {name}, e worktrees de {name2} a partir das branches padrão deles" },
   { "en": "Steer current run (Enter), {name} to queue", "pt-BR": "Guiar a execução atual (Enter), {name} para pôr na fila" },
   { "en": "Steer when ready (Enter), {name} to queue", "pt-BR": "Guiar quando pronto (Enter), {name} para pôr na fila" },
   { "en": "Queue follow-up (Enter), {name} to steer", "pt-BR": "Pôr a continuação na fila (Enter), {name} para guiar" }

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 90 |
+| templates | 94 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -168,6 +168,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{name}` usage for all accounts | `{name}` 모든 계정 사용량 |
 | Create a worktree from `{name}` | `{name}`에서 워크트리 만들기 |
 | Ran `{name}` | `{name}` 실행함 |
+| Ran `{n}` command<br>Ran `{n}` commands | 명령 `{n}`개 실행함 |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 플러그인 단계 `{n}`개 실행함 |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | 온라인 머신(`{n}`)에는 업데이트할 항목이 없습니다. 오프라인: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | `{name}`에서 워크트리를 만들고, `{name2}`는 각각의 기본 브랜치에서 워크트리 만들기 |
 | Steer current run (Enter), `{name}` to queue | 실행 중인 턴에 끼어들기(Enter), 대기열에 추가는 `{name}` |
 | Steer when ready (Enter), `{name}` to queue | 준비되면 끼어들기(Enter), 대기열에 추가는 `{name}` |
 | Queue follow-up (Enter), `{name}` to steer | 후속 메시지 대기열에 추가(Enter), 끼어들기는 `{name}` |

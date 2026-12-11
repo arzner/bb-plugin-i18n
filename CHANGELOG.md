@@ -18,15 +18,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     environments Worktree, Project checkout and Personal folder named as the
     thread's header shows them), "Nothing to update on <machine>.",
     "Usage machine: <machine>", "<provider> usage for all accounts",
-    "Create a worktree from <branch>" (and "from default"), "Ran <tool>",
+    "Create a worktree from <branch>" (and "from default", and the form
+    with extra folders), "Ran <tool>" (and "Ran 2 commands", "Ran 3
+    tools", "Ran 2 plugin steps"), "Nothing to update on 2 machines. 1
+    offline.",
     the composer's send hints ("Steer current run (Enter), Ctrl + Enter to
     queue" and the like), "Home" in the navigation rail;
   - a child thread's status in its coordinator's timeline ("needs
     attention", "finished", "failed", …).
-- A sidebar hint that holds the name of the row's section, project or
-  thread is translated only through a template, so the name stays as bb
-  wrote it: a section named "Threads" keeps its name in "Collapse Threads
-  section", which bb's own group translates by its entry.
+- A sidebar hint that holds the name of a section or a project is
+  translated only through a template that keeps the name whole, so the name
+  stays as bb wrote it: a section named "Threads" keeps its name in
+  "Collapse Threads section", which bb's own group translates by its entry.
+  The name of a section nested in a project is kept as well.
 - pt-BR, ko, zh-TW: "Collapse <title> threads" puts the title in quotes,
   like the section hints.
 - ru: "Environment: Project checkout" and "Thread details: Project

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 88 |
+| templates | 92 |
 | sentences translated as one unit | 36 |
 | window titles | 36 |
 
@@ -162,6 +162,10 @@ examples of the numbers it is used for.
 | `{name}` usage for all accounts | Uso de `{name}` em todas as contas |
 | Create a worktree from `{name}` | Criar um worktree a partir de `{name}` |
 | Ran `{name}` | Executado: `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | **0, 1:** `{n}` comando executado<br>**1000000, 2, 3, 4:** `{n}` comandos executados |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **0, 1:** `{n}` etapa de plugin executada<br>**1000000, 2, 3, 4:** `{n}` etapas de plugin executadas |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nada a atualizar nas máquinas online (`{n}`). Offline: `{n2}`. |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Criar um worktree a partir de `{name}`, e worktrees de `{name2}` a partir das branches padrão deles |
 | Steer current run (Enter), `{name}` to queue | Guiar a execução atual (Enter), `{name}` para pôr na fila |
 | Steer when ready (Enter), `{name}` to queue | Guiar quando pronto (Enter), `{name}` para pôr na fila |
 | Queue follow-up (Enter), `{name}` to steer | Pôr a continuação na fila (Enter), `{name}` para guiar |

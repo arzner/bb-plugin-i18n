@@ -137,6 +137,16 @@ const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 const SIDEBAR_ROW = "[data-sidebar-rename-row]";
 /** No exact keys: a hint that holds a name is translated by templates only. */
 const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
+/** A thread's row in the sidebar holds its link. */
+const THREAD_LINK = "a[data-sidebar-thread-id]";
+/** Around a section's header: the section's id, also for a nested section. */
+const SECTION_GROUP = "[data-sidebar-section-id]";
+/** Around a project's header (organized by project). */
+const PROJECT_GROUP = "[data-sidebar-project-id]";
+/** bb's own project, named by bb. */
+const PERSONAL_PROJECT = "proj_personal";
+/** The name in a group's header: bb's truncated label span. */
+const GROUP_NAME = "span[title], span.truncate";
 /** Text in these is never seen, so it is no piece of a sentence. */
 const INVISIBLE = "svg,style,script,noscript,template";
 /** Edge whitespace of a text: kept around what a slot writes. */
@@ -611,17 +621,20 @@ export class Translator {
         this.templates,
         this.contextAt(element, element),
       );
-      // An entry for a whole label is bb's wording only where the label
-      // holds no name a person gave: "Collapse Threads section" is bb's own
-      // group, or a section someone named "Threads". Where the row shows
-      // such a name and the hint holds it, only a template translates the
-      // hint, and the name stays as bb wrote it.
-      if (
-        resolution.via !== undefined &&
-        resolution.via !== "template" &&
-        holdsRowName(element, resolution.key)
-      ) {
-        resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+      // In the header of a group a person named (a section, a project), a
+      // hint that holds the name is translated by a template that puts the
+      // name back whole, or not at all: an entry for the whole label is
+      // bb's wording for its own group ("Collapse Threads section"), and a
+      // shorter template would cut the name ("QA section actions" of a
+      // project "QA section").
+      if (resolution.via !== undefined) {
+        const name = personNamedGroup(element);
+        if (name !== null && holdsWord(resolution.key, name)) {
+          if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+          if (resolution.output !== null && !resolution.output.includes(name)) {
+            resolution = { ...resolution, output: null };
+          }
+        }
       }
       const output =
         resolution.output !== null &&
@@ -1366,24 +1379,26 @@ export class Translator {
 }
 
 /**
- * Whether `key`, a hint of `element`, holds as a word a name a person gave
- * that the sidebar row of `element` shows: the name of a section or a
- * project in its header, a thread's title in its row
- * (`USER_CONTENT_SELECTOR`). A row's own names only: a section's header
- * row holds its threads' rows, whose titles are theirs.
+ * The name of the sidebar group whose header holds `element`, when a person
+ * named that group: a section (at any depth) or a project other than
+ * Personal. `null` for bb's own groups ("Threads", "Pinned", Personal), for
+ * a thread's row (its title is in "Open <title>", kept whole, and in
+ * templates only) and outside the sidebar.
  */
-function holdsRowName(element: Element, key: string): boolean {
+function personNamedGroup(element: Element): string | null {
   const row = element.closest(SIDEBAR_ROW);
-  if (row === null) return false;
-  for (const name of row.querySelectorAll(USER_CONTENT_SELECTOR)) {
-    if (name.closest(SIDEBAR_ROW) !== row) continue;
-    const text = normalizeKey(name.textContent || name.getAttribute("title") || "");
-    if (text.length > 0 && holdsWord(key, text)) return true;
-  }
-  return false;
+  if (row === null) return null;
+  const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
+  if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
+  const project = row.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
+  if (row.closest(SECTION_GROUP) === null && (project === undefined || project === PERSONAL_PROJECT)) return null;
+  // The header's name: with its `title` in a top-level header, without one
+  // in a section nested in a project.
+  const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
+  const name = normalizeKey(label?.getAttribute("title") || label?.textContent || "");
+  return name.length > 0 ? name : null;
 }
 
-/** Whether `text` holds `word` between spaces or its ends. */
 function holdsWord(text: string, word: string): boolean {
   for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
     const before = at === 0 || /\s/.test(text[at - 1]!);

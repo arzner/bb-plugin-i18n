@@ -43,6 +43,21 @@ const TEMPLATED: readonly (readonly [string, readonly string[]])[] = [
   ["Queue follow-up (Enter), Ctrl + Enter to steer", ["Ctrl + Enter"]],
 ];
 
+/**
+ * bb's own labels that a `{name}` template above would also match, cutting
+ * them: each has its own template, with the English fragment that must not
+ * be left over.
+ */
+const NOT_NAMES: readonly (readonly [string, string])[] = [
+  ["Ran 2 commands", "commands"],
+  ["Ran 1 command", "command"],
+  ["Ran 3 tools", "tools"],
+  ["Ran 2 plugin steps", "plugin step"],
+  ["Nothing to update on 2 machines. 1 offline.", "machines"],
+  ["Nothing to update on 1 machine. 2 offline.", " offline."],
+  ["Create a worktree from main, and worktrees of api, web from their default branches", "default branches"],
+];
+
 /** bb's own groups in the sidebar, by the label the dictionary shows for them. */
 const BUILT_IN_GROUPS = ["Threads", "Pinned", "Personal"] as const;
 
@@ -73,6 +88,12 @@ describe.each(REGISTRY)("labels from live usage (#131) in %s", (locale) => {
     expect(output).not.toBeNull();
     expect(output).not.toBe(english);
     for (const name of names) expect(output).toContain(name);
+  });
+
+  it.each(NOT_NAMES)("translates %j as a whole, not as a name", (english, fragment) => {
+    const output = translated(english);
+    expect(output).not.toBeNull();
+    expect(output).not.toContain(fragment);
   });
 
   it.each(BUILT_IN_GROUPS)("names bb's group %j in its labels as the sidebar shows it", (group) => {
@@ -169,6 +190,37 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
     // English, rather than bb's group in place of the project's name.
     expect(label("proj_3mctpjujc7-new")).toBe("New thread in Pinned");
     expect(label("proj_3mctpjujc7-menu")).toBe("Pinned actions");
+  });
+
+  it("leaves a hint English where a template would cut the group's name", () => {
+    // "QA section actions" of a project "QA section" also reads as the
+    // actions of a section "QA".
+    start(groupHeader("project", "QA section", "proj_qa"));
+    expect(byTemplate("QA section actions")).not.toBeNull();
+    expect(label("proj_qa-menu")).toBe("QA section actions");
+    expect(label("proj_qa-toggle")).toBe(byTemplate("Collapse QA section section"));
+  });
+
+  it("keeps the name of a section nested in a project, whose header has no title", () => {
+    start(
+      `<div data-sidebar-project-id="proj_n"><div data-sidebar-sticky-group="" data-sidebar-section-id="sec_n">` +
+        `<div data-sidebar-rename-row=""><button type="button" aria-hidden="true" tabindex="-1"></button>` +
+        `<span><span class="min-w-0 truncate" id="nested-name">Threads</span>` +
+        `<button type="button" id="nested-toggle" aria-label="Collapse Threads section"></button></span>` +
+        `<span><button type="button" id="nested-menu" aria-label="Threads section actions"></button></span></div>` +
+        `</div></div>`,
+    );
+    expect(document.getElementById("nested-name")!.textContent).toBe("Threads");
+    expect(label("nested-toggle")).toBe(byTemplate("Collapse Threads section"));
+    expect(label("nested-toggle")).toContain("Threads");
+    expect(label("nested-menu")).toBe(byTemplate("Threads section actions"));
+  });
+
+  it("translates a thread's own buttons whatever its title", () => {
+    // A thread titled "Thread" in a section: "Thread actions" is the same
+    // button in every thread's row.
+    start(groupHeader("section", "Acme", "sec_t", "Thread").replace('aria-label="Archive"', 'aria-label="Thread actions"'));
+    expect(label("sec_t-archive")).toBe(exact("Thread actions"));
   });
 
   it("translates the Personal project, which bb names itself, by its entries", () => {

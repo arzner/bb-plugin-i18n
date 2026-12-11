@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 88 |
+| templates | 93 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -160,6 +160,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{name}` usage for all accounts | `{name}` のすべてのアカウントの使用量 |
 | Create a worktree from `{name}` | `{name}` からワークツリーを作成 |
 | Ran `{name}` | `{name}` を実行しました |
+| Ran `{n}` command<br>Ran `{n}` commands | 実行しました：`{n}`件のコマンド |
+| Ran `{n}` tool<br>Ran `{n}` tools | 実行しました：`{n}`個のツール |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 実行しました：`{n}`件のプラグインステップ |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | オンラインのマシン（`{n}`）に更新はありません。オフライン：`{n2}`。 |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | `{name}` からワークツリーを作成し、`{name2}` はそれぞれのデフォルトブランチからワークツリーを作成 |
 | Steer current run (Enter), `{name}` to queue | 実行中のターンに割り込み（Enter）、`{name}` でキューに追加 |
 | Steer when ready (Enter), `{name}` to queue | 準備ができたら割り込み（Enter）、`{name}` でキューに追加 |
 | Queue follow-up (Enter), `{name}` to steer | フォローアップをキューに追加（Enter）、`{name}` で割り込み |

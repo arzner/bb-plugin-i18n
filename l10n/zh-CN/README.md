@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 90 |
+| templates | 95 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
 
@@ -164,6 +164,11 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{name}` usage for all accounts | `{name}` 所有账号的用量 |
 | Create a worktree from `{name}` | 从 `{name}` 创建工作树 |
 | Ran `{name}` | 已运行 `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | 已运行 `{n}` 条命令 |
+| Ran `{n}` tool<br>Ran `{n}` tools | 已运行 `{n}` 个工具 |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 已运行 `{n}` 个插件步骤 |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | `{n}` 台在线机器上都没有需要更新的内容。离线：`{n2}`。 |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | 从 `{name}` 创建工作树，并从 `{name2}` 各自的默认分支创建工作树 |
 | Steer current run (Enter), `{name}` to queue | 引导当前运行（Enter），`{name}` 排队 |
 | Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |

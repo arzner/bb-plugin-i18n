@@ -212,7 +212,7 @@ the name stays as bb wrote it, in every language:
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
-| a section's name | the section's header in the sidebar | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]` |
+| a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 
@@ -239,11 +239,16 @@ readers: "Collapse Today section", "Today section actions", "Collapse
 bb wrote it. bb's own groups get whole entries ("Collapse Threads section",
 "New thread in Pinned", "Personal actions"), so that they name the group as
 the sidebar shows it, and a section or a project someone named "Threads"
-would get the same hint. So where the row (`[data-sidebar-rename-row]`)
-shows a name of the table above and the hint holds that name as a word, no
-whole entry applies, only a template: the section "Threads" keeps its name
-in «Свернуть раздел «Threads»», bb's group reads «Свернуть раздел
-«Треды»». A hint no template covers stays English there.
+would get the same hint. So in the header of a group a person named (a
+section at any depth, a project other than Personal: bb's markup around the
+header, `[data-sidebar-section-id]` or `[data-sidebar-project-id]`), a hint
+that holds the group's name as a word is translated only by a template that
+puts the name back whole: the section "Threads" keeps its name in
+«Свернуть раздел «Threads»», bb's group reads «Свернуть раздел «Треды»».
+A hint no template covers, or one that a template would cut ("QA section
+actions" of a project "QA section" also reads as the actions of a section
+"QA"), stays English there. A thread's row is not such a header: its own
+buttons ("Thread actions", "Archive") are translated whatever its title.
 
 ### Third-party plugin names
 
@@ -1199,7 +1204,10 @@ section.
   <title>", "Open <title> (unsubmitted draft)") stays English on purpose
   (see [Names you gave](#names-you-gave)). The menu and the new-thread
   button of a project's or a machine's group ("<project> actions", "New
-  thread in <project>") have no template yet and stay English.
+  thread in <project>") have no template yet and stay English. The hover
+  hint of a group's new-thread button opens away from the sidebar, so it
+  cannot tell bb's group from a project someone named "Pinned" or
+  "Threads": there it reads as bb's group.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

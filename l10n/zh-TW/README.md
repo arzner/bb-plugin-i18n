@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 90 |
+| templates | 94 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 36 |
 | window titles | 37 |
@@ -168,6 +168,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{name}` usage for all accounts | `{name}` 所有帳號的用量 |
 | Create a worktree from `{name}` | 從 `{name}` 建立工作樹 |
 | Ran `{name}` | 已執行 `{name}` |
+| Ran `{n}` command<br>Ran `{n}` commands | 已執行 `{n}` 個命令 |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 已執行 `{n}` 個外掛步驟 |
+| Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | `{n}` 台線上機器上都沒有需要更新的項目。離線：`{n2}`。 |
+| Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | 從 `{name}` 建立工作樹，並從 `{name2}` 各自的預設分支建立工作樹 |
 | Steer current run (Enter), `{name}` to queue | 引導目前執行（Enter），`{name}` 排入佇列 |
 | Steer when ready (Enter), `{name}` to queue | 就緒時引導（Enter），`{name}` 排入佇列 |
 | Queue follow-up (Enter), `{name}` to steer | 追問排入佇列（Enter），`{name}` 引導 |

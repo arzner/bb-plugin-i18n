@@ -83,6 +83,11 @@
   { "en": "{name} usage for all accounts", "de": "Nutzung von {name} für alle Konten" },
   { "en": "Create a worktree from {name}", "de": "Worktree aus {name} erstellen" },
   { "en": "Ran {name}", "de": "{name} ausgeführt" },
+  { "en": "Ran {n} command|Ran {n} commands", "de": "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
+  { "en": "Ran {n} tool|Ran {n} tools", "de": "Ausgeführt: {n} Tool|Ausgeführt: {n} Tools" },
+  { "en": "Ran {n} plugin step|Ran {n} plugin steps", "de": "Ausgeführt: {n} Plugin-Schritt|Ausgeführt: {n} Plugin-Schritte" },
+  { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "de": "Nichts zu aktualisieren auf den erreichbaren Rechnern ({n}). Offline: {n2}." },
+  { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "de": "Worktree aus {name} erstellen, dazu Worktrees von {name2} aus ihren Standard-Branches" },
   { "en": "Steer current run (Enter), {name} to queue", "de": "Aktuellen Lauf lenken (Enter), {name} zum Einreihen" },
   { "en": "Steer when ready (Enter), {name} to queue", "de": "Lenken, sobald bereit (Enter), {name} zum Einreihen" },
   { "en": "Queue follow-up (Enter), {name} to steer", "de": "Nachfrage einreihen (Enter), {name} zum Lenken" }
