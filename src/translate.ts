@@ -126,6 +126,18 @@ export const UNCOLLECTED_SELECTOR = [
   // `aria-label` is "Open <name>"; it shows the name with bb's labels.
   'a[href*="/settings/machines/"]',
   'a[href*="/settings/projects/"]',
+  // The whole row, for its menu button "<name> actions".
+  "[data-machine-row]",
+  "[data-project-row]",
+  // A thread found by the search: its project's name, cut into pieces by
+  // the highlight of what was searched (`<mark>`), and its age.
+  "[data-palette-thread-metadata]",
+  // A machine in the machine picker: the option's `aria-label` and its
+  // content are the machine's name; its value is "machine:<id>".
+  '[role="option"][data-value^="machine:"]',
+  "[data-machine-target-content]",
+  // A machine's row on the updates page: its name, and "Update <name>".
+  "[data-updates-machine]",
 ].join(",");
 
 /**

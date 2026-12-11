@@ -18,12 +18,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   list counted the plugin's own „Sprache der Oberfläche: Deutsch“.
 - The window sends only bb's strings and templates, a template once per
   name it was seen with. Besides the names of 0.11.8 it skips the
-  composer's project button, the machine and project rows of the settings,
-  a thread title being dragged, the rows of a branch picker and a name that
-  a label of its sidebar row holds (a nested section's header), so a thread
-  called "Release" is not collected as a label. The server checks every
-  batch and checks every row again when it is read. bb's strings the old
-  filter dropped for a slash or a digit ("Mac/Linux") are collected now.
+  composer's project button, the machine and project rows of the settings
+  with their menu buttons, a machine in the machine picker and on the
+  updates page, a found thread's project in the search (a highlighted
+  "Checkbox" of "Vega Checkbox"), a thread title being dragged, the rows of
+  a branch picker and a name that a label of its sidebar row holds (a
+  nested section's header), so a thread called "Release" is not collected
+  as a label. The server checks every batch and checks every row again
+  when it is read. bb's strings the old filter dropped for a slash or a
+  digit ("Mac/Linux") are collected now.
+- Known limit: a name that is word for word one of bb's strings, shown
+  where bb's markup does not mark it as a name, is counted as that string,
+  and a nested section named "Open …" adds one to `Open {name}`. Nothing
+  but bb's own text reaches the collection that way.
 - What an earlier version collected read names too: on the first load only
   its templates are kept, and a window still on an earlier version adds
   templates only. bb's own strings are collected again as they show up.

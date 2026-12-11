@@ -369,6 +369,36 @@ describe("collection of untranslated strings", () => {
     expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Backspace"]);
   });
 
+  it("never reads a name in the thread search, the machine picker, the updates page or a settings row", async () => {
+    const onMissing = vi.fn();
+    // Names that are word for word one of bb's strings, as bb 0.51 renders
+    // them: a project "Vega Checkbox" found by searching "Checkbox"; machines
+    // "Accent" (picker) and "Apostrophe" (updates page); a project and a
+    // machine called "Command palette" with their menu buttons.
+    html(
+      `<span data-palette-thread-metadata="" title="Vega Checkbox · 2h ago">` +
+        `<svg aria-hidden="true"></svg>Vega <mark>Checkbox</mark> · 2h ago</span>` +
+        `<div role="option" data-value="machine:host_1" aria-label="Accent">` +
+        `<span data-machine-target-content=""><span></span><span>Accent</span></span>` +
+        `<span>this machine</span></div>` +
+        `<div data-updates-machine="host_2"><div><span><span></span><span>` +
+        `<button aria-expanded="false" aria-controls="updates-machine-detail-host_2">Apostrophe</button>` +
+        `</span></span></div><div data-updates-machine-detail="">` +
+        `<button type="button">Update Apostrophe</button></div></div>` +
+        `<div data-project-row=""><a href="/settings/projects/proj_1" aria-label="Open Command palette">` +
+        `<span>Command palette</span></a><div><button aria-label="Command palette actions"></button></div></div>` +
+        `<div data-machine-row=""><a href="/settings/machines/host_3" aria-label="Open Command palette">` +
+        `<span>Command palette</span></a><div><button aria-label="Command palette actions"></button></div></div>` +
+        // bb's own label, outside any of them.
+        `<p><span>Backspace</span></p>`,
+    );
+    const instance = start({ collectMissing: true, onMissing, flushDelayMs: 1 });
+    await vi.waitFor(() => expect(onMissing).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onMissing.mock.calls.flatMap(([batch]) => batch as string[])).toEqual(["Backspace"]);
+    expect(instance.missingStrings()).toEqual([{ text: "Backspace", count: 1 }]);
+  });
+
   it("counts names of different templates apart", async () => {
     const onMissing = vi.fn();
     // "Collapse {n} child threads", and a group called "# child".

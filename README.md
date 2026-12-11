@@ -528,14 +528,16 @@ GitHub issue. The collection keeps only what is bb's (`src/collector.ts`):
 The window sends only what the collection keeps, a template instead of the
 label it saw (once per name, so the server counts each). It never reads the
 names of [Names you gave](#names-you-gave), nor the composer's project
-button, a machine's or project's row in the settings, a thread title being
-dragged or the rows of a branch picker, nor a hint that repeats a name shown
-inside its element, nor a text that a label of its sidebar row holds as a
-name ("Accent" next to "Collapse Accent section"), so a thread called
-"Release" is not counted as a label. The server checks every string again
-before storing it and checks every row again when the settings section,
-"Copy as JSON", the GitHub issue or `bb i18n missing` reads the collection:
-a row no check would keep never leaves the plugin. What a version before
+button, a machine's or project's row in the settings, a machine in the
+machine picker and on the updates page, a found thread's project in the
+search, a thread title being dragged or the rows of a branch picker, nor a
+hint that repeats a name shown inside its element, nor a text that a label
+of its sidebar row holds as a name ("Accent" next to "Collapse Accent
+section"), so a thread called "Release" is not counted as a label. The
+server checks every string again before storing it and checks every row
+again when the settings section, "Copy as JSON", the GitHub issue or
+`bb i18n missing` reads the collection: a row no check would keep never
+leaves the plugin. What a version before
 0.11.10 collected read names too: on the first load the server keeps only
 its templates, and takes only templates from a window still running such
 a version; bb's own strings come back as the window sees them again.
@@ -545,8 +547,10 @@ no longer in it, is not collected unless it fits a known template (the
 snapshot follows bb's releases, `docs/RELEASE.md`);
 a label whose name makes it word for word one of bb's strings (a machine
 called "release notes" in "Open release notes") is collected as that string
-where bb's markup does not say it holds a name. Neither holds anything that
-is not bb's.
+where bb's markup does not say it holds a name, and so counts once more
+than bb showed it; so does `Open {name}` for a nested section whose name
+starts with "Open". Neither holds anything that is not bb's. Places like
+that are added to the list above as they are found (`docs/RELEASE.md`).
 
 Then:
 
