@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stopped | 停止済み | ToolsView (label) | `src/bb-0.51-05.json` |
+| Stopped manually | 手動で停止しました |  | `src/bb-0.52-04.json` |
 | Stopped shell | シェルを停止しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped task | タスクを停止しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped — host daemon restarted | 停止しました — ホストデーモンが再起動しました |  | `src/bb-0.52-04.json` |

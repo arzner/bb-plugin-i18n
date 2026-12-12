@@ -623,6 +623,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Closed": "Fechado",
   "Closed agent": "Agente fechado",
   "Closing agent": "Fechando agente",
+  "Cloud": "Nuvem",
   "Code & Reviews": "Código e revisões",
   "Code block": "Bloco de código",
   "Code expired": "O código expirou",
@@ -1778,6 +1779,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Labeled rows above the thread list": "Linhas com rótulo acima da lista de conversas",
   "Labels": "Etiquetas",
   "Labels, agent presets, and folders.": "Etiquetas, predefinições de agentes e pastas.",
+  "Laptop": "Notebook",
   "Large": "Grande",
   "Large archived files deleted": "Arquivos arquivados grandes excluídos",
   "Large files in archived threads": "Arquivos grandes em conversas arquivadas",
@@ -4467,4 +4469,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__Procurando arquivos __BB_NODE_B__com o padrão “{name}” em {name2}", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__Procurando arquivos __BB_NODE_B__com o padrão “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Nova __BB_NODE_B__branch", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
+  { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__{n} conversa __BB_NODE_B__selecionada|__BB_NODE_A__{n} conversas __BB_NODE_B__selecionadas", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
 ];

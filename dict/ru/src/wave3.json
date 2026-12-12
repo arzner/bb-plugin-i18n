@@ -490,11 +490,6 @@
   "context": "видно в интерфейсе (замер покрытия)"
  },
  {
-  "en": "Stop. That last message did not land: re-pitch it.",
-  "ru": "Стоп. Последнее сообщение не дошло: сформулируй иначе.",
-  "context": "видно в интерфейсе (замер покрытия)"
- },
- {
   "en": "The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it.",
   "ru": "Токены доступа, поддерживающие вход в GitHub, и сессии входа в bb. Запись о сессии включает IP-адрес и user agent браузера, создавшего её.",
   "context": "routes/privacy.tsx"

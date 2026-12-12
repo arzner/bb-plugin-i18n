@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
-| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
@@ -377,8 +375,6 @@
 | Create and improve BB skills. | Создавай и улучшай навыки BB. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | Create and manage the places where threads run. | Создавай места, где выполняются треды, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
 | Create and manage where threads run, locally or in the cloud. | Создавай места, где выполняются треды, локально или в облаке, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
-| Create custom dark palette | Создать свою тёмную палитру |  | `core.json` |
-| Create custom light palette | Создать свою светлую палитру |  | `core.json` |
 | Create folder | Создать папку | RemotePathBrowser, plugin docs (aria-label, text) | `src/batch1.json` |
 | Create issue | Создать задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Create it | Создать его | plugin docs (text) | `src/bb-0.50-plugins.json` |
@@ -706,7 +702,6 @@
 | Drive | Диск | RemotePathBrowser (mobileTitle) | `src/bb-0.50.json` |
 | Drop an environment's cached git reads and refresh every view of them, for example after a commit. | Сбросить кеш git-чтений окружения и обновить все их представления, например после коммита. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
 | Drop in raw clips and let agents assemble a polished first cut. | Загрузи сырые клипы — и агенты соберут отполированный первый монтаж. | thread-detail (hook) | `src/wave2-08.json` |
-| Dubai-PC is offline | Dubai-PC не в сети |  | `src/wave6.json` |
 | Due date | Срок | plugin tasks (aria-label, text, due) | `src/bb-0.50-plugins.json` |
 | Dwite | *same as English* |  | `src/wave2-05.json` |
 | e.g. Sonnet · high | например, Sonnet · high | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
@@ -1007,5 +1002,10 @@
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 | Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
+| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
+| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
+| Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

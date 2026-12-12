@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reopen closed panel tab | Reabrir pestaña cerrada del panel | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reopen issue | Reabrir incidencia | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | Reabre la última pestaña cerrada del panel secundario. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Replace | Reemplazar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Replace binding | Sustituir asignación | SettingsView (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Too many wrong codes. Wait a few minutes, then try again. | Demasiados códigos incorrectos. Espera unos minutos e inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Argumentos de la herramienta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
 | Tool name, such as linear\_\_create\_issue | Nombre de la herramienta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Tool: | Herramienta: | thread-detail (text) | `src/bb-0.51-07.json` |
-| Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

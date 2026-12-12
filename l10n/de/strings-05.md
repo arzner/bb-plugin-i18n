@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
-| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool: | Tool ausgeführt: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Ran web search: | Websuche ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran workflow: | Workflow ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -181,7 +173,6 @@
 | Remove every stored header | Alle gespeicherten Header entfernen | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Ordner entfernen | ProjectDetailSettingsView (label) | `src/bb-0.51.json` |
 | Remove from bb | Aus bb entfernen | ToolsView (text) | `src/bb-0.50-25.json` |
-| Remove image.png | image.png entfernen |  | `src/bb-0.50-12.json` |
 | Remove instance | Instanz entfernen | plugin storage-retention (label) | `src/bb-0.50-33.json` |
 | Remove instances | Instanzen entfernen | plugin storage-retention (action) | `src/bb-0.50-33.json` |
 | Remove machine | Rechner entfernen | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -594,9 +585,6 @@
 | Searched | Gesucht | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
 | Searched bb tools | bb-Tools durchsucht | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
 | Searched files | Dateien durchsucht | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Searched for ^\[+-\] | Gesucht nach ^\[+-\] |  | `src/bb-0.50-13.json` |
-| Searched for src="\["^\]+ | Gesucht nach src="\["^\]+ |  | `src/bb-0.50-13.json` |
-| Searched for test | Gesucht nach test |  | `src/bb-0.50-13.json` |
 | Searched for y | Gesucht nach y |  | `src/bb-0.50-13.json` |
 | Searched MCP tools | MCP-Tools durchsucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | Im Web gesucht | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
@@ -1006,5 +994,17 @@
 | Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
 | Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
 | Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
+| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
+| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
+| Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
+| Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Start again | Neu beginnen | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
+| Start fresh context in this thread | Frischen Kontext in diesem Thread beginnen |  | `src/bb-0.50-13.json` |
+| Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
+| Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

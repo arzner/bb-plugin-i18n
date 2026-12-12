@@ -82,6 +82,8 @@ a few Taiwanese words read better there than Simplified characters or English.
 | pin / unpin | 釘選 / 取消釘選 | as in Windows and Chrome; 置頂 is mainland |
 | server move | 伺服器遷移 | |
 | desktop app | 桌面應用程式 | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | 電腦 | one value for both meanings, pairs with 行動裝置 (Mobile); bare 桌面 reads as the desktop screen |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | 筆電, 雲端 | 筆電 is Taiwan's everyday word for a laptop |
 | app | 應用程式 | |
 | safe mode (plugins) | 安全模式 | |
 | Default (an option) | 預設 | |
@@ -435,6 +437,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 已找到 {name2} 中符合「{name}」的檔案 (done),
    正在尋找符合「{name}」的檔案 (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): 已選取 {n} 個對話,
+   all in the first piece; the second stays empty.
 
 ## Decisions
 

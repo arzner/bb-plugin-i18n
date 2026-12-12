@@ -673,6 +673,7 @@
 | Closed | 已關閉 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Closed agent | 已關閉代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | 正在關閉代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Cloud | 雲端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Code | 程式碼 | plugin-frontend, thread-and-compose (text) | `src/bb-0.51-01.json` |
 | Code \& Reviews | 程式碼與審閱 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Code block | 程式碼區塊 | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1005,6 +1006,5 @@
 | Customize navigation | 自訂導覽 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 下一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider backward | 上一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

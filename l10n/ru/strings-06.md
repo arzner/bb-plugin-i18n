@@ -6,20 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
-| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
-| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
-| Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
-| Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
-| Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
 | Show the next question without submitting. | Показать следующий вопрос без отправки. | app-command-metadata (text) | `src/wave5.json` |
 | Show the previous question on a card with several questions. | Показать предыдущий вопрос на карточке с несколькими вопросами. | app-command-metadata (text) | `src/wave5.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | Показывать над полем ввода статус пул-реквеста, «Отметить готовым» и слияние. | plugin github-pr-status (description) | `src/bb-0.50-plugins.json` |
@@ -249,7 +235,6 @@
 | Stop run | Остановить выполнение | plugin composer (aria-label) | `src/batch2.json` |
 | Stop turn | Остановить ход | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/wave2-04.json` |
 | Stop workflow | Остановить воркфлоу | plugin workflows (text) | `src/bb-0.50-plugins.json` |
-| Stop. That last message did not land: re-pitch it. | Стоп. Последнее сообщение не дошло: сформулируй иначе. |  | `src/wave3.json` |
 | Stopped | Остановлено | ToolsView (label) | `src/batch4.json` |
 | Stopped manually | Остановлен вручную |  | `src/wave2-02.json` |
 | Stopped shell | Оболочка остановлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
@@ -964,7 +949,6 @@
 | Upgrade command copied | Команда обновления скопирована | SettingsView (successMessage) | `src/wave2-11.json` |
 | Uploading | Загрузка | plugin composer (text) | `src/wave5.json` |
 | Uploading attachments... | Загрузка вложений... | plugin-frontend, plugin composer, root-compose (text) | `src/wave2-11.json` |
-| Uploading image.png | Загрузка image.png |  | `src/wave6.json` |
 | Urgent | Срочно | plugin tasks (urgent) | `src/bb-0.50-plugins.json` |
 | Usability | Удобство |  | `src/wave5.json` |
 | Usage | Расход | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
@@ -1006,5 +990,21 @@
 | Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
+| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
+| Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
+| Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
+| Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| User | Пользовательские | plugin skills, thread-detail (text) | `src/wave2-01.json` |
+| User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
+| User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |
+| User decided | Решение пользователя |  | `core.json` |
+| User messages | Сообщения пользователя |  | `src/wave6.json` |
+| using a terminal? | предпочитаешь терминал? |  | `src/wave2-12.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

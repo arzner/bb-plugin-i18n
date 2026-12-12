@@ -97,6 +97,8 @@ conectar», «Ela se fecha sozinha».
 | pin / unpin | fixar / desafixar | |
 | server move | mudança de servidor | |
 | desktop app | app para desktop | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | Desktop | one value for both meanings; awaiting a native speaker's look |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Notebook, Nuvem | «notebook» is the Brazilian word for a laptop |
 | mobile app | app para celular | |
 | safe mode (plugins) | modo seguro | |
 | Default (an option) | Padrão | also the adjective: «branch padrão» |
@@ -409,6 +411,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    "for …") reads as item 5; Glob: «Arquivos encontrados com o padrão
    “{name}” em {name2}» (done), «Procurando arquivos com o padrão “{name}”»
    (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): «{n} conversas
+   selecionadas»; the participle agrees with «conversa(s)».
 
 ## Decisions
 

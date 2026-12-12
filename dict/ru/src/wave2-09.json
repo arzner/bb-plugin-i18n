@@ -778,10 +778,5 @@
   "en": "Only SKILL.md can be edited",
   "ru": "Редактировать можно только SKILL.md",
   "context": "components/tools/SkillsCollection.tsx"
- },
- {
-  "en": "Open Create custom light palette — Thread working",
-  "ru": "Открыть «Создать пользовательскую светлую палитру» — тред работает",
-  "context": "видно в интерфейсе (собрано копилкой)"
  }
 ]

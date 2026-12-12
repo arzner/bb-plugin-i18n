@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading subagent activity... | Завантаження активності субагента... | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading terminal | Завантаження термінала | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading the changelog… | Завантаження журналу змін… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | Завантаження підключень… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | Завантаження типових параметрів виконання проєкту... | root-compose (text) | `src/bb-0.51-04.json` |
@@ -1005,7 +1007,5 @@
 | Rendering PDF… | Малювання PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | Відображає власну взаємодію в треді. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | Відображає плаваючий інтерфейс поверх усього застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders plugin-provided content inside thread messages. | Відображає вміст від плагіна в повідомленнях треду. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Renders these fenced code blocks inside assistant messages. | Відображає ці блоки коду в повідомленнях асистента. | ToolsView (detail) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider backward | Proveedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Bajar el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Subir el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -871,6 +872,7 @@
 | Labeled rows above the thread list | Filas con nombre encima de la lista de hilos | plugin navigation (description) | `src/bb-0.51-09.json` |
 | Labels | Etiquetas | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | Etiquetas, preajustes de agentes y carpetas. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Laptop | Portátil | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
 | Large | Grande | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | Archivos archivados grandes eliminados | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | Archivos grandes en hilos archivados | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading skills.sh skills | Cargando habilidades de skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | Cargando almacenamiento | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | Cargando actividad del subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading terminal | Cargando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading the changelog… | Cargando novedades… | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

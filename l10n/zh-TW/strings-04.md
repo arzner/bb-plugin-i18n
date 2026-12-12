@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renders plugin-provided content inside thread messages. | 在對話訊息中呈現外掛提供的內容。 | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | 在助理訊息中呈現這些圍欄程式碼區塊。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | 重新開啟已關閉的面板分頁 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | 重新開啟 Issue | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | 重新開啟最近關閉的次要面板分頁。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Tomorrow morning | 明天上午 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 來自此網路的登入嘗試過多。請等待一分鐘後重試。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | 工具引數 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | 工具名稱，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

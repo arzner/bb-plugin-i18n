@@ -32,14 +32,6 @@
   "zh-CN": "在本地和已连接主机的保管库中创建和编辑 Markdown 文档。"
  },
  {
-  "en": "Create custom dark palette",
-  "zh-CN": "创建自定义深色配色"
- },
- {
-  "en": "Create custom light palette",
-  "zh-CN": "创建自定义浅色配色"
- },
- {
   "en": "Create local account",
   "zh-CN": "创建本地账号"
  },
@@ -454,10 +446,6 @@
  {
   "en": "Drag up to open the queue workspace",
   "zh-CN": "向上拖动以打开队列工作区"
- },
- {
-  "en": "Dubai-PC is offline",
-  "zh-CN": "Dubai-PC 已离线"
  },
  {
   "en": "Each new code works once.",

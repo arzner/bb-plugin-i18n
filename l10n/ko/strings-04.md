@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renders plugin-provided content inside thread messages. | 스레드 메시지 안에 플러그인이 제공하는 콘텐츠를 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | 어시스턴트 메시지 안의 이 펜스 코드 블록을 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | 닫은 패널 탭 다시 열기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | 이슈 다시 열기 | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | 가장 최근에 닫은 보조 패널 탭을 다시 엽니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Tomorrow morning | 내일 아침 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | 도구 인수 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | 도구 이름(예: linear\_\_create\_issue) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

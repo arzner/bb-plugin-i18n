@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
-| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
-| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
-| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
-| Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
 | Failed to queue message. | Не удалось поставить сообщение в очередь. |  | `src/wave2-09.json` |
 | Failed to regenerate title. | Не удалось заново сгенерировать название. | index (fallbackMessage) | `src/bb-0.50.json` |
@@ -225,7 +220,6 @@
 | For example: bb mcp-gateway access linear --project proj\_abc --set off | Например: bb mcp-gateway access linear --project proj\_abc --set off | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | For example: bb mcp-gateway tool linear delete\_issue off | Например: bb mcp-gateway tool linear delete\_issue off | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | For plugin authors upgrading: | Для авторов плагинов при обновлении: |  | `src/wave5.json` |
-| for src="\["^\]+ | *same as English* |  | `src/wave2-12.json` |
 | For threads you haven't set. Needs input only skips finished turns. | Для тредов, которые ты не настраивал. «Запрос ввода» пропускает завершённые ходы. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
 | Force reload window | Принудительно перезагрузить окно | app-command-metadata (text) | `src/bb-0.51.json` |
 | Fork | Форк | plugin skills (label) | `core.json` |
@@ -685,6 +679,7 @@
 | Labels, agent presets, and folders. | Метки, пресеты агентов и папки. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Lanes | Дорожки |  | `src/wave6.json` |
 | Lanes plugin details | Сведения о плагине Lanes |  | `src/wave2-02.json` |
+| Laptop | Ноутбук | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
 | Large | Большой | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.50-plugins.json` |
 | Large archived files deleted | Большие файлы из архива удалены | plugin storage-retention (largeFileCleanup) | `src/bb-0.50-plugins.json` |
 | Large files in archived threads | Большие файлы в тредах из архива | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
@@ -1006,5 +1001,10 @@
 | Mergeable | Можно влить |  | `src/wave2-09.json` |
 | MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
 | Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
+| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
+| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
+| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
+| MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

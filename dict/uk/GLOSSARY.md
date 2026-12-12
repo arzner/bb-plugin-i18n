@@ -66,6 +66,8 @@ at the end. The dictionary awaits a review by a native speaker.
 | pin / unpin | закріпити / відкріпити | |
 | server move | перенесення сервера | |
 | desktop app | застосунок для ПК | "app" is «застосунок», not «додаток» |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | ПК | one value for both meanings, as in ru; «Для ПК» fit the badge only |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Ноутбук, Хмара | |
 | safe mode (plugins) | безпечний режим | |
 | Default (an option) | Типово | not «За замовчуванням», a calque |
 | New (the divider above unread messages in a thread; `context.json`) | Нові | as in «Нові повідомлення»; «New» elsewhere stays «Нове» |
@@ -349,6 +351,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Знайдено файли за шаблоном «{name}» у
    {name2}» (done), «Шукає файли за шаблоном «{name}»» (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): «Вибрано: {n} тред»
+   with one|few|many|other; the colon spares the agreement of the participle,
+   as in item 4.
 
 ## Decisions
 

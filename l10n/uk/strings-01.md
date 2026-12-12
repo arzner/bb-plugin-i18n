@@ -673,6 +673,7 @@
 | Closed | Закрито | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Closed agent | Агента закрито | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Закриває агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Cloud | Хмара | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51-01.json` |
 | Code \& Reviews | Код і рев’ю | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Code block | Блок коду | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1005,6 +1006,5 @@
 | Customize navigation | Налаштувати навігацію | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Наступна модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider backward | Попередній провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renders these fenced code blocks inside assistant messages. | Renderiza estes blocos de código cercados dentro das mensagens do assistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Reopen closed panel tab | Reabrir aba de painel fechada | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Reabrir issue | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | Reabrir a aba do painel secundário fechada mais recentemente. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Replace | Substituir | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1004,7 +1006,5 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Tentativas de login demais a partir desta rede. Espere um minuto e tente de novo. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Códigos errados demais. Aguarde alguns minutos e tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Argumentos da ferramenta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | Nome da ferramenta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Tool: | Ferramenta: | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

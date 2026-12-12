@@ -488,3 +488,46 @@ describe("the remote-access-off sentence of bb connect in ja", () => {
     );
   });
 });
+
+/**
+ * The header of the bulk thread menu (#150), as bb 0.52.0 renders it: one
+ * element with two text nodes, the count (`1 thread`, `${n} threads`) and
+ * " selected". Per language: what the header reads for 2, 5 and 21 threads.
+ */
+const BULK_HEADER_SHOWN: Record<string, readonly [string, string, string]> = {
+  ru: ["Выбрано: 2 треда ", "Выбрано: 5 тредов ", "Выбрано: 21 тред "],
+  uk: ["Вибрано: 2 треди ", "Вибрано: 5 тредів ", "Вибрано: 21 тред "],
+  de: ["2 Threads ausgewählt", "5 Threads ausgewählt", "21 Threads ausgewählt"],
+  es: ["2 hilos seleccionados", "5 hilos seleccionados", "21 hilos seleccionados"],
+  "pt-BR": ["2 conversas selecionadas", "5 conversas selecionadas", "21 conversas selecionadas"],
+  ja: ["2件のスレッドを選択中 ", "5件のスレッドを選択中 ", "21件のスレッドを選択中 "],
+  ko: ["스레드 2개 선택됨", "스레드 5개 선택됨", "스레드 21개 선택됨"],
+  "zh-CN": ["已选择 2 个对话 ", "已选择 5 个对话 ", "已选择 21 个对话 "],
+  "zh-TW": ["已選取 2 個對話 ", "已選取 5 個對話 ", "已選取 21 個對話 "],
+};
+
+describe.each(REGISTRY)("the bulk thread menu header (#150) in %s", (locale) => {
+  function header(count: number): HTMLElement {
+    const label = document.createElement("div");
+    label.className = "text-muted-foreground";
+    label.append(`${count} threads`, " selected");
+    document.body.append(label);
+    return label;
+  }
+
+  it("reads as one header, never half English, and is restored", () => {
+    const expected = BULK_HEADER_SHOWN[locale];
+    expect(expected, `add ${locale} to BULK_HEADER_SHOWN`).toBeDefined();
+    const headers = [2, 5, 21].map(header);
+    const tr = start(locale);
+    expect(headers.map((element) => element.textContent)).toEqual(expected);
+    for (const element of headers) expect(element.childNodes).toHaveLength(2);
+    tr.stop();
+    translator = null;
+    expect(headers.map((element) => element.textContent)).toEqual([
+      "2 threads selected",
+      "5 threads selected",
+      "21 threads selected",
+    ]);
+  });
+});

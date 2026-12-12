@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4323 |
+| translated | 4325 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 97 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 37 |
+| sentences translated as one unit | 38 |
 | window titles | 37 |
 
 ## Strings
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle provider backward |
-| [2](strings-02.md) | Cycle provider forward | Loading terminal |
-| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
-| [4](strings-04.md) | Reopen closed panel tab | Tool name, such as linear\_\_create\_issue |
-| [5](strings-05.md) | Tool: | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle model forward |
+| [2](strings-02.md) | Cycle provider backward | Loading storage |
+| [3](strings-03.md) | Loading subagent activity... | Renders app-wide floating interface cont… |
+| [4](strings-04.md) | Renders plugin-provided content inside t… | Too many wrong codes. Wait a few minutes… |
+| [5](strings-05.md) | Tool arguments | → rendering first cut |
 
 ## Templates
 
@@ -239,6 +239,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | 正在尋找 │ `{name2}` 中符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | 正在尋找 │ 符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | 已選取 `{n}` 個對話 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

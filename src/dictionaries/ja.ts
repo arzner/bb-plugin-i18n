@@ -727,6 +727,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Closed": "クローズ",
   "Closed agent": "エージェントを閉じました",
   "Closing agent": "エージェントを閉じています",
+  "Cloud": "クラウド",
   "Code": "コード",
   "Code & Reviews": "コードとレビュー",
   "Code block": "コードブロック",
@@ -1985,6 +1986,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Labeled rows above the thread list": "スレッド一覧の上にあるラベル付きの行",
   "Labels": "ラベル",
   "Labels, agent presets, and folders.": "ラベル、エージェントのプリセット、フォルダー。",
+  "Laptop": "ノートPC",
   "Large": "大",
   "Large archived files deleted": "アーカイブ済みの大きなファイルを削除しました",
   "Large files in archived threads": "アーカイブ済みスレッドの大きなファイル",
@@ -4966,4 +4968,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__新しい__BB_NODE_B__ブランチ", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__This bb stays signed in to your bb account. Turn remote access on to reach it again__BB_NODE_B__at {name}__BB_NODE_C__.", text: "__BB_NODE_A__この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び __BB_NODE_B__{name} でアクセスできます__BB_NODE_C__。", note: "Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes" },
   { en: "__BB_NODE_A__This bb stays signed in to your bb account. Turn remote access on to reach it again__BB_NODE_B__.", text: "__BB_NODE_A__この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます__BB_NODE_B__。", note: "Settings → bb connect, remote access off, before this bb has an address: the sentence and the period" },
+  { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__{n}件のスレッドを選択中__BB_NODE_B__", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
 ];

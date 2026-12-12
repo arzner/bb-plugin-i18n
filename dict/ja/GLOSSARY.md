@@ -74,6 +74,8 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | pin / unpin | ピン留め / ピン留めを解除 | |
 | server move | サーバー移行 | |
 | desktop app | デスクトップアプリ | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | デスクトップ | one value for both meanings; awaiting a native speaker's look |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | ノートPC, クラウド | |
 | safe mode (plugins) | セーフモード | |
 | Default (an option) | デフォルト | |
 | System default | システムに従う | |
@@ -368,6 +370,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: ファイルを見つけました：{name2} 内のパターン「{name}」
    (done), ファイルを検索中：パターン「{name}」 (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): {n}件のスレッドを選択中,
+   all in the first piece; the second stays empty.
 
 ## Decisions
 

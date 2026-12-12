@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4769 |
+| translated | 4771 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 97 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't check npm for a newer release. |
-| [2](strings-02.md) | Couldn't check this agent | Invalid task link. Expected a task key l… |
-| [3](strings-03.md) | Invalid voice recording | Preparing an enrollment command… |
-| [4](strings-04.md) | Presented plan | Stopped manually |
-| [5](strings-05.md) | Stopped shell | → rendering first cut |
+| [1](strings-01.md) | % left | Couldn't check for updates |
+| [2](strings-02.md) | Couldn't check npm for a newer release. | Invalid source. Check the marketplace li… |
+| [3](strings-03.md) | Invalid task link. Expected a task key l… | Preparing a command… |
+| [4](strings-04.md) | Preparing a reconnect command… | Stop workflow |
+| [5](strings-05.md) | Stopped | → rendering first cut |
 
 ## Templates
 
@@ -223,6 +223,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | 新しい │ ブランチ | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び │ `{name}` でアクセスできます │ 。 | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | `{n}`件のスレッドを選択中 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

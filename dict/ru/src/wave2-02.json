@@ -30,11 +30,6 @@
   "context": "components/thread/timeline/rows/System.stories.tsx"
  },
  {
-  "en": "Create custom light palette",
-  "ru": "Создать свою светлую палитру",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Custom instructions plugin details",
   "ru": "Сведения о плагине «Свои инструкции»",
   "context": "видно в интерфейсе (собрано копилкой)"

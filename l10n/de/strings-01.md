@@ -234,8 +234,6 @@
 | Advisor verdict | Urteil von Advisor |  | `src/bb-0.50-05.json` |
 | Advisor will review when the current agent turn has a completed answer. | Advisor prüft, sobald die aktuelle Runde des Agents eine fertige Antwort hat. |  | `src/bb-0.50-05.json` |
 | Advisor will review when this agent turn completes. | Advisor prüft, sobald diese Runde des Agents abgeschlossen ist. |  | `src/bb-0.50-05.json` |
-| Advisor: No issues. none The advisor reviewed this turn and found nothing actionable. | Advisor: Keine Probleme. none Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden. |  | `src/bb-0.50-05.json` |
-| Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one. | Advisor: Sollte behoben werden. Warnungen in der Seitenleiste und Zähler für destruktive Aktionen sind jetzt nicht mehr von Erfolgszählern zu unterscheiden. Advisor hat ein echtes Problem gefunden, das behoben werden sollte, aber nicht blockiert. |  | `src/bb-0.50-05.json` |
 | After | Nach | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | After scans, remove \~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data. | Nach Scans \~/.bb-dev-Ordner mit fehlenden Checkouts entfernen und ihre Server stoppen. Die Prüfung läuft stündlich, auch für bestehende Entwicklungsdaten. | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above. | Nach so langer Zeit im Archiv aus der Datenbank von bb in Dateien dieses Plugins verschieben. Wiederherstellen kannst du sie oben unter Kaltspeicher. | plugin storage-retention (description) | `src/bb-0.51.json` |
@@ -950,6 +948,7 @@
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
 | Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
 | Code \& Reviews | *same as English* | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Code block | Codeblock | plugin tasks (label) | `src/bb-0.50-34.json` |
@@ -1006,5 +1005,6 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
+| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

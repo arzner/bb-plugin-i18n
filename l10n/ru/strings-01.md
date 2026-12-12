@@ -244,8 +244,6 @@
 | Advisor verdict | Вердикт Advisor |  | `src/wave2-04.json` |
 | Advisor will review when the current agent turn has a completed answer. | Advisor проверит, когда у текущего хода агента появится готовый ответ. |  | `core.json` |
 | Advisor will review when this agent turn completes. | Advisor проверит, когда этот ход агента завершится. |  | `core.json` |
-| Advisor: No issues. none The advisor reviewed this turn and found nothing actionable. | Советник: без замечаний. none Советник проверил этот ход и не нашел ничего требующего действий. |  | `src/wave2-07.json` |
-| Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one. | Advisor: Стоит исправить. Теперь предупреждение на боковой панели и счётчики разрушительных действий неотличимы от счётчиков успеха. Advisor обнаружил реальную проблему, которую стоит исправить, но она не блокирует работу. |  | `src/wave2-04.json` |
 | advisor\_review | *same as English* |  | `src/wave2-11.json` |
 | After | После | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | After scans, remove \~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data. | После сканирования удалять папки \~/.bb-dev с отсутствующими рабочими копиями и останавливать их серверы. Проверка идёт каждый час, в том числе для уже существующих данных разработки. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -565,7 +563,6 @@
 | bb sidebar grouped by machine, with threads running on two computers | Боковая панель bb с группировкой по машинам и тредами на двух компьютерах |  | `src/wave2-07.json` |
 | bb spawn "fix CI on main" | *same as English* |  | `src/wave2-11.json` |
 | bb spawns and manages a worker thread for each provider | bb запускает рабочий тред для каждого провайдера и управляет им |  | `src/wave2-07.json` |
-| bb status --json | *same as English* |  | `src/wave2-11.json` |
 | bb tasks | *same as English* |  | `src/wave2-11.json` |
 | BB Team | *kept in English on purpose* |  | `src/wave2-02.json` |
 | bb update | Обновление bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.50.json` |
@@ -993,6 +990,7 @@
 | Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
 | Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/wave2-08.json` |
 | Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
@@ -1006,5 +1004,7 @@
 | Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
 | Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

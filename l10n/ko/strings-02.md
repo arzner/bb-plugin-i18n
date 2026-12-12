@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider backward | 이전 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 추론 수준 높이기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -872,6 +873,7 @@
 | Labeled rows above the thread list | 스레드 목록 위의 레이블이 있는 행 | plugin navigation (description) | `src/bb-0.51-09.json` |
 | Labels | 레이블 | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | 레이블, 에이전트 프리셋, 폴더입니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Laptop | 노트북 | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
 | Large | 크게 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | 보관된 대용량 파일 삭제됨 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | 보관된 스레드의 대용량 파일 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading skills | 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | skills.sh 스킬 불러오는 중 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | 저장 공간 불러오는 중 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
-| Loading subagent activity... | 하위 에이전트 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading terminal | 터미널 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -18,6 +18,7 @@ interface.
 | environment | Umgebung | |
 | worktree | Worktree | Git term, not translated |
 | machine | Rechner | |
+| Laptop, Desktop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Server; "Desktop" is also the desktop app's bare label) | Laptop, Desktop, Cloud | kept as in English: established German words |
 | host | Host | |
 | provider | Anbieter | |
 | model | Modell | |
@@ -265,6 +266,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: „Dateien gefunden passend zu „{name}“ in
    {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): „{n} Threads
+   ausgewählt“; the participle needs no agreement.
 
 ## Decisions
 

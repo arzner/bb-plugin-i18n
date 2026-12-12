@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Tool arguments | 工具引數 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | 工具名稱，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | 工具： | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | 工具 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 頂層 | plugin tasks (text) | `src/bb-0.51-10.json` |

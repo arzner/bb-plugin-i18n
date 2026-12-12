@@ -778,6 +778,7 @@
 | Closed | クローズ | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-07.json` |
 | Closed agent | エージェントを閉じました | plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Closing agent | エージェントを閉じています | plugin provider-codex (pending) | `src/bb-0.51-09.json` |
+| Cloud | クラウド | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Code | コード | plugin-frontend, thread-and-compose (text) | `src/bb-0.51-01.json` |
 | Code \& Reviews | コードとレビュー | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Code block | コードブロック | plugin tasks (label) | `src/bb-0.51-07.json` |
@@ -1005,6 +1006,5 @@
 | Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | bb の自動アップデートの設定を変更できませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | アップデートを確認できませんでした | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check npm for a newer release. | npm で新しいリリースを確認できませんでした。 | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

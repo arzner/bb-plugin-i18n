@@ -684,18 +684,6 @@
   "zh-CN": "打开 Context Meter 详情"
  },
  {
-  "en": "Open Create custom light palette",
-  "zh-CN": "打开“创建自定义浅色配色”"
- },
- {
-  "en": "Open Create custom light palette — Thread working",
-  "zh-CN": "打开“创建自定义浅色配色” — 对话进行中"
- },
- {
-  "en": "Open Create custom light palette (unsubmitted draft)",
-  "zh-CN": "打开“创建自定义浅色配色”（未提交的草稿）"
- },
- {
   "en": "Open Custom instructions details",
   "zh-CN": "打开“自定义指令”详情"
  },
@@ -1390,10 +1378,6 @@
  {
   "en": "Project Sources",
   "zh-CN": "项目源"
- },
- {
-  "en": "Project: BB",
-  "zh-CN": "项目：BB"
  },
  {
   "en": "Project: No project",

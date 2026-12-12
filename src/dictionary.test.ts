@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import EXCLUDED from "../dict/exclude.json";
-import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS } from "./dictionaries/index.js";
+import NOT_UI from "../dict/source/not-ui.json";
+import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS, ROWS } from "./dictionaries/index.js";
 import { compilePatterns } from "./patterns.js";
+import { compileRows } from "./rows.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
 
 /**
@@ -963,5 +965,136 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
     expect(ja("Archived 1 thread")).toBe("1件のスレッドをアーカイブしました");
     expect(ja("Archived 12 threads")).toBe("12件のスレッドをアーカイブしました");
     expect(ja("Plugin: bb--git")).toBe("プラグイン：bb--git");
+  });
+});
+
+describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
+  // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
+  // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in
+  // the machine settings and the machine kind elsewhere. "Desktop" is also
+  // the desktop app (Settings → Keyboard badge and Web/Desktop labels, the
+  // Updates card title), so one value per language has to read right in both.
+  const MACHINE_TYPES: Record<string, Record<"Laptop" | "Desktop" | "Server" | "Cloud", string>> = {
+    ru: { Laptop: "Ноутбук", Desktop: "ПК", Server: "Сервер", Cloud: "Облако" },
+    uk: { Laptop: "Ноутбук", Desktop: "ПК", Server: "Сервер", Cloud: "Хмара" },
+    de: { Laptop: "Laptop", Desktop: "Desktop", Server: "Server", Cloud: "Cloud" },
+    es: { Laptop: "Portátil", Desktop: "Escritorio", Server: "Servidor", Cloud: "Nube" },
+    "pt-BR": { Laptop: "Notebook", Desktop: "Desktop", Server: "Servidor", Cloud: "Nuvem" },
+    ja: { Laptop: "ノートPC", Desktop: "デスクトップ", Server: "サーバー", Cloud: "クラウド" },
+    ko: { Laptop: "노트북", Desktop: "데스크톱", Server: "서버", Cloud: "클라우드" },
+    "zh-CN": { Laptop: "笔记本电脑", Desktop: "桌面端", Server: "服务器", Cloud: "云端" },
+    "zh-TW": { Laptop: "筆電", Desktop: "電腦", Server: "伺服器", Cloud: "雲端" },
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(MACHINE_TYPES).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  it("keeps Laptop and Cloud out of dict/source/not-ui.json", () => {
+    expect(NOT_UI).not.toContain("Laptop");
+    expect(NOT_UI).not.toContain("Cloud");
+  });
+
+  for (const [locale, expected] of Object.entries(MACHINE_TYPES)) {
+    it(`${locale}: shows every machine type in its language`, () => {
+      const dictionary = DICTIONARIES[locale as keyof typeof DICTIONARIES];
+      for (const [english, shown] of Object.entries(expected)) {
+        // A value the same as English is not emitted: bb's word stays.
+        expect(translateValue(dictionary, english) ?? english, english).toBe(shown);
+      }
+    });
+  }
+
+  it("uk and Chinese Desktop name neither a badge-only phrase nor the desktop screen", () => {
+    expect(translateValue(DICTIONARIES.uk, "Desktop")).not.toBe("Для ПК");
+    expect(translateValue(DICTIONARIES["zh-CN"], "Desktop")).not.toBe("桌面");
+    expect(translateValue(DICTIONARIES["zh-TW"], "Desktop")).not.toBe("桌面");
+  });
+});
+
+describe("bulk thread menu header (#150)", () => {
+  // bb 0.52.0 renders the header as two text nodes of one element: the count
+  // (`1 thread`, `${n} threads`) and " selected". " selected" stays English on
+  // its own (dict/exclude.json), so only a row entry translates the header.
+  const HEADER: Record<string, Record<number, readonly [string, string]>> = {
+    ru: { 1: ["Выбрано: 1 тред", ""], 3: ["Выбрано: 3 треда", ""], 5: ["Выбрано: 5 тредов", ""] },
+    uk: { 1: ["Вибрано: 1 тред", ""], 3: ["Вибрано: 3 треди", ""], 5: ["Вибрано: 5 тредів", ""] },
+    de: { 1: ["1 Thread", "ausgewählt"], 3: ["3 Threads", "ausgewählt"], 5: ["5 Threads", "ausgewählt"] },
+    es: { 1: ["1 hilo", "seleccionado"], 3: ["3 hilos", "seleccionados"], 5: ["5 hilos", "seleccionados"] },
+    "pt-BR": { 1: ["1 conversa", "selecionada"], 3: ["3 conversas", "selecionadas"], 5: ["5 conversas", "selecionadas"] },
+    ja: { 1: ["1件のスレッドを選択中", ""], 3: ["3件のスレッドを選択中", ""], 5: ["5件のスレッドを選択中", ""] },
+    ko: { 1: ["스레드 1개", "선택됨"], 3: ["스레드 3개", "선택됨"], 5: ["스레드 5개", "선택됨"] },
+    "zh-CN": { 1: ["已选择 1 个对话", ""], 3: ["已选择 3 个对话", ""], 5: ["已选择 5 个对话", ""] },
+    "zh-TW": { 1: ["已選取 1 個對話", ""], 3: ["已選取 3 個對話", ""], 5: ["已選取 5 個對話", ""] },
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(HEADER).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  it("keeps the bare fragment \"selected\" excluded", () => {
+    expect(EXCLUDED.map(({ en }) => normalizeKey(en))).toContain("selected");
+  });
+
+  for (const [locale, counts] of Object.entries(HEADER)) {
+    it(`${locale}: has a row entry for both pieces, with its plural forms`, () => {
+      const rules = compileRows(locale, ROWS[locale as keyof typeof ROWS], {
+        onInvalid: (error) => {
+          throw error;
+        },
+      });
+      expect(rules).not.toBeNull();
+      for (const [count, expected] of Object.entries(counts)) {
+        const english = count === "1" ? "1 thread" : `${count} threads`;
+        const pieces = [
+          { text: english, raw: english, locked: false },
+          { text: "selected", raw: " selected", locked: false },
+        ];
+        const match = rules!.match(pieces, 0);
+        expect(match, english).not.toBeNull();
+        expect(match!.start).toBe(0);
+        expect(match!.texts, english).toEqual(expected);
+      }
+    });
+  }
+});
+
+describe("no user content collected as a label (#125)", () => {
+  // The runtime collector once recorded text from a person's own bb: a
+  // thread's title (bare, and in the sidebar link "Open <title>"), a
+  // machine's, a project's and a file's name, a search query, a command an
+  // agent ran, a message, and a review finding. None of them is a bb label
+  // (no bundle of bb 0.52.0 has them), and a label that happened to read the
+  // same would have been translated as if it were one.
+  const COLLECTED = [
+    "Create custom light palette",
+    "Open Create custom light palette",
+    "Open Create custom light palette (unsubmitted draft)",
+    "Open Create custom light palette — Thread working",
+    "Create custom dark palette",
+    "Dubai-PC is offline",
+    "Project: BB",
+    "Remove image.png",
+    "Uploading image.png",
+    'Searched for src="["^]+',
+    'for src="["^]+',
+    "Searched for ^[+-]",
+    "Searched for test",
+    "Ran bb status --json",
+    "bb status --json",
+    "Stop. That last message did not land: re-pitch it.",
+    "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
+    "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
+  ];
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: has none of them as an exact key`, () => {
+      for (const key of COLLECTED) expect(Object.hasOwn(dictionary, key), key).toBe(false);
+    });
+  }
+
+  it("still translates the project label through its template", () => {
+    const matcher = compilePatterns("ru", PATTERNS.ru);
+    expect(matcher.translate("Project: BB")).toBe("Проект: BB");
   });
 });

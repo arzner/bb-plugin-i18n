@@ -49,6 +49,7 @@ across the whole interface.
 | server move | перенос сервера |
 | desktop app | приложение для ПК |
 | Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | ПК |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Ноутбук, Облако |
 | safe mode (plugins) | безопасный режим |
 | parent thread | родительский тред |
 | Parent (bare key in the thread info panel) | Родитель |
@@ -277,3 +278,6 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Найдены файлы по шаблону «{name}» в
    {name2}» (done), «Ищет файлы по шаблону «{name}»» (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): «Выбрано: {n} тред»
+   with one|few|many; the colon spares the agreement of the participle, as in
+   item 4.

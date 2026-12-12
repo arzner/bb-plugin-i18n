@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
@@ -314,8 +313,6 @@
 | Create and improve BB skills. | 创建和改进 BB 技能。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
 | Create and manage the places where threads run. | 创建和管理对话运行的位置。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Create and manage where threads run, locally or in the cloud. | 创建和管理对话的运行位置，本地或云端。 | index, marketplace (description) | `src/bb-0.51-06.json` |
-| Create custom dark palette | 创建自定义深色配色 |  | `src/bb-0.51-02.json` |
-| Create custom light palette | 创建自定义浅色配色 |  | `src/bb-0.51-02.json` |
 | Create folder | 创建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 | Create issue | 创建 Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | Create it | 创建 | plugin docs (text) | `src/bb-0.51-08.json` |
@@ -485,7 +482,7 @@
 | Description — rich text, round-trips as markdown for agents | 描述——富文本，以 Markdown 形式传给智能体 | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | Design Changelog Page | 设计更新日志页面 |  | `src/bb-0.51-02.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | 期望的更改：\[在此说明新技能应与参考有何不同。\] | plugin skills (text) | `src/bb-0.51-06.json` |
-| Desktop | 桌面 | SettingsView, index (text, desktop, label) | `src/bb-0.51-12.json` |
+| Desktop | 桌面端 | SettingsView, index (text, desktop, label) | `src/bb-0.51-12.json` |
 | Desktop notifications | 桌面通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Desktop updates haven't been checked yet. | 尚未检查桌面版更新。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Desloppify High-Priority Worker | Desloppify 高优先级工作器 |  | `src/bb-0.51-02.json` |
@@ -629,7 +626,6 @@
 | Drive | 驱动器 | RemotePathBrowser (mobileTitle) | `src/bb-0.51-12.json` |
 | Drop an environment's cached git reads and refresh every view of them, for example after a commit. | 丢弃环境缓存的 git 读取结果并刷新所有相关视图，例如在提交之后。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
 | Drop in raw clips and let agents assemble a polished first cut. | 放入原始素材，让智能体剪出精致的初剪。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Dubai-PC is offline | Dubai-PC 已离线 |  | `src/bb-0.51-02.json` |
 | Due date | 截止日期 | plugin tasks (aria-label, text, due) | `src/bb-0.51-11.json` |
 | e.g. Sonnet · high | 例如 Sonnet · high | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | e.g. Tasks Plugin | 例如 Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
@@ -1006,5 +1002,9 @@
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
+| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
+| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
+| File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -24,10 +24,6 @@
   "zh-CN": "已运行 advisor_review"
  },
  {
-  "en": "Ran bb status --json",
-  "zh-CN": "已运行 bb status --json"
- },
- {
   "en": "Ran headroom_status",
   "zh-CN": "已运行 headroom_status"
  },
@@ -322,10 +318,6 @@
  {
   "en": "Remove bb CLI",
   "zh-CN": "移除 bb CLI"
- },
- {
-  "en": "Remove image.png",
-  "zh-CN": "移除 image.png"
  },
  {
   "en": "Remove Provider usage from footer",
@@ -794,18 +786,6 @@
  {
   "en": "Search threads options",
   "zh-CN": "对话搜索选项"
- },
- {
-  "en": "Searched for ^[+-]",
-  "zh-CN": "已搜索 ^[+-]"
- },
- {
-  "en": "Searched for src=\"[\"^]+",
-  "zh-CN": "已搜索 src=\"[\"^]+"
- },
- {
-  "en": "Searched for test",
-  "zh-CN": "已搜索 test"
  },
  {
   "en": "Searched for y",
@@ -1314,10 +1294,6 @@
  {
   "en": "Stop and transcribe recording",
   "zh-CN": "停止并转写录音"
- },
- {
-  "en": "Stop. That last message did not land: re-pitch it.",
-  "zh-CN": "停。上一条消息没说到点上：重新阐述一下。"
  },
  {
   "en": "Stopped — host daemon restarted",

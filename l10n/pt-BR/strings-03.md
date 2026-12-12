@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading terminal | Carregando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading the changelog… | Carregando as novidades… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | Carregando as conexões… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | Carregando os padrões de execução do projeto... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading the registry… | Carregando o registro… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
@@ -1005,7 +1007,5 @@
 | Renders a custom interaction inside a thread. | Renderiza uma interação personalizada dentro de uma conversa. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | Renderiza conteúdo flutuante da interface em todo o app. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | Renderiza conteúdo fornecido por plugins dentro das mensagens das conversas. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Renders these fenced code blocks inside assistant messages. | Renderiza estes blocos de código cercados dentro das mensagens do assistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | Reabrir aba de painel fechada | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

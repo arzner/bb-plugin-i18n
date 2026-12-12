@@ -6,15 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
-| Project Sources | Источники проекта |  | `src/batch3.json` |
-| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Project: BB | Проект: BB |  | `src/wave2-10.json` |
-| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
-| Project: Personal | Проект: Личное |  | `core.json` |
-| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
-| Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Projects settings | Настройки проектов |  | `src/wave6.json` |
 | Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
 | Projects, sections, and nested threads. | Проекты, разделы и вложенные треды. |  | `src/batch4.json` |
 | Promise | *kept in English on purpose* |  | `src/wave2-01.json` |
@@ -149,7 +140,6 @@
 | Ran an automation | Запустил автоматизацию | thread-detail (text) | `src/bb-0.50.json` |
 | Ran background agent: | Запущен фоновый агент: | thread-detail (text) | `src/wave2-06.json` |
 | Ran background command: | Выполнена фоновая команда: | thread-detail (text) | `src/wave2-06.json` |
-| Ran bb status --json | Выполнено bb status --json |  | `src/wave2-10.json` |
 | Ran command | Команда выполнена | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave2-10.json` |
 | Ran headroom\_status | Выполнен headroom\_status |  | `src/wave6.json` |
 | Ran JavaScript | JavaScript выполнен | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
@@ -336,7 +326,6 @@
 | Remove every stored header | Удалить все сохранённые заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Убрать папку | ProjectDetailSettingsView (label) | `src/bb-0.51.json` |
 | Remove from bb | Убрать из bb | ToolsView (text) | `src/wave2-01.json` |
-| Remove image.png | Убрать image.png |  | `src/wave2-10.json` |
 | Remove instance | Удалить экземпляр | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
 | Remove instances | Удалить экземпляры | plugin storage-retention (action) | `src/bb-0.50-plugins.json` |
 | Remove machine | Убрать машину | MachineRenameDialog, MachineSettingsView (text, label) | `src/batch1.json` |
@@ -761,9 +750,6 @@
 | Searched | Выполнен поиск | plugin provider-acp, thread-detail (completed, text) | `src/wave2-10.json` |
 | Searched bb tools | Выполнен поиск инструментов bb | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
 | Searched files | Поиск по файлам выполнен | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Searched for ^\[+-\] | Выполнен поиск ^\[+-\] |  | `src/wave5.json` |
-| Searched for src="\["^\]+ | Выполнен поиск src="\["^\]+ |  | `src/wave2-10.json` |
-| Searched for test | Выполнен поиск test |  | `src/wave5.json` |
 | Searched for y | Выполнен поиск y |  | `src/wave2-10.json` |
 | Searched MCP tools | Выполнен поиск инструментов MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | Выполнен поиск в интернете | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave5.json` |
@@ -1006,5 +992,19 @@
 | Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
 | Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
+| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
+| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
+| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
+| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
+| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
+| Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
+| Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
+| Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

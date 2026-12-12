@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preparing a reconnect command… | 再接続コマンドを準備しています… | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
+| Preparing an enrollment command… | 登録コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Presented plan | プランを提示しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Presenting plan | プランを提示中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Preset | プリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
@@ -1004,7 +1006,5 @@
 | Stop run | 実行を停止 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
 | Stop turn | ターンを停止 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-05.json` |
 | Stop workflow | ワークフローを停止 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Stopped | 停止済み | ToolsView (label) | `src/bb-0.51-05.json` |
-| Stopped manually | 手動で停止しました |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

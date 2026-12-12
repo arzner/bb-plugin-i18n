@@ -376,14 +376,6 @@
   "zh-CN": "此智能体轮次完成后，Advisor 将进行审阅。"
  },
  {
-  "en": "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
-  "zh-CN": "Advisor：没有问题。none Advisor 审阅了本轮，未发现需要处理的问题。"
- },
- {
-  "en": "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
-  "zh-CN": "Advisor：建议修复。侧边栏警告和破坏性计数器现在与成功计数器无法区分。Advisor 发现了一个值得修复的真实问题，但不阻塞。"
- },
- {
   "en": "Agent Proxy plugin details",
   "zh-CN": "Agent Proxy 插件详情"
  },

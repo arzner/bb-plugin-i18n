@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
 | Command Line | Kommandozeile | marketplace (displayName) | `src/bb-0.50-26.json` |
@@ -330,8 +329,6 @@
 | Create and improve BB skills. | BB-Skills erstellen und verbessern. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
 | Create and manage the places where threads run. | Die Orte erstellen und verwalten, an denen Threads laufen. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Create and manage where threads run, locally or in the cloud. | Erstellen und verwalten, wo Threads laufen – lokal oder in der Cloud. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Create custom dark palette | Eigene dunkle Palette erstellen |  | `src/bb-0.50-07.json` |
-| Create custom light palette | Eigene helle Palette erstellen |  | `src/bb-0.50-07.json` |
 | Create folder | Ordner erstellen | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.50-19.json` |
 | Create issue | Issue erstellen | plugin github (text) | `src/bb-0.50-31.json` |
 | Create it | Erstellen | plugin docs (text) | `src/bb-0.50-29.json` |
@@ -653,7 +650,6 @@
 | Drive | Laufwerk | RemotePathBrowser (mobileTitle) | `src/bb-0.50-19.json` |
 | Drop an environment's cached git reads and refresh every view of them, for example after a commit. | Zwischengespeicherte Git-Lesevorgänge einer Umgebung verwerfen und alle Ansichten davon aktualisieren, etwa nach einem Commit. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
 | Drop in raw clips and let agents assemble a polished first cut. | Wirf Rohclips hinein und lass Agents einen polierten ersten Schnitt zusammenstellen. | thread-detail (hook) | `src/bb-0.50-25.json` |
-| Dubai-PC is offline | Dubai-PC ist offline |  | `src/bb-0.50-08.json` |
 | Due date | Fälligkeitsdatum | plugin tasks (aria-label, text, due) | `src/bb-0.50-34.json` |
 | e.g. Sonnet · high | z. B. Sonnet · high | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
 | e.g. Tasks Plugin | z. B. Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
@@ -1006,5 +1002,9 @@
 | Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

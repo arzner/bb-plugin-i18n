@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider backward | Provedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Próximo provedor | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Esforço de raciocínio anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Próximo esforço de raciocínio | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -871,6 +872,7 @@
 | Labeled rows above the thread list | Linhas com rótulo acima da lista de conversas | plugin navigation (description) | `src/bb-0.51-09.json` |
 | Labels | Etiquetas | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | Etiquetas, predefinições de agentes e pastas. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Laptop | Notebook | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
 | Large | Grande | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | Arquivos arquivados grandes excluídos | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | Arquivos grandes em conversas arquivadas | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading skills.sh skills | Carregando habilidades do skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | Carregando armazenamento | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | Carregando atividade do subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading terminal | Carregando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading the changelog… | Carregando as novidades… | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

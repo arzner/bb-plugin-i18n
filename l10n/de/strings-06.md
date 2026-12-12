@@ -6,18 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
-| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
-| Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
-| Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Start again | Neu beginnen | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Start fresh context in this thread | Frischen Kontext in diesem Thread beginnen |  | `src/bb-0.50-13.json` |
-| Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
-| Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
 | Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
 | Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
@@ -69,7 +57,6 @@
 | Stop run | Lauf stoppen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Stop turn | Runde stoppen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-18.json` |
 | Stop workflow | Workflow stoppen | plugin workflows (text) | `src/bb-0.50-35.json` |
-| Stop. That last message did not land: re-pitch it. | Stopp. Die letzte Nachricht ist nicht angekommen: formuliere sie neu. |  | `src/bb-0.50-13.json` |
 | Stopped | Gestoppt | ToolsView (label) | `src/bb-0.50-26.json` |
 | Stopped manually | Manuell gestoppt |  | `src/bb-0.50-13.json` |
 | Stopped shell | Shell gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
@@ -761,7 +748,6 @@
 | Upgrade command copied | Upgrade-Befehl kopiert | SettingsView (successMessage) | `src/bb-0.50-21.json` |
 | Uploading | Wird hochgeladen | plugin composer (text) | `src/bb-0.50-28.json` |
 | Uploading attachments... | Anhänge werden hochgeladen… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.50-17.json` |
-| Uploading image.png | image.png wird hochgeladen |  | `src/bb-0.50-14.json` |
 | Urgent | Dringend | plugin tasks (urgent) | `src/bb-0.50-34.json` |
 | Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
 | Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
@@ -1006,5 +992,19 @@
 | Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
 | Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
 | Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
+| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
+| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
+| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
+| Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
+| Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
+| Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |
+| Workspace starting | Arbeitsbereich wird gestartet |  | `src/bb-0.50-04.json` |
+| Workspace status unavailable | Status des Arbeitsbereichs nicht verfügbar |  | `src/bb-0.50-04.json` |
+| Workspace status unavailable. | Status des Arbeitsbereichs nicht verfügbar. |  | `src/bb-0.50-18.json` |
+| Workspace unavailable | Arbeitsbereich nicht verfügbar |  | `src/bb-0.50-05.json` |
+| Worktree | *same as English* | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
+| Worktree actions | Worktree-Aktionen |  | `src/bb-0.50-15.json` |
+| Worktree group | Worktree-Gruppe | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Worktree removal started. | Entfernen des Worktrees gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

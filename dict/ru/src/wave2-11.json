@@ -745,11 +745,6 @@
   "context": "routes/index.tsx"
  },
  {
-  "en": "bb status --json",
-  "ru": "bb status --json",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "bb tasks",
   "ru": "bb tasks",
   "context": "routes/index.tsx"

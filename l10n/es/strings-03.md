@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading terminal | Cargando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading the changelog… | Cargando novedades… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | Cargando las conexiones… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | Cargando los valores de ejecución por defecto del proyecto... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading the registry… | Cargando el registro… | plugin provider-acp (text) | `src/bb-0.51-09.json` |
@@ -1005,7 +1007,5 @@
 | Renders app-wide floating interface content. | Muestra contenido flotante de la interfaz en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | Muestra contenido del plugin dentro de los mensajes del hilo. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | Muestra estos bloques de código delimitados dentro de los mensajes del asistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Reopen closed panel tab | Reabrir pestaña cerrada del panel | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reopen issue | Reabrir incidencia | plugin github (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

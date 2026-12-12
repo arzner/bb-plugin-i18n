@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check npm for a newer release. | npm で新しいリリースを確認できませんでした。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | このエージェントを確認できませんでした | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | このスレッドのプルリクエストを確認できませんでした | plugin tasks (title) | `src/bb-0.51-07.json` |
 | Couldn't copy upgrade command | アップグレードコマンドをコピーできませんでした | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -1005,6 +1006,5 @@
 | Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | ソースが無効です。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Invalid task link. Expected a task key like TSK-4. | 無効なタスクのリンクです。TSK-4 のようなタスクキーが必要です。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

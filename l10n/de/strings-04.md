@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
-| Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
-| Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Must be at most 1. | Darf höchstens 1 sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Must be greater than 0 and at most 1. | Muss größer als 0 und höchstens 1 sein. |  | `src/bb-0.50-27.json` |
 | Must be greater than 0. | Muss größer als 0 sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -410,9 +407,6 @@
 | Open Claude Code provider details | Details zum Claude-Code-Anbieter öffnen |  | `src/bb-0.50-10.json` |
 | Open Codex provider details | Details zum Codex-Anbieter öffnen |  | `src/bb-0.50-10.json` |
 | Open Context Meter details | Details zu Context Meter öffnen |  | `src/bb-0.50-10.json` |
-| Open Create custom light palette | „Eigene helle Palette erstellen“ öffnen |  | `src/bb-0.50-10.json` |
-| Open Create custom light palette (unsubmitted draft) | „Eigene helle Palette erstellen“ öffnen (nicht gesendeter Entwurf) |  | `src/bb-0.50-10.json` |
-| Open Create custom light palette — Thread working | „Eigene helle Palette erstellen“ öffnen – Thread arbeitet |  | `src/bb-0.50-10.json` |
 | Open Custom instructions details | Details zu Custom instructions öffnen |  | `src/bb-0.50-10.json` |
 | Open data directory | Datenverzeichnis öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Open Dependabot details | Details zu Dependabot öffnen |  | `src/bb-0.50-10.json` |
@@ -869,7 +863,6 @@
 | Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
 | Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
 | Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Project: BB | Projekt: BB |  | `src/bb-0.50-11.json` |
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
 | Project: Personal | Projekt: Persönlich |  | `core.json` |
 | Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
@@ -999,12 +992,19 @@
 | Ran an automation | Eine Automatisierung ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran background agent: | Hintergrund-Agent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran background command: | Hintergrundbefehl ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran bb status --json | bb status --json ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran command | Befehl ausgeführt | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Ran headroom\_status | headroom\_status ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran JavaScript | JavaScript ausgeführt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Ran progressive\_skill\_used | progressive\_skill\_used ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran script | Skript ausgeführt | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
 | Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
+| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

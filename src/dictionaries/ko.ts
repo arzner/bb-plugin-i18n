@@ -631,6 +631,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Closed": "닫힘",
   "Closed agent": "에이전트 닫음",
   "Closing agent": "에이전트 닫는 중",
+  "Cloud": "클라우드",
   "Code & Reviews": "코드 및 검토",
   "Code block": "코드 블록",
   "Code expired": "코드 만료됨",
@@ -1804,6 +1805,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Labeled rows above the thread list": "스레드 목록 위의 레이블이 있는 행",
   "Labels": "레이블",
   "Labels, agent presets, and folders.": "레이블, 에이전트 프리셋, 폴더입니다.",
+  "Laptop": "노트북",
   "Large": "크게",
   "Large archived files deleted": "보관된 대용량 파일 삭제됨",
   "Large files in archived threads": "보관된 스레드의 대용량 파일",
@@ -4520,4 +4522,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name} in {name2}", text: "__BB_NODE_A__파일 찾는 중: __BB_NODE_B__{name2}에서 패턴 “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file" },
   { en: "__BB_NODE_A__Finding files__BB_NODE_B__matching {name}", text: "__BB_NODE_A__파일 찾는 중: __BB_NODE_B__패턴 “{name}”", note: "timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern" },
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__새 __BB_NODE_B__브랜치", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
+  { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__스레드 {n}개 __BB_NODE_B__선택됨", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
 ];

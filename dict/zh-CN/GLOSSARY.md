@@ -68,6 +68,8 @@ English rather than get the wrong script.
 | pin / unpin | 置顶 / 取消置顶 | |
 | server move | 服务器迁移 | |
 | desktop app | 桌面应用 | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | 桌面端 | one value for both meanings, pairs with 移动端 (Mobile); bare 桌面 reads as the desktop screen |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | 笔记本电脑, 云端 | |
 | safe mode (plugins) | 安全模式 | |
 | Default (an option) | 默认 | |
 | System default | 跟随系统 | |
@@ -320,6 +322,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 已找到 {name2} 中匹配“{name}”的文件 (done),
    正在查找匹配“{name}”的文件 (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): 已选择 {n} 个对话,
+   all in the first piece; the second stays empty.
 
 ## Decisions
 

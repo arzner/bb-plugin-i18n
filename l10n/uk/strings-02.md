@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle provider backward | Попередній провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Наступний провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Зменшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Збільшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -75,7 +76,7 @@
 | Description (markdown) | Опис (markdown) | plugin github (placeholder) | `src/bb-0.51-08.json` |
 | Description — rich text, round-trips as markdown for agents | Опис — форматований текст, для агентів передається як markdown | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Бажані зміни: \[Заміни це описом того, чим нова навичка має відрізнятися від зразка.\] | plugin skills (text) | `src/bb-0.51-02.json` |
-| Desktop | Для ПК | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
+| Desktop | ПК | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
 | Desktop notifications | Сповіщення на ПК | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Desktop updates haven't been checked yet. | Оновлення застосунку для ПК ще не перевірялися. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Destination machine name or ID (required for a thread without a host) | Назва або ID цільової машини (обов’язково для треду без хоста) | plugin secrets (description) | `src/bb-0.52-02.json` |
@@ -872,6 +873,7 @@
 | Labeled rows above the thread list | Підписані рядки над списком тредів | plugin navigation (description) | `src/bb-0.51-09.json` |
 | Labels | Мітки | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | Мітки, пресети агентів і теки. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Laptop | Ноутбук | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
 | Large | Великий | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | Великі файли архіву видалено | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | Великі файли в архівованих тредах | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading skills | Завантаження навичок | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | Завантаження навичок skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | Завантаження сховища | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
-| Loading subagent activity... | Завантаження активності субагента... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading terminal | Завантаження термінала | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

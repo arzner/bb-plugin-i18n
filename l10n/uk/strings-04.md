@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renders plugin-provided content inside thread messages. | Відображає вміст від плагіна в повідомленнях треду. | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | Відображає ці блоки коду в повідомленнях асистента. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | Знову відкрити закриту вкладку панелі | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Знову відкрити задачу | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | Знову відкрити нещодавно закриту вкладку додаткової панелі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Tomorrow morning | Завтра вранці | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | Аргументи інструмента | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | Назва інструмента, наприклад linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

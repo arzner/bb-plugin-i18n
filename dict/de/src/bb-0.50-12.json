@@ -48,10 +48,6 @@
   "de": "advisor_review ausgeführt"
  },
  {
-  "en": "Ran bb status --json",
-  "de": "bb status --json ausgeführt"
- },
- {
   "en": "Ran headroom_status",
   "de": "headroom_status ausgeführt"
  },
@@ -310,10 +306,6 @@
  {
   "en": "Remove bb CLI",
   "de": "bb CLI entfernen"
- },
- {
-  "en": "Remove image.png",
-  "de": "image.png entfernen"
  },
  {
   "en": "Remove Provider usage from footer",
