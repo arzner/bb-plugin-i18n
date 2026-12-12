@@ -166,7 +166,7 @@
  },
  {
   "en": "Merge base",
-  "ru": "База ветки",
+  "ru": "База",
   "context": "components/dialogs/ThreadGitActionDialog.tsx"
  },
  {

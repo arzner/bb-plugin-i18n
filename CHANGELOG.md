@@ -8,9 +8,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Thread details: the "Merge base" row (shown when a checkout is not on the
   default branch) no longer clips in ru, es and pt-BR (#156). The same key
   is the composer's chip, and no context entry tells the two apart, so the
-  label now names the base branch in both places: ru «База ветки» (was
-  «База слияния», 78.8px of 78px), es «Rama base» (was «Base de fusión»,
-  84.1px), pt-BR «Branch base» (was «Base de mesclagem», 114.2px).
+  label is shorter in both places: ru «База» (was «База слияния», 78.8px
+  of 78px), es «Rama base» (was «Base de fusión», 84.1px), pt-BR «Branch
+  base» (was «Base de mesclagem», 114.2px).
   Sentences keep the glossary's merge base term; glossary rows added.
 - ru: the environment "Project checkout" is «Рабочая копия проекта», the
   glossary's noun (#157); it was «Чекаут проекта», which the thread details

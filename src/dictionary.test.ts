@@ -882,9 +882,10 @@ describe("thread details label column: Merge base (#156)", () => {
   // and the composer's chip, both next to the branch a checkout is compared
   // against; no context entry can tell them apart. «База слияния» (78.8px),
   // «Base de fusión» (84.1px) and «Base de mesclagem» (114.2px) clipped, so
-  // the label names the base branch. Sentences keep the glossary's term.
-  it("ru, es and pt-BR name the base branch in the label", () => {
-    expect(translateValue(DICTIONARIES.ru, "Merge base")).toBe("База ветки");
+  // the label is shorter: ru «База» («База ветки main» read as "the base of
+  // branch main"), es and pt-BR "base branch". Sentences keep the glossary term.
+  it("ru names the base, es and pt-BR the base branch in the label", () => {
+    expect(translateValue(DICTIONARIES.ru, "Merge base")).toBe("База");
     expect(translateValue(DICTIONARIES.es, "Merge base")).toBe("Rama base");
     expect(translateValue(DICTIONARIES["pt-BR"], "Merge base")).toBe("Branch base");
   });

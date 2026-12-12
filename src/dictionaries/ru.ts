@@ -2794,7 +2794,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Mention thread": "Упомянуть тред",
   "Menu": "Меню",
   "Merge": "Слияние",
-  "Merge base": "База ветки",
+  "Merge base": "База",
   "Merge pull request": "Влить пул-реквест",
   "Merge the environment's pull request with the given method.": "Влить пул-реквест окружения указанным способом.",
   "Mergeability unknown": "Возможность слияния неизвестна",
