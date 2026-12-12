@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 106 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 40 |
+| sentences translated as one unit | 41 |
 | window titles | 37 |
 
 ## Strings
@@ -257,6 +257,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Выбрано: `{n}` тред │ ∅<br>**2, 3, 4:** Выбрано: `{n}` треда │ ∅<br>**0, 5, 6, 0.5:** Выбрано: `{n}` тредов │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Открыть │ \[…\] │ и отбросить несохранённые изменения? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | **1, 21, 31:** `{n}` │ требует исправления<br>**2, 3, 4:** `{n}` │ требуют исправления<br>**0, 5, 6, 0.5:** `{n}` │ требуют исправления | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Это безвозвратно удалит базу данных, настройки и данные плагинов, оставшиеся на │ \[…\] │ после переноса сервера на │ \[…\] │ . Сервер на │ \[…\] │ это не затронет. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 
 ## Window titles
 

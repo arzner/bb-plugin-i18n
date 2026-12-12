@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 40 |
+| sentences translated as one unit | 41 |
 | window titles | 37 |
 
 ## Strings
@@ -253,6 +253,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 스레드 `{n}`개 │ 선택됨 | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 저장하지 않은 변경 사항을 버리고 │ \[…\] │ 파일을 여시겠습니까? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}`개 │ 수정 필요 | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 │ \[…\] │ 머신에 남아 있던 것이며, 서버 이전 대상은 │ \[…\] │ 입니다. │ \[…\] │ 머신의 서버는 영향을 받지 않습니다. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 
 ## Window titles
 

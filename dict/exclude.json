@@ -196,10 +196,6 @@
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
-  "en": ". The server on",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
   "en": ". bb renames it to a backup folder next to it and never merges it.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
@@ -316,10 +312,6 @@
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
-  "en": "is not affected.",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
   "en": "is not connected. Removing it now skips environment cleanup on the machine: files and worktrees left on its disk are not deleted, and its environments become read-only history. The machine provider's removal still runs. Use this only if the machine is gone or will not come back.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
@@ -337,10 +329,6 @@
  },
  {
   "en": "keeps its cookies in a protected folder. Turn on Full Disk Access for BB in System Settings → Privacy & Security, then come back. You can turn it off again after the import.",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
-  "en": "kept when the server moved to",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
@@ -738,9 +726,5 @@
  {
   "en": "· the start of every tool name, as in",
   "why": "Piece of the MCP connection form's short-name hint, between a name and an example tool name."
- },
- {
-  "en": "This permanently deletes the database, settings and plugin data",
-  "why": "Start of the server-move warning \"This permanently deletes the database, settings and plugin data <machine> kept when the server moved to <host>. The server on <host> is not affected.\" (#96); the rest is excluded, so translating only this piece gives a half-English destructive confirmation."
  }
 ]

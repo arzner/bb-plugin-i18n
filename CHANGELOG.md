@@ -3,6 +3,40 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.14 (bb 0.52.0)
+
+- A machine's name is never translated (#152): a machine named "Server",
+  "Desktop" or «ПК» keeps its name in every language where bb 0.52 marks
+  it, like a thread's title or a project's name. That covers Settings →
+  Machines (with the row's hints, which keep the name through templates
+  only), the composer's machine picker (button, groups, options and their
+  hints, the heading of the only machine when it is not this one), the
+  machine under a thread's composer, the sidebar organized by machine
+  (with the group's hints, likewise), a machine's breadcrumb, a project's
+  folders by machine, the Info panel and the updates page. A provider in
+  line with a machine in the picker stays bb's label. bb's labels around the
+  name ("this machine", "Online", "(offline)", "No machine") are translated
+  as before, and so is "Unknown machine", which bb writes into a machine's
+  group when it no longer knows the machine. Where bb renders the name as
+  a text node between its own words ("Remove Server?", "Move the server to
+  Desktop", "Server reconnected", "Update Server", "Set up Docs on
+  Server"), the sentence's shape marks it, bb's words read exactly as bb
+  writes them, spaces included: `NAME_SENTENCES` in
+  `src/name-sentences.ts`. Names are not collected as missing strings.
+  Not covered yet (#176; a machine's name there is still translated when
+  it equals a key): the concurrency limit plugin's per-machine rows, the
+  terminal's machine selector, the project folder dialog's machine menu,
+  the worktree plugin's checkouts, and cloud machines shown with their
+  provider's logo.
+- Settings → Machines → the machine the server moved away from → Delete
+  old copy: the warning "This permanently deletes the database, settings
+  and plugin data <machine> kept when the server moved to <host>. The
+  server on <host> is not affected." is one translated sentence in all
+  nine languages (#153), a row entry with the two names as fixed slots.
+  Its four pieces leave `dict/exclude.json` (#149); alone, none of them is
+  translated, so the warning stays English whole where the row does not
+  match.
+
 ## 0.12.13 (bb 0.52.0)
 
 - A label the plugin has translated gets its English back when bb moves it

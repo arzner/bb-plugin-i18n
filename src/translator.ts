@@ -29,9 +29,15 @@ import {
   type PluginIdentity,
   type PluginNameRules,
 } from "./plugin-names.js";
+import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
+  MACHINE_GROUP_NAME_SELECTOR,
+  MACHINE_NAME_FALLBACKS,
+  MACHINE_NAME_LABEL_SELECTOR,
+  MACHINE_NAME_SELECTOR,
+  MACHINE_NAME_TEXT_SELECTOR,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
@@ -146,8 +152,22 @@ const SECTION_GROUP = "[data-sidebar-section-id]";
 const PROJECT_GROUP = "[data-sidebar-project-id]";
 /** bb's own project, named by bb. */
 const PERSONAL_PROJECT = "proj_personal";
+/**
+ * Around a machine's group (organized by machine), its header and threads;
+ * bb's own "No machine" has its own key.
+ */
+const MACHINE_GROUP =
+  '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"])';
+/** A machine's row in Settings → Machines. */
+const MACHINE_ROW = "[data-machine-row]";
 /** The name in a group's header: bb's truncated label span. */
 const GROUP_NAME = "span[title], span.truncate";
+/**
+ * The most child nodes of an element that holds one of bb's sentences
+ * around a name (`NAME_SENTENCES`): its pieces, the spaces between them and
+ * an icon. A list with more is read no further.
+ */
+const SENTENCE_NODES = 2 * NAME_SENTENCE_PIECES + 2;
 /** Text in these is never seen, so it is no piece of a sentence. */
 const INVISIBLE = "svg,style,script,noscript,template";
 /** Edge whitespace of a text: kept around what a slot writes. */
@@ -162,6 +182,16 @@ interface RowState {
   readonly fixed: readonly Text[];
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
+}
+
+/** A sentence of bb's around a name (`NAME_SENTENCES`) and where a piece is in it. */
+interface NameSentence {
+  /** The element's text nodes that are not whitespace, in order. */
+  readonly texts: readonly Text[];
+  /** Per piece: whether it is in a name's place. */
+  readonly names: readonly boolean[];
+  /** Index of the piece asked about. */
+  readonly at: number;
 }
 
 /** The pieces of one element, as `RowRules.match` reads them. */
@@ -275,23 +305,11 @@ function translationOffThroughout(element: Element): boolean {
  * Whether `element` keeps its text and hints as bb wrote them: it is (or is
  * inside) a name a person gave (`USER_CONTENT_SELECTOR`), or translation is
  * off there (`translate="no"`). A translation of ours found in such a place
- * gets its English back.
+ * gets its English back. The translator also lets through the places where
+ * bb itself names a machine ("Unknown machine"), which only it can read.
  */
 export function keptAsWritten(element: Element | null): boolean {
   return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
-}
-
-/**
- * Whether a text in `parent` keeps bb's English: `keptAsWritten`, or a
- * protected area (`PROTECTED_SELECTOR`).
- */
-function keepsEnglish(parent: Element | null): boolean {
-  return parent !== null && (keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
-}
-
-/** `keptAsWritten` for `element` and everything inside it. */
-function keptThroughout(element: Element): boolean {
-  return element.closest(USER_CONTENT_SELECTOR) !== null || translationOffThroughout(element);
 }
 
 export class Translator {
@@ -562,7 +580,7 @@ export class Translator {
     // translate="no" may hold a translate="yes" further in; only a subtree
     // without one is skipped whole, the rest is decided node by node. A
     // name a person gave is skipped whole.
-    if (keptThroughout(element)) {
+    if (this.keptThroughout(element)) {
       this.restoreWithin(element);
       return;
     }
@@ -582,7 +600,7 @@ export class Translator {
           }
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
-            candidateElement.matches(USER_CONTENT_SELECTOR)
+            (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement))
           ) {
             this.restoreWithin(candidateElement);
             return NodeFilter.FILTER_REJECT;
@@ -618,11 +636,24 @@ export class Translator {
     // English back.
     const tracked = this.tracks(node);
     // A label of ours moved under translate="no", into a name a person
-    // gave or into a protected area (a message, code, data-bb-i18n-skip)
-    // gets its English back.
-    if (keptAsWritten(node.parentElement) || (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null)) {
+    // gave (also a name in one of bb's sentences, `NAME_SENTENCES`) or into
+    // a protected area (a message, code, data-bb-i18n-skip) gets its
+    // English back.
+    const sentence = this.sentenceOf(node);
+    if (
+      this.keptAsWritten(node.parentElement) ||
+      sentence?.names[sentence.at] === true ||
+      (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null)
+    ) {
       this.giveBack(node);
       return;
+    }
+    // bb's word that completes a sentence around a name: a translation of
+    // ours that a piece took before it turned out to be a name goes back.
+    if (sentence !== null) {
+      sentence.texts.forEach((text, index) => {
+        if (sentence.names[index] === true && this.writtenText.get(text) === text.data) this.giveBack(text);
+      });
     }
     const row = this.rowOf.get(node);
     if (row !== undefined) {
@@ -674,7 +705,7 @@ export class Translator {
   private translateAttributes(element: Element): void {
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
@@ -689,7 +720,10 @@ export class Translator {
       if (value === null) continue;
       const ours = writtenValue === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
-      if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
+      // A hint that is nothing but a machine's name stays as bb wrote it,
+      // also one we translated before the element became a machine's.
+      const named = attribute === "aria-label" && element.matches(MACHINE_NAME_LABEL_SELECTOR);
+      if (english === undefined || english === null || (ours && !named && !this.dependsOnPlace(english))) continue;
 
       let resolution = resolveValue(
         this.dictionary,
@@ -697,15 +731,17 @@ export class Translator {
         this.templates,
         this.contextAt(element, element),
       );
-      // In the header of a group a person named (a section, a project), a
-      // hint that holds the name is translated by a template that puts the
-      // name back whole, or not at all: an entry for the whole label is
-      // bb's wording for its own group ("Collapse Threads section"), and a
-      // shorter template would cut the name ("QA section actions" of a
-      // project "QA section").
+      // In the header of a group a person named (a section, a project, a
+      // machine) and in a machine's row in the settings, a hint that holds
+      // the name is translated by a template that puts the name back whole,
+      // as bb wrote it, or not at all: an entry for the whole label is bb's
+      // wording for its own group ("Collapse Threads section", "Threads
+      // actions"), and a shorter template would cut the name ("QA section
+      // actions" of a project "QA section").
       if (resolution.via !== undefined) {
-        const name = personNamedGroup(element);
-        if (name !== null && holdsWord(resolution.key, name)) {
+        const place = personNamedGroup(element) ?? machineRowName(element);
+        const name = place === null || this.namedByBb(place.label) ? null : place.name;
+        if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
           if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
           if (resolution.output !== null && !resolution.output.includes(name)) {
             resolution = { ...resolution, output: null };
@@ -713,14 +749,15 @@ export class Translator {
         }
       }
       const output =
-        resolution.output !== null &&
-        this.pluginNames?.userEntry(resolution.entry) === false &&
-        this.showsPlugin(resolution.key, element, element)
+        named ||
+        (resolution.output !== null &&
+          this.pluginNames?.userEntry(resolution.entry) === false &&
+          this.showsPlugin(resolution.key, element, element))
           ? null
           : resolution.output;
       const next = output ?? (ours ? english : null);
       if (next === null) {
-        if (resolution.via === undefined) this.recordMissing(english, element, true);
+        if (resolution.via === undefined && !named) this.recordMissing(english, element, true);
         continue;
       }
       if (next === value) continue;
@@ -745,7 +782,7 @@ export class Translator {
       // editor, a message), or marked it, ends this pass over it and puts
       // back what is still ours: a marker's change is not queued.
       this.writeAttribute(element, attribute, next);
-      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
+      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
         this.restoreAttributes(element);
         return;
       }
@@ -849,8 +886,81 @@ export class Translator {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (keptAsWritten(parent)) return true;
+    if (this.keptAsWritten(parent)) return true;
+    const sentence = this.sentenceOf(text);
+    if (sentence?.names[sentence.at] === true) return true;
     return key !== null && this.pluginNames?.has(key) === true && this.showsPlugin(key, text, parent);
+  }
+
+  /**
+   * `keptAsWritten` (the function), except where bb itself names a
+   * machine (`namedByBb`): that is bb's label, translated as one.
+   */
+  private keptAsWritten(element: Element | null): boolean {
+    if (element === null) return false;
+    return this.inPersonsName(element) || translationOff(element);
+  }
+
+  /** `keptAsWritten` for `element` and everything inside it. */
+  private keptThroughout(element: Element): boolean {
+    return this.inPersonsName(element) || translationOffThroughout(element);
+  }
+
+  /**
+   * Whether a text in `parent` keeps bb's English: `keptAsWritten`, or a
+   * protected area (`PROTECTED_SELECTOR`).
+   */
+  private keepsEnglish(parent: Element | null): boolean {
+    return parent !== null && (this.keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
+  }
+
+  /** Whether `element` is (or is inside) a name a person gave. */
+  private inPersonsName(element: Element): boolean {
+    for (let name = element.closest(USER_CONTENT_SELECTOR); name !== null; ) {
+      if (!this.namedByBb(name)) return true;
+      name = name.parentElement?.closest(USER_CONTENT_SELECTOR) ?? null;
+    }
+    return false;
+  }
+
+  /**
+   * Whether the name of a machine's group in `element` is bb's own word for
+   * a machine it no longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`).
+   * Read in English, exactly as written: the translation of ours there must
+   * not hide it, and a machine named "Unknown  machine" is a name.
+   */
+  private namedByBb(element: Element): boolean {
+    return (
+      element.matches(MACHINE_GROUP_NAME_SELECTOR) &&
+      MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true))
+    );
+  }
+
+  /**
+   * The sentence of bb's around a name that `node` is a piece of: the text
+   * nodes of its element read a sentence of `NAME_SENTENCES` (bb's English,
+   * exactly as written), and `names` marks the pieces in a name's place.
+   * The own text of `MACHINE_NAME_TEXT_SELECTOR` is a name by itself. `null`
+   * for anything else.
+   */
+  private sentenceOf(node: Text): NameSentence | null {
+    const parent = node.parentElement;
+    if (parent === null || this.englishOf(node).trim().length === 0) return null;
+    if (parent.matches(MACHINE_NAME_TEXT_SELECTOR)) return { texts: [node], names: [true], at: 0 };
+    if (node.previousSibling === null && node.nextSibling === null) return null;
+    const texts: Text[] = [];
+    let read = 0;
+    for (let child = parent.firstChild; child !== null; child = child.nextSibling) {
+      read += 1;
+      if (read > SENTENCE_NODES) return null;
+      if (child.nodeType !== Node.TEXT_NODE || this.englishOf(child as Text).trim().length === 0) continue;
+      if (texts.length === NAME_SENTENCE_PIECES) return null;
+      texts.push(child as Text);
+    }
+    const at = texts.indexOf(node);
+    if (at < 0 || texts.length < 2) return null;
+    const names = sentenceNames(texts.map((text) => this.englishOf(text)));
+    return names === null ? null : { texts, names, at };
   }
 
   /** The English of a text node: our translation reads as its original. */
@@ -1112,17 +1222,18 @@ export class Translator {
   }
 
   /**
-   * The text of `element` as bb wrote it, normalized: our translations
-   * inside read as their originals. Empty for text longer than a name.
+   * The text of `element` as bb wrote it, normalized (`exact`: as it is):
+   * our translations inside read as their originals. Empty for text longer
+   * than a name.
    */
-  private englishTextOf(element: Element): string {
+  private englishTextOf(element: Element, exact = false): string {
     let text = "";
     const walker = bbTextWalker(element);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       text += this.englishOf(current as Text);
       if (text.length > SLOT_TEXT_LENGTH) return "";
     }
-    return normalizeKey(text);
+    return exact ? text : normalizeKey(text);
   }
 
   /**
@@ -1409,7 +1520,7 @@ export class Translator {
       if (current.nodeType === Node.TEXT_NODE) {
         const text = current as Text;
         if (!this.tracks(text)) continue;
-        if (keepsEnglish(text.parentElement)) this.giveBack(text);
+        if (this.keepsEnglish(text.parentElement)) this.giveBack(text);
         else this.forgetOverwrittenText(text);
       } else {
         this.restoreAttributes(current as Element);
@@ -1542,24 +1653,43 @@ export class Translator {
 }
 
 /**
- * The name of the sidebar group whose header holds `element`, when a person
- * named that group: a section (at any depth) or a project other than
- * Personal. `null` for bb's own groups ("Threads", "Pinned", Personal), for
- * a thread's row (its title is in "Open <title>", kept whole, and in
- * templates only) and outside the sidebar.
+ * The name of the sidebar group whose header holds `element`, and the
+ * element showing it, when a person named that group: a section (at any
+ * depth), a project other than Personal, or a machine (organized by
+ * machine). `null` for bb's own groups ("Threads", "Pinned", Personal, "No
+ * machine"), for a thread's row (its title is in "Open <title>", kept
+ * whole, and in templates only) and outside the sidebar. A machine's group
+ * bb names "Unknown machine" is told apart by the caller.
  */
-function personNamedGroup(element: Element): string | null {
+function personNamedGroup(element: Element): { readonly name: string; readonly label: Element } | null {
   const row = element.closest(SIDEBAR_ROW);
   if (row === null) return null;
   const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
   if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
   const project = row.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
-  if (row.closest(SECTION_GROUP) === null && (project === undefined || project === PERSONAL_PROJECT)) return null;
-  // The header's name: with its `title` in a top-level header, without one
-  // in a section nested in a project.
+  if (
+    row.closest(SECTION_GROUP) === null &&
+    (project === undefined || project === PERSONAL_PROJECT) &&
+    row.closest(MACHINE_GROUP) === null
+  ) {
+    return null;
+  }
+  // The header's name, exactly as bb wrote it: with its `title` in a
+  // top-level header, without one in a section nested in a project.
   const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
-  const name = normalizeKey(label?.getAttribute("title") || label?.textContent || "");
-  return name.length > 0 ? name : null;
+  const name = label?.getAttribute("title") || label?.textContent || "";
+  return label === undefined || name.trim().length === 0 ? null : { name, label };
+}
+
+/**
+ * The name of the machine whose row in Settings → Machines holds `element`,
+ * and the element showing it: the row's link ("Open <name>") and menu
+ * button ("<name> actions") repeat it. `null` outside such a row.
+ */
+function machineRowName(element: Element): { readonly name: string; readonly label: Element } | null {
+  const label = element.closest(MACHINE_ROW)?.querySelector(MACHINE_NAME_SELECTOR);
+  const name = label?.textContent ?? "";
+  return label == null || name.trim().length === 0 ? null : { name, label };
 }
 
 function holdsWord(text: string, word: string): boolean {

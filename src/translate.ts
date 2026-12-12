@@ -54,8 +54,88 @@ export const PROTECTED_SELECTOR = [
 ].join(",");
 
 /**
+ * The name in the header of a machine's group in the sidebar organized by
+ * machine, with its `title`. bb's own group "No machine" has its own key; a
+ * group of a machine bb no longer knows is named "Unknown machine" by bb
+ * with the same markup, and the translator tells that one apart
+ * (`MACHINE_NAME_FALLBACKS`).
+ */
+export const MACHINE_GROUP_NAME_SELECTOR =
+  '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"]) > [data-sidebar-rename-row] > [data-sidebar="group-label"] span[title]';
+
+/**
+ * Elements that hold a machine's name: the name a person gave the machine,
+ * or the host name it reported when it was paired. bb renders it in many
+ * places, mostly through one component (its icon, then the name), and the
+ * name may read like a label ("Server", "Desktop"). Part of
+ * `USER_CONTENT_SELECTOR`. A name that is only text among other text, inside
+ * a sentence of a dialog ("Remove <name>?"), has no element of its own:
+ * `NAME_SENTENCES` (name-sentences.ts) covers those.
+ */
+export const MACHINE_NAME_SELECTOR = [
+  // bb's MachineLabel: a span holding the machine's icon and a span with
+  // the name. Settings → Machines, the composer's machine picker (button
+  // and options), the machine under a thread's composer. The thread's
+  // machine status ("Machine is paused") puts the icon in a div or a
+  // button, and the Info panel's label "Machine" sits in a `dt`.
+  ':not(dt) > span > svg[data-icon^="machine:"]:first-child + span:last-child',
+  // A machine in the composer's list of where a thread runs. A provider's
+  // row there ("Worktree", its description) has the same content markup
+  // under another value.
+  '[role="option"][data-value^="machine:"] > [data-machine-target-content] > [data-machine-target-icon] + span',
+  // A machine's group in that list, with its environments: the heading
+  // holds its status dot (an empty span), the name, and bb's "this
+  // machine" and "last seen …" after it.
+  '[cmdk-group-heading] > span > span[aria-hidden="true"]:empty:first-child + span',
+  MACHINE_GROUP_NAME_SELECTOR,
+  // The last crumb of a machine's settings page: Settings › Machines › name.
+  'li:has(> a[href$="/settings/machines"]) + li > [aria-current="page"]',
+  // A project's folders by machine (Settings → a project): a settings row
+  // led by the machine's icon, its title a link to the machine's settings.
+  'div:has(> svg[data-icon^="machine:"]) + div > span > a[href*="/settings/machines/"]',
+  // The machine of a thread in the Info panel: its label holds the
+  // machine's icon; the value is the name, "(offline)" after it.
+  'dt:has(svg[data-icon^="machine:"]) + dd > span[title] > span:first-child',
+  // A machine's row on the updates page: its icon, then its name (a
+  // button when the row opens) and bb's tags ("this machine").
+  "[data-updates-machine] > div:first-child > span:first-child > span:last-child > :first-child",
+].join(",");
+
+/**
+ * Elements whose own text (their text nodes, not what their child elements
+ * hold) is a machine's name: the heading of a machine's group in the
+ * composer's machine list when bb shows that machine's environments alone
+ * (its options are "provider:<host id>:<provider>", or bb's one disabled
+ * "host-unavailable" with the reason when the machine cannot run work).
+ * With several machines the heading holds the name in a span with bb's
+ * "this machine" beside it, kept by `MACHINE_NAME_SELECTOR`; this one leaves
+ * those alone.
+ */
+export const MACHINE_NAME_TEXT_SELECTOR = [
+  '[cmdk-group]:has([role="option"][data-value^="provider:host_"]) > [cmdk-group-heading]',
+  '[cmdk-group]:has([role="option"][data-value="host-unavailable"]) > [cmdk-group-heading]',
+].join(",");
+
+/**
+ * Elements whose `aria-label` is nothing but a machine's name, while they
+ * hold bb's labels too: a machine in the composer's machine picker (its
+ * value "machine:<id>", "this machine" beside the name). The hint stays as
+ * bb wrote it; the name inside is kept by `MACHINE_NAME_SELECTOR`.
+ */
+export const MACHINE_NAME_LABEL_SELECTOR = '[role="option"][data-value^="machine:"]';
+
+/**
+ * What bb itself writes in the header of a machine's group
+ * (`MACHINE_GROUP_NAME_SELECTOR`) when it no longer knows the machine: a
+ * label of bb's, translated as one. A machine a person named exactly so
+ * reads as bb's label there, and only there.
+ */
+export const MACHINE_NAME_FALLBACKS: readonly string[] = ["Unknown machine"];
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
- * thread's title, a section's, a project's or a branch's name. Such a name
+ * thread's title, a section's, a project's, a branch's or a machine's name
+ * (`MACHINE_NAME_SELECTOR`). Such a name
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -105,6 +185,7 @@ export const USER_CONTENT_SELECTOR = [
   // (worktree and checkout), with its `title`. The picker's actions ("New
   // branch", "Checkout", "Use …") and worktree rows have other values.
   'button[data-branch-picker-row][data-value^="branch:"]',
+  MACHINE_NAME_SELECTOR,
 ].join(",");
 
 /**
@@ -141,6 +222,8 @@ export const UNCOLLECTED_SELECTOR = [
   "[data-machine-target-content]",
   // A machine's row on the updates page: its name, and "Update <name>".
   "[data-updates-machine]",
+  // The heading of a machine's group in the machine list.
+  MACHINE_NAME_TEXT_SELECTOR,
 ].join(",");
 
 /**
