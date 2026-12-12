@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
+| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
 | Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
 | Failed to queue message. | Не удалось поставить сообщение в очередь. |  | `src/wave2-09.json` |
@@ -152,6 +155,7 @@
 | first cut · 00:42 | черновой монтаж · 00:42 | ToolsView (text) | `src/batch4.json` |
 | First-principles codebase simplification | Упрощение кодовой базы от первых принципов |  | `src/wave2-09.json` |
 | Fit image to screen | Вписать изображение в экран | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
+| Five-hour limit | Пятичасовой лимит |  | `core.json` |
 | Fix | Исправить | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Fix auth bug | Исправить баг аутентификации |  | `src/wave2-03.json` |
 | Fix auth bug assigned to parent | Исправить баг аутентификации, назначенный родительскому треду |  | `src/wave2-09.json` |
@@ -1002,9 +1006,5 @@
 | Merge base | База | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
 | Merge the environment's pull request with the given method. | Влить пул-реквест окружения указанным способом. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
-| Mergeability unknown | Возможность слияния неизвестна |  | `src/wave2-06.json` |
-| Mergeable | Можно влить |  | `src/wave2-09.json` |
-| MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
-| Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -158,11 +158,12 @@ export function compilePluginNames(
 
 /**
  * The plugin id a path names: the last segment after `plugins`
- * (`/plugins/<id>`, `/settings/plugins/<id>`), or `null`.
+ * (`/plugins/<id>`, `/settings/plugins/<id>`), or `null`. `plugins` in any
+ * case, as bb's router reads it (`/PLUGINS/<id>` is the plugin's page).
  */
 export function pluginIdOfPath(path: string): string | null {
   const segments = path.split("/").filter((segment) => segment.length > 0);
-  if (segments.length < 2 || segments[segments.length - 2] !== "plugins") return null;
+  if (segments.length < 2 || segments[segments.length - 2]!.toLowerCase() !== "plugins") return null;
   try {
     return decodeURIComponent(segments[segments.length - 1]!);
   } catch {

@@ -130,5 +130,29 @@
   {
     "en": "Home",
     "zh-CN": "首页"
+  },
+  {
+    "en": "Five-hour limit",
+    "zh-CN": "5 小时限额"
+  },
+  {
+    "en": "Daily limit",
+    "zh-CN": "每日限额"
+  },
+  {
+    "en": "Current session",
+    "zh-CN": "当前会话"
+  },
+  {
+    "en": "Daily usage",
+    "zh-CN": "每日用量"
+  },
+  {
+    "en": "Weekly usage",
+    "zh-CN": "每周用量"
+  },
+  {
+    "en": "Monthly usage",
+    "zh-CN": "每月用量"
   }
 ]

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
+| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
+| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
+| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
+| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
 | Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
 | Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
 | Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
@@ -1001,10 +1006,5 @@
 | Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
 | Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
 | Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
-| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
-| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
-| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -125,6 +125,7 @@
 | Current (detached) | 現在（切り離し） | plugin environment-project-checkout (text) | `src/bb-0.51-07.json` |
 | Current (empty repo) | 現在（空のリポジトリ） | plugin environment-project-checkout (text) | `src/bb-0.51-07.json` |
 | Current server | 現在のサーバー | plugin server-switcher (aria-label) | `src/bb-0.51-07.json` |
+| Current session | 現在のセッション |  | `core.json` |
 | Current: | 現在： | plugin environment-project-checkout (text) | `src/bb-0.51-07.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | カスタム | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
@@ -148,6 +149,8 @@
 | Cycle provider forward | 次のプロバイダーに切り替え | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 推論レベルを下げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 推論レベルを上げる | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Daily limit | 1日上限 |  | `core.json` |
+| Daily usage | 1日の使用量 |  | `core.json` |
 | Danger zone | 危険な操作 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
 | Dark | ダーク | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | ダークでハイコントラストな紫とピンク | index (description) | `src/bb-0.51-02.json` |
@@ -703,6 +706,7 @@
 | Finishing… | 完了処理中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | first cut · 00:42 | 初稿 · 00:42 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Fit image to screen | 画像を画面に合わせる | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Five-hour limit | 5時間上限 |  | `core.json` |
 | Fix | 修正 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Fix before moving | 移行前に修正 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Fix the plugin, then reload. | プラグインを修正してから再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Interrupted subagent: | サブエージェントが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | 中断されたツール： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Web 検索が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted workflow: | ワークフローが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

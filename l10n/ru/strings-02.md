@@ -415,6 +415,7 @@
 | Current (main) | Текущая (main) |  | `src/wave2-01.json` |
 | Current checkout | Текущее состояние |  | `src/wave2-01.json` |
 | Current server | Текущий сервер | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
+| Current session | Текущая сессия |  | `core.json` |
 | Current: | Текущая: | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
 | Current: master | Текущая: master |  | `src/wave2-08.json` |
 | currentHeight === nextHeight ? currentHeight : nextHeight, ); const list = listRef.current; const scroll = scrollRef.current; const editorElement = list?.querySelector | *same as English* |  | `src/wave2-12.json` |
@@ -446,6 +447,8 @@
 | Cycle provider forward | Следующий провайдер | app-command-metadata (text) | `src/wave2-02.json` |
 | Cycle reasoning effort backward | Уменьшить уровень рассуждения | app-command-metadata (text) | `src/wave2-02.json` |
 | Cycle reasoning effort forward | Увеличить уровень рассуждения | app-command-metadata (text) | `src/wave2-02.json` |
+| Daily limit | Дневной лимит |  | `core.json` |
+| Daily usage | Расход за день |  | `core.json` |
 | Danger zone | Опасная зона | MachineSettingsView, ProjectDetailSettingsView (title) | `src/batch3.json` |
 | Dark | Тёмная | SettingsView, plugin theme-preview (dark, label, text) | `src/batch3.json` |
 | Dark, high-contrast purple and pink | Тёмная высококонтрастная, фиолетовая и розовая | index (description) | `src/bb-0.50.json` |
@@ -538,7 +541,7 @@
 | delisted | убрана из каталога |  | `src/pi-gateways.json` |
 | Delivered | Доставлен | thread-detail (text) | `src/bb-0.50.json` |
 | Delivering answer | Передача ответа | thread-detail (text) | `src/wave2-08.json` |
-| Delivering answers to | Передача ответов для | thread-detail (text) | `src/wave2-08.json` |
+| Delivering answers to | Передача ответов на | thread-detail (text) | `src/wave2-08.json` |
 | Delivering permission | Передача разрешения | thread-detail (text) | `src/wave2-08.json` |
 | Delivering permissions | Передача разрешений | thread-detail (text) | `src/wave2-08.json` |
 | Delivery | Доставка | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.50.json` |
@@ -1004,8 +1007,5 @@
 | Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
-| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
-| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
-| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

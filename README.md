@@ -162,6 +162,7 @@ Matches are exact and only outside protected subtrees:
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
+| the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`) |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
 titled "Question" is a title, not the "Question" label.
@@ -344,7 +345,7 @@ language:
 
 | Card (bb 0.52) | Stays as written | Translated | DOM anchor |
 |---|---|---|---|
-| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
+| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none (and the screen readers' "Question 2" of the tab shown); the counter "1 of 3" beside the tabs, three text nodes, as one [row](#sentences-split-into-pieces) | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
 | the approval card's title | the reason the provider gives ("Path is outside allowed working directories", a hook's own words), text and `title`, even one that reads like a label or a template of bb's ("Action: verify access") | bb's titles when there is no reason: "Do you want to run this command?", "Do you want to make these changes?", "Do you want to grant this permission?", and for an ACP agent's tool call the tool's label bb shows while it runs ("Running command"); the hint "Click to collapse" of an unfolded title | `section[data-testid="approval-banner"] h3` and its button; a tool call's card holds `[data-testid="tool-use-ask"]` |
 | the approval card's detail lines | the value after the label: an item id, a folder, a command, an action, a tool, exactly as bb wrote it, at any length and with its spaces | the label: "Item:", "Write root:", "Action:", "Command:", "Tool:"; a grant as a whole ("Session grant: Network access", "Permission: Read 2 paths") | `section[data-testid="approval-banner"] li` |
 | a tool call's ask (an ACP agent's) | the headline (what the tool is to do, or the tool's name) and the tool after "Tool: " | "Tool:" | `[data-testid="tool-use-ask"] > div:first-child > span.font-mono`; the line `["Tool: ", NAME]` of `NAME_SENTENCES` |
@@ -428,7 +429,8 @@ up to eight levels above the label, bb names the plugin outright:
 - on the plugin's own page, while the address is `…/plugins/<id>`: the
   breadcrumb (`aria-current="page"`) and the right panel's tab of the
   plugin (the pressed or selected tab of a toolbar or tab list; a pressed
-  filter elsewhere is no tab);
+  filter elsewhere is no tab), and the [window title](#window-title)
+  `<name> · Plugins`;
 
 or where bb writes the name in a place of its own that says nothing else
 about the plugin, at the very position bb gives it there (bb 0.52), the
@@ -598,14 +600,38 @@ through an entry that names its screen, in `dict/<lang>/titles.json`:
   with `{name}` or `{n}`. What a placeholder stands for (a plugin's, a
   skill's or an automation's name) is put back as bb wrote it: it is a name,
   and the title keeps it as it is.
+- `{label}` stands for one of bb's labels, translated as the page
+  translates it: the whole value is an exact key of the dictionary (your
+  own entries included), never split at ` · `. Anything else there (a
+  category a third-party marketplace brings, a plugin's own name) makes
+  the entry not hold, and the title stays as bb wrote it unless another
+  entry holds. On a plugin's page (`/plugins/<id>`) the name of the
+  [third-party plugin](#third-party-plugin-names) of that id is never a
+  label, as on the page itself. At the same length of literal text a
+  `{label}` entry is tried before a `{name}` one:
+
+  ```json
+  [
+    { "en": "{label} · Plugins", "ru": "{label} · Плагины", "path": "/plugins" },
+    { "en": "{label} · Plugins", "ru": "{label} · Плагины", "path": "/plugins/:pluginId" },
+    { "en": "{name} · Plugins", "ru": "{name} · Плагины", "path": "/plugins/:pluginId" }
+  ]
+  ```
+
+  "Utilities · Plugins" on a catalog shelf reads «Утилиты · Плагины», a
+  third-party marketplace's "Data Science Tools · Plugins" stays English;
+  the built-in Memory's page reads «Память · Плагины», a third-party
+  plugin called "Memory" keeps "Memory · Плагины" on its own page. A
+  `{label}` entry may keep the rest of the title English (German, Spanish
+  and Brazilian Portuguese say "Plugins"): the label is what it translates.
 - `path` is bb's route of the screen, matched against the address:
   literal parts, `:param` for any one part, a trailing `*` for anything below
   (nothing included). Like bb's router, literal parts match in any case and
   against the decoded address (`/SETTINGS/appearance` is the settings page),
   so they are plain text without `%`. A title holds only on the screen its
-  entry names, so a plugin named "Browse" on its own page (`/plugins/browse`)
-  keeps "Browse · Plugins" as its name, while the catalog's "Browse ·
-  Plugins" is translated.
+  entry names, so a third-party plugin named "Browse" on its own page
+  (`/plugins/browse`) keeps "Browse · Plugins" as its name, while the
+  catalog's "Browse · Plugins" is translated.
 - `query` (optional) adds conditions on the address's search parameters:
   `null` means the parameter must be absent, a string that it has this
   value. The catalog's titles need `"shelf": null`: with `?shelf=` bb puts
@@ -634,7 +660,9 @@ it cannot use and translates the rest.
 [Your own entries](#your-own-translations) apply to a title as a whole: an
 entry for "Settings" changes the title of the settings page too. The parts of
 "Browse · Plugins" are not looked up one by one, and your entries add no
-screen: a thread named "Settings" keeps its title.
+screen: a thread named "Settings" keeps its title. Only a `{label}` is
+looked up on its own, with your entries as on the page: an entry for
+"Utilities" changes the catalog shelf's title as it changes the shelf.
 
 The plugin watches the `<title>` element: what bb writes is translated, and
 turning the plugin off or switching the language puts bb's title back. When
@@ -656,8 +684,8 @@ Screens and titles of bb 0.52.0:
 | `/settings`, `/settings/:section` (`/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | `<section>` · Settings: General · Settings, Appearance · Settings, Archived threads · Settings, … (bb 0.51: Settings) | yes |
 | `/settings/plugins/:pluginId`, `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<plugin, project or machine name>` · Settings | the part after the name |
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
-| `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | no |
-| `/plugins/:pluginId` | `<plugin name>` · Plugins | the part after the name |
+| `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
+| `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
 | `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
 | `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
@@ -1412,12 +1440,27 @@ section.
   "Threads": there it reads as bb's group, and the one of a project or a
   machine ("New thread in <project>") stays English, since its entry holds
   only in the group's header (#187).
+- Settings → Usage translates the usage windows bb's `provider-usage`
+  plugin names by their kind ("Five-hour limit", "Weekly · Opus"), those
+  bb's `provider-acp` names by period ("Monthly usage"), and their reset
+  times; a provider's own label of a window of another kind stays English
+  unless it is a key ("Current session" is). A model's name stays
+  as bb writes it, and so does the plan's badge beside an account ("Max",
+  "Team", "Prolite"), kept like a [name you gave](#names-you-gave)
+  (`PROVIDER_PLAN_SELECTOR`). The usage panel in the sidebar shows bb's
+  short names ("5h", "7d") and keeps its hover hints English, except those
+  of a model's window, which the same templates translate whole; its plan
+  badge has no protection yet, so a plan named like a key ("Max") is
+  translated there.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed
-  there. A name in it (a plugin's, a skill's, an automation's) stays as bb
-  writes it, also where the page shows a built-in plugin's translated name;
-  the title of a catalog category (`/plugins?shelf=…`) stays English.
+  there. A name in it (a skill's, an automation's, a plugin's on its
+  settings page) stays as bb writes it, also where the page shows a
+  built-in plugin's translated name; only a built-in plugin's own page
+  (`/plugins/<id>`) and a catalog shelf translate the name in the title.
+  A catalog category that is not one of bb's labels keeps its shelf's
+  whole title English.
 - A third-party plugin name stays English only where bb shows it as a
   plugin (see [Third-party plugin names](#third-party-plugin-names)). Where
   bb shows it without a link, a description or its page, and outside the

@@ -45,15 +45,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5952 |
+| translated | 5958 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 106 |
+| templates | 118 |
 | sidebar hints with the row's name | 4 |
-| sentences translated as one unit | 41 |
-| window titles | 34 |
+| sentences translated as one unit | 42 |
+| window titles | 36 |
 
 ## Strings
 
@@ -62,12 +62,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command expired |
-| [2](strings-02.md) | Command expires in | Failed tool: |
-| [3](strings-03.md) | Failed turn | Moving… |
-| [4](strings-04.md) | Much smaller live updates: | Ran subagent: |
-| [5](strings-05.md) | Ran tool | Star on GitHub |
-| [6](strings-06.md) | Star prompt | Works with |
-| [7](strings-07.md) | Workspace | 🧠 Extended |
+| [2](strings-02.md) | Command expires in | Failed to update thread. |
+| [3](strings-03.md) | Failed to update Viewed. | Move your server — experimental. |
+| [4](strings-04.md) | Moved file | Ran JavaScript |
+| [5](strings-05.md) | Ran progressive\_skill\_used | Stacked diff view |
+| [6](strings-06.md) | Stale worktrees | Working for you |
+| [7](strings-07.md) | Working locally | 🧠 Extended |
 
 ## Templates
 
@@ -187,6 +187,18 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · gekoppelt {label2} |
 | {label} · paired Yesterday | {label} · gekoppelt gestern |
 | last seen {label} | zuletzt online {label} |
+| `{n}` question<br>`{n}` questions | **1:** `{n}` Frage<br>**0, 2, 3:** `{n}` Fragen |
+| Question `{n}` | Frage `{n}` |
+| `{n}`% used | `{n}`% verbraucht |
+| · `{n}`% used | · `{n}`% verbraucht |
+| Resets in `{n}` min | Zurücksetzung in `{n}` Min. |
+| Resets in `{n}` hr | Zurücksetzung in `{n}` Std. |
+| Resets in `{n}` hr `{n2}` min | Zurücksetzung in `{n}` Std. `{n2}` Min. |
+| Resets `{name}` | Zurücksetzung: `{name}` |
+| Weekly · `{name}` | Wöchentlich · `{name}` |
+| Weekly · `{name}` · {label} | Wöchentlich · `{name}` · {label} |
+| Weekly · `{name}`: `{n}`% used. {label} | Wöchentlich · `{name}`: `{n}`% verbraucht. {label} |
+| Weekly · `{name}`: {label}. {label2} | Wöchentlich · `{name}`: {label}. {label2} |
 
 ## Sidebar hints with the row's name
 
@@ -255,6 +267,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | Datei │ \[…\] │ öffnen und deine ungespeicherten Änderungen verwerfen? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` │ zu beheben | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten auf │ \[…\] │ endgültig gelöscht – der Stand vom Serverumzug auf │ \[…\] │ . Der Server auf │ \[…\] │ ist nicht betroffen. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ von │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -294,6 +307,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | Durchsuchen · Plugins | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Installiert · Plugins | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Plugin erstellen · Plugins | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | *same as English* | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | *same as English* | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | Browse · Skills | `/skills !shelf` | Durchsuchen · Skills | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | Durchsuchen · Skills | the skill catalog; a ?shelf= collection puts its own name first |
 | My skills · Skills | `/skills !shelf` | Meine Skills · Skills | the skill library (?view=library); a ?shelf= collection puts its own name first |

@@ -130,5 +130,29 @@
   {
     "en": "last seen Yesterday",
     "de": "zuletzt online gestern"
+  },
+  {
+    "en": "Five-hour limit",
+    "de": "Fünf-Stunden-Limit"
+  },
+  {
+    "en": "Daily limit",
+    "de": "Tageslimit"
+  },
+  {
+    "en": "Current session",
+    "de": "Aktuelle Sitzung"
+  },
+  {
+    "en": "Daily usage",
+    "de": "Tagesnutzung"
+  },
+  {
+    "en": "Weekly usage",
+    "de": "Wochennutzung"
+  },
+  {
+    "en": "Monthly usage",
+    "de": "Monatsnutzung"
   }
 ]

@@ -991,6 +991,7 @@
 | Current (detached) | 目前（分離） | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current (empty repo) | 目前（空存放庫） | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | 目前伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
+| Current session | 目前工作階段 |  | `core.json` |
 | Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
@@ -1005,6 +1006,5 @@
 | Customize actions | 自訂操作 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。 | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | 自訂頁尾 | index (text) | `src/bb-0.51-02.json` |
-| Customize list | 自訂清單 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

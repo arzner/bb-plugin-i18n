@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove worktree | 移除工作樹 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove worktrees | 移除工作樹 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Removed | 已移除 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | 正在移除 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
+| Removing bb's Tailscale Serve mapping… | 正在移除 bb 的 Tailscale Serve 對應… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | 移除外掛市集失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Removing… | 正在移除… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | 重新命名 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Threads · Archived | 對話 · 已封存 | index (text) | `src/bb-0.51-07.json` |
 | Throughput | 吞吐量 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Tier | 等級 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Time | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| Timed out | 已逾時 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Timeline image preview | 時間軸圖片預覽 | thread-detail (title) | `src/bb-0.51-07.json` |
-| Tint browser tabs to tell instances apart. | 為瀏覽器分頁著色以區分執行個體。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
-| Title | 標題 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

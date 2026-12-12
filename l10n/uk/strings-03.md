@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading providers… | Завантаження провайдерів… | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading queued messages | Завантаження повідомлень у черзі | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Loading reasoning levels | Завантаження рівнів міркування | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
+| Loading registry skill | Завантаження навички з реєстру | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading servers | Завантаження серверів | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 | Loading settings navigation | Завантаження навігації налаштувань | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | Завантаження налаштувань бічної панелі | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
@@ -186,6 +190,7 @@
 | Monitored | Відстежено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Відстежує | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Щомісяця | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Monthly usage | Використання за місяць |  | `core.json` |
 | More | Ще | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-04.json` |
 | More actions | Інші дії | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | More agents, more models, redesigned Settings | Більше агентів, більше моделей, оновлені налаштування | SettingsView (headline) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Remove source | Видалити джерело | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | Видалити джерело? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | Прибрати розділення | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
-| Remove the Tailscale Serve mapping bb created | Прибрати зіставлення Tailscale Serve, створене bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Remove worktree | Видалити робоче дерево | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove worktrees | Видалити робочі дерева | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Removed | Видалено | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
-| Removing | Видалення | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

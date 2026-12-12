@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4350 |
+| translated | 4356 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 107 |
+| templates | 119 |
 | sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 41 |
-| window titles | 37 |
+| sentences translated as one unit | 42 |
+| window titles | 39 |
 
 ## Strings
 
@@ -67,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize list |
-| [2](strings-02.md) | Customize navigation | Loading registry skill |
-| [3](strings-03.md) | Loading servers | Removing |
-| [4](strings-04.md) | Removing bb's Tailscale Serve mapping… | Tint browser tabs to tell instances apar… |
-| [5](strings-05.md) | Title | → rendering first cut |
+| [1](strings-01.md) | % left | Customize footer |
+| [2](strings-02.md) | Customize list | Loading prompts timed out. Try again. |
+| [3](strings-03.md) | Loading providers… | Remove split |
+| [4](strings-04.md) | Remove the Tailscale Serve mapping bb cr… | Throughput |
+| [5](strings-05.md) | Tier | → rendering first cut |
 
 ## Templates
 
@@ -192,6 +192,18 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · сполучена {label2} |
 | {label} · paired Yesterday | {label} · сполучена вчора |
 | last seen {label} | була в мережі {label} |
+| `{n}` question<br>`{n}` questions | **1, 21, 31:** `{n}` запитання<br>**2, 3, 4:** `{n}` запитання<br>**0, 5, 6:** `{n}` запитань<br>**0.5:** `{n}` запитання |
+| Question `{n}` | Запитання `{n}` |
+| `{n}`% used | `{n}`% використано |
+| · `{n}`% used | · `{n}`% використано |
+| Resets in `{n}` min | Скидання через `{n}` хв |
+| Resets in `{n}` hr | Скидання через `{n}` год |
+| Resets in `{n}` hr `{n2}` min | Скидання через `{n}` год `{n2}` хв |
+| Resets `{name}` | Скидання: `{name}` |
+| Weekly · `{name}` | Щотижня · `{name}` |
+| Weekly · `{name}` · {label} | Щотижня · `{name}` · {label} |
+| Weekly · `{name}`: `{n}`% used. {label} | Щотижня · `{name}`: `{n}`% використано. {label} |
+| Weekly · `{name}`: {label}. {label2} | Щотижня · `{name}`: {label}. {label2} |
 
 ## Sidebar hints with the row's name
 
@@ -272,6 +284,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | Відкрити │ \[…\] │ і відкинути незбережені зміни? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | **1, 21, 31:** `{n}` │ потребує виправлення<br>**2, 3, 4:** `{n}` │ потребують виправлення<br>**0, 5, 6:** `{n}` │ потребують виправлення<br>**0.5:** `{n}` │ потребують виправлення | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Це остаточно видалить базу даних, налаштування й дані плагінів, що залишилися на │ \[…\] │ після перенесення сервера на │ \[…\] │ . Сервер на │ \[…\] │ це не зачепить. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ з │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -311,6 +324,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | Огляд · Плагіни | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Встановлені · Плагіни | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Створити плагін · Плагіни | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | {label} · Плагіни | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | {label} · Плагіни | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · Плагіни | a plugin's page: its name, or its id when bb does not know it |
 | Browse · Skills | `/skills !shelf` | Огляд · Навички | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | Огляд · Навички | the skill catalog; a ?shelf= collection puts its own name first |

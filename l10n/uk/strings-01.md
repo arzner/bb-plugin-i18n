@@ -991,6 +991,7 @@
 | Current (detached) | Поточна (від’єднаний HEAD) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current (empty repo) | Поточна (порожній репозиторій) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | Поточний сервер | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
+| Current session | Поточний сеанс |  | `core.json` |
 | Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
@@ -1005,6 +1006,5 @@
 | Customize actions | Налаштувати дії | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Налаштовуй майже все в bb за допомогою плагінів. Увімкни кілька й змінюй їх будь-коли. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | Налаштувати нижню панель | index (text) | `src/bb-0.51-02.json` |
-| Customize list | Налаштувати список | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading queued messages | 正在載入已排入佇列的訊息 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Loading reasoning levels | 正在載入推理強度 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
+| Loading registry skill | 正在載入登錄庫技能 | plugin skills (message) | `src/bb-0.51-04.json` |
+| Loading servers | 正在載入伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 | Loading settings navigation | 正在載入設定導覽 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | 正在載入側邊欄自訂 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 正在載入側邊欄導覽 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
@@ -185,6 +189,7 @@
 | Monitored | 已監控 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | 正在監控 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Monthly usage | 每月用量 |  | `core.json` |
 | More | 更多 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-04.json` |
 | More actions | 更多操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | More agents, more models, redesigned Settings | 更多代理程式、更多模型、重新設計的設定 | SettingsView (headline) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Remove source? | 移除來源？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | 移除分割畫面 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | 移除 bb 建立的 Tailscale Serve 對應 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Remove worktree | 移除工作樹 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove worktrees | 移除工作樹 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Removed | 已移除 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
-| Removing | 正在移除 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
-| Removing bb's Tailscale Serve mapping… | 正在移除 bb 的 Tailscale Serve 對應… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -101,6 +101,8 @@ describe("the plugin a path or link names", () => {
     ["/settings/plugins/fonts", "fonts"],
     ["/settings/plugins/fonts/", "fonts"],
     ["/plugins/my%20plugin", "my plugin"],
+    ["/PLUGINS/fonts", "fonts"],
+    ["/Settings/Plugins/fonts", "fonts"],
     ["/plugins", null],
     ["/extensions/plugins", null],
     ["/settings/files", null],

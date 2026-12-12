@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize list | Налаштувати список | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | Налаштувати навігацію | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Наступна модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -13,6 +14,8 @@
 | Cycle provider forward | Наступний провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Зменшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Збільшити рівень міркування | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Daily limit | Денний ліміт |  | `core.json` |
+| Daily usage | Використання за день |  | `core.json` |
 | Danger zone | Небезпечна зона | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
 | Dark | Темна | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Темна висококонтрастна, фіолетова й рожева | index (description) | `src/bb-0.51-02.json` |
@@ -68,7 +71,7 @@
 | Deleting… | Видалення… | MachineSettingsView, QueuedMessagesList, plugin memory (text) | `src/bb-0.51-02.json` |
 | Delivered | Доставлено | thread-detail (text) | `src/bb-0.51-02.json` |
 | Delivering answer | Передавання відповіді | thread-detail (text) | `src/bb-0.51-02.json` |
-| Delivering answers to | Передавання відповідей для | thread-detail (text) | `src/bb-0.51-02.json` |
+| Delivering answers to | Передавання відповідей на | thread-detail (text) | `src/bb-0.51-02.json` |
 | Delivering permission | Передавання дозволу | thread-detail (text) | `src/bb-0.51-02.json` |
 | Delivering permissions | Передавання дозволів | thread-detail (text) | `src/bb-0.51-02.json` |
 | Delivery | Доставка | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-02.json` |
@@ -530,6 +533,7 @@
 | Finishing… | Завершення… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | first cut · 00:42 | перша версія · 00:42 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Fit image to screen | Вписати зображення в екран | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Five-hour limit | П’ятигодинний ліміт |  | `core.json` |
 | Fix | Виправити | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Fix before moving | Виправ перед перенесенням | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Fix the plugin, then reload. | Виправ плагін і перезавантаж. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Loading preview… | Завантаження перегляду… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | Завантаження проєктів… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | Час завантаження промптів минув. Спробуй ще раз. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Loading providers… | Завантаження провайдерів… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading queued messages | Завантаження повідомлень у черзі | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Loading reasoning levels | Завантаження рівнів міркування | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
-| Loading registry skill | Завантаження навички з реєстру | plugin skills (message) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

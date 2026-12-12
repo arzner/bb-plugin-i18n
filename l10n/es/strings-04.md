@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove worktrees | Quitar worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Removed | Eliminado | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | Quitando | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
+| Removing bb's Tailscale Serve mapping… | Quitando la asignación de Tailscale Serve de bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Removing the marketplace failed | No se pudo quitar el marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
 | Removing… | Quitando… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | Renombrar | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
 | Rename machine | Renombrar máquina | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Throughput | Rendimiento | ToolsView (text) | `src/bb-0.51-07.json` |
 | Tier | Nivel | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| Timed out | Tiempo agotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Timeline image preview | Vista previa de imagen del historial | thread-detail (title) | `src/bb-0.51-07.json` |
-| Tint browser tabs to tell instances apart. | Colorea las pestañas del navegador para distinguir instancias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
-| Title | Título | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Titula las filas de comandos Bash con la breve descripción del comando que da Claude en lugar del propio comando. Las solicitudes de aprobación siguen mostrando el comando. Tiene efecto desde el siguiente mensaje de cada hilo; las filas existentes conservan sus títulos. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -472,3 +472,38 @@ The entries under "Messages" are bb's own labels.
 | Attachments (under Messages, bb's own) | 添付ファイル |
 | Redirected context (under Messages, bb's own) | リダイレクトされたコンテキスト |
 | Unattributed (under Messages, bb's own) | 分類なし |
+
+## Provider usage (#178)
+
+Settings → Usage lists the usage windows of each provider account. The
+names of the windows are bb's words: the built-in `provider-usage` plugin
+names a window by its kind, so they are translated, as are the share used
+and the reset time. They are runtime strings, not in the snapshot of bb's
+strings, and live in `core.json` and `patterns.json`.
+
+Names stay as bb writes them: a model's name after "Weekly · " (Opus,
+Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
+Prolite, Team, …), also where a key of the dictionary reads the same. The
+date of a reset is the browser's (`toLocaleString`), as everywhere else in
+bb.
+
+| English | Japanese |
+|---|---|
+| Five-hour limit | 5時間上限 |
+| Daily limit | 1日上限 |
+| Weekly limit | 週間上限 |
+| Weekly · &lt;model&gt; (a window of one model family) | 週間 · Opus |
+| Current session (a provider's label of a window of another kind) | 現在のセッション |
+| Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | 1日の使用量、週間使用量、月間使用量 |
+| {n}% used | 10%使用済み |
+| Resets in {n} min, in {n} hr, in {n} hr {n2} min | 5分後にリセット、2時間後にリセット、2時間33分後にリセット |
+| Resets &lt;date&gt; | リセット：金 22:00 |
+| Resetting now | まもなくリセット |
+
+## Question card with several questions (#180)
+
+| English | Japanese |
+|---|---|
+| {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2件の質問 |
+| Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 質問 2 |
+| {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |

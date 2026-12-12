@@ -991,6 +991,7 @@
 | Current (detached) | 현재(분리됨) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current (empty repo) | 현재(빈 리포지토리) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | 현재 서버 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
+| Current session | 현재 세션 |  | `core.json` |
 | Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
@@ -1005,6 +1006,5 @@
 | Customize actions | 작업 사용자 지정 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 플러그인으로 bb의 거의 모든 것을 사용자 지정할 수 있습니다. 몇 개를 켜고 언제든지 바꾸세요. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | 바닥글 사용자 지정 | index (text) | `src/bb-0.51-02.json` |
-| Customize list | 목록 사용자 지정 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

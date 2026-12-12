@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
+| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-04.json` |
+| Port | ポート | plugin connect (placeholder) | `src/bb-0.52-03.json` |
+| Port must be an integer between 1 and 65535 | ポートは1～65535の整数にしてください | plugin connect (text) | `src/bb-0.52-03.json` |
+| Port to share | 共有するポート | plugin connect (aria-label) | `src/bb-0.52-03.json` |
 | Posting… | 投稿しています… | plugin github (text) | `src/bb-0.51-08.json` |
 | PR review | PR レビュー | plugin skills (label) | `src/bb-0.51-04.json` |
 | PR unavailable | PR を利用できません | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -1001,10 +1006,5 @@
 | Status unavailable | ステータスを取得できません | MachineSettingsView (text) | `src/bb-0.51-05.json` |
 | Stay until limit | 上限まで継続 | plugin account-pool (stay) | `src/bb-0.52-03.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb が停止しても、このプラグインをオフにしてもオンのままです。「削除」でオフになります。 | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Steer | 割り込み送信 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-05.json` |
-| Steer current run (Enter) | 実行中のターンに割り込み（Enter） |  | `core.json` |
-| Steer failed | 割り込みに失敗しました | thread-detail (text) | `src/bb-0.51-05.json` |
-| Steer pending | 割り込み待ち | thread-detail (text) | `src/bb-0.51-05.json` |
-| Steer when ready | 準備ができたら割り込み | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

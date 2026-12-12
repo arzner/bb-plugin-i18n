@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mergeability unknown | Возможность слияния неизвестна |  | `src/wave2-06.json` |
+| Mergeable | Можно влить |  | `src/wave2-09.json` |
+| MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
+| Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
 | Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
 | Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
 | Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
@@ -71,6 +75,7 @@
 | Monitored | Отслежено | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Monitoring | Отслеживает | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Monthly | Месяц | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
+| Monthly usage | Расход за месяц |  | `core.json` |
 | More | Ещё | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/batch3.json` |
 | More actions | Другие действия | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/batch2.json` |
 | More agents, more models, redesigned Settings | Больше агентов, больше моделей, переработанные настройки | SettingsView (headline) | `src/wave2-06.json` |
@@ -1002,10 +1007,5 @@
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
-| Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
-| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
-| Project Sources | Источники проекта |  | `src/batch3.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

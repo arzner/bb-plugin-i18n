@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize list | 自訂清單 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | 自訂導覽 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 下一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -13,6 +14,8 @@
 | Cycle provider forward | 下一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 降低推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 提高推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Daily limit | 每日限額 |  | `core.json` |
+| Daily usage | 每日用量 |  | `core.json` |
 | Danger zone | 危險區域 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
 | Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 深色高對比的紫色與粉紅色 | index (description) | `src/bb-0.51-02.json` |
@@ -530,6 +533,7 @@
 | Finishing… | 正在完成… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | first cut · 00:42 | 初剪 · 00:42 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Fit image to screen | 讓圖片符合螢幕大小 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Five-hour limit | 5 小時限額 |  | `core.json` |
 | Fix | 修正 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Fix before moving | 遷移前請先修正 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Fix the plugin, then reload. | 修正外掛，然後重新載入。 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Loading projects… | 正在載入專案… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | 載入提示詞逾時，請重試。 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Loading providers… | 正在載入提供者… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading queued messages | 正在載入已排入佇列的訊息 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Loading reasoning levels | 正在載入推理強度 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
-| Loading registry skill | 正在載入登錄庫技能 | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading servers | 正在載入伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

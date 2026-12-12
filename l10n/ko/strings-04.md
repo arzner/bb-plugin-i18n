@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove worktree | 워크트리 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove worktrees | 워크트리 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Removed | 제거됨 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | 제거 중 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
+| Removing bb's Tailscale Serve mapping… | bb의 Tailscale Serve 매핑을 제거하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | 마켓플레이스를 제거하지 못했습니다 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Removing… | 제거하는 중… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | 이름 변경 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Threads · Archived | 스레드 · 보관됨 | index (text) | `src/bb-0.51-07.json` |
 | Throughput | 처리량 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Tier | 등급 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Time | 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| Timed out | 시간 초과 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Timeline image preview | 타임라인 이미지 미리 보기 | thread-detail (title) | `src/bb-0.51-07.json` |
-| Tint browser tabs to tell instances apart. | 인스턴스를 구분할 수 있도록 브라우저 탭에 색을 입힙니다. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
-| Title | 제목 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

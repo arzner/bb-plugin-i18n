@@ -45,15 +45,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4794 |
+| translated | 4800 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 108 |
+| templates | 120 |
 | sidebar hints with the row's name | 4 |
-| sentences translated as one unit | 43 |
-| window titles | 37 |
+| sentences translated as one unit | 44 |
+| window titles | 39 |
 
 ## Strings
 
@@ -62,10 +62,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Invalid Docs link. Expected a vault and… |
-| [3](strings-03.md) | Invalid git branch name | Port to share |
-| [4](strings-04.md) | Posting… | Steer when ready |
-| [5](strings-05.md) | Steer when ready (Enter) | → rendering first cut |
+| [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupted web search: |
+| [3](strings-03.md) | Interrupted workflow: | Plugins run as full-trust code with acce… |
+| [4](strings-04.md) | Plugins that ship with bb. | Stays on if bb stops or this plugin is t… |
+| [5](strings-05.md) | Steer | → rendering first cut |
 
 ## Templates
 
@@ -185,6 +185,18 @@ of the same label. ja has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：`{name}`）。空欄にするとプレフィックスなしになります。 |
 | {label} · paired {label2} | {label} · ペアリング：{label2} |
 | last seen {label} | 最終オンライン：{label} |
+| `{n}` question<br>`{n}` questions | `{n}`件の質問 |
+| Question `{n}` | 質問 `{n}` |
+| `{n}`% used | `{n}`%使用済み |
+| · `{n}`% used | · `{n}`%使用済み |
+| Resets in `{n}` min | `{n}`分後にリセット |
+| Resets in `{n}` hr | `{n}`時間後にリセット |
+| Resets in `{n}` hr `{n2}` min | `{n}`時間`{n2}`分後にリセット |
+| Resets `{name}` | リセット：`{name}` |
+| Weekly · `{name}` | 週間 · `{name}` |
+| Weekly · `{name}` · {label} | 週間 · `{name}` · {label} |
+| Weekly · `{name}`: `{n}`% used. {label} | 週間 · `{name}`：`{n}`%使用済み。{label} |
+| Weekly · `{name}`: {label}. {label2} | 週間 · `{name}`：{label}。{label2} |
 
 ## Sidebar hints with the row's name
 
@@ -255,6 +267,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | 未保存の変更を破棄して │ \[…\] │ を開きますか？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}`件の修正が必要 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | これにより、データベース、設定、プラグインのデータが完全に削除されます。これらは │ \[…\] │ が │ \[…\] │ へのサーバー移行時に残したものです。 │ \[…\] │ 上のサーバーには影響しません。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -294,6 +307,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | 参照 · プラグイン | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | インストール済み · プラグイン | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | プラグインを作成 · プラグイン | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | {label} · プラグイン | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | {label} · プラグイン | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · プラグイン | a plugin's page: its name, or its id when bb does not know it |
 | Browse · Skills | `/skills !shelf` | 参照 · スキル | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | 参照 · スキル | the skill catalog; a ?shelf= collection puts its own name first |

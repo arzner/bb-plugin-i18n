@@ -162,5 +162,29 @@
   {
     "en": "just now",
     "zh-TW": "剛剛"
+  },
+  {
+    "en": "Five-hour limit",
+    "zh-TW": "5 小時限額"
+  },
+  {
+    "en": "Daily limit",
+    "zh-TW": "每日限額"
+  },
+  {
+    "en": "Current session",
+    "zh-TW": "目前工作階段"
+  },
+  {
+    "en": "Daily usage",
+    "zh-TW": "每日用量"
+  },
+  {
+    "en": "Weekly usage",
+    "zh-TW": "每週用量"
+  },
+  {
+    "en": "Monthly usage",
+    "zh-TW": "每月用量"
   }
 ]

@@ -517,3 +517,38 @@ The entries under "Messages" are bb's own labels.
 | Attachments (under Messages, bb's own) | 첨부 파일 |
 | Redirected context (under Messages, bb's own) | 리디렉션된 컨텍스트 |
 | Unattributed (under Messages, bb's own) | 분류되지 않음 |
+
+## Provider usage (#178)
+
+Settings → Usage lists the usage windows of each provider account. The
+names of the windows are bb's words: the built-in `provider-usage` plugin
+names a window by its kind, so they are translated, as are the share used
+and the reset time. They are runtime strings, not in the snapshot of bb's
+strings, and live in `core.json` and `patterns.json`.
+
+Names stay as bb writes them: a model's name after "Weekly · " (Opus,
+Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
+Prolite, Team, …), also where a key of the dictionary reads the same. The
+date of a reset is the browser's (`toLocaleString`), as everywhere else in
+bb.
+
+| English | Korean |
+|---|---|
+| Five-hour limit | 5시간 한도 |
+| Daily limit | 일일 한도 |
+| Weekly limit | 주간 한도 |
+| Weekly · &lt;model&gt; (a window of one model family) | 주간 · Opus |
+| Current session (a provider's label of a window of another kind) | 현재 세션 |
+| Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | 일일 사용량, 주간 사용량, 월간 사용량 |
+| {n}% used | 10% 사용됨 |
+| Resets in {n} min, in {n} hr, in {n} hr {n2} min | 5분 후 초기화, 2시간 후 초기화, 2시간 33분 후 초기화 |
+| Resets &lt;date&gt; | 초기화: (금) 오후 10:00 |
+| Resetting now | 곧 초기화됨 |
+
+## Question card with several questions (#180)
+
+| English | Korean |
+|---|---|
+| {n} questions (the card's label; the timeline's "Waiting for answers to …") | 질문 2개 |
+| Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 질문 2 |
+| {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |

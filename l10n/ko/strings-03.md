@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading queued messages | 대기 중인 메시지 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Loading reasoning levels | 추론 수준 불러오는 중 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
+| Loading registry skill | 레지스트리 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
+| Loading servers | 서버 불러오는 중 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 | Loading settings navigation | 설정 탐색 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | 사이드바 사용자 지정 불러오는 중 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 사이드바 탐색 불러오는 중 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
@@ -185,6 +189,7 @@
 | Monitored | 모니터링함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | 모니터링 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | 월간 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Monthly usage | 월간 사용량 |  | `core.json` |
 | More | 더 보기 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-04.json` |
 | More actions | 추가 작업 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | More agents, more models, redesigned Settings | 더 많은 에이전트, 더 많은 모델, 새로 디자인한 설정 | SettingsView (headline) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Remove source? | 소스를 제거하시겠습니까? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | 분할 제거 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | bb가 만든 Tailscale Serve 매핑 제거 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Remove worktree | 워크트리 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove worktrees | 워크트리 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Removed | 제거됨 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
-| Removing | 제거 중 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
-| Removing bb's Tailscale Serve mapping… | bb의 Tailscale Serve 매핑을 제거하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

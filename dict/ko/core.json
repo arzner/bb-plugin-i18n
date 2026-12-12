@@ -162,5 +162,29 @@
   {
     "en": "just now",
     "ko": "방금"
+  },
+  {
+    "en": "Five-hour limit",
+    "ko": "5시간 한도"
+  },
+  {
+    "en": "Daily limit",
+    "ko": "일일 한도"
+  },
+  {
+    "en": "Current session",
+    "ko": "현재 세션"
+  },
+  {
+    "en": "Daily usage",
+    "ko": "일일 사용량"
+  },
+  {
+    "en": "Weekly usage",
+    "ko": "주간 사용량"
+  },
+  {
+    "en": "Monthly usage",
+    "ko": "월간 사용량"
   }
 ]

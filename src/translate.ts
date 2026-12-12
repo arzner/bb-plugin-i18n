@@ -334,10 +334,23 @@ export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="
 export const CHILD_PROMPT_SELECTOR = `${CHILD_PANEL_SELECTOR} > div:first-child > p > a + span:last-child`;
 
 /**
+ * The plan of a provider's account on Settings → Usage (bb 0.52's
+ * `provider-usage` plugin): the badge at the end of the account's header,
+ * the plan's name as the provider reports it ("Max", "Pro (20x)",
+ * "Prolite"). "Max", "Team" or "Free" are keys of most dictionaries, but
+ * there they are names (#178). Part of `USER_CONTENT_SELECTOR`. The header's
+ * first child is a `div` (icon, provider, account), so without a plan
+ * nothing matches.
+ */
+export const PROVIDER_PLAN_SELECTOR =
+  'section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child';
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
- * (`MACHINE_NAME_SELECTOR`); and the words an agent wrote into the card of
- * its question (`AGENT_CONTENT_SELECTOR`). Such a name or answer
+ * (`MACHINE_NAME_SELECTOR`); the words an agent wrote into the card of
+ * its question (`AGENT_CONTENT_SELECTOR`); and the plan a provider names
+ * (`PROVIDER_PLAN_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -388,6 +401,7 @@ export const USER_CONTENT_SELECTOR = [
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
+  PROVIDER_PLAN_SELECTOR,
 ].join(",");
 
 /**

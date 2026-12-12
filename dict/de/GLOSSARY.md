@@ -353,3 +353,38 @@ The entries under "Messages" are bb's own labels.
 | Attachments (under Messages, bb's own) | Anhänge |
 | Redirected context (under Messages, bb's own) | Umgeleiteter Kontext |
 | Unattributed (under Messages, bb's own) | Nicht zugeordnet |
+
+## Provider usage (#178)
+
+Settings → Usage lists the usage windows of each provider account. The
+names of the windows are bb's words: the built-in `provider-usage` plugin
+names a window by its kind, so they are translated, as are the share used
+and the reset time. They are runtime strings, not in the snapshot of bb's
+strings, and live in `core.json` and `patterns.json`.
+
+Names stay as bb writes them: a model's name after "Weekly · " (Opus,
+Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
+Prolite, Team, …), also where a key of the dictionary reads the same. The
+date of a reset is the browser's (`toLocaleString`), as everywhere else in
+bb.
+
+| English | German |
+|---|---|
+| Five-hour limit | Fünf-Stunden-Limit |
+| Daily limit | Tageslimit |
+| Weekly limit | Wochenlimit |
+| Weekly · &lt;model&gt; (a window of one model family) | Wöchentlich · Opus |
+| Current session (a provider's label of a window of another kind) | Aktuelle Sitzung |
+| Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | Tagesnutzung, Wochennutzung, Monatsnutzung |
+| {n}% used | 10% verbraucht |
+| Resets in {n} min, in {n} hr, in {n} hr {n2} min | Zurücksetzung in 5 Min., in 2 Std., in 2 Std. 33 Min. |
+| Resets &lt;date&gt; | Zurücksetzung: Fr., 22:00 |
+| Resetting now | Wird jetzt zurückgesetzt |
+
+## Question card with several questions (#180)
+
+| English | German |
+|---|---|
+| {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2 Fragen |
+| Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Frage 2 |
+| {n} of {n} (the counter beside the tabs, a row entry) | 1 von 3 |
