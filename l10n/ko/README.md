@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 107 |
+| templates | 108 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -173,6 +173,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Environment: `{name}` | 환경: `{name}` |
 | Nothing to update on `{name}`. | `{name}`에는 업데이트할 항목이 없습니다. |
 | Nothing to update on all `{n}` machines. | 머신 `{n}`대 모두 업데이트할 항목이 없습니다. |
+| `{name}` thread limit | `{name}` 스레드 한도 |
 | Usage machine: `{name}` | 사용량 머신: `{name}` |
 | `{name}` usage for all accounts | `{name}` 모든 계정 사용량 |
 | Create a worktree from `{name}` | `{name}`에서 워크트리 만들기 |

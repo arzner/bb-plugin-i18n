@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 107 |
+| templates | 108 |
 | sentences translated as one unit | 43 |
 | window titles | 37 |
 
@@ -163,6 +163,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` には更新がありません。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |
+| `{name}` thread limit | `{name}` のスレッド上限 |
 | Usage machine: `{name}` | 使用量を取得するマシン：`{name}` |
 | `{name}` usage for all accounts | `{name}` のすべてのアカウントの使用量 |
 | Create a worktree from `{name}` | `{name}` からワークツリーを作成 |

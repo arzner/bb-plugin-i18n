@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 107 |
+| templates | 108 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -173,6 +173,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |
+| `{name}` thread limit | `{name}` 上的對話上限 |
 | Usage machine: `{name}` | 用量所在機器：`{name}` |
 | `{name}` usage for all accounts | `{name}` 所有帳號的用量 |
 | Create a worktree from `{name}` | 從 `{name}` 建立工作樹 |

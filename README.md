@@ -237,12 +237,17 @@ in every language:
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
-| a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
+| a project's name | the project's header in the sidebar (organized by project), the composer's project picker, the last crumb of a project's settings page (bb 0.52) | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]`; `[aria-current="page"]` after the crumb `a[href$="/settings/projects"]` |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 | a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
 | | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
 | | the last crumb of a machine's settings page, a project's folders by machine, the machine row of a thread's Info panel, a machine's row on the updates page | `[aria-current="page"]` after the crumb `a[href$="/settings/machines"]`; the link after the machine's icon in a settings row; `dd > span[title] > span:first-child` after a `dt` with the machine's icon; the first piece after the icon in `[data-updates-machine]` |
-| a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server" | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
+| | a machine a machine provider made (a cloud machine), whose MachineLabel shows the provider's logo in place of the icon: its row in Settings → Machines, the composer's machine button and list of machines, the machine under a thread's composer next to the project, the Info panel | the span after the logo (`span[aria-hidden="true"]`) in each of these places only, since the same logo span leads an agent's or an environment's label: `[data-machine-row] > a`, the only child of a `button[data-promptbox-shrinkable-control]`'s content, `[role="option"][data-value^="host_"]` after the status dot, the span after a `[data-option-display]`, `dd > span[title$=" (connected)"] > span:first-child` (or "offline", "unavailable") after a `dt` with the logo; a plugin's own icon (`data-icon-root`) is no logo |
+| | Settings → Plugins → Concurrency limit: a machine's row, and its field's hint "<name> thread limit" | the row's title in the rows of the section with a heading ("Host limits") of `[data-bb-plugin="concurrency-limit"]`; the hint by the template `{name} thread limit` only, the name as bb wrote it |
+| | a new tab's "Start terminal": the machine it starts on, alone or as a menu's button | the value (`[data-promptbox-full-label]` of the `[data-option-display]`) or the button's label in the last slot after `#file-search-result-start-terminal`; bb's "Loading…" and "No machines" there stay bb's labels |
+| | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
+| | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
+| a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -293,7 +298,9 @@ bb's markup around the header, `[data-sidebar-section-id]`,
 `[data-sidebar-project-id]` or
 `[data-sidebar-visibility-group^="machine:"]`), and in a machine's row in
 Settings → Machines (`[data-machine-row]`: "Open <name>", "<name>
-actions"), a hint that holds the name as a word is translated only by a
+actions") or of the concurrency limit (its field's `aria-label` "<name>
+thread limit": a machine named "Overall" is not bb's "Overall thread
+limit"), a hint that holds the name as a word is translated only by a
 template that puts the name back whole, exactly as bb wrote it, spaces
 included: the section "Threads" keeps its name in
 «Свернуть раздел «Threads»», bb's group reads «Свернуть раздел «Треды»».
@@ -315,14 +322,27 @@ language:
 | the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
 | the approval card's title | the reason the provider gives ("Path is outside allowed working directories", a hook's own words), text and `title`, even one that reads like a label or a template of bb's ("Action: verify access") | bb's titles when there is no reason: "Do you want to run this command?", "Do you want to make these changes?", "Do you want to grant this permission?", and for an ACP agent's tool call the tool's label bb shows while it runs ("Running command"); the hint "Click to collapse" of an unfolded title | `section[data-testid="approval-banner"] h3` and its button; a tool call's card holds `[data-testid="tool-use-ask"]` |
 | the approval card's detail lines | the value after the label: an item id, a folder, a command, an action, a tool, exactly as bb wrote it, at any length and with its spaces | the label: "Item:", "Write root:", "Action:", "Command:", "Tool:"; a grant as a whole ("Session grant: Network access", "Permission: Read 2 paths") | `section[data-testid="approval-banner"] li` |
+| a tool call's ask (an ACP agent's) | the headline (what the tool is to do, or the tool's name) and the tool after "Tool: " | "Tool:" | `[data-testid="tool-use-ask"] > div:first-child > span.font-mono`; the line `["Tool: ", NAME]` of `NAME_SENTENCES` |
+| the plan card's title (bb 0.52, a plan mode's "Ready to code?") | the reason the provider gives, text and `title` | "Ready to code?" when there is none, "Plan review", the hint "Click to collapse" | `section[data-testid="plan-review-banner"] h3` and its button |
+| a question's row in the timeline | the question after "Waiting for answer", "Delivering answer", "Answered" or "Asked"; after "Answered" the answer ("— Red, Blue") | the lead; "2 questions", which bb writes for several questions (a question that reads so after "Answered" without an answer, or after "Asked", reads as bb's) | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`src/agent-words.ts`) |
+| a child thread's card in its parent | the prompt after the child's title: the question, the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
+| the answer field's hint ("<short label> answer") | the question's short label, once a language has a template `{name} answer`: the hint is translated by a template that keeps the label whole or not at all, even where "<label> answer" is a label of bb's ("Submit answer") | "Question {n}", the short label bb writes for the n-th question when the agent gave none | the `aria-label` of `section[data-testid="user-question-banner"] textarea` |
 
 The question, its options and its tabs are user content like
 [names you gave](#names-you-gave): never translated, a label of ours that bb
 moves there gets its English back, and the [live check](docs/RELEASE.md)
 does not count them. Neither does it count the words of its own agents'
-questions and reasons where bb repeats them on their threads' screens (the
-timeline's rows, the approval card's title): they are not bb's strings, and
-an agent asked in Russian answers in Russian.
+questions, reasons, commands and tools where bb repeats them on their
+threads' screens (the timeline's rows, the approval and plan cards' titles,
+a child thread's prompt, the tool's line of a tool call's ask): they are
+not bb's strings, and an agent asked in Russian answers in Russian.
+
+The other places of an agent's words are told by bb's words next to them,
+read exactly as bb 0.52 writes them (`src/agent-words.ts`): a timeline row
+by its lead, a child thread's prompt by the kind of the card beside it, the
+plan card's title by bb's "Ready to code?". A translation of ours that bb
+moves there, or that a piece took before bb wrote the lead or the card
+next to it, gets its English back.
 
 The approval card's title is told apart by its text and the card's body:
 only bb's own title of that kind of card, exactly as bb 0.52 writes it, is
@@ -1389,21 +1409,23 @@ section.
   automation's name (shared list and page elements), and the parent or fork
   link above a child thread's composer. Common branch names (`main`, `dev`,
   `release`) equal no key. A machine's name is still translated where bb
-  0.52 shows it without its icon or in another plugin's generic rows: the
-  per-machine rows and their "<name> thread limit" hints of the concurrency
-  limit plugin, the terminal's machine selector, the machine menu of the
-  project folder dialog, the checkouts of the worktree plugin, and the
-  name of a cloud machine that shows its provider's logo instead of bb's
-  machine icon (#176). A sentence of bb's that holds a machine's name in
-  one string ("Nothing to update on Server.", "Server is offline.") keeps
-  the name only through a template.
+  0.52 renders it in a generic menu with nothing that tells a machine
+  apart (#185): the items of the terminal's machine menu (a new tab with
+  several machines; the menu is a portal with bb's generic items), the
+  machine selector in the header of a file preview, and a cloud machine
+  under a thread's composer when no project is shown before it. bb 0.52
+  shows more names without a marker (#184): the projects and folders of the
+  worktree plugin's warm worktrees, a machine's projects in its settings,
+  the machines of the dialog that installs bb's CLI skills, and a child
+  thread's title above its card in the parent. A sentence of bb's that
+  holds a machine's name in one string ("Nothing to update on Server.",
+  "Server is offline.") keeps the name only through a template.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
-  are kept in the question card and the approval card only. Where bb 0.52
-  repeats them without a marker, a text that equals a key is still
-  translated (#179): the question and the answer in the timeline's
-  "Waiting for answer" and "Answered" rows, the question a parent thread
-  shows above its child's card, the title of the plan review card (the
-  provider's reason or bb's "Ready to code?"), and a tool call's headline
-  and tool name in the approval card. A card with several questions keeps
-  "{n} questions", bb's tab label "Question {n}" and the counter "1 of 3"
-  English: no language has them yet (#180).
+  are kept in the cards and in the places bb 0.52 repeats them that are
+  listed there. In the timeline's other rows (a permission granted for a
+  tool, a command run) the emphasized piece is translated when it equals a
+  key (#186). A question that reads exactly like bb's "2 questions" is
+  taken for bb's in an "Asked" row and in an "Answered" row without an
+  answer. A card with several questions keeps "{n} questions", bb's tab
+  label "Question {n}" and the counter "1 of 3" English: no language has
+  them yet (#180).

@@ -3,7 +3,7 @@ import { runInNewContext } from "node:vm";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
-import { TRAILING_PUNCTUATION } from "../src/translate.ts";
+import { APPROVAL_CARD_SELECTOR, CHILD_PROMPT_SELECTOR, PLAN_REVIEW_CARD_SELECTOR, TRAILING_PUNCTUATION } from "../src/translate.ts";
 import {
   AGENT_TEXT_PLACES,
   DIALOG_SCREENS,
@@ -307,6 +307,37 @@ describe("agentTexts and markAgentText", () => {
     const texts = agentTexts([approval("Path is outside allowed working directories")]);
     expect(run(markAgentText, [texts, AGENT_TEXT_PLACES])).toBe(1);
     expect(marked(document, "data-livecheck-agent")).toEqual(["title"]);
+  });
+
+  it("collects the command and the tool of an approval, which a child thread's prompt and the tool's line show (#179)", () => {
+    const command = { id: "pint_c", payload: { kind: "approval", subject: { kind: "command", command: "npm  test" }, reason: null } };
+    const tool = { id: "pint_t", payload: { kind: "approval", subject: { kind: "tool_use", tool: "execute", presentation: {} } } };
+    const grant = { id: "pint_g", payload: { kind: "approval", subject: { kind: "permission_grant", toolName: "Bash" } } };
+    expect(agentTexts([command, tool, grant])).toEqual(["npm test", "execute", "Bash"]);
+  });
+
+  it("looks for the agent's words where the plugin keeps them by their place (src/translate.ts)", () => {
+    expect(AGENT_TEXT_PLACES.split(", ")).toEqual([
+      "[data-timeline-row-id]",
+      `${APPROVAL_CARD_SELECTOR} h3`,
+      `${PLAN_REVIEW_CARD_SELECTOR} h3`,
+      CHILD_PROMPT_SELECTOR,
+      '[data-testid="tool-use-ask"] > p',
+    ]);
+  });
+
+  it("marks the provider's reason in the plan card's title and a child thread's prompt (#179)", () => {
+    const { document, run } = page(`
+      <section data-testid="plan-review-banner"><span id="plan-label">Plan-Prüfung</span>
+        <h3><button id="plan-title" title="Settings">Settings</button></h3></section>
+      <div class="px-3"><div class="flex"><p><a href="/threads/thr_child">Quartz</a>: <span id="child-prompt">Settings</span></p></div>
+        <span class="sr-only"></span><div class="mt-1.5"><section data-testid="approval-banner" data-presentation="inline"><div></div></section></div></div>
+      <div data-testid="tool-use-ask"><div><span class="font-mono">npm test</span></div><p id="tool-line">Tool: <!---->execute</p></div>
+      <span id="page-settings">Settings</span>`);
+    const approval = { id: "pint_p", payload: { kind: "approval", subject: { kind: "plan" }, reason: "Settings" } };
+    const tool = { id: "pint_t", payload: { kind: "approval", subject: { kind: "tool_use", tool: "execute" } } };
+    expect(run(markAgentText, [agentTexts([approval, tool]), AGENT_TEXT_PLACES])).toBe(3);
+    expect(marked(document, "data-livecheck-agent")).toEqual(["plan-title", "child-prompt", "tool-line"]);
   });
 
   it("marks the agent's words in the timeline's rows only, not bb's labels that read the same", () => {

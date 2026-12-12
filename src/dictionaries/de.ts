@@ -6046,6 +6046,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Environment: {name}", text: "Umgebung: {name}" },
   { en: "Nothing to update on {name}.", text: "Nichts zu aktualisieren auf {name}." },
   { en: "Nothing to update on all {n} machines.", text: "Nichts zu aktualisieren auf allen {n} Rechnern." },
+  { en: "{name} thread limit", text: "Limit für Threads auf {name}" },
   { en: "Usage machine: {name}", text: "Rechner für die Nutzung: {name}" },
   { en: "{name} usage for all accounts", text: "Nutzung von {name} für alle Konten" },
   { en: "Create a worktree from {name}", text: "Worktree aus {name} erstellen" },

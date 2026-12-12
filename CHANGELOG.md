@@ -3,6 +3,42 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.18 (bb 0.52.0)
+
+- Machine names where bb 0.52 shows them without its machine icon stay as
+  written in every language (#176): a machine's row of the concurrency
+  limit's settings, the machine a new tab's terminal starts on (bb's
+  "Loading…" and "No machines" there stay labels), the machine menu of the
+  dialog that adds a folder to a project, a project's machines in the
+  worktree plugin's warm worktrees, and a cloud machine whose label shows
+  its provider's logo (Settings → Machines, the composer's machine button
+  and list, the machine under a thread's composer, the Info panel). The
+  concurrency limit's field hint "<name> thread limit" is translated by a
+  new template in every language, the name as bb wrote it: a machine named
+  "Overall" is not bb's "Overall thread limit".
+- A project's name in the last crumb of its settings page (Settings ›
+  Projects › name) stays as written.
+- An agent's words outside the cards it waits on stay as written (#179):
+  the question and the answer in its row of the timeline ("Waiting for
+  answer", "Answered", "Asked" and bb's "2 questions" are translated), the
+  prompt a parent thread shows beside its child's card (bb's own "User
+  answer requested", "Plan ready for review", "File changes pending
+  approval", "Permission request" and a running tool's label are
+  translated beside their kind of card), the provider's reason in the plan
+  card's title (bb's "Ready to code?" is translated), and a tool call's
+  headline and the tool after "Tool: ". A translation of ours that lands
+  there, or that a piece took before bb wrote the lead or the card beside
+  it, gets its English back.
+- The answer field's hint "<short label> answer" is translated only by a
+  template that keeps the short label whole, once a language has one; bb's
+  own "Question {n}" there is bb's.
+- A hint a name keeps from its entry ("Submit answer" for the short label
+  "Submit", "Threads actions" for a machine named "Threads") is no longer
+  collected as untranslated.
+- Live check: the live check's own agents' commands and tools, the plan
+  card's reason and a child thread's prompt are not counted where bb
+  repeats them.
+
 ## 0.12.16 (bb 0.52.0)
 
 - The question card keeps the agent's words (#138): the question (shown,

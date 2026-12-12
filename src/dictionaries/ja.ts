@@ -4885,6 +4885,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Environment: {name}", text: "環境：{name}" },
   { en: "Nothing to update on {name}.", text: "{name} には更新がありません。" },
   { en: "Nothing to update on all {n} machines.", text: "{n} 台すべてのマシンに更新がありません。" },
+  { en: "{name} thread limit", text: "{name} のスレッド上限" },
   { en: "Usage machine: {name}", text: "使用量を取得するマシン：{name}" },
   { en: "{name} usage for all accounts", text: "{name} のすべてのアカウントの使用量" },
   { en: "Create a worktree from {name}", text: "{name} からワークツリーを作成" },

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 106 |
+| templates | 107 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -171,6 +171,7 @@ examples of the numbers it is used for.
 | Environment: `{name}` | Середовище: `{name}` |
 | Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |
+| `{name}` thread limit | Ліміт тредів на `{name}` |
 | Usage machine: `{name}` | Машина для використання: `{name}` |
 | `{name}` usage for all accounts | Використання `{name}` для всіх облікових записів |
 | Create a worktree from `{name}` | Створити робоче дерево з `{name}` |
