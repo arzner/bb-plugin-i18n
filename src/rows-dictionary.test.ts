@@ -351,8 +351,20 @@ describe.each(REGISTRY)("search rows and exploration headers (#113, #117) in %s"
     expect(content).toBe(reference!.replace("useState", "key in obj"));
   });
 
-  it("leave a query or folder over 64 characters to the pieces", () => {
-    const long = `${"x".repeat(60)}_useState`;
+  it("take a query or folder of up to 240 characters, as a template's {name} (#141)", () => {
+    const query = `${"x".repeat(71)}_useState`;
+    const folder = `src/${"y".repeat(236)}`;
+    expect([query.length, folder.length]).toEqual([80, 240]);
+    const row = timeline("Searched", `for ${query} in ${folder}`);
+    const plain = timeline("Searched", "for useState in src/app");
+    start(locale);
+    const [, content] = [...row.querySelectorAll("span")].map((span) => span.textContent!);
+    const [, reference] = [...plain.querySelectorAll("span")].map((span) => span.textContent!);
+    expect(content).toBe(reference!.replace("useState", query).replace("src/app", folder));
+  });
+
+  it("leave a query or folder over 240 characters to the pieces", () => {
+    const long = `${"x".repeat(232)}_useState`;
     const rows = [
       timeline("Searched", `for ${long} in src`),
       timeline("Searched", `for useState in src/${long}`),

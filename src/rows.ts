@@ -15,8 +15,8 @@
  *
  * - `__BB_NODE_X__text`: a piece bb writes itself. Its English must read
  *   `text` (normalized like a key; `{n…}` and `{name…}` placeholders match a
- *   number or a short name as in patterns.ts), and it shows the slot X of
- *   the translation.
+ *   number or a name as in patterns.ts), and it shows the slot X of the
+ *   translation.
  * - `__BB_FIXED_X__`: a piece that is a value (a command, a tool name). It
  *   matches any text and keeps it as it is; the slot stays empty on both
  *   sides.
@@ -197,7 +197,8 @@ const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
-const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,62}\S)?)`;
+/** A `{name}`: up to the 240 characters of a whole label, as in patterns.ts. */
+const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,238}\S)?)`;
 const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = ["zero", "one", "two", "few", "many", "other"];
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

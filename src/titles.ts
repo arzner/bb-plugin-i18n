@@ -79,7 +79,8 @@ export type CompileTemplate = (entry: { readonly en: string; readonly text: stri
 
 /**
  * How long a name in a title may be. bb takes automation names of up to 200
- * characters; labels in the page stay with the 64 of patterns.ts.
+ * characters, and a title has no label ceiling; labels in the page stay with
+ * the 240 characters of patterns.ts.
  */
 export const TITLE_NAME_LENGTH = 400;
 

@@ -17,7 +17,9 @@ import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
+  EDITOR_PLACEHOLDER_SELECTOR,
   EDITOR_PLACEHOLDERS,
+  MAX_PLACEHOLDER_VALUES,
   buildPlaceholderCss,
   installPlaceholderStyle,
 } from "./placeholder-style.js";
@@ -82,8 +84,10 @@ export interface TranslatorOptions {
    */
   pluginNames?: PluginNameRules | null;
   /**
-   * Editor placeholder values to translate through a stylesheet;
-   * `EDITOR_PLACEHOLDERS` by default, an empty list turns it off.
+   * Editor placeholder values to translate through a stylesheet from the
+   * start; `EDITOR_PLACEHOLDERS` by default. Other values the editors on
+   * the page show get their rules as they appear. An empty list turns the
+   * stylesheet off.
    */
   editorPlaceholders?: readonly string[];
   /** Root to observe; `document.body` by default. */
@@ -320,6 +324,10 @@ export class Translator {
   private readonly rows: RowRules | null;
   private readonly pluginNames: PluginNameRules | null;
   private readonly editorPlaceholders: readonly string[];
+  /** The values the stylesheet has rules for: the list, then those found. */
+  private readonly placeholderValues: string[];
+  /** Every placeholder value looked at, translated or not. */
+  private readonly placeholdersSeen: Set<string>;
   private readonly root: Element;
   private readonly onMissing: ((keys: readonly string[]) => void) | undefined;
   private readonly flushDelayMs: number;
@@ -379,6 +387,8 @@ export class Translator {
     this.rows = options.rows ?? null;
     this.pluginNames = options.pluginNames ?? null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
+    this.placeholderValues = [...this.editorPlaceholders];
+    this.placeholdersSeen = new Set(this.editorPlaceholders);
     this.root = options.root ?? document.body;
     this.collectMissing = options.collectMissing ?? false;
     this.onMissing = options.onMissing;
@@ -572,8 +582,10 @@ export class Translator {
     const element = node as Element;
     // A weak boundary: inside an input there are still hints to translate,
     // and its content is cut off by the check on every text node. A label
-    // of ours that bb moved in here gets its English back.
+    // of ours that bb moved in here gets its English back. An editor's
+    // placeholder there is read for the stylesheet.
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+      this.notePlaceholders(element);
       this.restoreWithin(element);
       return;
     }
@@ -595,6 +607,7 @@ export class Translator {
           if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
           const candidateElement = candidate as Element;
           if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) {
+            this.notePlaceholders(candidateElement);
             if (protectedAreas) this.restoreWithin(candidateElement);
             return NodeFilter.FILTER_REJECT;
           }
@@ -743,6 +756,8 @@ export class Translator {
         const name = place === null || this.namedByBb(place.label) ? null : place.name;
         if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
           if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+          // A template puts the name back as bb wrote it, inner spaces
+          // included (translate.ts `sourceOf`).
           if (resolution.output !== null && !resolution.output.includes(name)) {
             resolution = { ...resolution, output: null };
           }
@@ -1384,10 +1399,33 @@ export class Translator {
    */
   private installPlaceholderStyle(): void {
     this.removePlaceholderStyle?.();
-    const css = buildPlaceholderCss(this.editorPlaceholders, (english) =>
+    const css = buildPlaceholderCss(this.placeholderValues, (english) =>
       translateValue(this.dictionary, english, this.templates),
     );
     this.removePlaceholderStyle = installPlaceholderStyle(this.root.ownerDocument, css);
+  }
+
+  /**
+   * Reads the editor placeholders in `element`, itself included, and never
+   * writes there (`EDITOR_INSIDE_SELECTOR`). A value the stylesheet has no
+   * rule for yet that the dictionary or a template translates gets one, and
+   * the stylesheet is built anew: Bulk reply's "Write a follow-up for all 3
+   * threads" carries a number, which no fixed list holds (#140).
+   */
+  private notePlaceholders(element: Element): void {
+    if (this.editorPlaceholders.length === 0) return;
+    const found = element.matches(EDITOR_PLACEHOLDER_SELECTOR) ? [element] : [];
+    let added = false;
+    for (const candidate of [...found, ...element.querySelectorAll(EDITOR_PLACEHOLDER_SELECTOR)]) {
+      const value = candidate.getAttribute("data-placeholder");
+      if (value === null || this.placeholdersSeen.has(value)) continue;
+      if (this.placeholdersSeen.size >= MAX_PLACEHOLDER_VALUES) break;
+      this.placeholdersSeen.add(value);
+      if (translateValue(this.dictionary, value, this.templates) === null) continue;
+      this.placeholderValues.push(value);
+      added = true;
+    }
+    if (added && this.enabled) this.installPlaceholderStyle();
   }
 
   /** Whether the plugin holds something of `node`: a write, or a place in a row. */

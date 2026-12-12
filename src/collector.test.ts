@@ -183,8 +183,11 @@ describe("templates", () => {
     expect(bbStrings().has("Create section")).toBe(true);
   });
 
-  it("leave a name over 200 characters to no template, whole", () => {
-    expect(templateOf(`Collapse ${"x".repeat(201)} section`)).toBeNull();
+  it("take a name as long as the translator's templates do, up to a whole label", () => {
+    expect(templateOf(`Collapse ${"x".repeat(201)} section`)).toBe("Collapse {name} section");
+    expect(templateOf(`Collapse ${"x".repeat(223)} section`)).toBe("Collapse {name} section");
+    // Longer than a label may be: no template, whole.
+    expect(templateOf(`Collapse ${"x".repeat(224)} section`)).toBeNull();
   });
 });
 

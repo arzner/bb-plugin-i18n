@@ -30,6 +30,13 @@
  * so the form's `style` attribute reads `--promptbox-container-compact-placeholder:
  * "Ask a follow-up";`. The plugin mirrors the rule with a `[style*=…]` match on
  * that declaration, one attribute stronger than bb's.
+ *
+ * The known values (`EDITOR_PLACEHOLDERS`) have their rules from the start.
+ * A value that carries a number ("Write a follow-up for all 3 threads", Bulk
+ * reply) cannot be listed: the translator reads the placeholders of the
+ * editors on the page (`EDITOR_PLACEHOLDER_SELECTOR`), still without writing
+ * there, and adds a rule for each other value the dictionary or a template
+ * translates, the exact value as its selector (#140).
  */
 
 /**
@@ -61,7 +68,8 @@ export const EDITOR_PLACEHOLDERS: readonly string[] = [
   "Queue for when the host is back",
   "Send a follow-up",
   // Bulk reply with one thread selected (bb 0.52); with more, the
-  // placeholder carries the number and is not covered here.
+  // placeholder carries the number ("Write a follow-up for all 3 threads")
+  // and gets its rule when it appears.
   "Write a follow-up",
   // Editing a sent message.
   "Edit message",
@@ -76,6 +84,18 @@ export const EDITOR_PLACEHOLDERS: readonly string[] = [
 ];
 
 const COMPACT_VARIABLE = "--promptbox-container-compact-placeholder";
+
+/**
+ * An element that carries a Tiptap placeholder: `data-placeholder` inside an
+ * editor. Only read, never written (translate.ts, EDITOR_INSIDE_SELECTOR).
+ */
+export const EDITOR_PLACEHOLDER_SELECTOR = ".ProseMirror [data-placeholder],.tiptap [data-placeholder]";
+
+/**
+ * How many placeholder values one translator looks at, the known ones
+ * included; a page that keeps showing new ones stops getting rules there.
+ */
+export const MAX_PLACEHOLDER_VALUES = 256;
 
 /** Marks the plugin's `<style>` element so it can be found and removed. */
 export const PLACEHOLDER_STYLE_ATTRIBUTE = "data-bb-i18n-placeholders";

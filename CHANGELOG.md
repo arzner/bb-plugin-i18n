@@ -3,6 +3,40 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.15 (bb 0.52.0)
+
+- A template's `{name}` takes up to the 240 characters of a whole label,
+  like `{label}` since 0.12.12, instead of 64 (#141). bb's names have no
+  common bound (MCP connections 80 characters, machines 100, thread titles
+  200, a branch prefix of 64 before bb's part, host names in URLs), so a
+  fixed shorter limit kept leaving such labels English: "Sign in to …",
+  "Who can use …" and "Connections in …" with an MCP connection named with
+  more than 64 characters, the branch prefix hint under Settings → General
+  → Git with a prefix over 35 characters (#163), the Links hint with a
+  host name over 51 characters (#79). The literal text around a slot
+  keeps a template from matching other text; no string of bb 0.52.0's
+  snapshot matches a template now that did not before, in any language.
+  The same limit holds for a `{name}` in `rows.json` (a timeline search's
+  query and folder), in the untranslated-strings collection, which now
+  recognizes the same names the translator does, and in the live check.
+- A name, a number or an untranslated `{label}` piece goes into the
+  translation as bb wrote it (#141). Templates match the normalized label,
+  in which every run of whitespace is one space, and the name used to come
+  from there: a no-break space in `Finance EU` became a plain one,
+  `team  alpha/` lost its second space, so a branch name copied from the translated hint was not
+  the prefix the user typed. Now each value is read from bb's text. A
+  section's, a project's or a machine's name with such spaces also keeps
+  its hints translated in the sidebar and in Settings → Machines, where
+  the hint must hold the name exactly as bb wrote it.
+- Editor placeholders that carry a number are translated (#140): Bulk
+  reply's editor reads "Write a follow-up for all 3 threads" with three
+  threads selected, a value no fixed list holds. The plugin reads the
+  `data-placeholder` of the Tiptap editors on the page, still without
+  writing there (#107), and gives each value the dictionary or a template
+  translates a rule of its own in its placeholder stylesheet, the exact
+  value as the selector, escaped like the translation. The stylesheet is
+  rebuilt when such a value appears; up to 256 values are looked at.
+
 ## 0.12.14 (bb 0.52.0)
 
 - A machine's name is never translated (#152): a machine named "Server",

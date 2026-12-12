@@ -192,7 +192,7 @@ even to put back the English of a hint it translated elsewhere.
 The grey placeholder of the prompt editor ("Ask anything.") is translated
 without touching the editor. bb draws it with CSS
 `content: attr(data-placeholder)` on the empty first paragraph, so the plugin
-adds a stylesheet (`<style data-bb-i18n-placeholders>`) with one rule per known
+adds a stylesheet (`<style data-bb-i18n-placeholders>`) with one rule per
 placeholder:
 
 ```css
@@ -205,9 +205,16 @@ The rule is unlayered, so it wins over bb's rule in `@layer components`. The
 collapsed follow-up composer takes its shorter text from the CSS variable
 `--promptbox-container-compact-placeholder` on `form[data-promptbox]`; a mirror
 of bb's `@container` rule matches that declaration in the form's `style`
-attribute. The list of placeholders is `EDITOR_PLACEHOLDERS` in
-`src/placeholder-style.ts`; their translations come from the active
-dictionary. The stylesheet is rebuilt on a language switch and removed when
+attribute. The placeholders bb is known to use are `EDITOR_PLACEHOLDERS` in
+`src/placeholder-style.ts` and have their rules from the start. A
+placeholder that carries a number cannot be listed: Bulk reply's editor
+reads "Write a follow-up for all 3 threads" with three threads selected.
+So the plugin also reads the `data-placeholder` of the editors on the page
+(it never writes there), and a value the dictionary or a template
+translates gets a rule of its own, with the exact value as its selector;
+the stylesheet is rebuilt when such a value appears. Up to 256 values are
+looked at per language. The translations come from the active dictionary.
+The stylesheet is rebuilt on a language switch and removed when
 translation is turned off.
 
 ### Names you gave
@@ -767,8 +774,15 @@ placeholders:
 
 - `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
   thousands separators (`3`, `1.5`, `1,024`).
-- `{name}`, `{name2}`, … match a short name: 1 to 64 characters on one line,
-  starting and ending with a non-space. The name passes through as written.
+- `{name}`, `{name2}`, … match a name: text on one line, starting and
+  ending with a non-space, up to the 240 characters of a whole label. bb's
+  names have no common bound (an MCP connection's name runs to 80
+  characters, a machine's to 100, a thread's title to 200, a branch name is
+  a prefix of up to 64 before bb's part, a URL holds a host name), so the
+  only limit is that of the label; the literal text around the slot is
+  what keeps a template from matching any text. The name passes through as
+  bb wrote it, inner spaces included: a no-break space or two spaces are
+  not collapsed like the key the template matched.
 - `{label}`, `{label2}`, … stand for bb's own labels that another helper
   wrote into the line: one ("Online", "2m ago") or several that bb joined
   with ` · ` ("Offline · last seen 3h ago · Linux"), possibly with a
@@ -1253,7 +1267,7 @@ section.
   hover hint (`title`) of a timeline row is bb's whole English sentence in
   one string; rows do not translate it.
 - A timeline search row ("Searched for useState in src") is one sentence
-  only while its query and folder are 64 characters or shorter, the limit
+  only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes
   `for <query> in <folder>`, so a query that itself contains " in " is cut
   at the last " in ": a folder with " in " in its name reads as part of
@@ -1262,11 +1276,12 @@ section.
   ("Explored 3 files", "Explored 2 searches"); one that counts several
   ("Explored 2 files, 1 search") stays English after the verb, since a
   template takes its plural form from one number (#122).
-- A sidebar hint with a name is translated only while the name is 64
-  characters or shorter, the limit of `{name}`: a longer thread title leaves
-  "Collapse <title> threads" English. The link over a thread's row ("Open
-  <title>", "Open <title> (unsubmitted draft)") stays English on purpose
-  (see [Names you gave](#names-you-gave)). The menu and the new-thread
+- A sidebar hint with a name is translated while the whole hint is 240
+  characters or shorter, the ceiling of every template; a thread title (up
+  to 200 characters in bb) fits in "Collapse <title> threads". The link
+  over a thread's row ("Open <title>", "Open <title> (unsubmitted draft)")
+  stays English on purpose (see [Names you gave](#names-you-gave)). The
+  menu and the new-thread
   button of a project's or a machine's group ("<project> actions", "New
   thread in <project>") have no template yet and stay English. The hover
   hint of a group's new-thread button opens away from the sidebar, so it

@@ -149,8 +149,9 @@ export function templateSources(patterns) {
           .map((part) =>
             /^\{n\d*\}$/.test(part)
               ? String.raw`[\d.,]+`
-              : /^\{name\d*\}$/.test(part)
-                ? String.raw`\S(?:.{0,62}\S)?`
+              : // A {name} takes up to the 240 characters of a label (src/patterns.ts).
+                /^\{name\d*\}$/.test(part)
+                ? String.raw`\S(?:.{0,238}\S)?`
                 : // A {label} is translated, and a translation may run longer.
                   /^\{label\d*\}$/.test(part)
                   ? String.raw`\S(?:.*\S)?`

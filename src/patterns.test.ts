@@ -75,15 +75,24 @@ describe("templates with names", () => {
   });
 
   it("refuse a name that is too long or empty", () => {
-    expect(DE.translate(`On ${"x".repeat(65)}`)).toBeNull();
+    expect(DE.translate(`On ${"x".repeat(241)}`)).toBeNull();
     expect(DE.translate("On ")).toBeNull();
     expect(DE.translate("On")).toBeNull();
   });
 
+  // bb takes MCP connection names of up to 80 characters, machine names of
+  // up to 100, thread titles of up to 200 (#141): a name takes the 240
+  // characters of a whole label. 64 was the limit before.
+  it.each([64, 65, 80, 100, 200, 240])("take a name of %i characters", (length) => {
+    const name = `${"x".repeat(length - 2)} y`;
+    expect(name).toHaveLength(length);
+    expect(DE.translate(`On ${name}`)).toBe(`Auf ${name}`);
+  });
+
   it.each(REGISTRY)("take a longer name where the caller allows one (%s)", (locale) => {
     const entry = { en: "On {name}", text: `${locale}: {name}` };
-    const name = `${"x".repeat(198)} y`;
-    expect(compilePatterns(locale, [entry]).translate(`On ${"x".repeat(64)}`)).toBe(`${locale}: ${"x".repeat(64)}`);
+    const name = `${"x".repeat(298)} y`;
+    expect(compilePatterns(locale, [entry]).translate(`On ${"x".repeat(240)}`)).toBe(`${locale}: ${"x".repeat(240)}`);
     expect(compilePatterns(locale, [entry]).translate(`On ${name}`)).toBeNull();
     const long = compilePatterns(locale, [entry], { maxNameLength: 400 });
     expect(long.translate(`On ${name}`)).toBe(`${locale}: ${name}`);
@@ -100,6 +109,19 @@ describe("templates with names", () => {
       );
     }
     expect(compilePatterns(locale, [entry], { nameEdges: "ascii-space" }).translate(" My · Plugins")).toBeNull();
+  });
+
+  it("put a value back from the caller's source, the key's slice where it stands", () => {
+    // translate.ts passes bb's text, whose spaces the key collapsed.
+    const raw = "On Finance\u00a0EU  team";
+    const key = "On Finance EU team";
+    const source = (start: number, end: number) => {
+      expect(key.slice(start, end)).toBe("Finance EU team");
+      return raw.slice(start, end + 1);
+    };
+    expect(DE.match(key, undefined, source)).toEqual({ template: "On {name}", text: "Auf Finance\u00a0EU  team" });
+    // The plural form is picked from the key's number.
+    expect(RU.match("2 projects", undefined, () => "2")?.text).toBe("2 проекта");
   });
 
   it("match the whole string only", () => {

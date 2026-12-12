@@ -62,11 +62,12 @@ describe("templateSources", () => {
     expect(one.test("x Projekt")).toBe(false);
   });
 
-  it("lets a name slot take a name of up to 64 characters", () => {
+  it("lets a name slot take a name of up to 240 characters, as src/patterns.ts", () => {
     const [regex] = regexes("Auf {name}");
     expect(regex.test("Auf my-laptop")).toBe(true);
-    expect(regex.test(`Auf ${"x".repeat(64)}`)).toBe(true);
-    expect(regex.test(`Auf ${"x".repeat(65)}`)).toBe(false);
+    expect(regex.test(`Auf ${"x".repeat(80)}`)).toBe(true);
+    expect(regex.test(`Auf ${"x".repeat(240)}`)).toBe(true);
+    expect(regex.test(`Auf ${"x".repeat(241)}`)).toBe(false);
     expect(regex.test("Auf  ")).toBe(false);
   });
 

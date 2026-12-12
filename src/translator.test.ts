@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { compileContext } from "./context.js";
 import { compilePatterns } from "./patterns.js";
-import { PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
+import { MAX_PLACEHOLDER_VALUES, PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
 import { Translator } from "./translator.js";
 
 const DICT = {
@@ -546,6 +546,13 @@ describe("templates in the DOM", () => {
     expect(root.querySelector(".ProseMirror p")?.textContent).toBe("On studio-mac");
   });
 
+  it("puts a name back with its inner spaces in text and hints (#141)", () => {
+    html(`<span>On studio\u00a0mac</span><button aria-label="On studio  mac">m</button>`);
+    start({ templates });
+    expect(root.querySelector("span")?.textContent).toBe("На studio\u00a0mac");
+    expect(root.querySelector("button")?.getAttribute("aria-label")).toBe("На studio  mac");
+  });
+
   it("reverts a template translation", () => {
     html(`<span>12 projects</span>`);
     const instance = start({ templates });
@@ -603,6 +610,108 @@ describe("editor placeholder stylesheet", () => {
   it("is not added when no placeholder is translated", () => {
     start({ editorPlaceholders: [] });
     expect(styles()).toHaveLength(0);
+  });
+
+  describe("a placeholder that carries a number (#140)", () => {
+    const followUp = compilePatterns("ru", [
+      { en: "Write a follow-up for all {n} threads", text: "Напиши уточнение для всех тредов ({n})" },
+      { en: "Reply to {name}", text: "Ответ для {name}" },
+    ]);
+    const editor = (placeholder: string) =>
+      `<div class="tiptap ProseMirror" contenteditable="true">` +
+      `<p class="is-empty is-editor-empty" data-placeholder="${placeholder}"><br /></p>` +
+      `</div>`;
+    const rule = (english: string, translated: string) =>
+      `[data-placeholder="${english}"]::before{content:"${translated}"}`;
+
+    it("gets a rule for the value the editor shows, and the editor is never written", () => {
+      html(editor("Write a follow-up for all 2 threads"));
+      const paragraph = root.querySelector("p")!;
+      const changes: MutationRecord[] = [];
+      const watcher = new MutationObserver((records) => changes.push(...records));
+      watcher.observe(root, { subtree: true, attributes: true, childList: true, characterData: true });
+
+      const instance = start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      expect(styles()).toHaveLength(1);
+      expect(styles()[0]?.textContent).toContain(
+        rule("Write a follow-up for all 2 threads", "Напиши уточнение для всех тредов (2)"),
+      );
+      // The known values keep their rules.
+      expect(styles()[0]?.textContent).toContain(rule("Ask anything.", "Спроси о чём угодно."));
+
+      // Tiptap shows another count: one more rule, the stylesheet replaced.
+      paragraph.setAttribute("data-placeholder", "Write a follow-up for all 5 threads");
+      instance.flush();
+      expect(styles()).toHaveLength(1);
+      expect(styles()[0]?.textContent).toContain(
+        rule("Write a follow-up for all 5 threads", "Напиши уточнение для всех тредов (5)"),
+      );
+      expect(styles()[0]?.textContent).toContain(
+        rule("Write a follow-up for all 2 threads", "Напиши уточнение для всех тредов (2)"),
+      );
+
+      watcher.takeRecords().forEach((record) => changes.push(record));
+      watcher.disconnect();
+      // The only change in the editor is the one bb made.
+      expect(changes.map((record) => [record.type, record.attributeName])).toEqual([["attributes", "data-placeholder"]]);
+      expect(paragraph.getAttribute("data-placeholder")).toBe("Write a follow-up for all 5 threads");
+    });
+
+    it("gets a rule when an editor opens later (a dialog)", async () => {
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      expect(styles()[0]?.textContent).not.toContain("for all 3 threads");
+      const dialog = document.createElement("div");
+      dialog.setAttribute("role", "dialog");
+      dialog.innerHTML = editor("Write a follow-up for all 3 threads");
+      root.append(dialog);
+      await vi.waitFor(() =>
+        expect(styles()[0]?.textContent).toContain(
+          rule("Write a follow-up for all 3 threads", "Напиши уточнение для всех тредов (3)"),
+        ),
+      );
+    });
+
+    it("gets no rule for a value nothing translates, and none outside an editor", () => {
+      html(
+        editor("Type a message") +
+          `<div data-placeholder="Write a follow-up for all 4 threads"></div>`,
+      );
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      expect(styles()[0]?.textContent).not.toContain("Type a message");
+      expect(styles()[0]?.textContent).not.toContain("for all 4 threads\"]::before");
+    });
+
+    it("escapes the value in the selector and the translation in the content", () => {
+      const value = 'Reply to a"b\\c</style>\n}';
+      html(editor("x"));
+      const paragraph = root.querySelector("p")!;
+      paragraph.setAttribute("data-placeholder", value);
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      const sheet = styles()[0]!.sheet!;
+      const rules = [...sheet.cssRules].filter(
+        (cssRule): cssRule is CSSStyleRule =>
+          cssRule instanceof CSSStyleRule && cssRule.selectorText.includes("Reply to"),
+      );
+      // One rule for the value, which selects the paragraph and nothing
+      // else, and its translation as one string.
+      expect(rules).toHaveLength(1);
+      expect([...root.querySelectorAll(rules[0]!.selectorText.replace("::before", ""))]).toEqual([paragraph]);
+      expect(rules[0]!.style.getPropertyValue("content")).toContain('Ответ для a\\"b');
+      expect(paragraph.getAttribute("data-placeholder")).toBe(value);
+    });
+
+    it("is off with an empty list", () => {
+      html(editor("Write a follow-up for all 2 threads"));
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp, editorPlaceholders: [] });
+      expect(styles()).toHaveLength(0);
+    });
+
+    it("stops taking new values at the cap", () => {
+      const known = Array.from({ length: MAX_PLACEHOLDER_VALUES }, (_, index) => `Known ${index}`);
+      html(editor("Write a follow-up for all 2 threads"));
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp, editorPlaceholders: ["Ask anything.", ...known] });
+      expect(styles()[0]?.textContent).not.toContain("for all 2 threads");
+    });
   });
 });
 

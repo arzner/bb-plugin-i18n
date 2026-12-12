@@ -116,9 +116,6 @@ export const NAME_TEMPLATES: readonly string[] = [
  */
 export const COLLECTION_FORMAT = "2";
 
-/** The longest name a template slot takes: thread titles run long. */
-export const NAME_LENGTH = 200;
-
 /**
  * Every template a label may be stored as: `NAME_TEMPLATES` and the English
  * alternatives of every language's patterns.json.
@@ -147,7 +144,7 @@ function templates(): Templates {
     // `template` names the match; the "translation" is the label with its
     // numbers masked, so a name counts once whatever number is next to it.
     const entries: PatternEntry[] = texts.map((en) => ({ en, text: en.replace(/\{n\d*\}/g, "#") }));
-    shared = { matcher: compilePatterns("en", entries, { maxNameLength: NAME_LENGTH }), texts: new Set(texts) };
+    shared = { matcher: compilePatterns("en", entries), texts: new Set(texts) };
   }
   return shared;
 }
@@ -183,7 +180,7 @@ export function namesIn(key: string): readonly string[] {
       const names = placeholdersOf(en).filter((name) => name.startsWith("name"));
       if (names.length > 0) entries.push({ en, text: names.map((name) => `{${name}}`).join("\u0001") });
     }
-    naming = compilePatterns("en", entries, { maxNameLength: NAME_LENGTH });
+    naming = compilePatterns("en", entries);
   }
   return naming.match(key)?.text.split("\u0001") ?? [];
 }
@@ -200,8 +197,8 @@ export interface CollectorOptions {
   readonly dictionary?: Readonly<Record<string, string>>;
   /**
    * The language's templates: a label one of them matches is translated.
-   * Compiled for names as long as `NAME_LENGTH`, so a long name does not
-   * turn a translated label into a missing one.
+   * Their names take a whole label, as the translator's do, so a long name
+   * does not turn a translated label into a missing one.
    */
   readonly patterns?: { match(key: string): object | null } | null;
   /**

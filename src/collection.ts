@@ -4,7 +4,7 @@
  * less what the language translates already. Pure: no storage.
  */
 
-import { Collector, NAME_LENGTH } from "./collector.js";
+import { Collector } from "./collector.js";
 import { DICTIONARIES, PATTERNS } from "./dictionaries/index.js";
 import { bbStrings, hasDictionary } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
@@ -33,7 +33,7 @@ export function createCollector(locale: string, dictionary?: Readonly<Record<str
   return new Collector({
     strings: bbStrings(),
     dictionary: dictionary ?? DICTIONARIES[locale],
-    patterns: compilePatterns(locale, PATTERNS[locale], { maxNameLength: NAME_LENGTH }),
+    patterns: compilePatterns(locale, PATTERNS[locale]),
     translatedTemplates: templatesOf(locale),
   });
 }
