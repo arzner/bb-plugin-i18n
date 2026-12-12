@@ -557,5 +557,8 @@ Rejected or corrected after s2twp:
    bb shows it as the card's title. Claude Code writes it at run time; it is
    not one of bb's strings, changes with Claude Code releases and can be
    the user's own wording (the reason a hook gives). Like any
-   other agent or provider output, it is not translated. bb's own titles
-   when there is no reason ("Do you want to make these changes?") are.
+   other agent or provider output, it gets no entry. bb's own titles when
+   there is no reason ("Do you want to make these changes?") are
+   translated. The title is not protected yet: a reason that happens to read
+   like one of bb's labels or templates ("Action: …") is translated as that
+   label (#170).

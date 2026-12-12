@@ -1340,7 +1340,8 @@ describe("approval card detail lines (#136)", () => {
     });
 
     it(`${locale}: keeps the provider's reason English`, () => {
-      // Claude Code writes it at run time; it is not one of bb's strings (glossary).
+      // Claude Code writes it at run time; it is not one of bb's strings and
+      // gets no entry (glossary). The title itself is not protected yet (#170).
       expect(translate("Path is outside allowed working directories")).toBeNull();
     });
   }
