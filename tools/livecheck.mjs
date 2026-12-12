@@ -812,7 +812,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
         return false;
       }
-      if (agent.length) await page.evaluate(markAgentText, [agent, null]);
+      if (agent.length) {
+        const marked = await page.evaluate(markAgentText, [agent, null]);
+        if (marked) log(`${code} ${name}@${width}: ${marked} text(s) of the agent not counted`);
+      }
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
       if (shots) note(target, `${name}${suffix}`, scanned);
       else noteClipped(target, `${name}@${width}`, scanned.clipped);
