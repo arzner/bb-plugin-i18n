@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { compileContext } from "./context.js";
 import { compilePatterns } from "./patterns.js";
-import { MAX_PLACEHOLDER_VALUES, PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
+import { MAX_FOUND_PLACEHOLDERS, PLACEHOLDER_KEPT_SELECTOR, PLACEHOLDER_STYLE_ATTRIBUTE } from "./placeholder-style.js";
 import { Translator } from "./translator.js";
 
 const DICT = {
@@ -617,11 +617,16 @@ describe("editor placeholder stylesheet", () => {
       { en: "Write a follow-up for all {n} threads", text: "Напиши уточнение для всех тредов ({n})" },
       { en: "Reply to {name}", text: "Ответ для {name}" },
     ]);
+    // bb 0.52's markup: the editor itself is translate="no".
     const editor = (placeholder: string) =>
-      `<div class="tiptap ProseMirror" contenteditable="true">` +
+      `<div class="tiptap ProseMirror" contenteditable="true" translate="no">` +
       `<p class="is-empty is-editor-empty" data-placeholder="${placeholder}"><br /></p>` +
       `</div>`;
+    // A value found on the page: its rule leaves out an editor where bb's
+    // English stays.
+    const kept = `:not(:is(${PLACEHOLDER_KEPT_SELECTOR}) *)`;
     const rule = (english: string, translated: string) =>
+      `:is(.ProseMirror,.tiptap)${kept} p.is-empty.is-editor-empty:first-child` +
       `[data-placeholder="${english}"]::before{content:"${translated}"}`;
 
     it("gets a rule for the value the editor shows, and the editor is never written", () => {
@@ -636,8 +641,10 @@ describe("editor placeholder stylesheet", () => {
       expect(styles()[0]?.textContent).toContain(
         rule("Write a follow-up for all 2 threads", "Напиши уточнение для всех тредов (2)"),
       );
-      // The known values keep their rules.
-      expect(styles()[0]?.textContent).toContain(rule("Ask anything.", "Спроси о чём угодно."));
+      // The known values keep their rules, everywhere as before.
+      expect(styles()[0]?.textContent).toContain(
+        '[data-placeholder="Ask anything."]::before{content:"Спроси о чём угодно."}',
+      );
 
       // Tiptap shows another count: one more rule, the stylesheet replaced.
       paragraph.setAttribute("data-placeholder", "Write a follow-up for all 5 threads");
@@ -662,7 +669,7 @@ describe("editor placeholder stylesheet", () => {
       expect(styles()[0]?.textContent).not.toContain("for all 3 threads");
       const dialog = document.createElement("div");
       dialog.setAttribute("role", "dialog");
-      dialog.innerHTML = editor("Write a follow-up for all 3 threads");
+      dialog.innerHTML = `<form data-promptbox="">${editor("Write a follow-up for all 3 threads")}</form>`;
       root.append(dialog);
       await vi.waitFor(() =>
         expect(styles()[0]?.textContent).toContain(
@@ -671,18 +678,49 @@ describe("editor placeholder stylesheet", () => {
       );
     });
 
-    it("gets no rule for a value nothing translates, and none outside an editor", () => {
+    it("gets a rule when the editor itself is added, or has no translate=\"no\"", async () => {
+      html(`<div role="dialog"></div>`);
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      root.querySelector('[role="dialog"]')!.innerHTML = editor("Write a follow-up for all 8 threads");
+      root.insertAdjacentHTML("beforeend", editor("Write a follow-up for all 9 threads").replace(' translate="no"', ""));
+      await vi.waitFor(() => {
+        expect(styles()[0]?.textContent).toContain(
+          rule("Write a follow-up for all 8 threads", "Напиши уточнение для всех тредов (8)"),
+        );
+        expect(styles()[0]?.textContent).toContain(
+          rule("Write a follow-up for all 9 threads", "Напиши уточнение для всех тредов (9)"),
+        );
+      });
+    });
+
+    it("gets no rule for a value nothing translates, none outside an editor, none off a paragraph", () => {
       html(
         editor("Type a message") +
-          `<div data-placeholder="Write a follow-up for all 4 threads"></div>`,
+          `<div data-placeholder="Write a follow-up for all 4 threads"></div>` +
+          `<div class="tiptap ProseMirror"><span data-placeholder="Write a follow-up for all 6 threads"></span></div>`,
       );
       start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
       expect(styles()[0]?.textContent).not.toContain("Type a message");
-      expect(styles()[0]?.textContent).not.toContain("for all 4 threads\"]::before");
+      expect(styles()[0]?.textContent).not.toContain("for all 4 threads");
+      expect(styles()[0]?.textContent).not.toContain("for all 6 threads");
+    });
+
+    it.each([
+      ["translate=\"no\"", `<div translate="no">`, `</div>`],
+      ["translate=\"no\" with translate=\"yes\" further in", `<div translate="no"><div translate="yes">`, `</div></div>`],
+      ["data-bb-i18n-skip", `<div data-bb-i18n-skip="">`, `</div>`],
+      ["a message", `<div data-markdown-preview="">`, `</div>`],
+    ])("does not look under %s, also when bb changes the value later", (_, opening, closing) => {
+      html(`${opening}${editor("Write a follow-up for all 2 threads")}${closing}`);
+      const instance = start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      root.querySelector("p")!.setAttribute("data-placeholder", "Write a follow-up for all 7 threads");
+      instance.flush();
+      expect(styles()[0]?.textContent).not.toContain("for all 2 threads");
+      expect(styles()[0]?.textContent).not.toContain("for all 7 threads");
     });
 
     it("escapes the value in the selector and the translation in the content", () => {
-      const value = 'Reply to a"b\\c</style>\n}';
+      const value = 'Reply to a"b\\c</style>\t}';
       html(editor("x"));
       const paragraph = root.querySelector("p")!;
       paragraph.setAttribute("data-placeholder", value);
@@ -695,7 +733,10 @@ describe("editor placeholder stylesheet", () => {
       // One rule for the value, which selects the paragraph and nothing
       // else, and its translation as one string.
       expect(rules).toHaveLength(1);
-      expect([...root.querySelectorAll(rules[0]!.selectorText.replace("::before", ""))]).toEqual([paragraph]);
+      // jsdom's selector engine has no complex :not(); Chrome checks the rest.
+      const selector = rules[0]!.selectorText.replace(kept, "");
+      expect(selector).not.toBe(rules[0]!.selectorText);
+      expect([...root.querySelectorAll(selector.replace("::before", ""))]).toEqual([paragraph]);
       expect(rules[0]!.style.getPropertyValue("content")).toContain('Ответ для a\\"b');
       expect(paragraph.getAttribute("data-placeholder")).toBe(value);
     });
@@ -706,11 +747,24 @@ describe("editor placeholder stylesheet", () => {
       expect(styles()).toHaveLength(0);
     });
 
-    it("stops taking new values at the cap", () => {
-      const known = Array.from({ length: MAX_PLACEHOLDER_VALUES }, (_, index) => `Known ${index}`);
-      html(editor("Write a follow-up for all 2 threads"));
-      start({ dictionary: PLACEHOLDER_DICT, templates: followUp, editorPlaceholders: ["Ask anything.", ...known] });
-      expect(styles()[0]?.textContent).not.toContain("for all 2 threads");
+    it("does not let values nothing translates use up the cap", () => {
+      html(
+        Array.from({ length: MAX_FOUND_PLACEHOLDERS + 10 }, (_, index) => editor(`Type here ${index}`)).join("") +
+          editor("Write a follow-up for all 5 threads"),
+      );
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      expect(styles()[0]?.textContent).toContain(
+        rule("Write a follow-up for all 5 threads", "Напиши уточнение для всех тредов (5)"),
+      );
+    });
+
+    it("stops adding rules at the cap", () => {
+      const counts = Array.from({ length: MAX_FOUND_PLACEHOLDERS + 1 }, (_, index) => index + 2);
+      html(counts.map((count) => editor(`Write a follow-up for all ${count} threads`)).join(""));
+      start({ dictionary: PLACEHOLDER_DICT, templates: followUp });
+      const css = styles()[0]?.textContent ?? "";
+      expect(css).toContain(`for all ${counts[MAX_FOUND_PLACEHOLDERS - 1]} threads"]`);
+      expect(css).not.toContain(`for all ${counts[MAX_FOUND_PLACEHOLDERS]} threads"]`);
     });
   });
 });

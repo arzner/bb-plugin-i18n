@@ -85,17 +85,40 @@ export const EDITOR_PLACEHOLDERS: readonly string[] = [
 
 const COMPACT_VARIABLE = "--promptbox-container-compact-placeholder";
 
-/**
- * An element that carries a Tiptap placeholder: `data-placeholder` inside an
- * editor. Only read, never written (translate.ts, EDITOR_INSIDE_SELECTOR).
- */
-export const EDITOR_PLACEHOLDER_SELECTOR = ".ProseMirror [data-placeholder],.tiptap [data-placeholder]";
+/** A Tiptap editor, the element with `contenteditable`. */
+export const EDITOR_SELECTOR = ".ProseMirror,.tiptap";
 
 /**
- * How many placeholder values one translator looks at, the known ones
- * included; a page that keeps showing new ones stops getting rules there.
+ * A paragraph that carries a Tiptap placeholder: the only element the rules
+ * draw on. Only read, never written (translate.ts, EDITOR_INSIDE_SELECTOR).
  */
-export const MAX_PLACEHOLDER_VALUES = 256;
+export const EDITOR_PLACEHOLDER_SELECTOR = ".ProseMirror p[data-placeholder],.tiptap p[data-placeholder]";
+
+/**
+ * Where an editor's placeholder keeps bb's English: under `translate="no"`
+ * (also where a `translate="yes"` further in would turn translation back on
+ * for text), the plugin's skip markers and the conversation's content
+ * (translate.ts PROTECTED_SELECTOR). They count from the editor up: bb puts
+ * `translate="no"` on the editor itself (bb 0.52), for what is typed there,
+ * and the placeholder is bb's. A value found on the page is only looked at
+ * in an editor outside them, and its rule does not reach into them. The
+ * known values keep their rules everywhere, as before.
+ */
+export const PLACEHOLDER_KEPT_SELECTOR = [
+  '[translate="no" i]',
+  "[data-bb-i18n-skip]",
+  "[data-bb-ru-skip]",
+  "[data-markdown-preview]",
+  "[data-message-column]",
+  "[data-timeline-file-diff]",
+  "[data-queued-message-row]",
+].join(",");
+
+/**
+ * How many values found on the page get a rule (the known ones aside); a
+ * page that keeps showing new translated values stops getting rules there.
+ */
+export const MAX_FOUND_PLACEHOLDERS = 256;
 
 /** Marks the plugin's `<style>` element so it can be found and removed. */
 export const PLACEHOLDER_STYLE_ATTRIBUTE = "data-bb-i18n-placeholders";
@@ -123,27 +146,38 @@ export function cssString(value: string): string {
 /**
  * Builds the stylesheet for one language. `translate` returns the translation
  * of a placeholder or `null`; untranslated values get no rule, so bb's own
- * `attr(data-placeholder)` keeps showing the English text.
+ * `attr(data-placeholder)` keeps showing the English text. `found` are values
+ * the translator found in an editor on the page: their rules leave out an
+ * editor in the places of `PLACEHOLDER_KEPT_SELECTOR`, and the collapsed
+ * composer's text, which comes from a CSS variable and not from them, gets
+ * none.
  */
 export function buildPlaceholderCss(
   placeholders: readonly string[],
   translate: (english: string) => string | null,
+  found: readonly string[] = [],
 ): string {
   const plain: string[] = [];
   const compact: string[] = [];
   const seen = new Set<string>();
+  const listed = new Set(placeholders);
 
-  for (const english of placeholders) {
+  for (const english of [...placeholders, ...found]) {
     if (seen.has(english)) continue;
     seen.add(english);
     const translated = translate(english);
     if (translated === null || translated === english) continue;
     const content = `{content:${cssString(translated)}}`;
+    const known = listed.has(english);
 
+    const editor = known
+      ? ":is(.ProseMirror,.tiptap)"
+      : `:is(.ProseMirror,.tiptap):not(:is(${PLACEHOLDER_KEPT_SELECTOR}) *)`;
     plain.push(
-      `:is(.ProseMirror,.tiptap) p.is-empty.is-editor-empty:first-child` +
+      `${editor} p.is-empty.is-editor-empty:first-child` +
         `[data-placeholder=${cssString(english)}]::before${content}`,
     );
+    if (!known) continue;
 
     const declaration = `${COMPACT_VARIABLE}: ${JSON.stringify(english)}`;
     compact.push(

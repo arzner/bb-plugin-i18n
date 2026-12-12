@@ -122,6 +122,11 @@ describe("templates with names", () => {
     expect(DE.match(key, undefined, source)).toEqual({ template: "On {name}", text: "Auf Finance\u00a0EU  team" });
     // The plural form is picked from the key's number.
     expect(RU.match("2 projects", undefined, () => "2")?.text).toBe("2 проекта");
+    // A name the source gives on two lines, or longer than a name may be,
+    // is no name: the template does not match.
+    expect(DE.match(key, undefined, () => "Finance\nEU team")).toBeNull();
+    expect(DE.match(key, undefined, () => "x".repeat(241))).toBeNull();
+    expect(DE.match(key, undefined, () => "x".repeat(240))?.text).toBe(`Auf ${"x".repeat(240)}`);
   });
 
   it("match the whole string only", () => {

@@ -209,13 +209,18 @@ attribute. The placeholders bb is known to use are `EDITOR_PLACEHOLDERS` in
 `src/placeholder-style.ts` and have their rules from the start. A
 placeholder that carries a number cannot be listed: Bulk reply's editor
 reads "Write a follow-up for all 3 threads" with three threads selected.
-So the plugin also reads the `data-placeholder` of the editors on the page
-(it never writes there), and a value the dictionary or a template
-translates gets a rule of its own, with the exact value as its selector;
-the stylesheet is rebuilt when such a value appears. Up to 256 values are
-looked at per language. The translations come from the active dictionary.
-The stylesheet is rebuilt on a language switch and removed when
-translation is turned off.
+So the plugin also reads the `data-placeholder` of the editors' paragraphs
+on the page (it never writes there), and a value the dictionary or a
+template translates gets a rule of its own, with the exact value as its
+selector; the stylesheet is rebuilt when such a value appears. Such a
+placeholder is not read in an editor under `translate="no"`, under the
+plugin's skip markers or in the conversation's content, and its rule
+leaves those places out. They count from above the editor: bb marks the
+editor itself `translate="no"`, for what is typed there, while the
+placeholder is bb's. Up to 256 such rules are added per language; values
+nothing translates do not count. The translations come from the active
+dictionary. The stylesheet is rebuilt on a language switch and removed
+when translation is turned off.
 
 ### Names you gave
 
@@ -782,7 +787,9 @@ placeholders:
   only limit is that of the label; the literal text around the slot is
   what keeps a template from matching any text. The name passes through as
   bb wrote it, inner spaces included: a no-break space or two spaces are
-  not collapsed like the key the template matched.
+  not collapsed like the key the template matched. As bb wrote it, the name
+  must still be one line of at most 240 characters, or the template does
+  not match.
 - `{label}`, `{label2}`, … stand for bb's own labels that another helper
   wrote into the line: one ("Online", "2m ago") or several that bb joined
   with ` · ` ("Offline · last seen 3h ago · Linux"), possibly with a

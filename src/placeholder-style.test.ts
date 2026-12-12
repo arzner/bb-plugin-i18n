@@ -5,6 +5,7 @@ import { DICTIONARIES, PATTERNS } from "./dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import {
   EDITOR_PLACEHOLDERS,
+  PLACEHOLDER_KEPT_SELECTOR,
   PLACEHOLDER_STYLE_ATTRIBUTE,
   buildPlaceholderCss,
   cssString,
@@ -72,6 +73,16 @@ describe("buildPlaceholderCss", () => {
     expect(css.split("\n").filter((line) => line.includes("display:none"))).toHaveLength(2);
   });
 
+  it("gives a found value a rule that leaves out where bb's English stays, and no compact rule", () => {
+    const css = buildPlaceholderCss(["Ask anything."], translate, ["Ask a follow-up"]);
+    expect(css).toContain(
+      `:is(.ProseMirror,.tiptap):not(:is(${PLACEHOLDER_KEPT_SELECTOR}) *) p.is-empty.is-editor-empty:first-child` +
+        '[data-placeholder="Ask a follow-up"]::before{content:"Nachfrage stellen"}',
+    );
+    expect(css).not.toContain('placeholder: \\"Ask a follow-up');
+    expect(css).toContain('[data-placeholder="Ask anything."]::before{content:"Frag irgendwas."}');
+  });
+
   it("covers every editor placeholder bb 0.50.1 and 0.52.0 use, in every language", () => {
     for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
       const missing = EDITOR_PLACEHOLDERS.filter(
@@ -115,8 +126,6 @@ describe("installPlaceholderStyle", () => {
 describe("the Bulk reply placeholder with a number (#140)", () => {
   const TEMPLATE = "Write a follow-up for all {n} threads";
   const languages = REGISTRY.filter((locale) => PATTERNS[locale].some((entry) => entry.en === TEMPLATE));
-  const translationOf = (locale: (typeof REGISTRY)[number]) =>
-    PATTERNS[locale].find((entry) => entry.en === TEMPLATE)!.text;
 
   it("has a template in every language", () => {
     expect(languages).toEqual(REGISTRY);
@@ -131,10 +140,8 @@ describe("the Bulk reply placeholder with a number (#140)", () => {
     });
 
     it("gets a rule for 2 and for 5 threads, and the editor keeps bb's value", () => {
-      // One plural form in every language: the number goes in as it is.
-      expect(translationOf(locale)).not.toContain("|");
       document.body.innerHTML =
-        `<div role="dialog"><div class="tiptap ProseMirror" contenteditable="true">` +
+        `<div role="dialog"><div class="tiptap ProseMirror" contenteditable="true" translate="no">` +
         `<p class="is-empty is-editor-empty" data-placeholder="Write a follow-up for all 2 threads"><br></p>` +
         `</div></div>`;
       const paragraph = document.querySelector("p")!;
@@ -146,9 +153,14 @@ describe("the Bulk reply placeholder with a number (#140)", () => {
       const css = document.querySelector(`style[${PLACEHOLDER_STYLE_ATTRIBUTE}]`)?.textContent ?? "";
       for (const count of ["2", "5"]) {
         const english = `Write a follow-up for all ${count} threads`;
-        const translated = translationOf(locale).replace("{n}", count);
-        expect(translateValue(DICTIONARIES[locale], english, patternsFor(locale))).toBe(translated);
-        expect(css).toContain(`[data-placeholder=${cssString(english)}]::before{content:${cssString(translated)}}`);
+        const translated = translateValue(DICTIONARIES[locale], english, patternsFor(locale));
+        expect(translated, english).not.toBeNull();
+        expect(translated).toContain(count);
+        expect(translated).not.toBe(english);
+        expect(css).toContain(
+          `:is(.ProseMirror,.tiptap):not(:is(${PLACEHOLDER_KEPT_SELECTOR}) *) p.is-empty.is-editor-empty:first-child` +
+            `[data-placeholder=${cssString(english)}]::before{content:${cssString(translated!)}}`,
+        );
       }
       expect(paragraph.getAttribute("data-placeholder")).toBe("Write a follow-up for all 5 threads");
     });

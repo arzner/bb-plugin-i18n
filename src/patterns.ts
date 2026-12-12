@@ -57,7 +57,8 @@ export interface PatternMatch {
 
 /**
  * Translates one piece of a `{label}` value: the translation, or `null` to
- * keep the piece as written.
+ * keep the piece as written. With a `SlotSource`, the piece is bb's text,
+ * whitespace not normalized.
  */
 export type LabelTranslator = (piece: string) => string | null;
 
@@ -130,6 +131,8 @@ const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
  * template from matching any text, at any length.
  */
 const LABEL_CEILING = 240;
+/** What ends a line: a `{name}` or `{label}` holds none, also as bb wrote it. */
+const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
 const nameSource = (length: number, edge: string) =>
@@ -325,22 +328,39 @@ export function compilePatterns(
         const first = values.get(pattern.leadingLabel)!.split(LABEL_SEPARATOR)[0]!;
         if (labels !== undefined && !labels.has(first)) continue;
       }
+      // What passes through comes from bb's text, where a value must still
+      // be one line within its slot's limit: the key's single space may
+      // stand for a line break or a long run of spaces (#141).
+      const starts: number[] = [];
+      let fits = true;
+      pattern.slots.forEach((name, index) => {
+        const [start, end] = found.indices?.[index + 1] ?? [0, 0];
+        starts.push(start);
+        if (source === undefined) return;
+        const kind = slotKind(name);
+        const limit = kind === "name" ? maxNameLength : kind === "label" ? LABEL_CEILING : Infinity;
+        const text = source(start, end);
+        if (text.length > limit || LINE_BREAK.test(text)) fits = false;
+      });
+      if (!fits) continue;
       const written = new Map<string, string>();
       pattern.slots.forEach((name, index) => {
         const value = values.get(name)!;
-        const start = found.indices?.[index + 1]?.[0] ?? 0;
-        const asWritten = (from: number, length: number, piece: string) =>
-          source === undefined ? piece : source(start + from, start + from + length);
+        const asWritten = (from: number, piece: string) =>
+          source === undefined ? piece : source(starts[index]! + from, starts[index]! + from + piece.length);
         if (!pattern.labelSlots.includes(name)) {
-          written.set(name, asWritten(0, value.length, value));
+          written.set(name, asWritten(0, value));
           return;
         }
+        // A piece goes to `translateLabel` as bb wrote it, which normalizes
+        // it for the lookup and reads a nested template's values from it.
         let from = 0;
         const pieces = value.split(LABEL_SEPARATOR).map((piece) => {
           const at = from;
           from += piece.length + LABEL_SEPARATOR.length;
           if (piece.length === 0) return piece;
-          return translateLabel?.(piece) ?? asWritten(at, piece.length, piece);
+          const raw = asWritten(at, piece);
+          return translateLabel?.(raw) ?? raw;
         });
         written.set(name, pieces.join(LABEL_SEPARATOR));
       });

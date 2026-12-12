@@ -291,6 +291,19 @@ describe("translateValue: templates", () => {
     });
   });
 
+  it("takes a name only on one line and within its limit as bb wrote it (#141)", () => {
+    // The key reads "On Finance EU" each time.
+    expect(translateValue(DICT, "On Finance\nEU", templates)).toBeNull();
+    expect(translateValue(DICT, "On Finance\r\nEU", templates)).toBeNull();
+    expect(translateValue(DICT, `On Finance${" ".repeat(240)}EU`, templates)).toBeNull();
+    // Up to the limit, spaces count like any character.
+    const spaced = `Finance${" ".repeat(231)}EU`;
+    expect(spaced).toHaveLength(240);
+    expect(translateValue(DICT, `On ${spaced}`, templates)).toBe(`На ${spaced}`);
+    // A line break at the label's edge is bb's spacing, not the name's.
+    expect(translateValue(DICT, "\nOn Finance EU\n", templates)).toBe("\nНа Finance EU\n");
+  });
+
   it("keeps a label English where the template's translation reads as bb's text", () => {
     const same = compilePatterns("ru", [{ en: "On {name}", text: "On {name}" }]);
     expect(resolveValue(DICT, "On Finance\u00a0EU", same)).toMatchObject({ via: "template", output: null });
@@ -342,6 +355,12 @@ describe("translateValue: label slots", () => {
     );
     expect(translateValue(dictionary, "Offline · last seen 3h ago · Arch  Linux · paired 2d ago", templates)).toBe(
       "Не в сети · была в сети 3 ч назад · Arch  Linux · сопряжена 2 дн. назад",
+    );
+  });
+
+  it("hands a piece to its own template as bb wrote it, spaces included (#141)", () => {
+    expect(translateValue(dictionary, "Offline · last seen Dec\u00a03 · Linux · paired 2d ago", templates)).toBe(
+      "Не в сети · была в сети Dec\u00a03 · Linux · сопряжена 2 дн. назад",
     );
   });
 

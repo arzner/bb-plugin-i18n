@@ -24,18 +24,24 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   in which every run of whitespace is one space, and the name used to come
   from there: a no-break space in `Finance EU` became a plain one,
   `team  alpha/` lost its second space, so a branch name copied from the translated hint was not
-  the prefix the user typed. Now each value is read from bb's text. A
+  the prefix the user typed. Now each value is read from bb's text, where
+  a name must still be one line of at most 240 characters; a `{label}`
+  piece goes to its own template as bb wrote it too. A
   section's, a project's or a machine's name with such spaces also keeps
   its hints translated in the sidebar and in Settings → Machines, where
   the hint must hold the name exactly as bb wrote it.
 - Editor placeholders that carry a number are translated (#140): Bulk
   reply's editor reads "Write a follow-up for all 3 threads" with three
   threads selected, a value no fixed list holds. The plugin reads the
-  `data-placeholder` of the Tiptap editors on the page, still without
-  writing there (#107), and gives each value the dictionary or a template
-  translates a rule of its own in its placeholder stylesheet, the exact
-  value as the selector, escaped like the translation. The stylesheet is
-  rebuilt when such a value appears; up to 256 values are looked at.
+  `data-placeholder` of the Tiptap editors' paragraphs on the page, still
+  without writing there (#107), and gives each value the dictionary or a
+  template translates a rule of its own in its placeholder stylesheet, the
+  exact value as the selector, escaped like the translation. The
+  stylesheet is rebuilt when such a value appears. In an editor under
+  `translate="no"`, the skip markers or the conversation's content such a
+  value is not read, and its rule leaves those places out; they count from
+  above the editor, which bb marks `translate="no"` itself. Up to 256 such
+  rules are added, and values nothing translates do not count.
 
 ## 0.12.14 (bb 0.52.0)
 
