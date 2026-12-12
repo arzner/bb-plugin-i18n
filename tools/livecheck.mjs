@@ -702,8 +702,8 @@ function scan(page, unclipped = null, scope = null) {
     const unscored = (element) =>
       element.closest(protectedSelector) !== null ||
       element.closest(userContentSelector) !== null ||
-      element.closest("[data-livecheck-agent]") !== null ||
       translationOff(element);
+    const agent = window.__livecheckAgentText;
     const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
     const shown = scope
       ? (element) => element.getClientRects().length > 0 && element.checkVisibility({ visibilityProperty: true })
@@ -715,7 +715,7 @@ function scan(page, unclipped = null, scope = null) {
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent || unscored(parent)) continue;
+        if (!parent || agent?.has(node) || unscored(parent)) continue;
         if (!shown(parent)) continue;
         const text = node.data.replace(/\s+/g, " ").trim();
         if (window.__i18nTranslated(text)) {

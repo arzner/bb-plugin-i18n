@@ -86,6 +86,7 @@
   { "en": "Environment: {name}", "ru": "Окружение: {name}" },
   { "en": "Nothing to update on {name}.", "ru": "Нечего обновлять на {name}." },
   { "en": "Nothing to update on all {n} machines.", "ru": "Нечего обновлять на всех машинах ({n})." },
+  { "en": "{name} thread limit", "ru": "Лимит тредов на {name}" },
   { "en": "Usage machine: {name}", "ru": "Машина для расхода: {name}" },
   { "en": "{name} usage for all accounts", "ru": "Расход {name} по всем аккаунтам" },
   { "en": "Create a worktree from {name}", "ru": "Создать рабочее дерево из {name}" },

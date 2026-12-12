@@ -35,6 +35,7 @@ import {
   type PluginIdentity,
   type PluginNameRules,
 } from "./plugin-names.js";
+import { isAgentRowPiece, isBbChildPrompt, type ChildCardKind } from "./agent-words.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
   AGENT_TITLE_SELECTOR,
@@ -44,16 +45,25 @@ import {
   APPROVAL_TITLE_SELECTOR,
   APPROVAL_TOOL_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
+  CHILD_PANEL_SELECTOR,
+  CHILD_PROMPT_SELECTOR,
+  CONCURRENCY_HOST_ROW_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
+  PLAN_REVIEW_CARD_SELECTOR,
+  PLAN_REVIEW_TITLE,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
+  QUESTION_CARD_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
+  TERMINAL_HOST_FALLBACKS,
+  TERMINAL_HOST_SELECTOR,
+  TIMELINE_TITLE_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
@@ -65,6 +75,7 @@ import {
   resolveValue,
   translateValue,
   type ContextLookup,
+  type Resolution,
   type TemplateMatcher,
 } from "./translate.js";
 
@@ -173,6 +184,12 @@ const SIDEBAR_ROW = "[data-sidebar-rename-row]";
 /** No exact keys: a hint that holds a name is translated by templates only. */
 const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
 /**
+ * Stands in a hint for a name a person or an agent gave while a template
+ * translates the hint (`wholeNameTemplate`): a private-use character, in
+ * no template's own words and no key.
+ */
+const NAME_STAND_IN = "\uE000";
+/**
  * A thread's row in the sidebar holds its link: empty, its `aria-label`
  * "Open <title>" or "Open <title> (unsubmitted draft)".
  */
@@ -193,6 +210,25 @@ const MACHINE_GROUP =
   '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"])';
 /** A machine's row in Settings → Machines. */
 const MACHINE_ROW = "[data-machine-row]";
+/** The answer field of the question card: its `aria-label` is "<short label> answer". */
+const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
+/** After the short label in the answer field's `aria-label`. */
+const ANSWER_SUFFIX = " answer";
+/**
+ * The plain value in the slot of a new tab's terminal machine: bb writes
+ * its "Loading…" and "No machines" there, a menu's button never.
+ */
+const TERMINAL_HOST_DISPLAY = `${TERMINAL_HOST_SELECTOR} > [data-option-display]`;
+/** Each question of the question card as the agent wrote it (bb's screen-reader legend). */
+const QUESTION_LEGEND = "fieldset > legend";
+/** A child thread's card that a parent thread shows in line. */
+const INLINE_CARD = 'section[data-presentation="inline"]';
+/** The prompt beside it, from the panel around both (`CHILD_PROMPT_SELECTOR`). */
+const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-child";
+/** The pieces of a timeline row read to tell a question's row: the lead, the question, the answer. */
+const ROW_PIECES_READ = 3;
+/** Text read from such a piece: longer than any lead of bb's. */
+const ROW_PIECE_TEXT = 64;
 /** The name in a group's header: bb's truncated label span. */
 const GROUP_NAME = "span[title], span.truncate";
 /**
@@ -313,6 +349,21 @@ export function translationOff(element: Element | null): boolean {
 }
 
 /**
+ * `element.closest(selector)`, asked of each ancestor with `matches`: the
+ * same element. For the long selector lists (`USER_CONTENT_SELECTOR`,
+ * `UNCOLLECTED_SELECTOR`): jsdom's selector engine, which the tests run
+ * on, parses a list anew on every `closest` call but keeps it for
+ * `matches`, and the parsing grows with the list's length times its
+ * spaces.
+ */
+function closestOf(element: Element, selector: string): Element | null {
+  for (let current: Element | null = element; current !== null; current = current.parentElement) {
+    if (current.matches(selector)) return current;
+  }
+  return null;
+}
+
+/**
  * Whether `element` marks what the window shows: the current page
  * (`aria-current="page"`), or the pressed or selected tab of a toolbar or
  * tab list (the right panel's tabs). A pressed toggle elsewhere, a filter
@@ -343,7 +394,7 @@ function translationOffThroughout(element: Element): boolean {
  * machine", "Question 2"), which only it can read.
  */
 export function keptAsWritten(element: Element | null): boolean {
-  return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
+  return element !== null && (closestOf(element, USER_CONTENT_SELECTOR) !== null || translationOff(element));
 }
 
 /** The kind of the approval card `card`, read from its body (approval-card.ts). */
@@ -667,6 +718,7 @@ export class Translator {
     }
 
     this.translateAttributes(element);
+    this.rereadChildPrompt(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
@@ -723,14 +775,20 @@ export class Translator {
     // A label of ours moved under translate="no", into a name a person
     // gave or an agent's words (also a name in one of bb's sentences,
     // `NAME_SENTENCES`), into a protected area (a message, code,
-    // data-bb-i18n-skip) or into the provider's reason for an approval
-    // gets its English back.
+    // data-bb-i18n-skip), into the provider's reason for an approval or
+    // into an agent's words outside its cards (`agentWords`) gets its
+    // English back.
     const sentence = this.sentenceOf(node);
+    // A text that tells a question's row in the timeline (its lead, its
+    // answer) gives back what the row's other pieces took of ours before
+    // they turned out to be the agent's.
+    this.releaseAgentPieces(node);
     if (
       this.keptAsWritten(node.parentElement) ||
       sentence?.names[sentence.at] === true ||
       (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
-      this.providerTitle(node.parentElement, english)
+      this.providerTitle(node.parentElement, english) ||
+      this.agentWords(node.parentElement, english)
     ) {
       this.giveBack(node);
       return;
@@ -833,8 +891,18 @@ export class Translator {
       // bb's labels stays as bb wrote it, also one we translated before.
       const named = this.keptHint(element, attribute, english);
       // A sidebar hint of ours is looked at again too: moved out of its row,
-      // it gets its English back.
-      if (ours && !named && !this.dependsOnPlace(english) && this.sidebarHints?.fits(english) !== true) continue;
+      // it gets its English back; so is one that holds a name where it is
+      // now (`hintName`: an answer field's "Submit answer" moved into a
+      // card whose question's short label is "Submit").
+      if (
+        ours &&
+        !named &&
+        !this.dependsOnPlace(english) &&
+        this.sidebarHints?.fits(english) !== true &&
+        this.hintName(element, attribute, english) === null
+      ) {
+        continue;
+      }
 
       // A hint of a sidebar row around the row's own name: translated by
       // the row's sidebar hints only, or not at all (`sidebarHint`).
@@ -851,22 +919,19 @@ export class Translator {
           this.contextAt(element, element),
         );
         // In the header of a group a person named (a section, a project, a
-        // machine) and in a machine's row in the settings, a hint that holds
-        // the name is translated by a template that puts the name back whole,
-        // as bb wrote it, or not at all: an entry for the whole label is bb's
+        // machine), in a machine's row in the settings and on the answer
+        // field of a question (`hintName`), a hint that holds the name is
+        // translated by a template that puts the name back whole, as bb
+        // wrote it, or not at all: an entry for the whole label is bb's
         // wording for its own group ("Collapse Threads section", "Threads
         // actions"), and a shorter template would cut the name ("QA section
-        // actions" of a project "QA section").
+        // actions" of a project "QA section"). A label an entry knows is no
+        // missing string, also where the name keeps the entry from it.
+        const known = resolution.via !== undefined;
         if (resolution.via !== undefined) {
-          const place = personNamedGroup(element) ?? machineRowName(element);
-          const name = place === null || this.namedByBb(place.label) ? null : place.name;
+          const name = this.hintName(element, attribute, english);
           if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
-            if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
-            // A template puts the name back as bb wrote it, inner spaces
-            // included (translate.ts `sourceOf`).
-            if (resolution.output !== null && !resolution.output.includes(name)) {
-              resolution = { ...resolution, output: null };
-            }
+            resolution = this.wholeNameTemplate(english, name);
           }
         }
         output =
@@ -883,7 +948,7 @@ export class Translator {
           if (english !== value) this.writeAttribute(element, attribute, english);
           continue;
         }
-        missing = resolution.via === undefined && !named;
+        missing = !known && !named;
       }
       const next = output ?? (ours ? english : null);
       if (next === null) {
@@ -1045,7 +1110,8 @@ export class Translator {
       return true;
     }
     if (this.keptAsWritten(parent)) return true;
-    if (this.approvalLine(parent) || this.providerTitle(parent, this.englishOf(text))) return true;
+    const english = this.englishOf(text);
+    if (this.approvalLine(parent) || this.providerTitle(parent, english) || this.agentWords(parent, english)) return true;
     const sentence = this.sentenceOf(text);
     if (sentence?.names[sentence.at] === true) return true;
     return key !== null && this.pluginNames?.has(key) === true && this.showsPlugin(key, text, parent);
@@ -1075,9 +1141,9 @@ export class Translator {
 
   /** Whether `element` is (or is inside) a name a person gave. */
   private inPersonsName(element: Element): boolean {
-    for (let name = element.closest(USER_CONTENT_SELECTOR); name !== null; ) {
+    for (let name = closestOf(element, USER_CONTENT_SELECTOR); name !== null; ) {
       if (!this.namedByBb(name)) return true;
-      name = name.parentElement?.closest(USER_CONTENT_SELECTOR) ?? null;
+      name = name.parentElement === null ? null : closestOf(name.parentElement, USER_CONTENT_SELECTOR);
     }
     return false;
   }
@@ -1085,7 +1151,10 @@ export class Translator {
   /**
    * Whether `element`, a place of `USER_CONTENT_SELECTOR`, holds bb's own
    * words: the name of a machine's group that bb gives a machine it no
-   * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), or the
+   * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), bb's
+   * "Loading…" or "No machines" where a new tab's terminal shows its
+   * machine as a plain value (`TERMINAL_HOST_FALLBACKS`; the menu's button
+   * always names a machine), or the
    * label of a question's tab that bb gives a question without a short
    * label in its tab ("Question 2" on the second, `questionTabFallback`).
    * Read in English, exactly
@@ -1095,6 +1164,9 @@ export class Translator {
   private namedByBb(element: Element): boolean {
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
+    }
+    if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
+      return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (!element.matches(QUESTION_TAB_LABEL_SELECTOR)) return false;
     const tab = element.closest("button");
@@ -1107,13 +1179,98 @@ export class Translator {
   /**
    * Whether `english`, the text or the `title` of `element`, is the reason
    * the agent's provider gave for an approval: it is the title of the
-   * approval card (`APPROVAL_TITLE_SELECTOR`) and not one of bb's own
-   * titles there (approval-card.ts), read exactly as written.
+   * approval card or of the plan card (`APPROVAL_TITLE_SELECTOR`) and not
+   * one of bb's own titles there (approval-card.ts; the plan card's
+   * `PLAN_REVIEW_TITLE`), read exactly as written.
    */
   private providerTitle(element: Element, english: string): boolean {
     if (!element.matches(APPROVAL_TITLE_SELECTOR)) return false;
+    if (element.closest(PLAN_REVIEW_CARD_SELECTOR) !== null) return english !== PLAN_REVIEW_TITLE;
     const card = element.closest(APPROVAL_CARD_SELECTOR);
     return card !== null && !isBbApprovalTitle(english, approvalKind(card));
+  }
+
+  /**
+   * Whether a text in `element`, `english` as bb wrote it, is what an agent
+   * or its provider wrote, outside the cards it waits on (agent-words.ts):
+   * in a question's row of the timeline the question and the answer, and
+   * the prompt beside a child thread's card in its parent, but bb's own
+   * words for a card without one. Read exactly as written.
+   */
+  private agentWords(element: Element, english: string): boolean {
+    if (element.matches(CHILD_PROMPT_SELECTOR)) {
+      const card = childCard(element);
+      const kind = card === null ? null : childCardKind(card);
+      if (card === null || kind === null) return false;
+      // A question that reads like bb's prompt ("User answer requested")
+      // is the agent's where the card asks it: its `legend` holds each
+      // question as written.
+      if (kind === "question" && [...card.querySelectorAll(QUESTION_LEGEND)].some((legend) => legend.textContent === english)) {
+        return true;
+      }
+      return !isBbChildPrompt(english, kind);
+    }
+    const row = element.parentElement;
+    if (row === null || !row.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    const pieces = [...row.children].slice(0, ROW_PIECES_READ);
+    const index = pieces.indexOf(element);
+    if (index < 1) return false;
+    return isAgentRowPiece(
+      pieces.map((piece) => (piece === element ? english : this.pieceEnglish(piece))),
+      index,
+    );
+  }
+
+  /**
+   * The start of a timeline row's piece as bb wrote it (our translations
+   * read as their originals): its text up to `ROW_PIECE_TEXT` characters
+   * and the text node that crosses that length.
+   */
+  private pieceEnglish(piece: Element): string {
+    let text = "";
+    const walker = bbTextWalker(piece);
+    for (let current = walker.nextNode(); current !== null && text.length <= ROW_PIECE_TEXT; current = walker.nextNode()) {
+      text += this.englishOf(current as Text);
+    }
+    return text;
+  }
+
+  /**
+   * When `element` is a child thread's card that a parent shows in line, or
+   * the box around it, that bb added after the prompt beside it (or in
+   * place of another card): the prompt is read again, as the card makes it
+   * the agent's or bb's. A translation of ours goes back, bb's own prompt
+   * kept English beside the card before is translated.
+   */
+  private rereadChildPrompt(element: Element): void {
+    const card = element.matches(INLINE_CARD)
+      ? element
+      : element.firstElementChild?.matches(INLINE_CARD) === true
+        ? element.firstElementChild
+        : null;
+    const prompt = card?.parentElement?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
+    if (prompt == null || !prompt.matches(CHILD_PROMPT_SELECTOR)) return;
+    for (const child of prompt.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
+    }
+  }
+
+  /**
+   * Gives back the translations of ours in the pieces of the timeline row
+   * around `node` that turn out to be an agent's words, now that `node`
+   * (its lead, its answer) tells the row's kind.
+   */
+  private releaseAgentPieces(node: Text): void {
+    const row = node.parentElement?.parentElement;
+    if (row == null || !row.matches(TIMELINE_TITLE_SELECTOR)) return;
+    for (const piece of [...row.children].slice(1, ROW_PIECES_READ)) {
+      const walker = bbTextWalker(piece);
+      for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+        const text = current as Text;
+        if (text === node || this.writtenText.get(text) !== text.data) continue;
+        if (this.agentWords(piece, this.englishOf(text))) this.giveBack(text);
+      }
+    }
   }
 
   /**
@@ -1125,18 +1282,72 @@ export class Translator {
   }
 
   /**
+   * The name a person or an agent gave that the hint `attribute` of
+   * `element` (`english` as bb wrote it) holds among bb's words: the name
+   * of the sidebar group whose header holds the element, of the machine
+   * whose row in Settings → Machines holds it (its link and menu button),
+   * or whose row of the concurrency limit holds it (its field's
+   * `aria-label` "<name> thread limit"); the short label of the question
+   * whose answer field it is ("<short label> answer"). `null` elsewhere,
+   * and where the name is bb's own ("Unknown machine", "Question 2" on the
+   * second question).
+   */
+  private hintName(element: Element, attribute: string, english: string): string | null {
+    const place = personNamedGroup(element) ?? machineRowName(element, attribute);
+    if (place !== null) return this.namedByBb(place.label) ? null : place.name;
+    if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
+    const label = english.slice(0, -ANSWER_SUFFIX.length);
+    return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
+  }
+
+  /**
+   * `english`, a hint that holds `name` as a word, translated by a template
+   * that puts the name back whole, exactly as bb wrote it, or not at all
+   * (`output` null). The name is read as one value: where it stands as a
+   * word, `NAME_STAND_IN` takes its place, which only a `{name}` (or
+   * `{label}`) value can take in, so a template that reads part of the
+   * name as its own words does not match ("Open workspace in QA thread
+   * limit" of a machine "Open workspace in QA" is "{name} thread limit",
+   * not "Open workspace in {name}"). A hint that does not hold the name as
+   * bb wrote it is matched as it reads.
+   */
+  private wholeNameTemplate(english: string, name: string): Resolution {
+    const standIn = english.includes(NAME_STAND_IN) ? null : replaceWord(english, name, NAME_STAND_IN);
+    if (standIn === null || standIn === english) {
+      const found = resolveValue(NO_ENTRIES, english, this.templates, null);
+      return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
+    }
+    const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
+    return found.output !== null && found.output.includes(NAME_STAND_IN)
+      ? { ...found, output: found.output.split(NAME_STAND_IN).join(name) }
+      : { ...found, output: null };
+  }
+
+  /**
    * Whether the hint `attribute` of `element`, `english` as bb wrote it, is
    * not bb's label while the element shows bb's labels too: a machine's
    * name (the `aria-label` of a machine's option in the picker), a question
-   * as the agent wrote it (the `title` of a question's tab), or the
-   * provider's reason for an approval (the `title` of the card's title;
-   * "Click to collapse" on the unfolded title is bb's).
+   * as the agent wrote it (the `title` of a question's tab, and of its row
+   * in the timeline, which reads the row's pieces whole: "Waiting for
+   * answer <question>"), or the provider's reason for an approval (the
+   * `title` of the card's title; "Click to collapse" on the unfolded title
+   * is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
+    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.asksInRow(element);
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
+  }
+
+  /**
+   * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows an
+   * agent's words: its second piece is a question as the agent wrote it.
+   */
+  private asksInRow(row: Element): boolean {
+    const pieces = [...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece));
+    return pieces.length > 1 && isAgentRowPiece(pieces, 1);
   }
 
   /**
@@ -1785,7 +1996,7 @@ export class Translator {
   private recordMissing(raw: string, place: Element, hint: boolean): void {
     if (!this.collectMissing) return;
     // A name a person gave is no label, even one that reads like a label.
-    if (place.closest(UNCOLLECTED_SELECTOR) !== null) return;
+    if (closestOf(place, UNCOLLECTED_SELECTOR) !== null) return;
     const stored = this.storedForm(raw);
     if (stored === null) return;
     const key = normalizeKey(raw);
@@ -1950,14 +2161,64 @@ function threadTitle(link: Element): string | null {
 }
 
 /**
- * The name of the machine whose row in Settings → Machines holds `element`,
- * and the element showing it: the row's link ("Open <name>") and menu
- * button ("<name> actions") repeat it. `null` outside such a row.
+ * The name of the machine whose row holds `element`, and the element
+ * showing it: in Settings → Machines the row's link ("Open <name>") and
+ * menu button ("<name> actions") repeat it; in the concurrency limit's
+ * settings the `aria-label` of the row's field ("<name> thread limit"),
+ * while its placeholder ("Auto (4)") is bb's alone. `null` outside such a
+ * row.
  */
-function machineRowName(element: Element): { readonly name: string; readonly label: Element } | null {
-  const label = element.closest(MACHINE_ROW)?.querySelector(MACHINE_NAME_SELECTOR);
+function machineRowName(element: Element, attribute: string): { readonly name: string; readonly label: Element } | null {
+  const row =
+    element.closest(MACHINE_ROW) ?? (attribute === "aria-label" ? element.closest(CONCURRENCY_HOST_ROW_SELECTOR) : null);
+  const label = row?.querySelector(MACHINE_NAME_SELECTOR);
   const name = label?.textContent ?? "";
   return label == null || name.trim().length === 0 ? null : { name, label };
+}
+
+/**
+ * Where the question whose answer field is `field` stands among the
+ * card's questions: 1 for the first, the pressed tab's place with several.
+ */
+function questionPosition(field: Element): number {
+  const tabs = field.closest(QUESTION_CARD_SELECTOR)?.querySelector("[data-question-tabs]");
+  if (tabs == null) return 1;
+  const pressed = [...tabs.querySelectorAll("button")].findIndex((tab) => tab.getAttribute("aria-pressed") === "true");
+  return pressed < 0 ? 1 : pressed + 1;
+}
+
+/**
+ * The child thread's card beside the prompt `prompt`
+ * (`CHILD_PROMPT_SELECTOR`) that its panel shows; `null` for none.
+ */
+function childCard(prompt: Element): Element | null {
+  return prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(`:scope > div > ${INLINE_CARD}`) ?? null;
+}
+
+/** The kind of a child thread's card shown in line; `null` for a plugin's card. */
+function childCardKind(card: Element): ChildCardKind | null {
+  if (card.matches(QUESTION_CARD_SELECTOR)) return "question";
+  if (card.matches(PLAN_REVIEW_CARD_SELECTOR)) return "plan";
+  return card.matches(APPROVAL_CARD_SELECTOR) ? approvalKind(card) : null;
+}
+
+/**
+ * `text` with each place where `word` stands as a word (between spaces or
+ * the ends, as `holdsWord` reads it) written as `by`.
+ */
+function replaceWord(text: string, word: string, by: string): string {
+  let out = "";
+  let from = 0;
+  for (let at = text.indexOf(word); at !== -1 && word.length > 0; at = text.indexOf(word, at + 1)) {
+    if (at < from) continue;
+    const end = at + word.length;
+    const before = at === 0 || /\s/.test(text[at - 1]!);
+    const after = end === text.length || /\s/.test(text[end]!);
+    if (!before || !after) continue;
+    out += text.slice(from, at) + by;
+    from = end;
+  }
+  return out + text.slice(from);
 }
 
 function holdsWord(text: string, word: string): boolean {

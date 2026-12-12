@@ -90,6 +90,7 @@
   { "en": "Environment: {name}", "ko": "환경: {name}" },
   { "en": "Nothing to update on {name}.", "ko": "{name}에는 업데이트할 항목이 없습니다." },
   { "en": "Nothing to update on all {n} machines.", "ko": "머신 {n}대 모두 업데이트할 항목이 없습니다." },
+  { "en": "{name} thread limit", "ko": "{name} 스레드 한도" },
   { "en": "Usage machine: {name}", "ko": "사용량 머신: {name}" },
   { "en": "{name} usage for all accounts", "ko": "{name} 모든 계정 사용량" },
   { "en": "Create a worktree from {name}", "ko": "{name}에서 워크트리 만들기" },
