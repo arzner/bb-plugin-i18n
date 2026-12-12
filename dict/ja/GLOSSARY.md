@@ -112,6 +112,15 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | script (bb harness, background script) | スクリプト；「バックグラウンドスクリプト」 | |
 | gateway (MCP gateway) | ゲートウェイ | |
 | Early access (tag after a plugin name) | 早期アクセス | |
+| pool (Account Pooler: the accounts threads route through) | プール | "No accounts in the pool" → プールにアカウントがありません |
+| quota (a provider's usage allowance) | クォータ | "Quota switch threshold" → クォータ切り替えのしきい値; a configured maximum stays 上限 |
+| failover / fallback | フェイルオーバー / フォールバック | "Metered fallback" → 従量課金のフォールバック |
+| token (a machine's access token) | トークン | "Rotate" (a token) → ローテーション |
+| run (one run of an automation) | 実行; the list of them 実行履歴 | "Run now" → 今すぐ実行, "Runs" → 実行履歴, "Next run" → 次回の実行 |
+| schedule (an automation's timing) | スケジュール | "Edit to reschedule" → スケジュールし直すには編集してください |
+| expose (a port, a dev server) | 公開 | "Shared ports" → 共有中のポート |
+| keyboard shortcut | ショートカット | a label around an action name quotes it: 「スレッドをアーカイブ」のショートカットをクリア |
+| footer (sidebar footer) | フッター | |
 
 ## Permission modes
 
@@ -144,6 +153,10 @@ Japanese VS Code. "PR" stays as it is.
 | Checkout (the bare label) | kept English on purpose (empty translation): one key names the branch picker's branch-switch item and the HEAD row of the thread details and the Git panel ("Checkout · detached 21332a9"). チェックアウト is clipped to チェックア… in the thread-details label column, where the English fits; the HEAD row already shows English ("detached 21332a9"); 切り替え would read as `git switch` in the HEAD row, and 作業コピー is the noun #108 fixed. A native reviewer may overrule (#77) |
 | Git status (the row label of the thread details) | Git 状態: Git ステータス is clipped to Git ステータ… in the thread-details label column (#116); sentences keep Git ステータス (Git ステータスを取得できません) |
 | staged / unstaged | ステージ済み / 未ステージ |
+| untracked | 未追跡 |
+| ahead / behind (a branch against its base) | 先行 / 遅れ |
+| unified / split (diff layout) | 統合 / 分割 |
+| whitespace (in a diff) | 空白 |
 | remote | リモート |
 | upstream | アップストリーム |
 | push / pull | プッシュ / プル |
@@ -375,3 +388,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 9. "Listed" is one key for two places: the marketplace label and the
    timeline prefix "Listed files in …". The timeline is on every thread, so
    it reads **一覧表示しました**, like 検索しました for "Searched".
+10. Labels that bb builds around one of its own labels (a shortcut's
+    action, a footer item, a task status: "Clear shortcut for Archive
+    thread", "Remove Settings from footer") are exact entries with the
+    inner label in 「」, as the dictionary translates it elsewhere. Product
+    names stay bare: GitHub の詳細を開く. Not so around a plugin's name
+    ("Open Memory details", "Memory plugin details", "Memory settings"): a
+    third-party plugin may carry the same name, which stays English on its
+    card, and an exact key cannot tell whose it is. Those wait for templates
+    that can (#162).

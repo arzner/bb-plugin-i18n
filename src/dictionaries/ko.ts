@@ -4435,6 +4435,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Steer current run (Enter), {name} to queue", text: "실행 중인 턴에 끼어들기(Enter), 대기열에 추가는 {name}" },
   { en: "Steer when ready (Enter), {name} to queue", text: "준비되면 끼어들기(Enter), 대기열에 추가는 {name}" },
   { en: "Queue follow-up (Enter), {name} to steer", text: "후속 메시지 대기열에 추가(Enter), 끼어들기는 {name}" },
+  { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: {name} → {name2}" },
 ];
 
 export const context: readonly ContextEntry[] = [

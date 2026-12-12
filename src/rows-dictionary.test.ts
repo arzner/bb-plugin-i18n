@@ -459,3 +459,32 @@ describe.each(REGISTRY)("the branch picker's New branch (#116) in %s", (locale) 
     expect([...item.querySelectorAll("span span")].map((span) => span.textContent)).toEqual(["New", "branch"]);
   });
 });
+
+/**
+ * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
+ * sentence, then the address of this bb if it has one (" at me.getbb.app"),
+ * then the period, as three text nodes of one paragraph. Japanese puts the
+ * address inside the sentence (#78).
+ */
+describe("the remote-access-off sentence of bb connect in ja", () => {
+  const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
+
+  it("reads as one sentence with the address inside it", () => {
+    const paragraph = render(SENTENCE, " at me.getbb.app", ".");
+    start("ja");
+    expect(paragraph.textContent).toBe(
+      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
+    );
+    translator!.stop();
+    translator = null;
+    expect(paragraph.textContent).toBe(`${SENTENCE} at me.getbb.app.`);
+  });
+
+  it("reads as one sentence without an address", () => {
+    const paragraph = render(SENTENCE, ".");
+    start("ja");
+    expect(paragraph.textContent).toBe(
+      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
+    );
+  });
+});

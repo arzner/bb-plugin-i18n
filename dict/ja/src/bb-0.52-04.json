@@ -1,0 +1,634 @@
+[
+ {
+  "en": "(empty message)",
+  "ja": "（空のメッセージ）"
+ },
+ {
+  "en": "Add Mobile apps to footer",
+  "ja": "「モバイルアプリ」をフッターに追加"
+ },
+ {
+  "en": "Add Provider usage to footer",
+  "ja": "「プロバイダーの使用量」をフッターに追加"
+ },
+ {
+  "en": "Add Report a bug to footer",
+  "ja": "「バグを報告」をフッターに追加"
+ },
+ {
+  "en": "Add Servers to footer",
+  "ja": "「サーバー」をフッターに追加"
+ },
+ {
+  "en": "Add Settings to footer",
+  "ja": "「設定」をフッターに追加"
+ },
+ {
+  "en": "Address",
+  "ja": "アドレス"
+ },
+ {
+  "en": "Agent tool",
+  "ja": "エージェントのツール"
+ },
+ {
+  "en": "App surface",
+  "ja": "アプリの表示領域"
+ },
+ {
+  "en": "Assistant messages",
+  "ja": "アシスタントのメッセージ"
+ },
+ {
+  "en": "Automations panel options",
+  "ja": "「オートメーション」パネルのオプション"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "ja": "ステータスを変更（現在：バックログ）"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "ja": "ステータスを変更（現在：キャンセル済み）"
+ },
+ {
+  "en": "Change status, currently Done",
+  "ja": "ステータスを変更（現在：完了）"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "ja": "ステータスを変更（現在：進行中）"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "ja": "ステータスを変更（現在：レビュー中）"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "ja": "ステータスを変更（現在：ToDo）"
+ },
+ {
+  "en": "Claude Code update available",
+  "ja": "Claude Code のアップデートがあります"
+ },
+ {
+  "en": "Clear shortcut for Archive thread",
+  "ja": "「スレッドをアーカイブ」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Close focused chat pane",
+  "ja": "「フォーカス中のチャットペインを閉じる」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Close panel tab",
+  "ja": "「パネルタブを閉じる」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle model backward",
+  "ja": "「前のモデルに切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle model forward",
+  "ja": "「次のモデルに切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider backward",
+  "ja": "「前のプロバイダーに切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle provider forward",
+  "ja": "「次のプロバイダーに切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort backward",
+  "ja": "「推論レベルを下げる」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Cycle reasoning effort forward",
+  "ja": "「推論レベルを上げる」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Focus composer",
+  "ja": "「入力欄にフォーカス」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Focus location",
+  "ja": "「アドレスバーにフォーカス」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Focus next chat pane",
+  "ja": "「次のチャットペインにフォーカス」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Focus previous chat pane",
+  "ja": "「前のチャットペインにフォーカス」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for New panel tab",
+  "ja": "「新しいパネルタブ」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for New thread",
+  "ja": "「新しいスレッド」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for New window",
+  "ja": "「新しいウィンドウ」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Next thread",
+  "ja": "「次のスレッド」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Open in preferred app",
+  "ja": "「優先アプリで開く」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Open server settings",
+  "ja": "「サーバー設定を開く」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Open settings",
+  "ja": "「設定を開く」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Open terminal",
+  "ja": "「ターミナルを開く」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Previous thread",
+  "ja": "「前のスレッド」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Quick open file",
+  "ja": "「ファイルをクイックオープン」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Reload page",
+  "ja": "「ページを再読み込み」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Rename thread",
+  "ja": "「スレッドの名前を変更」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Search threads",
+  "ja": "「スレッドを検索」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Toggle diff",
+  "ja": "「差分表示を切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Toggle focused chat pane size",
+  "ja": "「フォーカス中のチャットペインのサイズを切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Toggle model picker",
+  "ja": "「モデル選択を開く / 閉じる」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Toggle panel",
+  "ja": "「パネルの表示を切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Clear shortcut for Toggle sidebar",
+  "ja": "「サイドバーの表示を切り替え」のショートカットをクリア"
+ },
+ {
+  "en": "Codex update available",
+  "ja": "Codex のアップデートがあります"
+ },
+ {
+  "en": "Compact context",
+  "ja": "コンテキストを圧縮"
+ },
+ {
+  "en": "Configuration warning",
+  "ja": "設定に関する警告"
+ },
+ {
+  "en": "Context clear interrupted",
+  "ja": "コンテキストのクリアが中断されました"
+ },
+ {
+  "en": "Context cleared",
+  "ja": "コンテキストをクリアしました"
+ },
+ {
+  "en": "Context compacted",
+  "ja": "コンテキストを圧縮しました"
+ },
+ {
+  "en": "Context window exceeded",
+  "ja": "コンテキストウィンドウの上限を超えました"
+ },
+ {
+  "en": "Create a plugin options",
+  "ja": "「プラグインを作成」のオプション"
+ },
+ {
+  "en": "Deprecation notice",
+  "ja": "非推奨のお知らせ"
+ },
+ {
+  "en": "Error event",
+  "ja": "エラーイベント"
+ },
+ {
+  "en": "Failed to fetch",
+  "ja": "取得できませんでした"
+ },
+ {
+  "en": "Fast mode",
+  "ja": "高速モード"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "ja": "カテゴリでプラグインを絞り込む：すべてのカテゴリ"
+ },
+ {
+  "en": "Goal controls",
+  "ja": "「目標」のコントロール"
+ },
+ {
+  "en": "Headers",
+  "ja": "ヘッダー"
+ },
+ {
+  "en": "Host disconnected",
+  "ja": "ホストが切断されました"
+ },
+ {
+  "en": "Load failed",
+  "ja": "読み込みに失敗しました"
+ },
+ {
+  "en": "Maximum turns reached",
+  "ja": "ターン数の上限に達しました"
+ },
+ {
+  "en": "New automation options",
+  "ja": "「新しいオートメーション」のオプション"
+ },
+ {
+  "en": "New bb skill options",
+  "ja": "「新しい bb スキル」のオプション"
+ },
+ {
+  "en": "New plugin options",
+  "ja": "「新しいプラグイン」のオプション"
+ },
+ {
+  "en": "New thread options",
+  "ja": "「新しいスレッド」のオプション"
+ },
+ {
+  "en": "Newest compatible",
+  "ja": "互換性のある最新版"
+ },
+ {
+  "en": "Open GitHub details",
+  "ja": "GitHub の詳細を開く"
+ },
+ {
+  "en": "Open file",
+  "ja": "ファイルを開く"
+ },
+ {
+  "en": "Operation interrupted",
+  "ja": "操作が中断されました"
+ },
+ {
+  "en": "Operation update",
+  "ja": "操作の更新"
+ },
+ {
+  "en": "Ownership change completed",
+  "ja": "所有者の変更が完了しました"
+ },
+ {
+  "en": "Ownership change failed",
+  "ja": "所有者の変更に失敗しました"
+ },
+ {
+  "en": "Progress update",
+  "ja": "進捗の更新"
+ },
+ {
+  "en": "Provider authorization failed",
+  "ja": "プロバイダーの認証に失敗しました"
+ },
+ {
+  "en": "Provider billing issue",
+  "ja": "プロバイダーの請求に問題があります"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "ja": "プロバイダーの予算を超えました"
+ },
+ {
+  "en": "Provider connection failed",
+  "ja": "プロバイダーに接続できませんでした"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "ja": "試行回数が多すぎるため、プロバイダーの処理が失敗しました"
+ },
+ {
+  "en": "Provider internal error",
+  "ja": "プロバイダーの内部エラー"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "ja": "プロバイダーの出力トークン数の上限に達しました"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "ja": "プロバイダーのポリシーによってリクエストがブロックされました"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "ja": "プロバイダーのレート制限に達しました"
+ },
+ {
+  "en": "Provider rejected request",
+  "ja": "プロバイダーがリクエストを拒否しました"
+ },
+ {
+  "en": "Provider sandbox error",
+  "ja": "プロバイダーのサンドボックスエラー"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "ja": "プロバイダーのセッションが置き換えられたため、プロバイダー側のコンテキストは失われました。"
+ },
+ {
+  "en": "Provider stream disconnected",
+  "ja": "プロバイダーのストリームが切断されました"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "ja": "プロバイダーのターンが応答しなくなりました"
+ },
+ {
+  "en": "Provisioning thread",
+  "ja": "スレッドを準備中"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "ja": "スレッドの準備に失敗しました"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "ja": "スレッドの準備が中断されました"
+ },
+ {
+  "en": "Queued message not found",
+  "ja": "キュー内のメッセージが見つかりません"
+ },
+ {
+  "en": "Remove Mobile apps from footer",
+  "ja": "「モバイルアプリ」をフッターから削除"
+ },
+ {
+  "en": "Remove Provider usage from footer",
+  "ja": "「プロバイダーの使用量」をフッターから削除"
+ },
+ {
+  "en": "Remove Report a bug from footer",
+  "ja": "「バグを報告」をフッターから削除"
+ },
+ {
+  "en": "Remove Servers from footer",
+  "ja": "「サーバー」をフッターから削除"
+ },
+ {
+  "en": "Remove Settings from footer",
+  "ja": "「設定」をフッターから削除"
+ },
+ {
+  "en": "Reorder Mobile apps",
+  "ja": "「モバイルアプリ」を並べ替え"
+ },
+ {
+  "en": "Reorder Provider usage",
+  "ja": "「プロバイダーの使用量」を並べ替え"
+ },
+ {
+  "en": "Reorder Report a bug",
+  "ja": "「バグを報告」を並べ替え"
+ },
+ {
+  "en": "Reorder Servers",
+  "ja": "「サーバー」を並べ替え"
+ },
+ {
+  "en": "Reorder Settings",
+  "ja": "「設定」を並べ替え"
+ },
+ {
+  "en": "Reset shortcut for Archive thread",
+  "ja": "「スレッドをアーカイブ」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Close focused chat pane",
+  "ja": "「フォーカス中のチャットペインを閉じる」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Close panel tab",
+  "ja": "「パネルタブを閉じる」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle model backward",
+  "ja": "「前のモデルに切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle model forward",
+  "ja": "「次のモデルに切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider backward",
+  "ja": "「前のプロバイダーに切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle provider forward",
+  "ja": "「次のプロバイダーに切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort backward",
+  "ja": "「推論レベルを下げる」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Cycle reasoning effort forward",
+  "ja": "「推論レベルを上げる」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Focus composer",
+  "ja": "「入力欄にフォーカス」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Focus location",
+  "ja": "「アドレスバーにフォーカス」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Focus next chat pane",
+  "ja": "「次のチャットペインにフォーカス」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Focus previous chat pane",
+  "ja": "「前のチャットペインにフォーカス」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for New panel tab",
+  "ja": "「新しいパネルタブ」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for New thread",
+  "ja": "「新しいスレッド」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for New window",
+  "ja": "「新しいウィンドウ」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Next thread",
+  "ja": "「次のスレッド」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Open in preferred app",
+  "ja": "「優先アプリで開く」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Open server settings",
+  "ja": "「サーバー設定を開く」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Open settings",
+  "ja": "「設定を開く」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Open terminal",
+  "ja": "「ターミナルを開く」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Previous thread",
+  "ja": "「前のスレッド」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Quick open file",
+  "ja": "「ファイルをクイックオープン」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Reload page",
+  "ja": "「ページを再読み込み」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Rename thread",
+  "ja": "「スレッドの名前を変更」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Search threads",
+  "ja": "「スレッドを検索」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Toggle diff",
+  "ja": "「差分表示を切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Toggle focused chat pane size",
+  "ja": "「フォーカス中のチャットペインのサイズを切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Toggle model picker",
+  "ja": "「モデル選択を開く / 閉じる」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Toggle panel",
+  "ja": "「パネルの表示を切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Reset shortcut for Toggle sidebar",
+  "ja": "「サイドバーの表示を切り替え」のショートカットをリセット"
+ },
+ {
+  "en": "Show full diff",
+  "ja": "差分全体を表示"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "ja": "このスレッドで新しいコンテキストを開始"
+ },
+ {
+  "en": "Stopped manually",
+  "ja": "手動で停止しました"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "ja": "停止しました — ホストデーモンが再起動しました"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "ja": "停止しました — プロバイダーのターンが応答しなくなりました"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "ja": "構造化出力の再試行回数を使い切りました"
+ },
+ {
+  "en": "System error",
+  "ja": "システムエラー"
+ },
+ {
+  "en": "Tasks panel options",
+  "ja": "「タスク」パネルのオプション"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "ja": "スレッドの詳細：プロジェクトの作業コピー"
+ },
+ {
+  "en": "Thread integration",
+  "ja": "スレッドとの連携"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "ja": "ホストデーモンが切断されたため、スレッドが中断されました"
+ },
+ {
+  "en": "Thread rollback failed",
+  "ja": "スレッドのロールバックに失敗しました"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "ja": "ツールの実行が中断されました"
+ },
+ {
+  "en": "Turn is not steerable",
+  "ja": "このターンには割り込めません"
+ },
+ {
+  "en": "User messages",
+  "ja": "ユーザーのメッセージ"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "ja": "音声の文字起こしがキャンセルされました"
+ },
+ {
+  "en": "bb (built-in)",
+  "ja": "bb（組み込み）"
+ },
+ {
+  "en": "built-in",
+  "ja": "組み込み"
+ },
+ {
+  "en": "just now",
+  "ja": "たった今"
+ },
+ {
+  "en": "offline",
+  "ja": "オフライン"
+ }
+]

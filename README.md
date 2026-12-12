@@ -18,7 +18,7 @@ you type are never touched.
 | Русский | full dictionary, ~6050 strings |
 | Deutsch | full dictionary, ~5900 strings |
 | 简体中文 | full dictionary, ~6000 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
-| 日本語 | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
+| 日本語 | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
 | Українська | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
 | Español | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 | Português (Brasil) | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
@@ -533,7 +533,14 @@ Screens and titles of bb 0.52.0:
 
 bb is published to npm as `bb-app`. `tools/extract-strings.mjs` parses its
 frontend chunks and the bundles of its built-in plugins and keeps the literals
-that look like interface text:
+that look like interface text. Since bb 0.51 a built-in plugin may split its
+code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
+chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
+lazily, and files its strings under that entry (`plugin:git/app`), so a
+chunk's hash never shows up in the snapshot. A label that bb builds from a
+template literal with a value in it ("Delete 3 threads?", the Links hint
+with its two URLs) is not in the snapshot; it gets a template in
+`patterns.json`.
 
 ```sh
 npm run strings                      # bb-app@latest from npm, report only
@@ -863,8 +870,10 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   already translated alone gets its English back. A value a placeholder
   takes over keeps bb's spelling, spaces included. A piece with a `{name}`
   matches only as bb wrote it: single spaces around the English words and
-  no space at its edges ("for foo<tab>in<tab>bar" is not a query and a
-  folder), else the row stays piece by piece.
+  no space at the edge of the name ("for foo<tab>in<tab>bar" is not a query
+  and a folder), else the row stays piece by piece. Whitespace at an edge
+  where the piece starts or ends with an English word is bb's spacing and
+  does not count (" at me.getbb.app" for "at {name}").
 - When bb changes a piece of a translated row (the row turns into "Running
   ls"), or adds, removes or replaces a node in the row's element, the row
   dissolves: its pieces get their English back and are translated again,

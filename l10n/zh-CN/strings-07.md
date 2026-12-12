@@ -10,8 +10,8 @@
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 |  | `src/bb-0.51-05.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
 | Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Your enabled plugins are running again. | 你启用的插件已重新运行。 | index (description) | `src/bb-0.51-07.json` |
@@ -20,7 +20,7 @@
 | Your message edit is in the composer | 你对消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Your messages | 你的消息 | ThreadOutline (label) | `src/bb-0.51-14.json` |
 | Your phone reaches bb over the same routes as your machines. | 你的手机通过与机器相同的路由访问 bb。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Your provider subscription usage. | 你的提供商订阅用量。 |  | `src/bb-0.51-10.json` |
+| Your provider subscription usage. | 你的提供商订阅用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Your queued message edit is in the composer | 你对排队消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Your threads, settings and plugin data move to | 你的对话、设置和插件数据将迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | You’re on the list. We’ll be in touch. | 你已加入名单，我们会与你联系。 |  | `src/bb-0.51-05.json` |
@@ -35,14 +35,14 @@
 | · locked | · 已锁定 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | · provisioning failed | · 预配失败 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
 | · prunable | · 可清理 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| · refreshing… | · 正在刷新… |  | `src/bb-0.51-01.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb 会持续重试，成功后远程访问即会启动。 |  | `src/bb-0.51-01.json` |
-| — check which account this bb uses under bb account. | — 请在 bb account 中查看此 bb 使用的是哪个账号。 |  | `src/bb-0.51-01.json` |
-| — check your connection, then try again. | — 请检查网络连接，然后重试。 |  | `src/bb-0.51-01.json` |
-| — each code works once. | — 每个代码只能使用一次。 |  | `src/bb-0.51-01.json` |
+| · refreshing… | · 正在刷新… | plugin account-pool (text) | `src/bb-0.51-01.json` |
+| — bb keeps retrying, and remote access starts once it does. | — bb 会持续重试，成功后远程访问即会启动。 | plugin connect (tail) | `src/bb-0.51-01.json` |
+| — check which account this bb uses under bb account. | — 请在 bb account 中查看此 bb 使用的是哪个账号。 | plugin connect (tail) | `src/bb-0.51-01.json` |
+| — check your connection, then try again. | — 请检查网络连接，然后重试。 | plugin connect (tail) | `src/bb-0.51-01.json` |
+| — each code works once. | — 每个代码只能使用一次。 | plugin connect (tail) | `src/bb-0.51-01.json` |
 | — nothing was checked, so this is not an approval. | — 未进行任何检查，因此这不算批准。 |  | `src/bb-0.51-01.json` |
-| — they only last 10 minutes. | — 有效期仅 10 分钟。 |  | `src/bb-0.51-01.json` |
-| — turn bb account on under Plugins, then try again. | — 请在“插件”中开启 bb account，然后重试。 |  | `src/bb-0.51-01.json` |
+| — they only last 10 minutes. | — 有效期仅 10 分钟。 | plugin connect (tail) | `src/bb-0.51-01.json` |
+| — turn bb account on under Plugins, then try again. | — 请在“插件”中开启 bb account，然后重试。 | plugin connect (tail) | `src/bb-0.51-01.json` |
 | — use the tab's Open with menu to choose another viewer. | — 使用标签页的“打开方式”菜单选择其他查看器。 | plugin docs (errorHint) | `src/bb-0.51-08.json` |
 | ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | → compare side by side | → 并排比较 | ToolsView (text) | `src/bb-0.51-14.json` |

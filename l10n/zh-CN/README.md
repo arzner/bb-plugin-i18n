@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 96 |
+| templates | 97 |
 | sentences translated as one unit | 37 |
 | window titles | 37 |
 
@@ -173,6 +173,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Steer current run (Enter), `{name}` to queue | 引导当前运行（Enter），`{name}` 排队 |
 | Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
+| When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
 
 ## Sentences translated as one unit
 

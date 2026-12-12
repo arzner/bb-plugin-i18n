@@ -1,0 +1,1154 @@
+[
+ {
+  "en": "1 file",
+  "ja": "1個のファイル"
+ },
+ {
+  "en": "7 day",
+  "ja": "7日間"
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "ja": "bb サーバー用のプライベートな Web アドレス（me.getbb.app など）で、どのブラウザーやスマートフォンからでも bb を使えます。プロジェクトとファイルはマシンに残ります。"
+ },
+ {
+  "en": "API key",
+  "ja": "API キー"
+ },
+ {
+  "en": "Account id",
+  "ja": "アカウント ID"
+ },
+ {
+  "en": "Account priority",
+  "ja": "アカウントの優先度"
+ },
+ {
+  "en": "Account selection",
+  "ja": "アカウントの選択"
+ },
+ {
+  "en": "Add API key",
+  "ja": "API キーを追加"
+ },
+ {
+  "en": "Add API key…",
+  "ja": "API キーを追加…"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "ja": "Claude または Codex のアカウントを追加すると、すべてのマシンのスレッドがそのアカウント経由で振り分けられます。それまではマシン自身のログインがそのまま使われます。"
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "ja": "このオートメーションを変更する前にプロンプトを追加してください"
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "ja": "このオートメーションを変更する前にプロンプトを追加してください。"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "ja": "このオートメーションを実行する前にプロンプトを追加してください。"
+ },
+ {
+  "en": "Add account",
+  "ja": "アカウントを追加"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "ja": "Anthropic API キーを追加"
+ },
+ {
+  "en": "Add an account to",
+  "ja": "アカウントの追加先"
+ },
+ {
+  "en": "Add another",
+  "ja": "さらに追加"
+ },
+ {
+  "en": "Add another account",
+  "ja": "別のアカウントを追加"
+ },
+ {
+  "en": "Add mobile device",
+  "ja": "モバイルデバイスを追加"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "ja": "エージェントも開発サーバーを公開できます。表示には同じ所有者のサインインが必要です。"
+ },
+ {
+  "en": "Ahead",
+  "ja": "先行"
+ },
+ {
+  "en": "All changes",
+  "ja": "すべての変更"
+ },
+ {
+  "en": "All types",
+  "ja": "すべての種類"
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "ja": "実行済みです。スケジュールし直すには編集してください。"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "ja": "常にリストの中で余裕のある最上位のアカウントから始めます。そのため、上位のアカウントが回復するとすぐにそのアカウントに戻ります。"
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "ja": "式の説明を生成中にエラーが発生しました。cron 式の構文を確認してください。"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "ja": "別のサインインまたはサインアウトによって、このサインインは置き換えられました。"
+ },
+ {
+  "en": "Anthropic API key",
+  "ja": "Anthropic API キー"
+ },
+ {
+  "en": "April",
+  "ja": "4月"
+ },
+ {
+  "en": "At",
+  "ja": "時刻"
+ },
+ {
+  "en": "August",
+  "ja": "8月"
+ },
+ {
+  "en": "Authorization URL copied",
+  "ja": "認可 URL をコピーしました"
+ },
+ {
+  "en": "Automation deleted",
+  "ja": "オートメーションを削除しました"
+ },
+ {
+  "en": "Automation name",
+  "ja": "オートメーション名"
+ },
+ {
+  "en": "Automation prompt",
+  "ja": "オートメーションのプロンプト"
+ },
+ {
+  "en": "Automation route required",
+  "ja": "オートメーションのルートが必要です"
+ },
+ {
+  "en": "Automation updated",
+  "ja": "オートメーションを更新しました"
+ },
+ {
+  "en": "Back to first",
+  "ja": "先頭に戻る"
+ },
+ {
+  "en": "Behind",
+  "ja": "遅れ"
+ },
+ {
+  "en": "Binary file.",
+  "ja": "バイナリファイルです。"
+ },
+ {
+  "en": "Branch has diverged.",
+  "ja": "ブランチが分岐しています。"
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "ja": "ブランチがマージベースより遅れています。"
+ },
+ {
+  "en": "CI failure triage",
+  "ja": "CI 失敗のトリアージ"
+ },
+ {
+  "en": "Calendar",
+  "ja": "カレンダー"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "ja": "すべてのマシンの Claude Code スレッドは、これらのアカウント経由で振り分けられます。"
+ },
+ {
+  "en": "Claude authorization code",
+  "ja": "Claude の認可コード"
+ },
+ {
+  "en": "Clear file filter",
+  "ja": "ファイルフィルターをクリア"
+ },
+ {
+  "en": "Close filename search",
+  "ja": "ファイル名検索を閉じる"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "ja": "Codex スレッドは、これらの ChatGPT アカウント経由で振り分けられます。"
+ },
+ {
+  "en": "Codex user code",
+  "ja": "Codex のユーザーコード"
+ },
+ {
+  "en": "Collapse all files",
+  "ja": "すべてのファイルを折りたたむ"
+ },
+ {
+  "en": "Commit changes",
+  "ja": "変更をコミット"
+ },
+ {
+  "en": "Commit created",
+  "ja": "コミットを作成しました"
+ },
+ {
+  "en": "Commit failed",
+  "ja": "コミットに失敗しました"
+ },
+ {
+  "en": "Commit queued",
+  "ja": "コミットをキューに追加しました"
+ },
+ {
+  "en": "Committed",
+  "ja": "コミット済み"
+ },
+ {
+  "en": "Committed changes",
+  "ja": "コミット済みの変更"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "ja": "Codex のサインインコードをコピー"
+ },
+ {
+  "en": "Copy URL",
+  "ja": "URL をコピー"
+ },
+ {
+  "en": "Copy install link",
+  "ja": "インストールリンクをコピー"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "ja": "スマートフォンのペアリングを読み込めませんでした："
+ },
+ {
+  "en": "Couldn't load automations.",
+  "ja": "オートメーションを読み込めませんでした。"
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "ja": "bb connect を読み込めませんでした："
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "ja": "ペアリングコードを取得するために getbb.app に接続できませんでした。bb は再試行を続けます。"
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "ja": "サインインを開始するために getbb.app に接続できませんでした。接続を確認してから、もう一度お試しください。"
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "ja": "getbb.app に接続できませんでした。"
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "ja": "コードを作成するために Connect サービスに接続できませんでした。接続を確認してから、もう一度お試しください。"
+ },
+ {
+  "en": "Couldn't read changes in",
+  "ja": "変更を読み取れませんでした："
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "ja": "現在のコミットされていない変更からコミットを作成します。"
+ },
+ {
+  "en": "Creating commit",
+  "ja": "コミットを作成中"
+ },
+ {
+  "en": "Custom schedule",
+  "ja": "カスタムスケジュール"
+ },
+ {
+  "en": "December",
+  "ja": "12月"
+ },
+ {
+  "en": "Delete automation",
+  "ja": "オートメーションを削除"
+ },
+ {
+  "en": "Delete automation?",
+  "ja": "オートメーションを削除しますか？"
+ },
+ {
+  "en": "Dependency drift",
+  "ja": "依存関係のずれ"
+ },
+ {
+  "en": "Diff settings",
+  "ja": "差分の設定"
+ },
+ {
+  "en": "Don't have the app yet?",
+  "ja": "アプリをまだお持ちでないですか？"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "ja": "各マシンは独自のトークンでプールに接続します。漏えいした可能性がある場合はトークンをローテーションしてください。古いトークンは10分間引き続き使えます。"
+ },
+ {
+  "en": "Each new code works once.",
+  "ja": "新しいコードはそれぞれ1回だけ使えます。"
+ },
+ {
+  "en": "Edit prompt",
+  "ja": "プロンプトを編集"
+ },
+ {
+  "en": "Edit with chat",
+  "ja": "チャットで編集"
+ },
+ {
+  "en": "Email",
+  "ja": "メールアドレス"
+ },
+ {
+  "en": "Enter this code at",
+  "ja": "このコードの入力先："
+ },
+ {
+  "en": "Existing thread",
+  "ja": "既存のスレッド"
+ },
+ {
+  "en": "Expand all files",
+  "ja": "すべてのファイルを展開"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "ja": "期限切れのオートメーション。スケジュールし直すには編集してください"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "ja": "期限切れ — スケジュールし直すには編集してください"
+ },
+ {
+  "en": "Expiring quota first",
+  "ja": "期限が近いクォータを優先"
+ },
+ {
+  "en": "Expose",
+  "ja": "公開"
+ },
+ {
+  "en": "Expose a port",
+  "ja": "ポートを公開"
+ },
+ {
+  "en": "Extra usage available",
+  "ja": "追加の使用量を利用可能"
+ },
+ {
+  "en": "Fable 7 day",
+  "ja": "Fable 7日間"
+ },
+ {
+  "en": "Failed to load file diff",
+  "ja": "ファイルの差分を読み込めませんでした"
+ },
+ {
+  "en": "Failed to load git diff",
+  "ja": "Git の差分を読み込めませんでした"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "ja": "リモートアクセスの状態を読み込めませんでした："
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "ja": "このファイルの差分を読み込めませんでした。"
+ },
+ {
+  "en": "Failed to start git action",
+  "ja": "Git の操作を開始できませんでした"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "ja": "確認済みの状態を更新できませんでした。"
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "ja": "マージベースのブランチを更新できませんでした"
+ },
+ {
+  "en": "February",
+  "ja": "2月"
+ },
+ {
+  "en": "File extensions",
+  "ja": "ファイル拡張子"
+ },
+ {
+  "en": "Filter changed files by path",
+  "ja": "変更されたファイルをパスでフィルター"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "ja": "ファイルをフィルター（例：*.md、docs/**、!*.test.ts）"
+ },
+ {
+  "en": "Finish signing in on",
+  "ja": "次のサイトでサインインを完了："
+ },
+ {
+  "en": "Folder not found.",
+  "ja": "フォルダーが見つかりません。"
+ },
+ {
+  "en": "Generate a new code",
+  "ja": "新しいコードを生成"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "ja": "新しいコードを生成し、bb モバイルアプリでスキャンするか入力してください。"
+ },
+ {
+  "en": "Getting a pairing code…",
+  "ja": "ペアリングコードを取得中…"
+ },
+ {
+  "en": "Haiku 7 day",
+  "ja": "Haiku 7日間"
+ },
+ {
+  "en": "Hide whitespace",
+  "ja": "空白を非表示"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "ja": "新しい会話がほかのアカウントを優先し始めるまでに、アカウントが各使用量の上限をどこまで使えるかを指定します。これを超えても、プロバイダーに拒否されるまでは、そのアカウントは担当中の会話を処理し続けます。"
+ },
+ {
+  "en": "I have the app",
+  "ja": "アプリを持っています"
+ },
+ {
+  "en": "Install link copied",
+  "ja": "インストールリンクをコピーしました"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "ja": "スマートフォンに bb アプリをインストール："
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "ja": "優先度、有効化の状態、固定された会話は変わりません。"
+ },
+ {
+  "en": "Keep",
+  "ja": "そのままにする"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "ja": "現在のアカウントを上限に近づくか失敗するまで使い続け、その後リストの次のアカウントに移ります。前のアカウントは回復しても再び使われません。"
+ },
+ {
+  "en": "Last used",
+  "ja": "最終使用"
+ },
+ {
+  "en": "Loading automation",
+  "ja": "オートメーションを読み込み中"
+ },
+ {
+  "en": "Loading automations",
+  "ja": "オートメーションを読み込み中"
+ },
+ {
+  "en": "Loading changes",
+  "ja": "変更を読み込み中"
+ },
+ {
+  "en": "Loading diff",
+  "ja": "差分を読み込み中"
+ },
+ {
+  "en": "Loading runs",
+  "ja": "実行履歴を読み込み中"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "ja": "ローカルのコミットがマージ待ちです。"
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "ja": "フェイルオーバーの順序では小さい数字が先になります。同じ数字の場合はアカウントを追加した順です。既存の会話は固定されたままです。"
+ },
+ {
+  "en": "Machine tokens",
+  "ja": "マシントークン"
+ },
+ {
+  "en": "Make default",
+  "ja": "デフォルトにする"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "ja": "Account Pooler の保護されたシークレットディレクトリに保存された従量課金のフォールバックです。"
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "ja": "従量課金のフォールバック。最初に振り分けられることはありません"
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "ja": "実行時刻を過ぎました。スケジュールし直すには編集してください。"
+ },
+ {
+  "en": "Mobile pairing code",
+  "ja": "モバイルのペアリングコード"
+ },
+ {
+  "en": "Model providers",
+  "ja": "モデルプロバイダー"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "ja": "0% より大きく 100% 以下にしてください。"
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "ja": "HTTP または HTTPS の URL にしてください。"
+ },
+ {
+  "en": "Must be at most 1.",
+  "ja": "1以下にしてください。"
+ },
+ {
+  "en": "Must be greater than 0.",
+  "ja": "0より大きくしてください。"
+ },
+ {
+  "en": "Next run",
+  "ja": "次回の実行"
+ },
+ {
+  "en": "No accounts in the pool",
+  "ja": "プールにアカウントがありません"
+ },
+ {
+  "en": "No accounts yet.",
+  "ja": "まだアカウントがありません。"
+ },
+ {
+  "en": "No automations match these filters.",
+  "ja": "これらのフィルターに一致するオートメーションはありません。"
+ },
+ {
+  "en": "No changed files detected.",
+  "ja": "変更されたファイルは検出されませんでした。"
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "ja": "現在のフィルターに一致する変更されたファイルはありません。"
+ },
+ {
+  "en": "No changes",
+  "ja": "変更なし"
+ },
+ {
+  "en": "No diff to display.",
+  "ja": "表示する差分はありません。"
+ },
+ {
+  "en": "No extension",
+  "ja": "拡張子なし"
+ },
+ {
+  "en": "No files match filter",
+  "ja": "フィルターに一致するファイルはありません"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "ja": "このワークツリーには Git リポジトリがありません。"
+ },
+ {
+  "en": "No local changes.",
+  "ja": "ローカルの変更はありません。"
+ },
+ {
+  "en": "No machine has a token yet.",
+  "ja": "まだトークンを持っているマシンはありません。"
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "ja": "このファイルには表示できる差分がありません。"
+ },
+ {
+  "en": "No runs yet.",
+  "ja": "まだ実行履歴はありません。"
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "ja": "まだ使用量の上限は確認されていません。"
+ },
+ {
+  "en": "Not scheduled",
+  "ja": "スケジュールなし"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "ja": "まだどのモデルプロバイダーにもサインインしていないため、bb harness が使えるモデルがありません。下のいずれかにサインインしてください。"
+ },
+ {
+  "en": "One time",
+  "ja": "1回のみ"
+ },
+ {
+  "en": "Only whitespace changes.",
+  "ja": "空白のみの変更です。"
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "ja": "bb アプリを開いて、このコードをスキャンしてください："
+ },
+ {
+  "en": "Open the dashboard",
+  "ja": "ダッシュボードを開く"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "ja": "確認ページを開いて ChatGPT にサインインし、このコードを入力してください。"
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "ja": "デバイスコードで ChatGPT を開きます"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "ja": "claude.ai を開き、表示されたコードを貼り付けます"
+ },
+ {
+  "en": "Opus 7 day",
+  "ja": "Opus 7日間"
+ },
+ {
+  "en": "Other 7 day",
+  "ja": "その他 7日間"
+ },
+ {
+  "en": "Page",
+  "ja": "ページ"
+ },
+ {
+  "en": "Pair your phone",
+  "ja": "スマートフォンをペアリング"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "ja": "親の Account Pooler を利用可能"
+ },
+ {
+  "en": "Paste code#state here",
+  "ja": "ここに code#state を貼り付け"
+ },
+ {
+  "en": "Pause automation",
+  "ja": "オートメーションを一時停止"
+ },
+ {
+  "en": "Phone paired",
+  "ja": "スマートフォンをペアリングしました"
+ },
+ {
+  "en": "Port",
+  "ja": "ポート"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "ja": "ポートは1～65535の整数にしてください"
+ },
+ {
+  "en": "Port to share",
+  "ja": "共有するポート"
+ },
+ {
+  "en": "Press ⌘C",
+  "ja": "⌘C を押してください"
+ },
+ {
+  "en": "Previous",
+  "ja": "前へ"
+ },
+ {
+  "en": "Prompt",
+  "ja": "プロンプト"
+ },
+ {
+  "en": "Prompt required",
+  "ja": "プロンプトが必要です"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "ja": "bb モバイルアプリをペアリングする QR コード"
+ },
+ {
+  "en": "Quota switch threshold",
+  "ja": "クォータ切り替えのしきい値"
+ },
+ {
+  "en": "Refresh usage",
+  "ja": "使用量を更新"
+ },
+ {
+  "en": "Release readiness",
+  "ja": "リリース準備状況"
+ },
+ {
+  "en": "Remote access is off",
+  "ja": "リモートアクセスはオフです"
+ },
+ {
+  "en": "Remote access turned off",
+  "ja": "リモートアクセスをオフにしました"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "ja": "リモートアクセスには bb アカウントを使います。サインインすると、この bb に次のようなプライベート URL が割り当てられます："
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "ja": "現在、リモートデバイスからこの bb に接続できません。ローカルからのアクセスには影響ありません。"
+ },
+ {
+  "en": "Reset filters",
+  "ja": "フィルターをリセット"
+ },
+ {
+  "en": "Results pagination",
+  "ja": "結果のページ送り"
+ },
+ {
+  "en": "Resume automation",
+  "ja": "オートメーションを再開"
+ },
+ {
+  "en": "Retry resume",
+  "ja": "再開を再試行"
+ },
+ {
+  "en": "Reuse environment",
+  "ja": "環境を再利用"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "ja": "使わなくなったデバイスを取り消す"
+ },
+ {
+  "en": "Rotate",
+  "ja": "ローテーション"
+ },
+ {
+  "en": "Run now",
+  "ja": "今すぐ実行"
+ },
+ {
+  "en": "Run once, at startup",
+  "ja": "起動時に1回実行"
+ },
+ {
+  "en": "Run started",
+  "ja": "実行を開始しました"
+ },
+ {
+  "en": "Runs",
+  "ja": "実行履歴"
+ },
+ {
+  "en": "Runs unavailable.",
+  "ja": "実行履歴を利用できません。"
+ },
+ {
+  "en": "Save Prompt",
+  "ja": "プロンプトを保存"
+ },
+ {
+  "en": "Saved prompt",
+  "ja": "保存済みのプロンプト"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "ja": "コードをスキャンするか入力してください。"
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "ja": "bb モバイルアプリでこれをスキャンするか、コードを手動で入力してください。"
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "ja": "スマートフォンのカメラでスキャンしてください。"
+ },
+ {
+  "en": "Schedule",
+  "ja": "スケジュール"
+ },
+ {
+  "en": "Script",
+  "ja": "スクリプト"
+ },
+ {
+  "en": "Script content unavailable.",
+  "ja": "スクリプトの内容を利用できません。"
+ },
+ {
+  "en": "Script contents",
+  "ja": "スクリプトの内容"
+ },
+ {
+  "en": "Search automations",
+  "ja": "オートメーションを検索"
+ },
+ {
+  "en": "Search filenames",
+  "ja": "ファイル名を検索"
+ },
+ {
+  "en": "Secondary limit",
+  "ja": "副次的な上限"
+ },
+ {
+  "en": "Set priority…",
+  "ja": "優先度を設定…"
+ },
+ {
+  "en": "Shared ports",
+  "ja": "共有中のポート"
+ },
+ {
+  "en": "Show pairing code",
+  "ja": "ペアリングコードを表示"
+ },
+ {
+  "en": "Sign in again…",
+  "ja": "再度サインイン…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "ja": "claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。"
+ },
+ {
+  "en": "Sign in to Claude",
+  "ja": "Claude にサインイン"
+ },
+ {
+  "en": "Sign in to Codex",
+  "ja": "Codex にサインイン"
+ },
+ {
+  "en": "Sign out of",
+  "ja": "サインアウト："
+ },
+ {
+  "en": "Sign-in code copied",
+  "ja": "サインインコードをコピーしました"
+ },
+ {
+  "en": "Signed in again to",
+  "ja": "再サインインしました："
+ },
+ {
+  "en": "Signed in with a subscription",
+  "ja": "サブスクリプションでサインイン済み"
+ },
+ {
+  "en": "Signed in with an API key",
+  "ja": "API キーでサインイン済み"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "ja": "サインインしました。リモートアクセスを開始しています…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "ja": "サインインしました。bb connect をオンにしています…"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "ja": "Sonnet 7日間"
+ },
+ {
+  "en": "Split",
+  "ja": "分割"
+ },
+ {
+  "en": "Spread load",
+  "ja": "負荷を分散"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "ja": "スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。"
+ },
+ {
+  "en": "Stale worktrees",
+  "ja": "古いワークツリー"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "ja": "週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。"
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "ja": "アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。"
+ },
+ {
+  "en": "Starting sign-in…",
+  "ja": "サインインを開始中…"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "ja": "サインインを開始中…"
+ },
+ {
+  "en": "Stay until limit",
+  "ja": "上限まで継続"
+ },
+ {
+  "en": "That code has expired.",
+  "ja": "そのコードは期限切れです。"
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "ja": "そのコードは無効か期限切れです。"
+ },
+ {
+  "en": "That code was already used.",
+  "ja": "そのコードはすでに使用されています。"
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "ja": "bb account プラグインがオフになっています。"
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "ja": "bb account プラグインがオフになっています。「プラグイン」でオンにしてから、もう一度お試しください。"
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "ja": "キーはこの bb サーバーで封印され、再表示されません。"
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "ja": "サインインが完了しませんでした。"
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "ja": "保存されているオートメーションの設定を読み取れません。"
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "ja": "保存されている設定を読み取れません。"
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "ja": "この bb は bb アカウントからサインアウトしているため、スマートフォンをペアリングできません。"
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "ja": "この bb はサインアウトしています。「管理」を開いてサインインしてから、もう一度お試しください。"
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "ja": "この bb はペアリングを保存しましたが、getbb.app からまだアカウント情報が返されていません。"
+ },
+ {
+  "en": "This code works once.",
+  "ja": "このコードは1回だけ使えます。"
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "ja": "アカウントのシークレットファイルを削除します。プール内にほかに使えるアカウントがない場合、スレッドはマシンのログインに戻ります。"
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "ja": "この差分は表示のために切り詰められています。"
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "ja": "このプロバイダーのモデルを使うスレッドはその旨を表示し、誰かが再度サインインするまで待機します。"
+ },
+ {
+  "en": "Turn off remote access?",
+  "ja": "リモートアクセスをオフにしますか？"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "ja": "オフにしても、この bb は bb アカウントにサインインしたままです。"
+ },
+ {
+  "en": "Turning off…",
+  "ja": "オフにしています…"
+ },
+ {
+  "en": "Uncommitted changes",
+  "ja": "コミットされていない変更"
+ },
+ {
+  "en": "Unified",
+  "ja": "統合"
+ },
+ {
+  "en": "Untracked",
+  "ja": "未追跡"
+ },
+ {
+  "en": "Usage limit",
+  "ja": "使用量の上限"
+ },
+ {
+  "en": "Usage refreshed",
+  "ja": "使用量を更新しました"
+ },
+ {
+  "en": "Use an API key",
+  "ja": "API キーを使う"
+ },
+ {
+  "en": "Use template",
+  "ja": "テンプレートを使う"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "ja": "親の Account Pooler を使う"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "ja": "親の Account Pooler を使用中"
+ },
+ {
+  "en": "Viewed files",
+  "ja": "確認済みのファイル"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "ja": "サインインの完了を待っています…"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "ja": "承認を待っています… 有効期限まで"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "ja": "新しい会話をどのアカウントで始めるかを指定します。進行中の会話は、プロバイダーに拒否されるまで同じアカウントを使い続けます。"
+ },
+ {
+  "en": "Work, Personal…",
+  "ja": "仕事、個人…"
+ },
+ {
+  "en": "Working directory unavailable",
+  "ja": "作業ディレクトリを利用できません"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "ja": "bb には再び次のアドレスで接続できます："
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "ja": "ブラウザーがコピーをブロックしました。URL を選択済みなので、手動でコピーしてください。"
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "ja": "ブラウザーがコピーをブロックしました。コードを選択済みなので、手動でコピーしてください。"
+ },
+ {
+  "en": "bb connect is on",
+  "ja": "bb connect はオンです"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "ja": "bb connect を再接続しています…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "ja": "bb connect を起動しています…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "ja": "bb harness はアーリーアダプター向けの機能で、オフになっています。サインインして使うには、「設定 → 試験運用機能」で bb harness をオンにしてください。"
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "ja": "このワークツリーが利用可能になると、bb はその変更を読み取ります。"
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "ja": "マシンが再開されると、bb はこのワークツリーの変更を読み取ります。"
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "ja": "getbb.app が新しいペアリングを拒否しました。"
+ },
+ {
+  "en": "never used",
+  "ja": "未使用"
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "ja": "出力なし — サイレントゲートのため、何も表示されていません"
+ },
+ {
+  "en": "not accepting",
+  "ja": "受付停止中"
+ },
+ {
+  "en": "refreshing usage…",
+  "ja": "使用量を更新中…"
+ },
+ {
+  "en": "unknown reason",
+  "ja": "不明な理由"
+ },
+ {
+  "en": "· refreshing…",
+  "ja": "· 更新中…"
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "ja": "— bb は再試行を続け、成功するとリモートアクセスを開始します。"
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "ja": "— この bb が使っているアカウントを bb account で確認してください。"
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "ja": "— 接続を確認してから、もう一度お試しください。"
+ },
+ {
+  "en": "— each code works once.",
+  "ja": "— コードはそれぞれ1回だけ使えます。"
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "ja": "— 有効期間は10分間だけです。"
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "ja": "— 「プラグイン」で bb account をオンにしてから、もう一度お試しください。"
+ }
+]

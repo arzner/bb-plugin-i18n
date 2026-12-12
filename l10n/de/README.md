@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 130 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 93 |
+| templates | 94 |
 | sentences translated as one unit | 37 |
 | window titles | 34 |
 
@@ -172,6 +172,7 @@ examples of the numbers it is used for.
 | Steer current run (Enter), `{name}` to queue | Aktuellen Lauf lenken (Enter), `{name}` zum Einreihen |
 | Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
+| When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: `{name}` → `{name2}` |
 
 ## Sentences translated as one unit
 

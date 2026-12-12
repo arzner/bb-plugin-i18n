@@ -184,6 +184,22 @@ describe("compileRows and match", () => {
     expect(plain?.texts).toEqual(["Выведены", "файлы в ./a b"]);
   });
 
+  it("drops bb's whitespace at the edge of a word of the slot, never at the edge of a name (#78)", () => {
+    // bb connect: "… to reach it again" + " at me.getbb.app" + ".".
+    const at = compileRows("ja", [{ en: `${A}Reach it again ${B}at {name}`, text: `${A}再び ${B}{name} でアクセス` }])!;
+    const address = (raw: string) => [
+      { text: "Reach it again", locked: false },
+      { text: raw.replace(/\s+/g, " ").trim(), raw, locked: false },
+    ];
+    expect(at.match(address(" at me.getbb.app"), 0)?.texts).toEqual(["再び", "me.getbb.app でアクセス"]);
+    expect(at.match(address("at me.getbb.app "), 0)).toBeNull();
+    expect(at.match(address("at  me.getbb.app"), 0)).toBeNull();
+    const listed = compileRows("ru", [LISTED_RU])!;
+    const files = (raw: string) => [{ text: "Listed", locked: false }, { text: raw.trim(), raw, locked: false }];
+    expect(listed.match(files(" files in src"), 0)?.texts).toEqual(["Выведены", "файлы в src"]);
+    expect(listed.match(files("files in src "), 0)).toBeNull();
+  });
+
   it("leaves a piece the user translates as a whole to the user (#118 review)", () => {
     const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
     expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();

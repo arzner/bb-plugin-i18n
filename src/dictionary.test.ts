@@ -867,3 +867,101 @@ describe("thread details label column (#116)", () => {
     expect(translateValue(DICTIONARIES.ja, "Git status unavailable")).toBe("Git ステータスを取得できません");
   });
 });
+
+describe("the localhost hint under Settings → General → Links (#79)", () => {
+  // bb builds the hint from a template literal with two URLs: the example and
+  // the same URL on the host the window was opened with ("…For example:
+  // ${"http://localhost:3000/"} → ${rewritten}"). The extractor skips such
+  // literals, so the hint is a template in every language, not a snapshot key.
+  const english =
+    "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: http://localhost:3000/ → http://192.168.1.20:3000/";
+  const expected: Record<string, string> = {
+    ru: "Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: http://localhost:3000/ → http://192.168.1.20:3000/",
+    de: "Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: http://localhost:3000/ → http://192.168.1.20:3000/",
+    "zh-CN": "启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：http://localhost:3000/ → http://192.168.1.20:3000/",
+    ja: "有効にすると、localhost の URL が、BB を開くときに使っているホストまたは IP アドレスに書き換えられます。例：http://localhost:3000/ → http://192.168.1.20:3000/",
+    uk: "Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: http://localhost:3000/ → http://192.168.1.20:3000/",
+    es: "Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: http://localhost:3000/ → http://192.168.1.20:3000/",
+    "pt-BR": "Quando ativado, URLs de localhost são reescritas para usar o mesmo host ou endereço IP que você usa para abrir o BB. Por exemplo: http://localhost:3000/ → http://192.168.1.20:3000/",
+    ko: "켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: http://localhost:3000/ → http://192.168.1.20:3000/",
+    "zh-TW": "啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：http://localhost:3000/ → http://192.168.1.20:3000/",
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, translated] of Object.entries(expected)) {
+    it(`translates it in ${locale} and keeps both URLs as bb wrote them`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      expect(translateValue(DICTIONARIES[key], english, matcher)).toBe(translated);
+      const named = english.replace("192.168.1.20", "studio-mac.tailnet-1234.ts.net");
+      expect(translateValue(DICTIONARIES[key], named, matcher)).toContain(
+        "http://localhost:3000/ → http://studio-mac.tailnet-1234.ts.net:3000/",
+      );
+    });
+  }
+});
+
+describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
+  const matcher = compilePatterns("ja", PATTERNS.ja);
+  const ja = (english: string) => translateValue(DICTIONARIES.ja, english, matcher);
+
+  it("translates the interface of built-in plugins that bb 0.52.0 loads from chunks", () => {
+    // Account Pooler, bb connect, the Git panel, Automations, Skills, bb harness.
+    expect(ja("No accounts yet.")).toBe("まだアカウントがありません。");
+    expect(ja("Pair your phone")).toBe("スマートフォンをペアリング");
+    expect(ja("Uncommitted changes")).toBe("コミットされていない変更");
+    expect(ja("Delete automation?")).toBe("オートメーションを削除しますか？");
+    expect(ja("Model providers")).toBe("モデルプロバイダー");
+    // A sentence bb splits around a link reads as a label and a value.
+    expect(ja("Finish signing in on")).toBe("次のサイトでサインインを完了：");
+  });
+
+  it("translates thread status rows that the bb server sends", () => {
+    expect(ja("Context compacted")).toBe("コンテキストを圧縮しました");
+    expect(ja("Provider rate limit reached")).toBe("プロバイダーのレート制限に達しました");
+    expect(ja("Turn is not steerable")).toBe("このターンには割り込めません");
+  });
+
+  it("translates labels bb builds around one of its own labels", () => {
+    expect(ja("Clear shortcut for Archive thread")).toBe("「スレッドをアーカイブ」のショートカットをクリア");
+    expect(ja("Reset shortcut for Toggle sidebar")).toBe("「サイドバーの表示を切り替え」のショートカットをリセット");
+    expect(ja("Change status, currently In Review")).toBe("ステータスを変更（現在：レビュー中）");
+  });
+
+  it("translates both footer actions of every item that can be in the sidebar footer", () => {
+    // bb 0.52.0: Settings, Mobile apps, Report a bug, and the footer items of
+    // the Provider usage and server switcher plugins. Adding and removing are
+    // the same button in its two states, so neither may fall back to English.
+    const items: Record<string, string> = {
+      Settings: "設定",
+      "Mobile apps": "モバイルアプリ",
+      "Report a bug": "バグを報告",
+      "Provider usage": "プロバイダーの使用量",
+      Servers: "サーバー",
+    };
+    for (const [item, label] of Object.entries(items)) {
+      expect(ja(`Add ${item} to footer`)).toBe(`「${label}」をフッターに追加`);
+      expect(ja(`Remove ${item} from footer`)).toBe(`「${label}」をフッターから削除`);
+      expect(ja(`Reorder ${item}`)).toBe(`「${label}」を並べ替え`);
+    }
+  });
+
+  it("leaves hints around a plugin's name to the engine, which knows whose name it is", () => {
+    // A third-party plugin may share a built-in plugin's name ("Memory"); an
+    // exact key would rename it inside the hint while its card keeps the name.
+    for (const english of ["Open Memory details", "Memory plugin details", "Workflows settings"]) {
+      expect(DICTIONARIES.ja[english]).toBeUndefined();
+    }
+    // A product name stays as it is, so it is safe whoever owns the plugin.
+    expect(ja("Open GitHub details")).toBe("GitHub の詳細を開く");
+  });
+
+  it("translates the bulk-archive notice and the command palette's plugin line by template", () => {
+    expect(ja("Archived 1 thread")).toBe("1件のスレッドをアーカイブしました");
+    expect(ja("Archived 12 threads")).toBe("12件のスレッドをアーカイブしました");
+    expect(ja("Plugin: bb--git")).toBe("プラグイン：bb--git");
+  });
+});
