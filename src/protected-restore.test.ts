@@ -389,6 +389,20 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(element.title).toBe(translated(label));
   });
 
+  it("puts the English back when a write of ours makes its element mark itself", async () => {
+    const name = probe("mark", (element) => element.setAttribute("data-bb-i18n-skip", ""));
+    start("");
+    const element = document.createElement(name);
+    element.dataset.english = label;
+    element.title = label;
+    element.setAttribute("alt", label);
+    document.body.append(element);
+    await settle();
+    // The marker is not observed: the English goes back in the same pass.
+    expect(shown(element)).toMatchObject({ title: label, alt: label });
+    expect(translator!.stats().attributes).toBe(0);
+  });
+
   it("writes no further English back once putting one back moved the element into the editor", async () => {
     const name = `x-back-${locale.toLowerCase()}`;
     if (customElements.get(name) === undefined) {

@@ -742,9 +742,13 @@ export class Translator {
       // After the pair: a custom element's callback that answers the write
       // by writing the hint itself makes it its own (`settleWrite`). One
       // that moved the element where hints keep bb's English (the prompt
-      // editor, a message) ends this pass over it; the move is queued.
+      // editor, a message), or marked it, ends this pass over it and puts
+      // back what is still ours: a marker's change is not queued.
       this.writeAttribute(element, attribute, next);
-      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) return;
+      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
+        this.restoreAttributes(element);
+        return;
+      }
     }
   }
 
