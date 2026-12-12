@@ -7,6 +7,7 @@
  */
 
 import { compileContext, type ContextRules } from "./context.js";
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { CONTEXT, DICTIONARIES, PATTERNS, ROWS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
@@ -42,13 +43,25 @@ export function pluginEntries(locale: DictionaryLocale): Readonly<Record<string,
   };
 }
 
+let strings: ReadonlySet<string> | null = null;
+
+/** bb's English strings as bb writes them: the snapshot. */
+export function bbStrings(): ReadonlySet<string> {
+  strings ??= new Set(BB_STRINGS);
+  return strings;
+}
+
 const compiledPatterns = new Map<DictionaryLocale, PatternMatcher>();
 
-/** A language's templates, compiled on first use and kept for later calls. */
+/**
+ * A language's templates, compiled on first use and kept for later calls.
+ * bb's strings tell a template that starts with a `{label}` a bb label from
+ * a person's name (patterns.ts).
+ */
 export function patternsFor(locale: DictionaryLocale): PatternMatcher {
   let matcher = compiledPatterns.get(locale);
   if (matcher === undefined) {
-    matcher = compilePatterns(locale, PATTERNS[locale]);
+    matcher = compilePatterns(locale, PATTERNS[locale], { labels: bbStrings() });
     compiledPatterns.set(locale, matcher);
   }
   return matcher;

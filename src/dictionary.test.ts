@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import EXCLUDED from "../dict/exclude.json";
 import NOT_UI from "../dict/source/not-ui.json";
 import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS, ROWS } from "./dictionaries/index.js";
+import { patternsFor } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { compileRows } from "./rows.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
@@ -1455,6 +1456,9 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
     "Paused · macOS · paired Dec 3",
     "Online · paired 5d ago",
   ];
+  // While bb pauses a cloud machine, the server's message sits between the
+  // status and the platform; it is no bb label and stays as the server wrote it.
+  const pausing = "Pausing · Saving the filesystem before terminating compute. · Linux · paired 2m ago";
   const expected: Record<string, readonly string[]> = {
     ru: [
       "В сети · Linux · сопряжена 2 мин назад",
@@ -1537,12 +1541,36 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
   for (const [locale, translated] of Object.entries(expected)) {
     it(`translates every shape of it in ${locale}`, () => {
       const key = locale as keyof typeof PATTERNS;
-      const matcher = compilePatterns(locale, PATTERNS[key]);
+      const matcher = patternsFor(key);
       english.forEach((line, index) => {
         expect(translateValue(DICTIONARIES[key], line, matcher), line).toBe(translated[index]);
       });
+      const paused = translateValue(DICTIONARIES[key], pausing, matcher);
+      expect(paused).toContain(" · Saving the filesystem before terminating compute. · Linux · ");
+      expect(paused).toBe(
+        translated[0]!
+          .replace(
+            translateValue(DICTIONARIES[key], "Online") ?? "Online",
+            translateValue(DICTIONARIES[key], "Pausing") ?? "Pausing",
+          )
+          .replace(" · Linux · ", " · Saving the filesystem before terminating compute. · Linux · "),
+      );
     });
   }
+
+  it("leaves a person's name that ends like the line to its own template", () => {
+    // A project named "QA · paired Yesterday": "Project: {name}" keeps it whole.
+    for (const locale of Object.keys(expected)) {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = patternsFor(key);
+      const project = translateValue(DICTIONARIES[key], "Project: QA", matcher);
+      expect(project, locale).not.toBeNull();
+      expect(translateValue(DICTIONARIES[key], "Project: QA · paired Yesterday", matcher), locale).toBe(
+        project!.replace("QA", "QA · paired Yesterday"),
+      );
+      expect(translateValue(DICTIONARIES[key], "QA · paired 2m ago", matcher), locale).toBeNull();
+    }
+  });
 });
 
 describe("the Provider CLIs badge \"2 to fix\" in Settings → Machines → a machine (#168)", () => {

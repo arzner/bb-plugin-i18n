@@ -17,9 +17,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   ("Online · Linux · paired 2m ago", "Offline · last seen 3h ago · macOS ·
   paired Yesterday") is translated in all nine languages (#168). bb joins
   it from the labels of other helpers, so templates get a new placeholder,
-  `{label}`: like `{name}`, but each piece of its value between " · " is
-  translated as a label of its own (exact key or template), and a piece
-  nothing translates (the platform, a date) stays as bb wrote it. Entries:
+  `{label}`: each piece of its value between " · " is translated as a
+  label of its own (exact key or template), and a piece nothing translates
+  (the platform, a date, a server's message such as "Saving the filesystem
+  before terminating compute.") stays as bb wrote it. A template that
+  starts with a `{label}` only starts on one of bb's own strings, so a
+  project named "QA · paired Yesterday" keeps its name. Entries:
   "{label} · paired {label2}", "last seen {label}", and where "Yesterday"
   is lowercase inside a sentence, "{label} · paired Yesterday" and "last
   seen Yesterday"; "just now" in uk, es, pt-BR, ko and zh-TW.

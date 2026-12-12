@@ -269,12 +269,16 @@ describe("translateValue: templates", () => {
 
 describe("translateValue: label slots", () => {
   const dictionary = { Online: "В сети", Offline: "Не в сети", Yesterday: "Вчера" };
-  const templates = compilePatterns("ru", [
-    { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
-    { en: "last seen {label}", text: "была в сети {label}" },
-    { en: "{n}h ago", text: "{n} ч назад" },
-    { en: "{n}d ago", text: "{n} дн. назад" },
-  ]);
+  const templates = compilePatterns(
+    "ru",
+    [
+      { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+      { en: "last seen {label}", text: "была в сети {label}" },
+      { en: "{n}h ago", text: "{n} ч назад" },
+      { en: "{n}d ago", text: "{n} дн. назад" },
+    ],
+    { labels: new Set(["Online", "Offline"]) },
+  );
 
   it("translates each piece by an exact key or a template of its own", () => {
     expect(translateValue(dictionary, "Online · Linux · paired 2d ago", templates)).toBe(

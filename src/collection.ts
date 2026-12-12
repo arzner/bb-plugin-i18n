@@ -5,18 +5,12 @@
  */
 
 import { Collector, NAME_LENGTH } from "./collector.js";
-import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES, PATTERNS } from "./dictionaries/index.js";
-import { hasDictionary } from "./engine.js";
+import { bbStrings, hasDictionary } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 
-let strings: ReadonlySet<string> | null = null;
-
-/** bb's English strings as bb writes them: the snapshot. */
-export function bbStrings(): ReadonlySet<string> {
-  strings ??= new Set(BB_STRINGS);
-  return strings;
-}
+/** bb's English strings as bb writes them: the snapshot (one set, engine.ts). */
+export { bbStrings };
 
 /** The templates of `locale`'s patterns.json, as written. */
 export function templatesOf(locale: string): ReadonlySet<string> {
