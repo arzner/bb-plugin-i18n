@@ -276,9 +276,20 @@ describe("agentTexts and markAgentText", () => {
     },
   };
 
-  it("collects what the agent wrote into its questions, nothing of an approval", () => {
+  const approval = (reason) => ({
+    id: "pint_a",
+    status: "pending",
+    payload: { kind: "approval", subject: { kind: "file_change", itemId: "i1" }, reason, availableDecisions: ["deny"] },
+  });
+
+  it("collects what the agent wrote into its questions and the provider's reason for an approval", () => {
     expect(agentTexts([interaction])).toEqual(["Which color do you prefer?", "Red", "You prefer red.", "Blue"]);
-    expect(agentTexts([{ id: "pint_a", payload: { kind: "approval", title: "Path is outside" } }])).toEqual([]);
+    expect(agentTexts([approval("Path is outside  allowed working directories")])).toEqual([
+      "Path is outside allowed working directories",
+    ]);
+    // Without a reason the title is bb's own ("Do you want to make these changes?"): counted.
+    expect(agentTexts([approval(null)])).toEqual([]);
+    expect(agentTexts([{ id: "pint_p", payload: { kind: "plugin", title: "Pick one" } }])).toEqual([]);
     expect(agentTexts([])).toEqual([]);
   });
 
@@ -294,8 +305,20 @@ describe("agentTexts and markAgentText", () => {
       <span id="outside">Blue</span>`);
     const red = document.getElementById("red").firstChild;
     window.__i18nOriginals.set(red, { original: "Red", written: "Rot" });
-    expect(run(markAgentText, agentTexts([interaction]))).toBe(3);
+    expect(run(markAgentText, [agentTexts([interaction]), "[data-livecheck-dialog]"])).toBe(3);
     expect(marked(document, "data-livecheck-agent")).toEqual(["legend", "red", "description"]);
+  });
+
+  it("marks them anywhere on a thread's screen without a dialog, and drops the marks of the last call", () => {
+    const { document, run } = page(`
+      <div id="row"><span id="waiting">Warte auf Antwort</span> <span id="prompt">Which color do you prefer?</span></div>
+      <section><fieldset><legend id="legend">Which color do you prefer?</legend>
+        <button aria-pressed="false"><span><span id="blue">Blue</span></span></button></fieldset></section>`);
+    document.getElementById("waiting").setAttribute("data-livecheck-agent", "");
+    expect(run(markAgentText, [agentTexts([interaction])])).toBe(3);
+    expect(marked(document, "data-livecheck-agent")).toEqual(["prompt", "legend", "blue"]);
+    expect(run(markAgentText, [[]])).toBe(0);
+    expect(marked(document, "data-livecheck-agent")).toEqual([]);
   });
 });
 

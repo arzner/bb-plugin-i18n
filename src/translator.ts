@@ -10,6 +10,7 @@
  * to English without reloading the window.
  */
 
+import { isBbApprovalTitle, translateApprovalLine, type ApprovalLabels } from "./approval-card.js";
 import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
@@ -35,6 +36,11 @@ import {
 } from "./plugin-names.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
+  AGENT_TITLE_SELECTOR,
+  APPROVAL_CARD_SELECTOR,
+  APPROVAL_DETAIL_SELECTOR,
+  APPROVAL_TITLE_SELECTOR,
+  APPROVAL_TOOL_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
@@ -45,6 +51,8 @@ import {
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
+  QUESTION_TAB_FALLBACK,
+  QUESTION_TAB_LABEL_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
@@ -71,6 +79,12 @@ export interface TranslatorOptions {
   dictionary: Readonly<Record<string, string>>;
   /** Templates with numbers and names, compiled once per language. */
   templates?: TemplateMatcher | null;
+  /**
+   * The translations of the approval card's detail labels
+   * (approval-card.ts), read once per language; without them a detail
+   * line whose value is data stays English.
+   */
+  approvalLabels?: ApprovalLabels | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /** Row entries (dict/<lang>/rows.json), compiled once per language. */
@@ -309,10 +323,11 @@ function translationOffThroughout(element: Element): boolean {
 
 /**
  * Whether `element` keeps its text and hints as bb wrote them: it is (or is
- * inside) a name a person gave (`USER_CONTENT_SELECTOR`), or translation is
- * off there (`translate="no"`). A translation of ours found in such a place
- * gets its English back. The translator also lets through the places where
- * bb itself names a machine ("Unknown machine"), which only it can read.
+ * inside) a name a person gave or an agent's words (`USER_CONTENT_SELECTOR`),
+ * or translation is off there (`translate="no"`). A translation of ours
+ * found in such a place gets its English back. The translator also lets
+ * through the places where bb itself writes its own words there ("Unknown
+ * machine", "Question 2"), which only it can read.
  */
 export function keptAsWritten(element: Element | null): boolean {
   return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
@@ -321,6 +336,7 @@ export function keptAsWritten(element: Element | null): boolean {
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
+  private readonly approvalLabels: ApprovalLabels | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
@@ -385,6 +401,7 @@ export class Translator {
   constructor(options: TranslatorOptions) {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
+    this.approvalLabels = options.approvalLabels ?? null;
     this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
@@ -657,14 +674,16 @@ export class Translator {
     // English back.
     const tracked = this.tracks(node);
     // A label of ours moved under translate="no", into a name a person
-    // gave (also a name in one of bb's sentences, `NAME_SENTENCES`) or into
-    // a protected area (a message, code, data-bb-i18n-skip) gets its
-    // English back.
+    // gave or an agent's words (also a name in one of bb's sentences,
+    // `NAME_SENTENCES`), into a protected area (a message, code,
+    // data-bb-i18n-skip) or into the provider's reason for an approval
+    // gets its English back.
     const sentence = this.sentenceOf(node);
     if (
       this.keptAsWritten(node.parentElement) ||
       sentence?.names[sentence.at] === true ||
-      (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null)
+      (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
+      this.providerTitle(node.parentElement, english)
     ) {
       this.giveBack(node);
       return;
@@ -685,6 +704,17 @@ export class Translator {
       if (this.holdsRow(node)) return;
       this.breakRow(node);
       if (this.writtenText.get(node) === node.data) return;
+    }
+    // A detail line of the approval card is translated by its label only,
+    // its value copied as bb wrote it, also when a template translated the
+    // line before it came into the card.
+    if (this.approvalLine(node.parentElement)) {
+      const next =
+        translateApprovalLine(this.dictionary, english, this.templates, this.approvalLabels) ??
+        (ours ? english : null);
+      if (next === null) this.recordMissing(english, node.parentElement, false);
+      else this.writeTranslation(node, english, next);
+      return;
     }
     if (ours && !this.dependsOnPlace(english)) return;
     // A node the plugin tracks was found outside a protected area above.
@@ -711,8 +741,12 @@ export class Translator {
       if (resolution.via === undefined) this.recordMissing(english, node.parentElement, false);
       return;
     }
-    if (next === node.data) return;
+    this.writeTranslation(node, english, next);
+  }
 
+  /** Shows `next` in `node`, whose English is `english`, unless it shows it already. */
+  private writeTranslation(node: Text, english: string, next: string): void {
+    if (next === node.data) return;
     // The English this write replaces, which bb may have changed since our
     // last one: what a condition reads and what turning off restores.
     // The pair is in place before the write: what the write sets off is
@@ -741,10 +775,11 @@ export class Translator {
       if (value === null) continue;
       const ours = writtenValue === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
-      // A hint that is nothing but a machine's name stays as bb wrote it,
-      // also one we translated before the element became a machine's.
-      const named = attribute === "aria-label" && element.matches(MACHINE_NAME_LABEL_SELECTOR);
-      if (english === undefined || english === null || (ours && !named && !this.dependsOnPlace(english))) continue;
+      if (english === undefined || english === null) continue;
+      // A hint that is a name or an agent's words while its element shows
+      // bb's labels stays as bb wrote it, also one we translated before.
+      const named = this.keptHint(element, attribute, english);
+      if (ours && !named && !this.dependsOnPlace(english)) continue;
 
       let resolution = resolveValue(
         this.dictionary,
@@ -910,6 +945,7 @@ export class Translator {
       return true;
     }
     if (this.keptAsWritten(parent)) return true;
+    if (this.approvalLine(parent) || this.providerTitle(parent, this.englishOf(text))) return true;
     const sentence = this.sentenceOf(text);
     if (sentence?.names[sentence.at] === true) return true;
     return key !== null && this.pluginNames?.has(key) === true && this.showsPlugin(key, text, parent);
@@ -947,16 +983,54 @@ export class Translator {
   }
 
   /**
-   * Whether the name of a machine's group in `element` is bb's own word for
-   * a machine it no longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`).
-   * Read in English, exactly as written: the translation of ours there must
-   * not hide it, and a machine named "Unknown  machine" is a name.
+   * Whether `element`, a place of `USER_CONTENT_SELECTOR`, holds bb's own
+   * words: the name of a machine's group that bb gives a machine it no
+   * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), or the
+   * label of a question's tab that bb gives a question without a short
+   * label ("Question 2", `QUESTION_TAB_FALLBACK`). Read in English, exactly
+   * as written: the translation of ours there must not hide it, and a
+   * machine named "Unknown  machine" is a name.
    */
   private namedByBb(element: Element): boolean {
-    return (
-      element.matches(MACHINE_GROUP_NAME_SELECTOR) &&
-      MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true))
-    );
+    if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
+      return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
+    }
+    return element.matches(QUESTION_TAB_LABEL_SELECTOR) && QUESTION_TAB_FALLBACK.test(this.englishTextOf(element, true));
+  }
+
+  /**
+   * Whether `english`, the text or the `title` of `element`, is the reason
+   * the agent's provider gave for an approval: it is the title of the
+   * approval card (`APPROVAL_TITLE_SELECTOR`) and not one of bb's own
+   * titles there (approval-card.ts), read exactly as written.
+   */
+  private providerTitle(element: Element, english: string): boolean {
+    if (!element.matches(APPROVAL_TITLE_SELECTOR)) return false;
+    const card = element.closest(APPROVAL_CARD_SELECTOR);
+    return card !== null && !isBbApprovalTitle(english, card.querySelector(APPROVAL_TOOL_SELECTOR) !== null);
+  }
+
+  /**
+   * Whether a text in `element` is a detail line of the approval card
+   * (approval-card.ts), outside a protected area.
+   */
+  private approvalLine(element: Element): boolean {
+    return element.matches(APPROVAL_DETAIL_SELECTOR) && element.closest(PROTECTED_SELECTOR) === null;
+  }
+
+  /**
+   * Whether the hint `attribute` of `element`, `english` as bb wrote it, is
+   * not bb's label while the element shows bb's labels too: a machine's
+   * name (the `aria-label` of a machine's option in the picker), a question
+   * as the agent wrote it (the `title` of a question's tab), or the
+   * provider's reason for an approval (the `title` of the card's title;
+   * "Click to collapse" on the unfolded title is bb's).
+   */
+  private keptHint(element: Element, attribute: string, english: string): boolean {
+    if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR);
+    if (attribute !== "title") return false;
+    if (element.matches(AGENT_TITLE_SELECTOR)) return true;
+    return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
   }
 
   /**

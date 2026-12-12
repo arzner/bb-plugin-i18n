@@ -55,7 +55,8 @@
  * Output: src/dictionaries/<lang>.ts, src/dictionaries/index.ts,
  * src/dictionaries/sources.ts (the file each key comes from),
  * src/dictionaries/bb-strings.ts (bb's English strings, for the
- * untranslated-strings collection), and a
+ * untranslated-strings collection, and the labels of a running tool, for
+ * the approval card), and a
  * review sheet per language for native speakers in l10n/<lang>/ (see
  * scripts/review-sheet.mjs). Run with `npm run dict`. The output is committed:
  * a Git install of the plugin only runs `bb plugin build`, and a reviewer reads
@@ -553,17 +554,36 @@ ${indexLines(keySources[lang].index)}
 // without the fragments dict/exclude.json keeps English everywhere (never
 // missing). The strings of dict/source/not-ui.json stay: one collected has
 // reached the window after all, which is worth knowing.
+const snapshot = readFileSync(join(dictDir, "source", "bb-app.jsonl"), "utf8")
+  .split("\n")
+  .filter((line) => line.trim().length > 0)
+  .map((line) => JSON.parse(line));
+const byCodePoint = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 const bbStrings = [
   ...new Set(
-    readFileSync(join(dictDir, "source", "bb-app.jsonl"), "utf8")
-      .split("\n")
-      .filter((line) => line.trim().length > 0)
-      .map((line) => normalizeKey(JSON.parse(line).en))
+    snapshot
+      .map((entry) => normalizeKey(entry.en))
       .filter(
         (en) => en.length > 0 && en.length <= MAX_STRING_LENGTH && !excluded.has(en),
       ),
   ),
-].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+].sort(byCodePoint);
+// The labels bb's providers give a tool call while it runs ("Running
+// command"): a tool's `presentation.label.pending`, built on bb's server or
+// host. The approval card of a tool call shows it as its title when the
+// provider gives no reason (src/approval-card.ts).
+const TOOL_LABEL_SOURCE = /^plugin:[^/]+\/(?:host|server)$/;
+const toolLabels = [
+  ...new Set(
+    snapshot
+      .filter(
+        (entry) =>
+          entry.as?.includes("pending") === true &&
+          entry.where?.some((where) => TOOL_LABEL_SOURCE.test(where)) === true,
+      )
+      .map((entry) => entry.en),
+  ),
+].sort(byCodePoint);
 
 writeFileSync(
   join(outDir, "bb-strings.ts"),
@@ -578,6 +598,15 @@ writeFileSync(
 
 export const BB_STRINGS: readonly string[] = [
 ${bbStrings.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
+];
+
+/**
+ * The labels bb's providers give a tool call while it runs ("Running
+ * command"), exactly as bb writes them: the snapshot's strings used as a
+ * tool's \`presentation.label.pending\` on bb's server or host.
+ */
+export const BB_TOOL_LABELS: readonly string[] = [
+${toolLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
 ];
 `,
   "utf8",

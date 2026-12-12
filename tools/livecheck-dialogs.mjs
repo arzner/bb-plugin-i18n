@@ -105,12 +105,15 @@ export function resolveCommand(interaction, threadId) {
 }
 
 /**
- * What the agent wrote into its question cards (`interactions` as from
- * `pendingInteractions`): each question's prompt and short label, each
- * option's label, description and preview, whitespace squeezed. The agent
- * writes them in whatever language it likes, so they are no label of bb's:
- * `markAgentText` keeps them out of the counts. The card's own labels
- * ("Question", "Other…", "Submit answer") are bb's and stay counted.
+ * What the agent or its provider wrote into the cards it waits on
+ * (`interactions` as from `pendingInteractions`): each question's prompt and
+ * short label, each option's label, description and preview; the reason the
+ * provider gives for an approval (the approval card's title, #170).
+ * Whitespace squeezed. The agent writes them in whatever language it likes,
+ * so they are no label of bb's: `markAgentText` keeps them out of the
+ * counts, on the screens and in the dialogs. The cards' own labels
+ * ("Question", "Other…", "Submit answer", bb's own titles of an approval)
+ * are bb's and stay counted.
  */
 export function agentTexts(interactions) {
   const texts = new Set();
@@ -119,6 +122,7 @@ export function agentTexts(interactions) {
     if (text) texts.add(text);
   };
   for (const { payload } of interactions) {
+    if (payload?.kind === "approval") add(payload.reason);
     if (payload?.kind !== "user_question") continue;
     for (const question of payload.questions ?? []) {
       add(question.prompt);
@@ -223,17 +227,20 @@ export function markEditorPrompt(buttons) {
 }
 
 /**
- * In the page: marks the elements of the marked dialog whose text the agent
- * wrote (`texts`, see `agentTexts`) with `data-livecheck-agent`, which the
- * count of the dialog skips; returns how many. A text the plugin translated
- * is compared by its English (`window.__i18nOriginals`).
+ * In the page: marks the elements whose text the agent wrote (`texts`, see
+ * `agentTexts`) with `data-livecheck-agent`, which the counts skip, inside
+ * the elements of `within` (the marked dialog: "[data-livecheck-dialog]")
+ * or, with `within` null, anywhere on the screen; returns how many. The
+ * marks of an earlier call go first. A text the plugin translated is
+ * compared by its English (`window.__i18nOriginals`).
  */
-export function markAgentText(texts) {
+export function markAgentText([texts, within = null]) {
+  for (const old of document.querySelectorAll("[data-livecheck-agent]")) old.removeAttribute("data-livecheck-agent");
   const wanted = new Set(texts);
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
   const originals = window.__i18nOriginals;
   let marked = 0;
-  for (const root of document.querySelectorAll("[data-livecheck-dialog]")) {
+  for (const root of within ? document.querySelectorAll(within) : [document.body]) {
     const walker = document.createTreeWalker(root, 4);
     let node;
     while ((node = walker.nextNode())) {
@@ -383,7 +390,8 @@ async function waitClosed(page, what) {
  * tools/livecheck.mjs: `parents` (two thread ids, each with one child),
  * `editor` (`{ thread, edited, other, open(path), write(text) }`), and the
  * waiting agents `approval` and `question` (thread ids, or null) with
- * `questionTexts`, what the agent wrote into its question (`agentTexts`).
+ * `approvalTexts` and `questionTexts`, what the provider and the agent
+ * wrote into their cards (`agentTexts`).
  * A dialog that cannot be opened is a problem; the ones after it in the same
  * chain are then not checked either.
  */
@@ -452,9 +460,10 @@ export async function checkDialogs(page, ctx) {
     await confirm("Archive 2 threads", "dialog-bulk-archive", 2);
   });
   await chain((at) => checkEditor(page, ctx, at));
-  // The question's own words are the agent's: only bb's labels of the card count.
+  // The question's own words are the agent's, the approval's reason the
+  // provider's: only bb's labels of the card count.
   for (const [name, thread, testId, texts] of [
-    ["dialog-approval", fixtures.approval, "approval-banner", []],
+    ["dialog-approval", fixtures.approval, "approval-banner", fixtures.approvalTexts ?? []],
     ["dialog-question", fixtures.question, "user-question-banner", fixtures.questionTexts ?? []],
   ]) {
     await chain(async (at) => {
@@ -465,7 +474,7 @@ export async function checkDialogs(page, ctx) {
         throw new Error(`the agent's card (${testId}) is not open on the thread's screen`);
       });
       await settleIn(page);
-      await page.evaluate(markAgentText, texts);
+      await page.evaluate(markAgentText, [texts, "[data-livecheck-dialog]"]);
       await ctx.record(name);
     });
   }

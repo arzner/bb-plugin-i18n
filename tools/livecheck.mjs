@@ -90,6 +90,7 @@ import {
   approvalThread,
   checkDialogs,
   coverOf,
+  markAgentText,
   pendingInteractions,
   resolveCommand,
 } from "./livecheck-dialogs.mjs";
@@ -690,11 +691,14 @@ function scan(page, unclipped = null, scope = null) {
       }
       return false;
     };
-    // In a dialog, the agent's own words too (livecheck-dialogs.mjs markAgentText).
+    // Nor what an agent or its provider wrote into the cards it waits on,
+    // on a thread's screen and in a dialog (livecheck-dialogs.mjs
+    // markAgentText): its words, in whatever language it likes, are no
+    // label of bb's.
     const unscored = (element) =>
       element.closest(protectedSelector) !== null ||
       element.closest(userContentSelector) !== null ||
-      (scope !== null && element.closest("[data-livecheck-agent]") !== null) ||
+      element.closest("[data-livecheck-agent]") !== null ||
       translationOff(element);
     const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
     const shown = scope
@@ -772,7 +776,11 @@ function scan(page, unclipped = null, scope = null) {
   }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped, scope]);
 }
 
-async function checkLocale(browser, code, threads, menuThread) {
+/**
+ * `agentWords`: per agent thread, what the agent or its provider wrote into
+ * the cards it waits on (`agentTexts`); its screens do not count them.
+ */
+async function checkLocale(browser, code, threads, menuThread, agentWords) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
   const result = { ...newLocaleResult(), compact: newLocaleResult() };
@@ -795,20 +803,22 @@ async function checkLocale(browser, code, threads, menuThread) {
      * Scores the screen, unless something covers it (`justOpened`: a route
      * was just opened, so an open dialog covers it too): such a screen is not
      * checked, its labels are not the screen's. False when not scored.
+     * `agent`: what an agent wrote on the screen, not scored.
      */
-    const record = async (name, justOpened = false) => {
+    const record = async (name, justOpened = false, agent = []) => {
       if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
       const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened));
       if (overlay) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
         return false;
       }
+      if (agent.length) await page.evaluate(markAgentText, [agent, null]);
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
       if (shots) note(target, `${name}${suffix}`, scanned);
       else noteClipped(target, `${name}@${width}`, scanned.clipped);
       return true;
     };
-    const visit = async (route, name) => {
+    const visit = async (route, name, agent = []) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
@@ -816,7 +826,7 @@ async function checkLocale(browser, code, threads, menuThread) {
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
           return false;
         }
-        return await record(name, true);
+        return await record(name, true, agent);
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
@@ -825,7 +835,8 @@ async function checkLocale(browser, code, threads, menuThread) {
     for (const route of ROUTES) await visit(route, slug(route));
     if (shots) {
       for (const { id } of threads) {
-        if (!(await visit(`/threads/${id}`, `thread-${id}`))) continue;
+        const agent = agentWords.get(id) ?? [];
+        if (!(await visit(`/threads/${id}`, `thread-${id}`, agent))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
         if (phone) {
           await page.evaluate(() => {
@@ -859,7 +870,7 @@ async function checkLocale(browser, code, threads, menuThread) {
         }
         if (stuck) log(`${code} thread-${id}-expanded${suffix}: ${stuck} toggle(s) stayed collapsed`);
         await page.waitForTimeout(1500);
-        await record(`thread-${id}-expanded`);
+        await record(`thread-${id}-expanded`, false, agent);
       }
     }
     if (phone) await checkPhoneMenus(page, code, menuThread, record);
@@ -1006,6 +1017,7 @@ async function prepareDialogs(threads) {
     dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
   }
 
+  const approvalTexts = approval ? agentTexts(pendingOf(approval)) : [];
   const asking = threads.find(({ waitsFor }) => waitsFor === "question");
   const asked = asking ? pendingOf(asking.id) : [];
   const question = asked.length ? asking.id : null;
@@ -1024,6 +1036,7 @@ async function prepareDialogs(threads) {
       write: async (text) => writeFileSync(edited, text),
     },
     approval,
+    approvalTexts,
     question,
     questionTexts: agentTexts(asked),
     helpers,
@@ -1198,7 +1211,13 @@ try {
   // The phone's long-press menu needs a thread row; any thread does. A running
   // --base instance is not changed: the first row in its drawer is used.
   const menuThread = threads[0] ?? (bb ? placeholderThread() : null);
-  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread);
+  // What the agents wrote into the cards they wait on (the question of
+  // "Question"), read once: their screens do not count it.
+  const agentWords = new Map(threads.map(({ id }) => [id, agentTexts(pendingOf(id))]));
+  for (const [id, texts] of agentWords) {
+    if (texts.length) log(`thread ${id}: ${texts.length} text(s) of the agent not counted: ${texts.map((text) => JSON.stringify(text)).join(", ")}`);
+  }
+  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread, agentWords);
   if (values.shots) await marketplaceShots(browser, threads);
   // The dialogs come after every screen and screenshot: what they need never
   // shows on one.

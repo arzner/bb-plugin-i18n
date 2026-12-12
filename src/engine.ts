@@ -6,6 +6,7 @@
  * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
+import { compileApprovalLabels, type ApprovalLabels } from "./approval-card.js";
 import { compileContext, type ContextRules } from "./context.js";
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { CONTEXT, DICTIONARIES, PATTERNS, ROWS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
@@ -65,6 +66,22 @@ export function patternsFor(locale: DictionaryLocale): PatternMatcher {
     compiledPatterns.set(locale, matcher);
   }
   return matcher;
+}
+
+const compiledApprovalLabels = new Map<DictionaryLocale, ApprovalLabels>();
+
+/**
+ * The translations of the approval card's detail labels ("Item: {name}",
+ * "Action: {name}") from a language's templates, read on first use and
+ * kept (approval-card.ts).
+ */
+export function approvalLabelsFor(locale: DictionaryLocale): ApprovalLabels {
+  let labels = compiledApprovalLabels.get(locale);
+  if (labels === undefined) {
+    labels = compileApprovalLabels(PATTERNS[locale]);
+    compiledApprovalLabels.set(locale, labels);
+  }
+  return labels;
 }
 
 /**
