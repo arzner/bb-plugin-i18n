@@ -18,7 +18,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   («Laptop / ПК / Сервер / Cloud»). "Desktop" names both the desktop app and
   the machine type, so uk reads «ПК» (was «Для ПК», which only fit the
   keyboard badge), zh-CN 桌面端 and zh-TW 電腦 (both were 桌面, the desktop
-  screen). Glossary rows for the machine types in every language.
+  screen). Glossary rows for the machine types in every language. With no
+  type chosen, the select's "Cloud (detected)" and the description of "Warn
+  when offline" ("… Default for cloud machines: on.") are translated too.
 - Dictionaries: entries collected from a person's own bb are gone (#125):
   the thread titles "Create custom light palette" (with its sidebar link
   variants "Open …") and "Create custom dark palette", a machine's, a
@@ -26,7 +28,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Remove image.png", "Uploading image.png"), search queries, a command an
   agent ran, a message, and two Advisor review findings: 18 keys in de, ru
   and zh-CN. None of them is in bb 0.52.0. "Project: BB" stays translated
-  by the "Project: {name}" template.
+  by the "Project: {name}" template, an attachment's "Uploading <file>" by
+  a new "Uploading {name}" template in every language.
 
 ## 0.12.8 (bb 0.52.0)
 
