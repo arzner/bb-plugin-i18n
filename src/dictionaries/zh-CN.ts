@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2679,6 +2680,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP 服务器",
   "MCP server · tool call approval": "MCP 服务器 · 工具调用批准",
   "MCP server, bb CLI install, and Settings search": "MCP 服务器、bb CLI 安装和设置搜索",
+  "MCP tools": "MCP 工具",
   "MERGED": "已合并",
   "Machine": "机器",
   "Machine access": "机器访问",
@@ -2723,6 +2725,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。",
   "Managed in": "管理于",
   "Manual": "手动",
+  "Manual compact buffer": "手动压缩缓冲区",
   "Manual install": "手动安装",
   "Manually": "手动",
   "Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins.": "bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。",
@@ -2793,6 +2796,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message queue edge cases:": "消息队列边缘情况：",
   "Message this thread": "给此对话发消息",
   "Messaged agent": "已向智能体发送消息",
+  "Messages": "消息",
   "Messages above send together": "以上消息将一起发送",
   "Messaging agent": "正在向智能体发送消息",
   "Meta device authorization expired. Please restart login.": "Meta 设备授权已过期。请重新登录。",
@@ -3934,6 +3938,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "正在录音",
   "Recording too short (minimum 1 second)": "录音太短（至少 1 秒）",
   "Red": "红色",
+  "Redirected context": "重定向的上下文",
   "Redo": "重做",
   "Refactor the auth flow": "重构认证流程",
   "Refactor the timeline cache": "重构时间线缓存",
@@ -4947,6 +4952,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "System error": "系统错误",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "此处无法使用系统通知。请通过 HTTPS 或 localhost 使用受支持的浏览器。",
   "System prompt": "系统提示词",
+  "System tools": "系统工具",
   "Tags": "标签",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve 已设置，但该地址尚未响应",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve 已设置，但该地址指向另一个 bb 服务器",
@@ -5363,8 +5369,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "来自此网络的登录尝试过多。请等待一分钟后重试。",
   "Too many wrong codes. Wait a few minutes, then try again.": "配对码输错次数过多。请等待几分钟后重试。",
   "Tool arguments": "工具参数",
+  "Tool calls": "工具调用",
   "Tool execution interrupted": "工具执行被中断",
   "Tool name, such as linear__create_issue": "工具名称，例如 linear__create_issue",
+  "Tool results": "工具结果",
   "Tool:": "工具：",
   "Tools": "工具",
   "Top level": "顶层",
@@ -5437,6 +5445,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "正在取消归档…",
   "Unassign me": "取消分配给我",
   "Unassigned": "未分配",
+  "Unattributed": "未归类",
   "Unavailable": "不可用",
   "Unavailable for this version of BB.": "不适用于此版本的 BB。",
   "Unavailable method": "不可用的方式",
@@ -6132,6 +6141,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb 会把它加在为工作树创建的每个分支名称前面，例如 {name}。留空则不加前缀。" },
   { en: "{label} · paired {label2}", text: "{label} · {label2}配对" },
   { en: "last seen {label}", text: "上次在线：{label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "打开对话“{name}”", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "打开对话“{name}”（有未提交的草稿）", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "在“{name}”分区中新建对话", sidebarRow: "group" },
+  { en: "{name} actions", text: "“{name}”分区操作", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [];

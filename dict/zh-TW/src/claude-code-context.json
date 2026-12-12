@@ -1,0 +1,58 @@
+[
+ {
+  "en": "System prompt",
+  "zh-TW": "系統提示詞"
+ },
+ {
+  "en": "System tools",
+  "zh-TW": "系統工具"
+ },
+ {
+  "en": "MCP tools",
+  "zh-TW": "MCP 工具"
+ },
+ {
+  "en": "Memory files",
+  "zh-TW": "記憶檔案"
+ },
+ {
+  "en": "Messages",
+  "zh-TW": "訊息"
+ },
+ {
+  "en": "Free space",
+  "zh-TW": "可用空間"
+ },
+ {
+  "en": "Autocompact buffer",
+  "zh-TW": "自動壓縮緩衝區"
+ },
+ {
+  "en": "Manual compact buffer",
+  "zh-TW": "手動壓縮緩衝區"
+ },
+ {
+  "en": "Tool results",
+  "zh-TW": "工具結果"
+ },
+ {
+  "en": "Assistant messages",
+  "zh-TW": "助理訊息"
+ },
+ {
+  "en": "User messages",
+  "zh-TW": "使用者訊息"
+ },
+ {
+  "en": "Tool calls",
+  "zh-TW": "工具呼叫"
+ },
+ {
+  "en": "Redirected context",
+  "zh-TW": "重新導向的上下文"
+ },
+ {
+  "en": "Unattributed",
+  "zh-TW": "未歸類"
+ }
+]

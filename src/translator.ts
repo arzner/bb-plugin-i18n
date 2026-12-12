@@ -15,6 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
+import type { SidebarHintRules } from "./sidebar-hints.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -86,6 +87,12 @@ export interface TranslatorOptions {
    * line whose value is data stays English.
    */
   approvalLabels?: ApprovalLabels | null;
+  /**
+   * Hints of a sidebar row that hold the row's name (sidebar-hints.ts): the
+   * link over a thread's row, a project's or a machine's group header.
+   * Without them those hints stay English.
+   */
+  sidebarHints?: SidebarHintRules | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /** Row entries (dict/<lang>/rows.json), compiled once per language. */
@@ -165,8 +172,13 @@ const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 const SIDEBAR_ROW = "[data-sidebar-rename-row]";
 /** No exact keys: a hint that holds a name is translated by templates only. */
 const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
-/** A thread's row in the sidebar holds its link. */
+/**
+ * A thread's row in the sidebar holds its link: empty, its `aria-label`
+ * "Open <title>" or "Open <title> (unsubmitted draft)".
+ */
 const THREAD_LINK = "a[data-sidebar-thread-id]";
+/** bb's ThreadTitle: its `title` is the thread's title as the row shows it. */
+const THREAD_TITLE = ".bb-thread-title";
 /** Around a section's header: the section's id, also for a nested section. */
 const SECTION_GROUP = "[data-sidebar-section-id]";
 /** Around a project's header (organized by project). */
@@ -345,6 +357,7 @@ export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
   private readonly approvalLabels: ApprovalLabels | null;
+  private readonly sidebarHints: SidebarHintRules | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
@@ -415,6 +428,7 @@ export class Translator {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
     this.approvalLabels = options.approvalLabels ?? null;
+    this.sidebarHints = options.sidebarHints ?? null;
     this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
@@ -800,48 +814,58 @@ export class Translator {
       const named = this.keptHint(element, attribute, english);
       if (ours && !named && !this.dependsOnPlace(english)) continue;
 
-      let resolution = resolveValue(
-        this.dictionary,
-        english,
-        this.templates,
-        this.contextAt(element, element),
-      );
-      // In the header of a group a person named (a section, a project, a
-      // machine) and in a machine's row in the settings, a hint that holds
-      // the name is translated by a template that puts the name back whole,
-      // as bb wrote it, or not at all: an entry for the whole label is bb's
-      // wording for its own group ("Collapse Threads section", "Threads
-      // actions"), and a shorter template would cut the name ("QA section
-      // actions" of a project "QA section").
-      if (resolution.via !== undefined) {
-        const place = personNamedGroup(element) ?? machineRowName(element);
-        const name = place === null || this.namedByBb(place.label) ? null : place.name;
-        if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
-          if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
-          // A template puts the name back as bb wrote it, inner spaces
-          // included (translate.ts `sourceOf`).
-          if (resolution.output !== null && !resolution.output.includes(name)) {
-            resolution = { ...resolution, output: null };
+      // A hint of a sidebar row around the row's own name: translated by
+      // the row's sidebar hints only, or not at all (`sidebarHint`).
+      const sidebar = this.sidebarHint(element, english);
+      let output: string | null;
+      let missing = false;
+      if (sidebar !== undefined) {
+        output = sidebar;
+      } else {
+        let resolution = resolveValue(
+          this.dictionary,
+          english,
+          this.templates,
+          this.contextAt(element, element),
+        );
+        // In the header of a group a person named (a section, a project, a
+        // machine) and in a machine's row in the settings, a hint that holds
+        // the name is translated by a template that puts the name back whole,
+        // as bb wrote it, or not at all: an entry for the whole label is bb's
+        // wording for its own group ("Collapse Threads section", "Threads
+        // actions"), and a shorter template would cut the name ("QA section
+        // actions" of a project "QA section").
+        if (resolution.via !== undefined) {
+          const place = personNamedGroup(element) ?? machineRowName(element);
+          const name = place === null || this.namedByBb(place.label) ? null : place.name;
+          if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
+            if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
+            // A template puts the name back as bb wrote it, inner spaces
+            // included (translate.ts `sourceOf`).
+            if (resolution.output !== null && !resolution.output.includes(name)) {
+              resolution = { ...resolution, output: null };
+            }
           }
         }
-      }
-      const output =
-        named ||
-        (resolution.output !== null &&
-          this.pluginNames?.userEntry(resolution.entry) === false &&
-          this.showsPlugin(resolution.key, element, element))
-          ? null
-          : resolution.output;
-      // A hint of ours that is kept as bb wrote it goes back and is bb's
-      // again: moved where it is a label, it is translated anew.
-      if (named && ours) {
-        this.forgetAttribute(element, attribute);
-        if (english !== value) this.writeAttribute(element, attribute, english);
-        continue;
+        output =
+          named ||
+          (resolution.output !== null &&
+            this.pluginNames?.userEntry(resolution.entry) === false &&
+            this.showsPlugin(resolution.key, element, element))
+            ? null
+            : resolution.output;
+        // A hint of ours that is kept as bb wrote it goes back and is bb's
+        // again: moved where it is a label, it is translated anew.
+        if (named && ours) {
+          this.forgetAttribute(element, attribute);
+          if (english !== value) this.writeAttribute(element, attribute, english);
+          continue;
+        }
+        missing = resolution.via === undefined && !named;
       }
       const next = output ?? (ours ? english : null);
       if (next === null) {
-        if (resolution.via === undefined && !named) this.recordMissing(english, element, true);
+        if (missing) this.recordMissing(english, element, true);
         continue;
       }
       if (next === value) continue;
@@ -871,6 +895,32 @@ export class Translator {
         return;
       }
     }
+  }
+
+  /**
+   * The translation of `english`, a hint of `element`, when it is a hint of
+   * a sidebar row around the row's own name; `undefined` for any other hint.
+   *
+   * - The link over a thread's row ("Open <title>", "Open <title> (unsubmitted
+   *   draft)") holds the thread's title: only the `thread` sidebar hints
+   *   translate it, split at the title the row shows, never an exact key or
+   *   a template ("Open settings" of a thread titled "settings"). `null`
+   *   (English) when the row shows no title or the hint is not one of them.
+   * - In the header of a group a person named (a project's, a machine's), a
+   *   hint the `group` entries translate around the group's name ("New
+   *   thread in <project>", "<project> actions"). Any other hint there
+   *   ("Collapse <name> section", a section's "<name> section actions")
+   *   goes the usual way, with the guard of `translateAttributes`.
+   */
+  private sidebarHint(element: Element, english: string): string | null | undefined {
+    if (element.matches(THREAD_LINK)) {
+      const title = threadTitle(element);
+      return title === null ? null : (this.sidebarHints?.translate("thread", english, title) ?? null);
+    }
+    if (this.sidebarHints === null) return undefined;
+    const group = personNamedGroup(element);
+    if (group === null || this.namedByBb(group.label)) return undefined;
+    return this.sidebarHints.translate("group", english, group.name) ?? undefined;
   }
 
   /**
@@ -1818,15 +1868,6 @@ export class Translator {
 }
 
 /**
- * The name of the sidebar group whose header holds `element`, and the
- * element showing it, when a person named that group: a section (at any
- * depth), a project other than Personal, or a machine (organized by
- * machine). `null` for bb's own groups ("Threads", "Pinned", Personal, "No
- * machine"), for a thread's row (its title is in "Open <title>", kept
- * whole, and in templates only) and outside the sidebar. A machine's group
- * bb names "Unknown machine" is told apart by the caller.
- */
-/**
  * Whether an editor's placeholder keeps bb's English: a kept place counts
  * from above the editor, which bb marks `translate="no"` itself
  * (placeholder-style.ts PLACEHOLDER_KEPT_SELECTOR).
@@ -1835,6 +1876,15 @@ function editorKept(editor: Element): boolean {
   return editor.parentElement?.closest(PLACEHOLDER_KEPT_SELECTOR) != null;
 }
 
+/**
+ * The name of the sidebar group whose header holds `element`, and the
+ * element showing it, when a person named that group: a section (at any
+ * depth), a project other than Personal, or a machine (organized by
+ * machine). `null` for bb's own groups ("Threads", "Pinned", Personal, "No
+ * machine"), for a thread's row (its title is in its link, `threadTitle`,
+ * and in templates only) and outside the sidebar. A machine's group bb
+ * names "Unknown machine" is told apart by the caller.
+ */
 function personNamedGroup(element: Element): { readonly name: string; readonly label: Element } | null {
   const row = element.closest(SIDEBAR_ROW);
   if (row === null) return null;
@@ -1853,6 +1903,26 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
   const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
   const name = label?.getAttribute("title") || label?.textContent || "";
   return label === undefined || name.trim().length === 0 ? null : { name, label };
+}
+
+/**
+ * The title of the thread whose row in the sidebar holds `link`, its link,
+ * exactly as the row shows it: the `title` of bb's ThreadTitle in the same
+ * row (a child thread's row has its own). `null` when the row shows none,
+ * as while the title is being edited, or several that differ.
+ */
+function threadTitle(link: Element): string | null {
+  const row = link.closest(SIDEBAR_ROW);
+  if (row === null) return null;
+  let found: string | null = null;
+  for (const title of row.querySelectorAll(THREAD_TITLE)) {
+    if (title.closest(SIDEBAR_ROW) !== row) continue;
+    const value = title.getAttribute("title");
+    if (value === null) continue;
+    if (found !== null && found !== value) return null;
+    found = value;
+  }
+  return found;
 }
 
 /**

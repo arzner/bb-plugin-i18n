@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 | Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
@@ -51,6 +54,7 @@
 | Recording | 正在录音 | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-08.json` |
 | Recording too short (minimum 1 second) | 录音太短（至少 1 秒） | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Red | 红色 | SettingsView, plugin tasks (label, red) | `src/bb-0.51-12.json` |
+| Redirected context | 重定向的上下文 |  | `src/claude-code-context.json` |
 | Redo | 重做 | plugin docs (label) | `src/bb-0.51-08.json` |
 | Refactor the auth flow | 重构认证流程 |  | `src/bb-0.51-04.json` |
 | Refactor the timeline cache | 重构时间线缓存 |  | `src/bb-0.51-04.json` |
@@ -1002,9 +1006,5 @@
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
-| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

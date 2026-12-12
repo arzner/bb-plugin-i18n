@@ -933,6 +933,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
 | Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
+| Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
 | Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
 | Manually | Вручную |  | `src/batch1.json` |
 | Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины. |  | `src/wave2-09.json` |
@@ -980,6 +981,7 @@
 | MCP server | MCP-сервер | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-plugins.json` |
 | MCP server · tool call approval | MCP-сервер · подтверждение вызова инструмента | plugin provider-codex (detail) | `src/bb-0.50-plugins.json` |
 | MCP server, bb CLI install, and Settings search | MCP-сервер, установка bb CLI и поиск по настройкам | SettingsView (headline) | `src/bb-0.50.json` |
+| MCP tools | Инструменты MCP |  | `src/claude-code-context.json` |
 | Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
 | Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
 | Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
@@ -1004,7 +1006,5 @@
 | Mergeable | Можно влить |  | `src/wave2-09.json` |
 | MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
 | Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
-| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
-| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

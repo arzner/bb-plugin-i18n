@@ -288,6 +288,7 @@
 | Assignee | Виконавець | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Виконавці | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Асистент | thread-detail (text) | `src/bb-0.51-01.json` |
+| Assistant messages | Повідомлення асистента |  | `src/claude-code-context.json` |
 | Attach file | Вкласти файл | plugin tasks (aria-label, title) | `src/bb-0.51-08.json` |
 | Attach files | Вкласти файли | plugin composer, plugin plugin-api-docs, plugin tasks (aria-label, text, title) | `src/bb-0.51-08.json` |
 | Attach HEAD to a branch in this checkout to create or switch branches here. | Прив’яжи HEAD до гілки в цій робочій копії, щоб створювати чи перемикати тут гілки. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
@@ -313,6 +314,7 @@
 | Auto allows one thread per available processor. | «Авто» дозволяє один тред на кожен доступний процесор. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | Автозлиття | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | Автозлиття ввімкнено | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Autocompact buffer | Буфер автостиснення |  | `src/claude-code-context.json` |
 | Automatic | Автоматично | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN | Автоматичний GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | Значення автоматичного GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
@@ -1004,7 +1006,5 @@
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Налаштовуй майже все в bb за допомогою плагінів. Увімкни кілька й змінюй їх будь-коли. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | Налаштувати нижню панель | index (text) | `src/bb-0.51-02.json` |
 | Customize list | Налаштувати список | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
-| Customize navigation | Налаштувати навігацію | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
-| Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -3,6 +3,35 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.17 (bb 0.52.0)
+
+- The link over a thread's row in the sidebar is translated around the
+  thread's title (#145): "Open <title>" and "Open <title> (unsubmitted
+  draft)" in all nine languages, with the title copied byte for byte from
+  the title the row shows (also one that reads like a key, such as
+  "settings", or ends in "(unsubmitted draft)", up to 200 characters).
+  Nothing else translates the link: a label that does not hold the row's
+  title stays English, and the link is still never collected as missing.
+- The menu and the new-thread button of a project's or a machine's group in
+  the sidebar are translated around the group's name (#146): "<name>
+  actions" and "New thread in <name>", worded like the group's "Collapse
+  <name> section". The name stays as bb wrote it, also a name like a key or
+  like a section ("QA section"). These entries (`sidebarRow` in
+  `patterns.json`) hold only in their row of the sidebar: the same words
+  anywhere else, a machine's row in Settings included, stay English. bb's
+  own groups and the Personal project keep their entries.
+- Claude Code's context categories in the composer's context window
+  breakdown ("System tools", "MCP tools", "Messages", "Manual compact
+  buffer", …) and bb's entries under "Messages" ("Tool results", "Tool
+  calls", "Redirected context", "Unattributed", …) are translated in all
+  nine languages as exact keys. Claude Code owns these names; the
+  glossaries list them and say why they differ from the provider's reason
+  on an approval card, which stays English.
+- `bb i18n translate` names the sidebar hints that would translate a text
+  in their row (a `sidebar:` line, `sidebar` in JSON), with the name the
+  row has to show.
+- The review sheets list the sidebar hints with their row.
+
 ## 0.12.16 (bb 0.52.0)
 
 - The question card keeps the agent's words (#138): the question (shown,

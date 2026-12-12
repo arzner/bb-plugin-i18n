@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
+| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
+| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
 | Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
 | Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
 | Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
@@ -320,6 +324,7 @@
 | System Message | Системное сообщение | thread-detail (text) | `src/batch4.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | Системные уведомления здесь недоступны. Используй поддерживаемый браузер по HTTPS или localhost. | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | System prompt | Системный промпт |  | `src/wave6.json` |
+| System tools | Системные инструменты |  | `src/claude-code-context.json` |
 | T \| Promise | *same as English* |  | `src/wave2-11.json` |
 | T, ): SidebarNavigationThreadSelection | *same as English* |  | `src/wave2-11.json` |
 | T; type AppendChild = | *same as English* |  | `src/wave2-11.json` |
@@ -758,8 +763,10 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Слишком много попыток входа из этой сети. Подожди минуту и попробуй снова. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-plugins.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Слишком много неверных кодов. Подожди несколько минут и попробуй ещё раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Аргументы инструмента | plugin provider-codex (aria-label) | `src/bb-0.50-plugins.json` |
+| Tool calls | Вызовы инструментов |  | `src/claude-code-context.json` |
 | Tool execution interrupted | Выполнение инструмента прервано |  | `src/wave2-11.json` |
 | Tool name, such as linear\_\_create\_issue | Имя инструмента, например linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | Результаты инструментов |  | `src/claude-code-context.json` |
 | Tool: | Инструмент: | thread-detail (text) | `src/bb-0.50.json` |
 | Tools | Инструменты | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run | инструменты, установленные через mise, asdf, Volta или Homebrew, находятся, когда bb работает как сервис или из Dock, плагины могут запускать |  | `src/wave5.json` |
@@ -840,6 +847,7 @@
 | Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Unassigned | Не назначено | SettingsView (text) | `core.json` |
 | unassigned | назначение снято |  | `core.json` |
+| Unattributed | Без категории |  | `src/claude-code-context.json` |
 | Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
 | Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
 | Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
@@ -998,13 +1006,5 @@
 | Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
 | Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
-| Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
-| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
-| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
-| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
-| Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

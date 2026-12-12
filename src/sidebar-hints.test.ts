@@ -1,0 +1,445 @@
+// @vitest-environment jsdom
+/**
+ * Hints of a sidebar row that hold the row's name (#145, #146): the link
+ * over a thread's row ("Open <title>", "Open <title> (unsubmitted draft)")
+ * and the menu and new-thread button of a project's or a machine's group
+ * ("<name> actions", "New thread in <name>"). Every language of the
+ * registry translates them around the name the row shows, keeps that name
+ * byte for byte, and nothing else gets these entries: not another label of
+ * the same shape, not a title or a name that reads like a key.
+ */
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
+import { SIDEBAR_HINTS } from "./dictionaries/index.js";
+import {
+  checkSidebarHintEntry,
+  compileSidebarHints,
+  MAX_SIDEBAR_HINT_LENGTH,
+  SIDEBAR_ROWS,
+  type SidebarHintEntry,
+  type SidebarHintRules,
+} from "./sidebar-hints.js";
+import { MAX_STRING_LENGTH, translateValue, UNCOLLECTED_SELECTOR } from "./translate.js";
+import { Translator } from "./translator.js";
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
+
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Every sidebar hint each language translates: the shapes bb 0.52 writes. */
+const SHAPES: readonly (readonly [string, SidebarHintEntry["sidebarRow"]])[] = [
+  ["Open {name}", "thread"],
+  ["Open {name} (unsubmitted draft)", "thread"],
+  ["New thread in {name}", "group"],
+  ["{name} actions", "group"],
+];
+
+const RU: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "Открыть тред «{name}»", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Открыть тред «{name}» (черновик)", sidebarRow: "thread" },
+  { en: "{name} actions", text: "Действия с разделом «{name}»", sidebarRow: "group" },
+];
+
+describe("sidebar hint entries", () => {
+  const check = (entry: { en: string; text: string; sidebarRow: unknown }) => () =>
+    checkSidebarHintEntry(entry, "patterns.json[0]");
+
+  it("accepts a hint with one {name}, kept once in the translation", () => {
+    expect(check({ en: "Open {name}", text: "Открыть «{name}»", sidebarRow: "thread" })()).toEqual({
+      en: "Open {name}",
+      text: "Открыть «{name}»",
+      sidebarRow: "thread",
+    });
+  });
+
+  it.each([
+    ["an unknown row", { en: "Open {name}", text: "«{name}»", sidebarRow: "section" }, /sidebarRow must be one of/],
+    ["a row that is no string", { en: "Open {name}", text: "«{name}»", sidebarRow: true }, /sidebarRow must be one of/],
+    ["a number", { en: "Open {n}", text: "{n}", sidebarRow: "thread" }, /exactly one placeholder/],
+    ["two names", { en: "{name} in {name2}", text: "{name} {name2}", sidebarRow: "group" }, /exactly one placeholder/],
+    ["no English words", { en: "{name} …", text: "{name}", sidebarRow: "group" }, /English words/],
+    ["two spellings", { en: "Open {name}|Opens {name}", text: "«{name}»", sidebarRow: "thread" }, /one English spelling/],
+    ["no translation", { en: "Open {name}", text: "", sidebarRow: "thread" }, /no translation/],
+    ["plural forms", { en: "Open {name}", text: "«{name}»|«{name}»", sidebarRow: "thread" }, /no plural forms/],
+    ["a translation without the name", { en: "Open {name}", text: "Открыть", sidebarRow: "thread" }, /exactly once/],
+    ["a translation with the name twice", { en: "Open {name}", text: "{name}: {name}", sidebarRow: "thread" }, /exactly once/],
+  ])("rejects %s", (_case, entry, message) => {
+    expect(check(entry)).toThrow(message);
+  });
+
+  it("rejects the same row and English twice", () => {
+    expect(() => compileSidebarHints([...RU, RU[0]!])).toThrow(/listed twice/);
+  });
+
+  it("has nothing to compile without entries", () => {
+    expect(compileSidebarHints([])).toBeNull();
+  });
+
+  it("caps a hint like every template", () => {
+    expect(MAX_SIDEBAR_HINT_LENGTH).toBe(MAX_STRING_LENGTH);
+  });
+});
+
+describe("a sidebar hint split at the row's name", () => {
+  const rules = compileSidebarHints(RU)!;
+
+  it.each([
+    ["Open Fix the login bug", "Fix the login bug", "Открыть тред «Fix the login bug»"],
+    ["Open Fix the login bug (unsubmitted draft)", "Fix the login bug", "Открыть тред «Fix the login bug» (черновик)"],
+    // A title that reads like a key, or holds the words of another hint.
+    ["Open settings", "settings", "Открыть тред «settings»"],
+    ["Open Notes section actions", "Notes section actions", "Открыть тред «Notes section actions»"],
+    ["Open Fix (unsubmitted draft)", "Fix (unsubmitted draft)", "Открыть тред «Fix (unsubmitted draft)»"],
+    [
+      "Open Fix (unsubmitted draft) (unsubmitted draft)",
+      "Fix (unsubmitted draft)",
+      "Открыть тред «Fix (unsubmitted draft)» (черновик)",
+    ],
+    ["Open Fix (unsubmitted draft)", "Fix", "Открыть тред «Fix» (черновик)"],
+    // The name where the hint's words stand too: only "Open " + title is a shape.
+    ["Open Open", "Open", "Открыть тред «Open»"],
+    // Byte for byte, and no replacement pattern of String.replace.
+    ["Open Acme\u00a0 Clients", "Acme\u00a0 Clients", "Открыть тред «Acme\u00a0 Clients»"],
+    ["Open $& and $1", "$& and $1", "Открыть тред «$& and $1»"],
+    ["Open {name}", "{name}", "Открыть тред «{name}»"],
+  ])("translates %j of %j", (hint, name, expected) => {
+    expect(rules.translate("thread", hint, name)).toBe(expected);
+  });
+
+  it.each([
+    ["a name the hint does not hold", "Open Fix", "Bug"],
+    ["a hint of no entry", "Close Fix", "Fix"],
+    ["a blank name", "Open  ", " "],
+    ["a name over two lines", "Open a\nb", "a\nb"],
+    ["the name of another row's kind", "Fix actions", "Fix"],
+  ])("leaves %s English", (_case, hint, name) => {
+    expect(rules.translate("thread", hint, name)).toBeNull();
+  });
+
+  it("takes a 200-character title, and nothing longer than a label", () => {
+    const title = "T".repeat(200);
+    expect(rules.translate("thread", `Open ${title}`, title)).toBe(`Открыть тред «${title}»`);
+    expect(rules.translate("thread", `Open ${title} (unsubmitted draft)`, title)).toBe(`Открыть тред «${title}» (черновик)`);
+    const long = "T".repeat(MAX_STRING_LENGTH);
+    expect(rules.translate("thread", `Open ${long}`, long)).toBeNull();
+  });
+
+  it("translates a group's hint around the group's whole name", () => {
+    expect(rules.translate("group", "QA section actions", "QA section")).toBe("Действия с разделом «QA section»");
+    expect(rules.translate("group", "Collapse QA section", "QA")).toBeNull();
+    expect(rules.translate("group", "Open QA", "QA")).toBeNull();
+  });
+});
+
+describe.each(REGISTRY)("sidebar hint entries of %s", (locale) => {
+  const rules = sidebarHintsFor(locale);
+  const templates = patternsFor(locale);
+
+  it("has every shape bb writes, each valid", () => {
+    expect(rules).not.toBeNull();
+    for (const [en, sidebarRow] of SHAPES) {
+      const entry = SIDEBAR_HINTS[locale].find((found) => found.en === en && found.sidebarRow === sidebarRow);
+      expect(entry, en).toBeDefined();
+      expect(checkSidebarHintEntry(entry!, `${locale}: ${en}`)).toEqual(entry);
+    }
+    for (const entry of SIDEBAR_HINTS[locale]) expect(SIDEBAR_ROWS).toContain(entry.sidebarRow);
+  });
+
+  it.each(["Open Acme", "Open Acme (unsubmitted draft)", "New thread in Acme", "Acme actions"])(
+    "never matches %j as an ordinary template",
+    (label) => {
+      expect(templates.match(label)).toBeNull();
+      expect(translateValue(dictionaryFor(locale), label, templates)).toBeNull();
+    },
+  );
+});
+
+/**
+ * A thread's row in the sidebar as bb 0.52's thread-list plugin renders it:
+ * the empty link over the row, then the title in bb's ThreadTitle.
+ */
+const threadRow = (title: string, draft = false, id = "t1") =>
+  `<div data-sidebar-rename-row=""><span class="relative flex min-w-0 flex-1">` +
+  `<a id="${id}-link" href="/threads/${id}" draggable="false" data-sidebar-thread-shortcut-target=""` +
+  ` data-sidebar-thread-id="${id}" data-sidebar-rename-anchor=""` +
+  ` aria-label="Open ${escape(title)}${draft ? " (unsubmitted draft)" : ""}" class="absolute inset-0"></a>` +
+  `<span class="contents"><span class="pointer-events-none relative flex min-w-0 items-center">` +
+  `<span id="${id}-title" class="bb-thread-title" title="${escape(title)}"><span class="truncate whitespace-pre">${escape(title)}</span></span>` +
+  `</span></span></span>` +
+  `<span data-sidebar-thread-trailing=""><button type="button" id="${id}-menu" aria-label="Thread actions"></button></span></div>`;
+
+/** The header of a project's or a machine's group, as bb 0.52 renders it, with a thread row below. */
+function groupHeader(kind: "project" | "machine" | "section", name: string, id: string) {
+  const labels =
+    kind === "section"
+      ? [`Collapse ${name} section`, `New thread in ${name} section`, `${name} section actions`]
+      : [`Collapse ${name} section`, `New thread in ${name}`, `${name} actions`];
+  const header =
+    `<div data-sidebar-sticky-group="" data-sidebar-rename-row=""${kind === "section" ? ` data-sidebar-section-id="${id}"` : ""}>` +
+    `<div role="button" data-sidebar="group-label"><span><span title="${escape(name)}">${escape(name)}</span>` +
+    `<button type="button" id="${id}-toggle" aria-label="${escape(labels[0]!)}"></button></span>` +
+    `<span data-sidebar-row-controls=""><button type="button" id="${id}-new" aria-label="${escape(labels[1]!)}"></button>` +
+    `<button type="button" id="${id}-menu" aria-label="${escape(labels[2]!)}"></button></span></div></div>` +
+    `<div class="mt-1">${threadRow("Today", false, `${id}-thread`)}</div>`;
+  if (kind === "project") return `<div data-sidebar-project-id="${id}">${header}</div>`;
+  if (kind === "machine") return `<div data-sidebar-visibility-group="machine:${id}">${header}</div>`;
+  return header;
+}
+
+describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
+  const dictionary = dictionaryFor(locale);
+  const templates = patternsFor(locale);
+  const hints = sidebarHintsFor(locale)!;
+  const exact = (english: string) => translateValue(dictionary, english, null);
+  const hint = (id: string) => document.getElementById(id)!.getAttribute("aria-label");
+
+  function start(markup: string, options: Partial<ConstructorParameters<typeof Translator>[0]> = {}) {
+    document.body.innerHTML = markup;
+    translator = new Translator({
+      dictionary,
+      templates,
+      sidebarHints: hints,
+      context: contextFor(locale),
+      rows: rowsFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+      ...options,
+    });
+    translator.start();
+    return translator;
+  }
+
+  const TITLES = [
+    "Fix the login bug",
+    // An exact key in every language: "Open settings".
+    "settings",
+    "Notes section actions",
+    "Fix (unsubmitted draft)",
+    "Acme\u00a0Clients  2",
+    "T".repeat(200),
+  ];
+
+  it.each(TITLES)("translates the row link around the title %j and keeps it byte for byte", (title) => {
+    start(threadRow(title, false, "a") + threadRow(title, true, "b"));
+    for (const [id, english] of [
+      ["a-link", `Open ${title}`],
+      ["b-link", `Open ${title} (unsubmitted draft)`],
+    ] as const) {
+      const output = hint(id);
+      expect(output, english).toBe(hints.translate("thread", english, title));
+      expect(output, english).not.toBe(english);
+      expect(output, english).toContain(title);
+      // bb's words around the title are translated.
+      expect(output!.replace(title, "{name}"), english).not.toContain("unsubmitted");
+    }
+    expect(document.getElementById("a-title")!.textContent).toBe(title);
+    expect(document.getElementById("a-title")!.getAttribute("title")).toBe(title);
+  });
+
+  it("never translates the row link by an exact key", () => {
+    expect(exact("Open settings")).not.toBeNull();
+    start(threadRow("settings"));
+    expect(hint("t1-link")).not.toBe(exact("Open settings"));
+    expect(hint("t1-link")).toContain("settings");
+  });
+
+  it("leaves the row link English when the row shows another title or none", () => {
+    start(
+      threadRow("Fix the login bug", false, "a").replace('title="Fix the login bug"', 'title="Fix the logout bug"') +
+        threadRow("Fix the login bug", false, "b").replace(/<span id="b-title"[^>]*>/, "<span>"),
+    );
+    expect(hint("a-link")).toBe("Open Fix the login bug");
+    expect(hint("b-link")).toBe("Open Fix the login bug");
+  });
+
+  it("reads the title of the link's own row, not of a row inside it", () => {
+    start(
+      threadRow("Parent").replace(
+        '<span data-sidebar-thread-trailing="">',
+        `<div class="nested">${threadRow("Child", false, "t2")}</div><span data-sidebar-thread-trailing="">`,
+      ),
+    );
+    expect(hint("t1-link")).toBe(hints.translate("thread", "Open Parent", "Parent"));
+    expect(hint("t2-link")).toBe(hints.translate("thread", "Open Child", "Child"));
+  });
+
+  it("translates the row link again when bb renames the thread or the draft changes, and puts it back on stop", async () => {
+    const instance = start(threadRow("Fix the login bug"));
+    const link = document.getElementById("t1-link")!;
+    const title = document.getElementById("t1-title")!;
+    title.setAttribute("title", "Ship it");
+    title.firstElementChild!.textContent = "Ship it";
+    link.setAttribute("aria-label", "Open Ship it");
+    await Promise.resolve();
+    instance.flush();
+    expect(link.getAttribute("aria-label")).toBe(hints.translate("thread", "Open Ship it", "Ship it"));
+    link.setAttribute("aria-label", "Open Ship it (unsubmitted draft)");
+    await Promise.resolve();
+    instance.flush();
+    expect(link.getAttribute("aria-label")).toBe(hints.translate("thread", "Open Ship it (unsubmitted draft)", "Ship it"));
+    instance.stop();
+    translator = null;
+    expect(link.getAttribute("aria-label")).toBe("Open Ship it (unsubmitted draft)");
+  });
+
+  it("puts the English back when the row moves under translate=\"no\", and translates it when it moves out", async () => {
+    start(`<div id="kept" translate="no"></div><div id="home">${threadRow("Fix the login bug")}</div>`);
+    const row = document.querySelector("[data-sidebar-rename-row]")!;
+    const link = document.getElementById("t1-link")!;
+    const translated = hints.translate("thread", "Open Fix the login bug", "Fix the login bug");
+    expect(link.getAttribute("aria-label")).toBe(translated);
+    document.getElementById("kept")!.append(row);
+    await vi.waitFor(() => expect(link.getAttribute("aria-label")).toBe("Open Fix the login bug"));
+    document.getElementById("home")!.append(row);
+    await vi.waitFor(() => expect(link.getAttribute("aria-label")).toBe(translated));
+  });
+
+  it("collects nothing from the row link", () => {
+    const instance = start(threadRow("Fix the login bug") + threadRow("Plan the release", false, "t2"), {
+      sidebarHints: null,
+      collectMissing: true,
+    });
+    expect(document.getElementById("t1-link")!.matches(UNCOLLECTED_SELECTOR)).toBe(true);
+    expect(hint("t1-link")).toBe("Open Fix the login bug");
+    expect(instance.missingStrings().map(({ text }) => text)).toEqual([]);
+  });
+
+  it.each([
+    ["project", "Acme Clients"],
+    ["machine", "studio-mac"],
+    // Named like a key, and like bb's own groups.
+    ["project", "Settings"],
+    ["project", "Threads"],
+    ["machine", "Server"],
+    ["machine", "Pinned"],
+    // Bait for the section's template: "QA section actions" also reads as
+    // the actions of a section "QA".
+    ["project", "QA section"],
+    ["machine", "East  coast"],
+  ] as const)("translates the %s group %j's menu and new-thread button around its name", (kind, name) => {
+    start(groupHeader(kind, name, "g"));
+    for (const [id, english] of [
+      ["g-new", `New thread in ${name}`],
+      ["g-menu", `${name} actions`],
+    ] as const) {
+      const output = hint(id);
+      expect(output, english).toBe(hints.translate("group", english, name));
+      expect(output, english).not.toBeNull();
+      expect(output, english).not.toBe(english);
+      expect(output, english).toContain(name);
+      // Not bb's entry for its own group of that name, where that one
+      // names the group otherwise ("Треды"; German keeps "Threads").
+      const builtIn = exact(english);
+      if (builtIn !== null && !builtIn.includes(name)) expect(output, english).not.toBe(builtIn);
+    }
+    expect(hint("g-toggle")).toBe(templates.translate(`Collapse ${name} section`));
+    // The thread's own buttons below the header keep their entries.
+    expect(hint("g-thread-menu")).toBe(exact("Thread actions"));
+  });
+
+  it("leaves a section's labels to the section's templates", () => {
+    start(groupHeader("section", "Acme", "s"));
+    expect(hint("s-new")).toBe(templates.translate("New thread in Acme section"));
+    expect(hint("s-menu")).toBe(templates.translate("Acme section actions"));
+  });
+
+  it("keeps bb's own groups and the Personal project with their entries", () => {
+    start(
+      groupHeader("project", "Personal", "proj_personal") +
+        `<div data-sidebar-sticky-group="" data-sidebar-rename-row=""><div data-sidebar="group-label"><span>` +
+        `<span title="Threads">Threads</span></span><span><button type="button" id="b-new" aria-label="New thread in Threads"></button>` +
+        `<button type="button" id="b-menu" aria-label="Threads actions"></button></span></div></div>`,
+    );
+    expect(hint("proj_personal-new")).toBe(exact("New thread in Personal"));
+    expect(hint("proj_personal-menu")).toBe(exact("Personal actions"));
+    expect(hint("b-new")).toBe(exact("New thread in Threads"));
+    expect(hint("b-menu")).toBe(exact("Threads actions"));
+  });
+
+  it("gives an unrelated \"… actions\" label nothing, outside the sidebar or in a thread's row", () => {
+    start(
+      `<main><button type="button" id="plain-menu" aria-label="Acme actions">Acme actions</button>` +
+        `<button type="button" id="plain-new" aria-label="New thread in Acme"></button>` +
+        `<button type="button" id="plain-open" aria-label="Open Acme"></button>` +
+        `<button type="button" id="row-actions" aria-label="Row actions"></button></main>` +
+        // A machine's row in Settings → Machines: "<name> actions" there too.
+        `<div data-machine-row=""><a id="settings-open" href="/settings/machines/host_1" aria-label="Open Acme"></a>` +
+        `<button type="button" id="settings-menu" aria-label="Acme actions"></button></div>` +
+        // A thread titled "Acme" with a button that reads like a group's menu.
+        threadRow("Acme").replace('aria-label="Thread actions"', 'aria-label="Acme actions"'),
+    );
+    for (const id of ["plain-menu", "settings-menu", "t1-menu"]) expect(hint(id), id).toBe("Acme actions");
+    expect(document.getElementById("plain-menu")!.textContent).toBe("Acme actions");
+    expect(hint("plain-new")).toBe("New thread in Acme");
+    expect(hint("plain-open")).toBe("Open Acme");
+    expect(hint("settings-open")).toBe("Open Acme");
+    expect(hint("row-actions")).toBe(exact("Row actions") ?? "Row actions");
+  });
+
+  it("leaves the group's hints English without its sidebar hints", () => {
+    start(groupHeader("project", "Acme Clients", "g"), { sidebarHints: null });
+    expect(hint("g-new")).toBe("New thread in Acme Clients");
+    expect(hint("g-menu")).toBe("Acme Clients actions");
+  });
+});
+
+describe("a language without sidebar hints", () => {
+  it("leaves the row link and the group's hints English", () => {
+    document.body.innerHTML = threadRow("Fix") + groupHeader("project", "Acme", "g");
+    const rules: SidebarHintRules | null = compileSidebarHints([]);
+    translator = new Translator({
+      dictionary: dictionaryFor("ru"),
+      templates: patternsFor("ru"),
+      sidebarHints: rules,
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    expect(document.getElementById("t1-link")!.getAttribute("aria-label")).toBe("Open Fix");
+    expect(document.getElementById("g-menu")!.getAttribute("aria-label")).toBe("Acme actions");
+  });
+});
+
+/**
+ * Claude Code's names of the context-usage breakdown (bb 0.52's Claude Code
+ * provider passes them through as labels), and bb's own entries under
+ * "Messages". Claude Code owns the names, so the set may change with its
+ * releases, and the collection does not bring back a new one: it keeps only
+ * strings of bb's snapshot (#134). The glossaries say so.
+ */
+const CONTEXT_CATEGORIES = [
+  "System prompt",
+  "System tools",
+  "MCP tools",
+  "Memory files",
+  "Custom agents",
+  "Skills",
+  "Messages",
+  "Free space",
+  "Autocompact buffer",
+  "Manual compact buffer",
+  "Tool results",
+  "Assistant messages",
+  "User messages",
+  "Tool calls",
+  "Attachments",
+  "Redirected context",
+  "Unattributed",
+] as const;
+
+describe.each(REGISTRY)("Claude Code's context categories in %s (#146)", (locale) => {
+  it.each(CONTEXT_CATEGORIES)("translates %j", (category) => {
+    const output = translateValue(dictionaryFor(locale), category, patternsFor(locale));
+    // German keeps "Skills" by its glossary.
+    if (locale === "de" && category === "Skills") return;
+    expect(output).not.toBeNull();
+    expect(output).not.toBe(category);
+  });
+});

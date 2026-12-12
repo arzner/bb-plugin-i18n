@@ -105,5 +105,9 @@
   { "en": "Uploading {name}", "ja": "{name} をアップロードしています" },
   { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "ja": "bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：{name}）。空欄にするとプレフィックスなしになります。" },
   { "en": "{label} · paired {label2}", "ja": "{label} · ペアリング：{label2}" },
-  { "en": "last seen {label}", "ja": "最終オンライン：{label}" }
+  { "en": "last seen {label}", "ja": "最終オンライン：{label}" },
+  { "en": "Open {name}", "ja": "スレッド「{name}」を開く", "sidebarRow": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "ja": "スレッド「{name}」を開く（未送信の下書きあり）", "sidebarRow": "thread" },
+  { "en": "New thread in {name}", "ja": "「{name}」セクションに新しいスレッド", "sidebarRow": "group" },
+  { "en": "{name} actions", "ja": "「{name}」セクションの操作", "sidebarRow": "group" }
 ]

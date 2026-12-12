@@ -26,6 +26,10 @@
  * only; a placeholder in any other file is an error, so a template never ends
  * up as an exact key that can never match. The format is checked here and
  * compiled by src/patterns.ts (the dictionary tests compile every template).
+ * A template with a `sidebarRow` field ("thread", "group") is a
+ * sidebar hint (src/sidebar-hints.ts): it is not compiled with the others and
+ * holds only in that row of the sidebar, around the row's own name. Any
+ * other field of a template is an error.
  *
  * Context entries carry one condition each, `ancestorAriaLabel`,
  * `siblingText` or `settingsSection`, e.g. `{"en": "New", "ru": "Новые",
@@ -78,6 +82,7 @@ import { fileURLToPath } from "node:url";
 import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { literalsOf, parseRowEntries } from "../src/rows.ts";
+import { checkSidebarHintEntry, compileSidebarHints } from "../src/sidebar-hints.ts";
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
 import { MAX_STRING_LENGTH, translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
@@ -151,10 +156,27 @@ function placeholders(value) {
   return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]);
 }
 
+/**
+ * dict/<lang>/patterns.json, checked: the templates, and the sidebar hints
+ * (entries with `sidebarRow`, src/sidebar-hints.ts), which never join the
+ * templates.
+ */
 function readPatterns(path, lang) {
-  if (!existsSync(path)) return [];
+  if (!existsSync(path)) return { templates: [], sidebarHints: [] };
+  const source = relative(root, path).split(sep).join("/");
+  const raw = JSON.parse(readFileSync(path, "utf8"));
   const entries = readEntries(path, lang);
-  for (const { en, text } of entries) {
+  const fields = new Set(["en", lang, "sidebarRow"]);
+  const templates = [];
+  const sidebarHints = [];
+  entries.forEach(({ en, text }, index) => {
+    // A typo in "sidebarRow" would turn a hint of one row into a template
+    // for every label of that shape.
+    for (const field of Object.keys(raw[index])) {
+      if (!fields.has(field)) {
+        throw new Error(`${source}[${index}]: unknown field "${field}" (fields: en, ${lang}, sidebarRow)`);
+      }
+    }
     const names = placeholders(en);
     if (names.length === 0) {
       throw new Error(`${path}: "${en}" has no placeholder; put it in core.json`);
@@ -169,8 +191,20 @@ function readPatterns(path, lang) {
         throw new Error(`${path}: "${en}": translation uses {${name}}, English lacks it`);
       }
     }
+    if (Object.hasOwn(raw[index], "sidebarRow")) {
+      sidebarHints.push(
+        checkSidebarHintEntry({ en, text, sidebarRow: raw[index].sidebarRow }, `${source}[${index}]`),
+      );
+    } else if (en.length > 0) {
+      templates.push({ en, text });
+    }
+  });
+  try {
+    compileSidebarHints(sidebarHints);
+  } catch (error) {
+    throw new Error(`${source}: ${error.message}`);
   }
-  return entries.filter(({ en }) => en.length > 0);
+  return { templates, sidebarHints };
 }
 
 /** dict/<lang>/context.json, checked; `[]` when the language has none. */
@@ -303,10 +337,16 @@ for (const lang of languages) {
     .map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(merged.get(key))},`)
     .join("\n");
 
-  const allTemplates = readPatterns(join(langDir, "patterns.json"), lang);
+  const { templates: allTemplates, sidebarHints } = readPatterns(join(langDir, "patterns.json"), lang);
   const templates = allTemplates.filter(({ text }) => text.length > 0);
   const templateBody = templates
     .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
+    .join("\n");
+  const sidebarHintBody = sidebarHints
+    .map(
+      ({ en, text, sidebarRow }) =>
+        `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}, sidebarRow: ${JSON.stringify(sidebarRow)} },`,
+    )
     .join("\n");
 
   const contextEntries = readContext(join(langDir, "context.json"), lang);
@@ -380,6 +420,7 @@ for (const lang of languages) {
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -391,6 +432,8 @@ export default dictionary;
 export const patterns: readonly PatternEntry[] = [
 ${templateBody}
 ];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [${sidebarHintBody.length > 0 ? `\n${sidebarHintBody}\n` : ""}];
 
 export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n${contextBody}\n` : ""}];
 
@@ -407,6 +450,7 @@ export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n
     lang,
     rows,
     templates: allTemplates,
+    sidebarHints,
     context: contextEntries,
     titles: titleEntries,
     rowEntries,
@@ -425,6 +469,7 @@ export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n
   sheets.push({ lang, rows: rows.length, translated: keys.length });
   console.log(
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
+      `${sidebarHints.length > 0 ? `and ${sidebarHints.length} sidebar ${sidebarHints.length === 1 ? "hint" : "hints"} ` : ""}` +
       `from ${sources.length + 1} files ` +
       `${contextEntries.length > 0 ? `and ${contextEntries.length} context ${contextEntries.length === 1 ? "entry" : "entries"} ` : ""}` +
       `${titleEntries.length > 0 ? `and ${titleEntries.length} window ${titleEntries.length === 1 ? "title" : "titles"} ` : ""}` +
@@ -443,7 +488,7 @@ writeFileSync(
 const imports = languages
   .map(
     (lang) =>
-      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n  rows as ${binding(lang)}Rows,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
+      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  patterns as ${binding(lang)}Patterns,\n  rows as ${binding(lang)}Rows,\n  sidebarHints as ${binding(lang)}SidebarHints,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
   )
   .join("\n");
 
@@ -456,6 +501,7 @@ writeFileSync(
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 ${imports}
 
@@ -470,6 +516,14 @@ export type DictionaryLocale = keyof typeof DICTIONARIES;
 /** Templates with numbers and names, per language (dict/<lang>/patterns.json). */
 export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join("\n")}
+};
+
+/**
+ * Hints of a sidebar row that hold the row's name, per language
+ * (dict/<lang>/patterns.json, the entries with \`sidebarRow\`).
+ */
+export const SIDEBAR_HINTS: Readonly<Record<DictionaryLocale, readonly SidebarHintEntry[]>> = {
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}SidebarHints,`).join("\n")}
 };
 
 /**

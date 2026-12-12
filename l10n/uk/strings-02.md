@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize navigation | Налаштувати навігацію | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
+| Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Наступна модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Попередній провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Наступний провайдер | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -593,6 +595,7 @@
 | Forwarded to other machines using | Передається на інші машини через | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Found files | Файли знайдено | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Found on | Знайдено на | plugin mcp-gateway (aria-label, text) | `src/bb-0.52-01.json` |
+| Free space | Вільне місце |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | Свіжіші моделі, запитання між провайдерами | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
 | From a terminal: | З термінала: | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading queued messages | Завантаження повідомлень у черзі | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Завантаження рівнів міркування | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | Завантаження навички з реєстру | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading servers | Завантаження серверів | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
-| Loading settings navigation | Завантаження навігації налаштувань | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar customization | Завантаження налаштувань бічної панелі | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

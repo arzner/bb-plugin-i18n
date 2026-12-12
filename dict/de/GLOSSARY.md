@@ -236,6 +236,15 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in German quotes: „Abschnitt „{name}“
    einklappen“, „Threads von „{name}“ einklappen“. bb's own groups are named
    as the sidebar shows them: „Abschnitt „Angeheftet“ einklappen“.
+6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 5: the link over a thread's row „Thread „{name}“
+   öffnen“, with a draft „Thread „{name}“ öffnen (nicht gesendeter Entwurf)“;
+   the new-thread button and the menu of a project's or a machine's group
+   „Neuer Thread im Abschnitt „{name}““, „Aktionen für Abschnitt „{name}““,
+   worded like the same header's „Abschnitt „{name}“ einklappen“ and like bb's
+   own Personal project. The name is never changed, so the phrase is built
+   around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -310,3 +319,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | German |
+|---|---|
+| System prompt | System-Prompt |
+| System tools | System-Tools |
+| MCP tools | MCP-Tools |
+| Memory files | Erinnerungsdateien |
+| Custom agents | Eigene Agents |
+| Skills | Skills |
+| Messages | Nachrichten |
+| Free space | Freier Speicher |
+| Autocompact buffer | Puffer für automatisches Komprimieren |
+| Manual compact buffer | Puffer für manuelles Komprimieren |
+| Tool results (under Messages, bb's own) | Tool-Ergebnisse |
+| Tool calls (under Messages, bb's own) | Tool-Aufrufe |
+| Assistant messages (under Messages, bb's own) | Nachrichten des Assistenten |
+| User messages (under Messages, bb's own) | Nachrichten des Nutzers |
+| Attachments (under Messages, bb's own) | Anhänge |
+| Redirected context (under Messages, bb's own) | Umgeleiteter Kontext |
+| Unattributed (under Messages, bb's own) | Nicht zugeordnet |

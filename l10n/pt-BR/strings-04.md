@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Removing the marketplace failed | Falha ao remover o marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing… | Removendo… | SettingsView (text) | `src/bb-0.51-05.json` |
+| Rename | Renomear | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
+| Rename machine | Renomear máquina | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Rename the focused thread. | Renomear a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Rename thread | Renomear conversa | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Renamed | Renomeado | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
+| Renaming | Renomeando | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | Renderizando diagrama... | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | Renderizando PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | Renderiza uma interação personalizada dentro de uma conversa. | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -684,6 +692,8 @@
 | System default | Do sistema | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
 | System Message | Mensagem do sistema | thread-detail (text) | `src/bb-0.51-06.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | As notificações do sistema não estão disponíveis aqui. Use um navegador compatível via HTTPS ou localhost. | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| System prompt | Prompt do sistema |  | `src/claude-code-context.json` |
+| System tools | Ferramentas do sistema |  | `src/claude-code-context.json` |
 | Tags | *same as English* | plugin memory (text) | `src/bb-0.51-10.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-10.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | O Tailscale precisa de certificados HTTPS para servir o bb num endereço https://. Eles ficam nos mesmos ajustes de DNS. | plugin tailscale (body) | `src/bb-0.51-10.json` |
@@ -996,15 +1006,5 @@
 | Timeline image preview | Prévia de imagem do histórico | thread-detail (title) | `src/bb-0.51-07.json` |
 | Tint browser tabs to tell instances apart. | Colorir as abas do navegador para distinguir as instâncias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
 | Title | Título | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Usar como título das linhas de comandos Bash a descrição curta do Claude em vez do próprio comando. Os pedidos de aprovação continuam mostrando o comando. Vale a partir da próxima mensagem de cada conversa; as linhas existentes mantêm os títulos. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Titles use the start of the prompt. | Os títulos usam o início do prompt. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
-| To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para mudar qual máquina roda o servidor, abra o menu ⋯ de outra máquina abaixo e escolha | SettingsView (text) | `src/bb-0.51-07.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Para pegar um item arrastável, pressione a barra de espaço. Enquanto arrasta, use as setas para mover o item. Pressione espaço de novo para soltar o item na nova posição, ou pressione Esc para cancelar. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
-| To-do list | Lista de tarefas | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Today | Hoje | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | A fazer | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
-| Toggle diff | Alternar diff | plugin git (title) | `src/bb-0.51-10.json` |
-| Toggle focused chat pane size | Alternar tamanho do painel de chat em foco | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -105,5 +105,9 @@
   { "en": "Uploading {name}", "zh-TW": "正在上傳 {name}" },
   { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "zh-TW": "bb 會把它加在為工作樹建立的每個分支名稱前面，例如 {name}。留空則不加前綴。" },
   { "en": "{label} · paired {label2}", "zh-TW": "{label} · {label2}配對" },
-  { "en": "last seen {label}", "zh-TW": "上次上線：{label}" }
+  { "en": "last seen {label}", "zh-TW": "上次上線：{label}" },
+  { "en": "Open {name}", "zh-TW": "開啟對話「{name}」", "sidebarRow": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "zh-TW": "開啟對話「{name}」（有未送出的草稿）", "sidebarRow": "thread" },
+  { "en": "New thread in {name}", "zh-TW": "在「{name}」區段中建立新對話", "sidebarRow": "group" },
+  { "en": "{name} actions", "zh-TW": "「{name}」區段操作", "sidebarRow": "group" }
 ]

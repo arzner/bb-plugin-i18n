@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize navigation | 自訂導覽 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
+| Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 下一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 上一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | 下一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -593,6 +595,7 @@
 | Forwarded to other machines using | 以下列名稱轉送給其他機器： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Found files | 已找到檔案 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Found on | 發現於 | plugin mcp-gateway (aria-label, text) | `src/bb-0.52-01.json` |
+| Free space | 可用空間 |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | 更新穎的模型，跨提供者提問 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
 | From a terminal: | 在終端機中： | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading reasoning levels | 正在載入推理強度 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | 正在載入登錄庫技能 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading servers | 正在載入伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
-| Loading settings navigation | 正在載入設定導覽 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar customization | 正在載入側邊欄自訂 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar navigation | 正在載入側邊欄導覽 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

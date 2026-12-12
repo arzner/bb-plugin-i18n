@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -285,6 +286,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Assignee": "負責人",
   "Assignees": "負責人",
   "Assistant": "助理",
+  "Assistant messages": "助理訊息",
   "Attach HEAD to a branch in this checkout to create or switch branches here.": "將此工作副本中的 HEAD 關聯到某個分支，即可在此建立或切換分支。",
   "Attach file": "附加檔案",
   "Attach files": "附加檔案",
@@ -310,6 +312,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Auto allows one thread per available processor.": "「自動」為每個可用處理器允許一個對話。",
   "Auto-merge": "自動合併",
   "Auto-merge on": "自動合併已開啟",
+  "Autocompact buffer": "自動壓縮緩衝區",
   "Automatic": "自動",
   "Automatic GH_TOKEN": "自動 GH_TOKEN",
   "Automatic GH_TOKEN value": "自動 GH_TOKEN 的值",
@@ -1535,6 +1538,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Forwarded to other machines using": "以下列名稱轉送給其他機器：",
   "Found files": "已找到檔案",
   "Found on": "發現於",
+  "Free space": "可用空間",
   "Fresher models, cross-provider questions": "更新穎的模型，跨提供者提問",
   "From a terminal:": "在終端機中：",
   "Full": "完整",
@@ -1979,6 +1983,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP 伺服器",
   "MCP server · tool call approval": "MCP 伺服器 · 工具呼叫核准",
   "MCP server, bb CLI install, and Settings search": "MCP 伺服器、bb CLI 安裝和設定搜尋",
+  "MCP tools": "MCP 工具",
   "MERGED": "已合併",
   "Machine": "機器",
   "Machine cleanup failed": "機器清理失敗",
@@ -2014,6 +2019,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。",
   "Managed in": "管理於",
   "Manual": "手動",
+  "Manual compact buffer": "手動壓縮緩衝區",
   "Manual install": "手動安裝",
   "Mark a file Viewed at a revision returned by files.": "依 files 傳回的修訂版本將檔案標記為「已檢視」。",
   "Mark read": "標記為已讀",
@@ -2049,6 +2055,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Memory & Context": "記憶與上下文",
   "Memory (MiB)": "記憶體（MiB）",
   "Memory details": "記憶詳細資訊",
+  "Memory files": "記憶檔案",
   "Memory importance": "記憶重要性",
   "Memory kind": "記憶類型",
   "Memory summary": "記憶摘要",
@@ -2070,6 +2077,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message metadata": "訊息中繼資料",
   "Message not found": "找不到訊息",
   "Messaged agent": "已向代理程式傳送訊息",
+  "Messages": "訊息",
   "Messages above send together": "以上訊息將一起傳送",
   "Messaging agent": "正在向代理程式傳送訊息",
   "Meta device authorization expired. Please restart login.": "Meta 裝置授權已過期。請重新登入。",
@@ -2836,6 +2844,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "正在錄音",
   "Recording too short (minimum 1 second)": "錄音太短（至少 1 秒）",
   "Red": "紅色",
+  "Redirected context": "重新導向的上下文",
   "Redo": "重做",
   "Refresh": "重新整理",
   "Refresh GitHub data": "重新整理 GitHub 資料",
@@ -3584,6 +3593,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "System Message": "系統訊息",
   "System default": "跟隨系統",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "此處無法使用系統通知。請透過 HTTPS 或 localhost 使用受支援的瀏覽器。",
+  "System prompt": "系統提示詞",
+  "System tools": "系統工具",
   "Tags": "標籤",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve 已設定，但該位址尚未回應",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve 已設定，但該位址指向另一個 bb 伺服器",
@@ -3911,7 +3922,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "來自此網路的登入嘗試過多。請等待一分鐘後重試。",
   "Too many wrong codes. Wait a few minutes, then try again.": "配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。",
   "Tool arguments": "工具引數",
+  "Tool calls": "工具呼叫",
   "Tool name, such as linear__create_issue": "工具名稱，例如 linear__create_issue",
+  "Tool results": "工具結果",
   "Tool:": "工具：",
   "Tools": "工具",
   "Top level": "頂層",
@@ -3969,6 +3982,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "正在取消封存…",
   "Unassign me": "取消指派給我",
   "Unassigned": "未指派",
+  "Unattributed": "未歸類",
   "Unavailable": "無法使用",
   "Unavailable for this version of BB.": "不適用於此版本的 BB。",
   "Unavailable plugin": "無法使用的外掛",
@@ -4095,6 +4109,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "User": "使用者",
   "User answer requested": "已請求使用者回答",
   "User commands": "使用者命令",
+  "User messages": "使用者訊息",
   "Utilities": "實用工具",
   "Value": "值",
   "Value copied": "值已複製",
@@ -4460,6 +4475,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb 會把它加在為工作樹建立的每個分支名稱前面，例如 {name}。留空則不加前綴。" },
   { en: "{label} · paired {label2}", text: "{label} · {label2}配對" },
   { en: "last seen {label}", text: "上次上線：{label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "開啟對話「{name}」", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "開啟對話「{name}」（有未送出的草稿）", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "在「{name}」區段中建立新對話", sidebarRow: "group" },
+  { en: "{name} actions", text: "「{name}」區段操作", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [

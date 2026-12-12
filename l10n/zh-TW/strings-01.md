@@ -288,6 +288,7 @@
 | Assignee | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 助理 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Assistant messages | 助理訊息 |  | `src/claude-code-context.json` |
 | Attach file | 附加檔案 | plugin tasks (aria-label, title) | `src/bb-0.51-08.json` |
 | Attach files | 附加檔案 | plugin composer, plugin plugin-api-docs, plugin tasks (aria-label, text, title) | `src/bb-0.51-08.json` |
 | Attach HEAD to a branch in this checkout to create or switch branches here. | 將此工作副本中的 HEAD 關聯到某個分支，即可在此建立或切換分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
@@ -313,6 +314,7 @@
 | Auto allows one thread per available processor. | 「自動」為每個可用處理器允許一個對話。 | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | 自動合併 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | 自動合併已開啟 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Autocompact buffer | 自動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN | 自動 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 自動 GH\_TOKEN 的值 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
@@ -1004,7 +1006,5 @@
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。 | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | 自訂頁尾 | index (text) | `src/bb-0.51-02.json` |
 | Customize list | 自訂清單 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
-| Customize navigation | 自訂導覽 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
-| Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

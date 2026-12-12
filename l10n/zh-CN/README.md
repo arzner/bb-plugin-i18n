@@ -45,12 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6009 |
+| translated | 6017 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
+| sidebar hints with the row's name | 4 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
 
@@ -62,11 +63,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Commit and squash merge |
 | [2](strings-02.md) | Commit changes | File actions |
-| [3](strings-03.md) | File attachment | New automation options |
-| [4](strings-04.md) | New bb skill | Rebase |
-| [5](strings-05.md) | Rebase and merge | Stop and transcribe recording |
-| [6](strings-06.md) | Stop annotating | Your browser blocked access to bb on thi… |
-| [7](strings-07.md) | Your browser blocked copying. The code i… | 🧠 Extended |
+| [3](strings-03.md) | File attachment | new |
+| [4](strings-04.md) | New annotation | Ready to connect devices. |
+| [5](strings-05.md) | Ready to merge | Stop all and move |
+| [6](strings-06.md) | Stop and add text | You marked it fixed |
+| [7](strings-07.md) | You said it isn't an issue | 🧠 Extended |
 
 ## Templates
 
@@ -185,6 +186,21 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
 | {label} · paired {label2} | {label} · {label2}配对 |
 | last seen {label} | 上次在线：{label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/zh-CN/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | 打开对话“`{name}`” |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 打开对话“`{name}`”（有未提交的草稿） |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | 在“`{name}`”分区中新建对话 |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | “`{name}`”分区操作 |
 
 ## Sentences translated as one unit
 

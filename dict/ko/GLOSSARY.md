@@ -382,6 +382,13 @@ format is described in the README ("Templates with numbers and names").
 7. **A name in a sidebar hint**: a name of the user's data goes in “”:
    “{name}” 섹션 접기, “{name}” 스레드 접기; bb's own groups, menu names, go in ‘’ as
    the sidebar shows them: ‘스레드’ 섹션 접기.
+8. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 7: the link over a thread's row “{name}” 스레드 열기,
+   with a draft “{name}” 스레드 열기(제출하지 않은 임시 메시지); the new-thread button and the
+   menu of a project's or a machine's group “{name}” 섹션에 새 스레드, “{name}” 섹션 작업,
+   worded like the same header's “{name}” 섹션 접기 and like bb's own Personal
+   project. The name is never changed, so the phrase is built around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -476,3 +483,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | Korean |
+|---|---|
+| System prompt | 시스템 프롬프트 |
+| System tools | 시스템 도구 |
+| MCP tools | MCP 도구 |
+| Memory files | 메모리 파일 |
+| Custom agents | 사용자 지정 에이전트 |
+| Skills | 스킬 |
+| Messages | 메시지 |
+| Free space | 여유 공간 |
+| Autocompact buffer | 자동 압축 버퍼 |
+| Manual compact buffer | 수동 압축 버퍼 |
+| Tool results (under Messages, bb's own) | 도구 결과 |
+| Tool calls (under Messages, bb's own) | 도구 호출 |
+| Assistant messages (under Messages, bb's own) | 어시스턴트 메시지 |
+| User messages (under Messages, bb's own) | 사용자 메시지 |
+| Attachments (under Messages, bb's own) | 첨부 파일 |
+| Redirected context (under Messages, bb's own) | 리디렉션된 컨텍스트 |
+| Unattributed (under Messages, bb's own) | 분류되지 않음 |
