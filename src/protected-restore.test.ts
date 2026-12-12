@@ -1,0 +1,280 @@
+// @vitest-environment jsdom
+/**
+ * A label the plugin translated that bb moves into a protected area
+ * (`data-bb-i18n-skip`, a message, code, an editor, …) gets its English
+ * back, its hints too where hints are protected, and is translated again
+ * when it moves out (#107). Inside the prompt editor no attribute is ever
+ * written. For every language of the registry.
+ */
+import { afterEach, describe, expect, it } from "vitest";
+
+import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
+import { TRANSLATABLE_ATTRIBUTES, translateValue } from "./translate.js";
+import { Translator } from "./translator.js";
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
+
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Two plain labels `locale`'s dictionary translates, without context entries. */
+function plainLabels(locale: DictionaryLocale): [string, string] {
+  const context = contextFor(locale);
+  const keys = Object.keys(DICTIONARIES[locale]).filter(
+    (key) =>
+      /^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) &&
+      context?.has(key) !== true &&
+      translateValue(dictionaryFor(locale), key, patternsFor(locale)) !== null,
+  );
+  if (keys.length < 2) throw new Error(`no plain labels in ${locale}`);
+  return [keys[0]!, keys[1]!];
+}
+
+/** The text and the hints of an element, to compare two of them. */
+const shown = (element: Element) => ({
+  text: element.textContent,
+  ...Object.fromEntries(TRANSLATABLE_ATTRIBUTES.map((name) => [name, element.getAttribute(name)])),
+});
+
+/** Every protected area: text stays English in each, hints in most. */
+const AREAS: readonly [string, string][] = [
+  ["data-bb-i18n-skip", `<div data-bb-i18n-skip=""></div>`],
+  ["data-bb-ru-skip", `<div data-bb-ru-skip=""></div>`],
+  ["a message body (bb 0.39)", `<div data-markdown-preview=""></div>`],
+  ["a message column", `<div data-message-column=""></div>`],
+  ["a diff", `<div data-timeline-file-diff=""></div>`],
+  ["a queued message", `<div data-queued-message-row=""></div>`],
+  ["a mention", `<span data-prompt-mention=""></span>`],
+  ["pre", `<pre></pre>`],
+  ["code", `<code></code>`],
+  ["kbd", `<kbd></kbd>`],
+  ["samp", `<samp></samp>`],
+  ["an editable area", `<div contenteditable="true"></div>`],
+  ["a CodeMirror editor", `<div class="cm-editor"></div>`],
+  ["a Monaco editor", `<div class="monaco-editor"></div>`],
+];
+
+describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) => {
+  const [label, other] = plainLabels(locale);
+  const translated = (english: string) => translateValue(dictionaryFor(locale), english, patternsFor(locale));
+  const l = escape(label);
+
+  function start(markup: string) {
+    document.body.innerHTML = markup;
+    translator = new Translator({
+      dictionary: dictionaryFor(locale),
+      templates: patternsFor(locale),
+      context: contextFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    return translator;
+  }
+  const byId = (id: string) => document.getElementById(id)!;
+
+  /** Lets the observer see the changes, then processes them. */
+  async function settle(): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    translator!.flush();
+  }
+
+  it("gets its English back in data-bb-i18n-skip and is translated again when it moves out", async () => {
+    start(
+      `<div id="skip" data-bb-i18n-skip=""></div>` +
+        `<p id="home"><span id="moving" title="${l}" aria-label="${l}">${l}</span></p>` +
+        `<span id="other">${escape(other)}</span>`,
+    );
+    const moving = byId("moving");
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label), "aria-label": translated(label) });
+
+    byId("skip").append(moving);
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: label, title: label, "aria-label": label });
+
+    byId("home").append(moving);
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label), "aria-label": translated(label) });
+    // Nothing else changed on the way.
+    expect(byId("other").textContent).toBe(translated(other));
+  });
+
+  it.each(AREAS)("ends up in %s as bb's own label there would", async (_area, area) => {
+    const host = `<div id="host">${area}</div>`;
+    start(`${host}<p id="home"><span id="moving" title="${l}" aria-label="${l}">${l}</span></p>`);
+    const into = byId("host").firstElementChild!;
+    const moving = byId("moving");
+    expect(moving.textContent).toBe(translated(label));
+
+    into.append(moving);
+    // bb renders a label of its own in the same place.
+    const fresh = document.createElement("span");
+    fresh.title = label;
+    fresh.setAttribute("aria-label", label);
+    fresh.textContent = label;
+    into.append(fresh);
+    await settle();
+    expect(moving.textContent).toBe(label);
+    expect(shown(moving)).toEqual(shown(fresh));
+
+    byId("home").append(moving);
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+  });
+
+  it("gets its English back when bb moves the text node alone", async () => {
+    start(`<code id="code"></code><button id="button">${l}</button>`);
+    const text = byId("button").firstChild as Text;
+    expect(text.data).toBe(translated(label));
+    byId("code").append(text);
+    await settle();
+    expect(text.data).toBe(label);
+  });
+
+  it("gets its English back when the protected area around it comes with a new element", async () => {
+    start(`<main id="main"></main><button id="button" title="${l}">${l}</button>`);
+    const button = byId("button");
+    expect(button.textContent).toBe(translated(label));
+    // Built off the page, then added in one piece.
+    const row = document.createElement("section");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    row.append(message);
+    message.append(button);
+    byId("main").append(row);
+    await settle();
+    expect(shown(button)).toMatchObject({ text: label, title: label });
+  });
+
+  it("gets its English back in an area marked afterwards once that area moves", async () => {
+    start(`<div id="area"><span id="text" title="${l}">${l}</span></div><main id="main"></main>`);
+    const area = byId("area");
+    // The marker alone is not seen: attribute changes are not observed.
+    area.setAttribute("data-bb-i18n-skip", "");
+    await settle();
+    expect(byId("text").textContent).toBe(translated(label));
+
+    byId("main").append(area);
+    await settle();
+    expect(shown(byId("text"))).toMatchObject({ text: label, title: label });
+  });
+
+  it("puts a hint back on an element without text", async () => {
+    start(`<div id="skip" data-bb-i18n-skip=""></div><p id="home"><button id="button" aria-label="${l}"></button></p>`);
+    const button = byId("button");
+    expect(button.getAttribute("aria-label")).toBe(translated(label));
+    byId("skip").append(button);
+    await settle();
+    expect(button.getAttribute("aria-label")).toBe(label);
+    byId("home").append(button);
+    await settle();
+    expect(button.getAttribute("aria-label")).toBe(translated(label));
+  });
+
+  it("forgets a label bb rewrote, so that its old translation typed later stays", async () => {
+    start(`<div id="message" data-message-column=""></div><p><span id="moving">${l}</span></p>`);
+    const text = byId("moving").firstChild as Text;
+    expect(text.data).toBe(translated(label));
+    // bb writes another label into the node, then moves it into a message.
+    text.data = "Unknown label 42";
+    byId("message").append(byId("moving"));
+    await settle();
+    expect(text.data).toBe("Unknown label 42");
+    // The agent's answer reads like the old translation: it is the answer.
+    text.data = translated(label)!;
+    await settle();
+    expect(text.data).toBe(translated(label));
+  });
+
+  it("has nothing left to put back when translation is turned off", async () => {
+    const instance = start(
+      `<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>` +
+        `<span id="outside">${l}</span>`,
+    );
+    byId("skip").append(byId("moving"));
+    await settle();
+    expect(instance.stats()).toMatchObject({ textNodes: 1, attributes: 0 });
+    instance.stop();
+    translator = null;
+    expect(shown(byId("moving"))).toMatchObject({ text: label, title: label });
+    expect(byId("outside").textContent).toBe(label);
+  });
+
+  describe.each([
+    ["ProseMirror", `<div id="editor" class="ProseMirror" contenteditable="true"><p id="paragraph"></p></div>`],
+    ["Tiptap", `<div id="editor" class="tiptap" contenteditable="true"><p id="paragraph"></p></div>`],
+  ])("in the prompt editor (%s)", (_editor, editor) => {
+    /** The attribute changes inside the editor, after `watch()`. */
+    function attributeWrites(): { watch: () => void; count: () => number } {
+      const seen: MutationRecord[] = [];
+      const observer = new MutationObserver((records) => seen.push(...records));
+      return {
+        watch: () =>
+          observer.observe(byId("editor"), { subtree: true, attributes: true, attributeFilter: [...TRANSLATABLE_ATTRIBUTES] }),
+        count: () => {
+          seen.push(...observer.takeRecords());
+          return seen.filter((record) => record.target !== byId("editor")).length;
+        },
+      };
+    }
+
+    it("writes no attribute of a label moved inside, not even its English", async () => {
+      start(`${editor}<p id="home"><span id="moving" title="${l}" aria-label="${l}">${l}</span></p>`);
+      const moving = byId("moving");
+      expect(moving.title).toBe(translated(label));
+      const writes = attributeWrites();
+      writes.watch();
+
+      byId("paragraph").append(moving);
+      await settle();
+      expect(writes.count()).toBe(0);
+      expect(moving.title).toBe(translated(label));
+      expect(moving.getAttribute("aria-label")).toBe(translated(label));
+      // Its text is in an editable area, which keeps bb's English.
+      expect(moving.textContent).toBe(label);
+
+      // Still ours when it leaves: translated where it lands, English on turn-off.
+      byId("home").append(moving);
+      await settle();
+      expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+      translator!.stop();
+      translator = null;
+      expect(shown(moving)).toMatchObject({ text: label, title: label, "aria-label": label });
+    });
+
+    it("writes no attribute inside when translation is turned off", async () => {
+      const instance = start(`${editor}<p><span id="moving" title="${l}">${l}</span></p>`);
+      const moving = byId("moving");
+      byId("paragraph").append(moving);
+      await settle();
+      const writes = attributeWrites();
+      writes.watch();
+      instance.stop();
+      translator = null;
+      expect(writes.count()).toBe(0);
+      expect(moving.title).toBe(translated(label));
+    });
+
+    it("puts the hint back once the label leaves the editor for a protected area", async () => {
+      start(`${editor}<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+      const moving = byId("moving");
+      byId("paragraph").append(moving);
+      await settle();
+      expect(moving.title).toBe(translated(label));
+      byId("skip").append(moving);
+      await settle();
+      expect(shown(moving)).toMatchObject({ text: label, title: label });
+    });
+
+    it("still translates the editor's own hint", () => {
+      start(editor.replace('contenteditable="true"', `contenteditable="true" aria-label="${l}"`));
+      expect(byId("editor").getAttribute("aria-label")).toBe(translated(label));
+    });
+  });
+});

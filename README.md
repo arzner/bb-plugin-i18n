@@ -167,17 +167,25 @@ titled "Question" is a title, not the "Question" label.
 
 `translate="no"` follows the HTML standard: the nearest `translate` attribute
 decides (`no` turns translation off, `yes` or an empty value turns it on, any
-other value is ignored, in any letter case), for text and hints alike. A
-label the plugin has translated gets its English back when bb moves it under
-`translate="no"`. The
+other value is ignored, in any letter case), for text and hints alike. The
 names of [third-party plugins](#third-party-plugin-names) stay English too,
 where bb shows them as plugin names.
+
+A label the plugin has already translated gets its English back when bb
+moves it into any of these areas, and is translated again when it moves
+out. Its hints get their English back too, except where hints are
+interface labels (input fields, editable areas, `kbd`, `samp`, queued
+messages: see below) and inside the prompt editor, where the plugin writes
+no attribute at all. What counts is a node that bb adds or moves; a marker
+put on an element already on the page is not seen (see
+[Known limitations](#known-limitations)).
 
 Hints (`placeholder`, `aria-label`, `title`, `data-placeholder`) are translated
 on input fields too: they are interface labels, not data. The value of a field
 is never touched. The one exception is the inside of the prompt editor
 (`.ProseMirror *`, `.tiptap *`): Tiptap re-renders any attribute change, which
-would start an endless mutation loop, so the plugin never writes there.
+would start an endless mutation loop, so the plugin never writes there, not
+even to put back the English of a hint it translated elsewhere.
 
 The grey placeholder of the prompt editor ("Ask anything.") is translated
 without touching the editor. bb draws it with CSS
@@ -1249,12 +1257,20 @@ section.
   catalog entry also has the third-party entry's id, unless it is bundled
   with bb (`builtin:…`). These three places are read as bb 0.52 builds
   them.
-- A `translate` or `data-bb-i18n-skip` attribute that bb adds to or removes
-  from an element after rendering it does not translate or restore that
-  element again; the attribute decides when the text is rendered or moved.
-  A translated label moved into a `data-bb-i18n-skip` area keeps its
-  translation (#107); under `translate="no"` or into a
-  [name you gave](#names-you-gave) it gets its English back.
+- A `translate` or `data-bb-i18n-skip` attribute, or another marker of a
+  [protected area](#what-is-never-translated), that bb or another plugin
+  adds to or removes from an element after rendering it does not translate
+  or restore that element again: attribute changes are not observed, so
+  the marker decides when the text is rendered or moved. A label of ours
+  in an area marked afterwards keeps its translation until bb renders it
+  again, or moves it, the area or an element around the area; then it gets
+  its English back, like a label moved into a protected area, under
+  `translate="no"` or into a [name you gave](#names-you-gave).
+- A hint of ours that lands inside the prompt editor keeps its translation
+  there: the plugin writes no attribute inside the editor. Once bb moves it
+  out, it is put back or translated like any label of ours; if translation
+  was turned off or the language changed in the meantime, it keeps the old
+  translation.
 - A [name you gave](#names-you-gave) is kept only where bb marks it. bb 0.51
   shows names without a marker of their own in these places, where a name
   that equals a key is still translated: the project in the composer's

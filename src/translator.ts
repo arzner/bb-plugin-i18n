@@ -31,6 +31,7 @@ import {
 } from "./plugin-names.js";
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
+  EDITOR_INSIDE_SELECTOR,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
@@ -394,7 +395,8 @@ export class Translator {
       this.titleTranslator.start();
     }
     try {
-      this.translateSubtree(this.root);
+      // Nothing on the page is ours yet: the protected areas need no look.
+      this.translateSubtree(this.root, false);
     } finally {
       this.childTextCache.clear();
     }
@@ -452,7 +454,7 @@ export class Translator {
       for (const row of stale) this.dissolveRow(row, null);
       for (const node of queued) {
         if (!node.isConnected) continue;
-        this.translateSubtree(node);
+        this.translateSubtree(node, true);
       }
     } finally {
       this.childTextCache.clear();
@@ -484,7 +486,15 @@ export class Translator {
     this.flushHandle = null;
   }
 
-  private translateSubtree(node: Node): void {
+  /**
+   * Translates `node` and what it holds, and gives a label of ours found in
+   * a place that keeps bb's English its English back: under
+   * `translate="no"`, in a name a person gave, in a protected area.
+   * `protectedAreas`: whether the protected areas inside `node` are looked
+   * through for labels of ours, which only a move can bring there; the
+   * first pass, before anything is ours, skips them.
+   */
+  private translateSubtree(node: Node, protectedAreas: boolean): void {
     if (node.nodeType === Node.TEXT_NODE) {
       this.translateTextNode(node as Text);
       return;
@@ -493,8 +503,12 @@ export class Translator {
 
     const element = node as Element;
     // A weak boundary: inside an input there are still hints to translate,
-    // and its content is cut off by the check on every text node.
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    // and its content is cut off by the check on every text node. A label
+    // of ours that bb moved in here gets its English back.
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+      this.restoreWithin(element);
+      return;
+    }
     // translate="no" may hold a translate="yes" further in; only a subtree
     // without one is skipped whole, the rest is decided node by node. A
     // name a person gave is skipped whole.
@@ -512,7 +526,10 @@ export class Translator {
         acceptNode: (candidate: Node) => {
           if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
           const candidateElement = candidate as Element;
-          if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) return NodeFilter.FILTER_REJECT;
+          if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) {
+            if (protectedAreas) this.restoreWithin(candidateElement);
+            return NodeFilter.FILTER_REJECT;
+          }
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
             candidateElement.matches(USER_CONTENT_SELECTOR)
@@ -543,9 +560,13 @@ export class Translator {
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
     if (english === undefined || node.parentElement === null) return;
-    // A label of ours moved under translate="no", or into a name a person
-    // gave, gets its English back.
-    if (keptAsWritten(node.parentElement)) {
+    // What the plugin wrote or holds in a row; nothing else can need its
+    // English back.
+    const tracked = this.originalText.has(node) || this.rowOf.has(node);
+    // A label of ours moved under translate="no", into a name a person
+    // gave or into a protected area (a message, code, data-bb-i18n-skip)
+    // gets its English back.
+    if (keptAsWritten(node.parentElement) || (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null)) {
       // A fixed piece (a thread's title in a row) may change and the row
       // holds; a piece the row wrote takes it apart.
       if (!this.holdsRow(node)) this.breakRow(node);
@@ -566,7 +587,8 @@ export class Translator {
       if (this.writtenText.get(node) === node.data) return;
     }
     if (ours && !this.dependsOnPlace(english)) return;
-    if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    // A node the plugin tracks was found outside a protected area above.
+    if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -600,8 +622,9 @@ export class Translator {
   }
 
   private translateAttributes(element: Element): void {
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
-    if (keptAsWritten(element)) {
+    // Hints of ours in a protected area, under translate="no" or on a name
+    // a person gave get their English back (never in the prompt editor).
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
@@ -1205,6 +1228,7 @@ export class Translator {
     this.rowOf = new WeakMap();
     this.rowsIn = new WeakMap();
     this.staleRows = new Set();
+    // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
   }
@@ -1222,10 +1246,16 @@ export class Translator {
     this.touchedText.delete(node);
   }
 
-  /** The same for the hints of `element`: only values still ours go back. */
+  /**
+   * The same for the hints of `element`: only values still ours go back.
+   * Inside the prompt editor nothing is written (`EDITOR_INSIDE_SELECTOR`):
+   * the hints stay as they are, and ours, so that they go back once they
+   * leave it for a protected area.
+   */
   private restoreAttributes(element: Element): void {
     const originals = this.originalAttributes.get(element);
     if (originals === undefined) return;
+    if (element.matches(EDITOR_INSIDE_SELECTOR)) return;
     const written = this.writtenAttributes.get(element);
     for (const [attribute, original] of originals) {
       if (element.getAttribute(attribute) !== written?.get(attribute)) continue;

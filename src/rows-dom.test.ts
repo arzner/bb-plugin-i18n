@@ -238,6 +238,21 @@ describe("what a row never touches", () => {
     expect(row.textContent).toBe("Waiting for approval to run ls");
   });
 
+  it("a row bb moves into a protected area gets its English back, and is a row again outside (#107)", async () => {
+    const skip = document.createElement("div");
+    skip.setAttribute("data-bb-i18n-skip", "");
+    root.append(skip);
+    const row = timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    expect(texts(row)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "ls"]);
+    skip.append(row);
+    await settle(tr);
+    expect(texts(row)).toEqual(["Waiting for approval", " ", "to run", " ", "ls"]);
+    root.append(row);
+    await settle(tr);
+    expect(texts(row)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "ls"]);
+  });
+
   it("a plugin name where bb shows the plugin", () => {
     const link = document.createElement("a");
     link.href = "/plugins/listed";

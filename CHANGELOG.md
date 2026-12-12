@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.13 (bb 0.52.0)
+
+- A label the plugin has translated gets its English back when bb moves it
+  into a protected area (`data-bb-i18n-skip`, `data-bb-ru-skip`, a message
+  body, a diff, `pre`, `code`, an editor, …), and is translated again when
+  it moves out (#107), as under `translate="no"` since 0.11.1. Its hints
+  get their English back where hints are protected; inside the prompt
+  editor (`.ProseMirror`, `.tiptap`) the plugin writes no attribute, not
+  even the English, and not when translation is turned off either. A
+  translated row taken into such an area is taken apart.
+- What triggers it is a node bb adds or moves: the label itself, an
+  element around it, or an element around the area. A marker put on an
+  element already on the page is still not seen (attribute changes are not
+  observed); README "Known limitations" says what that leaves.
+
 ## 0.12.12 (bb 0.52.0)
 
 - Settings → General → Git: the hint under "New branch prefix" ("bb puts
