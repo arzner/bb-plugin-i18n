@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6008 |
+| translated | 6009 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 98 |
-| sentences translated as one unit | 38 |
+| templates | 104 |
+| sentences translated as one unit | 39 |
 | window titles | 37 |
 
 ## Strings
@@ -64,9 +64,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Commit changes | File actions |
 | [3](strings-03.md) | File attachment | New automation options |
 | [4](strings-04.md) | New bb skill | Rebase |
-| [5](strings-05.md) | Rebase and merge | Stop annotating |
-| [6](strings-06.md) | Stop editing queued message | Your browser blocked copying. The code i… |
-| [7](strings-07.md) | Your browser blocked copying. The URL is… | 🧠 Extended |
+| [5](strings-05.md) | Rebase and merge | Stop and transcribe recording |
+| [6](strings-06.md) | Stop annotating | Your browser blocked access to bb on thi… |
+| [7](strings-07.md) | Your browser blocked copying. The code i… | 🧠 Extended |
 
 ## Templates
 
@@ -126,6 +126,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Tool: `{name}` | 工具：`{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 权限：读取 `{n}` 个路径 |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 权限：写入 `{n}` 个路径 |
+| Item: `{name}` | 条目：`{name}` |
+| Command: `{name}` | 命令：`{name}` |
+| Action: `{name}` | 操作：`{name}` |
+| Write root: `{name}` | 写入根目录：`{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | 会话授权：读取 `{n}` 个路径 |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | 会话授权：写入 `{n}` 个路径 |
 | Today, `{n}`:`{n2}` | 今天 `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | 今天 `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | 今天 `{n}`:`{n2}` PM |
@@ -225,6 +231,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | 正在查找 │ 匹配“`{name}`”的文件 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已选择 `{n}` 个对话 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | 打开 │ \[…\] │ 并丢弃未保存的更改？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

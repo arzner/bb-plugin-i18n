@@ -36,6 +36,10 @@
     "zh-CN": "权限：网络访问"
   },
   {
+    "en": "Session grant: Network access",
+    "zh-CN": "会话授权：网络访问"
+  },
+  {
     "en": "Collapse Threads section",
     "zh-CN": "收起“对话”分区"
   },

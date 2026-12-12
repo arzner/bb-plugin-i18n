@@ -40,6 +40,10 @@
     "zh-TW": "權限：網路存取"
   },
   {
+    "en": "Session grant: Network access",
+    "zh-TW": "工作階段授權：網路存取"
+  },
+  {
     "en": "Explored",
     "zh-TW": "已探索"
   },

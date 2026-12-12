@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4335 |
+| translated | 4336 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 98 |
+| templates | 104 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 38 |
+| sentences translated as one unit | 39 |
 | window titles | 37 |
 
 ## Strings
@@ -69,8 +69,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cycle model backward |
 | [2](strings-02.md) | Cycle model forward | Loading skill |
 | [3](strings-03.md) | Loading skills | Rendering diagram... |
-| [4](strings-04.md) | Rendering PDF… | Toggle panel |
-| [5](strings-05.md) | Toggle panel full screen | → rendering first cut |
+| [4](strings-04.md) | Rendering PDF… | Toggle model picker |
+| [5](strings-05.md) | Toggle panel | → rendering first cut |
 
 ## Templates
 
@@ -134,6 +134,12 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Tool: `{name}` | 工具：`{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 權限：讀取 `{n}` 個路徑 |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 權限：寫入 `{n}` 個路徑 |
+| Item: `{name}` | 項目：`{name}` |
+| Command: `{name}` | 命令：`{name}` |
+| Action: `{name}` | 操作：`{name}` |
+| Write root: `{name}` | 寫入根目錄：`{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | 工作階段授權：讀取 `{n}` 個路徑 |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | 工作階段授權：寫入 `{n}` 個路徑 |
 | Today, `{n}`:`{n2}` | 今天 `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | 今天 `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | 今天 `{n}`:`{n2}` PM |
@@ -241,6 +247,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | 正在尋找 │ 符合「`{name}`」的檔案 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已選取 `{n}` 個對話 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | 開啟 │ \[…\] │ 並捨棄未儲存的變更？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

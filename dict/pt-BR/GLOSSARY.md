@@ -453,3 +453,27 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     that is worth it.
 14. Variant: Brazilian Portuguese only (see "Variant"); the browser tags a
     European or African Portuguese browser sends stay English.
+
+## Approval card and editor prompt (#135, #136)
+
+| English | Brazilian Portuguese |
+|---|---|
+| Item: {name} (approval card: the provider's item id) | Item: {name} (the same as English: no entry) |
+| Command: {name} (approval card) | Comando: {name} |
+| Action: {name} (approval card: what a command does) | Ação: {name} |
+| Write root: {name} (approval card: the folder the agent may write under) | Raiz de gravação: {name} |
+| Session grant: … (approval card: what "Allow for session" grants) | Permissão da sessão: …; «gravar / ler {n} caminho / caminhos», «acesso à rede» |
+| Open {file} and discard your unsaved changes? (Monaco editor, `rows.json`; {file} is a fixed slot) | Abrir {file} e descartar suas alterações não salvas? |
+
+1. **The values stay as bb shows them:** item ids, commands, actions, paths
+   and the file name are data and are never translated; only the label
+   before them is. A grant that lists several permissions ("Session grant:
+   Read 1 path, Write 2 paths") stays English as a whole: a template has one
+   plural slot (as for the exploration headers, #122).
+2. **The provider's reason stays English.** When the agent's provider gives a
+   reason for an approval ("Path is outside allowed working directories"),
+   bb shows it as the card's title. Claude Code writes it at run time; it is
+   not one of bb's strings, changes with Claude Code releases and can be
+   the user's own wording (the reason a hook gives). Like any
+   other agent or provider output, it is not translated. bb's own titles
+   when there is no reason ("Do you want to make these changes?") are.

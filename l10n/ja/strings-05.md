@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop annotating | 注釈を終了 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | Stop editing queued message | キュー内のメッセージの編集をやめる | QueuedMessagesList (cancelLabel) | `src/bb-0.51-05.json` |
 | Stop editing sent message | 送信済みメッセージの編集をやめる | thread-detail (cancelLabel) | `src/bb-0.51-05.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | インストールしたすべてのプラグインを、有効化の設定を保ったまま停止します。bb に同梱のプラグインは実行を続けます。 | app-command-metadata (text) | `src/bb-0.51-05.json` |

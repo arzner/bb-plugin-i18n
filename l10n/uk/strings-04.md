@@ -374,6 +374,7 @@
 | Service | Служба | ToolsView (text) | `src/bb-0.51-06.json` |
 | Session cost | Вартість сеансу | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Дозвіл на сеанс | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | Дозвіл на сеанс: доступ до мережі |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Вкажи підкаталог, якщо репозиторій зберігає marketplace.json не в корені. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Задати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Задати, скільки готових робочих дерев тримає проєкт | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel | Показати/приховати панель | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

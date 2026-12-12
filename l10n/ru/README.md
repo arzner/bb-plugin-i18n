@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6076 |
+| translated | 6077 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 96 |
+| templates | 102 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 38 |
+| sentences translated as one unit | 39 |
 | window titles | 37 |
 
 ## Strings
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin thread. |
 | [3](strings-03.md) | Failed to pin threads. | Mermaid diagram |
 | [4](strings-04.md) | MesloLGS NF | Projects |
-| [5](strings-05.md) | Projects group tasks under a shared key… | Show shortcut badges after holding Comma… |
-| [6](strings-06.md) | Show source | Use your own domain or an address on a s… |
-| [7](strings-07.md) | Use your own OAuth app in Settings | 🧠 Extended |
+| [5](strings-05.md) | Projects group tasks under a shared key… | Show short summaries for commands that r… |
+| [6](strings-06.md) | Show shortcut badges after holding Comma… | Use uppercase letters, numbers, and unde… |
+| [7](strings-07.md) | Use your own domain or an address on a s… | 🧠 Extended |
 
 ## Templates
 
@@ -134,6 +134,12 @@ examples of the numbers it is used for.
 | Tool: `{name}` | Инструмент: `{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1, 21, 31:** Разрешение: чтение `{n}` пути<br>**2, 3, 4:** Разрешение: чтение `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение: чтение `{n}` путей |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1, 21, 31:** Разрешение: запись `{n}` пути<br>**2, 3, 4:** Разрешение: запись `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение: запись `{n}` путей |
+| Item: `{name}` | Элемент: `{name}` |
+| Command: `{name}` | Команда: `{name}` |
+| Action: `{name}` | Действие: `{name}` |
+| Write root: `{name}` | Корень записи: `{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | **1, 21, 31:** Разрешение на сессию: чтение `{n}` пути<br>**2, 3, 4:** Разрешение на сессию: чтение `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение на сессию: чтение `{n}` путей |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | **1, 21, 31:** Разрешение на сессию: запись `{n}` пути<br>**2, 3, 4:** Разрешение на сессию: запись `{n}` путей<br>**0, 5, 6, 0.5:** Разрешение на сессию: запись `{n}` путей |
 | Today, `{n}`:`{n2}` | Сегодня, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Сегодня, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Сегодня, `{n}`:`{n2}` PM |
@@ -244,6 +250,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | Ищет файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Новая │ ветка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Выбрано: `{n}` тред │ ∅<br>**2, 3, 4:** Выбрано: `{n}` треда │ ∅<br>**0, 5, 6, 0.5:** Выбрано: `{n}` тредов │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | Открыть │ \[…\] │ и отбросить несохранённые изменения? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

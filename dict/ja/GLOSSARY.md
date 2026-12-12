@@ -401,3 +401,27 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     third-party plugin may carry the same name, which stays English on its
     card, and an exact key cannot tell whose it is. Those wait for templates
     that can (#162).
+
+## Approval card and editor prompt (#135, #136)
+
+| English | Japanese |
+|---|---|
+| Item: {name} (approval card: the provider's item id) | 項目：{name} |
+| Command: {name} (approval card) | コマンド：{name} |
+| Action: {name} (approval card: what a command does) | 操作：{name} |
+| Write root: {name} (approval card: the folder the agent may write under) | 書き込みルート：{name} |
+| Session grant: … (approval card: what "Allow for session" grants) | セッション単位の許可：…；{n}件のパスへの書き込み / の読み取り、ネットワークアクセス |
+| Open {file} and discard your unsaved changes? (Monaco editor, `rows.json`; {file} is a fixed slot) | 未保存の変更を破棄して {file} を開きますか？ (the order turns: discard, then open) |
+
+1. **The values stay as bb shows them:** item ids, commands, actions, paths
+   and the file name are data and are never translated; only the label
+   before them is. A grant that lists several permissions ("Session grant:
+   Read 1 path, Write 2 paths") stays English as a whole: a template has one
+   plural slot (as for the exploration headers, #122).
+2. **The provider's reason stays English.** When the agent's provider gives a
+   reason for an approval ("Path is outside allowed working directories"),
+   bb shows it as the card's title. Claude Code writes it at run time; it is
+   not one of bb's strings, changes with Claude Code releases and can be
+   the user's own wording (the reason a hook gives). Like any
+   other agent or provider output, it is not translated. bb's own titles
+   when there is no reason ("Do you want to make these changes?") are.

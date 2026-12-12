@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel | 切換面板 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | 切換面板全螢幕 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | 切換已排入佇列的訊息 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
 | Toggle Sidebar | 切換側邊欄 | index (text) | `src/bb-0.51-07.json` |

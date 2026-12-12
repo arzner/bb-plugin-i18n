@@ -40,6 +40,10 @@
     "ko": "권한: 네트워크 액세스"
   },
   {
+    "en": "Session grant: Network access",
+    "ko": "세션 허용: 네트워크 액세스"
+  },
+  {
     "en": "Explored",
     "ko": "탐색함"
   },

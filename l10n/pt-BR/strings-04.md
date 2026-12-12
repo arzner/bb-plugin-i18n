@@ -373,6 +373,7 @@
 | Service | Serviço | ToolsView (text) | `src/bb-0.51-06.json` |
 | Session cost | Custo da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Permissão da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | Permissão da sessão: acesso à rede |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Toggle focused chat pane size | Alternar tamanho do painel de chat em foco | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Alternar seletor de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Alternar painel | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel full screen | Alternar painel em tela cheia | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

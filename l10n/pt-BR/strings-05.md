@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel full screen | Alternar painel em tela cheia | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | Alternar mensagens na fila | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
 | Toggle Sidebar | Alternar barra lateral | index (text) | `src/bb-0.51-07.json` |
 | Toggle sidebar | Alternar barra lateral | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
