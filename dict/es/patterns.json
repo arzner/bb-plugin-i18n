@@ -92,6 +92,7 @@
   { "en": "Environment: {name}", "es": "Entorno: {name}" },
   { "en": "Nothing to update on {name}.", "es": "No hay nada que actualizar en {name}." },
   { "en": "Nothing to update on all {n} machines.", "es": "No hay nada que actualizar en las {n} máquinas." },
+  { "en": "{name} thread limit", "es": "Límite de hilos en {name}" },
   { "en": "Usage machine: {name}", "es": "Máquina del uso: {name}" },
   { "en": "{name} usage for all accounts", "es": "Uso de {name} en todas las cuentas" },
   { "en": "Create a worktree from {name}", "es": "Crear un worktree desde {name}" },

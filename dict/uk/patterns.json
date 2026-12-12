@@ -86,6 +86,7 @@
   { "en": "Environment: {name}", "uk": "Середовище: {name}" },
   { "en": "Nothing to update on {name}.", "uk": "На {name} нічого оновлювати." },
   { "en": "Nothing to update on all {n} machines.", "uk": "На всіх машинах ({n}) нічого оновлювати." },
+  { "en": "{name} thread limit", "uk": "Ліміт тредів на {name}" },
   { "en": "Usage machine: {name}", "uk": "Машина для використання: {name}" },
   { "en": "{name} usage for all accounts", "uk": "Використання {name} для всіх облікових записів" },
   { "en": "Create a worktree from {name}", "uk": "Створити робоче дерево з {name}" },
