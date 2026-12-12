@@ -118,10 +118,92 @@ describe("templates with names", () => {
   });
 });
 
+describe("templates with labels", () => {
+  const BB = new Set(["Online", "Offline", "Paused"]);
+  const LABELS = compilePatterns(
+    "ru",
+    [
+      { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+      { en: "{label} · paired Yesterday", text: "{label} · сопряжена вчера" },
+    ],
+    { labels: BB },
+  );
+  const pieces: Record<string, string> = { Online: "В сети", Offline: "Не в сети", "2m ago": "2 мин назад" };
+  const translateLabel = (piece: string) => pieces[piece] ?? null;
+
+  it("translate every piece of a label value through the caller", () => {
+    expect(LABELS.match("Online · Linux · paired 2m ago", translateLabel)).toEqual({
+      template: "{label} · paired {label2}",
+      text: "В сети · Linux · сопряжена 2 мин назад",
+    });
+  });
+
+  it("keep a piece the caller does not translate, and the separator", () => {
+    expect(LABELS.match("Paused · Waiting for the host · macOS · paired Dec 3", translateLabel)?.text).toBe(
+      "Paused · Waiting for the host · macOS · сопряжена Dec 3",
+    );
+  });
+
+  it("keep label values as written without a caller", () => {
+    expect(LABELS.translate("Online · Linux · paired 2m ago")).toBe("Online · Linux · сопряжена 2m ago");
+  });
+
+  it("start on any piece without bb's strings", () => {
+    const open = compilePatterns("ru", [{ en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" }]);
+    expect(open.translate("QA · paired 2m ago")).toBe("QA · сопряжена 2m ago");
+    expect(LABELS.translate("QA · paired 2m ago")).toBeNull();
+  });
+
+  it("start only on one of bb's strings, so a name ending the same way keeps its own template", () => {
+    const withProject = compilePatterns(
+      "ru",
+      [
+        { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+        { en: "{label} · paired Yesterday", text: "{label} · сопряжена вчера" },
+        { en: "Project: {name}", text: "Проект: {name}" },
+      ],
+      { labels: BB },
+    );
+    // A piece bb knows that the language keeps in English still starts the line.
+    expect(withProject.match("Paused · QA · paired 2m ago", () => null)?.text).toBe(
+      "Paused · QA · сопряжена 2m ago",
+    );
+    expect(withProject.match("Project: QA · paired Yesterday", translateLabel)?.text).toBe(
+      "Проект: QA · paired Yesterday",
+    );
+    expect(withProject.match("QA · paired 2m ago", translateLabel)).toBeNull();
+    expect(withProject.match("Online · QA · paired 2m ago", translateLabel)?.text).toBe(
+      "В сети · QA · сопряжена 2 мин назад",
+    );
+  });
+
+  it("let a longer literal win over a label", () => {
+    expect(LABELS.match("Offline · Windows · paired Yesterday", translateLabel)?.text).toBe(
+      "Не в сети · Windows · сопряжена вчера",
+    );
+  });
+
+  it("take a server's message inside the value, up to the length of a whole label", () => {
+    const message = "Saving the filesystem before terminating compute.";
+    expect(LABELS.match(`Online · ${message} · Linux · paired 2m ago`, translateLabel)?.text).toBe(
+      `В сети · ${message} · Linux · сопряжена 2 мин назад`,
+    );
+    expect(LABELS.match(`Online · ${"x".repeat(240)} · paired 2m ago`, translateLabel)).toBeNull();
+    expect(LABELS.match(" · paired 2m ago", translateLabel)).toBeNull();
+  });
+});
+
 describe("compiling templates", () => {
   it("rejects an unknown placeholder", () => {
     expect(() => compilePatterns("ru", [{ en: "{count} files", text: "{count} файлов" }])).toThrow(
       /unknown placeholder/,
+    );
+  });
+
+  it("accepts {label} slots and rejects a translation that uses one English lacks", () => {
+    expect(compilePatterns("de", [{ en: "last seen {label}", text: "zuletzt online {label}" }]).size).toBe(1);
+    expect(() => compilePatterns("de", [{ en: "last seen {label}", text: "{label2} zuletzt" }])).toThrow(
+      /English lacks/,
     );
   });
 

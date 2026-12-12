@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 | Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
 | Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Must be at most 1. | Darf höchstens 1 sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -1005,6 +1006,5 @@
 | Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
 | Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

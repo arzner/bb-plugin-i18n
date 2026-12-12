@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 | Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Projects settings | Настройки проектов |  | `src/wave6.json` |
 | Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
@@ -1005,6 +1006,5 @@
 | Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
 | Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
 | Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

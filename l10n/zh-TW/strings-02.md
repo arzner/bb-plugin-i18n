@@ -845,6 +845,7 @@
 | July 21, 2026 | 2026 年 7 月 21 日 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 28, 2026 | 2026 年 7 月 28 日 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 9, 2026 | 2026 年 7 月 9 日 | SettingsView (date) | `src/bb-0.51-03.json` |
+| just now | 剛剛 |  | `core.json` |
 | Kanban board | 看板 | thread-detail (title) | `src/bb-0.51-03.json` |
 | Keep at least one filter selected | 請至少保留一個篩選條件 | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-03.json` |
 | Keep Awake | 保持喚醒 | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Loading settings navigation | 正在載入設定導覽 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | 正在載入側邊欄自訂 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 正在載入側邊欄導覽 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
-| Loading skill | 正在載入技能 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

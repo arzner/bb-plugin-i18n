@@ -150,5 +150,13 @@
   {
     "en": "Home",
     "es": "Inicio"
+  },
+  {
+    "en": "last seen Yesterday",
+    "es": "última conexión ayer"
+  },
+  {
+    "en": "just now",
+    "es": "hace un momento"
   }
 ]

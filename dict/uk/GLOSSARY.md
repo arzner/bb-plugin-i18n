@@ -76,6 +76,8 @@ at the end. The dictionary awaits a review by a native speaker.
 | preset | пресет | |
 | remote access | віддалений доступ | |
 | pairing / pair | сполучення / сполучити | |
+| "paired <time>", "last seen <time>" in a machine's status line | «сполучена 2 хв тому», «була в мережі 3 год тому» | машина is feminine; "Yesterday" reads «вчора» inside the line |
+| "<n> to fix" (Provider CLIs badge of a machine) | «2 потребують виправлення» | 1 потребує |
 | approve / approval | схвалити / схвалення | |
 | compact (context) | стиснути | |
 | sandbox | пісочниця | |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
 | Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
 | Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 | Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
@@ -1005,6 +1006,5 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
 | Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
-| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

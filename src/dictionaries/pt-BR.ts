@@ -4260,6 +4260,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing. Try again.": "O getbb.app rejeitou o novo pareamento. Tente de novo.",
   "grok usage printed an unexpected answer.": "O grok usage mostrou uma resposta inesperada.",
   "inline-vis code blocks": "Blocos de código inline-vis",
+  "just now": "agora mesmo",
+  "last seen Yesterday": "última conexão ontem",
   "macOS or Linux": "macOS ou Linux",
   "needs attention": "precisa de atenção",
   "needs setup": "precisa de configuração",
@@ -4403,6 +4405,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "Pôr a continuação na fila (Enter), {name} para guiar" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "Quando ativado, URLs de localhost são reescritas para usar o mesmo host ou endereço IP que você usa para abrir o BB. Por exemplo: {name} → {name2}" },
   { en: "Uploading {name}", text: "Enviando {name}" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "O bb coloca isto no início de cada branch que cria para um worktree, por exemplo {name}. Deixe vazio para não usar prefixo." },
+  { en: "{label} · paired {label2}", text: "{label} · pareada {label2}" },
+  { en: "{label} · paired Yesterday", text: "{label} · pareada ontem" },
+  { en: "last seen {label}", text: "última conexão {label}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4488,4 +4494,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Nova __BB_NODE_B__branch", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__{n} conversa __BB_NODE_B__selecionada|__BB_NODE_A__{n} conversas __BB_NODE_B__selecionadas", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__Abrir __BB_FIXED_B__ __BB_NODE_C__e descartar suas alterações não salvas?", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} __BB_NODE_B__para corrigir", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

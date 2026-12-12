@@ -136,7 +136,7 @@ export const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_
 /**
  * A label translated by a template ("12 Projekte") is not a dictionary value,
  * so every plural form of every template becomes an anchored regex, with the
- * same number and name slots as src/patterns.ts.
+ * same number, name and label slots as src/patterns.ts.
  */
 export function templateSources(patterns) {
   return patterns.flatMap(({ text }) =>
@@ -151,7 +151,10 @@ export function templateSources(patterns) {
               ? String.raw`[\d.,]+`
               : /^\{name\d*\}$/.test(part)
                 ? String.raw`\S(?:.{0,62}\S)?`
-                : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+                : // A {label} is translated, and a translation may run longer.
+                  /^\{label\d*\}$/.test(part)
+                  ? String.raw`\S(?:.*\S)?`
+                  : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
           )
           .join("") +
         "$",

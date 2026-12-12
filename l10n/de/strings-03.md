@@ -594,6 +594,7 @@
 | Large files in archived threads | Große Dateien in archivierten Threads | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Large-file cleanup started in the background. | Bereinigung großer Dateien im Hintergrund gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Last active | Zuletzt aktiv | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| last seen Yesterday | zuletzt online gestern |  | `core.json` |
 | Last update failed | Letztes Update fehlgeschlagen | SettingsView (reason) | `src/bb-0.50-20.json` |
 | Last used | Zuletzt verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Later version | Spätere Version | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1005,6 +1006,5 @@
 | Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
 | Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

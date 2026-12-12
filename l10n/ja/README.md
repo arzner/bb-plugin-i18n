@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 104 |
-| sentences translated as one unit | 41 |
+| templates | 107 |
+| sentences translated as one unit | 42 |
 | window titles | 37 |
 
 ## Strings
@@ -70,7 +70,8 @@ In alphabetical order of the English text.
 
 Labels that bb builds with a number or a name (`dict/ja/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. ja has no plural forms: a translation is a single line.
 
 | English | Translation |
@@ -179,6 +180,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Archived `{n}` thread<br>Archived `{n}` threads | `{n}`件のスレッドをアーカイブしました |
 | Plugin: `{name}` | プラグイン：`{name}` |
 | Uploading `{name}` | `{name}` をアップロードしています |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：`{name}`）。空欄にするとプレフィックスなしになります。 |
+| {label} · paired {label2} | {label} · ペアリング：{label2} |
+| last seen {label} | 最終オンライン：{label} |
 
 ## Sentences translated as one unit
 
@@ -232,6 +236,7 @@ Lines of the English column are spellings of the same sentence.
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | `{n}`件のスレッドを選択中 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 未保存の変更を破棄して │ \[…\] │ を開きますか？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}`件の修正が必要 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4286 |
+| translated | 4288 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 101 |
+| templates | 105 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 36 |
 
 ## Strings
@@ -67,16 +67,17 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading skills |
-| [3](strings-03.md) | Loading skills.sh skills | Rendering PDF… |
-| [4](strings-04.md) | Renders a custom interaction inside a th… | Toggle panel |
-| [5](strings-05.md) | Toggle panel full screen | → rendering first cut |
+| [2](strings-02.md) | Cycle model forward | Loading sidebar navigation |
+| [3](strings-03.md) | Loading skill | Renaming |
+| [4](strings-04.md) | Rendering diagram... | Toggle focused chat pane size |
+| [5](strings-05.md) | Toggle model picker | → rendering first cut |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/pt-BR/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
 (one, many, other in pt-BR), each led by
 examples of the numbers it is used for.
@@ -184,6 +185,10 @@ examples of the numbers it is used for.
 | Queue follow-up (Enter), `{name}` to steer | Pôr a continuação na fila (Enter), `{name}` para guiar |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Quando ativado, URLs de localhost são reescritas para usar o mesmo host ou endereço IP que você usa para abrir o BB. Por exemplo: `{name}` → `{name2}` |
 | Uploading `{name}` | Enviando `{name}` |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | O bb coloca isto no início de cada branch que cria para um worktree, por exemplo `{name}`. Deixe vazio para não usar prefixo. |
+| {label} · paired {label2} | {label} · pareada {label2} |
+| {label} · paired Yesterday | {label} · pareada ontem |
+| last seen {label} | última conexão {label} |
 
 ## Context-dependent translations
 
@@ -247,6 +252,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Nova │ branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **0, 1:** `{n}` conversa │ selecionada<br>**1000000, 2, 3, 4:** `{n}` conversas │ selecionadas | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Abrir │ \[…\] │ e descartar suas alterações não salvas? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}` │ para corrigir | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

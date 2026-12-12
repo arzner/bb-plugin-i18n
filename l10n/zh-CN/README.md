@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 104 |
-| sentences translated as one unit | 39 |
+| templates | 107 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -72,7 +72,8 @@ In alphabetical order of the English text.
 
 Labels that bb builds with a number or a name (`dict/zh-CN/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. zh-CN has no plural forms: a translation is a single line.
 
 | English | Translation |
@@ -181,6 +182,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
 | Uploading `{name}` | 正在上传 `{name}` |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
+| {label} · paired {label2} | {label} · {label2}配对 |
+| last seen {label} | 上次在线：{label} |
 
 ## Sentences translated as one unit
 
@@ -232,6 +236,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已选择 `{n}` 个对话 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 打开 │ \[…\] │ 并丢弃未保存的更改？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}` 项待修复 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

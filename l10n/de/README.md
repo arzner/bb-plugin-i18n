@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5943 |
+| translated | 5944 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 101 |
-| sentences translated as one unit | 39 |
+| templates | 105 |
+| sentences translated as one unit | 40 |
 | window titles | 34 |
 
 ## Strings
@@ -62,17 +62,18 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Command expired |
 | [2](strings-02.md) | Command expires in | Failed tool: |
-| [3](strings-03.md) | Failed turn | Multiple server routes and device sign-i… |
-| [4](strings-04.md) | Must be a valid URL. | Ran tool run\_command |
-| [5](strings-05.md) | Ran tool search\_web | Start a corrective turn now, or it will… |
-| [6](strings-06.md) | Start a new conversation | Workspace not found. |
-| [7](strings-07.md) | Workspace setup failed | 🧠 Extended |
+| [3](strings-03.md) | Failed turn | Multi-machine workflows and bb Connect |
+| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran tool read\_file |
+| [5](strings-05.md) | Ran tool run\_command | Start a background fetch of origin, or o… |
+| [6](strings-06.md) | Start a corrective turn now, or it will… | Workspace no longer exists. |
+| [7](strings-07.md) | Workspace not found. | 🧠 Extended |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/de/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
 (one, other in de), each led by
 examples of the numbers it is used for.
@@ -180,6 +181,10 @@ examples of the numbers it is used for.
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: `{name}` → `{name2}` |
 | Uploading `{name}` | `{name}` wird hochgeladen |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb setzt es vor jeden Branch, den es für einen Worktree erstellt, z. B. `{name}`. Lass das Feld leer, wenn du kein Präfix willst. |
+| {label} · paired {label2} | {label} · gekoppelt {label2} |
+| {label} · paired Yesterday | {label} · gekoppelt gestern |
+| last seen {label} | zuletzt online {label} |
 
 ## Sentences translated as one unit
 
@@ -231,6 +236,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Neuer │ Branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` Thread │ ausgewählt<br>**0, 2, 3:** `{n}` Threads │ ausgewählt | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Datei │ \[…\] │ öffnen und deine ungespeicherten Änderungen verwerfen? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}` │ zu beheben | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

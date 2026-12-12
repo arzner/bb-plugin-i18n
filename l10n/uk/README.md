@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4334 |
+| translated | 4336 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 102 |
+| templates | 106 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -67,16 +67,17 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading skill |
-| [3](strings-03.md) | Loading skills | Rendering diagram... |
-| [4](strings-04.md) | Rendering PDF… | Toggle model picker |
-| [5](strings-05.md) | Toggle panel | → rendering first cut |
+| [2](strings-02.md) | Cycle model forward | Loading sidebar customization |
+| [3](strings-03.md) | Loading sidebar navigation | Renamed |
+| [4](strings-04.md) | Renaming | Toggle diff |
+| [5](strings-05.md) | Toggle focused chat pane size | → rendering first cut |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/uk/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
 (one, few, many, other in uk), each led by
 examples of the numbers it is used for.
@@ -185,6 +186,10 @@ examples of the numbers it is used for.
 | Queue follow-up (Enter), `{name}` to steer | Уточнення в чергу (Enter), `{name}` — скерувати |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: `{name}` → `{name2}` |
 | Uploading `{name}` | Вивантаження `{name}` |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад `{name}`. Залиш поле порожнім, щоб обійтися без префікса. |
+| {label} · paired {label2} | {label} · сполучена {label2} |
+| {label} · paired Yesterday | {label} · сполучена вчора |
+| last seen {label} | була в мережі {label} |
 
 ## Context-dependent translations
 
@@ -248,6 +253,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Нова │ гілка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Вибрано: `{n}` тред │ ∅<br>**2, 3, 4:** Вибрано: `{n}` треди │ ∅<br>**0, 5, 6:** Вибрано: `{n}` тредів │ ∅<br>**0.5:** Вибрано: `{n}` треду │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Відкрити │ \[…\] │ і відкинути незбережені зміни? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | **1, 21, 31:** `{n}` │ потребує виправлення<br>**2, 3, 4:** `{n}` │ потребують виправлення<br>**0, 5, 6:** `{n}` │ потребують виправлення<br>**0.5:** `{n}` │ потребують виправлення | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

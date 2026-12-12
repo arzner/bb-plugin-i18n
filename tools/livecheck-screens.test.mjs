@@ -70,6 +70,13 @@ describe("templateSources", () => {
     expect(regex.test("Auf  ")).toBe(false);
   });
 
+  it("lets a label slot take a translated label of any length", () => {
+    const [regex] = regexes("{label} · gekoppelt {label2}");
+    expect(regex.test("Offline · zuletzt online vor 3 Std. · macOS · gekoppelt vor 2 Min.")).toBe(true);
+    expect(regex.test(`${"x".repeat(80)} · gekoppelt gestern`)).toBe(true);
+    expect(regex.test(" · gekoppelt gestern")).toBe(false);
+  });
+
   it("escapes the text around the slots", () => {
     const [regex] = regexes("{n2} (von {n}) Dateien?");
     expect(regex.test("2 (von 3) Dateien?")).toBe(true);

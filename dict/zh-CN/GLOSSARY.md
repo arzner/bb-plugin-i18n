@@ -77,6 +77,8 @@ English rather than get the wrong script.
 | preset | 预设 | |
 | remote access | 远程访问 | |
 | pairing / pair | 配对 | |
+| "paired <time>", "last seen <time>" in a machine's status line | “2 分钟前配对”, “上次在线：3 小时前” | |
+| "<n> to fix" (Provider CLIs badge of a machine) | “2 项待修复” | |
 | approve / approval | 批准 | |
 | compact (context) | 压缩 | |
 | sandbox | 沙箱 | |

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading sidebar navigation | Завантаження навігації бічної панелі | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
+| Loading skill | Завантаження навички | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | Завантаження навичок | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | Завантаження навичок skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | Завантаження сховища | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
@@ -1005,7 +1007,5 @@
 | Rename the focused thread. | Перейменувати тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Rename thread | Перейменувати тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Renamed | Перейменовано | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
-| Renaming | Перейменовує | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
-| Rendering diagram... | Малювання діаграми... | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

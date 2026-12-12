@@ -154,5 +154,13 @@
   {
     "en": "Home",
     "pt-BR": "Início"
+  },
+  {
+    "en": "last seen Yesterday",
+    "pt-BR": "última conexão ontem"
+  },
+  {
+    "en": "just now",
+    "pt-BR": "agora mesmo"
   }
 ]

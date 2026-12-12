@@ -108,6 +108,8 @@ Decided before translating, and binding for every string:
 | preset | 프리셋 | |
 | remote access | 원격 액세스 | |
 | pairing / pair | 페어링 | |
+| "paired <time>", "last seen <time>" in a machine's status line | "2분 전 페어링", "마지막 접속: 3시간 전" | |
+| "<n> to fix" (Provider CLIs badge of a machine) | "2개 수정 필요" | |
 | approve / approval | 승인 | |
 | compact (context) | 압축 | |
 | sandbox | 샌드박스 | |

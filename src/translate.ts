@@ -287,9 +287,23 @@ const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 /** What `translateValue` can match a string against besides exact keys. */
 export interface TemplateMatcher {
   translate(key: string): string | null;
-  /** Names the template that matched as well; `PatternMatcher` has it. */
-  match?(key: string): { readonly template: string; readonly text: string } | null;
+  /**
+   * Names the template that matched as well; `PatternMatcher` has it. With
+   * it, the pieces of a template's `{label}` values are translated through
+   * `translateLabel` (patterns.ts).
+   */
+  match?(
+    key: string,
+    translateLabel?: (piece: string) => string | null,
+  ): { readonly template: string; readonly text: string } | null;
 }
+
+/**
+ * How deep `{label}` values are translated: a piece may be matched by a
+ * template of its own ("last seen 3h ago" by "last seen {label}", its "3h
+ * ago" by "{n}h ago"), and no deeper than this.
+ */
+const LABEL_DEPTH = 3;
 
 /**
  * A context entry's translation of a key in the place being translated, or
@@ -361,6 +375,16 @@ export function resolveValue(
   templates: TemplateMatcher | null = null,
   context: ContextLookup | null = null,
 ): Resolution {
+  return resolveAt(dictionary, raw, templates, context, 0);
+}
+
+function resolveAt(
+  dictionary: Readonly<Record<string, string>>,
+  raw: string,
+  templates: TemplateMatcher | null,
+  context: ContextLookup | null,
+  depth: number,
+): Resolution {
   if (raw.length > scanLimit(dictionary)) return { key: "", skipped: "too-long", output: null };
 
   const edges = EDGES.exec(raw);
@@ -400,7 +424,16 @@ export function resolveValue(
 
   if (hit === undefined && templates !== null && key.length <= MAX_STRING_LENGTH) {
     if (templates.match !== undefined) {
-      const found = templates.match(key);
+      // A piece of a `{label}` value is a label of its own, without the
+      // place's context entries: they are written for whole labels.
+      const translateLabel =
+        depth < LABEL_DEPTH
+          ? (piece: string): string | null => {
+              const resolved = resolveAt(dictionary, piece, templates, null, depth + 1);
+              return resolved.hit === undefined || resolved.hit.length === 0 ? null : resolved.hit;
+            }
+          : undefined;
+      const found = templates.match(key, translateLabel);
       if (found !== null) {
         hit = found.text;
         template = found.template;

@@ -99,5 +99,9 @@
   { "en": "Steer when ready (Enter), {name} to queue", "pt-BR": "Guiar quando pronto (Enter), {name} para pôr na fila" },
   { "en": "Queue follow-up (Enter), {name} to steer", "pt-BR": "Pôr a continuação na fila (Enter), {name} para guiar" },
   { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "pt-BR": "Quando ativado, URLs de localhost são reescritas para usar o mesmo host ou endereço IP que você usa para abrir o BB. Por exemplo: {name} → {name2}" },
-  { "en": "Uploading {name}", "pt-BR": "Enviando {name}" }
+  { "en": "Uploading {name}", "pt-BR": "Enviando {name}" },
+  { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "pt-BR": "O bb coloca isto no início de cada branch que cria para um worktree, por exemplo {name}. Deixe vazio para não usar prefixo." },
+  { "en": "{label} · paired {label2}", "pt-BR": "{label} · pareada {label2}" },
+  { "en": "{label} · paired Yesterday", "pt-BR": "{label} · pareada ontem" },
+  { "en": "last seen {label}", "pt-BR": "última conexão {label}" }
 ]

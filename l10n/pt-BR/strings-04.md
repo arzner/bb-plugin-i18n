@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering diagram... | Renderizando diagrama... | thread-detail (text) | `src/bb-0.51-05.json` |
+| Rendering PDF… | Renderizando PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | Renderiza uma interação personalizada dentro de uma conversa. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | Renderiza conteúdo flutuante da interface em todo o app. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | Renderiza conteúdo fornecido por plugins dentro das mensagens das conversas. | ToolsView (detail) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Todo | A fazer | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | Alternar diff | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Alternar tamanho do painel de chat em foco | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle model picker | Alternar seletor de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel | Alternar painel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -4307,6 +4307,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing. Try again.": "getbb.app відхилив нове сполучення. Спробуй ще раз.",
   "grok usage printed an unexpected answer.": "grok usage повернув неочікувану відповідь.",
   "inline-vis code blocks": "Блоки коду inline-vis",
+  "just now": "щойно",
+  "last seen Yesterday": "була в мережі вчора",
   "macOS or Linux": "macOS або Linux",
   "needs attention": "потребує уваги",
   "needs setup": "потрібне налаштування",
@@ -4452,6 +4454,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "Уточнення в чергу (Enter), {name} — скерувати" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: {name} → {name2}" },
   { en: "Uploading {name}", text: "Вивантаження {name}" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад {name}. Залиш поле порожнім, щоб обійтися без префікса." },
+  { en: "{label} · paired {label2}", text: "{label} · сполучена {label2}" },
+  { en: "{label} · paired Yesterday", text: "{label} · сполучена вчора" },
+  { en: "last seen {label}", text: "була в мережі {label}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4538,4 +4544,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Нова __BB_NODE_B__гілка", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__Вибрано: {n} тред__BB_NODE_B__|__BB_NODE_A__Вибрано: {n} треди__BB_NODE_B__|__BB_NODE_A__Вибрано: {n} тредів__BB_NODE_B__|__BB_NODE_A__Вибрано: {n} треду__BB_NODE_B__", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__Відкрити __BB_FIXED_B__ __BB_NODE_C__і відкинути незбережені зміни?", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} __BB_NODE_B__потребує виправлення|__BB_NODE_A__{n} __BB_NODE_B__потребують виправлення|__BB_NODE_A__{n} __BB_NODE_B__потребують виправлення|__BB_NODE_A__{n} __BB_NODE_B__потребують виправлення", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

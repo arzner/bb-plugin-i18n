@@ -687,6 +687,7 @@
 | Large files in archived threads | Большие файлы в тредах из архива | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Large-file cleanup started in the background. | Очистка больших файлов запущена в фоне. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Last active | Последняя активность | OnboardingFirstRun (text) | `src/wave6.json` |
+| last seen Yesterday | была в сети вчера |  | `core.json` |
 | Last update failed | Последнее обновление не удалось | SettingsView (reason) | `src/bb-0.50.json` |
 | Last used | Последнее использование | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Later version | В следующей версии | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1005,6 +1006,5 @@
 | Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
 | Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
 | Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
-| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -728,7 +728,22 @@ placeholders:
 - `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
   thousands separators (`3`, `1.5`, `1,024`).
 - `{name}`, `{name2}`, … match a short name: 1 to 64 characters on one line,
-  starting and ending with a non-space.
+  starting and ending with a non-space. The name passes through as written.
+- `{label}`, `{label2}`, … stand for bb's own labels that another helper
+  wrote into the line: one ("Online", "2m ago") or several that bb joined
+  with ` · ` ("Offline · last seen 3h ago · Linux"), possibly with a
+  server's message among them. A `{label}` takes up to 240 characters on
+  one line, starting and ending with a non-space. Each piece between the
+  separators is translated like a label of its own, by an exact key or a
+  template (a piece's template may have a `{label}` too, three levels
+  deep); a piece nothing translates (a platform, a date, a server's
+  message) stays as bb wrote it. A template that starts with a `{label}`
+  matches only where the first piece is one of bb's strings (the
+  snapshot), so "Project: QA · paired Yesterday", a project's name, stays
+  with "Project: {name}". The machine status line "Online · Linux · paired
+  2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
+  lowercase inside the sentence ("Yesterday") takes an entry of its own
+  with the word written out, which wins as the longer literal.
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the

@@ -4309,6 +4309,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing. Try again.": "getbb.app 拒絕了新的配對，請重試。",
   "grok usage printed an unexpected answer.": "grok usage 輸出了非預期的結果。",
   "inline-vis code blocks": "inline-vis 程式碼區塊",
+  "just now": "剛剛",
   "macOS or Linux": "macOS 或 Linux",
   "needs attention": "需要關注",
   "needs setup": "需要設定",
@@ -4456,6 +4457,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "追問排入佇列（Enter），{name} 引導" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：{name} → {name2}" },
   { en: "Uploading {name}", text: "正在上傳 {name}" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb 會把它加在為工作樹建立的每個分支名稱前面，例如 {name}。留空則不加前綴。" },
+  { en: "{label} · paired {label2}", text: "{label} · {label2}配對" },
+  { en: "last seen {label}", text: "上次上線：{label}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4542,4 +4546,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__新__BB_NODE_B__分支", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__已選取 {n} 個對話__BB_NODE_B__", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__開啟 __BB_FIXED_B__ __BB_NODE_C__並捨棄未儲存的變更？", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} 項待修正__BB_NODE_B__", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

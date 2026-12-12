@@ -6129,6 +6129,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "排队追问（Enter），{name} 引导" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：{name} → {name2}" },
   { en: "Uploading {name}", text: "正在上传 {name}" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb 会把它加在为工作树创建的每个分支名称前面，例如 {name}。留空则不加前缀。" },
+  { en: "{label} · paired {label2}", text: "{label} · {label2}配对" },
+  { en: "last seen {label}", text: "上次在线：{label}" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -6213,4 +6216,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__新__BB_NODE_B__分支", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__已选择 {n} 个对话__BB_NODE_B__", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__打开 __BB_FIXED_B__ __BB_NODE_C__并丢弃未保存的更改？", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} 项待修复__BB_NODE_B__", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];
