@@ -20,6 +20,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - es server move: «Archivar los datos de bb que están en» + path (was
   «… existentes en»), so the path reads as where the existing data is, not
   as the destination (#155), like de and pt-BR in 0.12.7.
+
 ## 0.12.10 (bb 0.52.0)
 
 - All languages: the Monaco editor's prompt "Open <file> and discard your
