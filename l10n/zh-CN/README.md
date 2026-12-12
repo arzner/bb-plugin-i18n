@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
-| sentences translated as one unit | 40 |
+| sentences translated as one unit | 41 |
 | window titles | 37 |
 
 ## Strings
@@ -237,6 +237,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已选择 `{n}` 个对话 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 打开 │ \[…\] │ 并丢弃未保存的更改？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` 项待修复 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 这会永久删除数据库、设置和插件数据。这些数据是 │ \[…\] │ 在服务器迁移到 │ \[…\] │ 时保留下来的。位于 │ \[…\] │ 上的服务器不受影响。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 
 ## Window titles
 

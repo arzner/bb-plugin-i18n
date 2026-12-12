@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 105 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 40 |
+| sentences translated as one unit | 41 |
 | window titles | 36 |
 
 ## Strings
@@ -253,6 +253,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **0, 1:** `{n}` conversa │ selecionada<br>**1000000, 2, 3, 4:** `{n}` conversas │ selecionadas | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Abrir │ \[…\] │ e descartar suas alterações não salvas? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` │ para corrigir | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Isso exclui permanentemente o banco de dados, os ajustes e os dados de plugins que │ \[…\] │ manteve quando o servidor mudou para │ \[…\] │ . O servidor em │ \[…\] │ não é afetado. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 
 ## Window titles
 

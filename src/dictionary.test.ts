@@ -755,27 +755,34 @@ describe("exploration group headers (#117)", () => {
   }
 });
 
-describe("server-move warning stays English in every language (#96)", () => {
+describe("server-move warning as one sentence in every language (#153)", () => {
   // bb assembles the old-copy warning from text nodes around two names:
   // "This permanently deletes the database, settings and plugin data <machine>
   // kept when the server moved to <host>. The server on <host> is not
-  // affected." Every piece is in dict/exclude.json, so the warning reads whole
-  // in English instead of starting in the interface language and going on in
-  // English.
+  // affected." A row entry translates it whole, the names as fixed slots
+  // (rows-dom and machine-names tests); alone, no piece is translated, so
+  // where the row does not match the warning stays English whole instead of
+  // starting in the interface language and going on in English (#96).
   const pieces = [
     "This permanently deletes the database, settings and plugin data",
     "kept when the server moved to",
     ". The server on",
     "is not affected.",
   ];
+  // The row's English as the build emits it: slot texts normalized like keys.
+  const row =
+    "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B__" +
+    "__BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F__" +
+    "__BB_NODE_G__is not affected.";
 
-  it("lists every piece in dict/exclude.json", () => {
+  it("excludes none of the pieces any more (dict/exclude.json)", () => {
     const excluded = new Set(EXCLUDED.map(({ en }) => normalizeKey(en)));
-    for (const piece of pieces) expect(excluded.has(normalizeKey(piece)), piece).toBe(true);
+    for (const piece of pieces) expect(excluded.has(normalizeKey(piece)), piece).toBe(false);
   });
 
   for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
-    it(`${locale}: translates none of the pieces`, () => {
+    it(`${locale}: has the row and translates none of the pieces alone`, () => {
+      expect(ROWS[locale as keyof typeof ROWS].map(({ en }) => en)).toContain(row);
       const templates = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
       for (const piece of pieces) {
         expect(translateValue(dictionary, piece, templates), piece).toBeNull();

@@ -57,7 +57,7 @@ generated from the dictionary files named in the column File by
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 40 |
+| sentences translated as one unit | 41 |
 | window titles | 37 |
 
 ## Strings
@@ -253,6 +253,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已選取 `{n}` 個對話 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 開啟 │ \[…\] │ 並捨棄未儲存的變更？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` 項待修正 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 這會永久刪除資料庫、設定和外掛資料。這些資料是 │ \[…\] │ 在伺服器遷移到 │ \[…\] │ 時保留下來的。位於 │ \[…\] │ 上的伺服器不受影響。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 
 ## Window titles
 

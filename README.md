@@ -159,7 +159,7 @@ Matches are exact and only outside protected subtrees:
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
-| names you gave: a thread's title, a section's, a project's or a branch's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
+| names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
@@ -212,11 +212,12 @@ translation is turned off.
 
 ### Names you gave
 
-A thread's title (yours, or the one bb cloud wrote), a section's or a
-project's name is user content, and it may read exactly like a label: a
-thread titled "Question", a section "Today", a project "Docs". Translated,
-it becomes a name its owner no longer recognizes, so where bb marks a name,
-the name stays as bb wrote it, in every language:
+A thread's title (yours, or the one bb cloud wrote), a section's, a
+project's or a machine's name is user content, and it may read exactly like
+a label: a thread titled "Question", a section "Today", a project "Docs", a
+machine "Server" or "Desktop". Translated, it becomes a name its owner no
+longer recognizes, so where bb marks a name, the name stays as bb wrote it,
+in every language:
 
 | Name | Where (bb 0.51) | DOM anchor |
 |---|---|---|
@@ -225,6 +226,10 @@ the name stays as bb wrote it, in every language:
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
+| a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
+| | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
+| | the last crumb of a machine's settings page, a project's folders by machine, the machine row of a thread's Info panel, a machine's row on the updates page | `[aria-current="page"]` after the crumb `a[href$="/settings/machines"]`; the link after the machine's icon in a settings row; `dd > span[title] > span:first-child` after a `dt` with the machine's icon; the first piece after the icon in `[data-updates-machine]` |
+| a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server" | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -238,9 +243,29 @@ Only a marker that holds nothing but the name is used. bb's own labels next
 to a name are translated as before: the section header's buttons, bb's
 groups "Pinned" and "Threads", "detached HEAD" under the composer, "No
 project" in the picker, the branch picker's actions ("New branch",
-"Checkout"), and the Personal project, which bb names itself.
+"Checkout"), and the Personal project, which bb names itself. So are the
+machine's labels around its name: "this machine", "Online", "(offline)",
+"Machine" in the Info panel and in the picker without a machine, the
+thread's "Machine is paused", bb's group "No machine" in the sidebar, and
+"Unknown machine", which bb writes into a machine's group when it no longer
+knows the machine (a machine named exactly "Unknown machine", spaces
+included, reads as that label there, and only there).
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
+
+A sentence of bb's around a name is a fixed shape: its pieces are the text
+nodes of one element, each of bb's words exactly as bb 0.52 writes it, and
+the whole element must read the sentence. Only then is a piece in a name's
+place kept, so "Remove Server?" keeps the machine "Server" while «Убрать» is
+translated, and a [row](#sentences-split-into-pieces) can translate the
+sentence as a whole (the old server copy's warning) with the names as fixed
+slots. The spaces count: a machine named "Move the server to" that just
+paired reads `["Move the server to", " connected"]`, the server moving to a
+machine "connected" reads `["Move the server to ", "connected"]`. A piece
+that bb showed alone and the plugin translated gets its name back when bb
+writes the sentence around it. A test checks every word against the
+snapshot of bb's strings, so a sentence bb rewords shows up at the next
+release.
 
 The buttons of a sidebar row repeat its name in their hints for screen
 readers: "Collapse Today section", "Today section actions", "Collapse
@@ -248,12 +273,16 @@ readers: "Collapse Today section", "Today section actions", "Collapse
 [template](#templates-with-numbers-and-names), which puts the name back as
 bb wrote it. bb's own groups get whole entries ("Collapse Threads section",
 "New thread in Pinned", "Personal actions"), so that they name the group as
-the sidebar shows it, and a section or a project someone named "Threads"
-would get the same hint. So in the header of a group a person named (a
-section at any depth, a project other than Personal: bb's markup around the
-header, `[data-sidebar-section-id]` or `[data-sidebar-project-id]`), a hint
-that holds the group's name as a word is translated only by a template that
-puts the name back whole: the section "Threads" keeps its name in
+the sidebar shows it, and a section, a project or a machine someone named
+"Threads" would get the same hint. So in the header of a group a person
+named (a section at any depth, a project other than Personal, a machine:
+bb's markup around the header, `[data-sidebar-section-id]`,
+`[data-sidebar-project-id]` or
+`[data-sidebar-visibility-group^="machine:"]`), and in a machine's row in
+Settings → Machines (`[data-machine-row]`: "Open <name>", "<name>
+actions"), a hint that holds the name as a word is translated only by a
+template that puts the name back whole, exactly as bb wrote it, spaces
+included: the section "Threads" keeps its name in
 «Свернуть раздел «Threads»», bb's group reads «Свернуть раздел «Треды»».
 A hint no template covers, or one that a template would cut ("QA section
 actions" of a project "QA section" also reads as the actions of a section
@@ -627,7 +656,8 @@ GitHub issue. The collection keeps only what is bb's (`src/collector.ts`):
 
 The window sends only what the collection keeps, a template instead of the
 label it saw (once per name, so the server counts each). It never reads the
-names of [Names you gave](#names-you-gave), nor the composer's project
+names of [Names you gave](#names-you-gave), nor a name in one of bb's
+sentences around a name, nor the composer's project
 button, a machine's or project's row in the settings, a machine in the
 machine picker and on the updates page, a found thread's project in the
 search, a thread title being dragged or the rows of a branch picker, nor a
@@ -1289,7 +1319,14 @@ section.
   bare branch names), a thread's title while it is dragged in the sidebar
   (the same element shows bb's "3 threads" when several are dragged), an
   environment's name (bb shows its own fallback names in the same place), an
-  automation's name (shared list and page elements), a machine's name in the
-  sidebar organized by machine, and the parent or fork link above a child
-  thread's composer. Common branch names (`main`, `dev`, `release`) equal no
-  key.
+  automation's name (shared list and page elements), and the parent or fork
+  link above a child thread's composer. Common branch names (`main`, `dev`,
+  `release`) equal no key. A machine's name is still translated where bb
+  0.52 shows it without its icon or in another plugin's generic rows: the
+  per-machine rows and their "<name> thread limit" hints of the concurrency
+  limit plugin, the terminal's machine selector, the machine menu of the
+  project folder dialog, the checkouts of the worktree plugin, and the
+  name of a cloud machine that shows its provider's logo instead of bb's
+  machine icon (#176). A sentence of bb's that holds a machine's name in
+  one string ("Nothing to update on Server.", "Server is offline.") keeps
+  the name only through a template.
