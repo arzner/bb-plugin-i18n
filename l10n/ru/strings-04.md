@@ -981,7 +981,7 @@
 | Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
 | Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
 | Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
-| Project checkout | Чекаут проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
+| Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
 | Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |

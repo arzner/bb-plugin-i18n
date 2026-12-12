@@ -126,7 +126,7 @@
 | Mention thread | Mencionar conversa | index (label) | `src/bb-0.51-04.json` |
 | Menu | *same as English* | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.51-04.json` |
 | Merge | Mesclar | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.51-09.json` |
-| Merge base | Base de mesclagem | plugin git (text, label) | `src/bb-0.51-09.json` |
+| Merge base | Branch base | plugin git (text, label) | `src/bb-0.51-09.json` |
 | Merge pull request | Mesclar pull request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
 | Merge the environment's pull request with the given method. | Mesclar o pull request do ambiente com o método informado. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-04.json` |
 | MERGED | MESCLADO | plugin github (merged) | `src/bb-0.51-09.json` |

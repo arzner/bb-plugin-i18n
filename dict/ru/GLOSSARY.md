@@ -89,6 +89,7 @@ across the whole interface.
 | merge | слияние |
 | merge (verb) | влить |
 | merge base | база слияния |
+| Merge base (the label) | База: one key names the composer's chip and the thread-details row with the branch a checkout is compared against; «База слияния» is clipped in the thread-details label column (#156); «База ветки» read as "the base of branch main" next to the branch name. Sentences keep «база слияния» |
 | diff | дифф |
 | pull request | пул-реквест |
 | fork (verb) | форкнуть |

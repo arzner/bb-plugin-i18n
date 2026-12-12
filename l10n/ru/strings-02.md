@@ -819,7 +819,7 @@
 | Environment variables | Переменные окружения | index (label) | `src/wave5.json` |
 | Environment variables settings | Настройки переменных окружения |  | `src/wave5.json` |
 | Environment: Personal folder | Окружение: Личная папка |  | `core.json` |
-| Environment: Project checkout | Окружение: Чекаут проекта |  | `src/wave6.json` |
+| Environment: Project checkout | Окружение: Рабочая копия проекта |  | `src/wave6.json` |
 | Environment: Working locally | Окружение: локальная работа |  | `src/wave2-08.json` |
 | Environment: Worktree | Окружение: Рабочее дерево |  | `core.json` |
 | environmentLabel ? ( | *same as English* |  | `src/wave2-12.json` |

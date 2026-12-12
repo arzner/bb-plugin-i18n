@@ -693,11 +693,11 @@
  },
  {
   "en": "Environment: Project checkout",
-  "ru": "Окружение: Чекаут проекта"
+  "ru": "Окружение: Рабочая копия проекта"
  },
  {
   "en": "Thread details: Project checkout",
-  "ru": "Детали треда: Чекаут проекта"
+  "ru": "Детали треда: Рабочая копия проекта"
  },
  {
   "en": "Save drafts.",
