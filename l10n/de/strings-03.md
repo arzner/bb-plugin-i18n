@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
@@ -1006,5 +1005,6 @@
 | Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
 | Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
+| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

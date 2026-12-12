@@ -59,7 +59,6 @@
 | 5 hour | 5 Stunden | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.50-27.json` |
 | 7 day | 7 Tage | plugin account-pool (long) | `src/bb-0.50-27.json` |
 | 9 open | 9 offen | ToolsView (text) | `src/bb-0.50-24.json` |
-| : Loading models... | : Modelle werden geladen… |  | `src/bb-0.50-05.json` |
 | A BB environment now uses this worktree | Eine BB-Umgebung verwendet jetzt diesen Worktree | plugin storage-retention (inUseByBb) | `src/bb-0.50-32.json` |
 | A changed service URL must be tested before it can be saved. | Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann. |  | `src/bb-0.50-05.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Kurzname oder ID einer Verbindung aus \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1006,5 +1005,6 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
+| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

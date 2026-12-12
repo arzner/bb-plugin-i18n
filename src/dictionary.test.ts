@@ -1109,6 +1109,10 @@ describe("no user content collected as a label (#125)", () => {
     "Stop. That last message did not land: re-pitch it.",
     "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
     "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
+    // Not a name, but collected the same way and not in bb 0.52.0 either: a
+    // fragment of "<provider>: Loading models..." that hid "Loading models"
+    // from the settings search, since both fold to the same key and text.
+    ": Loading models...",
   ];
 
   for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {

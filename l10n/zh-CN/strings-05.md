@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 | Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
@@ -1006,5 +1005,6 @@
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

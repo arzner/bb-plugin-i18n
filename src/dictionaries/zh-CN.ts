@@ -64,7 +64,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "5 hour": "5 小时",
   "7 day": "7 天",
   "9 open": "9 个未完成",
-  ": Loading models...": "：正在加载模型…",
   "A BB environment now uses this worktree": "现在有一个 BB 环境正在使用此工作树",
   "A changed service URL must be tested before it can be saved.": "更改后的服务 URL 必须先测试才能保存。",
   "A connection's short name or id, from `bb mcp-gateway list`": "连接的短名称或 ID，来自 `bb mcp-gateway list`",

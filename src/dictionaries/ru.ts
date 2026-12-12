@@ -64,7 +64,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "5 hour": "5 часов",
   "7 day": "7 дней",
   "9 open": "9 открыто",
-  ": Loading models...": ": Загрузка моделей...",
   "A BB environment now uses this worktree": "Это рабочее дерево теперь использует окружение BB",
   "A changed service URL must be tested before it can be saved.": "Изменённый адрес сервиса нужно проверить, прежде чем сохранять.",
   "A connection's short name or id, from `bb mcp-gateway list`": "Короткое имя или ID подключения из `bb mcp-gateway list`",

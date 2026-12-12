@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 | File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 | File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
 | File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1006,5 +1005,6 @@
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
+| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

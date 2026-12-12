@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6009 |
+| translated | 6008 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit + squash merge |
-| [2](strings-02.md) | Commit and squash merge | File |
-| [3](strings-03.md) | File actions | New automation |
-| [4](strings-04.md) | New automation options | Reasoning |
-| [5](strings-05.md) | Rebase | Stop and transcribe recording |
-| [6](strings-06.md) | Stop annotating | Your browser blocked access to bb on thi… |
-| [7](strings-07.md) | Your browser blocked copying. The code i… | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit and squash merge |
+| [2](strings-02.md) | Commit changes | File actions |
+| [3](strings-03.md) | File attachment | New automation options |
+| [4](strings-04.md) | New bb skill | Rebase |
+| [5](strings-05.md) | Rebase and merge | Stop annotating |
+| [6](strings-06.md) | Stop editing queued message | Your browser blocked copying. The code i… |
+| [7](strings-07.md) | Your browser blocked copying. The URL is… | 🧠 Extended |
 
 ## Templates
 

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
@@ -1006,5 +1005,6 @@
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
+| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

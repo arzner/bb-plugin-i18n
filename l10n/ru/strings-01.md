@@ -62,7 +62,6 @@
 | 5 hour | 5 часов | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.50-plugins.json` |
 | 7 day | 7 дней | plugin account-pool (long) | `src/bb-0.50-plugins.json` |
 | 9 open | 9 открыто | ToolsView (text) | `src/bb-0.50.json` |
-| : Loading models... | : Загрузка моделей... |  | `src/wave2-04.json` |
 | A BB environment now uses this worktree | Это рабочее дерево теперь использует окружение BB | plugin storage-retention (inUseByBb) | `src/bb-0.50-plugins.json` |
 | A changed service URL must be tested before it can be saved. | Изменённый адрес сервиса нужно проверить, прежде чем сохранять. |  | `src/pi-gateways.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Короткое имя или ID подключения из \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1006,5 +1005,6 @@
 | Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

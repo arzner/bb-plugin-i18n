@@ -240,10 +240,6 @@
   "de": ", wie vor 0.47.0. Aktiviere die neue"
  },
  {
-  "en": ": Loading models...",
-  "de": ": Modelle werden geladen…"
- },
- {
   "en": ". SDK RPC calls also accept an abort signal.",
   "de": ". SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal."
  },

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6077 |
+| translated | 6076 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -66,13 +66,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex and Claude Code updates available |
-| [2](strings-02.md) | Codex authorization returned an invalid… | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Merging pull request |
-| [4](strings-04.md) | Mermaid diagram | Project: Personal |
-| [5](strings-05.md) | Projects | Show short summaries for commands that r… |
-| [6](strings-06.md) | Show shortcut badges after holding Comma… | Use uppercase letters, numbers, and unde… |
-| [7](strings-07.md) | Use your own domain or an address on a s… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
+| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin thread. |
+| [3](strings-03.md) | Failed to pin threads. | Mermaid diagram |
+| [4](strings-04.md) | MesloLGS NF | Projects |
+| [5](strings-05.md) | Projects group tasks under a shared key… | Show shortcut badges after holding Comma… |
+| [6](strings-06.md) | Show source | Use your own domain or an address on a s… |
+| [7](strings-07.md) | Use your own OAuth app in Settings | 🧠 Extended |
 
 ## Templates
 

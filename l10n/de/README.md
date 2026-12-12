@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5943 |
+| translated | 5942 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to upload attachment. |
-| [3](strings-03.md) | Failed tool: | Multi-machine workflows and bb Connect |
-| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran tool read\_file |
-| [5](strings-05.md) | Ran tool run\_command | Start a corrective turn now, or it will… |
-| [6](strings-06.md) | Start a new conversation | Workspace not found. |
-| [7](strings-07.md) | Workspace setup failed | 🧠 Extended |
+| [1](strings-01.md) | % left | Command expired |
+| [2](strings-02.md) | Command expires in | Failed tool: |
+| [3](strings-03.md) | Failed turn | Multiple server routes and device sign-i… |
+| [4](strings-04.md) | Must be a valid URL. | Ran tool run\_command |
+| [5](strings-05.md) | Ran tool search\_web | Start a new conversation |
+| [6](strings-06.md) | Start a new thread | Workspace setup failed |
+| [7](strings-07.md) | Workspace setup failed. | 🧠 Extended |
 
 ## Templates
 

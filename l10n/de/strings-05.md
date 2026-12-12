@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool: | Tool ausgeführt: | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -1006,5 +1005,6 @@
 | Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
 | Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
+| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

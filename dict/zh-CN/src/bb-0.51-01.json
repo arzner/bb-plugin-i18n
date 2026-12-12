@@ -52,10 +52,6 @@
   "zh-CN": "，与 0.47.0 之前一样。开启新的"
  },
  {
-  "en": ": Loading models...",
-  "zh-CN": "：正在加载模型…"
- },
- {
   "en": ". SDK RPC calls also accept an abort signal.",
   "zh-CN": "。SDK RPC 调用也接受中止信号。"
  },

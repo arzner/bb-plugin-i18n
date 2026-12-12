@@ -59,7 +59,6 @@
 | 5 hour | 5 小时 | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-09.json` |
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.51-01.json` |
 | 9 open | 9 个未完成 | ToolsView (text) | `src/bb-0.51-14.json` |
-| : Loading models... | ：正在加载模型… |  | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 现在有一个 BB 环境正在使用此工作树 | plugin storage-retention (inUseByBb) | `src/bb-0.51-10.json` |
 | A changed service URL must be tested before it can be saved. | 更改后的服务 URL 必须先测试才能保存。 |  | `src/bb-0.51-01.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 连接的短名称或 ID，来自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1006,5 +1005,6 @@
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
 | MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
 | Message actions | Действия с сообщением | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `core.json` |
@@ -1007,5 +1006,6 @@
 | Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Project: No project | Проект: Без проекта |  | `src/wave6.json` |
 | Project: Personal | Проект: Личное |  | `core.json` |
+| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

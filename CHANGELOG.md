@@ -27,7 +27,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   project's and a file's name ("Dubai-PC is offline", "Project: BB",
   "Remove image.png", "Uploading image.png"), search queries, a command an
   agent ran, a message, and two Advisor review findings: 18 keys in de, ru
-  and zh-CN. None of them is in bb 0.52.0. "Project: BB" stays translated
+  and zh-CN. None of them is in bb 0.52.0. So is the collected fragment
+  ": Loading models...", which hid "Loading models" from the settings
+  search. "Project: BB" stays translated
   by the "Project: {name}" template, an attachment's "Uploading <file>" by
   a new "Uploading {name}" template in every language.
 
