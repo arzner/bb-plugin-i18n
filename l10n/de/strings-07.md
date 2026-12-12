@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace | Arbeitsbereich |  | `src/bb-0.50-16.json` |
+| Workspace and navigation | Arbeitsbereich und Navigation |  | `src/bb-0.50-15.json` |
+| Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
+| Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
+| Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
+| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
+| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
+| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
 | Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
 | Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
 | Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |

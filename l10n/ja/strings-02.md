@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't change automatic bb updates. | bb の自動アップデートの設定を変更できませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | アップデートを確認できませんでした | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | npm で新しいリリースを確認できませんでした。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | このエージェントを確認できませんでした | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
@@ -768,6 +769,7 @@
 | Forwarded to other machines using | 次の名前でほかのマシンに転送： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Found files | ファイルを見つけました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Found on | 検出したマシン | plugin mcp-gateway (aria-label, text) | `src/bb-0.52-01.json` |
+| Free space | 空き容量 |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | 新しいモデル、プロバイダーをまたいだ質問 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
 | From a terminal: | ターミナルから： | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -1004,7 +1006,5 @@
 | Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
-| Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

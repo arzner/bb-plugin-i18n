@@ -251,6 +251,14 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in «» quotes: «Свернуть раздел «{name}»»,
    «Свернуть треды «{name}»». bb's own groups are named as the sidebar shows
    them: «Свернуть раздел «Треды»», «Действия с разделом «Закреплённые»».
+6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 5: the link over a thread's row «Открыть тред
+   «{name}»», with a draft «Открыть тред «{name}» (неотправленный черновик)»;
+   the new-thread button and the menu of a project's or a machine's group
+   «Новый тред в разделе «{name}»», «Действия с разделом «{name}»», worded like
+   the same header's «Свернуть раздел «{name}»» and like bb's own Personal
+   project. The name is never changed, so the phrase is built around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -313,3 +321,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | Russian |
+|---|---|
+| System prompt | Системный промпт |
+| System tools | Системные инструменты |
+| MCP tools | Инструменты MCP |
+| Memory files | Файлы памяти |
+| Custom agents | Свои агенты |
+| Skills | Навыки |
+| Messages | Сообщения |
+| Free space | Свободное место |
+| Autocompact buffer | Буфер автосжатия |
+| Manual compact buffer | Буфер ручного сжатия |
+| Tool results (under Messages, bb's own) | Результаты инструментов |
+| Tool calls (under Messages, bb's own) | Вызовы инструментов |
+| Assistant messages (under Messages, bb's own) | Сообщения ассистента |
+| User messages (under Messages, bb's own) | Сообщения пользователя |
+| Attachments (under Messages, bb's own) | Вложения |
+| Redirected context (under Messages, bb's own) | Перенаправленный контекст |
+| Unattributed (under Messages, bb's own) | Без категории |

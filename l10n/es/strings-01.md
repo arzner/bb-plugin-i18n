@@ -288,6 +288,7 @@
 | Assignee | Responsable | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Responsables | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Asistente | thread-detail (text) | `src/bb-0.51-01.json` |
+| Assistant messages | Mensajes del asistente |  | `src/claude-code-context.json` |
 | Attach file | Adjuntar archivo | plugin tasks (aria-label, title) | `src/bb-0.51-08.json` |
 | Attach files | Adjuntar archivos | plugin composer, plugin plugin-api-docs, plugin tasks (aria-label, text, title) | `src/bb-0.51-08.json` |
 | Attach HEAD to a branch in this checkout to create or switch branches here. | Asocia HEAD a una rama en esta copia de trabajo para crear o cambiar de rama aquí. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
@@ -313,6 +314,7 @@
 | Auto allows one thread per available processor. | Auto permite un hilo por procesador disponible. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | Fusión automática | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | Fusión automática activada | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Autocompact buffer | Búfer de compactación automática |  | `src/claude-code-context.json` |
 | Automatic | Automático | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN | GH\_TOKEN automático | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | Valor automático de GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
@@ -1004,7 +1006,5 @@
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Personaliza casi todo en bb con plugins. Activa unos cuantos y cámbialos cuando quieras. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | Personalizar pie | index (text) | `src/bb-0.51-02.json` |
 | Customize list | Personalizar lista | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
-| Customize navigation | Personalizar navegación | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
-| Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

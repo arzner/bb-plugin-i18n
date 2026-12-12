@@ -50,12 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6078 |
+| translated | 6086 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 106 |
+| sidebar hints with the row's name | 4 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -68,11 +69,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin thread. |
-| [3](strings-03.md) | Failed to pin threads. | Merging pull request |
-| [4](strings-04.md) | Mermaid diagram | Project: Personal |
-| [5](strings-05.md) | Projects | Show setup guide |
-| [6](strings-06.md) | Show short summaries for commands that r… | Use this server's private tailnet addres… |
-| [7](strings-07.md) | Use uppercase letters, numbers, and unde… | 🧠 Extended |
+| [3](strings-03.md) | Failed to pin threads. | Merged |
+| [4](strings-04.md) | Merged Pull Request | Project Sources |
+| [5](strings-05.md) | Project worktree counts on this machine | Show right panel |
+| [6](strings-06.md) | Show right panel (Ctrl + J) | Use Test to check this server. |
+| [7](strings-07.md) | Use the collapsed sidebar list | 🧠 Extended |
 
 ## Templates
 
@@ -192,6 +193,21 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · сопряжена {label2} |
 | {label} · paired Yesterday | {label} · сопряжена вчера |
 | last seen {label} | была в сети {label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/ru/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | Открыть тред «`{name}`» |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Открыть тред «`{name}`» (неотправленный черновик) |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | Новый тред в разделе «`{name}`» |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | Действия с разделом «`{name}`» |
 
 ## Context-dependent translations
 

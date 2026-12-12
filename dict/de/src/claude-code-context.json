@@ -1,0 +1,34 @@
+[
+ {
+  "en": "System tools",
+  "de": "System-Tools"
+ },
+ {
+  "en": "MCP tools",
+  "de": "MCP-Tools"
+ },
+ {
+  "en": "Messages",
+  "de": "Nachrichten"
+ },
+ {
+  "en": "Manual compact buffer",
+  "de": "Puffer für manuelles Komprimieren"
+ },
+ {
+  "en": "Tool results",
+  "de": "Tool-Ergebnisse"
+ },
+ {
+  "en": "Tool calls",
+  "de": "Tool-Aufrufe"
+ },
+ {
+  "en": "Redirected context",
+  "de": "Umgeleiteter Kontext"
+ },
+ {
+  "en": "Unattributed",
+  "de": "Nicht zugeordnet"
+ }
+]

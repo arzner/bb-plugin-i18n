@@ -7,7 +7,8 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
+import type { SidebarHintRules } from "./sidebar-hints.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -150,13 +151,15 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
   const templates = patternsFor(locale);
   const exact = (english: string) => translateValue(dictionary, english, null);
   const byTemplate = (english: string) => templates.translate(english);
+  const hints = sidebarHintsFor(locale)!;
   const label = (id: string) => document.getElementById(id)!.getAttribute("aria-label");
 
-  function start(markup: string) {
+  function start(markup: string, sidebarHints: SidebarHintRules | null = hints) {
     document.body.innerHTML = markup;
     translator = new Translator({
       dictionary,
       templates,
+      sidebarHints,
       context: contextFor(locale),
       rows: rowsFor(locale),
       root: document.body,
@@ -182,23 +185,31 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
     expect(label("sec_1-archive")).toBe(exact("Archive"));
   });
 
-  it("keeps a project named like bb's group in its labels, and leaves what no template covers", () => {
+  it("keeps a project named like bb's group in its labels", () => {
     start(groupHeader("project", "Pinned", "proj_3mctpjujc7"));
     expect(label("proj_3mctpjujc7-toggle")).toBe(byTemplate("Collapse Pinned section"));
     expect(label("proj_3mctpjujc7-toggle")).toContain("Pinned");
-    // "New thread in <project>" and "<project> actions" have no template:
-    // English, rather than bb's group in place of the project's name.
-    expect(label("proj_3mctpjujc7-new")).toBe("New thread in Pinned");
-    expect(label("proj_3mctpjujc7-menu")).toBe("Pinned actions");
+    // "New thread in <project>" and "<project> actions": the group's
+    // sidebar hints, around the project's name, not bb's group.
+    expect(label("proj_3mctpjujc7-new")).toBe(hints.translate("group", "New thread in Pinned", "Pinned"));
+    expect(label("proj_3mctpjujc7-new")).toContain("Pinned");
+    expect(label("proj_3mctpjujc7-new")).not.toBe(exact("New thread in Pinned"));
+    expect(label("proj_3mctpjujc7-menu")).toBe(hints.translate("group", "Pinned actions", "Pinned"));
+    expect(label("proj_3mctpjujc7-menu")).not.toBe(exact("Pinned actions"));
   });
 
   it("leaves a hint English where a template would cut the group's name", () => {
     // "QA section actions" of a project "QA section" also reads as the
-    // actions of a section "QA".
+    // actions of a section "QA". The group's sidebar hint splits it at the
+    // project's whole name; without it the template's cut leaves English.
     start(groupHeader("project", "QA section", "proj_qa"));
     expect(byTemplate("QA section actions")).not.toBeNull();
-    expect(label("proj_qa-menu")).toBe("QA section actions");
+    expect(label("proj_qa-menu")).toBe(hints.translate("group", "QA section actions", "QA section"));
+    expect(label("proj_qa-menu")).toContain("QA section");
     expect(label("proj_qa-toggle")).toBe(byTemplate("Collapse QA section section"));
+    translator!.stop();
+    start(groupHeader("project", "QA section", "proj_qa"), null);
+    expect(label("proj_qa-menu")).toBe("QA section actions");
   });
 
   it("keeps the name of a section nested in a project, whose header has no title", () => {

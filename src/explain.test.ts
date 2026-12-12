@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { patternsFor, pluginEntries, REGISTRY } from "./engine.js";
+import { patternsFor, pluginEntries, REGISTRY, sidebarHintsFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { normalizeKey, translateValue } from "./translate.js";
@@ -293,5 +293,63 @@ describe.each(REGISTRY)("bb i18n translate and the names of third-party plugins 
     expect(explain(locale, MISS, undefined, [{ ...names[0]!, name: MISS }]).pluginName).toBeUndefined();
     expect(explain(locale, key, { [key]: "Mine" }, names).pluginName).toBeUndefined();
     expect(explain(locale, key).pluginName).toBeUndefined();
+  });
+});
+
+describe.each(REGISTRY)("bb i18n translate and the sidebar hints of %s", (locale) => {
+  const hints = sidebarHintsFor(locale)!;
+  const file = `dict/${locale}/patterns.json`;
+
+  it("names the hint that translates a row's link, with the title it leaves", () => {
+    const text = "Open Fix the login bug";
+    expect(explain(locale, text).sidebar).toEqual([
+      {
+        translation: hints.translate("thread", text, "Fix the login bug"),
+        sidebarRow: "thread",
+        name: "Fix the login bug",
+        template: "Open {name}",
+        file,
+      },
+    ]);
+  });
+
+  it("lists every split the words allow: the row's title decides", () => {
+    const text = "Open Fix (unsubmitted draft)";
+    expect(explain(locale, text).sidebar?.map(({ name, template }) => [template, name])).toEqual([
+      ["Open {name}", "Fix (unsubmitted draft)"],
+      ["Open {name} (unsubmitted draft)", "Fix"],
+    ]);
+  });
+
+  it("names the hint of a group's header", () => {
+    expect(explain(locale, "Acme Clients actions").sidebar).toEqual([
+      {
+        translation: hints.translate("group", "Acme Clients actions", "Acme Clients"),
+        sidebarRow: "group",
+        name: "Acme Clients",
+        template: "{name} actions",
+        file,
+      },
+    ]);
+  });
+
+  it("lists none where the words leave no name", () => {
+    expect(explain(locale, MISS).sidebar).toBeUndefined();
+    expect(explain(locale, "Open").sidebar).toBeUndefined();
+    expect(explain(locale, " actions").sidebar).toBeUndefined();
+  });
+});
+
+describe("formatting sidebar hints", () => {
+  it("adds a line per hint and says the text has no entry elsewhere", () => {
+    const result = explain("ru", "Open Fix");
+    expect(result.source).toBeNull();
+    expect(formatExplanation(result, { active: true, userDictionaryIgnored: false })).toBe(
+      "text:        Open Fix\nlocale:      ru (active)\n" +
+        "translation: no entry outside the places under sidebar, bb shows the text unchanged\n" +
+        "source:      none\n" +
+        "sidebar:     Открыть тред «Fix», in the link over a thread's row in the sidebar when the row shows \"Fix\", " +
+        'template "Open {name}" (dict/ru/patterns.json)\n',
+    );
   });
 });

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Usar como título das linhas de comandos Bash a descrição curta do Claude em vez do próprio comando. Os pedidos de aprovação continuam mostrando o comando. Vale a partir da próxima mensagem de cada conversa; as linhas existentes mantêm os títulos. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Titles use the start of the prompt. | Os títulos usam o início do prompt. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
+| To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para mudar qual máquina roda o servidor, abra o menu ⋯ de outra máquina abaixo e escolha | SettingsView (text) | `src/bb-0.51-07.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Para pegar um item arrastável, pressione a barra de espaço. Enquanto arrasta, use as setas para mover o item. Pressione espaço de novo para soltar o item na nova posição, ou pressione Esc para cancelar. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| To-do list | Lista de tarefas | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Today | Hoje | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Todo | A fazer | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Toggle diff | Alternar diff | plugin git (title) | `src/bb-0.51-10.json` |
+| Toggle focused chat pane size | Alternar tamanho do painel de chat em foco | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Alternar seletor de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Alternar painel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | Alternar painel em tela cheia | app-command-metadata (text) | `src/bb-0.51-07.json` |
@@ -18,7 +28,9 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Tentativas de login demais a partir desta rede. Espere um minuto e tente de novo. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Códigos errados demais. Aguarde alguns minutos e tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Argumentos da ferramenta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | Chamadas de ferramentas |  | `src/claude-code-context.json` |
 | Tool name, such as linear\_\_create\_issue | Nome da ferramenta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | Resultados de ferramentas |  | `src/claude-code-context.json` |
 | Tool: | Ferramenta: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Ferramentas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nível superior | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -81,6 +93,7 @@
 | Unassign me | Remover minha atribuição | plugin github (text) | `src/bb-0.51-10.json` |
 | Unassigned | Sem atribuição | SettingsView (text) | `src/bb-0.51-07.json` |
 | unassigned | atribuição removida |  | `core.json` |
+| Unattributed | Sem atribuição |  | `src/claude-code-context.json` |
 | Unavailable | Indisponível | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | Indisponível para esta versão do BB. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Unavailable plugin | Plugin indisponível | SettingsView (title) | `src/bb-0.51-07.json` |
@@ -208,6 +221,7 @@
 | User | Usuário | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Resposta do usuário solicitada | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | Comandos do usuário | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | Mensagens do usuário |  | `src/claude-code-context.json` |
 | Utilities | Utilitários | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |

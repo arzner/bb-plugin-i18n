@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading settings navigation | 正在載入設定導覽 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar customization | 正在載入側邊欄自訂 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar navigation | 正在載入側邊欄導覽 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | 正在載入技能 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | 正在載入技能 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | 正在載入 skills.sh 技能 | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -76,6 +79,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。 | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 管理於 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual compact buffer | 手動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Manual install | 手動安裝 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | 依 files 傳回的修訂版本將檔案標記為「已檢視」。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
 | Mark read | 標記為已讀 | index (label) | `src/bb-0.51-04.json` |
@@ -114,12 +118,14 @@
 | MCP server | MCP 伺服器 | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-09.json` |
 | MCP server · tool call approval | MCP 伺服器 · 工具呼叫核准 | plugin provider-codex (detail) | `src/bb-0.51-09.json` |
 | MCP server, bb CLI install, and Settings search | MCP 伺服器、bb CLI 安裝和設定搜尋 | SettingsView (headline) | `src/bb-0.51-04.json` |
+| MCP tools | MCP 工具 |  | `src/claude-code-context.json` |
 | Med | 中 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Medium | 中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-04.json` |
 | Memory | 記憶 | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-09.json` |
 | Memory \& Context | 記憶與上下文 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Memory (MiB) | 記憶體（MiB） | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Memory details | 記憶詳細資訊 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory files | 記憶檔案 |  | `src/claude-code-context.json` |
 | Memory importance | 記憶重要性 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory kind | 記憶類型 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory summary | 記憶摘要 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
@@ -142,6 +148,7 @@
 | Message metadata | 訊息中繼資料 | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Message not found | 找不到訊息 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Messaged agent | 已向代理程式傳送訊息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Messages | 訊息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上訊息將一起傳送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | 正在向代理程式傳送訊息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Meta device authorization expired. Please restart login. | Meta 裝置授權已過期。請重新登入。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -925,6 +932,7 @@
 | Recording | 正在錄音 | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-05.json` |
 | Recording too short (minimum 1 second) | 錄音太短（至少 1 秒） | thread-and-compose (text) | `src/bb-0.51-05.json` |
 | Red | 紅色 | SettingsView, plugin tasks (label, red) | `src/bb-0.51-05.json` |
+| Redirected context | 重新導向的上下文 |  | `src/claude-code-context.json` |
 | Redo | 重做 | plugin docs (label) | `src/bb-0.51-10.json` |
 | Refresh | 重新整理 | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-05.json` |
 | Refresh file | 重新整理檔案 | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
@@ -999,13 +1007,5 @@
 | Removed | 已移除 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
 | Removing | 正在移除 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | 正在移除 bb 的 Tailscale Serve 對應… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Removing the marketplace failed | 移除外掛市集失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Removing… | 正在移除… | SettingsView (text) | `src/bb-0.51-05.json` |
-| Rename | 重新命名 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
-| Rename machine | 重新命名機器 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
-| Rename the focused thread. | 重新命名目前聚焦的對話。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Rename thread | 重新命名對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Renamed | 已重新命名 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
-| Renaming | 正在重新命名 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Removing the marketplace failed | 移除外掛市集失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing… | 正在移除… | SettingsView (text) | `src/bb-0.51-05.json` |
+| Rename | 重新命名 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
+| Rename machine | 重新命名機器 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Rename the focused thread. | 重新命名目前聚焦的對話。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Rename thread | 重新命名對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Renamed | 已重新命名 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
+| Renaming | 正在重新命名 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | 正在渲染圖表… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | 正在渲染 PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | 在對話中呈現自訂互動。 | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -684,6 +692,8 @@
 | System default | 跟隨系統 | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
 | System Message | 系統訊息 | thread-detail (text) | `src/bb-0.51-06.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | 此處無法使用系統通知。請透過 HTTPS 或 localhost 使用受支援的瀏覽器。 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| System prompt | 系統提示詞 |  | `src/claude-code-context.json` |
+| System tools | 系統工具 |  | `src/claude-code-context.json` |
 | Tags | 標籤 | plugin memory (text) | `src/bb-0.51-10.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-10.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | Tailscale 需要 HTTPS 憑證才能透過 https:// 位址提供 bb。憑證在同一 DNS 設定中開啟。 | plugin tailscale (body) | `src/bb-0.51-10.json` |
@@ -996,15 +1006,5 @@
 | Timeline image preview | 時間軸圖片預覽 | thread-detail (title) | `src/bb-0.51-07.json` |
 | Tint browser tabs to tell instances apart. | 為瀏覽器分頁著色以區分執行個體。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
 | Title | 標題 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | 以 Claude 對命令的簡短描述（而非命令本身）作為 Bash 命令那一列的標題。核准提示仍會顯示命令。從每個對話的下一則訊息開始生效；現有的列保留其標題。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Titles use the start of the prompt. | 標題使用提示詞的開頭。 | SettingsView (offDescription) | `src/bb-0.51-07.json` |
-| To | 收件者 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | 要變更執行伺服器的機器，請開啟下方另一台機器的 ⋯ 選單並選擇 | SettingsView (text) | `src/bb-0.51-07.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 按空白鍵拿起可拖曳的項目。拖曳時用方向鍵移動，再按空白鍵放到新位置，或按 Esc 取消。 | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
-| To-do list | 待辦清單 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Today | 今天 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | 待辦 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
-| Toggle diff | 切換差異檢視 | plugin git (title) | `src/bb-0.51-10.json` |
-| Toggle focused chat pane size | 切換目前聊天窗格大小 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

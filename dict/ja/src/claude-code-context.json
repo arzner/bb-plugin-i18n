@@ -1,0 +1,50 @@
+[
+ {
+  "en": "System prompt",
+  "ja": "システムプロンプト"
+ },
+ {
+  "en": "System tools",
+  "ja": "システムツール"
+ },
+ {
+  "en": "MCP tools",
+  "ja": "MCP ツール"
+ },
+ {
+  "en": "Memory files",
+  "ja": "メモリファイル"
+ },
+ {
+  "en": "Messages",
+  "ja": "メッセージ"
+ },
+ {
+  "en": "Free space",
+  "ja": "空き容量"
+ },
+ {
+  "en": "Autocompact buffer",
+  "ja": "自動圧縮バッファ"
+ },
+ {
+  "en": "Manual compact buffer",
+  "ja": "手動圧縮バッファ"
+ },
+ {
+  "en": "Tool results",
+  "ja": "ツールの結果"
+ },
+ {
+  "en": "Tool calls",
+  "ja": "ツールの呼び出し"
+ },
+ {
+  "en": "Redirected context",
+  "ja": "リダイレクトされたコンテキスト"
+ },
+ {
+  "en": "Unattributed",
+  "ja": "分類なし"
+ }
+]

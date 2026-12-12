@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -285,6 +286,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Assignee": "Виконавець",
   "Assignees": "Виконавці",
   "Assistant": "Асистент",
+  "Assistant messages": "Повідомлення асистента",
   "Attach HEAD to a branch in this checkout to create or switch branches here.": "Прив’яжи HEAD до гілки в цій робочій копії, щоб створювати чи перемикати тут гілки.",
   "Attach file": "Вкласти файл",
   "Attach files": "Вкласти файли",
@@ -310,6 +312,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Auto allows one thread per available processor.": "«Авто» дозволяє один тред на кожен доступний процесор.",
   "Auto-merge": "Автозлиття",
   "Auto-merge on": "Автозлиття ввімкнено",
+  "Autocompact buffer": "Буфер автостиснення",
   "Automatic": "Автоматично",
   "Automatic GH_TOKEN": "Автоматичний GH_TOKEN",
   "Automatic GH_TOKEN value": "Значення автоматичного GH_TOKEN",
@@ -1532,6 +1535,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Forwarded to other machines using": "Передається на інші машини через",
   "Found files": "Файли знайдено",
   "Found on": "Знайдено на",
+  "Free space": "Вільне місце",
   "Fresher models, cross-provider questions": "Свіжіші моделі, запитання між провайдерами",
   "From a terminal:": "З термінала:",
   "Full": "Повний",
@@ -1976,6 +1980,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP-сервер",
   "MCP server · tool call approval": "MCP-сервер · схвалення виклику інструмента",
   "MCP server, bb CLI install, and Settings search": "MCP-сервер, встановлення bb CLI і пошук у налаштуваннях",
+  "MCP tools": "Інструменти MCP",
   "MERGED": "ЗЛИТО",
   "Machine": "Машина",
   "Machine cleanup failed": "Не вдалося очистити машину",
@@ -2011,6 +2016,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "Керуй запланованою роботою bb у проєктах і теках. Автоматизації виконують повторювані або одноразові завдання без ручних промптів.",
   "Managed in": "Керується в",
   "Manual": "Вручну",
+  "Manual compact buffer": "Буфер ручного стиснення",
   "Manual install": "Ручне встановлення",
   "Mark a file Viewed at a revision returned by files.": "Позначити файл як переглянутий на ревізії, яку повернув files.",
   "Mark read": "Позначити прочитаним",
@@ -2046,6 +2052,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Memory & Context": "Пам’ять і контекст",
   "Memory (MiB)": "Пам’ять (МіБ)",
   "Memory details": "Подробиці пам’яті",
+  "Memory files": "Файли пам’яті",
   "Memory importance": "Важливість спогаду",
   "Memory kind": "Вид спогаду",
   "Memory summary": "Короткий зміст спогаду",
@@ -2067,6 +2074,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message metadata": "Метадані повідомлення",
   "Message not found": "Повідомлення не знайдено",
   "Messaged agent": "Агентові надіслано повідомлення",
+  "Messages": "Повідомлення",
   "Messages above send together": "Повідомлення вище надсилаються разом",
   "Messaging agent": "Пише агентові",
   "Meta device authorization expired. Please restart login.": "Термін авторизації пристрою Meta минув. Почни вхід заново.",
@@ -2834,6 +2842,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "Запис",
   "Recording too short (minimum 1 second)": "Запис закороткий (мінімум 1 секунда)",
   "Red": "Червоний",
+  "Redirected context": "Перенаправлений контекст",
   "Redo": "Повторити",
   "Refresh": "Оновити",
   "Refresh GitHub data": "Оновити дані GitHub",
@@ -3582,6 +3591,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "System Message": "Системне повідомлення",
   "System default": "Як у системі",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "Системні сповіщення тут недоступні. Використовуй підтримуваний браузер через HTTPS або localhost.",
+  "System prompt": "Системний промпт",
+  "System tools": "Системні інструменти",
   "Tags": "Теги",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve налаштовано, але адреса ще не відповідає",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve налаштовано, але адреса веде на інший сервер bb",
@@ -3909,7 +3920,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз.",
   "Too many wrong codes. Wait a few minutes, then try again.": "Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз.",
   "Tool arguments": "Аргументи інструмента",
+  "Tool calls": "Виклики інструментів",
   "Tool name, such as linear__create_issue": "Назва інструмента, наприклад linear__create_issue",
+  "Tool results": "Результати інструментів",
   "Tool:": "Інструмент:",
   "Tools": "Інструменти",
   "Top level": "Верхній рівень",
@@ -3967,6 +3980,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "Розархівування...",
   "Unassign me": "Зняти мене",
   "Unassigned": "Не призначено",
+  "Unattributed": "Без категорії",
   "Unavailable": "Недоступно",
   "Unavailable for this version of BB.": "Недоступно для цієї версії BB.",
   "Unavailable plugin": "Недоступний плагін",
@@ -4093,6 +4107,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "User": "Користувач",
   "User answer requested": "Запитано відповідь користувача",
   "User commands": "Команди користувача",
+  "User messages": "Повідомлення користувача",
   "Utilities": "Утиліти",
   "Value": "Значення",
   "Value copied": "Значення скопійовано",
@@ -4458,6 +4473,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} · paired {label2}", text: "{label} · сполучена {label2}" },
   { en: "{label} · paired Yesterday", text: "{label} · сполучена вчора" },
   { en: "last seen {label}", text: "була в мережі {label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "Відкрити тред «{name}»", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Відкрити тред «{name}» (ненадіслана чернетка)", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "Новий тред у розділі «{name}»", sidebarRow: "group" },
+  { en: "{name} actions", text: "Дії з розділом «{name}»", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [

@@ -12,6 +12,7 @@
 
 import { describeCondition } from "../src/context.ts";
 import { describeSlots } from "../src/rows.ts";
+import { describeSidebarRow } from "../src/sidebar-hints.ts";
 
 /** Strings per page: about 170 KB of Markdown, a third of GitHub's limit. */
 export const PAGE_SIZE = 1000;
@@ -35,6 +36,7 @@ export const PAGE_SIZE = 1000;
  * @typedef {import("../src/context.ts").ContextEntry} ContextEntry
  * @typedef {import("../src/titles.ts").TitleEntry} TitleEntry
  * @typedef {import("../src/rows.ts").RowEntry} RowEntry
+ * @typedef {import("../src/sidebar-hints.ts").SidebarHintEntry} SidebarHintEntry
  */
 
 /**
@@ -261,6 +263,8 @@ const COUNTED = [
  * @param {string} options.lang language code, e.g. `zh-CN`
  * @param {Row[]} options.rows dictionary keys (collectRows)
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
+ * @param {readonly SidebarHintEntry[]} [options.sidebarHints] the entries of
+ *   patterns.json with `sidebarRow`, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
  * @param {readonly RowEntry[]} [options.rowEntries] rows.json, in file order
@@ -277,6 +281,7 @@ export function renderReviewSheet({
   lang,
   rows,
   templates,
+  sidebarHints = [],
   context = [],
   titles = [],
   rowEntries = [],
@@ -362,6 +367,29 @@ ${nav}
       .join("<br>");
     return `| ${english} | ${templateCell(lang, template)} |`;
   });
+
+  const sidebarHintRows = sidebarHints.map(
+    (entry) =>
+      `| ${cell(entry.en)} | ${escapeCell(describeSidebarRow(entry.sidebarRow))} | ${cell(entry.text)} |`,
+  );
+  const sidebarHintCount =
+    sidebarHints.length > 0 ? `\n| sidebar hints with the row's name | ${sidebarHints.length} |` : "";
+  const sidebarHintSection =
+    sidebarHints.length > 0
+      ? `
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (\`dict/${lang}/patterns.json\`, the entries with \`sidebarRow\`): the
+thread's title, the project's or the machine's name. \`{name}\` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+${sidebarHintRows.join("\n")}`
+      : "";
 
   const glossary = hasGlossary
     ? `\n\nTerms, plugin names and the form of address are fixed in
@@ -518,7 +546,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${contextCount}${rowCount}${titleCount}
+| templates | ${templates.length} |${sidebarHintCount}${contextCount}${rowCount}${titleCount}
 
 ## Strings
 
@@ -538,7 +566,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${contextSection}${rowSection}${titleSection}
+${templateRows.join("\n")}${sidebarHintSection}${contextSection}${rowSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

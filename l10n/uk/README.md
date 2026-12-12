@@ -50,12 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4336 |
+| translated | 4350 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 106 |
+| sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -66,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading sidebar customization |
-| [3](strings-03.md) | Loading sidebar navigation | Renamed |
-| [4](strings-04.md) | Renaming | Toggle diff |
-| [5](strings-05.md) | Toggle focused chat pane size | → rendering first cut |
+| [1](strings-01.md) | % left | Customize list |
+| [2](strings-02.md) | Customize navigation | Loading registry skill |
+| [3](strings-03.md) | Loading servers | Removing |
+| [4](strings-04.md) | Removing bb's Tailscale Serve mapping… | Tint browser tabs to tell instances apar… |
+| [5](strings-05.md) | Title | → rendering first cut |
 
 ## Templates
 
@@ -190,6 +191,21 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · сполучена {label2} |
 | {label} · paired Yesterday | {label} · сполучена вчора |
 | last seen {label} | була в мережі {label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/uk/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» (ненадіслана чернетка) |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | Новий тред у розділі «`{name}`» |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | Дії з розділом «`{name}`» |
 
 ## Context-dependent translations
 

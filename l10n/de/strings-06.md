@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
+| Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
 | Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
 | Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
 | Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
@@ -134,6 +138,7 @@
 | System Message | Systemnachricht | thread-detail (text) | `src/bb-0.50-23.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | Systembenachrichtigungen sind hier nicht verfügbar. Verwende einen unterstützten Browser über HTTPS oder localhost. | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | System prompt | System-Prompt |  | `src/bb-0.50-13.json` |
+| System tools | System-Tools |  | `src/claude-code-context.json` |
 | Tags | *same as English* | plugin memory (text) | `src/bb-0.50-31.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | Tailscale braucht HTTPS-Zertifikate, um bb unter einer https://-Adresse bereitzustellen. Sie sind in denselben DNS-Einstellungen. | plugin tailscale (body) | `src/bb-0.51.json` |
@@ -559,8 +564,10 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-28.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Zu viele falsche Codes. Warte ein paar Minuten und versuche es dann erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Tool-Argumente | plugin provider-codex (aria-label) | `src/bb-0.50-32.json` |
+| Tool calls | Tool-Aufrufe |  | `src/claude-code-context.json` |
 | Tool execution interrupted | Tool-Ausführung unterbrochen |  | `src/bb-0.50-14.json` |
 | Tool name, such as linear\_\_create\_issue | Tool-Name, etwa linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | Tool-Ergebnisse |  | `src/claude-code-context.json` |
 | Tool: | *same as English* | thread-detail (text) | `src/bb-0.50-23.json` |
 | Tools | *same as English* | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run | Mit mise, asdf, Volta oder Homebrew installierte Tools werden gefunden, wenn bb als Dienst oder aus dem Dock läuft, Plugins können |  | `src/bb-0.50-14.json` |
@@ -639,6 +646,7 @@
 | Unassign me | Mich entfernen | plugin github (text) | `src/bb-0.50-31.json` |
 | Unassigned | Nicht zugewiesen | SettingsView (text) | `src/bb-0.50-21.json` |
 | unassigned | Zuweisung aufgehoben |  | `core.json` |
+| Unattributed | Nicht zugeordnet |  | `src/claude-code-context.json` |
 | Unavailable | Nicht verfügbar | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.50-01.json` |
 | Unavailable for this version of BB. | Für diese Version von BB nicht verfügbar. | ToolsView (text) | `src/bb-0.50-26.json` |
 | Unavailable method | Nicht verfügbare Verbindungsart |  | `src/bb-0.50-01.json` |
@@ -998,13 +1006,5 @@
 | Working with agents | Arbeiten mit Agents |  | `src/bb-0.50-15.json` |
 | Working... | Arbeitet… | thread-detail (text) | `src/bb-0.50-24.json` |
 | Works with | Funktioniert mit |  | `src/bb-0.50-15.json` |
-| Workspace | Arbeitsbereich |  | `src/bb-0.50-16.json` |
-| Workspace and navigation | Arbeitsbereich und Navigation |  | `src/bb-0.50-15.json` |
-| Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
-| Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
-| Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
-| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
-| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
-| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

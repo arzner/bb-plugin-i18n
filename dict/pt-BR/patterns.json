@@ -103,5 +103,9 @@
   { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "pt-BR": "O bb coloca isto no início de cada branch que cria para um worktree, por exemplo {name}. Deixe vazio para não usar prefixo." },
   { "en": "{label} · paired {label2}", "pt-BR": "{label} · pareada {label2}" },
   { "en": "{label} · paired Yesterday", "pt-BR": "{label} · pareada ontem" },
-  { "en": "last seen {label}", "pt-BR": "última conexão {label}" }
+  { "en": "last seen {label}", "pt-BR": "última conexão {label}" },
+  { "en": "Open {name}", "pt-BR": "Abrir a conversa “{name}”", "sidebarRow": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "pt-BR": "Abrir a conversa “{name}” (rascunho não enviado)", "sidebarRow": "thread" },
+  { "en": "New thread in {name}", "pt-BR": "Nova conversa na seção “{name}”", "sidebarRow": "group" },
+  { "en": "{name} actions", "pt-BR": "Ações da seção “{name}”", "sidebarRow": "group" }
 ]

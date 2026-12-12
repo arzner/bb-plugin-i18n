@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize navigation | Personalizar navegación | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
+| Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Modelo siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Proveedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -592,6 +594,7 @@
 | Forwarded to other machines using | Se reenvía a otras máquinas mediante | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Found files | Archivos encontrados | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Found on | Encontrado en | plugin mcp-gateway (aria-label, text) | `src/bb-0.52-01.json` |
+| Free space | Espacio libre |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | Modelos más recientes, preguntas entre proveedores | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
 | From a terminal: | Desde una terminal: | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading reasoning levels | Cargando niveles de razonamiento | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | Cargando habilidad del registro | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading servers | Cargando servidores | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
-| Loading settings navigation | Cargando navegación de ajustes | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar customization | Cargando personalización de la barra lateral | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar navigation | Cargando navegación de la barra lateral | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

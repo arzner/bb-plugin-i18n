@@ -1,19 +1,28 @@
 /**
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
- * compiled templates, the context entries, the row entries and the window
- * title entries. Shared by the frontend (runtime.ts) and the server's
+ * compiled templates, the sidebar hints, the context entries, the row
+ * entries and the window title entries. Shared by the frontend (runtime.ts) and the server's
  * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
 import { compileApprovalLabels, type ApprovalLabels } from "./approval-card.js";
 import { compileContext, type ContextRules } from "./context.js";
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
-import { CONTEXT, DICTIONARIES, PATTERNS, ROWS, TITLES, type DictionaryLocale } from "./dictionaries/index.js";
+import {
+  CONTEXT,
+  DICTIONARIES,
+  PATTERNS,
+  ROWS,
+  SIDEBAR_HINTS,
+  TITLES,
+  type DictionaryLocale,
+} from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { compileRows, type RowRules } from "./rows.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
+import { compileSidebarHints, type SidebarHintRules } from "./sidebar-hints.js";
 import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleRules } from "./titles.js";
 import { withOverrides } from "./user-dictionary.js";
 
@@ -82,6 +91,24 @@ export function approvalLabelsFor(locale: DictionaryLocale): ApprovalLabels {
     compiledApprovalLabels.set(locale, labels);
   }
   return labels;
+}
+
+const compiledSidebarHints = new Map<DictionaryLocale, SidebarHintRules | null>();
+
+/**
+ * A language's sidebar hints (the entries of dict/<lang>/patterns.json with
+ * `sidebarRow`), compiled on first use: templates that hold only in one row
+ * of the sidebar, around the row's own name (sidebar-hints.ts). `null` when
+ * the language has none. The user's entries do not change them: the row
+ * link's label holds a thread's title, and in a group's header the guard of
+ * the translator gives an exact entry no say over a label with the group's
+ * name (translator.ts `translateAttributes`).
+ */
+export function sidebarHintsFor(locale: DictionaryLocale): SidebarHintRules | null {
+  if (!compiledSidebarHints.has(locale)) {
+    compiledSidebarHints.set(locale, compileSidebarHints(SIDEBAR_HINTS[locale]));
+  }
+  return compiledSidebarHints.get(locale) ?? null;
 }
 
 /**

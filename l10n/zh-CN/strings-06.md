@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
+| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
 | Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
 | Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
@@ -81,6 +85,7 @@
 | System Message | 系统消息 | thread-detail (text) | `src/bb-0.51-13.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | 此处无法使用系统通知。请通过 HTTPS 或 localhost 使用受支持的浏览器。 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | System prompt | 系统提示词 |  | `src/bb-0.51-04.json` |
+| System tools | 系统工具 |  | `src/claude-code-context.json` |
 | Tags | 标签 | plugin memory (text) | `src/bb-0.51-09.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | Tailscale 需要 HTTPS 证书才能通过 https:// 地址提供 bb。证书在同一 DNS 设置中开启。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
 | Tailscale needs MagicDNS to give this machine a ts.net name. | Tailscale 需要 MagicDNS 才能为这台机器分配 ts.net 名称。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
@@ -500,8 +505,10 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 来自此网络的登录尝试过多。请等待一分钟后重试。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-08.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 配对码输错次数过多。请等待几分钟后重试。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 工具参数 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | 工具调用 |  | `src/claude-code-context.json` |
 | Tool execution interrupted | 工具执行被中断 |  | `src/bb-0.51-05.json` |
 | Tool name, such as linear\_\_create\_issue | 工具名称，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | 工具结果 |  | `src/claude-code-context.json` |
 | Tool: | 工具： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Tools | 工具 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 顶层 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -577,6 +584,7 @@
 | Unassign me | 取消分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
 | Unassigned | 未分配 | SettingsView (text) | `src/bb-0.51-13.json` |
 | unassigned | 已取消分配 |  | `core.json` |
+| Unattributed | 未归类 |  | `src/claude-code-context.json` |
 | Unavailable | 不可用 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | 不适用于此版本的 BB。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Unavailable method | 不可用的方式 |  | `src/bb-0.51-05.json` |
@@ -998,13 +1006,5 @@
 | You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
 | You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
-| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
-| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
-| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
-| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
-| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
-| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
-| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -836,6 +836,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
 | Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Manual | Manuell | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-34.json` |
+| Manual compact buffer | Puffer für manuelles Komprimieren |  | `src/claude-code-context.json` |
 | Manual install | Manuelle Installation | plugin provider-acp (manual-install) | `src/bb-0.50-32.json` |
 | Manually | Manuell |  | `src/bb-0.50-09.json` |
 | Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Viele Funktionen von bb selbst sind mit denselben Werkzeugen gebaut, die du auch hast. Die GitHub-Integration, die Erinnerung der Agents, geplante Jobs und sogar der Fernzugriff sind alles Plugins. |  | `src/bb-0.50-09.json` |
@@ -879,6 +880,7 @@
 | MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
 | MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
 | MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
+| MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
 | Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
 | Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
@@ -915,6 +917,7 @@
 | Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
 | Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
 | Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Messages | Nachrichten |  | `src/claude-code-context.json` |
 | Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
 | messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen. |  | `src/bb-0.50-09.json` |
 | Messaging agent | Schreibt Agent | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
@@ -1003,8 +1006,5 @@
 | Moving file | Verschiebt Datei | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
 | Moving stops every running turn and pauses scheduled automations. | Der Umzug stoppt alle laufenden Runden und pausiert geplante Automatisierungen. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Moving… | Wird verschoben… | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
-| Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
-| Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

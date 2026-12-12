@@ -235,7 +235,7 @@ in every language:
 | Name | Where (bb 0.51) | DOM anchor |
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
-| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), kept whole and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
+| a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), translated only around the title its row shows (see below) and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]` |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
@@ -298,9 +298,29 @@ template that puts the name back whole, exactly as bb wrote it, spaces
 included: the section "Threads" keeps its name in
 «Свернуть раздел «Threads»», bb's group reads «Свернуть раздел «Треды»».
 A hint no template covers, or one that a template would cut ("QA section
-actions" of a project "QA section" also reads as the actions of a section
-"QA"), stays English there. A thread's row is not such a header: its own
-buttons ("Thread actions", "Archive") are translated whatever its title.
+actions" of a machine "QA section" in Settings → Machines also reads as the
+actions of a section "QA"), stays English there. A thread's row is not
+such a header: its own buttons ("Thread actions", "Archive") are
+translated whatever its title.
+
+Some of these hints have no "section" in them, and a template for them
+would match far too much: "Open <title>" over a thread's row, "New thread
+in <project>" and "<project> actions" in a project's or a machine's group
+header. "<name> actions" is also how every untranslated "… actions" label
+of bb reads, and a thread titled "settings" makes "Open settings", an exact
+key. These are [sidebar hints](#templates-with-numbers-and-names): the
+plugin knows the name the row shows (the `title` of the thread's
+`.bb-thread-title` in the link's row, the name in the group's header),
+splits the hint at exactly that text, and translates it only when the
+words around it are one of the entries for that row ("Open {name}", "Open
+{name} (unsubmitted draft)"; "New thread in {name}", "{name} actions").
+The name goes into the translation byte for byte: a thread titled "Notes
+section actions" or "Fix (unsubmitted draft)" keeps its whole title, a
+title of 200 characters fits, a project named "QA section" gets
+«Действия с разделом «QA section»». A hint whose name the row does not
+show, or whose words are no entry, stays English; outside these rows the
+entries never match, so a menu button "Acme actions" anywhere else stays
+as it was.
 
 ### Words of an agent or its provider
 
@@ -872,6 +892,31 @@ Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
 choice.
 
+A template with a `sidebarRow` field is a **sidebar hint**: it is not
+matched against labels at all, only used for a hint of that row of the
+sidebar, around the name the row shows (see [Names you gave](#names-you-gave)):
+
+```json
+[
+  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "sidebarRow": "thread" },
+  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "sidebarRow": "group" }
+]
+```
+
+- `"thread"`: the link over a thread's row (`a[data-sidebar-thread-id]`);
+  `{name}` is the thread's title, the `title` of the `.bb-thread-title` in
+  the same row.
+- `"group"`: a hint in the header of a group a person named (a project, a
+  machine, a section; not bb's own "Threads", "Pinned", Personal or "No
+  machine"); `{name}` is the group's name in the header. A section's hints
+  say "section" and have ordinary templates.
+
+Such an entry has exactly one placeholder, `{name}`, one English spelling
+and one form, and its translation holds `{name}` exactly once: the name is
+never dropped or doubled. An unknown field on any template, an unknown row,
+another placeholder or the same row and English twice fail `npm run dict`.
+The review sheet lists these entries with their row.
+
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
 alone gives a half-English sentence, so it stays English.
@@ -1158,7 +1203,9 @@ focus, on a switch and when it gets focus again); in English every string
 is "no entry", and before any window has reported it asks for `--locale`.
 A text that is the name of a [third-party
 plugin](#third-party-plugin-names) gets a `plugin name:` line
-(`pluginName` in JSON) with the plugins it names.
+(`pluginName` in JSON) with the plugins it names, and one a [sidebar
+hint](#templates-with-numbers-and-names) translates in its row gets a `sidebar:` line
+(`sidebar` in JSON) with the name the row has to show.
 `--locale=L` works too. Text starting with `--` goes after `--`, except
 `--help` and `-h`, which bb itself takes:
 
@@ -1330,15 +1377,15 @@ section.
   template takes its plural form from one number (#122).
 - A sidebar hint with a name is translated while the whole hint is 240
   characters or shorter, the ceiling of every template; a thread title (up
-  to 200 characters in bb) fits in "Collapse <title> threads". The link
-  over a thread's row ("Open <title>", "Open <title> (unsubmitted draft)")
-  stays English on purpose (see [Names you gave](#names-you-gave)). The
-  menu and the new-thread
-  button of a project's or a machine's group ("<project> actions", "New
-  thread in <project>") have no template yet and stay English. The hover
-  hint of a group's new-thread button opens away from the sidebar, so it
-  cannot tell bb's group from a project someone named "Pinned" or
-  "Threads": there it reads as bb's group.
+  to 200 characters in bb) fits in "Collapse <title> threads" and in the
+  link over its row. A link that bb renders while the thread's title is
+  being edited (bb shows an editor instead of the title then) has no
+  title to split at and stays English until bb renders or renames it
+  again. The hover hint of a group's new-thread button
+  opens away from the sidebar, so it cannot tell bb's group from a project
+  someone named "Pinned" or "Threads": there it reads as bb's group, and
+  the one of a project or a machine ("New thread in <project>") stays
+  English, since its entry holds only in the group's header.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

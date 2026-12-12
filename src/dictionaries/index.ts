@@ -5,59 +5,69 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 import de, {
   context as deContext,
   patterns as dePatterns,
   rows as deRows,
+  sidebarHints as deSidebarHints,
   titles as deTitles,
 } from "./de.js";
 import es, {
   context as esContext,
   patterns as esPatterns,
   rows as esRows,
+  sidebarHints as esSidebarHints,
   titles as esTitles,
 } from "./es.js";
 import ja, {
   context as jaContext,
   patterns as jaPatterns,
   rows as jaRows,
+  sidebarHints as jaSidebarHints,
   titles as jaTitles,
 } from "./ja.js";
 import ko, {
   context as koContext,
   patterns as koPatterns,
   rows as koRows,
+  sidebarHints as koSidebarHints,
   titles as koTitles,
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
   patterns as ptBRPatterns,
   rows as ptBRRows,
+  sidebarHints as ptBRSidebarHints,
   titles as ptBRTitles,
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
   patterns as ruPatterns,
   rows as ruRows,
+  sidebarHints as ruSidebarHints,
   titles as ruTitles,
 } from "./ru.js";
 import uk, {
   context as ukContext,
   patterns as ukPatterns,
   rows as ukRows,
+  sidebarHints as ukSidebarHints,
   titles as ukTitles,
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
   patterns as zhCNPatterns,
   rows as zhCNRows,
+  sidebarHints as zhCNSidebarHints,
   titles as zhCNTitles,
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
   patterns as zhTWPatterns,
   rows as zhTWRows,
+  sidebarHints as zhTWSidebarHints,
   titles as zhTWTitles,
 } from "./zh-TW.js";
 
@@ -86,6 +96,22 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
   uk: ukPatterns,
   "zh-CN": zhCNPatterns,
   "zh-TW": zhTWPatterns,
+};
+
+/**
+ * Hints of a sidebar row that hold the row's name, per language
+ * (dict/<lang>/patterns.json, the entries with `sidebarRow`).
+ */
+export const SIDEBAR_HINTS: Readonly<Record<DictionaryLocale, readonly SidebarHintEntry[]>> = {
+  de: deSidebarHints,
+  es: esSidebarHints,
+  ja: jaSidebarHints,
+  ko: koSidebarHints,
+  "pt-BR": ptBRSidebarHints,
+  ru: ruSidebarHints,
+  uk: ukSidebarHints,
+  "zh-CN": zhCNSidebarHints,
+  "zh-TW": zhTWSidebarHints,
 };
 
 /**
@@ -137,13 +163,13 @@ export const ROWS: Readonly<Record<DictionaryLocale, readonly RowEntry[]>> = {
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 5944,
-  es: 4294,
-  ja: 4782,
-  ko: 4337,
-  "pt-BR": 4288,
-  ru: 6078,
-  uk: 4336,
-  "zh-CN": 6009,
-  "zh-TW": 4337,
+  de: 5952,
+  es: 4308,
+  ja: 4794,
+  ko: 4351,
+  "pt-BR": 4302,
+  ru: 6086,
+  uk: 4350,
+  "zh-CN": 6017,
+  "zh-TW": 4351,
 };

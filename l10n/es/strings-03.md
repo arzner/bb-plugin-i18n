@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading settings navigation | Cargando navegación de ajustes | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar customization | Cargando personalización de la barra lateral | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar navigation | Cargando navegación de la barra lateral | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | Cargando habilidad | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | Cargando habilidades | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | Cargando habilidades de skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -76,6 +79,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Gestiona el trabajo programado de bb en proyectos y carpetas. Las automatizaciones ejecutan tareas recurrentes o puntuales sin prompts manuales. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Gestionado en | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | *same as English* | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual compact buffer | Búfer de compactación manual |  | `src/claude-code-context.json` |
 | Manual install | Instalación manual | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | Marca un archivo como Visto en una revisión devuelta por files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
 | Mark read | Marcar como leído | index (label) | `src/bb-0.51-04.json` |
@@ -114,12 +118,14 @@
 | MCP server | Servidor MCP | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-09.json` |
 | MCP server · tool call approval | Servidor MCP · aprobación de llamada a herramienta | plugin provider-codex (detail) | `src/bb-0.51-09.json` |
 | MCP server, bb CLI install, and Settings search | Servidor MCP, instalación de la CLI de bb y búsqueda en Ajustes | SettingsView (headline) | `src/bb-0.51-04.json` |
+| MCP tools | Herramientas MCP |  | `src/claude-code-context.json` |
 | Med | Medio | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Medium | Medio | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-04.json` |
 | Memory | Memoria | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-09.json` |
 | Memory \& Context | Memoria y contexto | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Memory (MiB) | Memoria (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Memory details | Detalles del recuerdo | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory files | Archivos de memoria |  | `src/claude-code-context.json` |
 | Memory importance | Importancia del recuerdo | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory kind | Tipo de recuerdo | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory summary | Resumen del recuerdo | plugin memory (aria-label) | `src/bb-0.51-09.json` |
@@ -142,6 +148,7 @@
 | Message metadata | Metadatos del mensaje | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Message not found | Mensaje no encontrado | thread-detail (text) | `src/bb-0.51-04.json` |
 | Messaged agent | Mensaje enviado al agente | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Messages | Mensajes |  | `src/claude-code-context.json` |
 | Messages above send together | Los mensajes de arriba se envían juntos | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | Enviando mensaje al agente | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Meta device authorization expired. Please restart login. | La autorización del dispositivo de Meta caducó. Vuelve a iniciar sesión. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -924,6 +931,7 @@
 | Recording | Grabando | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-05.json` |
 | Recording too short (minimum 1 second) | Grabación demasiado corta (mínimo 1 segundo) | thread-and-compose (text) | `src/bb-0.51-05.json` |
 | Red | Rojo | SettingsView, plugin tasks (label, red) | `src/bb-0.51-05.json` |
+| Redirected context | Contexto redirigido |  | `src/claude-code-context.json` |
 | Redo | Rehacer | plugin docs (label) | `src/bb-0.51-10.json` |
 | Refresh | Actualizar | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-05.json` |
 | Refresh file | Actualizar archivo | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
@@ -999,13 +1007,5 @@
 | Removing | Quitando | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | Quitando la asignación de Tailscale Serve de bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | No se pudo quitar el marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
-| Removing… | Quitando… | SettingsView (text) | `src/bb-0.51-05.json` |
-| Rename | Renombrar | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
-| Rename machine | Renombrar máquina | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
-| Rename the focused thread. | Renombra el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Rename thread | Renombrar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Renamed | Renombrado | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
-| Renaming | Renombrando | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
-| Rendering diagram... | Dibujando diagrama... | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

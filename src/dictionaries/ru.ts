@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2699,6 +2700,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP-сервер",
   "MCP server · tool call approval": "MCP-сервер · подтверждение вызова инструмента",
   "MCP server, bb CLI install, and Settings search": "MCP-сервер, установка bb CLI и поиск по настройкам",
+  "MCP tools": "Инструменты MCP",
   "MERGED": "СЛИТ",
   "Machine": "Машина",
   "Machine access": "Доступ к машинам",
@@ -2743,6 +2745,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов.",
   "Managed in": "Управляется в",
   "Manual": "Вручную",
+  "Manual compact buffer": "Буфер ручного сжатия",
   "Manual install": "Ручная установка",
   "Manually": "Вручную",
   "Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins.": "Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины.",
@@ -2813,6 +2816,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message queue edge cases:": "Краевые случаи очереди сообщений:",
   "Message this thread": "Написать в этот тред",
   "Messaged agent": "Сообщение агенту отправлено",
+  "Messages": "Сообщения",
   "Messages above send together": "Сообщения выше отправляются вместе",
   "Messaging agent": "Пишет агенту",
   "Meta device authorization expired. Please restart login.": "Срок авторизации устройства Meta истёк. Начни вход заново.",
@@ -3965,6 +3969,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "Запись",
   "Recording too short (minimum 1 second)": "Запись слишком короткая (минимум 1 секунда)",
   "Red": "Красный",
+  "Redirected context": "Перенаправленный контекст",
   "Redo": "Повторить",
   "Refactor the auth flow": "Отрефакторить поток авторизации",
   "Refactor the timeline cache": "Отрефакторить кэш ленты",
@@ -4981,6 +4986,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "System error": "Системная ошибка",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "Системные уведомления здесь недоступны. Используй поддерживаемый браузер по HTTPS или localhost.",
   "System prompt": "Системный промпт",
+  "System tools": "Системные инструменты",
   "Tags": "Теги",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve настроен, но адрес пока не отвечает",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve настроен, но адрес ведёт на другой сервер bb",
@@ -5400,8 +5406,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "Слишком много попыток входа из этой сети. Подожди минуту и попробуй снова.",
   "Too many wrong codes. Wait a few minutes, then try again.": "Слишком много неверных кодов. Подожди несколько минут и попробуй ещё раз.",
   "Tool arguments": "Аргументы инструмента",
+  "Tool calls": "Вызовы инструментов",
   "Tool execution interrupted": "Выполнение инструмента прервано",
   "Tool name, such as linear__create_issue": "Имя инструмента, например linear__create_issue",
+  "Tool results": "Результаты инструментов",
   "Tool:": "Инструмент:",
   "Tools": "Инструменты",
   "Top level": "Верхний уровень",
@@ -5476,6 +5484,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "Возврат из архива...",
   "Unassign me": "Снять с меня",
   "Unassigned": "Не назначено",
+  "Unattributed": "Без категории",
   "Unavailable": "Недоступен",
   "Unavailable for this version of BB.": "Недоступно для этой версии BB.",
   "Unavailable method": "Недоступный способ",
@@ -6200,6 +6209,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
   { en: "{label} · paired Yesterday", text: "{label} · сопряжена вчера" },
   { en: "last seen {label}", text: "была в сети {label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "Открыть тред «{name}»", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Открыть тред «{name}» (неотправленный черновик)", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "Новый тред в разделе «{name}»", sidebarRow: "group" },
+  { en: "{name} actions", text: "Действия с разделом «{name}»", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [

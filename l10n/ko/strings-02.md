@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize navigation | 탐색 사용자 지정 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
+| Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 다음 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 이전 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -593,6 +595,7 @@
 | Forwarded to other machines using | 다음 이름으로 다른 머신에 전달: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Found files | 파일 찾음 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Found on | 발견된 머신 | plugin mcp-gateway (aria-label, text) | `src/bb-0.52-01.json` |
+| Free space | 여유 공간 |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | 더 새로운 모델, 공급자를 넘나드는 질문 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
 | From a terminal: | 터미널에서: | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading reasoning levels | 추론 수준 불러오는 중 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | 레지스트리 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading servers | 서버 불러오는 중 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
-| Loading settings navigation | 설정 탐색 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar customization | 사이드바 사용자 지정 불러오는 중 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar navigation | 사이드바 탐색 불러오는 중 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
