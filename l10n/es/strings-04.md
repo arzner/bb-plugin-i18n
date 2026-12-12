@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renders app-wide floating interface content. | Muestra contenido flotante de la interfaz en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders plugin-provided content inside thread messages. | Muestra contenido del plugin dentro de los mensajes del hilo. | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | Muestra estos bloques de código delimitados dentro de los mensajes del asistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | Reabrir pestaña cerrada del panel | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Reabrir incidencia | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | Reabre la última pestaña cerrada del panel secundario. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -355,6 +358,7 @@
 | Sent to main thread | Enviado al hilo principal | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Serve ports are in use | Los puertos de Serve están en uso | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Server | Servidor | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | Servidor (detectado) |  | `src/bb-0.52-02.json` |
 | Server address | Dirección del servidor | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
 | Server machine | Máquina del servidor | plugin docs (text) | `src/bb-0.51-10.json` |
 | Server move | Traslado del servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
@@ -407,6 +411,11 @@
 | Shortcut already used by | Atajo ya usado por | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Mostrar 1 línea más | thread-detail (text) | `src/bb-0.51-06.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para máquinas en la nube: activado. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para equipos de escritorio: activado. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para portátiles: desactivado. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para máquinas de tipo desconocido: activado. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para servidores: activado. |  | `src/bb-0.52-02.json` |
 | Show all | Mostrar todo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | Mostrar todas las máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | Mostrar todas las notificaciones | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -997,14 +1006,5 @@
 | Toggle panel | Mostrar/ocultar panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | Alternar pantalla completa del panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | Mostrar/ocultar mensajes en cola | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
-| Toggle Sidebar | Mostrar/ocultar barra lateral | index (text) | `src/bb-0.51-07.json` |
-| Toggle sidebar | Mostrar/ocultar barra lateral | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
-| Token Usage \& Limits | Tokens y límites | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Tomorrow | Mañana | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Tomorrow morning | Mañana por la mañana | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | Demasiados intentos de inicio de sesión desde esta red. Espera un minuto y vuelve a intentarlo. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | Demasiados códigos incorrectos. Espera unos minutos e inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | Argumentos de la herramienta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | Nombre de la herramienta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

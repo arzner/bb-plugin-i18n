@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
+| Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
+| Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| User | Пользовательские | plugin skills, thread-detail (text) | `src/wave2-01.json` |
+| User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
+| User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |
+| User decided | Решение пользователя |  | `core.json` |
+| User messages | Сообщения пользователя |  | `src/wave6.json` |
+| using a terminal? | предпочитаешь терминал? |  | `src/wave2-12.json` |
 | Using the parent Account Pooler | Используется родительский Account Pooler | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Utilities | Утилиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Value | Значение | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50.json` |

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel full screen | 切換面板全螢幕 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Toggle queued messages | 切換已排入佇列的訊息 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
+| Toggle Sidebar | 切換側邊欄 | index (text) | `src/bb-0.51-07.json` |
+| Toggle sidebar | 切換側邊欄 | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
+| Token Usage \& Limits | Token 用量與限額 | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Tomorrow | 明天 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Tomorrow morning | 明天上午 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
+| Too many sign-in attempts from this network. Wait a minute, then try again. | 來自此網路的登入嘗試過多。請等待一分鐘後重試。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
+| Too many wrong codes. Wait a few minutes, then try again. | 配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 工具引數 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
 | Tool name, such as linear\_\_create\_issue | 工具名稱，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | 工具： | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -88,6 +97,7 @@
 | Uninstall | 解除安裝 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Uninstall plugin? | 解除安裝外掛？ | ToolsView (title) | `src/bb-0.51-07.json` |
 | Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-10.json` |
+| Unknown (detected) | 未知（自動偵測） |  | `src/bb-0.52-02.json` |
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | 未知錯誤 | SettingsView (text) | `src/bb-0.51-07.json` |

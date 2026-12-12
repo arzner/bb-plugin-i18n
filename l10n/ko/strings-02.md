@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle model forward | 다음 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 이전 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -77,6 +78,7 @@
 | Description — rich text, round-trips as markdown for agents | 설명 — 서식 있는 텍스트이며 에이전트에게는 Markdown으로 전달됩니다 | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | 원하는 변경 사항: \[새 스킬이 참고 스킬과 어떻게 달라야 하는지로 바꾸세요.\] | plugin skills (text) | `src/bb-0.51-02.json` |
 | Desktop | 데스크톱 | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
+| Desktop (detected) | 데스크톱 (감지됨) |  | `src/bb-0.52-02.json` |
 | Desktop notifications | 데스크톱 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Desktop updates haven't been checked yet. | 데스크톱 업데이트를 아직 확인하지 않았습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Destination machine name or ID (required for a thread without a host) | 대상 머신 이름 또는 ID(호스트가 없는 스레드에서는 필수) | plugin secrets (description) | `src/bb-0.52-02.json` |
@@ -874,6 +876,7 @@
 | Labels | 레이블 | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | 레이블, 에이전트 프리셋, 폴더입니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Laptop | 노트북 | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | 노트북 (감지됨) |  | `src/bb-0.52-02.json` |
 | Large | 크게 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | 보관된 대용량 파일 삭제됨 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | 보관된 스레드의 대용량 파일 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading sidebar customization | 사이드바 사용자 지정 불러오는 중 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 사이드바 탐색 불러오는 중 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | 스킬 불러오는 중 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
-| Loading skills | 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading skills.sh skills | skills.sh 스킬 불러오는 중 | plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading storage | 저장 공간 불러오는 중 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

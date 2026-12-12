@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4281 |
+| translated | 4291 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 99 |
+| templates | 100 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 38 |
 | window titles | 36 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle model forward |
-| [2](strings-02.md) | Cycle provider backward | Loading subagent activity... |
-| [3](strings-03.md) | Loading terminal | Renders these fenced code blocks inside… |
-| [4](strings-04.md) | Reopen closed panel tab | Tool name, such as linear\_\_create\_issue |
-| [5](strings-05.md) | Tool: | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle model backward |
+| [2](strings-02.md) | Cycle model forward | Loading skills |
+| [3](strings-03.md) | Loading skills.sh skills | Renders a custom interaction inside a th… |
+| [4](strings-04.md) | Renders app-wide floating interface cont… | Toggle queued messages |
+| [5](strings-05.md) | Toggle Sidebar | → rendering first cut |
 
 ## Templates
 
@@ -182,6 +182,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Guiar cuando esté listo (Intro), `{name}` para poner en cola |
 | Queue follow-up (Enter), `{name}` to steer | Poner el seguimiento en cola (Intro), `{name}` para guiar |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: `{name}` → `{name2}` |
+| Uploading `{name}` | Subiendo `{name}` |
 
 ## Context-dependent translations
 

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
+| Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Projects settings | Настройки проектов |  | `src/wave6.json` |
 | Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
 | Projects, sections, and nested threads. | Проекты, разделы и вложенные треды. |  | `src/batch4.json` |
 | Promise | *kept in English on purpose* |  | `src/wave2-01.json` |
@@ -858,6 +861,7 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
 | Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
 | Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
+| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
 | Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
 | Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
@@ -938,6 +942,11 @@
 | Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
 | Show 1 more line | Показать ещё 1 строку | thread-detail (text) | `src/bb-0.50.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Показывать изменения треда, пул-реквест и родительский с дочерними тредами в карточке в правом верхнем углу каждой области треда вместо места над полем ввода. Кнопка в заголовке открывает или закрепляет её; широкие области держат её рядом с перепиской. |  | `src/wave5.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для облачных машин: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ПК: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ноутбуков: выключено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
 | Show again | Показать снова |  | `src/wave2-07.json` |
 | Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
 | Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
@@ -997,14 +1006,5 @@
 | Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
 | Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
 | Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
-| Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
-| Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
-| Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

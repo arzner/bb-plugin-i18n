@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skills.sh skills | Cargando habilidades de skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
+| Loading storage | Cargando almacenamiento | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
+| Loading subagent activity... | Cargando actividad del subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading terminal | Cargando terminal | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading the changelog… | Cargando novedades… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | Cargando las conexiones… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1004,8 +1007,5 @@
 | Rendering diagram... | Dibujando diagrama... | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | Renderizando PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | Muestra una interacción personalizada dentro de un hilo. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders app-wide floating interface content. | Muestra contenido flotante de la interfaz en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders plugin-provided content inside thread messages. | Muestra contenido del plugin dentro de los mensajes del hilo. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Renders these fenced code blocks inside assistant messages. | Muestra estos bloques de código delimitados dentro de los mensajes del asistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

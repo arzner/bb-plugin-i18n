@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
@@ -483,6 +484,7 @@
 | Design Changelog Page | 设计更新日志页面 |  | `src/bb-0.51-02.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | 期望的更改：\[在此说明新技能应与参考有何不同。\] | plugin skills (text) | `src/bb-0.51-06.json` |
 | Desktop | 桌面端 | SettingsView, index (text, desktop, label) | `src/bb-0.51-12.json` |
+| Desktop (detected) | 桌面端（自动检测） |  | `src/bb-0.52-02.json` |
 | Desktop notifications | 桌面通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Desktop updates haven't been checked yet. | 尚未检查桌面版更新。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Desloppify High-Priority Worker | Desloppify 高优先级工作器 |  | `src/bb-0.51-02.json` |
@@ -1004,7 +1006,5 @@
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
-| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
-| File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

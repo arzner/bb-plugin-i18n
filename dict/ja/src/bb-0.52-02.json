@@ -838,5 +838,45 @@
  {
   "en": "Cloud",
   "ja": "クラウド"
+ },
+ {
+  "en": "Laptop (detected)",
+  "ja": "ノートPC（自動検出）"
+ },
+ {
+  "en": "Desktop (detected)",
+  "ja": "デスクトップ（自動検出）"
+ },
+ {
+  "en": "Server (detected)",
+  "ja": "サーバー（自動検出）"
+ },
+ {
+  "en": "Cloud (detected)",
+  "ja": "クラウド（自動検出）"
+ },
+ {
+  "en": "Unknown (detected)",
+  "ja": "不明（自動検出）"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "ja": "このマシンがオフラインの間、サイドバーに警告を表示します。ノートPCのデフォルト：オフ。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "ja": "このマシンがオフラインの間、サイドバーに警告を表示します。デスクトップのデフォルト：オン。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "ja": "このマシンがオフラインの間、サイドバーに警告を表示します。サーバーのデフォルト：オン。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "ja": "このマシンがオフラインの間、サイドバーに警告を表示します。クラウドマシンのデフォルト：オン。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "ja": "このマシンがオフラインの間、サイドバーに警告を表示します。種類が不明なマシンのデフォルト：オン。"
  }
 ]

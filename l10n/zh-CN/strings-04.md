@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
+| New bb skill | 新建 bb 技能 | plugin skills (label) | `src/bb-0.51-14.json` |
+| New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | 新分支来源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 新分支前缀 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
@@ -1003,8 +1006,5 @@
 | Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
 | Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

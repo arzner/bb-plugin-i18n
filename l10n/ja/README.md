@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4771 |
+| translated | 4781 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 97 |
+| templates | 98 |
 | sentences translated as one unit | 40 |
 | window titles | 37 |
 
@@ -60,11 +60,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't check for updates |
-| [2](strings-02.md) | Couldn't check npm for a newer release. | Invalid source. Check the marketplace li… |
-| [3](strings-03.md) | Invalid task link. Expected a task key l… | Preparing a command… |
-| [4](strings-04.md) | Preparing a reconnect command… | Stop workflow |
-| [5](strings-05.md) | Stopped | → rendering first cut |
+| [1](strings-01.md) | % left | Couldn't change automatic bb updates. |
+| [2](strings-02.md) | Couldn't check for updates | Invalid parent directory. |
+| [3](strings-03.md) | Invalid root directory. | Preferred microphone unavailable. Using… |
+| [4](strings-04.md) | Prefix | Stop annotating |
+| [5](strings-05.md) | Stop editing queued message | → rendering first cut |
 
 ## Templates
 
@@ -172,6 +172,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 有効にすると、localhost の URL が、BB を開くときに使っているホストまたは IP アドレスに書き換えられます。例：`{name}` → `{name2}` |
 | Archived `{n}` thread<br>Archived `{n}` threads | `{n}`件のスレッドをアーカイブしました |
 | Plugin: `{name}` | プラグイン：`{name}` |
+| Uploading `{name}` | `{name}` をアップロードしています |
 
 ## Sentences translated as one unit
 

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
+| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
+| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
+| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
@@ -612,6 +621,7 @@
 | Uninstall Tasks | 卸载“任务” |  | `src/bb-0.51-05.json` |
 | Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
 | Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
+| Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
 | Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
@@ -996,15 +1006,5 @@
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Your enabled plugins are running again. | 你启用的插件已重新运行。 | index (description) | `src/bb-0.51-07.json` |
-| Your GitHub account details: name, email address, GitHub login, and avatar URL. | 你的 GitHub 账号信息：姓名、电子邮件地址、GitHub 登录名和头像 URL。 |  | `src/bb-0.51-05.json` |
-| Your handle, and a record of each machine and server you enroll: its name, its subdomain, and a hash of its credential. We do not store the credential itself. | 你的用户名，以及你注册的每台机器和服务器的记录：名称、子域名和凭据的哈希值。我们不会存储凭据本身。 |  | `src/bb-0.51-05.json` |
-| Your message edit is in the composer | 你对消息的编辑已在输入框中 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Your messages | 你的消息 | ThreadOutline (label) | `src/bb-0.51-14.json` |
-| Your phone reaches bb over the same routes as your machines. | 你的手机通过与机器相同的路由访问 bb。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

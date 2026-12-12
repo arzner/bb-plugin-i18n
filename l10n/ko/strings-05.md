@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel full screen | 패널 전체 화면 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Toggle queued messages | 대기 중인 메시지 전환 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
+| Toggle Sidebar | 사이드바 전환 | index (text) | `src/bb-0.51-07.json` |
+| Toggle sidebar | 사이드바 전환 | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
+| Token Usage \& Limits | 토큰 사용량 및 한도 | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Tomorrow | 내일 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Tomorrow morning | 내일 아침 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
+| Too many sign-in attempts from this network. Wait a minute, then try again. | 이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
+| Too many wrong codes. Wait a few minutes, then try again. | 잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 도구 인수 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
 | Tool name, such as linear\_\_create\_issue | 도구 이름(예: linear\_\_create\_issue) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | 도구: | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -88,6 +97,7 @@
 | Uninstall | 제거 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Uninstall plugin? | 플러그인을 제거하시겠습니까? | ToolsView (title) | `src/bb-0.51-07.json` |
 | Unknown | 알 수 없음 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-10.json` |
+| Unknown (detected) | 알 수 없음 (감지됨) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | 알 수 없는 작업 사본 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | 알 수 없는 작업 사본 | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | 알 수 없는 오류 | SettingsView (text) | `src/bb-0.51-07.json` |

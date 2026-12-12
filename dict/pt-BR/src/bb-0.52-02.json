@@ -838,5 +838,45 @@
  {
   "en": "Cloud",
   "pt-BR": "Nuvem"
+ },
+ {
+  "en": "Laptop (detected)",
+  "pt-BR": "Notebook (detectado)"
+ },
+ {
+  "en": "Desktop (detected)",
+  "pt-BR": "Desktop (detectado)"
+ },
+ {
+  "en": "Server (detected)",
+  "pt-BR": "Servidor (detectado)"
+ },
+ {
+  "en": "Cloud (detected)",
+  "pt-BR": "Nuvem (detectada)"
+ },
+ {
+  "en": "Unknown (detected)",
+  "pt-BR": "Desconhecido (detectado)"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para notebooks: desativado."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para desktops: ativado."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para servidores: ativado."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas na nuvem: ativado."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas de tipo desconhecido: ativado."
  }
 ]

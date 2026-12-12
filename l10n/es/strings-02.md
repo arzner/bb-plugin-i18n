@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle model forward | Modelo siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | Proveedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Bajar el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -77,6 +78,7 @@
 | Description — rich text, round-trips as markdown for agents | Descripción: texto enriquecido, se guarda como Markdown para los agentes | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Cambios deseados: \[Sustituye esto por cómo debe diferir la nueva habilidad de la de referencia.\] | plugin skills (text) | `src/bb-0.51-02.json` |
 | Desktop | Escritorio | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
+| Desktop (detected) | Escritorio (detectado) |  | `src/bb-0.52-02.json` |
 | Desktop notifications | Notificaciones de escritorio | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Desktop updates haven't been checked yet. | Aún no se han buscado actualizaciones de escritorio. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Destination machine name or ID (required for a thread without a host) | Nombre o ID de la máquina de destino (obligatorio para un hilo sin host) | plugin secrets (description) | `src/bb-0.52-02.json` |
@@ -873,6 +875,7 @@
 | Labels | Etiquetas | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | Etiquetas, preajustes de agentes y carpetas. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Laptop | Portátil | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | Portátil (detectado) |  | `src/bb-0.52-02.json` |
 | Large | Grande | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | Archivos archivados grandes eliminados | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | Archivos grandes en hilos archivados | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading sidebar navigation | Cargando navegación de la barra lateral | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | Cargando habilidad | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | Cargando habilidades | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading skills.sh skills | Cargando habilidades de skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading storage | Cargando almacenamiento | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
-| Loading subagent activity... | Cargando actividad del subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

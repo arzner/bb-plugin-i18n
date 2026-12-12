@@ -936,6 +936,7 @@
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | 云端（自动检测） |  | `src/bb-0.52-02.json` |
 | Code \& Reviews | 代码与审阅 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Code block | 代码块 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Code expired | 代码已过期 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
@@ -1005,6 +1006,5 @@
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

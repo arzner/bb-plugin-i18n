@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Prefix | プレフィックス | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Prefix must start a valid git branch name | プレフィックスは有効な Git ブランチ名の先頭になる必要があります | index (message) | `src/bb-0.51-04.json` |
+| Preparing a command… | コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Preparing a reconnect command… | 再接続コマンドを準備しています… | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Preparing an enrollment command… | 登録コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Presented plan | プランを提示しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -718,6 +721,7 @@
 | Sent to main thread | メインのスレッドに送信しました | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Serve ports are in use | Serve のポートが使用中です | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Server | サーバー | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-05.json` |
+| Server (detected) | サーバー（自動検出） |  | `src/bb-0.52-02.json` |
 | Server address | サーバーアドレス | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
 | Server machine | サーバーのマシン | plugin docs (text) | `src/bb-0.51-09.json` |
 | Server move | サーバー移行 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
@@ -772,6 +776,11 @@
 | Shortcut already used by | このショートカットは次で使用中： | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show | 表示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-05.json` |
 | Show 1 more line | あと1行を表示 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | このマシンがオフラインの間、サイドバーに警告を表示します。クラウドマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | このマシンがオフラインの間、サイドバーに警告を表示します。デスクトップのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | このマシンがオフラインの間、サイドバーに警告を表示します。ノートPCのデフォルト：オフ。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | このマシンがオフラインの間、サイドバーに警告を表示します。種類が不明なマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | このマシンがオフラインの間、サイドバーに警告を表示します。サーバーのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
 | Show all | すべて表示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 | Show all machines | すべてのマシンを表示 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
 | Show all notifications | すべての通知を表示 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Stop and add to draft | 停止して下書きに追加 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Stop and remove | 停止して削除 | plugin storage-retention (action) | `src/bb-0.51-09.json` |
 | Stop annotating | 注釈を終了 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
-| Stop editing queued message | キュー内のメッセージの編集をやめる | QueuedMessagesList (cancelLabel) | `src/bb-0.51-05.json` |
-| Stop editing sent message | 送信済みメッセージの編集をやめる | thread-detail (cancelLabel) | `src/bb-0.51-05.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | インストールしたすべてのプラグインを、有効化の設定を保ったまま停止します。bb に同梱のプラグインは実行を続けます。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Stop loading | 読み込みを停止 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 接続を削除せずに、そのツールの提供を停止 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 停止を要求しました | thread-detail (title) | `src/bb-0.51-05.json` |
-| Stop run | 実行を停止 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
-| Stop turn | ターンを停止 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-05.json` |
-| Stop workflow | ワークフローを停止 | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

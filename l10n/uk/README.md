@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4323 |
+| translated | 4333 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 95 |
+| templates | 96 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 38 |
 | window titles | 37 |
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle model forward |
-| [2](strings-02.md) | Cycle provider backward | Loading storage |
-| [3](strings-03.md) | Loading subagent activity... | Renders app-wide floating interface cont… |
-| [4](strings-04.md) | Renders plugin-provided content inside t… | Too many wrong codes. Wait a few minutes… |
-| [5](strings-05.md) | Tool arguments | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle model backward |
+| [2](strings-02.md) | Cycle model forward | Loading skill |
+| [3](strings-03.md) | Loading skills | Rendering diagram... |
+| [4](strings-04.md) | Rendering PDF… | Toggle panel |
+| [5](strings-05.md) | Toggle panel full screen | → rendering first cut |
 
 ## Templates
 
@@ -178,6 +178,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Скерувати, коли буде готово (Enter), `{name}` — у чергу |
 | Queue follow-up (Enter), `{name}` to steer | Уточнення в чергу (Enter), `{name}` — скерувати |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: `{name}` → `{name2}` |
+| Uploading `{name}` | Вивантаження `{name}` |
 
 ## Context-dependent translations
 

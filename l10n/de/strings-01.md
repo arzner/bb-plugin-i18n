@@ -949,6 +949,7 @@
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
 | Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | Cloud (erkannt) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
 | Code \& Reviews | *same as English* | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Code block | Codeblock | plugin tasks (label) | `src/bb-0.50-34.json` |
@@ -1005,6 +1006,5 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
-| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

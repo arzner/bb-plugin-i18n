@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check for updates | アップデートを確認できませんでした | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | npm で新しいリリースを確認できませんでした。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | このエージェントを確認できませんでした | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | このスレッドのプルリクエストを確認できませんでした | plugin tasks (title) | `src/bb-0.51-07.json` |
@@ -218,6 +219,7 @@
 | Description — rich text, round-trips as markdown for agents | 説明 — リッチテキスト。エージェントには Markdown として渡されます | plugin tasks (placeholder) | `src/bb-0.51-07.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | 変更したい点：\[新しいスキルが参考スキルとどう違うべきかをここに書いてください。\] | plugin skills (text) | `src/bb-0.51-02.json` |
 | Desktop | デスクトップ | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
+| Desktop (detected) | デスクトップ（自動検出） |  | `src/bb-0.52-02.json` |
 | Desktop notifications | デスクトップ通知 | plugin push-notifications (label) | `src/bb-0.51-09.json` |
 | Desktop updates haven't been checked yet. | デスクトップ版のアップデートはまだ確認されていません。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Destination machine name or ID (required for a thread without a host) | 送信先マシンの名前または ID（ホストのないスレッドでは必須） | plugin secrets (description) | `src/bb-0.52-02.json` |
@@ -1004,7 +1006,5 @@
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
-| Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
-| Invalid source. Check the marketplace listing. | ソースが無効です。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

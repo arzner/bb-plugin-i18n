@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering PDF… | 正在渲染 PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
+| Renders a custom interaction inside a thread. | 在對話中呈現自訂互動。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders app-wide floating interface content. | 呈現應用程式層級的浮動介面內容。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | 在對話訊息中呈現外掛提供的內容。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | 在助理訊息中呈現這些圍欄程式碼區塊。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | 重新開啟已關閉的面板分頁 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -357,6 +360,7 @@
 | Sent to main thread | 已傳送到主對話 | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Serve ports are in use | Serve 連接埠已被佔用 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Server | 伺服器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | 伺服器（自動偵測） |  | `src/bb-0.52-02.json` |
 | Server address | 伺服器位址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
 | Server machine | 伺服器所在機器 | plugin docs (text) | `src/bb-0.51-10.json` |
 | Server move | 伺服器遷移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
@@ -409,6 +413,11 @@
 | Shortcut already used by | 此快速鍵已被以下項目使用： | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | 顯示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | 再顯示 1 行 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此機器離線時在側邊欄顯示警告。雲端機器預設：開。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 此機器離線時在側邊欄顯示警告。電腦預設：開。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此機器離線時在側邊欄顯示警告。筆電預設：關。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此機器離線時在側邊欄顯示警告。未知類型的機器預設：開。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此機器離線時在側邊欄顯示警告。伺服器預設：開。 |  | `src/bb-0.52-02.json` |
 | Show all | 全部顯示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | 顯示所有機器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | 顯示所有通知 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -997,14 +1006,5 @@
 | Toggle focused chat pane size | 切換目前聊天窗格大小 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | 切換模型選擇器 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | 切換面板 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel full screen | 切換面板全螢幕 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle queued messages | 切換已排入佇列的訊息 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
-| Toggle Sidebar | 切換側邊欄 | index (text) | `src/bb-0.51-07.json` |
-| Toggle sidebar | 切換側邊欄 | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
-| Token Usage \& Limits | Token 用量與限額 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Tomorrow | 明天 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Tomorrow morning | 明天上午 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | 來自此網路的登入嘗試過多。請等待一分鐘後重試。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | 配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

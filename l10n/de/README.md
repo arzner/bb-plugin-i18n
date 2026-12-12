@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5933 |
+| translated | 5943 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 94 |
+| templates | 95 |
 | sentences translated as one unit | 38 |
 | window titles | 34 |
 
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command expired |
-| [2](strings-02.md) | Command expires in | Failed turn |
-| [3](strings-03.md) | Failed workflow: | Must be an HTTP or HTTPS URL. |
-| [4](strings-04.md) | Must be at most 1. | Ran tool view\_file |
-| [5](strings-05.md) | Ran tool: | Start from: |
-| [6](strings-06.md) | Start on LIN-482 | Worktree removal started. |
-| [7](strings-07.md) | Worktree removed | 🧠 Extended |
+| [1](strings-01.md) | % left | Command descriptions |
+| [2](strings-02.md) | Command expired | Failed to upload attachment. |
+| [3](strings-03.md) | Failed tool: | Multi-machine workflows and bb Connect |
+| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran tool read\_file |
+| [5](strings-05.md) | Ran tool run\_command | Start a corrective turn now, or it will… |
+| [6](strings-06.md) | Start a new conversation | Workspace not found. |
+| [7](strings-07.md) | Workspace setup failed | 🧠 Extended |
 
 ## Templates
 
@@ -173,6 +173,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: `{name}` → `{name2}` |
+| Uploading `{name}` | `{name}` wird hochgeladen |
 
 ## Sentences translated as one unit
 

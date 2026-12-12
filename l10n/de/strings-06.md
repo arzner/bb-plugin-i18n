@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
+| Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
+| Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Start again | Neu beginnen | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
+| Start fresh context in this thread | Frischen Kontext in diesem Thread beginnen |  | `src/bb-0.50-13.json` |
+| Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
+| Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
 | Start side chat | Nebenchat starten | plugin side-chat (title) | `src/bb-0.50-32.json` |
 | Start terminal | Terminal starten | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.50-16.json` |
@@ -673,6 +682,7 @@
 | Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
 | Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
+| Unknown (detected) | Unbekannt (erkannt) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
 | Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
@@ -996,15 +1006,5 @@
 | Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
 | Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
 | Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
-| Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
-| Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |
-| Workspace starting | Arbeitsbereich wird gestartet |  | `src/bb-0.50-04.json` |
-| Workspace status unavailable | Status des Arbeitsbereichs nicht verfügbar |  | `src/bb-0.50-04.json` |
-| Workspace status unavailable. | Status des Arbeitsbereichs nicht verfügbar. |  | `src/bb-0.50-18.json` |
-| Workspace unavailable | Arbeitsbereich nicht verfügbar |  | `src/bb-0.50-05.json` |
-| Worktree | *same as English* | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.50-26.json` |
-| Worktree actions | Worktree-Aktionen |  | `src/bb-0.50-15.json` |
-| Worktree group | Worktree-Gruppe | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Worktree removal started. | Entfernen des Worktrees gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

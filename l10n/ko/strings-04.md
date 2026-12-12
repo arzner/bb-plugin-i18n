@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering PDF… | PDF 렌더링 중… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
+| Renders a custom interaction inside a thread. | 스레드 안에 사용자 지정 상호 작용을 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders app-wide floating interface content. | 앱 전체에 떠 있는 인터페이스 콘텐츠를 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | 스레드 메시지 안에 플러그인이 제공하는 콘텐츠를 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | 어시스턴트 메시지 안의 이 펜스 코드 블록을 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | 닫은 패널 탭 다시 열기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -357,6 +360,7 @@
 | Sent to main thread | 메인 스레드로 보냄 | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Serve ports are in use | Serve 포트가 사용 중입니다 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Server | 서버 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | 서버 (감지됨) |  | `src/bb-0.52-02.json` |
 | Server address | 서버 주소 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
 | Server machine | 서버 머신 | plugin docs (text) | `src/bb-0.51-10.json` |
 | Server move | 서버 이전 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
@@ -409,6 +413,11 @@
 | Shortcut already used by | 이미 사용 중인 바로 가기: | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | 표시 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | 1줄 더 보기 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 클라우드 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 데스크톱 기본값: 켬. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 노트북 기본값: 끔. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 유형을 알 수 없는 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 서버 기본값: 켬. |  | `src/bb-0.52-02.json` |
 | Show all | 모두 표시 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | 모든 머신 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | 모든 알림 표시 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -997,14 +1006,5 @@
 | Toggle focused chat pane size | 포커스된 채팅 창 크기 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | 모델 선택기 열기/닫기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | 패널 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel full screen | 패널 전체 화면 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle queued messages | 대기 중인 메시지 전환 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
-| Toggle Sidebar | 사이드바 전환 | index (text) | `src/bb-0.51-07.json` |
-| Toggle sidebar | 사이드바 전환 | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
-| Token Usage \& Limits | 토큰 사용량 및 한도 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Tomorrow | 내일 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Tomorrow morning | 내일 아침 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | 이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | 잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

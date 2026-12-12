@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 | Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
 | Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
 | Recheck | 重新检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
@@ -640,6 +643,7 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
 | Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
+| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
 | Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
 | Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
@@ -715,6 +719,11 @@
 | Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
 | Show 1 more line | 再显示 1 行 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | 在每个对话窗格右上角的卡片中（而不是输入框上方）显示对话的更改、Pull Request 以及父对话和子对话。标题栏按钮可打开或固定它；宽窗格会将其显示在对话记录旁边。 |  | `src/bb-0.51-04.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此机器离线时在侧边栏显示提醒。云端机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 此机器离线时在侧边栏显示提醒。桌面端机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此机器离线时在侧边栏显示提醒。笔记本电脑默认：关。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此机器离线时在侧边栏显示提醒。未知类型的机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此机器离线时在侧边栏显示提醒。服务器默认：开。 |  | `src/bb-0.52-02.json` |
 | Show again | 再次显示 |  | `src/bb-0.51-04.json` |
 | Show all | 全部显示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-12.json` |
 | Show all machines | 显示所有机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
@@ -997,14 +1006,5 @@
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
-| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
-| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

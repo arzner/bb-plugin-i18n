@@ -1005,6 +1005,30 @@ describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)",
     });
   }
 
+  // With no type chosen, the select shows bb's detection, "<type> (detected)",
+  // and the warning switch describes the type's default: one text node each.
+  const DETECTED = ["Laptop", "Desktop", "Server", "Cloud", "Unknown"].map((type) => `${type} (detected)`);
+  const DEFAULTS = ["laptops: off.", "desktops: on.", "servers: on.", "cloud machines: on.", "machines of unknown type: on."].map(
+    (tail) => `Show a warning in the sidebar while this machine is offline. Default for ${tail}`,
+  );
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: translates the detected type and the default of the offline warning`, () => {
+      for (const key of [...DETECTED, ...DEFAULTS]) {
+        expect(translateValue(dictionary, key), key).not.toBeNull();
+      }
+    });
+  }
+
+  it("names the detected type as the select's options do", () => {
+    for (const [locale, types] of Object.entries(MACHINE_TYPES)) {
+      const dictionary = DICTIONARIES[locale as keyof typeof DICTIONARIES];
+      for (const [english, shown] of Object.entries(types)) {
+        expect(translateValue(dictionary, `${english} (detected)`), `${locale} ${english}`).toContain(shown);
+      }
+    }
+  });
+
   it("uk and Chinese Desktop name neither a badge-only phrase nor the desktop screen", () => {
     expect(translateValue(DICTIONARIES.uk, "Desktop")).not.toBe("Для ПК");
     expect(translateValue(DICTIONARIES["zh-CN"], "Desktop")).not.toBe("桌面");
@@ -1097,4 +1121,14 @@ describe("no user content collected as a label (#125)", () => {
     const matcher = compilePatterns("ru", PATTERNS.ru);
     expect(matcher.translate("Project: BB")).toBe("Проект: BB");
   });
+
+  for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+    it(`${locale}: translates an attachment's upload status through a template, with its name as written`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      const translated = translateValue(dictionary, "Uploading image.png", matcher);
+      expect(translated).not.toBeNull();
+      expect(translated).toContain("image.png");
+      expect(translated).not.toContain("Uploading");
+    });
+  }
 });

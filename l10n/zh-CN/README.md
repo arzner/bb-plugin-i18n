@@ -45,12 +45,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5999 |
+| translated | 6009 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 97 |
+| templates | 98 |
 | sentences translated as one unit | 38 |
 | window titles | 37 |
 
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit and squash merge |
-| [2](strings-02.md) | Commit changes | File attachment |
-| [3](strings-03.md) | File changed on disk, edits not saved. | New bb skill options |
-| [4](strings-04.md) | New branch | Rebase merging pull request |
-| [5](strings-05.md) | Recent | Stop turn |
-| [6](strings-06.md) | Stop workflow | Your phone reaches bb over the same rout… |
-| [7](strings-07.md) | Your provider subscription usage. | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit + squash merge |
+| [2](strings-02.md) | Commit and squash merge | File |
+| [3](strings-03.md) | File actions | New automation |
+| [4](strings-04.md) | New automation options | Reasoning |
+| [5](strings-05.md) | Rebase | Stop and transcribe recording |
+| [6](strings-06.md) | Stop annotating | Your browser blocked access to bb on thi… |
+| [7](strings-07.md) | Your browser blocked copying. The code i… | 🧠 Extended |
 
 ## Templates
 
@@ -174,6 +174,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
+| Uploading `{name}` | 正在上传 `{name}` |
 
 ## Sentences translated as one unit
 

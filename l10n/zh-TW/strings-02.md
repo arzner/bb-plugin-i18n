@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cycle model forward | 下一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider backward | 上一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle provider forward | 下一個提供者 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 降低推理強度 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -77,6 +78,7 @@
 | Description — rich text, round-trips as markdown for agents | 描述——富文字，以 Markdown 形式傳給代理程式 | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | 期望的變更：\[在此說明新技能應與參考有何不同。\] | plugin skills (text) | `src/bb-0.51-02.json` |
 | Desktop | 電腦 | SettingsView, index (text, desktop, label) | `src/bb-0.51-02.json` |
+| Desktop (detected) | 電腦（自動偵測） |  | `src/bb-0.52-02.json` |
 | Desktop notifications | 桌面通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Desktop updates haven't been checked yet. | 尚未檢查桌面版更新。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Destination machine name or ID (required for a thread without a host) | 目標機器的名稱或 ID（沒有主機的對話必須提供） | plugin secrets (description) | `src/bb-0.52-02.json` |
@@ -874,6 +876,7 @@
 | Labels | 標籤 | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Labels, agent presets, and folders. | 標籤、代理程式預設組合和資料夾。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Laptop | 筆電 | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | 筆電（自動偵測） |  | `src/bb-0.52-02.json` |
 | Large | 大 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | 已刪除大型封存檔案 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
 | Large files in archived threads | 已封存對話中的大檔案 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Loading sidebar customization | 正在載入側邊欄自訂 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 正在載入側邊欄導覽 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | 正在載入技能 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
-| Loading skills | 正在載入技能 | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading skills.sh skills | 正在載入 skills.sh 技能 | plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading storage | 正在載入儲存空間 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

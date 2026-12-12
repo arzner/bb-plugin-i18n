@@ -674,6 +674,7 @@
 | Closed agent | 에이전트 닫음 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | 에이전트 닫는 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | 클라우드 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | 클라우드 (감지됨) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51-01.json` |
 | Code \& Reviews | 코드 및 검토 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Code block | 코드 블록 | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1005,6 +1006,5 @@
 | Customize list | 목록 사용자 지정 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | 탐색 사용자 지정 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle model forward | 다음 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

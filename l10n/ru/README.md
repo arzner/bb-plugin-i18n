@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6067 |
+| translated | 6077 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 95 |
+| templates | 96 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 38 |
 | window titles | 37 |
@@ -66,13 +66,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
-| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin threads. |
-| [3](strings-03.md) | Failed to queue message | Message |
-| [4](strings-04.md) | Message actions | Projects settings |
-| [5](strings-05.md) | Projects unavailable | Show the latest release notes as a compa… |
-| [6](strings-06.md) | Show the next question without submittin… | using a terminal? |
-| [7](strings-07.md) | Using the parent Account Pooler | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex and Claude Code updates available |
+| [2](strings-02.md) | Codex authorization returned an invalid… | Failed to open terminal |
+| [3](strings-03.md) | Failed to pin thread. | Merging pull request |
+| [4](strings-04.md) | Mermaid diagram | Project: Personal |
+| [5](strings-05.md) | Projects | Show short summaries for commands that r… |
+| [6](strings-06.md) | Show shortcut badges after holding Comma… | Use uppercase letters, numbers, and unde… |
+| [7](strings-07.md) | Use your own domain or an address on a s… | 🧠 Extended |
 
 ## Templates
 
@@ -180,6 +180,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Направить, когда будет готово (Enter), `{name}` — в очередь |
 | Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
+| Uploading `{name}` | Загрузка `{name}` |
 
 ## Context-dependent translations
 

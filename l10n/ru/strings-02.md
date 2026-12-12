@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
@@ -553,6 +554,7 @@
 | Design Changelog Page | Дизайн страницы changelog |  | `src/wave2-08.json` |
 | Desired changes: \[Replace this with how the new skill should differ from the reference.\] | Желаемые изменения: \[Опишите, чем новый навык должен отличаться от образца.\] | plugin skills (text) | `src/wave2-05.json` |
 | Desktop | ПК | SettingsView, index (text, desktop, label) | `src/batch1.json` |
+| Desktop (detected) | ПК (автоопределение) |  | `src/bb-0.52-02.json` |
 | Desktop notifications | Уведомления на ПК | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Desktop updates haven't been checked yet. | Обновления приложения для ПК ещё не проверялись. | SettingsView (text) | `src/bb-0.50.json` |
 | Desloppify High-Priority Worker | Desloppify-воркер высокого приоритета |  | `src/wave2-08.json` |
@@ -1005,7 +1007,5 @@
 | Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 | Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
 | Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
-| Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
-| Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

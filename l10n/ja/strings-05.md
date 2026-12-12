@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop editing queued message | キュー内のメッセージの編集をやめる | QueuedMessagesList (cancelLabel) | `src/bb-0.51-05.json` |
+| Stop editing sent message | 送信済みメッセージの編集をやめる | thread-detail (cancelLabel) | `src/bb-0.51-05.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | インストールしたすべてのプラグインを、有効化の設定を保ったまま停止します。bb に同梱のプラグインは実行を続けます。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Stop loading | 読み込みを停止 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Stop offering a connection's tools without removing it | 接続を削除せずに、そのツールの提供を停止 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | 停止を要求しました | thread-detail (title) | `src/bb-0.51-05.json` |
+| Stop run | 実行を停止 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
+| Stop turn | ターンを停止 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-05.json` |
+| Stop workflow | ワークフローを停止 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Stopped | 停止済み | ToolsView (label) | `src/bb-0.51-05.json` |
 | Stopped manually | 手動で停止しました |  | `src/bb-0.52-04.json` |
 | Stopped shell | シェルを停止しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -508,6 +517,7 @@
 | Uninstall | アンインストール | ToolsView (text) | `src/bb-0.51-06.json` |
 | Uninstall plugin? | プラグインをアンインストールしますか？ | ToolsView (title) | `src/bb-0.51-06.json` |
 | Unknown | 不明 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
+| Unknown (detected) | 不明（自動検出） |  | `src/bb-0.52-02.json` |
 | Unknown checkout | 不明な作業コピー | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | unknown checkout | 不明な作業コピー | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | 不明なエラー | SettingsView (text) | `src/bb-0.51-06.json` |

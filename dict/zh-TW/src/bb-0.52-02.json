@@ -838,5 +838,45 @@
  {
   "en": "Cloud",
   "zh-TW": "雲端"
+ },
+ {
+  "en": "Laptop (detected)",
+  "zh-TW": "筆電（自動偵測）"
+ },
+ {
+  "en": "Desktop (detected)",
+  "zh-TW": "電腦（自動偵測）"
+ },
+ {
+  "en": "Server (detected)",
+  "zh-TW": "伺服器（自動偵測）"
+ },
+ {
+  "en": "Cloud (detected)",
+  "zh-TW": "雲端（自動偵測）"
+ },
+ {
+  "en": "Unknown (detected)",
+  "zh-TW": "未知（自動偵測）"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "zh-TW": "此機器離線時在側邊欄顯示警告。筆電預設：關。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "zh-TW": "此機器離線時在側邊欄顯示警告。電腦預設：開。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "zh-TW": "此機器離線時在側邊欄顯示警告。伺服器預設：開。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "zh-TW": "此機器離線時在側邊欄顯示警告。雲端機器預設：開。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "zh-TW": "此機器離線時在側邊欄顯示警告。未知類型的機器預設：開。"
  }
 ]
