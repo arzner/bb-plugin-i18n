@@ -877,6 +877,7 @@
 | Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
 | Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
 | Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
+| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
 | Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
 | Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
 | Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
@@ -1005,6 +1006,5 @@
 | Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
 | Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
 | Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -40,6 +40,10 @@
     "ja": "権限：ネットワークアクセス"
   },
   {
+    "en": "Session grant: Network access",
+    "ja": "セッション単位の許可：ネットワークアクセス"
+  },
+  {
     "en": "Explored",
     "ja": "探索しました"
   },

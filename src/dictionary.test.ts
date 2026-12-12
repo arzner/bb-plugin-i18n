@@ -1136,3 +1136,213 @@ describe("no user content collected as a label (#125)", () => {
     });
   }
 });
+
+describe("Monaco prompt: another file over unsaved edits (#135)", () => {
+  // bb renders ["Open ", name, " and discard your unsaved changes?",
+  // <Discard and open>, <Cancel>]: three text nodes around the file name.
+  // The row fills the two pieces bb writes; the name is a fixed slot and
+  // keeps bb's text. `shared` is the wording the sentence takes from the
+  // language's «Reload from disk and discard your unsaved changes?».
+  const expected: Record<string, { sentence: string; shared: string }> = {
+    ru: { sentence: "Открыть other.txt и отбросить несохранённые изменения?", shared: "отбросить несохранённые изменения?" },
+    de: {
+      sentence: "Datei other.txt öffnen und deine ungespeicherten Änderungen verwerfen?",
+      shared: "deine ungespeicherten Änderungen verwerfen?",
+    },
+    "zh-CN": { sentence: "打开 other.txt 并丢弃未保存的更改？", shared: "丢弃未保存的更改？" },
+    "zh-TW": { sentence: "開啟 other.txt 並捨棄未儲存的變更？", shared: "捨棄未儲存的變更？" },
+    ja: { sentence: "未保存の変更を破棄して other.txt を開きますか？", shared: "未保存の変更を破棄" },
+    ko: { sentence: "저장하지 않은 변경 사항을 버리고 other.txt 파일을 여시겠습니까?", shared: "저장하지 않은 변경 사항을 버리" },
+    uk: { sentence: "Відкрити other.txt і відкинути незбережені зміни?", shared: "відкинути незбережені зміни?" },
+    es: { sentence: "¿Abrir other.txt y descartar los cambios sin guardar?", shared: "descartar los cambios sin guardar?" },
+    "pt-BR": {
+      sentence: "Abrir other.txt e descartar suas alterações não salvas?",
+      shared: "descartar suas alterações não salvas?",
+    },
+  };
+  const EDGES = /^(\s*)[\s\S]*?(\s*)$/;
+
+  /** What the row shows for bb's three text nodes, or null when no entry matches. */
+  function shown(locale: keyof typeof ROWS, raws: readonly string[]): string | null {
+    const rules = compileRows(locale, ROWS[locale], {
+      onInvalid: (error) => {
+        throw error;
+      },
+    });
+    const pieces = raws.map((raw) => ({ text: normalizeKey(raw), raw, locked: false }));
+    const match = rules?.match(pieces, 0) ?? null;
+    if (match === null) return null;
+    expect(match.texts[1], "the file name is a fixed slot").toBeNull();
+    return raws
+      .map((raw, index) => {
+        const text = match.texts[index];
+        if (text === null || text === undefined) return raw;
+        const [, leading = "", trailing = ""] = EDGES.exec(raw) ?? [];
+        return `${leading}${text}${trailing}`;
+      })
+      .join("");
+  }
+
+  it("has a sentence for every language of the registry", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, { sentence, shared }] of Object.entries(expected)) {
+    const key = locale as keyof typeof ROWS;
+
+    it(`${locale}: reads as one sentence around the file name`, () => {
+      expect(normalizeKey(shown(key, ["Open ", "other.txt", " and discard your unsaved changes?"]) ?? "")).toBe(sentence);
+    });
+
+    it(`${locale}: is worded like the reload prompt`, () => {
+      const reload = translateValue(DICTIONARIES[key], "Reload from disk and discard your unsaved changes?");
+      expect(reload).toContain(shared);
+      expect(sentence).toContain(shared);
+    });
+
+    it(`${locale}: keeps any file name as bb wrote it`, () => {
+      // A name that is a dictionary key, one with spaces, a dotfile.
+      for (const name of ["Settings", "my notes  v2.md", ".env", "Open"]) {
+        const text = shown(key, ["Open ", name, " and discard your unsaved changes?"]);
+        expect(text, name).not.toBeNull();
+        expect(text, name).toContain(name);
+        expect(text, name).not.toMatch(/and discard|__BB_/);
+      }
+    });
+  }
+
+  it("leaves the fragment alone in the shared exclusions", () => {
+    // Without the row, the tail stays English rather than half-translated.
+    expect(EXCLUDED.some((entry: { en: string }) => entry.en === "and discard your unsaved changes?")).toBe(true);
+  });
+});
+
+describe("approval card detail lines (#136)", () => {
+  // bb builds them as template literals: one text node per line
+  // (`<li>`). The label is translated, the value (an item id, a command, a
+  // path) stays as it is. null: the line stays English.
+  const lines = [
+    "Item: dadeaa3aa9-i17",
+    "Command: npm test",
+    "Action: Read src/app.ts",
+    "Write root: /tmp/demo",
+    "Session grant: Write 1 path",
+    "Session grant: Read 3 paths",
+    "Session grant: Network access",
+  ] as const;
+  const expected: Record<string, readonly (string | null)[]> = {
+    ru: [
+      "Элемент: dadeaa3aa9-i17",
+      "Команда: npm test",
+      "Действие: Read src/app.ts",
+      "Корень записи: /tmp/demo",
+      "Разрешение на сессию: запись 1 пути",
+      "Разрешение на сессию: чтение 3 путей",
+      "Разрешение на сессию: доступ к сети",
+    ],
+    de: [
+      "Element: dadeaa3aa9-i17",
+      "Befehl: npm test",
+      "Aktion: Read src/app.ts",
+      "Schreibbereich: /tmp/demo",
+      "Freigabe für die Sitzung: 1 Pfad schreiben",
+      "Freigabe für die Sitzung: 3 Pfade lesen",
+      "Freigabe für die Sitzung: Netzwerkzugriff",
+    ],
+    "zh-CN": [
+      "条目：dadeaa3aa9-i17",
+      "命令：npm test",
+      "操作：Read src/app.ts",
+      "写入根目录：/tmp/demo",
+      "会话授权：写入 1 个路径",
+      "会话授权：读取 3 个路径",
+      "会话授权：网络访问",
+    ],
+    "zh-TW": [
+      "項目：dadeaa3aa9-i17",
+      "命令：npm test",
+      "操作：Read src/app.ts",
+      "寫入根目錄：/tmp/demo",
+      "工作階段授權：寫入 1 個路徑",
+      "工作階段授權：讀取 3 個路徑",
+      "工作階段授權：網路存取",
+    ],
+    ja: [
+      "項目：dadeaa3aa9-i17",
+      "コマンド：npm test",
+      "操作：Read src/app.ts",
+      "書き込みルート：/tmp/demo",
+      "セッション単位の許可：1件のパスへの書き込み",
+      "セッション単位の許可：3件のパスの読み取り",
+      "セッション単位の許可：ネットワークアクセス",
+    ],
+    ko: [
+      "항목: dadeaa3aa9-i17",
+      "명령: npm test",
+      "작업: Read src/app.ts",
+      "쓰기 루트: /tmp/demo",
+      "세션 허용: 경로 1개 쓰기",
+      "세션 허용: 경로 3개 읽기",
+      "세션 허용: 네트워크 액세스",
+    ],
+    uk: [
+      "Елемент: dadeaa3aa9-i17",
+      "Команда: npm test",
+      "Дія: Read src/app.ts",
+      "Корінь запису: /tmp/demo",
+      "Дозвіл на сеанс: запис 1 шляху",
+      "Дозвіл на сеанс: читання 3 шляхів",
+      "Дозвіл на сеанс: доступ до мережі",
+    ],
+    es: [
+      "Elemento: dadeaa3aa9-i17",
+      "Comando: npm test",
+      "Acción: Read src/app.ts",
+      "Raíz de escritura: /tmp/demo",
+      "Permiso de sesión: escribir 1 ruta",
+      "Permiso de sesión: leer 3 rutas",
+      "Permiso de sesión: acceso a la red",
+    ],
+    "pt-BR": [
+      // "Item" is the same word in Portuguese: no entry, the line stays as it is.
+      null,
+      "Comando: npm test",
+      "Ação: Read src/app.ts",
+      "Raiz de gravação: /tmp/demo",
+      "Permissão da sessão: gravar 1 caminho",
+      "Permissão da sessão: ler 3 caminhos",
+      "Permissão da sessão: acesso à rede",
+    ],
+  };
+
+  it("has a table for every language of the registry", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, translations] of Object.entries(expected)) {
+    const key = locale as keyof typeof PATTERNS;
+    const matcher = compilePatterns(locale, PATTERNS[key]);
+    const translate = (english: string) => translateValue(DICTIONARIES[key], english, matcher);
+
+    it(`${locale}: translates the labels and keeps the values`, () => {
+      lines.forEach((english, index) => {
+        expect(translate(english), english).toBe(translations[index]);
+      });
+      // Any id stays as bb wrote it, case and punctuation included.
+      const item = translate("Item: toolu_01AbC-Xyz.9");
+      if (translations[0] !== null) expect(item).toMatch(/ ?toolu_01AbC-Xyz\.9$/);
+    });
+
+    it(`${locale}: keeps a session grant of several permissions English`, () => {
+      // One template has one plural slot; a half-translated list would read worse.
+      expect(translate("Session grant: Read 1 path, Write 2 paths")).toBeNull();
+      expect(translate("Session grant: Network access, Write 1 path")).toBeNull();
+    });
+
+    it(`${locale}: keeps the provider's reason English`, () => {
+      // Claude Code writes it at run time; it is not one of bb's strings and
+      // gets no entry (glossary). The title itself is not protected yet (#170).
+      expect(translate("Path is outside allowed working directories")).toBeNull();
+    });
+  }
+});

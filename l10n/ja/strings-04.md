@@ -735,6 +735,7 @@
 | Service | サービス | ToolsView (text) | `src/bb-0.51-05.json` |
 | Session cost | セッションの費用 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Session grant | セッション単位の許可 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Session grant: Network access | セッション単位の許可：ネットワークアクセス |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -1005,6 +1006,5 @@
 | Stop and add text | 停止してテキストを追加 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-05.json` |
 | Stop and add to draft | 停止して下書きに追加 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Stop and remove | 停止して削除 | plugin storage-retention (action) | `src/bb-0.51-09.json` |
-| Stop annotating | 注釈を終了 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

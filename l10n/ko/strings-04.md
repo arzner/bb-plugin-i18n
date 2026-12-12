@@ -374,6 +374,7 @@
 | Service | 서비스 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Session cost | 세션 비용 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | 세션 허용 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | 세션 허용: 네트워크 액세스 |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Toggle diff | diff 전환 | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | 포커스된 채팅 창 크기 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | 모델 선택기 열기/닫기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel | 패널 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

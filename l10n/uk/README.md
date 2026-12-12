@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4333 |
+| translated | 4334 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 96 |
+| templates | 102 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 38 |
+| sentences translated as one unit | 39 |
 | window titles | 37 |
 
 ## Strings
@@ -69,8 +69,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cycle model backward |
 | [2](strings-02.md) | Cycle model forward | Loading skill |
 | [3](strings-03.md) | Loading skills | Rendering diagram... |
-| [4](strings-04.md) | Rendering PDF… | Toggle panel |
-| [5](strings-05.md) | Toggle panel full screen | → rendering first cut |
+| [4](strings-04.md) | Rendering PDF… | Toggle model picker |
+| [5](strings-05.md) | Toggle panel | → rendering first cut |
 
 ## Templates
 
@@ -132,6 +132,12 @@ examples of the numbers it is used for.
 | Tool: `{name}` | Інструмент: `{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1, 21, 31:** Дозвіл: читання `{n}` шляху<br>**2, 3, 4:** Дозвіл: читання `{n}` шляхів<br>**0, 5, 6:** Дозвіл: читання `{n}` шляхів<br>**0.5:** Дозвіл: читання `{n}` шляху |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1, 21, 31:** Дозвіл: запис `{n}` шляху<br>**2, 3, 4:** Дозвіл: запис `{n}` шляхів<br>**0, 5, 6:** Дозвіл: запис `{n}` шляхів<br>**0.5:** Дозвіл: запис `{n}` шляху |
+| Item: `{name}` | Елемент: `{name}` |
+| Command: `{name}` | Команда: `{name}` |
+| Action: `{name}` | Дія: `{name}` |
+| Write root: `{name}` | Корінь запису: `{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | **1, 21, 31:** Дозвіл на сеанс: читання `{n}` шляху<br>**2, 3, 4:** Дозвіл на сеанс: читання `{n}` шляхів<br>**0, 5, 6:** Дозвіл на сеанс: читання `{n}` шляхів<br>**0.5:** Дозвіл на сеанс: читання `{n}` шляху |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | **1, 21, 31:** Дозвіл на сеанс: запис `{n}` шляху<br>**2, 3, 4:** Дозвіл на сеанс: запис `{n}` шляхів<br>**0, 5, 6:** Дозвіл на сеанс: запис `{n}` шляхів<br>**0.5:** Дозвіл на сеанс: запис `{n}` шляху |
 | Today, `{n}`:`{n2}` | Сьогодні, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Сьогодні, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Сьогодні, `{n}`:`{n2}` PM |
@@ -241,6 +247,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | Шукає файли │ за шаблоном «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Нова │ гілка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Вибрано: `{n}` тред │ ∅<br>**2, 3, 4:** Вибрано: `{n}` треди │ ∅<br>**0, 5, 6:** Вибрано: `{n}` тредів │ ∅<br>**0.5:** Вибрано: `{n}` треду │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | Відкрити │ \[…\] │ і відкинути незбережені зміни? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

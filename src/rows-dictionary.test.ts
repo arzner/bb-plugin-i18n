@@ -531,3 +531,43 @@ describe.each(REGISTRY)("the bulk thread menu header (#150) in %s", (locale) => 
     ]);
   });
 });
+
+/**
+ * The Monaco editor's prompt of #135 as bb renders it: three text nodes
+ * straight in a flex `div`, the file name in the middle, then the two
+ * buttons. The name is a fixed slot; a name that is a dictionary key
+ * ("Settings") keeps bb's English all the same.
+ */
+describe.each(REGISTRY)("the Monaco prompt over unsaved edits (#135) in %s", (locale) => {
+  function prompt(name: string): HTMLElement {
+    const banner = document.createElement("div");
+    banner.setAttribute("role", "status");
+    banner.append("Open ", name, " and discard your unsaved changes?");
+    for (const label of ["Discard and open", "Cancel"]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      banner.append(button);
+    }
+    document.body.append(banner);
+    return banner;
+  }
+
+  it("translates the sentence around the file name and the buttons, and restores them", () => {
+    const banners = ["other.txt", "Settings"].map(prompt);
+    const before = banners.map((banner) => [...banner.childNodes].map((node) => node.textContent));
+    const tr = start(locale);
+    for (const [index, banner] of banners.entries()) {
+      const name = index === 0 ? "other.txt" : "Settings";
+      const [open, file, rest, discard, cancel] = [...banner.childNodes].map((node) => node.textContent ?? "");
+      expect(file, name).toBe(name);
+      expect(open, name).not.toBe("Open ");
+      expect(rest, name).not.toMatch(/discard|unsaved|__BB_/);
+      expect(discard, name).toBe(dictionaryFor(locale)["Discard and open"]);
+      expect(cancel, name).toBe(dictionaryFor(locale).Cancel);
+      expect(banner.childNodes, name).toHaveLength(5);
+    }
+    tr.stop();
+    translator = null;
+    expect(banners.map((banner) => [...banner.childNodes].map((node) => node.textContent))).toEqual(before);
+  });
+});

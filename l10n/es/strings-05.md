@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle queued messages | Mostrar/ocultar mensajes en cola | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
 | Toggle Sidebar | Mostrar/ocultar barra lateral | index (text) | `src/bb-0.51-07.json` |
 | Toggle sidebar | Mostrar/ocultar barra lateral | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
 | Token Usage \& Limits | Tokens y límites | marketplace (displayName) | `src/bb-0.51-10.json` |

@@ -659,6 +659,7 @@
 | Service URL | 服务 URL |  | `src/bb-0.51-04.json` |
 | Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Session grant | 会话授权 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Session grant: Network access | 会话授权：网络访问 |  | `core.json` |
 | Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
 | Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
 | Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

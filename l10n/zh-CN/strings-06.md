@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
 | Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1005,6 +1006,5 @@
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

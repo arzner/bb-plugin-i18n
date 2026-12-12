@@ -40,6 +40,10 @@
     "es": "Permiso: acceso a la red"
   },
   {
+    "en": "Session grant: Network access",
+    "es": "Permiso de sesión: acceso a la red"
+  },
+  {
     "en": "Explored",
     "es": "Explorado"
   },

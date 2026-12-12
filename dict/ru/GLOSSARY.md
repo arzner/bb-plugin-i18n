@@ -281,3 +281,30 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 8. **Bulk thread menu header** ("2 threads" + "selected"): «Выбрано: {n} тред»
    with one|few|many; the colon spares the agreement of the participle, as in
    item 4.
+
+## Approval card and editor prompt (#135, #136)
+
+| English | Russian |
+|---|---|
+| Item: {name} (approval card: the provider's item id) | Элемент: {name} |
+| Command: {name} (approval card) | Команда: {name} |
+| Action: {name} (approval card: what a command does) | Действие: {name} |
+| Write root: {name} (approval card: the folder the agent may write under) | Корень записи: {name} |
+| Session grant: … (approval card: what "Allow for session" grants) | Разрешение на сессию: …; «запись {n} пути / путей», «чтение {n} пути / путей», «доступ к сети» |
+| Open {file} and discard your unsaved changes? (Monaco editor, `rows.json`; {file} is a fixed slot) | Открыть {file} и отбросить несохранённые изменения? |
+
+1. **The values stay as bb shows them:** item ids, commands, actions, paths
+   and the file name are data and are never translated; only the label
+   before them is. A grant that lists several permissions ("Session grant:
+   Read 1 path, Write 2 paths") stays English as a whole: a template has one
+   plural slot (as for the exploration headers, #122).
+2. **The provider's reason stays English.** When the agent's provider gives a
+   reason for an approval ("Path is outside allowed working directories"),
+   bb shows it as the card's title. Claude Code writes it at run time; it is
+   not one of bb's strings, changes with Claude Code releases and can be
+   the user's own wording (the reason a hook gives). Like any
+   other agent or provider output, it gets no entry. bb's own titles when
+   there is no reason ("Do you want to make these changes?") are
+   translated. The title is not protected yet: a reason that happens to read
+   like one of bb's labels or templates ("Action: …") is translated as that
+   label (#170).

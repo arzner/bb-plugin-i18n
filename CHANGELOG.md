@@ -3,6 +3,24 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.10 (bb 0.52.0)
+
+- All languages: the Monaco editor's prompt "Open <file> and discard your
+  unsaved changes?" (another file opened over unsaved edits) reads as one
+  sentence. bb renders it as three text nodes around the file name, so it
+  is a `rows.json` entry with the name as a fixed slot, worded like each
+  language's "Reload from disk and discard your unsaved changes?" (#135).
+- All languages: the detail lines of an approval card are translated:
+  "Item: <id>", "Command: <command>", "Action: <action>", "Write root:
+  <path>", and "Session grant: Write 1 path" / "Read 3 paths" / "Network
+  access". bb builds them from template literals, so they are templates in
+  `patterns.json` ("Session grant: Network access" in `core.json`); the
+  values stay as bb shows them. A grant that lists several permissions
+  stays English. The card's title, when the provider gives a reason ("Path
+  is outside allowed working directories"), is Claude Code's text, not
+  bb's, and stays English like other provider output; the glossaries record
+  the decision (#136).
+
 ## 0.12.9 (bb 0.52.0)
 
 - Bulk thread menu: the header "2 threads selected" reads whole in all nine

@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4291 |
+| translated | 4292 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 100 |
+| templates | 106 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 38 |
+| sentences translated as one unit | 39 |
 | window titles | 36 |
 
 ## Strings
@@ -69,8 +69,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cycle model backward |
 | [2](strings-02.md) | Cycle model forward | Loading skills |
 | [3](strings-03.md) | Loading skills.sh skills | Renders a custom interaction inside a th… |
-| [4](strings-04.md) | Renders app-wide floating interface cont… | Toggle queued messages |
-| [5](strings-05.md) | Toggle Sidebar | → rendering first cut |
+| [4](strings-04.md) | Renders app-wide floating interface cont… | Toggle panel full screen |
+| [5](strings-05.md) | Toggle queued messages | → rendering first cut |
 
 ## Templates
 
@@ -134,6 +134,12 @@ examples of the numbers it is used for.
 | Tool: `{name}` | Herramienta: `{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1:** Permiso: leer `{n}` ruta<br>**1000000:** Permiso: leer `{n}` rutas<br>**0, 2, 3:** Permiso: leer `{n}` rutas |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1:** Permiso: escribir `{n}` ruta<br>**1000000:** Permiso: escribir `{n}` rutas<br>**0, 2, 3:** Permiso: escribir `{n}` rutas |
+| Item: `{name}` | Elemento: `{name}` |
+| Command: `{name}` | Comando: `{name}` |
+| Action: `{name}` | Acción: `{name}` |
+| Write root: `{name}` | Raíz de escritura: `{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | **1:** Permiso de sesión: leer `{n}` ruta<br>**1000000:** Permiso de sesión: leer `{n}` rutas<br>**0, 2, 3:** Permiso de sesión: leer `{n}` rutas |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | **1:** Permiso de sesión: escribir `{n}` ruta<br>**1000000:** Permiso de sesión: escribir `{n}` rutas<br>**0, 2, 3:** Permiso de sesión: escribir `{n}` rutas |
 | Today, `{n}`:`{n2}` | Hoy, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Hoy, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Hoy, `{n}`:`{n2}` PM |
@@ -245,6 +251,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | Buscando archivos │ con el patrón «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Nueva │ rama | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` hilo │ seleccionado<br>**1000000, 0, 2, 3:** `{n}` hilos │ seleccionados | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | ¿Abrir │ \[…\] │ y descartar los cambios sin guardar? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

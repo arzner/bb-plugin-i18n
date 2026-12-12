@@ -372,6 +372,7 @@
 | Service | Servicio | ToolsView (text) | `src/bb-0.51-06.json` |
 | Session cost | Coste de la sesión | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Permiso de sesión | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | Permiso de sesión: acceso a la red |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Indica un subdirectorio si el repositorio guarda marketplace.json fuera de su raíz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Fijar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Fija cuántos worktrees listos mantiene un proyecto | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Toggle model picker | Alternar selector de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Mostrar/ocultar panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | Alternar pantalla completa del panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle queued messages | Mostrar/ocultar mensajes en cola | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

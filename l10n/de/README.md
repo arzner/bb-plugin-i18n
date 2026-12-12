@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5942 |
+| translated | 5943 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 95 |
-| sentences translated as one unit | 38 |
+| templates | 101 |
+| sentences translated as one unit | 39 |
 | window titles | 34 |
 
 ## Strings
@@ -64,9 +64,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Command expires in | Failed tool: |
 | [3](strings-03.md) | Failed turn | Multiple server routes and device sign-i… |
 | [4](strings-04.md) | Must be a valid URL. | Ran tool run\_command |
-| [5](strings-05.md) | Ran tool search\_web | Start a new conversation |
-| [6](strings-06.md) | Start a new thread | Workspace setup failed |
-| [7](strings-07.md) | Workspace setup failed. | 🧠 Extended |
+| [5](strings-05.md) | Ran tool search\_web | Start a corrective turn now, or it will… |
+| [6](strings-06.md) | Start a new conversation | Workspace not found. |
+| [7](strings-07.md) | Workspace setup failed | 🧠 Extended |
 
 ## Templates
 
@@ -127,6 +127,12 @@ examples of the numbers it is used for.
 | Allow network connection to `{name}`? | Netzwerkverbindung zu `{name}` erlauben? |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **1:** Berechtigung: `{n}` Pfad lesen<br>**0, 2, 3:** Berechtigung: `{n}` Pfade lesen |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | **1:** Berechtigung: `{n}` Pfad schreiben<br>**0, 2, 3:** Berechtigung: `{n}` Pfade schreiben |
+| Item: `{name}` | Element: `{name}` |
+| Command: `{name}` | Befehl: `{name}` |
+| Action: `{name}` | Aktion: `{name}` |
+| Write root: `{name}` | Schreibbereich: `{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | **1:** Freigabe für die Sitzung: `{n}` Pfad lesen<br>**0, 2, 3:** Freigabe für die Sitzung: `{n}` Pfade lesen |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | **1:** Freigabe für die Sitzung: `{n}` Pfad schreiben<br>**0, 2, 3:** Freigabe für die Sitzung: `{n}` Pfade schreiben |
 | Today, `{n}`:`{n2}` | Heute, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Heute, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Heute, `{n}`:`{n2}` PM |
@@ -224,6 +230,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` | Sucht Dateien │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Neuer │ Branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` Thread │ ausgewählt<br>**0, 2, 3:** `{n}` Threads │ ausgewählt | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | Datei │ \[…\] │ öffnen und deine ungespeicherten Änderungen verwerfen? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 

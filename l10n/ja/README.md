@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4781 |
+| translated | 4782 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 98 |
-| sentences translated as one unit | 40 |
+| templates | 104 |
+| sentences translated as one unit | 41 |
 | window titles | 37 |
 
 ## Strings
@@ -63,8 +63,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't change automatic bb updates. |
 | [2](strings-02.md) | Couldn't check for updates | Invalid parent directory. |
 | [3](strings-03.md) | Invalid root directory. | Preferred microphone unavailable. Using… |
-| [4](strings-04.md) | Prefix | Stop annotating |
-| [5](strings-05.md) | Stop editing queued message | → rendering first cut |
+| [4](strings-04.md) | Prefix | Stop and remove |
+| [5](strings-05.md) | Stop annotating | → rendering first cut |
 
 ## Templates
 
@@ -124,6 +124,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Tool: `{name}` | ツール：`{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 権限：`{n}`件のパスの読み取り |
 | Permission: Write `{n}` path<br>Permission: Write `{n}` paths | 権限：`{n}`件のパスへの書き込み |
+| Item: `{name}` | 項目：`{name}` |
+| Command: `{name}` | コマンド：`{name}` |
+| Action: `{name}` | 操作：`{name}` |
+| Write root: `{name}` | 書き込みルート：`{name}` |
+| Session grant: Read `{n}` path<br>Session grant: Read `{n}` paths | セッション単位の許可：`{n}`件のパスの読み取り |
+| Session grant: Write `{n}` path<br>Session grant: Write `{n}` paths | セッション単位の許可：`{n}`件のパスへの書き込み |
 | Today, `{n}`:`{n2}` | 今日 `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | 今日 `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | 今日 `{n}`:`{n2}` PM |
@@ -225,6 +231,7 @@ Lines of the English column are spellings of the same sentence.
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び │ `{name}` でアクセスできます │ 。 | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | `{n}`件のスレッドを選択中 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
+| Open │ \[…\] │ and discard your unsaved changes? | 未保存の変更を破棄して │ \[…\] │ を開きますか？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 
 ## Window titles
 
