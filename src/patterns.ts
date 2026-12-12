@@ -9,8 +9,10 @@
  *
  * - `{n}`, `{n2}`, … capture a number (digits, optionally with a decimal part
  *   or thousands separators), never words.
- * - `{name}`, `{name2}`, … capture a short name: 1 to 64 characters on one
- *   line that start and end with a non-space. It passes through as written.
+ * - `{name}`, `{name2}`, … capture a name: text on one line that starts
+ *   and ends with a non-space, up to the 240 characters of a whole label
+ *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
+ *   as bb wrote it, inner spaces included (a no-break space, two spaces).
  * - `{label}`, `{label2}`, … capture text on one line that starts and ends
  *   with a non-space, up to the 240 characters of a whole label: bb's own
  *   text, a label from another helper ("Online", "2m ago"), or several
@@ -18,7 +20,8 @@
  *   may hold a server's message. Each piece between the separators is
  *   translated like a label of its own (exact key, then templates) by the
  *   caller of `match` (translate.ts); a piece nothing translates stays as
- *   written, and so does the separator.
+ *   written (as bb wrote it, with a `SlotSource`), and so does the
+ *   separator.
  *   A template that starts with a `{label}` ("{label} · paired {label2}")
  *   matches only where the first piece is one of bb's own strings
  *   (`CompileOptions.labels`, the snapshot), not a person's name that
@@ -54,9 +57,20 @@ export interface PatternMatch {
 
 /**
  * Translates one piece of a `{label}` value: the translation, or `null` to
- * keep the piece as written.
+ * keep the piece as written. With a `SlotSource`, the piece is bb's text,
+ * whitespace not normalized.
  */
 export type LabelTranslator = (piece: string) => string | null;
+
+/**
+ * Where a value that passes through is read from: the text that stands at
+ * `start` to `end` of the key (offsets into the key), as the caller wants it
+ * written. The key is normalized (translate.ts collapses every run of
+ * whitespace into one space), so a name read from it would lose a no-break
+ * space or a second space; translate.ts reads it from bb's text instead.
+ * Without one, the key's own slice is the value.
+ */
+export type SlotSource = (start: number, end: number) => string;
 
 export interface PatternMatcher {
   /** How many compiled English alternatives there are. */
@@ -69,9 +83,11 @@ export interface PatternMatcher {
   /**
    * Like `translate`, and names the template that matched. `translateLabel`
    * translates the pieces of `{label}` values; without it they stay as
-   * written.
+   * written. `source` gives the text of the values that pass through (a
+   * name, a number, a piece nothing translates); without it they are the
+   * key's.
    */
-  match(key: string, translateLabel?: LabelTranslator): PatternMatch | null;
+  match(key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null;
 }
 
 type SlotKind = "number" | "name" | "label";
@@ -80,6 +96,8 @@ interface CompiledPattern {
   /** The entry's English, all alternatives. */
   readonly template: string;
   readonly regex: RegExp;
+  /** The same with the `d` flag: where each value stands, for a `SlotSource`. */
+  readonly indexed: RegExp;
   readonly slots: readonly string[];
   /** Longest literal piece: a cheap `includes` check before the regex. */
   readonly anchor: string;
@@ -102,20 +120,29 @@ const LABEL_SLOT = /^label\d*$/;
 export const LABEL_SEPARATOR = " · ";
 
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
-/** A `{name}` of labels in the page: 1 to 64 characters. */
-const NAME_LENGTH = 64;
+/**
+ * The longest label templates run on (MAX_STRING_LENGTH, translate.ts; this
+ * module has no runtime imports). A `{name}` and a `{label}` may take all of
+ * it. bb's names have no common bound: an MCP connection's name runs to 80
+ * characters, a machine's to 100, a thread's title and an automation's name
+ * to 200, a branch name is a prefix of up to 64 before bb's own part, and a
+ * URL holds a host name. A shorter limit (64 before #141) left labels with
+ * such a name English; the literal text around a slot is what keeps a
+ * template from matching any text, at any length.
+ */
+const LABEL_CEILING = 240;
+/** What ends a line: a `{name}` or `{label}` holds none, also as bb wrote it. */
+const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
-/** A `{label}`: as long as a whole label may be (MAX_STRING_LENGTH, translate.ts). */
-const LABEL_LENGTH = 240;
 const nameSource = (length: number, edge: string) =>
   String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${edge})?)`;
 
 export interface CompileOptions {
   /**
-   * The longest text a `{name}` matches; 64 by default. Window titles take
-   * longer names (titles.ts): an automation's name may run to 200
-   * characters.
+   * The longest text a `{name}` matches; by default the 240 characters of a
+   * whole label (`LABEL_CEILING`). Window titles take longer names
+   * (titles.ts), which a title holds with no label ceiling.
    */
   readonly maxNameLength?: number;
   /**
@@ -225,6 +252,7 @@ function compileAlternative(
   return {
     template,
     regex: new RegExp(source),
+    indexed: new RegExp(source, "d"),
     slots,
     anchor: anchor.trim(),
     literalLength,
@@ -242,10 +270,10 @@ function compileAlternative(
 export function compilePatterns(
   locale: string,
   entries: readonly PatternEntry[],
-  { maxNameLength = NAME_LENGTH, nameEdges = "any-space", labels }: CompileOptions = {},
+  { maxNameLength = LABEL_CEILING, nameEdges = "any-space", labels }: CompileOptions = {},
 ): PatternMatcher {
   const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
-  const labelSlot = nameSource(LABEL_LENGTH, NAME_EDGE[nameEdges]);
+  const labelSlot = nameSource(LABEL_CEILING, NAME_EDGE[nameEdges]);
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
   const compiled: CompiledPattern[] = [];
@@ -287,30 +315,58 @@ export function compilePatterns(
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
-  const match = (key: string, translateLabel?: LabelTranslator): PatternMatch | null => {
+  const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
     for (const pattern of compiled) {
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
-      const found = pattern.regex.exec(key);
+      const found = (source === undefined ? pattern.regex : pattern.indexed).exec(key);
       if (found === null) continue;
+      // The values as the key reads them pick the plural form and the
+      // leading label; what passes through comes from `source`.
       const values = new Map<string, string>();
       pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
       if (pattern.leadingLabel !== null) {
         const first = values.get(pattern.leadingLabel)!.split(LABEL_SEPARATOR)[0]!;
         if (labels !== undefined && !labels.has(first)) continue;
       }
-      for (const name of pattern.labelSlots) {
+      // What passes through comes from bb's text, where a value must still
+      // be one line within its slot's limit: the key's single space may
+      // stand for a line break or a long run of spaces (#141).
+      const starts: number[] = [];
+      let fits = true;
+      pattern.slots.forEach((name, index) => {
+        const [start, end] = found.indices?.[index + 1] ?? [0, 0];
+        starts.push(start);
+        if (source === undefined) return;
+        const kind = slotKind(name);
+        const limit = kind === "name" ? maxNameLength : kind === "label" ? LABEL_CEILING : Infinity;
+        const text = source(start, end);
+        if (text.length > limit || LINE_BREAK.test(text)) fits = false;
+      });
+      if (!fits) continue;
+      const written = new Map<string, string>();
+      pattern.slots.forEach((name, index) => {
         const value = values.get(name)!;
-        values.set(
-          name,
-          value
-            .split(LABEL_SEPARATOR)
-            .map((piece) => (piece.length > 0 ? (translateLabel?.(piece) ?? piece) : piece))
-            .join(LABEL_SEPARATOR),
-        );
-      }
+        const asWritten = (from: number, piece: string) =>
+          source === undefined ? piece : source(starts[index]! + from, starts[index]! + from + piece.length);
+        if (!pattern.labelSlots.includes(name)) {
+          written.set(name, asWritten(0, value));
+          return;
+        }
+        // A piece goes to `translateLabel` as bb wrote it, which normalizes
+        // it for the lookup and reads a nested template's values from it.
+        let from = 0;
+        const pieces = value.split(LABEL_SEPARATOR).map((piece) => {
+          const at = from;
+          from += piece.length + LABEL_SEPARATOR.length;
+          if (piece.length === 0) return piece;
+          const raw = asWritten(at, piece);
+          return translateLabel?.(raw) ?? raw;
+        });
+        written.set(name, pieces.join(LABEL_SEPARATOR));
+      });
       const text = pick(pattern, values).replace(
         PLACEHOLDER,
-        (whole, name: string) => values.get(name) ?? whole,
+        (whole, name: string) => written.get(name) ?? whole,
       );
       return { template: pattern.template, text };
     }

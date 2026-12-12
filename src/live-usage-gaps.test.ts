@@ -216,6 +216,18 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
     expect(label("nested-menu")).toBe(byTemplate("Threads section actions"));
   });
 
+  it.each(["Acme Clients", "Acme\u00a0Clients", "Acme  Clients"])("keeps a section's name %j in its labels as written (#141)", (name) => {
+    start(groupHeader("section", name, "sec_s"));
+    for (const [id, english] of [
+      ["sec_s-toggle", `Collapse ${name} section`],
+      ["sec_s-menu", `${name} section actions`],
+    ] as const) {
+      expect(label(id), english).toBe(translateValue(dictionary, english, templates));
+      expect(label(id), english).toContain(name);
+      expect(label(id), english).not.toBe(english);
+    }
+  });
+
   it("translates a thread's own buttons whatever its title", () => {
     // A thread titled "Thread" in a section: "Thread actions" is the same
     // button in every thread's row.

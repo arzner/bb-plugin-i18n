@@ -962,6 +962,42 @@ describe("the localhost hint under Settings → General → Links (#79)", () => 
       expect(translateValue(DICTIONARIES[key], named, matcher)).toContain(
         "http://localhost:3000/ → http://studio-mac.tailnet-1234.ts.net:3000/",
       );
+      // A host name over 51 characters made the URL exceed the 64
+      // characters a {name} took (#141).
+      const url = "http://engineering-workstation-12345.dev.eu-west.example.com:3000/";
+      expect(url).toHaveLength(66);
+      expect(translateValue(DICTIONARIES[key], english.replace("http://192.168.1.20:3000/", url), matcher)).toContain(
+        `http://localhost:3000/ → ${url}`,
+      );
+    });
+  }
+});
+
+describe("MCP connection labels with a long name (#141)", () => {
+  // bb 0.52.0's MCP connection form and server take names of up to 80
+  // characters (`max(80)`); a {name} took 64.
+  const labels = ["Sign in to {name}", "Who can use {name}", "Connections in {name}"];
+  const names = [64, 65, 80].map((length) => `Finance EU ${"x".repeat(length - 11)}`);
+
+  for (const locale of Object.keys(DICTIONARIES) as (keyof typeof PATTERNS)[]) {
+    it(`translates them in ${locale} with names of 64, 65 and 80 characters`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale]);
+      for (const template of labels) {
+        const short = translateValue(DICTIONARIES[locale], template.replace("{name}", "Linear"), matcher);
+        expect(short, template).not.toBeNull();
+        for (const name of names) {
+          expect(
+            translateValue(DICTIONARIES[locale], template.replace("{name}", name), matcher),
+            `${template}: ${name.length}`,
+          ).toBe(short!.replace("Linear", name));
+        }
+        // A no-break space and two spaces stay as bb wrote them.
+        for (const name of ["Finance\u00a0EU", "Finance  EU"]) {
+          expect(translateValue(DICTIONARIES[locale], template.replace("{name}", name), matcher)).toBe(
+            short!.replace("Linear", name),
+          );
+        }
+      }
     });
   }
 });
@@ -1439,12 +1475,20 @@ describe("the branch prefix hint under Settings → General → Git (#163)", () 
       // No prefix: the example alone.
       const bare = translateValue(DICTIONARIES[key], hint(""), matcher);
       expect(bare).toBe(translated.replace(`bb/${EXAMPLE}`, EXAMPLE));
-      // {name} takes 64 characters: a prefix of up to 35 next to the
-      // 29-character example (bb allows 64, see #141).
+      // A prefix over 35 characters next to the 29-character example used
+      // to exceed the 64 characters a {name} took; bb allows 64 (#141).
       const long = "team-platform/alexander-arzner/wip/";
       expect(long).toHaveLength(35);
       expect(translateValue(DICTIONARIES[key], hint(long), matcher)).toContain(`${long}${EXAMPLE}`);
-      expect(translateValue(DICTIONARIES[key], hint(`${long}x`), matcher)).toBeNull();
+      expect(translateValue(DICTIONARIES[key], hint(`${long}x`), matcher)).toContain(`${long}x${EXAMPLE}`);
+      const longest = `${long}${"x".repeat(28)}/`;
+      expect(longest).toHaveLength(64);
+      expect(translateValue(DICTIONARIES[key], hint(longest), matcher)).toContain(`${longest}${EXAMPLE}`);
+      // A prefix with a no-break space or two spaces stays as bb wrote it.
+      for (const spaced of ["team\u00a0alpha/", "team  alpha/"]) {
+        const translated = translateValue(DICTIONARIES[key], hint(spaced), matcher);
+        expect(translated).toContain(`${spaced}${EXAMPLE}`);
+      }
     });
   }
 });

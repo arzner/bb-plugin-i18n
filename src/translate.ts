@@ -383,8 +383,36 @@ export interface TemplateMatcher {
   match?(
     key: string,
     translateLabel?: (piece: string) => string | null,
+    source?: (start: number, end: number) => string,
   ): { readonly template: string; readonly text: string } | null;
 }
+
+/**
+ * Reads a stretch of `key` (`normalizeKey(core)`, `core` trimmed) from
+ * `core` itself: where each character of the key starts in `core`, and a run
+ * of whitespace the key collapsed into one space as a whole. A template's
+ * name thus keeps the spaces bb wrote (a no-break space, two spaces) instead
+ * of the key's single ASCII space (#141). `null` when the key has nothing
+ * that differs from `core`, so the key's slice is the text.
+ */
+function sourceOf(core: string, key: string): ((start: number, end: number) => string) | null {
+  if (core === key) return null;
+  const offsets: number[] = [];
+  for (let at = 0; at < core.length; ) {
+    offsets.push(at);
+    if (WHITESPACE.test(core[at]!)) {
+      while (at < core.length && WHITESPACE.test(core[at]!)) at += 1;
+    } else {
+      at += 1;
+    }
+  }
+  // The key is `core` with its runs of whitespace collapsed; anything else
+  // (which normalizeKey never makes) keeps the key's own text.
+  if (offsets.length !== key.length) return null;
+  offsets.push(core.length);
+  return (start, end) => core.slice(offsets[start], offsets[end]);
+}
+const WHITESPACE = /\s/;
 
 /**
  * How deep `{label}` values are translated: a piece may be matched by a
@@ -422,8 +450,10 @@ export interface Resolution {
   /** The template's English as written in patterns.json (`template`). */
   readonly template?: string;
   /**
-   * The translation of `key`. Equal to `key` (or empty) means the entry
-   * keeps the label English on purpose, and `output` is `null`.
+   * The translation of `key`, a template's names, numbers and untranslated
+   * pieces as bb wrote them (`sourceOf`). Equal to `key` or to bb's text
+   * (or empty) means the entry keeps the label English on purpose, and
+   * `output` is `null`.
    */
   readonly hit?: string;
   /** What replaces the value, edge whitespace kept, or `null` to leave it. */
@@ -521,7 +551,7 @@ function resolveAt(
               return resolved.hit === undefined || resolved.hit.length === 0 ? null : resolved.hit;
             }
           : undefined;
-      const found = templates.match(key, translateLabel);
+      const found = templates.match(key, translateLabel, sourceOf(core, key) ?? undefined);
       if (found !== null) {
         hit = found.text;
         template = found.template;
@@ -532,7 +562,10 @@ function resolveAt(
     if (hit !== undefined) via = "template";
   }
 
-  const output = hit === undefined || hit.length === 0 || hit === key ? null : `${leading}${hit}${trailing}`;
+  // A template's names come from bb's text (`sourceOf`): its translation
+  // reads like `core`, not `key`, where it keeps a label English.
+  const output =
+    hit === undefined || hit.length === 0 || hit === key || hit === core ? null : `${leading}${hit}${trailing}`;
   return { key, via, entry, template, hit, output };
 }
 
