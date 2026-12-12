@@ -355,6 +355,52 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(element.getAttribute("alt")).toBe(label);
   });
 
+  it("writes no further hint of an element that a write of ours moved into the editor in the first pass", () => {
+    const name = probe("first", (element) => document.getElementById("paragraph")!.append(element));
+    // No observer is up yet to tell of the move.
+    start(
+      `<div id="editor" class="tiptap" contenteditable="true"><p id="paragraph"></p></div>` +
+        `<${name} id="element" data-english="${l}" title="${l}" alt="${l}"></${name}>`,
+    );
+    const element = byId("element");
+    expect(element.parentElement).toBe(byId("paragraph"));
+    expect(element.title).toBe(translated(label));
+    expect(element.getAttribute("alt")).toBe(label);
+  });
+
+  it("writes no further English back once putting one back moved the element into the editor", async () => {
+    const name = `x-back-${locale.toLowerCase()}`;
+    if (customElements.get(name) === undefined) {
+      customElements.define(
+        name,
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_attribute: string, old: string | null, value: string | null) {
+            // Its English back after our translation: off into the editor.
+            if (old !== null && old !== value && value === this.dataset.english) {
+              document.getElementById("paragraph")!.append(this);
+            }
+          }
+        },
+      );
+    }
+    const instance = start(
+      `<div id="editor" class="tiptap" contenteditable="true"><p id="paragraph"></p></div>` +
+        `<div id="skip" data-bb-i18n-skip=""></div>` +
+        `<${name} id="element" data-english="${l}" title="${l}" alt="${l}"></${name}>`,
+    );
+    const element = byId("element");
+    expect(shown(element)).toMatchObject({ title: translated(label), alt: translated(label) });
+    byId("skip").append(element);
+    await settle();
+    expect(element.parentElement).toBe(byId("paragraph"));
+    // The title went back before the move, the alt stays ours and unwritten.
+    expect(shown(element)).toMatchObject({ title: label, alt: translated(label) });
+    instance.stop();
+    translator = null;
+    expect(element.getAttribute("alt")).toBe(translated(label));
+  });
+
   it("forgets a label bb changed off the page once it sees it, wherever it lands", async () => {
     const instance = start(
       `<div id="editor" class="tiptap" contenteditable="false"><p id="paragraph"></p></div>` +

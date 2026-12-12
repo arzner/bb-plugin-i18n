@@ -741,11 +741,12 @@ export class Translator {
       // After the pair: a custom element's callback that answers the write
       // by writing the hint itself makes it its own (`settleWrite`). One
       // that moved the element where hints keep bb's English (the prompt
-      // editor, a message) ends this pass over it; the move is queued.
-      if (
-        this.writeAttribute(element, attribute, next) &&
-        (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element))
-      ) {
+      // editor, a message) ends this pass over it, and what is ours goes
+      // back as it would there. Where the element is gets looked at after
+      // every write: in the first pass no observer is up to tell of a move.
+      this.writeAttribute(element, attribute, next);
+      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
+        this.restoreAttributes(element);
         return;
       }
     }
@@ -1350,14 +1351,11 @@ export class Translator {
     this.settleWrite(node, "characterData", null);
   }
 
-  /**
-   * Writes a hint of ours, or removes it (`null`). Whether the write set
-   * off changes of someone else's (`settleWrite`).
-   */
-  private writeAttribute(element: Element, attribute: string, value: string | null): boolean {
+  /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */
+  private writeAttribute(element: Element, attribute: string, value: string | null): void {
     if (value === null) element.removeAttribute(attribute);
     else element.setAttribute(attribute, value);
-    return this.settleWrite(element, "attributes", attribute);
+    this.settleWrite(element, "attributes", attribute);
   }
 
   /**
@@ -1368,15 +1366,13 @@ export class Translator {
    * on. Nothing else can be pending in a flush: it starts by taking what
    * the observer holds.
    */
-  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): boolean {
+  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
     const records = this.observer?.takeRecords();
-    if (records === undefined || records.length === 0) return false;
+    if (records === undefined || records.length === 0) return;
     const [first] = records;
     const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
     const others = own ? records.slice(1) : records;
-    if (others.length === 0) return false;
-    this.receive(others);
-    return true;
+    if (others.length > 0) this.receive(others);
   }
 
   /**
@@ -1384,25 +1380,19 @@ export class Translator {
    * Inside the prompt editor nothing is written (`EDITOR_INSIDE_SELECTOR`):
    * a hint still ours stays as it is, and ours, so that it goes back once
    * it leaves the editor for a protected area; one bb wrote over since is
-   * forgotten.
+   * forgotten. The editor is looked for before each write: one of them
+   * (a custom element's callback) may have moved the element inside.
    */
   private restoreAttributes(element: Element): void {
     const originals = this.originalAttributes.get(element);
     if (originals === undefined) return;
     const written = this.writtenAttributes.get(element);
-    if (element.matches(EDITOR_INSIDE_SELECTOR)) {
-      for (const attribute of [...originals.keys()]) {
-        if (element.getAttribute(attribute) !== written?.get(attribute)) this.forgetAttribute(element, attribute);
-      }
-      return;
+    for (const [attribute, original] of [...originals]) {
+      const ours = element.getAttribute(attribute) === written?.get(attribute);
+      if (ours && element.matches(EDITOR_INSIDE_SELECTOR)) continue;
+      this.forgetAttribute(element, attribute);
+      if (ours) this.writeAttribute(element, attribute, original);
     }
-    for (const [attribute, original] of originals) {
-      if (element.getAttribute(attribute) !== written?.get(attribute)) continue;
-      this.writeAttribute(element, attribute, original);
-    }
-    this.originalAttributes.delete(element);
-    this.writtenAttributes.delete(element);
-    this.touchedAttributes.delete(element);
   }
 
   /**
