@@ -10,6 +10,7 @@ import { createCollector } from "./collection.js";
 import { COLLECTION_FORMAT } from "./collector.js";
 import { DICTIONARY_SIZES } from "./dictionaries/index.js";
 import {
+  approvalLabelsFor,
   contextFor,
   dictionaryFor as engineDictionaryFor,
   patternsFor,
@@ -186,6 +187,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
     translator = new Translator({
       dictionary,
       templates: patternsFor(locale),
+      approvalLabels: approvalLabelsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
       titles: titlesFor(locale, overridesFor(userDictionary.overrides, locale)),
       rows: rowsFor(locale, overridesFor(userDictionary.overrides, locale)),

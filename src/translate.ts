@@ -132,10 +132,104 @@ export const MACHINE_NAME_LABEL_SELECTOR = '[role="option"][data-value^="machine
  */
 export const MACHINE_NAME_FALLBACKS: readonly string[] = ["Unknown machine"];
 
+/** bb's card of a question an agent asks, while it waits for the answer (bb 0.52). */
+export const QUESTION_CARD_SELECTOR = 'section[data-testid="user-question-banner"]';
+
+/** bb's card of an approval an agent waits for (bb 0.52). */
+export const APPROVAL_CARD_SELECTOR = 'section[data-testid="approval-banner"]';
+
+/**
+ * The label of a question's tab in the question card (an agent that asks
+ * several questions at once): the short label the agent gave the question,
+ * or bb's own "Question 2" when it gave none (`questionTabFallback`).
+ */
+export const QUESTION_TAB_LABEL_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-tabs] button > span`;
+
+/**
+ * What bb writes as the short label of the question at `position` (1 for
+ * the first tab) when the agent gave none: bb's label, translated as one.
+ * A short label the agent wrote exactly so, in the same tab, reads as bb's
+ * label there, and only there; "Question 7" on the first tab is the
+ * agent's.
+ */
+export const questionTabFallback = (position: number): string => `Question ${position}`;
+
+/**
+ * Elements that hold what an agent wrote into the card of its question (bb
+ * 0.52). The agent writes in whatever language it likes, and an option that
+ * reads like a label ("Red", "Yes", "Cancel") is its answer to offer, not
+ * bb's label. Part of `USER_CONTENT_SELECTOR`. The question as the card
+ * shows it is bb's MarkdownPreview, protected as a message
+ * (`[data-markdown-preview]`); the `title` of a question's tab, the
+ * question again, is kept by the translator (`AGENT_TITLE_SELECTOR`). The
+ * card's own labels ("Question", "Optional", "Other…", "Submit answer",
+ * "Cancel", "1 of 2") are not listed and stay translated.
+ */
+export const AGENT_CONTENT_SELECTOR = [
+  // The question for screen readers: a visually hidden legend.
+  `${QUESTION_CARD_SELECTOR} fieldset > legend`,
+  // An option the agent offers: its label, its description (with the
+  // description's `title` in the compact card) and its shortcut digit.
+  // bb's own "Other…" has the same markup without the `div` around it.
+  `${QUESTION_CARD_SELECTOR} fieldset > div > div > button[aria-pressed]`,
+  QUESTION_TAB_LABEL_SELECTOR,
+].join(",");
+
+/**
+ * Elements whose `title` is a question as the agent wrote it, while they
+ * hold a label that may be bb's: a question's tab (`QUESTION_TAB_LABEL_SELECTOR`).
+ */
+export const AGENT_TITLE_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-tabs] button`;
+
+/**
+ * The title of the approval card: in the compact card (a child thread's
+ * question shown in its parent) the `h3` itself, in the full card the
+ * button inside it that folds and unfolds a long title. Both carry the
+ * title as their `title` too, but for the unfolded button's "Click to
+ * collapse". bb shows the reason the agent's provider gives for the
+ * approval there, or its own title when there is none (approval-card.ts).
+ */
+export const APPROVAL_TITLE_SELECTOR = `${APPROVAL_CARD_SELECTOR} h3, ${APPROVAL_CARD_SELECTOR} h3 > button`;
+
+/**
+ * The body of the approval card of a tool call (an ACP agent's permission
+ * request): there bb's title when the provider gives no reason is the
+ * tool's label ("Running command").
+ */
+export const APPROVAL_TOOL_SELECTOR = '[data-testid="tool-use-ask"]';
+
+/** The body of the approval card of a command: the command and its detail lines. */
+export const APPROVAL_COMMAND_SELECTOR = '[data-testid="command-preview"]';
+
+/** bb's title of the approval card of a command when the provider gives no reason (bb 0.52). */
+export const COMMAND_TITLE = "Do you want to run this command?";
+
+/** bb's title of the approval card of file changes when the provider gives no reason. */
+export const FILE_CHANGE_TITLE = "Do you want to make these changes?";
+
+/** bb's title of the approval card of a permission when the provider gives no reason. */
+export const PERMISSION_TITLE = "Do you want to grant this permission?";
+
+/**
+ * bb's titles of the approval card when the provider gives no reason (bb
+ * 0.52, thread-detail): for a command, file changes, and a permission.
+ * Each is bb's only on its own kind of card (approval-card.ts).
+ */
+export const APPROVAL_TITLES: readonly string[] = [COMMAND_TITLE, FILE_CHANGE_TITLE, PERMISSION_TITLE];
+
+/**
+ * The detail lines of the approval card: one text node per `li`, a label
+ * of bb's and a value ("Item: <id>", "Action: <action>", "Write root:
+ * <path>", "Session grant: Network access"). Translated by their label only
+ * (approval-card.ts), never by the generic templates.
+ */
+export const APPROVAL_DETAIL_SELECTOR = `${APPROVAL_CARD_SELECTOR} li`;
+
 /**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
- * (`MACHINE_NAME_SELECTOR`). Such a name
+ * (`MACHINE_NAME_SELECTOR`); and the words an agent wrote into the card of
+ * its question (`AGENT_CONTENT_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -186,6 +280,7 @@ export const USER_CONTENT_SELECTOR = [
   // branch", "Checkout", "Use …") and worktree rows have other values.
   'button[data-branch-picker-row][data-value^="branch:"]',
   MACHINE_NAME_SELECTOR,
+  AGENT_CONTENT_SELECTOR,
 ].join(",");
 
 /**

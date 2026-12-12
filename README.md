@@ -161,6 +161,7 @@ Matches are exact and only outside protected subtrees:
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
+| an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
 titled "Question" is a title, not the "Question" label.
@@ -300,6 +301,50 @@ A hint no template covers, or one that a template would cut ("QA section
 actions" of a project "QA section" also reads as the actions of a section
 "QA"), stays English there. A thread's row is not such a header: its own
 buttons ("Thread actions", "Archive") are translated whatever its title.
+
+### Words of an agent or its provider
+
+A thread that waits shows a card above its composer: the agent's question,
+or an approval its provider asks for. The card's own labels are bb's; the
+words in it are the agent's or the provider's, and an agent may well offer
+"Yes", "Cancel" or "Red", which are keys of every dictionary. So, in every
+language:
+
+| Card (bb 0.52) | Stays as written | Translated | DOM anchor |
+|---|---|---|---|
+| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
+| the approval card's title | the reason the provider gives ("Path is outside allowed working directories", a hook's own words), text and `title`, even one that reads like a label or a template of bb's ("Action: verify access") | bb's titles when there is no reason: "Do you want to run this command?", "Do you want to make these changes?", "Do you want to grant this permission?", and for an ACP agent's tool call the tool's label bb shows while it runs ("Running command"); the hint "Click to collapse" of an unfolded title | `section[data-testid="approval-banner"] h3` and its button; a tool call's card holds `[data-testid="tool-use-ask"]` |
+| the approval card's detail lines | the value after the label: an item id, a folder, a command, an action, a tool, exactly as bb wrote it, at any length and with its spaces | the label: "Item:", "Write root:", "Action:", "Command:", "Tool:"; a grant as a whole ("Session grant: Network access", "Permission: Read 2 paths") | `section[data-testid="approval-banner"] li` |
+
+The question, its options and its tabs are user content like
+[names you gave](#names-you-gave): never translated, a label of ours that bb
+moves there gets its English back, and the [live check](docs/RELEASE.md)
+does not count them. Neither does it count the words of its own agents'
+questions and reasons where bb repeats them on their threads' screens (the
+timeline's rows, the approval card's title): they are not bb's strings, and
+an agent asked in Russian answers in Russian.
+
+The approval card's title is told apart by its text and the card's body:
+only bb's own title of that kind of card, exactly as bb 0.52 writes it, is
+translated (`src/translate.ts`, `src/approval-card.ts`): "Do you want to run
+this command?" over a command's preview, "Do you want to make these
+changes?" or "Do you want to grant this permission?" over detail lines, any
+of the three on a card without a body, and a running tool's label
+(`BB_TOOL_LABELS`, from the snapshot of bb's strings) over a tool call's
+ask. Anything else there is the provider's and gets its English back if a
+translation of ours lands there. A reason that equals bb's title of the
+same kind of card reads as that title.
+
+A detail line is translated by its label only (`src/approval-card.ts`): the
+translation of `<label>: {name}` with the value copied from the line as bb
+wrote it, past the length of a template's name, so no other template ever
+reads it: "Action: Read /tmp/Team section actions" is an action, not the
+actions of a section "Action: Read /tmp/Team". A grant line is translated
+by its exact entry or a template of its own label, and a line of no known
+label (a command's folder) stays as it is. An exact entry for a whole line
+of a known label comes first, so [your own entry](#your-own-translations)
+that keeps a line English holds there too. A line that bb moves out of the
+card is translated like any label again.
 
 ### Third-party plugin names
 
@@ -1352,3 +1397,13 @@ section.
   machine icon (#176). A sentence of bb's that holds a machine's name in
   one string ("Nothing to update on Server.", "Server is offline.") keeps
   the name only through a template.
+- The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
+  are kept in the question card and the approval card only. Where bb 0.52
+  repeats them without a marker, a text that equals a key is still
+  translated (#179): the question and the answer in the timeline's
+  "Waiting for answer" and "Answered" rows, the question a parent thread
+  shows above its child's card, the title of the plan review card (the
+  provider's reason or bb's "Ready to code?"), and a tool call's headline
+  and tool name in the approval card. A card with several questions keeps
+  "{n} questions", bb's tab label "Question {n}" and the counter "1 of 3"
+  English: no language has them yet (#180).
