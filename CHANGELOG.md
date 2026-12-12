@@ -3,6 +3,34 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.13 (bb 0.52.0)
+
+- A label the plugin has translated gets its English back when bb moves it
+  into a protected area (`data-bb-i18n-skip`, `data-bb-ru-skip`, a message
+  body, a diff, `pre`, `code`, an editor, …), and is translated again when
+  it moves out (#107), as under `translate="no"` since 0.11.1. Its hints
+  get their English back where hints are protected; inside the prompt
+  editor (`.ProseMirror`, `.tiptap`) the plugin writes no attribute, not
+  even the English, and not when translation is turned off either. A
+  translated row taken into such an area is taken apart.
+- What triggers it is a node bb adds or moves: the label itself, an
+  element around it, or an element around the area. A marker put on an
+  element already on the page is still not seen (attribute changes are not
+  observed); README "Known limitations" says what that leaves.
+- A text or hint of ours that bb writes over is bb's from then on, even
+  when it reads like our translation again (bb wrote twice before the
+  plugin looked, or a message quotes the label): nothing puts English over
+  it, then or when translation is turned off. The plugin used to tell its
+  own writes from bb's by the value alone. Now it takes the change of each
+  of its own writes off the observer right after the write, as the window
+  title already did; any other change to a text or hint of ours makes it
+  bb's, also one that writes our own words (React writes only when its
+  own value changed). A value bb changed off the page is forgotten as soon
+  as the plugin sees it. Changes that code set off by a write of ours (a
+  custom element's callback) are taken in at once, in the first pass too;
+  a write that moved its element into the prompt editor is the last one
+  there, also when English is put back.
+
 ## 0.12.12 (bb 0.52.0)
 
 - Settings → General → Git: the hint under "New branch prefix" ("bb puts

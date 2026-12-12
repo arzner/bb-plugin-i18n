@@ -144,6 +144,17 @@ export const UNCOLLECTED_SELECTOR = [
 ].join(",");
 
 /**
+ * The insides of the prompt editor (Tiptap/ProseMirror). It keeps its own
+ * model of the document and re-renders a node on any attribute change of
+ * ours: measured in live bb, 120 mutations per second in an endless
+ * ping-pong. So the plugin writes no attribute in here, not even to put the
+ * English back. The editor's own attributes are outside this rule, so its
+ * aria-label is still translated. The grey placeholder inside it is
+ * translated by a stylesheet instead (see placeholder-style.ts).
+ */
+export const EDITOR_INSIDE_SELECTOR = ".ProseMirror *,.tiptap *";
+
+/**
  * Attribute protection is narrower: an input's content must not be touched, but
  * its `placeholder` and `aria-label` are interface labels, the very thing the
  * plugin is installed for ("Search threads", "Reply…"). Only places where an
@@ -161,14 +172,8 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "code",
   ".cm-editor",
   ".monaco-editor",
-  // The insides of the prompt editor (Tiptap/ProseMirror) must not be touched.
-  // It keeps its own model of the document and re-renders a node on any
-  // attribute change of ours: measured in live bb, 120 mutations per second in
-  // an endless ping-pong. The editor's own attributes are outside this rule, so
-  // its aria-label is still translated. The grey placeholder inside it is
-  // translated by a stylesheet instead (see placeholder-style.ts).
-  ".ProseMirror *",
-  ".tiptap *",
+  // The insides of the prompt editor: never written, see above.
+  EDITOR_INSIDE_SELECTOR,
   "style",
   "script",
   "noscript",

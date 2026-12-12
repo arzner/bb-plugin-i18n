@@ -31,6 +31,7 @@ import {
 } from "./plugin-names.js";
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
+  EDITOR_INSIDE_SELECTOR,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
@@ -280,6 +281,14 @@ export function keptAsWritten(element: Element | null): boolean {
   return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
 }
 
+/**
+ * Whether a text in `parent` keeps bb's English: `keptAsWritten`, or a
+ * protected area (`PROTECTED_SELECTOR`).
+ */
+function keepsEnglish(parent: Element | null): boolean {
+  return parent !== null && (keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
+}
+
 /** `keptAsWritten` for `element` and everything inside it. */
 function keptThroughout(element: Element): boolean {
   return element.closest(USER_CONTENT_SELECTOR) !== null || translationOffThroughout(element);
@@ -393,27 +402,11 @@ export class Translator {
       );
       this.titleTranslator.start();
     }
-    try {
-      this.translateSubtree(this.root);
-    } finally {
-      this.childTextCache.clear();
-    }
-    this.flushMissingSoon();
-
+    // Up before the first pass: what a write of ours sets off there (a
+    // custom element's callback) is taken in as in a flush (`settleWrite`).
     this.observer = new MutationObserver((records) => {
       if (!this.enabled) return;
-      for (const record of records) {
-        if (record.type === "characterData") {
-          this.queue.add(record.target);
-        } else if (record.type === "attributes") {
-          this.queue.add(record.target);
-        } else {
-          for (const added of record.addedNodes) this.queue.add(added);
-          // A piece replaced, added or removed: the row is read again.
-          this.markRowsAround(record.target);
-        }
-      }
-      if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
+      this.receive(records);
     });
     this.observer.observe(this.root, {
       subtree: true,
@@ -422,10 +415,61 @@ export class Translator {
       attributes: true,
       attributeFilter: [...TRANSLATABLE_ATTRIBUTES],
     });
+    try {
+      // Nothing on the page is ours yet: the protected areas need no look.
+      this.translateSubtree(this.root, false);
+    } finally {
+      this.childTextCache.clear();
+    }
+    this.flushMissingSoon();
+  }
+
+  /**
+   * Takes bb's changes: what they touched is looked at in the next flush.
+   * The records of the plugin's own writes never get here (each write takes
+   * its own off the observer, `settleWrite`), so every record is someone
+   * else's.
+   */
+  private receive(records: readonly MutationRecord[]): void {
+    this.forgetOverwritten(records);
+    for (const record of records) {
+      if (record.type === "characterData") {
+        this.queue.add(record.target);
+      } else if (record.type === "attributes") {
+        this.queue.add(record.target);
+      } else {
+        for (const added of record.addedNodes) this.queue.add(added);
+        // A piece replaced, added or removed: the row is read again.
+        this.markRowsAround(record.target);
+      }
+    }
+    if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
+  }
+
+  /**
+   * A text or hint of ours that bb wrote is bb's from then on, even when
+   * it reads like our translation (bb wrote twice before a flush, or React
+   * wrote our words, which it does only when its own value changed: a
+   * message that quotes the label): nothing puts English over it.
+   */
+  private forgetOverwritten(records: readonly MutationRecord[]): void {
+    for (const record of records) {
+      if (record.type === "characterData") {
+        const text = record.target as Text;
+        if (this.writtenText.has(text)) this.forgetText(text);
+      } else if (record.type === "attributes" && record.attributeName !== null) {
+        const element = record.target as Element;
+        if (this.writtenAttributes.get(element)?.has(record.attributeName) === true) {
+          this.forgetAttribute(element, record.attributeName);
+        }
+      }
+    }
   }
 
   /** Turns translation off and puts the English labels and title back. */
   stop(): void {
+    // bb's last changes, not yet delivered, may have written over ours.
+    this.forgetOverwritten(this.observer?.takeRecords() ?? []);
     this.observer?.disconnect();
     this.observer = null;
     this.titleTranslator?.stop();
@@ -441,6 +485,10 @@ export class Translator {
 
   /** Processes the pending queue immediately (used by tests). */
   flush(): void {
+    // bb's changes not yet delivered come first, so that a flush never
+    // drops them with its own.
+    const pending = this.observer?.takeRecords() ?? [];
+    if (pending.length > 0) this.receive(pending);
     this.cancelFlush();
     const queued = this.queue;
     this.queue = new Set();
@@ -452,10 +500,14 @@ export class Translator {
       for (const row of stale) this.dissolveRow(row, null);
       for (const node of queued) {
         if (!node.isConnected) continue;
-        this.translateSubtree(node);
+        this.translateSubtree(node, true);
       }
     } finally {
       this.childTextCache.clear();
+      // Each write of ours took its own change off the observer; anything
+      // left is someone else's.
+      const records = this.observer?.takeRecords() ?? [];
+      if (records.length > 0) this.receive(records);
     }
     this.pruneTouched();
     this.flushMissingSoon();
@@ -484,7 +536,15 @@ export class Translator {
     this.flushHandle = null;
   }
 
-  private translateSubtree(node: Node): void {
+  /**
+   * Translates `node` and what it holds, and gives a label of ours found in
+   * a place that keeps bb's English its English back: under
+   * `translate="no"`, in a name a person gave, in a protected area.
+   * `protectedAreas`: whether the protected areas inside `node` are looked
+   * through for labels of ours, which only a move can bring there; the
+   * first pass, before anything is ours, skips them.
+   */
+  private translateSubtree(node: Node, protectedAreas: boolean): void {
     if (node.nodeType === Node.TEXT_NODE) {
       this.translateTextNode(node as Text);
       return;
@@ -493,8 +553,12 @@ export class Translator {
 
     const element = node as Element;
     // A weak boundary: inside an input there are still hints to translate,
-    // and its content is cut off by the check on every text node.
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
+    // and its content is cut off by the check on every text node. A label
+    // of ours that bb moved in here gets its English back.
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+      this.restoreWithin(element);
+      return;
+    }
     // translate="no" may hold a translate="yes" further in; only a subtree
     // without one is skipped whole, the rest is decided node by node. A
     // name a person gave is skipped whole.
@@ -512,7 +576,10 @@ export class Translator {
         acceptNode: (candidate: Node) => {
           if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
           const candidateElement = candidate as Element;
-          if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) return NodeFilter.FILTER_REJECT;
+          if (candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR)) {
+            if (protectedAreas) this.restoreWithin(candidateElement);
+            return NodeFilter.FILTER_REJECT;
+          }
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
             candidateElement.matches(USER_CONTENT_SELECTOR)
@@ -537,22 +604,24 @@ export class Translator {
   }
 
   private translateTextNode(node: Text): void {
+    // A text of ours that bb wrote over is bb's: the pair is forgotten, so
+    // that bb writing our words into it later (off the page, unseen) does
+    // not make it ours again.
+    this.forgetOverwrittenText(node);
     // Our own string, unchanged since: nothing to do, unless its key has
     // context entries or is a plugin name; then the node may have moved to
     // another place.
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
     if (english === undefined || node.parentElement === null) return;
-    // A label of ours moved under translate="no", or into a name a person
-    // gave, gets its English back.
-    if (keptAsWritten(node.parentElement)) {
-      // A fixed piece (a thread's title in a row) may change and the row
-      // holds; a piece the row wrote takes it apart.
-      if (!this.holdsRow(node)) this.breakRow(node);
-      // Our string goes back; one bb wrote over since stays, and the old
-      // pair is forgotten either way, so that a name typed later that reads
-      // like our old translation is not taken for ours.
-      this.restoreText(node);
+    // What the plugin wrote or holds in a row; nothing else can need its
+    // English back.
+    const tracked = this.tracks(node);
+    // A label of ours moved under translate="no", into a name a person
+    // gave or into a protected area (a message, code, data-bb-i18n-skip)
+    // gets its English back.
+    if (keptAsWritten(node.parentElement) || (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null)) {
+      this.giveBack(node);
       return;
     }
     const row = this.rowOf.get(node);
@@ -566,7 +635,8 @@ export class Translator {
       if (this.writtenText.get(node) === node.data) return;
     }
     if (ours && !this.dependsOnPlace(english)) return;
-    if (node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    // A node the plugin tracks was found outside a protected area above.
+    if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -593,25 +663,31 @@ export class Translator {
 
     // The English this write replaces, which bb may have changed since our
     // last one: what a condition reads and what turning off restores.
+    // The pair is in place before the write: what the write sets off is
+    // read against it (`settleWrite`).
     this.originalText.set(node, english);
-    node.data = next;
     this.writtenText.set(node, next);
     this.touchedText.add(node);
+    this.writeText(node, next);
   }
 
   private translateAttributes(element: Element): void {
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) return;
-    if (keptAsWritten(element)) {
+    // Hints of ours in a protected area, under translate="no" or on a name
+    // a person gave get their English back (never in the prompt editor).
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
+      // As for text: a hint bb wrote over (or removed) is bb's, and our own
+      // value is looked at again only for a key with context entries or a
+      // plugin name.
+      const writtenValue = this.writtenAttributes.get(element)?.get(attribute);
+      if (writtenValue !== undefined && writtenValue !== value) this.forgetAttribute(element, attribute);
       if (value === null) continue;
-      // As for text: our own value is looked at again only for a key with
-      // context entries or a plugin name.
-      const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
+      const ours = writtenValue === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
       if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
@@ -656,8 +732,6 @@ export class Translator {
       }
       originals.set(attribute, english);
 
-      element.setAttribute(attribute, next);
-
       let written = this.writtenAttributes.get(element);
       if (written === undefined) {
         written = new Map();
@@ -665,6 +739,16 @@ export class Translator {
       }
       written.set(attribute, next);
       this.touchedAttributes.add(element);
+      // After the pair: a custom element's callback that answers the write
+      // by writing the hint itself makes it its own (`settleWrite`). One
+      // that moved the element where hints keep bb's English (the prompt
+      // editor, a message), or marked it, ends this pass over it and puts
+      // back what is still ours: a marker's change is not queued.
+      this.writeAttribute(element, attribute, next);
+      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
+        this.restoreAttributes(element);
+        return;
+      }
     }
   }
 
@@ -826,10 +910,10 @@ export class Translator {
     for (const [member, english, next] of writes) {
       // The English this write replaces: the last one bb wrote.
       this.originalText.set(member, english);
-      if (member.data !== next) member.data = next;
       this.writtenText.set(member, next);
       this.touchedText.add(member);
       this.rowOf.set(member, state);
+      if (member.data !== next) this.writeText(member, next);
     }
     return true;
   }
@@ -1195,6 +1279,22 @@ export class Translator {
     this.removePlaceholderStyle = installPlaceholderStyle(this.root.ownerDocument, css);
   }
 
+  /** Whether the plugin holds something of `node`: a write, or a place in a row. */
+  private tracks(node: Text): boolean {
+    return this.originalText.has(node) || this.rowOf.has(node);
+  }
+
+  /** Gives a text of ours its English back, in a place that keeps bb's English. */
+  private giveBack(node: Text): void {
+    // A fixed piece (a thread's title in a row) may change and the row
+    // holds; a piece the row wrote takes it apart.
+    if (!this.holdsRow(node)) this.breakRow(node);
+    // Our string goes back; one bb wrote over since stays, and the old
+    // pair is forgotten either way, so that a name typed later that reads
+    // like our old translation is not taken for ours.
+    this.restoreText(node);
+  }
+
   /** Restores the original labels of every node we changed. */
   revert(): void {
     this.removePlaceholderStyle?.();
@@ -1205,6 +1305,7 @@ export class Translator {
     this.rowOf = new WeakMap();
     this.rowsIn = new WeakMap();
     this.staleRows = new Set();
+    // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
   }
@@ -1216,38 +1317,100 @@ export class Translator {
   private restoreText(node: Text): void {
     const original = this.originalText.get(node);
     if (original === undefined) return;
-    if (node.data === this.writtenText.get(node)) node.data = original;
+    if (node.data === this.writtenText.get(node)) this.writeText(node, original);
+    this.forgetText(node);
+  }
+
+  /** Forgets the pair of a text bb wrote over since our write. */
+  private forgetOverwrittenText(node: Text): void {
+    const written = this.writtenText.get(node);
+    if (written !== undefined && written !== node.data) this.forgetText(node);
+  }
+
+  /** Forgets a text of ours, leaving it as it reads. */
+  private forgetText(node: Text): void {
     this.writtenText.delete(node);
     this.originalText.delete(node);
     this.touchedText.delete(node);
   }
 
-  /** The same for the hints of `element`: only values still ours go back. */
-  private restoreAttributes(element: Element): void {
+  /** Forgets one hint of ours on `element`, leaving it as it reads. */
+  private forgetAttribute(element: Element, attribute: string): void {
     const originals = this.originalAttributes.get(element);
-    if (originals === undefined) return;
-    const written = this.writtenAttributes.get(element);
-    for (const [attribute, original] of originals) {
-      if (element.getAttribute(attribute) !== written?.get(attribute)) continue;
-      if (original === null) element.removeAttribute(attribute);
-      else element.setAttribute(attribute, original);
-    }
+    originals?.delete(attribute);
+    this.writtenAttributes.get(element)?.delete(attribute);
+    if (originals !== undefined && originals.size > 0) return;
     this.originalAttributes.delete(element);
     this.writtenAttributes.delete(element);
     this.touchedAttributes.delete(element);
   }
 
-  /** Restores what we translated inside `element`, which is no place for it. */
+  /** Writes a text of ours (`settleWrite`). */
+  private writeText(node: Text, value: string): void {
+    node.data = value;
+    this.settleWrite(node, "characterData", null);
+  }
+
+  /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */
+  private writeAttribute(element: Element, attribute: string, value: string | null): void {
+    if (value === null) element.removeAttribute(attribute);
+    else element.setAttribute(attribute, value);
+    this.settleWrite(element, "attributes", attribute);
+  }
+
+  /**
+   * Takes the changes a write of ours just made off the observer: the
+   * write's own change is no news, and anything that came with it (code
+   * the write set off, like a custom element's callback, also on the same
+   * element) is someone else's and taken in at once, before the pass goes
+   * on. Nothing else can be pending in a flush: it starts by taking what
+   * the observer holds.
+   */
+  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
+    const records = this.observer?.takeRecords();
+    if (records === undefined || records.length === 0) return;
+    const [first] = records;
+    const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
+    const others = own ? records.slice(1) : records;
+    if (others.length > 0) this.receive(others);
+  }
+
+  /**
+   * The same for the hints of `element`: only values still ours go back.
+   * Inside the prompt editor nothing is written (`EDITOR_INSIDE_SELECTOR`):
+   * a hint still ours stays as it is, and ours, so that it goes back once
+   * it leaves the editor for a protected area; one bb wrote over since is
+   * forgotten. The editor is looked for before each write: one of them
+   * (a custom element's callback) may have moved the element inside.
+   */
+  private restoreAttributes(element: Element): void {
+    const originals = this.originalAttributes.get(element);
+    if (originals === undefined) return;
+    const written = this.writtenAttributes.get(element);
+    for (const [attribute, original] of [...originals]) {
+      const ours = element.getAttribute(attribute) === written?.get(attribute);
+      if (ours && element.matches(EDITOR_INSIDE_SELECTOR)) continue;
+      this.forgetAttribute(element, attribute);
+      if (ours) this.writeAttribute(element, attribute, original);
+    }
+  }
+
+  /**
+   * Restores what we translated inside `element`, which is no place for
+   * it: every hint (but in the prompt editor), and each text of ours where
+   * text keeps bb's English (`keepsEnglish`); a hint-only area, such as the
+   * inside of a read-only editor, leaves its text as it is. Nothing is
+   * translated here, and a text the plugin holds nothing of is not looked at.
+   */
   private restoreWithin(element: Element): void {
     this.restoreAttributes(element);
     const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (current.nodeType === Node.TEXT_NODE) {
         const text = current as Text;
-        // A row keeps a fixed piece here (a thread's title in a row): only
-        // a piece the row wrote takes the row apart.
-        if (!this.holdsRow(text)) this.breakRow(text);
-        this.restoreText(text);
+        if (!this.tracks(text)) continue;
+        if (keepsEnglish(text.parentElement)) this.giveBack(text);
+        else this.forgetOverwrittenText(text);
       } else {
         this.restoreAttributes(current as Element);
       }
