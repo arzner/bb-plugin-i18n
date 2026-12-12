@@ -88,6 +88,7 @@
   { "en": "Environment: {name}", "zh-CN": "环境：{name}" },
   { "en": "Nothing to update on {name}.", "zh-CN": "{name} 上没有需要更新的内容。" },
   { "en": "Nothing to update on all {n} machines.", "zh-CN": "所有 {n} 台机器上都没有需要更新的内容。" },
+  { "en": "{name} thread limit", "zh-CN": "{name} 上的对话上限" },
   { "en": "Usage machine: {name}", "zh-CN": "用量所在机器：{name}" },
   { "en": "{name} usage for all accounts", "zh-CN": "{name} 所有账号的用量" },
   { "en": "Create a worktree from {name}", "zh-CN": "从 {name} 创建工作树" },

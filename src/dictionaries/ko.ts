@@ -4444,6 +4444,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Environment: {name}", text: "환경: {name}" },
   { en: "Nothing to update on {name}.", text: "{name}에는 업데이트할 항목이 없습니다." },
   { en: "Nothing to update on all {n} machines.", text: "머신 {n}대 모두 업데이트할 항목이 없습니다." },
+  { en: "{name} thread limit", text: "{name} 스레드 한도" },
   { en: "Usage machine: {name}", text: "사용량 머신: {name}" },
   { en: "{name} usage for all accounts", text: "{name} 모든 계정 사용량" },
   { en: "Create a worktree from {name}", text: "{name}에서 워크트리 만들기" },

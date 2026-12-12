@@ -64,6 +64,32 @@ export const MACHINE_GROUP_NAME_SELECTOR =
   '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"]) > [data-sidebar-rename-row] > [data-sidebar="group-label"] span[title]';
 
 /**
+ * A machine's row of the concurrency limit's settings (Settings → Plugins
+ * → Concurrency limit, bb 0.52): the rows of its second section, "Host
+ * limits", whose heading the first section ("Overall limit") lacks. A row
+ * shows the machine's name first, then bb's "4 processors" and "Offline";
+ * its field's `aria-label` is "<name> thread limit".
+ */
+export const CONCURRENCY_HOST_ROW_SELECTOR =
+  '[data-bb-plugin="concurrency-limit"] div:has(> h3) + div > [role="list"] > [role="listitem"]';
+
+/**
+ * The trailing slot of the new tab's "Start terminal" action (the right
+ * panel's plugin `nav-panel`, bb 0.52 TerminalHostSelector): the machine
+ * the terminal starts on, as a plain value ("Machine: <name>", or bb's
+ * "Loading…" and "No machines") or, with several machines, as the button
+ * of a menu.
+ */
+export const TERMINAL_HOST_SELECTOR = "#file-search-result-start-terminal ~ div:last-child";
+
+/**
+ * What bb itself writes where `TERMINAL_HOST_SELECTOR` shows a machine's
+ * name: labels of bb's, translated as ones. A machine named exactly so
+ * reads as bb's label there, and only there.
+ */
+export const TERMINAL_HOST_FALLBACKS: readonly string[] = ["Loading…", "No machines"];
+
+/**
  * Elements that hold a machine's name: the name a person gave the machine,
  * or the host name it reported when it was paired. bb renders it in many
  * places, mostly through one component (its icon, then the name), and the
@@ -99,6 +125,49 @@ export const MACHINE_NAME_SELECTOR = [
   // A machine's row on the updates page: its icon, then its name (a
   // button when the row opens) and bb's tags ("this machine").
   "[data-updates-machine] > div:first-child > span:first-child > span:last-child > :first-child",
+  // MachineLabel of a machine a machine provider made (a cloud machine):
+  // the provider's logo (an `aria-hidden` span) in place of the icon. The
+  // same span leads an agent's or an environment's label, so each place
+  // is listed: a machine's row in Settings → Machines, the composer's
+  // machine button (the label alone in it, where the environment button
+  // holds three pieces), a machine in the composer's list of machines
+  // (its value the host's id), the machine under a thread's composer next
+  // to the project, and the Info panel (its label "Machine" with the logo,
+  // its value's `title` "<name> (connected)"). A plugin's own icon is an
+  // `aria-hidden` span too, with `data-icon-root` (bb's own icons are
+  // `svg`), so a plugin's row or item led by one is not taken for these.
+  '[data-machine-row] > a > div > div:first-child > span:first-child > span[aria-hidden="true"]:first-child + span:last-child',
+  'button[data-promptbox-shrinkable-control] > span > span:only-child > span[aria-hidden="true"]:not([data-icon-root]):first-child + span:last-child',
+  '[role="option"][data-value^="host_"] > span:first-child > span[aria-hidden="true"]:empty:first-child + span > span[aria-hidden="true"]:first-child + span:last-child',
+  '[data-option-display] + span > span[aria-hidden="true"]:not([data-icon-root]):first-child + span:last-child',
+  ...["connected", "offline", "unavailable"].map(
+    (state) => `dt:has(> span > span[aria-hidden="true"]:first-child) + dd > span[title$=" (${state})"] > span:first-child`,
+  ),
+  // A machine's row of the concurrency limit: the name before bb's
+  // "4 processors".
+  `${CONCURRENCY_HOST_ROW_SELECTOR} > div:first-child > div:first-child > span:first-child`,
+  // The machine a terminal starts on (the new tab): the plain value, or
+  // the menu's button. bb's "Loading…" and "No machines" there are bb's
+  // (`TERMINAL_HOST_FALLBACKS`).
+  `${TERMINAL_HOST_SELECTOR} > [data-option-display] [data-promptbox-full-label]`,
+  `${TERMINAL_HOST_SELECTOR} > button > span:first-child > span:last-child`,
+  // The machine of a project's folder (the dialog that adds a folder to a
+  // project): the menu's button, first in the dialog's form, and its
+  // items lead with the machine's status dot, an empty span; bb's "Select
+  // a machine" comes without one. The favicon colors' menu leads its items
+  // with a swatch too, but its label is text beside it, not a span; a
+  // plugin's item led by its own icon (`data-icon-root`, empty when the
+  // icon is an image) is not one.
+  '[role="dialog"] form > button[aria-haspopup="menu"] > span:first-child > span[aria-hidden="true"]:empty:not([data-icon-root]):first-child + span:last-child',
+  '[role="menuitem"] > span[aria-hidden="true"]:empty:not([data-icon-root]):first-child + span',
+  // A machine's row under a project of the worktree plugin's warm
+  // worktrees (Settings → Plugins → Worktree), when the project has
+  // checkouts on several machines: the rows of the list nested in a
+  // project's row (the projects' list has an `aria-label`, a nested one
+  // none) that have a control. The folder rows there have none. (The
+  // control's marker is matched with its empty value: jsdom's selector
+  // engine reads no bare attribute inside `:has()`.)
+  '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] > [role="listitem"] > [role="list"]:not([aria-label]) > [role="listitem"] > div:first-child:has(> div[data-settings-control=""]) > div:first-child > span:first-child',
 ].join(",");
 
 /**
@@ -139,6 +208,16 @@ export const QUESTION_CARD_SELECTOR = 'section[data-testid="user-question-banner
 export const APPROVAL_CARD_SELECTOR = 'section[data-testid="approval-banner"]';
 
 /**
+ * bb's card of a plan an agent waits to have approved (bb 0.52, a plan
+ * mode's "Ready to code?"): the same shell as the approval card, its body
+ * the plan.
+ */
+export const PLAN_REVIEW_CARD_SELECTOR = 'section[data-testid="plan-review-banner"]';
+
+/** bb's title of the plan card when the provider gives no reason (bb 0.52). */
+export const PLAN_REVIEW_TITLE = "Ready to code?";
+
+/**
  * The label of a question's tab in the question card (an agent that asks
  * several questions at once): the short label the agent gave the question,
  * or bb's own "Question 2" when it gave none (`questionTabFallback`).
@@ -173,6 +252,10 @@ export const AGENT_CONTENT_SELECTOR = [
   // bb's own "Other…" has the same markup without the `div` around it.
   `${QUESTION_CARD_SELECTOR} fieldset > div > div > button[aria-pressed]`,
   QUESTION_TAB_LABEL_SELECTOR,
+  // The headline of a tool call an agent asks to run (the approval card of
+  // an ACP agent's tool call): what the tool is to do, as the provider
+  // wrote it ("npm test"), or the tool's name.
+  '[data-testid="tool-use-ask"] > div:first-child > span.font-mono',
 ].join(",");
 
 /**
@@ -189,7 +272,9 @@ export const AGENT_TITLE_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-ta
  * collapse". bb shows the reason the agent's provider gives for the
  * approval there, or its own title when there is none (approval-card.ts).
  */
-export const APPROVAL_TITLE_SELECTOR = `${APPROVAL_CARD_SELECTOR} h3, ${APPROVAL_CARD_SELECTOR} h3 > button`;
+export const APPROVAL_TITLE_SELECTOR = [APPROVAL_CARD_SELECTOR, PLAN_REVIEW_CARD_SELECTOR]
+  .flatMap((card) => [`${card} h3`, `${card} h3 > button`])
+  .join(",");
 
 /**
  * The body of the approval card of a tool call (an ACP agent's permission
@@ -224,6 +309,29 @@ export const APPROVAL_TITLES: readonly string[] = [COMMAND_TITLE, FILE_CHANGE_TI
  * (approval-card.ts), never by the generic templates.
  */
 export const APPROVAL_DETAIL_SELECTOR = `${APPROVAL_CARD_SELECTOR} li`;
+
+/**
+ * The title of a row in a thread's timeline (bb 0.52 thread-detail `bL`):
+ * a span whose `title` is the row's text, holding the row's pieces, a span
+ * each, with a space between them. A question's row reads bb's lead, then
+ * the question as the agent wrote it (agent-words.ts).
+ */
+export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
+
+/**
+ * Around a child thread's card that a parent thread shows in line (bb 0.52
+ * thread-detail `_Y`): the line "<child's title>: <prompt>" (and the
+ * arrows between several), then the card.
+ */
+export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="inline"])';
+
+/**
+ * The prompt in that line, after the link to the child thread: the
+ * question, the provider's reason, the command or the tool, as the agent or
+ * its provider wrote it, or bb's own words for a card without one
+ * (agent-words.ts).
+ */
+export const CHILD_PROMPT_SELECTOR = `${CHILD_PANEL_SELECTOR} > div:first-child > p > a + span:last-child`;
 
 /**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
@@ -279,6 +387,9 @@ export const USER_CONTENT_SELECTOR = [
   // (worktree and checkout), with its `title`. The picker's actions ("New
   // branch", "Checkout", "Use …") and worktree rows have other values.
   'button[data-branch-picker-row][data-value^="branch:"]',
+  // The last crumb of a project's settings page: Settings › Projects ›
+  // name (before the name is known, the crumbs end at "Projects").
+  'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
 ].join(",");
@@ -319,6 +430,9 @@ export const UNCOLLECTED_SELECTOR = [
   "[data-updates-machine]",
   // The heading of a machine's group in the machine list.
   MACHINE_NAME_TEXT_SELECTOR,
+  // The machine a new tab's terminal starts on: its `title` is "Machine:
+  // <name>".
+  TERMINAL_HOST_SELECTOR,
 ].join(",");
 
 /**

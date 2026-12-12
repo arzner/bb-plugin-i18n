@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 107 |
+| templates | 108 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
 
@@ -167,6 +167,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Environment: `{name}` | 环境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上没有需要更新的内容。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |
+| `{name}` thread limit | `{name}` 上的对话上限 |
 | Usage machine: `{name}` | 用量所在机器：`{name}` |
 | `{name}` usage for all accounts | `{name}` 所有账号的用量 |
 | Create a worktree from `{name}` | 从 `{name}` 创建工作树 |

@@ -90,6 +90,7 @@
   { "en": "Environment: {name}", "zh-TW": "環境：{name}" },
   { "en": "Nothing to update on {name}.", "zh-TW": "{name} 上沒有需要更新的項目。" },
   { "en": "Nothing to update on all {n} machines.", "zh-TW": "所有 {n} 台機器上都沒有需要更新的項目。" },
+  { "en": "{name} thread limit", "zh-TW": "{name} 上的對話上限" },
   { "en": "Usage machine: {name}", "zh-TW": "用量所在機器：{name}" },
   { "en": "{name} usage for all accounts", "zh-TW": "{name} 所有帳號的用量" },
   { "en": "Create a worktree from {name}", "zh-TW": "從 {name} 建立工作樹" },

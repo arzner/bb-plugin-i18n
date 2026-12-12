@@ -6114,6 +6114,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Environment: {name}", text: "环境：{name}" },
   { en: "Nothing to update on {name}.", text: "{name} 上没有需要更新的内容。" },
   { en: "Nothing to update on all {n} machines.", text: "所有 {n} 台机器上都没有需要更新的内容。" },
+  { en: "{name} thread limit", text: "{name} 上的对话上限" },
   { en: "Usage machine: {name}", text: "用量所在机器：{name}" },
   { en: "{name} usage for all accounts", text: "{name} 所有账号的用量" },
   { en: "Create a worktree from {name}", text: "从 {name} 创建工作树" },

@@ -108,7 +108,9 @@ export function resolveCommand(interaction, threadId) {
  * What the agent or its provider wrote into the cards it waits on
  * (`interactions` as from `pendingInteractions`): each question's prompt and
  * short label, each option's label, description and preview; the reason the
- * provider gives for an approval (the approval card's title, #170).
+ * provider gives for an approval (the approval card's title, #170), and its
+ * command or tool (a child thread's prompt in its parent, the tool after
+ * "Tool: ", #179).
  * Whitespace squeezed. The agent writes them in whatever language it likes,
  * so they are no label of bb's: `markAgentText` keeps them out of the
  * counts where bb repeats them (`AGENT_TEXT_PLACES`), on the screens and
@@ -124,7 +126,12 @@ export function agentTexts(interactions) {
     if (text) texts.add(text);
   };
   for (const { payload } of interactions) {
-    if (payload?.kind === "approval") add(payload.reason);
+    if (payload?.kind === "approval") {
+      add(payload.reason);
+      add(payload.subject?.command);
+      add(payload.subject?.tool);
+      add(payload.subject?.toolName);
+    }
     if (payload?.kind !== "user_question") continue;
     for (const question of payload.questions ?? []) {
       add(question.prompt);
@@ -230,13 +237,23 @@ export function markEditorPrompt(buttons) {
 
 /**
  * Where bb shows what an agent or its provider wrote outside the places
- * the plugin keeps as written (bb 0.52): the timeline's rows ("Waiting for
- * answer" and the question, "Answered" and the answer) and the approval
- * card's title (the provider's reason). Only there are its words looked
- * for, so a label of bb's elsewhere that reads like one of them (the
- * card's "Cancel" next to an option "Cancel") is still counted.
+ * the plugin keeps as written by selector (bb 0.52): the timeline's rows
+ * ("Waiting for answer" and the question, "Answered" and the answer), the
+ * approval card's and the plan card's title (the provider's reason), the
+ * prompt beside a child thread's card in its parent (src/translate.ts
+ * `CHILD_PROMPT_SELECTOR`) and the tool after "Tool: " in a tool call's
+ * ask (#179; a mark holds an element, so bb's "Tool: " beside it goes
+ * uncounted with it). Only there are its words looked for, so a label of bb's
+ * elsewhere that reads like one of them (the card's "Cancel" next to an
+ * option "Cancel") is still counted.
  */
-export const AGENT_TEXT_PLACES = ['[data-timeline-row-id]', 'section[data-testid="approval-banner"] h3'].join(", ");
+export const AGENT_TEXT_PLACES = [
+  "[data-timeline-row-id]",
+  'section[data-testid="approval-banner"] h3',
+  'section[data-testid="plan-review-banner"] h3',
+  'div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child',
+  '[data-testid="tool-use-ask"] > p',
+].join(", ");
 
 /**
  * In the page: marks the elements whose text the agent wrote (`texts`, see

@@ -85,6 +85,7 @@
   { "en": "Environment: {name}", "de": "Umgebung: {name}" },
   { "en": "Nothing to update on {name}.", "de": "Nichts zu aktualisieren auf {name}." },
   { "en": "Nothing to update on all {n} machines.", "de": "Nichts zu aktualisieren auf allen {n} Rechnern." },
+  { "en": "{name} thread limit", "de": "Limit für Threads auf {name}" },
   { "en": "Usage machine: {name}", "de": "Rechner für die Nutzung: {name}" },
   { "en": "{name} usage for all accounts", "de": "Nutzung von {name} für alle Konten" },
   { "en": "Create a worktree from {name}", "de": "Worktree aus {name} erstellen" },

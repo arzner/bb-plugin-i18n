@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 110 |
+| templates | 111 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 36 |
@@ -177,6 +177,7 @@ examples of the numbers it is used for.
 | Environment: `{name}` | Entorno: `{name}` |
 | Nothing to update on `{name}`. | No hay nada que actualizar en `{name}`. |
 | Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
+| `{name}` thread limit | Límite de hilos en `{name}` |
 | Usage machine: `{name}` | Máquina del uso: `{name}` |
 | `{name}` usage for all accounts | Uso de `{name}` en todas las cuentas |
 | Create a worktree from `{name}` | Crear un worktree desde `{name}` |

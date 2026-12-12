@@ -86,6 +86,7 @@
   { "en": "Environment: {name}", "ja": "環境：{name}" },
   { "en": "Nothing to update on {name}.", "ja": "{name} には更新がありません。" },
   { "en": "Nothing to update on all {n} machines.", "ja": "{n} 台すべてのマシンに更新がありません。" },
+  { "en": "{name} thread limit", "ja": "{name} のスレッド上限" },
   { "en": "Usage machine: {name}", "ja": "使用量を取得するマシン：{name}" },
   { "en": "{name} usage for all accounts", "ja": "{name} のすべてのアカウントの使用量" },
   { "en": "Create a worktree from {name}", "ja": "{name} からワークツリーを作成" },

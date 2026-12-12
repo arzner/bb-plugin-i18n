@@ -87,6 +87,7 @@
   { "en": "Environment: {name}", "pt-BR": "Ambiente: {name}" },
   { "en": "Nothing to update on {name}.", "pt-BR": "Nada a atualizar em {name}." },
   { "en": "Nothing to update on all {n} machines.", "pt-BR": "Nada a atualizar nas {n} máquinas." },
+  { "en": "{name} thread limit", "pt-BR": "Limite de conversas em {name}" },
   { "en": "Usage machine: {name}", "pt-BR": "Máquina de uso: {name}" },
   { "en": "{name} usage for all accounts", "pt-BR": "Uso de {name} em todas as contas" },
   { "en": "Create a worktree from {name}", "pt-BR": "Criar um worktree a partir de {name}" },

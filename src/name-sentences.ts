@@ -81,6 +81,10 @@ export const NAME_SENTENCES: readonly (readonly (string | null)[])[] = [
   ["Set up ", NAME, " on ", NAME],
   ["Browse ", NAME, "'s files and point at a checkout you already have."],
   ["Cloning onto ", NAME, "\u2026 This can take a while."],
+  // The tool an agent asks to run (the approval card of an ACP agent's
+  // tool call), under the provider's headline: the tool's name as the
+  // provider wrote it ("Settings", "Read").
+  ["Tool: ", NAME],
 ];
 
 /** The most pieces a sentence has: an element with more holds none. */

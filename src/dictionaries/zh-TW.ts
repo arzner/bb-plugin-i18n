@@ -4444,6 +4444,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Environment: {name}", text: "環境：{name}" },
   { en: "Nothing to update on {name}.", text: "{name} 上沒有需要更新的項目。" },
   { en: "Nothing to update on all {n} machines.", text: "所有 {n} 台機器上都沒有需要更新的項目。" },
+  { en: "{name} thread limit", text: "{name} 上的對話上限" },
   { en: "Usage machine: {name}", text: "用量所在機器：{name}" },
   { en: "{name} usage for all accounts", text: "{name} 所有帳號的用量" },
   { en: "Create a worktree from {name}", text: "從 {name} 建立工作樹" },
