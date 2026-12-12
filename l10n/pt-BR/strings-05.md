@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle queued messages | Alternar mensagens na fila | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
+| Toggle Sidebar | Alternar barra lateral | index (text) | `src/bb-0.51-07.json` |
+| Toggle sidebar | Alternar barra lateral | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
+| Token Usage \& Limits | Uso de tokens e limites | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Tomorrow | Amanhã | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Tomorrow morning | Amanhã de manhã | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
+| Too many sign-in attempts from this network. Wait a minute, then try again. | Tentativas de login demais a partir desta rede. Espere um minuto e tente de novo. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
+| Too many wrong codes. Wait a few minutes, then try again. | Códigos errados demais. Aguarde alguns minutos e tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Tool arguments | Argumentos da ferramenta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | Nome da ferramenta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool: | Ferramenta: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Ferramentas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nível superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista no topo | plugin navigation (title) | `src/bb-0.51-10.json` |
@@ -85,6 +96,7 @@
 | Uninstall | Desinstalar | ToolsView (text) | `src/bb-0.51-07.json` |
 | Uninstall plugin? | Desinstalar plugin? | ToolsView (title) | `src/bb-0.51-07.json` |
 | Unknown | Desconhecido | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-10.json` |
+| Unknown (detected) | Desconhecido (detectado) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | Cópia local desconhecida | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | cópia local desconhecida | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | Erro desconhecido | SettingsView (text) | `src/bb-0.51-07.json` |

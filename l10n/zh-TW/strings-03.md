@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skills | 正在載入技能 | plugin skills (message) | `src/bb-0.51-04.json` |
+| Loading skills.sh skills | 正在載入 skills.sh 技能 | plugin skills (text) | `src/bb-0.51-04.json` |
+| Loading storage | 正在載入儲存空間 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
+| Loading subagent activity... | 正在載入子代理程式活動… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading terminal | 正在載入終端機 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading the changelog… | 正在載入更新記錄… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | 正在載入連線… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | 正在載入專案的執行預設值… | root-compose (text) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Renamed | 已重新命名 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 | Renaming | 正在重新命名 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | 正在渲染圖表… | thread-detail (text) | `src/bb-0.51-05.json` |
-| Rendering PDF… | 正在渲染 PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
-| Renders a custom interaction inside a thread. | 在對話中呈現自訂互動。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders app-wide floating interface content. | 呈現應用程式層級的浮動介面內容。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders plugin-provided content inside thread messages. | 在對話訊息中呈現外掛提供的內容。 | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Renders these fenced code blocks inside assistant messages. | 在助理訊息中呈現這些圍欄程式碼區塊。 | ToolsView (detail) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -600,11 +600,6 @@
     "context": "видно в интерфейсе (собрано копилкой)"
   },
   {
-    "en": "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
-    "ru": "Советник: без замечаний. none Советник проверил этот ход и не нашел ничего требующего действий.",
-    "context": "видно в интерфейсе (собрано копилкой)"
-  },
-  {
     "en": "All green. The null",
     "ru": "Все тесты пройдены. Значение null",
     "context": "routes/index.tsx"

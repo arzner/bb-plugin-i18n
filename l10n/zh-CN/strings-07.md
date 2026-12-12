@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
-| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
-| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
 | Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |

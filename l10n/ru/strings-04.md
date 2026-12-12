@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
-| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
-| Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
 | MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
 | Message actions | Действия с сообщением | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `core.json` |
@@ -529,9 +526,6 @@
 | Open Claude Code provider details | Сведения о плагине «Провайдер Claude Code» |  | `src/wave2-03.json` |
 | Open Codex provider details | Сведения о плагине «Провайдер Codex» |  | `src/wave2-03.json` |
 | Open Context Meter details | Сведения о плагине Context Meter |  | `src/wave2-03.json` |
-| Open Create custom light palette | Открыть создание светлой палитры |  | `src/wave2-03.json` |
-| Open Create custom light palette (unsubmitted draft) | Открыть создание светлой палитры (неотправленный черновик) |  | `src/wave2-03.json` |
-| Open Create custom light palette — Thread working | Открыть «Создать пользовательскую светлую палитру» — тред работает |  | `src/wave2-09.json` |
 | Open Custom instructions details | Сведения о плагине «Свои инструкции» |  | `src/wave2-03.json` |
 | Open data directory | Открыть каталог данных | app-command-metadata (text) | `src/wave5.json` |
 | Open Dependabot details | Сведения о плагине Dependabot |  | `src/wave2-03.json` |
@@ -1007,5 +1001,11 @@
 | Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
 | Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
 | Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
+| Project Sources | Источники проекта |  | `src/batch3.json` |
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
+| Project: Personal | Проект: Личное |  | `core.json` |
+| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

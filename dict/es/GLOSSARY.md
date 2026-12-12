@@ -77,6 +77,8 @@ end. The dictionary awaits a review by a native speaker.
 | pin / unpin | fijar / desfijar | |
 | server move | traslado del servidor | |
 | desktop app | app de escritorio | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | Escritorio | one value for both meanings; awaiting a native speaker's look |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Portátil, Nube | |
 | safe mode (plugins) | modo seguro | |
 | Default (an option) | Por defecto | the adjective is «predeterminado/a»: «rama predeterminada» |
 | New (the divider above unread messages in a thread; `context.json`) | Nuevos | as in «Mensajes nuevos»; «New» elsewhere stays «Nuevo» |
@@ -369,6 +371,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    "for …") reads as item 5; Glob: «Archivos encontrados con el patrón
    «{name}» en {name2}» (done), «Buscando archivos con el patrón «{name}»»
    (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): «{n} hilos
+   seleccionados»; the participle agrees with «hilo(s)».
 
 ## Decisions
 

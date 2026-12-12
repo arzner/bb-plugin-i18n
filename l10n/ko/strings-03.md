@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skills | 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
+| Loading skills.sh skills | skills.sh 스킬 불러오는 중 | plugin skills (text) | `src/bb-0.51-04.json` |
+| Loading storage | 저장 공간 불러오는 중 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
+| Loading subagent activity... | 하위 에이전트 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading terminal | 터미널 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading the changelog… | 변경 로그 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading the connections… | 연결 불러오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | 프로젝트의 기본 실행 설정 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Renamed | 이름 변경함 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 | Renaming | 이름 변경 중 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | 다이어그램 렌더링 중… | thread-detail (text) | `src/bb-0.51-05.json` |
-| Rendering PDF… | PDF 렌더링 중… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
-| Renders a custom interaction inside a thread. | 스레드 안에 사용자 지정 상호 작용을 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders app-wide floating interface content. | 앱 전체에 떠 있는 인터페이스 콘텐츠를 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Renders plugin-provided content inside thread messages. | 스레드 메시지 안에 플러그인이 제공하는 콘텐츠를 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
-| Renders these fenced code blocks inside assistant messages. | 어시스턴트 메시지 안의 이 펜스 코드 블록을 렌더링합니다. | ToolsView (detail) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

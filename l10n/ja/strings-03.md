@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| Invalid source. Check the marketplace listing. | ソースが無効です。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Invalid task link. Expected a task key like TSK-4. | 無効なタスクのリンクです。TSK-4 のようなタスクキーが必要です。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Invalid voice recording | 無効な音声録音です | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Issue を作成しました | plugin github (text) | `src/bb-0.51-08.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-08.json` |
@@ -64,6 +67,8 @@
 | Labeled rows above the thread list | スレッド一覧の上にあるラベル付きの行 | plugin navigation (description) | `src/bb-0.51-08.json` |
 | Labels | ラベル | plugin github, plugin tasks (text) | `src/bb-0.51-08.json` |
 | Labels, agent presets, and folders. | ラベル、エージェントのプリセット、フォルダー。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Laptop | ノートPC | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | ノートPC（自動検出） |  | `src/bb-0.52-02.json` |
 | Large | 大 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-08.json` |
 | Large archived files deleted | アーカイブ済みの大きなファイルを削除しました | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-08.json` |
 | Large files in archived threads | アーカイブ済みスレッドの大きなファイル | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -1001,10 +1006,5 @@
 | Preferred microphone (unavailable) | 優先マイク（利用不可） | MicrophonePreferences (label) | `src/bb-0.51-04.json` |
 | Preferred microphone is disconnected. Using another input until it reconnects. | 優先マイクが切断されました。再接続されるまで別の入力を使います。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Preferred microphone unavailable. Using another input until it returns. | 優先マイクを利用できません。戻るまで別の入力を使います。 | MicrophonePreferences (text) | `src/bb-0.51-04.json` |
-| Prefix | プレフィックス | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Prefix must start a valid git branch name | プレフィックスは有効な Git ブランチ名の先頭になる必要があります | index (message) | `src/bb-0.51-04.json` |
-| Preparing a command… | コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Preparing a reconnect command… | 再接続コマンドを準備しています… | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
-| Preparing an enrollment command… | 登録コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

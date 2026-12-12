@@ -830,5 +830,53 @@
  {
   "en": "Early access",
   "ko": "얼리 액세스"
+ },
+ {
+  "en": "Laptop",
+  "ko": "노트북"
+ },
+ {
+  "en": "Cloud",
+  "ko": "클라우드"
+ },
+ {
+  "en": "Laptop (detected)",
+  "ko": "노트북 (감지됨)"
+ },
+ {
+  "en": "Desktop (detected)",
+  "ko": "데스크톱 (감지됨)"
+ },
+ {
+  "en": "Server (detected)",
+  "ko": "서버 (감지됨)"
+ },
+ {
+  "en": "Cloud (detected)",
+  "ko": "클라우드 (감지됨)"
+ },
+ {
+  "en": "Unknown (detected)",
+  "ko": "알 수 없음 (감지됨)"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 노트북 기본값: 끔."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 데스크톱 기본값: 켬."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 서버 기본값: 켬."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 클라우드 머신 기본값: 켬."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 유형을 알 수 없는 머신 기본값: 켬."
  }
 ]

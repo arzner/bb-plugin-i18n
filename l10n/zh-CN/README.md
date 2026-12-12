@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6013 |
+| translated | 6008 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 97 |
-| sentences translated as one unit | 37 |
+| templates | 98 |
+| sentences translated as one unit | 38 |
 | window titles | 37 |
 
 ## Strings
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit + squash merge |
-| [2](strings-02.md) | Commit and squash merge | Fewer models |
-| [3](strings-03.md) | Fewest first | New automation |
-| [4](strings-04.md) | New automation options | Ready |
-| [5](strings-05.md) | Ready routes | Stop and add text |
-| [6](strings-06.md) | Stop and add to draft | Your bb will be reachable again at: |
-| [7](strings-07.md) | Your bb will live at | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit and squash merge |
+| [2](strings-02.md) | Commit changes | File actions |
+| [3](strings-03.md) | File attachment | New automation options |
+| [4](strings-04.md) | New bb skill | Rebase |
+| [5](strings-05.md) | Rebase and merge | Stop annotating |
+| [6](strings-06.md) | Stop editing queued message | Your browser blocked copying. The code i… |
+| [7](strings-07.md) | Your browser blocked copying. The URL is… | 🧠 Extended |
 
 ## Templates
 
@@ -174,6 +174,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
+| Uploading `{name}` | 正在上传 `{name}` |
 
 ## Sentences translated as one unit
 
@@ -223,6 +224,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | 正在查找 │ `{name2}` 中匹配“`{name}`”的文件 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | 正在查找 │ 匹配“`{name}`”的文件 | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | 已选择 `{n}` 个对话 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering PDF… | Малювання PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
+| Renders a custom interaction inside a thread. | Відображає власну взаємодію в треді. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders app-wide floating interface content. | Відображає плаваючий інтерфейс поверх усього застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Renders plugin-provided content inside thread messages. | Відображає вміст від плагіна в повідомленнях треду. | ToolsView (detail) | `src/bb-0.51-05.json` |
+| Renders these fenced code blocks inside assistant messages. | Відображає ці блоки коду в повідомленнях асистента. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Reopen closed panel tab | Знову відкрити закриту вкладку панелі | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Знову відкрити задачу | plugin github (text) | `src/bb-0.51-10.json` |
 | Reopen the most recently closed secondary panel tab. | Знову відкрити нещодавно закриту вкладку додаткової панелі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -355,6 +360,7 @@
 | Sent to main thread | Надіслано в основний тред | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Serve ports are in use | Порти Serve зайняті | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | Сервер (автовизначення) |  | `src/bb-0.52-02.json` |
 | Server address | Адреса сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
 | Server machine | Машина сервера | plugin docs (text) | `src/bb-0.51-10.json` |
 | Server move | Перенесення сервера | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
@@ -407,6 +413,11 @@
 | Shortcut already used by | Сполучення вже використовує | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | Показати | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Показати ще 1 рядок | thread-detail (text) | `src/bb-0.51-06.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для хмарних машин: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ПК: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ноутбуків: вимкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для серверів: увімкнено. |  | `src/bb-0.52-02.json` |
 | Show all | Показати все | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | Показати всі машини | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | Показати всі сповіщення | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -995,16 +1006,5 @@
 | Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Показати/приховати панель | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel full screen | Панель на весь екран | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle queued messages | Показати/приховати повідомлення в черзі | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
-| Toggle Sidebar | Показати/приховати бічну панель | index (text) | `src/bb-0.51-07.json` |
-| Toggle sidebar | Показати/приховати бічну панель | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
-| Token Usage \& Limits | Токени й ліміти | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Tomorrow | Завтра | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Tomorrow morning | Завтра вранці | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | Аргументи інструмента | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
-| Tool name, such as linear\_\_create\_issue | Назва інструмента, наприклад linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

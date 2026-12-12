@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4279 |
+| translated | 4291 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 99 |
+| templates | 100 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 37 |
+| sentences translated as one unit | 38 |
 | window titles | 36 |
 
 ## Strings
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle provider backward |
-| [2](strings-02.md) | Cycle provider forward | Loading the changelog… |
-| [3](strings-03.md) | Loading the connections… | Reopen issue |
-| [4](strings-04.md) | Reopen the most recently closed secondar… | Tools |
-| [5](strings-05.md) | Top level | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle model backward |
+| [2](strings-02.md) | Cycle model forward | Loading skills |
+| [3](strings-03.md) | Loading skills.sh skills | Renders a custom interaction inside a th… |
+| [4](strings-04.md) | Renders app-wide floating interface cont… | Toggle queued messages |
+| [5](strings-05.md) | Toggle Sidebar | → rendering first cut |
 
 ## Templates
 
@@ -182,6 +182,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Guiar cuando esté listo (Intro), `{name}` para poner en cola |
 | Queue follow-up (Enter), `{name}` to steer | Poner el seguimiento en cola (Intro), `{name}` para guiar |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: `{name}` → `{name2}` |
+| Uploading `{name}` | Subiendo `{name}` |
 
 ## Context-dependent translations
 
@@ -243,6 +244,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | Buscando archivos │ con el patrón «`{name}`» en `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | Buscando archivos │ con el patrón «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Nueva │ rama | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` hilo │ seleccionado<br>**1000000, 0, 2, 3:** `{n}` hilos │ seleccionados | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

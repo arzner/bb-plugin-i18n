@@ -810,5 +810,53 @@
  {
   "en": "Early access",
   "de": "Vorabzugang"
+ },
+ {
+  "en": "Laptop",
+  "de": "Laptop"
+ },
+ {
+  "en": "Cloud",
+  "de": "Cloud"
+ },
+ {
+  "en": "Laptop (detected)",
+  "de": "Laptop (erkannt)"
+ },
+ {
+  "en": "Desktop (detected)",
+  "de": "Desktop (erkannt)"
+ },
+ {
+  "en": "Server (detected)",
+  "de": "Server (erkannt)"
+ },
+ {
+  "en": "Cloud (detected)",
+  "de": "Cloud (erkannt)"
+ },
+ {
+  "en": "Unknown (detected)",
+  "de": "Unbekannt (erkannt)"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "de": "Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Laptops: aus."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "de": "Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Desktops: an."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "de": "Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Server: an."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "de": "Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Cloud-Rechner: an."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "de": "Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Rechner unbekannten Typs: an."
  }
 ]

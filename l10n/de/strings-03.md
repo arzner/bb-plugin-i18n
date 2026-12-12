@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
@@ -590,6 +587,8 @@
 | Labels, agent presets, and folders. | Labels, Agent-Voreinstellungen und Ordner. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Lanes | *same as English* |  | `src/bb-0.50-09.json` |
 | Lanes plugin details | Details zum Plugin Lanes |  | `src/bb-0.50-09.json` |
+| Laptop | *same as English* | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | Laptop (erkannt) |  | `src/bb-0.52-02.json` |
 | Large | Groß | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.50-30.json` |
 | Large archived files deleted | Große archivierte Dateien gelöscht | plugin storage-retention (largeFileCleanup) | `src/bb-0.50-33.json` |
 | Large files in archived threads | Große Dateien in archivierten Threads | plugin storage-retention (title) | `src/bb-0.50-33.json` |
@@ -1006,5 +1005,6 @@
 | Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
 | Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
+| Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

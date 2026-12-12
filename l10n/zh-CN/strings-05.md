@@ -6,12 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
-| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
-| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 | Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
@@ -134,7 +128,6 @@
 | Remove every stored header | 移除所有已保存的请求头 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 删除文件夹 | ProjectDetailSettingsView (label) | `src/bb-0.51-11.json` |
 | Remove from bb | 从 bb 中移除 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Remove image.png | 移除 image.png |  | `src/bb-0.51-04.json` |
 | Remove instance | 删除实例 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 删除实例 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | 移除机器 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-07.json` |
@@ -547,9 +540,6 @@
 | Searched | 已搜索 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
 | Searched bb tools | 已搜索 bb 工具 | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
 | Searched files | 已搜索文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
-| Searched for ^\[+-\] | 已搜索 ^\[+-\] |  | `src/bb-0.51-04.json` |
-| Searched for src="\["^\]+ | 已搜索 src="\["^\]+ |  | `src/bb-0.51-04.json` |
-| Searched for test | 已搜索 test |  | `src/bb-0.51-04.json` |
 | Searched for y | 已搜索 y |  | `src/bb-0.51-04.json` |
 | Searched MCP tools | 已搜索 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | 已搜索网页 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
@@ -652,6 +642,7 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
 | Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
+| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
 | Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
 | Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
@@ -727,6 +718,11 @@
 | Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
 | Show 1 more line | 再显示 1 行 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | 在每个对话窗格右上角的卡片中（而不是输入框上方）显示对话的更改、Pull Request 以及父对话和子对话。标题栏按钮可打开或固定它；宽窗格会将其显示在对话记录旁边。 |  | `src/bb-0.51-04.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此机器离线时在侧边栏显示提醒。云端机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 此机器离线时在侧边栏显示提醒。桌面端机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此机器离线时在侧边栏显示提醒。笔记本电脑默认：关。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此机器离线时在侧边栏显示提醒。未知类型的机器默认：开。 |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此机器离线时在侧边栏显示提醒。服务器默认：开。 |  | `src/bb-0.52-02.json` |
 | Show again | 再次显示 |  | `src/bb-0.51-04.json` |
 | Show all | 全部显示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-12.json` |
 | Show all machines | 显示所有机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
@@ -1006,5 +1002,9 @@
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
+| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

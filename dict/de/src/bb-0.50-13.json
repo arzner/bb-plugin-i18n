@@ -76,18 +76,6 @@
   "de": "Optionen der Thread-Suche"
  },
  {
-  "en": "Searched for ^[+-]",
-  "de": "Gesucht nach ^[+-]"
- },
- {
-  "en": "Searched for src=\"[\"^]+",
-  "de": "Gesucht nach src=\"[\"^]+"
- },
- {
-  "en": "Searched for test",
-  "de": "Gesucht nach test"
- },
- {
   "en": "Searched for y",
   "de": "Gesucht nach y"
  },
@@ -514,10 +502,6 @@
  {
   "en": "Stop and transcribe recording",
   "de": "Aufnahme stoppen und transkribieren"
- },
- {
-  "en": "Stop. That last message did not land: re-pitch it.",
-  "de": "Stopp. Die letzte Nachricht ist nicht angekommen: formuliere sie neu."
  },
  {
   "en": "Stopped — host daemon restarted",

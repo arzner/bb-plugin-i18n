@@ -810,5 +810,53 @@
  {
   "en": "Early access",
   "ru": "Бета-доступ"
+ },
+ {
+  "en": "Laptop",
+  "ru": "Ноутбук"
+ },
+ {
+  "en": "Cloud",
+  "ru": "Облако"
+ },
+ {
+  "en": "Laptop (detected)",
+  "ru": "Ноутбук (автоопределение)"
+ },
+ {
+  "en": "Desktop (detected)",
+  "ru": "ПК (автоопределение)"
+ },
+ {
+  "en": "Server (detected)",
+  "ru": "Сервер (автоопределение)"
+ },
+ {
+  "en": "Cloud (detected)",
+  "ru": "Облако (автоопределение)"
+ },
+ {
+  "en": "Unknown (detected)",
+  "ru": "Неизвестно (автоопределение)"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "ru": "Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ноутбуков: выключено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "ru": "Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ПК: включено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "ru": "Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "ru": "Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для облачных машин: включено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "ru": "Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено."
  }
 ]

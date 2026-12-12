@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
 | Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -19,7 +15,6 @@
 | Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Stop. That last message did not land: re-pitch it. | 停。上一条消息没说到点上：重新阐述一下。 |  | `src/bb-0.51-04.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
 | Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -625,6 +620,7 @@
 | Uninstall Tasks | 卸载“任务” |  | `src/bb-0.51-05.json` |
 | Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
 | Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
+| Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
 | Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
@@ -700,7 +696,6 @@
 | Upgrade command copied | 已复制升级命令 | SettingsView (successMessage) | `src/bb-0.51-13.json` |
 | Uploading | 正在上传 | plugin composer (text) | `src/bb-0.51-08.json` |
 | Uploading attachments... | 正在上传附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-08.json` |
-| Uploading image.png | 正在上传 image.png |  | `src/bb-0.51-05.json` |
 | Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
 | Usability | 易用性 |  | `src/bb-0.51-05.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
@@ -1006,5 +1001,10 @@
 | You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
 | You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 | Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
+| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
+| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
+| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

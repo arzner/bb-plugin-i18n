@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5949 |
+| translated | 5942 |
 | kept in English on purpose | 25 |
-| same as English | 130 |
+| same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 94 |
-| sentences translated as one unit | 37 |
+| templates | 95 |
+| sentences translated as one unit | 38 |
 | window titles | 34 |
 
 ## Strings
@@ -60,13 +60,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update thread. |
-| [3](strings-03.md) | Failed to update Viewed. | Multi-machine workflows and bb Connect |
-| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran security\_scan |
-| [5](strings-05.md) | Ran skill | Starred |
-| [6](strings-06.md) | Start | Workspace is not available yet. |
-| [7](strings-07.md) | Workspace is still starting. | 🧠 Extended |
+| [1](strings-01.md) | % left | Command expired |
+| [2](strings-02.md) | Command expires in | Failed tool: |
+| [3](strings-03.md) | Failed turn | Multiple server routes and device sign-i… |
+| [4](strings-04.md) | Must be a valid URL. | Ran tool run\_command |
+| [5](strings-05.md) | Ran tool search\_web | Start a new conversation |
+| [6](strings-06.md) | Start a new thread | Workspace setup failed |
+| [7](strings-07.md) | Workspace setup failed. | 🧠 Extended |
 
 ## Templates
 
@@ -173,6 +173,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: `{name}` → `{name2}` |
+| Uploading `{name}` | `{name}` wird hochgeladen |
 
 ## Sentences translated as one unit
 
@@ -222,6 +223,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | Sucht Dateien │ passend zu „`{name}`“ in `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | Sucht Dateien │ passend zu „`{name}`“ | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Neuer │ Branch | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` Thread │ ausgewählt<br>**0, 2, 3:** `{n}` Threads │ ausgewählt | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

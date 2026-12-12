@@ -125,11 +125,6 @@
   "context": "timeline-activity-intents.ts"
  },
  {
-  "en": "for src=\"[\"^]+",
-  "ru": "for src=\"[\"^]+",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "function adjacent(this: Element, ...nodes: Array",
   "ru": "function adjacent(this: Element, ...nodes: Array",
   "context": "lib/foreign-dom-mutation-guard.ts"

@@ -830,5 +830,53 @@
  {
   "en": "Early access",
   "uk": "Бета"
+ },
+ {
+  "en": "Laptop",
+  "uk": "Ноутбук"
+ },
+ {
+  "en": "Cloud",
+  "uk": "Хмара"
+ },
+ {
+  "en": "Laptop (detected)",
+  "uk": "Ноутбук (автовизначення)"
+ },
+ {
+  "en": "Desktop (detected)",
+  "uk": "ПК (автовизначення)"
+ },
+ {
+  "en": "Server (detected)",
+  "uk": "Сервер (автовизначення)"
+ },
+ {
+  "en": "Cloud (detected)",
+  "uk": "Хмара (автовизначення)"
+ },
+ {
+  "en": "Unknown (detected)",
+  "uk": "Невідомо (автовизначення)"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ноутбуків: вимкнено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ПК: увімкнено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для серверів: увімкнено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для хмарних машин: увімкнено."
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено."
  }
 ]

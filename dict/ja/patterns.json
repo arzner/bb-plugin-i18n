@@ -95,5 +95,6 @@
   { "en": "Queue follow-up (Enter), {name} to steer", "ja": "フォローアップをキューに追加（Enter）、{name} で割り込み" },
   { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "ja": "有効にすると、localhost の URL が、BB を開くときに使っているホストまたは IP アドレスに書き換えられます。例：{name} → {name2}" },
   { "en": "Archived {n} thread|Archived {n} threads", "ja": "{n}件のスレッドをアーカイブしました" },
-  { "en": "Plugin: {name}", "ja": "プラグイン：{name}" }
+  { "en": "Plugin: {name}", "ja": "プラグイン：{name}" },
+  { "en": "Uploading {name}", "ja": "{name} をアップロードしています" }
 ]

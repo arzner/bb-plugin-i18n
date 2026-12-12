@@ -99,6 +99,8 @@ Decided before translating, and binding for every string:
 | pin / unpin | 고정 / 고정 해제 | |
 | server move | 서버 이전 | |
 | desktop app | 데스크톱 앱 | |
+| Desktop (bare label: the desktop-app badge and Web/Desktop labels in Settings → Keyboard, the Updates card title, the machine type in machine settings) | 데스크톱 | one value for both meanings; awaiting a native speaker's look |
+| Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | 노트북, 클라우드 | |
 | safe mode (plugins) | 안전 모드 | |
 | Default (an option) | 기본값 | as an adjective: 기본 (기본 브랜치) |
 | System default | 시스템 기본값 | |
@@ -408,6 +410,7 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 파일 찾음: {name2}에서 패턴 “{name}” (done),
    파일 찾는 중: 패턴 “{name}” (in progress).
+8. **Bulk thread menu header** ("2 threads" + "selected"): 스레드 {n}개 선택됨.
 
 ## Decisions
 

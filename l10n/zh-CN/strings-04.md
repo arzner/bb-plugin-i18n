@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
 | New bb skill | 新建 bb 技能 | plugin skills (label) | `src/bb-0.51-14.json` |
 | New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
@@ -369,9 +368,6 @@
 | Open Claude Code provider details | 打开 Claude Code 提供商详情 |  | `src/bb-0.51-03.json` |
 | Open Codex provider details | 打开 Codex 提供商详情 |  | `src/bb-0.51-03.json` |
 | Open Context Meter details | 打开 Context Meter 详情 |  | `src/bb-0.51-03.json` |
-| Open Create custom light palette | 打开“创建自定义浅色配色” |  | `src/bb-0.51-03.json` |
-| Open Create custom light palette (unsubmitted draft) | 打开“创建自定义浅色配色”（未提交的草稿） |  | `src/bb-0.51-03.json` |
-| Open Create custom light palette — Thread working | 打开“创建自定义浅色配色” — 对话进行中 |  | `src/bb-0.51-03.json` |
 | Open Custom instructions details | 打开“自定义指令”详情 |  | `src/bb-0.51-03.json` |
 | Open data directory | 打开数据目录 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Open Dependabot details | 打开 Dependabot 详情 |  | `src/bb-0.51-03.json` |
@@ -823,7 +819,6 @@
 | Project source unavailable | 项目源不可用 |  | `src/bb-0.51-03.json` |
 | Project Sources | 项目源 |  | `src/bb-0.51-03.json` |
 | Project worktree counts on this machine | 这台机器上各项目的工作树数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Project: BB | 项目：BB |  | `src/bb-0.51-03.json` |
 | Project: No project | 项目：无项目 |  | `src/bb-0.51-03.json` |
 | Project: Personal | 项目：个人 |  | `core.json` |
 | Projects | 项目 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-07.json` |
@@ -953,7 +948,6 @@
 | Ran an automation | 已运行一个自动化 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran background agent: | 已运行后台智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran background command: | 已运行后台命令： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran bb status --json | 已运行 bb status --json |  | `src/bb-0.51-04.json` |
 | Ran command | 已运行命令 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Ran headroom\_status | 已运行 headroom\_status |  | `src/bb-0.51-04.json` |
 | Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
@@ -1006,5 +1000,11 @@
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Ready | 就绪 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-07.json` |
+| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
+| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

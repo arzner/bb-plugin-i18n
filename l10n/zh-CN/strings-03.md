@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
-| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
-| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 | File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 | File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
 | File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -560,6 +557,8 @@
 | Labels, agent presets, and folders. | 标签、智能体预设和文件夹。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Lanes | *same as English* |  | `src/bb-0.51-02.json` |
 | Lanes plugin details | Lanes 插件详情 |  | `src/bb-0.51-02.json` |
+| Laptop | 笔记本电脑 | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
+| Laptop (detected) | 笔记本电脑（自动检测） |  | `src/bb-0.52-02.json` |
 | Large | 大 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
 | Large archived files deleted | 已删除大型归档文件 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-10.json` |
 | Large files in archived threads | 已归档对话中的大文件 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -1006,5 +1005,6 @@
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
+| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

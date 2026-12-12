@@ -6,13 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
-| Project Sources | Источники проекта |  | `src/batch3.json` |
-| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Project: BB | Проект: BB |  | `src/wave2-10.json` |
-| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
-| Project: Personal | Проект: Личное |  | `core.json` |
-| Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 | Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Projects settings | Настройки проектов |  | `src/wave6.json` |
 | Projects unavailable | Проекты недоступны |  | `src/wave2-10.json` |
@@ -149,7 +142,6 @@
 | Ran an automation | Запустил автоматизацию | thread-detail (text) | `src/bb-0.50.json` |
 | Ran background agent: | Запущен фоновый агент: | thread-detail (text) | `src/wave2-06.json` |
 | Ran background command: | Выполнена фоновая команда: | thread-detail (text) | `src/wave2-06.json` |
-| Ran bb status --json | Выполнено bb status --json |  | `src/wave2-10.json` |
 | Ran command | Команда выполнена | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave2-10.json` |
 | Ran headroom\_status | Выполнен headroom\_status |  | `src/wave6.json` |
 | Ran JavaScript | JavaScript выполнен | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
@@ -336,7 +328,6 @@
 | Remove every stored header | Удалить все сохранённые заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Убрать папку | ProjectDetailSettingsView (label) | `src/bb-0.51.json` |
 | Remove from bb | Убрать из bb | ToolsView (text) | `src/wave2-01.json` |
-| Remove image.png | Убрать image.png |  | `src/wave2-10.json` |
 | Remove instance | Удалить экземпляр | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
 | Remove instances | Удалить экземпляры | plugin storage-retention (action) | `src/bb-0.50-plugins.json` |
 | Remove machine | Убрать машину | MachineRenameDialog, MachineSettingsView (text, label) | `src/batch1.json` |
@@ -761,9 +752,6 @@
 | Searched | Выполнен поиск | plugin provider-acp, thread-detail (completed, text) | `src/wave2-10.json` |
 | Searched bb tools | Выполнен поиск инструментов bb | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
 | Searched files | Поиск по файлам выполнен | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Searched for ^\[+-\] | Выполнен поиск ^\[+-\] |  | `src/wave5.json` |
-| Searched for src="\["^\]+ | Выполнен поиск src="\["^\]+ |  | `src/wave2-10.json` |
-| Searched for test | Выполнен поиск test |  | `src/wave5.json` |
 | Searched for y | Выполнен поиск y |  | `src/wave2-10.json` |
 | Searched MCP tools | Выполнен поиск инструментов MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | Выполнен поиск в интернете | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave5.json` |
@@ -872,6 +860,7 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
 | Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
 | Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
+| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
 | Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
 | Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
@@ -952,6 +941,11 @@
 | Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
 | Show 1 more line | Показать ещё 1 строку | thread-detail (text) | `src/bb-0.50.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Показывать изменения треда, пул-реквест и родительский с дочерними тредами в карточке в правом верхнем углу каждой области треда вместо места над полем ввода. Кнопка в заголовке открывает или закрепляет её; широкие области держат её рядом с перепиской. |  | `src/wave5.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для облачных машин: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ПК: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ноутбуков: выключено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
 | Show again | Показать снова |  | `src/wave2-07.json` |
 | Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
 | Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
@@ -1006,5 +1000,11 @@
 | Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
 | Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
+| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
+| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
+| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
+| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
-| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
 | Start a new thread | Neuen Thread starten |  | `src/bb-0.50-13.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Starte eine Aufgabe am Schreibtisch und sieh von überall nach ihr. Das kannst du später in den Einstellungen ändern. | OnboardingFirstRun (description) | `src/bb-0.50-04.json` |
 | Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
@@ -69,7 +65,6 @@
 | Stop run | Lauf stoppen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Stop turn | Runde stoppen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-18.json` |
 | Stop workflow | Workflow stoppen | plugin workflows (text) | `src/bb-0.50-35.json` |
-| Stop. That last message did not land: re-pitch it. | Stopp. Die letzte Nachricht ist nicht angekommen: formuliere sie neu. |  | `src/bb-0.50-13.json` |
 | Stopped | Gestoppt | ToolsView (label) | `src/bb-0.50-26.json` |
 | Stopped manually | Manuell gestoppt |  | `src/bb-0.50-13.json` |
 | Stopped shell | Shell gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
@@ -686,6 +681,7 @@
 | Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
 | Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
+| Unknown (detected) | Unbekannt (erkannt) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
 | Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
@@ -761,7 +757,6 @@
 | Upgrade command copied | Upgrade-Befehl kopiert | SettingsView (successMessage) | `src/bb-0.50-21.json` |
 | Uploading | Wird hochgeladen | plugin composer (text) | `src/bb-0.50-28.json` |
 | Uploading attachments... | Anhänge werden hochgeladen… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.50-17.json` |
-| Uploading image.png | image.png wird hochgeladen |  | `src/bb-0.50-14.json` |
 | Urgent | Dringend | plugin tasks (urgent) | `src/bb-0.50-34.json` |
 | Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
 | Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
@@ -1006,5 +1001,10 @@
 | Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |
 | Workspace is being cleaned up. | Der Arbeitsbereich wird aufgeräumt. |  | `src/bb-0.50-15.json` |
 | Workspace is not available yet. | Der Arbeitsbereich ist noch nicht verfügbar. |  | `src/bb-0.50-04.json` |
+| Workspace is still starting. | Der Arbeitsbereich wird noch gestartet. |  | `src/bb-0.50-05.json` |
+| Workspace is unavailable. | Der Arbeitsbereich ist nicht verfügbar. |  | `src/bb-0.50-05.json` |
+| Workspace no longer exists. | Der Arbeitsbereich existiert nicht mehr. |  | `src/bb-0.50-05.json` |
+| Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
+| Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

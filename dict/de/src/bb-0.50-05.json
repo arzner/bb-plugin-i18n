@@ -240,10 +240,6 @@
   "de": ", wie vor 0.47.0. Aktiviere die neue"
  },
  {
-  "en": ": Loading models...",
-  "de": ": Modelle werden geladen…"
- },
- {
   "en": ". SDK RPC calls also accept an abort signal.",
   "de": ". SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal."
  },
@@ -490,14 +486,6 @@
  {
   "en": "Advisor will review when this agent turn completes.",
   "de": "Advisor prüft, sobald diese Runde des Agents abgeschlossen ist."
- },
- {
-  "en": "Advisor: No issues. none The advisor reviewed this turn and found nothing actionable.",
-  "de": "Advisor: Keine Probleme. none Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden."
- },
- {
-  "en": "Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one.",
-  "de": "Advisor: Sollte behoben werden. Warnungen in der Seitenleiste und Zähler für destruktive Aktionen sind jetzt nicht mehr von Erfolgszählern zu unterscheiden. Advisor hat ein echtes Problem gefunden, das behoben werden sollte, aber nicht blockiert."
  },
  {
   "en": "Agent Proxy plugin details",

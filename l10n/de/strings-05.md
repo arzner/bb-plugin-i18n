@@ -6,12 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
-| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool: | Tool ausgeführt: | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -181,7 +175,6 @@
 | Remove every stored header | Alle gespeicherten Header entfernen | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Ordner entfernen | ProjectDetailSettingsView (label) | `src/bb-0.51.json` |
 | Remove from bb | Aus bb entfernen | ToolsView (text) | `src/bb-0.50-25.json` |
-| Remove image.png | image.png entfernen |  | `src/bb-0.50-12.json` |
 | Remove instance | Instanz entfernen | plugin storage-retention (label) | `src/bb-0.50-33.json` |
 | Remove instances | Instanzen entfernen | plugin storage-retention (action) | `src/bb-0.50-33.json` |
 | Remove machine | Rechner entfernen | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -594,9 +587,6 @@
 | Searched | Gesucht | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
 | Searched bb tools | bb-Tools durchsucht | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
 | Searched files | Dateien durchsucht | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Searched for ^\[+-\] | Gesucht nach ^\[+-\] |  | `src/bb-0.50-13.json` |
-| Searched for src="\["^\]+ | Gesucht nach src="\["^\]+ |  | `src/bb-0.50-13.json` |
-| Searched for test | Gesucht nach test |  | `src/bb-0.50-13.json` |
 | Searched for y | Gesucht nach y |  | `src/bb-0.50-13.json` |
 | Searched MCP tools | MCP-Tools durchsucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | Im Web gesucht | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
@@ -699,6 +689,7 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Die Sentry-Triage führt die Tests erneut aus; LIN-482 wird verifiziert. |  | `src/bb-0.50-13.json` |
 | Serve ports are in use | Serve-Ports sind belegt | plugin tailscale (title) | `src/bb-0.51.json` |
 | Server | *same as English* | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.50-15.json` |
+| Server (detected) | Server (erkannt) |  | `src/bb-0.52-02.json` |
 | Server address | Serveradresse | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50-01.json` |
 | Server machine | Server-Rechner | plugin docs (text) | `src/bb-0.50-29.json` |
 | Server move | Serverumzug | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
@@ -776,6 +767,11 @@
 | Show | Anzeigen | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50-18.json` |
 | Show 1 more line | 1 weitere Zeile anzeigen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Änderungen, Pull Request sowie über- und untergeordnete Threads eines Threads in einer Karte oben rechts in jedem Thread-Bereich statt über dem Eingabefeld anzeigen. Eine Schaltfläche in der Kopfzeile öffnet oder heftet sie an; breite Bereiche zeigen sie neben dem Verlauf. |  | `src/bb-0.50-21.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Cloud-Rechner: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Desktops: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Laptops: aus. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Rechner unbekannten Typs: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Server: an. |  | `src/bb-0.52-02.json` |
 | Show again | Wieder anzeigen |  | `src/bb-0.50-13.json` |
 | Show all | Alle anzeigen | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-21.json` |
 | Show all machines | Alle Rechner anzeigen | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50-18.json` |
@@ -1006,5 +1002,9 @@
 | Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
 | Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
 | Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
+| Start a corrective turn now, or it will be shared with the agent on your next message. | Starte jetzt eine korrigierende Runde, sonst wird es mit deiner nächsten Nachricht an den Agent weitergegeben. |  | `src/bb-0.50-13.json` |
+| Start a new conversation | Neue Unterhaltung beginnen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

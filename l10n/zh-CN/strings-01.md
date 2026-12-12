@@ -59,7 +59,6 @@
 | 5 hour | 5 小时 | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-09.json` |
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.51-01.json` |
 | 9 open | 9 个未完成 | ToolsView (text) | `src/bb-0.51-14.json` |
-| : Loading models... | ：正在加载模型… |  | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 现在有一个 BB 环境正在使用此工作树 | plugin storage-retention (inUseByBb) | `src/bb-0.51-10.json` |
 | A changed service URL must be tested before it can be saved. | 更改后的服务 URL 必须先测试才能保存。 |  | `src/bb-0.51-01.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 连接的短名称或 ID，来自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -234,8 +233,6 @@
 | Advisor verdict | Advisor 结论 |  | `src/bb-0.51-01.json` |
 | Advisor will review when the current agent turn has a completed answer. | 当前智能体轮次得出完整回答后，Advisor 将进行审阅。 |  | `src/bb-0.51-01.json` |
 | Advisor will review when this agent turn completes. | 此智能体轮次完成后，Advisor 将进行审阅。 |  | `src/bb-0.51-01.json` |
-| Advisor: No issues. none The advisor reviewed this turn and found nothing actionable. | Advisor：没有问题。none Advisor 审阅了本轮，未发现需要处理的问题。 |  | `src/bb-0.51-01.json` |
-| Advisor: Should fix. Sidebar warning and destructive counters are now indistinguishable from success counters. The advisor found a real problem worth fixing, but not a blocking one. | Advisor：建议修复。侧边栏警告和破坏性计数器现在与成功计数器无法区分。Advisor 发现了一个值得修复的真实问题，但不阻塞。 |  | `src/bb-0.51-01.json` |
 | After scans, remove \~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data. | 扫描后，删除工作副本已不存在的 \~/.bb-dev 文件夹并停止其服务器。每小时检查一次，已有的开发数据也包括在内。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | After this long in the archive, move them out of bb's database into files kept by this plugin. Restore them from Cold storage above. | 在归档中达到此时长后，将其从 bb 的数据库移到由此插件保存的文件中。可在上方的“冷存储”中恢复。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | After this long with no activity. | 无活动达到此时长后。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
@@ -937,6 +934,8 @@
 | Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | 云端（自动检测） |  | `src/bb-0.52-02.json` |
 | Code \& Reviews | 代码与审阅 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Code block | 代码块 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Code expired | 代码已过期 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
@@ -1006,5 +1005,6 @@
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

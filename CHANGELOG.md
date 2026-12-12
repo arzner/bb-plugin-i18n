@@ -3,6 +3,36 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.9 (bb 0.52.0)
+
+- Bulk thread menu: the header "2 threads selected" reads whole in all nine
+  languages (#150). bb renders it as the count and " selected" in two text
+  nodes, and the bare fragment "selected" stays English, so the header read
+  «2 треда selected», „2 Threads selected“, 2件のスレッド selected. A row
+  entry now translates both nodes as one header with the language's plural
+  forms: «Выбрано: 2 треда», „2 Threads ausgewählt“, «2 hilos
+  seleccionados», 2件のスレッドを選択中, 스레드 2개 선택됨, 已选择 2 个对话, ….
+- Machine settings: the machine types "Laptop" and "Cloud" (Settings →
+  Machines → a machine → Machine type) are translated in all nine languages
+  (#148); they were listed in `dict/source/not-ui.json` and stayed English
+  («Laptop / ПК / Сервер / Cloud»). "Desktop" names both the desktop app and
+  the machine type, so uk reads «ПК» (was «Для ПК», which only fit the
+  keyboard badge), zh-CN 桌面端 and zh-TW 電腦 (both were 桌面, the desktop
+  screen). Glossary rows for the machine types in every language. With no
+  type chosen, the select's "Cloud (detected)" and the description of "Warn
+  when offline" ("… Default for cloud machines: on.") are translated too.
+- Dictionaries: entries collected from a person's own bb are gone (#125):
+  the thread titles "Create custom light palette" (with its sidebar link
+  variants "Open …") and "Create custom dark palette", a machine's, a
+  project's and a file's name ("Dubai-PC is offline", "Project: BB",
+  "Remove image.png", "Uploading image.png"), search queries, a command an
+  agent ran, a message, and two Advisor review findings: 18 keys in de, ru
+  and zh-CN. None of them is in bb 0.52.0. So is the collected fragment
+  ": Loading models...", which hid "Loading models" from the settings
+  search. "Project: BB" stays translated
+  by the "Project: {name}" template, an attachment's "Uploading <file>" by
+  a new "Uploading {name}" template in every language.
+
 ## 0.12.8 (bb 0.52.0)
 
 - Strings: since bb 0.51 eight built-in plugins (Account Pooler, Automations,

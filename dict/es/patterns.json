@@ -97,5 +97,6 @@
   { "en": "Steer current run (Enter), {name} to queue", "es": "Guiar la ejecución actual (Intro), {name} para poner en cola" },
   { "en": "Steer when ready (Enter), {name} to queue", "es": "Guiar cuando esté listo (Intro), {name} para poner en cola" },
   { "en": "Queue follow-up (Enter), {name} to steer", "es": "Poner el seguimiento en cola (Intro), {name} para guiar" },
-  { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "es": "Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: {name} → {name2}" }
+  { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "es": "Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: {name} → {name2}" },
+  { "en": "Uploading {name}", "es": "Subiendo {name}" }
 ]

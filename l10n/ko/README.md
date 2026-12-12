@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4323 |
+| translated | 4335 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 97 |
+| templates | 98 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 37 |
+| sentences translated as one unit | 38 |
 | window titles | 37 |
 
 ## Strings
@@ -66,11 +66,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle provider backward |
-| [2](strings-02.md) | Cycle provider forward | Loading terminal |
-| [3](strings-03.md) | Loading the changelog… | Renders these fenced code blocks inside… |
-| [4](strings-04.md) | Reopen closed panel tab | Tool name, such as linear\_\_create\_issue |
-| [5](strings-05.md) | Tool: | → rendering first cut |
+| [1](strings-01.md) | % left | Cycle model backward |
+| [2](strings-02.md) | Cycle model forward | Loading skill |
+| [3](strings-03.md) | Loading skills | Rendering diagram... |
+| [4](strings-04.md) | Rendering PDF… | Toggle panel |
+| [5](strings-05.md) | Toggle panel full screen | → rendering first cut |
 
 ## Templates
 
@@ -178,6 +178,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 준비되면 끼어들기(Enter), 대기열에 추가는 `{name}` |
 | Queue follow-up (Enter), `{name}` to steer | 후속 메시지 대기열에 추가(Enter), 끼어들기는 `{name}` |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: `{name}` → `{name2}` |
+| Uploading `{name}` | `{name}` 업로드하는 중 |
 
 ## Context-dependent translations
 
@@ -239,6 +240,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | 파일 찾는 중: │ `{name2}`에서 패턴 “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | 파일 찾는 중: │ 패턴 “`{name}`” | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | 새 │ 브랜치 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | 스레드 `{n}`개 │ 선택됨 | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

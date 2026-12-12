@@ -245,11 +245,6 @@
   "context": "components/pickers/EnvironmentPicker.tsx"
  },
  {
-  "en": "Project: BB",
-  "ru": "Проект: BB",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Projects unavailable",
   "ru": "Проекты недоступны",
   "context": "components/sidebar/ProjectListProjects.tsx"
@@ -350,11 +345,6 @@
   "context": "timeline-view.ts"
  },
  {
-  "en": "Ran bb status --json",
-  "ru": "Выполнено bb status --json",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Ran command",
   "ru": "Команда выполнена",
   "context": "timeline-row-title.ts"
@@ -428,11 +418,6 @@
   "en": "Reloading usage data",
   "ru": "Обновление данных о расходе",
   "context": "components/settings/UsageLimitsSettingsSection.tsx"
- },
- {
-  "en": "Remove image.png",
-  "ru": "Убрать image.png",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Remove project",
@@ -602,11 +587,6 @@
  {
   "en": "Searched",
   "ru": "Выполнен поиск",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Searched for src=\"[\"^]+",
-  "ru": "Выполнен поиск src=\"[\"^]+",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {

@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6081 |
+| translated | 6076 |
 | kept in English on purpose | 85 |
-| same as English | 188 |
+| same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 95 |
+| templates | 96 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 37 |
+| sentences translated as one unit | 38 |
 | window titles | 37 |
 
 ## Strings
@@ -66,13 +66,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
-| [2](strings-02.md) | Codex and Claude Code updates available | Failed to move threads. |
-| [3](strings-03.md) | Failed to open file externally | Merged |
-| [4](strings-04.md) | Merged Pull Request | Project source has no commits. Create an… |
-| [5](strings-05.md) | Project source unavailable | Show right panel |
-| [6](strings-06.md) | Show right panel (Ctrl + J) | Use the repository's default branch |
-| [7](strings-07.md) | Use the repository’s default branch | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
+| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin thread. |
+| [3](strings-03.md) | Failed to pin threads. | Mermaid diagram |
+| [4](strings-04.md) | MesloLGS NF | Projects |
+| [5](strings-05.md) | Projects group tasks under a shared key… | Show shortcut badges after holding Comma… |
+| [6](strings-06.md) | Show source | Use your own domain or an address on a s… |
+| [7](strings-07.md) | Use your own OAuth app in Settings | 🧠 Extended |
 
 ## Templates
 
@@ -180,6 +180,7 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Направить, когда будет готово (Enter), `{name}` — в очередь |
 | Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
+| Uploading `{name}` | Загрузка `{name}` |
 
 ## Context-dependent translations
 
@@ -242,6 +243,7 @@ Lines of the English column are spellings of the same sentence.
 | Finding files │ matching `{name}` in `{name2}` | Ищет файлы │ по шаблону «`{name}`» в `{name2}` | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern, {name2} the folder or file |
 | Finding files │ matching `{name}` | Ищет файлы │ по шаблону «`{name}`» | timeline: a file search by pattern (Claude Code's Glob), in progress; {name} is the pattern |
 | New │ branch | Новая │ ветка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
+| `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Выбрано: `{n}` тред │ ∅<br>**2, 3, 4:** Выбрано: `{n}` треда │ ∅<br>**0, 5, 6, 0.5:** Выбрано: `{n}` тредов │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 
 ## Window titles
 

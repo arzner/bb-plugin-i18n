@@ -673,6 +673,8 @@
 | Closed | Cerrada | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Closed agent | Agente cerrado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Cerrando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Cloud | Nube | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | Nube (detectada) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51-01.json` |
 | Code \& Reviews | Código y revisiones | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Code block | Bloque de código | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1004,7 +1006,5 @@
 | Customize list | Personalizar lista | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | Personalizar navegación | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle model forward | Modelo siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
-| Cycle provider backward | Proveedor anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

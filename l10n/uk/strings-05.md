@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel full screen | Панель на весь екран | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Toggle queued messages | Показати/приховати повідомлення в черзі | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
+| Toggle Sidebar | Показати/приховати бічну панель | index (text) | `src/bb-0.51-07.json` |
+| Toggle sidebar | Показати/приховати бічну панель | app-command-metadata, index (text) | `src/bb-0.51-07.json` |
+| Token Usage \& Limits | Токени й ліміти | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Tomorrow | Завтра | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Tomorrow morning | Завтра вранці | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-07.json` |
+| Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
+| Too many wrong codes. Wait a few minutes, then try again. | Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Tool arguments | Аргументи інструмента | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool name, such as linear\_\_create\_issue | Назва інструмента, наприклад linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Tool: | Інструмент: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Інструменти | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Верхній рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -86,6 +97,7 @@
 | Uninstall | Видалити | ToolsView (text) | `src/bb-0.51-07.json` |
 | Uninstall plugin? | Видалити плагін? | ToolsView (title) | `src/bb-0.51-07.json` |
 | Unknown | Невідомо | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-10.json` |
+| Unknown (detected) | Невідомо (автовизначення) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | Невідома робоча копія | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | невідомий стан | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | Невідома помилка | SettingsView (text) | `src/bb-0.51-07.json` |

@@ -810,5 +810,53 @@
  {
   "en": "Early access",
   "zh-CN": "抢先体验"
+ },
+ {
+  "en": "Laptop",
+  "zh-CN": "笔记本电脑"
+ },
+ {
+  "en": "Cloud",
+  "zh-CN": "云端"
+ },
+ {
+  "en": "Laptop (detected)",
+  "zh-CN": "笔记本电脑（自动检测）"
+ },
+ {
+  "en": "Desktop (detected)",
+  "zh-CN": "桌面端（自动检测）"
+ },
+ {
+  "en": "Server (detected)",
+  "zh-CN": "服务器（自动检测）"
+ },
+ {
+  "en": "Cloud (detected)",
+  "zh-CN": "云端（自动检测）"
+ },
+ {
+  "en": "Unknown (detected)",
+  "zh-CN": "未知（自动检测）"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for laptops: off.",
+  "zh-CN": "此机器离线时在侧边栏显示提醒。笔记本电脑默认：关。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for desktops: on.",
+  "zh-CN": "此机器离线时在侧边栏显示提醒。桌面端机器默认：开。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for servers: on.",
+  "zh-CN": "此机器离线时在侧边栏显示提醒。服务器默认：开。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for cloud machines: on.",
+  "zh-CN": "此机器离线时在侧边栏显示提醒。云端机器默认：开。"
+ },
+ {
+  "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
+  "zh-CN": "此机器离线时在侧边栏显示提醒。未知类型的机器默认：开。"
  }
 ]
