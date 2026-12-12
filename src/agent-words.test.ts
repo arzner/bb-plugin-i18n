@@ -240,6 +240,14 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
       expect(byId("other-1").textContent).toBe(bbLabel("Settings"));
     });
 
+    it("keeps the row's hint as bb wrote it where the row shows a question, which no template reads apart", () => {
+      // "{name} thread limit" would take "Waiting for answer QA" for a name.
+      start(timelineRow("pending", ["Waiting for answer", "QA thread limit"]) + timelineRow("answered", ["Answered", "Settings", "— Yes"]));
+      expect(byId("pending-0").parentElement!.getAttribute("title")).toBe("Waiting for answer QA thread limit");
+      expect(byId("pending-1").textContent).toBe("QA thread limit");
+      expect(byId("answered-0").parentElement!.getAttribute("title")).toBe("Answered Settings — Yes");
+    });
+
     it("gives a question its English back when bb writes a question's lead before it", async () => {
       start(timelineRow("row", ["Reading", "Settings"]));
       expect(byId("row-1").textContent).toBe(bbLabel("Settings"));
@@ -290,6 +298,24 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
     ] as const)("beside a %s card: %s", (kind, prompt, kept) => {
       start(childPanel(prompt, CHILD_CARDS[kind]));
       expect(byId("prompt").textContent).toBe(kept ? prompt : bbLabel(prompt));
+    });
+
+    it("keeps a question that reads like bb's prompt where the card beside it asks it", () => {
+      const asked = card("user-question-banner", "Question", questionBody("User answer requested"), undefined, true);
+      start(childPanel("User answer requested", asked));
+      expect(byId("prompt").textContent).toBe("User answer requested");
+    });
+
+    it("reads the prompt again when bb shows another kind of card beside it", async () => {
+      start(childPanel("Plan ready for review", CHILD_CARDS.question));
+      const prompt = byId("prompt").firstChild as Text;
+      expect(prompt.data).toBe("Plan ready for review");
+      document.querySelector(".mt-1\\.5")!.innerHTML = CHILD_CARDS.plan;
+      await settle();
+      expect(prompt.data).toBe(bbLabel("Plan ready for review"));
+      document.querySelector(".mt-1\\.5")!.innerHTML = CHILD_CARDS.question;
+      await settle();
+      expect(prompt.data).toBe("Plan ready for review");
     });
 
     it("gives the prompt its English back when bb shows the card after it", async () => {
@@ -398,12 +424,20 @@ describe("the short label in the answer field's hint", () => {
   });
 
   it("translates bb's own short label as bb's, on its own question only", () => {
-    // On the first question "Question 2" is the agent's: bb's template
-    // "Question {n} answer" would put "вопрос 2" in its place, so the hint
-    // stays as bb wrote it rather than be read as bb's.
+    // On the first question "Question 2" is the agent's, read whole: bb's
+    // template "Question {n} answer" does not take it apart.
     start(field(["Settings", "Question 2"], 1) + field(["Question 2"], 0).replace('id="answer"', 'id="first"'));
     expect(byId("answer").getAttribute("aria-label")).toBe("Ответ на вопрос 2");
-    expect(byId("first").getAttribute("aria-label")).toBe("Question 2 answer");
+    expect(byId("first").getAttribute("aria-label")).toBe("Ответ: Question 2");
+  });
+
+  it("reads a hint of ours again when bb moves the field into a card whose short label it holds", async () => {
+    start(field(["Submit"], 0) + `<div id="loose"><textarea id="moved" aria-label="Submit answer"></textarea></div>`);
+    const moved = byId("moved");
+    expect(moved.getAttribute("aria-label")).toBe(translateValue(DICTIONARIES.ru, "Submit answer"));
+    byId("answer").replaceWith(moved);
+    await settle();
+    expect(moved.getAttribute("aria-label")).toBe("Ответ: Submit");
   });
 
   it("leaves the hint English where no template keeps the label", () => {

@@ -399,6 +399,21 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
     expect(byId("spaced-input").getAttribute("aria-label")).toBe(template("{name} thread limit", "East  coast"));
   });
 
+  it("reads a machine's name in its limit's hint as one value, also where another template reads part of it", () => {
+    // Each language's templates that end in a name ("Open workspace in
+    // {name}", "Move the server to {name}") would read the name's start as
+    // their own words and the rest with bb's "thread limit" as the name.
+    const names = PATTERNS[locale]
+      .map((entry) => entry.en.split("|")[0]!)
+      .filter((en) => /^[A-Z][A-Za-z ]+ \{name\}$/.test(en))
+      .map((en) => en.replace("{name}", "QA"));
+    expect(names.length).toBeGreaterThan(0);
+    start(names.map((machine, index) => concurrencyPage(machine, "Offline").replace(/id="host-/g, `id="m${index}-`)).join(""));
+    names.forEach((machine, index) => {
+      expect(byId(`m${index}-input`).getAttribute("aria-label"), machine).toBe(template("{name} thread limit", machine));
+    });
+  });
+
   it('translates bb\'s "Loading…" and "No machines" in the terminal\'s slot, and keeps a machine named so elsewhere', () => {
     start(
       terminalAction("Loading…") +
@@ -408,6 +423,12 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
     expect(byId("terminal-host").textContent).toBe(bbLabel("Loading…"));
     expect(byId("terminal-none").textContent).toBe(bbLabel("No machines"));
     expect(byId("path-machine").textContent).toBe("No machines");
+  });
+
+  it('keeps a machine named "No machines" on the button of the terminal\'s machine menu, which always names a machine', () => {
+    start(terminalAction("No machines", true) + terminalAction("Loading…", true).replace('id="terminal-host"', 'id="terminal-loading"'));
+    expect(byId("terminal-host").textContent).toBe("No machines");
+    expect(byId("terminal-loading").textContent).toBe("Loading…");
   });
 
   it("gives a translation of ours its English back when bb moves it into a machine's place", async () => {

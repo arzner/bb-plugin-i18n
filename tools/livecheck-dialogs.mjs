@@ -242,8 +242,7 @@ export function markEditorPrompt(buttons) {
  * approval card's and the plan card's title (the provider's reason), the
  * prompt beside a child thread's card in its parent (src/translate.ts
  * `CHILD_PROMPT_SELECTOR`) and the tool after "Tool: " in a tool call's
- * ask (#179; a mark holds an element, so bb's "Tool: " beside it goes
- * uncounted with it). Only there are its words looked for, so a label of bb's
+ * ask (#179). Only there are its words looked for, so a label of bb's
  * elsewhere that reads like one of them (the card's "Cancel" next to an
  * option "Cancel") is still counted.
  */
@@ -256,33 +255,39 @@ export const AGENT_TEXT_PLACES = [
 ].join(", ");
 
 /**
- * In the page: marks the elements whose text the agent wrote (`texts`, see
- * `agentTexts`) with `data-livecheck-agent`, which the counts skip, inside
- * the elements of `places` (`AGENT_TEXT_PLACES`), and returns how many. The
- * marks of an earlier call go first. A text the plugin translated is
- * compared by its English (`window.__i18nOriginals`).
+ * In the page: the text nodes that hold what the agent wrote (`texts`, see
+ * `agentTexts`) inside the elements of `places` (`AGENT_TEXT_PLACES`), and
+ * the tool after bb's "Tool: " in a tool call's ask (`toolLines`; bb writes
+ * the tool as a text of its own, whatever the provider names it). The
+ * counts skip them (`window.__livecheckAgentText`); returns how many. A
+ * call replaces the nodes of an earlier one. Only these nodes: bb's words
+ * beside them ("Tool: ", a timeline row's lead) are counted, and a
+ * timeline row's lead ("Read", "Answered") is bb's even where it reads
+ * like an agent's word (a tool named "Read"). A text the plugin
+ * translated is compared by its English (`window.__i18nOriginals`).
  */
-export function markAgentText([texts, places]) {
-  for (const old of document.querySelectorAll("[data-livecheck-agent]")) old.removeAttribute("data-livecheck-agent");
+export function markAgentText([texts, places, toolLines = '[data-testid="tool-use-ask"] > p']) {
   const wanted = new Set(texts);
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
   const originals = window.__i18nOriginals;
-  let marked = 0;
-  const seen = new Set();
+  const agent = new Set();
   for (const root of document.querySelectorAll(places)) {
     const walker = document.createTreeWalker(root, 4);
     let node;
     while ((node = walker.nextNode())) {
-      if (seen.has(node)) continue;
-      seen.add(node);
+      if (agent.has(node) || !node.parentElement) continue;
+      if (node.parentElement.closest("[data-timeline-row-id] span[title] > :first-child")) continue;
       const record = originals?.get(node);
       const text = squeeze(record && record.written === node.data ? record.original : node.data);
-      if (!text || !wanted.has(text) || !node.parentElement) continue;
-      node.parentElement.setAttribute("data-livecheck-agent", "");
-      marked += 1;
+      if (text && wanted.has(text)) agent.add(node);
     }
   }
-  return marked;
+  for (const line of document.querySelectorAll(toolLines)) {
+    const pieces = [...line.childNodes].filter((node) => node.nodeType === 3 && node.data.trim());
+    if (pieces.length > 1) agent.add(pieces[pieces.length - 1]);
+  }
+  window.__livecheckAgentText = agent;
+  return agent.size;
 }
 
 /**
@@ -397,9 +402,10 @@ async function closeAll(page) {
   }
   await page
     .evaluate(() => {
-      for (const name of ["data-livecheck-dialog", "data-livecheck-target", "data-livecheck-seen", "data-livecheck-agent"]) {
+      for (const name of ["data-livecheck-dialog", "data-livecheck-target", "data-livecheck-seen"]) {
         for (const element of document.querySelectorAll(`[${name}]`)) element.removeAttribute(name);
       }
+      window.__livecheckAgentText = undefined;
     })
     .catch(() => {});
 }

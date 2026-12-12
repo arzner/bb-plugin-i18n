@@ -59,6 +59,9 @@ function page(html) {
 const marked = (document, name = "data-livecheck-target") =>
   [...document.querySelectorAll(`[${name}]`)].map((element) => element.id);
 
+/** The text nodes `markAgentText` left for the counts to skip: their elements' ids, or their text where the element has none. */
+const agentMarked = (window) => [...(window.__livecheckAgentText ?? [])].map((node) => node.parentElement.id || node.data);
+
 describe("DIALOG_SCREENS", () => {
   it("names every dialog once, apart from every screen", () => {
     expect(new Set(DIALOG_SCREENS).size).toBe(DIALOG_SCREENS.length);
@@ -306,7 +309,8 @@ describe("agentTexts and markAgentText", () => {
     window.__i18nOriginals.set(title, { original: "Path is outside allowed working directories", written: "Pfad außerhalb" });
     const texts = agentTexts([approval("Path is outside allowed working directories")]);
     expect(run(markAgentText, [texts, AGENT_TEXT_PLACES])).toBe(1);
-    expect(marked(document, "data-livecheck-agent")).toEqual(["title"]);
+    expect(agentMarked(window)).toEqual(["title"]);
+    expect(marked(document, "data-livecheck-agent")).toEqual([]);
   });
 
   it("collects the command and the tool of an approval, which a child thread's prompt and the tool's line show (#179)", () => {
@@ -326,8 +330,8 @@ describe("agentTexts and markAgentText", () => {
     ]);
   });
 
-  it("marks the provider's reason in the plan card's title and a child thread's prompt (#179)", () => {
-    const { document, run } = page(`
+  it("marks the provider's reason in the plan card's title, a child thread's prompt and the tool after \"Tool: \" (#179)", () => {
+    const { window, run } = page(`
       <section data-testid="plan-review-banner"><span id="plan-label">Plan-Prüfung</span>
         <h3><button id="plan-title" title="Settings">Settings</button></h3></section>
       <div class="px-3"><div class="flex"><p><a href="/threads/thr_child">Quartz</a>: <span id="child-prompt">Settings</span></p></div>
@@ -337,7 +341,22 @@ describe("agentTexts and markAgentText", () => {
     const approval = { id: "pint_p", payload: { kind: "approval", subject: { kind: "plan" }, reason: "Settings" } };
     const tool = { id: "pint_t", payload: { kind: "approval", subject: { kind: "tool_use", tool: "execute" } } };
     expect(run(markAgentText, [agentTexts([approval, tool]), AGENT_TEXT_PLACES])).toBe(3);
-    expect(marked(document, "data-livecheck-agent")).toEqual(["plan-title", "child-prompt", "tool-line"]);
+    // The tool alone: bb's "Tool: " beside it is counted.
+    expect(agentMarked(window)).toEqual(["plan-title", "child-prompt", "tool-line"]);
+    expect([...window.__livecheckAgentText].map((node) => node.data)).toEqual(["Settings", "Settings", "execute"]);
+    // The tool is the provider's by its place, also when no text names it.
+    expect(run(markAgentText, [[], AGENT_TEXT_PLACES])).toBe(1);
+    expect([...window.__livecheckAgentText].map((node) => node.data)).toEqual(["execute"]);
+  });
+
+  it("leaves a timeline row's lead counted where it reads like the agent's tool", () => {
+    const { window, run } = page(`
+      <div data-timeline-row-id="r1"><span title="Read src/app.ts"><span id="lead">Read</span> <span id="path">src/app.ts</span></span></div>
+      <div data-timeline-row-id="r2"><span title="Used Read"><span id="used">Used</span> <span id="used-tool">Read</span></span></div>
+      <div data-testid="tool-use-ask"><div><span class="font-mono">Read src/app.ts</span></div><p id="tool-line">Tool: <!---->Read</p></div>`);
+    const read = { id: "pint_r", payload: { kind: "approval", subject: { kind: "tool_use", tool: "Read" } } };
+    expect(run(markAgentText, [agentTexts([read]), AGENT_TEXT_PLACES])).toBe(2);
+    expect(agentMarked(window)).toEqual(["used-tool", "tool-line"]);
   });
 
   it("marks the agent's words in the timeline's rows only, not bb's labels that read the same", () => {
@@ -345,19 +364,19 @@ describe("agentTexts and markAgentText", () => {
       ...interaction,
       payload: { ...interaction.payload, questions: [{ ...interaction.payload.questions[0], options: [{ value: "o1", label: "Cancel" }] }] },
     };
-    const { document, run } = page(`
-      <div data-timeline-row-id="r1"><span id="waiting">Warte auf Antwort</span> <span id="prompt">Which color do you prefer?</span></div>
-      <div data-timeline-row-id="r2"><span id="answered">Beantwortet</span> <span id="answer">Cancel</span></div>
+    const { window, run } = page(`
+      <div data-timeline-row-id="r1"><span title="Waiting for answer Which color do you prefer?"><span id="waiting">Warte auf Antwort</span> <span id="prompt">Which color do you prefer?</span></span></div>
+      <div data-timeline-row-id="r2"><span title="Answered Cancel"><span id="answered">Beantwortet</span> <span id="answer">Cancel</span></span></div>
       <section data-testid="user-question-banner"><fieldset><legend id="legend">Which color do you prefer?</legend>
         <div><button aria-pressed="false"><span><span id="option">Cancel</span></span></button></div></fieldset>
         <button id="card-cancel">Cancel</button></section>
       <button id="page-cancel">Cancel</button>`);
-    document.getElementById("waiting").setAttribute("data-livecheck-agent", "");
     expect(run(markAgentText, [agentTexts([cancel]), AGENT_TEXT_PLACES])).toBe(2);
     // The card's own words are the plugin's to keep, and skipped by selector.
-    expect(marked(document, "data-livecheck-agent")).toEqual(["prompt", "answer"]);
+    expect(agentMarked(window)).toEqual(["prompt", "answer"]);
+    // A call replaces the nodes of an earlier one.
     expect(run(markAgentText, [[], AGENT_TEXT_PLACES])).toBe(0);
-    expect(marked(document, "data-livecheck-agent")).toEqual([]);
+    expect(agentMarked(window)).toEqual([]);
   });
 });
 

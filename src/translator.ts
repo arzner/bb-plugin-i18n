@@ -75,6 +75,7 @@ import {
   resolveValue,
   translateValue,
   type ContextLookup,
+  type Resolution,
   type TemplateMatcher,
 } from "./translate.js";
 
@@ -183,6 +184,12 @@ const SIDEBAR_ROW = "[data-sidebar-rename-row]";
 /** No exact keys: a hint that holds a name is translated by templates only. */
 const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
 /**
+ * Stands in a hint for a name a person or an agent gave while a template
+ * translates the hint (`wholeNameTemplate`): a private-use character, in
+ * no template's own words and no key.
+ */
+const NAME_STAND_IN = "\uE000";
+/**
  * A thread's row in the sidebar holds its link: empty, its `aria-label`
  * "Open <title>" or "Open <title> (unsubmitted draft)".
  */
@@ -207,6 +214,13 @@ const MACHINE_ROW = "[data-machine-row]";
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
 const ANSWER_SUFFIX = " answer";
+/**
+ * The plain value in the slot of a new tab's terminal machine: bb writes
+ * its "Loading…" and "No machines" there, a menu's button never.
+ */
+const TERMINAL_HOST_DISPLAY = `${TERMINAL_HOST_SELECTOR} > [data-option-display]`;
+/** Each question of the question card as the agent wrote it (bb's screen-reader legend). */
+const QUESTION_LEGEND = "fieldset > legend";
 /** A child thread's card that a parent thread shows in line. */
 const INLINE_CARD = 'section[data-presentation="inline"]';
 /** The prompt beside it, from the panel around both (`CHILD_PROMPT_SELECTOR`). */
@@ -704,7 +718,7 @@ export class Translator {
     }
 
     this.translateAttributes(element);
-    this.releaseChildPrompt(element);
+    this.rereadChildPrompt(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
@@ -877,8 +891,18 @@ export class Translator {
       // bb's labels stays as bb wrote it, also one we translated before.
       const named = this.keptHint(element, attribute, english);
       // A sidebar hint of ours is looked at again too: moved out of its row,
-      // it gets its English back.
-      if (ours && !named && !this.dependsOnPlace(english) && this.sidebarHints?.fits(english) !== true) continue;
+      // it gets its English back; so is one that holds a name where it is
+      // now (`hintName`: an answer field's "Submit answer" moved into a
+      // card whose question's short label is "Submit").
+      if (
+        ours &&
+        !named &&
+        !this.dependsOnPlace(english) &&
+        this.sidebarHints?.fits(english) !== true &&
+        this.hintName(element, attribute, english) === null
+      ) {
+        continue;
+      }
 
       // A hint of a sidebar row around the row's own name: translated by
       // the row's sidebar hints only, or not at all (`sidebarHint`).
@@ -907,12 +931,7 @@ export class Translator {
         if (resolution.via !== undefined) {
           const name = this.hintName(element, attribute, english);
           if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
-            if (resolution.via !== "template") resolution = resolveValue(NO_ENTRIES, english, this.templates, null);
-            // A template puts the name back as bb wrote it, inner spaces
-            // included (translate.ts `sourceOf`).
-            if (resolution.output !== null && !resolution.output.includes(name)) {
-              resolution = { ...resolution, output: null };
-            }
+            resolution = this.wholeNameTemplate(english, name);
           }
         }
         output =
@@ -1134,7 +1153,8 @@ export class Translator {
    * words: the name of a machine's group that bb gives a machine it no
    * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), bb's
    * "Loading…" or "No machines" where a new tab's terminal shows its
-   * machine (`TERMINAL_HOST_FALLBACKS`), or the
+   * machine as a plain value (`TERMINAL_HOST_FALLBACKS`; the menu's button
+   * always names a machine), or the
    * label of a question's tab that bb gives a question without a short
    * label in its tab ("Question 2" on the second, `questionTabFallback`).
    * Read in English, exactly
@@ -1146,7 +1166,7 @@ export class Translator {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
-      return TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
+      return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (!element.matches(QUESTION_TAB_LABEL_SELECTOR)) return false;
     const tab = element.closest("button");
@@ -1179,8 +1199,16 @@ export class Translator {
    */
   private agentWords(element: Element, english: string): boolean {
     if (element.matches(CHILD_PROMPT_SELECTOR)) {
-      const kind = childCardKind(element);
-      return kind !== null && !isBbChildPrompt(english, kind);
+      const card = childCard(element);
+      const kind = card === null ? null : childCardKind(card);
+      if (card === null || kind === null) return false;
+      // A question that reads like bb's prompt ("User answer requested")
+      // is the agent's where the card asks it: its `legend` holds each
+      // question as written.
+      if (kind === "question" && [...card.querySelectorAll(QUESTION_LEGEND)].some((legend) => legend.textContent === english)) {
+        return true;
+      }
+      return !isBbChildPrompt(english, kind);
     }
     const row = element.parentElement;
     if (row === null || !row.matches(TIMELINE_TITLE_SELECTOR)) return false;
@@ -1209,10 +1237,12 @@ export class Translator {
 
   /**
    * When `element` is a child thread's card that a parent shows in line, or
-   * the box around it, that bb added after the prompt beside it: gives back
-   * the prompt's translation of ours if the card makes it the agent's.
+   * the box around it, that bb added after the prompt beside it (or in
+   * place of another card): the prompt is read again, as the card makes it
+   * the agent's or bb's. A translation of ours goes back, bb's own prompt
+   * kept English beside the card before is translated.
    */
-  private releaseChildPrompt(element: Element): void {
+  private rereadChildPrompt(element: Element): void {
     const card = element.matches(INLINE_CARD)
       ? element
       : element.firstElementChild?.matches(INLINE_CARD) === true
@@ -1221,9 +1251,7 @@ export class Translator {
     const prompt = card?.parentElement?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
     if (prompt == null || !prompt.matches(CHILD_PROMPT_SELECTOR)) return;
     for (const child of prompt.childNodes) {
-      if (child.nodeType !== Node.TEXT_NODE) continue;
-      const text = child as Text;
-      if (this.writtenText.get(text) === text.data && this.agentWords(prompt, this.englishOf(text))) this.giveBack(text);
+      if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
     }
   }
 
@@ -1273,18 +1301,53 @@ export class Translator {
   }
 
   /**
+   * `english`, a hint that holds `name` as a word, translated by a template
+   * that puts the name back whole, exactly as bb wrote it, or not at all
+   * (`output` null). The name is read as one value: where it stands as a
+   * word, `NAME_STAND_IN` takes its place, which only a `{name}` (or
+   * `{label}`) value can take in, so a template that reads part of the
+   * name as its own words does not match ("Open workspace in QA thread
+   * limit" of a machine "Open workspace in QA" is "{name} thread limit",
+   * not "Open workspace in {name}"). A hint that does not hold the name as
+   * bb wrote it is matched as it reads.
+   */
+  private wholeNameTemplate(english: string, name: string): Resolution {
+    const standIn = english.includes(NAME_STAND_IN) ? null : replaceWord(english, name, NAME_STAND_IN);
+    if (standIn === null || standIn === english) {
+      const found = resolveValue(NO_ENTRIES, english, this.templates, null);
+      return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
+    }
+    const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
+    return found.output !== null && found.output.includes(NAME_STAND_IN)
+      ? { ...found, output: found.output.split(NAME_STAND_IN).join(name) }
+      : { ...found, output: null };
+  }
+
+  /**
    * Whether the hint `attribute` of `element`, `english` as bb wrote it, is
    * not bb's label while the element shows bb's labels too: a machine's
    * name (the `aria-label` of a machine's option in the picker), a question
-   * as the agent wrote it (the `title` of a question's tab), or the
-   * provider's reason for an approval (the `title` of the card's title;
-   * "Click to collapse" on the unfolded title is bb's).
+   * as the agent wrote it (the `title` of a question's tab, and of its row
+   * in the timeline, which reads the row's pieces whole: "Waiting for
+   * answer <question>"), or the provider's reason for an approval (the
+   * `title` of the card's title; "Click to collapse" on the unfolded title
+   * is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
+    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.asksInRow(element);
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
+  }
+
+  /**
+   * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows an
+   * agent's words: its second piece is a question as the agent wrote it.
+   */
+  private asksInRow(row: Element): boolean {
+    const pieces = [...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece));
+    return pieces.length > 1 && isAgentRowPiece(pieces, 1);
   }
 
   /**
@@ -2125,16 +2188,37 @@ function questionPosition(field: Element): number {
 }
 
 /**
- * The kind of the child thread's card beside the prompt `prompt`
- * (`CHILD_PROMPT_SELECTOR`), from the card its panel shows; `null` for a
- * plugin's card or none.
+ * The child thread's card beside the prompt `prompt`
+ * (`CHILD_PROMPT_SELECTOR`) that its panel shows; `null` for none.
  */
-function childCardKind(prompt: Element): ChildCardKind | null {
-  const card = prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(':scope > div > section[data-presentation="inline"]');
-  if (card == null) return null;
+function childCard(prompt: Element): Element | null {
+  return prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(`:scope > div > ${INLINE_CARD}`) ?? null;
+}
+
+/** The kind of a child thread's card shown in line; `null` for a plugin's card. */
+function childCardKind(card: Element): ChildCardKind | null {
   if (card.matches(QUESTION_CARD_SELECTOR)) return "question";
   if (card.matches(PLAN_REVIEW_CARD_SELECTOR)) return "plan";
   return card.matches(APPROVAL_CARD_SELECTOR) ? approvalKind(card) : null;
+}
+
+/**
+ * `text` with each place where `word` stands as a word (between spaces or
+ * the ends, as `holdsWord` reads it) written as `by`.
+ */
+function replaceWord(text: string, word: string, by: string): string {
+  let out = "";
+  let from = 0;
+  for (let at = text.indexOf(word); at !== -1 && word.length > 0; at = text.indexOf(word, at + 1)) {
+    if (at < from) continue;
+    const end = at + word.length;
+    const before = at === 0 || /\s/.test(text[at - 1]!);
+    const after = end === text.length || /\s/.test(text[end]!);
+    if (!before || !after) continue;
+    out += text.slice(from, at) + by;
+    from = end;
+  }
+  return out + text.slice(from);
 }
 
 function holdsWord(text: string, word: string): boolean {

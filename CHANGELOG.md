@@ -26,18 +26,27 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   approval", "Permission request" and a running tool's label are
   translated beside their kind of card), the provider's reason in the plan
   card's title (bb's "Ready to code?" is translated), and a tool call's
-  headline and the tool after "Tool: ". A translation of ours that lands
-  there, or that a piece took before bb wrote the lead or the card beside
-  it, gets its English back.
+  headline and the tool after "Tool: ". A question's row keeps its
+  `title` as bb wrote it. A translation of ours that lands there, or that
+  a piece took before bb wrote the lead or the card beside it, gets its
+  English back; a child's prompt is read again when bb shows another kind
+  of card beside it.
 - The answer field's hint "<short label> answer" is translated only by a
   template that keeps the short label whole, once a language has one; bb's
-  own "Question {n}" there is bb's.
+  own "Question {n}" there is bb's. A hint of ours that bb moves onto such
+  a field is read again.
+- A hint that holds a name (a group's header, a machine's row, the
+  concurrency limit's field, the answer field) reads the name as one
+  value: a template that would take part of the name for its own words
+  ("Open workspace in {name}" for a machine "Open workspace in QA") no
+  longer keeps the hint English where the hint's own template fits.
 - A hint a name keeps from its entry ("Submit answer" for the short label
   "Submit", "Threads actions" for a machine named "Threads") is no longer
   collected as untranslated.
 - Live check: the live check's own agents' commands and tools, the plan
   card's reason and a child thread's prompt are not counted where bb
-  repeats them.
+  repeats them. The texts of an agent are left out node by node: bb's
+  "Tool: " beside a tool and a timeline row's lead ("Read") are counted.
 
 ## 0.12.17 (bb 0.52.0)
 
