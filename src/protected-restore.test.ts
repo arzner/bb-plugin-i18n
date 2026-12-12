@@ -26,14 +26,16 @@ const escape = (value: string) =>
 /** Two plain labels `locale`'s dictionary translates, without context entries. */
 function plainLabels(locale: DictionaryLocale): [string, string] {
   const context = contextFor(locale);
-  const keys = Object.keys(DICTIONARIES[locale]).filter(
-    (key) =>
-      /^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) &&
-      context?.has(key) !== true &&
-      translateValue(dictionaryFor(locale), key, patternsFor(locale)) !== null,
-  );
-  if (keys.length < 2) throw new Error(`no plain labels in ${locale}`);
-  return [keys[0]!, keys[1]!];
+  const dictionary = dictionaryFor(locale);
+  const templates = patternsFor(locale);
+  const keys: string[] = [];
+  for (const key of Object.keys(DICTIONARIES[locale])) {
+    if (!/^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) || context?.has(key) === true) continue;
+    if (translateValue(dictionary, key, templates) === null) continue;
+    keys.push(key);
+    if (keys.length === 2) return [keys[0]!, keys[1]!];
+  }
+  throw new Error(`no plain labels in ${locale}`);
 }
 
 /** The text and the hints of an element, to compare two of them. */
@@ -192,6 +194,33 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(text.data).toBe(translated(label));
   });
 
+  it("leaves what bb wrote twice before a pass, even when it reads like the translation again", async () => {
+    start(`<div id="message" data-message-column=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+    const moving = byId("moving");
+    const text = moving.firstChild as Text;
+    byId("message").append(moving);
+    // The message's own words, then words that read like our translation.
+    text.data = "Draft";
+    text.data = translated(label)!;
+    moving.title = "Draft";
+    moving.title = translated(label)!;
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+  });
+
+  it("keeps a label its own when bb writes the same text over it", async () => {
+    start(`<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+    const moving = byId("moving");
+    const text = moving.firstChild as Text;
+    // A write that changes nothing: still our translation.
+    text.data = text.data;
+    moving.title = moving.title;
+    await settle();
+    byId("skip").append(moving);
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: label, title: label });
+  });
+
   it("has nothing left to put back when translation is turned off", async () => {
     const instance = start(
       `<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>` +
@@ -210,13 +239,21 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     ["ProseMirror", `<div id="editor" class="ProseMirror" contenteditable="true"><p id="paragraph"></p></div>`],
     ["Tiptap", `<div id="editor" class="tiptap" contenteditable="true"><p id="paragraph"></p></div>`],
   ])("in the prompt editor (%s)", (_editor, editor) => {
-    /** The attribute changes inside the editor, after `watch()`. */
-    function attributeWrites(): { watch: () => void; count: () => number } {
+    /**
+     * The changes of hints inside the editor after `watch()`, and with
+     * `text`, of text too (the editor's own hints are not inside).
+     */
+    function attributeWrites(text = false): { watch: () => void; count: () => number } {
       const seen: MutationRecord[] = [];
       const observer = new MutationObserver((records) => seen.push(...records));
       return {
         watch: () =>
-          observer.observe(byId("editor"), { subtree: true, attributes: true, attributeFilter: [...TRANSLATABLE_ATTRIBUTES] }),
+          observer.observe(byId("editor"), {
+            subtree: true,
+            characterData: text,
+            attributes: true,
+            attributeFilter: [...TRANSLATABLE_ATTRIBUTES],
+          }),
         count: () => {
           seen.push(...observer.takeRecords());
           return seen.filter((record) => record.target !== byId("editor")).length;
@@ -270,6 +307,40 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
       byId("skip").append(moving);
       await settle();
       expect(shown(moving)).toMatchObject({ text: label, title: label });
+    });
+
+    it("forgets a hint bb writes over inside the editor, even when it reads like ours again", async () => {
+      start(`${editor}<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+      const moving = byId("moving");
+      byId("paragraph").append(moving);
+      await settle();
+      moving.title = "Other";
+      await settle();
+      moving.title = translated(label)!;
+      await settle();
+      byId("skip").append(moving);
+      await settle();
+      expect(moving.title).toBe(translated(label));
+    });
+
+    it("writes nothing into it while it is read-only, text included", async () => {
+      start(
+        editor.replace('contenteditable="true"', 'contenteditable="false"') +
+          `<p><span id="moving" title="${l}">${l}</span></p>`,
+      );
+      const moving = byId("moving");
+      const writes = attributeWrites(true);
+      writes.watch();
+      byId("paragraph").append(moving);
+      const fresh = document.createElement("span");
+      fresh.textContent = label;
+      byId("paragraph").append(fresh);
+      await settle();
+      await settle();
+      // Not editable, its text is no protected area: both stay as they came.
+      expect(writes.count()).toBe(0);
+      expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+      expect(fresh.textContent).toBe(label);
     });
 
     it("still translates the editor's own hint", () => {

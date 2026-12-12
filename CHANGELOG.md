@@ -17,6 +17,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   element around it, or an element around the area. A marker put on an
   element already on the page is still not seen (attribute changes are not
   observed); README "Known limitations" says what that leaves.
+- A text or hint of ours that bb writes over is bb's from then on, even
+  when it reads like our translation again (bb wrote twice before the
+  plugin looked, or a message quotes the label): nothing puts English over
+  it, then or when translation is turned off. The plugin used to tell its
+  own writes from bb's by the value alone. Now it reads the old value of
+  each change bb makes, and it drops the changes of its own writes instead
+  of reading them again, as the window title already did.
 
 ## 0.12.12 (bb 0.52.0)
 

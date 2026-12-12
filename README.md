@@ -1268,9 +1268,10 @@ section.
   `translate="no"` or into a [name you gave](#names-you-gave).
 - A hint of ours that lands inside the prompt editor keeps its translation
   there: the plugin writes no attribute inside the editor. Once bb moves it
-  out, it is put back or translated like any label of ours; if translation
-  was turned off or the language changed in the meantime, it keeps the old
-  translation.
+  out, it is put back or translated like any label of ours. If the plugin
+  rebuilt its translation in the meantime (translation turned off, another
+  language, new plugin names, a changed entry of yours), it no longer knows
+  the hint, which keeps the old translation.
 - A [name you gave](#names-you-gave) is kept only where bb marks it. bb 0.51
   shows names without a marker of their own in these places, where a name
   that equals a key is still translated: the project in the composer's
