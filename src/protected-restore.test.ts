@@ -208,6 +208,72 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
   });
 
+  it("leaves a label bb wrote over and later wrote our words into off the page", async () => {
+    start(`<div id="message" data-message-column=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+    const moving = byId("moving");
+    const text = moving.firstChild as Text;
+    text.data = "draft";
+    moving.title = "draft";
+    await settle();
+    // Off the page bb's writes are not seen: the change before them is.
+    moving.remove();
+    await settle();
+    text.data = translated(label)!;
+    moving.title = translated(label)!;
+    byId("message").append(moving);
+    await settle();
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+  });
+
+  it("forgets, and stops counting, what bb wrote over outside a protected area", async () => {
+    const instance = start(`<p><span id="label" title="${l}">${l}</span></p>`);
+    expect(instance.stats()).toMatchObject({ textNodes: 1, attributes: 1 });
+    const span = byId("label");
+    (span.firstChild as Text).data = "Draft";
+    (span.firstChild as Text).data = translated(label)!;
+    span.title = "Draft";
+    span.title = translated(label)!;
+    await settle();
+    expect(instance.stats()).toMatchObject({ textNodes: 0, attributes: 0 });
+    instance.stop();
+    translator = null;
+    expect(shown(span)).toMatchObject({ text: translated(label), title: translated(label) });
+  });
+
+  it("takes in what a write of ours sets off on the page", async () => {
+    // A custom element that answers our translation of its hint at once,
+    // inside the plugin's own write: it adds a label and moves one of ours.
+    const name = `x-probe-${locale.toLowerCase()}`;
+    if (customElements.get(name) === undefined) {
+      customElements.define(
+        name,
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_attribute: string, _old: string | null, value: string | null) {
+            if (value === null || value === this.dataset.english || this.dataset.done !== undefined) return;
+            this.dataset.done = "";
+            const added = document.createElement("button");
+            added.id = "added";
+            added.textContent = this.dataset.english!;
+            document.getElementById("panel")!.append(added);
+            document.getElementById("message")!.append(document.getElementById("moving")!);
+          }
+        },
+      );
+    }
+    start(`<div id="panel"></div><div id="message" data-message-column=""></div><p><span id="moving">${l}</span></p>`);
+    expect(byId("moving").textContent).toBe(translated(label));
+    const probe = document.createElement(name);
+    probe.dataset.english = label;
+    probe.title = label;
+    document.body.append(probe);
+    await settle();
+    expect(probe.title).toBe(translated(label));
+    await settle();
+    expect(byId("added").textContent).toBe(translated(label));
+    expect(byId("moving").textContent).toBe(label);
+  });
+
   it("keeps a label its own when bb writes the same text over it", async () => {
     start(`<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
     const moving = byId("moving");
@@ -341,6 +407,28 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
       expect(writes.count()).toBe(0);
       expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
       expect(fresh.textContent).toBe(label);
+    });
+
+    it("writes nothing into it while it is read-only, also for a label bb changed off the page", async () => {
+      start(
+        editor.replace('contenteditable="true"', 'contenteditable="false"') +
+          `<p><span id="moving" title="${l}">${l}</span></p>`,
+      );
+      const moving = byId("moving");
+      moving.remove();
+      await settle();
+      // Off the page: bb's write is not seen, the text is another label now.
+      (moving.firstChild as Text).data = other;
+      const writes = attributeWrites(true);
+      writes.watch();
+      const fresh = document.createElement("span");
+      fresh.textContent = other;
+      byId("paragraph").append(moving, fresh);
+      await settle();
+      await settle();
+      expect(writes.count()).toBe(0);
+      expect(moving.textContent).toBe(other);
+      expect(fresh.textContent).toBe(other);
     });
 
     it("still translates the editor's own hint", () => {
