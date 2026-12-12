@@ -100,5 +100,9 @@
   { "en": "Steer when ready (Enter), {name} to queue", "uk": "Скерувати, коли буде готово (Enter), {name} — у чергу" },
   { "en": "Queue follow-up (Enter), {name} to steer", "uk": "Уточнення в чергу (Enter), {name} — скерувати" },
   { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "uk": "Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: {name} → {name2}" },
-  { "en": "Uploading {name}", "uk": "Вивантаження {name}" }
+  { "en": "Uploading {name}", "uk": "Вивантаження {name}" },
+  { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "uk": "bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад {name}. Залиш поле порожнім, щоб обійтися без префікса." },
+  { "en": "{label} · paired {label2}", "uk": "{label} · сполучена {label2}" },
+  { "en": "{label} · paired Yesterday", "uk": "{label} · сполучена вчора" },
+  { "en": "last seen {label}", "uk": "була в мережі {label}" }
 ]

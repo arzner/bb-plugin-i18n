@@ -1398,3 +1398,196 @@ describe("approval card detail lines (#136)", () => {
     });
   }
 });
+
+describe("the branch prefix hint under Settings → General → Git (#163)", () => {
+  // bb 0.52.0 (SettingsView) builds the hint from a template literal with the
+  // prefix the user typed and a fixed example ("…such as ${prefix}${example}.
+  // Leave…"), like the Links hint of #79: a template in every language, the
+  // branch name passing through as bb wrote it.
+  const EXAMPLE = "fix-login-flow-thr_ab12cd34ef";
+  const hint = (prefix: string) =>
+    `bb puts this in front of every branch it creates for a worktree, such as ${prefix}${EXAMPLE}. Leave it empty for no prefix.`;
+  const expected: Record<string, string> = {
+    ru: "bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например bb/fix-login-flow-thr_ab12cd34ef. Оставь поле пустым, чтобы обойтись без префикса.",
+    de: "bb setzt es vor jeden Branch, den es für einen Worktree erstellt, z. B. bb/fix-login-flow-thr_ab12cd34ef. Lass das Feld leer, wenn du kein Präfix willst.",
+    "zh-CN": "bb 会把它加在为工作树创建的每个分支名称前面，例如 bb/fix-login-flow-thr_ab12cd34ef。留空则不加前缀。",
+    ja: "bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：bb/fix-login-flow-thr_ab12cd34ef）。空欄にするとプレフィックスなしになります。",
+    uk: "bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад bb/fix-login-flow-thr_ab12cd34ef. Залиш поле порожнім, щоб обійтися без префікса.",
+    es: "bb lo antepone a cada rama que crea para un worktree, por ejemplo bb/fix-login-flow-thr_ab12cd34ef. Déjalo vacío para no usar prefijo.",
+    "pt-BR": "O bb coloca isto no início de cada branch que cria para um worktree, por exemplo bb/fix-login-flow-thr_ab12cd34ef. Deixe vazio para não usar prefixo.",
+    ko: "bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: bb/fix-login-flow-thr_ab12cd34ef). 비워 두면 접두사를 붙이지 않습니다.",
+    "zh-TW": "bb 會把它加在為工作樹建立的每個分支名稱前面，例如 bb/fix-login-flow-thr_ab12cd34ef。留空則不加前綴。",
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, translated] of Object.entries(expected)) {
+    it(`translates it in ${locale} with the branch name as bb wrote it`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      expect(translateValue(DICTIONARIES[key], hint("bb/"), matcher)).toBe(translated);
+      // No prefix: the example alone.
+      const bare = translateValue(DICTIONARIES[key], hint(""), matcher);
+      expect(bare).toBe(translated.replace(`bb/${EXAMPLE}`, EXAMPLE));
+      // {name} takes 64 characters: a prefix of up to 35 next to the
+      // 29-character example (bb allows 64, see #141).
+      const long = "team-platform/alexander-arzner/wip/";
+      expect(long).toHaveLength(35);
+      expect(translateValue(DICTIONARIES[key], hint(long), matcher)).toContain(`${long}${EXAMPLE}`);
+      expect(translateValue(DICTIONARIES[key], hint(`${long}x`), matcher)).toBeNull();
+    });
+  }
+});
+
+describe("the machine status line in Settings → Machines → a machine (#168)", () => {
+  // bb 0.52.0 (MachineSettingsView) joins one line from other helpers' labels:
+  // the status ("Online", "Offline · last seen 3h ago", "Paused"), the
+  // platform when known, and "paired <relative time>". The template
+  // "{label} · paired {label2}" translates each label on its own; the
+  // platform and a date pass through.
+  const english = [
+    "Online · Linux · paired 2m ago",
+    "Offline · last seen 3h ago · macOS · paired Yesterday",
+    "Online · Windows · paired just now",
+    "Offline · last seen Yesterday · WSL · paired 2w ago",
+    "Paused · macOS · paired Dec 3",
+    "Online · paired 5d ago",
+  ];
+  const expected: Record<string, readonly string[]> = {
+    ru: [
+      "В сети · Linux · сопряжена 2 мин назад",
+      "Не в сети · была в сети 3 ч назад · macOS · сопряжена вчера",
+      "В сети · Windows · сопряжена только что",
+      "Не в сети · была в сети вчера · WSL · сопряжена 2 нед. назад",
+      "Приостановлено · macOS · сопряжена Dec 3",
+      "В сети · сопряжена 5 дн. назад",
+    ],
+    de: [
+      "Online · Linux · gekoppelt vor 2 Min.",
+      "Offline · zuletzt online vor 3 Std. · macOS · gekoppelt gestern",
+      "Online · Windows · gekoppelt gerade eben",
+      "Offline · zuletzt online gestern · WSL · gekoppelt vor 2 Wochen",
+      "Pausiert · macOS · gekoppelt Dec 3",
+      "Online · gekoppelt vor 5 Tagen",
+    ],
+    "zh-CN": [
+      "在线 · Linux · 2 分钟前配对",
+      "离线 · 上次在线：3 小时前 · macOS · 昨天配对",
+      "在线 · Windows · 刚刚配对",
+      "离线 · 上次在线：昨天 · WSL · 2 周前配对",
+      "已暂停 · macOS · Dec 3配对",
+      "在线 · 5 天前配对",
+    ],
+    ja: [
+      "オンライン · Linux · ペアリング：2分前",
+      "オフライン · 最終オンライン：3時間前 · macOS · ペアリング：昨日",
+      "オンライン · Windows · ペアリング：たった今",
+      "オフライン · 最終オンライン：昨日 · WSL · ペアリング：2週間前",
+      "一時停止中 · macOS · ペアリング：Dec 3",
+      "オンライン · ペアリング：5日前",
+    ],
+    uk: [
+      "У мережі · Linux · сполучена 2 хв тому",
+      "Не в мережі · була в мережі 3 год тому · macOS · сполучена вчора",
+      "У мережі · Windows · сполучена щойно",
+      "Не в мережі · була в мережі вчора · WSL · сполучена 2 тиж. тому",
+      "Призупинено · macOS · сполучена Dec 3",
+      "У мережі · сполучена 5 дн. тому",
+    ],
+    es: [
+      "Conectada · Linux · vinculada hace 2 min",
+      "Sin conexión · última conexión hace 3 h · macOS · vinculada ayer",
+      "Conectada · Windows · vinculada hace un momento",
+      "Sin conexión · última conexión ayer · WSL · vinculada hace 2 sem",
+      "En pausa · macOS · vinculada Dec 3",
+      "Conectada · vinculada hace 5 d",
+    ],
+    "pt-BR": [
+      "Online · Linux · pareada há 2 min",
+      "Offline · última conexão há 3 h · macOS · pareada ontem",
+      "Online · Windows · pareada agora mesmo",
+      "Offline · última conexão ontem · WSL · pareada há 2 sem",
+      "Pausado · macOS · pareada Dec 3",
+      "Online · pareada há 5 d",
+    ],
+    ko: [
+      "온라인 · Linux · 2분 전 페어링",
+      "오프라인 · 마지막 접속: 3시간 전 · macOS · 어제 페어링",
+      "온라인 · Windows · 방금 페어링",
+      "오프라인 · 마지막 접속: 어제 · WSL · 2주 전 페어링",
+      "일시 중지됨 · macOS · Dec 3 페어링",
+      "온라인 · 5일 전 페어링",
+    ],
+    "zh-TW": [
+      "線上 · Linux · 2 分鐘前配對",
+      "離線 · 上次上線：3 小時前 · macOS · 昨天配對",
+      "線上 · Windows · 剛剛配對",
+      "離線 · 上次上線：昨天 · WSL · 2 週前配對",
+      "已暫停 · macOS · Dec 3配對",
+      "線上 · 5 天前配對",
+    ],
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(expected).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, translated] of Object.entries(expected)) {
+    it(`translates every shape of it in ${locale}`, () => {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      english.forEach((line, index) => {
+        expect(translateValue(DICTIONARIES[key], line, matcher), line).toBe(translated[index]);
+      });
+    });
+  }
+});
+
+describe("the Provider CLIs badge \"2 to fix\" in Settings → Machines → a machine (#168)", () => {
+  // bb 0.52.0 renders the count and " to fix" as two text nodes of one badge;
+  // " to fix" stays English on its own (dict/exclude.json), so only a row
+  // entry translates the badge.
+  const BADGE: Record<string, Record<number, readonly [string, string]>> = {
+    ru: { 1: ["1", "требует исправления"], 2: ["2", "требуют исправления"], 5: ["5", "требуют исправления"], 21: ["21", "требует исправления"] },
+    de: { 1: ["1", "zu beheben"], 2: ["2", "zu beheben"], 5: ["5", "zu beheben"], 21: ["21", "zu beheben"] },
+    "zh-CN": { 1: ["1 项待修复", ""], 2: ["2 项待修复", ""], 5: ["5 项待修复", ""], 21: ["21 项待修复", ""] },
+    ja: { 1: ["1件の修正が必要", ""], 2: ["2件の修正が必要", ""], 5: ["5件の修正が必要", ""], 21: ["21件の修正が必要", ""] },
+    uk: { 1: ["1", "потребує виправлення"], 2: ["2", "потребують виправлення"], 5: ["5", "потребують виправлення"], 21: ["21", "потребує виправлення"] },
+    es: { 1: ["1", "por corregir"], 2: ["2", "por corregir"], 5: ["5", "por corregir"], 21: ["21", "por corregir"] },
+    "pt-BR": { 1: ["1", "para corrigir"], 2: ["2", "para corrigir"], 5: ["5", "para corrigir"], 21: ["21", "para corrigir"] },
+    ko: { 1: ["1개", "수정 필요"], 2: ["2개", "수정 필요"], 5: ["5개", "수정 필요"], 21: ["21개", "수정 필요"] },
+    "zh-TW": { 1: ["1 項待修正", ""], 2: ["2 項待修正", ""], 5: ["5 項待修正", ""], 21: ["21 項待修正", ""] },
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(BADGE).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  it("keeps the bare fragment \"to fix\" excluded", () => {
+    expect(EXCLUDED.map(({ en }) => normalizeKey(en))).toContain("to fix");
+    for (const dictionary of Object.values(DICTIONARIES)) expect(dictionary["to fix"]).toBeUndefined();
+  });
+
+  for (const [locale, counts] of Object.entries(BADGE)) {
+    it(`${locale}: has a row entry for both pieces, with its plural forms`, () => {
+      const rules = compileRows(locale, ROWS[locale as keyof typeof ROWS], {
+        onInvalid: (error) => {
+          throw error;
+        },
+      });
+      expect(rules).not.toBeNull();
+      for (const [count, expected] of Object.entries(counts)) {
+        const pieces = [
+          { text: count, raw: count, locked: false },
+          { text: "to fix", raw: " to fix", locked: false },
+        ];
+        const match = rules!.match(pieces, 1);
+        expect(match, count).not.toBeNull();
+        expect(match!.start).toBe(0);
+        expect(match!.texts, count).toEqual(expected);
+      }
+    });
+  }
+});

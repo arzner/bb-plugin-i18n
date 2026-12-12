@@ -126,5 +126,9 @@
   {
     "en": "Home",
     "de": "Startseite"
+  },
+  {
+    "en": "last seen Yesterday",
+    "de": "zuletzt online gestern"
   }
 ]

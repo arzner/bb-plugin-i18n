@@ -844,6 +844,7 @@
 | July 21, 2026 | 21 de julio de 2026 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 28, 2026 | 28 de julio de 2026 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 9, 2026 | 9 de julio de 2026 | SettingsView (date) | `src/bb-0.51-03.json` |
+| just now | hace un momento |  | `core.json` |
 | Kanban board | Tablero kanban | thread-detail (title) | `src/bb-0.51-03.json` |
 | Keep at least one filter selected | Deja al menos un filtro seleccionado | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-03.json` |
 | Keep Awake | Mantener despierto | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-09.json` |
@@ -881,6 +882,7 @@
 | Large files in archived threads | Archivos grandes en hilos archivados | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | La limpieza de archivos grandes empezó en segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Última actividad | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| last seen Yesterday | última conexión ayer |  | `core.json` |
 | Last update failed | La última actualización falló | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Later version | Versión posterior | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | No se puede notificar al último agente que respondió | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading settings navigation | Cargando navegación de ajustes | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | Cargando personalización de la barra lateral | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | Cargando navegación de la barra lateral | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
-| Loading skill | Cargando habilidad | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
-| Loading skills | Cargando habilidades | plugin skills (message) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

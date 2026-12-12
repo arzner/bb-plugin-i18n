@@ -62,6 +62,8 @@ interface.
 | preset | Voreinstellung | |
 | remote access | Fernzugriff | |
 | pairing / pair | Kopplung / koppeln | |
+| "paired <time>", "last seen <time>" in a machine's status line | „gekoppelt vor 2 Min.“, „zuletzt online vor 3 Std.“ | "Yesterday" reads „gestern“ inside the line |
+| "<n> to fix" (Provider CLIs badge of a machine) | „2 zu beheben“ | |
 | approve / approval | freigeben / Freigabe | |
 | compact (context) | komprimieren | |
 | vault (Docs plugin) | Vault | |

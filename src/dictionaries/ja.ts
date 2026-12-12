@@ -4902,6 +4902,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Archived {n} thread|Archived {n} threads", text: "{n}件のスレッドをアーカイブしました" },
   { en: "Plugin: {name}", text: "プラグイン：{name}" },
   { en: "Uploading {name}", text: "{name} をアップロードしています" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：{name}）。空欄にするとプレフィックスなしになります。" },
+  { en: "{label} · paired {label2}", text: "{label} · ペアリング：{label2}" },
+  { en: "last seen {label}", text: "最終オンライン：{label}" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -4988,4 +4991,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__This bb stays signed in to your bb account. Turn remote access on to reach it again__BB_NODE_B__.", text: "__BB_NODE_A__この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます__BB_NODE_B__。", note: "Settings → bb connect, remote access off, before this bb has an address: the sentence and the period" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__{n}件のスレッドを選択中__BB_NODE_B__", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__未保存の変更を破棄して __BB_FIXED_B__ __BB_NODE_C__を開きますか？", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n}件の修正が必要__BB_NODE_B__", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

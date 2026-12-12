@@ -3,6 +3,32 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.12 (bb 0.52.0)
+
+- Settings → General → Git: the hint under "New branch prefix" ("bb puts
+  this in front of every branch it creates for a worktree, such as
+  bb/fix-login-flow-thr_ab12cd34ef. Leave it empty for no prefix.") is
+  translated in all nine languages (#163). bb builds it from a template
+  literal with the user's prefix in it, so it is a template in
+  `patterns.json`; the branch name stays as bb shows it. A prefix longer
+  than 35 characters makes the branch name exceed the 64 characters of
+  `{name}` and leaves the hint English (#141).
+- Settings → Machines → a machine: the status line under the breadcrumb
+  ("Online · Linux · paired 2m ago", "Offline · last seen 3h ago · macOS ·
+  paired Yesterday") is translated in all nine languages (#168). bb joins
+  it from the labels of other helpers, so templates get a new placeholder,
+  `{label}`: like `{name}`, but each piece of its value between " · " is
+  translated as a label of its own (exact key or template), and a piece
+  nothing translates (the platform, a date) stays as bb wrote it. Entries:
+  "{label} · paired {label2}", "last seen {label}", and where "Yesterday"
+  is lowercase inside a sentence, "{label} · paired Yesterday" and "last
+  seen Yesterday"; "just now" in uk, es, pt-BR, ko and zh-TW.
+- Settings → Machines → a machine → Provider CLIs: the badge "2 to fix" is
+  a row entry with the language's plural forms (#168): «2 требуют
+  исправления», „2 zu beheben“, 2件の修正が必要, 2 项待修复, ….
+  bb renders it as the count and " to fix" in two text nodes.
+- Glossary rows for "paired <time>", "last seen <time>" and "<n> to fix"
+  in every language (ru also gains its missing pairing row).
 ## 0.12.11 (bb 0.52.0)
 
 - Thread details: the "Merge base" row (shown when a checkout is not on the

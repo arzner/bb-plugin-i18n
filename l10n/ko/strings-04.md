@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering diagram... | 다이어그램 렌더링 중… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | PDF 렌더링 중… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | 스레드 안에 사용자 지정 상호 작용을 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | 앱 전체에 떠 있는 인터페이스 콘텐츠를 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Todo | 할 일 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | diff 전환 | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | 포커스된 채팅 창 크기 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle model picker | 모델 선택기 열기/닫기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

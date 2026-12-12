@@ -845,6 +845,7 @@
 | July 21, 2026 | 21 липня 2026 р. | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 28, 2026 | 28 липня 2026 р. | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 9, 2026 | 9 липня 2026 р. | SettingsView (date) | `src/bb-0.51-03.json` |
+| just now | щойно |  | `core.json` |
 | Kanban board | Канбан-дошка | thread-detail (title) | `src/bb-0.51-03.json` |
 | Keep at least one filter selected | Залиш вибраним принаймні один фільтр | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-03.json` |
 | Keep Awake | Не засинати | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-09.json` |
@@ -882,6 +883,7 @@
 | Large files in archived threads | Великі файли в архівованих тредах | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | Очищення великих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Остання активність | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| last seen Yesterday | була в мережі вчора |  | `core.json` |
 | Last update failed | Останнє оновлення не вдалося | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Later version | У наступній версії | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Агента, що відповів останнім, не можна сповістити | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1004,7 +1006,5 @@
 | Loading servers | Завантаження серверів | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 | Loading settings navigation | Завантаження навігації налаштувань | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | Завантаження налаштувань бічної панелі | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
-| Loading sidebar navigation | Завантаження навігації бічної панелі | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
-| Loading skill | Завантаження навички | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

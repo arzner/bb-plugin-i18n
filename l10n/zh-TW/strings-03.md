@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skill | 正在載入技能 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | 正在載入技能 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | 正在載入 skills.sh 技能 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | 正在載入儲存空間 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Rename thread | 重新命名對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Renamed | 已重新命名 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 | Renaming | 正在重新命名 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
-| Rendering diagram... | 正在渲染圖表… | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

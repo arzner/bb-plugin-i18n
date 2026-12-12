@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace not found. | Arbeitsbereich nicht gefunden. |  | `src/bb-0.50-30.json` |
 | Workspace setup failed | Einrichtung des Arbeitsbereichs fehlgeschlagen |  | `src/bb-0.50-04.json` |
 | Workspace setup failed. | Einrichtung des Arbeitsbereichs fehlgeschlagen. |  | `src/bb-0.50-05.json` |
 | Workspace starting | Arbeitsbereich wird gestartet |  | `src/bb-0.50-04.json` |

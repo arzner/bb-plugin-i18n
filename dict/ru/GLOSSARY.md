@@ -15,6 +15,9 @@ across the whole interface.
 | environment | окружение |
 | worktree | рабочее дерево |
 | machine | машина |
+| pairing / pair; "paired <time>" in a machine's status line | сопряжение / сопрячь; «сопряжена 2 мин назад», «сопряжена вчера» (машина, feminine) |
+| "last seen <time>" in a machine's status line | «была в сети 3 ч назад», «была в сети вчера» |
+| "<n> to fix" (Provider CLIs badge of a machine) | «2 требуют исправления» (1 требует) |
 | host | хост |
 | provider | провайдер |
 | model | модель |

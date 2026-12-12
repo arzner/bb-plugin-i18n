@@ -267,6 +267,44 @@ describe("translateValue: templates", () => {
   });
 });
 
+describe("translateValue: label slots", () => {
+  const dictionary = { Online: "В сети", Offline: "Не в сети", Yesterday: "Вчера" };
+  const templates = compilePatterns("ru", [
+    { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+    { en: "last seen {label}", text: "была в сети {label}" },
+    { en: "{n}h ago", text: "{n} ч назад" },
+    { en: "{n}d ago", text: "{n} дн. назад" },
+  ]);
+
+  it("translates each piece by an exact key or a template of its own", () => {
+    expect(translateValue(dictionary, "Online · Linux · paired 2d ago", templates)).toBe(
+      "В сети · Linux · сопряжена 2 дн. назад",
+    );
+    expect(translateValue(dictionary, "Offline · last seen 3h ago · Linux · paired 2d ago", templates)).toBe(
+      "Не в сети · была в сети 3 ч назад · Linux · сопряжена 2 дн. назад",
+    );
+  });
+
+  it("uses the dictionary it is given, the user's entries included", () => {
+    expect(translateValue({ ...dictionary, Online: "Онлайн" }, "Online · Linux · paired 2d ago", templates)).toBe(
+      "Онлайн · Linux · сопряжена 2 дн. назад",
+    );
+  });
+
+  it("leaves context entries to whole labels", () => {
+    const context = (key: string) => (key === "Online" ? "Подключена" : undefined);
+    expect(translateValue(dictionary, "Online · Linux · paired 2d ago", templates, context)).toBe(
+      "В сети · Linux · сопряжена 2 дн. назад",
+    );
+  });
+
+  it("stops at a depth limit", () => {
+    const nested = compilePatterns("ru", [{ en: "wrap {label}", text: "обёртка {label}" }]);
+    expect(translateValue({}, "wrap wrap wrap wrap x", nested)).toBe("обёртка обёртка обёртка обёртка x");
+    expect(translateValue({}, "wrap wrap wrap wrap wrap x", nested)).toBe("обёртка обёртка обёртка обёртка wrap x");
+  });
+});
+
 describe("translateValue: context entries", () => {
   // What the translator hands in for a label whose surroundings match an
   // entry of "New" and of "Settings" (kept English in that place).

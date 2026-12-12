@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering PDF… | Renderizando PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
+| Renders a custom interaction inside a thread. | Muestra una interacción personalizada dentro de un hilo. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | Muestra contenido flotante de la interfaz en toda la app. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders plugin-provided content inside thread messages. | Muestra contenido del plugin dentro de los mensajes del hilo. | ToolsView (detail) | `src/bb-0.51-05.json` |
 | Renders these fenced code blocks inside assistant messages. | Muestra estos bloques de código delimitados dentro de los mensajes del asistente. | ToolsView (detail) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Toggle diff | Mostrar/ocultar diff | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Alternar tamaño del panel de chat enfocado | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Alternar selector de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel | Mostrar/ocultar panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle panel full screen | Alternar pantalla completa del panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

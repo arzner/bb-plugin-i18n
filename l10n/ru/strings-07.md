@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |

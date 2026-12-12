@@ -532,7 +532,8 @@ ${index.join("\n")}
 
 Labels that bb builds with a number or a name (\`dict/${lang}/patterns.json\`).
 \`{n}\`, \`{n2}\`, … stand for a number, \`{name}\`, \`{name2}\`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), \`{label}\`, \`{label2}\`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. ${pluralNote}
 
 | English | Translation |

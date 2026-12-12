@@ -19,6 +19,7 @@
  * An empty translation means "keep English on purpose" and is not emitted.
  *
  * Templates use placeholders: `{n}` for a number, `{name}` for a short name,
+ * `{label}` for bb's own labels joined with " · " (each piece translated),
  * `|` between English alternatives and between plural forms of the
  * translation, e.g. `{"en": "{n} project|{n} projects",
  * "ru": "{n} проект|{n} проекта|{n} проектов"}`. They live in patterns.json
@@ -143,7 +144,7 @@ function readEntries(path, lang) {
 
 /** Same syntax as src/patterns.ts. */
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
-const KNOWN_PLACEHOLDER = /^(?:n|name)\d*$/;
+const KNOWN_PLACEHOLDER = /^(?:n|name|label)\d*$/;
 
 function placeholders(value) {
   return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]);
@@ -159,7 +160,7 @@ function readPatterns(path, lang) {
     }
     for (const name of names) {
       if (!KNOWN_PLACEHOLDER.test(name)) {
-        throw new Error(`${path}: "${en}" uses {${name}}; use {n…} or {name…}`);
+        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…} or {label…}`);
       }
     }
     for (const name of placeholders(text)) {

@@ -102,5 +102,8 @@
   { "en": "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", "ja": "有効にすると、localhost の URL が、BB を開くときに使っているホストまたは IP アドレスに書き換えられます。例：{name} → {name2}" },
   { "en": "Archived {n} thread|Archived {n} threads", "ja": "{n}件のスレッドをアーカイブしました" },
   { "en": "Plugin: {name}", "ja": "プラグイン：{name}" },
-  { "en": "Uploading {name}", "ja": "{name} をアップロードしています" }
+  { "en": "Uploading {name}", "ja": "{name} をアップロードしています" },
+  { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "ja": "bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：{name}）。空欄にするとプレフィックスなしになります。" },
+  { "en": "{label} · paired {label2}", "ja": "{label} · ペアリング：{label2}" },
+  { "en": "last seen {label}", "ja": "最終オンライン：{label}" }
 ]

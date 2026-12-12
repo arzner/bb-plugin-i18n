@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6077 |
+| translated | 6078 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 102 |
+| templates | 106 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -68,17 +68,18 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to pin thread. |
-| [3](strings-03.md) | Failed to pin threads. | Mermaid diagram |
-| [4](strings-04.md) | MesloLGS NF | Projects |
-| [5](strings-05.md) | Projects group tasks under a shared key… | Show short summaries for commands that r… |
-| [6](strings-06.md) | Show shortcut badges after holding Comma… | Use uppercase letters, numbers, and unde… |
-| [7](strings-07.md) | Use your own domain or an address on a s… | 🧠 Extended |
+| [3](strings-03.md) | Failed to pin threads. | Merging pull request |
+| [4](strings-04.md) | Mermaid diagram | Project: Personal |
+| [5](strings-05.md) | Projects | Show setup guide |
+| [6](strings-06.md) | Show short summaries for commands that r… | Use this server's private tailnet addres… |
+| [7](strings-07.md) | Use uppercase letters, numbers, and unde… | 🧠 Extended |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/ru/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
 (one, few, many, other in ru), each led by
 examples of the numbers it is used for.
@@ -187,6 +188,10 @@ examples of the numbers it is used for.
 | Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
 | Uploading `{name}` | Загрузка `{name}` |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например `{name}`. Оставь поле пустым, чтобы обойтись без префикса. |
+| {label} · paired {label2} | {label} · сопряжена {label2} |
+| {label} · paired Yesterday | {label} · сопряжена вчера |
+| last seen {label} | была в сети {label} |
 
 ## Context-dependent translations
 
@@ -251,6 +256,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Новая │ ветка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Выбрано: `{n}` тред │ ∅<br>**2, 3, 4:** Выбрано: `{n}` треда │ ∅<br>**0, 5, 6, 0.5:** Выбрано: `{n}` тредов │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Открыть │ \[…\] │ и отбросить несохранённые изменения? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | **1, 21, 31:** `{n}` │ требует исправления<br>**2, 3, 4:** `{n}` │ требуют исправления<br>**0, 5, 6, 0.5:** `{n}` │ требуют исправления | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

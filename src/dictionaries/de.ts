@@ -5870,6 +5870,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "key from a command": "Schlüssel aus einem Befehl",
   "key from a template": "Schlüssel aus einer Vorlage",
   "key written in models.json": "Schlüssel steht in models.json",
+  "last seen Yesterday": "zuletzt online gestern",
   "links such as": "Links wie",
   "live updates are about 4x smaller.": "Live-Updates sind etwa 4-mal kleiner.",
   "macOS or Linux": "macOS oder Linux",
@@ -6060,6 +6061,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "Nachfrage einreihen (Enter), {name} zum Lenken" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: {name} → {name2}" },
   { en: "Uploading {name}", text: "{name} wird hochgeladen" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb setzt es vor jeden Branch, den es für einen Worktree erstellt, z. B. {name}. Lass das Feld leer, wenn du kein Präfix willst." },
+  { en: "{label} · paired {label2}", text: "{label} · gekoppelt {label2}" },
+  { en: "{label} · paired Yesterday", text: "{label} · gekoppelt gestern" },
+  { en: "last seen {label}", text: "zuletzt online {label}" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -6141,4 +6146,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__Neuer __BB_NODE_B__Branch", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__{n} Thread __BB_NODE_B__ausgewählt|__BB_NODE_A__{n} Threads __BB_NODE_B__ausgewählt", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__Datei __BB_FIXED_B__ __BB_NODE_C__öffnen und deine ungespeicherten Änderungen verwerfen?", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} __BB_NODE_B__zu beheben", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

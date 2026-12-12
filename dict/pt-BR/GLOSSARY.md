@@ -107,6 +107,8 @@ conectar», «Ela se fecha sozinha».
 | preset | predefinição | |
 | remote access | acesso remoto | |
 | pairing / pair | pareamento / parear | as Brazilian Bluetooth settings say |
+| "paired <time>", "last seen <time>" in a machine's status line | «pareada há 2 min», «última conexão há 3 h» | máquina is feminine; "Yesterday" reads «ontem» inside the line |
+| "<n> to fix" (Provider CLIs badge of a machine) | «2 para corrigir» | |
 | approve / approval | aprovar / aprovação | |
 | compact (context) | compactar | |
 | sandbox | sandbox | o sandbox |

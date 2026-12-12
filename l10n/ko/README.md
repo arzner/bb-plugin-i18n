@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4336 |
+| translated | 4337 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 104 |
+| templates | 107 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -67,16 +67,17 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading skill |
-| [3](strings-03.md) | Loading skills | Rendering diagram... |
-| [4](strings-04.md) | Rendering PDF… | Toggle model picker |
-| [5](strings-05.md) | Toggle panel | → rendering first cut |
+| [2](strings-02.md) | Cycle model forward | Loading sidebar navigation |
+| [3](strings-03.md) | Loading skill | Renaming |
+| [4](strings-04.md) | Rendering diagram... | Toggle focused chat pane size |
+| [5](strings-05.md) | Toggle model picker | → rendering first cut |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/ko/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. ko has no plural forms: a translation is a single line.
 
 | English | Translation |
@@ -185,6 +186,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Queue follow-up (Enter), `{name}` to steer | 후속 메시지 대기열에 추가(Enter), 끼어들기는 `{name}` |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: `{name}` → `{name2}` |
 | Uploading `{name}` | `{name}` 업로드하는 중 |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: `{name}`). 비워 두면 접두사를 붙이지 않습니다. |
+| {label} · paired {label2} | {label} · {label2} 페어링 |
+| last seen {label} | 마지막 접속: {label} |
 
 ## Context-dependent translations
 
@@ -248,6 +252,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | 새 │ 브랜치 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 스레드 `{n}`개 │ 선택됨 | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 저장하지 않은 변경 사항을 버리고 │ \[…\] │ 파일을 여시겠습니까? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}`개 │ 수정 필요 | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

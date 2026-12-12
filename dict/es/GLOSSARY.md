@@ -87,6 +87,8 @@ end. The dictionary awaits a review by a native speaker.
 | preset | preajuste | |
 | remote access | acceso remoto | |
 | pairing / pair | vinculación / vincular | |
+| "paired <time>", "last seen <time>" in a machine's status line | «vinculada hace 2 min», «última conexión hace 3 h» | máquina is feminine; "Yesterday" reads «ayer» inside the line |
+| "<n> to fix" (Provider CLIs badge of a machine) | «2 por corregir» | |
 | approve / approval | aprobar / aprobación | |
 | compact (context) | compactar | |
 | sandbox | sandbox | el sandbox |

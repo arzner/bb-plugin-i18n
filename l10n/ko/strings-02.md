@@ -845,6 +845,7 @@
 | July 21, 2026 | 2026년 7월 21일 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 28, 2026 | 2026년 7월 28일 | SettingsView (date) | `src/bb-0.51-03.json` |
 | July 9, 2026 | 2026년 7월 9일 | SettingsView (date) | `src/bb-0.51-03.json` |
+| just now | 방금 |  | `core.json` |
 | Kanban board | 칸반 보드 | thread-detail (title) | `src/bb-0.51-03.json` |
 | Keep at least one filter selected | 필터를 하나 이상 선택해 두세요 | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-03.json` |
 | Keep Awake | 절전 방지 | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Loading settings navigation | 설정 탐색 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | 사이드바 사용자 지정 불러오는 중 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | 사이드바 탐색 불러오는 중 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
-| Loading skill | 스킬 불러오는 중 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

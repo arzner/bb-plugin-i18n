@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle model picker | 모델 선택기 열기/닫기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | 패널 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | 패널 전체 화면 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | 대기 중인 메시지 전환 | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |

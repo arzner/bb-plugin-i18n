@@ -82,6 +82,8 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | preset | プリセット | |
 | remote access | リモートアクセス | |
 | pairing / pair | ペアリング | |
+| "paired <time>", "last seen <time>" in a machine's status line | 「ペアリング：2分前」、「最終オンライン：3時間前」 | a label and a colon, so the time reads the same in every form (たった今, 昨日) |
+| "<n> to fix" (Provider CLIs badge of a machine) | 「2件の修正が必要」 | |
 | approve / approval | 承認 | |
 | compact (context) | 圧縮 | |
 | sandbox | サンドボックス | |

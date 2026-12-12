@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Показати/приховати панель | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | Панель на весь екран | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | Показати/приховати повідомлення в черзі | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |

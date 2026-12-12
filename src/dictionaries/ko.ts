@@ -4309,6 +4309,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing. Try again.": "getbb.app이 새 페어링을 거부했습니다. 다시 시도하세요.",
   "grok usage printed an unexpected answer.": "grok usage가 예상하지 못한 결과를 출력했습니다.",
   "inline-vis code blocks": "inline-vis 코드 블록",
+  "just now": "방금",
   "macOS or Linux": "macOS 또는 Linux",
   "needs attention": "확인 필요",
   "needs setup": "설정 필요",
@@ -4456,6 +4457,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Queue follow-up (Enter), {name} to steer", text: "후속 메시지 대기열에 추가(Enter), 끼어들기는 {name}" },
   { en: "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {name} → {name2}", text: "켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: {name} → {name2}" },
   { en: "Uploading {name}", text: "{name} 업로드하는 중" },
+  { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: {name}). 비워 두면 접두사를 붙이지 않습니다." },
+  { en: "{label} · paired {label2}", text: "{label} · {label2} 페어링" },
+  { en: "last seen {label}", text: "마지막 접속: {label}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4542,4 +4546,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__New__BB_NODE_B__branch", text: "__BB_NODE_A__새 __BB_NODE_B__브랜치", note: "branch picker (project checkout), the item under \"Start from:\": bb renders \"New\" and a muted \"branch\" as two spans" },
   { en: "__BB_NODE_A__{n} thread__BB_NODE_B__selected|__BB_NODE_A__{n} threads__BB_NODE_B__selected", text: "__BB_NODE_A__스레드 {n}개 __BB_NODE_B__선택됨", note: "bulk thread menu (several sidebar threads selected, right-click): bb renders the count and \" selected\" as two text nodes of one header" },
   { en: "__BB_NODE_A__Open__BB_FIXED_B____BB_NODE_C__and discard your unsaved changes?", text: "__BB_NODE_A__저장하지 않은 변경 사항을 버리고 __BB_FIXED_B__ __BB_NODE_C__파일을 여시겠습니까?", note: "Monaco editor: another file opened over unsaved edits; the file name stays as it is" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n}개 __BB_NODE_B__수정 필요", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
 ];

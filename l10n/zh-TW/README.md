@@ -50,14 +50,14 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4336 |
+| translated | 4337 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 104 |
+| templates | 107 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 39 |
+| sentences translated as one unit | 40 |
 | window titles | 37 |
 
 ## Strings
@@ -67,16 +67,17 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading skill |
-| [3](strings-03.md) | Loading skills | Rendering diagram... |
-| [4](strings-04.md) | Rendering PDF… | Toggle model picker |
-| [5](strings-05.md) | Toggle panel | → rendering first cut |
+| [2](strings-02.md) | Cycle model forward | Loading sidebar navigation |
+| [3](strings-03.md) | Loading skill | Renaming |
+| [4](strings-04.md) | Rendering diagram... | Toggle focused chat pane size |
+| [5](strings-05.md) | Toggle model picker | → rendering first cut |
 
 ## Templates
 
 Labels that bb builds with a number or a name (`dict/zh-TW/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
-(a project, a machine, a plugin). Lines of the English column are spellings
+(a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
+labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
 of the same label. zh-TW has no plural forms: a translation is a single line.
 
 | English | Translation |
@@ -185,6 +186,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Queue follow-up (Enter), `{name}` to steer | 追問排入佇列（Enter），`{name}` 引導 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：`{name}` → `{name2}` |
 | Uploading `{name}` | 正在上傳 `{name}` |
+| bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 會把它加在為工作樹建立的每個分支名稱前面，例如 `{name}`。留空則不加前綴。 |
+| {label} · paired {label2} | {label} · {label2}配對 |
+| last seen {label} | 上次上線：{label} |
 
 ## Context-dependent translations
 
@@ -248,6 +252,7 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | 新 │ 分支 | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | 已選取 `{n}` 個對話 │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | 開啟 │ \[…\] │ 並捨棄未儲存的變更？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
+| `{n}` │ to fix | `{n}` 項待修正 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 
 ## Window titles
 

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rendering diagram... | 正在渲染圖表… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | 正在渲染 PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | 在對話中呈現自訂互動。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | 呈現應用程式層級的浮動介面內容。 | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Todo | 待辦 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | 切換差異檢視 | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | 切換目前聊天窗格大小 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle model picker | 切換模型選擇器 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

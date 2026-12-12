@@ -118,10 +118,54 @@ describe("templates with names", () => {
   });
 });
 
+describe("templates with labels", () => {
+  const LABELS = compilePatterns("ru", [
+    { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+    { en: "{label} · paired Yesterday", text: "{label} · сопряжена вчера" },
+  ]);
+  const pieces: Record<string, string> = { Online: "В сети", Offline: "Не в сети", "2m ago": "2 мин назад" };
+  const translateLabel = (piece: string) => pieces[piece] ?? null;
+
+  it("translate every piece of a label value through the caller", () => {
+    expect(LABELS.match("Online · Linux · paired 2m ago", translateLabel)).toEqual({
+      template: "{label} · paired {label2}",
+      text: "В сети · Linux · сопряжена 2 мин назад",
+    });
+  });
+
+  it("keep a piece the caller does not translate, and the separator", () => {
+    expect(LABELS.match("Paused · Waiting for the host · macOS · paired Dec 3", translateLabel)?.text).toBe(
+      "Paused · Waiting for the host · macOS · сопряжена Dec 3",
+    );
+  });
+
+  it("keep label values as written without a caller", () => {
+    expect(LABELS.translate("Online · Linux · paired 2m ago")).toBe("Online · Linux · сопряжена 2m ago");
+  });
+
+  it("let a longer literal win over a label", () => {
+    expect(LABELS.match("Offline · Windows · paired Yesterday", translateLabel)?.text).toBe(
+      "Не в сети · Windows · сопряжена вчера",
+    );
+  });
+
+  it("take no more than a name does", () => {
+    expect(LABELS.translate(`${"x".repeat(65)} · paired 2m ago`)).toBeNull();
+    expect(LABELS.translate(" · paired 2m ago")).toBeNull();
+  });
+});
+
 describe("compiling templates", () => {
   it("rejects an unknown placeholder", () => {
     expect(() => compilePatterns("ru", [{ en: "{count} files", text: "{count} файлов" }])).toThrow(
       /unknown placeholder/,
+    );
+  });
+
+  it("accepts {label} slots and rejects a translation that uses one English lacks", () => {
+    expect(compilePatterns("de", [{ en: "last seen {label}", text: "zuletzt online {label}" }]).size).toBe(1);
+    expect(() => compilePatterns("de", [{ en: "last seen {label}", text: "{label2} zuletzt" }])).toThrow(
+      /English lacks/,
     );
   });
 

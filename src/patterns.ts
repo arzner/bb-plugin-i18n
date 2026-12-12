@@ -10,7 +10,13 @@
  * - `{n}`, `{n2}`, … capture a number (digits, optionally with a decimal part
  *   or thousands separators), never words.
  * - `{name}`, `{name2}`, … capture a short name: 1 to 64 characters on one
- *   line that start and end with a non-space.
+ *   line that start and end with a non-space. It passes through as written.
+ * - `{label}`, `{label2}`, … capture like `{name}`, but the value is bb's own
+ *   text: a label from another helper ("Online", "2m ago"), or several that
+ *   bb joined with " · " ("Offline · last seen 3h ago · Linux"). Each piece
+ *   between the separators is translated like a label of its own (exact
+ *   key, then templates) by the caller of `match` (translate.ts); a piece
+ *   nothing translates stays as written, and so does the separator.
  * - `|` in `en` lists alternative English spellings (singular and plural);
  *   each is matched on its own.
  * - `|` in the translation lists plural forms in the CLDR order of the
@@ -37,16 +43,29 @@ export interface PatternMatch {
   readonly text: string;
 }
 
+/**
+ * Translates one piece of a `{label}` value: the translation, or `null` to
+ * keep the piece as written.
+ */
+export type LabelTranslator = (piece: string) => string | null;
+
 export interface PatternMatcher {
   /** How many compiled English alternatives there are. */
   readonly size: number;
-  /** The translation of a normalized key, or `null` if no template matches. */
+  /**
+   * The translation of a normalized key, or `null` if no template matches.
+   * `{label}` values stay as written.
+   */
   translate(key: string): string | null;
-  /** Like `translate`, and names the template that matched. */
-  match(key: string): PatternMatch | null;
+  /**
+   * Like `translate`, and names the template that matched. `translateLabel`
+   * translates the pieces of `{label}` values; without it they stay as
+   * written.
+   */
+  match(key: string, translateLabel?: LabelTranslator): PatternMatch | null;
 }
 
-type SlotKind = "number" | "name";
+type SlotKind = "number" | "name" | "label";
 
 interface CompiledPattern {
   /** The entry's English, all alternatives. */
@@ -60,11 +79,16 @@ interface CompiledPattern {
   readonly forms: readonly string[];
   /** Slot whose value picks the plural form, or `null` without numbers. */
   readonly pluralSlot: string | null;
+  /** The `{label…}` slots, whose values are translated piece by piece. */
+  readonly labelSlots: readonly string[];
 }
 
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
+const LABEL_SLOT = /^label\d*$/;
+/** How bb joins the labels of one line ("Online · Linux · paired 2m ago"). */
+export const LABEL_SEPARATOR = " · ";
 
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
 /** A `{name}` of labels in the page: 1 to 64 characters. */
@@ -102,6 +126,7 @@ const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = [
 function slotKind(name: string): SlotKind | null {
   if (NUMBER_SLOT.test(name)) return "number";
   if (NAME_SLOT.test(name)) return "name";
+  if (LABEL_SLOT.test(name)) return "label";
   return null;
 }
 
@@ -142,7 +167,7 @@ function compileAlternative(
     const name = match[1]!;
     const kind = slotKind(name);
     if (kind === null) {
-      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…} or {name…}`);
+      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…} or {label…}`);
     }
     if (slots.includes(name)) {
       throw new Error(`"${en}": placeholder {${name}} appears twice`);
@@ -186,6 +211,7 @@ function compileAlternative(
     literalLength,
     forms,
     pluralSlot,
+    labelSlots: slots.filter((name) => slotKind(name) === "label"),
   };
 }
 
@@ -240,13 +266,23 @@ export function compilePatterns(
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
-  const match = (key: string): PatternMatch | null => {
+  const match = (key: string, translateLabel?: LabelTranslator): PatternMatch | null => {
     for (const pattern of compiled) {
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       const found = pattern.regex.exec(key);
       if (found === null) continue;
       const values = new Map<string, string>();
       pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
+      for (const name of pattern.labelSlots) {
+        const value = values.get(name)!;
+        values.set(
+          name,
+          value
+            .split(LABEL_SEPARATOR)
+            .map((piece) => (piece.length > 0 ? (translateLabel?.(piece) ?? piece) : piece))
+            .join(LABEL_SEPARATOR),
+        );
+      }
       const text = pick(pattern, values).replace(
         PLACEHOLDER,
         (whole, name: string) => values.get(name) ?? whole,

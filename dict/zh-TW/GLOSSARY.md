@@ -93,6 +93,8 @@ a few Taiwanese words read better there than Simplified characters or English.
 | remote access | 遠端存取 | 訪問 is mainland for "access" |
 | local (this machine) | 本機 | 本地 is mainland |
 | pairing / pair | 配對 | |
+| "paired <time>", "last seen <time>" in a machine's status line | 「2 分鐘前配對」、「上次上線：3 小時前」 | |
+| "<n> to fix" (Provider CLIs badge of a machine) | 「2 項待修正」 | |
 | approve / approval | 核准 | |
 | compact (context) | 壓縮 | |
 | sandbox | 沙箱 | |

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Renaming | Перейменовує | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
+| Rendering diagram... | Малювання діаграми... | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | Малювання PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | Відображає власну взаємодію в треді. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Renders app-wide floating interface content. | Відображає плаваючий інтерфейс поверх усього застосунку. | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | Завдання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
-| Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

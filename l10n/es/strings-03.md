@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skill | Cargando habilidad | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
+| Loading skills | Cargando habilidades | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | Cargando habilidades de skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading storage | Cargando almacenamiento | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Loading subagent activity... | Cargando actividad del subagente... | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -1005,7 +1007,5 @@
 | Renamed | Renombrado | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 | Renaming | Renombrando | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | Dibujando diagrama... | thread-detail (text) | `src/bb-0.51-05.json` |
-| Rendering PDF… | Renderizando PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
-| Renders a custom interaction inside a thread. | Muestra una interacción personalizada dentro de un hilo. | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
