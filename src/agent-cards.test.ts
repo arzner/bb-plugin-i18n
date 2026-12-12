@@ -494,7 +494,7 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
   });
 
   describe("the approval card's detail lines (#170)", () => {
-    // Longer than any template's name (64 characters, 240 since #141).
+    // Longer than any template's name (240 characters, #141).
     const longPath = `/home/someone/projects/${"very-long-folder-name/".repeat(11)}outside/approval.txt`;
     const lines = [
       "Item: dada84c79e-i19",
