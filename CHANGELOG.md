@@ -12,21 +12,28 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Cancel", "Red"). A translation of ours that bb moves there gets its
   English back. The card's own labels ("Question", "Optional", "Other…",
   "Type your own answer…", "Cancel", "Submit answer") are translated as
-  before, and so is "Question {n}", the tab label bb writes when the agent
-  gave none, once a language has a template for it (#180).
+  before, and so is "Question {n}", the tab label bb writes on the n-th tab
+  when the agent gave none, once a language has a template for it (#180).
 - The approval card keeps the provider's reason (#170): its title, text
-  and hint, is translated only when it is one of bb's own titles ("Do you
-  want to run this command?", "Do you want to make these changes?", "Do you
-  want to grant this permission?", or a running tool's label such as
-  "Running command" for an ACP agent's tool call). A reason that reads like
-  a label or a template ("Action: verify access") stays as written. The
-  detail lines are translated by their label only, the value copied as bb
-  wrote it, at any length and with its spaces: "Action: Read /tmp/Team
-  section actions" no longer reads as the actions of a section. Grant lines
-  ("Session grant: Network access") are translated as before.
-- Live check: the words of the live check's own agents (their questions,
-  options and approval reasons) are not counted on their threads' screens
-  or in the approval dialog, like the dialog pass did since #137.
+  and hint, is translated only when it is bb's own title of that kind of
+  card ("Do you want to run this command?" over a command, "Do you want to
+  make these changes?" or "Do you want to grant this permission?" over
+  detail lines, or a running tool's label such as "Running command" for an
+  ACP agent's tool call). A reason that reads like a label, a template
+  ("Action: verify access") or bb's title of another kind of card stays as
+  written. The detail lines are translated by their label only, the value
+  copied as bb wrote it, at any length and with its spaces: "Action: Read
+  /tmp/Team section actions" no longer reads as the actions of a section.
+  An exact entry for a whole line comes first (your own entry that keeps a
+  line English holds). Grant lines ("Session grant: Network access") are
+  translated as before.
+- A hint the plugin gave back its English, because bb moved it into a name
+  or an agent's words, is translated again when bb moves it out.
+- Live check: the words of the live check's own agents (their questions
+  and approval reasons) are not counted where bb repeats them on their
+  threads' screens (the timeline's rows, the approval card's title) or in
+  the approval dialog; a detail line with a value of any length counts as
+  translated.
 
 ## 0.12.15 (bb 0.52.0)
 

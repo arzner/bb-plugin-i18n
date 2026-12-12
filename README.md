@@ -312,7 +312,7 @@ language:
 
 | Card (bb 0.52) | Stays as written | Translated | DOM anchor |
 |---|---|---|---|
-| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes when the agent gave none | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
+| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
 | the approval card's title | the reason the provider gives ("Path is outside allowed working directories", a hook's own words), text and `title`, even one that reads like a label or a template of bb's ("Action: verify access") | bb's titles when there is no reason: "Do you want to run this command?", "Do you want to make these changes?", "Do you want to grant this permission?", and for an ACP agent's tool call the tool's label bb shows while it runs ("Running command"); the hint "Click to collapse" of an unfolded title | `section[data-testid="approval-banner"] h3` and its button; a tool call's card holds `[data-testid="tool-use-ask"]` |
 | the approval card's detail lines | the value after the label: an item id, a folder, a command, an action, a tool, exactly as bb wrote it, at any length and with its spaces | the label: "Item:", "Write root:", "Action:", "Command:", "Tool:"; a grant as a whole ("Session grant: Network access", "Permission: Read 2 paths") | `section[data-testid="approval-banner"] li` |
 
@@ -320,16 +320,20 @@ The question, its options and its tabs are user content like
 [names you gave](#names-you-gave): never translated, a label of ours that bb
 moves there gets its English back, and the [live check](docs/RELEASE.md)
 does not count them. Neither does it count the words of its own agents'
-questions and reasons elsewhere on their threads' screens, whatever their
-markup: they are not bb's strings, and an agent asked in Russian answers in
-Russian.
+questions and reasons where bb repeats them on their threads' screens (the
+timeline's rows, the approval card's title): they are not bb's strings, and
+an agent asked in Russian answers in Russian.
 
-The approval card's title is told apart by its text: only bb's own titles,
-exactly as bb 0.52 writes them (`APPROVAL_TITLES` in `src/translate.ts`, the
-running tools' labels as `BB_TOOL_LABELS` from the snapshot of bb's strings),
-are translated; anything else there is the provider's and gets its English
-back if a translation of ours lands there. A reason that equals one of bb's
-titles reads as that title.
+The approval card's title is told apart by its text and the card's body:
+only bb's own title of that kind of card, exactly as bb 0.52 writes it, is
+translated (`src/translate.ts`, `src/approval-card.ts`): "Do you want to run
+this command?" over a command's preview, "Do you want to make these
+changes?" or "Do you want to grant this permission?" over detail lines, any
+of the three on a card without a body, and a running tool's label
+(`BB_TOOL_LABELS`, from the snapshot of bb's strings) over a tool call's
+ask. Anything else there is the provider's and gets its English back if a
+translation of ours lands there. A reason that equals bb's title of the
+same kind of card reads as that title.
 
 A detail line is translated by its label only (`src/approval-card.ts`): the
 translation of `<label>: {name}` with the value copied from the line as bb
@@ -337,7 +341,10 @@ wrote it, past the length of a template's name, so no other template ever
 reads it: "Action: Read /tmp/Team section actions" is an action, not the
 actions of a section "Action: Read /tmp/Team". A grant line is translated
 by its exact entry or a template of its own label, and a line of no known
-label (a command's folder) stays as it is.
+label (a command's folder) stays as it is. An exact entry for a whole line
+of a known label comes first, so [your own entry](#your-own-translations)
+that keeps a line English holds there too. A line that bb moves out of the
+card is translated like any label again.
 
 ### Third-party plugin names
 

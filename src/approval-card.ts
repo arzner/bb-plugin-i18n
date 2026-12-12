@@ -6,11 +6,13 @@
  *
  * - The card's title is the reason the agent's provider gives for the
  *   approval (Claude Code's "Path is outside allowed working directories",
- *   the words of a user's hook), or bb's own title when there is none:
- *   `APPROVAL_TITLES` for a command, file changes and a permission, the
- *   tool's label ("Running command") for an ACP agent's tool call. Only
- *   bb's titles are translated; a reason stays as the provider wrote it,
- *   even one that reads like a label or a template of bb's.
+ *   the words of a user's hook), or bb's own title when there is none,
+ *   one per kind of card (`ApprovalKind`): `COMMAND_TITLE` for a command,
+ *   `FILE_CHANGE_TITLE` and `PERMISSION_TITLE` for file changes and a
+ *   permission, the tool's label ("Running command") for an ACP agent's
+ *   tool call. Only bb's title of the card's own kind is translated; a
+ *   reason stays as the provider wrote it, even one that reads like a
+ *   label, a template or bb's title of another kind of card.
  * - Its detail lines are one text node each, a label of bb's and a value
  *   (`Item: ${itemId}`, `Action: ${action}`, `Write root: ${writeScope}`).
  *   A value that is data (`DATA_LINE_LABELS`: an id, a command, an action,
@@ -19,12 +21,20 @@
  *   (`GRANT_LINE_LABELS`: "Network access", "Read 2 paths") is translated
  *   with the line by the line's own entries. No other template reaches a
  *   detail line: "Action: Read /tmp/Team section actions" is an action, not
- *   the actions of a section.
+ *   the actions of a section. An exact entry for the whole line comes
+ *   first, so a user's entry that keeps a line English holds.
  */
 
 import { BB_TOOL_LABELS } from "./dictionaries/bb-strings.js";
 import type { PatternEntry } from "./patterns.js";
-import { APPROVAL_TITLES, resolveValue, type TemplateMatcher } from "./translate.js";
+import {
+  APPROVAL_TITLES,
+  COMMAND_TITLE,
+  FILE_CHANGE_TITLE,
+  PERMISSION_TITLE,
+  resolveValue,
+  type TemplateMatcher,
+} from "./translate.js";
 
 /**
  * The labels of the detail lines whose value is data, as bb 0.52 builds
@@ -70,49 +80,88 @@ export function compileApprovalLabels(entries: readonly PatternEntry[]): Approva
   return { data };
 }
 
+/** What becomes of a detail line of the approval card. */
+export interface ApprovalLine {
+  /** The line to show, or `null` to leave it as it is. */
+  readonly output: string | null;
+  /**
+   * Whether an entry decided: `false` when nothing knows the line (a
+   * missing string), `true` also for an entry that keeps it English.
+   */
+  readonly known: boolean;
+}
+
+const UNKNOWN: ApprovalLine = { output: null, known: false };
+
 /**
- * The translation of a detail line of the approval card as bb wrote it
- * (`raw`, its text node's data), or `null` to leave it as it is. A data
- * line gets its label's translation with the value copied from `raw`,
- * exactly as written; a grant line is translated as a whole by an exact
- * entry or by a template of its own label, the way it was before; any
- * other line is not translated.
+ * What becomes of a detail line of the approval card as bb wrote it
+ * (`raw`, its text node's data). A line of a known label is looked up as a
+ * whole first: an exact entry decides (a user's entry that keeps it
+ * English included). Then a data line
+ * gets its label's translation with the value copied from `raw`, exactly
+ * as written; a grant line is translated as a whole by a template of its
+ * own label, the way it was before; any other line is not translated.
  */
 export function translateApprovalLine(
   dictionary: Readonly<Record<string, string>>,
   raw: string,
   templates: TemplateMatcher | null,
   labels: ApprovalLabels | null,
-): string | null {
+): ApprovalLine {
   const start = raw.length - raw.trimStart().length;
+  const labelled = [...DATA_LINE_LABELS, ...GRANT_LINE_LABELS].some((label) => raw.startsWith(`${label}${SEPARATOR}`, start));
+  // A line of no known label is a value (a command's folder): as written.
+  if (!labelled) return UNKNOWN;
+  const exact = resolveValue(dictionary, raw, null, null);
+  if (exact.via === "exact" || exact.via === "punctuation") return { output: exact.output, known: true };
   for (const label of DATA_LINE_LABELS) {
     const prefix = `${label}${SEPARATOR}`;
     if (!raw.startsWith(prefix, start)) continue;
     const value = raw.slice(start + prefix.length);
     const translation = labels?.data.get(label);
-    if (translation === undefined || value.trim().length === 0) return null;
-    return raw.slice(0, start) + translation.replace(VALUE, () => value);
+    if (translation === undefined || value.trim().length === 0) return UNKNOWN;
+    return { output: raw.slice(0, start) + translation.replace(VALUE, () => value), known: true };
   }
   for (const label of GRANT_LINE_LABELS) {
     if (!raw.startsWith(`${label}${SEPARATOR}`, start)) continue;
-    const resolution = resolveValue(dictionary, raw, templates, null);
-    if (resolution.via === "exact" || resolution.via === "punctuation") return resolution.output;
+    const resolution = resolveValue(NO_ENTRIES, raw, templates, null);
     if (resolution.via === "template" && resolution.template?.startsWith(`${label}${SEPARATOR}`) === true) {
-      return resolution.output;
+      return { output: resolution.output, known: true };
     }
-    return null;
+    return UNKNOWN;
   }
-  return null;
+  return UNKNOWN;
 }
+
+/** No dictionary: the templates alone. */
+const NO_ENTRIES: Readonly<Record<string, string>> = Object.freeze({});
 
 const toolLabels = new Set(BB_TOOL_LABELS);
 
 /**
- * Whether `title`, exactly as bb wrote it, is one of bb's own titles of the
- * approval card: `APPROVAL_TITLES`, or for a tool call (`tool`) one of the
- * labels bb's providers give a running tool. Anything else there is the
+ * The kind of an approval card, read from its body (bb 0.52): a tool
+ * call's ask, a command's preview, a list of detail lines (file changes or
+ * a permission), or no body at all (any of the three, with nothing to
+ * show).
+ */
+export type ApprovalKind = "tool" | "command" | "lines" | "empty";
+
+/**
+ * Whether `title`, exactly as bb wrote it, is bb's own title of an
+ * approval card of `kind`: for a tool call one of the labels bb's
+ * providers give a running tool, else `COMMAND_TITLE`, `FILE_CHANGE_TITLE`
+ * or `PERMISSION_TITLE` as the kind allows. Anything else there is the
  * reason the provider gave.
  */
-export function isBbApprovalTitle(title: string, tool: boolean): boolean {
-  return tool ? toolLabels.has(title) : APPROVAL_TITLES.includes(title);
+export function isBbApprovalTitle(title: string, kind: ApprovalKind): boolean {
+  switch (kind) {
+    case "tool":
+      return toolLabels.has(title);
+    case "command":
+      return title === COMMAND_TITLE;
+    case "lines":
+      return title === FILE_CHANGE_TITLE || title === PERMISSION_TITLE;
+    case "empty":
+      return APPROVAL_TITLES.includes(title);
+  }
 }

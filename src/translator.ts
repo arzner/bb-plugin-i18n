@@ -10,7 +10,7 @@
  * to English without reloading the window.
  */
 
-import { isBbApprovalTitle, translateApprovalLine, type ApprovalLabels } from "./approval-card.js";
+import { isBbApprovalTitle, translateApprovalLine, type ApprovalKind, type ApprovalLabels } from "./approval-card.js";
 import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
@@ -38,6 +38,7 @@ import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
   AGENT_TITLE_SELECTOR,
   APPROVAL_CARD_SELECTOR,
+  APPROVAL_COMMAND_SELECTOR,
   APPROVAL_DETAIL_SELECTOR,
   APPROVAL_TITLE_SELECTOR,
   APPROVAL_TOOL_SELECTOR,
@@ -51,7 +52,6 @@ import {
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
-  QUESTION_TAB_FALLBACK,
   QUESTION_TAB_LABEL_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
@@ -60,6 +60,7 @@ import {
   UNCOLLECTED_SELECTOR,
   USER_CONTENT_SELECTOR,
   normalizeKey,
+  questionTabFallback,
   resolveValue,
   translateValue,
   type ContextLookup,
@@ -333,6 +334,13 @@ export function keptAsWritten(element: Element | null): boolean {
   return element !== null && (element.closest(USER_CONTENT_SELECTOR) !== null || translationOff(element));
 }
 
+/** The kind of the approval card `card`, read from its body (approval-card.ts). */
+function approvalKind(card: Element): ApprovalKind {
+  if (card.querySelector(APPROVAL_TOOL_SELECTOR) !== null) return "tool";
+  if (card.querySelector(APPROVAL_COMMAND_SELECTOR) !== null) return "command";
+  return card.querySelector("li") !== null ? "lines" : "empty";
+}
+
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
@@ -362,6 +370,11 @@ export class Translator {
   private readonly writtenText = new WeakMap<Text, string>();
   private readonly originalText = new WeakMap<Text, string>();
   private readonly touchedText = new Set<Text>();
+  /**
+   * The texts we wrote as a detail line of the approval card, by their
+   * label only: out of the card, such a line is looked at again.
+   */
+  private readonly approvalWritten = new WeakSet<Text>();
   /** The row each piece of a translated row belongs to; replaced on revert. */
   private rowOf = new WeakMap<Text, RowState>();
   /** The rows found in an element; replaced on revert. */
@@ -709,14 +722,20 @@ export class Translator {
     // its value copied as bb wrote it, also when a template translated the
     // line before it came into the card.
     if (this.approvalLine(node.parentElement)) {
-      const next =
-        translateApprovalLine(this.dictionary, english, this.templates, this.approvalLabels) ??
-        (ours ? english : null);
-      if (next === null) this.recordMissing(english, node.parentElement, false);
-      else this.writeTranslation(node, english, next);
+      const line = translateApprovalLine(this.dictionary, english, this.templates, this.approvalLabels);
+      const next = line.output ?? (ours ? english : null);
+      if (next === null) {
+        if (!line.known) this.recordMissing(english, node.parentElement, false);
+        return;
+      }
+      this.writeTranslation(node, english, next);
+      if (this.writtenText.get(node) === node.data) this.approvalWritten.add(node);
       return;
     }
-    if (ours && !this.dependsOnPlace(english)) return;
+    // A detail line we translated in the approval card that bb moved out
+    // of it is translated where it is now.
+    const leftCard = this.approvalWritten.delete(node);
+    if (ours && !leftCard && !this.dependsOnPlace(english)) return;
     // A node the plugin tracks was found outside a protected area above.
     if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
     if (this.translateRow(node, english)) return;
@@ -813,6 +832,13 @@ export class Translator {
           this.showsPlugin(resolution.key, element, element))
           ? null
           : resolution.output;
+      // A hint of ours that is kept as bb wrote it goes back and is bb's
+      // again: moved where it is a label, it is translated anew.
+      if (named && ours) {
+        this.forgetAttribute(element, attribute);
+        if (english !== value) this.writeAttribute(element, attribute, english);
+        continue;
+      }
       const next = output ?? (ours ? english : null);
       if (next === null) {
         if (resolution.via === undefined && !named) this.recordMissing(english, element, true);
@@ -987,7 +1013,8 @@ export class Translator {
    * words: the name of a machine's group that bb gives a machine it no
    * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), or the
    * label of a question's tab that bb gives a question without a short
-   * label ("Question 2", `QUESTION_TAB_FALLBACK`). Read in English, exactly
+   * label in its tab ("Question 2" on the second, `questionTabFallback`).
+   * Read in English, exactly
    * as written: the translation of ours there must not hide it, and a
    * machine named "Unknown  machine" is a name.
    */
@@ -995,7 +1022,12 @@ export class Translator {
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    return element.matches(QUESTION_TAB_LABEL_SELECTOR) && QUESTION_TAB_FALLBACK.test(this.englishTextOf(element, true));
+    if (!element.matches(QUESTION_TAB_LABEL_SELECTOR)) return false;
+    const tab = element.closest("button");
+    const tabs = element.closest("[data-question-tabs]");
+    if (tab === null || tabs === null) return false;
+    const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
+    return position > 0 && this.englishTextOf(element, true) === questionTabFallback(position);
   }
 
   /**
@@ -1007,7 +1039,7 @@ export class Translator {
   private providerTitle(element: Element, english: string): boolean {
     if (!element.matches(APPROVAL_TITLE_SELECTOR)) return false;
     const card = element.closest(APPROVAL_CARD_SELECTOR);
-    return card !== null && !isBbApprovalTitle(english, card.querySelector(APPROVAL_TOOL_SELECTOR) !== null);
+    return card !== null && !isBbApprovalTitle(english, approvalKind(card));
   }
 
   /**

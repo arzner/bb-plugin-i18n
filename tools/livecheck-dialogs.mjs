@@ -111,9 +111,11 @@ export function resolveCommand(interaction, threadId) {
  * provider gives for an approval (the approval card's title, #170).
  * Whitespace squeezed. The agent writes them in whatever language it likes,
  * so they are no label of bb's: `markAgentText` keeps them out of the
- * counts, on the screens and in the dialogs. The cards' own labels
- * ("Question", "Other…", "Submit answer", bb's own titles of an approval)
- * are bb's and stay counted.
+ * counts where bb repeats them (`AGENT_TEXT_PLACES`), on the screens and
+ * in the dialogs. In the question card itself the plugin keeps them as
+ * written, and the counts skip them by selector (`USER_CONTENT_SELECTOR`).
+ * The cards' own labels ("Question", "Other…", "Submit answer", bb's own
+ * titles of an approval) are bb's and stay counted.
  */
 export function agentTexts(interactions) {
   const texts = new Set();
@@ -227,23 +229,35 @@ export function markEditorPrompt(buttons) {
 }
 
 /**
+ * Where bb shows what an agent or its provider wrote outside the places
+ * the plugin keeps as written (bb 0.52): the timeline's rows ("Waiting for
+ * answer" and the question, "Answered" and the answer) and the approval
+ * card's title (the provider's reason). Only there are its words looked
+ * for, so a label of bb's elsewhere that reads like one of them (the
+ * card's "Cancel" next to an option "Cancel") is still counted.
+ */
+export const AGENT_TEXT_PLACES = ['[data-timeline-row-id]', 'section[data-testid="approval-banner"] h3'].join(", ");
+
+/**
  * In the page: marks the elements whose text the agent wrote (`texts`, see
  * `agentTexts`) with `data-livecheck-agent`, which the counts skip, inside
- * the elements of `within` (the marked dialog: "[data-livecheck-dialog]")
- * or, with `within` null, anywhere on the screen; returns how many. The
+ * the elements of `places` (`AGENT_TEXT_PLACES`), and returns how many. The
  * marks of an earlier call go first. A text the plugin translated is
  * compared by its English (`window.__i18nOriginals`).
  */
-export function markAgentText([texts, within = null]) {
+export function markAgentText([texts, places]) {
   for (const old of document.querySelectorAll("[data-livecheck-agent]")) old.removeAttribute("data-livecheck-agent");
   const wanted = new Set(texts);
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
   const originals = window.__i18nOriginals;
   let marked = 0;
-  for (const root of within ? document.querySelectorAll(within) : [document.body]) {
+  const seen = new Set();
+  for (const root of document.querySelectorAll(places)) {
     const walker = document.createTreeWalker(root, 4);
     let node;
     while ((node = walker.nextNode())) {
+      if (seen.has(node)) continue;
+      seen.add(node);
       const record = originals?.get(node);
       const text = squeeze(record && record.written === node.data ? record.original : node.data);
       if (!text || !wanted.has(text) || !node.parentElement) continue;
@@ -474,7 +488,7 @@ export async function checkDialogs(page, ctx) {
         throw new Error(`the agent's card (${testId}) is not open on the thread's screen`);
       });
       await settleIn(page);
-      await page.evaluate(markAgentText, [texts, "[data-livecheck-dialog]"]);
+      await page.evaluate(markAgentText, [texts, AGENT_TEXT_PLACES]);
       await ctx.record(name);
     });
   }

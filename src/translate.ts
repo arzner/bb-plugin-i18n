@@ -141,16 +141,18 @@ export const APPROVAL_CARD_SELECTOR = 'section[data-testid="approval-banner"]';
 /**
  * The label of a question's tab in the question card (an agent that asks
  * several questions at once): the short label the agent gave the question,
- * or bb's own "Question 2" when it gave none (`QUESTION_TAB_FALLBACK`).
+ * or bb's own "Question 2" when it gave none (`questionTabFallback`).
  */
 export const QUESTION_TAB_LABEL_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-tabs] button > span`;
 
 /**
- * What bb writes as a question's short label when the agent gave none
- * ("Question 2"): bb's label, translated as one. A short label the agent
- * wrote exactly so reads as bb's label there, and only there.
+ * What bb writes as the short label of the question at `position` (1 for
+ * the first tab) when the agent gave none: bb's label, translated as one.
+ * A short label the agent wrote exactly so, in the same tab, reads as bb's
+ * label there, and only there; "Question 7" on the first tab is the
+ * agent's.
  */
-export const QUESTION_TAB_FALLBACK = /^Question [1-9]\d*$/;
+export const questionTabFallback = (position: number): string => `Question ${position}`;
 
 /**
  * Elements that hold what an agent wrote into the card of its question (bb
@@ -196,15 +198,24 @@ export const APPROVAL_TITLE_SELECTOR = `${APPROVAL_CARD_SELECTOR} h3, ${APPROVAL
  */
 export const APPROVAL_TOOL_SELECTOR = '[data-testid="tool-use-ask"]';
 
+/** The body of the approval card of a command: the command and its detail lines. */
+export const APPROVAL_COMMAND_SELECTOR = '[data-testid="command-preview"]';
+
+/** bb's title of the approval card of a command when the provider gives no reason (bb 0.52). */
+export const COMMAND_TITLE = "Do you want to run this command?";
+
+/** bb's title of the approval card of file changes when the provider gives no reason. */
+export const FILE_CHANGE_TITLE = "Do you want to make these changes?";
+
+/** bb's title of the approval card of a permission when the provider gives no reason. */
+export const PERMISSION_TITLE = "Do you want to grant this permission?";
+
 /**
  * bb's titles of the approval card when the provider gives no reason (bb
  * 0.52, thread-detail): for a command, file changes, and a permission.
+ * Each is bb's only on its own kind of card (approval-card.ts).
  */
-export const APPROVAL_TITLES: readonly string[] = [
-  "Do you want to run this command?",
-  "Do you want to make these changes?",
-  "Do you want to grant this permission?",
-];
+export const APPROVAL_TITLES: readonly string[] = [COMMAND_TITLE, FILE_CHANGE_TITLE, PERMISSION_TITLE];
 
 /**
  * The detail lines of the approval card: one text node per `li`, a label

@@ -198,6 +198,30 @@ export function rowSlotEntries(rows) {
 }
 
 /**
+ * The labels of the approval card's detail lines whose value the plugin
+ * copies as bb wrote it, at any length: `DATA_LINE_LABELS` of
+ * src/approval-card.ts (a test keeps the two equal).
+ */
+export const APPROVAL_DATA_LABELS = ["Item", "Write root", "Action", "Command", "Tool"];
+
+/**
+ * The approval card's detail lines (src/approval-card.ts) as `{ en, text }`
+ * pairs in the shape of templates: each `<label>: {name}` template of a
+ * data line with its value as a `{label}`, which takes any length. The
+ * plugin writes the value there as bb wrote it, past the length of a
+ * template's `{name}`, so the check counts such a line as translated and
+ * can put its English back.
+ */
+export function approvalLineEntries(patterns) {
+  return patterns.flatMap(({ en, text }) => {
+    const label = APPROVAL_DATA_LABELS.find((candidate) => en === `${candidate}: {name}`);
+    const translation = text.trim();
+    if (label === undefined || translation.split("{name}").length !== 2) return [];
+    return [{ en: `${label}: {label}`, text: translation.replace("{name}", "{label}") }];
+  });
+}
+
+/**
  * In the page: whether a text is a translation. `list` holds the dictionary
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
  * `sources` the template regexes. Same matching as the plugin: "Settings:" is

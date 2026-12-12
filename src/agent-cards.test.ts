@@ -210,10 +210,11 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
   /** What `locale` shows for one of bb's labels on its own: its translation, or its English. */
   const bbLabel = (english: string) => translateValue(dictionary, english, templates) ?? english;
 
-  function start(markup: string) {
+  /** Translates `markup` in `locale`; `entries`: a user's own entries on top of the dictionary. */
+  function start(markup: string, entries: Readonly<Record<string, string>> = {}) {
     document.body.innerHTML = markup;
     translator = new Translator({
-      dictionary,
+      dictionary: { ...dictionary, ...entries },
       templates,
       approvalLabels: approvalLabelsFor(locale),
       context,
@@ -342,6 +343,12 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
       await settle();
       expect(byId("late-tab").getAttribute("title")).toBe("Settings");
       expect(byId("late-tab-label").textContent).toBe("Cancel");
+
+      // Out of the card again: bb's labels, translated anew.
+      byId("elsewhere").append(byId("late-tab"));
+      await settle();
+      expect(byId("late-tab").getAttribute("title")).toBe(bbLabel("Settings"));
+      expect(byId("late-tab-label").textContent).toBe(bbLabel("Cancel"));
     });
 
     it("leaves the agent's words and puts bb's English back when translation is turned off", () => {
@@ -371,6 +378,26 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
       expect(byId("approval-banner-label").textContent).toBe(bbLabel("Approval needed"));
       expect(byId("deny").textContent).toBe(bbLabel("Deny"));
       expect(byId("once").textContent).toBe(bbLabel("Allow once"));
+    });
+
+    it.each([
+      ["a command", "Do you want to make these changes?", commandPreview("npm test", [])],
+      ["a command", "Do you want to grant this permission?", commandPreview("npm test", [])],
+      ["a tool call", "Do you want to run this command?", toolAsk("npm test", "execute")],
+      ["file changes", "Do you want to run this command?", fileChange],
+    ])("keeps on %s a reason that reads like bb's title of another kind of card: %s", (_kind, reason, body) => {
+      start(approvalCard(reason, body));
+      expect(byId("title").textContent).toBe(reason);
+      expect(byId("title").getAttribute("title")).toBe(reason);
+    });
+
+    it("translates any of bb's three titles on a card without a body", () => {
+      for (const title of APPROVAL_TITLES) {
+        start(approvalCard(title, ""));
+        expect(byId("title").textContent).toBe(bbLabel(title));
+        translator!.stop();
+        translator = null;
+      }
     });
 
     it("keeps the reason in the compact card, text and title", () => {
@@ -467,7 +494,8 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
   });
 
   describe("the approval card's detail lines (#170)", () => {
-    const longPath = `/home/someone/projects/${"very-long-folder-name/".repeat(4)}outside/approval.txt`;
+    // Longer than any template's name (64 characters, 240 since #141).
+    const longPath = `/home/someone/projects/${"very-long-folder-name/".repeat(11)}outside/approval.txt`;
     const lines = [
       "Item: dada84c79e-i19",
       `Write root: ${longPath}`,
@@ -535,6 +563,30 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
       expect(moving.textContent).toBe(detailLine("Action", "Read /tmp/Team section actions"));
     });
 
+    it("translates a line it translated in the card where bb moves it, and back", async () => {
+      const raw = "Action: Read /tmp/Team section actions";
+      start(approvalCard("Do you want to make these changes?", detailList([raw])) + `<ul id="elsewhere"></ul>`);
+      const line = byId("line-0");
+      expect(line.textContent).toBe(detailLine("Action", "Read /tmp/Team section actions"));
+
+      byId("elsewhere").append(line);
+      await settle();
+      expect(line.textContent).toBe(translateValue(dictionary, raw, templates) ?? raw);
+
+      byId("lines").append(line);
+      await settle();
+      expect(line.textContent).toBe(detailLine("Action", "Read /tmp/Team section actions"));
+    });
+
+    it("keeps a line a user's entry keeps English, and takes a user's translation of a whole line", () => {
+      start(approvalCard("Do you want to make these changes?", detailList(["Action: List files", "Item: one"])), {
+        "Action: List files": "Action: List files",
+        "Item: one": "Item: ONE",
+      });
+      expect(byId("line-0").textContent).toBe("Action: List files");
+      expect(byId("line-1").textContent).toBe("Item: ONE");
+    });
+
     it("follows a line bb rewrites", async () => {
       start(approvalCard("Do you want to make these changes?", detailList(["Item: one"])));
       const line = byId("line-0").firstChild as Text;
@@ -564,13 +616,16 @@ describe("bb's own short label of a question's tab", () => {
     `</div></section>`;
 
   it("translates bb's label and keeps the agent's, titles included", async () => {
-    document.body.innerHTML = tabs(["Question 1", "Question  2", "Question 2 of 3", "Settings"]);
+    document.body.innerHTML = tabs(["Question 1", "Question  2", "Question 2 of 3", "Settings", "Question 7", "Question 6"]);
     translator = new Translator({ dictionary: DICTIONARIES.ru, templates, root: document.body, editorPlaceholders: [] });
     translator.start();
     expect(byId("label-0").textContent).toBe("Вопрос 1");
     // Not bb's: written otherwise.
     expect(byId("label-1").textContent).toBe("Question  2");
     expect(byId("label-2").textContent).toBe("Question 2 of 3");
+    // bb writes "Question 5" on the fifth tab: "Question 7" there is the agent's.
+    expect(byId("label-4").textContent).toBe("Question 7");
+    expect(byId("label-5").textContent).toBe("Вопрос 6");
     // The title is the question, the agent's words.
     expect(byId("tab-0").getAttribute("title")).toBe("Question 1");
 

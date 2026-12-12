@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { TRAILING_PUNCTUATION } from "../src/translate.ts";
 import {
+  AGENT_TEXT_PLACES,
   DIALOG_SCREENS,
   DIALOG_VIEWPORT,
   FIXTURE_THREADS,
@@ -293,31 +294,38 @@ describe("agentTexts and markAgentText", () => {
     expect(agentTexts([])).toEqual([]);
   });
 
-  it("marks the agent's words in the dialog, by their English when the plugin translated them", () => {
+  it("marks the provider's reason in the approval card's title, by its English when the plugin translated it", () => {
     const { window, document, run } = page(`
-      <section data-livecheck-dialog>
-        <span id="title">Frage</span>
-        <fieldset><legend id="legend">Which color do you prefer?</legend>
-          <button aria-pressed="false"><span><span id="red">Rot</span><span id="description">You prefer red.</span></span></button>
-          <button aria-pressed="false"><span><span id="other">Andere…</span></span></button>
-        </fieldset>
-      </section>
-      <span id="outside">Blue</span>`);
-    const red = document.getElementById("red").firstChild;
-    window.__i18nOriginals.set(red, { original: "Red", written: "Rot" });
-    expect(run(markAgentText, [agentTexts([interaction]), "[data-livecheck-dialog]"])).toBe(3);
-    expect(marked(document, "data-livecheck-agent")).toEqual(["legend", "red", "description"]);
+      <section data-livecheck-dialog data-testid="approval-banner">
+        <span id="label">Freigabe erforderlich</span>
+        <h3><button id="title" title="Path is outside allowed working directories">Pfad außerhalb</button></h3>
+        <ul><li id="line">Path is outside allowed working directories</li></ul>
+        <button id="deny">Ablehnen</button>
+      </section>`);
+    const title = document.getElementById("title").firstChild;
+    window.__i18nOriginals.set(title, { original: "Path is outside allowed working directories", written: "Pfad außerhalb" });
+    const texts = agentTexts([approval("Path is outside allowed working directories")]);
+    expect(run(markAgentText, [texts, AGENT_TEXT_PLACES])).toBe(1);
+    expect(marked(document, "data-livecheck-agent")).toEqual(["title"]);
   });
 
-  it("marks them anywhere on a thread's screen without a dialog, and drops the marks of the last call", () => {
+  it("marks the agent's words in the timeline's rows only, not bb's labels that read the same", () => {
+    const cancel = {
+      ...interaction,
+      payload: { ...interaction.payload, questions: [{ ...interaction.payload.questions[0], options: [{ value: "o1", label: "Cancel" }] }] },
+    };
     const { document, run } = page(`
-      <div id="row"><span id="waiting">Warte auf Antwort</span> <span id="prompt">Which color do you prefer?</span></div>
-      <section><fieldset><legend id="legend">Which color do you prefer?</legend>
-        <button aria-pressed="false"><span><span id="blue">Blue</span></span></button></fieldset></section>`);
+      <div data-timeline-row-id="r1"><span id="waiting">Warte auf Antwort</span> <span id="prompt">Which color do you prefer?</span></div>
+      <div data-timeline-row-id="r2"><span id="answered">Beantwortet</span> <span id="answer">Cancel</span></div>
+      <section data-testid="user-question-banner"><fieldset><legend id="legend">Which color do you prefer?</legend>
+        <div><button aria-pressed="false"><span><span id="option">Cancel</span></span></button></div></fieldset>
+        <button id="card-cancel">Cancel</button></section>
+      <button id="page-cancel">Cancel</button>`);
     document.getElementById("waiting").setAttribute("data-livecheck-agent", "");
-    expect(run(markAgentText, [agentTexts([interaction])])).toBe(3);
-    expect(marked(document, "data-livecheck-agent")).toEqual(["prompt", "legend", "blue"]);
-    expect(run(markAgentText, [[]])).toBe(0);
+    expect(run(markAgentText, [agentTexts([cancel]), AGENT_TEXT_PLACES])).toBe(2);
+    // The card's own words are the plugin's to keep, and skipped by selector.
+    expect(marked(document, "data-livecheck-agent")).toEqual(["prompt", "answer"]);
+    expect(run(markAgentText, [[], AGENT_TEXT_PLACES])).toBe(0);
     expect(marked(document, "data-livecheck-agent")).toEqual([]);
   });
 });

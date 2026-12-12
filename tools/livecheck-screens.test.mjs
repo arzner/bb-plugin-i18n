@@ -4,8 +4,11 @@ import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
 import { TRAILING_PUNCTUATION } from "../src/translate.ts";
+import { DATA_LINE_LABELS } from "../src/approval-card.ts";
 import {
+  APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
+  approvalLineEntries,
   countsAsEnglish,
   LAYOUTS,
   OVERLAYS,
@@ -281,6 +284,38 @@ describe("rowSlotEntries of search rows (#113)", () => {
     });
     expect(isTranslation("for TODO42 in lib/v2", "lib/v2 内の「TODO42」")).toBe(true);
     expect(isTranslation("for TODO42 in lib/v2", "lib/v3 内の「TODO42」")).toBe(false);
+  });
+});
+
+describe("approvalLineEntries", () => {
+  const patterns = [
+    { en: "Action: {name}", text: "Действие: {name}" },
+    { en: "Item: {name}", text: " Элемент: {name} " },
+    { en: "Tool: {name}", text: "Инструмент" },
+    { en: "{name} section actions", text: "Действия раздела {name}" },
+  ];
+
+  it("knows the labels the plugin translates by themselves", () => {
+    expect(APPROVAL_DATA_LABELS).toEqual(DATA_LINE_LABELS);
+  });
+
+  it("turns each data line's template into one whose value takes any length", () => {
+    expect(approvalLineEntries(patterns)).toEqual([
+      { en: "Action: {label}", text: "Действие: {label}" },
+      { en: "Item: {label}", text: "Элемент: {label}" },
+    ]);
+  });
+
+  it("counts a line with a long value as translated, and knows its English", () => {
+    // Longer than any template's name, 240 characters since #141.
+    const value = `Read /home/someone/${"a-folder-with-a-long-name/".repeat(10)}notes.txt`;
+    expect(value.length).toBeGreaterThan(240);
+    const entries = [...patterns.slice(0, 1), ...approvalLineEntries(patterns)];
+    const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(entries) });
+    expect(translated(`Действие: ${value}`)).toBe(true);
+    expect(translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(patterns.slice(0, 1)) })(`Действие: ${value}`)).toBe(false);
+    const isTranslation = translationMatcher({ entries: [], punctuation: TRAILING_PUNCTUATION.source, templatePairs: templatePairSources(entries) });
+    expect(isTranslation(`Action: ${value}`, `Действие: ${value}`)).toBe(true);
   });
 });
 

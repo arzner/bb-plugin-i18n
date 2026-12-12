@@ -86,6 +86,7 @@ import {
   DIALOG_VIEWPORT,
   EDITOR_FILES,
   FIXTURE_THREADS,
+  AGENT_TEXT_PLACES,
   agentTexts,
   approvalThread,
   checkDialogs,
@@ -103,6 +104,7 @@ import {
   pageScript,
   screenRoutes,
   slug,
+  approvalLineEntries,
   rowSlotEntries,
   templatePairSources,
   templateSources,
@@ -150,8 +152,10 @@ for (const code of locales) {
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
   // A piece of a row (dict/<lang>/rows.json) reads one slot of its entry.
   const slots = rowSlotEntries(rows);
-  templates[code] = templateSources([...patterns, ...slots]);
-  templatePairs[code] = templatePairSources([...patterns, ...slots]);
+  // A detail line of the approval card keeps a value of any length.
+  const lines = approvalLineEntries(patterns);
+  templates[code] = templateSources([...patterns, ...slots, ...lines]);
+  templatePairs[code] = templatePairSources([...patterns, ...slots, ...lines]);
 }
 
 const bbVersion =
@@ -691,10 +695,10 @@ function scan(page, unclipped = null, scope = null) {
       }
       return false;
     };
-    // Nor what an agent or its provider wrote into the cards it waits on,
-    // on a thread's screen and in a dialog (livecheck-dialogs.mjs
-    // markAgentText): its words, in whatever language it likes, are no
-    // label of bb's.
+    // Nor what an agent or its provider wrote into the cards it waits on
+    // where bb repeats it, on a thread's screen and in a dialog
+    // (livecheck-dialogs.mjs markAgentText): its words, in whatever
+    // language it likes, are no label of bb's.
     const unscored = (element) =>
       element.closest(protectedSelector) !== null ||
       element.closest(userContentSelector) !== null ||
@@ -813,7 +817,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         return false;
       }
       if (agent.length) {
-        const marked = await page.evaluate(markAgentText, [agent, null]);
+        const marked = await page.evaluate(markAgentText, [agent, AGENT_TEXT_PLACES]);
         if (marked) log(`${code} ${name}@${width}: ${marked} text(s) of the agent not counted`);
       }
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
