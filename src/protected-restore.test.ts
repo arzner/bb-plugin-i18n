@@ -339,6 +339,22 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(shown(byId("moving"))).toMatchObject({ text: translated(label), title: translated(label) });
   });
 
+  it("writes no further hint of an element that a write of ours moved into the editor", async () => {
+    const name = probe("editor", (element) => document.getElementById("paragraph")!.append(element));
+    start(`<div id="editor" class="tiptap" contenteditable="true"><p id="paragraph"></p></div>`);
+    const element = document.createElement(name);
+    element.dataset.english = label;
+    element.title = label;
+    element.setAttribute("alt", label);
+    document.body.append(element);
+    await settle();
+    await settle();
+    expect(element.parentElement).toBe(byId("paragraph"));
+    // The title was written before the move, the alt never.
+    expect(element.title).toBe(translated(label));
+    expect(element.getAttribute("alt")).toBe(label);
+  });
+
   it("forgets a label bb changed off the page once it sees it, wherever it lands", async () => {
     const instance = start(
       `<div id="editor" class="tiptap" contenteditable="false"><p id="paragraph"></p></div>` +
@@ -361,17 +377,35 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(text.data).toBe(translated(label));
   });
 
-  it("keeps a label its own when bb writes the same text over it", async () => {
-    start(`<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
+  it("takes what bb writes into a label as bb's, even our own words", async () => {
+    // React reuses the node for a message and writes its text, which reads
+    // like our translation; the marker on the parent is not seen.
+    start(`<div id="host"><span id="moving" title="${l}">${l}</span></div>`);
     const moving = byId("moving");
     const text = moving.firstChild as Text;
-    // A write that changes nothing: still our translation.
-    text.data = text.data;
-    moving.title = moving.title;
+    byId("host").setAttribute("data-message-column", "");
+    text.data = translated(label)!;
+    moving.title = translated(label)!;
     await settle();
-    byId("skip").append(moving);
+    expect(shown(moving)).toMatchObject({ text: translated(label), title: translated(label) });
+    expect(translator!.stats()).toMatchObject({ textNodes: 0, attributes: 0 });
+  });
+
+  it("forgets a hint bb removed off the page", async () => {
+    start(`<div id="message" data-message-column=""></div><p id="home"><span id="moving" title="${l}">x</span></p>`);
+    const moving = byId("moving");
+    moving.remove();
     await settle();
-    expect(shown(moving)).toMatchObject({ text: label, title: label });
+    moving.removeAttribute("title");
+    byId("home").append(moving);
+    await settle();
+    moving.remove();
+    await settle();
+    // bb's own title now, written off the page, that reads like ours.
+    moving.title = translated(label)!;
+    byId("message").append(moving);
+    await settle();
+    expect(moving.title).toBe(translated(label));
   });
 
   it("has nothing left to put back when translation is turned off", async () => {

@@ -176,9 +176,11 @@ moves it into any of these areas, and is translated again when it moves
 out. Its hints get their English back too, except where hints are
 interface labels (input fields, editable areas, `kbd`, `samp`, queued
 messages: see below) and inside the prompt editor, where the plugin writes
-no attribute at all. What counts is a node that bb adds or moves; a marker
-put on an element already on the page is not seen (see
-[Known limitations](#known-limitations)).
+no attribute at all. What counts is a node that bb adds or moves, or a hint
+it changes; a marker put on an element already on the page is not seen
+(see [Known limitations](#known-limitations)). A text or hint of ours that
+bb writes over, even with the same words, is bb's from then on: nothing
+puts English over it.
 
 Hints (`placeholder`, `aria-label`, `title`, `data-placeholder`) are translated
 on input fields too: they are interface labels, not data. The value of a field
@@ -1260,12 +1262,14 @@ section.
 - A `translate` or `data-bb-i18n-skip` attribute, or another marker of a
   [protected area](#what-is-never-translated), that bb or another plugin
   adds to or removes from an element after rendering it does not translate
-  or restore that element again: attribute changes are not observed, so
-  the marker decides when the text is rendered or moved. A label of ours
-  in an area marked afterwards keeps its translation until bb renders it
-  again, or moves it, the area or an element around the area; then it gets
-  its English back, like a label moved into a protected area, under
-  `translate="no"` or into a [name you gave](#names-you-gave).
+  or restore that element again: the plugin watches the hints
+  (`placeholder`, `aria-label`, `title`, `data-placeholder`, `alt`), not
+  these markers, so the marker decides when the text is rendered or moved.
+  A label of ours in an area marked afterwards keeps its translation until
+  bb renders it again, moves it, the area or an element around the area,
+  or changes a hint on one of them; then it gets its English back, like a
+  label moved into a protected area, under `translate="no"` or into a
+  [name you gave](#names-you-gave).
 - A hint of ours that lands inside the prompt editor keeps its translation
   there: the plugin writes no attribute inside the editor. Once bb moves it
   out, it is put back or translated like any label of ours. If the plugin

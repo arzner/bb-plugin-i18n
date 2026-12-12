@@ -23,10 +23,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   it, then or when translation is turned off. The plugin used to tell its
   own writes from bb's by the value alone. Now it takes the change of each
   of its own writes off the observer right after the write, as the window
-  title already did, and reads the old value of every other change: a
-  value bb changed is forgotten as soon as the plugin sees it. Changes
-  that code set off by a write of ours (a custom element's callback) are
-  taken in at once.
+  title already did; any other change to a text or hint of ours makes it
+  bb's, also one that writes our own words (React writes only when its
+  own value changed). A value bb changed off the page is forgotten as soon
+  as the plugin sees it. Changes that code set off by a write of ours (a
+  custom element's callback) are taken in at once.
 
 ## 0.12.12 (bb 0.52.0)
 

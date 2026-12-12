@@ -418,9 +418,7 @@ export class Translator {
       subtree: true,
       childList: true,
       characterData: true,
-      characterDataOldValue: true,
       attributes: true,
-      attributeOldValue: true,
       attributeFilter: [...TRANSLATABLE_ATTRIBUTES],
     });
   }
@@ -449,23 +447,19 @@ export class Translator {
 
   /**
    * A text or hint of ours that bb wrote is bb's from then on, even when
-   * it reads like our translation again (bb wrote twice before a flush, or
-   * a message quotes the label): nothing puts English over it. A write
-   * that left our value as it was (the old value and the value now are
-   * ours) keeps it ours.
+   * it reads like our translation (bb wrote twice before a flush, or React
+   * wrote our words, which it does only when its own value changed: a
+   * message that quotes the label): nothing puts English over it.
    */
   private forgetOverwritten(records: readonly MutationRecord[]): void {
     for (const record of records) {
       if (record.type === "characterData") {
         const text = record.target as Text;
-        const written = this.writtenText.get(text);
-        if (written !== undefined && (record.oldValue !== written || text.data !== written)) this.forgetText(text);
+        if (this.writtenText.has(text)) this.forgetText(text);
       } else if (record.type === "attributes" && record.attributeName !== null) {
         const element = record.target as Element;
-        const name = record.attributeName;
-        const written = this.writtenAttributes.get(element)?.get(name);
-        if (written !== undefined && (record.oldValue !== written || element.getAttribute(name) !== written)) {
-          this.forgetAttribute(element, name);
+        if (this.writtenAttributes.get(element)?.has(record.attributeName) === true) {
+          this.forgetAttribute(element, record.attributeName);
         }
       }
     }
@@ -686,11 +680,12 @@ export class Translator {
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
-      if (value === null) continue;
-      // As for text: a hint bb wrote over is bb's, and our own value is
-      // looked at again only for a key with context entries or a plugin name.
+      // As for text: a hint bb wrote over (or removed) is bb's, and our own
+      // value is looked at again only for a key with context entries or a
+      // plugin name.
       const writtenValue = this.writtenAttributes.get(element)?.get(attribute);
       if (writtenValue !== undefined && writtenValue !== value) this.forgetAttribute(element, attribute);
+      if (value === null) continue;
       const ours = writtenValue === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
       if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
@@ -744,8 +739,15 @@ export class Translator {
       written.set(attribute, next);
       this.touchedAttributes.add(element);
       // After the pair: a custom element's callback that answers the write
-      // by writing the hint itself makes it its own (`settleWrite`).
-      this.writeAttribute(element, attribute, next);
+      // by writing the hint itself makes it its own (`settleWrite`). One
+      // that moved the element where hints keep bb's English (the prompt
+      // editor, a message) ends this pass over it; the move is queued.
+      if (
+        this.writeAttribute(element, attribute, next) &&
+        (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element))
+      ) {
+        return;
+      }
     }
   }
 
@@ -1348,11 +1350,14 @@ export class Translator {
     this.settleWrite(node, "characterData", null);
   }
 
-  /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */
-  private writeAttribute(element: Element, attribute: string, value: string | null): void {
+  /**
+   * Writes a hint of ours, or removes it (`null`). Whether the write set
+   * off changes of someone else's (`settleWrite`).
+   */
+  private writeAttribute(element: Element, attribute: string, value: string | null): boolean {
     if (value === null) element.removeAttribute(attribute);
     else element.setAttribute(attribute, value);
-    this.settleWrite(element, "attributes", attribute);
+    return this.settleWrite(element, "attributes", attribute);
   }
 
   /**
@@ -1363,13 +1368,15 @@ export class Translator {
    * on. Nothing else can be pending in a flush: it starts by taking what
    * the observer holds.
    */
-  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
+  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): boolean {
     const records = this.observer?.takeRecords();
-    if (records === undefined || records.length === 0) return;
+    if (records === undefined || records.length === 0) return false;
     const [first] = records;
     const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
     const others = own ? records.slice(1) : records;
-    if (others.length > 0) this.receive(others);
+    if (others.length === 0) return false;
+    this.receive(others);
+    return true;
   }
 
   /**
