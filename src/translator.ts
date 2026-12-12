@@ -402,14 +402,8 @@ export class Translator {
       );
       this.titleTranslator.start();
     }
-    try {
-      // Nothing on the page is ours yet: the protected areas need no look.
-      this.translateSubtree(this.root, false);
-    } finally {
-      this.childTextCache.clear();
-    }
-    this.flushMissingSoon();
-
+    // Up before the first pass: what a write of ours sets off there (a
+    // custom element's callback) is taken in as in a flush (`settleWrite`).
     this.observer = new MutationObserver((records) => {
       if (!this.enabled) return;
       this.receive(records);
@@ -421,6 +415,13 @@ export class Translator {
       attributes: true,
       attributeFilter: [...TRANSLATABLE_ATTRIBUTES],
     });
+    try {
+      // Nothing on the page is ours yet: the protected areas need no look.
+      this.translateSubtree(this.root, false);
+    } finally {
+      this.childTextCache.clear();
+    }
+    this.flushMissingSoon();
   }
 
   /**
@@ -741,14 +742,9 @@ export class Translator {
       // After the pair: a custom element's callback that answers the write
       // by writing the hint itself makes it its own (`settleWrite`). One
       // that moved the element where hints keep bb's English (the prompt
-      // editor, a message) ends this pass over it, and what is ours goes
-      // back as it would there. Where the element is gets looked at after
-      // every write: in the first pass no observer is up to tell of a move.
+      // editor, a message) ends this pass over it; the move is queued.
       this.writeAttribute(element, attribute, next);
-      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) {
-        this.restoreAttributes(element);
-        return;
-      }
+      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || keptAsWritten(element)) return;
     }
   }
 

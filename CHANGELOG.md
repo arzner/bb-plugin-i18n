@@ -27,9 +27,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   bb's, also one that writes our own words (React writes only when its
   own value changed). A value bb changed off the page is forgotten as soon
   as the plugin sees it. Changes that code set off by a write of ours (a
-  custom element's callback) are taken in at once; a write that moved its
-  element into the prompt editor is the last one there, in the first pass
-  and when English is put back too.
+  custom element's callback) are taken in at once, in the first pass too;
+  a write that moved its element into the prompt editor is the last one
+  there, also when English is put back.
 
 ## 0.12.12 (bb 0.52.0)
 

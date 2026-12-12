@@ -368,6 +368,27 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(element.getAttribute("alt")).toBe(label);
   });
 
+  it("takes in what a write of ours sets off in the first pass", async () => {
+    const name = probe("rewrite", (element) => {
+      document.getElementById("message")!.append(element);
+      element.title = "Draft";
+      element.title = translated(label)!;
+    });
+    const instance = start(
+      `<div id="message" data-message-column=""></div>` + `<${name} id="element" data-english="${l}" title="${l}"></${name}>`,
+    );
+    const element = byId("element");
+    expect(element.parentElement).toBe(byId("message"));
+    // The callback wrote the title last: it is its own, then and later.
+    expect(element.title).toBe(translated(label));
+    await settle();
+    expect(element.title).toBe(translated(label));
+    expect(instance.stats().attributes).toBe(0);
+    instance.stop();
+    translator = null;
+    expect(element.title).toBe(translated(label));
+  });
+
   it("writes no further English back once putting one back moved the element into the editor", async () => {
     const name = `x-back-${locale.toLowerCase()}`;
     if (customElements.get(name) === undefined) {
