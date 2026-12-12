@@ -167,6 +167,7 @@ Brazilian documentation writes them; merge is Portuguese («mesclar»).
 | merge (noun) | mesclagem |
 | merge (verb) | mesclar |
 | merge base | base de mesclagem |
+| Merge base (the label) | Branch base: one key names the composer's chip and the thread-details row with the branch a checkout is compared against; «Base de mesclagem» is clipped in the thread-details label column (#156). Sentences keep «base de mesclagem» |
 | diff | diff (in running text often «alterações») |
 | pull request | pull request (o pull request; short: PR) |
 | fork (verb) | fazer fork |

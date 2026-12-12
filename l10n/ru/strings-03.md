@@ -996,7 +996,7 @@
 | mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
 | Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
-| Merge base | База слияния | plugin git (text, label) | `core.json` |
+| Merge base | База ветки | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
 | Merge the environment's pull request with the given method. | Влить пул-реквест окружения указанным способом. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
 | Mergeability unknown | Возможность слияния неизвестна |  | `src/wave2-06.json` |

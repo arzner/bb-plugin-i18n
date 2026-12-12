@@ -2025,7 +2025,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Mention a task or thread": "Mencionar uma tarefa ou conversa",
   "Mention thread": "Mencionar conversa",
   "Merge": "Mesclar",
-  "Merge base": "Base de mesclagem",
+  "Merge base": "Branch base",
   "Merge pull request": "Mesclar pull request",
   "Merge the environment's pull request with the given method.": "Mesclar o pull request do ambiente com o método informado.",
   "Merged": "Mesclado",

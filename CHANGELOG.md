@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.11 (bb 0.52.0)
+
+- Thread details: the "Merge base" row (shown when a checkout is not on the
+  default branch) no longer clips in ru, es and pt-BR (#156). The same key
+  is the composer's chip, and no context entry tells the two apart, so the
+  label now names the base branch in both places: ru «База ветки» (was
+  «База слияния», 78.8px of 78px), es «Rama base» (was «Base de fusión»,
+  84.1px), pt-BR «Branch base» (was «Base de mesclagem», 114.2px).
+  Sentences keep the glossary's merge base term; glossary rows added.
+- ru: the environment "Project checkout" is «Рабочая копия проекта», the
+  glossary's noun (#157); it was «Чекаут проекта», which the thread details
+  showed right above the HEAD row «Чекаут: detached …». The bare Git noun
+  «Чекаут» stays. "Environment: Project checkout" and "Thread details:
+  Project checkout" follow.
+- es server move: «Archivar los datos de bb que están en» + path (was
+  «… existentes en»), so the path reads as where the existing data is, not
+  as the destination (#155), like de and pt-BR in 0.12.7.
 ## 0.12.10 (bb 0.52.0)
 
 - All languages: the Monaco editor's prompt "Open <file> and discard your

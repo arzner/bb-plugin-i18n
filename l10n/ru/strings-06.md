@@ -669,7 +669,7 @@
 | Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
 | Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread details | Сведения о треде | thread-detail (drawerLabel) | `src/wave2-11.json` |
-| Thread details: Project checkout | Детали треда: Чекаут проекта |  | `src/wave6.json` |
+| Thread details: Project checkout | Детали треда: Рабочая копия проекта |  | `src/wave6.json` |
 | Thread failed | Тред завершился с ошибкой | index (title) | `src/wave2-02.json` |
 | Thread file links are only available when the thread has an environment. | Ссылки на файлы треда доступны, только когда у треда есть окружение. | thread-detail (text) | `src/wave2-04.json` |
 | Thread file links must use absolute file paths. | В ссылках на файлы треда нужно указывать абсолютные пути. | thread-detail (text) | `src/wave2-04.json` |

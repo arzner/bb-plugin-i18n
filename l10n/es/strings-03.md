@@ -126,7 +126,7 @@
 | Mention thread | Mencionar hilo | index (label) | `src/bb-0.51-04.json` |
 | Menu | Menú | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.51-04.json` |
 | Merge | Fusionar | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.51-09.json` |
-| Merge base | Base de fusión | plugin git (text, label) | `src/bb-0.51-09.json` |
+| Merge base | Rama base | plugin git (text, label) | `src/bb-0.51-09.json` |
 | Merge pull request | Fusionar pull request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
 | Merge the environment's pull request with the given method. | Fusiona la pull request del entorno con el método indicado. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-04.json` |
 | MERGED | FUSIONADA | plugin github (merged) | `src/bb-0.51-09.json` |

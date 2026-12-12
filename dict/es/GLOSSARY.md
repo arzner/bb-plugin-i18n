@@ -146,6 +146,7 @@ everyday words are Spanish.
 | merge (noun) | fusión |
 | merge (verb) | fusionar |
 | merge base | base de fusión |
+| Merge base (the label) | Rama base: one key names the composer's chip and the thread-details row with the branch a checkout is compared against; «Base de fusión» is clipped in the thread-details label column (#156). Sentences keep «base de fusión» |
 | diff | diff (in running text often «cambios») |
 | pull request | pull request (la pull request; short: PR) |
 | fork (verb) | hacer fork |

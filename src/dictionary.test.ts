@@ -852,6 +852,13 @@ describe("server move: the path is where the existing data is (#115)", () => {
       "Arquivar os dados do bb que estão em",
     );
   });
+
+  it("es names the path as the data's source (#155)", () => {
+    // «existentes en <path>» could read as "archive into <path>".
+    expect(translateValue(DICTIONARIES.es, "Archive the existing bb data at")).toBe(
+      "Archivar los datos de bb que están en",
+    );
+  });
 });
 
 describe("thread details label column (#116)", () => {
@@ -867,6 +874,50 @@ describe("thread details label column (#116)", () => {
   it("ja: Git status is Git 状態 as a row label, Git ステータス in sentences", () => {
     expect(translateValue(DICTIONARIES.ja, "Git status")).toBe("Git 状態");
     expect(translateValue(DICTIONARIES.ja, "Git status unavailable")).toBe("Git ステータスを取得できません");
+  });
+});
+
+describe("thread details label column: Merge base (#156)", () => {
+  // One key names the thread-details row (label column about 78px of text)
+  // and the composer's chip, both next to the branch a checkout is compared
+  // against; no context entry can tell them apart. «База слияния» (78.8px),
+  // «Base de fusión» (84.1px) and «Base de mesclagem» (114.2px) clipped, so
+  // the label names the base branch. Sentences keep the glossary's term.
+  it("ru, es and pt-BR name the base branch in the label", () => {
+    expect(translateValue(DICTIONARIES.ru, "Merge base")).toBe("База ветки");
+    expect(translateValue(DICTIONARIES.es, "Merge base")).toBe("Rama base");
+    expect(translateValue(DICTIONARIES["pt-BR"], "Merge base")).toBe("Branch base");
+  });
+
+  it("sentences keep the merge base term", () => {
+    expect(translateValue(DICTIONARIES.ru, "Branch is behind its merge base.")).toBe(
+      "Ветка отстаёт от базы слияния.",
+    );
+    expect(translateValue(DICTIONARIES.es, "Failed to update merge base")).toBe(
+      "No se pudo actualizar la base de fusión",
+    );
+    expect(translateValue(DICTIONARIES["pt-BR"], "Failed to update merge base")).toBe(
+      "Falha ao atualizar a base de mesclagem",
+    );
+  });
+});
+
+describe("Russian project checkout and the bare Checkout (#157)", () => {
+  // The thread details show the environment ("Project checkout") right above
+  // the HEAD row ("Checkout: detached …"). The environment is the glossary's
+  // «рабочая копия»; only the HEAD row's bare Git noun is «Чекаут».
+  it("names the environment «Рабочая копия проекта»", () => {
+    const ru = DICTIONARIES.ru;
+    expect(translateValue(ru, "Project checkout")).toBe("Рабочая копия проекта");
+    expect(translateValue(ru, "Environment: Project checkout")).toBe("Окружение: Рабочая копия проекта");
+    expect(translateValue(ru, "Thread details: Project checkout")).toBe("Детали треда: Рабочая копия проекта");
+    expect(translateValue(ru, "Checkout")).toBe("Чекаут");
+  });
+
+  it("uses «Чекаут» for no project checkout", () => {
+    for (const [english, text] of Object.entries(DICTIONARIES.ru)) {
+      if (/project checkout/i.test(english)) expect(text, english).not.toMatch(/чекаут/i);
+    }
   });
 });
 
