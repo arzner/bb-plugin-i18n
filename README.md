@@ -310,17 +310,19 @@ header. "<name> actions" is also how every untranslated "… actions" label
 of bb reads, and a thread titled "settings" makes "Open settings", an exact
 key. These are [sidebar hints](#templates-with-numbers-and-names): the
 plugin knows the name the row shows (the `title` of the thread's
-`.bb-thread-title` in the link's row, the name in the group's header),
-splits the hint at exactly that text, and translates it only when the
-words around it are one of the entries for that row ("Open {name}", "Open
-{name} (unsubmitted draft)"; "New thread in {name}", "{name} actions").
-The name goes into the translation byte for byte: a thread titled "Notes
-section actions" or "Fix (unsubmitted draft)" keeps its whole title, a
-title of 200 characters fits, a project named "QA section" gets
-«Действия с разделом «QA section»». A hint whose name the row does not
-show, or whose words are no entry, stays English; outside these rows the
-entries never match, so a menu button "Acme actions" anywhere else stays
-as it was.
+`.bb-thread-title` in the link's row, the name in the group's header) and
+translates the hint only when it is one of the entries for that row ("Open
+{name}", "Open {name} (unsubmitted draft)"; "New thread in {name}", "{name}
+actions") with exactly that name in place of `{name}`, character for
+character, as bb builds it. The name goes into the translation byte for
+byte: a thread titled "Notes section actions" or "Fix (unsubmitted draft)"
+keeps its whole title, also one of 200 characters or over two lines, and a
+project named "QA section" gets «Действия с разделом «QA section»». A hint
+that is not an entry with the name the row shows stays English. When bb
+puts the title back after a rename is given up, the link is looked at
+again. Outside these rows the entries never match, so a menu button "Acme
+actions" anywhere else stays as it was, also one bb moves there from a
+group's header.
 
 ### Words of an agent or its provider
 
@@ -911,9 +913,11 @@ sidebar, around the name the row shows (see [Names you gave](#names-you-gave)):
   machine"); `{name}` is the group's name in the header. A section's hints
   say "section" and have ordinary templates.
 
-Such an entry has exactly one placeholder, `{name}`, one English spelling
-and one form, and its translation holds `{name}` exactly once: the name is
-never dropped or doubled. An unknown field on any template, an unknown row,
+An entry holds when its English with the row's name in place of `{name}`
+is the whole hint, character for character, as bb builds it. Such an entry
+has exactly one placeholder, `{name}`, one English spelling and one form,
+and its translation holds `{name}` exactly once: the name is never dropped
+or doubled. An unknown field on any template, an unknown row,
 another placeholder or the same row and English twice fail `npm run dict`.
 The review sheet lists these entries with their row.
 
@@ -1375,17 +1379,16 @@ section.
   ("Explored 3 files", "Explored 2 searches"); one that counts several
   ("Explored 2 files, 1 search") stays English after the verb, since a
   template takes its plural form from one number (#122).
-- A sidebar hint with a name is translated while the whole hint is 240
-  characters or shorter, the ceiling of every template; a thread title (up
-  to 200 characters in bb) fits in "Collapse <title> threads" and in the
-  link over its row. A link that bb renders while the thread's title is
-  being edited (bb shows an editor instead of the title then) has no
-  title to split at and stays English until bb renders or renames it
-  again. The hover hint of a group's new-thread button
-  opens away from the sidebar, so it cannot tell bb's group from a project
-  someone named "Pinned" or "Threads": there it reads as bb's group, and
-  the one of a project or a machine ("New thread in <project>") stays
-  English, since its entry holds only in the group's header.
+- A sidebar hint with a name is translated by a template while the whole
+  hint is 240 characters or shorter, the ceiling of every template; a
+  thread title (up to 200 characters in bb) fits in "Collapse <title>
+  threads". The link over a thread's row and a group's menu and new-thread
+  button are compared with their entries instead, at any length. The
+  hover hint of a group's new-thread button opens away from the sidebar,
+  so it cannot tell bb's group from a project someone named "Pinned" or
+  "Threads": there it reads as bb's group, and the one of a project or a
+  machine ("New thread in <project>") stays English, since its entry holds
+  only in the group's header (#187).
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

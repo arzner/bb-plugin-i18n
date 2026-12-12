@@ -333,10 +333,21 @@ describe.each(REGISTRY)("bb i18n translate and the sidebar hints of %s", (locale
     ]);
   });
 
-  it("lists none where the words leave no name", () => {
+  it("lists none where the words leave no name, or bb would build no such hint", () => {
     expect(explain(locale, MISS).sidebar).toBeUndefined();
     expect(explain(locale, "Open").sidebar).toBeUndefined();
     expect(explain(locale, " actions").sidebar).toBeUndefined();
+    // bb writes `Open ${title}`; the page leaves this English too.
+    expect(explain(locale, "Open\u00a0Fix").sidebar).toBeUndefined();
+    expect(hints.translate("thread", "Open\u00a0Fix", "Fix")).toBeNull();
+  });
+
+  it("takes a title over two lines, as the page does", () => {
+    const text = "Open First\nSecond";
+    expect(explain(locale, text).sidebar).toEqual([
+      expect.objectContaining({ name: "First\nSecond", translation: hints.translate("thread", text, "First\nSecond") }),
+    ]);
+    expect(hints.translate("thread", text, "First\nSecond")).not.toBeNull();
   });
 });
 

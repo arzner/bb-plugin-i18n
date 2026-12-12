@@ -9,17 +9,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   thread's title (#145): "Open <title>" and "Open <title> (unsubmitted
   draft)" in all nine languages, with the title copied byte for byte from
   the title the row shows (also one that reads like a key, such as
-  "settings", or ends in "(unsubmitted draft)", up to 200 characters).
-  Nothing else translates the link: a label that does not hold the row's
-  title stays English, and the link is still never collected as missing.
+  "settings", ends in "(unsubmitted draft)", runs to 200 characters or over
+  two lines). Nothing else translates the link: a label that is not "Open
+  <title>" with the row's own title stays English, and the link is still
+  never collected as missing. When bb puts the title back after a rename
+  is given up, the link is translated again.
 - The menu and the new-thread button of a project's or a machine's group in
   the sidebar are translated around the group's name (#146): "<name>
   actions" and "New thread in <name>", worded like the group's "Collapse
   <name> section". The name stays as bb wrote it, also a name like a key or
   like a section ("QA section"). These entries (`sidebarRow` in
   `patterns.json`) hold only in their row of the sidebar: the same words
-  anywhere else, a machine's row in Settings included, stay English. bb's
-  own groups and the Personal project keep their entries.
+  anywhere else, a machine's row in Settings included, stay English, also
+  a button bb moves out of the header. bb's own groups and the Personal
+  project keep their entries.
 - Claude Code's context categories in the composer's context window
   breakdown ("System tools", "MCP tools", "Messages", "Manual compact
   buffer", …) and bb's entries under "Messages" ("Tool results", "Tool

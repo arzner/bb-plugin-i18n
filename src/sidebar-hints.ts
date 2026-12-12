@@ -9,9 +9,10 @@
  *
  * Unlike an ordinary template, such an entry never matches a label by its
  * shape. The translator knows the row's name (the thread's title, the
- * group's name), splits the hint at exactly that text, and looks up what is
- * around it ("Open {name}") among the entries of the row's kind; `{name}`
- * becomes the name as bb wrote it. So a title that reads like a key
+ * group's name): an entry of the row's kind holds when its English with
+ * that name in place of `{name}` is the whole hint, character for character,
+ * as bb builds it (`Open ${title}`); `{name}` becomes the name as bb wrote
+ * it, line breaks and all. So a title that reads like a key
  * ("settings") or holds the words of another template ("Notes section
  * actions", "… (unsubmitted draft)") stays the title, and a bare "{name}
  * actions" never reaches an "… actions" label anywhere else: a hint that
@@ -53,10 +54,15 @@ export interface SidebarHintRules {
   /**
    * The translation of `hint`, a hint of a sidebar row of kind `row` whose
    * name is `name` (exactly as the row shows it), or `null` to leave it as
-   * bb wrote it: the hint is not one of the row's entries around that name,
-   * or it is too long for a label.
+   * bb wrote it: the hint is not one of the row's entries around that name.
    */
   translate(row: SidebarRow, hint: string, name: string): string | null;
+  /**
+   * Whether `hint` has the words of an entry around some name. A hint the
+   * translator gave such a translation is looked at again where bb puts it:
+   * moved out of its row, it gets its English back.
+   */
+  fits(hint: string): boolean;
   /** The row's entries, for tools that explain a translation. */
   entries(): readonly SidebarHintEntry[];
 }
@@ -66,12 +72,6 @@ export const MAX_SIDEBAR_HINT_LENGTH = 240;
 
 const SLOT = "{name}";
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
-/** What ends a line: a name holds none, as for a template's `{name}`. */
-const LINE_BREAK = /[\n\r\u2028\u2029]/;
-const EDGES = /^(\s*)[\s\S]*?(\s*)$/;
-
-/** `normalizeKey` of translate.ts. */
-const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
 
 function isSidebarRow(value: unknown): value is SidebarRow {
   return typeof value === "string" && (SIDEBAR_ROWS as readonly string[]).includes(value);
@@ -127,41 +127,41 @@ export function checkSidebarHintEntry(
  */
 export function compileSidebarHints(entries: readonly SidebarHintEntry[]): SidebarHintRules | null {
   if (entries.length === 0) return null;
-  const byRow = new Map<SidebarRow, Map<string, string>>();
+  /** The words before and after `{name}`, and the translation. */
+  type Shape = { readonly before: string; readonly after: string; readonly text: string };
+  const byRow = new Map<SidebarRow, Shape[]>();
+  const seen = new Set<string>();
   for (const entry of entries) {
-    let shapes = byRow.get(entry.sidebarRow);
-    if (shapes === undefined) {
-      shapes = new Map();
-      byRow.set(entry.sidebarRow, shapes);
-    }
-    if (shapes.has(entry.en)) throw new Error(`"${entry.en}" is listed twice for sidebarRow ${entry.sidebarRow}`);
-    shapes.set(entry.en, entry.text);
+    const key = `${entry.sidebarRow}\u0000${entry.en}`;
+    if (seen.has(key)) throw new Error(`"${entry.en}" is listed twice for sidebarRow ${entry.sidebarRow}`);
+    seen.add(key);
+    const at = entry.en.indexOf(SLOT);
+    const shape = { before: entry.en.slice(0, at), after: entry.en.slice(at + SLOT.length), text: entry.text };
+    const shapes = byRow.get(entry.sidebarRow) ?? [];
+    shapes.push(shape);
+    byRow.set(entry.sidebarRow, shapes);
   }
+  const around = (hint: string, { before, after }: Shape) =>
+    hint.length > before.length + after.length && hint.startsWith(before) && hint.endsWith(after);
+  const all = [...byRow.values()].flat();
   return {
     size: entries.length,
     entries: () => entries,
     translate(row, hint, name) {
-      const shapes = byRow.get(row);
-      if (shapes === undefined) return null;
-      if (hint.length > MAX_SIDEBAR_HINT_LENGTH || name.trim().length === 0 || LINE_BREAK.test(name)) return null;
-      // Every place the name stands in the hint: the words around it make
-      // the shape. A shape no entry has is no split ("Open Open" of a thread
-      // titled "Open" is "Open " + title, not title + " Open"); two that
-      // read differently leave the hint English.
+      if (name.trim().length === 0) return null;
+      // The hint is the entry's English with the name in its place, as bb
+      // builds it: no split to guess ("Open Open" of a thread titled
+      // "Open"; a title that ends in "(unsubmitted draft)").
       let found: string | null = null;
-      for (let at = hint.indexOf(name); at !== -1; at = hint.indexOf(name, at + 1)) {
-        const before = hint.slice(0, at);
-        const after = hint.slice(at + name.length);
-        const text = shapes.get(normalizeKey(`${before}${SLOT}${after}`));
-        if (text === undefined) continue;
-        // bb's spacing at the edges of the hint, as for any label.
-        const leading = at > 0 ? (EDGES.exec(before)?.[1] ?? "") : "";
-        const trailing = after.length > 0 ? (EDGES.exec(after)?.[2] ?? "") : "";
-        const output = `${leading}${text.replace(SLOT, () => name)}${trailing}`;
+      for (const shape of byRow.get(row) ?? []) {
+        if (hint.length !== shape.before.length + name.length + shape.after.length) continue;
+        if (!around(hint, shape) || hint.slice(shape.before.length, hint.length - shape.after.length) !== name) continue;
+        const output = shape.text.replace(SLOT, () => name);
         if (found !== null && found !== output) return null;
         found = output;
       }
       return found;
     },
+    fits: (hint) => all.some((shape) => around(hint, shape)),
   };
 }

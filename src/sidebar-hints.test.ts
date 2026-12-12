@@ -87,7 +87,7 @@ describe("sidebar hint entries", () => {
   });
 });
 
-describe("a sidebar hint split at the row's name", () => {
+describe("a sidebar hint with the row's name", () => {
   const rules = compileSidebarHints(RU)!;
 
   it.each([
@@ -109,6 +109,9 @@ describe("a sidebar hint split at the row's name", () => {
     ["Open Acme\u00a0 Clients", "Acme\u00a0 Clients", "Открыть тред «Acme\u00a0 Clients»"],
     ["Open $& and $1", "$& and $1", "Открыть тред «$& and $1»"],
     ["Open {name}", "{name}", "Открыть тред «{name}»"],
+    // bb keeps a line break in a title (its API takes one).
+    ["Open First\nSecond", "First\nSecond", "Открыть тред «First\nSecond»"],
+    ["Open  spaced ", " spaced ", "Открыть тред « spaced »"],
   ])("translates %j of %j", (hint, name, expected) => {
     expect(rules.translate("thread", hint, name)).toBe(expected);
   });
@@ -117,18 +120,27 @@ describe("a sidebar hint split at the row's name", () => {
     ["a name the hint does not hold", "Open Fix", "Bug"],
     ["a hint of no entry", "Close Fix", "Fix"],
     ["a blank name", "Open  ", " "],
-    ["a name over two lines", "Open a\nb", "a\nb"],
     ["the name of another row's kind", "Fix actions", "Fix"],
+    // Only the hint bb builds, `Open ${title}`: other spacing is not it.
+    ["other spacing around the name", "Open\u00a0Fix", "Fix"],
+    ["space before the hint", " Open Fix", "Fix"],
+    ["the name in another place", "Open Fix Fix", "Fix"],
   ])("leaves %s English", (_case, hint, name) => {
     expect(rules.translate("thread", hint, name)).toBeNull();
   });
 
-  it("takes a 200-character title, and nothing longer than a label", () => {
-    const title = "T".repeat(200);
-    expect(rules.translate("thread", `Open ${title}`, title)).toBe(`Открыть тред «${title}»`);
-    expect(rules.translate("thread", `Open ${title} (unsubmitted draft)`, title)).toBe(`Открыть тред «${title}» (черновик)`);
-    const long = "T".repeat(MAX_STRING_LENGTH);
-    expect(rules.translate("thread", `Open ${long}`, long)).toBeNull();
+  it("takes a 200-character title, and a longer one too: the hint is compared, not matched", () => {
+    for (const title of ["T".repeat(200), "T".repeat(MAX_STRING_LENGTH * 2)]) {
+      expect(rules.translate("thread", `Open ${title}`, title)).toBe(`Открыть тред «${title}»`);
+      expect(rules.translate("thread", `Open ${title} (unsubmitted draft)`, title)).toBe(`Открыть тред «${title}» (черновик)`);
+    }
+  });
+
+  it("knows a hint with an entry's words, whatever the name", () => {
+    for (const hint of ["Open Fix", "Open Fix (unsubmitted draft)", "Acme actions", "Open First\nSecond"]) {
+      expect(rules.fits(hint), hint).toBe(true);
+    }
+    for (const hint of ["Open", " actions", "Close Fix", "Открыть тред «Fix»"]) expect(rules.fits(hint), hint).toBe(false);
   });
 
   it("translates a group's hint around the group's whole name", () => {
@@ -223,6 +235,7 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
     "Notes section actions",
     "Fix (unsubmitted draft)",
     "Acme\u00a0Clients  2",
+    "First\nSecond",
     "T".repeat(200),
   ];
 
@@ -289,6 +302,30 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
     expect(link.getAttribute("aria-label")).toBe("Open Ship it (unsubmitted draft)");
   });
 
+  it("translates the row link when bb puts the title back after a rename is given up", () => {
+    // While the title is edited, bb shows an input in its place.
+    const markup = threadRow("Fix the login bug");
+    const title = /<span id="t1-title"[^>]*>.*?<\/span><\/span>/.exec(markup)![0];
+    const instance = start(markup.replace(title, '<input id="t1-input" value="Fix the login bug">'));
+    const link = document.getElementById("t1-link")!;
+    expect(link.getAttribute("aria-label")).toBe("Open Fix the login bug");
+    // Given up: the input goes, the title returns, the link's hint stays.
+    const input = document.getElementById("t1-input")!;
+    input.insertAdjacentHTML("afterend", title);
+    input.remove();
+    instance.flush();
+    expect(link.getAttribute("aria-label")).toBe(hints.translate("thread", "Open Fix the login bug", "Fix the login bug"));
+  });
+
+  it("gives the row link its English back when the title changes and the hint does not", () => {
+    const instance = start(threadRow("Fix the login bug"));
+    const link = document.getElementById("t1-link")!;
+    expect(link.getAttribute("aria-label")).not.toBe("Open Fix the login bug");
+    document.getElementById("t1-title")!.setAttribute("title", "Ship it");
+    instance.flush();
+    expect(link.getAttribute("aria-label")).toBe("Open Fix the login bug");
+  });
+
   it("puts the English back when the row moves under translate=\"no\", and translates it when it moves out", async () => {
     start(`<div id="kept" translate="no"></div><div id="home">${threadRow("Fix the login bug")}</div>`);
     const row = document.querySelector("[data-sidebar-rename-row]")!;
@@ -342,6 +379,15 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
     expect(hint("g-toggle")).toBe(templates.translate(`Collapse ${name} section`));
     // The thread's own buttons below the header keep their entries.
     expect(hint("g-thread-menu")).toBe(exact("Thread actions"));
+  });
+
+  it("gives a group's button its English back when bb moves it out of the header", () => {
+    const instance = start(`${groupHeader("project", "Acme", "g")}<main id="main"></main>`);
+    const menu = document.getElementById("g-menu")!;
+    expect(menu.getAttribute("aria-label")).toBe(hints.translate("group", "Acme actions", "Acme"));
+    document.getElementById("main")!.append(menu);
+    instance.flush();
+    expect(menu.getAttribute("aria-label")).toBe("Acme actions");
   });
 
   it("leaves a section's labels to the section's templates", () => {

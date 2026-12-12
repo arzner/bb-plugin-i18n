@@ -512,13 +512,33 @@ export class Translator {
         this.queue.add(record.target);
       } else if (record.type === "attributes") {
         this.queue.add(record.target);
+        if (record.attributeName === "title") this.queueThreadLink(record.target);
       } else {
-        for (const added of record.addedNodes) this.queue.add(added);
+        for (const added of record.addedNodes) {
+          this.queue.add(added);
+          this.queueThreadLink(added);
+        }
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
     }
     if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
+  }
+
+  /**
+   * The link over a thread's row reads the title its row shows
+   * (`threadTitle`): when bb puts a title back (a rename given up: the
+   * input goes, the title returns, the link's hint stays) or changes its
+   * `title`, the row's link is looked at again.
+   */
+  private queueThreadLink(node: Node): void {
+    if (this.sidebarHints === null || node.nodeType !== Node.ELEMENT_NODE) return;
+    const element = node as Element;
+    const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
+    const row = title?.closest(SIDEBAR_ROW);
+    if (row == null) return;
+    const link = [...row.querySelectorAll(THREAD_LINK)].find((found) => found.closest(SIDEBAR_ROW) === row);
+    if (link !== undefined && !element.contains(link)) this.queue.add(link);
   }
 
   /**
@@ -812,7 +832,9 @@ export class Translator {
       // A hint that is a name or an agent's words while its element shows
       // bb's labels stays as bb wrote it, also one we translated before.
       const named = this.keptHint(element, attribute, english);
-      if (ours && !named && !this.dependsOnPlace(english)) continue;
+      // A sidebar hint of ours is looked at again too: moved out of its row,
+      // it gets its English back.
+      if (ours && !named && !this.dependsOnPlace(english) && this.sidebarHints?.fits(english) !== true) continue;
 
       // A hint of a sidebar row around the row's own name: translated by
       // the row's sidebar hints only, or not at all (`sidebarHint`).
@@ -903,12 +925,14 @@ export class Translator {
    *
    * - The link over a thread's row ("Open <title>", "Open <title> (unsubmitted
    *   draft)") holds the thread's title: only the `thread` sidebar hints
-   *   translate it, split at the title the row shows, never an exact key or
-   *   a template ("Open settings" of a thread titled "settings"). `null`
-   *   (English) when the row shows no title or the hint is not one of them.
+   *   translate it, an entry whose English with the title the row shows in
+   *   place of `{name}` is the whole hint; never an exact key or a template
+   *   ("Open settings" of a thread titled "settings"). `null` (English) when
+   *   the row shows no title or no entry gives the hint. A title bb puts
+   *   back has the link looked at again (`queueThreadLink`).
    * - In the header of a group a person named (a project's, a machine's), a
-   *   hint the `group` entries translate around the group's name ("New
-   *   thread in <project>", "<project> actions"). Any other hint there
+   *   hint the `group` entries give with the group's name ("New thread in
+   *   <project>", "<project> actions"). Any other hint there
    *   ("Collapse <name> section", a section's "<name> section actions")
    *   goes the usual way, with the guard of `translateAttributes`.
    */

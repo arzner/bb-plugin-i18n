@@ -258,8 +258,10 @@ function contextEntriesOf(
 
 /**
  * The sidebar hints that would translate `text`: each entry whose words
- * stand around a name in it, with that name (sidebar-hints.ts splits the
- * hint at the name the row shows; here the name is what the words leave).
+ * stand around a name in it, with that name. In bb an entry holds when the
+ * row shows that name (sidebar-hints.ts compares the hint with the entry's
+ * English around it), so the same text with the same name is translated
+ * here as there.
  */
 function sidebarHintsOf(locale: DictionaryLocale, text: string): SidebarHintExplanation[] {
   const rules = sidebarHintsFor(locale);
