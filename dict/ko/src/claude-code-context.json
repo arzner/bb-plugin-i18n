@@ -1,0 +1,58 @@
+[
+ {
+  "en": "System prompt",
+  "ko": "시스템 프롬프트"
+ },
+ {
+  "en": "System tools",
+  "ko": "시스템 도구"
+ },
+ {
+  "en": "MCP tools",
+  "ko": "MCP 도구"
+ },
+ {
+  "en": "Memory files",
+  "ko": "메모리 파일"
+ },
+ {
+  "en": "Messages",
+  "ko": "메시지"
+ },
+ {
+  "en": "Free space",
+  "ko": "여유 공간"
+ },
+ {
+  "en": "Autocompact buffer",
+  "ko": "자동 압축 버퍼"
+ },
+ {
+  "en": "Manual compact buffer",
+  "ko": "수동 압축 버퍼"
+ },
+ {
+  "en": "Tool results",
+  "ko": "도구 결과"
+ },
+ {
+  "en": "Assistant messages",
+  "ko": "어시스턴트 메시지"
+ },
+ {
+  "en": "User messages",
+  "ko": "사용자 메시지"
+ },
+ {
+  "en": "Tool calls",
+  "ko": "도구 호출"
+ },
+ {
+  "en": "Redirected context",
+  "ko": "리디렉션된 컨텍스트"
+ },
+ {
+  "en": "Unattributed",
+  "ko": "분류되지 않음"
+ }
+]

@@ -104,5 +104,9 @@
   { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "ru": "bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например {name}. Оставь поле пустым, чтобы обойтись без префикса." },
   { "en": "{label} · paired {label2}", "ru": "{label} · сопряжена {label2}" },
   { "en": "{label} · paired Yesterday", "ru": "{label} · сопряжена вчера" },
-  { "en": "last seen {label}", "ru": "была в сети {label}" }
+  { "en": "last seen {label}", "ru": "была в сети {label}" },
+  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "sidebarRow": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "ru": "Открыть тред «{name}» (неотправленный черновик)", "sidebarRow": "thread" },
+  { "en": "New thread in {name}", "ru": "Новый тред в разделе «{name}»", "sidebarRow": "group" },
+  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "sidebarRow": "group" }
 ]

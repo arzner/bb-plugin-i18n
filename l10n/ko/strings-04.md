@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Removing the marketplace failed | 마켓플레이스를 제거하지 못했습니다 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing… | 제거하는 중… | SettingsView (text) | `src/bb-0.51-05.json` |
+| Rename | 이름 변경 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
+| Rename machine | 머신 이름 변경 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Rename the focused thread. | 포커스된 스레드의 이름을 변경합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Rename thread | 스레드 이름 변경 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Renamed | 이름 변경함 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
+| Renaming | 이름 변경 중 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | 다이어그램 렌더링 중… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | PDF 렌더링 중… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
 | Renders a custom interaction inside a thread. | 스레드 안에 사용자 지정 상호 작용을 렌더링합니다. | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -684,6 +692,8 @@
 | System default | 시스템 기본값 | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
 | System Message | 시스템 메시지 | thread-detail (text) | `src/bb-0.51-06.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | 여기서는 시스템 알림을 사용할 수 없습니다. HTTPS나 localhost를 통해 지원되는 브라우저를 사용하세요. | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| System prompt | 시스템 프롬프트 |  | `src/claude-code-context.json` |
+| System tools | 시스템 도구 |  | `src/claude-code-context.json` |
 | Tags | 태그 | plugin memory (text) | `src/bb-0.51-10.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-10.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | https:// 주소로 bb를 제공하려면 Tailscale에 HTTPS 인증서가 필요합니다. 같은 DNS 설정에 있습니다. | plugin tailscale (body) | `src/bb-0.51-10.json` |
@@ -996,15 +1006,5 @@
 | Timeline image preview | 타임라인 이미지 미리 보기 | thread-detail (title) | `src/bb-0.51-07.json` |
 | Tint browser tabs to tell instances apart. | 인스턴스를 구분할 수 있도록 브라우저 탭에 색을 입힙니다. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
 | Title | 제목 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Bash 명령 행의 제목으로 명령 자체 대신 Claude가 작성한 짧은 명령 설명을 표시합니다. 승인 프롬프트에는 여전히 명령이 표시됩니다. 각 스레드의 다음 메시지부터 적용되며, 기존 행은 제목이 유지됩니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Titles use the start of the prompt. | 제목은 프롬프트의 시작 부분을 사용합니다. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
-| To | 받는 사람 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | 서버를 실행할 머신을 바꾸려면 아래의 다른 머신에서 ⋯ 메뉴를 열고 다음을 선택하세요: | SettingsView (text) | `src/bb-0.51-07.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 끌 수 있는 항목을 집으려면 스페이스바를 누르세요. 끄는 동안 화살표 키로 항목을 옮기세요. 스페이스바를 다시 누르면 항목이 새 위치에 놓이고, Esc를 누르면 취소됩니다. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
-| To-do list | 할 일 목록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Today | 오늘 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | 할 일 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
-| Toggle diff | diff 전환 | plugin git (title) | `src/bb-0.51-10.json` |
-| Toggle focused chat pane size | 포커스된 채팅 창 크기 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

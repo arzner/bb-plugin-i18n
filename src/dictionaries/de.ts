@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -2635,6 +2636,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP-Server",
   "MCP server · tool call approval": "MCP-Server · Freigabe eines Tool-Aufrufs",
   "MCP server, bb CLI install, and Settings search": "MCP-Server, Installation der bb CLI und Suche in den Einstellungen",
+  "MCP tools": "MCP-Tools",
   "MERGED": "GEMERGT",
   "Machine": "Rechner",
   "Machine access": "Rechnerzugriff",
@@ -2679,6 +2681,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus.",
   "Managed in": "Verwaltet in",
   "Manual": "Manuell",
+  "Manual compact buffer": "Puffer für manuelles Komprimieren",
   "Manual install": "Manuelle Installation",
   "Manually": "Manuell",
   "Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins.": "Viele Funktionen von bb selbst sind mit denselben Werkzeugen gebaut, die du auch hast. Die GitHub-Integration, die Erinnerung der Agents, geplante Jobs und sogar der Fernzugriff sind alles Plugins.",
@@ -2747,6 +2750,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message queue edge cases:": "Randfälle der Nachrichten-Warteschlange:",
   "Message this thread": "Diesem Thread schreiben",
   "Messaged agent": "Nachricht an Agent gesendet",
+  "Messages": "Nachrichten",
   "Messages above send together": "Die Nachrichten oben werden zusammen gesendet",
   "Messaging agent": "Schreibt Agent",
   "Meta device authorization expired. Please restart login.": "Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu.",
@@ -3873,6 +3877,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "Aufnahme",
   "Recording too short (minimum 1 second)": "Aufnahme zu kurz (mindestens 1 Sekunde)",
   "Red": "Rot",
+  "Redirected context": "Umgeleiteter Kontext",
   "Redo": "Wiederholen",
   "Refactor the auth flow": "Den Auth-Ablauf refaktorieren",
   "Refactor the timeline cache": "Den Verlaufs-Cache refaktorieren",
@@ -4876,6 +4881,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "System error": "Systemfehler",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "Systembenachrichtigungen sind hier nicht verfügbar. Verwende einen unterstützten Browser über HTTPS oder localhost.",
   "System prompt": "System-Prompt",
+  "System tools": "System-Tools",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve ist eingerichtet, aber die Adresse antwortet noch nicht",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve ist eingerichtet, aber die Adresse führt zu einem anderen bb-Server",
   "Tailscale Serve mapping removed": "Tailscale-Serve-Zuordnung entfernt",
@@ -5286,8 +5292,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut.",
   "Too many wrong codes. Wait a few minutes, then try again.": "Zu viele falsche Codes. Warte ein paar Minuten und versuche es dann erneut.",
   "Tool arguments": "Tool-Argumente",
+  "Tool calls": "Tool-Aufrufe",
   "Tool execution interrupted": "Tool-Ausführung unterbrochen",
   "Tool name, such as linear__create_issue": "Tool-Name, etwa linear__create_issue",
+  "Tool results": "Tool-Ergebnisse",
   "Top level": "Oberste Ebene",
   "Top list": "Liste oben",
   "Top list (built-in)": "Obere Liste (integriert)",
@@ -5359,6 +5367,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "Wird aus dem Archiv geholt…",
   "Unassign me": "Mich entfernen",
   "Unassigned": "Nicht zugewiesen",
+  "Unattributed": "Nicht zugeordnet",
   "Unavailable": "Nicht verfügbar",
   "Unavailable for this version of BB.": "Für diese Version von BB nicht verfügbar.",
   "Unavailable method": "Nicht verfügbare Verbindungsart",
@@ -6065,6 +6074,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} · paired {label2}", text: "{label} · gekoppelt {label2}" },
   { en: "{label} · paired Yesterday", text: "{label} · gekoppelt gestern" },
   { en: "last seen {label}", text: "zuletzt online {label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "Thread „{name}“ öffnen", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Thread „{name}“ öffnen (nicht gesendeter Entwurf)", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "Neuer Thread im Abschnitt „{name}“", sidebarRow: "group" },
+  { en: "{name} actions", text: "Aktionen für Abschnitt „{name}“", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [];

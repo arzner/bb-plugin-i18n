@@ -323,6 +323,14 @@ format is described in the README ("Templates with numbers and names").
 6. **A name in a sidebar hint** goes in «» quotes: «Згорнути розділ «{name}»»,
    «Згорнути треди «{name}»». bb's own groups are named as the sidebar shows
    them: «Згорнути розділ «Треди»».
+7. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 6: the link over a thread's row «Відкрити тред
+   «{name}»», with a draft «Відкрити тред «{name}» (ненадіслана чернетка)»; the
+   new-thread button and the menu of a project's or a machine's group «Новий
+   тред у розділі «{name}»», «Дії з розділом «{name}»», worded like the same
+   header's «Згорнути розділ «{name}»» and like bb's own Personal project. The
+   name is never changed, so the phrase is built around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -406,3 +414,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | Ukrainian |
+|---|---|
+| System prompt | Системний промпт |
+| System tools | Системні інструменти |
+| MCP tools | Інструменти MCP |
+| Memory files | Файли пам’яті |
+| Custom agents | Власні агенти |
+| Skills | Навички |
+| Messages | Повідомлення |
+| Free space | Вільне місце |
+| Autocompact buffer | Буфер автостиснення |
+| Manual compact buffer | Буфер ручного стиснення |
+| Tool results (under Messages, bb's own) | Результати інструментів |
+| Tool calls (under Messages, bb's own) | Виклики інструментів |
+| Assistant messages (under Messages, bb's own) | Повідомлення асистента |
+| User messages (under Messages, bb's own) | Повідомлення користувача |
+| Attachments (under Messages, bb's own) | Вкладення |
+| Redirected context (under Messages, bb's own) | Перенаправлений контекст |
+| Unattributed (under Messages, bb's own) | Без категорії |

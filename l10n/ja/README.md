@@ -45,12 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4782 |
+| translated | 4794 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
+| sidebar hints with the row's name | 4 |
 | sentences translated as one unit | 43 |
 | window titles | 37 |
 
@@ -60,11 +61,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't change automatic bb updates. |
-| [2](strings-02.md) | Couldn't check for updates | Invalid parent directory. |
-| [3](strings-03.md) | Invalid root directory. | Preferred microphone unavailable. Using… |
-| [4](strings-04.md) | Prefix | Stop and remove |
-| [5](strings-05.md) | Stop annotating | → rendering first cut |
+| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
+| [2](strings-02.md) | Couldn't change automatic bb updates. | Invalid Docs link. Expected a vault and… |
+| [3](strings-03.md) | Invalid git branch name | Port to share |
+| [4](strings-04.md) | Posting… | Steer when ready |
+| [5](strings-05.md) | Steer when ready (Enter) | → rendering first cut |
 
 ## Templates
 
@@ -183,6 +184,21 @@ of the same label. ja has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：`{name}`）。空欄にするとプレフィックスなしになります。 |
 | {label} · paired {label2} | {label} · ペアリング：{label2} |
 | last seen {label} | 最終オンライン：{label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/ja/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く（未送信の下書きあり） |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | 「`{name}`」セクションに新しいスレッド |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | 「`{name}`」セクションの操作 |
 
 ## Sentences translated as one unit
 

@@ -1,0 +1,34 @@
+[
+ {
+  "en": "System tools",
+  "zh-CN": "系统工具"
+ },
+ {
+  "en": "MCP tools",
+  "zh-CN": "MCP 工具"
+ },
+ {
+  "en": "Messages",
+  "zh-CN": "消息"
+ },
+ {
+  "en": "Manual compact buffer",
+  "zh-CN": "手动压缩缓冲区"
+ },
+ {
+  "en": "Tool results",
+  "zh-CN": "工具结果"
+ },
+ {
+  "en": "Tool calls",
+  "zh-CN": "工具调用"
+ },
+ {
+  "en": "Redirected context",
+  "zh-CN": "重定向的上下文"
+ },
+ {
+  "en": "Unattributed",
+  "zh-CN": "未归类"
+ }
+]

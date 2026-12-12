@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
+| New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
+| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
 | New bb skill | 新建 bb 技能 | plugin skills (label) | `src/bb-0.51-14.json` |
 | New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
-| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

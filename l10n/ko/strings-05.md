@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Bash 명령 행의 제목으로 명령 자체 대신 Claude가 작성한 짧은 명령 설명을 표시합니다. 승인 프롬프트에는 여전히 명령이 표시됩니다. 각 스레드의 다음 메시지부터 적용되며, 기존 행은 제목이 유지됩니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Titles use the start of the prompt. | 제목은 프롬프트의 시작 부분을 사용합니다. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
+| To | 받는 사람 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | 서버를 실행할 머신을 바꾸려면 아래의 다른 머신에서 ⋯ 메뉴를 열고 다음을 선택하세요: | SettingsView (text) | `src/bb-0.51-07.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 끌 수 있는 항목을 집으려면 스페이스바를 누르세요. 끄는 동안 화살표 키로 항목을 옮기세요. 스페이스바를 다시 누르면 항목이 새 위치에 놓이고, Esc를 누르면 취소됩니다. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| To-do list | 할 일 목록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Today | 오늘 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Todo | 할 일 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Toggle diff | diff 전환 | plugin git (title) | `src/bb-0.51-10.json` |
+| Toggle focused chat pane size | 포커스된 채팅 창 크기 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | 모델 선택기 열기/닫기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | 패널 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | 패널 전체 화면 전환 | app-command-metadata (text) | `src/bb-0.51-07.json` |
@@ -18,7 +28,9 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 도구 인수 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | 도구 호출 |  | `src/claude-code-context.json` |
 | Tool name, such as linear\_\_create\_issue | 도구 이름(예: linear\_\_create\_issue) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | 도구 결과 |  | `src/claude-code-context.json` |
 | Tool: | 도구: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | 도구 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 최상위 | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -81,6 +93,7 @@
 | Unassign me | 나에게서 할당 해제 | plugin github (text) | `src/bb-0.51-10.json` |
 | Unassigned | 지정되지 않음 | SettingsView (text) | `src/bb-0.51-07.json` |
 | unassigned | 할당 해제됨 |  | `core.json` |
+| Unattributed | 분류되지 않음 |  | `src/claude-code-context.json` |
 | Unavailable | 사용할 수 없음 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | 이 버전의 BB에서는 사용할 수 없습니다. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Unavailable plugin | 사용할 수 없는 플러그인 | SettingsView (title) | `src/bb-0.51-07.json` |
@@ -208,6 +221,7 @@
 | User | 사용자 | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | 사용자 답변 요청함 | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | 사용자 명령 | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | 사용자 메시지 |  | `src/claude-code-context.json` |
 | Utilities | 유틸리티 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | 값 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | 값 복사됨 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |

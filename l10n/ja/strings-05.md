@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer when ready (Enter) | 準備ができたら割り込み（Enter） |  | `core.json` |
+| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | この時間アイドル状態が続いたエージェントを停止してメモリを解放します。スレッドの履歴は保持され、次のメッセージで再開します。5分ごとに確認します。 | SettingsView (description) | `src/bb-0.51-05.json` |
+| Stop all and move | すべて停止して移行 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Stop and add text | 停止してテキストを追加 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-05.json` |
+| Stop and add to draft | 停止して下書きに追加 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Stop and remove | 停止して削除 | plugin storage-retention (action) | `src/bb-0.51-09.json` |
 | Stop annotating | 注釈を終了 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | Stop editing queued message | キュー内のメッセージの編集をやめる | QueuedMessagesList (cancelLabel) | `src/bb-0.51-05.json` |
 | Stop editing sent message | 送信済みメッセージの編集をやめる | thread-detail (cancelLabel) | `src/bb-0.51-05.json` |
@@ -75,6 +82,8 @@
 | System error | システムエラー |  | `src/bb-0.52-04.json` |
 | System Message | システムメッセージ | thread-detail (text) | `src/bb-0.51-05.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | ここではシステム通知を利用できません。対応しているブラウザーで HTTPS または localhost を使ってください。 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
+| System prompt | システムプロンプト |  | `src/claude-code-context.json` |
+| System tools | システムツール |  | `src/claude-code-context.json` |
 | Tags | タグ | plugin memory (text) | `src/bb-0.51-09.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | https:// のアドレスで bb を提供するには、Tailscale に HTTPS 証明書が必要です。同じ DNS 設定にあります。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
@@ -430,8 +439,10 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | このネットワークからのサインインの試行が多すぎます。1分待ってから、もう一度お試しください。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-09.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 間違ったコードが多すぎます。数分待ってからもう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | ツールの引数 | plugin provider-codex (aria-label) | `src/bb-0.51-09.json` |
+| Tool calls | ツールの呼び出し |  | `src/claude-code-context.json` |
 | Tool execution interrupted | ツールの実行が中断されました |  | `src/bb-0.52-04.json` |
 | Tool name, such as linear\_\_create\_issue | ツール名（例：linear\_\_create\_issue） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | ツールの結果 |  | `src/claude-code-context.json` |
 | Tool: | ツール： | thread-detail (text) | `src/bb-0.51-06.json` |
 | Tools | ツール | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 最上位 | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -498,6 +509,7 @@
 | Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
 | Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
 | unassigned | 割り当て解除 |  | `core.json` |
+| Unattributed | 分類なし |  | `src/claude-code-context.json` |
 | Unavailable | 利用不可 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-06.json` |
 | Unavailable for this version of BB. | このバージョンの BB では利用できません。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Unavailable plugin | 利用できないプラグイン | SettingsView (title) | `src/bb-0.51-06.json` |

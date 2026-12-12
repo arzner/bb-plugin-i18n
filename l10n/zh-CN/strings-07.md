@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
+| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
+| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
+| Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
+| Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
+| Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
+| Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |

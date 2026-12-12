@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
+| Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
 | Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
 | MesloLGS NF | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Message | Сообщение | ThreadOutline (text) | `src/wave2-06.json` |
@@ -18,6 +20,7 @@
 | Message queue edge cases: | Краевые случаи очереди сообщений: |  | `src/wave5.json` |
 | Message this thread | Написать в этот тред |  | `src/wave2-09.json` |
 | Messaged agent | Сообщение агенту отправлено | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
+| Messages | Сообщения |  | `src/claude-code-context.json` |
 | Messages above send together | Сообщения выше отправляются вместе | QueuedMessagesList (aria-label, text) | `src/batch1.json` |
 | messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | сообщения в очереди, поставленные после нажатия «Остановить», отправляются, а не удерживаются; сообщение в очереди больше не может обогнать то, что ещё отправляется; сообщения и уведомления дочерних тредов, приходящие во время сжатия треда, ждут вместо падения. |  | `src/wave5.json` |
 | Messaging agent | Пишет агенту | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
@@ -1004,8 +1007,5 @@
 | Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
 | Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
 | Project Sources | Источники проекта |  | `src/batch3.json` |
-| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
-| Project: Personal | Проект: Личное |  | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

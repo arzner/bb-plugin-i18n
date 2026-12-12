@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Project: No project | Проект: Без проекта |  | `src/wave6.json` |
+| Project: Personal | Проект: Личное |  | `core.json` |
 | Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 | Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Projects settings | Настройки проектов |  | `src/wave6.json` |
@@ -250,6 +253,7 @@
 | Recording | Запись | plugin-frontend, plugin-sdk-thread-members (text) | `src/wave2-10.json` |
 | Recording too short (minimum 1 second) | Запись слишком короткая (минимум 1 секунда) | thread-and-compose (text) | `src/wave2-10.json` |
 | Red | Красный | SettingsView, plugin tasks (label, red) | `core.json` |
+| Redirected context | Перенаправленный контекст |  | `src/claude-code-context.json` |
 | Redo | Повторить | plugin docs (label) | `src/bb-0.50-plugins.json` |
 | Refactor the auth flow | Отрефакторить поток авторизации |  | `src/wave2-10.json` |
 | Refactor the timeline cache | Отрефакторить кэш ленты |  | `src/wave2-02.json` |
@@ -1002,9 +1006,5 @@
 | Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
 | Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
-| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
-| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
-| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

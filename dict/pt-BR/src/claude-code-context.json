@@ -1,0 +1,58 @@
+[
+ {
+  "en": "System prompt",
+  "pt-BR": "Prompt do sistema"
+ },
+ {
+  "en": "System tools",
+  "pt-BR": "Ferramentas do sistema"
+ },
+ {
+  "en": "MCP tools",
+  "pt-BR": "Ferramentas MCP"
+ },
+ {
+  "en": "Memory files",
+  "pt-BR": "Arquivos de memória"
+ },
+ {
+  "en": "Messages",
+  "pt-BR": "Mensagens"
+ },
+ {
+  "en": "Free space",
+  "pt-BR": "Espaço livre"
+ },
+ {
+  "en": "Autocompact buffer",
+  "pt-BR": "Buffer de compactação automática"
+ },
+ {
+  "en": "Manual compact buffer",
+  "pt-BR": "Buffer de compactação manual"
+ },
+ {
+  "en": "Tool results",
+  "pt-BR": "Resultados de ferramentas"
+ },
+ {
+  "en": "Assistant messages",
+  "pt-BR": "Mensagens do assistente"
+ },
+ {
+  "en": "User messages",
+  "pt-BR": "Mensagens do usuário"
+ },
+ {
+  "en": "Tool calls",
+  "pt-BR": "Chamadas de ferramentas"
+ },
+ {
+  "en": "Redirected context",
+  "pt-BR": "Contexto redirecionado"
+ },
+ {
+  "en": "Unattributed",
+  "pt-BR": "Sem atribuição"
+ }
+]

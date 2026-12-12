@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Removing bb's Tailscale Serve mapping… | Видалення зіставлення Tailscale Serve від bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Removing the marketplace failed | Не вдалося видалити маркетплейс | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing… | Видалення… | SettingsView (text) | `src/bb-0.51-05.json` |
+| Rename | Перейменувати | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
+| Rename machine | Перейменувати машину | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
+| Rename the focused thread. | Перейменувати тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Rename thread | Перейменувати тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Renamed | Перейменовано | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 | Renaming | Перейменовує | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 | Rendering diagram... | Малювання діаграми... | thread-detail (text) | `src/bb-0.51-05.json` |
 | Rendering PDF… | Малювання PDF… | plugin pdf-preview (text) | `src/bb-0.51-10.json` |
@@ -685,6 +693,8 @@
 | System default | Як у системі | MicrophonePreferences, SettingsView (label, text) | `src/bb-0.51-06.json` |
 | System Message | Системне повідомлення | thread-detail (text) | `src/bb-0.51-06.json` |
 | System notifications are unavailable here. Use a supported browser over HTTPS or localhost. | Системні сповіщення тут недоступні. Використовуй підтримуваний браузер через HTTPS або localhost. | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| System prompt | Системний промпт |  | `src/claude-code-context.json` |
+| System tools | Системні інструменти |  | `src/claude-code-context.json` |
 | Tags | Теги | plugin memory (text) | `src/bb-0.51-10.json` |
 | Tailscale | *kept in English on purpose* | marketplace, plugin tailscale (displayName, manifest.name) | `src/bb-0.51-10.json` |
 | Tailscale needs HTTPS certificates to serve bb at an https:// address. They're in the same DNS settings. | Tailscale потрібні HTTPS-сертифікати, щоб обслуговувати bb за адресою https://. Вони в тих самих налаштуваннях DNS. | plugin tailscale (body) | `src/bb-0.51-10.json` |
@@ -996,15 +1006,5 @@
 | Timed out | Час очікування минув | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Timeline image preview | Перегляд зображення в стрічці | thread-detail (title) | `src/bb-0.51-07.json` |
 | Tint browser tabs to tell instances apart. | Підфарбовуй вкладки браузера, щоб розрізняти екземпляри. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
-| Title | Назва | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Підписувати рядки команд Bash коротким описом команди від Claude замість самої команди. Запити схвалення все одно показують команду. Діє з наступного повідомлення кожного треду; наявні рядки зберігають свої назви. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Titles use the start of the prompt. | Назви беруться з початку промпту. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
-| To | Кому | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Щоб змінити машину, на якій працює сервер, відкрий меню ⋯ іншої машини нижче й вибери | SettingsView (text) | `src/bb-0.51-07.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
-| To-do list | Список справ | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | Завдання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
-| Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

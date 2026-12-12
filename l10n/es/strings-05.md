@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Titles use the start of the prompt. | Los títulos usan el inicio del prompt. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
+| To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para cambiar qué máquina ejecuta el servidor, abre el menú ⋯ de otra máquina abajo y elige | SettingsView (text) | `src/bb-0.51-07.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Para coger un elemento arrastrable, pulsa la barra espaciadora. Mientras arrastras, usa las flechas para moverlo. Pulsa de nuevo espacio para soltarlo en su nueva posición o Escape para cancelar. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| To-do list | Lista de tareas | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Today | Hoy | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Todo | Pendiente | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Toggle diff | Mostrar/ocultar diff | plugin git (title) | `src/bb-0.51-10.json` |
+| Toggle focused chat pane size | Alternar tamaño del panel de chat enfocado | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Toggle model picker | Alternar selector de modelo | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Mostrar/ocultar panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | Alternar pantalla completa del panel | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle queued messages | Mostrar/ocultar mensajes en cola | QueuedMessagesList (aria-label) | `src/bb-0.51-07.json` |
@@ -17,7 +27,9 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Demasiados intentos de inicio de sesión desde esta red. Espera un minuto y vuelve a intentarlo. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Demasiados códigos incorrectos. Espera unos minutos e inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Argumentos de la herramienta | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | Llamadas a herramientas |  | `src/claude-code-context.json` |
 | Tool name, such as linear\_\_create\_issue | Nombre de la herramienta, como linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | Resultados de herramientas |  | `src/claude-code-context.json` |
 | Tool: | Herramienta: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nivel superior | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -80,6 +92,7 @@
 | Unassign me | Quitarme | plugin github (text) | `src/bb-0.51-10.json` |
 | Unassigned | Sin asignar | SettingsView (text) | `src/bb-0.51-07.json` |
 | unassigned | se quitó la asignación |  | `core.json` |
+| Unattributed | Sin atribuir |  | `src/claude-code-context.json` |
 | Unavailable | No disponible | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | No disponible para esta versión de BB. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Unavailable plugin | Plugin no disponible | SettingsView (title) | `src/bb-0.51-07.json` |
@@ -207,6 +220,7 @@
 | User | Usuario | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Se pidió respuesta al usuario | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | Comandos del usuario | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | Mensajes del usuario |  | `src/claude-code-context.json` |
 | Utilities | Utilidades | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |

@@ -800,6 +800,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。 | plugin automations (description) | `src/bb-0.51-03.json` |
 | Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
+| Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
 | Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Manually | 手动 |  | `src/bb-0.51-03.json` |
 | Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
@@ -843,6 +844,7 @@
 | MCP server | MCP 服务器 | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-07.json` |
 | MCP server · tool call approval | MCP 服务器 · 工具调用批准 | plugin provider-codex (detail) | `src/bb-0.51-10.json` |
 | MCP server, bb CLI install, and Settings search | MCP 服务器、bb CLI 安装和设置搜索 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| MCP tools | MCP 工具 |  | `src/claude-code-context.json` |
 | Med | 中 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Medium | 中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-08.json` |
 | Memory | 记忆 | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-07.json` |
@@ -879,6 +881,7 @@
 | Message queue edge cases: | 消息队列边缘情况： |  | `src/bb-0.51-03.json` |
 | Message this thread | 给此对话发消息 |  | `src/bb-0.51-03.json` |
 | Messaged agent | 已向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Messages | 消息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
 | Messaging agent | 正在向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Meta device authorization expired. Please restart login. | Meta 设备授权已过期。请重新登录。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -1003,8 +1006,5 @@
 | Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
 | New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
 | new | 新 |  | `src/bb-0.51-03.json` |
-| New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
-| New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

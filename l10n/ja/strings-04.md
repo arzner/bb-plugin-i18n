@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Posting… | 投稿しています… | plugin github (text) | `src/bb-0.51-08.json` |
+| PR review | PR レビュー | plugin skills (label) | `src/bb-0.51-04.json` |
+| PR unavailable | PR を利用できません | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Preferred microphone (unavailable) | 優先マイク（利用不可） | MicrophonePreferences (label) | `src/bb-0.51-04.json` |
+| Preferred microphone is disconnected. Using another input until it reconnects. | 優先マイクが切断されました。再接続されるまで別の入力を使います。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Preferred microphone unavailable. Using another input until it returns. | 優先マイクを利用できません。戻るまで別の入力を使います。 | MicrophonePreferences (text) | `src/bb-0.51-04.json` |
 | Prefix | プレフィックス | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Prefix must start a valid git branch name | プレフィックスは有効な Git ブランチ名の先頭になる必要があります | index (message) | `src/bb-0.51-04.json` |
 | Preparing a command… | コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -212,6 +218,7 @@
 | Recording | 録音中 | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-04.json` |
 | Recording too short (minimum 1 second) | 録音が短すぎます（最低1秒） | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Red | 赤 | SettingsView, plugin tasks (label, red) | `src/bb-0.51-04.json` |
+| Redirected context | リダイレクトされたコンテキスト |  | `src/claude-code-context.json` |
 | Redo | やり直す | plugin docs (label) | `src/bb-0.51-08.json` |
 | Refresh | 更新 | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-04.json` |
 | Refresh file | ファイルを更新 | FilePreview (aria-label, text) | `src/bb-0.51-04.json` |
@@ -999,12 +1006,5 @@
 | Steer failed | 割り込みに失敗しました | thread-detail (text) | `src/bb-0.51-05.json` |
 | Steer pending | 割り込み待ち | thread-detail (text) | `src/bb-0.51-05.json` |
 | Steer when ready | 準備ができたら割り込み | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Steer when ready (Enter) | 準備ができたら割り込み（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | この時間アイドル状態が続いたエージェントを停止してメモリを解放します。スレッドの履歴は保持され、次のメッセージで再開します。5分ごとに確認します。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Stop all and move | すべて停止して移行 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
-| Stop and add text | 停止してテキストを追加 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-05.json` |
-| Stop and add to draft | 停止して下書きに追加 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Stop and remove | 停止して削除 | plugin storage-retention (action) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

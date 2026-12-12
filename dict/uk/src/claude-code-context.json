@@ -1,0 +1,58 @@
+[
+ {
+  "en": "System prompt",
+  "uk": "Системний промпт"
+ },
+ {
+  "en": "System tools",
+  "uk": "Системні інструменти"
+ },
+ {
+  "en": "MCP tools",
+  "uk": "Інструменти MCP"
+ },
+ {
+  "en": "Memory files",
+  "uk": "Файли пам’яті"
+ },
+ {
+  "en": "Messages",
+  "uk": "Повідомлення"
+ },
+ {
+  "en": "Free space",
+  "uk": "Вільне місце"
+ },
+ {
+  "en": "Autocompact buffer",
+  "uk": "Буфер автостиснення"
+ },
+ {
+  "en": "Manual compact buffer",
+  "uk": "Буфер ручного стиснення"
+ },
+ {
+  "en": "Tool results",
+  "uk": "Результати інструментів"
+ },
+ {
+  "en": "Assistant messages",
+  "uk": "Повідомлення асистента"
+ },
+ {
+  "en": "User messages",
+  "uk": "Повідомлення користувача"
+ },
+ {
+  "en": "Tool calls",
+  "uk": "Виклики інструментів"
+ },
+ {
+  "en": "Redirected context",
+  "uk": "Перенаправлений контекст"
+ },
+ {
+  "en": "Unattributed",
+  "uk": "Без категорії"
+ }
+]

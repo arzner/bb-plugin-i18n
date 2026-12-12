@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -283,6 +284,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Assignee": "Responsável",
   "Assignees": "Responsáveis",
   "Assistant": "Assistente",
+  "Assistant messages": "Mensagens do assistente",
   "Attach HEAD to a branch in this checkout to create or switch branches here.": "Anexe o HEAD a uma branch nesta cópia local para criar ou trocar de branch aqui.",
   "Attach file": "Anexar arquivo",
   "Attach files": "Anexar arquivos",
@@ -307,6 +309,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Auto allows one thread per available processor.": "Auto permite uma conversa por processador disponível.",
   "Auto-merge": "Mesclagem automática",
   "Auto-merge on": "Mesclagem automática ativada",
+  "Autocompact buffer": "Buffer de compactação automática",
   "Automatic": "Automático",
   "Automatic GH_TOKEN": "GH_TOKEN automático",
   "Automatic GH_TOKEN value": "Valor do GH_TOKEN automático",
@@ -1515,6 +1518,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Forwarded to other machines using": "Encaminhado a outras máquinas usando",
   "Found files": "Arquivos encontrados",
   "Found on": "Encontrado em",
+  "Free space": "Espaço livre",
   "Fresher models, cross-provider questions": "Modelos mais novos, perguntas entre provedores",
   "From a terminal:": "Pelo terminal:",
   "Full": "Completo",
@@ -1950,6 +1954,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "Servidor MCP",
   "MCP server · tool call approval": "Servidor MCP · aprovação de chamada de ferramenta",
   "MCP server, bb CLI install, and Settings search": "Servidor MCP, instalação da CLI do bb e busca nos Ajustes",
+  "MCP tools": "Ferramentas MCP",
   "MERGED": "MESCLADO",
   "Machine": "Máquina",
   "Machine cleanup failed": "Falha na limpeza da máquina",
@@ -1984,6 +1989,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage": "Gerenciar",
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "Gerencie trabalho agendado do bb em projetos e pastas. As automações rodam tarefas recorrentes ou únicas sem prompt manual.",
   "Managed in": "Gerenciado em",
+  "Manual compact buffer": "Buffer de compactação manual",
   "Manual install": "Instalação manual",
   "Mark a file Viewed at a revision returned by files.": "Marcar um arquivo como Visto numa revisão retornada por files.",
   "Mark read": "Marcar como lida",
@@ -2018,6 +2024,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Memory & Context": "Memória e contexto",
   "Memory (MiB)": "Memória (MiB)",
   "Memory details": "Detalhes da memória",
+  "Memory files": "Arquivos de memória",
   "Memory importance": "Importância da memória",
   "Memory kind": "Tipo de memória",
   "Memory summary": "Resumo da memória",
@@ -2038,6 +2045,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message metadata": "Metadados da mensagem",
   "Message not found": "Mensagem não encontrada",
   "Messaged agent": "Mensagem enviada ao agente",
+  "Messages": "Mensagens",
   "Messages above send together": "As mensagens acima são enviadas juntas",
   "Messaging agent": "Enviando mensagem ao agente",
   "Meta device authorization expired. Please restart login.": "A autorização do dispositivo da Meta expirou. Comece o login de novo.",
@@ -2795,6 +2803,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "Gravando",
   "Recording too short (minimum 1 second)": "Gravação curta demais (mínimo de 1 segundo)",
   "Red": "Vermelho",
+  "Redirected context": "Contexto redirecionado",
   "Redo": "Refazer",
   "Refresh": "Atualizar",
   "Refresh GitHub data": "Atualizar dados do GitHub",
@@ -3542,6 +3551,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "System Message": "Mensagem do sistema",
   "System default": "Do sistema",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "As notificações do sistema não estão disponíveis aqui. Use um navegador compatível via HTTPS ou localhost.",
+  "System prompt": "Prompt do sistema",
+  "System tools": "Ferramentas do sistema",
   "Tailscale Serve is set up, but the address isn't answering yet": "O Tailscale Serve está configurado, mas o endereço ainda não responde",
   "Tailscale Serve is set up, but the address reaches a different bb server": "O Tailscale Serve está configurado, mas o endereço alcança outro servidor bb",
   "Tailscale Serve mapping removed": "Mapeamento do Tailscale Serve removido",
@@ -3867,7 +3878,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "Tentativas de login demais a partir desta rede. Espere um minuto e tente de novo.",
   "Too many wrong codes. Wait a few minutes, then try again.": "Códigos errados demais. Aguarde alguns minutos e tente de novo.",
   "Tool arguments": "Argumentos da ferramenta",
+  "Tool calls": "Chamadas de ferramentas",
   "Tool name, such as linear__create_issue": "Nome da ferramenta, como linear__create_issue",
+  "Tool results": "Resultados de ferramentas",
   "Tool:": "Ferramenta:",
   "Tools": "Ferramentas",
   "Top level": "Nível superior",
@@ -3924,6 +3937,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "Desarquivando...",
   "Unassign me": "Remover minha atribuição",
   "Unassigned": "Sem atribuição",
+  "Unattributed": "Sem atribuição",
   "Unavailable": "Indisponível",
   "Unavailable for this version of BB.": "Indisponível para esta versão do BB.",
   "Unavailable plugin": "Plugin indisponível",
@@ -4050,6 +4064,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "User": "Usuário",
   "User answer requested": "Resposta do usuário solicitada",
   "User commands": "Comandos do usuário",
+  "User messages": "Mensagens do usuário",
   "Utilities": "Utilitários",
   "Value": "Valor",
   "Value copied": "Valor copiado",
@@ -4409,6 +4424,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} · paired {label2}", text: "{label} · pareada {label2}" },
   { en: "{label} · paired Yesterday", text: "{label} · pareada ontem" },
   { en: "last seen {label}", text: "última conexão {label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "Abrir a conversa “{name}”", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Abrir a conversa “{name}” (rascunho não enviado)", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "Nova conversa na seção “{name}”", sidebarRow: "group" },
+  { en: "{name} actions", text: "Ações da seção “{name}”", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [

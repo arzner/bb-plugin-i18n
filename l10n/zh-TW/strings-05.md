@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | 以 Claude 對命令的簡短描述（而非命令本身）作為 Bash 命令那一列的標題。核准提示仍會顯示命令。從每個對話的下一則訊息開始生效；現有的列保留其標題。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Titles use the start of the prompt. | 標題使用提示詞的開頭。 | SettingsView (offDescription) | `src/bb-0.51-07.json` |
+| To | 收件者 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | 要變更執行伺服器的機器，請開啟下方另一台機器的 ⋯ 選單並選擇 | SettingsView (text) | `src/bb-0.51-07.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 按空白鍵拿起可拖曳的項目。拖曳時用方向鍵移動，再按空白鍵放到新位置，或按 Esc 取消。 | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| To-do list | 待辦清單 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Today | 今天 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Todo | 待辦 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Toggle diff | 切換差異檢視 | plugin git (title) | `src/bb-0.51-10.json` |
+| Toggle focused chat pane size | 切換目前聊天窗格大小 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | 切換模型選擇器 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | 切換面板 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel full screen | 切換面板全螢幕 | app-command-metadata (text) | `src/bb-0.51-07.json` |
@@ -18,7 +28,9 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | 來自此網路的登入嘗試過多。請等待一分鐘後重試。 | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | 配對碼輸入錯誤次數過多。請等待幾分鐘後再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | 工具引數 | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | 工具呼叫 |  | `src/claude-code-context.json` |
 | Tool name, such as linear\_\_create\_issue | 工具名稱，例如 linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | 工具結果 |  | `src/claude-code-context.json` |
 | Tool: | 工具： | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | 工具 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 頂層 | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -81,6 +93,7 @@
 | Unassign me | 取消指派給我 | plugin github (text) | `src/bb-0.51-10.json` |
 | Unassigned | 未指派 | SettingsView (text) | `src/bb-0.51-07.json` |
 | unassigned | 已取消指派 |  | `core.json` |
+| Unattributed | 未歸類 |  | `src/claude-code-context.json` |
 | Unavailable | 無法使用 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | 不適用於此版本的 BB。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Unavailable plugin | 無法使用的外掛 | SettingsView (title) | `src/bb-0.51-07.json` |
@@ -208,6 +221,7 @@
 | User | 使用者 | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | 已請求使用者回答 | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | 使用者命令 | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | 使用者訊息 |  | `src/claude-code-context.json` |
 | Utilities | 實用工具 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | 值 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | 值已複製 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |

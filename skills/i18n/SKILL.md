@@ -38,6 +38,12 @@ with an aria-label, or in a settings section. The translation above them is
 what bb shows everywhere else. A user dictionary entry for the text applies
 everywhere, so no context lines appear then.
 
+`sidebar:` lines (`sidebar` in JSON) list the sidebar hints of
+`dict/<lang>/patterns.json` that would translate the text in one row of the
+sidebar: the link over a thread's row ("Open <title>") or the header of a
+project's or a machine's group ("<name> actions"), with the name the row has
+to show for it. They hold nowhere else.
+
 An entry whose value equals its key keeps the label English on purpose. A
 language without a dictionary, English included, is "no entry" as well.
 Without `--locale` the command uses the language of the bb window used last,

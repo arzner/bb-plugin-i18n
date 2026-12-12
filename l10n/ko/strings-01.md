@@ -288,6 +288,7 @@
 | Assignee | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 어시스턴트 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Assistant messages | 어시스턴트 메시지 |  | `src/claude-code-context.json` |
 | Attach file | 파일 첨부 | plugin tasks (aria-label, title) | `src/bb-0.51-08.json` |
 | Attach files | 파일 첨부 | plugin composer, plugin plugin-api-docs, plugin tasks (aria-label, text, title) | `src/bb-0.51-08.json` |
 | Attach HEAD to a branch in this checkout to create or switch branches here. | 여기서 브랜치를 만들거나 전환하려면 이 작업 사본의 HEAD를 브랜치에 연결하세요. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
@@ -313,6 +314,7 @@
 | Auto allows one thread per available processor. | 자동은 사용 가능한 프로세서마다 스레드 하나를 허용합니다. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | 자동 병합 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | 자동 병합 켜짐 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Autocompact buffer | 자동 압축 버퍼 |  | `src/claude-code-context.json` |
 | Automatic | 자동 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN | 자동 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 자동 GH\_TOKEN 값 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
@@ -1004,7 +1006,5 @@
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 플러그인으로 bb의 거의 모든 것을 사용자 지정할 수 있습니다. 몇 개를 켜고 언제든지 바꾸세요. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | 바닥글 사용자 지정 | index (text) | `src/bb-0.51-02.json` |
 | Customize list | 목록 사용자 지정 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
-| Customize navigation | 탐색 사용자 지정 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
-| Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

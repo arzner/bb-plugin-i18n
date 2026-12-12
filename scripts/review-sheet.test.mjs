@@ -262,6 +262,22 @@ describe("renderReviewSheet", () => {
     expect(readme).not.toContain("GLOSSARY.md");
   });
 
+  it("lists the sidebar hints with their row, and only where there are any", () => {
+    const [{ content: readme }] = renderReviewSheet({
+      lang: "xx",
+      rows: [],
+      templates: [],
+      sidebarHints: [{ en: "Open {name}", text: "Öffne {name}", sidebarRow: "thread" }],
+      contexts: new Map(),
+      bbVersion: "9.9.9",
+      hasGlossary: false,
+    });
+    expect(readme).toContain("## Sidebar hints with the row's name");
+    expect(readme).toContain("| sidebar hints with the row's name | 1 |");
+    expect(readme).toMatch(/\| Open `\{name\}` \| the link over a thread's row in the sidebar \| Öffne `\{name\}` \|/);
+    expect(byPath.get("README.md")).not.toContain("Sidebar hints");
+  });
+
   it("shows what bb displays for a key without its own translation", () => {
     const asked = [];
     const files = renderReviewSheet({

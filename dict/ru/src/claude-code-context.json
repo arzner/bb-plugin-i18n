@@ -1,0 +1,34 @@
+[
+ {
+  "en": "System tools",
+  "ru": "Системные инструменты"
+ },
+ {
+  "en": "MCP tools",
+  "ru": "Инструменты MCP"
+ },
+ {
+  "en": "Messages",
+  "ru": "Сообщения"
+ },
+ {
+  "en": "Manual compact buffer",
+  "ru": "Буфер ручного сжатия"
+ },
+ {
+  "en": "Tool results",
+  "ru": "Результаты инструментов"
+ },
+ {
+  "en": "Tool calls",
+  "ru": "Вызовы инструментов"
+ },
+ {
+  "en": "Redirected context",
+  "ru": "Перенаправленный контекст"
+ },
+ {
+  "en": "Unattributed",
+  "ru": "Без категории"
+ }
+]

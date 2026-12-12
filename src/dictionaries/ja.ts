@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -352,6 +353,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Auto allows one thread per available processor.": "「自動」では、利用可能なプロセッサ1つにつき1スレッドを許可します。",
   "Auto-merge": "自動マージ",
   "Auto-merge on": "自動マージ有効",
+  "Autocompact buffer": "自動圧縮バッファ",
   "Automatic": "自動",
   "Automatic GH_TOKEN": "自動 GH_TOKEN",
   "Automatic GH_TOKEN value": "自動 GH_TOKEN の値",
@@ -1700,6 +1702,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Forwarded to other machines using": "次の名前でほかのマシンに転送：",
   "Found files": "ファイルを見つけました",
   "Found on": "検出したマシン",
+  "Free space": "空き容量",
   "Fresher models, cross-provider questions": "新しいモデル、プロバイダーをまたいだ質問",
   "From a terminal:": "ターミナルから：",
   "Full": "フル",
@@ -2169,6 +2172,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP サーバー",
   "MCP server · tool call approval": "MCP サーバー · ツール呼び出しの承認",
   "MCP server, bb CLI install, and Settings search": "MCP サーバー、bb CLI のインストール、設定の検索",
+  "MCP tools": "MCP ツール",
   "MERGED": "マージ済み",
   "Machine": "マシン",
   "Machine cleanup failed": "マシンのクリーンアップに失敗しました",
@@ -2206,6 +2210,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。",
   "Managed in": "管理場所：",
   "Manual": "手動",
+  "Manual compact buffer": "手動圧縮バッファ",
   "Manual install": "手動インストール",
   "Mark a file Viewed at a revision returned by files.": "files が返したリビジョンの時点でファイルを「確認済み」にします。",
   "Mark read": "既読にする",
@@ -2242,6 +2247,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Memory & Context": "メモリとコンテキスト",
   "Memory (MiB)": "メモリ（MiB）",
   "Memory details": "メモリの詳細",
+  "Memory files": "メモリファイル",
   "Memory importance": "メモリの重要度",
   "Memory kind": "メモリの種類",
   "Memory summary": "メモリの要約",
@@ -2263,6 +2269,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message metadata": "メッセージのメタデータ",
   "Message not found": "メッセージが見つかりません",
   "Messaged agent": "エージェントにメッセージを送りました",
+  "Messages": "メッセージ",
   "Messages above send together": "上記のメッセージはまとめて送信されます",
   "Messaging agent": "エージェントにメッセージを送信中",
   "Meta device authorization expired. Please restart login.": "Meta のデバイス認可が期限切れになりました。ログインをやり直してください。",
@@ -3111,6 +3118,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "録音中",
   "Recording too short (minimum 1 second)": "録音が短すぎます（最低1秒）",
   "Red": "赤",
+  "Redirected context": "リダイレクトされたコンテキスト",
   "Redo": "やり直す",
   "Refresh": "更新",
   "Refresh GitHub data": "GitHub のデータを更新",
@@ -3961,6 +3969,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "System default": "システムに従う",
   "System error": "システムエラー",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "ここではシステム通知を利用できません。対応しているブラウザーで HTTPS または localhost を使ってください。",
+  "System prompt": "システムプロンプト",
+  "System tools": "システムツール",
   "Tags": "タグ",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve は設定済みですが、アドレスがまだ応答しません",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve は設定済みですが、アドレスが別の bb サーバーにつながっています",
@@ -4309,8 +4319,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "このネットワークからのサインインの試行が多すぎます。1分待ってから、もう一度お試しください。",
   "Too many wrong codes. Wait a few minutes, then try again.": "間違ったコードが多すぎます。数分待ってからもう一度お試しください。",
   "Tool arguments": "ツールの引数",
+  "Tool calls": "ツールの呼び出し",
   "Tool execution interrupted": "ツールの実行が中断されました",
   "Tool name, such as linear__create_issue": "ツール名（例：linear__create_issue）",
+  "Tool results": "ツールの結果",
   "Tool:": "ツール：",
   "Tools": "ツール",
   "Top level": "最上位",
@@ -4372,6 +4384,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "アーカイブを解除中…",
   "Unassign me": "自分の割り当てを解除",
   "Unassigned": "未割り当て",
+  "Unattributed": "分類なし",
   "Unavailable": "利用不可",
   "Unavailable for this version of BB.": "このバージョンの BB では利用できません。",
   "Unavailable plugin": "利用できないプラグイン",
@@ -4905,6 +4918,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：{name}）。空欄にするとプレフィックスなしになります。" },
   { en: "{label} · paired {label2}", text: "{label} · ペアリング：{label2}" },
   { en: "last seen {label}", text: "最終オンライン：{label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "スレッド「{name}」を開く", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "スレッド「{name}」を開く（未送信の下書きあり）", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "「{name}」セクションに新しいスレッド", sidebarRow: "group" },
+  { en: "{name} actions", text: "「{name}」セクションの操作", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [];

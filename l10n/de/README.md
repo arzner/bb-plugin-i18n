@@ -45,12 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5944 |
+| translated | 5952 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 105 |
+| sidebar hints with the row's name | 4 |
 | sentences translated as one unit | 41 |
 | window titles | 34 |
 
@@ -62,11 +63,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Command expired |
 | [2](strings-02.md) | Command expires in | Failed tool: |
-| [3](strings-03.md) | Failed turn | Multi-machine workflows and bb Connect |
-| [4](strings-04.md) | Multiple server routes and device sign-i… | Ran tool read\_file |
-| [5](strings-05.md) | Ran tool run\_command | Start a background fetch of origin, or o… |
-| [6](strings-06.md) | Start a corrective turn now, or it will… | Workspace no longer exists. |
-| [7](strings-07.md) | Workspace not found. | 🧠 Extended |
+| [3](strings-03.md) | Failed turn | Moving… |
+| [4](strings-04.md) | Much smaller live updates: | Ran subagent: |
+| [5](strings-05.md) | Ran tool | Star on GitHub |
+| [6](strings-06.md) | Star prompt | Works with |
+| [7](strings-07.md) | Workspace | 🧠 Extended |
 
 ## Templates
 
@@ -185,6 +186,21 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · gekoppelt {label2} |
 | {label} · paired Yesterday | {label} · gekoppelt gestern |
 | last seen {label} | zuletzt online {label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/de/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen (nicht gesendeter Entwurf) |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | Neuer Thread im Abschnitt „`{name}`“ |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | Aktionen für Abschnitt „`{name}`“ |
 
 ## Sentences translated as one unit
 

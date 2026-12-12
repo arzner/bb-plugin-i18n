@@ -355,6 +355,7 @@
 | Auto allows one thread per available processor. | 「自動」では、利用可能なプロセッサ1つにつき1スレッドを許可します。 | plugin concurrency-limit (description) | `src/bb-0.51-07.json` |
 | Auto-merge | 自動マージ | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Auto-merge on | 自動マージ有効 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
+| Autocompact buffer | 自動圧縮バッファ |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN | 自動 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 自動 GH\_TOKEN の値 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
@@ -1005,6 +1006,5 @@
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't change automatic bb updates. | bb の自動アップデートの設定を変更できませんでした。 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

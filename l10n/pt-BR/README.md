@@ -50,12 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4288 |
+| translated | 4302 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 105 |
+| sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 36 |
@@ -66,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading sidebar navigation |
-| [3](strings-03.md) | Loading skill | Renaming |
-| [4](strings-04.md) | Rendering diagram... | Toggle focused chat pane size |
-| [5](strings-05.md) | Toggle model picker | → rendering first cut |
+| [1](strings-01.md) | % left | Customize list |
+| [2](strings-02.md) | Customize navigation | Loading servers |
+| [3](strings-03.md) | Loading settings navigation | Removing bb's Tailscale Serve mapping… |
+| [4](strings-04.md) | Removing the marketplace failed | Title |
+| [5](strings-05.md) | Title Bash command rows with Claude's sh… | → rendering first cut |
 
 ## Templates
 
@@ -189,6 +190,21 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · pareada {label2} |
 | {label} · paired Yesterday | {label} · pareada ontem |
 | last seen {label} | última conexão {label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/pt-BR/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | Abrir a conversa “`{name}`” |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Abrir a conversa “`{name}`” (rascunho não enviado) |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | Nova conversa na seção “`{name}`” |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | Ações da seção “`{name}`” |
 
 ## Context-dependent translations
 

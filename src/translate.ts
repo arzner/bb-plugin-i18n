@@ -249,10 +249,6 @@ export const USER_CONTENT_SELECTOR = [
   // the phone's recent threads, child and archived threads. The class is
   // bb's styling hook for the title; its `title` hint is the title as well.
   ".bb-thread-title",
-  // The link over a thread's row in the sidebar: empty, its `aria-label` is
-  // "Open <title>" (or "Open <title> (unsubmitted draft)"). Kept whole: the
-  // title must neither be translated nor reach the untranslated strings.
-  "a[data-sidebar-thread-id]",
   // The thread's title in the "Thread archived" notification and in its
   // entry in the notification center: a button around the ThreadTitle,
   // whose `title` hint is the title again.
@@ -291,6 +287,11 @@ export const USER_CONTENT_SELECTOR = [
  */
 export const UNCOLLECTED_SELECTOR = [
   USER_CONTENT_SELECTOR,
+  // The link over a thread's row in the sidebar: empty, its `aria-label`
+  // "Open <title>" (or "Open <title> (unsubmitted draft)"). Only the
+  // thread's sidebar hints translate it, around the title the row shows
+  // (sidebar-hints.ts); the title never reaches the untranslated strings.
+  "a[data-sidebar-thread-id]",
   // The composer's project button: the project's name, its `aria-label`
   // "Project: <name>".
   "[data-promptbox-project-control]",

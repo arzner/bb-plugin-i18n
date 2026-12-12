@@ -344,6 +344,14 @@ format is described in the README ("Templates with numbers and names").
 6. **A name in a sidebar hint** goes in «» quotes: «Contraer la sección
    «{name}»», «Contraer los hilos de «{name}»». bb's own groups are named as
    the sidebar shows them: «Contraer la sección «Hilos»».
+7. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 6: the link over a thread's row «Abrir el hilo
+   «{name}»», with a draft «Abrir el hilo «{name}» (borrador sin enviar)»; the
+   new-thread button and the menu of a project's or a machine's group «Nuevo
+   hilo en la sección «{name}»», «Acciones de la sección «{name}»», worded like
+   the same header's «Contraer la sección «{name}»» and like bb's own Personal
+   project. The name is never changed, so the phrase is built around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -433,3 +441,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | Spanish |
+|---|---|
+| System prompt | Prompt del sistema |
+| System tools | Herramientas del sistema |
+| MCP tools | Herramientas MCP |
+| Memory files | Archivos de memoria |
+| Custom agents | Agentes personalizados |
+| Skills | Habilidades |
+| Messages | Mensajes |
+| Free space | Espacio libre |
+| Autocompact buffer | Búfer de compactación automática |
+| Manual compact buffer | Búfer de compactación manual |
+| Tool results (under Messages, bb's own) | Resultados de herramientas |
+| Tool calls (under Messages, bb's own) | Llamadas a herramientas |
+| Assistant messages (under Messages, bb's own) | Mensajes del asistente |
+| User messages (under Messages, bb's own) | Mensajes del usuario |
+| Attachments (under Messages, bb's own) | Adjuntos |
+| Redirected context (under Messages, bb's own) | Contexto redirigido |
+| Unattributed (under Messages, bb's own) | Sin atribuir |

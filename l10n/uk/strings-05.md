@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Title | Назва | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Підписувати рядки команд Bash коротким описом команди від Claude замість самої команди. Запити схвалення все одно показують команду. Діє з наступного повідомлення кожного треду; наявні рядки зберігають свої назви. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Titles use the start of the prompt. | Назви беруться з початку промпту. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
+| To | Кому | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Щоб змінити машину, на якій працює сервер, відкрий меню ⋯ іншої машини нижче й вибери | SettingsView (text) | `src/bb-0.51-07.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| To-do list | Список справ | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Todo | Завдання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle panel | Показати/приховати панель | app-command-metadata (text) | `src/bb-0.51-07.json` |
@@ -19,7 +29,9 @@
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Забагато спроб входу з цієї мережі. Зачекай хвилину й спробуй ще раз. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.51-10.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Забагато неправильних кодів. Зачекай кілька хвилин і спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Аргументи інструмента | plugin provider-codex (aria-label) | `src/bb-0.51-10.json` |
+| Tool calls | Виклики інструментів |  | `src/claude-code-context.json` |
 | Tool name, such as linear\_\_create\_issue | Назва інструмента, наприклад linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Tool results | Результати інструментів |  | `src/claude-code-context.json` |
 | Tool: | Інструмент: | thread-detail (text) | `src/bb-0.51-07.json` |
 | Tools | Інструменти | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Верхній рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -82,6 +94,7 @@
 | Unassign me | Зняти мене | plugin github (text) | `src/bb-0.51-10.json` |
 | Unassigned | Не призначено | SettingsView (text) | `src/bb-0.51-07.json` |
 | unassigned | призначення знято |  | `core.json` |
+| Unattributed | Без категорії |  | `src/claude-code-context.json` |
 | Unavailable | Недоступно | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
 | Unavailable for this version of BB. | Недоступно для цієї версії BB. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Unavailable plugin | Недоступний плагін | SettingsView (title) | `src/bb-0.51-07.json` |
@@ -209,6 +222,7 @@
 | User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | Команди користувача | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | Повідомлення користувача |  | `src/claude-code-context.json` |
 | Utilities | Утиліти | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | Значення | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | Значення скопійовано | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |

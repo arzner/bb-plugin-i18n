@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading settings navigation | 설정 탐색 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar customization | 사이드바 사용자 지정 불러오는 중 | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar navigation | 사이드바 탐색 불러오는 중 | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | 스킬 불러오는 중 | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
 | Loading skills.sh skills | skills.sh 스킬 불러오는 중 | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -76,6 +79,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 프로젝트와 폴더 전반에서 예약된 bb 작업을 관리합니다. 자동화는 직접 프롬프트를 보내지 않아도 반복 또는 일회성 작업을 실행합니다. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 관리 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | 수동 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual compact buffer | 수동 압축 버퍼 |  | `src/claude-code-context.json` |
 | Manual install | 수동 설치 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | files가 반환한 리비전에서 파일을 확인함으로 표시합니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
 | Mark read | 읽음으로 표시 | index (label) | `src/bb-0.51-04.json` |
@@ -114,12 +118,14 @@
 | MCP server | MCP 서버 | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-09.json` |
 | MCP server · tool call approval | MCP 서버 · 도구 호출 승인 | plugin provider-codex (detail) | `src/bb-0.51-09.json` |
 | MCP server, bb CLI install, and Settings search | MCP 서버, bb CLI 설치, 설정 검색 | SettingsView (headline) | `src/bb-0.51-04.json` |
+| MCP tools | MCP 도구 |  | `src/claude-code-context.json` |
 | Med | 중간 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Medium | 중간 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-04.json` |
 | Memory | 메모리 | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-09.json` |
 | Memory \& Context | 메모리 및 컨텍스트 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Memory (MiB) | 메모리(MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Memory details | 메모리 세부 정보 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory files | 메모리 파일 |  | `src/claude-code-context.json` |
 | Memory importance | 메모리 중요도 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory kind | 메모리 종류 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory summary | 메모리 요약 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
@@ -142,6 +148,7 @@
 | Message metadata | 메시지 메타데이터 | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Message not found | 메시지를 찾을 수 없음 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Messaged agent | 에이전트에게 메시지 보냄 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Messages | 메시지 |  | `src/claude-code-context.json` |
 | Messages above send together | 위 메시지는 함께 전송됩니다 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | 에이전트에게 메시지 보내는 중 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Meta device authorization expired. Please restart login. | Meta 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -925,6 +932,7 @@
 | Recording | 녹음 중 | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-05.json` |
 | Recording too short (minimum 1 second) | 녹음이 너무 짧습니다(최소 1초) | thread-and-compose (text) | `src/bb-0.51-05.json` |
 | Red | 빨간색 | SettingsView, plugin tasks (label, red) | `src/bb-0.51-05.json` |
+| Redirected context | 리디렉션된 컨텍스트 |  | `src/claude-code-context.json` |
 | Redo | 다시 실행 | plugin docs (label) | `src/bb-0.51-10.json` |
 | Refresh | 새로 고침 | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-05.json` |
 | Refresh file | 파일 새로 고침 | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
@@ -999,13 +1007,5 @@
 | Removed | 제거됨 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
 | Removing | 제거 중 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | bb의 Tailscale Serve 매핑을 제거하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Removing the marketplace failed | 마켓플레이스를 제거하지 못했습니다 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Removing… | 제거하는 중… | SettingsView (text) | `src/bb-0.51-05.json` |
-| Rename | 이름 변경 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
-| Rename machine | 머신 이름 변경 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
-| Rename the focused thread. | 포커스된 스레드의 이름을 변경합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Rename thread | 스레드 이름 변경 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Renamed | 이름 변경함 | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
-| Renaming | 이름 변경 중 | thread-detail (renamed, text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

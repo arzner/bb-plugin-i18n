@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
+| Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
+| Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 | Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
 | Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -1003,8 +1006,5 @@
 | Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
-| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -16,6 +16,7 @@ import {
   patternsFor,
   rowsFor,
   settingsSearchIndexFor,
+  sidebarHintsFor,
   titlesFor,
 } from "./engine.js";
 import {
@@ -188,6 +189,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       dictionary,
       templates: patternsFor(locale),
       approvalLabels: approvalLabelsFor(locale),
+      sidebarHints: sidebarHintsFor(locale),
       context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
       titles: titlesFor(locale, overridesFor(userDictionary.overrides, locale)),
       rows: rowsFor(locale, overridesFor(userDictionary.overrides, locale)),

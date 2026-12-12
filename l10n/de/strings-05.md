@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
+| Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool run\_command | Tool run\_command ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool search\_web | Tool search\_web ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool view\_file | Tool view\_file ausgeführt |  | `src/bb-0.50-12.json` |
@@ -98,6 +101,7 @@
 | Recording | Aufnahme | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.50-17.json` |
 | Recording too short (minimum 1 second) | Aufnahme zu kurz (mindestens 1 Sekunde) | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | Red | Rot | SettingsView, plugin tasks (label, red) | `src/bb-0.50-21.json` |
+| Redirected context | Umgeleiteter Kontext |  | `src/claude-code-context.json` |
 | Redo | Wiederholen | plugin docs (label) | `src/bb-0.50-29.json` |
 | Refactor the auth flow | Den Auth-Ablauf refaktorieren |  | `src/bb-0.50-12.json` |
 | Refactor the timeline cache | Den Verlaufs-Cache refaktorieren |  | `src/bb-0.50-12.json` |
@@ -1002,9 +1006,5 @@
 | Star current draft | Aktuellen Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
 | Star draft | Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
 | Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
-| Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
-| Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
-| Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Für das Repository einer Umgebung einen Fetch von origin im Hintergrund starten – oder vom einzigen Remote, wenn es kein origin gibt –, höchstens alle 30 Sekunden pro Repository. Aktualisierte Branches kommen über branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

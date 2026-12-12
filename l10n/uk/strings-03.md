@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading servers | Завантаження серверів | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
+| Loading settings navigation | Завантаження навігації налаштувань | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading sidebar customization | Завантаження налаштувань бічної панелі | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | Завантаження навігації бічної панелі | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
 | Loading skill | Завантаження навички | plugin provider-claude-code, plugin skills (message, pending) | `src/bb-0.51-04.json` |
 | Loading skills | Завантаження навичок | plugin skills (message) | `src/bb-0.51-04.json` |
@@ -77,6 +80,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Керуй запланованою роботою bb у проєктах і теках. Автоматизації виконують повторювані або одноразові завдання без ручних промптів. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Керується в | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | Вручну | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual compact buffer | Буфер ручного стиснення |  | `src/claude-code-context.json` |
 | Manual install | Ручне встановлення | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | Позначити файл як переглянутий на ревізії, яку повернув files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
 | Mark read | Позначити прочитаним | index (label) | `src/bb-0.51-04.json` |
@@ -115,12 +119,14 @@
 | MCP server | MCP-сервер | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-09.json` |
 | MCP server · tool call approval | MCP-сервер · схвалення виклику інструмента | plugin provider-codex (detail) | `src/bb-0.51-09.json` |
 | MCP server, bb CLI install, and Settings search | MCP-сервер, встановлення bb CLI і пошук у налаштуваннях | SettingsView (headline) | `src/bb-0.51-04.json` |
+| MCP tools | Інструменти MCP |  | `src/claude-code-context.json` |
 | Med | Сер. | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Medium | Середній | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-04.json` |
 | Memory | Пам’ять | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-09.json` |
 | Memory \& Context | Пам’ять і контекст | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Memory (MiB) | Пам’ять (МіБ) | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Memory details | Подробиці пам’яті | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory files | Файли пам’яті |  | `src/claude-code-context.json` |
 | Memory importance | Важливість спогаду | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory kind | Вид спогаду | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory summary | Короткий зміст спогаду | plugin memory (aria-label) | `src/bb-0.51-09.json` |
@@ -143,6 +149,7 @@
 | Message metadata | Метадані повідомлення | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Message not found | Повідомлення не знайдено | thread-detail (text) | `src/bb-0.51-04.json` |
 | Messaged agent | Агентові надіслано повідомлення | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Messages | Повідомлення |  | `src/claude-code-context.json` |
 | Messages above send together | Повідомлення вище надсилаються разом | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | Пише агентові | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Meta device authorization expired. Please restart login. | Термін авторизації пристрою Meta минув. Почни вхід заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -926,6 +933,7 @@
 | Recording | Запис | plugin-frontend, plugin-sdk-thread-members (text) | `src/bb-0.51-05.json` |
 | Recording too short (minimum 1 second) | Запис закороткий (мінімум 1 секунда) | thread-and-compose (text) | `src/bb-0.51-05.json` |
 | Red | Червоний | SettingsView, plugin tasks (label, red) | `src/bb-0.51-05.json` |
+| Redirected context | Перенаправлений контекст |  | `src/claude-code-context.json` |
 | Redo | Повторити | plugin docs (label) | `src/bb-0.51-10.json` |
 | Refresh | Оновити | SettingsView, plugin github, plugin provider-acp (text) | `src/bb-0.51-05.json` |
 | Refresh file | Оновити файл | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
@@ -999,13 +1007,5 @@
 | Remove worktrees | Видалити робочі дерева | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | Видалено | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
 | Removing | Видалення | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
-| Removing bb's Tailscale Serve mapping… | Видалення зіставлення Tailscale Serve від bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Removing the marketplace failed | Не вдалося видалити маркетплейс | SettingsView (text) | `src/bb-0.51-05.json` |
-| Removing… | Видалення… | SettingsView (text) | `src/bb-0.51-05.json` |
-| Rename | Перейменувати | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
-| Rename machine | Перейменувати машину | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
-| Rename the focused thread. | Перейменувати тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Rename thread | Перейменувати тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Renamed | Перейменовано | plugin git, thread-detail (label, renamed, text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -105,5 +105,9 @@
   { "en": "Uploading {name}", "ko": "{name} 업로드하는 중" },
   { "en": "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", "ko": "bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: {name}). 비워 두면 접두사를 붙이지 않습니다." },
   { "en": "{label} · paired {label2}", "ko": "{label} · {label2} 페어링" },
-  { "en": "last seen {label}", "ko": "마지막 접속: {label}" }
+  { "en": "last seen {label}", "ko": "마지막 접속: {label}" },
+  { "en": "Open {name}", "ko": "“{name}” 스레드 열기", "sidebarRow": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "ko": "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", "sidebarRow": "thread" },
+  { "en": "New thread in {name}", "ko": "“{name}” 섹션에 새 스레드", "sidebarRow": "group" },
+  { "en": "{name} actions", "ko": "“{name}” 섹션 작업", "sidebarRow": "group" }
 ]

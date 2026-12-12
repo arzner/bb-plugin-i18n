@@ -295,6 +295,13 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in Chinese quotes: 收起“{name}”分区,
    收起“{name}”的对话. bb's own groups are named as the sidebar shows them:
    收起“对话”分区.
+6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
+   #145, #146) hold only in their row of the sidebar, around the name that row
+   shows, quoted as in rule 5: the link over a thread's row 打开对话“{name}”, with
+   a draft 打开对话“{name}”（有未提交的草稿）; the new-thread button and the menu of a
+   project's or a machine's group 在“{name}”分区中新建对话, “{name}”分区操作, worded like
+   the same header's 收起“{name}”分区 and like bb's own Personal project. The name
+   is never changed, so the phrase is built around it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -367,3 +374,37 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    translated, and a reason stays as written even where it reads like one
    of bb's labels or templates ("Action: verify access"). A detail line's
    value never reaches a template either: only its label is translated.
+
+## Claude Code's context categories (#146)
+
+A Claude Code thread's context breakdown (the composer's context window
+button) lists Claude Code's own category names: bb's Claude Code provider
+passes them through as labels. They are a fixed set of interface labels, so
+they are exact keys, in `src/claude-code-context.json` or in an older file
+that already had them. Claude Code owns the names and may change the set
+with a release; a new one stays English until it is added here, and the
+untranslated-strings collection does not keep it, since it is not one of
+bb's strings (#134). This differs on purpose from the provider's reason on
+an approval card, which stays English (#136, #170): that is text Claude Code
+writes at run time, often a hook's or the user's own wording, not a label.
+The entries under "Messages" are bb's own labels.
+
+| English | Simplified Chinese |
+|---|---|
+| System prompt | 系统提示词 |
+| System tools | 系统工具 |
+| MCP tools | MCP 工具 |
+| Memory files | 记忆文件 |
+| Custom agents | 自定义智能体 |
+| Skills | 技能 |
+| Messages | 消息 |
+| Free space | 可用空间 |
+| Autocompact buffer | 自动压缩缓冲区 |
+| Manual compact buffer | 手动压缩缓冲区 |
+| Tool results (under Messages, bb's own) | 工具结果 |
+| Tool calls (under Messages, bb's own) | 工具调用 |
+| Assistant messages (under Messages, bb's own) | 助手消息 |
+| User messages (under Messages, bb's own) | 用户消息 |
+| Attachments (under Messages, bb's own) | 附件 |
+| Redirected context (under Messages, bb's own) | 重定向的上下文 |
+| Unattributed (under Messages, bb's own) | 未归类 |

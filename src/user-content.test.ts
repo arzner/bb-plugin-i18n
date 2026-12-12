@@ -8,9 +8,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
 import { compileRows } from "./rows.js";
-import { translateValue, USER_CONTENT_SELECTOR } from "./translate.js";
+import { translateValue, UNCOLLECTED_SELECTOR, USER_CONTENT_SELECTOR } from "./translate.js";
 import { keptAsWritten, Translator } from "./translator.js";
 import { withOverrides } from "./user-dictionary.js";
 
@@ -123,7 +123,9 @@ describe("the user content selector", () => {
     ["bb's own option in the picker", projectPicker("Docs", "No project").replace('id="no-project"', 'id="x"'), false],
     ["a branch under the composer", branchChips("Main", "detached HEAD").replace('id="branch"', 'id="x"'), true],
     ['"detached HEAD" under the composer', branchChips("Main", "detached HEAD").replace('id="checkout"', 'id="x"'), false],
-    ["the link over a thread's row", sidebarRow("Today").replace('id="row-link"', 'id="x"'), true],
+    // Its hint holds the title, and only the thread's sidebar hints
+    // translate it, around that title (sidebar-hints.ts).
+    ["the link over a thread's row", sidebarRow("Today").replace('id="row-link"', 'id="x"'), false],
     ["the title in the archive notification", archiveToast("Today", "Undo").replace('id="toast-title"', 'id="x"'), true],
     ["the archive notification's heading", archiveToast("Today", "Undo").replace('id="toast-heading"', 'id="x"'), false],
     ["the archive notification's button", archiveToast("Today", "Undo").replace('id="toast-undo"', 'id="x"'), false],
@@ -138,6 +140,11 @@ describe("the user content selector", () => {
     const element = document.getElementById("x")!;
     expect(element.closest(USER_CONTENT_SELECTOR) !== null).toBe(kept);
     expect(keptAsWritten(element)).toBe(kept);
+  });
+
+  it("leaves the link over a thread's row out of the collection", () => {
+    document.body.innerHTML = sidebarRow("Today");
+    expect(document.getElementById("row-link")!.matches(UNCOLLECTED_SELECTOR)).toBe(true);
   });
 
   it("is not turned back on by translate=\"yes\" inside or around", () => {
@@ -223,7 +230,16 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
     expect(byId("picker-worktree").textContent).toBe(`/w/1${translated(label)}`);
   });
 
-  it("keeps the row link's \"Open …\" as bb wrote it, even with an entry for it", () => {
+  it("keeps the title in the row link's \"Open …\", even with an entry for the whole label", () => {
+    const hints = sidebarHintsFor(locale);
+    start(sidebarRow(l), {
+      dictionary: withOverrides(dictionaryFor(locale), { [`Open ${label}`]: "Mine" }),
+      sidebarHints: hints,
+    });
+    expect(byId("row-link").getAttribute("aria-label")).toBe(hints!.translate("thread", `Open ${label}`, label));
+    expect(byId("row-link").getAttribute("aria-label")).toContain(label);
+    // Without the thread's sidebar hints, nothing translates it.
+    translator!.stop();
     start(sidebarRow(l), { dictionary: withOverrides(dictionaryFor(locale), { [`Open ${label}`]: "Mine" }) });
     expect(byId("row-link").getAttribute("aria-label")).toBe(`Open ${label}`);
   });

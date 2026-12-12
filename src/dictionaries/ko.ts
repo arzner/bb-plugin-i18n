@@ -8,6 +8,7 @@
 import type { ContextEntry } from "../context.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
+import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -285,6 +286,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Assignee": "담당자",
   "Assignees": "담당자",
   "Assistant": "어시스턴트",
+  "Assistant messages": "어시스턴트 메시지",
   "Attach HEAD to a branch in this checkout to create or switch branches here.": "여기서 브랜치를 만들거나 전환하려면 이 작업 사본의 HEAD를 브랜치에 연결하세요.",
   "Attach file": "파일 첨부",
   "Attach files": "파일 첨부",
@@ -310,6 +312,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Auto allows one thread per available processor.": "자동은 사용 가능한 프로세서마다 스레드 하나를 허용합니다.",
   "Auto-merge": "자동 병합",
   "Auto-merge on": "자동 병합 켜짐",
+  "Autocompact buffer": "자동 압축 버퍼",
   "Automatic": "자동",
   "Automatic GH_TOKEN": "자동 GH_TOKEN",
   "Automatic GH_TOKEN value": "자동 GH_TOKEN 값",
@@ -1534,6 +1537,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Forwarded to other machines using": "다음 이름으로 다른 머신에 전달:",
   "Found files": "파일 찾음",
   "Found on": "발견된 머신",
+  "Free space": "여유 공간",
   "Fresher models, cross-provider questions": "더 새로운 모델, 공급자를 넘나드는 질문",
   "From a terminal:": "터미널에서:",
   "Full": "전체",
@@ -1978,6 +1982,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MCP server": "MCP 서버",
   "MCP server · tool call approval": "MCP 서버 · 도구 호출 승인",
   "MCP server, bb CLI install, and Settings search": "MCP 서버, bb CLI 설치, 설정 검색",
+  "MCP tools": "MCP 도구",
   "MERGED": "병합됨",
   "Machine": "머신",
   "Machine cleanup failed": "머신 정리 실패",
@@ -2013,6 +2018,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.": "프로젝트와 폴더 전반에서 예약된 bb 작업을 관리합니다. 자동화는 직접 프롬프트를 보내지 않아도 반복 또는 일회성 작업을 실행합니다.",
   "Managed in": "관리 위치:",
   "Manual": "수동",
+  "Manual compact buffer": "수동 압축 버퍼",
   "Manual install": "수동 설치",
   "Mark a file Viewed at a revision returned by files.": "files가 반환한 리비전에서 파일을 확인함으로 표시합니다.",
   "Mark read": "읽음으로 표시",
@@ -2048,6 +2054,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Memory & Context": "메모리 및 컨텍스트",
   "Memory (MiB)": "메모리(MiB)",
   "Memory details": "메모리 세부 정보",
+  "Memory files": "메모리 파일",
   "Memory importance": "메모리 중요도",
   "Memory kind": "메모리 종류",
   "Memory summary": "메모리 요약",
@@ -2069,6 +2076,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Message metadata": "메시지 메타데이터",
   "Message not found": "메시지를 찾을 수 없음",
   "Messaged agent": "에이전트에게 메시지 보냄",
+  "Messages": "메시지",
   "Messages above send together": "위 메시지는 함께 전송됩니다",
   "Messaging agent": "에이전트에게 메시지 보내는 중",
   "Meta device authorization expired. Please restart login.": "Meta 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요.",
@@ -2836,6 +2844,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Recording": "녹음 중",
   "Recording too short (minimum 1 second)": "녹음이 너무 짧습니다(최소 1초)",
   "Red": "빨간색",
+  "Redirected context": "리디렉션된 컨텍스트",
   "Redo": "다시 실행",
   "Refresh": "새로 고침",
   "Refresh GitHub data": "GitHub 데이터 새로 고침",
@@ -3584,6 +3593,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "System Message": "시스템 메시지",
   "System default": "시스템 기본값",
   "System notifications are unavailable here. Use a supported browser over HTTPS or localhost.": "여기서는 시스템 알림을 사용할 수 없습니다. HTTPS나 localhost를 통해 지원되는 브라우저를 사용하세요.",
+  "System prompt": "시스템 프롬프트",
+  "System tools": "시스템 도구",
   "Tags": "태그",
   "Tailscale Serve is set up, but the address isn't answering yet": "Tailscale Serve가 설정되었지만 주소가 아직 응답하지 않습니다",
   "Tailscale Serve is set up, but the address reaches a different bb server": "Tailscale Serve가 설정되었지만 주소가 다른 bb 서버에 연결됩니다",
@@ -3911,7 +3922,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "Too many sign-in attempts from this network. Wait a minute, then try again.": "이 네트워크에서 로그인 시도가 너무 많습니다. 1분 기다린 다음 다시 시도하세요.",
   "Too many wrong codes. Wait a few minutes, then try again.": "잘못된 코드가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.",
   "Tool arguments": "도구 인수",
+  "Tool calls": "도구 호출",
   "Tool name, such as linear__create_issue": "도구 이름(예: linear__create_issue)",
+  "Tool results": "도구 결과",
   "Tool:": "도구:",
   "Tools": "도구",
   "Top level": "최상위",
@@ -3969,6 +3982,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Unarchiving...": "보관 해제하는 중…",
   "Unassign me": "나에게서 할당 해제",
   "Unassigned": "지정되지 않음",
+  "Unattributed": "분류되지 않음",
   "Unavailable": "사용할 수 없음",
   "Unavailable for this version of BB.": "이 버전의 BB에서는 사용할 수 없습니다.",
   "Unavailable plugin": "사용할 수 없는 플러그인",
@@ -4095,6 +4109,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "User": "사용자",
   "User answer requested": "사용자 답변 요청함",
   "User commands": "사용자 명령",
+  "User messages": "사용자 메시지",
   "Utilities": "유틸리티",
   "Value": "값",
   "Value copied": "값 복사됨",
@@ -4460,6 +4475,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "bb puts this in front of every branch it creates for a worktree, such as {name}. Leave it empty for no prefix.", text: "bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: {name}). 비워 두면 접두사를 붙이지 않습니다." },
   { en: "{label} · paired {label2}", text: "{label} · {label2} 페어링" },
   { en: "last seen {label}", text: "마지막 접속: {label}" },
+];
+
+export const sidebarHints: readonly SidebarHintEntry[] = [
+  { en: "Open {name}", text: "“{name}” 스레드 열기", sidebarRow: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", sidebarRow: "thread" },
+  { en: "New thread in {name}", text: "“{name}” 섹션에 새 스레드", sidebarRow: "group" },
+  { en: "{name} actions", text: "“{name}” 섹션 작업", sidebarRow: "group" },
 ];
 
 export const context: readonly ContextEntry[] = [

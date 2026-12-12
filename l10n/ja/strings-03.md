@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
+| Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | ソースが無効です。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | 無効なタスクのリンクです。TSK-4 のようなタスクキーが必要です。 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -278,6 +280,7 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。 | plugin automations (description) | `src/bb-0.51-11.json` |
 | Managed in | 管理場所： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-03.json` |
+| Manual compact buffer | 手動圧縮バッファ |  | `src/claude-code-context.json` |
 | Manual install | 手動インストール | plugin provider-acp (manual-install) | `src/bb-0.51-08.json` |
 | Mark a file Viewed at a revision returned by files. | files が返したリビジョンの時点でファイルを「確認済み」にします。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
 | Mark read | 既読にする | index (label) | `src/bb-0.51-03.json` |
@@ -317,12 +320,14 @@
 | MCP server | MCP サーバー | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-08.json` |
 | MCP server · tool call approval | MCP サーバー · ツール呼び出しの承認 | plugin provider-codex (detail) | `src/bb-0.51-08.json` |
 | MCP server, bb CLI install, and Settings search | MCP サーバー、bb CLI のインストール、設定の検索 | SettingsView (headline) | `src/bb-0.51-03.json` |
+| MCP tools | MCP ツール |  | `src/claude-code-context.json` |
 | Med | 中 | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | Medium | 中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-03.json` |
 | Memory | メモリ | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Memory \& Context | メモリとコンテキスト | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Memory (MiB) | メモリ（MiB） | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Memory details | メモリの詳細 | plugin memory (aria-label) | `src/bb-0.51-08.json` |
+| Memory files | メモリファイル |  | `src/claude-code-context.json` |
 | Memory importance | メモリの重要度 | plugin memory (aria-label) | `src/bb-0.51-08.json` |
 | Memory kind | メモリの種類 | plugin memory (aria-label) | `src/bb-0.51-08.json` |
 | Memory summary | メモリの要約 | plugin memory (aria-label) | `src/bb-0.51-08.json` |
@@ -345,6 +350,7 @@
 | Message metadata | メッセージのメタデータ | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Message not found | メッセージが見つかりません | thread-detail (text) | `src/bb-0.51-03.json` |
 | Messaged agent | エージェントにメッセージを送りました | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Messages | メッセージ |  | `src/claude-code-context.json` |
 | Messages above send together | 上記のメッセージはまとめて送信されます | QueuedMessagesList (aria-label, text) | `src/bb-0.51-03.json` |
 | Messaging agent | エージェントにメッセージを送信中 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Meta device authorization expired. Please restart login. | Meta のデバイス認可が期限切れになりました。ログインをやり直してください。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -1000,11 +1006,5 @@
 | Port | ポート | plugin connect (placeholder) | `src/bb-0.52-03.json` |
 | Port must be an integer between 1 and 65535 | ポートは1～65535の整数にしてください | plugin connect (text) | `src/bb-0.52-03.json` |
 | Port to share | 共有するポート | plugin connect (aria-label) | `src/bb-0.52-03.json` |
-| Posting… | 投稿しています… | plugin github (text) | `src/bb-0.51-08.json` |
-| PR review | PR レビュー | plugin skills (label) | `src/bb-0.51-04.json` |
-| PR unavailable | PR を利用できません | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Preferred microphone (unavailable) | 優先マイク（利用不可） | MicrophonePreferences (label) | `src/bb-0.51-04.json` |
-| Preferred microphone is disconnected. Using another input until it reconnects. | 優先マイクが切断されました。再接続されるまで別の入力を使います。 | SettingsView (text) | `src/bb-0.51-04.json` |
-| Preferred microphone unavailable. Using another input until it returns. | 優先マイクを利用できません。戻るまで別の入力を使います。 | MicrophonePreferences (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

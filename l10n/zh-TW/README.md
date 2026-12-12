@@ -50,12 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4337 |
+| translated | 4351 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 107 |
+| sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 41 |
 | window titles | 37 |
@@ -66,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cycle model backward |
-| [2](strings-02.md) | Cycle model forward | Loading sidebar navigation |
-| [3](strings-03.md) | Loading skill | Renaming |
-| [4](strings-04.md) | Rendering diagram... | Toggle focused chat pane size |
-| [5](strings-05.md) | Toggle model picker | → rendering first cut |
+| [1](strings-01.md) | % left | Customize list |
+| [2](strings-02.md) | Customize navigation | Loading servers |
+| [3](strings-03.md) | Loading settings navigation | Removing bb's Tailscale Serve mapping… |
+| [4](strings-04.md) | Removing the marketplace failed | Title |
+| [5](strings-05.md) | Title Bash command rows with Claude's sh… | → rendering first cut |
 
 ## Templates
 
@@ -189,6 +190,21 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 會把它加在為工作樹建立的每個分支名稱前面，例如 `{name}`。留空則不加前綴。 |
 | {label} · paired {label2} | {label} · {label2}配對 |
 | last seen {label} | 上次上線：{label} |
+
+## Sidebar hints with the row's name
+
+Hints for screen readers of a row in bb's sidebar that hold the name the row
+shows (`dict/zh-TW/patterns.json`, the entries with `sidebarRow`): the
+thread's title, the project's or the machine's name. `{name}` is that name,
+exactly as the row shows it; an entry holds only in its row, never for
+another label of the same shape.
+
+| English | Row | Translation |
+|---|---|---|
+| Open `{name}` | the link over a thread's row in the sidebar | 開啟對話「`{name}`」 |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 開啟對話「`{name}`」（有未送出的草稿） |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | 在「`{name}`」區段中建立新對話 |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar | 「`{name}`」區段操作 |
 
 ## Context-dependent translations
 
