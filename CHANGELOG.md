@@ -21,9 +21,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   when it reads like our translation again (bb wrote twice before the
   plugin looked, or a message quotes the label): nothing puts English over
   it, then or when translation is turned off. The plugin used to tell its
-  own writes from bb's by the value alone. Now it reads the old value of
-  each change bb makes, and it drops the changes of its own writes instead
-  of reading them again, as the window title already did.
+  own writes from bb's by the value alone. Now it takes the change of each
+  of its own writes off the observer right after the write, as the window
+  title already did, and reads the old value of every other change: a
+  value bb changed is forgotten as soon as the plugin sees it. Changes
+  that code set off by a write of ours (a custom element's callback) are
+  taken in at once.
 
 ## 0.12.12 (bb 0.52.0)
 

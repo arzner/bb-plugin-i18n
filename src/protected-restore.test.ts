@@ -274,6 +274,93 @@ describe.each(REGISTRY)("a label moved into a protected area in %s", (locale) =>
     expect(byId("moving").textContent).toBe(label);
   });
 
+  /** Defines a custom element whose callback answers our translation of its `title`, once. */
+  function probe(kind: string, answer: (element: HTMLElement) => void): string {
+    const name = `x-${kind}-${locale.toLowerCase()}`;
+    if (customElements.get(name) === undefined) {
+      customElements.define(
+        name,
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_attribute: string, _old: string | null, value: string | null) {
+            if (value === null || value === this.dataset.english || this.dataset.done !== undefined) return;
+            this.dataset.done = "";
+            answer(this);
+          }
+        },
+      );
+    }
+    return name;
+  }
+
+  it("takes in what a write of ours sets off on the same element", async () => {
+    const name = probe("self", (element) => {
+      element.setAttribute("aria-label", element.dataset.english!);
+      const ours = element.title;
+      element.title = "Draft";
+      element.title = ours;
+    });
+    start(`<div id="skip" data-bb-i18n-skip=""></div>`);
+    const element = document.createElement(name);
+    element.dataset.english = label;
+    element.title = label;
+    document.body.append(element);
+    await settle();
+    await settle();
+    // The element's own aria-label is translated, its title is its own.
+    expect(element.getAttribute("aria-label")).toBe(translated(label));
+    byId("skip").append(element);
+    await settle();
+    expect(element.title).toBe(translated(label));
+  });
+
+  it("takes in what a write of ours sets off before the pass goes on", async () => {
+    const name = probe("early", () => {
+      const moving = document.getElementById("moving")!;
+      const text = moving.firstChild as Text;
+      document.getElementById("message")!.append(moving);
+      text.data = "Draft";
+      text.data = translated(label)!;
+      moving.title = "Draft";
+      moving.title = translated(label)!;
+    });
+    start(`<p><span id="moving" title="${l}">${l}</span></p>`);
+    expect(byId("moving").textContent).toBe(translated(label));
+    const element = document.createElement(name);
+    element.dataset.english = label;
+    element.title = label;
+    const message = document.createElement("div");
+    message.id = "message";
+    message.setAttribute("data-message-column", "");
+    // Both in one change: the message is looked at right after the element.
+    document.body.append(element, message);
+    await settle();
+    await settle();
+    expect(shown(byId("moving"))).toMatchObject({ text: translated(label), title: translated(label) });
+  });
+
+  it("forgets a label bb changed off the page once it sees it, wherever it lands", async () => {
+    const instance = start(
+      `<div id="editor" class="tiptap" contenteditable="false"><p id="paragraph"></p></div>` +
+        `<div id="message" data-message-column=""></div><p><span id="moving">${l}</span></p>`,
+    );
+    const moving = byId("moving");
+    const text = moving.firstChild as Text;
+    moving.remove();
+    await settle();
+    text.data = other;
+    byId("paragraph").append(moving);
+    await settle();
+    expect(text.data).toBe(other);
+    expect(instance.stats().textNodes).toBe(0);
+    moving.remove();
+    await settle();
+    text.data = translated(label)!;
+    byId("message").append(moving);
+    await settle();
+    expect(text.data).toBe(translated(label));
+  });
+
   it("keeps a label its own when bb writes the same text over it", async () => {
     start(`<div id="skip" data-bb-i18n-skip=""></div><p><span id="moving" title="${l}">${l}</span></p>`);
     const moving = byId("moving");

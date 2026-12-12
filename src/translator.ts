@@ -332,8 +332,6 @@ export class Translator {
     Map<string, string | null>
   >();
   private readonly touchedAttributes = new Set<Element>();
-  /** The nodes the plugin wrote in this flush: their changes are no news. */
-  private ownWrites = new Set<Node>();
 
   private readonly missing = new Map<string, number>();
   private pendingMissing: string[] = [];
@@ -429,8 +427,9 @@ export class Translator {
 
   /**
    * Takes bb's changes: what they touched is looked at in the next flush.
-   * The records of the plugin's own writes never get here (`flush` drops
-   * them), so every record is someone else's.
+   * The records of the plugin's own writes never get here (each write takes
+   * its own off the observer, `settleWrite`), so every record is someone
+   * else's.
    */
   private receive(records: readonly MutationRecord[]): void {
     this.forgetOverwritten(records);
@@ -510,14 +509,10 @@ export class Translator {
       }
     } finally {
       this.childTextCache.clear();
-      // The changes of the plugin's own writes are no news. Anything else
-      // (code a write of ours set off, like a custom element's callback)
-      // is taken as bb's.
+      // Each write of ours took its own change off the observer; anything
+      // left is someone else's.
       const records = this.observer?.takeRecords() ?? [];
-      const own = this.ownWrites;
-      this.ownWrites = new Set();
-      const foreign = records.filter((record) => record.type === "childList" || !own.has(record.target));
-      if (foreign.length > 0) this.receive(foreign);
+      if (records.length > 0) this.receive(records);
     }
     this.pruneTouched();
     this.flushMissingSoon();
@@ -614,6 +609,10 @@ export class Translator {
   }
 
   private translateTextNode(node: Text): void {
+    // A text of ours that bb wrote over is bb's: the pair is forgotten, so
+    // that bb writing our words into it later (off the page, unseen) does
+    // not make it ours again.
+    this.forgetOverwrittenText(node);
     // Our own string, unchanged since: nothing to do, unless its key has
     // context entries or is a plugin name; then the node may have moved to
     // another place.
@@ -669,10 +668,12 @@ export class Translator {
 
     // The English this write replaces, which bb may have changed since our
     // last one: what a condition reads and what turning off restores.
+    // The pair is in place before the write: what the write sets off is
+    // read against it (`settleWrite`).
     this.originalText.set(node, english);
-    this.writeText(node, next);
     this.writtenText.set(node, next);
     this.touchedText.add(node);
+    this.writeText(node, next);
   }
 
   private translateAttributes(element: Element): void {
@@ -686,9 +687,11 @@ export class Translator {
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
       if (value === null) continue;
-      // As for text: our own value is looked at again only for a key with
-      // context entries or a plugin name.
-      const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
+      // As for text: a hint bb wrote over is bb's, and our own value is
+      // looked at again only for a key with context entries or a plugin name.
+      const writtenValue = this.writtenAttributes.get(element)?.get(attribute);
+      if (writtenValue !== undefined && writtenValue !== value) this.forgetAttribute(element, attribute);
+      const ours = writtenValue === value;
       const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
       if (english === undefined || english === null || (ours && !this.dependsOnPlace(english))) continue;
 
@@ -733,8 +736,6 @@ export class Translator {
       }
       originals.set(attribute, english);
 
-      this.writeAttribute(element, attribute, next);
-
       let written = this.writtenAttributes.get(element);
       if (written === undefined) {
         written = new Map();
@@ -742,6 +743,9 @@ export class Translator {
       }
       written.set(attribute, next);
       this.touchedAttributes.add(element);
+      // After the pair: a custom element's callback that answers the write
+      // by writing the hint itself makes it its own (`settleWrite`).
+      this.writeAttribute(element, attribute, next);
     }
   }
 
@@ -903,10 +907,10 @@ export class Translator {
     for (const [member, english, next] of writes) {
       // The English this write replaces: the last one bb wrote.
       this.originalText.set(member, english);
-      if (member.data !== next) this.writeText(member, next);
       this.writtenText.set(member, next);
       this.touchedText.add(member);
       this.rowOf.set(member, state);
+      if (member.data !== next) this.writeText(member, next);
     }
     return true;
   }
@@ -1314,6 +1318,12 @@ export class Translator {
     this.forgetText(node);
   }
 
+  /** Forgets the pair of a text bb wrote over since our write. */
+  private forgetOverwrittenText(node: Text): void {
+    const written = this.writtenText.get(node);
+    if (written !== undefined && written !== node.data) this.forgetText(node);
+  }
+
   /** Forgets a text of ours, leaving it as it reads. */
   private forgetText(node: Text): void {
     this.writtenText.delete(node);
@@ -1332,17 +1342,34 @@ export class Translator {
     this.touchedAttributes.delete(element);
   }
 
-  /** Writes a text; while observing, its change is the plugin's own (`flush`). */
+  /** Writes a text of ours (`settleWrite`). */
   private writeText(node: Text, value: string): void {
     node.data = value;
-    if (this.observer !== null) this.ownWrites.add(node);
+    this.settleWrite(node, "characterData", null);
   }
 
-  /** Writes a hint, or removes it (`null`); its change is the plugin's own. */
+  /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */
   private writeAttribute(element: Element, attribute: string, value: string | null): void {
     if (value === null) element.removeAttribute(attribute);
     else element.setAttribute(attribute, value);
-    if (this.observer !== null) this.ownWrites.add(element);
+    this.settleWrite(element, "attributes", attribute);
+  }
+
+  /**
+   * Takes the changes a write of ours just made off the observer: the
+   * write's own change is no news, and anything that came with it (code
+   * the write set off, like a custom element's callback, also on the same
+   * element) is someone else's and taken in at once, before the pass goes
+   * on. Nothing else can be pending in a flush: it starts by taking what
+   * the observer holds.
+   */
+  private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
+    const records = this.observer?.takeRecords();
+    if (records === undefined || records.length === 0) return;
+    const [first] = records;
+    const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
+    const others = own ? records.slice(1) : records;
+    if (others.length > 0) this.receive(others);
   }
 
   /**
@@ -1384,7 +1411,9 @@ export class Translator {
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (current.nodeType === Node.TEXT_NODE) {
         const text = current as Text;
-        if (this.tracks(text) && keepsEnglish(text.parentElement)) this.giveBack(text);
+        if (!this.tracks(text)) continue;
+        if (keepsEnglish(text.parentElement)) this.giveBack(text);
+        else this.forgetOverwrittenText(text);
       } else {
         this.restoreAttributes(current as Element);
       }
