@@ -8,7 +8,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - bb's hover hint "open" beside a recent file in a new tab's file search
   and a recent page in a browser tab is translated in all nine languages
   (#212), with a context entry of a new kind, `siblingIcon`: the word
-  beside bb's arrow icon (`ArrowUpRight`). A lowercase "open" elsewhere
+  beside bb's arrow icon (`ArrowUpRight`) in the same element; a name in
+  an element of its own after that arrow (the Tasks plugin's linked
+  project) stays as written. A lowercase "open" elsewhere
   stays as bb wrote it: the GitHub plugin writes it as a pull request's
   or an issue's state (next to "draft", "merged", "closed") and as the
   value of its search qualifier `is:open`. The strings snapshot keeps a
@@ -29,9 +31,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   translated (#215): bb writes them through its path component, between
   the two left-to-right marks that keep a path from reading as a label.
   The label is translated inside the marks only in the component's own
-  button, while its `title`, the path, names no file or folder called
+  button, while the last part of its `title`, the path, is no file called
   like the label; a path in the same component, a file named "Open file"
-  included, stays as written. Ukrainian, Spanish, Brazilian Portuguese,
+  included, stays as written, and an entry for the text with its marks
+  (a user's) applies as before. Ukrainian, Spanish, Brazilian Portuguese,
   Korean and Traditional Chinese get the two labels.
 
 ## 0.12.28 (bb 0.52.0)

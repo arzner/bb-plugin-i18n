@@ -1986,13 +1986,17 @@ export class Translator {
    * The label of bb's own that `node`, its English `english`, shows in bb's
    * path component (`pathComponentLabel`): the component's span alone in
    * the button that opens the path (`PATH_LABEL_SELECTOR`), the text its
-   * only node; `null` anywhere else.
+   * only node; `null` anywhere else, and where an entry names the text as
+   * bb wrote it, marks included (a user's entry, one that keeps it English
+   * too): that entry applies as anywhere else.
    */
   private pathLabel(node: Text, english: string): string | null {
     const span = node.parentElement;
     const button = span?.parentElement;
     if (span == null || button == null || span.childNodes.length !== 1 || !span.matches(PATH_LABEL_SELECTOR)) return null;
-    return pathComponentLabel(english, button.getAttribute("title") ?? "");
+    const label = pathComponentLabel(english, button.getAttribute("title") ?? "");
+    if (label === null || resolveValue(this.dictionary, english, null, this.contextAt(node, span)).hit !== undefined) return null;
+    return label;
   }
 
   /**
@@ -2867,21 +2871,18 @@ export class Translator {
   }
 
   /**
-   * The icons next to a label, by the name bb gives them (`data-icon` on
-   * the icon's root, an `svg` or its placeholder while it loads): beside
-   * its element and, for a text node, beside the text inside its element,
-   * as `siblingTexts` reads the texts there.
+   * The icons next to a label's text, by the name bb gives them
+   * (`data-icon` on the icon's root, an `svg` or its placeholder while it
+   * loads): only the text node's own siblings. A text in an element of its
+   * own beside an icon is a value more often than bb's word (the Tasks
+   * plugin's linked project after its arrow), and an attribute has no icon
+   * beside it.
    */
   private *siblingIcons(self: Node, element: Element | null): Generator<string> {
-    if (element === null) return;
-    const levels: [Node, Element | null][] = [[element, element.parentElement]];
-    if (self !== element) levels.unshift([self, element]);
-    for (const [node, container] of levels) {
-      if (container === null) continue;
-      for (const sibling of container.children) {
-        const icon = sibling === node ? null : sibling.getAttribute("data-icon");
-        if (icon !== null && icon.length > 0) yield icon;
-      }
+    if (element === null || self === element) return;
+    for (const sibling of element.children) {
+      const icon = sibling.getAttribute("data-icon");
+      if (icon !== null && icon.length > 0) yield icon;
     }
   }
 

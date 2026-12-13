@@ -21,8 +21,9 @@
  *   (`TIMELINE_ROW_PARTS`): `"lead"`, the row's first piece, bb's verb
  *   before what the agent did ("Read" before a path). bb marks a row with
  *   `data-timeline-row-id`; the value names a part, it is no English text.
- * - `siblingIcon`: an icon of bb's next to the label (beside it, or beside
- *   the element that holds it) has this name, its `data-icon` ("open"
+ * - `siblingIcon`: an icon of bb's next to the label's text, in the same
+ *   element (a text in an element of its own beside it is not), has this
+ *   name, its `data-icon` ("open"
  *   after the arrow `ArrowUpRight` of a recent file's hover hint). The
  *   name is bb's, no English text.
  *

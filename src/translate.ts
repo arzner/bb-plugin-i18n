@@ -477,15 +477,17 @@ export const PATH_MARK = "\u200E";
  * The label of `PATH_COMPONENT_LABELS` that bb's path component shows in
  * `text` (exactly as bb wrote it: the label between the two marks), where
  * `path` is the `title` of its button; `null` when the text is anything
- * else, or when the path names a file or a folder that reads like the
- * label (any part of it, between slashes or backslashes): a file "Open
- * file" shows its own name there, which stays as written.
+ * else, or when the path's last part (after the last slash or backslash)
+ * reads like the label. The same component heads a file's diff with the
+ * file's label, its path or its name: a file "Open file" shows its own
+ * name there, which stays as written. A folder of that name is no file's
+ * label, so the actions below its files are translated.
  */
 export function pathComponentLabel(text: string, path: string): string | null {
   if (text.length < 3 || !text.startsWith(PATH_MARK) || !text.endsWith(PATH_MARK)) return null;
   const label = text.slice(PATH_MARK.length, -PATH_MARK.length);
   if (!PATH_COMPONENT_LABELS.includes(label)) return null;
-  if (path.split(/[\\/]/).includes(label)) return null;
+  if (path.split(/[\\/]/).filter((part) => part.length > 0).at(-1) === label) return null;
   return label;
 }
 

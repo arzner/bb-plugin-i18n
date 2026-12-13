@@ -11,7 +11,7 @@
  * - "Open file" and "Show full diff" in the Git plugin's Diff tab, which bb
  *   writes through its path component between two left-to-right marks
  *   (`Mg` with a `displayName`, #215): translated inside the marks while the
- *   button's `title`, the path, names no file or folder called like the
+ *   last part of the button's `title`, the path, is no file called like the
  *   label; a path in the same component stays as written.
  */
 import { afterEach, describe, expect, it } from "vitest";
@@ -99,13 +99,16 @@ describe("pathComponentLabel", () => {
   it("reads bb's labels between the marks where the path is no file named like them", () => {
     expect(pathComponentLabel(marked("Open file"), "src/big.ts")).toBe("Open file");
     expect(pathComponentLabel(marked("Show full diff"), "C:\\repo\\big.ts")).toBe("Show full diff");
+    // A folder of that name holds the file; the file is no label.
+    expect(pathComponentLabel(marked("Open file"), "Open file/test.bin")).toBe("Open file");
+    expect(pathComponentLabel(marked("Show full diff"), "docs/Show full diff/notes.md")).toBe("Show full diff");
     expect(PATH_COMPONENT_LABELS).toEqual(["Open file", "Show full diff"]);
   });
 
   it.each([
     ["a file named like the label", marked("Open file"), "Open file"],
     ["such a file in a folder", marked("Open file"), "docs/Open file"],
-    ["a folder named like the label", marked("Show full diff"), "Show full diff/notes.md"],
+    ["a folder named like the label, as a path of its own", marked("Show full diff"), "docs/Show full diff/"],
     ["a Windows path", marked("Open file"), "C:\\repo\\Open file"],
     ["another key between the marks", marked("Settings"), "docs/Settings"],
     ["the label without marks", "Open file", "src/big.ts"],
@@ -158,9 +161,13 @@ describe.each(REGISTRY)("bb's small labels in %s (#212, #215)", (locale) => {
         stateBadge("badge", "open") +
           `<span id="arrow">${icon("ArrowUp")}open</span>` +
           `<span id="plain">open</span>` +
-          `<span id="text">ArrowUpRight</span><span id="beside">open</span>`,
+          `<span id="text">ArrowUpRight</span><span id="beside">open</span>` +
+          // The Tasks plugin's dispatch target: the arrow, then the linked
+          // project's name in a span of its own (a project named "open").
+          `<button type="button" aria-label="Edit dispatch target">${icon("ArrowUpRight", ' class="size-3.5 shrink-0"')}` +
+          `<span id="project" class="truncate" title="proj_1">open</span></button>`,
       );
-      for (const id of ["badge", "arrow", "plain", "beside"]) expect(byId(id).textContent, id).toBe("open");
+      for (const id of ["badge", "arrow", "plain", "beside", "project"]) expect(byId(id).textContent, id).toBe("open");
     });
 
     it("gives the hint its English back when bb moves it away from the icon, and translates it beside the icon again", async () => {
@@ -213,11 +220,28 @@ describe.each(REGISTRY)("bb's small labels in %s (#212, #215)", (locale) => {
       expect(byId("truncated-button").getAttribute("title")).toBe("src/app.ts");
     });
 
-    it("keeps a file or a folder named like a label, and every path the component shows", () => {
+    it("translates the label of a file in a folder named like it", () => {
+      start(
+        notice("binary", "No renderable diff for this file.", "Open file/test.bin", "Open file") +
+          notice("deep", "This diff was truncated for display.", "a/Show full diff/b/app.ts", "Show full diff"),
+      );
+      expect(byId("binary").textContent).toBe(marked(label("Open file")));
+      expect(byId("deep").textContent).toBe(marked(label("Show full diff")));
+    });
+
+    it("lets an entry for the text as bb wrote it, marks included, win: a user's translation, or English kept", () => {
+      start(pathButton("own", "src/big.ts", "Open file") + pathButton("kept", "src/app.ts", "Show full diff"), {
+        dictionary: dictionaryFor(locale, { [marked("Open file")]: "Inspect", [marked("Show full diff")]: marked("Show full diff") }),
+      });
+      expect(byId("own").textContent).toBe("Inspect");
+      expect(byId("kept").textContent).toBe(marked("Show full diff"));
+    });
+
+    it("keeps a file named like a label, and every path the component shows", () => {
       start(
         pathButton("root", "Open file", "Open file") +
           pathButton("nested", "docs/Open file", "Open file") +
-          pathButton("folder", "Show full diff/notes.md", "Show full diff") +
+          pathButton("folder", "docs/Show full diff/", "Show full diff") +
           pathButton("windows", "C:\\repo\\Open file", "Open file") +
           pathButton("settings", "Settings", "Settings") +
           pathButton("path", "docs/Settings", "docs/Settings") +

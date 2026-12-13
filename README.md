@@ -288,10 +288,14 @@ renderable diff for this file.", "This diff was truncated for display."):
 same two marks. Such a label is translated inside the marks only in the
 component's own shape, its span the only child of the button that opens
 the path (`PATH_LABEL_SELECTOR`, `button[title] > span[dir="rtl"]`), and
-only while the button's `title`, the path, names no file or folder called
-like the label in any of its parts (`pathComponentLabel`): a file "Open
-file", or "docs/Open file", shows its own name there and keeps it. Any
-other text between the marks is a path and stays as written.
+only while the last part of the button's `title`, the path, is no file
+called like the label (`pathComponentLabel`): the same component heads a
+file's diff with the file's name or path, so a file "Open file", or
+"docs/Open file", shows its own name there and keeps it, while the link
+below a file in a folder "Open file" is translated. An entry for the text
+as bb writes it, marks included, applies as anywhere else (a user's
+translation, or English kept). Any other text between the marks is a path
+and stays as written.
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -1198,8 +1202,10 @@ holds such entries, each with exactly one condition:
   not a link to a thread). "Read" before the path of a file the agent has
   read is a participle in Russian and German («Прочитано», "Gelesen"); the
   same "Read" anywhere else keeps the general entry («Читать», "Lesen").
-- `siblingIcon`: an icon of bb's next to the label (beside it, or beside
-  its element) has this name, bb's `data-icon` on the icon's root. bb
+- `siblingIcon`: an icon of bb's next to the label's text, in the same
+  element, has this name, bb's `data-icon` on the icon's root; a text in
+  an element of its own beside the icon is not next to it (the Tasks
+  plugin writes a linked project's name so after the same arrow). bb
   0.52 writes the hover hint "open" of a recent file (a new tab's file
   search) and of a recent page (a browser tab's start page) beside its
   arrow `ArrowUpRight`, in place of the time; every language translates
@@ -1680,8 +1686,8 @@ section.
   name.
 - bb's labels in its path component ("Open file", "Show full diff" in the
   Diff tab, #215) are translated only where the path their button opens
-  names no file or folder called like the label: for a file "Open file"
-  (or one in a folder of that name) the link reads "Open file". A label bb
+  is no file called like the label: for a file "Open file" the link reads
+  "Open file". A label bb
   writes through the component in a later version stays English until
   `PATH_COMPONENT_LABELS` lists it. The notice before them, "Too large to
   display (N changed lines).", is three text nodes, which no language
