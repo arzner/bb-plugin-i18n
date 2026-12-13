@@ -6150,16 +6150,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "上次在线：{label}" },
   { en: "{n} question|{n} questions", text: "{n} 个问题" },
   { en: "Question {n}", text: "问题 {n}" },
+  { en: "Question {n} of {n2}", text: "问题 {n} / {n2}" },
+  { en: "{n} of {n2}", text: "{n} / {n2}" },
   { en: "{n}% used", text: "{n}% 已用" },
-  { en: "· {n}% used", text: "· {n}% 已用" },
   { en: "Resets in {n} min", text: "{n} 分钟后重置" },
   { en: "Resets in {n} hr", text: "{n} 小时后重置" },
   { en: "Resets in {n} hr {n2} min", text: "{n} 小时 {n2} 分钟后重置" },
   { en: "Resets {name}", text: "重置时间：{name}" },
   { en: "Weekly · {name}", text: "每周 · {name}" },
-  { en: "Weekly · {name} · {label}", text: "每周 · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "每周 · {name}：{n}% 已用。{label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "每周 · {name}：{label}。{label2}" },
+  { en: "Five-hour limit · {name}", text: "5 小时限额 · {name}" },
+  { en: "Daily limit · {name}", text: "每日限额 · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

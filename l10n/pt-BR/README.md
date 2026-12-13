@@ -193,16 +193,16 @@ examples of the numbers it is used for.
 | last seen {label} | última conexão {label} |
 | `{n}` question<br>`{n}` questions | **0, 1:** `{n}` pergunta<br>**1000000, 2, 3, 4:** `{n}` perguntas |
 | Question `{n}` | Pergunta `{n}` |
+| Question `{n}` of `{n2}` | Pergunta `{n}` de `{n2}` |
+| `{n}` of `{n2}` | `{n}` de `{n2}` |
 | `{n}`% used | `{n}`% usado |
-| · `{n}`% used | · `{n}`% usado |
 | Resets in `{n}` min | Redefinição em `{n}` min |
 | Resets in `{n}` hr | Redefinição em `{n}` h |
 | Resets in `{n}` hr `{n2}` min | Redefinição em `{n}` h `{n2}` min |
 | Resets `{name}` | Redefinição: `{name}` |
 | Weekly · `{name}` | Semanal · `{name}` |
-| Weekly · `{name}` · {label} | Semanal · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | Semanal · `{name}`: `{n}`% usado. {label} |
-| Weekly · `{name}`: {label}. {label2} | Semanal · `{name}`: {label}. {label2} |
+| Five-hour limit · `{name}` | Limite de cinco horas · `{name}` |
+| Daily limit · `{name}` | Limite diário · `{name}` |
 
 ## Sidebar hints with the row's name
 

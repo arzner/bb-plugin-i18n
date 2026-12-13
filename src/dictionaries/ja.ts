@@ -4927,16 +4927,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "最終オンライン：{label}" },
   { en: "{n} question|{n} questions", text: "{n}件の質問" },
   { en: "Question {n}", text: "質問 {n}" },
+  { en: "Question {n} of {n2}", text: "質問 {n} / {n2}" },
+  { en: "{n} of {n2}", text: "{n} / {n2}" },
   { en: "{n}% used", text: "{n}%使用済み" },
-  { en: "· {n}% used", text: "· {n}%使用済み" },
   { en: "Resets in {n} min", text: "{n}分後にリセット" },
   { en: "Resets in {n} hr", text: "{n}時間後にリセット" },
   { en: "Resets in {n} hr {n2} min", text: "{n}時間{n2}分後にリセット" },
   { en: "Resets {name}", text: "リセット：{name}" },
   { en: "Weekly · {name}", text: "週間 · {name}" },
-  { en: "Weekly · {name} · {label}", text: "週間 · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "週間 · {name}：{n}%使用済み。{label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "週間 · {name}：{label}。{label2}" },
+  { en: "Five-hour limit · {name}", text: "5時間上限 · {name}" },
+  { en: "Daily limit · {name}", text: "1日上限 · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

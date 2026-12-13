@@ -6218,16 +6218,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "была в сети {label}" },
   { en: "{n} question|{n} questions", text: "{n} вопрос|{n} вопроса|{n} вопросов" },
   { en: "Question {n}", text: "Вопрос {n}" },
+  { en: "Question {n} of {n2}", text: "Вопрос {n} из {n2}" },
+  { en: "{n} of {n2}", text: "{n} из {n2}" },
   { en: "{n}% used", text: "{n}% использовано" },
-  { en: "· {n}% used", text: "· {n}% использовано" },
   { en: "Resets in {n} min", text: "Сброс через {n} мин" },
   { en: "Resets in {n} hr", text: "Сброс через {n} ч" },
   { en: "Resets in {n} hr {n2} min", text: "Сброс через {n} ч {n2} мин" },
   { en: "Resets {name}", text: "Сброс: {name}" },
   { en: "Weekly · {name}", text: "Неделя · {name}" },
-  { en: "Weekly · {name} · {label}", text: "Неделя · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "Неделя · {name}: {n}% использовано. {label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "Неделя · {name}: {label}. {label2}" },
+  { en: "Five-hour limit · {name}", text: "Пятичасовой лимит · {name}" },
+  { en: "Daily limit · {name}", text: "Дневной лимит · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

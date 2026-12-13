@@ -196,16 +196,16 @@ examples of the numbers it is used for.
 | last seen {label} | была в сети {label} |
 | `{n}` question<br>`{n}` questions | **1, 21, 31:** `{n}` вопрос<br>**2, 3, 4:** `{n}` вопроса<br>**0, 5, 6, 0.5:** `{n}` вопросов |
 | Question `{n}` | Вопрос `{n}` |
+| Question `{n}` of `{n2}` | Вопрос `{n}` из `{n2}` |
+| `{n}` of `{n2}` | `{n}` из `{n2}` |
 | `{n}`% used | `{n}`% использовано |
-| · `{n}`% used | · `{n}`% использовано |
 | Resets in `{n}` min | Сброс через `{n}` мин |
 | Resets in `{n}` hr | Сброс через `{n}` ч |
 | Resets in `{n}` hr `{n2}` min | Сброс через `{n}` ч `{n2}` мин |
 | Resets `{name}` | Сброс: `{name}` |
 | Weekly · `{name}` | Неделя · `{name}` |
-| Weekly · `{name}` · {label} | Неделя · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | Неделя · `{name}`: `{n}`% использовано. {label} |
-| Weekly · `{name}`: {label}. {label2} | Неделя · `{name}`: {label}. {label2} |
+| Five-hour limit · `{name}` | Пятичасовой лимит · `{name}` |
+| Daily limit · `{name}` | Дневной лимит · `{name}` |
 
 ## Sidebar hints with the row's name
 

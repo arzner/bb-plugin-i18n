@@ -4444,16 +4444,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "última conexión {label}" },
   { en: "{n} question|{n} questions", text: "{n} pregunta|{n} preguntas" },
   { en: "Question {n}", text: "Pregunta {n}" },
+  { en: "Question {n} of {n2}", text: "Pregunta {n} de {n2}" },
+  { en: "{n} of {n2}", text: "{n} de {n2}" },
   { en: "{n}% used", text: "{n}% usado" },
-  { en: "· {n}% used", text: "· {n}% usado" },
   { en: "Resets in {n} min", text: "Reinicio en {n} min" },
   { en: "Resets in {n} hr", text: "Reinicio en {n} h" },
   { en: "Resets in {n} hr {n2} min", text: "Reinicio en {n} h {n2} min" },
   { en: "Resets {name}", text: "Reinicio: {name}" },
   { en: "Weekly · {name}", text: "Semanal · {name}" },
-  { en: "Weekly · {name} · {label}", text: "Semanal · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "Semanal · {name}: {n}% usado. {label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "Semanal · {name}: {label}. {label2}" },
+  { en: "Five-hour limit · {name}", text: "Límite de cinco horas · {name}" },
+  { en: "Daily limit · {name}", text: "Límite diario · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

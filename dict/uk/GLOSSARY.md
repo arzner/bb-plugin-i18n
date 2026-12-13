@@ -457,9 +457,10 @@ names a window by its kind, so they are translated, as are the share used
 and the reset time. They are runtime strings, not in the snapshot of bb's
 strings, and live in `core.json` and `patterns.json`.
 
-Names stay as bb writes them: a model's name after "Weekly · " (Opus,
-Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
-Prolite, Team, …), also where a key of the dictionary reads the same. The
+Names stay as bb writes them: a model's name after the window's
+name ("Weekly · Opus", "Five-hour limit · Gemini") and a plan's name in
+the account's badge (Max, Pro, Plus, Prolite, Team, …), also where a key
+of the dictionary reads the same. The
 date of a reset is the browser's (`toLocaleString`), as everywhere else in
 bb.
 
@@ -469,6 +470,7 @@ bb.
 | Daily limit | Денний ліміт |
 | Weekly limit | Тижневий ліміт |
 | Weekly · &lt;model&gt; (a window of one model family) | Щотижня · Opus |
+| Five-hour limit · &lt;model&gt;, Daily limit · &lt;model&gt; (bb names any window with a model so) | П’ятигодинний ліміт · Gemini, Денний ліміт · Gemini |
 | Current session (a provider's label of a window of another kind) | Поточний сеанс |
 | Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | Використання за день, Використання за тиждень, Використання за місяць |
 | {n}% used | 10% використано |
@@ -483,5 +485,6 @@ bb.
 | {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2 запитання, 5 запитань, 21 запитання |
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Запитання 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 з 3 |
+| {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 з 3, Запитання 2 з 3 |
 
 The lead "Delivering answers to" reads «Передавання відповідей на», like «Очікування відповідей на»: the count after it is in the accusative («на 2 запитання»).

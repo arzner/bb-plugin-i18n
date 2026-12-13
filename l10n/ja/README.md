@@ -187,16 +187,16 @@ of the same label. ja has no plural forms: a translation is a single line.
 | last seen {label} | 最終オンライン：{label} |
 | `{n}` question<br>`{n}` questions | `{n}`件の質問 |
 | Question `{n}` | 質問 `{n}` |
+| Question `{n}` of `{n2}` | 質問 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
 | `{n}`% used | `{n}`%使用済み |
-| · `{n}`% used | · `{n}`%使用済み |
 | Resets in `{n}` min | `{n}`分後にリセット |
 | Resets in `{n}` hr | `{n}`時間後にリセット |
 | Resets in `{n}` hr `{n2}` min | `{n}`時間`{n2}`分後にリセット |
 | Resets `{name}` | リセット：`{name}` |
 | Weekly · `{name}` | 週間 · `{name}` |
-| Weekly · `{name}` · {label} | 週間 · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | 週間 · `{name}`：`{n}`%使用済み。{label} |
-| Weekly · `{name}`: {label}. {label2} | 週間 · `{name}`：{label}。{label2} |
+| Five-hour limit · `{name}` | 5時間上限 · `{name}` |
+| Daily limit · `{name}` | 1日上限 · `{name}` |
 
 ## Sidebar hints with the row's name
 

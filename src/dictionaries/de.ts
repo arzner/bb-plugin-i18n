@@ -6083,16 +6083,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "zuletzt online {label}" },
   { en: "{n} question|{n} questions", text: "{n} Frage|{n} Fragen" },
   { en: "Question {n}", text: "Frage {n}" },
+  { en: "Question {n} of {n2}", text: "Frage {n} von {n2}" },
+  { en: "{n} of {n2}", text: "{n} von {n2}" },
   { en: "{n}% used", text: "{n}% verbraucht" },
-  { en: "· {n}% used", text: "· {n}% verbraucht" },
   { en: "Resets in {n} min", text: "Zurücksetzung in {n} Min." },
   { en: "Resets in {n} hr", text: "Zurücksetzung in {n} Std." },
   { en: "Resets in {n} hr {n2} min", text: "Zurücksetzung in {n} Std. {n2} Min." },
   { en: "Resets {name}", text: "Zurücksetzung: {name}" },
   { en: "Weekly · {name}", text: "Wöchentlich · {name}" },
-  { en: "Weekly · {name} · {label}", text: "Wöchentlich · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "Wöchentlich · {name}: {n}% verbraucht. {label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "Wöchentlich · {name}: {label}. {label2}" },
+  { en: "Five-hour limit · {name}", text: "Fünf-Stunden-Limit · {name}" },
+  { en: "Daily limit · {name}", text: "Tageslimit · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

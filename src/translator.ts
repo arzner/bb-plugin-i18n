@@ -69,6 +69,7 @@ import {
   TRANSLATE_NO,
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
+  USAGE_PANEL_WINDOW_SELECTOR,
   USER_CONTENT_SELECTOR,
   normalizeKey,
   questionTabFallback,
@@ -1331,9 +1332,14 @@ export class Translator {
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), or the provider's reason for an approval (the
    * `title` of the card's title; "Click to collapse" on the unfolded title
-   * is bb's).
+   * is bb's). The hints of a usage window in the sidebar's usage panel hold
+   * a model's name among bb's words and stay as bb wrote them, whole
+   * (`USAGE_PANEL_WINDOW_SELECTOR`).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
+    if ((attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR)) {
+      return true;
+    }
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;

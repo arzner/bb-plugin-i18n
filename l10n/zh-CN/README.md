@@ -189,16 +189,16 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | last seen {label} | 上次在线：{label} |
 | `{n}` question<br>`{n}` questions | `{n}` 个问题 |
 | Question `{n}` | 问题 `{n}` |
+| Question `{n}` of `{n2}` | 问题 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
 | `{n}`% used | `{n}`% 已用 |
-| · `{n}`% used | · `{n}`% 已用 |
 | Resets in `{n}` min | `{n}` 分钟后重置 |
 | Resets in `{n}` hr | `{n}` 小时后重置 |
 | Resets in `{n}` hr `{n2}` min | `{n}` 小时 `{n2}` 分钟后重置 |
 | Resets `{name}` | 重置时间：`{name}` |
 | Weekly · `{name}` | 每周 · `{name}` |
-| Weekly · `{name}` · {label} | 每周 · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | 每周 · `{name}`：`{n}`% 已用。{label} |
-| Weekly · `{name}`: {label}. {label2} | 每周 · `{name}`：{label}。{label2} |
+| Five-hour limit · `{name}` | 5 小时限额 · `{name}` |
+| Daily limit · `{name}` | 每日限额 · `{name}` |
 
 ## Sidebar hints with the row's name
 

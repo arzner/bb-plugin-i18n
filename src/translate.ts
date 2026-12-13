@@ -346,6 +346,17 @@ export const PROVIDER_PLAN_SELECTOR =
   'section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child';
 
 /**
+ * A usage window in the usage panel at the bottom of the sidebar (bb 0.52's
+ * `provider-usage`): a button whose `title` ("<window> · <reset>") and
+ * `aria-label` ("<window>: <usage>. <reset>") join the window's name, a
+ * model's name and the reset time in one string. Its hints stay as bb
+ * wrote them, whole: a template for one part ("Weekly · {name}") would
+ * leave the rest English or take a model named like a label for bb's
+ * label (#193). What the button shows is translated as anywhere else.
+ */
+export const USAGE_PANEL_WINDOW_SELECTOR = '[data-provider-usage-header] + [role="tabpanel"] button[aria-expanded][title]';
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`); the words an agent wrote into the card of

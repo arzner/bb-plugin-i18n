@@ -189,16 +189,16 @@ examples of the numbers it is used for.
 | last seen {label} | zuletzt online {label} |
 | `{n}` question<br>`{n}` questions | **1:** `{n}` Frage<br>**0, 2, 3:** `{n}` Fragen |
 | Question `{n}` | Frage `{n}` |
+| Question `{n}` of `{n2}` | Frage `{n}` von `{n2}` |
+| `{n}` of `{n2}` | `{n}` von `{n2}` |
 | `{n}`% used | `{n}`% verbraucht |
-| · `{n}`% used | · `{n}`% verbraucht |
 | Resets in `{n}` min | Zurücksetzung in `{n}` Min. |
 | Resets in `{n}` hr | Zurücksetzung in `{n}` Std. |
 | Resets in `{n}` hr `{n2}` min | Zurücksetzung in `{n}` Std. `{n2}` Min. |
 | Resets `{name}` | Zurücksetzung: `{name}` |
 | Weekly · `{name}` | Wöchentlich · `{name}` |
-| Weekly · `{name}` · {label} | Wöchentlich · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | Wöchentlich · `{name}`: `{n}`% verbraucht. {label} |
-| Weekly · `{name}`: {label}. {label2} | Wöchentlich · `{name}`: {label}. {label2} |
+| Five-hour limit · `{name}` | Fünf-Stunden-Limit · `{name}` |
+| Daily limit · `{name}` | Tageslimit · `{name}` |
 
 ## Sidebar hints with the row's name
 

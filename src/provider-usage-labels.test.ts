@@ -18,9 +18,9 @@
  *   name ("Max", "Prolite"), also in the plan's badge of an account, where
  *   "Max" or "Team" would otherwise be a key (`PROVIDER_PLAN_SELECTOR`).
  *
- * The same templates reach the hints of the sidebar's usage panel
- * (`provider-usage/app`): a hint there is translated whole or not at all,
- * never half.
+ * The hints of a window in the sidebar's usage panel (`provider-usage/app`)
+ * join the window's name, a model's name and the reset time in one string;
+ * they stay as bb wrote them, whole (`USAGE_PANEL_WINDOW_SELECTOR`, #193).
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -45,7 +45,7 @@ const ENGLISH = /\b(?:Resets|Weekly|limit|used|hr|session)\b/;
 const TIMES = ["Fri 10:00 PM", "Dec 19, 10:00 PM", "пт, 22:00", "Fr., 22:00", "19. Dez., 22:00", "金 22:00", "12月19日 22:00"];
 
 /** Model names bb puts after "Weekly · ", some of them reading like labels. */
-const MODELS = ["Opus", "Sonnet", "Fable", "Settings", "Max", "Gpt-5.5 codex"];
+const MODELS = ["Opus", "Sonnet", "Fable", "Gemini 3 pro", "Settings", "Max", "Opus · Max", "Gpt-5.5 codex"];
 
 /**
  * A window of Settings → Usage (`provider-usage` settings chunk, `O`): its
@@ -77,10 +77,14 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
   });
 
   it("translates a window of one model family and keeps the model's name as written", () => {
-    for (const model of MODELS) {
-      const text = label(`Weekly · ${model}`);
-      expect(text, model).toBe(template("Weekly · {name}").replace("{name}", () => model));
-      expect(text, model).toContain(` · ${model}`);
+    // bb's normalizeUsageMeasurement names a window with a model by its kind:
+    // "Weekly · <model>", "Five-hour limit · <model>", "Daily limit · <model>".
+    for (const kind of ["Weekly", "Five-hour limit", "Daily limit"]) {
+      for (const model of MODELS) {
+        const text = label(`${kind} · ${model}`);
+        expect(text, `${kind} · ${model}`).toBe(template(`${kind} · {name}`).replace("{name}", () => model));
+        expect(text, model).toContain(` · ${model}`);
+      }
     }
   });
 
@@ -106,37 +110,6 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
 
   it("leaves plan names alone", () => {
     for (const plan of ["Prolite", "Max (20x)", "Pro", "Plus (5x)"]) expect(label(plan), plan).toBeNull();
-  });
-
-  it("translates the usage panel's hints of a model's window whole, the model kept", () => {
-    for (const model of MODELS) {
-      for (const [hint, rest] of [
-        [`Weekly · ${model} · Resets in 2 hr 33 min`, label("Resets in 2 hr 33 min")],
-        [`Weekly · ${model} · Reset time not reported`, label("Reset time not reported")],
-        [`Weekly · ${model}: 10% used. Resets Fri 10:00 PM`, label("Resets Fri 10:00 PM")],
-        // A date with ". " in it (German, a week ahead or later).
-        [`Weekly · ${model}: 10% used. Resets 19. Dez., 22:00`, label("Resets 19. Dez., 22:00")],
-        [`Weekly · ${model}: $1.50 / $5. Resets in 5 min`, null],
-      ] as const) {
-        const text = label(hint)!;
-        expect(text, hint).not.toBeNull();
-        expect(text.replace(model, ""), hint).not.toMatch(ENGLISH);
-        expect(text, hint).toContain(model);
-        if (rest !== null) expect(text.endsWith(rest!), hint).toBe(true);
-      }
-    }
-    expect(label("· 10% used")).toBe(template("· {n}% used").replace("{n}", "10"));
-  });
-
-  it("leaves the usage panel's other hints English whole, never half translated", () => {
-    for (const hint of [
-      "Five-hour limit · Resets in 2 hr 33 min",
-      "Weekly limit · Resets Fri 10:00 PM",
-      "Five-hour limit: 10% used. Resets in 5 min",
-      "Daily limit: $1.50 / $5. Reset time not reported",
-    ]) {
-      expect(label(hint), hint).toBeNull();
-    }
   });
 
   it("translates a window of Settings → Usage on the page", () => {
@@ -201,6 +174,40 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
     expect(byId("codex-plan").textContent).toBe("Free");
     expect(byId("claude-plan").textContent).toBe("Daily limit");
   });
+
+  it("keeps the hints of a window in the sidebar's usage panel whole, and translates what it shows", async () => {
+    document.body.innerHTML = usagePanel(
+      panelWindow("w1", "Weekly · Max", "10% used", "Resets in 2 hr 33 min") +
+        panelWindow("w2", "Five-hour limit", "79% used", "Resets 19. Dez., 22:00") +
+        panelWindow("w3", "Daily limit · Opus · Max", "$1.50 / $5", null),
+    );
+    translator = new Translator({
+      dictionary,
+      templates,
+      context: contextFor(locale),
+      rows: rowsFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    for (const [id, title, hint] of [
+      ["w1", "Weekly · Max · Resets in 2 hr 33 min", "Weekly · Max: 10% used. Resets in 2 hr 33 min"],
+      ["w2", "Five-hour limit · Resets 19. Dez., 22:00", "Five-hour limit: 79% used. Resets 19. Dez., 22:00"],
+      ["w3", "Daily limit · Opus · Max · Reset time not reported", "Daily limit · Opus · Max: $1.50 / $5. Reset time not reported"],
+    ] as const) {
+      expect(byId(id).getAttribute("title"), id).toBe(title);
+      expect(byId(id).getAttribute("aria-label"), id).toBe(hint);
+    }
+    expect(byId("w1-line").textContent).toBe(label("Resets in 2 hr 33 min"));
+    expect(byId("w2-line").textContent).toBe(template("Resets {name}").replace("{name}", "19. Dez., 22:00"));
+    expect(byId("w3-line").textContent).toBe(label("Reset time not reported."));
+
+    // A hint bb writes anew stays as bb wrote it too.
+    byId("w1").setAttribute("title", "Weekly · Max · Resets in 5 min");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    translator.flush();
+    expect(byId("w1").getAttribute("title")).toBe("Weekly · Max · Resets in 5 min");
+  });
 });
 
 /**
@@ -230,5 +237,41 @@ function account(id: string, provider: string, plan: string | null, windows: str
       ? ""
       : `<span id="${id}-plan" class="shrink-0 rounded-sm border border-border bg-muted/40 px-1.5 py-0.5 text-2xs leading-none text-subtle-foreground">${plan}</span>`) +
     `</div><div class="space-y-3">${windows}</div></section>`
+  );
+}
+
+/**
+ * The usage panel at the bottom of the sidebar (`provider-usage/app`): its
+ * header, then the tab panel with an account and its windows.
+ */
+function usagePanel(windows: string) {
+  return (
+    `<div class="flex min-h-0 flex-col"><div data-provider-usage-header="" class="flex h-9">` +
+    `<span class="px-1.5 text-2xs font-medium">Usage</span>` +
+    `<button type="button" aria-label="Reload provider usage"></button></div>` +
+    `<div id="usage-panel" role="tabpanel" aria-label="Provider usage" class="min-h-0 overflow-y-auto p-2.5">` +
+    `<section aria-label="someone@example.com" class="col-span-full grid grid-cols-subgrid">` +
+    `<div class="col-span-full flex"><h3 title="someone@example.com">someone@example.com</h3><span>Max</span></div>` +
+    `${windows}</section></div></div>`
+  );
+}
+
+/**
+ * A window of the panel, expanded (`provider-usage/app`, `dt`): its hints
+ * join the window's name with the reset time; it shows bb's short name, the
+ * percentage, and the reset time on a line of its own.
+ */
+function panelWindow(id: string, label: string, usage: string, resets: string | null) {
+  const reset = resets ?? "Reset time not reported";
+  const short = label.replace(/^Five-hour limit(?= · |$)/u, "5h").replace(/^Weekly limit$|^Weekly/u, "7d").replace(/^Daily limit(?= · |$)/u, "1d");
+  return (
+    `<button id="${id}" type="button" class="col-span-full grid grid-cols-subgrid rounded-sm text-left" ` +
+    `title="${label} · ${reset}" aria-label="${label}: ${usage}. ${reset}" aria-expanded="true">` +
+    `<span class="col-span-full grid h-5 grid-cols-subgrid items-center text-2xs">` +
+    `<span class="max-w-20 truncate text-subtle-foreground">${short}</span>` +
+    `<span class="h-1 min-w-0 overflow-hidden rounded-full"><span class="block h-full rounded-full" style="width: 10%;"></span></span>` +
+    `<span class="text-right tabular-nums">10%</span><span aria-hidden="true" class="min-w-9 text-right tabular-nums">2h</span></span>` +
+    `<span id="${id}-line" class="col-span-full pb-1 text-2xs text-subtle-foreground">${resets ?? "Reset time not reported."}</span>` +
+    `</button>`
   );
 }

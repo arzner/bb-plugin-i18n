@@ -48,8 +48,7 @@ interface Question {
  * The question card (`Uq` around `OJ`), unfolded, with the tabs of several
  * questions (`bJ`): the tabs with their short labels and the question as
  * their `title`, the counter ("1 of 3": the position, " of " and the count
- * as three text nodes), the screen readers' live "Question 1", the
- * question, and the footer.
+ * as three text nodes), the question, and the footer.
  */
 function questionCard(questions: readonly Question[], at = 0) {
   const label = questions.length === 1 ? "Question" : `${questions.length} questions`;
@@ -73,11 +72,31 @@ function questionCard(questions: readonly Question[], at = 0) {
     `<span id="label" title="${label}" class="min-w-0 text-xs font-medium whitespace-normal">${label}</span></span></button></div>` +
     `<div id="r1" class="min-h-0 overflow-y-auto px-3 pb-3 pt-2.5"><div><div tabindex="-1" data-question-form="" class="flex min-h-0 flex-col">` +
     tabs +
-    `<span id="live" aria-live="polite" class="sr-only">Question ${at + 1}</span>` +
     `<div><fieldset class="min-w-0"><legend id="legend" class="sr-only">${current.prompt}</legend>` +
     `<div data-markdown-preview="" class="text-xs font-medium"><p id="prompt">${current.prompt}</p></div></fieldset></div>` +
     `<div class="mt-3 flex shrink-0 items-center justify-between gap-2"><button type="button" id="next">Next</button></div>` +
     `</div></div></div></section>`
+  );
+}
+
+/**
+ * A parent thread's panel of the questions its children wait on (`_Y`),
+ * with several children: the child's title (a link) and bb's prompt, the
+ * counter "1 of 3" (one text node) between "Previous question" and "Next
+ * question", the screen readers' "Question 1 of 3", then the child's card.
+ */
+function childQuestions(title: string, at: number, total: number) {
+  return (
+    `<div class="px-3 pb-2 pt-2"><div class="flex min-w-0 items-start justify-between gap-2">` +
+    `<p class="max-h-[calc(5lh+0.125rem)] min-w-0 flex-1 overflow-y-auto px-2.5 pt-0.5 text-xs text-foreground">` +
+    `<a id="child-title" href="/threads/thr_child" class="underline underline-offset-2">${title}</a>: ` +
+    `<span class="text-muted-foreground">User answer requested</span></p>` +
+    `<div class="-mr-1.5 flex shrink-0 items-center text-xs">` +
+    `<button type="button" id="previous" aria-label="Previous question"></button>` +
+    `<span id="children-counter" class="whitespace-nowrap tabular-nums text-subtle-foreground">${at + 1} of ${total}</span>` +
+    `<button type="button" id="next-child" aria-label="Next question"></button></div></div>` +
+    `<span id="children-live" aria-live="polite" class="sr-only">Question ${at + 1} of ${total}</span>` +
+    `<div class="mt-1.5"></div></div>`
   );
 }
 
@@ -108,6 +127,8 @@ describe.each(REGISTRY)("a question card with several questions in %s (#180)", (
   const templates = patternsFor(locale);
   /** What `locale` shows for one of bb's labels on its own. */
   const bbLabel = (english: string) => translateValue(dictionary, english, templates);
+  /** The translation of the template `en`. */
+  const template = (en: string) => PATTERNS[locale].find((entry) => entry.en === en)!.text;
   /** The translation of the counter's " of " (slot B of the row entry). */
   const of = () => {
     const entry = ROWS[locale].find(({ en }) => en === "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}");
@@ -133,6 +154,8 @@ describe.each(REGISTRY)("a question card with several questions in %s (#180)", (
     const english = (en: string) => PATTERNS[locale].some((entry) => entry.en === en);
     expect(english("{n} question|{n} questions")).toBe(true);
     expect(english("Question {n}")).toBe(true);
+    expect(english("Question {n} of {n2}")).toBe(true);
+    expect(english("{n} of {n2}")).toBe(true);
     for (const count of [2, 3, 5, 11, 21, 22, 25, 100]) {
       const text = bbLabel(`${count} questions`);
       expect(text, `${count} questions`).not.toBeNull();
@@ -189,8 +212,6 @@ describe.each(REGISTRY)("a question card with several questions in %s (#180)", (
     // The title of a tab is the question.
     expect(byId("tab-0").getAttribute("title")).toBe("Settings");
     expect(byId("tab-2").getAttribute("title")).toBe("Cancel");
-    // The screen readers' "Question 1" is bb's.
-    expect(byId("live").textContent).toBe(bbLabel("Question 1"));
   });
 
   it("follows a tab whose label turns from bb's into the agent's and back", async () => {
@@ -252,6 +273,27 @@ describe.each(REGISTRY)("a question card with several questions in %s (#180)", (
     expect(byId("header").getAttribute("aria-label")).toBe("2 questions");
     expect(byId("tab-0-label").textContent).toBe("Question 1");
     expect(byId("counter").textContent).toBe("1 of 2");
-    expect(byId("live").textContent).toBe("Question 1");
+  });
+
+  it("translates a parent thread's counter of its waiting children and the screen readers' announcement", async () => {
+    start(childQuestions("Fix the login page", 0, 3));
+    expect(byId("children-counter").textContent).toBe(template("{n} of {n2}").replace("{n2}", "3").replace("{n}", "1"));
+    expect(byId("children-live").textContent).toBe(
+      template("Question {n} of {n2}").replace("{n2}", "3").replace("{n}", "1"),
+    );
+    expect(byId("previous").getAttribute("aria-label")).toBe(bbLabel("Previous question"));
+    // Next: bb writes the counter and the announcement anew.
+    byId("children-counter").textContent = "2 of 3";
+    byId("children-live").textContent = "Question 2 of 3";
+    await settle();
+    expect(byId("children-counter").textContent).toBe(template("{n} of {n2}").replace("{n2}", "3").replace("{n}", "2"));
+    expect(byId("children-live").textContent).toBe(
+      template("Question {n} of {n2}").replace("{n2}", "3").replace("{n}", "2"),
+    );
+    // The child's title stays as written.
+    expect(byId("child-title").textContent).toBe("Fix the login page");
+    translator!.stop();
+    translator = null;
+    expect(byId("children-live").textContent).toBe("Question 2 of 3");
   });
 });

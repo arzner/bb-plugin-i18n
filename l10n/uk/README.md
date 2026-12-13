@@ -194,16 +194,16 @@ examples of the numbers it is used for.
 | last seen {label} | була в мережі {label} |
 | `{n}` question<br>`{n}` questions | **1, 21, 31:** `{n}` запитання<br>**2, 3, 4:** `{n}` запитання<br>**0, 5, 6:** `{n}` запитань<br>**0.5:** `{n}` запитання |
 | Question `{n}` | Запитання `{n}` |
+| Question `{n}` of `{n2}` | Запитання `{n}` з `{n2}` |
+| `{n}` of `{n2}` | `{n}` з `{n2}` |
 | `{n}`% used | `{n}`% використано |
-| · `{n}`% used | · `{n}`% використано |
 | Resets in `{n}` min | Скидання через `{n}` хв |
 | Resets in `{n}` hr | Скидання через `{n}` год |
 | Resets in `{n}` hr `{n2}` min | Скидання через `{n}` год `{n2}` хв |
 | Resets `{name}` | Скидання: `{name}` |
 | Weekly · `{name}` | Щотижня · `{name}` |
-| Weekly · `{name}` · {label} | Щотижня · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | Щотижня · `{name}`: `{n}`% використано. {label} |
-| Weekly · `{name}`: {label}. {label2} | Щотижня · `{name}`: {label}. {label2} |
+| Five-hour limit · `{name}` | П’ятигодинний ліміт · `{name}` |
+| Daily limit · `{name}` | Денний ліміт · `{name}` |
 
 ## Sidebar hints with the row's name
 

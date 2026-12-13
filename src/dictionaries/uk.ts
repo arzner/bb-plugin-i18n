@@ -4482,16 +4482,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "була в мережі {label}" },
   { en: "{n} question|{n} questions", text: "{n} запитання|{n} запитання|{n} запитань|{n} запитання" },
   { en: "Question {n}", text: "Запитання {n}" },
+  { en: "Question {n} of {n2}", text: "Запитання {n} з {n2}" },
+  { en: "{n} of {n2}", text: "{n} з {n2}" },
   { en: "{n}% used", text: "{n}% використано" },
-  { en: "· {n}% used", text: "· {n}% використано" },
   { en: "Resets in {n} min", text: "Скидання через {n} хв" },
   { en: "Resets in {n} hr", text: "Скидання через {n} год" },
   { en: "Resets in {n} hr {n2} min", text: "Скидання через {n} год {n2} хв" },
   { en: "Resets {name}", text: "Скидання: {name}" },
   { en: "Weekly · {name}", text: "Щотижня · {name}" },
-  { en: "Weekly · {name} · {label}", text: "Щотижня · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "Щотижня · {name}: {n}% використано. {label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "Щотижня · {name}: {label}. {label2}" },
+  { en: "Five-hour limit · {name}", text: "П’ятигодинний ліміт · {name}" },
+  { en: "Daily limit · {name}", text: "Денний ліміт · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

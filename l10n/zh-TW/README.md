@@ -193,16 +193,16 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | last seen {label} | 上次上線：{label} |
 | `{n}` question<br>`{n}` questions | `{n}` 個問題 |
 | Question `{n}` | 問題 `{n}` |
+| Question `{n}` of `{n2}` | 問題 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
 | `{n}`% used | `{n}`% 已用 |
-| · `{n}`% used | · `{n}`% 已用 |
 | Resets in `{n}` min | `{n}` 分鐘後重設 |
 | Resets in `{n}` hr | `{n}` 小時後重設 |
 | Resets in `{n}` hr `{n2}` min | `{n}` 小時 `{n2}` 分鐘後重設 |
 | Resets `{name}` | 重設時間：`{name}` |
 | Weekly · `{name}` | 每週 · `{name}` |
-| Weekly · `{name}` · {label} | 每週 · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | 每週 · `{name}`：`{n}`% 已用。{label} |
-| Weekly · `{name}`: {label}. {label2} | 每週 · `{name}`：{label}。{label2} |
+| Five-hour limit · `{name}` | 5 小時限額 · `{name}` |
+| Daily limit · `{name}` | 每日限額 · `{name}` |
 
 ## Sidebar hints with the row's name
 

@@ -256,7 +256,7 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
         { name: "Memory", ids: ["memory-notes", "community/memory-notes"], descriptions: ["Keeps notes about every thread you open."] },
       ];
       const names = titlesFor(locale, undefined, compilePluginNames(discovered))!;
-      for (const pathname of ["/plugins/memory-notes", "/plugins/community%2Fmemory-notes", "/PLUGINS/memory-notes"]) {
+      for (const pathname of ["/plugins/memory-notes", "/plugins/community%2Fmemory-notes", "/PLUGINS/memory-notes", "/%70lugins/memory-notes"]) {
         const shown = names.translate("Memory · Plugins", { pathname });
         expect(shown ?? "Memory · Plugins", pathname).toBe(pageTitle("Memory"));
         expect((shown ?? "Memory").startsWith("Memory"), pathname).toBe(true);

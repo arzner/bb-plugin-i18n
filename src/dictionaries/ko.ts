@@ -4484,16 +4484,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "마지막 접속: {label}" },
   { en: "{n} question|{n} questions", text: "질문 {n}개" },
   { en: "Question {n}", text: "질문 {n}" },
+  { en: "Question {n} of {n2}", text: "질문 {n} / {n2}" },
+  { en: "{n} of {n2}", text: "{n} / {n2}" },
   { en: "{n}% used", text: "{n}% 사용됨" },
-  { en: "· {n}% used", text: "· {n}% 사용됨" },
   { en: "Resets in {n} min", text: "{n}분 후 초기화" },
   { en: "Resets in {n} hr", text: "{n}시간 후 초기화" },
   { en: "Resets in {n} hr {n2} min", text: "{n}시간 {n2}분 후 초기화" },
   { en: "Resets {name}", text: "초기화: {name}" },
   { en: "Weekly · {name}", text: "주간 · {name}" },
-  { en: "Weekly · {name} · {label}", text: "주간 · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "주간 · {name}: {n}% 사용됨. {label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "주간 · {name}: {label}. {label2}" },
+  { en: "Five-hour limit · {name}", text: "5시간 한도 · {name}" },
+  { en: "Daily limit · {name}", text: "일일 한도 · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

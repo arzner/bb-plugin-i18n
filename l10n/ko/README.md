@@ -193,16 +193,16 @@ of the same label. ko has no plural forms: a translation is a single line.
 | last seen {label} | 마지막 접속: {label} |
 | `{n}` question<br>`{n}` questions | 질문 `{n}`개 |
 | Question `{n}` | 질문 `{n}` |
+| Question `{n}` of `{n2}` | 질문 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
 | `{n}`% used | `{n}`% 사용됨 |
-| · `{n}`% used | · `{n}`% 사용됨 |
 | Resets in `{n}` min | `{n}`분 후 초기화 |
 | Resets in `{n}` hr | `{n}`시간 후 초기화 |
 | Resets in `{n}` hr `{n2}` min | `{n}`시간 `{n2}`분 후 초기화 |
 | Resets `{name}` | 초기화: `{name}` |
 | Weekly · `{name}` | 주간 · `{name}` |
-| Weekly · `{name}` · {label} | 주간 · `{name}` · {label} |
-| Weekly · `{name}`: `{n}`% used. {label} | 주간 · `{name}`: `{n}`% 사용됨. {label} |
-| Weekly · `{name}`: {label}. {label2} | 주간 · `{name}`: {label}. {label2} |
+| Five-hour limit · `{name}` | 5시간 한도 · `{name}` |
+| Daily limit · `{name}` | 일일 한도 · `{name}` |
 
 ## Sidebar hints with the row's name
 

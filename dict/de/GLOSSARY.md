@@ -362,9 +362,10 @@ names a window by its kind, so they are translated, as are the share used
 and the reset time. They are runtime strings, not in the snapshot of bb's
 strings, and live in `core.json` and `patterns.json`.
 
-Names stay as bb writes them: a model's name after "Weekly · " (Opus,
-Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
-Prolite, Team, …), also where a key of the dictionary reads the same. The
+Names stay as bb writes them: a model's name after the window's
+name ("Weekly · Opus", "Five-hour limit · Gemini") and a plan's name in
+the account's badge (Max, Pro, Plus, Prolite, Team, …), also where a key
+of the dictionary reads the same. The
 date of a reset is the browser's (`toLocaleString`), as everywhere else in
 bb.
 
@@ -374,6 +375,7 @@ bb.
 | Daily limit | Tageslimit |
 | Weekly limit | Wochenlimit |
 | Weekly · &lt;model&gt; (a window of one model family) | Wöchentlich · Opus |
+| Five-hour limit · &lt;model&gt;, Daily limit · &lt;model&gt; (bb names any window with a model so) | Fünf-Stunden-Limit · Gemini, Tageslimit · Gemini |
 | Current session (a provider's label of a window of another kind) | Aktuelle Sitzung |
 | Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | Tagesnutzung, Wochennutzung, Monatsnutzung |
 | {n}% used | 10% verbraucht |
@@ -388,3 +390,4 @@ bb.
 | {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2 Fragen |
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Frage 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 von 3 |
+| {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 von 3, Frage 2 von 3 |

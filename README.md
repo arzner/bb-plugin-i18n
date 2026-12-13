@@ -345,13 +345,13 @@ language:
 
 | Card (bb 0.52) | Stays as written | Translated | DOM anchor |
 |---|---|---|---|
-| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none (and the screen readers' "Question 2" of the tab shown); the counter "1 of 3" beside the tabs, three text nodes, as one [row](#sentences-split-into-pieces) | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
+| the question card | the question (shown, and the hidden `legend` for screen readers), each option's label and description (with the description's `title` in a parent thread's compact card), the short label of each question's tab and its `title` (the question) | "Question", "{n} questions", "Optional", "Other…", "Type your own answer…", "Cancel", "Back", "Next", "Submit answer", "Submit", the fold buttons; a tab's label "Question {n}", which bb writes on the n-th tab when the agent gave none; the counter "1 of 3" beside the tabs, three text nodes, as one [row](#sentences-split-into-pieces) | `section[data-testid="user-question-banner"]`: `fieldset > legend`, `fieldset > div > div > button[aria-pressed]` (bb's "Other…" sits in the same list without a wrapper), `[data-question-tabs] button > span`, the `title` of `[data-question-tabs] button` |
 | the approval card's title | the reason the provider gives ("Path is outside allowed working directories", a hook's own words), text and `title`, even one that reads like a label or a template of bb's ("Action: verify access") | bb's titles when there is no reason: "Do you want to run this command?", "Do you want to make these changes?", "Do you want to grant this permission?", and for an ACP agent's tool call the tool's label bb shows while it runs ("Running command"); the hint "Click to collapse" of an unfolded title | `section[data-testid="approval-banner"] h3` and its button; a tool call's card holds `[data-testid="tool-use-ask"]` |
 | the approval card's detail lines | the value after the label: an item id, a folder, a command, an action, a tool, exactly as bb wrote it, at any length and with its spaces | the label: "Item:", "Write root:", "Action:", "Command:", "Tool:"; a grant as a whole ("Session grant: Network access", "Permission: Read 2 paths") | `section[data-testid="approval-banner"] li` |
 | a tool call's ask (an ACP agent's) | the headline (what the tool is to do, or the tool's name) and the tool after "Tool: " | "Tool:" | `[data-testid="tool-use-ask"] > div:first-child > span.font-mono`; the line `["Tool: ", NAME]` of `NAME_SENTENCES` |
 | the plan card's title (bb 0.52, a plan mode's "Ready to code?") | the reason the provider gives, text and `title` | "Ready to code?" when there is none, "Plan review", the hint "Click to collapse" | `section[data-testid="plan-review-banner"] h3` and its button |
 | a question's row in the timeline | the question after "Waiting for answer", "Delivering answer", "Answered" or "Asked"; after "Answered" the answer ("— Red, Blue"); the row's `title`, which reads the row whole | the lead; "2 questions", which bb writes for several questions (a question that reads so after "Answered" without an answer, or after "Asked", reads as bb's) | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`src/agent-words.ts`) |
-| a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
+| a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
 | the answer field's hint ("<short label> answer") | the question's short label, once a language has a template `{name} answer`: the hint is translated by a template that keeps the label whole or not at all, even where "<label> answer" is a label of bb's ("Submit answer") | "Question {n}", the short label bb writes for the n-th question when the agent gave none | the `aria-label` of `section[data-testid="user-question-banner"] textarea` |
 
 The question, its options and its tabs are user content like
@@ -1448,10 +1448,11 @@ section.
   as bb writes it, and so does the plan's badge beside an account ("Max",
   "Team", "Prolite"), kept like a [name you gave](#names-you-gave)
   (`PROVIDER_PLAN_SELECTOR`). The usage panel in the sidebar shows bb's
-  short names ("5h", "7d") and keeps its hover hints English, except those
-  of a model's window, which the same templates translate whole; its plan
-  badge has no protection yet, so a plan named like a key ("Max") is
-  translated there.
+  short names ("5h", "7d"); the hints of a window there join the window's
+  name, a model's name and the reset time in one string and stay as bb
+  wrote them, whole (`USAGE_PANEL_WINDOW_SELECTOR`), while the reset time
+  the panel shows is translated. Its plan badge has no protection yet, so
+  a plan named like a key ("Max") is translated there (#193).
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed
@@ -1522,6 +1523,7 @@ section.
   tool, a command run) the emphasized piece is translated when it equals a
   key (#186). A question that reads exactly like bb's "2 questions" is
   taken for bb's in an "Asked" row and in an "Answered" row without an
-  answer. A card with several questions keeps "{n} questions", bb's tab
-  label "Question {n}" and the counter "1 of 3" English: no language has
-  them yet (#180).
+  answer. The count after a row's lead ("Answered", "Asked", "Waiting for
+  answers to") is a piece of its own, translated on its own: a lead that
+  needs another word order or case with a count after it reads awkwardly
+  in some languages until a row entry reorders the pieces.

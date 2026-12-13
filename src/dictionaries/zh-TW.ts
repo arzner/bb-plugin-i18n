@@ -4484,16 +4484,16 @@ export const patterns: readonly PatternEntry[] = [
   { en: "last seen {label}", text: "上次上線：{label}" },
   { en: "{n} question|{n} questions", text: "{n} 個問題" },
   { en: "Question {n}", text: "問題 {n}" },
+  { en: "Question {n} of {n2}", text: "問題 {n} / {n2}" },
+  { en: "{n} of {n2}", text: "{n} / {n2}" },
   { en: "{n}% used", text: "{n}% 已用" },
-  { en: "· {n}% used", text: "· {n}% 已用" },
   { en: "Resets in {n} min", text: "{n} 分鐘後重設" },
   { en: "Resets in {n} hr", text: "{n} 小時後重設" },
   { en: "Resets in {n} hr {n2} min", text: "{n} 小時 {n2} 分鐘後重設" },
   { en: "Resets {name}", text: "重設時間：{name}" },
   { en: "Weekly · {name}", text: "每週 · {name}" },
-  { en: "Weekly · {name} · {label}", text: "每週 · {name} · {label}" },
-  { en: "Weekly · {name}: {n}% used. {label}", text: "每週 · {name}：{n}% 已用。{label}" },
-  { en: "Weekly · {name}: {label}. {label2}", text: "每週 · {name}：{label}。{label2}" },
+  { en: "Five-hour limit · {name}", text: "5 小時限額 · {name}" },
+  { en: "Daily limit · {name}", text: "每日限額 · {name}" },
 ];
 
 export const sidebarHints: readonly SidebarHintEntry[] = [

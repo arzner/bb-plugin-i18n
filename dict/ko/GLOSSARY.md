@@ -526,9 +526,10 @@ names a window by its kind, so they are translated, as are the share used
 and the reset time. They are runtime strings, not in the snapshot of bb's
 strings, and live in `core.json` and `patterns.json`.
 
-Names stay as bb writes them: a model's name after "Weekly · " (Opus,
-Sonnet, …) and a plan's name in the account's badge (Max, Pro, Plus,
-Prolite, Team, …), also where a key of the dictionary reads the same. The
+Names stay as bb writes them: a model's name after the window's
+name ("Weekly · Opus", "Five-hour limit · Gemini") and a plan's name in
+the account's badge (Max, Pro, Plus, Prolite, Team, …), also where a key
+of the dictionary reads the same. The
 date of a reset is the browser's (`toLocaleString`), as everywhere else in
 bb.
 
@@ -538,6 +539,7 @@ bb.
 | Daily limit | 일일 한도 |
 | Weekly limit | 주간 한도 |
 | Weekly · &lt;model&gt; (a window of one model family) | 주간 · Opus |
+| Five-hour limit · &lt;model&gt;, Daily limit · &lt;model&gt; (bb names any window with a model so) | 5시간 한도 · Gemini, 일일 한도 · Gemini |
 | Current session (a provider's label of a window of another kind) | 현재 세션 |
 | Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | 일일 사용량, 주간 사용량, 월간 사용량 |
 | {n}% used | 10% 사용됨 |
@@ -552,3 +554,4 @@ bb.
 | {n} questions (the card's label; the timeline's "Waiting for answers to …") | 질문 2개 |
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 질문 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
+| {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3, 질문 2 / 3 |
