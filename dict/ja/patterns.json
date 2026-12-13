@@ -119,6 +119,11 @@
   { "en": "Weekly · {name}", "ja": "週間 · {name}" },
   { "en": "Five-hour limit · {name}", "ja": "5時間上限 · {name}" },
   { "en": "Daily limit · {name}", "ja": "1日上限 · {name}" },
+  { "en": "{n} processor|{n} processors", "ja": "プロセッサー{n}個" },
+  { "en": "Auto ({n})", "ja": "自動（{n}）" },
+  { "en": "{n} ready", "ja": "{n}件準備完了" },
+  { "en": "{n} setting up", "ja": "{n}件セットアップ中" },
+  { "en": "Project ({n})", "ja": "プロジェクト（{n}）" },
   { "en": "Open {name}", "ja": "スレッド「{name}」を開く", "place": "thread" },
   { "en": "Open {name} (unsubmitted draft)", "ja": "スレッド「{name}」を開く（未送信の下書きあり）", "place": "thread" },
   { "en": "New thread in {name}", "ja": "「{name}」セクションに新しいスレッド", "place": "group" },
@@ -128,5 +133,10 @@
   { "en": "Open {name} settings", "ja": "プロジェクト「{name}」の設定を開く", "place": "project" },
   { "en": "{name} actions", "ja": "プロジェクト「{name}」の操作", "place": "project" },
   { "en": "{name} actions", "ja": "フォルダー「{name}」の操作", "place": "folder" },
-  { "en": "{name} actions", "ja": "プラグイン「{name}」の操作", "place": "plugin" }
+  { "en": "{name} actions", "ja": "プラグイン「{name}」の操作", "place": "plugin" },
+  { "en": "Machine: {name}", "ja": "マシン：{name}", "place": "terminal" },
+  { "en": "{name} warm worktrees", "ja": "プロジェクト「{name}」の準備済みワークツリー", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}", "ja": "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees: worktree of {name2}", "ja": "プロジェクト「{name}」の準備済みワークツリー：フォルダー「{name2}」のワークツリー", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}: worktree of {name3}", "ja": "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー：フォルダー「{name3}」のワークツリー", "place": "warm-worktrees" }
 ]

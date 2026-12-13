@@ -67,6 +67,8 @@
 | Machine storage | 機器儲存空間 | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
 | Machine type | 機器類型 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 要設定其工作副本的機器，使用 \`bb host list\` 輸出的 ID；專案只有一個工作副本時可省略 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Machine: Loading… | 機器：正在載入… |  | `core.json` |
+| Machine: No machines | 機器：沒有機器 |  | `core.json` |
 | Machines | 機器 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-04.json` |
 | Machines and apps use this address to reach the server on | 機器和應用程式透過此位址連線到伺服器，所在機器： | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Machines cannot reach this bb yet | 機器還無法連線到此 bb | root-compose (text, title) | `src/bb-0.51-04.json` |
@@ -790,6 +792,7 @@
 | Priority | 優先順序 | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
 | Privacy \& diagnostics | 隱私與診斷 | SettingsView (title) | `src/bb-0.51-05.json` |
 | Project | 專案 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-05.json` |
+| Project (Off) | 專案（關） |  | `core.json` |
 | Project checkout | 專案工作副本 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 專案工作副本會保留在其磁碟上，但其環境將變為唯讀歷史記錄，在重新配對之前它無法執行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Project commands | 專案命令 | plugin-frontend (project-command) | `src/bb-0.51-05.json` |
@@ -1004,8 +1007,5 @@
 | Remove selected | 移除所選 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove send time | 移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Remove source | 移除來源 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove source? | 移除來源？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
-| Remove split | 移除分割畫面 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
-| Remove the Tailscale Serve mapping bb created | 移除 bb 建立的 Tailscale Serve 對應 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

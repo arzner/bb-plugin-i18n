@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Status unavailable | ステータスを取得できません | MachineSettingsView (text) | `src/bb-0.51-05.json` |
+| Stay until limit | 上限まで継続 | plugin account-pool (stay) | `src/bb-0.52-03.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb が停止しても、このプラグインをオフにしてもオンのままです。「削除」でオフになります。 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Steer | 割り込み送信 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-05.json` |
 | Steer current run (Enter) | 実行中のターンに割り込み（Enter） |  | `core.json` |
 | Steer failed | 割り込みに失敗しました | thread-detail (text) | `src/bb-0.51-05.json` |

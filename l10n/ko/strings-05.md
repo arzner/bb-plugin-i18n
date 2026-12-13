@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads · Archived | 스레드 · 보관됨 | index (text) | `src/bb-0.51-07.json` |
+| Throughput | 처리량 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Tier | 등급 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Time | 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | Timed out | 시간 초과 | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Timeline image preview | 타임라인 이미지 미리 보기 | thread-detail (title) | `src/bb-0.51-07.json` |

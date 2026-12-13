@@ -154,5 +154,17 @@
   {
     "en": "Monthly usage",
     "zh-CN": "每月用量"
+  },
+  {
+    "en": "Project (Off)",
+    "zh-CN": "项目（关）"
+  },
+  {
+    "en": "Machine: Loading…",
+    "zh-CN": "机器：正在加载…"
+  },
+  {
+    "en": "Machine: No machines",
+    "zh-CN": "机器：没有机器"
   }
 ]

@@ -39,21 +39,59 @@
  * - `plugin`: the header of a plugin's page; `{name}` is the plugin's name
  *   as the page shows it: a built-in plugin's in the language's words, a
  *   third-party plugin's as its author wrote it (plugin-names.ts).
+ * - `terminal`: the machine a terminal starts on (bb's TerminalHostSelector:
+ *   a new tab's "Start terminal", a file preview's header), the `title` of
+ *   its value or of its menu's button; `{name}` is the machine's name.
+ * - `warm-worktrees`: a project's warm worktrees in Settings → Plugins →
+ *   Worktree, the hints of its count menu, of a machine's count menu and of
+ *   a folder's checkbox. Its hints hold up to three names, in the order bb
+ *   writes them: `{name}` the project, then `{name2}` the machine
+ *   ("<project> warm worktrees on <machine>"), and the folder last
+ *   ("<project> warm worktrees: worktree of <folder>", `{name2}`; with a
+ *   machine, `{name3}`).
  *
- * An entry has exactly one placeholder, `{name}`, one English spelling and
- * one form, and its translation holds `{name}` exactly once: the name is
+ * An entry has `{name}`, and in a place with several names `{name2}` and
+ * `{name3}` in turn, each once, no other placeholder, one English spelling
+ * and one form; its translation holds each of them exactly once: a name is
  * never dropped or doubled. No runtime imports, like patterns.ts: the build
  * (scripts/build-dictionary.mjs) loads it straight into Node.
  */
 
 /** The places whose hints hold their name, in the order the docs list them. */
-export const NAME_PLACES = ["thread", "group", "machine", "project", "folder", "plugin"] as const;
+export const NAME_PLACES = [
+  "thread",
+  "group",
+  "machine",
+  "project",
+  "folder",
+  "plugin",
+  "terminal",
+  "warm-worktrees",
+] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
 
+/** How many names a hint of each place holds at most: `{name}` … `{nameN}`. */
+const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
+  thread: 1,
+  group: 1,
+  machine: 1,
+  project: 1,
+  folder: 1,
+  plugin: 1,
+  terminal: 1,
+  "warm-worktrees": 3,
+};
+
+/**
+ * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
+ * …: one name, or several.
+ */
+export type PlaceNames = string | readonly string[];
+
 /** A name hint entry as the build emits it into src/dictionaries/<lang>.ts. */
 export interface NameHintEntry {
-  /** The hint with `{name}` where the place's name stands, normalized like a key. */
+  /** The hint with `{name}` (`{name2}`, …) where the place's names stand, normalized like a key. */
   readonly en: string;
   readonly text: string;
   readonly place: NamePlace;
@@ -65,13 +103,14 @@ export interface NameHintRules {
   readonly size: number;
   /**
    * The translation of `hint`, a hint of the place `place` whose name is
-   * `name` (exactly as bb wrote it into the hint and the place), or `null`
-   * to leave it as bb wrote it: the hint is not one of the place's entries
-   * around that name. `{name}` becomes `shown`, the name as the place shows
-   * it (a built-in plugin's name in the language's words); `name` by
-   * default.
+   * `name` (exactly as bb wrote it into the hint and the place; several
+   * names for `{name}`, `{name2}`, … in turn), or `null` to leave it as bb
+   * wrote it: the hint is not one of the place's entries around those
+   * names. `{name}` becomes `shown`, the name as the place shows it (a
+   * built-in plugin's name in the language's words); `name` by default.
+   * An entry holds only with as many names as it has slots.
    */
-  translate(place: NamePlace, hint: string, name: string, shown?: string): string | null;
+  translate(place: NamePlace, hint: string, name: PlaceNames, shown?: PlaceNames): string | null;
   /**
    * Whether `hint` has the words of an entry around some name. A hint the
    * translator gave such a translation is looked at again where bb puts it:
@@ -87,6 +126,14 @@ export const MAX_NAME_HINT_LENGTH = 240;
 
 const SLOT = "{name}";
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
+
+/** The slot of the `index`-th name (0 for the first): `{name}`, `{name2}`, … */
+const slotOf = (index: number): string => (index === 0 ? SLOT : `{name${index + 1}}`);
+
+/** `names` as a list. */
+const listOf = (names: PlaceNames): readonly string[] => (typeof names === "string" ? [names] : names);
+
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function isNamePlace(value: unknown): value is NamePlace {
   return typeof value === "string" && (NAME_PLACES as readonly string[]).includes(value);
@@ -110,6 +157,13 @@ export function describePlace(place: NamePlace): string {
       return "a folder's row on a project's settings page";
     case "plugin":
       return "the header of a plugin's page";
+    case "terminal":
+      return "the machine a terminal starts on: a new tab's \"Start terminal\" and a file preview's header";
+    case "warm-worktrees":
+      return (
+        "a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes " +
+        "(the project's name first, then the machine's, the folder's last)"
+      );
   }
 }
 
@@ -127,11 +181,23 @@ export function checkNameHintEntry(
   }
   if (en.includes("|")) throw new Error(`${where}: "${en}": a name hint has one English spelling`);
   const slots = [...en.matchAll(PLACEHOLDER)].map((match) => match[0]);
-  if (slots.length !== 1 || slots[0] !== SLOT) {
-    throw new Error(`${where}: "${en}": a name hint has exactly one placeholder, ${SLOT}`);
+  const most = PLACE_NAMES[place];
+  const expected = slots.map((_, index) => slotOf(index));
+  // In the English the names come in bb's order: `{name}`, then `{name2}`, …
+  if (slots.length === 0 || slots.length > most || slots.join() !== expected.join()) {
+    throw new Error(
+      most === 1
+        ? `${where}: "${en}": a name hint has exactly one placeholder, ${SLOT}`
+        : `${where}: "${en}": a name hint of ${place} has ${SLOT}, then up to ${slotOf(most - 1)}, each once`,
+    );
   }
-  if (!/[A-Za-z]{2}/.test(en.replace(SLOT, ""))) {
+  if (!/[A-Za-z]{2}/.test(en.replace(PLACEHOLDER, ""))) {
     throw new Error(`${where}: "${en}": a name hint needs English words around ${SLOT}`);
+  }
+  // Words between two names tell where one ends: "Pool {name} {name2}"
+  // could split "Pool A B C" two ways.
+  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !/[A-Za-z]{2}/.test(piece))) {
+    throw new Error(`${where}: "${en}": two names without English words between them`);
   }
   if (en.length > MAX_NAME_HINT_LENGTH) {
     throw new Error(`${where}: "${en}" is longer than ${MAX_NAME_HINT_LENGTH} characters`);
@@ -141,8 +207,12 @@ export function checkNameHintEntry(
   }
   if (text.includes("|")) throw new Error(`${where}: "${en}": a name hint has no plural forms`);
   const used = [...text.matchAll(PLACEHOLDER)].map((match) => match[0]);
-  if (used.length !== 1 || used[0] !== SLOT) {
-    throw new Error(`${where}: "${en}": the translation must hold ${SLOT} exactly once, the place's name`);
+  if (used.length !== slots.length || [...used].sort().join() !== [...expected].sort().join()) {
+    throw new Error(
+      slots.length === 1
+        ? `${where}: "${en}": the translation must hold ${SLOT} exactly once, the place's name`
+        : `${where}: "${en}": the translation must hold ${expected.join(", ")} exactly once each, the place's names`,
+    );
   }
   return { en, text, place };
 }
@@ -153,41 +223,83 @@ export function checkNameHintEntry(
  */
 export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRules | null {
   if (entries.length === 0) return null;
-  /** The words before and after `{name}`, and the translation. */
-  type Shape = { readonly before: string; readonly after: string; readonly text: string };
+  /**
+   * The words between the names (`pieces`, one more than the names), which
+   * name stands in each slot (`slots`, 0 for `{name}`), the translation, and
+   * a regex of the words around any names, for `fits`.
+   */
+  type Shape = {
+    readonly pieces: readonly string[];
+    readonly slots: readonly number[];
+    readonly text: string;
+    readonly around: RegExp;
+  };
   const byPlace = new Map<NamePlace, Shape[]>();
   const seen = new Set<string>();
   for (const entry of entries) {
     const key = `${entry.place}\u0000${entry.en}`;
     if (seen.has(key)) throw new Error(`"${entry.en}" is listed twice for place ${entry.place}`);
     seen.add(key);
-    const at = entry.en.indexOf(SLOT);
-    const shape = { before: entry.en.slice(0, at), after: entry.en.slice(at + SLOT.length), text: entry.text };
+    const pieces = entry.en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
+    const slots = [...entry.en.matchAll(PLACEHOLDER)].map((match) =>
+      match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
+    );
+    const around = new RegExp(`^${pieces.map(escapeRegExp).join("[\\s\\S]+")}$`);
     const shapes = byPlace.get(entry.place) ?? [];
-    shapes.push(shape);
+    shapes.push({ pieces, slots, text: entry.text, around });
     byPlace.set(entry.place, shapes);
   }
-  const around = (hint: string, { before, after }: Shape) =>
-    hint.length > before.length + after.length && hint.startsWith(before) && hint.endsWith(after);
   const all = [...byPlace.values()].flat();
   return {
     size: entries.length,
     entries: () => entries,
     translate(place, hint, name, shown = name) {
-      if (name.trim().length === 0 || shown.trim().length === 0) return null;
-      // The hint is the entry's English with the name in its place, as bb
-      // builds it: no split to guess ("Open Open" of a thread titled
-      // "Open"; a title that ends in "(unsubmitted draft)").
+      const names = listOf(name);
+      const shownNames = listOf(shown);
+      if (shownNames.length !== names.length) return null;
+      if ([...names, ...shownNames].some((value) => value.trim().length === 0)) return null;
+      // The hint is the entry's English with the names in their places, as
+      // bb builds it: no split to guess ("Open Open" of a thread titled
+      // "Open"; a title that ends in "(unsubmitted draft)"; a project named
+      // "QA warm worktrees on Atlas").
       let found: string | null = null;
       for (const shape of byPlace.get(place) ?? []) {
-        if (hint.length !== shape.before.length + name.length + shape.after.length) continue;
-        if (!around(hint, shape) || hint.slice(shape.before.length, hint.length - shape.after.length) !== name) continue;
-        const output = shape.text.replace(SLOT, () => shown);
+        if (shape.slots.length !== names.length) continue;
+        let english = shape.pieces[0]!;
+        shape.slots.forEach((slot, index) => {
+          english += names[slot]! + shape.pieces[index + 1]!;
+        });
+        if (english !== hint) continue;
+        const output = shape.text.replace(PLACEHOLDER, (whole, slot: string) => {
+          const index = slot === "name" ? 0 : Number(slot.slice("name".length)) - 1;
+          return shownNames[index] ?? whole;
+        });
         if (found !== null && found !== output) return null;
         found = output;
       }
       return found;
     },
-    fits: (hint) => all.some((shape) => around(hint, shape)),
+    fits: (hint) => all.some((shape) => shape.around.test(hint)),
   };
+}
+
+/**
+ * The names `hint` holds in the slots of `en`, an entry's English, as one
+ * reading of it: each slot takes as much as it can, the last the least.
+ * For tools that explain a translation without the page (`bb i18n
+ * translate`); in bb the place gives its names. `null` when the hint does
+ * not have the entry's words.
+ */
+export function namesIn(en: string, hint: string): readonly string[] | null {
+  const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
+  const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
+    match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
+  );
+  const found = new RegExp(`^${pieces.map(escapeRegExp).join("([\\s\\S]+)")}$`).exec(hint);
+  if (found === null) return null;
+  const names: string[] = [];
+  slots.forEach((slot, index) => {
+    names[slot] = found[index + 1]!;
+  });
+  return names;
 }

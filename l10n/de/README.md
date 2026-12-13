@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5958 |
+| translated | 5961 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 118 |
-| hints with the name their place shows | 10 |
+| templates | 123 |
+| hints with the name their place shows | 15 |
 | sentences translated as one unit | 43 |
 | window titles | 36 |
 
@@ -63,11 +63,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Command expired |
 | [2](strings-02.md) | Command expires in | Failed to update thread. |
-| [3](strings-03.md) | Failed to update Viewed. | Move your server — experimental. |
-| [4](strings-04.md) | Moved file | Ran JavaScript |
-| [5](strings-05.md) | Ran progressive\_skill\_used | Stacked diff view |
-| [6](strings-06.md) | Stale worktrees | Working for you |
-| [7](strings-07.md) | Working locally | 🧠 Extended |
+| [3](strings-03.md) | Failed to update Viewed. | Move to top level |
+| [4](strings-04.md) | Move top | Ran background command: |
+| [5](strings-05.md) | Ran command | Squash merging |
+| [6](strings-06.md) | Squash merging pull request | Workflows settings |
+| [7](strings-07.md) | Working | 🧠 Extended |
 
 ## Templates
 
@@ -199,6 +199,11 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Wöchentlich · `{name}` |
 | Five-hour limit · `{name}` | Fünf-Stunden-Limit · `{name}` |
 | Daily limit · `{name}` | Tageslimit · `{name}` |
+| `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
+| Auto (`{n}`) | Auto (`{n}`) |
+| `{n}` ready | `{n}` bereit |
+| `{n}` setting up | **1:** `{n}` wird eingerichtet<br>**0, 2, 3:** `{n}` werden eingerichtet |
+| Project (`{n}`) | Projekt (`{n}`) |
 
 ## Hints with the name their place shows
 
@@ -222,6 +227,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | Aktionen für Projekt „`{name}`“ |
 | `{name}` actions | a folder's row on a project's settings page | Aktionen für Ordner „`{name}`“ |
 | `{name}` actions | the header of a plugin's page | Aktionen für Plugin „`{name}`“ |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Rechner: `{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“: Worktree des Ordners „`{name2}`“ |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“: Worktree des Ordners „`{name3}`“ |
 
 ## Sentences translated as one unit
 

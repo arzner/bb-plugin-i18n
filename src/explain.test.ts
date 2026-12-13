@@ -376,6 +376,31 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(hints.translate("thread", "Open\u00a0Fix", "Fix")).toBeNull();
   });
 
+  it("names the hints of a project's warm worktrees with every name each reading leaves", () => {
+    const text = "Atlas warm worktrees on Box: worktree of docs";
+    expect(explain(locale, text).nameHints).toEqual([
+      {
+        translation: hints.translate("warm-worktrees", text, ["Atlas", "Box: worktree of docs"]),
+        place: "warm-worktrees",
+        name: "Atlas",
+        names: ["Atlas", "Box: worktree of docs"],
+        template: "{name} warm worktrees on {name2}",
+        file,
+      },
+      {
+        translation: hints.translate("warm-worktrees", text, ["Atlas", "Box", "docs"]),
+        place: "warm-worktrees",
+        name: "Atlas",
+        names: ["Atlas", "Box", "docs"],
+        template: "{name} warm worktrees on {name2}: worktree of {name3}",
+        file,
+      },
+    ]);
+    expect(explain(locale, "Machine: Box").nameHints).toEqual([
+      { translation: hints.translate("terminal", "Machine: Box", "Box"), place: "terminal", name: "Box", template: "Machine: {name}", file },
+    ]);
+  });
+
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([
@@ -398,6 +423,15 @@ describe("formatting name hints", () => {
         'template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть машину «Fix», in a machine's row in Settings → Machines, and its settings page " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n',
+    );
+  });
+
+  it("lists every name of a hint that holds several", () => {
+    const output = formatExplanation(explain("ru", "Atlas warm worktrees on Box"), { active: true, userDictionaryIgnored: false });
+    expect(output).toContain(
+      "name hint:   Готовые рабочие деревья проекта «Atlas» на машине «Box», in a project's warm worktrees in Settings → " +
+        "Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) " +
+        'when it shows "Atlas" and "Box", template "{name} warm worktrees on {name2}" (dict/ru/patterns.json)\n',
     );
   });
 });

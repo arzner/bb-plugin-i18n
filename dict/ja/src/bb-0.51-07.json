@@ -533,7 +533,7 @@
  },
  {
   "en": "Auto allows one thread per available processor.",
-  "ja": "「自動」では、利用可能なプロセッサ1つにつき1スレッドを許可します。"
+  "ja": "「自動」では、利用可能なプロセッサー1つにつき1スレッドを許可します。"
  },
  {
   "en": "Auto-merge",
@@ -1341,7 +1341,7 @@
  },
  {
   "en": "Detecting processors…",
-  "ja": "プロセッサを検出しています…"
+  "ja": "プロセッサーを検出しています…"
  },
  {
   "en": "Dev data path",

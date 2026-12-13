@@ -236,7 +236,7 @@
 | Details | 詳細 | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | 詳細 — ソース、バージョン | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | 詳細 — ソース、バージョン、範囲 | ToolsView (summary) | `src/bb-0.51-02.json` |
-| Detecting processors… | プロセッサを検出しています… | plugin concurrency-limit (meta) | `src/bb-0.51-07.json` |
+| Detecting processors… | プロセッサーを検出しています… | plugin concurrency-limit (meta) | `src/bb-0.51-07.json` |
 | Dev data path | 開発データのパス | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Dev server running at last scan | 前回のスキャン時に開発サーバーが実行中 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Development data deleted | 開発データを削除しました | plugin storage-retention (completed, development) | `src/bb-0.51-07.json` |

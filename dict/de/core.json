@@ -154,5 +154,17 @@
   {
     "en": "Monthly usage",
     "de": "Monatsnutzung"
+  },
+  {
+    "en": "Project (Off)",
+    "de": "Projekt (Aus)"
+  },
+  {
+    "en": "Machine: Loading…",
+    "de": "Rechner: Wird geladen…"
+  },
+  {
+    "en": "Machine: No machines",
+    "de": "Rechner: Keine Rechner"
   }
 ]

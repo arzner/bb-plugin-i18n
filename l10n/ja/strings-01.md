@@ -43,7 +43,7 @@
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\` に表示される接続の短い名前または ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | bb 向けに調整された、pi-durable ベースのハーネスです。bb サーバー内で動作し、専用のマシンを持たないエージェントです。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | すべてのリクエストで送信するヘッダー（"Name: value" 形式）。複数ある場合は繰り返します。トークンには --bearer-stdin を推奨します | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | 上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサ1つにつき1スレッドです。 | plugin concurrency-limit (description) | `src/bb-0.51-09.json` |
+| A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | 上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサー1つにつき1スレッドです。 | plugin concurrency-limit (description) | `src/bb-0.51-09.json` |
 | A message is already being submitted. | メッセージはすでに送信中です。 | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | より信頼性の高い bb | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | 大幅に高速化したモバイルアプリ | SettingsView (headline) | `src/bb-0.51-01.json` |
@@ -352,7 +352,7 @@
 | Author not found. | 著者が見つかりません。 | ToolsView (message) | `src/bb-0.51-01.json` |
 | Authorization URL copied | 認可 URL をコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Auto | 自動 | ThreadInfoEntries, index, thread-and-compose (auto, label, text) | `src/bb-0.51-01.json` |
-| Auto allows one thread per available processor. | 「自動」では、利用可能なプロセッサ1つにつき1スレッドを許可します。 | plugin concurrency-limit (description) | `src/bb-0.51-07.json` |
+| Auto allows one thread per available processor. | 「自動」では、利用可能なプロセッサー1つにつき1スレッドを許可します。 | plugin concurrency-limit (description) | `src/bb-0.51-07.json` |
 | Auto-merge | 自動マージ | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Auto-merge on | 自動マージ有効 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Autocompact buffer | 自動圧縮バッファ |  | `src/claude-code-context.json` |

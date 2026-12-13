@@ -782,6 +782,8 @@
 | Machine type | 机器类型 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | 机器更新 |  | `src/bb-0.51-03.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 要设置其工作副本的机器，使用 \`bb host list\` 输出的 ID；项目只有一个工作副本时可省略 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
+| Machine: Loading… | 机器：正在加载… |  | `core.json` |
+| Machine: No machines | 机器：没有机器 |  | `core.json` |
 | Machines | 机器 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-07.json` |
 | Machines and apps use this address to reach the server on | 机器和应用通过此地址访问服务器，所在机器： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
@@ -1004,7 +1006,5 @@
 | needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 | Needs sign-in | 需要登录 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | needs you | 需要你处理 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Needs your input: | 需要你的输入： |  | `src/bb-0.51-03.json` |
-| Network access | 网络访问 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

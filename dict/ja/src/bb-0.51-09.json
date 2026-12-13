@@ -1313,7 +1313,7 @@
  },
  {
   "en": "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.",
-  "ja": "上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサ1つにつき1スレッドです。"
+  "ja": "上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサー1つにつき1スレッドです。"
  },
  {
   "en": "A project with warm worktrees keeps that many worktrees on each machine with a checkout, at its default base with setup finished, so a new worktree thread on the default base starts without waiting for git or the setup script. A machine can keep its own count instead of the project's.",

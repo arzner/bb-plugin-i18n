@@ -117,6 +117,11 @@
   { "en": "Weekly · {name}", "pt-BR": "Semanal · {name}" },
   { "en": "Five-hour limit · {name}", "pt-BR": "Limite de cinco horas · {name}" },
   { "en": "Daily limit · {name}", "pt-BR": "Limite diário · {name}" },
+  { "en": "{n} processor|{n} processors", "pt-BR": "{n} processador|{n} processadores" },
+  { "en": "Auto ({n})", "pt-BR": "Auto ({n})" },
+  { "en": "{n} ready", "pt-BR": "{n} pronto|{n} prontos" },
+  { "en": "{n} setting up", "pt-BR": "{n} em configuração" },
+  { "en": "Project ({n})", "pt-BR": "Projeto ({n})" },
   { "en": "Open {name}", "pt-BR": "Abrir a conversa “{name}”", "place": "thread" },
   { "en": "Open {name} (unsubmitted draft)", "pt-BR": "Abrir a conversa “{name}” (rascunho não enviado)", "place": "thread" },
   { "en": "New thread in {name}", "pt-BR": "Nova conversa na seção “{name}”", "place": "group" },
@@ -126,5 +131,10 @@
   { "en": "Open {name} settings", "pt-BR": "Abrir os ajustes do projeto “{name}”", "place": "project" },
   { "en": "{name} actions", "pt-BR": "Ações do projeto “{name}”", "place": "project" },
   { "en": "{name} actions", "pt-BR": "Ações da pasta “{name}”", "place": "folder" },
-  { "en": "{name} actions", "pt-BR": "Ações do plugin “{name}”", "place": "plugin" }
+  { "en": "{name} actions", "pt-BR": "Ações do plugin “{name}”", "place": "plugin" },
+  { "en": "Machine: {name}", "pt-BR": "Máquina: {name}", "place": "terminal" },
+  { "en": "{name} warm worktrees", "pt-BR": "Worktrees prontos do projeto “{name}”", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}", "pt-BR": "Worktrees prontos do projeto “{name}” na máquina “{name2}”", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees: worktree of {name2}", "pt-BR": "Worktrees prontos do projeto “{name}”: worktree da pasta “{name2}”", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}: worktree of {name3}", "pt-BR": "Worktrees prontos do projeto “{name}” na máquina “{name2}”: worktree da pasta “{name3}”", "place": "warm-worktrees" }
 ]

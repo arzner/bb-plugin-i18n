@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4357 |
+| translated | 4360 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 120 |
-| hints with the name their place shows | 10 |
+| templates | 125 |
+| hints with the name their place shows | 15 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 43 |
 | window titles | 39 |
@@ -69,9 +69,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading providers… |
-| [3](strings-03.md) | Loading queued messages | Remove the Tailscale Serve mapping bb cr… |
-| [4](strings-04.md) | Remove worktree | Tier |
-| [5](strings-05.md) | Time | → rendering first cut |
+| [3](strings-03.md) | Loading queued messages | Remove source |
+| [4](strings-04.md) | Remove source? | Threads using the most storage |
+| [5](strings-05.md) | Threads · Archived | → rendering first cut |
 
 ## Templates
 
@@ -203,6 +203,11 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Weekly · `{name}` | 每週 · `{name}` |
 | Five-hour limit · `{name}` | 5 小時限額 · `{name}` |
 | Daily limit · `{name}` | 每日限額 · `{name}` |
+| `{n}` processor<br>`{n}` processors | `{n}` 個處理器 |
+| Auto (`{n}`) | 自動（`{n}`） |
+| `{n}` ready | `{n}` 個就緒 |
+| `{n}` setting up | `{n}` 個設定中 |
+| Project (`{n}`) | 專案（`{n}`） |
 
 ## Hints with the name their place shows
 
@@ -226,6 +231,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | 專案「`{name}`」的操作 |
 | `{name}` actions | a folder's row on a project's settings page | 資料夾「`{name}`」的操作 |
 | `{name}` actions | the header of a plugin's page | 外掛「`{name}`」的操作 |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 機器：`{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹 |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹 |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹：資料夾「`{name2}`」的工作樹 |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹：資料夾「`{name3}`」的工作樹 |
 
 ## Context-dependent translations
 

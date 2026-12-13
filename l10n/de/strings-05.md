@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran command | Befehl ausgeführt | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Ran headroom\_status | headroom\_status ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran JavaScript | JavaScript ausgeführt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Ran progressive\_skill\_used | progressive\_skill\_used ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran script | Skript ausgeführt | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
 | Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
@@ -1003,8 +1006,5 @@
 | Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
 | Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 | Squash merging | Squash-Merge läuft |  | `src/bb-0.50-13.json` |
-| Squash merging pull request | Pull Request wird per Squash gemergt | plugin github-pr-status (squash) | `src/bb-0.50-31.json` |
-| Squash-merge check incomplete; counts may include already-merged commits. | Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten. | plugin git (text) | `src/bb-0.50-30.json` |
-| Stacked diff view | Gestapelte Diff-Ansicht |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

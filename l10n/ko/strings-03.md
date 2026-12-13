@@ -67,6 +67,8 @@
 | Machine storage | 머신 저장 공간 | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
 | Machine type | 머신 유형 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 작업 사본을 설정할 머신(\`bb host list\`가 출력하는 ID). 프로젝트에 작업 사본이 하나뿐이면 생략할 수 있습니다 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Machine: Loading… | 머신: 불러오는 중… |  | `core.json` |
+| Machine: No machines | 머신: 머신 없음 |  | `core.json` |
 | Machines | 머신 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-04.json` |
 | Machines and apps use this address to reach the server on | 머신과 앱은 이 주소로 다음 머신의 서버에 접속합니다: | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Machines cannot reach this bb yet | 머신이 아직 이 bb에 접속할 수 없습니다 | root-compose (text, title) | `src/bb-0.51-04.json` |
@@ -790,6 +792,7 @@
 | Priority | 우선순위 | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
 | Privacy \& diagnostics | 개인정보 보호 및 진단 | SettingsView (title) | `src/bb-0.51-05.json` |
 | Project | 프로젝트 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-05.json` |
+| Project (Off) | 프로젝트(끔) |  | `core.json` |
 | Project checkout | 프로젝트 작업 사본 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 프로젝트 작업 사본은 디스크에 남지만, 환경은 읽기 전용 기록이 되며 다시 페어링할 때까지 새 작업을 실행할 수 없습니다. | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Project commands | 프로젝트 명령 | plugin-frontend (project-command) | `src/bb-0.51-05.json` |
@@ -1004,8 +1007,5 @@
 | Remove selected | 선택 항목 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove send time | 보낼 시간 제거 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Remove source | 소스 제거 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove source? | 소스를 제거하시겠습니까? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
-| Remove split | 분할 제거 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
-| Remove the Tailscale Serve mapping bb created | bb가 만든 Tailscale Serve 매핑 제거 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

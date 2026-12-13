@@ -4,7 +4,8 @@
  * (#176), in every language of the registry: the concurrency limit's rows
  * and their field's hint, the machine a new tab's terminal starts on, the
  * machine menu of the dialog that adds a project's folder, the worktree
- * plugin's rows of a project's machines, bb's MachineLabel with a machine
+ * plugin's rows of a project's machines (and, since #183, of its projects
+ * and folders), bb's MachineLabel with a machine
  * provider's logo; and a project's name in the last crumb of its settings
  * page. A name that reads like a label stays as written, bb's labels beside
  * it are translated, and a translation of ours that bb moves there gets its
@@ -248,9 +249,9 @@ describe("the places of a machine's or a project's name without a marker (#176)"
     ["a favicon color", swap(pathDialog("Server", "Blue"), "swatch-item"), false],
     ["a machine of a project's warm worktrees", swap(worktreePage("Atlas", "Server", "1 ready"), "wt-host"), true],
     ["its meta", swap(worktreePage("Atlas", "Server", "1 ready"), "wt-meta"), false],
-    ["the project's row", swap(worktreePage("Atlas", "Server", "1 ready"), "wt-project"), false],
+    ["the project's row", swap(worktreePage("Atlas", "Server", "1 ready"), "wt-project"), true],
     ['"Folder worktrees"', swap(worktreePage("Atlas", "Server", "1 ready"), "wt-folders"), false],
-    ["a folder's row", swap(worktreePage("Atlas", "Server", "Docs"), "wt-folder"), false],
+    ["a folder's row", swap(worktreePage("Atlas", "Server", "Docs"), "wt-folder"), true],
     ["a machine's row with a logo", swap(logoPlaces("Server", "Online"), "logo-row"), true],
     ["its tag", swap(logoPlaces("Server", "this machine"), "logo-row-tag"), false],
     ["its status", swap(logoPlaces("Server", "Online"), "logo-row-status"), false],
@@ -345,6 +346,7 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
       "path-machine",
       "menu-machine",
       "wt-host",
+      "wt-folder",
       "logo-row",
       "logo-picker",
       "logo-option",
@@ -359,7 +361,6 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
       "path-empty",
       "menu-offline",
       "wt-meta",
-      "wt-folder",
       "logo-row-tag",
       "logo-row-status",
       "env-full",

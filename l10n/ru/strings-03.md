@@ -914,6 +914,8 @@
 | Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | Обновления машин |  | `src/wave5.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Machine: Loading… | Машина: Загрузка… |  | `core.json` |
+| Machine: No machines | Машина: Нет машин |  | `core.json` |
 | Machines | Машины | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `core.json` |
 | Machines and apps use this address to reach the server on | Машины и приложения используют этот адрес, чтобы достучаться до сервера на | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Machines and configuration | Машины и конфигурация |  | `src/wave6.json` |
@@ -1004,7 +1006,5 @@
 | Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
 | Merge base | База | plugin git (text, label) | `core.json` |
-| Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
-| Merge the environment's pull request with the given method. | Влить пул-реквест окружения указанным способом. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

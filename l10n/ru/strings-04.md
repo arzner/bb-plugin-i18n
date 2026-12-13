@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
+| Merge the environment's pull request with the given method. | Влить пул-реквест окружения указанным способом. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
 | Mergeability unknown | Возможность слияния неизвестна |  | `src/wave2-06.json` |
 | Mergeable | Можно влить |  | `src/wave2-09.json` |
 | MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
@@ -990,6 +992,7 @@
 | Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
 | Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
 | Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
+| Project (Off) | Проект (Выкл) |  | `core.json` |
 | Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
@@ -1004,8 +1007,5 @@
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
-| Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
-| Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
-| Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

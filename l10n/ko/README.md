@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4357 |
+| translated | 4360 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 120 |
-| hints with the name their place shows | 10 |
+| templates | 125 |
+| hints with the name their place shows | 15 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 43 |
 | window titles | 39 |
@@ -69,9 +69,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading providers… |
-| [3](strings-03.md) | Loading queued messages | Remove the Tailscale Serve mapping bb cr… |
-| [4](strings-04.md) | Remove worktree | Tier |
-| [5](strings-05.md) | Time | → rendering first cut |
+| [3](strings-03.md) | Loading queued messages | Remove source |
+| [4](strings-04.md) | Remove source? | Threads using the most storage |
+| [5](strings-05.md) | Threads · Archived | → rendering first cut |
 
 ## Templates
 
@@ -203,6 +203,11 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Weekly · `{name}` | 주간 · `{name}` |
 | Five-hour limit · `{name}` | 5시간 한도 · `{name}` |
 | Daily limit · `{name}` | 일일 한도 · `{name}` |
+| `{n}` processor<br>`{n}` processors | 프로세서 `{n}`개 |
+| Auto (`{n}`) | 자동(`{n}`) |
+| `{n}` ready | `{n}`개 준비됨 |
+| `{n}` setting up | `{n}`개 설정 중 |
+| Project (`{n}`) | 프로젝트(`{n}`) |
 
 ## Hints with the name their place shows
 
@@ -226,6 +231,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | “`{name}`” 프로젝트 작업 |
 | `{name}` actions | a folder's row on a project's settings page | “`{name}`” 폴더 작업 |
 | `{name}` actions | the header of a plugin's page | “`{name}`” 플러그인 작업 |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 머신: `{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리 |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리 |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리: “`{name2}`” 폴더의 워크트리 |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리: “`{name3}`” 폴더의 워크트리 |
 
 ## Context-dependent translations
 

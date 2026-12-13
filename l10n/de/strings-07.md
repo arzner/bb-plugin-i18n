@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Working | Arbeitet | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50-18.json` |
+| Working directory unavailable | Arbeitsverzeichnis nicht verfügbar | plugin automations (text) | `src/bb-0.50-28.json` |
+| Working for you | Arbeitet für dich | ToolsView (text) | `src/bb-0.50-26.json` |
 | Working locally | Lokal | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Working remotely | Remote | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Working tree | Arbeitsverzeichnis |  | `src/bb-0.50-15.json` |

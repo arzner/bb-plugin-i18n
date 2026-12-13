@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
+| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
 | You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
 | You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
 | You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |

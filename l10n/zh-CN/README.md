@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6023 |
+| translated | 6026 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 120 |
-| hints with the name their place shows | 10 |
+| templates | 125 |
+| hints with the name their place shows | 15 |
 | sentences translated as one unit | 43 |
 | window titles | 39 |
 
@@ -63,11 +63,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Commit and squash merge |
 | [2](strings-02.md) | Commit changes | Fewer models |
-| [3](strings-03.md) | Fewest first | Network access |
-| [4](strings-04.md) | Never | Reading task output |
-| [5](strings-05.md) | Reading todos | Steer running threads on Enter |
-| [6](strings-06.md) | Steer when ready | You |
-| [7](strings-07.md) | You can close this window. | 🧠 Extended |
+| [3](strings-03.md) | Fewest first | needs you |
+| [4](strings-04.md) | Needs your input: | Reading file |
+| [5](strings-05.md) | Reading shell output | Steer current run (Enter) |
+| [6](strings-06.md) | Steer failed | Yellow |
+| [7](strings-07.md) | Yes | 🧠 Extended |
 
 ## Templates
 
@@ -199,6 +199,11 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Weekly · `{name}` | 每周 · `{name}` |
 | Five-hour limit · `{name}` | 5 小时限额 · `{name}` |
 | Daily limit · `{name}` | 每日限额 · `{name}` |
+| `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
+| Auto (`{n}`) | 自动（`{n}`） |
+| `{n}` ready | `{n}` 个就绪 |
+| `{n}` setting up | `{n}` 个设置中 |
+| Project (`{n}`) | 项目（`{n}`） |
 
 ## Hints with the name their place shows
 
@@ -222,6 +227,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | 项目“`{name}`”的操作 |
 | `{name}` actions | a folder's row on a project's settings page | 文件夹“`{name}`”的操作 |
 | `{name}` actions | the header of a plugin's page | 插件“`{name}`”的操作 |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 机器：`{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树 |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树：文件夹“`{name2}`”的工作树 |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树：文件夹“`{name3}`”的工作树 |
 
 ## Sentences translated as one unit
 

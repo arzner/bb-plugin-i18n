@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Throughput | Rendimiento | ToolsView (text) | `src/bb-0.51-07.json` |
+| Tier | Nivel | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | Timed out | Tiempo agotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Timeline image preview | Vista previa de imagen del historial | thread-detail (title) | `src/bb-0.51-07.json` |
 | Tint browser tabs to tell instances apart. | Colorea las pestañas del navegador para distinguir instancias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |

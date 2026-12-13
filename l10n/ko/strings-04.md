@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove source? | 소스를 제거하시겠습니까? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
+| Remove split | 분할 제거 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
+| Remove the Tailscale Serve mapping bb created | bb가 만든 Tailscale Serve 매핑 제거 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Remove worktree | 워크트리 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | 워크트리 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | 제거됨 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
@@ -1003,8 +1006,5 @@
 | Threads in this section will move back to Threads. | 이 섹션의 스레드는 스레드로 다시 이동합니다. | plugin thread-list (description) | `src/bb-0.51-10.json` |
 | Threads unavailable | 스레드를 사용할 수 없음 | plugin thread-list (message) | `src/bb-0.51-10.json` |
 | Threads using the most storage | 저장 공간을 가장 많이 쓰는 스레드 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Threads · Archived | 스레드 · 보관됨 | index (text) | `src/bb-0.51-07.json` |
-| Throughput | 처리량 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Tier | 등급 | plugin tasks (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

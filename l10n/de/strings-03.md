@@ -818,6 +818,8 @@
 | Machine type | Rechnertyp | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | Updates der Rechner |  | `src/bb-0.50-09.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Rechner, dessen Checkout eingestellt wird, mit der ID aus \`bb host list\`; optional, wenn das Projekt nur einen Checkout hat | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Machine: Loading… | Rechner: Wird geladen… |  | `core.json` |
+| Machine: No machines | Rechner: Keine Rechner |  | `core.json` |
 | Machines | Rechner | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.50-15.json` |
 | Machines and apps use this address to reach the server on | Rechner und Apps erreichen den Server über diese Adresse auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Machines and configuration | Rechner und Konfiguration |  | `src/bb-0.50-09.json` |
@@ -1004,7 +1006,5 @@
 | Move to project… | In Projekt verschieben… | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
 | Move to section | In Abschnitt verschieben | plugin thread-list (label, title) | `src/bb-0.50-35.json` |
 | Move to top level | Auf die oberste Ebene verschieben | plugin docs (text) | `src/bb-0.50-29.json` |
-| Move top | Nach oben | workspace-route (label) | `src/bb-0.50-26.json` |
-| Move your server — experimental. | Server umziehen – experimentell. |  | `src/bb-0.50-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

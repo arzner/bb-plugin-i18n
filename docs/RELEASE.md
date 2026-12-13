@@ -79,6 +79,24 @@ in `src/plugin-name-surfaces.test.ts` and follow a change in both:
   `li > div > p` (name, condition) and the button labelled
   `View details for <name>`.
 
+The same goes for two places where only bb's markup and labels tell a name
+apart, with the markup in their tests:
+
+- the machine a terminal starts on (`src/machine-picker.test.ts`):
+  `TerminalHostSelector-*.js` still labels its picker `Machine`, and in
+  `thread-and-compose-*.js` the OptionDisplay (`data-option-display`, the
+  label for screen readers, then `data-promptbox-full-label`) and the
+  select menu (the button's `aria-label` and the span with its `title`
+  around the name; an item's `span.min-w-0.flex-1 > span[title]` label) are
+  built as before, and no other picker or menu of bb's is labelled
+  `Machine` with that markup;
+- the worktree plugin's settings (`src/warm-worktrees.test.ts`,
+  `server/dist/builtin-plugins/environment-git-worktree/dist/app.js`): the
+  list labelled "Warm worktrees", the settings row (`ft`: its leading
+  control, its title as the first span, `data-settings-control`, the nested
+  `role="list"`) and the hints `${projectName} warm worktrees`, `… on
+  ${hostName}` and `…: worktree of ${folder}` (`ja`, `Ua`).
+
 For every language:
 
 ```sh
