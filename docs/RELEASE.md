@@ -97,6 +97,23 @@ apart, with the markup in their tests:
   `role="list"`) and the hints `${projectName} warm worktrees`, `… on
   ${hostName}` and `…: worktree of ${folder}` (`ja`, `Ua`).
 
+The words of an agent in the timeline are told by bb's lead of each row
+(`AGENT_PIECE_LEADS`, `AGENT_PIECE_AFTER` and the exceptions in
+`src/agent-words.ts`, #186). Some leads are template literals
+("Permission granted for this session:", "Failed to edit", "Interrupted
+while editing"), which the snapshot does not hold. So at every bb update,
+look at the row builders in `thread-detail-*.js` (the functions that call
+`X(…, { em: true })` and the summary's verbs next to `Explored`), and
+follow a new or reworded lead, a new piece of bb's own in the agent's place
+and a new kind of row in `src/agent-words.ts` and
+`src/timeline-pieces.test.ts`. The places of #184 are read by markup as
+well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
+that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
+skills") and a child thread's title above its card (`thread-detail-*.js`,
+the line before "Previous question", told by its paragraph's class
+`max-h-[calc(5lh+0.125rem)]`, which must stay that line's alone); compare them with
+`src/unmarked-names.test.ts`.
+
 For every language:
 
 ```sh
