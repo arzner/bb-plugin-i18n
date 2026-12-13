@@ -118,8 +118,14 @@
   { "en": "Weekly · {name}", "ru": "Неделя · {name}" },
   { "en": "Five-hour limit · {name}", "ru": "Пятичасовой лимит · {name}" },
   { "en": "Daily limit · {name}", "ru": "Дневной лимит · {name}" },
-  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "sidebarRow": "thread" },
-  { "en": "Open {name} (unsubmitted draft)", "ru": "Открыть тред «{name}» (неотправленный черновик)", "sidebarRow": "thread" },
-  { "en": "New thread in {name}", "ru": "Новый тред в разделе «{name}»", "sidebarRow": "group" },
-  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "sidebarRow": "group" }
+  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "place": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "ru": "Открыть тред «{name}» (неотправленный черновик)", "place": "thread" },
+  { "en": "New thread in {name}", "ru": "Новый тред в разделе «{name}»", "place": "group" },
+  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "place": "group" },
+  { "en": "Open {name}", "ru": "Открыть машину «{name}»", "place": "machine" },
+  { "en": "{name} actions", "ru": "Действия с машиной «{name}»", "place": "machine" },
+  { "en": "Open {name} settings", "ru": "Открыть настройки проекта «{name}»", "place": "project" },
+  { "en": "{name} actions", "ru": "Действия с проектом «{name}»", "place": "project" },
+  { "en": "{name} actions", "ru": "Действия с папкой «{name}»", "place": "folder" },
+  { "en": "{name} actions", "ru": "Действия с плагином «{name}»", "place": "plugin" }
 ]

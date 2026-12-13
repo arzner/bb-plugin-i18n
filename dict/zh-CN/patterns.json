@@ -119,8 +119,14 @@
   { "en": "Weekly · {name}", "zh-CN": "每周 · {name}" },
   { "en": "Five-hour limit · {name}", "zh-CN": "5 小时限额 · {name}" },
   { "en": "Daily limit · {name}", "zh-CN": "每日限额 · {name}" },
-  { "en": "Open {name}", "zh-CN": "打开对话“{name}”", "sidebarRow": "thread" },
-  { "en": "Open {name} (unsubmitted draft)", "zh-CN": "打开对话“{name}”（有未提交的草稿）", "sidebarRow": "thread" },
-  { "en": "New thread in {name}", "zh-CN": "在“{name}”分区中新建对话", "sidebarRow": "group" },
-  { "en": "{name} actions", "zh-CN": "“{name}”分区操作", "sidebarRow": "group" }
+  { "en": "Open {name}", "zh-CN": "打开对话“{name}”", "place": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "zh-CN": "打开对话“{name}”（有未提交的草稿）", "place": "thread" },
+  { "en": "New thread in {name}", "zh-CN": "在“{name}”分区中新建对话", "place": "group" },
+  { "en": "{name} actions", "zh-CN": "“{name}”分区操作", "place": "group" },
+  { "en": "Open {name}", "zh-CN": "打开机器“{name}”", "place": "machine" },
+  { "en": "{name} actions", "zh-CN": "机器“{name}”的操作", "place": "machine" },
+  { "en": "Open {name} settings", "zh-CN": "打开项目“{name}”的设置", "place": "project" },
+  { "en": "{name} actions", "zh-CN": "项目“{name}”的操作", "place": "project" },
+  { "en": "{name} actions", "zh-CN": "文件夹“{name}”的操作", "place": "folder" },
+  { "en": "{name} actions", "zh-CN": "插件“{name}”的操作", "place": "plugin" }
 ]

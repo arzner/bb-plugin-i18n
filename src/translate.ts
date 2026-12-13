@@ -396,6 +396,10 @@ export const USER_CONTENT_SELECTOR = [
   // The name in the header of a project in the sidebar (organized by
   // project). Personal is bb's own project, named by bb, and stays a label.
   '[data-sidebar-project-id]:not([data-sidebar-project-id="proj_personal"]) > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]',
+  // The name in a project's row in Settings → Projects: the project's icon,
+  // then the name; its hints "Open <name> settings" and "<name> actions"
+  // hold it as written (name-hints.ts). Personal is bb's, as above.
+  '[data-project-row] > a[href*="/settings/projects/"]:not([href$="/proj_personal"]) > div > div:first-child > svg + span',
   // A project in the composer's project picker: its value is the project's
   // id. "All projects", "New project" and "No project" have other values.
   '[role="option"][data-value^="proj_"]:not([data-value="proj_personal"])',
@@ -426,7 +430,7 @@ export const UNCOLLECTED_SELECTOR = [
   // The link over a thread's row in the sidebar: empty, its `aria-label`
   // "Open <title>" (or "Open <title> (unsubmitted draft)"). Only the
   // thread's sidebar hints translate it, around the title the row shows
-  // (sidebar-hints.ts); the title never reaches the untranslated strings.
+  // (name-hints.ts); the title never reaches the untranslated strings.
   "a[data-sidebar-thread-id]",
   // The composer's project button: the project's name, its `aria-label`
   // "Project: <name>".

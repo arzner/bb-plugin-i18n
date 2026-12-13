@@ -340,13 +340,21 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in 「」: 「{name}」セクションを折りたたむ,
    「{name}」のスレッドを折りたたむ. bb's own groups are named as the sidebar shows them:
    「スレッド」セクションを折りたたむ.
-6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 5: the link over a thread's row スレッド「{name}」を開く,
-   with a draft スレッド「{name}」を開く（未送信の下書きあり）; the new-thread button and the menu
-   of a project's or a machine's group 「{name}」セクションに新しいスレッド, 「{name}」セクションの操作,
-   worded like the same header's 「{name}」セクションを折りたたむ and like bb's own Personal
-   project. The name is never changed, so the phrase is built around it.
+6. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 5: the link over a thread's row
+   スレッド「{name}」を開く, with a draft スレッド「{name}」を開く（未送信の下書きあり）; the new-thread
+   button and the menu of a project's or a machine's group
+   「{name}」セクションに新しいスレッド, 「{name}」セクションの操作, worded like the same header's
+   「{name}」セクションを折りたたむ and like bb's own Personal project. The name is never
+   changed, so the phrase is built around it. Outside the sidebar:
+   マシン「{name}」を開く, マシン「{name}」の操作 (a machine's row in Settings → Machines and
+   its page); プロジェクト「{name}」の設定を開く, プロジェクト「{name}」の操作 (a project's row and
+   page); フォルダー「{name}」の操作 (a folder's row, `{name}` is its path);
+   プラグイン「{name}」の操作 (a plugin's page). The tooltip of a group's new-thread
+   button reads as the button, a project group's touch sheet on a phone as the
+   group's menu. Names stay as written; a built-in plugin's name is the
+   glossary's, as its page shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -381,6 +389,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (done), ファイルを検索中：パターン「{name}」 (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): {n}件のスレッドを選択中,
    all in the first piece; the second stays empty.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): 送信先： + the recipient's thread link, glued, the counterpart of 送信元：
+   ("Message from"); the title is a fixed slot after the label and stays as
+   written, so the order is a label, not a sentence.
 
 ## Decisions
 

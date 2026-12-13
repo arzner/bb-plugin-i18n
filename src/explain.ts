@@ -16,10 +16,10 @@ import {
   patternsFor,
   pluginEntries,
   REGISTRY,
-  sidebarHintsFor,
+  nameHintsFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { describeSidebarRow, type SidebarRow } from "./sidebar-hints.js";
+import { describePlace, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 
 /**
@@ -48,15 +48,15 @@ export interface ContextExplanation {
 }
 
 /**
- * A sidebar hint (dict/<lang>/patterns.json, `sidebarRow`) that would
- * translate the text in its row of the sidebar, if the row showed the name
- * that the entry's words leave for `{name}`.
+ * A name hint (dict/<lang>/patterns.json, `place`) that would translate the
+ * text in its place of bb, if the place showed the name that the entry's
+ * words leave for `{name}`.
  */
-export interface SidebarHintExplanation {
+export interface NameHintExplanation {
   /** What bb shows there. */
   readonly translation: string;
-  readonly sidebarRow: SidebarRow;
-  /** The name the row must show: the thread's title, the group's name. */
+  readonly place: NamePlace;
+  /** The name the place must show: the thread's title, the group's name. */
   readonly name: string;
   /** The entry's English as written in patterns.json. */
   readonly template: string;
@@ -99,11 +99,11 @@ export interface Explanation {
    */
   readonly pluginName?: { readonly ids: readonly string[] };
   /**
-   * Sidebar hints that translate the text in their row of the sidebar,
-   * where the row shows the name they leave for `{name}`; anywhere else
-   * they never match. Absent when there are none.
+   * Name hints that translate the text in their place of bb, where the
+   * place shows the name they leave for `{name}`; anywhere else they never
+   * match. Absent when there are none.
    */
-  readonly sidebar?: readonly SidebarHintExplanation[];
+  readonly nameHints?: readonly NameHintExplanation[];
 }
 
 const fileMaps = new Map<DictionaryLocale, ReadonlyMap<string, string>>();
@@ -175,7 +175,7 @@ export function explain(
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
-  const sidebar = sidebarHintsOf(locale, text);
+  const nameHints = nameHintsOf(locale, text);
   const names = compilePluginNames(pluginNames, overrides);
   const plugin = names?.userEntry(resolution.entry) === false ? names.get(resolution.key) : undefined;
   const translated = resolution.output !== null || context.some((entry) => entry.translation !== null);
@@ -184,7 +184,7 @@ export function explain(
     text,
     translation: resolution.output,
     ...(context.length > 0 ? { context } : {}),
-    ...(sidebar.length > 0 ? { sidebar } : {}),
+    ...(nameHints.length > 0 ? { nameHints } : {}),
     // The ids as bb names the plugins; "<marketplace>/<id>" is only an address.
     ...(plugin !== undefined && translated
       ? { pluginName: { ids: [...plugin.ids].filter((id) => !id.includes("/")).sort() } }
@@ -257,26 +257,27 @@ function contextEntriesOf(
 }
 
 /**
- * The sidebar hints that would translate `text`: each entry whose words
- * stand around a name in it, with that name. In bb an entry holds when the
- * row shows that name (sidebar-hints.ts compares the hint with the entry's
- * English around it), so the same text with the same name is translated
- * here as there.
+ * The name hints that would translate `text`: each entry whose words stand
+ * around a name in it, with that name. In bb an entry holds when its place
+ * shows that name (name-hints.ts compares the hint with the entry's English
+ * around it), so the same text with the same name is translated here as
+ * there; a plugin's page puts a built-in plugin's name in the language's
+ * words, which this does not.
  */
-function sidebarHintsOf(locale: DictionaryLocale, text: string): SidebarHintExplanation[] {
-  const rules = sidebarHintsFor(locale);
+function nameHintsOf(locale: DictionaryLocale, text: string): NameHintExplanation[] {
+  const rules = nameHintsFor(locale);
   if (rules === null) return [];
-  const found: SidebarHintExplanation[] = [];
+  const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
     const [before = "", after = ""] = entry.en.split("{name}");
     if (text.length < before.length + after.length) continue;
     if (!text.startsWith(before) || !text.endsWith(after)) continue;
     const name = text.slice(before.length, text.length - after.length);
-    const translation = rules.translate(entry.sidebarRow, text, name);
+    const translation = rules.translate(entry.place, text, name);
     if (translation === null) continue;
     found.push({
       translation,
-      sidebarRow: entry.sidebarRow,
+      place: entry.place,
       name,
       template: entry.en,
       file: `dict/${locale}/patterns.json`,
@@ -329,8 +330,8 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   ];
   if (explanation.reason !== undefined) {
     lines.push(`translation: ${REASONS[explanation.reason](explanation.locale)}`);
-  } else if (explanation.source === null && (explanation.context !== undefined || explanation.sidebar !== undefined)) {
-    const places = [explanation.context && "context", explanation.sidebar && "sidebar"].filter(Boolean).join(" and ");
+  } else if (explanation.source === null && (explanation.context !== undefined || explanation.nameHints !== undefined)) {
+    const places = [explanation.context && "context", explanation.nameHints && "name hint"].filter(Boolean).join(" and ");
     lines.push(`translation: no entry outside the places under ${places}, bb shows the text unchanged`);
   } else if (explanation.source === null) {
     lines.push("translation: no entry, bb shows the text unchanged");
@@ -347,10 +348,10 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
       `${label}${shown}, ${describeCondition(entry)}, key ${JSON.stringify(entry.key)} (${entry.file})`,
     );
   });
-  explanation.sidebar?.forEach((entry, index) => {
-    const label = index === 0 ? "sidebar:     " : "             ";
+  explanation.nameHints?.forEach((entry, index) => {
+    const label = index === 0 ? "name hint:   " : "             ";
     lines.push(
-      `${label}${entry.translation}, in ${describeSidebarRow(entry.sidebarRow)} when the row shows ${JSON.stringify(entry.name)}, ` +
+      `${label}${entry.translation}, in ${describePlace(entry.place)} when it shows ${JSON.stringify(entry.name)}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );
   });

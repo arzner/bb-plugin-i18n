@@ -25,14 +25,17 @@ afterEach(() => {
 /**
  * A row as bb renders it: each piece in its own span, a " " text node
  * between two pieces. Placeholders get `count` and a folder, a fixed piece
- * a command.
+ * a command. The last piece of an entry with `trailingSibling` is a mention
+ * (the recipient's thread link), the one shape that entry takes.
  */
-function rowOf(english: string, count: number): HTMLElement {
+function rowOf(english: string, count: number, trailingSibling = false): HTMLElement {
   const row = document.createElement("span");
-  splitMarkers(english)!.forEach((slot, index) => {
+  const slots = splitMarkers(english)!;
+  slots.forEach((slot, index) => {
     if (index > 0) row.append(" ");
     const span = document.createElement("span");
     span.dataset.kind = slot.kind;
+    if (trailingSibling && index === slots.length - 1) span.dataset.promptMention = "true";
     span.textContent =
       slot.kind === "FIXED"
         ? "ls -la"
@@ -93,7 +96,7 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
     for (const entry of entries) {
       for (const english of entry.en.split("|")) {
         for (const count of COUNTS) {
-          const row = rowOf(english, count);
+          const row = rowOf(english, count, entry.trailingSibling === true);
           document.body.replaceChildren(row);
           const before = [...row.childNodes].map((node) => node.textContent);
           const tr = start(locale);
@@ -581,5 +584,47 @@ describe.each(REGISTRY)("the Monaco prompt over unsaved edits (#135) in %s", (lo
     tr.stop();
     translator = null;
     expect(banners.map((banner) => [...banner.childNodes].map((node) => node.textContent))).toEqual(before);
+  });
+});
+
+/**
+ * "Sent to" + the recipient's thread in a thread's timeline (#189), as
+ * bb 0.52 renders it: "Sent to" in its own span, the recipient's mention
+ * after it. The recipient's title stays as written, also one that is a key
+ * or reads like the row itself.
+ */
+const SENT_TO: Record<DictionaryLocale, string> = {
+  de: "Gesendet an ",
+  es: "Enviado a ",
+  ja: "送信先：",
+  ko: "받는 사람: ",
+  "pt-BR": "Enviado para ",
+  ru: "Отправлено в тред ",
+  uk: "Надіслано в тред ",
+  "zh-CN": "已发送到 ",
+  "zh-TW": "已傳送到 ",
+};
+
+describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
+  it.each(["Coordinator", "Settings", "Sent to Bob", "QA section", "Waiting for approval"])(
+    "reads as one sentence with the recipient %j kept",
+    (title) => {
+      document.body.innerHTML =
+        `<div><span><span><svg aria-hidden="true"></svg><span id="row" title="Sent to ${title}"><span>Sent to</span> ` +
+        `<a data-prompt-mention="true" title="Thread: ${title}" href="/projects/p/threads/t"><svg aria-hidden="true"></svg>` +
+        `<span>${title}</span></a></span></span></span></div>`;
+      const tr = start(locale);
+      const row = document.getElementById("row")!;
+      expect(row.textContent).toBe(`${SENT_TO[locale]}${title}`);
+      tr.stop();
+      translator = null;
+      expect(row.textContent).toBe(`Sent to ${title}`);
+    },
+  );
+
+  it("leaves \"Sent to\" English beside anything but a mention", () => {
+    document.body.innerHTML = `<p><span id="words">Sent to</span> <button type="button">Settings</button></p>`;
+    start(locale);
+    expect(document.getElementById("words")!.textContent).toBe("Sent to");
   });
 });

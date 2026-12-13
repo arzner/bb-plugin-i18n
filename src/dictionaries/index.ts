@@ -3,71 +3,71 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
-import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 import de, {
   context as deContext,
+  nameHints as deNameHints,
   patterns as dePatterns,
   rows as deRows,
-  sidebarHints as deSidebarHints,
   titles as deTitles,
 } from "./de.js";
 import es, {
   context as esContext,
+  nameHints as esNameHints,
   patterns as esPatterns,
   rows as esRows,
-  sidebarHints as esSidebarHints,
   titles as esTitles,
 } from "./es.js";
 import ja, {
   context as jaContext,
+  nameHints as jaNameHints,
   patterns as jaPatterns,
   rows as jaRows,
-  sidebarHints as jaSidebarHints,
   titles as jaTitles,
 } from "./ja.js";
 import ko, {
   context as koContext,
+  nameHints as koNameHints,
   patterns as koPatterns,
   rows as koRows,
-  sidebarHints as koSidebarHints,
   titles as koTitles,
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
+  nameHints as ptBRNameHints,
   patterns as ptBRPatterns,
   rows as ptBRRows,
-  sidebarHints as ptBRSidebarHints,
   titles as ptBRTitles,
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
+  nameHints as ruNameHints,
   patterns as ruPatterns,
   rows as ruRows,
-  sidebarHints as ruSidebarHints,
   titles as ruTitles,
 } from "./ru.js";
 import uk, {
   context as ukContext,
+  nameHints as ukNameHints,
   patterns as ukPatterns,
   rows as ukRows,
-  sidebarHints as ukSidebarHints,
   titles as ukTitles,
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
+  nameHints as zhCNNameHints,
   patterns as zhCNPatterns,
   rows as zhCNRows,
-  sidebarHints as zhCNSidebarHints,
   titles as zhCNTitles,
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
+  nameHints as zhTWNameHints,
   patterns as zhTWPatterns,
   rows as zhTWRows,
-  sidebarHints as zhTWSidebarHints,
   titles as zhTWTitles,
 } from "./zh-TW.js";
 
@@ -99,19 +99,19 @@ export const PATTERNS: Readonly<Record<DictionaryLocale, readonly PatternEntry[]
 };
 
 /**
- * Hints of a sidebar row that hold the row's name, per language
- * (dict/<lang>/patterns.json, the entries with `sidebarRow`).
+ * Hints that hold the name their place of bb shows, per language
+ * (dict/<lang>/patterns.json, the entries with `place`).
  */
-export const SIDEBAR_HINTS: Readonly<Record<DictionaryLocale, readonly SidebarHintEntry[]>> = {
-  de: deSidebarHints,
-  es: esSidebarHints,
-  ja: jaSidebarHints,
-  ko: koSidebarHints,
-  "pt-BR": ptBRSidebarHints,
-  ru: ruSidebarHints,
-  uk: ukSidebarHints,
-  "zh-CN": zhCNSidebarHints,
-  "zh-TW": zhTWSidebarHints,
+export const NAME_HINTS: Readonly<Record<DictionaryLocale, readonly NameHintEntry[]>> = {
+  de: deNameHints,
+  es: esNameHints,
+  ja: jaNameHints,
+  ko: koNameHints,
+  "pt-BR": ptBRNameHints,
+  ru: ruNameHints,
+  uk: ukNameHints,
+  "zh-CN": zhCNNameHints,
+  "zh-TW": zhTWNameHints,
 };
 
 /**

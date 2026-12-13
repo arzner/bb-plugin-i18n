@@ -7,8 +7,8 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
-import type { SidebarHintRules } from "./sidebar-hints.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, nameHintsFor } from "./engine.js";
+import type { NameHintRules } from "./name-hints.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -151,15 +151,15 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
   const templates = patternsFor(locale);
   const exact = (english: string) => translateValue(dictionary, english, null);
   const byTemplate = (english: string) => templates.translate(english);
-  const hints = sidebarHintsFor(locale)!;
+  const hints = nameHintsFor(locale)!;
   const label = (id: string) => document.getElementById(id)!.getAttribute("aria-label");
 
-  function start(markup: string, sidebarHints: SidebarHintRules | null = hints) {
+  function start(markup: string, nameHints: NameHintRules | null = hints) {
     document.body.innerHTML = markup;
     translator = new Translator({
       dictionary,
       templates,
-      sidebarHints,
+      nameHints,
       context: contextFor(locale),
       rows: rowsFor(locale),
       root: document.body,

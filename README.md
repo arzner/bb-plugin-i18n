@@ -319,21 +319,39 @@ would match far too much: "Open <title>" over a thread's row, "New thread
 in <project>" and "<project> actions" in a project's or a machine's group
 header. "<name> actions" is also how every untranslated "… actions" label
 of bb reads, and a thread titled "settings" makes "Open settings", an exact
-key. These are [sidebar hints](#templates-with-numbers-and-names): the
-plugin knows the name the row shows (the `title` of the thread's
-`.bb-thread-title` in the link's row, the name in the group's header) and
-translates the hint only when it is one of the entries for that row ("Open
-{name}", "Open {name} (unsubmitted draft)"; "New thread in {name}", "{name}
-actions") with exactly that name in place of `{name}`, character for
-character, as bb builds it. The name goes into the translation byte for
-byte: a thread titled "Notes section actions" or "Fix (unsubmitted draft)"
-keeps its whole title, also one of 200 characters or over two lines, and a
-project named "QA section" gets «Действия с разделом «QA section»». A hint
-that is not an entry with the name the row shows stays English. When bb
-puts the title back after a rename is given up, the link is looked at
-again. Outside these rows the entries never match, so a menu button "Acme
-actions" anywhere else stays as it was, also one bb moves there from a
-group's header.
+key. These are [name hints](#templates-with-numbers-and-names): the
+plugin knows the name its place shows and translates the hint only when it
+is one of the entries for that place with exactly that name in place of
+`{name}`, character for character, as bb builds it. The places (bb 0.52):
+
+| Place | Hints | The name, as the place shows it |
+| --- | --- | --- |
+| `thread`: the link over a thread's row in the sidebar | "Open {name}", "Open {name} (unsubmitted draft)" | the `title` of the `.bb-thread-title` in the link's row |
+| `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for the sheet, the header of the group whose project its "Project settings" item opens |
+| `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
+| `project`: a project's row in Settings → Projects (not Personal's), and the menu of its settings page | "Open {name} settings", "{name} actions" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
+| `folder`: a folder's row on a project's settings page | "{name} actions" | the folder's path under its name (`span.font-mono`) |
+| `plugin`: the header of a plugin's page (`…/plugins/<id>`) | "{name} actions" | the page's heading, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading shows it |
+
+The name goes into the translation byte for byte: a thread titled "Notes
+section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
+one of 200 characters or over two lines, and a project named "QA section"
+gets «Действия с разделом «QA section»». A hint that is not an entry with
+the name its place shows stays English. When bb puts the title back after
+a rename is given up, the link is looked at again. A tooltip (Radix's, in
+its portal) that repeats the `aria-label` of the button it belongs to
+(the button names the tooltip in `aria-describedby` while it is open)
+reads as that button's translation. Outside these places the entries never
+match, so a menu button "Acme actions" anywhere else stays as it was, also
+one bb moves there from a group's header. Left English on purpose (#187):
+a machine group's touch sheet (not seen on a throwaway bb), a machine's
+checkout row on a project's page ("<machine> checkout actions"), the
+switch and the settings button of a plugin's page ("Enable <plugin>",
+"<plugin> settings"), a file's path in the git panel and the thread info
+("Open <path>": the row shows only the file's base name), and the places
+bb 0.52 shows only with data a throwaway bb has none of (Account Pooler's
+accounts, MCP connections, skills, automations): #195 adds them where
+their markup is seen.
 
 ### Words of an agent or its provider
 
@@ -945,14 +963,16 @@ Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
 choice.
 
-A template with a `sidebarRow` field is a **sidebar hint**: it is not
-matched against labels at all, only used for a hint of that row of the
-sidebar, around the name the row shows (see [Names you gave](#names-you-gave)):
+A template with a `place` field is a **name hint**: it is not matched
+against labels at all, only used for a hint of that place of bb, around
+the name the place shows (see [Names you gave](#names-you-gave), which
+lists the places):
 
 ```json
 [
-  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "sidebarRow": "thread" },
-  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "sidebarRow": "group" }
+  { "en": "Open {name}", "ru": "Открыть тред «{name}»", "place": "thread" },
+  { "en": "{name} actions", "ru": "Действия с разделом «{name}»", "place": "group" },
+  { "en": "{name} actions", "ru": "Действия с машиной «{name}»", "place": "machine" }
 ]
 ```
 
@@ -961,16 +981,27 @@ sidebar, around the name the row shows (see [Names you gave](#names-you-gave)):
   the same row.
 - `"group"`: a hint in the header of a group a person named (a project, a
   machine, a section; not bb's own "Threads", "Pinned", Personal or "No
-  machine"); `{name}` is the group's name in the header. A section's hints
-  say "section" and have ordinary templates.
+  machine"), the tooltip of its new-thread button and a project group's
+  touch sheet; `{name}` is the group's name in the header. A section's
+  hints say "section" and have ordinary templates.
+- `"machine"`, `"project"`: a machine's or a project's row in the settings
+  (`[data-machine-row]`, `[data-project-row]`) and the menu in the header
+  of its settings page; `{name}` is the name in the row, or the page's last
+  crumb.
+- `"folder"`: a folder's row on a project's settings page; `{name}` is its
+  path.
+- `"plugin"`: the menu in the header of a plugin's page; `{name}` is the
+  plugin's name in the language's words where the page translates it (a
+  built-in plugin), else as written.
 
-An entry holds when its English with the row's name in place of `{name}`
+An entry holds when its English with the place's name in place of `{name}`
 is the whole hint, character for character, as bb builds it. Such an entry
 has exactly one placeholder, `{name}`, one English spelling and one form,
 and its translation holds `{name}` exactly once: the name is never dropped
-or doubled. An unknown field on any template, an unknown row,
-another placeholder or the same row and English twice fail `npm run dict`.
-The review sheet lists these entries with their row.
+or doubled. The same English may have an entry for several places ("{name}
+actions"). An unknown field on any template, an unknown place, another
+placeholder or the same place and English twice fail `npm run dict`. The
+review sheet lists these entries with their place.
 
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
@@ -1082,7 +1113,15 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   the whole row. An element with more than 16 pieces or 64 text nodes (a
   list, a whole page) is not searched, and when a smaller element already
   holds all the translated pieces, a value from outside it (a button next
-  to a paragraph) never completes the row. The most specific entry wins
+  to a paragraph) never completes the row. One exception, for an entry
+  marked `"trailingSibling": true`: its last slot, a fixed one, may be the
+  element right after the element of its other pieces ("Sent to" in its
+  span, then the recipient's thread link), when nothing but whitespace
+  stands between the two, that element holds only this one piece, and the
+  piece is kept as written anyway (a mention, a name: `locked`). A
+  translatable label there, another element in between or a second piece
+  in it leaves the row English; such an entry must end in a fixed slot
+  (`npm run dict` fails otherwise). The most specific entry wins
   over a shorter one and over the exact keys of the pieces; a piece
   already in another translated row is never taken. A piece in a
   [protected area](#what-is-never-translated), under `translate="no"` or a
@@ -1433,13 +1472,12 @@ section.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>
-  threads". The link over a thread's row and a group's menu and new-thread
-  button are compared with their entries instead, at any length. The
-  hover hint of a group's new-thread button opens away from the sidebar,
-  so it cannot tell bb's group from a project someone named "Pinned" or
-  "Threads": there it reads as bb's group, and the one of a project or a
-  machine ("New thread in <project>") stays English, since its entry holds
-  only in the group's header (#187).
+  threads". The name hints (the link over a thread's row, a group's menu
+  and new-thread button, the places of #187) are compared with their
+  entries instead, at any length. The hover hint of a group's new-thread
+  button reads as its button only while Radix links the two
+  (`aria-describedby` on the button); a tooltip without that link keeps
+  bb's English.
 - Settings → Usage translates the usage windows bb's `provider-usage`
   plugin names by their kind ("Five-hour limit", "Weekly · Opus"), those
   bb's `provider-acp` names by period ("Monthly usage"), and their reset

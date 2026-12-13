@@ -56,9 +56,9 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 120 |
-| sidebar hints with the row's name | 4 |
+| hints with the name their place shows | 10 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 42 |
+| sentences translated as one unit | 43 |
 | window titles | 39 |
 
 ## Strings
@@ -204,20 +204,28 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Five-hour limit · `{name}` | 5시간 한도 · `{name}` |
 | Daily limit · `{name}` | 일일 한도 · `{name}` |
 
-## Sidebar hints with the row's name
+## Hints with the name their place shows
 
-Hints for screen readers of a row in bb's sidebar that hold the name the row
-shows (`dict/ko/patterns.json`, the entries with `sidebarRow`): the
-thread's title, the project's or the machine's name. `{name}` is that name,
-exactly as the row shows it; an entry holds only in its row, never for
-another label of the same shape.
+Hints for screen readers (and a tooltip, a touch sheet's title) of one
+place in bb that hold the name the place shows
+(`dict/ko/patterns.json`, the entries with `place`): a thread's
+title in its sidebar row, a project's or a machine's name in its group, its
+settings row or page, a folder's path, a plugin's name on its page.
+`{name}` is that name, exactly as the place shows it; an entry holds only
+in its place, never for another label of the same shape.
 
-| English | Row | Translation |
+| English | Place | Translation |
 |---|---|---|
 | Open `{name}` | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
-| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | “`{name}`” 섹션에 새 스레드 |
-| `{name}` actions | the header of a project's or a machine's group in the sidebar | “`{name}`” 섹션 작업 |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션에 새 스레드 |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
+| Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
+| `{name}` actions | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 작업 |
+| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | “`{name}`” 프로젝트 설정 열기 |
+| `{name}` actions | a project's row in Settings → Projects, and its settings page | “`{name}`” 프로젝트 작업 |
+| `{name}` actions | a folder's row on a project's settings page | “`{name}`” 폴더 작업 |
+| `{name}` actions | the header of a plugin's page | “`{name}`” 플러그인 작업 |
 
 ## Context-dependent translations
 
@@ -284,6 +292,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ to fix | `{n}`개 │ 수정 필요 | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 │ \[…\] │ 머신에 남아 있던 것이며, 서버 이전 대상은 │ \[…\] │ 입니다. │ \[…\] │ 머신의 서버는 영향을 받지 않습니다. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
+| Sent to │ \[…\] | 받는 사람: │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
 
 ## Window titles
 

@@ -5076,6 +5076,7 @@ export const BB_STRINGS: readonly string[] = [
   "Sent a BB system message",
   "Sent an agent message",
   "Sent attachments",
+  "Sent to",
   "Sent to main thread",
   "September",
   "September 1, 2026",

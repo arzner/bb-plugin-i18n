@@ -68,10 +68,6 @@
   "why": "Fragment \"Review log (…)\"."
  },
  {
-  "en": "Sent to",
-  "why": "Fragment of \"Sent to <name>\": the recipient is a separate node; a translation gives \"Кому: Agent\" or \"Отправлено Agent\"."
- },
- {
   "en": "a running thread sends only what changed, about 1–2 KB instead of 11–42 KB per update, and opening a thread no longer resends the whole timeline, which was often 400–500 KB. Early adopters also get compressed live updates, about 4x smaller.",
   "why": "Continuation of a changelog sentence after a heading or inline code, starting in lowercase; translating it piecemeal gives a half-English string (rule in dictionary.test.ts)."
  },

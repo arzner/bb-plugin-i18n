@@ -12,7 +12,7 @@
 
 import { describeCondition } from "../src/context.ts";
 import { describeSlots } from "../src/rows.ts";
-import { describeSidebarRow } from "../src/sidebar-hints.ts";
+import { describePlace } from "../src/name-hints.ts";
 
 /** Strings per page: about 170 KB of Markdown, a third of GitHub's limit. */
 export const PAGE_SIZE = 1000;
@@ -36,7 +36,7 @@ export const PAGE_SIZE = 1000;
  * @typedef {import("../src/context.ts").ContextEntry} ContextEntry
  * @typedef {import("../src/titles.ts").TitleEntry} TitleEntry
  * @typedef {import("../src/rows.ts").RowEntry} RowEntry
- * @typedef {import("../src/sidebar-hints.ts").SidebarHintEntry} SidebarHintEntry
+ * @typedef {import("../src/name-hints.ts").NameHintEntry} NameHintEntry
  */
 
 /**
@@ -263,8 +263,8 @@ const COUNTED = [
  * @param {string} options.lang language code, e.g. `zh-CN`
  * @param {Row[]} options.rows dictionary keys (collectRows)
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
- * @param {readonly SidebarHintEntry[]} [options.sidebarHints] the entries of
- *   patterns.json with `sidebarRow`, in file order
+ * @param {readonly NameHintEntry[]} [options.nameHints] the entries of
+ *   patterns.json with `place`, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
  * @param {readonly RowEntry[]} [options.rowEntries] rows.json, in file order
@@ -281,7 +281,7 @@ export function renderReviewSheet({
   lang,
   rows,
   templates,
-  sidebarHints = [],
+  nameHints = [],
   context = [],
   titles = [],
   rowEntries = [],
@@ -368,27 +368,29 @@ ${nav}
     return `| ${english} | ${templateCell(lang, template)} |`;
   });
 
-  const sidebarHintRows = sidebarHints.map(
+  const nameHintRows = nameHints.map(
     (entry) =>
-      `| ${cell(entry.en)} | ${escapeCell(describeSidebarRow(entry.sidebarRow))} | ${cell(entry.text)} |`,
+      `| ${cell(entry.en)} | ${escapeCell(describePlace(entry.place))} | ${cell(entry.text)} |`,
   );
-  const sidebarHintCount =
-    sidebarHints.length > 0 ? `\n| sidebar hints with the row's name | ${sidebarHints.length} |` : "";
-  const sidebarHintSection =
-    sidebarHints.length > 0
+  const nameHintCount =
+    nameHints.length > 0 ? `\n| hints with the name their place shows | ${nameHints.length} |` : "";
+  const nameHintSection =
+    nameHints.length > 0
       ? `
 
-## Sidebar hints with the row's name
+## Hints with the name their place shows
 
-Hints for screen readers of a row in bb's sidebar that hold the name the row
-shows (\`dict/${lang}/patterns.json\`, the entries with \`sidebarRow\`): the
-thread's title, the project's or the machine's name. \`{name}\` is that name,
-exactly as the row shows it; an entry holds only in its row, never for
-another label of the same shape.
+Hints for screen readers (and a tooltip, a touch sheet's title) of one
+place in bb that hold the name the place shows
+(\`dict/${lang}/patterns.json\`, the entries with \`place\`): a thread's
+title in its sidebar row, a project's or a machine's name in its group, its
+settings row or page, a folder's path, a plugin's name on its page.
+\`{name}\` is that name, exactly as the place shows it; an entry holds only
+in its place, never for another label of the same shape.
 
-| English | Row | Translation |
+| English | Place | Translation |
 |---|---|---|
-${sidebarHintRows.join("\n")}`
+${nameHintRows.join("\n")}`
       : "";
 
   const glossary = hasGlossary
@@ -546,7 +548,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${sidebarHintCount}${contextCount}${rowCount}${titleCount}
+| templates | ${templates.length} |${nameHintCount}${contextCount}${rowCount}${titleCount}
 
 ## Strings
 
@@ -566,7 +568,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${sidebarHintSection}${contextSection}${rowSection}${titleSection}
+${templateRows.join("\n")}${nameHintSection}${contextSection}${rowSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

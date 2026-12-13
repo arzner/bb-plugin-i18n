@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
-import type { SidebarHintRules } from "./sidebar-hints.js";
+import type { NamePlace, NameHintRules } from "./name-hints.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -100,11 +100,13 @@ export interface TranslatorOptions {
    */
   approvalLabels?: ApprovalLabels | null;
   /**
-   * Hints of a sidebar row that hold the row's name (sidebar-hints.ts): the
-   * link over a thread's row, a project's or a machine's group header.
-   * Without them those hints stay English.
+   * Hints that hold the name their place shows (name-hints.ts): the link
+   * over a thread's row, a project's or a machine's group header, its
+   * new-thread tooltip and touch sheet, a machine's or a project's row and
+   * settings page, a folder's row, a plugin's page. Without them those
+   * hints stay English.
    */
-  sidebarHints?: SidebarHintRules | null;
+  nameHints?: NameHintRules | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /** Row entries (dict/<lang>/rows.json), compiled once per language. */
@@ -211,6 +213,37 @@ const MACHINE_GROUP =
   '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"])';
 /** A machine's row in Settings → Machines. */
 const MACHINE_ROW = "[data-machine-row]";
+/**
+ * The sheet of a sidebar group's actions on a touch screen (bb 0.52's thread
+ * list, a drawer): its title "<name> actions" is its `aria-labelledby`, the
+ * menu under it has the same `aria-label`; a project's sheet links to the
+ * project's settings.
+ */
+const GROUP_SHEET = '[data-persistent-drawer-content][role="dialog"][aria-labelledby]';
+const SHEET_PROJECT_LINK = 'a[role="menuitem"][href*="/settings/projects/"]';
+/** The name in the header of a project's group in the sidebar (translate.ts keeps it as written). */
+const PROJECT_GROUP_NAME = '[data-sidebar-project-id] > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]';
+/** Radix's tooltip in its portal: the visible content and, inside, its copy for screen readers. */
+const TOOLTIP_CONTENT = "[data-radix-popper-content-wrapper]";
+const TOOLTIP = '[role="tooltip"][id]';
+/** The actions of a page's header, and the header with its breadcrumb (bb 0.52). */
+const PAGE_HEADER_ACTIONS = '[data-testid="page-header-actions"]';
+const PAGE_HEADER = '[data-testid="app-page-header-content-row"]';
+/** The last crumb of a machine's and of a project's settings page: the name. */
+const PAGE_CRUMBS: readonly (readonly ["machine" | "project", string])[] = [
+  ["machine", 'li:has(> a[href$="/settings/machines"]) + li > [aria-current="page"]'],
+  ["project", 'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]'],
+];
+/** A project's settings page, where its folders are listed by machine. */
+const PROJECT_SETTINGS_PATH = /\/settings\/projects\/[^/]+\/?$/;
+/** A settings row, its controls, and the path a folder's row shows under its name. */
+const LIST_ITEM = '[role="listitem"]';
+const SETTINGS_CONTROL = "[data-settings-control]";
+const FOLDER_PATH = "span.font-mono";
+/** A project's row in Settings → Projects. */
+const PROJECT_ROW = "[data-project-row]";
+/** The project's name in it: the first text of the row's link, beside the project's icon. */
+const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:first-child > svg + span';
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
@@ -409,7 +442,7 @@ export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
   private readonly approvalLabels: ApprovalLabels | null;
-  private readonly sidebarHints: SidebarHintRules | null;
+  private readonly nameHints: NameHintRules | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
@@ -480,7 +513,7 @@ export class Translator {
     this.dictionary = options.dictionary;
     this.templates = options.templates ?? null;
     this.approvalLabels = options.approvalLabels ?? null;
-    this.sidebarHints = options.sidebarHints ?? null;
+    this.nameHints = options.nameHints ?? null;
     this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
@@ -584,7 +617,7 @@ export class Translator {
    * `title`, the row's link is looked at again.
    */
   private queueThreadLink(node: Node): void {
-    if (this.sidebarHints === null || node.nodeType !== Node.ELEMENT_NODE) return;
+    if (this.nameHints === null || node.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
@@ -831,6 +864,17 @@ export class Translator {
     if (ours && !leftCard && !this.dependsOnPlace(english)) return;
     // A node the plugin tracks was found outside a protected area above.
     if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    // The tooltip of a button whose hint holds the name of its place (a
+    // group's new-thread button: "New thread in <project>") repeats that
+    // hint: it reads as the button's hint does (`tooltipHint`). The title
+    // of a project group's touch sheet holds the group's name too
+    // (`sheetTitleHint`).
+    const placed = this.tooltipHint(node, english) ?? this.sheetTitleHint(node, english);
+    if (placed !== undefined) {
+      const next = placed ?? (ours ? english : null);
+      if (next !== null) this.writeTranslation(node, english, next);
+      return;
+    }
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -891,7 +935,7 @@ export class Translator {
       // A hint that is a name or an agent's words while its element shows
       // bb's labels stays as bb wrote it, also one we translated before.
       const named = this.keptHint(element, attribute, english);
-      // A sidebar hint of ours is looked at again too: moved out of its row,
+      // A name hint of ours is looked at again too: moved out of its place,
       // it gets its English back; so is one that holds a name where it is
       // now (`hintName`: an answer field's "Submit answer" moved into a
       // card whose question's short label is "Submit").
@@ -899,19 +943,19 @@ export class Translator {
         ours &&
         !named &&
         !this.dependsOnPlace(english) &&
-        this.sidebarHints?.fits(english) !== true &&
+        this.nameHints?.fits(english) !== true &&
         this.hintName(element, attribute, english) === null
       ) {
         continue;
       }
 
-      // A hint of a sidebar row around the row's own name: translated by
-      // the row's sidebar hints only, or not at all (`sidebarHint`).
-      const sidebar = this.sidebarHint(element, english);
+      // A hint around the name its place shows: translated by the place's
+      // name hints only, or not at all (`nameHint`).
+      const placed = this.nameHint(element, attribute, english);
       let output: string | null;
       let missing = false;
-      if (sidebar !== undefined) {
-        output = sidebar;
+      if (placed !== undefined) {
+        output = placed;
       } else {
         let resolution = resolveValue(
           this.dictionary,
@@ -986,31 +1030,249 @@ export class Translator {
   }
 
   /**
-   * The translation of `english`, a hint of `element`, when it is a hint of
-   * a sidebar row around the row's own name; `undefined` for any other hint.
+   * The translation of `english`, the hint `attribute` of `element`, when it
+   * is a hint around the name its place shows; `undefined` for any other
+   * hint.
    *
    * - The link over a thread's row ("Open <title>", "Open <title> (unsubmitted
-   *   draft)") holds the thread's title: only the `thread` sidebar hints
+   *   draft)") holds the thread's title: only the `thread` name hints
    *   translate it, an entry whose English with the title the row shows in
    *   place of `{name}` is the whole hint; never an exact key or a template
    *   ("Open settings" of a thread titled "settings"). `null` (English) when
    *   the row shows no title or no entry gives the hint. A title bb puts
    *   back has the link looked at again (`queueThreadLink`).
-   * - In the header of a group a person named (a project's, a machine's), a
-   *   hint the `group` entries give with the group's name ("New thread in
-   *   <project>", "<project> actions"). Any other hint there
-   *   ("Collapse <name> section", a section's "<name> section actions")
-   *   goes the usual way, with the guard of `translateAttributes`.
+   * - In another place with a name (`namePlace`), a hint the place's
+   *   entries give with that name ("New thread in <project>", "<machine>
+   *   actions", "<plugin> actions"). Any other hint there ("Collapse <name>
+   *   section", a section's "<name> section actions") goes the usual way,
+   *   with the guard of `translateAttributes`.
    */
-  private sidebarHint(element: Element, english: string): string | null | undefined {
+  private nameHint(element: Element, attribute: string, english: string): string | null | undefined {
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
-      return title === null ? null : (this.sidebarHints?.translate("thread", english, title) ?? null);
+      return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
     }
-    if (this.sidebarHints === null) return undefined;
+    // Only a hint with an entry's words needs its place looked up.
+    if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
+    const place = this.namePlace(element, attribute);
+    if (place === null) return undefined;
+    for (const name of place.names) {
+      const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
+      if (output !== null) return output;
+    }
+    return undefined;
+  }
+
+  /**
+   * The translation of `english`, a text of a tooltip (Radix's, in its
+   * portal: the visible text and its copy for screen readers), when the
+   * tooltip repeats the `aria-label` of its trigger and that hint holds the
+   * name of its place (`nameHint`): the trigger's translation, or `null`
+   * (English) where the hint stays English. `undefined` for any other text.
+   * The trigger is the element whose `aria-describedby` names the
+   * tooltip's id, which Radix sets while the tooltip is open.
+   */
+  private tooltipHint(node: Text, english: string): string | null | undefined {
+    if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
+    const content = node.parentElement?.closest(TOOLTIP_CONTENT);
+    const id = content?.querySelector(TOOLTIP)?.id;
+    if (id == null || id.length === 0) return undefined;
+    const trigger = (this.root.ownerDocument ?? document).querySelector(
+      `[aria-describedby~="${id.replace(/["\\]/g, "\\$&")}"]`,
+    );
+    if (trigger === null || content!.contains(trigger)) return undefined;
+    const hint = this.englishAttribute(trigger, "aria-label");
+    if (hint === null || hint !== english) return undefined;
+    return this.nameHint(trigger, "aria-label", hint);
+  }
+
+  /**
+   * The translation of `english`, the title of the sheet a project's group
+   * in the sidebar opens on a touch screen ("<project> actions", the
+   * sheet's `aria-labelledby`), as the group's menu button reads
+   * (`groupSheetName`); `null` (English) when no entry gives it.
+   * `undefined` for any other text.
+   */
+  private sheetTitleHint(node: Text, english: string): string | null | undefined {
+    if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
+    const title = node.parentElement;
+    const sheet = title?.closest(GROUP_SHEET);
+    if (title == null || sheet == null || title.id.length === 0 || sheet.getAttribute("aria-labelledby") !== title.id) {
+      return undefined;
+    }
+    const name = this.groupSheetName(sheet);
+    return name === null ? undefined : this.nameHints.translate("group", english, name);
+  }
+
+  /**
+   * The name of the project whose group in the sidebar opened `sheet`, the
+   * drawer of its actions on a touch screen (bb 0.52's thread list): the
+   * sheet's one menu item to the project's settings names the project, and
+   * the name is the one the group's header shows, exactly as bb wrote it.
+   * `null` for another sheet, for Personal (bb's), and while the sidebar
+   * does not show the group.
+   */
+  private groupSheetName(sheet: Element): string | null {
+    const links = sheet.querySelectorAll(SHEET_PROJECT_LINK);
+    if (links.length !== 1) return null;
+    const href = links[0]!.getAttribute("href") ?? "";
+    const id = /\/settings\/projects\/([^/?#]+)\/?$/.exec(href)?.[1];
+    if (id === undefined || id === PERSONAL_PROJECT) return null;
+    const label = [...(this.root.ownerDocument ?? document).querySelectorAll(PROJECT_GROUP_NAME)].find(
+      (found) => found.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id") === id,
+    );
+    const group = label === undefined ? null : personNamedGroup(label);
+    return group === null || this.namedByBb(group.label) ? null : group.name;
+  }
+
+  /**
+   * The hint `attribute` of `element` as bb wrote it: the English under a
+   * translation of ours, or the value itself.
+   */
+  private englishAttribute(element: Element, attribute: string): string | null {
+    const value = element.getAttribute(attribute);
+    if (value === null) return null;
+    const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
+    return ours ? (this.originalAttributes.get(element)?.get(attribute) ?? value) : value;
+  }
+
+  /**
+   * The place with a name that `element` (with its hint `attribute`) is in,
+   * and the names the place shows, exactly as bb wrote them; `null`
+   * elsewhere, and where the name is bb's own ("Unknown machine", the
+   * Personal project, bb's "Threads").
+   *
+   * - `group`: the header of a sidebar group a person named
+   *   (`personNamedGroup`), and the menu of the sheet a project's group
+   *   opens on a touch screen (`groupSheetName`).
+   * - `machine`: a machine's row in Settings → Machines (`[data-machine-row]`):
+   *   its link "Open <name>" and its menu "<name> actions".
+   * - `project`: a project's row in Settings → Projects (`[data-project-row]`):
+   *   its link "Open <name> settings" and its menu "<name> actions".
+   * - `machine`, `project`: the menu in the header of a machine's or a
+   *   project's settings page (`settingsPageName`).
+   * - `folder`: a folder's row on a project's settings page (`folderRowPath`).
+   * - `plugin`: the header of a plugin's page (`pluginPageName`); `shown`
+   *   gives the plugin's name as the page shows it.
+   */
+  private namePlace(
+    element: Element,
+    attribute: string,
+  ): { readonly place: NamePlace; readonly names: readonly string[]; readonly shown?: (name: string) => string } | null {
     const group = personNamedGroup(element);
-    if (group === null || this.namedByBb(group.label)) return undefined;
-    return this.sidebarHints.translate("group", english, group.name) ?? undefined;
+    if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
+    const sheet = element.parentElement?.matches(GROUP_SHEET) === true ? this.groupSheetName(element.parentElement) : null;
+    if (sheet !== null) return { place: "group", names: [sheet] };
+    if (element.closest(MACHINE_ROW) !== null) {
+      const machine = machineRowName(element, attribute);
+      return machine === null || this.namedByBb(machine.label) ? null : { place: "machine", names: [machine.name] };
+    }
+    const project = this.projectRowName(element);
+    if (project !== null) return { place: "project", names: [project] };
+    const page = this.settingsPageName(element);
+    if (page !== null) return { place: page.place, names: [page.name] };
+    const folder = this.folderRowPath(element);
+    if (folder !== null) return { place: "folder", names: [folder] };
+    const plugin = this.pluginPageName(element);
+    if (plugin !== null) {
+      return { place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) };
+    }
+    return null;
+  }
+
+  /**
+   * The name of the project whose row in Settings → Projects holds
+   * `element` (`[data-project-row]`: the link "Open <name> settings", the
+   * menu "<name> actions"), as bb wrote it: the first text of the row's
+   * link; `null` outside such a row and in the row of Personal, bb's own
+   * project, whose hints are bb's labels.
+   */
+  private projectRowName(element: Element): string | null {
+    const row = element.closest(PROJECT_ROW);
+    const label = row?.querySelector(PROJECT_ROW_NAME);
+    if (label?.closest("a")?.getAttribute("href")?.endsWith(`/${PERSONAL_PROJECT}`) === true) return null;
+    if (label == null) return null;
+    const name = this.englishTextOf(label, true);
+    return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The machine or the project whose settings page shows `element` among
+   * the actions of its header (`[data-testid="page-header-actions"]`, "<name>
+   * actions"), and its name as the last crumb shows it (Settings › Machines
+   * › <name>, Settings › Projects › <name>), exactly as bb wrote it; `null`
+   * anywhere else.
+   */
+  private settingsPageName(element: Element): { readonly place: "machine" | "project"; readonly name: string } | null {
+    const header = element.closest(PAGE_HEADER_ACTIONS)?.closest(PAGE_HEADER);
+    if (header == null) return null;
+    for (const [place, crumb] of PAGE_CRUMBS) {
+      const label = header.querySelector(crumb);
+      if (label === null) continue;
+      const name = this.englishTextOf(label, true);
+      return name.trim().length === 0 ? null : { place, name };
+    }
+    return null;
+  }
+
+  /**
+   * The folder whose row on a project's settings page (Settings › Projects ›
+   * <project>, a machine's checkout and its extra folders) holds `element`
+   * among its controls ("<path> actions"), as the row's description shows
+   * its path, exactly as bb wrote it; `null` anywhere else.
+   */
+  private folderRowPath(element: Element): string | null {
+    const path = element.ownerDocument.defaultView?.location.pathname ?? "";
+    if (!PROJECT_SETTINGS_PATH.test(path) || element.closest(SETTINGS_CONTROL) === null) return null;
+    const row = element.closest(LIST_ITEM);
+    if (row === null) return null;
+    const own = [...row.querySelectorAll(FOLDER_PATH)].filter((found) => found.closest(LIST_ITEM) === row);
+    if (own.length !== 1) return null;
+    const name = this.englishTextOf(own[0]!, true);
+    return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The header of a plugin's page (ToolsView of bb 0.52, on `…/plugins/<id>`)
+   * that holds `element` among its controls ("<plugin> actions"), its
+   * heading, and the names bb writes into those hints: the heading's
+   * text, and with a tag beside it ("Experimental") the name with the tag
+   * ("Account Pooler [Experimental]"), as bb wrote them. `null` anywhere
+   * else: a header needs the one `h1` in its first part and the control in
+   * its last.
+   */
+  private pluginPageName(element: Element): { readonly heading: Element; readonly names: readonly string[] } | null {
+    const path = element.ownerDocument.defaultView?.location.pathname;
+    if (path === undefined || pluginIdOfPath(path) === null) return null;
+    const controls = element.parentElement;
+    const header = controls?.parentElement;
+    if (controls == null || header == null || header.lastElementChild !== controls || header.firstElementChild === controls) {
+      return null;
+    }
+    const headings = header.querySelectorAll("h1");
+    const heading = headings[0];
+    if (headings.length !== 1 || heading === undefined || !header.firstElementChild!.contains(heading)) return null;
+    const name = this.englishTextOf(heading, true);
+    if (name.trim().length === 0) return null;
+    const tag = heading.nextElementSibling === null ? "" : this.englishTextOf(heading.nextElementSibling, true).trim();
+    return { heading, names: tag.length > 0 ? [name, `${name} [${tag}]`] : [name] };
+  }
+
+  /**
+   * `name`, a plugin's name as bb wrote it into a hint of the plugin's page,
+   * as the page shows it in `heading`: a third-party plugin's name stays as
+   * its author wrote it (`showsPlugin`, the rule of its heading), a
+   * built-in plugin's is the dictionary's ("Automations" → «Автоматизации»,
+   * the glossary's plugin names; its tag too: "Account Pooler
+   * [Experimental]"), and a name no entry knows stays as written.
+   */
+  private shownPluginName(name: string, heading: Element): string {
+    const resolution = resolveValue(this.dictionary, name);
+    if (resolution.output === null) return name;
+    const text = heading.firstChild ?? heading;
+    const kept =
+      this.pluginNames?.userEntry(resolution.entry) === false && this.showsPlugin(resolution.key, text, heading);
+    return kept ? name : resolution.output;
   }
 
   /**
@@ -1031,8 +1293,13 @@ export class Translator {
       if (match !== null) {
         // The words of a sentence lie together. When the smaller element
         // already held every translated piece, the row's value would come
-        // from outside it (a button next to a paragraph): no row.
-        if (smaller !== null && this.translatedMembers(found, match).every((member) => smaller!.contains(member))) {
+        // from outside it (a button next to a paragraph): no row, except
+        // the one trailing slot of an entry made for it (`trailingSibling`).
+        if (
+          smaller !== null &&
+          this.translatedMembers(found, match).every((member) => smaller!.contains(member)) &&
+          !trailingSiblingRow(found, match, smaller)
+        ) {
           return false;
         }
         return this.applyRow(found, match);
@@ -2144,6 +2411,34 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
   const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
   const name = label?.getAttribute("title") || label?.textContent || "";
   return label === undefined || name.trim().length === 0 ? null : { name, label };
+}
+
+/**
+ * Whether `match`, found in `found.container`, is a row of an entry with
+ * `trailingSibling` laid the one way such an entry may be: every piece but
+ * the last in `smaller` (the child of the container the search came from),
+ * the last, a fixed one, the only piece of the element right after
+ * `smaller`, with nothing but whitespace between the two ("Sent to" in its
+ * span, then the recipient's link), and a piece kept as written anyway
+ * (`RowPiece.locked`: the recipient is a mention, a name), so the row never
+ * takes a label that has a translation of its own. Any other row that
+ * would take a value from outside `smaller` stays refused.
+ */
+function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element): boolean {
+  if (match.entry.trailingSibling !== true || smaller.parentElement !== found.container) return false;
+  const count = match.texts.length;
+  const members = found.nodes.slice(match.start, match.start + count);
+  if (count < 2 || members.length !== count || match.texts[count - 1] !== null) return false;
+  if (found.pieces[match.start + count - 1]?.locked !== true) return false;
+  if (!members.slice(0, -1).every((member) => smaller.contains(member))) return false;
+  let next: ChildNode | null = smaller.nextSibling;
+  while (next !== null && next.nodeType !== Node.ELEMENT_NODE) {
+    if (next.nodeType === Node.TEXT_NODE && (next as Text).data.trim().length > 0) return false;
+    next = next.nextSibling;
+  }
+  if (next === null) return false;
+  const last = members[count - 1]!;
+  return next.contains(last) && found.nodes.every((node) => node === last || !next.contains(node));
 }
 
 /**

@@ -6,9 +6,9 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
-import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -4496,11 +4496,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Daily limit · {name}", text: "일일 한도 · {name}" },
 ];
 
-export const sidebarHints: readonly SidebarHintEntry[] = [
-  { en: "Open {name}", text: "“{name}” 스레드 열기", sidebarRow: "thread" },
-  { en: "Open {name} (unsubmitted draft)", text: "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", sidebarRow: "thread" },
-  { en: "New thread in {name}", text: "“{name}” 섹션에 새 스레드", sidebarRow: "group" },
-  { en: "{name} actions", text: "“{name}” 섹션 작업", sidebarRow: "group" },
+export const nameHints: readonly NameHintEntry[] = [
+  { en: "Open {name}", text: "“{name}” 스레드 열기", place: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", place: "thread" },
+  { en: "New thread in {name}", text: "“{name}” 섹션에 새 스레드", place: "group" },
+  { en: "{name} actions", text: "“{name}” 섹션 작업", place: "group" },
+  { en: "Open {name}", text: "“{name}” 머신 열기", place: "machine" },
+  { en: "{name} actions", text: "“{name}” 머신 작업", place: "machine" },
+  { en: "Open {name} settings", text: "“{name}” 프로젝트 설정 열기", place: "project" },
+  { en: "{name} actions", text: "“{name}” 프로젝트 작업", place: "project" },
+  { en: "{name} actions", text: "“{name}” 폴더 작업", place: "folder" },
+  { en: "{name} actions", text: "“{name}” 플러그인 작업", place: "plugin" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4592,4 +4598,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n}개 __BB_NODE_B__수정 필요", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
   { en: "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B____BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F____BB_NODE_G__is not affected.", text: "__BB_NODE_A__이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 __BB_FIXED_B__ __BB_NODE_C__머신에 남아 있던 것이며, 서버 이전 대상은 __BB_FIXED_D__ __BB_NODE_E__입니다. __BB_FIXED_F__ __BB_NODE_G__머신의 서버는 영향을 받지 않습니다.", note: "Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
+  { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__받는 사람: __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
 ];

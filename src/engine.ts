@@ -1,7 +1,7 @@
 /**
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
- * compiled templates, the sidebar hints, the context entries, the row
+ * compiled templates, the name hints, the context entries, the row
  * entries and the window title entries. Shared by the frontend (runtime.ts) and the server's
  * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
@@ -14,16 +14,16 @@ import {
   DICTIONARIES,
   PATTERNS,
   ROWS,
-  SIDEBAR_HINTS,
+  NAME_HINTS,
   TITLES,
   type DictionaryLocale,
 } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
+import { compileNameHints, type NameHintRules } from "./name-hints.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
 import { pluginIdOfPath, type PluginNameRules } from "./plugin-names.js";
 import { compileRows, type RowRules } from "./rows.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
-import { compileSidebarHints, type SidebarHintRules } from "./sidebar-hints.js";
 import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleLabels, type TitleRules } from "./titles.js";
 import { normalizeKey } from "./translate.js";
 import { withOverrides } from "./user-dictionary.js";
@@ -95,22 +95,22 @@ export function approvalLabelsFor(locale: DictionaryLocale): ApprovalLabels {
   return labels;
 }
 
-const compiledSidebarHints = new Map<DictionaryLocale, SidebarHintRules | null>();
+const compiledNameHints = new Map<DictionaryLocale, NameHintRules | null>();
 
 /**
- * A language's sidebar hints (the entries of dict/<lang>/patterns.json with
- * `sidebarRow`), compiled on first use: templates that hold only in one row
- * of the sidebar, around the row's own name (sidebar-hints.ts). `null` when
- * the language has none. The user's entries do not change them: the row
- * link's label holds a thread's title, and in a group's header the guard of
- * the translator gives an exact entry no say over a label with the group's
- * name (translator.ts `translateAttributes`).
+ * A language's name hints (the entries of dict/<lang>/patterns.json with
+ * `place`), compiled on first use: templates that hold only in one place of
+ * bb, around the name the place shows (name-hints.ts). `null` when the
+ * language has none. The user's entries do not change them: the row link's
+ * label holds a thread's title, and in a place with a name the guard of the
+ * translator gives an exact entry no say over a label with that name
+ * (translator.ts `translateAttributes`).
  */
-export function sidebarHintsFor(locale: DictionaryLocale): SidebarHintRules | null {
-  if (!compiledSidebarHints.has(locale)) {
-    compiledSidebarHints.set(locale, compileSidebarHints(SIDEBAR_HINTS[locale]));
+export function nameHintsFor(locale: DictionaryLocale): NameHintRules | null {
+  if (!compiledNameHints.has(locale)) {
+    compiledNameHints.set(locale, compileNameHints(NAME_HINTS[locale]));
   }
-  return compiledSidebarHints.get(locale) ?? null;
+  return compiledNameHints.get(locale) ?? null;
 }
 
 /**

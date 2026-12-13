@@ -1,25 +1,27 @@
 // @vitest-environment jsdom
 /**
- * Hints of a sidebar row that hold the row's name (#145, #146): the link
- * over a thread's row ("Open <title>", "Open <title> (unsubmitted draft)")
- * and the menu and new-thread button of a project's or a machine's group
- * ("<name> actions", "New thread in <name>"). Every language of the
- * registry translates them around the name the row shows, keeps that name
- * byte for byte, and nothing else gets these entries: not another label of
- * the same shape, not a title or a name that reads like a key.
+ * Name hints (#145, #146, #187): hints that hold the name their place shows.
+ * Here the entries themselves and the sidebar's places: the link over a
+ * thread's row ("Open <title>", "Open <title> (unsubmitted draft)") and the
+ * menu and new-thread button of a project's or a machine's group ("<name>
+ * actions", "New thread in <name>"). Every language of the registry
+ * translates them around the name the row shows, keeps that name byte for
+ * byte, and nothing else gets these entries: not another label of the same
+ * shape, not a title or a name that reads like a key. The places outside
+ * the sidebar are in name-places.test.ts.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
-import { SIDEBAR_HINTS } from "./dictionaries/index.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, nameHintsFor } from "./engine.js";
+import { NAME_HINTS } from "./dictionaries/index.js";
 import {
-  checkSidebarHintEntry,
-  compileSidebarHints,
-  MAX_SIDEBAR_HINT_LENGTH,
-  SIDEBAR_ROWS,
-  type SidebarHintEntry,
-  type SidebarHintRules,
-} from "./sidebar-hints.js";
+  checkNameHintEntry,
+  compileNameHints,
+  MAX_NAME_HINT_LENGTH,
+  NAME_PLACES,
+  type NameHintEntry,
+  type NameHintRules,
+} from "./name-hints.js";
 import { MAX_STRING_LENGTH, translateValue, UNCOLLECTED_SELECTOR } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -33,62 +35,72 @@ afterEach(() => {
 const escape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Every sidebar hint each language translates: the shapes bb 0.52 writes. */
-const SHAPES: readonly (readonly [string, SidebarHintEntry["sidebarRow"]])[] = [
+/** Every name hint each language translates: the shapes bb 0.52 writes, by place. */
+const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["Open {name}", "thread"],
   ["Open {name} (unsubmitted draft)", "thread"],
   ["New thread in {name}", "group"],
   ["{name} actions", "group"],
+  ["Open {name}", "machine"],
+  ["{name} actions", "machine"],
+  ["Open {name} settings", "project"],
+  ["{name} actions", "project"],
+  ["{name} actions", "folder"],
+  ["{name} actions", "plugin"],
 ];
 
-const RU: readonly SidebarHintEntry[] = [
-  { en: "Open {name}", text: "Открыть тред «{name}»", sidebarRow: "thread" },
-  { en: "Open {name} (unsubmitted draft)", text: "Открыть тред «{name}» (черновик)", sidebarRow: "thread" },
-  { en: "{name} actions", text: "Действия с разделом «{name}»", sidebarRow: "group" },
+const RU: readonly NameHintEntry[] = [
+  { en: "Open {name}", text: "Открыть тред «{name}»", place: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Открыть тред «{name}» (черновик)", place: "thread" },
+  { en: "{name} actions", text: "Действия с разделом «{name}»", place: "group" },
 ];
 
-describe("sidebar hint entries", () => {
-  const check = (entry: { en: string; text: string; sidebarRow: unknown }) => () =>
-    checkSidebarHintEntry(entry, "patterns.json[0]");
+describe("name hint entries", () => {
+  const check = (entry: { en: string; text: string; place: unknown }) => () =>
+    checkNameHintEntry(entry, "patterns.json[0]");
 
   it("accepts a hint with one {name}, kept once in the translation", () => {
-    expect(check({ en: "Open {name}", text: "Открыть «{name}»", sidebarRow: "thread" })()).toEqual({
+    expect(check({ en: "Open {name}", text: "Открыть «{name}»", place: "thread" })()).toEqual({
       en: "Open {name}",
       text: "Открыть «{name}»",
-      sidebarRow: "thread",
+      place: "thread",
     });
   });
 
   it.each([
-    ["an unknown row", { en: "Open {name}", text: "«{name}»", sidebarRow: "section" }, /sidebarRow must be one of/],
-    ["a row that is no string", { en: "Open {name}", text: "«{name}»", sidebarRow: true }, /sidebarRow must be one of/],
-    ["a number", { en: "Open {n}", text: "{n}", sidebarRow: "thread" }, /exactly one placeholder/],
-    ["two names", { en: "{name} in {name2}", text: "{name} {name2}", sidebarRow: "group" }, /exactly one placeholder/],
-    ["no English words", { en: "{name} …", text: "{name}", sidebarRow: "group" }, /English words/],
-    ["two spellings", { en: "Open {name}|Opens {name}", text: "«{name}»", sidebarRow: "thread" }, /one English spelling/],
-    ["no translation", { en: "Open {name}", text: "", sidebarRow: "thread" }, /no translation/],
-    ["plural forms", { en: "Open {name}", text: "«{name}»|«{name}»", sidebarRow: "thread" }, /no plural forms/],
-    ["a translation without the name", { en: "Open {name}", text: "Открыть", sidebarRow: "thread" }, /exactly once/],
-    ["a translation with the name twice", { en: "Open {name}", text: "{name}: {name}", sidebarRow: "thread" }, /exactly once/],
+    ["an unknown place", { en: "Open {name}", text: "«{name}»", place: "section" }, /place must be one of/],
+    ["a place that is no string", { en: "Open {name}", text: "«{name}»", place: true }, /place must be one of/],
+    ["a number", { en: "Open {n}", text: "{n}", place: "thread" }, /exactly one placeholder/],
+    ["two names", { en: "{name} in {name2}", text: "{name} {name2}", place: "group" }, /exactly one placeholder/],
+    ["no English words", { en: "{name} …", text: "{name}", place: "group" }, /English words/],
+    ["two spellings", { en: "Open {name}|Opens {name}", text: "«{name}»", place: "thread" }, /one English spelling/],
+    ["no translation", { en: "Open {name}", text: "", place: "thread" }, /no translation/],
+    ["plural forms", { en: "Open {name}", text: "«{name}»|«{name}»", place: "thread" }, /no plural forms/],
+    ["a translation without the name", { en: "Open {name}", text: "Открыть", place: "thread" }, /exactly once/],
+    ["a translation with the name twice", { en: "Open {name}", text: "{name}: {name}", place: "thread" }, /exactly once/],
   ])("rejects %s", (_case, entry, message) => {
     expect(check(entry)).toThrow(message);
   });
 
-  it("rejects the same row and English twice", () => {
-    expect(() => compileSidebarHints([...RU, RU[0]!])).toThrow(/listed twice/);
+  it("rejects the same place and English twice, and takes the same English for two places", () => {
+    expect(() => compileNameHints([...RU, RU[0]!])).toThrow(/listed twice/);
+    const both = compileNameHints([...RU, { en: "{name} actions", text: "Действия с машиной «{name}»", place: "machine" }])!;
+    expect(both.translate("group", "Acme actions", "Acme")).toBe("Действия с разделом «Acme»");
+    expect(both.translate("machine", "Acme actions", "Acme")).toBe("Действия с машиной «Acme»");
+    expect(both.translate("folder", "Acme actions", "Acme")).toBeNull();
   });
 
   it("has nothing to compile without entries", () => {
-    expect(compileSidebarHints([])).toBeNull();
+    expect(compileNameHints([])).toBeNull();
   });
 
   it("caps a hint like every template", () => {
-    expect(MAX_SIDEBAR_HINT_LENGTH).toBe(MAX_STRING_LENGTH);
+    expect(MAX_NAME_HINT_LENGTH).toBe(MAX_STRING_LENGTH);
   });
 });
 
-describe("a sidebar hint with the row's name", () => {
-  const rules = compileSidebarHints(RU)!;
+describe("a name hint with its place's name", () => {
+  const rules = compileNameHints(RU)!;
 
   it.each([
     ["Open Fix the login bug", "Fix the login bug", "Открыть тред «Fix the login bug»"],
@@ -150,21 +162,21 @@ describe("a sidebar hint with the row's name", () => {
   });
 });
 
-describe.each(REGISTRY)("sidebar hint entries of %s", (locale) => {
-  const rules = sidebarHintsFor(locale);
+describe.each(REGISTRY)("name hint entries of %s", (locale) => {
+  const rules = nameHintsFor(locale);
   const templates = patternsFor(locale);
 
   it("has every shape bb writes, each valid", () => {
     expect(rules).not.toBeNull();
-    for (const [en, sidebarRow] of SHAPES) {
-      const entry = SIDEBAR_HINTS[locale].find((found) => found.en === en && found.sidebarRow === sidebarRow);
-      expect(entry, en).toBeDefined();
-      expect(checkSidebarHintEntry(entry!, `${locale}: ${en}`)).toEqual(entry);
+    for (const [en, place] of SHAPES) {
+      const entry = NAME_HINTS[locale].find((found) => found.en === en && found.place === place);
+      expect(entry, `${en} (${place})`).toBeDefined();
+      expect(checkNameHintEntry(entry!, `${locale}: ${en}`)).toEqual(entry);
     }
-    for (const entry of SIDEBAR_HINTS[locale]) expect(SIDEBAR_ROWS).toContain(entry.sidebarRow);
+    for (const entry of NAME_HINTS[locale]) expect(NAME_PLACES).toContain(entry.place);
   });
 
-  it.each(["Open Acme", "Open Acme (unsubmitted draft)", "New thread in Acme", "Acme actions"])(
+  it.each(["Open Acme", "Open Acme (unsubmitted draft)", "New thread in Acme", "Acme actions", "Open Acme settings"])(
     "never matches %j as an ordinary template",
     (label) => {
       expect(templates.match(label)).toBeNull();
@@ -205,10 +217,10 @@ function groupHeader(kind: "project" | "machine" | "section", name: string, id: 
   return header;
 }
 
-describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
+describe.each(REGISTRY)("sidebar name hints on the page in %s", (locale) => {
   const dictionary = dictionaryFor(locale);
   const templates = patternsFor(locale);
-  const hints = sidebarHintsFor(locale)!;
+  const hints = nameHintsFor(locale)!;
   const exact = (english: string) => translateValue(dictionary, english, null);
   const hint = (id: string) => document.getElementById(id)!.getAttribute("aria-label");
 
@@ -217,7 +229,7 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
     translator = new Translator({
       dictionary,
       templates,
-      sidebarHints: hints,
+      nameHints: hints,
       context: contextFor(locale),
       rows: rowsFor(locale),
       root: document.body,
@@ -340,7 +352,7 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
 
   it("collects nothing from the row link", () => {
     const instance = start(threadRow("Fix the login bug") + threadRow("Plan the release", false, "t2"), {
-      sidebarHints: null,
+      nameHints: null,
       collectMissing: true,
     });
     expect(document.getElementById("t1-link")!.matches(UNCOLLECTED_SELECTOR)).toBe(true);
@@ -415,7 +427,7 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
         `<button type="button" id="plain-new" aria-label="New thread in Acme"></button>` +
         `<button type="button" id="plain-open" aria-label="Open Acme"></button>` +
         `<button type="button" id="row-actions" aria-label="Row actions"></button></main>` +
-        // A machine's row in Settings → Machines: "<name> actions" there too.
+        // A machine's row in Settings → Machines that shows no name.
         `<div data-machine-row=""><a id="settings-open" href="/settings/machines/host_1" aria-label="Open Acme"></a>` +
         `<button type="button" id="settings-menu" aria-label="Acme actions"></button></div>` +
         // A thread titled "Acme" with a button that reads like a group's menu.
@@ -429,21 +441,21 @@ describe.each(REGISTRY)("sidebar hints on the page in %s", (locale) => {
     expect(hint("row-actions")).toBe(exact("Row actions") ?? "Row actions");
   });
 
-  it("leaves the group's hints English without its sidebar hints", () => {
-    start(groupHeader("project", "Acme Clients", "g"), { sidebarHints: null });
+  it("leaves the group's hints English without name hints", () => {
+    start(groupHeader("project", "Acme Clients", "g"), { nameHints: null });
     expect(hint("g-new")).toBe("New thread in Acme Clients");
     expect(hint("g-menu")).toBe("Acme Clients actions");
   });
 });
 
-describe("a language without sidebar hints", () => {
+describe("a language without name hints", () => {
   it("leaves the row link and the group's hints English", () => {
     document.body.innerHTML = threadRow("Fix") + groupHeader("project", "Acme", "g");
-    const rules: SidebarHintRules | null = compileSidebarHints([]);
+    const rules: NameHintRules | null = compileNameHints([]);
     translator = new Translator({
       dictionary: dictionaryFor("ru"),
       templates: patternsFor("ru"),
-      sidebarHints: rules,
+      nameHints: rules,
       root: document.body,
       editorPlaceholders: [],
     });

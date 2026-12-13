@@ -6,9 +6,9 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
-import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -6162,11 +6162,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Daily limit · {name}", text: "每日限额 · {name}" },
 ];
 
-export const sidebarHints: readonly SidebarHintEntry[] = [
-  { en: "Open {name}", text: "打开对话“{name}”", sidebarRow: "thread" },
-  { en: "Open {name} (unsubmitted draft)", text: "打开对话“{name}”（有未提交的草稿）", sidebarRow: "thread" },
-  { en: "New thread in {name}", text: "在“{name}”分区中新建对话", sidebarRow: "group" },
-  { en: "{name} actions", text: "“{name}”分区操作", sidebarRow: "group" },
+export const nameHints: readonly NameHintEntry[] = [
+  { en: "Open {name}", text: "打开对话“{name}”", place: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "打开对话“{name}”（有未提交的草稿）", place: "thread" },
+  { en: "New thread in {name}", text: "在“{name}”分区中新建对话", place: "group" },
+  { en: "{name} actions", text: "“{name}”分区操作", place: "group" },
+  { en: "Open {name}", text: "打开机器“{name}”", place: "machine" },
+  { en: "{name} actions", text: "机器“{name}”的操作", place: "machine" },
+  { en: "Open {name} settings", text: "打开项目“{name}”的设置", place: "project" },
+  { en: "{name} actions", text: "项目“{name}”的操作", place: "project" },
+  { en: "{name} actions", text: "文件夹“{name}”的操作", place: "folder" },
+  { en: "{name} actions", text: "插件“{name}”的操作", place: "plugin" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -6256,4 +6262,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} 项待修复__BB_NODE_B__", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
   { en: "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B____BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F____BB_NODE_G__is not affected.", text: "__BB_NODE_A__这会永久删除数据库、设置和插件数据。这些数据是 __BB_FIXED_B__ __BB_NODE_C__在服务器迁移到 __BB_FIXED_D__ __BB_NODE_E__时保留下来的。位于 __BB_FIXED_F__ __BB_NODE_G__上的服务器不受影响。", note: "Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
+  { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__已发送到 __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
 ];
