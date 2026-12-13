@@ -187,6 +187,11 @@ export function usagePanelFor(
     left: textsOf(USAGE_LEFT_TEXTS),
   };
   const user = overrides ?? {};
+  // A part the user dictionary has is theirs, before any entry of ours
+  // for it, a template's too: as on Settings → Usage, where the part is a
+  // label of its own.
+  const userPart = (english: string): string | undefined =>
+    Object.prototype.hasOwnProperty.call(user, normalizeKey(english)) ? usagePart(english, resolveValue(user, english)) ?? english : undefined;
   const windowNames = pick(dictionary, USAGE_WINDOW_NAMES);
   const windowTemplates = templatesOf(locale, USAGE_WINDOW_TEMPLATES);
   const used = templatesOf(locale, [USAGE_USED_TEMPLATE]);
@@ -195,9 +200,9 @@ export function usagePanelFor(
   const none: Readonly<Record<string, string>> = {};
   return compileUsagePanel(entries, {
     text: (slot, english) => texts[slot](english),
-    window: (name) => usagePart(name, resolveValue(windowNames, name, windowTemplates)),
-    used: (usage) => usagePart(usage, resolveValue(none, usage, used)),
-    reset: (reset) => usagePart(reset, resolveValue(resetNames, reset, resetTemplates)),
+    window: (name) => userPart(name) ?? usagePart(name, resolveValue(windowNames, name, windowTemplates)),
+    used: (usage) => userPart(usage) ?? usagePart(usage, resolveValue(none, usage, used)),
+    reset: (reset) => userPart(reset) ?? usagePart(reset, resolveValue(resetNames, reset, resetTemplates)),
     userEntry: (english) => Object.prototype.hasOwnProperty.call(user, normalizeKey(english)),
   });
 }

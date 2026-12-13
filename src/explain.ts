@@ -22,7 +22,7 @@ import {
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
-import { usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
+import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
 /**
  * Where a translation came from: the user dictionary, the plugin's own
@@ -79,8 +79,9 @@ export interface UsagePanelExplanation {
   readonly translation: string;
   readonly where: UsageText | UsageHint;
   /**
-   * For a hint: the window's name it holds in this reading. The page reads
-   * a hint with the button's other hint, which says where the name ends.
+   * For a hint: the window's name it holds in this reading (the page
+   * reads a hint with the button's other hint, which says where the name
+   * ends). For a short name: the window's name bb shortens to it.
    */
   readonly window?: string;
   /** The file of the place's entries, relative to the repository. */
@@ -338,7 +339,8 @@ function nameHintsOf(
  * its short name, its time left, its tooltip and its aria-label, each as
  * the translator would write it there (usage-panel.ts). Without the page
  * a hint's other hint is unknown: each reading of the hint whose parts are
- * bb's is listed with the window's name it holds.
+ * bb's is listed with the window's name it holds, and a short name with
+ * each window's name bb shortens to it.
  */
 function usagePanelOf(
   locale: DictionaryLocale,
@@ -349,10 +351,12 @@ function usagePanelOf(
   if (rules === null) return [];
   const file = `dict/${locale}/patterns.json`;
   const found: UsagePanelExplanation[] = [];
-  for (const where of ["name", "left"] as const) {
-    const translation = rules.text(where, text);
-    if (translation !== null) found.push({ translation, where, file });
+  for (const window of longUsageNames(text)) {
+    const translation = rules.text("name", text, window);
+    if (translation !== null) found.push({ translation, where: "name", window, file });
   }
+  const left = rules.text("left", text, null);
+  if (left !== null) found.push({ translation: left, where: "left", file });
   // A whole hint the user dictionary has is theirs, a label like any other.
   if (rules.hint("title", text, null) === undefined) return found;
   for (const where of ["title", "aria-label"] as const) {

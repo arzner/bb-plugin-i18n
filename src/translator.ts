@@ -16,7 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
-import type { UsageHint, UsagePanelRules } from "./usage-panel.js";
+import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -1975,9 +1975,15 @@ export class Translator {
   private usageText(node: Text, english: string): string | null {
     const parent = node.parentElement;
     if (this.usagePanel === null || parent === null) return null;
-    if (parent.matches(USAGE_WINDOW_NAME_SELECTOR)) return this.usagePanel.text("name", english);
-    if (parent.matches(USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english);
-    return null;
+    if (parent.matches(USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english, null);
+    if (!parent.matches(USAGE_WINDOW_NAME_SELECTOR)) return null;
+    // A short name is bb's only where bb shortened the window's name its
+    // button's hints hold: a provider's own "1d usage" is a name.
+    const button = parent.closest(USAGE_PANEL_WINDOW_SELECTOR);
+    const title = button === null ? null : this.englishAttribute(button, "title");
+    const ariaLabel = button === null ? null : this.englishAttribute(button, "aria-label");
+    const window = title === null || ariaLabel === null ? null : (splitUsageHints(title, ariaLabel)?.window ?? null);
+    return this.usagePanel.text("name", english, window);
   }
 
   /**

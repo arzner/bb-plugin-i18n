@@ -440,17 +440,26 @@ describe.each(REGISTRY)("bb i18n translate and the sidebar's usage panel of %s",
   const panel = usagePanelFor(locale)!;
   const file = `dict/${locale}/patterns.json`;
 
-  it("names what a window's button shows for a short text, in the span that shows it, and that nothing else translates it", () => {
-    for (const text of ["5h", "1d", "7d · Opus", "7d usage"]) {
-      expect(explain(locale, text).usagePanel?.find(({ where }) => where === "name"), text).toEqual({ translation: panel.text("name", text), where: "name", file });
+  it("names what a window's button shows for a short text, in the span that shows it, with the windows bb shortens to it", () => {
+    for (const [text, windows] of [
+      ["5h", ["Five-hour limit", "5 hours"]],
+      ["1d", ["Daily limit"]],
+      ["7d · Opus", ["Weekly · Opus"]],
+      ["7d usage", ["Weekly usage"]],
+    ] as const) {
+      expect(explain(locale, text).usagePanel?.filter(({ where }) => where === "name"), text).toEqual(
+        windows.map((window) => ({ translation: panel.text("name", text, window), where: "name", window, file })),
+      );
     }
     for (const text of ["5h", "2h 33m", "3d 4h", "2m"]) {
       const result = explain(locale, text);
-      expect(result.usagePanel?.find(({ where }) => where === "left"), text).toEqual({ translation: panel.text("left", text), where: "left", file });
+      expect(result.usagePanel?.find(({ where }) => where === "left"), text).toEqual({ translation: panel.text("left", text, null), where: "left", file });
       expect(result.source, text).toBeNull();
     }
     expect(explain(locale, "2h 33m").usagePanel?.map(({ where }) => where)).toEqual(["left"]);
     expect(explain(locale, "7d · Opus").usagePanel?.map(({ where }) => where)).toEqual(["name"]);
+    // A provider's own window: bb shortens no name to it.
+    expect(explain(locale, "1d usage").usagePanel).toBeUndefined();
   });
 
   it("names a window's hints as its tooltip and its aria-label show them, with the window of each reading", () => {

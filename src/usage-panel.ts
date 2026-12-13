@@ -33,9 +33,10 @@
  *   (`USAGE_NAME_TEXTS`, `USAGE_LEFT_TEXTS`): a template ("{n}h", "{n}d ·
  *   {name}", "{n}h {n2}m") or an exact text ("now"); `{name}` is a model's
  *   name and stays as written. Such an entry holds only in its span of the
- *   button, a short name only where bb shortened one (`SHORT_NAME`), and
- *   never anywhere else: "2m" is two million tokens elsewhere in bb, "5h" a
- *   thread's age, and a provider's own window "2m" is a name.
+ *   button, a short name only where bb shortened the window's name the
+ *   button's hints hold (`isUsageShortName`), and never anywhere else: "2m"
+ *   is two million tokens elsewhere in bb, "5h" a thread's age, and a
+ *   provider's own window "2m" or "1d usage" is a name.
  * - An entry with `{label…}` is how a hint reads in the language: bb's
  *   frame (`USAGE_HINT_FRAMES`), its parts in bb's order, each translated
  *   on its own: `{label} · {label2}` is the `title` (the window, the reset),
@@ -95,17 +96,40 @@ export const USAGE_NAME_TEXTS: readonly string[] = ["{n}h", "{n}d", "{n}h · {na
 /** bb's time left until the reset (`it`), the English of the entries for the last span. */
 export const USAGE_LEFT_TEXTS: readonly string[] = ["now", "{n}m", "{n}h", "{n}h {n2}m", "{n}d", "{n}d {n2}h"];
 
-/**
- * What `st` writes when it shortens a name: "5h", "1d" or "7d", alone, with
- * a model, or "7d" before the rest of a name that starts with "Weekly"
- * ("7d usage", "7d tokens"). Any other name is the provider's, as written.
- */
-const SHORT_NAME = /^(?:5h|1d|7d)(?:$| · | )/;
-
-/** Whether `english`, a text in the span `slot` of a window's button, is one bb shortened there. */
-export function isUsageShortText(slot: UsageText, english: string): boolean {
-  return slot === "left" || SHORT_NAME.test(english);
+/** The short name bb shows for the window `name` (`st`): "5h", "1d", "7d", or the name as it is. */
+export function shortUsageName(name: string): string {
+  return name
+    .replace(/^Five-hour limit(?= · |$)|^5 hours$/u, "5h")
+    .replace(/^Weekly limit$|^Weekly/u, "7d")
+    .replace(/^Daily limit(?= · |$)/u, "1d");
 }
+
+/**
+ * Whether `english`, the text of a window's name span, is bb's short form
+ * of `window`, the window's name its hints hold: bb shortened it there. A
+ * provider's own name ("2m", "1d usage") is shown as it is and is no short
+ * form; without the window's name nothing tells them apart.
+ */
+export function isUsageShortName(english: string, window: string | null): boolean {
+  return window !== null && window !== english && shortUsageName(window) === english;
+}
+
+/**
+ * The window names bb shortens to `english` (`shortUsageName`), for tools
+ * that explain a translation without the page.
+ */
+export function longUsageNames(english: string): string[] {
+  const rest = (short: string) => (english.startsWith(short) ? english.slice(short.length) : null);
+  const candidates: string[] = [];
+  const five = rest("5h");
+  if (five !== null) candidates.push(`Five-hour limit${five}`, `5 hours${five}`);
+  const day = rest("1d");
+  if (day !== null) candidates.push(`Daily limit${day}`);
+  const week = rest("7d");
+  if (week !== null) candidates.push(`Weekly limit${week}`, `Weekly${week}`);
+  return candidates.filter((name) => isUsageShortName(english, name));
+}
+
 
 /** bb's frame of each hint: `{label}` the window, then the parts in bb's order. */
 export const USAGE_HINT_FRAMES: Readonly<Record<UsageHint, string>> = {
@@ -250,13 +274,15 @@ const RESET_SHAPES: readonly RegExp[] = [
 ];
 const USED = /^\d{1,12}% used$/;
 /**
- * An amount of a cost (`K`: USD in the browser's own locale, which need
- * not be the plugin's language: "$1.50", "1,50 $", "US$1.50", "١٫٥٠ US$",
- * "1,50 щ.д."): one line with a digit of any script. The hints' structure
- * already says where the usage is; this only tells a cost, which stays as
- * written, from anything else.
+ * An amount of a cost (`K`: `Intl.NumberFormat` with USD in the browser's
+ * own locale, which need not be the plugin's language: "$1.50", "1,50 $",
+ * "US$1.50", "١٫٥٠ US$", "1,50 щ.д.", "US$一.五〇" with Chinese decimal
+ * digits): one line of at most 40 characters with a digit of any script,
+ * and none of the separators bb puts around a hint's parts (": ", ". ",
+ * " · "), which no currency format holds: a model's words before the
+ * amount ("preview: $1.50") make no cost.
  */
-const AMOUNT = /^(?=[^\n]*\p{N})[^\n]+$/u;
+const AMOUNT = /^(?=[^\n]*[\p{N}〇一二三四五六七八九])(?![^\n]*(?:: |\. | · ))[^\n]{1,40}$/u;
 
 /** Whether `name`, a window's name as bb wrote it, is one of bb's names (see `USAGE_WINDOW_NAMES`, `USAGE_WINDOW_TEMPLATES`). */
 export function isUsageWindowName(name: string): boolean {
@@ -297,14 +323,25 @@ export interface UsageHintParts {
  * nothing in a window's or a model's name can make it read another way.
  */
 export function parseUsageHints(title: string, ariaLabel: string): UsageHintParts | null {
+  const found = splitUsageHints(title, ariaLabel);
+  return found !== null && isUsageWindowName(found.window) && isUsageAmount(found.usage) && isUsageReset(found.reset)
+    ? found
+    : null;
+}
+
+/**
+ * The parts of a window's hints by their structure alone (see
+ * `parseUsageHints`), whatever they hold: the window's name as bb wrote
+ * it, also a provider's own; `null` when the two are no pair.
+ */
+export function splitUsageHints(title: string, ariaLabel: string): (UsageHintParts & { readonly usage: string }) | null {
   for (let index = title.indexOf(" · "); index !== -1; index = title.indexOf(" · ", index + 1)) {
     const window = title.slice(0, index);
     const reset = title.slice(index + 3);
     const head = `${window}: `;
     const tail = `. ${reset}`;
     if (ariaLabel.length <= head.length + tail.length || !ariaLabel.startsWith(head) || !ariaLabel.endsWith(tail)) continue;
-    const usage = ariaLabel.slice(head.length, ariaLabel.length - tail.length);
-    return isUsageWindowName(window) && isUsageAmount(usage) && isUsageReset(reset) ? { window, usage, reset } : null;
+    return { window, usage: ariaLabel.slice(head.length, ariaLabel.length - tail.length), reset };
   }
   return null;
 }
@@ -367,10 +404,12 @@ export interface UsagePanelRules {
   readonly size: number;
   /**
    * The translation of a text a window's button shows in its span `slot`,
-   * or `null`: no entry of the place gives it, a short name bb did not
-   * shorten, or a text the user dictionary has (a label like any other).
+   * or `null`: no entry of the place gives it, a short name that is not
+   * bb's short form of `window` (the window's name the button's hints hold,
+   * `null` without them), or a text the user dictionary has (a label like
+   * any other).
    */
-  text(slot: UsageText, english: string): string | null;
+  text(slot: UsageText, english: string, window: string | null): string | null;
   /**
    * The translation of `english`, the hint `kind` of a window's button as
    * bb wrote it, read with `other`, the button's other hint as bb wrote it
@@ -400,8 +439,8 @@ export function compileUsagePanel(entries: readonly UsageWindowEntry[], parts: U
   return {
     size: entries.length,
     entries: () => entries,
-    text: (slot, english) =>
-      isUsageShortText(slot, english) && !parts.userEntry(english) ? parts.text(slot, english) : null,
+    text: (slot, english, window) =>
+      (slot === "left" || isUsageShortName(english, window)) && !parts.userEntry(english) ? parts.text(slot, english) : null,
     hint(kind, english, other) {
       if (parts.userEntry(english)) return undefined;
       if (other === null) return null;

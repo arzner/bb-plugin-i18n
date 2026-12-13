@@ -12,9 +12,12 @@ import {
   compileUsagePanel,
   isUsageCost,
   isUsageReset,
-  isUsageShortText,
+  isUsageShortName,
   isUsageWindowName,
+  longUsageNames,
   parseUsageHints,
+  shortUsageName,
+  splitUsageHints,
   USAGE_HINT_FRAMES,
   usageHintReadings,
   type UsageParts,
@@ -39,6 +42,8 @@ describe("a usage window's hints read together into bb's parts", () => {
       ["Daily usage", "١٫٥٠ US$ / ٥٫٠٠ US$", "Resets in 2 hr"],
       ["Daily usage", "1,50 щ.д. / 5,00 щ.д.", "Resets in 2 hr"],
       ["Daily usage", "R$ 1,50 / R$ 5,00", "Resets in 2 hr"],
+      // Chinese decimal digits (zh-TW-u-nu-hanidec), no \p{N} but 〇.
+      ["Daily usage", "US$一.一一 / US$五", "Resets in 2 hr"],
     ] as const) {
       const [title, aria] = hints(window, usage, reset);
       expect(parseUsageHints(title, aria), title).toEqual({ window, usage, reset });
@@ -80,6 +85,9 @@ describe("a usage window's hints read together into bb's parts", () => {
       ["ten percent used", "Resets in 2 hr"],
       ["$1.50 of $5", "Resets in 2 hr"],
       ["Free / Paid", "Resets in 2 hr"],
+      // A model's words before an amount are no cost (second review of #207).
+      ["preview: $1.50 / $5", "Resets in 2 hr"],
+      ["$1.50 / $5 · more", "Resets in 2 hr"],
       ["10% used", "Resets"],
       ["10% used", "resets in 2 hr"],
       ["10% used", "Resets in 2 hours"],
@@ -109,6 +117,17 @@ describe("a usage window's hints read together into bb's parts", () => {
       { window: "Weekly · Opus: preview", usage: "105% used", reset: "Resetting now" },
     ]);
     expect(usageHintReadings("title", "Tokens · Resets in 2 hr")).toEqual([]);
+    // "preview: $1.50 / $5" is no cost: the model's name holds ": preview".
+    expect(usageHintReadings("aria-label", "Weekly · Opus: preview: $1.50 / $5. Reset time not reported")).toEqual([
+      { window: "Weekly · Opus: preview", usage: "$1.50 / $5", reset: "Reset time not reported" },
+    ]);
+  });
+
+  it("split a pair by its structure alone, a provider's own window too", () => {
+    const [title, aria] = hints("1d usage", "5% used", "Resets in 2 hr");
+    expect(splitUsageHints(title, aria)).toEqual({ window: "1d usage", usage: "5% used", reset: "Resets in 2 hr" });
+    expect(parseUsageHints(title, aria)).toBeNull();
+    expect(splitUsageHints(title, title)).toBeNull();
   });
 
   it("know bb's window names, resets, costs and short names", () => {
@@ -125,14 +144,31 @@ describe("a usage window's hints read together into bb's parts", () => {
       expect(isUsageCost(cost), cost).toBe(true);
     }
     expect(isUsageCost("Free / Paid")).toBe(false);
-    for (const short of ["5h", "1d", "7d", "7d · Opus", "5h · Gemini", "7d usage", "7d tokens"]) {
-      expect(isUsageShortText("name", short), short).toBe(true);
+  });
+
+  it("know bb's short names by the window's name they shorten", () => {
+    for (const [window, short] of [
+      ["Five-hour limit", "5h"],
+      ["5 hours", "5h"],
+      ["Five-hour limit · Gemini", "5h · Gemini"],
+      ["Daily limit", "1d"],
+      ["Daily limit · Opus", "1d · Opus"],
+      ["Weekly limit", "7d"],
+      ["Weekly · Opus", "7d · Opus"],
+      ["Weekly usage", "7d usage"],
+      ["Weekly tokens", "7d tokens"],
+    ] as const) {
+      expect(shortUsageName(window), window).toBe(short);
+      expect(isUsageShortName(short, window), window).toBe(true);
+      expect(longUsageNames(short), short).toContain(window);
     }
-    // A provider's own window: bb shortens none of these.
-    for (const name of ["2m", "3h", "now", "Current session", "1h · Opus"]) {
-      expect(isUsageShortText("name", name), name).toBe(false);
+    // A provider's own window, shown as it is: no short form of bb's.
+    for (const name of ["2m", "1d usage", "7d", "5h", "Daily usage", "Current session", "Daily limit usage"]) {
+      expect(isUsageShortName(name, name), name).toBe(false);
     }
-    expect(isUsageShortText("left", "2m")).toBe(true);
+    expect(isUsageShortName("5h", null)).toBe(false);
+    expect(isUsageShortName("1d usage", "Daily usage")).toBe(false);
+    expect(longUsageNames("1d usage")).toEqual([]);
   });
 });
 
@@ -218,20 +254,22 @@ describe("a compiled usage panel", () => {
 
   it("leave a hint or a text the user dictionary has to it, a label like any other", () => {
     expect(rules.hint("title", "Weekly limit · Resets in 5 min", "Weekly limit: 1% used. Resets in 5 min")).toBeUndefined();
-    expect(rules.text("name", "7d")).toBeNull();
+    expect(rules.text("name", "7d", "Weekly limit")).toBeNull();
   });
 
-  it("translate a short name only where bb shortened one, the time left in its own span", () => {
-    expect(rules.text("name", "5h")).toBe("5 ч");
-    expect(rules.text("left", "2m")).toBe("2 мин");
-    expect(rules.text("name", "2m")).toBeNull();
+  it("translate a short name only where bb shortened the window's name, the time left in its own span", () => {
+    expect(rules.text("name", "5h", "Five-hour limit")).toBe("5 ч");
+    expect(rules.text("name", "5h", null)).toBeNull();
+    expect(rules.text("name", "5h", "5h")).toBeNull();
+    expect(rules.text("left", "2m", null)).toBe("2 мин");
+    expect(rules.text("name", "2m", "2m")).toBeNull();
   });
 
   it("keep every hint without the language's frame", () => {
     const frameless = compileUsagePanel([{ en: "{n}h", text: "{n} ч" }], parts)!;
     const [title, aria] = hints("Weekly limit", "10% used", "Resets in 2 hr");
     expect(frameless.hint("title", title, aria)).toBeNull();
-    expect(frameless.text("left", "5h")).toBe("5 ч");
+    expect(frameless.text("left", "5h", null)).toBe("5 ч");
   });
 
   it("is none without entries", () => {

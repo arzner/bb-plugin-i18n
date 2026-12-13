@@ -614,9 +614,10 @@ million tokens in a context meter, "5h" five hours ago in a list), so they
 are translated only by entries with `"place": "usage-window"` in
 `dict/<lang>/patterns.json`, and only in the span of a window's button
 that shows them: a short name (`USAGE_WINDOW_NAME_SELECTOR`) only where
-bb shortened one ("5h", "1d", "7d", alone, with a model or before the
-rest of a weekly name; a provider's own window "2m" stays a name), the
-time left (`USAGE_WINDOW_LEFT_SELECTOR`) in its own span:
+it is bb's short form of the window's name the button's hints hold
+("Five-hour limit" → "5h", "Weekly · Opus" → "7d · Opus"; a provider's
+own window "2m" or "1d usage" stays a name), the time left
+(`USAGE_WINDOW_LEFT_SELECTOR`) in its own span:
 
 ```json
 [
@@ -645,9 +646,11 @@ part is then translated by the dictionary's entries for it alone (a cost
 and a date stay as written, a part an entry keeps English stays so), and
 the language's frame puts them together. A window a provider labels its
 own way, a reset bb does not write, or a button without its other hint
-keeps the whole hint English. [Your own entries](#your-own-translations)
-win: an entry for a short text ("5h") or a whole hint is used as for any
-label, an entry for a part ("Weekly limit") is that part. A frame is one
+keeps the whole hint English, and so does a button bb takes a hint from.
+[Your own entries](#your-own-translations) win: an entry for a short text
+("5h") or a whole hint is used as for any label, an entry for a part
+("Weekly limit", "Resets in 2 hr", "42% used") is that part, before any
+template of the panel's. A frame is one
 of these two and holds each `{label}` once; any other entry of the place
 is one of bb's short texts ("{n}h", "{n}d · {name}", "{n}h {n2}m", "now",
 …) with only `{n}` and `{name}` slots; `npm run dict` fails on anything

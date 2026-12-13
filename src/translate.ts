@@ -415,15 +415,17 @@ export const PROVIDER_PLAN_SELECTOR =
 export const USAGE_PANEL_SELECTOR = '[data-provider-usage-header] ~ [role="tabpanel"]';
 
 /**
- * A usage window in the usage panel: a button whose `title` ("<window> ·
- * <reset>") and `aria-label` ("<window>: <usage>. <reset>") join the
+ * A usage window in the usage panel, the only button there that bb gives
+ * `aria-expanded` (bb 0.52), with a hint or without (bb may take one away):
+ * a button whose `title` ("<window> · <reset>") and `aria-label`
+ * ("<window>: <usage>. <reset>") join the
  * window's name, a model's name and the reset time in one string. Its hints
  * are translated only as a whole, by bb's frame with each part bb's
  * (usage-panel.ts), or stay as bb wrote them: a template for one part
  * ("Weekly · {name}") would leave the rest English or take a model named
  * like a label for bb's label (#193).
  */
-export const USAGE_PANEL_WINDOW_SELECTOR = `${USAGE_PANEL_SELECTOR} button[aria-expanded][title]`;
+export const USAGE_PANEL_WINDOW_SELECTOR = `${USAGE_PANEL_SELECTOR} button[aria-expanded]`;
 
 /**
  * The texts of a usage window's button that bb shortens (usage-panel.ts):

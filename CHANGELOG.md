@@ -19,14 +19,16 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   window's hover hints. The short forms are entries of a new place,
   `"place": "usage-window"` in `patterns.json`, that hold only in the
   span of a window's button that shows them: "5h" and "2m" mean other
-  things elsewhere in bb, and a provider's own window "2m" is a name. A
-  window's two hints ("Weekly · Opus · Resets Fri 10:00 PM" and "Weekly ·
-  Opus: 42% used. Resets Fri 10:00 PM") are read together, which splits
+  things elsewhere in bb, and a provider's own window "2m" or "1d usage"
+  is a name: a short name is translated only where it is bb's short form
+  of the window's name the button's hints hold. A window's two hints
+  ("Weekly · Opus · Resets Fri 10:00 PM" and "Weekly · Opus: 42% used.
+  Resets Fri 10:00 PM") are read together, which splits
   them one way whatever a model's name holds, and translated only when
   every part is bb's, each part by the dictionary's entries for it and put
   together by the language's frame; a provider's own window name or an
   unknown reset keeps the whole hint English. Your own entries win over
-  the panel's.
+  the panel's, for a whole hint and for each part of it.
   The plan's badge beside the account ("Max", "Team") stays as written
   (`USAGE_PANEL_PLAN_SELECTOR`).
 - The Account Pooler's windows by length are translated everywhere: "2

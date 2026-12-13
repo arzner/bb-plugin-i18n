@@ -431,6 +431,62 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
     expect(byId("o3").getAttribute("aria-label")).toBe(framed("aria-label", [label("Daily limit")!, label("42% used")!, label("Resets in 5 min")!]));
   });
 
+  it("lets a user entry for a part of a hint win over the panel's template for it (second review of #207)", () => {
+    const overrides = { "Resets in 2 hr": "My reset", "42% used": "My usage", "Weekly · Opus": "My week" };
+    start(usagePanel(account("a", null, panelWindow({ id: "q1", label: "Weekly · Opus", usage: "42% used", reset: "Resets in 2 hr", left: "2h" }))), {
+      dictionary: dictionaryFor(locale, overrides),
+      usagePanel: usagePanelFor(locale, overrides),
+    });
+    expect(byId("q1").getAttribute("title")).toBe(framed("title", ["My week", "My reset"]));
+    expect(byId("q1").getAttribute("aria-label")).toBe(framed("aria-label", ["My week", "My usage", "My reset"]));
+  });
+
+  it("keeps the other hint whole when bb takes one away, and gives ours back (second review of #207)", async () => {
+    start(usagePanel(account("a", null, panelWindow({ id: "t1", label: "Weekly · Opus", usage: "42% used", reset: "Resets in 2 hr", left: "2h" }))));
+    expect(byId("t1").getAttribute("aria-label")).not.toBe("Weekly · Opus: 42% used. Resets in 2 hr");
+    byId("t1").removeAttribute("title");
+    await settle();
+    expect(byId("t1").getAttribute("aria-label")).toBe("Weekly · Opus: 42% used. Resets in 2 hr");
+    // A button that comes without its title keeps its aria-label as bb wrote it.
+    document.querySelector("#panel section")!.insertAdjacentHTML(
+      "beforeend",
+      `<button id="t2" type="button" aria-label="Weekly · Opus: 42% used. Resets in 2 hr" aria-expanded="false"><span><span id="t2-name">7d · Opus</span></span></button>`,
+    );
+    await settle();
+    expect(byId("t2").getAttribute("aria-label")).toBe("Weekly · Opus: 42% used. Resets in 2 hr");
+    expect(byId("t2-name").textContent).toBe("7d · Opus");
+  });
+
+  it("keeps a provider's window named like a short name of bb's as written (second review of #207)", () => {
+    const windows: PanelWindow[] = [
+      { id: "s1", label: "1d usage", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
+      { id: "s2", label: "7d", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
+      { id: "s3", label: "5h · Opus", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
+    ];
+    start(usagePanel(account("a", null, windows.map(panelWindow).join(""))));
+    for (const { id, label: name, usage, reset } of windows) {
+      expect(byId(`${id}-name`).textContent, name).toBe(name);
+      expect(byId(id).getAttribute("title"), name).toBe(`${name} · ${reset}`);
+      expect(byId(id).getAttribute("aria-label"), name).toBe(`${name}: ${usage}. ${reset}`);
+    }
+  });
+
+  it("keeps both hints whole while they are no pair, and keeps a cost in Chinese decimal digits as written (second review of #207)", () => {
+    start(
+      usagePanel(
+        account(
+          "a",
+          null,
+          `<button id="x1" type="button" title="Weekly · Opus · Reset time not reported" aria-label="Weekly · Opus: preview: $1.50 / $5. Reset time not reported" aria-expanded="false"></button>` +
+            panelWindow({ id: "x2", label: "Pay as you go", usage: "US$一.一一 / US$五", reset: "Resets in 2 hr", left: "2h" }),
+        ),
+      ),
+    );
+    expect(byId("x1").getAttribute("title")).toBe("Weekly · Opus · Reset time not reported");
+    expect(byId("x1").getAttribute("aria-label")).toBe("Weekly · Opus: preview: $1.50 / $5. Reset time not reported");
+    expect(byId("x2").getAttribute("aria-label")).toBe(framed("aria-label", [label("Pay as you go")!, "US$一.一一 / US$五", label("Resets in 2 hr")!]));
+  });
+
   it("reads a moved button's hints where it is now, in the panel and out of it (Codex review of #207)", async () => {
     const button = panelWindow({ id: "mv", label: "Weekly · Opus", usage: "42% used", reset: "Resets in 2 hr", left: "2h" });
     start(`<div id="outside">${button}</div>` + usagePanel(account("a", null, "")));
