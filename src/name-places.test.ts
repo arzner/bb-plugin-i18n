@@ -524,6 +524,75 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
     expect(searches).toBe(0);
   });
 
+  it.each(["Pinned", "Threads", "More footer"])("translates the touch sheet of bb's group %j as one text, like its menu", (name) => {
+    const sheet = groupSheet(name).replace(/<a href="\/settings\/projects\/proj_1" role="menuitem">.*?<\/a>/, "");
+    start(sheet);
+    const title = document.getElementById("_r_1v_")!;
+    const expected = general(`${name} actions`) ?? `${name} actions`;
+    expect(title.textContent).toBe(expected);
+    expect(hint("sheet-menu")).toBe(expected);
+    translator!.stop();
+    translator = null;
+    expect(title.textContent).toBe(`${name} actions`);
+  });
+
+  it.each(["tooltip first", "button first"])(
+    "keeps a tooltip English whose button bb moves under translate=\"no\" in the same batch (%s)",
+    async (order) => {
+      const markup = groupWithTooltip("QA section");
+      const tooltip = markup.slice(markup.indexOf("<div data-radix-popper-content-wrapper"));
+      const instance = start(markup.slice(0, markup.indexOf(tooltip)) + `<div id="off" translate="no"></div>`);
+      const move = () => document.getElementById("off")!.append(document.getElementById("g-new")!);
+      const open = () => document.body.insertAdjacentHTML("beforeend", tooltip);
+      if (order === "tooltip first") {
+        open();
+        move();
+      } else {
+        move();
+        open();
+      }
+      await Promise.resolve();
+      instance.flush();
+      expect(hint("g-new")).toBe("New thread in QA section");
+      expect(document.querySelector('[role="tooltip"]')!.textContent).toBe("New thread in QA section");
+    },
+  );
+
+  it("gives an open touch sheet its English back when bb removes its group's header", async () => {
+    const group = groupWithTooltip("Acme").replace(/<div data-radix-popper-content-wrapper.*$/, "");
+    const instance = start(group + groupSheet("Acme"));
+    const title = document.getElementById("_r_1v_")!;
+    expect(title.textContent).toBe(hints.translate("group", "Acme actions", "Acme"));
+    document.querySelector("[data-sidebar-sticky-group]")!.remove();
+    await Promise.resolve();
+    instance.flush();
+    expect(title.textContent).toBe("Acme actions");
+    expect(hint("sheet-menu")).toBe("Acme actions");
+  });
+
+  it("gives a plugin's menu with a second hint its English back when bb removes the heading", async () => {
+    window.history.replaceState(null, "", "/extensions/plugins/automations");
+    const instance = start(pluginHeader("Automations", null, "Automations").replace('id="plugin-menu"', 'id="plugin-menu" title="Open settings"'));
+    expect(hint("plugin-menu")).not.toBe("Automations actions");
+    document.getElementById("plugin-heading")!.parentElement!.remove();
+    await Promise.resolve();
+    instance.flush();
+    expect(hint("plugin-menu")).toBe("Automations actions");
+  });
+
+  it("reads only the row bb changed among many project rows", async () => {
+    const instance = start(Array.from({ length: 40 }, (_, index) => projectRow(`project ${index}`, `proj_${index}`)).join(""));
+    const counter = document.querySelector("#proj_7-open span")!.parentElement!.nextElementSibling!.querySelector("span")!;
+    const spy = vi.spyOn(Element.prototype, "querySelectorAll");
+    counter.textContent = "2 machines";
+    await Promise.resolve();
+    const reads = spy.mock.calls.filter(([selector]) => selector === "[aria-label]").length;
+    spy.mockRestore();
+    instance.flush();
+    expect(reads).toBe(1);
+    expectPlaced("proj_7-menu", "project", "project 7 actions", "project 7");
+  });
+
   it.each(NAMES)("translates the touch sheet of the project group %j like the group's menu", (name) => {
     start(groupWithTooltip(name).replace(/<div data-radix-popper-content-wrapper.*$/, "") + groupSheet(name));
     const title = document.getElementById("_r_1v_")!;

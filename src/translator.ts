@@ -511,11 +511,7 @@ export class Translator {
   private queue = new Set<Node>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
-  /**
-   * Elements whose hint a place's name hint translated (`namePlace`): read
-   * again when bb removes something, which may have been their place's name.
-   */
-  private readonly placedHints = new Set<Element>();
+
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
    * and a write keeps the original, so the texts hold; the next pass starts
@@ -633,7 +629,7 @@ export class Translator {
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
-          for (const removed of record.removedNodes) places?.removed(removed);
+          for (const removed of record.removedNodes) places?.removed(removed, record.target);
         }
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
@@ -678,14 +674,6 @@ export class Translator {
       const heading = title === null || title.length === 0 ? null : document.getElementById(title);
       if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
       for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
-    }
-    // Something went: a hint that read its place's name reads it again
-    // (a crumb, a heading, a row's name gone leaves it English).
-    if (places.removals) {
-      for (const hint of this.placedHints) {
-        if (hint.isConnected) this.queue.add(hint);
-        else this.placedHints.delete(hint);
-      }
     }
   }
 
@@ -1139,12 +1127,9 @@ export class Translator {
     if (place !== null) {
       for (const name of place.names) {
         const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
-        if (output === null) continue;
-        this.placedHints.add(element);
-        return output;
+        if (output !== null) return output;
       }
     }
-    this.placedHints.delete(element);
     return undefined;
   }
 
@@ -1168,11 +1153,10 @@ export class Translator {
     if (trigger === null || content!.contains(trigger)) return undefined;
     const hint = this.englishAttribute(trigger, "aria-label");
     if (hint === null || hint !== english) return undefined;
-    // The tooltip reads as its button: a translation the button shows, or
-    // English where the button's hints stay English (translate="no", a
-    // protected area, a name), else the name hint the button gets.
-    const shown = trigger.getAttribute("aria-label");
-    if (shown !== hint) return shown;
+    // The tooltip reads as its button: English where the button's hints
+    // stay English (translate="no", a protected area, a name), even before
+    // the button gets its English back in this pass; else a translation the
+    // button shows, or the name hint the button gets.
     if (
       trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null ||
       this.keptAsWritten(trigger) ||
@@ -1180,6 +1164,8 @@ export class Translator {
     ) {
       return null;
     }
+    const shown = trigger.getAttribute("aria-label");
+    if (shown !== hint) return shown;
     return this.nameHint(trigger, "aria-label", hint);
   }
 
@@ -1210,13 +1196,13 @@ export class Translator {
     const whole = english.join("");
     if (!this.nameHints.fits(whole)) return null;
     const name = this.groupSheetName(sheet);
-    // Personal's sheet: bb's project, bb's words ("Personal actions").
+    // Without a project's name (bb's groups: "Pinned actions", Personal's,
+    // a machine's), the title is translated as one text, as its menu's
+    // `aria-label` is.
     const translation =
       name !== null
         ? this.nameHints.translate("group", whole, name)
-        : sheetProjectId(sheet) === PERSONAL_PROJECT
-          ? resolveValue(this.dictionary, whole, this.templates).output
-          : null;
+        : resolveValue(this.dictionary, whole, this.templates, this.contextAt(node, title)).output;
     return { texts, english, translation };
   }
 
@@ -2565,7 +2551,6 @@ class NamedPlaces {
   readonly tooltips = new Set<Element>();
   readonly sheets = new Set<Element>();
   groups = false;
-  removals = false;
   private readonly seen = new Set<Element>();
   private readonly path: string;
   private readonly document: Document;
@@ -2621,12 +2606,27 @@ class NamedPlaces {
     }
   }
 
-  /** bb removed `node`: a sidebar group in it leaves its open touch sheet. */
-  removed(node: Node): void {
-    this.removals = true;
-    if (this.groups || node.nodeType !== Node.ELEMENT_NODE) return;
+  /**
+   * bb removed `node` from `parent`: a sidebar group's header in it leaves
+   * an open touch sheet without its name; a plugin's heading in it leaves
+   * the header's menu without its name (its controls are found from
+   * `parent`, the heading being gone).
+   */
+  removed(node: Node, parent: Node): void {
+    if (node.nodeType !== Node.ELEMENT_NODE || parent.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
-    if (element.matches(PROJECT_GROUP_NAME) || element.querySelector(PROJECT_GROUP_NAME) !== null) this.groups = true;
+    const from = parent as Element;
+    // The whole group, or a part of its header from a group still there.
+    if (
+      !this.groups &&
+      (hasOrIs(element, PROJECT_GROUP_NAME) || (from.closest(PROJECT_GROUP) !== null && hasOrIs(element, GROUP_HEADER_PARTS)))
+    ) {
+      this.groups = true;
+    }
+    if (pluginIdOfPath(this.path) !== null && hasOrIs(element, "h1")) {
+      const controls = pluginHeaderControlsBeside(from);
+      if (controls !== null) this.hints.set(controls, "[aria-label]");
+    }
   }
 
   /** `trigger`'s `aria-describedby` changed (it was `before`), or bb added it. */
@@ -2638,6 +2638,30 @@ class NamedPlaces {
       if (content != null) this.tooltips.add(content);
     }
   }
+}
+
+/** The parts of a sidebar group's header that hold its name (`PROJECT_GROUP_NAME`). */
+const GROUP_HEADER_PARTS = '[data-sidebar-sticky-group], [data-sidebar="group-label"], span[title]';
+
+/** Whether `element` matches `selector` or holds an element that does. */
+function hasOrIs(element: Element, selector: string): boolean {
+  return element.matches(selector) || element.querySelector(selector) !== null;
+}
+
+/**
+ * The controls of a plugin page's header (`pluginHeaderControls`) beside
+ * `element`, the header or a part of its other half that lost its
+ * heading: the last child of `element` or of the nearest of its ancestors
+ * (up to four) whose last child holds buttons with hints and not `element`.
+ */
+function pluginHeaderControlsBeside(element: Element): Element | null {
+  let header: Element | null = element;
+  for (let depth = 0; header !== null && depth < 5; depth += 1, header = header.parentElement) {
+    const last = header.lastElementChild;
+    if (last === null || last.contains(element) || last.querySelector("button[aria-label]") === null) continue;
+    return last;
+  }
+  return null;
 }
 
 /**
