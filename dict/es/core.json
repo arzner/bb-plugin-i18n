@@ -194,5 +194,57 @@
   {
     "en": "Machine: No machines",
     "es": "Máquina: Sin máquinas"
+  },
+  {
+    "en": "Permission granted for this turn",
+    "es": "Permiso concedido para este turno"
+  },
+  {
+    "en": "Permission granted for this session",
+    "es": "Permiso concedido para esta sesión"
+  },
+  {
+    "en": "Failed to create",
+    "es": "No se pudo crear"
+  },
+  {
+    "en": "Failed to delete",
+    "es": "No se pudo eliminar"
+  },
+  {
+    "en": "Failed to rename",
+    "es": "No se pudo renombrar"
+  },
+  {
+    "en": "Failed to edit",
+    "es": "No se pudo editar"
+  },
+  {
+    "en": "Interrupted while creating",
+    "es": "Interrumpido al crear"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "es": "Interrumpido al eliminar"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "es": "Interrumpido al renombrar"
+  },
+  {
+    "en": "Interrupted while editing",
+    "es": "Interrumpido al editar"
+  },
+  {
+    "en": "file changes",
+    "es": "cambios de archivos"
+  },
+  {
+    "en": "web search",
+    "es": "búsqueda web"
+  },
+  {
+    "en": "transferred to",
+    "es": "transferido a"
   }
 ]

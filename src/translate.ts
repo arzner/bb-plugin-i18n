@@ -370,6 +370,98 @@ export const APPROVAL_DETAIL_SELECTOR = `${APPROVAL_CARD_SELECTOR} li`;
 export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
 
 /**
+ * A thread's title in a row of a thread's timeline (#202): a piece that
+ * links to a thread, its text the title (bb 0.52 thread-detail `gL`, `hL`:
+ * a plain link around bb's title component, without `.bb-thread-title`).
+ * The row of a parent change reads "<thread> assigned to <parent>" (also
+ * "released from", "transferred to") with both threads as links, and a
+ * notice about a child ("<thread> needs attention", "<thread> assigned to
+ * you") leads with one. bb gives a row's piece a link only for a thread
+ * (`link.kind` is only ever "thread"), its href always `/threads/<id>` or
+ * `/projects/<id>/threads/<id>`; bb's own fallback "parent" is no link.
+ * Part of `USER_CONTENT_SELECTOR`; the row's `title` hint, which holds the
+ * titles too, is kept where the row shows one (translator.ts).
+ */
+export const TIMELINE_THREAD_LINK_SELECTOR = `${TIMELINE_TITLE_SELECTOR} > a[href*="/threads/"]`;
+
+/**
+ * A file's or a folder's name where bb 0.52 shows it as a text of its own
+ * (#204), so that a file named "Settings" or "Changes" keeps its name. Each
+ * place in bb 0.52's markup:
+ *
+ * - The thread's Info panel, a changed file of the Git plugin ("Uncommitted
+ *   files", a commit's "Files changed"): a tree row (the plugin SDK's
+ *   `TreeRow`) whose leading icon is an image labelled with the file's
+ *   status ("Modified"), the only tree row of bb's with a labelled icon;
+ *   its button shows the base name, its `title` "<status> · <path>".
+ * - The Info panel's thread storage: a file's tree row, its button's
+ *   `title` "Open <path>" (the only tree row of bb's whose title says so),
+ *   and a folder's, whose name bb wraps in a dimmed span of its own, in a
+ *   button (or, while searching, a span) whose `title` is the folder's path.
+ * - The Git plugin's Diff tab: a repository's header above its files when
+ *   the diff spans several (`data-repo-header`), its name first.
+ * - A new tab's file search: a result's name, the button's id tells a file
+ *   of the folder, of the thread storage, a path on the machine and a recent
+ *   file apart from bb's actions ("file-search-result-start-terminal").
+ * - The folder browser of a project on another machine: a file's or a
+ *   folder's name in its row of the virtualized list (`data-index`; a
+ *   toast's `li` has one too, and is no such row), and a folder's name in
+ *   the path above the list, a button between "Go to parent folder" and
+ *   "Edit path" (their icons, `ArrowUp` and `Edit`, sit together in no
+ *   other bar of bb's).
+ * - A file preview of a file bb cannot show: the name above its type and
+ *   size, in the card whose link downloads it.
+ * - A file preview's tab in the panel beside a thread: its name and its
+ *   `title` (the name, for a file of a folder followed by its workspace
+ *   and source in parentheses), on the select button that bb gives a
+ *   wider gap for a touch's close button only where the tab is a file
+ *   preview and the strip shows its tabs in full; the compact strip, which
+ *   gives every tab that gap, adds a gap of its own (`pl-9`), so its tabs,
+ *   all kinds of them, are no such place.
+ *
+ * Elsewhere bb shows a path through its path component, between two
+ * left-to-right marks (`‎`), which no key matches: the timeline's diffs
+ * and file rows (#186), the Diff tab's file headers, a file preview's
+ * header, the composer's changed files; its `title` hint is kept by the
+ * translator (`PATH_TITLE_SELECTOR`). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const FILE_NAME_SELECTOR = [
+  'section[data-info-section] li:has(> span[role="img"][aria-label]) > span > button:first-child',
+  'section[data-info-section] li > span > button[title^="Open "]:first-child',
+  "section[data-info-section] li > span > :is(button, span)[title]:first-child:has(> span.text-subtle-foreground:only-child)",
+  "[data-repo-header] > span:first-child",
+  'button[id^="file-search-result-workspace-"] > div > span.truncate',
+  'button[id^="file-search-result-thread-storage-"] > div > span.truncate',
+  'button[id^="file-search-result-host-"] > span > span.truncate',
+  'button[id^="file-search-result-recent-"] > span > span.truncate',
+  "li[data-index]:not([data-sonner-toast]) > span[title]",
+  "li[data-index]:not([data-sonner-toast]) > button > span[title]",
+  "div:has(> a[download]) > div > p.font-medium:first-child",
+  'div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button',
+  '[data-tab-pill] > button[class~="max-md:pointer-coarse:pl-3.5"]:not([class~="max-md:pointer-coarse:pl-9"]) > span.truncate',
+].join(",");
+
+/**
+ * bb's path component, which shows a path between two left-to-right marks
+ * (`‎`) in a `span` of its own (`dir="rtl"`, so a long path is cut at its
+ * start), and the button around it where the path opens something: its
+ * `title` is the path, the path's own text even where the button shows
+ * bb's label ("Open file"). bb 0.52 gives it one in the Diff tab's and the
+ * timeline's diff headers (the file, a renamed file's old path), and a path
+ * at the top of a folder reads like a key ("Settings"). The translator
+ * keeps such a hint where the span's text is wrapped in the marks.
+ */
+export const PATH_TITLE_SELECTOR = 'span[dir="rtl"][title], button[title]:has(> span[dir="rtl"]:only-child)';
+
+/**
+ * A row of a new tab's file search whose `title` is the file's path (a path
+ * on the machine, a recent file): its name is kept (`FILE_NAME_SELECTOR`),
+ * and so is the hint, a relative path that may read like a key
+ * ("Settings"), while bb's labels in the row ("open") are translated.
+ */
+export const FILE_PATH_TITLE_SELECTOR = 'button[id^="file-search-result-host-"], button[id^="file-search-result-recent-"]';
+
+/**
  * Around a child thread's card that a parent thread shows in line (bb 0.52
  * thread-detail `_Y`): the line "<child's title>: <prompt>" (and the
  * arrows between several), then the card.
@@ -517,6 +609,11 @@ export const USER_CONTENT_SELECTOR = [
   'span:first-child + div > span.truncate > span > a[href*="/settings/projects/"]:not([href$="/proj_personal"])',
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
+  // A thread's title in a timeline row: a parent change, a child's notice.
+  TIMELINE_THREAD_LINK_SELECTOR,
+  // A file's or a folder's name in the Info panel, the Diff tab, the file
+  // search, the folder browser and a file preview.
+  FILE_NAME_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,

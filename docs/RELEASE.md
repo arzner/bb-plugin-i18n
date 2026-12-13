@@ -211,7 +211,19 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   label at all (README, "Strings seen at runtime"). A new element in which
   bb shows such a name goes into `USER_CONTENT_SELECTOR` in
   `src/translate.ts` when it holds nothing but the name, otherwise into
-  `UNCOLLECTED_SELECTOR`.
+  `UNCOLLECTED_SELECTOR`. So does a file's or a folder's name
+  (`FILE_NAME_SELECTOR`, #204): its anchors are bb's markup (a changed
+  file's status icon, the thread storage's "Open <path>", the file
+  search's result ids, the folder browser's `ArrowUp` and `Edit` icons,
+  the file preview tab's touch gap `max-md:pointer-coarse:pl-3.5` in
+  `tab-pill-*.js`), so after a release name a file "Settings" in a live
+  check thread's repository and its thread storage and look at the Info
+  panel, the file search and the file's preview tab; a new place that
+  shows a path without bb's path component (the left-to-right marks
+  around it) belongs there too, and so does a new `title` on the path
+  component that is not the path (`PATH_TITLE_SELECTOR`). A file the
+  agent changed in a timeline row is told by the timeline's accent
+  (`.text-timeline-accent`, `accent: "file"` in `thread-detail-*.js`).
 
 Then:
 

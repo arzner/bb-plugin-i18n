@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted fetch: | 取得が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted image generation | 画像の生成が中断されました | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | サブエージェントが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted tool: | 中断されたツール： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | Web 検索が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 作成中に中断されました |  | `core.json` |
+| Interrupted while deleting | 削除中に中断されました |  | `core.json` |
+| Interrupted while editing | 編集中に中断されました |  | `core.json` |
+| Interrupted while renaming | 名前の変更中に中断されました |  | `core.json` |
 | Interrupted workflow: | ワークフローが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
@@ -926,6 +935,8 @@
 | Permission grant interrupted | 権限の付与が中断されました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission grant interrupted: | 権限の付与が中断されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission granted | 権限を付与しました | thread-detail (text) | `src/bb-0.51-04.json` |
+| Permission granted for this session | このセッションの権限を付与しました |  | `core.json` |
+| Permission granted for this turn | このターンの権限を付与しました |  | `core.json` |
 | Permission granted: | 権限を付与しました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission limit | 権限の上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-04.json` |
 | Permission mode | 権限モード | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -995,16 +1006,5 @@
 | Plugin returned an unexpected createSideChat response. | プラグインが予期しない createSideChat の応答を返しました。 | plugin side-chat (text) | `src/bb-0.51-08.json` |
 | Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
 | Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
-| Plugin safe mode is on | プラグインのセーフモードはオンです | index (text) | `src/bb-0.51-04.json` |
-| Plugin settings | プラグインの設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-04.json` |
-| Plugin source | プラグインのソース | ToolsView (aria-label) | `src/bb-0.51-04.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 入力欄を描画するプラグイン：bb--composer/composer のようなプラグインキー、または \_\_automatic\_\_（インストールしたプラグインの最初の入力欄、次に同梱の Composer プラグインを使用）。プラグインキーのプラグインが無効またはアンインストール済みの場合は \_\_automatic\_\_ として扱われます。入力欄のプラグインが1つも有効でない場合、入力欄は表示されません。 | index (text) | `src/bb-0.51-04.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | サイドバーのスレッド一覧を描画するプラグイン、または \_\_automatic\_\_（同梱の thread-list/thread-list 以外で最初にインストールされたスレッド一覧プラグイン。なければ同梱のもの）。旧値の \_\_builtin\_\_ は thread-list/thread-list として扱われます。プラグインキーのプラグインが無効またはアンインストール済みの場合は \_\_automatic\_\_ として扱われます。 | index (text) | `src/bb-0.51-04.json` |
-| Plugin uninstall failed | プラグインのアンインストールに失敗しました | ToolsView (text) | `src/bb-0.51-04.json` |
-| Plugin uninstalled | プラグインをアンインストールしました | ToolsView (text) | `src/bb-0.51-04.json` |
-| Plugin update failed | プラグインの更新に失敗しました | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-04.json` |
-| Plugin update queued | プラグインの更新をキューに追加しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin updated | プラグインを更新しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

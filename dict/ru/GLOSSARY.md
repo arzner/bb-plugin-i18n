@@ -437,3 +437,17 @@ of the section above, the frame is the language's.
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 из 3, Вопрос 2 из 3 |
 
 The lead "Delivering answers to" reads «Передача ответов на», like «Ожидание ответов на»: the count after it is in the accusative («на 2 вопроса»).
+
+## The timeline's leads and parent changes (#201)
+
+| English | Russian |
+|---|---|
+| Read (a row's lead before the path of a file the agent has read; a context entry, `timelineRow: lead`; the action "Read" elsewhere stays «Читать») | Прочитано |
+| Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Доступ выдан на этот ход: / на эту сессию: |
+| Failed to create / delete / rename / edit (a file change's lead, the path after it) | Не удалось создать / удалить / переименовать / изменить |
+| Interrupted while creating / deleting / renaming / editing | Прервано при создании / удалении / переименовании / изменении |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Ожидание одобрения на изменение &lt;path&gt; |
+| file changes (after "Permission denied:"), web search (a search without queries) | изменения файлов, веб-поиск |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | назначено, освобождено от, передано |
+
+The leads report what happened in the neuter, like «Изменено», «Создано» and the status words after a thread («назначено тебе»): «Прочитано», «Прервано», «освобождено от». bb's fallback "parent" (a change that names no parent) stays English (#213): its case would depend on the verb before it.

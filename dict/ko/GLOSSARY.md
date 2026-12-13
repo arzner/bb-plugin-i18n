@@ -596,3 +596,16 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 질문 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3, 질문 2 / 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | Korean |
+|---|---|
+| Permission granted for this turn: / …for this session: | 이번 턴 권한 부여됨: / 이번 세션 권한 부여됨: |
+| Failed to create / delete / rename / edit (the path after it) | 생성 / 삭제 / 이름 변경 / 편집 실패 |
+| Interrupted while creating / deleting / renaming / editing | 생성 / 삭제 / 이름 변경 / 편집 중 중단됨 |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 편집 승인 기다리는 중: &lt;path&gt; |
+| file changes, web search | 파일 변경, 웹 검색 |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 상위 스레드에 할당됨: / 상위 스레드에서 해제됨: / 상위 스레드로 이동됨: |
+
+The verb of a parent change names the parent thread and ends in a colon before its title, so no particle follows a link. bb's fallback "parent" (a change that names no parent) stays English (#213).

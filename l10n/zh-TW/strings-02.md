@@ -362,15 +362,18 @@
 | Failed to copy selection | 無法複製所選內容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to copy thread link | 無法複製對話連結 | index (text) | `src/bb-0.51-02.json` |
 | Failed to copy value | 無法複製值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to create | 建立失敗 |  | `core.json` |
 | Failed to create project. | 無法建立專案。 | index (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to create section. | 建立區段失敗。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Failed to create thread | 無法建立對話 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-02.json` |
 | Failed to create thread. | 無法建立對話。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to delete | 刪除失敗 |  | `core.json` |
 | Failed to delete queued message | 無法刪除已排入佇列的訊息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to delete queued message. | 無法刪除已排入佇列的訊息。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to delete skill. | 無法刪除技能。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 無法刪除對話。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 無法刪除對話。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to edit | 編輯失敗 |  | `core.json` |
 | Failed to edit message | 無法編輯訊息 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 無法編輯已排入佇列的訊息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 無法編輯訊息 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -422,6 +425,7 @@
 | Failed to remove project. | 無法移除專案。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to remove section. | 移除區段失敗。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Failed to remove source. | 無法移除來源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to rename | 重新命名失敗 |  | `core.json` |
 | Failed to rename terminal. | 無法重新命名終端機。 | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to rename thread. | 無法重新命名對話。 | index (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to reorder pinned thread. | 調整釘選對話順序失敗。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-09.json` |
@@ -487,6 +491,7 @@
 | File actions | 檔案操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | File attachment | 檔案附件 | ThreadOutline (text) | `src/bb-0.51-03.json` |
 | File changed on disk, edits not saved. | 磁碟上的檔案已變更，編輯未儲存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| file changes | 檔案變更 |  | `core.json` |
 | File changes pending approval | 檔案變更等待核准 | thread-detail (text) | `src/bb-0.51-03.json` |
 | File default | 檔案預設 | SettingsView (label) | `src/bb-0.51-03.json` |
 | File diffs in threads, the diff panel, and plugin views. | 對話、差異面板和外掛檢視中的檔案差異。 | PluginChoiceSettings (description) | `src/bb-0.51-03.json` |
@@ -819,6 +824,10 @@
 | Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | 工具已中斷： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | 網頁搜尋被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 建立時被中斷 |  | `core.json` |
+| Interrupted while deleting | 刪除時被中斷 |  | `core.json` |
+| Interrupted while editing | 編輯時被中斷 |  | `core.json` |
+| Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
@@ -997,14 +1006,5 @@
 | Loading new tab | 正在載入新分頁 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading page | 正在載入頁面 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading PDF… | 正在載入 PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| Loading plugin | 正在載入外掛 | ToolsView (message) | `src/bb-0.51-04.json` |
-| Loading plugin settings… | 正在載入外掛設定… | ToolsView (text) | `src/bb-0.51-04.json` |
-| Loading plugins | 正在載入外掛 | ToolsView (text, message) | `src/bb-0.51-04.json` |
-| Loading preview… | 正在載入預覽… | FilePreview (text) | `src/bb-0.51-04.json` |
-| Loading projects… | 正在載入專案… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
-| Loading prompts timed out. Try again. | 載入提示詞逾時，請重試。 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Loading providers… | 正在載入提供者… | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

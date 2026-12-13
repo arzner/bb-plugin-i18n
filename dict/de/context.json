@@ -1,0 +1,8 @@
+[
+  {
+    "en": "Read",
+    "de": "Gelesen",
+    "timelineRow": "lead",
+    "note": "the lead of a timeline row, a file the agent has read (\"Read src/app.ts\"); elsewhere \"Read\" is an action and keeps the general entry"
+  }
+]

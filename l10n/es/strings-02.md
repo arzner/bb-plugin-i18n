@@ -361,15 +361,18 @@
 | Failed to copy selection | No se pudo copiar la selección | ThreadTerminalView (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to copy thread link | No se pudo copiar el enlace del hilo | index (text) | `src/bb-0.51-02.json` |
 | Failed to copy value | No se pudo copiar el valor | plugin git, thread-detail (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to create | No se pudo crear |  | `core.json` |
 | Failed to create project. | No se pudo crear el proyecto. | index (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to create section. | No se pudo crear la sección. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Failed to create thread | No se pudo crear el hilo | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-02.json` |
 | Failed to create thread. | No se pudo crear el hilo. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to delete | No se pudo eliminar |  | `core.json` |
 | Failed to delete queued message | No se pudo eliminar el mensaje en cola | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to delete queued message. | No se pudo eliminar el mensaje en cola. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to delete skill. | No se pudo eliminar la habilidad. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | No se pudo eliminar el hilo. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | No se pudieron eliminar los hilos. | index (text) | `src/bb-0.51-02.json` |
+| Failed to edit | No se pudo editar |  | `core.json` |
 | Failed to edit message | No se pudo editar el mensaje | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | No se pudo editar el mensaje en cola | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | No se pudo editar el mensaje | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -421,6 +424,7 @@
 | Failed to remove project. | No se pudo quitar el proyecto. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to remove section. | No se pudo quitar la sección. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Failed to remove source. | No se pudo quitar el origen. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to rename | No se pudo renombrar |  | `core.json` |
 | Failed to rename terminal. | No se pudo renombrar la terminal. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to rename thread. | No se pudo renombrar el hilo. | index (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to reorder pinned thread. | No se pudo reordenar el hilo fijado. | plugin thread-list (fallbackMessage) | `src/bb-0.51-09.json` |
@@ -486,6 +490,7 @@
 | File actions | Acciones de archivo | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | File attachment | Archivo adjunto | ThreadOutline (text) | `src/bb-0.51-03.json` |
 | File changed on disk, edits not saved. | El archivo cambió en el disco; ediciones sin guardar. | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| file changes | cambios de archivos |  | `core.json` |
 | File changes pending approval | Cambios de archivos pendientes de aprobación | thread-detail (text) | `src/bb-0.51-03.json` |
 | File default | Por defecto del archivo | SettingsView (label) | `src/bb-0.51-03.json` |
 | File diffs in threads, the diff panel, and plugin views. | Diffs de archivos en los hilos, el panel de diffs y las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-03.json` |
@@ -818,6 +823,10 @@
 | Interrupted subagent: | Subagente interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | Herramienta interrumpida: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Búsqueda web interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | Interrumpido al crear |  | `core.json` |
+| Interrupted while deleting | Interrumpido al eliminar |  | `core.json` |
+| Interrupted while editing | Interrumpido al editar |  | `core.json` |
+| Interrupted while renaming | Interrumpido al renombrar |  | `core.json` |
 | Interrupted workflow: | Flujo de trabajo interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
@@ -997,14 +1006,5 @@
 | Loading new tab | Cargando nueva pestaña | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | Cargando mensajes anteriores... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | Cargando mensajes anteriores… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading page | Cargando página | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading PDF… | Cargando PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| Loading plugin | Cargando plugin | ToolsView (message) | `src/bb-0.51-04.json` |
-| Loading plugin settings… | Cargando ajustes del plugin… | ToolsView (text) | `src/bb-0.51-04.json` |
-| Loading plugins | Cargando plugins | ToolsView (text, message) | `src/bb-0.51-04.json` |
-| Loading preview… | Cargando vista previa… | FilePreview (text) | `src/bb-0.51-04.json` |
-| Loading projects… | Cargando proyectos… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
-| Loading prompts timed out. Try again. | Se agotó el tiempo al cargar los prompts. Inténtalo de nuevo. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Loading providers… | Cargando proveedores… | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

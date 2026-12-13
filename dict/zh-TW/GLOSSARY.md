@@ -685,3 +685,16 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 問題 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3、問題 2 / 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | Traditional Chinese |
+|---|---|
+| Permission granted for this turn: / …for this session: | 已授予本回合權限： / 已授予本次工作階段權限： |
+| Failed to create / delete / rename / edit (the path after it) | 建立 / 刪除 / 重新命名 / 編輯失敗 |
+| Interrupted while creating / deleting / renaming / editing | 建立 / 刪除 / 重新命名 / 編輯時被中斷 |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 正在等待核准以編輯 &lt;path&gt; |
+| file changes, web search | 檔案變更, 網頁搜尋 |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 已指派給, 已脫離, 已轉移給 |
+
+bb's fallback "parent" (a change that names no parent) stays English (#213).

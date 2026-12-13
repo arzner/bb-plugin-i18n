@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
+| Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -35,6 +39,7 @@
 | File actions | Dateiaktionen | FilePreview (aria-label, mobileTitle) | `src/bb-0.50-01.json` |
 | File attachment | Dateianhang | ThreadOutline (text) | `src/bb-0.50-22.json` |
 | File changed on disk, edits not saved. | Datei auf der Festplatte geändert, Bearbeitungen nicht gespeichert. | plugin monaco-editor (text, label) | `src/bb-0.50-31.json` |
+| file changes | Dateiänderungen |  | `core.json` |
 | File changes pending approval | Dateiänderungen warten auf Freigabe | thread-detail (text) | `src/bb-0.50-22.json` |
 | File default | Datei-Standard | SettingsView (label) | `src/bb-0.50-20.json` |
 | File diffs in threads, the diff panel, and plugin views. | Datei-Diffs in Threads, im Diff-Bereich und in Plugin-Ansichten. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
@@ -507,6 +512,10 @@
 | Interrupted subagent: | Subagent unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Interrupted tool: | Tool unterbrochen: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Websuche unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Interrupted while creating | Beim Erstellen unterbrochen |  | `core.json` |
+| Interrupted while deleting | Beim Löschen unterbrochen |  | `core.json` |
+| Interrupted while editing | Beim Bearbeiten unterbrochen |  | `core.json` |
+| Interrupted while renaming | Beim Umbenennen unterbrochen |  | `core.json` |
 | Interrupted workflow: | Workflow unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Invalid custom theme name | Ungültiger Name für eigenes Theme | index (text) | `src/bb-0.50-03.json` |
 | Invalid diff target | Ungültiges Diff-Ziel | index (text) | `src/bb-0.50-03.json` |
@@ -997,14 +1006,5 @@
 | Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
-| Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
-| Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
-| Move steps | Umzugsschritte | ServerMoveOverlayController (aria-label) | `src/bb-0.50-19.json` |
-| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | Den bb-Server unter Einstellungen → Rechner auf einen anderen Rechner umziehen und Serverdaten mit bb server exportieren oder importieren. | SettingsView (description) | `src/bb-0.50-20.json` |
-| Move the server to | Server umziehen auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Move to project | In Projekt verschieben | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
-| Move to project… | In Projekt verschieben… | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
-| Move to section | In Abschnitt verschieben | plugin thread-list (label, title) | `src/bb-0.50-35.json` |
-| Move to top level | Auf die oberste Ebene verschieben | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

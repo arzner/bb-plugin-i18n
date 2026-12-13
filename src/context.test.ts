@@ -14,26 +14,31 @@ import { MAX_STRING_LENGTH } from "./translate.js";
 const parse = (entries: unknown, excluded?: ReadonlySet<string>) =>
   parseContextEntries(entries, { lang: "ru", source: "dict/ru/context.json", excluded });
 
-function probe(parts: Partial<{ labels: string[]; siblings: string[]; section: string | null }>): ContextProbe {
+function probe(
+  parts: Partial<{ labels: string[]; siblings: string[]; section: string | null; row: "lead" | null }>,
+): ContextProbe {
   return {
     ancestorAriaLabels: () => parts.labels ?? [],
     siblingTexts: () => parts.siblings ?? [],
     settingsSection: () => parts.section ?? null,
+    timelineRowPart: () => parts.row ?? null,
   };
 }
 
 describe("parseContextEntries", () => {
-  it("reads the three conditions and an optional note", () => {
+  it("reads the four conditions and an optional note", () => {
     expect(
       parse([
         { en: "New", ru: "Новые", ancestorAriaLabel: "New messages", note: " the unread divider " },
         { en: " Clean ", ru: " Без конфликтов ", siblingText: "Mergeability" },
         { en: "Default", ru: "По умолчанию", settingsSection: "  Providers " },
+        { en: "Read", ru: "Прочитано", timelineRow: " lead " },
       ]),
     ).toEqual([
       { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages", note: "the unread divider" },
       { en: "Clean", text: "Без конфликтов", condition: "siblingText", value: "Mergeability" },
       { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
+      { en: "Read", text: "Прочитано", condition: "timelineRow", value: "lead" },
     ]);
   });
 
@@ -80,6 +85,12 @@ describe("parseContextEntries", () => {
     ],
     ["a note that is not text", [{ en: "New", ru: "Новые", siblingText: "x", note: 1 }], /"note" must be a string/],
     [
+      "a part of a timeline row that is not one",
+      [{ en: "Read", ru: "Прочитано", timelineRow: "Read src/app.ts" }],
+      /timelineRow must be one of lead, not "Read src\/app.ts"/,
+    ],
+    ["a part of a timeline row in another case", [{ en: "Read", ru: "Прочитано", timelineRow: "Lead" }], /timelineRow must be one of lead/],
+    [
       "a key too long to be a label",
       [{ en: "x".repeat(MAX_CONTEXT_KEY_LENGTH + 1), ru: "y", siblingText: "x" }],
       /longer than 240/,
@@ -124,6 +135,7 @@ describe("compileContext", () => {
     { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages" },
     { en: "New", text: "Новый", condition: "siblingText", value: "Plugin" },
     { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
+    { en: "Read", text: "Прочитано", condition: "timelineRow", value: "lead" },
   ];
 
   it("is null without entries", () => {
@@ -132,13 +144,14 @@ describe("compileContext", () => {
 
   it("resolves the first entry whose condition holds", () => {
     const rules = compileContext(entries)!;
-    expect(rules.size).toBe(3);
+    expect(rules.size).toBe(4);
     expect(rules.has("New")).toBe(true);
     expect(rules.has("Settings")).toBe(false);
     expect(rules.resolve("New", probe({ labels: ["Thread", "New messages"] }))).toBe("Новые");
     expect(rules.resolve("New", probe({ siblings: ["Plugin"] }))).toBe("Новый");
     expect(rules.resolve("New", probe({ labels: ["New messages"], siblings: ["Plugin"] }))).toBe("Новые");
     expect(rules.resolve("Default", probe({ section: "Providers" }))).toBe("По умолчанию");
+    expect(rules.resolve("Read", probe({ row: "lead" }))).toBe("Прочитано");
   });
 
   it("answers nothing where no condition holds", () => {
@@ -146,6 +159,8 @@ describe("compileContext", () => {
     expect(rules.resolve("New", probe({ labels: ["New message"], siblings: ["Plugins"] }))).toBeUndefined();
     expect(rules.resolve("Default", probe({ section: "Appearance" }))).toBeUndefined();
     expect(rules.resolve("Settings", probe({ section: "Providers" }))).toBeUndefined();
+    expect(rules.resolve("Read", probe({ labels: ["Timeline"], siblings: ["src/app.ts"] }))).toBeUndefined();
+    expect(rules.resolve("Read", probe({ row: null }))).toBeUndefined();
   });
 
   it("reads the DOM only as far as an entry needs", () => {
@@ -162,6 +177,9 @@ describe("compileContext", () => {
       settingsSection: () => {
         throw new Error("not needed");
       },
+      timelineRowPart: () => {
+        throw new Error("not needed");
+      },
     };
     expect(compileContext(entries)!.resolve("New", counting)).toBe("Новые");
     expect(asked).toBe(1);
@@ -171,11 +189,11 @@ describe("compileContext", () => {
     const rules = compileContext(entries, { New: "Новинка" })!;
     expect(rules.has("New")).toBe(false);
     expect(rules.has("Default")).toBe(true);
-    expect(compileContext(entries, { New: "Новинка", Default: "Обычно" })).toBeNull();
+    expect(compileContext(entries, { New: "Новинка", Default: "Обычно", Read: "Читать" })).toBeNull();
   });
 
   it("does not take a user entry named like an object property for one", () => {
-    expect(compileContext(entries, {})!.size).toBe(3);
+    expect(compileContext(entries, {})!.size).toBe(4);
     expect(compileContext([{ ...entries[0]!, en: "constructor" }], {})!.has("constructor")).toBe(true);
   });
 });
@@ -186,6 +204,8 @@ describe("describeCondition", () => {
       'inside an element with aria-label "X"',
       'next to "X"',
       'in the settings section "X"',
+      "as the X of a timeline row",
     ]);
+    expect(describeCondition({ condition: "timelineRow", value: "lead" })).toBe("as the lead of a timeline row");
   });
 });

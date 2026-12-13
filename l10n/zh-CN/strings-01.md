@@ -396,6 +396,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | 在你发送几条提示词后，请求一次 GitHub 星标。 | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-07.json` |
 | Assign parent thread | 指定父对话 | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-13.json` |
 | Assign to me | 分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
+| assigned to | 已分配给 | thread-detail (assign) | `core.json` |
 | assigned to you | 分配给你 |  | `src/bb-0.51-01.json` |
 | Assignee | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
 | Assignees | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

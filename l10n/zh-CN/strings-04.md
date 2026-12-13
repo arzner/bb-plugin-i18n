@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
+| needs attention | 需要关注 |  | `core.json` |
+| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
+| Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
+| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
+| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
+| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
+| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
+| Needs sign-in | 需要登录 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| needs you | 需要你处理 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Needs your input: | 需要你的输入： |  | `src/bb-0.51-03.json` |
 | Network access | 网络访问 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
@@ -618,6 +628,8 @@
 | Permission grant interrupted | 权限授予被中断 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission grant interrupted: | 权限授予被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission granted | 已授予权限 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Permission granted for this session | 已授予本次会话权限 |  | `core.json` |
+| Permission granted for this turn | 已授予本轮权限 |  | `core.json` |
 | Permission granted: | 已授予权限： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission limit | 权限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-07.json` |
 | Permission mode | 权限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-11.json` |
@@ -994,17 +1006,5 @@
 | Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Read from | 读取自 |  | `src/bb-0.51-04.json` |
 | Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
-| Read from a file — never stored by bb | 从文件读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
-| Read LIN-482 | 已读取 LIN-482 |  | `src/bb-0.51-04.json` |
-| Read shell | 读取 shell |  | `src/bb-0.51-04.json` |
-| Read shell output | 已读取 shell 输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read task | 已读取任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read task output | 已读取任务输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read todos | 已读取待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read x | 已读取 x |  | `src/bb-0.51-04.json` |
-| Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
-| Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
-| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
-| Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

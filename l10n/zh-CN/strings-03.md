@@ -6,11 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
+| Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
+| Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
+| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
 | File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 | File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 | File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| file changes | 文件更改 |  | `core.json` |
 | File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
 | File default | 文件默认 | SettingsView (label) | `src/bb-0.51-12.json` |
 | File diffs in threads, the diff panel, and plugin views. | 对话、差异面板和插件视图中的文件差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
@@ -478,6 +484,10 @@
 | Interrupted subagent: | 子智能体被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Interrupted tool: | 工具已中断： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | 网页搜索被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Interrupted while creating | 创建时被中断 |  | `core.json` |
+| Interrupted while deleting | 删除时被中断 |  | `core.json` |
+| Interrupted while editing | 编辑时被中断 |  | `core.json` |
+| Interrupted while renaming | 重命名时被中断 |  | `core.json` |
 | Interrupted workflow: | 工作流被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Invalid custom theme name | 自定义主题名称无效 | index (text) | `src/bb-0.51-06.json` |
 | Invalid diff target | 差异目标无效 | index (text) | `src/bb-0.51-06.json` |
@@ -996,15 +1006,5 @@
 | Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
 | Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
-| needs attention | 需要关注 |  | `core.json` |
-| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
-| Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
-| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
-| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
-| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
-| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
-| Needs sign-in | 需要登录 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| needs you | 需要你处理 | ToolsView (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

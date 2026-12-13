@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instances | Remover instâncias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove machine | Remover máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
+| Remove orphans | Remover órfãos | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove plugin from bb? | Remover o plugin do bb? | ToolsView (title) | `src/bb-0.51-05.json` |
+| Remove project | Remover projeto | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove project? | Remover projeto? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
+| Remove section | Remover seção | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
+| Remove section? | Remover seção? | plugin thread-list (title) | `src/bb-0.51-10.json` |
+| Remove selected | Remover selecionados | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove send time | Remover horário de envio | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Remove source | Remover origem | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | Remover origem? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | Remover divisão | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | Remover o mapeamento do Tailscale Serve criado pelo bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -995,16 +1006,5 @@
 | Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Falta o contexto de estado do turno no histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Títulos das conversas | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, incluídos na sua conta bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
-| Thread working | Conversa trabalhando | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
-| Thread working with unsubmitted draft | Conversa trabalhando com rascunho não enviado | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
-| ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
-| Threads | Conversas | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-07.json` |
-| Threads \& editing | Conversas e edição |  | `src/bb-0.51-07.json` |
-| Threads actions | Ações da seção “Conversas” |  | `core.json` |
-| Threads archived | Conversas arquivadas | index (text) | `src/bb-0.51-07.json` |
-| Threads in this section will move back to Threads. | As conversas desta seção voltam para Conversas. | plugin thread-list (description) | `src/bb-0.51-10.json` |
-| Threads unavailable | Conversas indisponíveis | plugin thread-list (message) | `src/bb-0.51-10.json` |
-| Threads using the most storage | Conversas que mais usam armazenamento | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

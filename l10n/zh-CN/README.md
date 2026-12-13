@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6026 |
+| translated | 6041 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -53,7 +53,7 @@ generated from the dictionary files named in the column File by
 | templates | 127 |
 | hints with the name their place shows | 15 |
 | texts and hints of the sidebar's usage panel | 11 |
-| sentences translated as one unit | 43 |
+| sentences translated as one unit | 44 |
 | window titles | 40 |
 
 ## Strings
@@ -62,13 +62,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit and squash merge |
-| [2](strings-02.md) | Commit changes | Fewer models |
-| [3](strings-03.md) | Fewest first | needs you |
-| [4](strings-04.md) | Needs your input: | Reading file |
-| [5](strings-05.md) | Reading shell output | Steer current run (Enter) |
-| [6](strings-06.md) | Steer failed | Yellow |
-| [7](strings-07.md) | Yes | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit + squash merge |
+| [2](strings-02.md) | Commit and squash merge | Fetched: |
+| [3](strings-03.md) | Fetching | Needs a key |
+| [4](strings-04.md) | Needs attention | Read from a command — never stored by bb |
+| [5](strings-05.md) | Read from a file — never stored by bb | Starting terminal |
+| [6](strings-06.md) | Starting terminal... | Writes the scope into a local directory… |
+| [7](strings-07.md) | Writing documents for agents. Use when c… | 🧠 Extended |
 
 ## Templates
 
@@ -317,6 +317,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 这会永久删除数据库、设置和插件数据。这些数据是 │ \[…\] │ 在服务器迁移到 │ \[…\] │ 时保留下来的。位于 │ \[…\] │ 上的服务器不受影响。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 已发送到 │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Waiting for approval │ to edit │ \[…\] | 正在等待批准 │ 以编辑 │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 
 ## Window titles
 

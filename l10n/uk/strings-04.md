@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instance | Видалити екземпляр | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove instances | Видалити екземпляри | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove machine | Прибрати машину | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
+| Remove orphans | Видалити осиротілі | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove plugin from bb? | Прибрати плагін із bb? | ToolsView (title) | `src/bb-0.51-05.json` |
+| Remove project | Видалити проєкт | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove project? | Видалити проєкт? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
+| Remove section | Видалити розділ | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
+| Remove section? | Видалити розділ? | plugin thread-list (title) | `src/bb-0.51-10.json` |
+| Remove selected | Видалити вибране | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove send time | Прибрати час надсилання | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Remove source | Видалити джерело | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | Видалити джерело? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | Прибрати розділення | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
@@ -995,16 +1006,5 @@
 | Thread table of contents | Зміст треду | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Відсутній контекст рендерера стрічки треду | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Відсутній контекст стану ходу в стрічці треду | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread titles | Назви тредів | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
-| Thread working | Тред працює | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
-| Thread working with unsubmitted draft | Тред працює, є ненадіслана чернетка | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
-| ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
-| Threads | Треди | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-07.json` |
-| Threads \& editing | Треди й редагування |  | `src/bb-0.51-07.json` |
-| Threads actions | Дії з розділом «Треди» |  | `core.json` |
-| Threads archived | Треди архівовано | index (text) | `src/bb-0.51-07.json` |
-| Threads in this section will move back to Threads. | Треди з цього розділу повернуться в «Треди». | plugin thread-list (description) | `src/bb-0.51-10.json` |
-| Threads unavailable | Треди недоступні | plugin thread-list (message) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

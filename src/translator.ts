@@ -50,6 +50,7 @@ import {
   CHILD_PROMPT_SELECTOR,
   CONCURRENCY_HOST_ROW_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
+  FILE_PATH_TITLE_SELECTOR,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
@@ -58,6 +59,7 @@ import {
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
+  PATH_TITLE_SELECTOR,
   PICKER_BUTTON_NAME_SELECTOR,
   PICKER_ITEM_NAME_SELECTOR,
   PICKER_NAME_SELECTOR,
@@ -71,6 +73,7 @@ import {
   QUESTION_TAB_LABEL_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
+  TIMELINE_THREAD_LINK_SELECTOR,
   TIMELINE_TITLE_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
@@ -315,6 +318,49 @@ const ROW_PIECE_TEXT = 64;
  * one, so a thread titled "Read" leads no row of the agent's.
  */
 const ROW_LINK = "a[href]";
+/**
+ * A piece of a timeline row that names a file the agent changed: bb 0.52
+ * marks only that piece with the timeline's accent ("Permission denied:
+ * <file>", "Edited <file>", "Waiting for approval to edit <file>"). Its
+ * text is the file's base name, the agent's even where it reads like bb's
+ * words ("file changes", which bb shows after "Permission denied:" too).
+ */
+const ROW_FILE_PIECE = ".text-timeline-accent";
+/**
+ * Whether `piece` is the lead of a timeline row: the first piece of the
+ * row's title (`TIMELINE_TITLE_SELECTOR`), bb's verb before what the agent
+ * did, and not a link to a thread (a parent change starts with one).
+ */
+function isRowLead(piece: Element): boolean {
+  const row = piece.parentElement;
+  return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+}
+
+/**
+ * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows a
+ * thread's title as one of its pieces (`TIMELINE_THREAD_LINK_SELECTOR`):
+ * its `title` hint holds the title as well ("<thread> assigned to
+ * <parent>"), so the hint stays as bb wrote it.
+ */
+function linksThread(row: Element): boolean {
+  for (const piece of row.children) if (piece.matches(TIMELINE_THREAD_LINK_SELECTOR)) return true;
+  return false;
+}
+
+/** The mark bb's path component puts before and after a path. */
+const PATH_MARK = "\u200E";
+
+/**
+ * Whether `element` (`PATH_TITLE_SELECTOR`) is bb's path component or the
+ * button around it: the span's text is a path between two left-to-right
+ * marks, which no label of bb's is.
+ */
+function showsPath(element: Element): boolean {
+  const path = element.matches("button") ? element.firstElementChild : element;
+  const text = path?.textContent ?? "";
+  return text.length > 2 && text.startsWith(PATH_MARK) && text.endsWith(PATH_MARK);
+}
+
 /** The name in a group's header: bb's truncated label span. */
 const GROUP_NAME = "span[title], span.truncate";
 /**
@@ -1825,6 +1871,7 @@ export class Translator {
     const pieces = [...row.children].slice(0, ROW_PIECES_READ);
     const index = pieces.indexOf(element);
     if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
+    if (element.matches(ROW_FILE_PIECE)) return true;
     return isAgentRowPiece(
       pieces.map((piece) => (piece === element ? english : this.pieceEnglish(piece))),
       index,
@@ -1994,15 +2041,21 @@ export class Translator {
    * it is the name beside the checkbox), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
-   * answer <question>"), or the provider's reason for an approval (the
-   * `title` of the card's title; "Click to collapse" on the unfolded title
-   * is bb's).
+   * answer <question>"), a thread's title (the `title` of a timeline row
+   * that links to a thread: "<thread> assigned to <parent>"), a file's
+   * path (the `title` of a file search's row of a path or a recent file,
+   * which shows bb's "open" too, and of bb's path component in a diff's
+   * header, also on the button that shows bb's "Open file"), or the
+   * provider's reason for an approval (the `title` of the card's title;
+   * "Click to collapse" on the unfolded title is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR) || this.machineCheckbox(element, english);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
-    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.agentRow(element);
+    if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
+    if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
+    if (element.matches(PATH_TITLE_SELECTOR) && showsPath(element)) return true;
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
   }
 
@@ -2023,7 +2076,9 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
-    return rowHoldsAgentWords([...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece)));
+    const pieces = [...row.children].slice(0, ROW_PIECES_READ);
+    if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
+    return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
   }
 
   /**
@@ -2396,6 +2451,7 @@ export class Translator {
         const title = element?.closest(SETTINGS_SECTION)?.getAttribute("data-settings-anchor");
         return title === null || title === undefined ? null : normalizeKey(title);
       },
+      timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
     };
   }
 

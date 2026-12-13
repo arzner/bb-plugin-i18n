@@ -41,11 +41,16 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/de/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
 |---|---|
-| translated | 5961 |
+| translated | 5974 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -53,7 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 125 |
 | hints with the name their place shows | 15 |
 | texts and hints of the sidebar's usage panel | 11 |
-| sentences translated as one unit | 43 |
+| context-dependent translations | 1 |
+| sentences translated as one unit | 44 |
 | window titles | 37 |
 
 ## Strings
@@ -63,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command expired |
-| [2](strings-02.md) | Command expires in | Failed to update thread. |
-| [3](strings-03.md) | Failed to update Viewed. | Move to top level |
-| [4](strings-04.md) | Move top | Ran background command: |
-| [5](strings-05.md) | Ran command | Squash merging |
-| [6](strings-06.md) | Squash merging pull request | Workflows settings |
-| [7](strings-07.md) | Working | 🧠 Extended |
+| [2](strings-02.md) | Command expires in | Failed to update project. |
+| [3](strings-03.md) | Failed to update pull request | Move pane |
+| [4](strings-04.md) | Move right | Quota switch threshold |
+| [5](strings-05.md) | Quota used | Split diff view |
+| [6](strings-06.md) | Split sizes must match its child count | Worked |
+| [7](strings-07.md) | Worked for | 🧠 Extended |
 
 ## Templates
 
@@ -263,6 +269,18 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | `{label}` · `{label2}` | `{label}` · `{label2}` |
 | `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/de/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| Read | as the lead of a timeline row | Gelesen | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry |
+
 ## Sentences translated as one unit
 
 Sentences bb builds from several pieces (`dict/de/rows.json`): a
@@ -317,6 +335,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten auf │ \[…\] │ endgültig gelöscht – der Stand vom Serverumzug auf │ \[…\] │ . Der Server auf │ \[…\] │ ist nicht betroffen. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ von │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | Gesendet an │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Waiting for approval │ to edit │ \[…\] | Warte auf Freigabe │ zum Bearbeiten von │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 
 ## Window titles
 

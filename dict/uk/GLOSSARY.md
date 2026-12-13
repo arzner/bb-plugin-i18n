@@ -530,3 +530,16 @@ of the section above, the frame is the language's.
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 з 3, Запитання 2 з 3 |
 
 The lead "Delivering answers to" reads «Передавання відповідей на», like «Очікування відповідей на»: the count after it is in the accusative («на 2 запитання»).
+
+## The timeline's leads and parent changes (#201)
+
+| English | Ukrainian |
+|---|---|
+| Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Доступ надано на цей хід: / на цей сеанс: |
+| Failed to create / delete / rename / edit (a file change's lead, the path after it) | Не вдалося створити / видалити / перейменувати / відредагувати |
+| Interrupted while creating / deleting / renaming / editing | Перервано під час створення / видалення / перейменування / редагування |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Очікування схвалення на редагування &lt;path&gt; |
+| file changes (after "Permission denied:"), web search (a search without queries) | зміни файлів, вебпошук |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | призначено, звільнено від, передано |
+
+The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) stays English (#213).

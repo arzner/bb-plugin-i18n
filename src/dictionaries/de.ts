@@ -1777,16 +1777,19 @@ const dictionary: Readonly<Record<string, string>> = {
   "Failed to copy selection": "Auswahl konnte nicht kopiert werden",
   "Failed to copy thread link": "Thread-Link konnte nicht kopiert werden",
   "Failed to copy value": "Wert konnte nicht kopiert werden",
+  "Failed to create": "Erstellen fehlgeschlagen",
   "Failed to create project.": "Projekt konnte nicht erstellt werden.",
   "Failed to create section.": "Abschnitt konnte nicht erstellt werden.",
   "Failed to create thread": "Thread konnte nicht erstellt werden",
   "Failed to create thread.": "Thread konnte nicht erstellt werden.",
+  "Failed to delete": "Löschen fehlgeschlagen",
   "Failed to delete plugin": "Plugin konnte nicht gelöscht werden",
   "Failed to delete queued message": "Nachricht aus der Warteschlange konnte nicht gelöscht werden",
   "Failed to delete queued message.": "Nachricht aus der Warteschlange konnte nicht gelöscht werden.",
   "Failed to delete skill.": "Skill konnte nicht gelöscht werden.",
   "Failed to delete thread.": "Thread konnte nicht gelöscht werden.",
   "Failed to delete threads.": "Threads konnten nicht gelöscht werden.",
+  "Failed to edit": "Bearbeiten fehlgeschlagen",
   "Failed to edit message": "Nachricht konnte nicht bearbeitet werden",
   "Failed to edit queued message": "Nachricht in der Warteschlange konnte nicht bearbeitet werden",
   "Failed to edit the message": "Die Nachricht konnte nicht bearbeitet werden",
@@ -1845,6 +1848,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Failed to remove project.": "Projekt konnte nicht entfernt werden.",
   "Failed to remove section.": "Abschnitt konnte nicht entfernt werden.",
   "Failed to remove source.": "Quelle konnte nicht entfernt werden.",
+  "Failed to rename": "Umbenennen fehlgeschlagen",
   "Failed to rename section.": "Abschnitt konnte nicht umbenannt werden.",
   "Failed to rename terminal.": "Terminal konnte nicht umbenannt werden.",
   "Failed to rename thread.": "Thread konnte nicht umbenannt werden.",
@@ -2365,6 +2369,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Interrupted subagent:": "Subagent unterbrochen:",
   "Interrupted tool:": "Tool unterbrochen:",
   "Interrupted web search:": "Websuche unterbrochen:",
+  "Interrupted while creating": "Beim Erstellen unterbrochen",
+  "Interrupted while deleting": "Beim Löschen unterbrochen",
+  "Interrupted while editing": "Beim Bearbeiten unterbrochen",
+  "Interrupted while renaming": "Beim Umbenennen unterbrochen",
   "Interrupted workflow:": "Workflow unterbrochen:",
   "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "Ungültiger Docs-Link. Erwartet werden ein Vault und ein Markdown- oder HTML-Pfad.",
   "Invalid custom theme name": "Ungültiger Name für eigenes Theme",
@@ -3466,6 +3474,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Permission grant interrupted": "Erteilung der Berechtigung unterbrochen",
   "Permission grant interrupted:": "Erteilung der Berechtigung unterbrochen:",
   "Permission granted": "Berechtigung erteilt",
+  "Permission granted for this session": "Berechtigung für diese Sitzung erteilt",
+  "Permission granted for this turn": "Berechtigung für diese Runde erteilt",
   "Permission granted:": "Berechtigung erteilt:",
   "Permission limit": "Berechtigungslimit",
   "Permission mode": "Berechtigungsmodus",
@@ -5871,6 +5881,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "every free model": "alle kostenlosen Modelle",
   "exit code": "Exit-Code",
   "failed": "fehlgeschlagen",
+  "file changes": "Dateiänderungen",
   "file saves on machines are atomic, so a crash or full disk can't leave a half-written file, and updates and plugin downloads are checksum-verified.": "Dateien werden auf den Rechnern atomar gespeichert, sodass ein Absturz oder eine volle Festplatte keine halb geschriebene Datei hinterlassen kann, und Updates und Plugin-Downloads werden per Prüfsumme verifiziert.",
   "finished": "fertig",
   "first cut · 00:42": "erster Schnitt · 00:42",
@@ -5946,6 +5957,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first.": "Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen.",
   "throws. Reproduced.": "wirft einen Fehler. Reproduziert.",
   "tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run": "Mit mise, asdf, Volta oder Homebrew installierte Tools werden gefunden, wenn bb als Dienst oder aus dem Dock läuft, Plugins können",
+  "transferred to": "übertragen an",
   "turns merged PRs into concise customer-facing release notes with links and risk notes": "macht aus gemergten PRs knappe Release Notes für Kunden, mit Links und Hinweisen zu Risiken",
   "unassigned": "Zuweisung aufgehoben",
   "unknown checkout": "unbekannter Checkout",
@@ -5954,6 +5966,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "view on GitHub ↗": "auf GitHub ansehen ↗",
   "warm": "bereit",
   "was interrupted": "unterbrochen",
+  "web search": "Websuche",
   "when your local branch is behind, falling back to the last fetched copy when the fetch fails.": "wenn dein lokaler Branch hinterherhinkt, mit Rückgriff auf die zuletzt abgerufene Kopie, wenn der Fetch fehlschlägt.",
   "wrote plugin: tasks": "Plugin geschrieben: tasks",
   "· attached": "· angehängt",
@@ -6138,7 +6151,9 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
 
-export const context: readonly ContextEntry[] = [];
+export const context: readonly ContextEntry[] = [
+  { en: "Read", text: "Gelesen", condition: "timelineRow", value: "lead", note: "the lead of a timeline row, a file the agent has read (\"Read src/app.ts\"); elsewhere \"Read\" is an action and keeps the general entry" },
+];
 
 export const titles: readonly TitleEntry[] = [
   { en: "Settings", text: "Einstellungen", path: "/settings/*", note: "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)" },
@@ -6224,4 +6239,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B____BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F____BB_NODE_G__is not affected.", text: "__BB_NODE_A__Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten auf __BB_FIXED_B__ __BB_NODE_C__endgültig gelöscht – der Stand vom Serverumzug auf __BB_FIXED_D__ __BB_NODE_E__. Der Server auf __BB_FIXED_F__ __BB_NODE_G__ist nicht betroffen.", note: "Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__von __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
   { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__Gesendet an __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
+  { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to edit__BB_FIXED_C__", text: "__BB_NODE_A__Warte auf Freigabe __BB_NODE_B__zum Bearbeiten von __BB_FIXED_C__", note: "timeline: a file change waiting for approval; the path follows and stays as it is" },
 ];

@@ -166,5 +166,65 @@
   {
     "en": "Machine: No machines",
     "zh-CN": "机器：没有机器"
+  },
+  {
+    "en": "Permission granted for this turn",
+    "zh-CN": "已授予本轮权限"
+  },
+  {
+    "en": "Permission granted for this session",
+    "zh-CN": "已授予本次会话权限"
+  },
+  {
+    "en": "Failed to create",
+    "zh-CN": "创建失败"
+  },
+  {
+    "en": "Failed to delete",
+    "zh-CN": "删除失败"
+  },
+  {
+    "en": "Failed to rename",
+    "zh-CN": "重命名失败"
+  },
+  {
+    "en": "Failed to edit",
+    "zh-CN": "编辑失败"
+  },
+  {
+    "en": "Interrupted while creating",
+    "zh-CN": "创建时被中断"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "zh-CN": "删除时被中断"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "zh-CN": "重命名时被中断"
+  },
+  {
+    "en": "Interrupted while editing",
+    "zh-CN": "编辑时被中断"
+  },
+  {
+    "en": "file changes",
+    "zh-CN": "文件更改"
+  },
+  {
+    "en": "web search",
+    "zh-CN": "网页搜索"
+  },
+  {
+    "en": "assigned to",
+    "zh-CN": "已分配给"
+  },
+  {
+    "en": "released from",
+    "zh-CN": "已脱离"
+  },
+  {
+    "en": "transferred to",
+    "zh-CN": "已转移给"
   }
 ]

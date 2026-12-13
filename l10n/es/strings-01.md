@@ -283,7 +283,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | Pide una vez una estrella en GitHub después de que hayas enviado unos cuantos prompts. | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-08.json` |
 | Assign parent thread | Asignar hilo padre | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | Asignarme | plugin github (text) | `src/bb-0.51-08.json` |
-| assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to | asignado a | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | se te asignó |  | `core.json` |
 | Assignee | Responsable | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Responsables | plugin github (text) | `src/bb-0.51-08.json` |

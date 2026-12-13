@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading older messages… | Завантаження старіших повідомлень… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading page | Завантаження сторінки | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading PDF… | Завантаження PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
+| Loading plugin | Завантаження плагіна | ToolsView (message) | `src/bb-0.51-04.json` |
+| Loading plugin settings… | Завантаження налаштувань плагіна… | ToolsView (text) | `src/bb-0.51-04.json` |
+| Loading plugins | Завантаження плагінів | ToolsView (text, message) | `src/bb-0.51-04.json` |
+| Loading preview… | Завантаження перегляду… | FilePreview (text) | `src/bb-0.51-04.json` |
+| Loading projects… | Завантаження проєктів… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
+| Loading prompts timed out. Try again. | Час завантаження промптів минув. Спробуй ще раз. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Loading providers… | Завантаження провайдерів… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | Завантаження повідомлень у черзі | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Завантаження рівнів міркування | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -670,6 +679,8 @@
 | Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
+| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
 | Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -962,7 +973,7 @@
 | Release details are unavailable. You can still download the APK. | Подробиці випуску недоступні. APK все одно можна завантажити. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Звільняти сеанси агентів, що простоюють | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Нотатки до випуску | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| released from | звільнено від | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Релевантність | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Перезавантажити | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Перезавантажити bb | index (text) | `src/bb-0.51-05.json` |
@@ -996,16 +1007,5 @@
 | Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | Видалити екземпляр | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove instances | Видалити екземпляри | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove machine | Прибрати машину | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
-| Remove orphans | Видалити осиротілі | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove plugin from bb? | Прибрати плагін із bb? | ToolsView (title) | `src/bb-0.51-05.json` |
-| Remove project | Видалити проєкт | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove project? | Видалити проєкт? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
-| Remove section | Видалити розділ | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
-| Remove section? | Видалити розділ? | plugin thread-list (title) | `src/bb-0.51-10.json` |
-| Remove selected | Видалити вибране | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove send time | Прибрати час надсилання | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

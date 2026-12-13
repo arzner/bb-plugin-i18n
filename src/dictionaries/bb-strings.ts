@@ -7050,6 +7050,7 @@ export const BB_STRINGS: readonly string[] = [
   "toggles and dismisses a disclosure accessibly",
   "top-[12%]",
   "tr, thead, tbody, tfoot",
+  "transferred to",
   "transform, border-radius",
   "turns merged PRs into concise customer-facing release notes with links and risk notes",
   "unexpected item",

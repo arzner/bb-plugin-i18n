@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
@@ -865,16 +866,19 @@
 | Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
 | Failed to copy value | 无法复制值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-09.json` |
+| Failed to create | 创建失败 |  | `core.json` |
 | Failed to create project. | 无法创建项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to create section. | 创建分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Failed to create thread | 无法创建对话 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to create thread. | 无法创建对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to delete | 删除失败 |  | `core.json` |
 | Failed to delete plugin | 无法删除插件 |  | `src/bb-0.51-02.json` |
 | Failed to delete queued message | 无法删除排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to delete queued message. | 无法删除排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to delete skill. | 无法删除技能。 | plugin skills (text) | `src/bb-0.51-14.json` |
 | Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 | Failed to delete threads. | 无法删除对话。 | index (text) | `src/bb-0.51-06.json` |
+| Failed to edit | 编辑失败 |  | `core.json` |
 | Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
@@ -933,6 +937,7 @@
 | Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to rename | 重命名失败 |  | `core.json` |
 | Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
 | Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to rename thread. | 无法重命名对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
@@ -1001,10 +1006,5 @@
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
-| Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
-| Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
-| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

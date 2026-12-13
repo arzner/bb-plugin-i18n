@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instances | 移除執行個體 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove machine | 移除機器 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
+| Remove orphans | 移除孤立檔案 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove plugin from bb? | 從 bb 中移除外掛？ | ToolsView (title) | `src/bb-0.51-05.json` |
+| Remove project | 移除專案 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove project? | 移除專案？ | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
+| Remove section | 移除區段 | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
+| Remove section? | 移除區段？ | plugin thread-list (title) | `src/bb-0.51-10.json` |
+| Remove selected | 移除所選 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove send time | 移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Remove source | 移除來源 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | 移除來源？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | 移除分割畫面 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | 移除 bb 建立的 Tailscale Serve 對應 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -995,16 +1006,5 @@
 | Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | 缺少對話時間軸回合狀態的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | 對話標題 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | 來自 bb cloud 的對話標題、提交訊息和語音輸入，已包含在你的 bb 帳號中。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
-| Thread working | 對話進行中 | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
-| Thread working with unsubmitted draft | 對話進行中，有未送出的草稿 | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
-| ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
-| Threads | 對話 | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-07.json` |
-| Threads \& editing | 對話與編輯 |  | `src/bb-0.51-07.json` |
-| Threads actions | 「對話」區段操作 |  | `core.json` |
-| Threads archived | 對話已封存 | index (text) | `src/bb-0.51-07.json` |
-| Threads in this section will move back to Threads. | 此區段中的對話將移回「對話」。 | plugin thread-list (description) | `src/bb-0.51-10.json` |
-| Threads unavailable | 對話無法使用 | plugin thread-list (message) | `src/bb-0.51-10.json` |
-| Threads using the most storage | 佔用儲存空間最多的對話 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

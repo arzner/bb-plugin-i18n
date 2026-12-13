@@ -194,5 +194,57 @@
   {
     "en": "Machine: No machines",
     "ja": "マシン：マシンがありません"
+  },
+  {
+    "en": "Permission granted for this turn",
+    "ja": "このターンの権限を付与しました"
+  },
+  {
+    "en": "Permission granted for this session",
+    "ja": "このセッションの権限を付与しました"
+  },
+  {
+    "en": "Failed to create",
+    "ja": "作成に失敗しました"
+  },
+  {
+    "en": "Failed to delete",
+    "ja": "削除に失敗しました"
+  },
+  {
+    "en": "Failed to rename",
+    "ja": "名前の変更に失敗しました"
+  },
+  {
+    "en": "Failed to edit",
+    "ja": "編集に失敗しました"
+  },
+  {
+    "en": "Interrupted while creating",
+    "ja": "作成中に中断されました"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "ja": "削除中に中断されました"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "ja": "名前の変更中に中断されました"
+  },
+  {
+    "en": "Interrupted while editing",
+    "ja": "編集中に中断されました"
+  },
+  {
+    "en": "file changes",
+    "ja": "ファイルの変更"
+  },
+  {
+    "en": "web search",
+    "ja": "Web 検索"
+  },
+  {
+    "en": "transferred to",
+    "ja": "を親スレッドに移動："
   }
 ]

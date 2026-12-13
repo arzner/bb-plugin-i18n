@@ -951,16 +951,19 @@
 | Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
 | Failed to copy thread link | Не удалось скопировать ссылку на тред | index (text) | `src/bb-0.50.json` |
 | Failed to copy value | Не удалось скопировать значение | plugin git, thread-detail (errorMessage) | `src/wave2-05.json` |
+| Failed to create | Не удалось создать |  | `core.json` |
 | Failed to create project. | Не удалось создать проект. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to create section. | Не удалось создать раздел. | plugin thread-list (text) | `src/wave2-05.json` |
 | Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
 | Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete | Не удалось удалить |  | `core.json` |
 | Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
 | Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
 | Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
 | Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
+| Failed to edit | Не удалось изменить |  | `core.json` |
 | Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
 | Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
@@ -1004,8 +1007,5 @@
 | Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
-| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

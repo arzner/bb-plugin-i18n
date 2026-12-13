@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 | Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
 | Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 | Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
@@ -18,6 +21,7 @@
 | Failed to remove project. | Не удалось удалить проект. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/wave2-09.json` |
 | Failed to remove section. | Не удалось удалить раздел. | plugin thread-list (text) | `src/wave2-09.json` |
 | Failed to remove source. | Не удалось удалить источник. | ProjectsSettingsSection (errorMessage) | `src/wave2-09.json` |
+| Failed to rename | Не удалось переименовать |  | `core.json` |
 | Failed to rename section. | Не удалось переименовать раздел. |  | `src/wave2-05.json` |
 | Failed to rename terminal. | Не удалось переименовать терминал. | thread-and-compose (errorMessage) | `src/wave2-09.json` |
 | Failed to rename thread. | Не удалось переименовать тред. | index (fallbackMessage) | `src/bb-0.50.json` |
@@ -96,6 +100,7 @@
 | File actions | Действия с файлом | FilePreview (aria-label, mobileTitle) | `src/wave5.json` |
 | File attachment | Вложение файла | ThreadOutline (text) | `src/wave2-05.json` |
 | File changed on disk, edits not saved. | Файл изменился на диске, правки не сохранены. | plugin monaco-editor (text, label) | `src/bb-0.50-plugins.json` |
+| file changes | изменения файлов |  | `core.json` |
 | File changes pending approval | Изменения файлов ожидают подтверждения | thread-detail (text) | `src/wave2-09.json` |
 | File default | Файл по умолчанию | SettingsView (label) | `src/batch3.json` |
 | File diffs in threads, the diff panel, and plugin views. | Диффы файлов в тредах, панели диффов и представлениях плагинов. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
@@ -593,6 +598,10 @@
 | Interrupted subagent: | Субагент прерван: | thread-detail (text) | `src/wave2-05.json` |
 | Interrupted tool: | Инструмент прерван: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Прерванный веб-поиск: | thread-detail (text) | `src/wave2-09.json` |
+| Interrupted while creating | Прервано при создании |  | `core.json` |
+| Interrupted while deleting | Прервано при удалении |  | `core.json` |
+| Interrupted while editing | Прервано при изменении |  | `core.json` |
+| Interrupted while renaming | Прервано при переименовании |  | `core.json` |
 | Interrupted workflow: | Воркфлоу прерван: | thread-detail (text) | `src/wave2-05.json` |
 | Invalid custom theme name | Недопустимое имя своей темы | index (text) | `src/bb-0.50.json` |
 | Invalid diff target | Недопустимая цель диффа | index (text) | `src/bb-0.50.json` |
@@ -997,14 +1006,5 @@
 | Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory plugin details | Сведения о плагине «Память» |  | `src/wave2-02.json` |
-| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
-| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
-| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
-| Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
-| Merge base | База | plugin git (text, label) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

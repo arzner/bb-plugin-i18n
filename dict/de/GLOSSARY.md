@@ -433,3 +433,17 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Frage 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 von 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 von 3, Frage 2 von 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | German |
+|---|---|
+| Read (a row's lead before the path of a file the agent has read; a context entry, `timelineRow: lead`; the action "Read" elsewhere stays „Lesen“) | Gelesen |
+| Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Berechtigung für diese Runde erteilt: / für diese Sitzung erteilt: |
+| Failed to create / delete / rename / edit (a file change's lead, the path after it) | Erstellen / Löschen / Umbenennen / Bearbeiten fehlgeschlagen |
+| Interrupted while creating / deleting / renaming / editing | Beim Erstellen / Löschen / Umbenennen / Bearbeiten unterbrochen |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Warte auf Freigabe zum Bearbeiten von &lt;path&gt; |
+| file changes (after "Permission denied:"), web search (a search without queries) | Dateiänderungen, Websuche |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | zugewiesen an, freigegeben von, übertragen an |
+
+The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. bb's fallback "parent" (a change that names no parent) stays English (#213).

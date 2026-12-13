@@ -1581,7 +1581,7 @@
  },
  {
   "en": "assigned to",
-  "ja": ""
+  "ja": "を親スレッドに割り当て："
  },
  {
   "en": "banners[].component",

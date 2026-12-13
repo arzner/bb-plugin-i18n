@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instances | 인스턴스 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove machine | 머신 제거 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
+| Remove orphans | 분리된 파일 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Remove plugin from bb? | bb에서 플러그인을 제거하시겠습니까? | ToolsView (title) | `src/bb-0.51-05.json` |
+| Remove project | 프로젝트 제거 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove project? | 프로젝트를 제거하시겠습니까? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
+| Remove section | 섹션 제거 | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
+| Remove section? | 섹션을 제거하시겠습니까? | plugin thread-list (title) | `src/bb-0.51-10.json` |
+| Remove selected | 선택 항목 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove send time | 보낼 시간 제거 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Remove source | 소스 제거 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | 소스를 제거하시겠습니까? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | 분할 제거 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | bb가 만든 Tailscale Serve 매핑 제거 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -995,16 +1006,5 @@
 | Thread timeline renderer context is missing | 스레드 타임라인 렌더러 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | 스레드 타임라인 턴 상태 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | 스레드 제목 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb 계정에 포함된 bb cloud의 스레드 제목, 커밋 메시지, 음성 입력입니다. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
-| Thread working | 스레드 작업 중 | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
-| Thread working with unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드가 작업 중 | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
-| ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
-| Threads | 스레드 | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.51-07.json` |
-| Threads \& editing | 스레드 및 편집 |  | `src/bb-0.51-07.json` |
-| Threads actions | ‘스레드’ 섹션 작업 |  | `core.json` |
-| Threads archived | 스레드 보관됨 | index (text) | `src/bb-0.51-07.json` |
-| Threads in this section will move back to Threads. | 이 섹션의 스레드는 스레드로 다시 이동합니다. | plugin thread-list (description) | `src/bb-0.51-10.json` |
-| Threads unavailable | 스레드를 사용할 수 없음 | plugin thread-list (message) | `src/bb-0.51-10.json` |
-| Threads using the most storage | 저장 공간을 가장 많이 쓰는 스레드 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
