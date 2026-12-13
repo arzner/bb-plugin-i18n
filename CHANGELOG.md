@@ -14,7 +14,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   value of its search qualifier `is:open`. The strings snapshot keeps a
   lowercase word that is a JSX child next to an element now
   (`[icon, "open"]`), which adds "open", the Memory plugin's "updated"
-  and the API docs' "roadmap".
+  and the API docs' "roadmap"; the last two stay English
+  (`dict/exclude.json`): "updated" is a piece of the line "updated
+  <date>", "roadmap" a page name in a mockup of a plugin's sidebar.
 - A parent change that names no parent thread reads as one sentence
   (#213): bb's own word "parent" after "assigned to", "released from" and
   "transferred to" is a row entry per verb in all nine languages, its form

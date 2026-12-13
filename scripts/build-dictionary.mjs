@@ -35,7 +35,8 @@
  * ("{label} · {label2}"). Any other field of a template is an error.
  *
  * Context entries carry one condition each, `ancestorAriaLabel`,
- * `siblingText`, `settingsSection` or `timelineRow`, e.g. `{"en": "New", "ru": "Новые",
+ * `siblingText`, `settingsSection`, `timelineRow` or `siblingIcon`, e.g.
+ * `{"en": "New", "ru": "Новые",
  * "ancestorAriaLabel": "New messages"}`; see src/context.ts. An unknown
  * field, an empty translation, a placeholder, no or two conditions, a key of
  * dict/exclude.json, and the same key with the same condition twice fail the
