@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6095 |
+| translated | 6110 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -58,8 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 126 |
 | hints with the name their place shows | 15 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 2 |
-| sentences translated as one unit | 43 |
+| context-dependent translations | 3 |
+| sentences translated as one unit | 44 |
 | window titles | 40 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
-| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to open file externally |
-| [3](strings-03.md) | Failed to open file locally | Merge base |
-| [4](strings-04.md) | Merge pull request | Project name |
-| [5](strings-05.md) | Project name: | Show project groups that have no visible… |
-| [6](strings-06.md) | Show projects that keep warm worktrees | Use Command, Control, or Alt with a key,… |
-| [7](strings-07.md) | Use Command, Control, or Alt with a key. | 🧠 Extended |
+| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
+| [3](strings-03.md) | Failed to move thread. | Memory kind |
+| [4](strings-04.md) | Memory plugin details | Project checkout |
+| [5](strings-05.md) | Project checkouts stay on its disk, but… | Show machines |
+| [6](strings-06.md) | Show Mermaid source | Usage Tracker plugin details |
+| [7](strings-07.md) | Usage unavailable. | 🧠 Extended |
 
 ## Templates
 
@@ -282,6 +282,7 @@ else the string's own row applies.
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Новые | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
 | Default | in the settings section "Providers" | По умолчанию | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option |
+| Read | as the lead of a timeline row | Прочитано | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry |
 
 ## Sentences translated as one unit
 
@@ -337,6 +338,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Это безвозвратно удалит базу данных, настройки и данные плагинов, оставшиеся на │ \[…\] │ после переноса сервера на │ \[…\] │ . Сервер на │ \[…\] │ это не затронет. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ из │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | Отправлено в тред │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Waiting for approval │ to edit │ \[…\] | Ожидание одобрения │ на изменение │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 
 ## Window titles
 

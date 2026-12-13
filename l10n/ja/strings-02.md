@@ -520,15 +520,18 @@
 | Failed to copy selection | 選択範囲をコピーできませんでした | ThreadTerminalView (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to copy thread link | スレッドのリンクをコピーできませんでした | index (text) | `src/bb-0.51-02.json` |
 | Failed to copy value | 値をコピーできませんでした | plugin git, thread-detail (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to create | 作成に失敗しました |  | `core.json` |
 | Failed to create project. | プロジェクトを作成できませんでした。 | index (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to create section. | セクションを作成できませんでした。 | plugin thread-list (text) | `src/bb-0.51-07.json` |
 | Failed to create thread | スレッドを作成できませんでした | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-02.json` |
 | Failed to create thread. | スレッドを作成できませんでした。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to delete | 削除に失敗しました |  | `core.json` |
 | Failed to delete queued message | キュー内のメッセージを削除できませんでした | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to delete queued message. | キュー内のメッセージを削除できませんでした。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to delete skill. | スキルを削除できませんでした。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | スレッドを削除できませんでした。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | スレッドを削除できませんでした。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to edit | 編集に失敗しました |  | `core.json` |
 | Failed to edit message | メッセージを編集できませんでした | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | キュー内のメッセージを編集できませんでした | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | メッセージを編集できませんでした | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -585,6 +588,7 @@
 | Failed to remove project. | プロジェクトを削除できませんでした。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to remove section. | セクションを削除できませんでした。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Failed to remove source. | ソースを削除できませんでした。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to rename | 名前の変更に失敗しました |  | `core.json` |
 | Failed to rename terminal. | ターミナルの名前を変更できませんでした。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to rename thread. | スレッドの名前を変更できませんでした。 | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to reorder pinned thread. | ピン留めしたスレッドを並べ替えられませんでした。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-08.json` |
@@ -655,6 +659,7 @@
 | File actions | ファイルの操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-02.json` |
 | File attachment | 添付ファイル | ThreadOutline (text) | `src/bb-0.51-02.json` |
 | File changed on disk, edits not saved. | ディスク上のファイルが変更されました。編集内容は保存されていません。 | plugin monaco-editor (text, label) | `src/bb-0.51-08.json` |
+| file changes | ファイルの変更 |  | `core.json` |
 | File changes pending approval | 承認待ちのファイル変更 | thread-detail (text) | `src/bb-0.51-02.json` |
 | File default | ファイルのデフォルト | SettingsView (label) | `src/bb-0.51-02.json` |
 | File diffs in threads, the diff panel, and plugin views. | スレッド、差分パネル、プラグインのビューに表示されるファイルの差分。 | PluginChoiceSettings (description) | `src/bb-0.51-02.json` |
@@ -1001,10 +1006,5 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | インターフェース | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | 中断（Ctrl+C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
-| Interrupted fetch: | 取得が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted image generation | 画像の生成が中断されました | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted subagent: | サブエージェントが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | 中断されたツール： | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | Web 検索が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

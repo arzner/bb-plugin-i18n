@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
+| Move steps | Umzugsschritte | ServerMoveOverlayController (aria-label) | `src/bb-0.50-19.json` |
+| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | Den bb-Server unter Einstellungen → Rechner auf einen anderen Rechner umziehen und Serverdaten mit bb server exportieren oder importieren. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Move the server to | Server umziehen auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Move to project | In Projekt verschieben | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
+| Move to project… | In Projekt verschieben… | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
+| Move to section | In Abschnitt verschieben | plugin thread-list (label, title) | `src/bb-0.50-35.json` |
+| Move to top level | Auf die oberste Ebene verschieben | plugin docs (text) | `src/bb-0.50-29.json` |
 | Move top | Nach oben | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move your server — experimental. | Server umziehen – experimentell. |  | `src/bb-0.50-10.json` |
 | Moved file | Datei verschoben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
@@ -663,6 +672,10 @@
 | Permission grant interrupted | Erteilung der Berechtigung unterbrochen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission grant interrupted: | Erteilung der Berechtigung unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission granted | Berechtigung erteilt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Permission granted for this session | Berechtigung für diese Sitzung erteilt |  | `core.json` |
+| Permission granted for this session: | Berechtigung für diese Sitzung erteilt: |  | `core.json` |
+| Permission granted for this turn | Berechtigung für diese Runde erteilt |  | `core.json` |
+| Permission granted for this turn: | Berechtigung für diese Runde erteilt: |  | `core.json` |
 | Permission granted: | Berechtigung erteilt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission limit | Berechtigungslimit | MachineSettingsView (aria-label, title) | `src/bb-0.50-15.json` |
 | Permission mode | Berechtigungsmodus | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.50-18.json` |
@@ -993,18 +1006,5 @@
 | Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
-| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
-| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
-| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
-| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
-| Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran 48 tests | 48 Tests ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran advisor\_review | advisor\_review ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran an automation | Eine Automatisierung ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran background agent: | Hintergrund-Agent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran background command: | Hintergrundbefehl ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -17,6 +17,10 @@
  * - `settingsSection`: the label is inside the settings section with this
  *   title. bb marks a section with `data-settings-anchor="<title>"`, an
  *   attribute the plugin never translates.
+ * - `timelineRow`: the label is this part of a row of a thread's timeline
+ *   (`TIMELINE_ROW_PARTS`): `"lead"`, the row's first piece, bb's verb
+ *   before what the agent did ("Read" before a path). bb marks a row with
+ *   `data-timeline-row-id`; the value names a part, it is no English text.
  *
  * A matching entry wins over the exact key, so `core.json` keeps the general
  * translation; where no entry matches, everything works as without
@@ -33,7 +37,16 @@ export const MAX_CONTEXT_KEY_LENGTH = 240;
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
 
 /** The conditions an entry can have, in the order the docs list them. */
-export const CONDITIONS = ["ancestorAriaLabel", "siblingText", "settingsSection"] as const;
+export const CONDITIONS = ["ancestorAriaLabel", "siblingText", "settingsSection", "timelineRow"] as const;
+
+/**
+ * The parts of a timeline row that a `timelineRow` condition names: the
+ * lead, the first piece of the row's title (`TIMELINE_TITLE_SELECTOR` of
+ * translate.ts), unless that piece is a link to a thread.
+ */
+export const TIMELINE_ROW_PARTS = ["lead"] as const;
+
+export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
 
 export type ConditionKind = (typeof CONDITIONS)[number];
 
@@ -59,6 +72,8 @@ export interface ContextProbe {
   siblingTexts(): Iterable<string>;
   /** Title of the settings section the label is in, or `null`. */
   settingsSection(): string | null;
+  /** The part of a timeline row the label is (`TIMELINE_ROW_PARTS`), or `null` outside one. */
+  timelineRowPart(): TimelineRowPart | null;
 }
 
 function holds(entry: ContextEntry, probe: ContextProbe): boolean {
@@ -75,6 +90,8 @@ function holds(entry: ContextEntry, probe: ContextProbe): boolean {
       return false;
     case "settingsSection":
       return probe.settingsSection() === entry.value;
+    case "timelineRow":
+      return probe.timelineRowPart() === entry.value;
   }
 }
 
@@ -138,6 +155,8 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
       return `next to ${value}`;
     case "settingsSection":
       return `in the settings section ${value}`;
+    case "timelineRow":
+      return `as the ${entry.value} of a timeline row`;
   }
 }
 
@@ -161,6 +180,7 @@ const PLACEHOLDER = /\{(?:n|name)\d*\}/;
  *   shown or looked for literally.
  * - No key from `excluded` (dict/exclude.json): a sentence fragment stays
  *   English in every place.
+ * - A `timelineRow` condition names one of `TIMELINE_ROW_PARTS`.
  * - The same key and condition twice fails, whatever the translations.
  */
 export interface ParseContextOptions {
@@ -237,6 +257,9 @@ export function parseContextEntries(
     const value = normalize(rawValue);
     if (PLACEHOLDER.test(value)) {
       throw new Error(`${where}: "${en}": ${condition} has a placeholder, which would be looked for literally`);
+    }
+    if (condition === "timelineRow" && !(TIMELINE_ROW_PARTS as readonly string[]).includes(value)) {
+      throw new Error(`${where}: "${en}": timelineRow must be one of ${TIMELINE_ROW_PARTS.join(", ")}, not ${JSON.stringify(value)}`);
     }
     if (entry.note !== undefined && typeof entry.note !== "string") {
       throw new Error(`${where}: "note" must be a string`);

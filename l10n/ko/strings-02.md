@@ -362,15 +362,18 @@
 | Failed to copy selection | 선택 영역을 복사하지 못했습니다 | ThreadTerminalView (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to copy thread link | 스레드 링크를 복사하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |
 | Failed to copy value | 값을 복사하지 못했습니다 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to create | 생성 실패 |  | `core.json` |
 | Failed to create project. | 프로젝트를 만들지 못했습니다. | index (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to create section. | 섹션을 만들지 못했습니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Failed to create thread | 스레드를 만들지 못했습니다 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-02.json` |
 | Failed to create thread. | 스레드를 만들지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to delete | 삭제 실패 |  | `core.json` |
 | Failed to delete queued message | 대기 중인 메시지를 삭제하지 못했습니다 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to delete queued message. | 대기 중인 메시지를 삭제하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to delete skill. | 스킬을 삭제하지 못했습니다. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 스레드를 삭제하지 못했습니다. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 스레드를 삭제하지 못했습니다. | index (text) | `src/bb-0.51-02.json` |
+| Failed to edit | 편집 실패 |  | `core.json` |
 | Failed to edit message | 메시지를 편집하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 대기 중인 메시지를 편집하지 못했습니다 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 메시지를 편집하지 못했습니다 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -422,6 +425,7 @@
 | Failed to remove project. | 프로젝트를 제거하지 못했습니다. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to remove section. | 섹션을 제거하지 못했습니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Failed to remove source. | 소스를 제거하지 못했습니다. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to rename | 이름 변경 실패 |  | `core.json` |
 | Failed to rename terminal. | 터미널 이름을 변경하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to rename thread. | 스레드 이름을 변경하지 못했습니다. | index (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to reorder pinned thread. | 고정된 스레드 순서를 바꾸지 못했습니다. | plugin thread-list (fallbackMessage) | `src/bb-0.51-09.json` |
@@ -487,6 +491,7 @@
 | File actions | 파일 작업 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | File attachment | 파일 첨부 | ThreadOutline (text) | `src/bb-0.51-03.json` |
 | File changed on disk, edits not saved. | 디스크의 파일이 변경되어 편집 내용이 저장되지 않았습니다. | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| file changes | 파일 변경 |  | `core.json` |
 | File changes pending approval | 승인 대기 중인 파일 변경 | thread-detail (text) | `src/bb-0.51-03.json` |
 | File default | 파일 기본값 | SettingsView (label) | `src/bb-0.51-03.json` |
 | File diffs in threads, the diff panel, and plugin views. | 스레드, diff 패널, 플러그인 보기에 표시되는 파일 diff입니다. | PluginChoiceSettings (description) | `src/bb-0.51-03.json` |
@@ -819,6 +824,10 @@
 | Interrupted subagent: | 하위 에이전트 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | 도구 중단됨: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | 웹 검색 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 생성 중 중단됨 |  | `core.json` |
+| Interrupted while deleting | 삭제 중 중단됨 |  | `core.json` |
+| Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
+| Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
 | Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
@@ -997,14 +1006,5 @@
 | Loading new tab | 새 탭 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading page | 페이지 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading PDF… | PDF 불러오는 중… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| Loading plugin | 플러그인 불러오는 중 | ToolsView (message) | `src/bb-0.51-04.json` |
-| Loading plugin settings… | 플러그인 설정 불러오는 중… | ToolsView (text) | `src/bb-0.51-04.json` |
-| Loading plugins | 플러그인 불러오는 중 | ToolsView (text, message) | `src/bb-0.51-04.json` |
-| Loading preview… | 미리 보기 불러오는 중… | FilePreview (text) | `src/bb-0.51-04.json` |
-| Loading projects… | 프로젝트 불러오는 중… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
-| Loading prompts timed out. Try again. | 프롬프트를 불러오는 시간이 초과되었습니다. 다시 시도하세요. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Loading providers… | 공급자 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

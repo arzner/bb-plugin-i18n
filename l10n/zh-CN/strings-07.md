@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Write to | 写入到 |  | `src/bb-0.51-05.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
+| Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
+| Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
+| Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
+| Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
+| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
+| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
+| Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
+| XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
 | Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
 | Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |

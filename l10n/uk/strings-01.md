@@ -283,7 +283,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | Один раз просить зірку на GitHub, після того як ти надішлеш кілька промптів. | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-08.json` |
 | Assign parent thread | Призначити батьківський тред | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | Призначити мені | plugin github (text) | `src/bb-0.51-08.json` |
-| assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to | призначено | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | призначено тобі |  | `core.json` |
 | Assignee | Виконавець | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | Виконавці | plugin github (text) | `src/bb-0.51-08.json` |

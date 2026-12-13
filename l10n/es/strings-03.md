@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading page | Cargando página | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading PDF… | Cargando PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
+| Loading plugin | Cargando plugin | ToolsView (message) | `src/bb-0.51-04.json` |
+| Loading plugin settings… | Cargando ajustes del plugin… | ToolsView (text) | `src/bb-0.51-04.json` |
+| Loading plugins | Cargando plugins | ToolsView (text, message) | `src/bb-0.51-04.json` |
+| Loading preview… | Cargando vista previa… | FilePreview (text) | `src/bb-0.51-04.json` |
+| Loading projects… | Cargando proyectos… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
+| Loading prompts timed out. Try again. | Se agotó el tiempo al cargar los prompts. Inténtalo de nuevo. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading providers… | Cargando proveedores… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | Cargando mensajes en cola | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Cargando niveles de razonamiento | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | Cargando habilidad del registro | plugin skills (message) | `src/bb-0.51-04.json` |
@@ -669,6 +678,10 @@
 | Permission grant interrupted | Concesión de permiso interrumpida | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | Concesión de permiso interrumpida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Permiso concedido | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | Permiso concedido para esta sesión |  | `core.json` |
+| Permission granted for this session: | Permiso concedido para esta sesión: |  | `core.json` |
+| Permission granted for this turn | Permiso concedido para este turno |  | `core.json` |
+| Permission granted for this turn: | Permiso concedido para este turno: |  | `core.json` |
 | Permission granted: | Permiso concedido: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Modo de permisos | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -960,7 +973,7 @@
 | Release details are unavailable. You can still download the APK. | Los detalles de la versión no están disponibles. Aún puedes descargar el APK. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Liberar sesiones de agente inactivas | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Notas de la versión | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| released from | liberado de | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Relevancia | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recargar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recargar bb | index (text) | `src/bb-0.51-05.json` |
@@ -994,18 +1007,5 @@
 | Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | Quitar instancia | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove instances | Quitar instancias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove machine | Quitar máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
-| Remove orphans | Quitar huérfanos | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove plugin from bb? | ¿Quitar el plugin de bb? | ToolsView (title) | `src/bb-0.51-05.json` |
-| Remove project | Quitar proyecto | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove project? | ¿Quitar proyecto? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
-| Remove section | Quitar sección | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
-| Remove section? | ¿Quitar sección? | plugin thread-list (title) | `src/bb-0.51-10.json` |
-| Remove selected | Quitar seleccionados | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove send time | Quitar hora de envío | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Remove source | Quitar origen | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove source? | ¿Quitar origen? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

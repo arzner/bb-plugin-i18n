@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Read from | 读取自 |  | `src/bb-0.51-04.json` |
+| Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
+| Read from a file — never stored by bb | 从文件读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
+| Read LIN-482 | 已读取 LIN-482 |  | `src/bb-0.51-04.json` |
+| Read shell | 读取 shell |  | `src/bb-0.51-04.json` |
+| Read shell output | 已读取 shell 输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task | 已读取任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task output | 已读取任务输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read todos | 已读取待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read x | 已读取 x |  | `src/bb-0.51-04.json` |
+| Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
+| Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
+| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -97,6 +111,7 @@
 | Release notes | 发布说明 | plugin skills (label) | `src/bb-0.51-14.json` |
 | Release readiness | 发布就绪情况 | plugin automations (label) | `src/bb-0.51-04.json` |
 | Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | 空闲 30 分钟后释放可恢复的提供商会话。更改最多可能需要五分钟生效。 |  | `src/bb-0.51-04.json` |
+| released from | 已脱离 | thread-detail (release) | `core.json` |
 | Relevance | 相关性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-14.json` |
 | Reliability | 可靠性 |  | `src/bb-0.51-04.json` |
 | Reload | 重新加载 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
@@ -991,20 +1006,5 @@
 | Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
-| Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
-| Starting terminal... | 正在启动终端… |  | `src/bb-0.51-04.json` |
-| Starting terminal… | 正在启动终端… | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
-| Starting the new server | 正在启动新服务器 | server-move (text) | `src/bb-0.51-06.json` |
-| Starting thread... | 正在启动对话… | root-compose, thread-detail (text) | `src/bb-0.51-08.json` |
-| Starting workflow | 正在启动工作流 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
-| Starting... | 正在启动… | thread-detail (text) | `src/bb-0.51-13.json` |
-| Starting… | 正在启动… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-07.json` |
-| Status | 状态 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-14.json` |
-| Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
-| Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
-| Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

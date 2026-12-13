@@ -889,16 +889,19 @@
 | Failed to copy selection | Auswahl konnte nicht kopiert werden | ThreadTerminalView (errorMessage) | `src/bb-0.50-24.json` |
 | Failed to copy thread link | Thread-Link konnte nicht kopiert werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to copy value | Wert konnte nicht kopiert werden | plugin git, thread-detail (errorMessage) | `src/bb-0.50-18.json` |
+| Failed to create | Erstellen fehlgeschlagen |  | `core.json` |
 | Failed to create project. | Projekt konnte nicht erstellt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to create section. | Abschnitt konnte nicht erstellt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to create thread | Thread konnte nicht erstellt werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to create thread. | Thread konnte nicht erstellt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to delete | Löschen fehlgeschlagen |  | `core.json` |
 | Failed to delete plugin | Plugin konnte nicht gelöscht werden |  | `src/bb-0.50-08.json` |
 | Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to delete queued message. | Nachricht aus der Warteschlange konnte nicht gelöscht werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to delete skill. | Skill konnte nicht gelöscht werden. | plugin skills (text) | `src/bb-0.50-25.json` |
 | Failed to delete thread. | Thread konnte nicht gelöscht werden. | index (errorMessage, text) | `src/bb-0.50-02.json` |
 | Failed to delete threads. | Threads konnten nicht gelöscht werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
 | Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
@@ -957,6 +960,7 @@
 | Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
 | Failed to remove section. | Abschnitt konnte nicht entfernt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to rename | Umbenennen fehlgeschlagen |  | `core.json` |
 | Failed to rename section. | Abschnitt konnte nicht umbenannt werden. |  | `src/bb-0.50-08.json` |
 | Failed to rename terminal. | Terminal konnte nicht umbenannt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to rename thread. | Thread konnte nicht umbenannt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -1002,9 +1006,5 @@
 | Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
-| Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

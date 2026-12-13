@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4360 |
-| kept in English on purpose | 48 |
+| translated | 4377 |
+| kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 15 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 43 |
+| sentences translated as one unit | 44 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading providers… |
-| [3](strings-03.md) | Loading queued messages | Remove source |
-| [4](strings-04.md) | Remove source? | Threads using the most storage |
-| [5](strings-05.md) | Threads · Archived | → rendering first cut |
+| [2](strings-02.md) | Customize list | Loading older messages… |
+| [3](strings-03.md) | Loading page | Remove folder |
+| [4](strings-04.md) | Remove from bb | Thread timeline renderer context is miss… |
+| [5](strings-05.md) | Thread timeline turn-state context is mi… | → rendering first cut |
 
 ## Templates
 
@@ -333,6 +333,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 │ \[…\] │ 머신에 남아 있던 것이며, 서버 이전 대상은 │ \[…\] │ 입니다. │ \[…\] │ 머신의 서버는 영향을 받지 않습니다. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 받는 사람: │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Waiting for approval │ to edit │ \[…\] | 편집 승인 │ 기다리는 중: │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 
 ## Window titles
 

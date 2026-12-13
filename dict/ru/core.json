@@ -1418,5 +1418,65 @@
   {
     "en": "Machine: No machines",
     "ru": "Машина: Нет машин"
+  },
+  {
+    "en": "Permission granted for this turn:",
+    "ru": "Доступ выдан на этот ход:"
+  },
+  {
+    "en": "Permission granted for this session:",
+    "ru": "Доступ выдан на эту сессию:"
+  },
+  {
+    "en": "Permission granted for this turn",
+    "ru": "Доступ выдан на этот ход"
+  },
+  {
+    "en": "Permission granted for this session",
+    "ru": "Доступ выдан на эту сессию"
+  },
+  {
+    "en": "Failed to create",
+    "ru": "Не удалось создать"
+  },
+  {
+    "en": "Failed to delete",
+    "ru": "Не удалось удалить"
+  },
+  {
+    "en": "Failed to rename",
+    "ru": "Не удалось переименовать"
+  },
+  {
+    "en": "Failed to edit",
+    "ru": "Не удалось изменить"
+  },
+  {
+    "en": "Interrupted while creating",
+    "ru": "Прервано при создании"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "ru": "Прервано при удалении"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "ru": "Прервано при переименовании"
+  },
+  {
+    "en": "Interrupted while editing",
+    "ru": "Прервано при изменении"
+  },
+  {
+    "en": "file changes",
+    "ru": "изменения файлов"
+  },
+  {
+    "en": "web search",
+    "ru": "веб-поиск"
+  },
+  {
+    "en": "transferred to",
+    "ru": "передано"
   }
 ]

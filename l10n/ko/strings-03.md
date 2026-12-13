@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading page | 페이지 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading PDF… | PDF 불러오는 중… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
+| Loading plugin | 플러그인 불러오는 중 | ToolsView (message) | `src/bb-0.51-04.json` |
+| Loading plugin settings… | 플러그인 설정 불러오는 중… | ToolsView (text) | `src/bb-0.51-04.json` |
+| Loading plugins | 플러그인 불러오는 중 | ToolsView (text, message) | `src/bb-0.51-04.json` |
+| Loading preview… | 미리 보기 불러오는 중… | FilePreview (text) | `src/bb-0.51-04.json` |
+| Loading projects… | 프로젝트 불러오는 중… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
+| Loading prompts timed out. Try again. | 프롬프트를 불러오는 시간이 초과되었습니다. 다시 시도하세요. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading providers… | 공급자 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | 대기 중인 메시지 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | 추론 수준 불러오는 중 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | 레지스트리 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
@@ -669,6 +678,10 @@
 | Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
+| Permission granted for this session: | 이번 세션 권한 부여됨: |  | `core.json` |
+| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
+| Permission granted for this turn: | 이번 턴 권한 부여됨: |  | `core.json` |
 | Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -961,7 +974,7 @@
 | Release details are unavailable. You can still download the APK. | 릴리스 세부 정보를 사용할 수 없습니다. APK는 계속 다운로드할 수 있습니다. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | 유휴 에이전트 세션 해제 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 릴리스 노트 | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| released from | 상위 스레드에서 해제됨: | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 다시 불러오기 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
@@ -994,18 +1007,5 @@
 | Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove instances | 인스턴스 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove machine | 머신 제거 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
-| Remove orphans | 분리된 파일 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove plugin from bb? | bb에서 플러그인을 제거하시겠습니까? | ToolsView (title) | `src/bb-0.51-05.json` |
-| Remove project | 프로젝트 제거 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove project? | 프로젝트를 제거하시겠습니까? | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
-| Remove section | 섹션 제거 | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
-| Remove section? | 섹션을 제거하시겠습니까? | plugin thread-list (title) | `src/bb-0.51-10.json` |
-| Remove selected | 선택 항목 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove send time | 보낼 시간 제거 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Remove source | 소스 제거 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

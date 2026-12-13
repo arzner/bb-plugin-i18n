@@ -362,15 +362,18 @@
 | Failed to copy selection | Не вдалося скопіювати виділення | ThreadTerminalView (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to copy thread link | Не вдалося скопіювати посилання на тред | index (text) | `src/bb-0.51-02.json` |
 | Failed to copy value | Не вдалося скопіювати значення | plugin git, thread-detail (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to create | Не вдалося створити |  | `core.json` |
 | Failed to create project. | Не вдалося створити проєкт. | index (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to create section. | Не вдалося створити розділ. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Failed to create thread | Не вдалося створити тред | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-02.json` |
 | Failed to create thread. | Не вдалося створити тред. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to delete | Не вдалося видалити |  | `core.json` |
 | Failed to delete queued message | Не вдалося видалити повідомлення з черги | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to delete queued message. | Не вдалося видалити повідомлення з черги. | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to delete skill. | Не вдалося видалити навичку. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | Не вдалося видалити тред. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | Не вдалося видалити треди. | index (text) | `src/bb-0.51-02.json` |
+| Failed to edit | Не вдалося відредагувати |  | `core.json` |
 | Failed to edit message | Не вдалося відредагувати повідомлення | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | Не вдалося відредагувати повідомлення в черзі | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | Не вдалося відредагувати повідомлення | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -422,6 +425,7 @@
 | Failed to remove project. | Не вдалося видалити проєкт. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to remove section. | Не вдалося видалити розділ. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Failed to remove source. | Не вдалося видалити джерело. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to rename | Не вдалося перейменувати |  | `core.json` |
 | Failed to rename terminal. | Не вдалося перейменувати термінал. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to rename thread. | Не вдалося перейменувати тред. | index (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to reorder pinned thread. | Не вдалося змінити порядок закріпленого треду. | plugin thread-list (fallbackMessage) | `src/bb-0.51-09.json` |
@@ -487,6 +491,7 @@
 | File actions | Дії з файлом | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | File attachment | Вкладений файл | ThreadOutline (text) | `src/bb-0.51-03.json` |
 | File changed on disk, edits not saved. | Файл змінився на диску, правки не збережено. | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
+| file changes | зміни файлів |  | `core.json` |
 | File changes pending approval | Зміни файлів очікують схвалення | thread-detail (text) | `src/bb-0.51-03.json` |
 | File default | Типовий файл | SettingsView (label) | `src/bb-0.51-03.json` |
 | File diffs in threads, the diff panel, and plugin views. | Дифи файлів у тредах, панель дифів і подання плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-03.json` |
@@ -819,6 +824,10 @@
 | Interrupted subagent: | Субагента перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | Інструмент перервано: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Перерваний вебпошук: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | Перервано під час створення |  | `core.json` |
+| Interrupted while deleting | Перервано під час видалення |  | `core.json` |
+| Interrupted while editing | Перервано під час редагування |  | `core.json` |
+| Interrupted while renaming | Перервано під час перейменування |  | `core.json` |
 | Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
@@ -997,14 +1006,5 @@
 | Loading more… | Завантаження ще… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | Завантаження нової вкладки | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | Завантаження старіших повідомлень... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading older messages… | Завантаження старіших повідомлень… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading page | Завантаження сторінки | index (aria-label) | `src/bb-0.51-04.json` |
-| Loading PDF… | Завантаження PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| Loading plugin | Завантаження плагіна | ToolsView (message) | `src/bb-0.51-04.json` |
-| Loading plugin settings… | Завантаження налаштувань плагіна… | ToolsView (text) | `src/bb-0.51-04.json` |
-| Loading plugins | Завантаження плагінів | ToolsView (text, message) | `src/bb-0.51-04.json` |
-| Loading preview… | Завантаження перегляду… | FilePreview (text) | `src/bb-0.51-04.json` |
-| Loading projects… | Завантаження проєктів… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
-| Loading prompts timed out. Try again. | Час завантаження промптів минув. Спробуй ще раз. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

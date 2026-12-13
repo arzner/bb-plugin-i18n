@@ -1185,7 +1185,7 @@
  },
  {
   "en": "assigned to",
-  "ko": ""
+  "ko": "상위 스레드에 할당됨:"
  },
  {
   "en": "banners[].component",
@@ -1301,7 +1301,7 @@
  },
  {
   "en": "released from",
-  "ko": ""
+  "ko": "상위 스레드에서 해제됨:"
  },
  {
   "en": "reply drafted",

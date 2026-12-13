@@ -50,6 +50,7 @@ import {
   CHILD_PROMPT_SELECTOR,
   CONCURRENCY_HOST_ROW_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
+  FILE_PATH_TITLE_SELECTOR,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
@@ -71,6 +72,7 @@ import {
   QUESTION_TAB_LABEL_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
+  TIMELINE_THREAD_LINK_SELECTOR,
   TIMELINE_TITLE_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
@@ -315,6 +317,27 @@ const ROW_PIECE_TEXT = 64;
  * one, so a thread titled "Read" leads no row of the agent's.
  */
 const ROW_LINK = "a[href]";
+/**
+ * Whether `piece` is the lead of a timeline row: the first piece of the
+ * row's title (`TIMELINE_TITLE_SELECTOR`), bb's verb before what the agent
+ * did, and not a link to a thread (a parent change starts with one).
+ */
+function isRowLead(piece: Element): boolean {
+  const row = piece.parentElement;
+  return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+}
+
+/**
+ * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows a
+ * thread's title as one of its pieces (`TIMELINE_THREAD_LINK_SELECTOR`):
+ * its `title` hint holds the title as well ("<thread> assigned to
+ * <parent>"), so the hint stays as bb wrote it.
+ */
+function linksThread(row: Element): boolean {
+  for (const piece of row.children) if (piece.matches(TIMELINE_THREAD_LINK_SELECTOR)) return true;
+  return false;
+}
+
 /** The name in a group's header: bb's truncated label span. */
 const GROUP_NAME = "span[title], span.truncate";
 /**
@@ -1994,15 +2017,19 @@ export class Translator {
    * it is the name beside the checkbox), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
-   * answer <question>"), or the provider's reason for an approval (the
-   * `title` of the card's title; "Click to collapse" on the unfolded title
-   * is bb's).
+   * answer <question>"), a thread's title (the `title` of a timeline row
+   * that links to a thread: "<thread> assigned to <parent>"), a file's
+   * path (the `title` of a file search's row of a path or a recent file,
+   * which shows bb's "open" too), or the provider's reason for an approval
+   * (the `title` of the card's title; "Click to collapse" on the unfolded
+   * title is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR) || this.machineCheckbox(element, english);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
-    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.agentRow(element);
+    if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
+    if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
   }
 
@@ -2396,6 +2423,7 @@ export class Translator {
         const title = element?.closest(SETTINGS_SECTION)?.getAttribute("data-settings-anchor");
         return title === null || title === undefined ? null : normalizeKey(title);
       },
+      timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
     };
   }
 

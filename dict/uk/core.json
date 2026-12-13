@@ -202,5 +202,65 @@
   {
     "en": "Machine: No machines",
     "uk": "Машина: Немає машин"
+  },
+  {
+    "en": "Permission granted for this turn:",
+    "uk": "Доступ надано на цей хід:"
+  },
+  {
+    "en": "Permission granted for this session:",
+    "uk": "Доступ надано на цей сеанс:"
+  },
+  {
+    "en": "Permission granted for this turn",
+    "uk": "Доступ надано на цей хід"
+  },
+  {
+    "en": "Permission granted for this session",
+    "uk": "Доступ надано на цей сеанс"
+  },
+  {
+    "en": "Failed to create",
+    "uk": "Не вдалося створити"
+  },
+  {
+    "en": "Failed to delete",
+    "uk": "Не вдалося видалити"
+  },
+  {
+    "en": "Failed to rename",
+    "uk": "Не вдалося перейменувати"
+  },
+  {
+    "en": "Failed to edit",
+    "uk": "Не вдалося відредагувати"
+  },
+  {
+    "en": "Interrupted while creating",
+    "uk": "Перервано під час створення"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "uk": "Перервано під час видалення"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "uk": "Перервано під час перейменування"
+  },
+  {
+    "en": "Interrupted while editing",
+    "uk": "Перервано під час редагування"
+  },
+  {
+    "en": "file changes",
+    "uk": "зміни файлів"
+  },
+  {
+    "en": "web search",
+    "uk": "вебпошук"
+  },
+  {
+    "en": "transferred to",
+    "uk": "передано"
   }
 ]

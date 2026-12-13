@@ -606,3 +606,16 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Pergunta 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 de 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 de 3, Pergunta 2 de 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | Brazilian Portuguese |
+|---|---|
+| Permission granted for this turn: / …for this session: | Permissão concedida para este turno: / para esta sessão: |
+| Failed to create / delete / rename / edit (the path after it) | Falha ao criar / excluir / renomear / editar |
+| Interrupted while creating / deleting / renaming / editing | Interrompido ao criar / excluir / renomear / editar |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Aguardando aprovação para editar &lt;path&gt; |
+| file changes, web search | alterações de arquivos, busca na web |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | atribuída a, liberada de, transferida para |
+
+The verbs of a parent change agree with «conversa» (feminine). bb's fallback "parent" (a change that names no parent) stays English (#213).

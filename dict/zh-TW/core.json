@@ -198,5 +198,65 @@
   {
     "en": "Machine: No machines",
     "zh-TW": "機器：沒有機器"
+  },
+  {
+    "en": "Permission granted for this turn:",
+    "zh-TW": "已授予本回合權限："
+  },
+  {
+    "en": "Permission granted for this session:",
+    "zh-TW": "已授予本次工作階段權限："
+  },
+  {
+    "en": "Permission granted for this turn",
+    "zh-TW": "已授予本回合權限"
+  },
+  {
+    "en": "Permission granted for this session",
+    "zh-TW": "已授予本次工作階段權限"
+  },
+  {
+    "en": "Failed to create",
+    "zh-TW": "建立失敗"
+  },
+  {
+    "en": "Failed to delete",
+    "zh-TW": "刪除失敗"
+  },
+  {
+    "en": "Failed to rename",
+    "zh-TW": "重新命名失敗"
+  },
+  {
+    "en": "Failed to edit",
+    "zh-TW": "編輯失敗"
+  },
+  {
+    "en": "Interrupted while creating",
+    "zh-TW": "建立時被中斷"
+  },
+  {
+    "en": "Interrupted while deleting",
+    "zh-TW": "刪除時被中斷"
+  },
+  {
+    "en": "Interrupted while renaming",
+    "zh-TW": "重新命名時被中斷"
+  },
+  {
+    "en": "Interrupted while editing",
+    "zh-TW": "編輯時被中斷"
+  },
+  {
+    "en": "file changes",
+    "zh-TW": "檔案變更"
+  },
+  {
+    "en": "web search",
+    "zh-TW": "網頁搜尋"
+  },
+  {
+    "en": "transferred to",
+    "zh-TW": "已轉移給"
   }
 ]

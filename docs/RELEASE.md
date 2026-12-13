@@ -211,7 +211,14 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   label at all (README, "Strings seen at runtime"). A new element in which
   bb shows such a name goes into `USER_CONTENT_SELECTOR` in
   `src/translate.ts` when it holds nothing but the name, otherwise into
-  `UNCOLLECTED_SELECTOR`.
+  `UNCOLLECTED_SELECTOR`. So does a file's or a folder's name
+  (`FILE_NAME_SELECTOR`, #204): its anchors are bb's markup (a changed
+  file's status icon, the thread storage's "Open <path>", the file
+  search's result ids), so after a release name a file "Settings" in a
+  live check thread's repository and its thread storage and look at the
+  Info panel and the file search; a new place that shows a path without
+  bb's path component (the left-to-right marks around it) belongs there
+  too.
 
 Then:
 

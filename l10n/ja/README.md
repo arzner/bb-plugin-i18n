@@ -45,15 +45,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4803 |
-| kept in English on purpose | 48 |
+| translated | 4820 |
+| kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 127 |
 | hints with the name their place shows | 15 |
 | texts and hints of the sidebar's usage panel | 11 |
-| sentences translated as one unit | 45 |
+| sentences translated as one unit | 46 |
 | window titles | 40 |
 
 ## Strings
@@ -63,10 +63,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupted web search: |
-| [3](strings-03.md) | Interrupted workflow: | Plugin updates |
-| [4](strings-04.md) | Plugins | Status |
-| [5](strings-05.md) | Status unavailable | → rendering first cut |
+| [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupt (Control C) |
+| [3](strings-03.md) | Interrupted fetch: | Plugin returned an unexpected createSide… |
+| [4](strings-04.md) | Plugin RPC request failed | Started workflow |
+| [5](strings-05.md) | Starting | → rendering first cut |
 
 ## Templates
 
@@ -317,6 +317,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | これにより、データベース、設定、プラグインのデータが完全に削除されます。これらは │ \[…\] │ が │ \[…\] │ へのサーバー移行時に残したものです。 │ \[…\] │ 上のサーバーには影響しません。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 送信先： │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Waiting for approval │ to edit │ \[…\] | 編集の承認を │ 待っています： │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 
 ## Window titles
 

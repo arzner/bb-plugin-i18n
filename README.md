@@ -237,11 +237,17 @@ in every language:
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
 | | a child thread's title above its card in the parent ("<title>: <prompt>", bb 0.52), a plain link, whatever the card (a plugin's form too) | the first link to a thread in the line's paragraph, `p[class~="max-h-[calc(5lh+0.125rem)]"]` (that height limit is the line's alone in bb 0.52) |
+| | a thread's title in a timeline row (bb 0.52): a parent change ("<thread> assigned to <parent>", "released from", "transferred to", both threads) and a notice that leads with a thread ("<thread> needs attention"), with the row's `title` hint, which holds the titles too | a link to a thread (`a[href*="/threads/"]`) right in a row's title span (`[data-timeline-row-id] span[title]`); bb links a row's piece only to a thread, and its fallback "parent" (a change that names no parent) is no link |
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), translated only around the title its row shows (see below) and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker, the last crumb of a project's settings page (bb 0.52) | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]`; `[aria-current="page"]` after the crumb `a[href$="/settings/projects"]` |
 | | a machine's projects on its settings page (the row "Projects", bb 0.52), not Personal | the links `a[href*="/settings/projects/"]` in `span.truncate > span` of a settings label row's value |
 | a project's or a folder's name in the worktree plugin | Settings → Plugins → Worktree: the rows of a project's warm worktrees and of its folders (bb 0.52), whose hints hold the names (see the name hints below) | the title of each row (`[role="listitem"] > div:first-child > div > span:first-child`) in the list with an `aria-label` of `[data-bb-plugin="environment-git-worktree"]` and in the lists nested in it |
+| a file's or a folder's name (bb 0.52) | the thread's Info panel: a changed file of the Git plugin ("Uncommitted files", a commit's "Files changed") with its hint "<status> · <path>", a file or a folder of the thread storage with its hint ("Open <path>", the folder's path), also while searching | the name's button in a tree row whose leading icon is an image labelled with the file's status (`li:has(> span[role="img"][aria-label]) > span > button:first-child`, the only tree row of bb's with a labelled icon); the button whose `title` starts with "Open " (the only tree row of bb's whose hint says so) and the button or span whose only child is a dimmed span (`span.text-subtle-foreground`, the folder's name); all in `section[data-info-section]` |
+| | the Git plugin's Diff tab: a repository's name above its files when the diff spans several | `[data-repo-header] > span:first-child` |
+| | a new tab's file search: a file of the folder or of the thread storage, a path on the machine, a recent file (with its hint, the path) | the name in a result's button, told by its id: `file-search-result-workspace-…`, `…-thread-storage-…`, `…-host-…`, `…-recent-…` (bb's actions are `file-search-result-start-terminal`, `…-open-browser`) |
+| | the folder browser of a project on another machine: a file's or a folder's name | `span[title]` in a row of its virtualized list (`li[data-index]`, not a toast's `li[data-sonner-toast]`) |
+| | a file bb cannot preview: its name above its type and size | `p.font-medium` first in the card whose link downloads the file (`div:has(> a[download])`) |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 | a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
 | | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
@@ -253,6 +259,13 @@ in every language:
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | | the dialog that installs bb's CLI skills (Settings, with several machines): each machine's name and its checkbox's hint | the span after the status dot (an empty `span[aria-hidden="true"]`) after a `button[role="checkbox"]` in a `label` of a `[role="dialog"]`; the checkbox's `aria-label` while it is the name beside it |
 | a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
+
+Everywhere else bb 0.52 shows a file's path through its path component,
+between two left-to-right marks (`\u200E`) that no key holds, so a path
+never reads as a label there: the timeline's file rows and diffs, the Diff
+tab's file headers, a file preview's header, the composer's changed files,
+the folder after a file's name in the places above. The places with no
+marker of their own are in [Known limitations](#known-limitations).
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -375,7 +388,7 @@ language:
 | a tool call's ask (an ACP agent's) | the headline (what the tool is to do, or the tool's name) and the tool after "Tool: " | "Tool:" | `[data-testid="tool-use-ask"] > div:first-child > span.font-mono`; the line `["Tool: ", NAME]` of `NAME_SENTENCES` |
 | the plan card's title (bb 0.52, a plan mode's "Ready to code?") | the reason the provider gives, text and `title` | "Ready to code?" when there is none, "Plan review", the hint "Click to collapse" | `section[data-testid="plan-review-banner"] h3` and its button |
 | a question's row in the timeline | the question after "Waiting for answer", "Delivering answer", "Answered" or "Asked"; after "Answered" the answer ("— Red, Blue"); the row's `title`, which reads the row whole | the lead; "2 questions", which bb writes for several questions (a question that reads so after "Answered" without an answer, or after "Asked", reads as bb's) | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`src/agent-words.ts`) |
-| the timeline's other rows of an agent's work (#186) | the piece after bb's lead: the permission after "Permission granted for this session:" (and "…for this turn:", "Permission granted:", "Permission denied:", "Permission grant interrupted:"), the command after "Running" or "Ran", the tool after "Ran tool" or "Running tool:", a subagent's, a background command's or a workflow's task, a subagent's type after its task ("(Explore)") and the reason an interrupted permission gives ("(offline)"), the path after "Read", "Edited" or "Failed to edit", the queries after "Ran web search:", the address after "Fetched:", the plan's step after "Updated plan"; the piece after a provider's label of a tool ("Read file", "Ran command"; `BB_TOOL_LABELS`, `BB_TOOL_DONE_LABELS`), also a search's ("Searched" "<title>" where bb reads no query); the third piece after "Waiting for approval" "to run" ("to use", "to edit"), "Waiting for permission" or "Delivering permission" "to use"; the row's `title`, also a search's that holds the query | the lead and the label; what bb writes in that place itself: "file changes" after "Permission denied:", "web search" for a search without queries, "2/5 steps done", a provider's label of a tool in the background without a title, a duration ("3s", an empty timer in its first second), and bb's summary of several pieces of work, read whole with the count each verb starts with ("Ran" "2 commands", "Edited" "3 files, ran 1 tool"); a search's row ("Searched files" "for <query>", "matching …", "in …", "files"), which is a [row](#sentences-split-into-pieces) of its own | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`AGENT_PIECE_LEADS` in `src/agent-words.ts`), not by bb's emphasized style, which a summary's rows do not show |
+| the timeline's other rows of an agent's work (#186) | the piece after bb's lead: the permission after "Permission granted for this session:" (and "…for this turn:", "Permission granted:", "Permission denied:", "Permission grant interrupted:"), the command after "Running" or "Ran", the tool after "Ran tool" or "Running tool:", a subagent's, a background command's or a workflow's task, a subagent's type after its task ("(Explore)") and the reason an interrupted permission gives ("(offline)"), the path after "Read", "Edited", "Failed to edit" (and "create", "delete", "rename") or "Interrupted while editing" (and "creating", "deleting", "renaming"), the queries after "Ran web search:", the address after "Fetched:", the plan's step after "Updated plan"; the piece after a provider's label of a tool ("Read file", "Ran command"; `BB_TOOL_LABELS`, `BB_TOOL_DONE_LABELS`), also a search's ("Searched" "<title>" where bb reads no query); the third piece after "Waiting for approval" "to run" ("to use", "to edit"), "Waiting for permission" or "Delivering permission" "to use"; the row's `title`, also a search's that holds the query | the lead and the label (Russian and German read "Read" there as a file the agent has read, a [context entry](#context-dependent-translations) of its own, and "Waiting for approval" "to edit" as a [row](#sentences-split-into-pieces) around the path); what bb writes in that place itself: "file changes" after "Permission denied:", "web search" for a search without queries, "2/5 steps done", a provider's label of a tool in the background without a title, a duration ("3s", an empty timer in its first second), and bb's summary of several pieces of work, read whole with the count each verb starts with ("Ran" "2 commands", "Edited" "3 files, ran 1 tool"); a search's row ("Searched files" "for <query>", "matching …", "in …", "files"), which is a [row](#sentences-split-into-pieces) of its own | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`AGENT_PIECE_LEADS` in `src/agent-words.ts`), not by bb's emphasized style, which a summary's rows do not show |
 | a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
 | the answer field's hint ("<short label> answer") | the question's short label, once a language has a template `{name} answer`: the hint is translated by a template that keeps the label whole or not at all, even where "<label> answer" is a label of bb's ("Submit answer") | "Question {n}", the short label bb writes for the n-th question when the agent gave none | the `aria-label` of `section[data-testid="user-question-banner"] textarea` |
 
@@ -1100,7 +1113,8 @@ holds such entries, each with exactly one condition:
   { "en": "New", "ru": "Новые", "ancestorAriaLabel": "New messages",
     "note": "the divider above unread messages in a thread" },
   { "en": "Clean", "ru": "Без конфликтов", "siblingText": "Mergeability" },
-  { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" }
+  { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" },
+  { "en": "Read", "ru": "Прочитано", "timelineRow": "lead" }
 ]
 ```
 
@@ -1111,6 +1125,11 @@ holds such entries, each with exactly one condition:
   neighbours.
 - `settingsSection`: the label is in the settings section with this title.
   bb marks a section with `data-settings-anchor="<title>"`.
+- `timelineRow`: the label's part of a row of a thread's timeline; `lead`
+  is the row's first piece, bb's lead (`[data-timeline-row-id] span[title]`,
+  not a link to a thread). "Read" before the path of a file the agent has
+  read is a participle in Russian and German («Прочитано», "Gelesen"); the
+  same "Read" anywhere else keeps the general entry («Читать», "Lesen").
 
 Every condition compares with bb's English, never with a translation: the
 divider's aria-label already reads «Новые сообщения» when its "New" is
@@ -1640,6 +1659,15 @@ section.
   language translates yet (#165). A sentence of bb's that
   holds a machine's name in one string ("Nothing to update on Server.",
   "Server is offline.") keeps the name only through a template.
+  A file's name (#204) is still translated when it equals a key where bb
+  0.52 shows it with nothing that tells a file apart: the label of a file
+  preview's tab in the panel, with its hint and "Close <name>" (the same
+  tab pill shows bb's own tabs, "Info" or "Diff"), and a file attached to
+  a message another thread or an automation sent (a chip without a marker
+  under the message). A commit's subject in the Info panel's "Commits" and
+  a CSV file's cells in its preview are user content of the same kind,
+  not names of files, and are translated when they equal a key too (#210,
+  #211).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by, so
@@ -1652,9 +1680,9 @@ section.
   taken for bb's in an "Asked" row and in an "Answered" row without an
   answer, and a command that reads exactly like the rest of bb's summary
   after "Ran" or "Running" ("2 commands, edited 1 file"), or a path that
-  does after a file change's verb ("3 files"). Some leads of these rows have no translation yet
-  (#201), and a thread's title in a row that assigns a thread to a parent
-  is translated when it equals a key (#202). The count after a row's lead ("Answered", "Asked", "Waiting for
+  does after a file change's verb ("3 files"). A parent change that names no parent thread
+  reads "<thread> assigned to parent": bb's word "parent" stays English,
+  since its case depends on the verb before it (#213). The count after a row's lead ("Answered", "Asked", "Waiting for
   answers to") is a piece of its own, translated on its own: a lead that
   needs another word order or case with a count after it reads awkwardly
   in some languages until a row entry reorders the pieces.

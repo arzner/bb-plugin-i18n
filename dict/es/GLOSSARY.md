@@ -556,3 +556,16 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Pregunta 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 de 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 de 3, Pregunta 2 de 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | Spanish |
+|---|---|
+| Permission granted for this turn: / …for this session: | Permiso concedido para este turno: / para esta sesión: |
+| Failed to create / delete / rename / edit (the path after it) | No se pudo crear / eliminar / renombrar / editar |
+| Interrupted while creating / deleting / renaming / editing | Interrumpido al crear / eliminar / renombrar / editar |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Esperando aprobación para editar &lt;path&gt; |
+| file changes, web search | cambios de archivos, búsqueda web |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | asignado a, liberado de, transferido a |
+
+The verbs of a parent change agree with «hilo» (masculine). bb's fallback "parent" (a change that names no parent) stays English (#213).

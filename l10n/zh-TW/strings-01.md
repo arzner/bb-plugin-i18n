@@ -283,7 +283,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | 在你傳送幾則提示詞後，請求一次 GitHub 星號。 | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-08.json` |
 | Assign parent thread | 指定父對話 | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 指派給我 | plugin github (text) | `src/bb-0.51-08.json` |
-| assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to | 已指派給 | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | 已指派給你 |  | `core.json` |
 | Assignee | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |

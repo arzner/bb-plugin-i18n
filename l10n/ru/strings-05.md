@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
+| Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
+| project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
+| Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
+| Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
+| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
+| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
+| Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
@@ -184,6 +197,7 @@
 | Reaches a different bb server | Ведёт на другой сервер bb | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reactions coming soon | Реакции скоро появятся | plugin tasks (title) | `src/bb-0.50-plugins.json` |
 | Read | Читать | thread-detail, workspace-route (prefix, text) | `src/wave2-10.json` |
+| Read | Прочитано<br>*only as the lead of a timeline row* | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry | `context.json` |
 | Read 1 path | Прочитан 1 путь | thread-detail (text) | `src/wave2-10.json` |
 | Read aloud | Читать вслух |  | `src/wave5.json` |
 | Read applyPromo.ts | Прочитан applyPromo.ts |  | `src/wave2-06.json` |
@@ -297,7 +311,7 @@
 | Release readiness | Готовность к релизу | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Release restorable provider sessions after 30 idle minutes. A change can take up to five minutes. | Освобождать восстановимые сессии провайдеров после 30 минут простоя. Изменение может занять до пяти минут. |  | `src/wave2-06.json` |
 | Release, capabilities, and health live on | *not used: sentence fragment* |  | `src/wave3.json` |
-| released from | освобождён от | thread-detail (release) | `src/wave2-12.json` |
+| released from | освобождено от | thread-detail (release) | `src/wave2-12.json` |
 | Relevance | Релевантность | ThreadSearchPaletteMode (label) | `src/bb-0.50.json` |
 | Reliability | Надёжность |  | `src/wave5.json` |
 | Reload | Перезагрузить | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/batch4.json` |
@@ -993,18 +1007,5 @@
 | Show keyboard hints when holding CMD / Control | Показывать подсказки клавиш при удержании CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/batch1.json` |
 | Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
 | Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
-| Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
-| Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
-| Show more | Показать ещё | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `core.json` |
-| Show more archived threads | Показать больше тредов из архива | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show more threads | Показать больше тредов | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show N more | Показать ещё N |  | `src/wave2-02.json` |
-| Show or hide keyboard | Показать или скрыть клавиатуру | ThreadTerminalView (label) | `src/bb-0.50.json` |
-| Show or hide the app sidebar. | Показать или скрыть боковую панель приложения. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or hide the secondary panel. | Показать или скрыть дополнительную панель. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
-| Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

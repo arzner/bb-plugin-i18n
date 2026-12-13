@@ -192,6 +192,21 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
   const templates = patternsFor(locale);
   /** What `locale` shows for one of bb's labels on its own: its translation, or its English. */
   const bbLabel = (english: string) => translateValue(dictionary, english, templates) ?? english;
+  const context = contextFor(locale);
+  /**
+   * What `locale` shows for one of bb's labels as a row's lead: a context
+   * entry for a timeline row's lead ("Read" is «Прочитано» there, #201), or
+   * the label on its own.
+   */
+  const leadLabel = (english: string) =>
+    translateValue(dictionary, english, templates, (key) =>
+      context?.resolve(key, {
+        ancestorAriaLabels: () => [],
+        siblingTexts: () => [],
+        settingsSection: () => null,
+        timelineRowPart: () => "lead",
+      }),
+    ) ?? english;
 
   function start(markup: string, options: Partial<ConstructorParameters<typeof Translator>[0]> = {}) {
     document.body.innerHTML = markup;
@@ -249,16 +264,16 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
   it.each(["Settings", "Cancel", "Read"])("keeps %s after each lead, and translates the lead", (piece) => {
     start(LEADS.map((lead, index) => timelineRow(`r${index}`, [lead, piece], { em: 1 })).join(""));
     LEADS.forEach((lead, index) => {
-      expect(byId(`r${index}-0`).textContent, lead).toBe(bbLabel(lead));
+      expect(byId(`r${index}-0`).textContent, lead).toBe(leadLabel(lead));
       expect(byId(`r${index}-1`).textContent, lead).toBe(piece);
     });
   });
 
   it("keeps a tool named \"Read\" while translating the lead \"Read\"", () => {
     start(timelineRow("tool", ["Ran tool", "Read"], { em: 1 }) + timelineRow("file", ["Read", "Cancel"], { em: 1 }));
-    expect(byId("tool-0").textContent).toBe(bbLabel("Ran tool"));
+    expect(byId("tool-0").textContent).toBe(leadLabel("Ran tool"));
     expect(byId("tool-1").textContent).toBe("Read");
-    expect(byId("file-0").textContent).toBe(bbLabel("Read"));
+    expect(byId("file-0").textContent).toBe(leadLabel("Read"));
     expect(byId("file-1").textContent).toBe("Cancel");
   });
 
@@ -274,7 +289,7 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     expect(byId("plain-1").textContent).toBe("Settings");
   });
 
-  it("keeps the third piece after bb's lead and the word between, with and without a row of the language", () => {
+  it("keeps the third piece after bb's lead and the word between, in the language's row", () => {
     start(
       timelineRow("run", ["Waiting for approval", "to run", "Settings"], { em: 2 }) +
         timelineRow("use", ["Waiting for permission", "to use", "Cancel"], { em: 2 }) +
@@ -284,7 +299,9 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     expect(byId("run-0").textContent).not.toBe("Waiting for approval");
     expect(byId("use-2").textContent).toBe("Cancel");
     expect(byId("edit-2").textContent).toBe("Settings");
-    expect(byId("edit-0").textContent).toBe(bbLabel("Waiting for approval"));
+    // Every language has a row for it since #201.
+    expect(byId("edit-0").textContent).not.toBe("Waiting for approval");
+    expect(byId("edit-1").textContent).not.toBe("to edit");
   });
 
   it("translates what bb writes in the agent's place as before", () => {

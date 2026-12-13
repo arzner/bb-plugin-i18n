@@ -321,7 +321,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | いくつかプロンプトを送った後に、一度だけ GitHub のスターをお願いします。 | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-07.json` |
 | Assign parent thread | 親スレッドを割り当て | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 自分に割り当て | plugin github (text) | `src/bb-0.51-07.json` |
-| assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-06.json` |
+| assigned to | を親スレッドに割り当て： | thread-detail (assign) | `src/bb-0.51-06.json` |
 | assigned to you | あなたに割り当て |  | `core.json` |
 | Assignee | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |
 | Assignees | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |

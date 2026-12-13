@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
+| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
+| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
+| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
+| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
+| Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran 48 tests | 48 Tests ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran advisor\_review | advisor\_review ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran an automation | Eine Automatisierung ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran background agent: | Hintergrund-Agent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran background command: | Hintergrundbefehl ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran command | Befehl ausgeführt | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Ran headroom\_status | headroom\_status ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran JavaScript | JavaScript ausgeführt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
@@ -35,6 +48,7 @@
 | Reaches a different bb server | Führt zu einem anderen bb-Server | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reactions coming soon | Reaktionen kommen bald | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Read | Lesen | thread-detail, workspace-route (prefix, text) | `src/bb-0.50-24.json` |
+| Read | Gelesen<br>*only as the lead of a timeline row* | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry | `context.json` |
 | Read 1 path | 1 Pfad gelesen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Read aloud | Vorlesen |  | `src/bb-0.50-12.json` |
 | Read applyPromo.ts | applyPromo.ts gelesen |  | `src/bb-0.50-12.json` |
@@ -993,18 +1007,5 @@
 | Specific hosts | Bestimmte Hosts | plugin keep-awake (aria-label, text) | `src/bb-0.50-31.json` |
 | Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
 | Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
-| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
-| Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
-| Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
-| Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
-| Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
-| Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
-| Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
-| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
-| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
-| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
-| Squash merging | Squash-Merge läuft |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

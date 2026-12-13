@@ -283,7 +283,7 @@
 | Asks once for a GitHub star after you have sent a few prompts. | 프롬프트를 몇 번 보낸 후 GitHub 스타를 한 번 요청합니다. | marketplace, plugin github-star (description, manifest.description) | `src/bb-0.51-08.json` |
 | Assign parent thread | 상위 스레드 지정 | ThreadInfoEntries (mobileTitle) | `src/bb-0.51-01.json` |
 | Assign to me | 나에게 할당 | plugin github (text) | `src/bb-0.51-08.json` |
-| assigned to | *kept in English on purpose* | thread-detail (assign) | `src/bb-0.51-07.json` |
+| assigned to | 상위 스레드에 할당됨: | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | 나에게 할당됨 |  | `core.json` |
 | Assignee | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |

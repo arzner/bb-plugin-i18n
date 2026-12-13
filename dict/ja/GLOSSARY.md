@@ -552,3 +552,16 @@ of the section above, the frame is the language's.
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 質問 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3、質問 2 / 3 |
+
+## The timeline's leads and parent changes (#201)
+
+| English | Japanese |
+|---|---|
+| Permission granted for this turn: / …for this session: | このターンの権限を付与しました： / このセッションの権限を付与しました： |
+| Failed to create / delete / rename / edit (the path after it) | 作成 / 削除 / 名前の変更 / 編集に失敗しました |
+| Interrupted while creating / deleting / renaming / editing | 作成中 / 削除中 / 名前の変更中 / 編集中に中断されました |
+| Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 編集の承認を待っています：&lt;path&gt; |
+| file changes, web search | ファイルの変更, Web 検索 |
+| &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | を親スレッドに割り当て： / を親スレッドから解除： / を親スレッドに移動： |
+
+The verb of a parent change follows the child thread's title and ends in a full-width colon before the parent's, so the sentence reads in Japanese order without moving the links. bb's fallback "parent" (a change that names no parent) stays English (#213).

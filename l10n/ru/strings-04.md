@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory plugin details | Сведения о плагине «Память» |  | `src/wave2-02.json` |
+| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
+| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
+| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
+| Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
+| Merge base | База | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
 | Merge the environment's pull request with the given method. | Влить пул-реквест окружения указанным способом. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
 | Mergeability unknown | Возможность слияния неизвестна |  | `src/wave2-06.json` |
@@ -799,6 +808,10 @@
 | Permission grant interrupted | Выдача доступа прервана | thread-detail (text) | `src/wave2-10.json` |
 | Permission grant interrupted: | Выдача доступа прервана: | thread-detail (text) | `src/wave2-10.json` |
 | Permission granted | Доступ выдан | thread-detail (text) | `src/wave2-10.json` |
+| Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
+| Permission granted for this session: | Доступ выдан на эту сессию: |  | `core.json` |
+| Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
+| Permission granted for this turn: | Доступ выдан на этот ход: |  | `core.json` |
 | Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
 | Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
 | Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
@@ -994,18 +1007,5 @@
 | Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
 | Project (Off) | Проект (Выкл) |  | `core.json` |
 | Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
-| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
-| Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
-| project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
-| Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
-| Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
-| Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
-| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
-| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
-| Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

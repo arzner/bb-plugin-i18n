@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
+| Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
+| Worked for | Gearbeitet für | thread-detail (text) | `src/bb-0.50-24.json` |
+| Worked for (8m 14s) | Gearbeitet (8m 14s) |  | `src/bb-0.50-15.json` |
+| Worked for … | Gearbeitet … |  | `src/bb-0.50-15.json` |
+| Worked for... | Gearbeitet… |  | `src/bb-0.50-15.json` |
+| Worker thread | Worker-Thread |  | `src/bb-0.50-15.json` |
+| Workflow | *same as English* | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.50-17.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | Workflow-Datei im Ursprungsordner; relative Pfade gelten ab dem Arbeitsverzeichnis der CLI | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | Workflow fertig | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Workflow run | Workflow-Lauf | plugin workflows (title) | `src/bb-0.50-35.json` |
+| Workflow run not found. | Workflow-Lauf nicht gefunden. | plugin workflows (text) | `src/bb-0.50-35.json` |
+| Workflow running | Workflow läuft | plugin-frontend (workflow) | `src/bb-0.50-17.json` |
+| Workflows | *same as English* | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.50-15.json` |
+| Workflows settings | Einstellungen von Workflows |  | `src/bb-0.50-15.json` |
 | Working | Arbeitet | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50-18.json` |
 | Working directory unavailable | Arbeitsverzeichnis nicht verfügbar | plugin automations (text) | `src/bb-0.50-28.json` |
 | Working for you | Arbeitet für dich | ToolsView (text) | `src/bb-0.50-26.json` |

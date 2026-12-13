@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading page | 正在載入頁面 | index (aria-label) | `src/bb-0.51-04.json` |
+| Loading PDF… | 正在載入 PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
+| Loading plugin | 正在載入外掛 | ToolsView (message) | `src/bb-0.51-04.json` |
+| Loading plugin settings… | 正在載入外掛設定… | ToolsView (text) | `src/bb-0.51-04.json` |
+| Loading plugins | 正在載入外掛 | ToolsView (text, message) | `src/bb-0.51-04.json` |
+| Loading preview… | 正在載入預覽… | FilePreview (text) | `src/bb-0.51-04.json` |
+| Loading projects… | 正在載入專案… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
+| Loading prompts timed out. Try again. | 載入提示詞逾時，請重試。 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading providers… | 正在載入提供者… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | 正在載入已排入佇列的訊息 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | 正在載入推理強度 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
 | Loading registry skill | 正在載入登錄庫技能 | plugin skills (message) | `src/bb-0.51-04.json` |
@@ -669,6 +678,10 @@
 | Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
+| Permission granted for this session: | 已授予本次工作階段權限： |  | `core.json` |
+| Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
+| Permission granted for this turn: | 已授予本回合權限： |  | `core.json` |
 | Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -961,7 +974,7 @@
 | Release details are unavailable. You can still download the APK. | 版本詳細資訊無法使用。你仍然可以下載 APK。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | 釋放閒置的代理程式工作階段 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 版本資訊 | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| released from | 已脫離 | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 相關性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 重新載入 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | 重新載入 bb | index (text) | `src/bb-0.51-05.json` |
@@ -994,18 +1007,5 @@
 | Remove due date | 移除截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | 從 bb 中移除 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | 移除執行個體 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove instances | 移除執行個體 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove machine | 移除機器 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
-| Remove orphans | 移除孤立檔案 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Remove plugin from bb? | 從 bb 中移除外掛？ | ToolsView (title) | `src/bb-0.51-05.json` |
-| Remove project | 移除專案 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove project? | 移除專案？ | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
-| Remove section | 移除區段 | plugin thread-list (confirmLabel) | `src/bb-0.51-10.json` |
-| Remove section? | 移除區段？ | plugin thread-list (title) | `src/bb-0.51-10.json` |
-| Remove selected | 移除所選 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove send time | 移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Remove source | 移除來源 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

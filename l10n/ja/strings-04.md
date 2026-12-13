@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
+| Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
+| Plugin safe mode is on | プラグインのセーフモードはオンです | index (text) | `src/bb-0.51-04.json` |
+| Plugin settings | プラグインの設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-04.json` |
+| Plugin source | プラグインのソース | ToolsView (aria-label) | `src/bb-0.51-04.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 入力欄を描画するプラグイン：bb--composer/composer のようなプラグインキー、または \_\_automatic\_\_（インストールしたプラグインの最初の入力欄、次に同梱の Composer プラグインを使用）。プラグインキーのプラグインが無効またはアンインストール済みの場合は \_\_automatic\_\_ として扱われます。入力欄のプラグインが1つも有効でない場合、入力欄は表示されません。 | index (text) | `src/bb-0.51-04.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | サイドバーのスレッド一覧を描画するプラグイン、または \_\_automatic\_\_（同梱の thread-list/thread-list 以外で最初にインストールされたスレッド一覧プラグイン。なければ同梱のもの）。旧値の \_\_builtin\_\_ は thread-list/thread-list として扱われます。プラグインキーのプラグインが無効またはアンインストール済みの場合は \_\_automatic\_\_ として扱われます。 | index (text) | `src/bb-0.51-04.json` |
+| Plugin uninstall failed | プラグインのアンインストールに失敗しました | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin uninstalled | プラグインをアンインストールしました | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin update failed | プラグインの更新に失敗しました | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-04.json` |
+| Plugin update queued | プラグインの更新をキューに追加しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin updated | プラグインを更新しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
 | Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
@@ -250,7 +263,7 @@
 | Release idle agent sessions | アイドル状態のエージェントセッションを解放 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-04.json` |
 | Release notes | リリースノート | plugin skills (label) | `src/bb-0.51-04.json` |
 | Release readiness | リリース準備状況 | plugin automations (label) | `src/bb-0.52-03.json` |
-| released from | *kept in English on purpose* | thread-detail (release) | `src/bb-0.51-07.json` |
+| released from | を親スレッドから解除： | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 関連度 | ThreadSearchPaletteMode (label) | `src/bb-0.51-04.json` |
 | Reload | 再読み込み | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-04.json` |
 | Reload bb | bb を再読み込み | index (text) | `src/bb-0.51-05.json` |
@@ -993,18 +1006,5 @@
 | Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
-| Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
-| Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Starting sign in… | サインインを開始しています… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-05.json` |
-| Starting sign-in… | サインインを開始中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Starting terminal | ターミナルを起動中 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-05.json` |
-| Starting terminal… | ターミナルを起動しています… | ThreadTerminalPanel (text) | `src/bb-0.51-05.json` |
-| Starting the new server | 新しいサーバーを起動しています | server-move (text) | `src/bb-0.51-05.json` |
-| Starting the sign-in… | サインインを開始中… | plugin bb-harness (text) | `src/bb-0.52-03.json` |
-| Starting thread... | スレッドを開始しています… | root-compose, thread-detail (text) | `src/bb-0.51-05.json` |
-| Starting workflow | ワークフローを開始中 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
-| Starting... | 開始しています… | thread-detail (text) | `src/bb-0.51-05.json` |
-| Starting… | 起動しています… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-05.json` |
-| Status | ステータス | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
