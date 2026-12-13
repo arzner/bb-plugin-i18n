@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | Remover instância | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Remover instâncias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Remover máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
 | Remove orphans | Remover órfãos | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1006,5 +1004,7 @@
 | Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Sumário da conversa | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread timeline turn-state context is missing | Falta o contexto de estado do turno no histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread titles | Títulos das conversas | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

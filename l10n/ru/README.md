@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6110 |
+| translated | 6108 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
 | [3](strings-03.md) | Failed to move thread. | Memory kind |
-| [4](strings-04.md) | Memory plugin details | Project checkout |
-| [5](strings-05.md) | Project checkouts stay on its disk, but… | Show machines |
-| [6](strings-06.md) | Show Mermaid source | Usage Tracker plugin details |
-| [7](strings-07.md) | Usage unavailable. | 🧠 Extended |
+| [4](strings-04.md) | Memory plugin details | Project commands |
+| [5](strings-05.md) | Project default | Show messages from before a context clea… |
+| [6](strings-06.md) | Show more | Use 1–10 uppercase letters and digits, s… |
+| [7](strings-07.md) | Use a private getbb.app address. | 🧠 Extended |
 
 ## Templates
 

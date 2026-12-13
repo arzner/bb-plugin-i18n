@@ -809,9 +809,7 @@
 | Permission grant interrupted: | Выдача доступа прервана: | thread-detail (text) | `src/wave2-10.json` |
 | Permission granted | Доступ выдан | thread-detail (text) | `src/wave2-10.json` |
 | Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
-| Permission granted for this session: | Доступ выдан на эту сессию: |  | `core.json` |
 | Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
-| Permission granted for this turn: | Доступ выдан на этот ход: |  | `core.json` |
 | Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
 | Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
 | Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
@@ -1007,5 +1005,7 @@
 | Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
 | Project (Off) | Проект (Выкл) |  | `core.json` |
 | Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

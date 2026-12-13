@@ -3,10 +3,12 @@
  * Files' and folders' names where bb 0.52.0 shows them as texts of their own
  * (#204), in every language of the registry: the Info panel's changed files
  * and thread storage, the Diff tab's repository header, a new tab's file
- * search, the folder browser of a project on another machine and the card of
- * a file bb cannot preview. A file named like a label ("Settings",
- * "Changes", "Done") keeps its name; bb's labels beside it are translated;
- * a translation of ours that bb moves there gets its English back.
+ * search, the folder browser of a project on another machine (its list and
+ * the path above it), the card of a file bb cannot preview, a file
+ * preview's tab, and the path in the hint of bb's path component. A file
+ * named like a label ("Settings", "Changes", "Done") keeps its name; bb's
+ * labels beside it are translated; a translation of ours that bb moves
+ * there gets its English back.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -156,6 +158,78 @@ const browserFolder = (id: string, name: string, index: number) =>
   `<li data-index="${index}" class="absolute left-0 w-full"><button type="button" class="flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm">` +
   `<svg aria-hidden="true"></svg><span id="${id}" class="min-w-0 truncate" title="${escape(name)}">${escape(name)}</span><svg aria-hidden="true"></svg></button></li>`;
 
+/** One of bb's icons (`data-icon` its name). */
+const icon = (name: string) => `<svg data-icon="${name}" data-icon-root="" aria-hidden="true"></svg>`;
+
+/**
+ * The bar above the folder browser's list (RemotePathBrowser): "Go to
+ * parent folder" (`ArrowUp`), the path's folders, a button each after a
+ * chevron (the first one a menu of the machine's drives where it has
+ * several), "New folder" (`FolderPlus`) and "Edit path" (`Edit`).
+ */
+function pathBar(id: string, folders: readonly string[], options: { readonly drives?: boolean; readonly edit?: boolean } = {}) {
+  const { drives = false, edit = true } = options;
+  const button = (label: string, iconName: string) =>
+    `<button type="button" class="inline-flex items-center justify-center size-7 shrink-0" aria-label="${label}">${icon(iconName)}</button>`;
+  const crumbs = folders
+    .map((folder, index) => {
+      const chevron = index > 0 ? icon("ChevronRight") : "";
+      const crumb =
+        index === 0 && drives
+          ? `<button type="button" id="${id}-${index}" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="flex items-center gap-0.5 rounded px-1 py-0.5">${escape(folder)}${icon("ChevronDown")}</button>`
+          : `<button type="button" id="${id}-${index}" class="rounded px-1 py-0.5${index === folders.length - 1 ? " font-medium text-foreground" : ""}">${escape(folder)}</button>`;
+      return `<span class="flex items-center">${chevron}${crumb}</span>`;
+    })
+    .join("");
+  return (
+    `<div id="${id}" class="flex items-center gap-1 border-b px-1.5 py-1">` +
+    button("Go to parent folder", "ArrowUp") +
+    `<div class="flex min-w-0 flex-1 items-center overflow-x-auto whitespace-nowrap text-xs text-muted-foreground">${crumbs}</div>` +
+    button("New folder", "FolderPlus") +
+    (edit ? button("Edit path", "Edit") : "") +
+    `</div>`
+  );
+}
+
+/**
+ * A tab of the panel beside a thread (`tab-pill`): the select button with
+ * the tab's icon, its label (`title` the label, a file of a folder's
+ * followed by its workspace and source) and its status, and the close
+ * button. The full strip (ThreadSecondaryPanel `bt`) widens the select
+ * button's gap for a touch's close button only for a file preview; the
+ * compact strip does so for every tab and adds a gap of its own, here
+ * without bb's class merging, which drops the first gap there.
+ */
+function tabPill(id: string, label: string, options: { readonly preview: boolean; readonly compact?: boolean; readonly status?: string }) {
+  const { preview, compact = false, status } = options;
+  const gaps = compact
+    ? "pl-1.5 pr-2 max-md:pointer-coarse:pl-3.5 px-2 max-md:pointer-coarse:pl-9"
+    : `pl-1.5 pr-2${preview ? " max-md:pointer-coarse:pl-3.5" : ""}`;
+  const title = status === undefined ? label : `${label} (${status})`;
+  return (
+    `<div data-tab-pill="" class="group/tab-pill relative inline-flex h-7 shrink-0 items-center rounded-md">` +
+    `<button type="button" aria-pressed="false" class="flex h-full min-w-0 items-center rounded-md ${gaps}">` +
+    `<span class="inline-flex size-4 shrink-0 items-center justify-center mr-1.5">${icon("File")}</span>` +
+    `<span id="${id}" class="truncate ${compact ? "max-w-full" : "max-w-[160px]"}" title="${escape(title)}">${escape(label)}</span>` +
+    (status === undefined || compact ? "" : `<span class="ml-1 shrink-0 text-muted-foreground">(${escape(status)})</span>`) +
+    `</button>` +
+    `<button type="button" aria-label="Close ${escape(label)}" data-tab-pill-close="true" class="absolute left-1 top-1/2">` +
+    `<span class="inline-flex size-full items-center justify-center rounded-sm">${icon("X")}</span></button></div>`
+  );
+}
+
+/**
+ * A path in a diff's header (the Git plugin's `Mg`, TimelineFileDiffBlock):
+ * bb's path component, `title` the path, in a button where the path opens
+ * the file (its text then the path, or bb's label, "Open file").
+ */
+const diffPath = (id: string, path: string, label?: string) =>
+  `<button type="button" id="${id}" class="min-w-0 text-left text-xs leading-5 inline-flex items-center gap-1" title="${escape(path)}">` +
+  `${pathText(label ?? path)}</button>`;
+/** A renamed file's old path in a diff's header: the path component itself with a `title`. */
+const oldPath = (id: string, path: string) =>
+  `<span id="${id}" dir="rtl" class="block w-min max-w-full truncate min-w-0 font-mono text-xs leading-5" title="${escape(path)}">‎${escape(path)}‎</span>`;
+
 /** The card of a file bb cannot preview (FilePreview `Be`): its name, type and size, why, and the link that downloads it. */
 const unsupportedFile = (name: string) =>
   `<div class="flex flex-col items-center gap-4 px-6 py-12 text-center">` +
@@ -208,6 +282,9 @@ describe.each(REGISTRY)("files' names in %s (#204)", (locale) => {
       "This folder is empty.",
       "This file type can't be previewed.",
       "Download",
+      "Go to parent folder",
+      "New folder",
+      "Edit path",
     ]) {
       expect(bbLabel(key), key).not.toBe(key);
     }
@@ -328,6 +405,68 @@ describe.each(REGISTRY)("files' names in %s (#204)", (locale) => {
     expect(byId("file").textContent).toBe("Changes");
     expect(byId("empty").textContent).toBe(bbLabel("This folder is empty."));
     expect(byId("toast").textContent).toBe(bbLabel("Settings"));
+  });
+
+  it("keeps a folder's name in the folder browser's path, and translates the bar's buttons", () => {
+    start(pathBar("bar", ["/", "Settings", "Done"]) + pathBar("drives", ["C:", "Changes"], { drives: true }));
+    expect(byId("bar-0").textContent).toBe("/");
+    expect(byId("bar-1").textContent).toBe("Settings");
+    expect(byId("bar-2").textContent).toBe("Done");
+    expect(byId("drives-0").textContent).toBe("C:");
+    expect(byId("drives-1").textContent).toBe("Changes");
+    expect(byId("bar-1").matches(FILE_NAME_SELECTOR)).toBe(true);
+    for (const label of ["Go to parent folder", "New folder", "Edit path"]) {
+      const button = byId("bar").querySelector(`button[aria-label="${bbLabel(label)}"]`);
+      expect(button, label).not.toBeNull();
+    }
+  });
+
+  it("translates a label of bb's in a bar without both of the folder browser's buttons", () => {
+    start(
+      pathBar("noedit", ["/", "Settings"], { edit: false }) +
+        `<div class="flex items-center gap-1"><button type="button" aria-label="Edit">${icon("Edit")}</button>` +
+        `<div><span><button type="button" id="other">Done</button></span></div></div>`,
+    );
+    expect(byId("noedit-1").textContent).toBe(bbLabel("Settings"));
+    expect(byId("other").textContent).toBe(bbLabel("Done"));
+  });
+
+  it("keeps the name of a file preview's tab and its hint, and translates another tab's label", () => {
+    start(
+      `<div>` +
+        tabPill("preview", "Settings", { preview: true }) +
+        tabPill("workspace", "Done", { preview: true, status: "main" }) +
+        tabPill("panel", "Changes", { preview: false }) +
+        tabPill("compact", "Settings", { preview: true, compact: true }) +
+        `</div>`,
+    );
+    expect(byId("preview").textContent).toBe("Settings");
+    expect(byId("preview").getAttribute("title")).toBe("Settings");
+    expect(byId("workspace").textContent).toBe("Done");
+    expect(byId("workspace").getAttribute("title")).toBe("Done (main)");
+    expect(byId("panel").textContent).toBe(bbLabel("Changes"));
+    expect(byId("panel").getAttribute("title")).toBe(bbLabel("Changes"));
+    // The compact strip gives every tab the same classes: a gap (#204).
+    expect(byId("compact").textContent).toBe(bbLabel("Settings"));
+  });
+
+  it("keeps the path in the hint of bb's path component, and translates a hint without one", () => {
+    start(
+      `<div>` +
+        diffPath("file", "Settings") +
+        diffPath("open", "Done", "Open file") +
+        oldPath("old", "Changes") +
+        `<button type="button" id="plain" title="Settings"><span dir="rtl">Settings</span></button>` +
+        `<span id="loose" dir="rtl" title="Done">Done</span>` +
+        `</div>`,
+    );
+    expect(byId("file").getAttribute("title")).toBe("Settings");
+    expect(byId("file").textContent).toBe("‎Settings‎");
+    expect(byId("open").getAttribute("title")).toBe("Done");
+    expect(byId("old").getAttribute("title")).toBe("Changes");
+    expect(byId("old").textContent).toBe("‎Changes‎");
+    expect(byId("plain").getAttribute("title")).toBe(bbLabel("Settings"));
+    expect(byId("loose").getAttribute("title")).toBe(bbLabel("Done"));
   });
 
   it("keeps the name of a file bb cannot preview, and translates the card's labels", () => {

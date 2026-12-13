@@ -9,7 +9,9 @@
  *   while editing"), bb's "file changes" and "web search", a file change
  *   waiting for approval ("Waiting for approval to edit <path>") and the
  *   verbs of a parent change ("assigned to", "released from", "transferred
- *   to") are translated; the agent's piece after a lead stays as written.
+ *   to") are translated; the agent's piece after a lead stays as written,
+ *   and so does a file the agent changed (the piece bb marks with the
+ *   timeline's accent), also one named like bb's "file changes".
  * - Russian and German read the lead "Read" as a file the agent has read
  *   (a context entry, `timelineRow: "lead"`); a "Read" anywhere else keeps
  *   the language's general entry.
@@ -47,6 +49,8 @@ async function settle(): Promise<void> {
 /** The classes of a piece (`gL`): emphasized (`cL("default")`) or not (`uL`). */
 const PLAIN = "shrink-0 whitespace-pre text-muted-foreground";
 const EMPHASIZED = "min-w-0 truncate whitespace-pre font-medium text-foreground opacity-70";
+/** A file the agent changed (`Gf`: emphasized, `accent: "file"`, `lL("file", true)`). */
+const FILE = "min-w-0 truncate whitespace-pre font-medium text-timeline-accent";
 
 /** A piece of a row: bb's or the agent's text, or a thread's title that links to the thread. */
 type Piece = string | { readonly thread: string; readonly id?: string; readonly href?: string };
@@ -57,7 +61,7 @@ type Piece = string | { readonly thread: string; readonly id?: string; readonly 
  * thread's piece is a link (`gL` with `linkHref`) around bb's title
  * component (`hL`, a `span.truncate`), without `.bb-thread-title`.
  */
-function timelineRow(id: string, pieces: readonly Piece[], em?: number) {
+function timelineRow(id: string, pieces: readonly Piece[], em?: number, file?: number) {
   const text = (piece: Piece) => (typeof piece === "string" ? piece : piece.thread);
   return (
     `<div data-timeline-row-id="${id}"><div class="flex min-w-0 items-center gap-2">` +
@@ -66,7 +70,8 @@ function timelineRow(id: string, pieces: readonly Piece[], em?: number) {
       .map((piece, index) => {
         const space = index > 0 ? " " : "";
         if (typeof piece === "string") {
-          return space + `<span id="${id}-${index}" class="${index === em ? EMPHASIZED : PLAIN}">${escape(piece)}</span>`;
+          const style = index === file ? FILE : index === em ? EMPHASIZED : PLAIN;
+          return space + `<span id="${id}-${index}" class="${style}">${escape(piece)}</span>`;
         }
         const href = piece.href ?? `/projects/proj_demo/threads/${piece.id ?? `thr_${id}${index}`}`;
         return (
@@ -178,6 +183,23 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
       expect(byId("denied-1").textContent).toBe(bbLabel("file changes"));
       expect(byId("search-0").textContent).toBe(bbLabel("Ran web search:"));
       expect(byId("search-1").textContent).toBe(bbLabel("web search"));
+    });
+
+    it("keeps a file the agent changed, also one named like bb's words, and the row's hint", () => {
+      start(
+        timelineRow("denied", ["Permission denied:", "file changes"], undefined, 1) +
+          timelineRow("failed", ["Failed to edit", "web search"], undefined, 1) +
+          timelineRow("waiting", ["Waiting for approval", "to edit", "file changes"], undefined, 2),
+      );
+      expect(byId("denied-0").textContent).toBe(bbLabel("Permission denied:"));
+      expect(byId("denied-1").textContent).toBe("file changes");
+      expect(titleOf("denied")).toBe("Permission denied: file changes");
+      expect(byId("failed-0").textContent).toBe(bbLabel("Failed to edit"));
+      expect(byId("failed-1").textContent).toBe("web search");
+      expect(titleOf("failed")).toBe("Failed to edit web search");
+      expect(byId("waiting-0").textContent).not.toBe("Waiting for approval");
+      expect(byId("waiting-2").textContent).toBe("file changes");
+      expect(titleOf("waiting")).toBe("Waiting for approval to edit file changes");
     });
 
     it("translates a file change waiting for approval as the language's row, the path kept", () => {

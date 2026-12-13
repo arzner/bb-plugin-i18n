@@ -680,9 +680,7 @@
 | Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
-| Permission granted for this session: | Доступ надано на цей сеанс: |  | `core.json` |
 | Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
-| Permission granted for this turn: | Доступ надано на цей хід: |  | `core.json` |
 | Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1007,5 +1005,7 @@
 | Remove checkout | Видалити робочу копію | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | Прибрати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

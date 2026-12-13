@@ -679,9 +679,7 @@
 | Permission grant interrupted: | Concesión de permiso interrumpida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Permiso concedido | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Permiso concedido para esta sesión |  | `core.json` |
-| Permission granted for this session: | Permiso concedido para esta sesión: |  | `core.json` |
 | Permission granted for this turn | Permiso concedido para este turno |  | `core.json` |
-| Permission granted for this turn: | Permiso concedido para este turno: |  | `core.json` |
 | Permission granted: | Permiso concedido: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Modo de permisos | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1007,5 +1005,7 @@
 | Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Remove instance | Quitar instancia | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove instances | Quitar instancias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

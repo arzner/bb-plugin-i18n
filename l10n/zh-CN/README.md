@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6043 |
+| translated | 6041 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -65,10 +65,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit + squash merge |
 | [2](strings-02.md) | Commit and squash merge | Fetched: |
 | [3](strings-03.md) | Fetching | Needs a key |
-| [4](strings-04.md) | Needs attention | Read file |
-| [5](strings-05.md) | Read from | Starting sign in… |
-| [6](strings-06.md) | Starting sign-in… | Write something … |
-| [7](strings-07.md) | Write to | 🧠 Extended |
+| [4](strings-04.md) | Needs attention | Read from a command — never stored by bb |
+| [5](strings-05.md) | Read from a file — never stored by bb | Starting terminal |
+| [6](strings-06.md) | Starting terminal... | Writes the scope into a local directory… |
+| [7](strings-07.md) | Writing documents for agents. Use when c… | 🧠 Extended |
 
 ## Templates
 

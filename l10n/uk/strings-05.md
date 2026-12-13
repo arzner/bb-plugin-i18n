@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Thread timeline renderer context is missing | Відсутній контекст рендерера стрічки треду | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread timeline turn-state context is missing | Відсутній контекст стану ходу в стрічці треду | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Назви тредів | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread working | Тред працює | plugin-frontend (runtime) | `src/bb-0.51-07.json` |

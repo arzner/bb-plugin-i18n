@@ -1420,14 +1420,6 @@
     "ru": "Машина: Нет машин"
   },
   {
-    "en": "Permission granted for this turn:",
-    "ru": "Доступ выдан на этот ход:"
-  },
-  {
-    "en": "Permission granted for this session:",
-    "ru": "Доступ выдан на эту сессию:"
-  },
-  {
     "en": "Permission granted for this turn",
     "ru": "Доступ выдан на этот ход"
   },

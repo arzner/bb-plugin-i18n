@@ -679,9 +679,7 @@
 | Permission grant interrupted: | Concessão de permissão interrompida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Permissão concedida | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
-| Permission granted for this session: | Permissão concedida para esta sessão: |  | `core.json` |
 | Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
-| Permission granted for this turn: | Permissão concedida para este turno: |  | `core.json` |
 | Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1007,5 +1005,7 @@
 | Remove due date | Remover prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Remover todos os cabeçalhos guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Remover pasta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Remove instance | Remover instância | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

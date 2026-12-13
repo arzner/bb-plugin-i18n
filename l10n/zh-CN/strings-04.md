@@ -629,9 +629,7 @@
 | Permission grant interrupted: | 权限授予被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission granted | 已授予权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission granted for this session | 已授予本次会话权限 |  | `core.json` |
-| Permission granted for this session: | 已授予本次会话权限： |  | `core.json` |
 | Permission granted for this turn | 已授予本轮权限 |  | `core.json` |
-| Permission granted for this turn: | 已授予本轮权限： |  | `core.json` |
 | Permission granted: | 已授予权限： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission limit | 权限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-07.json` |
 | Permission mode | 权限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-11.json` |
@@ -1006,5 +1004,7 @@
 | Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
 | Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
 | Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Read from | 读取自 |  | `src/bb-0.51-04.json` |
+| Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

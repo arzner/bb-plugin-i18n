@@ -673,9 +673,7 @@
 | Permission grant interrupted: | Erteilung der Berechtigung unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission granted | Berechtigung erteilt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission granted for this session | Berechtigung für diese Sitzung erteilt |  | `core.json` |
-| Permission granted for this session: | Berechtigung für diese Sitzung erteilt: |  | `core.json` |
 | Permission granted for this turn | Berechtigung für diese Runde erteilt |  | `core.json` |
-| Permission granted for this turn: | Berechtigung für diese Runde erteilt: |  | `core.json` |
 | Permission granted: | Berechtigung erteilt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission limit | Berechtigungslimit | MachineSettingsView (aria-label, title) | `src/bb-0.50-15.json` |
 | Permission mode | Berechtigungsmodus | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.50-18.json` |
@@ -1006,5 +1004,7 @@
 | Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
+| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
+| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -936,9 +936,7 @@
 | Permission grant interrupted: | 権限の付与が中断されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission granted | 権限を付与しました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission granted for this session | このセッションの権限を付与しました |  | `core.json` |
-| Permission granted for this session: | このセッションの権限を付与しました： |  | `core.json` |
 | Permission granted for this turn | このターンの権限を付与しました |  | `core.json` |
-| Permission granted for this turn: | このターンの権限を付与しました： |  | `core.json` |
 | Permission granted: | 権限を付与しました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission limit | 権限の上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-04.json` |
 | Permission mode | 権限モード | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1006,5 +1004,7 @@
 | Plugin removal failed | プラグインの削除に失敗しました | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin removed from bb | プラグインを bb から削除しました | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin returned an unexpected createSideChat response. | プラグインが予期しない createSideChat の応答を返しました。 | plugin side-chat (text) | `src/bb-0.51-08.json` |
+| Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
+| Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

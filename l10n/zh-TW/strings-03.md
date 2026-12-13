@@ -679,9 +679,7 @@
 | Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
-| Permission granted for this session: | 已授予本次工作階段權限： |  | `core.json` |
 | Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
-| Permission granted for this turn: | 已授予本回合權限： |  | `core.json` |
 | Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1007,5 +1005,7 @@
 | Remove due date | 移除截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | 從 bb 中移除 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Remove instance | 移除執行個體 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

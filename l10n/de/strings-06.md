@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
-| Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
 | Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
 | Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
 | Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
@@ -1006,5 +1004,7 @@
 | Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
 | Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Work with shells and command-line programs inside bb. | Mit Shells und Kommandozeilenprogrammen in bb arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
+| Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

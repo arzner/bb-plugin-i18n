@@ -405,14 +405,25 @@ export const TIMELINE_THREAD_LINK_SELECTOR = `${TIMELINE_TITLE_SELECTOR} > a[hre
  *   file apart from bb's actions ("file-search-result-start-terminal").
  * - The folder browser of a project on another machine: a file's or a
  *   folder's name in its row of the virtualized list (`data-index`; a
- *   toast's `li` has one too, and is no such row).
+ *   toast's `li` has one too, and is no such row), and a folder's name in
+ *   the path above the list, a button between "Go to parent folder" and
+ *   "Edit path" (their icons, `ArrowUp` and `Edit`, sit together in no
+ *   other bar of bb's).
  * - A file preview of a file bb cannot show: the name above its type and
  *   size, in the card whose link downloads it.
+ * - A file preview's tab in the panel beside a thread: its name and its
+ *   `title` (the name, for a file of a folder followed by its workspace
+ *   and source in parentheses), on the select button that bb gives a
+ *   wider gap for a touch's close button only where the tab is a file
+ *   preview and the strip shows its tabs in full; the compact strip, which
+ *   gives every tab that gap, adds a gap of its own (`pl-9`), so its tabs,
+ *   all kinds of them, are no such place.
  *
  * Elsewhere bb shows a path through its path component, between two
  * left-to-right marks (`‎`), which no key matches: the timeline's diffs
  * and file rows (#186), the Diff tab's file headers, a file preview's
- * header, the composer's changed files. Part of `USER_CONTENT_SELECTOR`.
+ * header, the composer's changed files; its `title` hint is kept by the
+ * translator (`PATH_TITLE_SELECTOR`). Part of `USER_CONTENT_SELECTOR`.
  */
 export const FILE_NAME_SELECTOR = [
   'section[data-info-section] li:has(> span[role="img"][aria-label]) > span > button:first-child',
@@ -426,7 +437,21 @@ export const FILE_NAME_SELECTOR = [
   "li[data-index]:not([data-sonner-toast]) > span[title]",
   "li[data-index]:not([data-sonner-toast]) > button > span[title]",
   "div:has(> a[download]) > div > p.font-medium:first-child",
+  'div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button',
+  '[data-tab-pill] > button[class~="max-md:pointer-coarse:pl-3.5"]:not([class~="max-md:pointer-coarse:pl-9"]) > span.truncate',
 ].join(",");
+
+/**
+ * bb's path component, which shows a path between two left-to-right marks
+ * (`‎`) in a `span` of its own (`dir="rtl"`, so a long path is cut at its
+ * start), and the button around it where the path opens something: its
+ * `title` is the path, the path's own text even where the button shows
+ * bb's label ("Open file"). bb 0.52 gives it one in the Diff tab's and the
+ * timeline's diff headers (the file, a renamed file's old path), and a path
+ * at the top of a folder reads like a key ("Settings"). The translator
+ * keeps such a hint where the span's text is wrapped in the marks.
+ */
+export const PATH_TITLE_SELECTOR = 'span[dir="rtl"][title], button[title]:has(> span[dir="rtl"]:only-child)';
 
 /**
  * A row of a new tab's file search whose `title` is the file's path (a path

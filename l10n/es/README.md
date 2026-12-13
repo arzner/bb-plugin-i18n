@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4334 |
+| translated | 4332 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove from bb |
-| [4](strings-04.md) | Remove instance | Thread timeline turn-state context is mi… |
-| [5](strings-05.md) | Thread titles | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove instances |
+| [4](strings-04.md) | Remove machine | Thread titles, commit messages, and voic… |
+| [5](strings-05.md) | Thread working | → rendering first cut |
 
 ## Templates
 

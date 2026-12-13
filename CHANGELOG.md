@@ -7,10 +7,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 - The timeline's leads bb builds from a template are translated in all
   nine languages (#201): a permission's scope ("Permission granted for
-  this session:", "…for this turn:", also without a colon), a file change
+  this session:", "…for this turn:", with and without a colon), a file change
   that failed or was interrupted ("Failed to edit", "Interrupted while
   renaming", all four verbs), bb's "file changes" and "web search" in the
-  agent's place, a file change waiting for approval ("Waiting for
+  agent's place (a file the agent changed, which bb marks with the
+  timeline's accent, stays as written even when it is named "file
+  changes"), a file change waiting for approval ("Waiting for
   approval to edit <path>", a row with the path kept) and the verbs of a
   parent change ("assigned to", "released from", "transferred to"; the
   last was excluded before). Russian and German read the lead "Read" as a
@@ -28,11 +30,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   and its thread storage (files and folders, also while searching), the
   Diff tab's repository header, a new tab's file search (a file of the
   folder or the thread storage, a path, a recent file and its hint), the
-  folder browser of a project on another machine and the card of a file bb
-  cannot preview (`FILE_NAME_SELECTOR`). bb's labels beside them (a file's
-  status, "Open file in tab", "3 more") are translated as before. A file
-  preview's tab and a file attached to a message another thread sent have
-  no marker of their own and are listed in Known limitations.
+  folder browser of a project on another machine (its list and the path
+  above it), the card of a file bb cannot preview and a file preview's tab
+  where the panel shows its tabs in full (`FILE_NAME_SELECTOR`). The hint
+  of bb's path component, the path, stays as written too (a diff's header
+  in the Diff tab and the timeline, a renamed file's old path). bb's
+  labels beside them (a file's status, "Open file in tab", "3 more") are
+  translated as before. A file preview's tab in the panel's compact strip
+  and a file attached to a message another thread sent have no marker of
+  their own and are listed in Known limitations.
 
 ## 0.12.23 (bb 0.52.0)
 

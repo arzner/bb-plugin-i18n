@@ -45,7 +45,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4820 |
+| translated | 4818 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -64,9 +64,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupt (Control C) |
-| [3](strings-03.md) | Interrupted fetch: | Plugin returned an unexpected createSide… |
-| [4](strings-04.md) | Plugin RPC request failed | Started workflow |
-| [5](strings-05.md) | Starting | → rendering first cut |
+| [3](strings-03.md) | Interrupted fetch: | Plugin safe mode is off |
+| [4](strings-04.md) | Plugin safe mode is on | Starting background command |
+| [5](strings-05.md) | Starting sign in… | → rendering first cut |
 
 ## Templates
 

@@ -200,14 +200,6 @@
     "ko": "머신: 머신 없음"
   },
   {
-    "en": "Permission granted for this turn:",
-    "ko": "이번 턴 권한 부여됨:"
-  },
-  {
-    "en": "Permission granted for this session:",
-    "ko": "이번 세션 권한 부여됨:"
-  },
-  {
     "en": "Permission granted for this turn",
     "ko": "이번 턴 권한 부여됨"
   },

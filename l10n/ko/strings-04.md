@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 인스턴스 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | 머신 제거 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
 | Remove orphans | 분리된 파일 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1006,5 +1004,7 @@
 | Thread storage | 스레드 저장소 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 스레드 목차 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | 스레드 타임라인 렌더러 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread timeline turn-state context is missing | 스레드 타임라인 턴 상태 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread titles | 스레드 제목 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

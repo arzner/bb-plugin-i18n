@@ -679,9 +679,7 @@
 | Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
-| Permission granted for this session: | 이번 세션 권한 부여됨: |  | `core.json` |
 | Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
-| Permission granted for this turn: | 이번 턴 권한 부여됨: |  | `core.json` |
 | Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1007,5 +1005,7 @@
 | Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

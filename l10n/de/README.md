@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5976 |
+| translated | 5974 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command expired |
 | [2](strings-02.md) | Command expires in | Failed to update project. |
 | [3](strings-03.md) | Failed to update pull request | Move pane |
-| [4](strings-04.md) | Move right | Quieter updates and safer approvals |
-| [5](strings-05.md) | Quit the browser first so its cookie dat… | Spend control |
-| [6](strings-06.md) | Split | Work with shells and command-line progra… |
-| [7](strings-07.md) | Work › Q3 | 🧠 Extended |
+| [4](strings-04.md) | Move right | Quota switch threshold |
+| [5](strings-05.md) | Quota used | Split diff view |
+| [6](strings-06.md) | Split sizes must match its child count | Worked |
+| [7](strings-07.md) | Worked for | 🧠 Extended |
 
 ## Templates
 

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
-| Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
 | Plugin safe mode is on | プラグインのセーフモードはオンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin settings | プラグインの設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-04.json` |
 | Plugin source | プラグインのソース | ToolsView (aria-label) | `src/bb-0.51-04.json` |
@@ -1006,5 +1004,7 @@
 | Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
+| Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
+| Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

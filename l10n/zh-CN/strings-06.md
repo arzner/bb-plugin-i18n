@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
 | Starting terminal... | 正在启动终端… |  | `src/bb-0.51-04.json` |
 | Starting terminal… | 正在启动终端… | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
 | Starting the new server | 正在启动新服务器 | server-move (text) | `src/bb-0.51-06.json` |
@@ -1006,5 +1004,7 @@
 | Write it back | 写回 |  | `src/bb-0.51-05.json` |
 | Write release notes | 撰写发布说明 |  | `src/bb-0.51-05.json` |
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
+| Write to | 写入到 |  | `src/bb-0.51-05.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

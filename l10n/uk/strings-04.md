@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Видалити екземпляр | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Видалити екземпляри | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Прибрати машину | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
@@ -1006,5 +1004,7 @@
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Зміст треду | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread timeline renderer context is missing | Відсутній контекст рендерера стрічки треду | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread timeline turn-state context is missing | Відсутній контекст стану ходу в стрічці треду | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
