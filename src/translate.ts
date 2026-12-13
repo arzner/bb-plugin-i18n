@@ -122,6 +122,22 @@ export const PICKER_ITEM_NAME_SELECTOR = '[role="menuitem"] > span:first-child >
 export const PICKER_NAME_SELECTOR = [PICKER_VALUE_SELECTOR, PICKER_BUTTON_NAME_SELECTOR, PICKER_ITEM_NAME_SELECTOR].join(",");
 
 /**
+ * The checkbox of a machine in the dialog that installs bb's CLI skills on
+ * machines (Settings → bb CLI skills, bb 0.52 SettingsView `jl`, with
+ * several machines): a `label` holds the checkbox, its `aria-label` the
+ * machine's name, then the machine's status dot (an empty `aria-hidden`
+ * span), the name, and bb's "Installed", "Out of date", "Not installed" or
+ * "Disconnected". No other checkbox of bb's has a status dot beside it.
+ */
+export const MACHINE_CHECKBOX_SELECTOR = '[role="dialog"] label > button[role="checkbox"]';
+
+/** A machine's status dot: an empty `aria-hidden` span, not a plugin's icon. */
+const STATUS_DOT = 'span[aria-hidden="true"]:empty:not([data-icon-root])';
+
+/** The machine's name beside it, from the `label` that holds both. */
+export const MACHINE_CHECKBOX_NAME = `:scope > button[role="checkbox"] ~ ${STATUS_DOT} + span`;
+
+/**
  * Elements that hold a machine's name: the name a person gave the machine,
  * or the host name it reported when it was paired. bb renders it in many
  * places, mostly through one component (its icon, then the name), and the
@@ -200,6 +216,9 @@ export const MACHINE_NAME_SELECTOR = [
   // control's marker is matched with its empty value: jsdom's selector
   // engine reads no bare attribute inside `:has()`.)
   '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] > [role="listitem"] > [role="list"]:not([aria-label]) > [role="listitem"] > div:first-child:has(> div[data-settings-control=""]) > div:first-child > span:first-child',
+  // A machine in the dialog that installs bb's CLI skills on machines: the
+  // name after the machine's checkbox and status dot.
+  `${MACHINE_CHECKBOX_SELECTOR} ~ ${STATUS_DOT} + span`,
 ].join(",");
 
 /**
@@ -358,6 +377,14 @@ export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
 export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="inline"])';
 
 /**
+ * The child thread's title in that line: a plain link to the child, not
+ * bb's ThreadTitle, its text the title as ThreadTitle shows it (or bb's
+ * "Thread <id>" for a thread without one, as there). Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const CHILD_TITLE_SELECTOR = `${CHILD_PANEL_SELECTOR} > div:first-child > p > a:first-child`;
+
+/**
  * The prompt in that line, after the link to the child thread: the
  * question, the provider's reason, the command or the tool, as the agent or
  * its provider wrote it, or bb's own words for a card without one
@@ -453,6 +480,13 @@ export const USER_CONTENT_SELECTOR = [
   // written (name-hints.ts). bb's "Folder worktrees" there is a row
   // without a title; its meta ("1 ready") is no title either.
   '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] [role="listitem"] > div:first-child > div > span:first-child',
+  // A machine's projects on its settings page (Settings → Machines → a
+  // machine, the row "Projects"): bb's label row, its label first, then a
+  // link to each project's settings, its text the name, with bb's " · "
+  // between them. Personal is bb's, as above.
+  'span:first-child + div > span.truncate > span > a[href*="/settings/projects/"]:not([href$="/proj_personal"])',
+  // A child thread's title above its card in the parent.
+  CHILD_TITLE_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,

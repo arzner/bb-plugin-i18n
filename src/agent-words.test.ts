@@ -155,7 +155,7 @@ describe("whose words a question's row holds (agent-words.ts)", () => {
     [["Asked", "Settings", "Interrupted"], [false, true, false]],
     [["Asked", "4 questions"], [false, false]],
     // bb's word exactly: another row, or a lead written otherwise.
-    [["Read", "Settings"], [false, false]],
+    [["Explored", "Settings"], [false, false]],
     [["Waiting for answer ", "Settings"], [false, false]],
     [["Answered"], [false]],
   ])("%j", (pieces, expected) => {
@@ -224,7 +224,7 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
           timelineRow("several", ["Waiting for answers to", "2 questions"]) +
           timelineRow("answered", ["Answered", "Settings", "— Yes"]) +
           timelineRow("interrupted", ["Asked", "Cancel"]) +
-          timelineRow("other", ["Read", "Settings"]),
+          timelineRow("other", ["Explored", "Settings"]),
       );
       expect(byId("pending-0").textContent).toBe(bbLabel("Waiting for answer"));
       expect(byId("pending-0").textContent).not.toBe("Waiting for answer");
@@ -249,7 +249,7 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
     });
 
     it("gives a question its English back when bb writes a question's lead before it", async () => {
-      start(timelineRow("row", ["Reading", "Settings"]));
+      start(timelineRow("row", ["Explored", "Settings"]));
       expect(byId("row-1").textContent).toBe(bbLabel("Settings"));
       (byId("row-0").firstChild as Text).data = "Waiting for answer";
       await settle();

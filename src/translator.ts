@@ -49,6 +49,8 @@ import {
   CHILD_PROMPT_SELECTOR,
   CONCURRENCY_HOST_ROW_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
+  MACHINE_CHECKBOX_NAME,
+  MACHINE_CHECKBOX_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
@@ -298,6 +300,12 @@ const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-chil
 const ROW_PIECES_READ = 3;
 /** Text read from such a piece: longer than any lead of bb's. */
 const ROW_PIECE_TEXT = 64;
+/**
+ * A piece of a timeline row that links to a thread, its title as the text
+ * (a parent change: "<thread> assigned to <parent>"). bb's lead is never
+ * one, so a thread titled "Read" leads no row of the agent's.
+ */
+const ROW_LINK = "a[href]";
 /** The name in a group's header: bb's truncated label span. */
 const GROUP_NAME = "span[title], span.truncate";
 /**
@@ -1748,9 +1756,11 @@ export class Translator {
   /**
    * Whether a text in `element`, `english` as bb wrote it, is what an agent
    * or its provider wrote, outside the cards it waits on (agent-words.ts):
-   * in a question's row of the timeline the question and the answer, and
-   * the prompt beside a child thread's card in its parent, but bb's own
-   * words for a card without one. Read exactly as written.
+   * in a question's row of the timeline the question and the answer, in
+   * the timeline's other rows of the agent's work the piece after bb's lead
+   * (a command, a tool, a path), and the prompt beside a child thread's
+   * card in its parent, but bb's own words for a card without one. Read
+   * exactly as written.
    */
   private agentWords(element: Element, english: string): boolean {
     if (element.matches(CHILD_PROMPT_SELECTOR)) {
@@ -1769,7 +1779,7 @@ export class Translator {
     if (row === null || !row.matches(TIMELINE_TITLE_SELECTOR)) return false;
     const pieces = [...row.children].slice(0, ROW_PIECES_READ);
     const index = pieces.indexOf(element);
-    if (index < 1) return false;
+    if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
     return isAgentRowPiece(
       pieces.map((piece) => (piece === element ? english : this.pieceEnglish(piece))),
       index,
@@ -1881,7 +1891,9 @@ export class Translator {
   /**
    * Whether the hint `attribute` of `element`, `english` as bb wrote it, is
    * not bb's label while the element shows bb's labels too: a machine's
-   * name (the `aria-label` of a machine's option in the picker), a question
+   * name (the `aria-label` of a machine's option in the picker, and of a
+   * machine's checkbox in the dialog that installs bb's CLI skills, where
+   * it is the name beside the checkbox), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), or the provider's reason for an approval (the
@@ -1894,20 +1906,32 @@ export class Translator {
     if ((attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR)) {
       return true;
     }
-    if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR);
+    if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR) || this.machineCheckbox(element, english);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
-    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.asksInRow(element);
+    if (element.matches(TIMELINE_TITLE_SELECTOR)) return this.agentRow(element);
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
   }
 
   /**
-   * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows an
-   * agent's words: its second piece is a question as the agent wrote it.
+   * Whether `english`, the `aria-label` of `element`, is the name of the
+   * machine whose checkbox `element` is (`MACHINE_CHECKBOX_SELECTOR`): the
+   * name beside it in its `label`, kept as written (`MACHINE_NAME_SELECTOR`).
    */
-  private asksInRow(row: Element): boolean {
+  private machineCheckbox(element: Element, english: string): boolean {
+    const name = element.matches(MACHINE_CHECKBOX_SELECTOR) ? element.parentElement?.querySelector(MACHINE_CHECKBOX_NAME) : null;
+    return name != null && this.englishTextOf(name, true, NAME_TEXT_LENGTH) === english;
+  }
+
+  /**
+   * Whether the timeline row `row` (`TIMELINE_TITLE_SELECTOR`) shows an
+   * agent's words: a question, a command, a tool, a path as the agent or
+   * its provider wrote it, after bb's lead (agent-words.ts).
+   */
+  private agentRow(row: Element): boolean {
+    if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
     const pieces = [...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece));
-    return pieces.length > 1 && isAgentRowPiece(pieces, 1);
+    return pieces.some((_, index) => isAgentRowPiece(pieces, index));
   }
 
   /**

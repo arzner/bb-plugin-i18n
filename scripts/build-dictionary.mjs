@@ -628,17 +628,24 @@ const bbStrings = [
 // host. The approval card of a tool call shows it as its title when the
 // provider gives no reason (src/approval-card.ts).
 const TOOL_LABEL_SOURCE = /^plugin:[^/]+\/(?:host|server)$/;
-const toolLabels = [
-  ...new Set(
-    snapshot
-      .filter(
-        (entry) =>
-          entry.as?.includes("pending") === true &&
-          entry.where?.some((where) => TOOL_LABEL_SOURCE.test(where)) === true,
-      )
-      .map((entry) => entry.en),
-  ),
-].sort(byCodePoint);
+/** The snapshot's strings used as a tool's `presentation.label.<state>` on bb's server or host. */
+const toolLabelsAs = (state) =>
+  [
+    ...new Set(
+      snapshot
+        .filter(
+          (entry) =>
+            entry.as?.includes(state) === true &&
+            entry.where?.some((where) => TOOL_LABEL_SOURCE.test(where)) === true,
+        )
+        .map((entry) => entry.en),
+    ),
+  ].sort(byCodePoint);
+const toolLabels = toolLabelsAs("pending");
+// And once it has run ("Ran command"): `presentation.label.completed`. A
+// timeline row leads with either, then shows what the tool worked on as
+// the provider wrote it (src/agent-words.ts).
+const toolDoneLabels = toolLabelsAs("completed");
 
 writeFileSync(
   join(outDir, "bb-strings.ts"),
@@ -662,6 +669,15 @@ ${bbStrings.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
  */
 export const BB_TOOL_LABELS: readonly string[] = [
 ${toolLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
+];
+
+/**
+ * The labels bb's providers give a tool call once it has run ("Ran
+ * command"), exactly as bb writes them: the snapshot's strings used as a
+ * tool's \`presentation.label.completed\` on bb's server or host.
+ */
+export const BB_TOOL_DONE_LABELS: readonly string[] = [
+${toolDoneLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
 ];
 `,
   "utf8",
