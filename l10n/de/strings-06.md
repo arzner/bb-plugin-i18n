@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merging pull request | Pull Request wird per Squash gemergt | plugin github-pr-status (squash) | `src/bb-0.50-31.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten. | plugin git (text) | `src/bb-0.50-30.json` |
+| Stacked diff view | Gestapelte Diff-Ansicht |  | `src/bb-0.50-13.json` |
 | Stale worktrees | Veraltete Worktrees | plugin automations (label) | `src/bb-0.50-28.json` |
 | Star | Mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
 | Star current draft | Aktuellen Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
@@ -1003,8 +1006,5 @@
 | Workflow running | Workflow läuft | plugin-frontend (workflow) | `src/bb-0.50-17.json` |
 | Workflows | *same as English* | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.50-15.json` |
 | Workflows settings | Einstellungen von Workflows |  | `src/bb-0.50-15.json` |
-| Working | Arbeitet | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50-18.json` |
-| Working directory unavailable | Arbeitsverzeichnis nicht verfügbar | plugin automations (text) | `src/bb-0.50-28.json` |
-| Working for you | Arbeitet für dich | ToolsView (text) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

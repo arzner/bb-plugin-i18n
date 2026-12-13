@@ -239,13 +239,14 @@ in every language:
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), translated only around the title its row shows (see below) and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker, the last crumb of a project's settings page (bb 0.52) | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]`; `[aria-current="page"]` after the crumb `a[href$="/settings/projects"]` |
+| a project's or a folder's name in the worktree plugin | Settings → Plugins → Worktree: the rows of a project's warm worktrees and of its folders (bb 0.52), whose hints hold the names (see the name hints below) | the title of each row (`[role="listitem"] > div:first-child > div > span:first-child`) in the list with an `aria-label` of `[data-bb-plugin="environment-git-worktree"]` and in the lists nested in it |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 | a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
 | | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
 | | the last crumb of a machine's settings page, a project's folders by machine, the machine row of a thread's Info panel, a machine's row on the updates page | `[aria-current="page"]` after the crumb `a[href$="/settings/machines"]`; the link after the machine's icon in a settings row; `dd > span[title] > span:first-child` after a `dt` with the machine's icon; the first piece after the icon in `[data-updates-machine]` |
 | | a machine a machine provider made (a cloud machine), whose MachineLabel shows the provider's logo in place of the icon: its row in Settings → Machines, the composer's machine button and list of machines, the machine under a thread's composer next to the project, the Info panel | the span after the logo (`span[aria-hidden="true"]`) in each of these places only, since the same logo span leads an agent's or an environment's label: `[data-machine-row] > a`, the only child of a `button[data-promptbox-shrinkable-control]`'s content, `[role="option"][data-value^="host_"]` after the status dot, the span after a `[data-option-display]`, `dd > span[title$=" (connected)"] > span:first-child` (or "offline", "unavailable") after a `dt` with the logo; a plugin's own icon (`data-icon-root`) is no logo |
 | | Settings → Plugins → Concurrency limit: a machine's row, and its field's hint "<name> thread limit" | the row's title in the rows of the section with a heading ("Host limits") of `[data-bb-plugin="concurrency-limit"]`; the hint by the template `{name} thread limit` only, the name as bb wrote it |
-| | a new tab's "Start terminal": the machine it starts on, alone or as a menu's button | the value (`[data-promptbox-full-label]` of the `[data-option-display]`) or the button's label in the last slot after `#file-search-result-start-terminal`; bb's "Loading…" and "No machines" as the plain value stay bb's labels (the menu's button always names a machine) |
+| | the machine a terminal starts on (bb's TerminalHostSelector): a new tab's "Start terminal" and the header of a file preview, the machine alone, or as a menu's button and the menu's items (a portal; on a phone a drawer) | the value (`[data-promptbox-full-label]` of the `[data-option-display]`) or the button's label in the last slot after `#file-search-result-start-terminal`; elsewhere only bb's label of the picker tells a machine apart, read in English: a value whose label for screen readers is "Machine: ", the name on a `button[aria-haspopup="menu"]` whose `aria-label` is "Machine" (in the span with its `title`), an item's label in a menu (`[role="menu"]`, the phone's `[role="dialog"]`) that `aria-labelledby` names after an element labelled "Machine"; bb's "Loading…" and "No machines" as the plain value stay bb's labels (the menu's button always names a machine), and the same markup with another label (the composer's model, a reasoning level) is translated |
 | | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
@@ -332,6 +333,8 @@ is one of the entries for that place with exactly that name in place of
 | `project`: a project's row in Settings → Projects (not Personal's), and the menu of its settings page | "Open {name} settings", "{name} actions" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
 | `folder`: a folder's row on a project's settings page | "{name} actions" | the folder's path under its name (`span.font-mono`) |
 | `plugin`: the header of a plugin's page (`…/plugins/<id>`) | "{name} actions" | the page's heading, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading shows it |
+| `terminal`: the `title` of the machine a terminal starts on (a new tab's "Start terminal", a file preview's header), on its value or its menu's button | "Machine: {name}" | the machine's name the value or the button shows, in a picker labelled "Machine" (see the table above); bb's "Loading…" and "No machines" have exact entries ("Machine: Loading…") |
+| `warm-worktrees`: Settings → Plugins → Worktree, a project's count menu, a machine's count menu (a project with checkouts on several machines) and a folder's checkbox | "{name} warm worktrees", "{name} warm worktrees on {name2}", "{name} warm worktrees: worktree of {name2}", "{name} warm worktrees on {name2}: worktree of {name3}" | the titles of the rows from the project's down to the control's own: `{name}` the project, `{name2}` the machine, the folder (its last path segment, as the row shows it) last |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -993,12 +996,20 @@ lists the places):
 - `"plugin"`: the menu in the header of a plugin's page; `{name}` is the
   plugin's name in the language's words where the page translates it (a
   built-in plugin), else as written.
+- `"terminal"`: the `title` "Machine: <name>" of the machine a terminal
+  starts on; `{name}` is the machine's name the picker shows.
+- `"warm-worktrees"`: the count menus and folder checkboxes of a project's
+  warm worktrees (Settings → Plugins → Worktree); its hints hold up to three
+  names, in the order bb writes them: `{name}` the project, `{name2}` the
+  machine or the folder, `{name3}` the folder after a machine.
 
-An entry holds when its English with the place's name in place of `{name}`
-is the whole hint, character for character, as bb builds it. Such an entry
-has exactly one placeholder, `{name}`, one English spelling and one form,
-and its translation holds `{name}` exactly once: the name is never dropped
-or doubled. The same English may have an entry for several places ("{name}
+An entry holds when its English with the place's names in place of
+`{name}` (`{name2}`, …) is the whole hint, character for character, as bb
+builds it. Such an entry has `{name}`, and only in a place with several
+names `{name2}` and `{name3}` in turn, each once, with English words between
+them; no other placeholder, one English spelling and one form, and its
+translation holds each of them exactly once, in any order: a name is never
+dropped or doubled. The same English may have an entry for several places ("{name}
 actions"). An unknown field on any template, an unknown place, another
 placeholder or the same place and English twice fail `npm run dict`. The
 review sheet lists these entries with their place.
@@ -1549,13 +1560,11 @@ section.
   automation's name (shared list and page elements), and the parent or fork
   link above a child thread's composer. Common branch names (`main`, `dev`,
   `release`) equal no key. A machine's name is still translated where bb
-  0.52 renders it in a generic menu with nothing that tells a machine
-  apart (#185): the items of the terminal's machine menu (a new tab with
-  several machines; the menu is a portal with bb's generic items), the
-  machine selector in the header of a file preview, and a cloud machine
-  under a thread's composer when no project is shown before it. bb 0.52
-  shows more names without a marker (#184): the projects and folders of the
-  worktree plugin's warm worktrees, a machine's projects in its settings,
+  0.52 renders it with nothing that tells a machine apart (#185): a cloud
+  machine (its provider's logo) under a thread's composer when no project
+  is shown before it; the row there holds only optional chips in a
+  container without a marker. bb 0.52
+  shows more names without a marker (#184): a machine's projects in its settings,
   the machines of the dialog that installs bb's CLI skills, and a child
   thread's title above its card in the parent. A sentence of bb's that
   holds a machine's name in one string ("Nothing to update on Server.",

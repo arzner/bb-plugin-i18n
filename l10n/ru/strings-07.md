@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
+| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
+| Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
 | Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
 | Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
 | Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |

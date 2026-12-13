@@ -19,6 +19,7 @@ import {
   compileNameHints,
   MAX_NAME_HINT_LENGTH,
   NAME_PLACES,
+  namesIn,
   type NameHintEntry,
   type NameHintRules,
 } from "./name-hints.js";
@@ -47,6 +48,11 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["{name} actions", "project"],
   ["{name} actions", "folder"],
   ["{name} actions", "plugin"],
+  ["Machine: {name}", "terminal"],
+  ["{name} warm worktrees", "warm-worktrees"],
+  ["{name} warm worktrees on {name2}", "warm-worktrees"],
+  ["{name} warm worktrees: worktree of {name2}", "warm-worktrees"],
+  ["{name} warm worktrees on {name2}: worktree of {name3}", "warm-worktrees"],
 ];
 
 const RU: readonly NameHintEntry[] = [
@@ -78,8 +84,41 @@ describe("name hint entries", () => {
     ["plural forms", { en: "Open {name}", text: "«{name}»|«{name}»", place: "thread" }, /no plural forms/],
     ["a translation without the name", { en: "Open {name}", text: "Открыть", place: "thread" }, /exactly once/],
     ["a translation with the name twice", { en: "Open {name}", text: "{name}: {name}", place: "thread" }, /exactly once/],
+    ["two names in a place with one", { en: "Machine: {name} on {name2}", text: "{name} {name2}", place: "terminal" }, /exactly one placeholder/],
+    ["a second name without the first", { en: "{name2} warm worktrees", text: "{name2}", place: "warm-worktrees" }, /up to \{name3\}/],
+    ["a third name without the second", { en: "{name} warm worktrees on {name3}", text: "{name} {name3}", place: "warm-worktrees" }, /up to \{name3\}/],
+    [
+      "more names than the place shows",
+      { en: "{name} on {name2} in {name3} of {name4}", text: "{name} {name2} {name3} {name4}", place: "warm-worktrees" },
+      /up to \{name3\}/,
+    ],
+    ["a name twice", { en: "{name} warm worktrees of {name}", text: "{name}", place: "warm-worktrees" }, /up to \{name3\}/],
+    ["a number beside the names", { en: "{name} warm worktrees on {n}", text: "{name} {n}", place: "warm-worktrees" }, /up to \{name3\}/],
+    ["two names that touch", { en: "{name}{name2} warm worktrees", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
+    ["two names with a space between", { en: "Pool {name} {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
+    ["two names with a mark between", { en: "Pool {name}: {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
+    ["the names out of bb's order", { en: "{name2} warm worktrees on {name}", text: "{name} {name2}", place: "warm-worktrees" }, /up to \{name3\}/],
+    [
+      "a translation without the second name",
+      { en: "{name} warm worktrees on {name2}", text: "«{name}»", place: "warm-worktrees" },
+      /\{name\}, \{name2\} exactly once each/,
+    ],
+    [
+      "a translation with the second name twice",
+      { en: "{name} warm worktrees on {name2}", text: "«{name}» «{name2}» «{name2}»", place: "warm-worktrees" },
+      /exactly once each/,
+    ],
   ])("rejects %s", (_case, entry, message) => {
     expect(check(entry)).toThrow(message);
+  });
+
+  it("accepts a hint with several names in a place that shows them, in any order in the translation", () => {
+    const entry = {
+      en: "{name} warm worktrees on {name2}: worktree of {name3}",
+      text: "マシン「{name2}」上の「{name}」：「{name3}」",
+      place: "warm-worktrees",
+    };
+    expect(check(entry)()).toEqual(entry);
   });
 
   it("rejects the same place and English twice, and takes the same English for two places", () => {
@@ -155,6 +194,41 @@ describe("a name hint with its place's name", () => {
     for (const hint of ["Open", " actions", "Close Fix", "Открыть тред «Fix»"]) expect(rules.fits(hint), hint).toBe(false);
   });
 
+  it("translates a hint with several names only with as many names, each kept whole where the translation puts it", () => {
+    const pool = compileNameHints([
+      { en: "{name} warm worktrees", text: "Деревья «{name}»", place: "warm-worktrees" },
+      { en: "{name} warm worktrees on {name2}", text: "На «{name2}» деревья «{name}»", place: "warm-worktrees" },
+      { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "«{name}» на «{name2}»: «{name3}»", place: "warm-worktrees" },
+    ])!;
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees", ["Atlas"])).toBe("Деревья «Atlas»");
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees", "Atlas")).toBe("Деревья «Atlas»");
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas", "Box"])).toBe("На «Box» деревья «Atlas»");
+    expect(pool.translate("warm-worktrees", "A on B warm worktrees on C", ["A on B", "C"])).toBe("На «C» деревья «A on B»");
+    expect(pool.translate("warm-worktrees", "A warm worktrees on B warm worktrees on C", ["A warm worktrees on B", "C"])).toBe(
+      "На «C» деревья «A warm worktrees on B»",
+    );
+    expect(pool.translate("warm-worktrees", "$1 warm worktrees on $&: worktree of {name}", ["$1", "$&", "{name}"])).toBe(
+      "«$1» на «$&»: «{name}»",
+    );
+    // The names must be the ones the hint was built from, as many as the entry has.
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas"])).toBeNull();
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas warm worktrees on", "Box"])).toBeNull();
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas", "Box", "docs"])).toBeNull();
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas", " "])).toBeNull();
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas", "Box"], ["Atlas"])).toBeNull();
+    expect(pool.translate("warm-worktrees", "Atlas warm worktrees on Box", ["Atlas", "Box"], ["Атлас", "Бокс"])).toBe("На «Бокс» деревья «Атлас»");
+    expect(pool.fits("Atlas warm worktrees on Box: worktree of docs")).toBe(true);
+    expect(pool.fits(" warm worktrees")).toBe(false);
+    expect(pool.fits("Atlas warm worktrees on : worktree of docs")).toBe(true);
+  });
+
+  it("reads the names of a hint without its place, the first slot taking the most", () => {
+    expect(namesIn("{name} warm worktrees on {name2}", "Atlas warm worktrees on Box")).toEqual(["Atlas", "Box"]);
+    expect(namesIn("{name} warm worktrees on {name2}", "A warm worktrees on B warm worktrees on C")).toEqual(["A warm worktrees on B", "C"]);
+    expect(namesIn("Machine: {name}", "Machine: Machine: Box")).toEqual(["Machine: Box"]);
+    expect(namesIn("{name} warm worktrees on {name2}", "Atlas warm worktrees")).toBeNull();
+  });
+
   it("translates a group's hint around the group's whole name", () => {
     expect(rules.translate("group", "QA section actions", "QA section")).toBe("Действия с разделом «QA section»");
     expect(rules.translate("group", "Collapse QA section", "QA")).toBeNull();
@@ -176,7 +250,18 @@ describe.each(REGISTRY)("name hint entries of %s", (locale) => {
     for (const entry of NAME_HINTS[locale]) expect(NAME_PLACES).toContain(entry.place);
   });
 
-  it.each(["Open Acme", "Open Acme (unsubmitted draft)", "New thread in Acme", "Acme actions", "Open Acme settings"])(
+  it.each([
+    "Open Acme",
+    "Open Acme (unsubmitted draft)",
+    "New thread in Acme",
+    "Acme actions",
+    "Open Acme settings",
+    "Machine: Acme",
+    "Acme warm worktrees",
+    "Acme warm worktrees on Box",
+    "Acme warm worktrees: worktree of docs",
+    "Acme warm worktrees on Box: worktree of docs",
+  ])(
     "never matches %j as an ordinary template",
     (label) => {
       expect(templates.match(label)).toBeNull();

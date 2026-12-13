@@ -182,5 +182,17 @@
   {
     "en": "Monthly usage",
     "ja": "月間使用量"
+  },
+  {
+    "en": "Project (Off)",
+    "ja": "プロジェクト（オフ）"
+  },
+  {
+    "en": "Machine: Loading…",
+    "ja": "マシン：読み込み中…"
+  },
+  {
+    "en": "Machine: No machines",
+    "ja": "マシン：マシンがありません"
   }
 ]

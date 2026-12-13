@@ -2005,6 +2005,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine storage": "Сховище машини",
   "Machine type": "Тип машини",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "Машина, робочу копію якої задати, з ID, як його виводить `bb host list`; необов’язково, якщо в проєкту одна робоча копія",
+  "Machine: Loading…": "Машина: Завантаження…",
+  "Machine: No machines": "Машина: Немає машин",
   "Machines": "Машини",
   "Machines and apps use this address to reach the server on": "Машини й застосунки використовують цю адресу, щоб дістатися до сервера на",
   "Machines cannot reach this bb yet": "Машини поки не можуть дістатися до цього bb",
@@ -2702,6 +2704,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Priority": "Пріоритет",
   "Privacy & diagnostics": "Приватність і діагностика",
   "Project": "Проєкт",
+  "Project (Off)": "Проєкт (Вимк.)",
   "Project ID": "ID проєкту",
   "Project checkout": "Робоча копія проєкту",
   "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.": "Робочі копії проєктів лишаються на її диску, але її середовища стають історією лише для читання, і вона не зможе виконувати нову роботу, доки її не сполучать знову.",
@@ -4492,6 +4495,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Щотижня · {name}" },
   { en: "Five-hour limit · {name}", text: "П’ятигодинний ліміт · {name}" },
   { en: "Daily limit · {name}", text: "Денний ліміт · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} процесор|{n} процесори|{n} процесорів|{n} процесора" },
+  { en: "Auto ({n})", text: "Авто ({n})" },
+  { en: "{n} ready", text: "готово: {n}" },
+  { en: "{n} setting up", text: "налаштовується: {n}" },
+  { en: "Project ({n})", text: "Проєкт ({n})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4505,6 +4513,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Дії з проєктом «{name}»", place: "project" },
   { en: "{name} actions", text: "Дії з текою «{name}»", place: "folder" },
   { en: "{name} actions", text: "Дії з плагіном «{name}»", place: "plugin" },
+  { en: "Machine: {name}", text: "Машина: {name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "Готові робочі дерева проєкту «{name}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "Готові робочі дерева проєкту «{name}»: робоче дерево теки «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»: робоче дерево теки «{name3}»", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [

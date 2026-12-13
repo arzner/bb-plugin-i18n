@@ -2708,6 +2708,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine type": "机器类型",
   "Machine updates": "机器更新",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "要设置其工作副本的机器，使用 `bb host list` 输出的 ID；项目只有一个工作副本时可省略",
+  "Machine: Loading…": "机器：正在加载…",
+  "Machine: No machines": "机器：没有机器",
   "Machines": "机器",
   "Machines and apps use this address to reach the server on": "机器和应用通过此地址访问服务器，所在机器：",
   "Machines and configuration": "机器与配置",
@@ -3689,6 +3691,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Progressive Skill plugin details": "Progressive Skill 插件详情",
   "Progressive Skill settings": "Progressive Skill 设置",
   "Project": "项目",
+  "Project (Off)": "项目（关）",
   "Project ID": "项目 ID",
   "Project Sources": "项目源",
   "Project checkout": "项目工作副本",
@@ -6160,6 +6163,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "每周 · {name}" },
   { en: "Five-hour limit · {name}", text: "5 小时限额 · {name}" },
   { en: "Daily limit · {name}", text: "每日限额 · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} 个处理器" },
+  { en: "Auto ({n})", text: "自动（{n}）" },
+  { en: "{n} ready", text: "{n} 个就绪" },
+  { en: "{n} setting up", text: "{n} 个设置中" },
+  { en: "Project ({n})", text: "项目（{n}）" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6173,6 +6181,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "项目“{name}”的操作", place: "project" },
   { en: "{name} actions", text: "文件夹“{name}”的操作", place: "folder" },
   { en: "{name} actions", text: "插件“{name}”的操作", place: "plugin" },
+  { en: "Machine: {name}", text: "机器：{name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "项目“{name}”的预热工作树", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "项目“{name}”在机器“{name2}”上的预热工作树", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "项目“{name}”的预热工作树：文件夹“{name2}”的工作树", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "项目“{name}”在机器“{name2}”上的预热工作树：文件夹“{name3}”的工作树", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [];

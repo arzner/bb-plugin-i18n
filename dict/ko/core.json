@@ -186,5 +186,17 @@
   {
     "en": "Monthly usage",
     "ko": "월간 사용량"
+  },
+  {
+    "en": "Project (Off)",
+    "ko": "프로젝트(끔)"
+  },
+  {
+    "en": "Machine: Loading…",
+    "ko": "머신: 불러오는 중…"
+  },
+  {
+    "en": "Machine: No machines",
+    "ko": "머신: 머신 없음"
   }
 ]

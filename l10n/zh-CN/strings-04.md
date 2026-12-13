@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Needs your input: | 需要你的输入： |  | `src/bb-0.51-03.json` |
+| Network access | 网络访问 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
 | Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
 | Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
@@ -804,6 +806,7 @@
 | Progressive Skill plugin details | Progressive Skill 插件详情 |  | `src/bb-0.51-03.json` |
 | Progressive Skill settings | Progressive Skill 设置 |  | `src/bb-0.51-03.json` |
 | Project | 项目 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-14.json` |
+| Project (Off) | 项目（关） |  | `core.json` |
 | Project checkout | 项目工作副本 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
@@ -1003,8 +1006,5 @@
 | Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
 | Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
-| Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

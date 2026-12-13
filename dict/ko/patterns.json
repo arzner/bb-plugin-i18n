@@ -119,6 +119,11 @@
   { "en": "Weekly · {name}", "ko": "주간 · {name}" },
   { "en": "Five-hour limit · {name}", "ko": "5시간 한도 · {name}" },
   { "en": "Daily limit · {name}", "ko": "일일 한도 · {name}" },
+  { "en": "{n} processor|{n} processors", "ko": "프로세서 {n}개" },
+  { "en": "Auto ({n})", "ko": "자동({n})" },
+  { "en": "{n} ready", "ko": "{n}개 준비됨" },
+  { "en": "{n} setting up", "ko": "{n}개 설정 중" },
+  { "en": "Project ({n})", "ko": "프로젝트({n})" },
   { "en": "Open {name}", "ko": "“{name}” 스레드 열기", "place": "thread" },
   { "en": "Open {name} (unsubmitted draft)", "ko": "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", "place": "thread" },
   { "en": "New thread in {name}", "ko": "“{name}” 섹션에 새 스레드", "place": "group" },
@@ -128,5 +133,10 @@
   { "en": "Open {name} settings", "ko": "“{name}” 프로젝트 설정 열기", "place": "project" },
   { "en": "{name} actions", "ko": "“{name}” 프로젝트 작업", "place": "project" },
   { "en": "{name} actions", "ko": "“{name}” 폴더 작업", "place": "folder" },
-  { "en": "{name} actions", "ko": "“{name}” 플러그인 작업", "place": "plugin" }
+  { "en": "{name} actions", "ko": "“{name}” 플러그인 작업", "place": "plugin" },
+  { "en": "Machine: {name}", "ko": "머신: {name}", "place": "terminal" },
+  { "en": "{name} warm worktrees", "ko": "“{name}” 프로젝트의 준비된 워크트리", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}", "ko": "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees: worktree of {name2}", "ko": "“{name}” 프로젝트의 준비된 워크트리: “{name2}” 폴더의 워크트리", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}: worktree of {name3}", "ko": "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리: “{name3}” 폴더의 워크트리", "place": "warm-worktrees" }
 ]

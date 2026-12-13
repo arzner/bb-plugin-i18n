@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads using the most storage | Треди, що займають найбільше місця | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Threads · Archived | Треди · Архів | index (text) | `src/bb-0.51-07.json` |
+| Throughput | Пропускна здатність | ToolsView (text) | `src/bb-0.51-07.json` |
 | Tier | Рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Time | Час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | Timed out | Час очікування минув | thread-and-compose (text) | `src/bb-0.51-07.json` |

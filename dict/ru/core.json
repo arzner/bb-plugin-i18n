@@ -1406,5 +1406,17 @@
   {
     "en": "Monthly usage",
     "ru": "Расход за месяц"
+  },
+  {
+    "en": "Project (Off)",
+    "ru": "Проект (Выкл)"
+  },
+  {
+    "en": "Machine: Loading…",
+    "ru": "Машина: Загрузка…"
+  },
+  {
+    "en": "Machine: No machines",
+    "ru": "Машина: Нет машин"
   }
 ]

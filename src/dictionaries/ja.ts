@@ -48,7 +48,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "A connection's short name or id, from `bb mcp-gateway list`": "`bb mcp-gateway list` に表示される接続の短い名前または ID",
   "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.": "bb 向けに調整された、pi-durable ベースのハーネスです。bb サーバー内で動作し、専用のマシンを持たないエージェントです。",
   "A header sent with every request, as \"Name: value\". Repeat for more. Prefer --bearer-stdin for a token": "すべてのリクエストで送信するヘッダー（\"Name: value\" 形式）。複数ある場合は繰り返します。トークンには --bearer-stdin を推奨します",
-  "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.": "上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサ1つにつき1スレッドです。",
+  "A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor.": "上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサー1つにつき1スレッドです。",
   "A message is already being submitted.": "メッセージはすでに送信中です。",
   "A more reliable bb": "より信頼性の高い bb",
   "A much faster mobile app": "大幅に高速化したモバイルアプリ",
@@ -350,7 +350,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Author not found.": "著者が見つかりません。",
   "Authorization URL copied": "認可 URL をコピーしました",
   "Auto": "自動",
-  "Auto allows one thread per available processor.": "「自動」では、利用可能なプロセッサ1つにつき1スレッドを許可します。",
+  "Auto allows one thread per available processor.": "「自動」では、利用可能なプロセッサー1つにつき1スレッドを許可します。",
   "Auto-merge": "自動マージ",
   "Auto-merge on": "自動マージ有効",
   "Autocompact buffer": "自動圧縮バッファ",
@@ -1180,7 +1180,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Details": "詳細",
   "Details — source, versions": "詳細 — ソース、バージョン",
   "Details — source, versions, range": "詳細 — ソース、バージョン、範囲",
-  "Detecting processors…": "プロセッサを検出しています…",
+  "Detecting processors…": "プロセッサーを検出しています…",
   "Dev data path": "開発データのパス",
   "Dev server running at last scan": "前回のスキャン時に開発サーバーが実行中",
   "Development data deleted": "開発データを削除しました",
@@ -2198,6 +2198,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine tokens": "マシントークン",
   "Machine type": "マシンの種類",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "作業コピーを設定するマシン（`bb host list` が表示する ID）。プロジェクトの作業コピーが1つだけなら省略できます",
+  "Machine: Loading…": "マシン：読み込み中…",
+  "Machine: No machines": "マシン：マシンがありません",
   "Machines": "マシン",
   "Machines and apps use this address to reach the server on": "マシンとアプリは、このアドレスを使って次のマシン上のサーバーに接続します：",
   "Machines cannot reach this bb yet": "マシンはまだこの bb に接続できません",
@@ -2956,6 +2958,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Privacy & diagnostics": "プライバシーと診断",
   "Progress update": "進捗の更新",
   "Project": "プロジェクト",
+  "Project (Off)": "プロジェクト（オフ）",
   "Project ID": "プロジェクト ID",
   "Project checkout": "プロジェクトの作業コピー",
   "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.": "プロジェクトの作業コピーはディスクに残りますが、環境は読み取り専用の履歴になり、再びペアリングするまで新しい作業は実行できません。",
@@ -4937,6 +4940,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "週間 · {name}" },
   { en: "Five-hour limit · {name}", text: "5時間上限 · {name}" },
   { en: "Daily limit · {name}", text: "1日上限 · {name}" },
+  { en: "{n} processor|{n} processors", text: "プロセッサー{n}個" },
+  { en: "Auto ({n})", text: "自動（{n}）" },
+  { en: "{n} ready", text: "{n}件準備完了" },
+  { en: "{n} setting up", text: "{n}件セットアップ中" },
+  { en: "Project ({n})", text: "プロジェクト（{n}）" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4950,6 +4958,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "プロジェクト「{name}」の操作", place: "project" },
   { en: "{name} actions", text: "フォルダー「{name}」の操作", place: "folder" },
   { en: "{name} actions", text: "プラグイン「{name}」の操作", place: "plugin" },
+  { en: "Machine: {name}", text: "マシン：{name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "プロジェクト「{name}」の準備済みワークツリー", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "プロジェクト「{name}」の準備済みワークツリー：フォルダー「{name2}」のワークツリー", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー：フォルダー「{name3}」のワークツリー", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [];

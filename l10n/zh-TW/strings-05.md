@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads · Archived | 對話 · 已封存 | index (text) | `src/bb-0.51-07.json` |
+| Throughput | 吞吐量 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Tier | 等級 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Time | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | Timed out | 已逾時 | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Timeline image preview | 時間軸圖片預覽 | thread-detail (title) | `src/bb-0.51-07.json` |

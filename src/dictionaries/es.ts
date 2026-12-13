@@ -1984,6 +1984,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine storage": "Almacenamiento de máquinas",
   "Machine type": "Tipo de máquina",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "Máquina cuya copia de trabajo se configura, con el id que muestra `bb host list`; opcional si el proyecto tiene una sola copia de trabajo",
+  "Machine: Loading…": "Máquina: Cargando…",
+  "Machine: No machines": "Máquina: Sin máquinas",
   "Machines": "Máquinas",
   "Machines and apps use this address to reach the server on": "Las máquinas y apps usan esta dirección para llegar al servidor en",
   "Machines cannot reach this bb yet": "Las máquinas aún no pueden llegar a este bb",
@@ -2672,6 +2674,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Priority": "Prioridad",
   "Privacy & diagnostics": "Privacidad y diagnóstico",
   "Project": "Proyecto",
+  "Project (Off)": "Proyecto (desactivado)",
   "Project ID": "ID del proyecto",
   "Project checkout": "Copia del proyecto",
   "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.": "Las copias de trabajo de proyectos se quedan en su disco, pero sus entornos pasan a ser historial de solo lectura y no puede ejecutar trabajo nuevo hasta que se vuelva a vincular.",
@@ -4454,6 +4457,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Semanal · {name}" },
   { en: "Five-hour limit · {name}", text: "Límite de cinco horas · {name}" },
   { en: "Daily limit · {name}", text: "Límite diario · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} procesador|{n} procesadores" },
+  { en: "Auto ({n})", text: "Auto ({n})" },
+  { en: "{n} ready", text: "{n} listo|{n} listos" },
+  { en: "{n} setting up", text: "{n} en configuración" },
+  { en: "Project ({n})", text: "Proyecto ({n})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4467,6 +4475,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Acciones del proyecto «{name}»", place: "project" },
   { en: "{name} actions", text: "Acciones de la carpeta «{name}»", place: "folder" },
   { en: "{name} actions", text: "Acciones del plugin «{name}»", place: "plugin" },
+  { en: "Machine: {name}", text: "Máquina: {name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "Worktrees listos del proyecto «{name}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "Worktrees listos del proyecto «{name}»: worktree de la carpeta «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»: worktree de la carpeta «{name3}»", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [

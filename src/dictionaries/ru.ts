@@ -2728,6 +2728,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine type": "Тип машины",
   "Machine updates": "Обновления машин",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "Машина, чью рабочую копию настроить, — ID из вывода `bb host list`; можно не указывать, если у проекта одна рабочая копия",
+  "Machine: Loading…": "Машина: Загрузка…",
+  "Machine: No machines": "Машина: Нет машин",
   "Machines": "Машины",
   "Machines and apps use this address to reach the server on": "Машины и приложения используют этот адрес, чтобы достучаться до сервера на",
   "Machines and configuration": "Машины и конфигурация",
@@ -3720,6 +3722,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Progressive Skill plugin details": "Сведения о плагине Progressive Skill",
   "Progressive Skill settings": "Настройки прогрессивного навыка",
   "Project": "Проект",
+  "Project (Off)": "Проект (Выкл)",
   "Project ID": "ID проекта",
   "Project Sources": "Источники проекта",
   "Project checkout": "Рабочая копия проекта",
@@ -6228,6 +6231,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Неделя · {name}" },
   { en: "Five-hour limit · {name}", text: "Пятичасовой лимит · {name}" },
   { en: "Daily limit · {name}", text: "Дневной лимит · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} процессор|{n} процессора|{n} процессоров" },
+  { en: "Auto ({n})", text: "Авто ({n})" },
+  { en: "{n} ready", text: "готово: {n}" },
+  { en: "{n} setting up", text: "настраивается: {n}" },
+  { en: "Project ({n})", text: "Проект ({n})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6241,6 +6249,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Действия с проектом «{name}»", place: "project" },
   { en: "{name} actions", text: "Действия с папкой «{name}»", place: "folder" },
   { en: "{name} actions", text: "Действия с плагином «{name}»", place: "plugin" },
+  { en: "Machine: {name}", text: "Машина: {name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "Готовые рабочие деревья проекта «{name}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "Готовые рабочие деревья проекта «{name}» на машине «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "Готовые рабочие деревья проекта «{name}»: рабочее дерево папки «{name2}»", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Готовые рабочие деревья проекта «{name}» на машине «{name2}»: рабочее дерево папки «{name3}»", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [

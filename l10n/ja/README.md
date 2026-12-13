@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4800 |
+| translated | 4803 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 120 |
-| hints with the name their place shows | 10 |
+| templates | 125 |
+| hints with the name their place shows | 15 |
 | sentences translated as one unit | 45 |
 | window titles | 39 |
 
@@ -63,9 +63,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupted web search: |
-| [3](strings-03.md) | Interrupted workflow: | Plugins run as full-trust code with acce… |
-| [4](strings-04.md) | Plugins that ship with bb. | Stays on if bb stops or this plugin is t… |
-| [5](strings-05.md) | Steer | → rendering first cut |
+| [3](strings-03.md) | Interrupted workflow: | Plugin updates |
+| [4](strings-04.md) | Plugins | Status |
+| [5](strings-05.md) | Status unavailable | → rendering first cut |
 
 ## Templates
 
@@ -197,6 +197,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Weekly · `{name}` | 週間 · `{name}` |
 | Five-hour limit · `{name}` | 5時間上限 · `{name}` |
 | Daily limit · `{name}` | 1日上限 · `{name}` |
+| `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
+| Auto (`{n}`) | 自動（`{n}`） |
+| `{n}` ready | `{n}`件準備完了 |
+| `{n}` setting up | `{n}`件セットアップ中 |
+| Project (`{n}`) | プロジェクト（`{n}`） |
 
 ## Hints with the name their place shows
 
@@ -220,6 +225,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | プロジェクト「`{name}`」の操作 |
 | `{name}` actions | a folder's row on a project's settings page | フォルダー「`{name}`」の操作 |
 | `{name}` actions | the header of a plugin's page | プラグイン「`{name}`」の操作 |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | マシン：`{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name2}`」のワークツリー |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name3}`」のワークツリー |
 
 ## Sentences translated as one unit
 

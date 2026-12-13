@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads · Archived | Conversas · Arquivadas | index (text) | `src/bb-0.51-07.json` |
+| Throughput | Vazão | ToolsView (text) | `src/bb-0.51-07.json` |
+| Tier | Nível | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | Timed out | Tempo esgotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Timeline image preview | Prévia de imagem do histórico | thread-detail (title) | `src/bb-0.51-07.json` |

@@ -19,7 +19,7 @@ import {
   nameHintsFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { describePlace, type NamePlace } from "./name-hints.js";
+import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 
 /**
@@ -50,7 +50,8 @@ export interface ContextExplanation {
 /**
  * A name hint (dict/<lang>/patterns.json, `place`) that would translate the
  * text in its place of bb, if the place showed the name that the entry's
- * words leave for `{name}`.
+ * words leave for `{name}` (and the names for `{name2}`, … of a hint with
+ * several).
  */
 export interface NameHintExplanation {
   /** What bb shows there. */
@@ -58,6 +59,8 @@ export interface NameHintExplanation {
   readonly place: NamePlace;
   /** The name the place must show: the thread's title, the group's name. */
   readonly name: string;
+  /** Every name the place must show, in the order of `{name}`, `{name2}`, …, for a hint with several. */
+  readonly names?: readonly string[];
   /** The entry's English as written in patterns.json. */
   readonly template: string;
   /** The file of the entry, relative to the repository. */
@@ -284,16 +287,16 @@ function nameHintsOf(
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
-    const [before = "", after = ""] = entry.en.split("{name}");
-    if (text.length < before.length + after.length) continue;
-    if (!text.startsWith(before) || !text.endsWith(after)) continue;
-    const name = text.slice(before.length, text.length - after.length);
-    const translation = rules.translate(entry.place, text, name, entry.place === "plugin" ? shownPlugin(name) : name);
+    const names = namesIn(entry.en, text);
+    if (names === null) continue;
+    const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
+    const translation = rules.translate(entry.place, text, names, shown);
     if (translation === null) continue;
     found.push({
       translation,
       place: entry.place,
-      name,
+      name: names[0]!,
+      ...(names.length > 1 ? { names } : {}),
       template: entry.en,
       file: `dict/${locale}/patterns.json`,
     });
@@ -366,7 +369,8 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   explanation.nameHints?.forEach((entry, index) => {
     const label = index === 0 ? "name hint:   " : "             ";
     lines.push(
-      `${label}${entry.translation}, in ${describePlace(entry.place)} when it shows ${JSON.stringify(entry.name)}, ` +
+      `${label}${entry.translation}, in ${describePlace(entry.place)} when it shows ` +
+        `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );
   });

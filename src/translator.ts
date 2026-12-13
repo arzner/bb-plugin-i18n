@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
-import type { NamePlace, NameHintRules } from "./name-hints.js";
+import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -54,6 +54,11 @@ import {
   MACHINE_NAME_LABEL_SELECTOR,
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
+  MACHINE_PICKER_LABEL,
+  PICKER_BUTTON_NAME_SELECTOR,
+  PICKER_ITEM_NAME_SELECTOR,
+  PICKER_NAME_SELECTOR,
+  PICKER_VALUE_SELECTOR,
   PLAN_REVIEW_CARD_SELECTOR,
   PLAN_REVIEW_TITLE,
   PLUGIN_UI_ATTRIBUTE,
@@ -252,6 +257,28 @@ const PROJECT_ROW = "[data-project-row]";
 const NAME_TEXT_LENGTH = Number.POSITIVE_INFINITY;
 /** The project's name in it: the first text of the row's link, beside the project's icon. */
 const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:first-child > svg + span';
+/**
+ * The warm worktrees of the worktree plugin (Settings → Plugins → Worktree,
+ * bb 0.52): the list of projects, each a settings row with its machines'
+ * rows (several checkouts) or its folders' rows (one checkout) nested in
+ * it, and the folders' rows of a machine nested in the machine's.
+ */
+const WARM_WORKTREE_PROJECTS = '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label]';
+/**
+ * The title of a plugin's settings row (bb's `ft`): the first span in the
+ * part of the row's grid that holds it; the row's leading control and its
+ * own control hold a button, its description a `div`.
+ */
+const ROW_TITLE = ":scope > div:first-child > div > span:first-child";
+/**
+ * A menu bb labels (`aria-labelledby`): Radix's menu, labelled by its
+ * button, and on a phone the drawer it opens in, labelled by its heading.
+ */
+const LABELLED_MENU = '[role="menu"][aria-labelledby],[role="dialog"][aria-labelledby]';
+/** What labels such a menu: Radix's button of the menu, a drawer's heading. */
+const MENU_LABEL = 'button[aria-haspopup="menu"][id],h2[id]';
+/** Where a machine picker's `title` reads "Machine: <name>": its value, or the span of its menu's button. */
+const PICKER_TITLE = '[data-option-display],button[aria-haspopup="menu"] > span[title]:first-child';
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
@@ -586,7 +613,8 @@ export class Translator {
       attributes: true,
       // `aria-describedby`: a button names its open tooltip (`tooltipHint`);
       // the old value names the tooltip it no longer does.
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby"],
+      // `aria-labelledby`: a menu names its label (`machineInPicker`).
+      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby"],
       attributeOldValue: true,
     });
     try {
@@ -619,6 +647,12 @@ export class Translator {
           places?.linked(record.target, record.oldValue);
           continue;
         }
+        // A menu labelled now, or by another label: its items are read
+        // again (a machine's name in a menu labelled "Machine").
+        if (record.attributeName === "aria-labelledby") {
+          if ((record.target as Element).matches('[role="menu"],[role="dialog"]')) this.queue.add(record.target);
+          continue;
+        }
         this.queue.add(record.target);
         if (record.attributeName === "title") this.queueThreadLink(record.target);
       } else {
@@ -626,6 +660,7 @@ export class Translator {
           this.queue.add(added);
           this.queueThreadLink(added);
           places?.touched(added, true);
+          this.queueLabelledMenus(added);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -665,6 +700,7 @@ export class Translator {
     for (const [container, selector] of places.hints) {
       for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
     }
+    for (const element of places.own) this.queue.add(element);
     for (const content of places.tooltips) this.requeueTexts(content);
     const document = this.root.ownerDocument ?? globalThis.document;
     const sheets = new Set(places.sheets);
@@ -674,6 +710,23 @@ export class Translator {
       const heading = title === null || title.length === 0 ? null : document.getElementById(title);
       if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
       for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+    }
+  }
+
+  /**
+   * The menus labelled (`aria-labelledby`) by a menu's button or a drawer's
+   * heading in `node`, which bb added after them: their items are read
+   * again (`machineInPicker`), a machine's name given its English back.
+   */
+  private queueLabelledMenus(node: Node): void {
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const element = node as Element;
+    const ids = [...(element.matches(MENU_LABEL) ? [element] : []), ...element.querySelectorAll(MENU_LABEL)].map((label) => label.id);
+    if (ids.length === 0) return;
+    const document = this.root.ownerDocument ?? globalThis.document;
+    for (const menu of document.querySelectorAll(LABELLED_MENU)) {
+      const labels = menu.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+      if (!element.contains(menu) && labels.some((id) => ids.includes(id))) this.queue.add(menu);
     }
   }
 
@@ -832,7 +885,8 @@ export class Translator {
           if (candidateElement.matches(EDITOR_SELECTOR)) this.notePlaceholders(candidateElement);
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
-            (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement))
+            (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement)) ||
+            (candidateElement.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(candidateElement))
           ) {
             this.restoreWithin(candidateElement);
             return NodeFilter.FILTER_REJECT;
@@ -1124,13 +1178,15 @@ export class Translator {
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
     const place = this.namePlace(element, attribute, english);
-    if (place !== null) {
-      for (const name of place.names) {
-        const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
-        if (output !== null) return output;
-      }
+    if (place === null) return undefined;
+    for (const names of place.names) {
+      const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
+      const output = this.nameHints.translate(place.place, english, names, shown);
+      if (output !== null) return output;
     }
-    return undefined;
+    // A hint of a terminal's machine or of the warm worktrees holds only
+    // the place's names: no other entry reads it.
+    return place.place === "terminal" || place.place === "warm-worktrees" ? null : undefined;
   }
 
   /**
@@ -1267,12 +1323,20 @@ export class Translator {
    * - `folder`: a folder's row on a project's settings page (`folderRowPath`).
    * - `plugin`: the header of a plugin's page (`pluginPageName`); `shown`
    *   gives the plugin's name as the page shows it.
+   * - `terminal`: the `title` of the machine a terminal starts on, its
+   *   value or its menu's button (`terminalMachine`).
+   * - `warm-worktrees`: a count menu or a folder's checkbox of a project's
+   *   warm worktrees (`warmWorktreeNames`), with the project's name, the
+   *   machine's and the folder's.
+   *
+   * `names` lists what the hint may hold, each a name or the names of a
+   * hint with several, in order.
    */
   private namePlace(
     element: Element,
     attribute: string,
     english: string,
-  ): { readonly place: NamePlace; readonly names: readonly string[]; readonly shown?: (name: string) => string } | null {
+  ): { readonly place: NamePlace; readonly names: readonly PlaceNames[]; readonly shown?: (name: string) => string } | null {
     const group = personNamedGroup(element);
     if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
     const sheet = element.parentElement?.matches(GROUP_SHEET) === true ? this.groupSheetName(element.parentElement) : null;
@@ -1291,7 +1355,100 @@ export class Translator {
     if (plugin !== null) {
       return { place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) };
     }
+    const machine = this.terminalMachine(element, attribute);
+    if (machine !== null) return { place: "terminal", names: [machine] };
+    const pool = this.warmWorktreeNames(element, attribute);
+    if (pool !== null) return { place: "warm-worktrees", names: [pool] };
     return null;
+  }
+
+  /**
+   * The machine whose name `element` shows with its `title` ("Machine:
+   * <name>"), the value of a machine picker (bb's OptionDisplay) or the
+   * span of its menu's button that holds the name, exactly as bb wrote it
+   * (`machineInPicker`); `null` for any other element and hint, and where
+   * the value is bb's own "Loading…" or "No machines".
+   */
+  private terminalMachine(element: Element, attribute: string): string | null {
+    if (attribute !== "title") return null;
+    const name = element.matches("[data-option-display]")
+      ? element.querySelector(`:scope > span > [data-promptbox-full-label]`)
+      : element.parentElement?.matches('button[aria-haspopup="menu"]') === true && element.parentElement.firstElementChild === element
+        ? element.querySelector(":scope > span:last-child")
+        : null;
+    if (name == null || !name.matches(PICKER_NAME_SELECTOR) || !this.machineInPicker(name)) return null;
+    const text = this.englishTextOf(name, true, NAME_TEXT_LENGTH);
+    return text.trim().length === 0 ? null : text;
+  }
+
+  /**
+   * The names a hint of a project's warm worktrees holds (the worktree
+   * plugin's settings, `WARM_WORKTREE_PROJECTS`), as the rows show them,
+   * exactly as bb wrote them: the project's count menu ("<project> warm
+   * worktrees"), a machine's ("<project> warm worktrees on <machine>"), a
+   * folder's checkbox ("<project> warm worktrees: worktree of <folder>", or
+   * "… on <machine>: …" under a machine). The project's name, then the
+   * machine's, the folder's last; `null` for any other element and hint.
+   */
+  private warmWorktreeNames(element: Element, attribute: string): readonly string[] | null {
+    if (attribute !== "aria-label") return null;
+    const row = element.closest(LIST_ITEM);
+    const grid = row?.firstElementChild;
+    const holder = element.parentElement;
+    if (row == null || grid == null || holder == null || holder.parentElement !== grid) return null;
+    const control = holder.matches(SETTINGS_CONTROL) && element.matches('[role="combobox"]');
+    const checkbox = holder === grid.firstElementChild && element.matches('[role="checkbox"]');
+    if (!control && !checkbox) return null;
+    // The rows from the element's own up to the project's.
+    const rows = [row];
+    for (let current: Element = row; current.parentElement?.matches(WARM_WORKTREE_PROJECTS) !== true; ) {
+      const outer = current.parentElement?.closest(LIST_ITEM);
+      if (outer == null || rows.length === 3) return null;
+      rows.push(outer);
+      current = outer;
+    }
+    // A count menu is a project's or a machine's; a checkbox, a folder's.
+    if (control ? rows.length > 2 : rows.length < 2) return null;
+    const names = rows.reverse().map((found) => {
+      const title = found.querySelector(ROW_TITLE);
+      return title === null ? "" : this.englishTextOf(title, true, NAME_TEXT_LENGTH);
+    });
+    return names.some((name) => name.trim().length === 0) ? null : names;
+  }
+
+  /**
+   * Whether `element`, a place where a picker shows the name of what it
+   * picks (`PICKER_NAME_SELECTOR`), shows a machine's name: the picker is
+   * labelled `MACHINE_PICKER_LABEL` (bb's TerminalHostSelector in a new tab
+   * and in a file preview's header, the menu of the dialog that adds a
+   * project's folder), read in English as bb wrote it. The value's label
+   * for screen readers reads "Machine: "; the menu's button has it as its
+   * `aria-label`; the menu is labelled by its button (Radix) or, on a phone,
+   * its drawer by a heading. bb's own "Loading…" and "No machines" as the
+   * value are bb's labels (`TERMINAL_HOST_FALLBACKS`).
+   */
+  private machineInPicker(element: Element): boolean {
+    if (element.matches(PICKER_VALUE_SELECTOR)) {
+      const label = element.previousElementSibling;
+      return (
+        label !== null &&
+        this.englishTextOf(label) === `${MACHINE_PICKER_LABEL}:` &&
+        !TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true))
+      );
+    }
+    if (element.matches(PICKER_BUTTON_NAME_SELECTOR)) {
+      const button = element.parentElement!.parentElement!;
+      return this.originalAttribute(button, "aria-label") === MACHINE_PICKER_LABEL;
+    }
+    if (!element.matches(PICKER_ITEM_NAME_SELECTOR)) return false;
+    const menu = element.closest(LABELLED_MENU);
+    const ids = menu?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+    return ids.some((id) => {
+      const label = id.length === 0 ? null : element.ownerDocument.getElementById(id);
+      if (label === null || label.contains(element)) return false;
+      const name = label.hasAttribute("aria-label") ? this.originalAttribute(label, "aria-label") : this.englishTextOf(label);
+      return name === MACHINE_PICKER_LABEL;
+    });
   }
 
   /**
@@ -1532,13 +1689,18 @@ export class Translator {
     return parent !== null && (this.keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
   }
 
-  /** Whether `element` is (or is inside) a name a person gave. */
+  /**
+   * Whether `element` is (or is inside) a name a person gave: a place of
+   * `USER_CONTENT_SELECTOR`, or a machine's name in a machine picker
+   * (`machineInPicker`), which only bb's label of the picker tells apart.
+   */
   private inPersonsName(element: Element): boolean {
     for (let name = closestOf(element, USER_CONTENT_SELECTOR); name !== null; ) {
       if (!this.namedByBb(name)) return true;
       name = name.parentElement === null ? null : closestOf(name.parentElement, USER_CONTENT_SELECTOR);
     }
-    return false;
+    const picked = closestOf(element, PICKER_NAME_SELECTOR);
+    return picked !== null && this.machineInPicker(picked);
   }
 
   /**
@@ -2551,6 +2713,8 @@ class NamedPlaces {
   readonly hints = new Map<Element, string>();
   readonly tooltips = new Set<Element>();
   readonly sheets = new Set<Element>();
+  /** Elements whose own hint reads a name inside them (a machine picker's `title`). */
+  readonly own = new Set<Element>();
   groups = false;
   private readonly seen = new Set<Element>();
   private readonly seenAdded = new Set<Element>();
@@ -2574,6 +2738,19 @@ class NamedPlaces {
     const seen = deep ? this.seenAdded : this.seen;
     if (element === null || seen.has(element)) return;
     seen.add(element);
+    // The machine a terminal starts on: its `title` holds the name.
+    const picker = element.closest(PICKER_TITLE);
+    if (picker !== null && picker !== element) {
+      this.own.add(picker);
+      return;
+    }
+    // A row of the warm worktrees: its checkbox and the rows nested in it
+    // hold its name too.
+    const pool = element.closest(LIST_ITEM);
+    if (pool !== null && pool.closest(WARM_WORKTREE_PROJECTS) !== null) {
+      this.hints.set(pool, "[aria-label]");
+      return;
+    }
     const header = element.closest(PAGE_HEADER);
     if (header !== null) {
       this.hints.set(header, `${PAGE_HEADER_ACTIONS} [aria-label]`);

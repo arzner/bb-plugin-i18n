@@ -186,5 +186,17 @@
   {
     "en": "Monthly usage",
     "pt-BR": "Uso mensal"
+  },
+  {
+    "en": "Project (Off)",
+    "pt-BR": "Projeto (desativado)"
+  },
+  {
+    "en": "Machine: Loading…",
+    "pt-BR": "Máquina: Carregando…"
+  },
+  {
+    "en": "Machine: No machines",
+    "pt-BR": "Máquina: Nenhuma máquina"
   }
 ]

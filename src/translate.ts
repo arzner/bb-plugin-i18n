@@ -90,6 +90,38 @@ export const TERMINAL_HOST_SELECTOR = "#file-search-result-start-terminal ~ div:
 export const TERMINAL_HOST_FALLBACKS: readonly string[] = ["Loading…", "No machines"];
 
 /**
+ * bb's label of a machine picker (bb 0.52): TerminalHostSelector, the
+ * machine a terminal starts on (a new tab's "Start terminal", the header of
+ * a file preview), labels its value, its menu's button and the menu itself
+ * "Machine", and so does the dialog that adds a project's folder. No other
+ * picker or menu of bb's has that label, so what such a picker or menu
+ * names is a machine. The translator reads the label in English, as bb
+ * wrote it, under a translation of ours.
+ */
+export const MACHINE_PICKER_LABEL = "Machine";
+
+/**
+ * Where a picker shows the name of what it picks, by bb 0.52's markup
+ * alone; where the picker's label is `MACHINE_PICKER_LABEL`, the name is a
+ * machine's (the translator checks the label):
+ *
+ * - bb's OptionDisplay (TerminalHostSelector with one machine): the value
+ *   after its label for screen readers ("Machine: "), the label's span
+ *   right before it;
+ * - the button of bb's select menu (TerminalHostSelector with several
+ *   machines): the name in the span that carries the button's `title`
+ *   ("Machine: <name>"), its `aria-label` the picker's label;
+ * - an item of that menu (a portal: a Radix menu labelled by its button,
+ *   on a phone a drawer labelled by its heading): the item's label, its
+ *   `title` the name too, before bb's "Offline" when the machine is not
+ *   connected.
+ */
+export const PICKER_VALUE_SELECTOR = "[data-option-display] > span > [data-promptbox-full-label]";
+export const PICKER_BUTTON_NAME_SELECTOR = 'button[aria-haspopup="menu"] > span[title]:first-child > span:last-child';
+export const PICKER_ITEM_NAME_SELECTOR = '[role="menuitem"] > span:first-child > span:last-child > span:first-child';
+export const PICKER_NAME_SELECTOR = [PICKER_VALUE_SELECTOR, PICKER_BUTTON_NAME_SELECTOR, PICKER_ITEM_NAME_SELECTOR].join(",");
+
+/**
  * Elements that hold a machine's name: the name a person gave the machine,
  * or the host name it reported when it was paired. bb renders it in many
  * places, mostly through one component (its icon, then the name), and the
@@ -414,6 +446,13 @@ export const USER_CONTENT_SELECTOR = [
   // The last crumb of a project's settings page: Settings › Projects ›
   // name (before the name is known, the crumbs end at "Projects").
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
+  // The worktree plugin's warm worktrees (Settings → Plugins → Worktree):
+  // the title of each row in the list of projects (the only list there
+  // with an `aria-label`) and in the lists nested in it, a project's,
+  // a machine's or a folder's name; the hints of the rows hold them as
+  // written (name-hints.ts). bb's "Folder worktrees" there is a row
+  // without a title; its meta ("1 ready") is no title either.
+  '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] [role="listitem"] > div:first-child > div > span:first-child',
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,

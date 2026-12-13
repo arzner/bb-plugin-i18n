@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
 | Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
@@ -1003,8 +1006,5 @@
 | wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
 | XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
-| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
-| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

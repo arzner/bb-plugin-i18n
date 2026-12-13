@@ -67,6 +67,8 @@
 | Machine storage | Armazenamento da máquina | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
 | Machine type | Tipo de máquina | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Máquina cuja cópia local definir, com o id que \`bb host list\` mostra; opcional quando o projeto tem uma só cópia local | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Machine: Loading… | Máquina: Carregando… |  | `core.json` |
+| Machine: No machines | Máquina: Nenhuma máquina |  | `core.json` |
 | Machines | Máquinas | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-04.json` |
 | Machines and apps use this address to reach the server on | Máquinas e apps usam este endereço para alcançar o servidor em | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Machines cannot reach this bb yet | As máquinas ainda não alcançam este bb | root-compose (text, title) | `src/bb-0.51-04.json` |
@@ -790,6 +792,7 @@
 | Priority | Prioridade | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
 | Privacy \& diagnostics | Privacidade e diagnóstico | SettingsView (title) | `src/bb-0.51-05.json` |
 | Project | Projeto | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-05.json` |
+| Project (Off) | Projeto (desativado) |  | `core.json` |
 | Project checkout | Cópia do projeto | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | As cópias locais dos projetos ficam no disco dela, mas seus ambientes viram histórico somente leitura e ela não pode rodar trabalho novo até ser pareada de novo. | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Project commands | Comandos do projeto | plugin-frontend (project-command) | `src/bb-0.51-05.json` |
@@ -1004,8 +1007,5 @@
 | Remove selected | Remover selecionados | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove send time | Remover horário de envio | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Remove source | Remover origem | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove source? | Remover origem? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
-| Remove split | Remover divisão | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
-| Remove the Tailscale Serve mapping bb created | Remover o mapeamento do Tailscale Serve criado pelo bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

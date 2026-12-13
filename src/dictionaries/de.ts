@@ -2664,6 +2664,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine type": "Rechnertyp",
   "Machine updates": "Updates der Rechner",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "Rechner, dessen Checkout eingestellt wird, mit der ID aus `bb host list`; optional, wenn das Projekt nur einen Checkout hat",
+  "Machine: Loading…": "Rechner: Wird geladen…",
+  "Machine: No machines": "Rechner: Keine Rechner",
   "Machines": "Rechner",
   "Machines and apps use this address to reach the server on": "Rechner und Apps erreichen den Server über diese Adresse auf",
   "Machines and configuration": "Rechner und Konfiguration",
@@ -3632,6 +3634,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Progressive Skill plugin details": "Details zum Plugin Progressive Skill",
   "Progressive Skill settings": "Einstellungen von Progressive Skill",
   "Project": "Projekt",
+  "Project (Off)": "Projekt (Aus)",
   "Project ID": "Projekt-ID",
   "Project Sources": "Projektquellen",
   "Project checkout": "Projekt-Checkout",
@@ -6093,6 +6096,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Wöchentlich · {name}" },
   { en: "Five-hour limit · {name}", text: "Fünf-Stunden-Limit · {name}" },
   { en: "Daily limit · {name}", text: "Tageslimit · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} Prozessor|{n} Prozessoren" },
+  { en: "Auto ({n})", text: "Auto ({n})" },
+  { en: "{n} ready", text: "{n} bereit" },
+  { en: "{n} setting up", text: "{n} wird eingerichtet|{n} werden eingerichtet" },
+  { en: "Project ({n})", text: "Projekt ({n})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6106,6 +6114,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Aktionen für Projekt „{name}“", place: "project" },
   { en: "{name} actions", text: "Aktionen für Ordner „{name}“", place: "folder" },
   { en: "{name} actions", text: "Aktionen für Plugin „{name}“", place: "plugin" },
+  { en: "Machine: {name}", text: "Rechner: {name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "Vorbereitete Worktrees des Projekts „{name}“", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "Vorbereitete Worktrees des Projekts „{name}“: Worktree des Ordners „{name2}“", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“: Worktree des Ordners „{name3}“", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [];

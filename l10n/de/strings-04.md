@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move top | Nach oben | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move your server — experimental. | Server umziehen – experimentell. |  | `src/bb-0.50-10.json` |
 | Moved file | Datei verschoben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
 | Moving attachments to the selected project... | Anhänge werden in das gewählte Projekt verschoben… | root-compose (text) | `src/bb-0.50-16.json` |
 | Moving file | Verschiebt Datei | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
@@ -851,6 +853,7 @@
 | Progressive Skill plugin details | Details zum Plugin Progressive Skill |  | `src/bb-0.50-11.json` |
 | Progressive Skill settings | Einstellungen von Progressive Skill |  | `src/bb-0.50-11.json` |
 | Project | Projekt | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.50-04.json` |
+| Project (Off) | Projekt (Aus) |  | `core.json` |
 | Project checkout | Projekt-Checkout | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Projekt-Checkouts bleiben auf seiner Festplatte, aber seine Umgebungen werden zu schreibgeschütztem Verlauf, und er kann keine neue Arbeit ausführen, bis er erneut gekoppelt wird. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Project commands | Projektbefehle | plugin-frontend (project-command) | `src/bb-0.50-17.json` |
@@ -1003,8 +1006,5 @@
 | Ran an automation | Eine Automatisierung ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran background agent: | Hintergrund-Agent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran background command: | Hintergrundbefehl ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran command | Befehl ausgeführt | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Ran headroom\_status | headroom\_status ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran JavaScript | JavaScript ausgeführt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

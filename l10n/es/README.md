@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4314 |
+| translated | 4317 |
 | kept in English on purpose | 55 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 123 |
-| hints with the name their place shows | 10 |
+| templates | 128 |
+| hints with the name their place shows | 15 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 43 |
 | window titles | 38 |
@@ -69,9 +69,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading providers… |
-| [3](strings-03.md) | Loading queued messages | Remove worktree |
-| [4](strings-04.md) | Remove worktrees | Time |
-| [5](strings-05.md) | Timed out | → rendering first cut |
+| [3](strings-03.md) | Loading queued messages | Remove source? |
+| [4](strings-04.md) | Remove split | Threads · Archived |
+| [5](strings-05.md) | Throughput | → rendering first cut |
 
 ## Templates
 
@@ -208,6 +208,11 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Semanal · `{name}` |
 | Five-hour limit · `{name}` | Límite de cinco horas · `{name}` |
 | Daily limit · `{name}` | Límite diario · `{name}` |
+| `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |
+| Auto (`{n}`) | Auto (`{n}`) |
+| `{n}` ready | **1:** `{n}` listo<br>**1000000, 0, 2, 3:** `{n}` listos |
+| `{n}` setting up | `{n}` en configuración |
+| Project (`{n}`) | Proyecto (`{n}`) |
 
 ## Hints with the name their place shows
 
@@ -231,6 +236,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | Acciones del proyecto «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Acciones de la carpeta «`{name}`» |
 | `{name}` actions | the header of a plugin's page | Acciones del plugin «`{name}`» |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Máquina: `{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`» |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`»: worktree de la carpeta «`{name2}`» |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`»: worktree de la carpeta «`{name3}`» |
 
 ## Context-dependent translations
 

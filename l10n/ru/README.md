@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6092 |
+| translated | 6095 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 119 |
-| hints with the name their place shows | 10 |
+| templates | 124 |
+| hints with the name their place shows | 15 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 43 |
 | window titles | 39 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to open file externally |
-| [3](strings-03.md) | Failed to open file locally | Merge the environment's pull request wit… |
-| [4](strings-04.md) | Mergeability unknown | Project path must be an absolute path. |
-| [5](strings-05.md) | Project path must point to a project dir… | Show provider environment resolution and… |
-| [6](strings-06.md) | Show pull request above the composer | Use Escape to close the command palette. |
-| [7](strings-07.md) | Use Escape to return to commands. | 🧠 Extended |
+| [3](strings-03.md) | Failed to open file locally | Merge base |
+| [4](strings-04.md) | Merge pull request | Project name |
+| [5](strings-05.md) | Project name: | Show project groups that have no visible… |
+| [6](strings-06.md) | Show projects that keep warm worktrees | Use Command, Control, or Alt with a key,… |
+| [7](strings-07.md) | Use Command, Control, or Alt with a key. | 🧠 Extended |
 
 ## Templates
 
@@ -206,6 +206,11 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Неделя · `{name}` |
 | Five-hour limit · `{name}` | Пятичасовой лимит · `{name}` |
 | Daily limit · `{name}` | Дневной лимит · `{name}` |
+| `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
+| Auto (`{n}`) | Авто (`{n}`) |
+| `{n}` ready | готово: `{n}` |
+| `{n}` setting up | настраивается: `{n}` |
+| Project (`{n}`) | Проект (`{n}`) |
 
 ## Hints with the name their place shows
 
@@ -229,6 +234,11 @@ in its place, never for another label of the same shape.
 | `{name}` actions | a project's row in Settings → Projects, and its settings page | Действия с проектом «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Действия с папкой «`{name}`» |
 | `{name}` actions | the header of a plugin's page | Действия с плагином «`{name}`» |
+| Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Машина: `{name}` |
+| `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» |
+| `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`» |
+| `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`»: рабочее дерево папки «`{name2}`» |
+| `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`»: рабочее дерево папки «`{name3}`» |
 
 ## Context-dependent translations
 

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove source? | 移除來源？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
+| Remove split | 移除分割畫面 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
+| Remove the Tailscale Serve mapping bb created | 移除 bb 建立的 Tailscale Serve 對應 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Remove worktree | 移除工作樹 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | 移除工作樹 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | 已移除 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
@@ -1003,8 +1006,5 @@
 | Threads in this section will move back to Threads. | 此區段中的對話將移回「對話」。 | plugin thread-list (description) | `src/bb-0.51-10.json` |
 | Threads unavailable | 對話無法使用 | plugin thread-list (message) | `src/bb-0.51-10.json` |
 | Threads using the most storage | 佔用儲存空間最多的對話 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Threads · Archived | 對話 · 已封存 | index (text) | `src/bb-0.51-07.json` |
-| Throughput | 吞吐量 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Tier | 等級 | plugin tasks (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

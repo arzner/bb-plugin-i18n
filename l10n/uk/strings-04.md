@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove source | Видалити джерело | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
+| Remove source? | Видалити джерело? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
+| Remove split | Прибрати розділення | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | Прибрати зіставлення Tailscale Serve, створене bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Remove worktree | Видалити робоче дерево | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | Видалити робочі дерева | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Threads archived | Треди архівовано | index (text) | `src/bb-0.51-07.json` |
 | Threads in this section will move back to Threads. | Треди з цього розділу повернуться в «Треди». | plugin thread-list (description) | `src/bb-0.51-10.json` |
 | Threads unavailable | Треди недоступні | plugin thread-list (message) | `src/bb-0.51-10.json` |
-| Threads using the most storage | Треди, що займають найбільше місця | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Threads · Archived | Треди · Архів | index (text) | `src/bb-0.51-07.json` |
-| Throughput | Пропускна здатність | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

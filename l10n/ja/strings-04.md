@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
 | Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-04.json` |
 | Port | ポート | plugin connect (placeholder) | `src/bb-0.52-03.json` |
@@ -54,6 +56,7 @@
 | Privacy \& diagnostics | プライバシーと診断 | SettingsView (title) | `src/bb-0.51-04.json` |
 | Progress update | 進捗の更新 |  | `src/bb-0.52-04.json` |
 | Project | プロジェクト | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-04.json` |
+| Project (Off) | プロジェクト（オフ） |  | `core.json` |
 | Project checkout | プロジェクトの作業コピー | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | プロジェクトの作業コピーはディスクに残りますが、環境は読み取り専用の履歴になり、再びペアリングするまで新しい作業は実行できません。 | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Project commands | プロジェクトのコマンド | plugin-frontend (project-command) | `src/bb-0.51-04.json` |
@@ -1003,8 +1006,5 @@
 | Starting... | 開始しています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Starting… | 起動しています… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-05.json` |
 | Status | ステータス | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-05.json` |
-| Status unavailable | ステータスを取得できません | MachineSettingsView (text) | `src/bb-0.51-05.json` |
-| Stay until limit | 上限まで継続 | plugin account-pool (stay) | `src/bb-0.52-03.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb が停止しても、このプラグインをオフにしてもオンのままです。「削除」でオフになります。 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

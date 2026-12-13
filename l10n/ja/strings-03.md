@@ -267,6 +267,8 @@
 | Machine tokens | マシントークン | plugin account-pool (label, title) | `src/bb-0.52-03.json` |
 | Machine type | マシンの種類 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 作業コピーを設定するマシン（\`bb host list\` が表示する ID）。プロジェクトの作業コピーが1つだけなら省略できます | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Machine: Loading… | マシン：読み込み中… |  | `core.json` |
+| Machine: No machines | マシン：マシンがありません |  | `core.json` |
 | Machines | マシン | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-03.json` |
 | Machines and apps use this address to reach the server on | マシンとアプリは、このアドレスを使って次のマシン上のサーバーに接続します： | MachineRenameDialog (text) | `src/bb-0.51-03.json` |
 | Machines cannot reach this bb yet | マシンはまだこの bb に接続できません | root-compose (text, title) | `src/bb-0.51-03.json` |
@@ -1004,7 +1006,5 @@
 | Plugin update queued | プラグインの更新をキューに追加しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin updated | プラグインを更新しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
-| Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

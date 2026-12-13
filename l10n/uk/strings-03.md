@@ -68,6 +68,8 @@
 | Machine storage | Сховище машини | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
 | Machine type | Тип машини | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, робочу копію якої задати, з ID, як його виводить \`bb host list\`; необов’язково, якщо в проєкту одна робоча копія | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Machine: Loading… | Машина: Завантаження… |  | `core.json` |
+| Machine: No machines | Машина: Немає машин |  | `core.json` |
 | Machines | Машини | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-04.json` |
 | Machines and apps use this address to reach the server on | Машини й застосунки використовують цю адресу, щоб дістатися до сервера на | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Machines cannot reach this bb yet | Машини поки не можуть дістатися до цього bb | root-compose (text, title) | `src/bb-0.51-04.json` |
@@ -791,6 +793,7 @@
 | Priority | Пріоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-09.json` |
 | Privacy \& diagnostics | Приватність і діагностика | SettingsView (title) | `src/bb-0.51-05.json` |
 | Project | Проєкт | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-05.json` |
+| Project (Off) | Проєкт (Вимк.) |  | `core.json` |
 | Project checkout | Робоча копія проєкту | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Робочі копії проєктів лишаються на її диску, але її середовища стають історією лише для читання, і вона не зможе виконувати нову роботу, доки її не сполучать знову. | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Project commands | Команди проєкту | plugin-frontend (project-command) | `src/bb-0.51-05.json` |
@@ -1004,8 +1007,5 @@
 | Remove section? | Видалити розділ? | plugin thread-list (title) | `src/bb-0.51-10.json` |
 | Remove selected | Видалити вибране | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove send time | Прибрати час надсилання | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Remove source | Видалити джерело | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
-| Remove source? | Видалити джерело? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
-| Remove split | Прибрати розділення | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

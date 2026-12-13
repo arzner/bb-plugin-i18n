@@ -253,6 +253,13 @@ format is described in the README ("Templates with numbers and names").
    button, a project group's touch sheet on a phone as the group's menu. Names
    stay as written; a built-in plugin's name is the glossary's, as its page
    shows it.
+7. **Hints with several names** (`warm-worktrees`, #183): the count menus and
+   folder checkboxes of a project's warm worktrees (Settings → Plugins →
+   Worktree) hold `{name}` the project, `{name2}` the machine or the folder,
+   `{name3}` the folder after a machine, in the order bb writes them; the
+   translation keeps each once, in the order the language needs:
+   „Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“: Worktree des Ordners „{name3}““. The `title` of the machine a terminal
+   starts on (`terminal`) is „Rechner: {name}“, like bb's own "Machine: Loading…".
 
 ## Sentences split into pieces (rows.json)
 

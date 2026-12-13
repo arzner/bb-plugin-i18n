@@ -118,6 +118,11 @@
   { "en": "Weekly · {name}", "ru": "Неделя · {name}" },
   { "en": "Five-hour limit · {name}", "ru": "Пятичасовой лимит · {name}" },
   { "en": "Daily limit · {name}", "ru": "Дневной лимит · {name}" },
+  { "en": "{n} processor|{n} processors", "ru": "{n} процессор|{n} процессора|{n} процессоров" },
+  { "en": "Auto ({n})", "ru": "Авто ({n})" },
+  { "en": "{n} ready", "ru": "готово: {n}" },
+  { "en": "{n} setting up", "ru": "настраивается: {n}" },
+  { "en": "Project ({n})", "ru": "Проект ({n})" },
   { "en": "Open {name}", "ru": "Открыть тред «{name}»", "place": "thread" },
   { "en": "Open {name} (unsubmitted draft)", "ru": "Открыть тред «{name}» (неотправленный черновик)", "place": "thread" },
   { "en": "New thread in {name}", "ru": "Новый тред в разделе «{name}»", "place": "group" },
@@ -127,5 +132,10 @@
   { "en": "Open {name} settings", "ru": "Открыть настройки проекта «{name}»", "place": "project" },
   { "en": "{name} actions", "ru": "Действия с проектом «{name}»", "place": "project" },
   { "en": "{name} actions", "ru": "Действия с папкой «{name}»", "place": "folder" },
-  { "en": "{name} actions", "ru": "Действия с плагином «{name}»", "place": "plugin" }
+  { "en": "{name} actions", "ru": "Действия с плагином «{name}»", "place": "plugin" },
+  { "en": "Machine: {name}", "ru": "Машина: {name}", "place": "terminal" },
+  { "en": "{name} warm worktrees", "ru": "Готовые рабочие деревья проекта «{name}»", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}", "ru": "Готовые рабочие деревья проекта «{name}» на машине «{name2}»", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees: worktree of {name2}", "ru": "Готовые рабочие деревья проекта «{name}»: рабочее дерево папки «{name2}»", "place": "warm-worktrees" },
+  { "en": "{name} warm worktrees on {name2}: worktree of {name3}", "ru": "Готовые рабочие деревья проекта «{name}» на машине «{name2}»: рабочее дерево папки «{name3}»", "place": "warm-worktrees" }
 ]

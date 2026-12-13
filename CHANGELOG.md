@@ -3,6 +3,40 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.21 (bb 0.52.0)
+
+- Labels of the concurrency limit's and the worktree plugin's settings that
+  bb builds from a template are translated in all nine languages (#183): a
+  machine's "4 processors" (bb writes "1 processors" too; the languages
+  give it its singular form) and its field's "Auto (4)"; a pool's "1 ready"
+  and "2 setting up"; a machine's count "Project (2)", "Project (Off)".
+- The hints of a project's warm worktrees (Settings → Plugins → Worktree)
+  are translated around the names their rows show, kept as written: the
+  project's count menu ("<project> warm worktrees"), a machine's ("… on
+  <machine>") and a folder's checkbox ("…: worktree of <folder>"). They are
+  name hints of a new place, `warm-worktrees`, whose entries hold up to
+  three names: `{name}`, `{name2}`, `{name3}` in the order bb writes them,
+  each kept once in the translation, in any order. A project named "2" is
+  not bb's "2 warm worktrees"; a hint whose row shows another name stays
+  English, and a hint is read again when its row's name comes or changes
+  after it. The rows' names (projects, folders) stay as written there,
+  also one that reads like bb's "1 ready" (part of #184).
+- The machine a terminal starts on keeps its name in more places (#185):
+  the machine picker in a file preview's header, and the items of its menu
+  with several machines (a portal; on a phone a drawer), in a new tab too.
+  Only bb's label of the picker tells these names apart: the plugin reads
+  it in English ("Machine: " for screen readers before the value, the
+  menu's button labelled "Machine", a menu labelled by that button or by a
+  heading "Machine"); the same markup with another label (the composer's
+  model, a reasoning level) is translated as before. Its `title` "Machine:
+  <name>" is translated around the name (name hint place `terminal`); bb's
+  "Machine: Loading…" and "Machine: No machines" have entries of their own.
+  A menu bb labels after its items, or whose button comes later, gives the
+  names their English back then.
+  Still translated: a cloud machine (its provider's logo) under a thread's
+  composer when no project is shown before it, which no markup tells apart.
+- `bb i18n translate` lists each name of a hint that holds several.
+
 ## 0.12.20 (bb 0.52.0)
 
 - Hints that hold a name are translated around that name in more places

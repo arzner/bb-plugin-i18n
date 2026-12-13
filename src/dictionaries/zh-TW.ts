@@ -2008,6 +2008,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine storage": "機器儲存空間",
   "Machine type": "機器類型",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "要設定其工作副本的機器，使用 `bb host list` 輸出的 ID；專案只有一個工作副本時可省略",
+  "Machine: Loading…": "機器：正在載入…",
+  "Machine: No machines": "機器：沒有機器",
   "Machines": "機器",
   "Machines and apps use this address to reach the server on": "機器和應用程式透過此位址連線到伺服器，所在機器：",
   "Machines cannot reach this bb yet": "機器還無法連線到此 bb",
@@ -2705,6 +2707,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Priority": "優先順序",
   "Privacy & diagnostics": "隱私與診斷",
   "Project": "專案",
+  "Project (Off)": "專案（關）",
   "Project ID": "專案 ID",
   "Project checkout": "專案工作副本",
   "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.": "專案工作副本會保留在其磁碟上，但其環境將變為唯讀歷史記錄，在重新配對之前它無法執行新的工作。",
@@ -4494,6 +4497,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "每週 · {name}" },
   { en: "Five-hour limit · {name}", text: "5 小時限額 · {name}" },
   { en: "Daily limit · {name}", text: "每日限額 · {name}" },
+  { en: "{n} processor|{n} processors", text: "{n} 個處理器" },
+  { en: "Auto ({n})", text: "自動（{n}）" },
+  { en: "{n} ready", text: "{n} 個就緒" },
+  { en: "{n} setting up", text: "{n} 個設定中" },
+  { en: "Project ({n})", text: "專案（{n}）" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4507,6 +4515,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "專案「{name}」的操作", place: "project" },
   { en: "{name} actions", text: "資料夾「{name}」的操作", place: "folder" },
   { en: "{name} actions", text: "外掛「{name}」的操作", place: "plugin" },
+  { en: "Machine: {name}", text: "機器：{name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "專案「{name}」的預熱工作樹", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "專案「{name}」的預熱工作樹：資料夾「{name2}」的工作樹", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹：資料夾「{name3}」的工作樹", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [

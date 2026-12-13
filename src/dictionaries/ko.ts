@@ -2007,6 +2007,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "Machine storage": "머신 저장 공간",
   "Machine type": "머신 유형",
   "Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout": "작업 사본을 설정할 머신(`bb host list`가 출력하는 ID). 프로젝트에 작업 사본이 하나뿐이면 생략할 수 있습니다",
+  "Machine: Loading…": "머신: 불러오는 중…",
+  "Machine: No machines": "머신: 머신 없음",
   "Machines": "머신",
   "Machines and apps use this address to reach the server on": "머신과 앱은 이 주소로 다음 머신의 서버에 접속합니다:",
   "Machines cannot reach this bb yet": "머신이 아직 이 bb에 접속할 수 없습니다",
@@ -2704,6 +2706,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Priority": "우선순위",
   "Privacy & diagnostics": "개인정보 보호 및 진단",
   "Project": "프로젝트",
+  "Project (Off)": "프로젝트(끔)",
   "Project ID": "프로젝트 ID",
   "Project checkout": "프로젝트 작업 사본",
   "Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again.": "프로젝트 작업 사본은 디스크에 남지만, 환경은 읽기 전용 기록이 되며 다시 페어링할 때까지 새 작업을 실행할 수 없습니다.",
@@ -4494,6 +4497,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "주간 · {name}" },
   { en: "Five-hour limit · {name}", text: "5시간 한도 · {name}" },
   { en: "Daily limit · {name}", text: "일일 한도 · {name}" },
+  { en: "{n} processor|{n} processors", text: "프로세서 {n}개" },
+  { en: "Auto ({n})", text: "자동({n})" },
+  { en: "{n} ready", text: "{n}개 준비됨" },
+  { en: "{n} setting up", text: "{n}개 설정 중" },
+  { en: "Project ({n})", text: "프로젝트({n})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4507,6 +4515,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "“{name}” 프로젝트 작업", place: "project" },
   { en: "{name} actions", text: "“{name}” 폴더 작업", place: "folder" },
   { en: "{name} actions", text: "“{name}” 플러그인 작업", place: "plugin" },
+  { en: "Machine: {name}", text: "머신: {name}", place: "terminal" },
+  { en: "{name} warm worktrees", text: "“{name}” 프로젝트의 준비된 워크트리", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리", place: "warm-worktrees" },
+  { en: "{name} warm worktrees: worktree of {name2}", text: "“{name}” 프로젝트의 준비된 워크트리: “{name2}” 폴더의 워크트리", place: "warm-worktrees" },
+  { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리: “{name3}” 폴더의 워크트리", place: "warm-worktrees" },
 ];
 
 export const context: readonly ContextEntry[] = [

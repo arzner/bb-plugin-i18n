@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove source? | Remover origem? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
+| Remove split | Remover divisão | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
+| Remove the Tailscale Serve mapping bb created | Remover o mapeamento do Tailscale Serve criado pelo bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Remove worktree | Remover worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | Remover worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | Removido | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
@@ -1003,8 +1006,5 @@
 | Threads in this section will move back to Threads. | As conversas desta seção voltam para Conversas. | plugin thread-list (description) | `src/bb-0.51-10.json` |
 | Threads unavailable | Conversas indisponíveis | plugin thread-list (message) | `src/bb-0.51-10.json` |
 | Threads using the most storage | Conversas que mais usam armazenamento | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Threads · Archived | Conversas · Arquivadas | index (text) | `src/bb-0.51-07.json` |
-| Throughput | Vazão | ToolsView (text) | `src/bb-0.51-07.json` |
-| Tier | Nível | plugin tasks (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

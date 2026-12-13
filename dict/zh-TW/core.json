@@ -186,5 +186,17 @@
   {
     "en": "Monthly usage",
     "zh-TW": "每月用量"
+  },
+  {
+    "en": "Project (Off)",
+    "zh-TW": "專案（關）"
+  },
+  {
+    "en": "Machine: Loading…",
+    "zh-TW": "機器：正在載入…"
+  },
+  {
+    "en": "Machine: No machines",
+    "zh-TW": "機器：沒有機器"
   }
 ]

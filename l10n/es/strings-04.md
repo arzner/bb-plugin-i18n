@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove split | Quitar división | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
+| Remove the Tailscale Serve mapping bb created | Quita la asignación de Tailscale Serve que creó bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Remove worktree | Quitar worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | Quitar worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | Eliminado | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
 | Removing | Quitando | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
@@ -1003,8 +1006,5 @@
 | Threads unavailable | Hilos no disponibles | plugin thread-list (message) | `src/bb-0.51-10.json` |
 | Threads using the most storage | Hilos que más almacenamiento usan | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Threads · Archived | Hilos · Archivados | index (text) | `src/bb-0.51-07.json` |
-| Throughput | Rendimiento | ToolsView (text) | `src/bb-0.51-07.json` |
-| Tier | Nivel | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
