@@ -34,7 +34,12 @@ const escape = (value: string) =>
  * of its checkout (the folder's name, the branch, the path, the menu
  * "<machine> checkout actions") and of an extra folder ("<path> actions").
  */
-const checkoutRows = (machine: string, folder = "/srv/demo/Settings", hint = `${machine} checkout actions`) =>
+const checkoutRows = (
+  machine: string,
+  folder = "/srv/demo/Settings",
+  hint = `${machine} checkout actions`,
+  extra = "/srv/QA section",
+) =>
   `<div role="list" aria-label="Machines"><div role="listitem"><div class="grid">` +
   `<div class="flex"><svg data-icon="machine:desktop:linux" data-icon-root="" aria-hidden="true"></svg></div>` +
   `<div class="min-w-0 break-words"><span class="font-medium"><a id="machine-link" href="/settings/machines/host_1">${escape(machine)}</a></span></div></div>` +
@@ -44,9 +49,9 @@ const checkoutRows = (machine: string, folder = "/srv/demo/Settings", hint = `${
   `<div class="min-w-0 col-start-2"><div><span class="block truncate font-mono">${escape(folder)}</span></div></div>` +
   `<div data-settings-control=""><button type="button" id="checkout-menu" aria-label="${escape(hint)}" aria-haspopup="menu"></button></div></div></div>` +
   `<div role="listitem"><div class="grid"><div class="flex"><svg aria-hidden="true"></svg></div>` +
-  `<div class="min-w-0 break-words"><span id="folder-name" class="text-foreground font-normal">QA section</span></div>` +
-  `<div class="min-w-0 col-start-2"><div><span class="block truncate font-mono">/srv/QA section</span></div></div>` +
-  `<div data-settings-control=""><button type="button" id="folder-menu" aria-label="/srv/QA section actions" aria-haspopup="menu"></button></div>` +
+  `<div class="min-w-0 break-words"><span id="folder-name" class="text-foreground font-normal">${escape(extra.split("/").pop()!)}</span></div>` +
+  `<div class="min-w-0 col-start-2"><div><span class="block truncate font-mono">${escape(extra)}</span></div></div>` +
+  `<div data-settings-control=""><button type="button" id="folder-menu" aria-label="${escape(extra)} actions" aria-haspopup="menu"></button></div>` +
   `</div></div></div></div></div>`;
 
 /** A plugin page's header (bb 0.52 ToolsView): heading and tag; its settings, its switch and its menu. */
@@ -127,12 +132,15 @@ const resourceMenu = (label: string) =>
   `<button type="button" id="page-menu" aria-label="${escape(label)} actions" aria-haspopup="menu" aria-expanded="false"></button>`;
 
 /** The automations' list (bb 0.52 automations): a row, its button with the name, its switch and its menu. */
-const automationRow = (name: string, enabled = true, hint = name) =>
+const automationRow = (name: string, enabled = true, hint = name, reason: string | null = null) =>
   `<div data-bb-plugin-root="" data-bb-plugin="automations"><div data-resource-row="true"><span><svg></svg></span>` +
   `<span><button type="button"><span><span id="auto-name">${escape(name)}</span></span></button>` +
   `<span><span><span role="img" aria-label="Project"></span><span title="QA section">QA section</span></span></span></span>` +
-  `<span><span data-row-action="true"><button aria-label="${enabled ? "Disable" : "Enable"} ${escape(hint)}" type="button" id="auto-switch"` +
-  ` role="switch" aria-checked="${enabled}"></button></span>` +
+  `<span><span data-row-action="true">` +
+  // A switch bb turned off with a reason sits in a focusable span that carries the reason (bb 0.52 LifecycleSwitch).
+  (reason === null ? "" : `<span tabindex="0" id="auto-reason" aria-label="${enabled ? "Disable" : "Enable"} ${escape(hint)}. ${escape(reason)}">`) +
+  `<button aria-label="${enabled ? "Disable" : "Enable"} ${escape(hint)}" type="button" id="auto-switch"` +
+  ` role="switch" aria-checked="${enabled}"${reason === null ? "" : " disabled"}></button>${reason === null ? "" : "</span>"}</span>` +
   `<span data-row-action="true"><button type="button" id="auto-menu" aria-label="${escape(hint)} actions" aria-haspopup="menu"></button></span>` +
   `<span><svg></svg></span></span></div></div>`;
 
@@ -221,6 +229,15 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(document.getElementById("checkout-name")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
     });
 
+    it("reads a checkout's row by its machine and a folder's by its path, also where one hint fits both", () => {
+      window.history.replaceState(null, "", "/settings/projects/proj_1");
+      // The machine "/srv/Studio": its checkout in "/srv/Studio checkout", an extra folder there too.
+      start(checkoutRows("/srv/Studio", "/srv/Studio checkout", undefined, "/srv/Studio checkout"));
+      expectPlaced("checkout-menu", "checkout", "/srv/Studio checkout actions", "/srv/Studio");
+      expectPlaced("folder-menu", "folder", "/srv/Studio checkout actions", "/srv/Studio checkout");
+      expect(hint("checkout-menu")).not.toBe(hint("folder-menu"));
+    });
+
     it("leaves the menu English where it names another machine, and on another page", () => {
       window.history.replaceState(null, "", "/settings/projects/proj_1");
       start(checkoutRows("studio", "/srv/demo/Settings", "Settings checkout actions"));
@@ -290,6 +307,15 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expectPlaced("row-open", "plugin", `Open ${name} details`, name);
       restart(pluginRow("Acme Notes", "Experimental", "Acme Notes [Experimental]"), { pluginNames });
       expectPlaced("row-open", "plugin", "Open Acme Notes [Experimental] details", "Acme Notes [Experimental]");
+    });
+
+    it("leaves the same rows as they were in a plugin's own panel and its settings", () => {
+      const pluginNames = compilePluginNames([{ name: "Studio", ids: ["acme-notes"], descriptions: [DESCRIPTION] }]);
+      for (const path of ["/plugins/third-party-records/records", "/settings/plugins/third-party-records"]) {
+        window.history.replaceState(null, "", path);
+        restart(pluginRow("Studio", null, "Studio"), { pluginNames });
+        expectUsual("row-open", "Open Studio details");
+      }
     });
 
     it("leaves a card's hints as they were when they name another plugin, and the same words outside a card", () => {
@@ -388,8 +414,8 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
 
   describe("a skill's page", () => {
     it.each(NAMES)("translates the menu in its header around the name %j", (name) => {
-      for (const kind of ["skill", "registry"]) {
-        window.history.replaceState(null, "", `/plugins/bb--skills/library/${kind}/skill_1`);
+      for (const id of ["skill/skill_1", "registry/skill_1", "registry/acme/tools/docs", "registry/acme%2Ftools%2Fdocs"]) {
+        window.history.replaceState(null, "", `/plugins/bb--skills/library/${id}`);
         restart(resourceHeader("bb--skills", name, resourceMenu(name)));
         expectPlaced("page-menu", "skill", `${name} actions`, name);
         expect(document.getElementById("page-heading")!.textContent).toBe(name);
@@ -420,6 +446,13 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(document.getElementById("auto-name")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
       restart(automationRow(name, false));
       expectPlaced("auto-switch", "automation", `Enable ${name}`, name);
+    });
+
+    it.each(NAMES)("translates the switch bb turned off with a reason around the name %j", (name) => {
+      window.history.replaceState(null, "", "/plugins/automations/automations");
+      start(automationRow(name, true, name, "This one-time automation already ran"));
+      expectPlaced("auto-switch", "automation", `Disable ${name}`, name);
+      expectPlaced("auto-menu", "automation", `${name} actions`, name);
     });
 
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {
@@ -465,6 +498,71 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(document.getElementById("_r_1m_")!.textContent).toBe(own);
       restart(machineSheet("QA section", true, "Settings actions"));
       expect(document.getElementById("_r_1m_")!.textContent).toBe(own);
+    });
+  });
+  describe("a name and its hint changed in either order", () => {
+    async function settle(instance: Translator) {
+      await Promise.resolve();
+      instance.flush();
+    }
+    const rename = (id: string, name: string) => ((document.getElementById(id)!.firstChild as Text).data = name);
+
+    it("follows an account renamed after its hints, and before them", async () => {
+      const instance = start(accountRow("studio"));
+      for (const id of ["acc-open", "acc-menu"]) {
+        const element = document.getElementById(id)!;
+        element.setAttribute("aria-label", id === "acc-open" ? "Open lab" : "lab actions");
+      }
+      await settle(instance);
+      expect(hint("acc-open")).toBe("Open lab");
+      rename("acc-label", "lab");
+      await settle(instance);
+      expectPlaced("acc-open", "account", "Open lab", "lab");
+      expectPlaced("acc-menu", "account", "lab actions", "lab");
+      rename("acc-label", "Settings");
+      await settle(instance);
+      expect(hint("acc-open")).toBe("Open lab");
+      document.getElementById("acc-open")!.setAttribute("aria-label", "Open Settings");
+      await settle(instance);
+      expectPlaced("acc-open", "account", "Open Settings", "Settings");
+    });
+
+    it("follows an MCP connection and an automation renamed after their hints", async () => {
+      let instance = start(connectionRow("studio"));
+      document.getElementById("conn-open")!.setAttribute("aria-label", "Open lab");
+      await settle(instance);
+      expect(hint("conn-open")).toBe("Open lab");
+      rename("conn-name", "lab");
+      await settle(instance);
+      expectPlaced("conn-open", "connection", "Open lab", "lab");
+      window.history.replaceState(null, "", "/plugins/automations/automations");
+      instance = restart(automationRow("studio"));
+      document.getElementById("auto-menu")!.setAttribute("aria-label", "lab actions");
+      await settle(instance);
+      expect(hint("auto-menu")).toBe("lab actions");
+      rename("auto-name", "lab");
+      await settle(instance);
+      expectPlaced("auto-menu", "automation", "lab actions", "lab");
+    });
+
+    it("follows a skill renamed on its page after the menu", async () => {
+      window.history.replaceState(null, "", "/plugins/bb--skills/library/skill/skill_1");
+      const instance = start(resourceHeader("bb--skills", "studio", resourceMenu("studio")));
+      document.getElementById("page-menu")!.setAttribute("aria-label", "lab actions");
+      await settle(instance);
+      expect(hint("page-menu")).toBe("lab actions");
+      rename("page-heading", "lab");
+      await settle(instance);
+      expectPlaced("page-menu", "skill", "lab actions", "lab");
+    });
+
+    it("titles a machine's touch sheet once its group's menu shows as open after it", async () => {
+      const instance = start(machineSheet("Settings", false));
+      const own = exact("Settings actions") ?? "Settings actions";
+      expect(document.getElementById("_r_1m_")!.textContent).toBe(own);
+      document.getElementById("group-menu")!.setAttribute("aria-expanded", "true");
+      await settle(instance);
+      expect(document.getElementById("_r_1m_")!.textContent).toBe(hints.translate("group", "Settings actions", "Settings"));
     });
   });
 });

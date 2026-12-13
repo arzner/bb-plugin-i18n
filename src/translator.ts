@@ -291,6 +291,13 @@ const SORT_HANDLE = 'button[aria-roledescription="sortable"]';
  */
 const CHECKOUT_MACHINE_NAME = ':scope > div:first-child > div > span > a[href*="/settings/machines/"]';
 /**
+ * The badge after the title of a checkout's row on a project's settings
+ * page: bb 0.52 gives a machine's checkout the badge "main" and an extra
+ * folder's row none, so it tells the two rows apart ("<machine> checkout
+ * actions", "<path> actions").
+ */
+const CHECKOUT_BADGE = ":scope > div:first-child > div.break-words > span:first-child + span";
+/**
  * A plugin's card in the plugin catalog (bb 0.52 ToolsView): the empty
  * button over the card ("Open <plugin> details") is its first child; its
  * second the icon and the name, a tag ("Experimental") right after the
@@ -320,9 +327,14 @@ const ACCOUNT_LABEL = ":scope > div:first-child > div:first-child > span:first-c
 const CONNECTION_NAME = ":scope > span:nth-child(2) > span:first-child";
 /** An automation's name in its row: the text of the row's button. */
 const AUTOMATION_ROW_NAME = ":scope > span:nth-child(2) > button:first-child > span > span:first-child";
-/** An automation's page and a skill's page (the library's and the registry's) in their plugins' panels. */
+/**
+ * An automation's page and a skill's page (the library's and the
+ * registry's) in their plugins' panels. A skill's id is the rest of the
+ * path, slashes and all: a registry skill's is its source and name
+ * ("registry/acme/tools/docs").
+ */
 const AUTOMATION_PAGE_PATH = /\/plugins\/automations\/automations\/[^/]+\/[^/]+\/?$/;
-const SKILL_PAGE_PATH = /\/plugins\/bb--skills\/[^/]+\/(?:skill|registry)\/[^/]+\/?$/;
+const SKILL_PAGE_PATH = /\/plugins\/bb--skills\/[^/]+\/(?:skill|registry)\/[^/]/;
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /**
@@ -443,7 +455,7 @@ const INVISIBLE = "svg,style,script,noscript,template";
 const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 
 /**
- * A place with a name around a hint (`Translator.namePlaces`): the names it
+ * A place with a name around a hint (`Translator.namePlace`): the names it
  * shows, exactly as bb wrote them (each a name, or the names of a hint with
  * several), and how a name reads there when the place does not show it as
  * written (a built-in plugin's name in the language's words).
@@ -764,7 +776,9 @@ export class Translator {
       // `aria-describedby`: a button names its open tooltip (`tooltipHint`);
       // the old value names the tooltip it no longer does.
       // `aria-labelledby`: a menu names its label (`machineInPicker`).
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby"],
+      // `aria-expanded`: a machine group's menu opens its touch sheet
+      // (`openMachineSheetName`).
+      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded"],
       attributeOldValue: true,
     });
     try {
@@ -802,6 +816,15 @@ export class Translator {
         // again (a machine's name in a menu labelled "Machine").
         if (record.attributeName === "aria-labelledby") {
           if ((record.target as Element).matches('[role="menu"],[role="dialog"]')) this.queue.add(record.target);
+          continue;
+        }
+        // A machine group's menu opened: the touch sheet it opens is
+        // titled by it (`openMachineSheetName`), whichever bb showed first.
+        if (record.attributeName === "aria-expanded") {
+          const target = record.target as Element;
+          if (places !== null && target.getAttribute("aria-expanded") === "true" && target.closest(MACHINE_GROUP) !== null) {
+            places.groups = true;
+          }
           continue;
         }
         this.queue.add(record.target);
@@ -876,7 +899,7 @@ export class Translator {
   }
 
   /**
-   * The hints and texts that read a name somewhere else (`namePlaces`,
+   * The hints and texts that read a name somewhere else (`namePlace`,
    * `tooltipHint`, `sheetTitle`) and what bb just changed there
    * (`places`, one batch of records) are looked at again: a hint once per
    * place, whatever order the name and the hint came in.
@@ -1366,7 +1389,7 @@ export class Translator {
    *   ("Open settings" of a thread titled "settings"). `null` (English) when
    *   the row shows no title or no entry gives the hint. A title bb puts
    *   back has the link looked at again (`queueThreadLink`).
-   * - In another place with a name (`namePlaces`), a hint the place's
+   * - In another place with a name (`namePlace`), a hint the place's
    *   entries give with that name ("New thread in <project>", "<machine>
    *   actions", "<plugin> actions"). Any other hint there ("Collapse <name>
    *   section", a section's "<name> section actions") goes the usual way,
@@ -1381,20 +1404,17 @@ export class Translator {
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
-    const places = this.namePlaces(element, attribute, english);
-    if (places.length === 0) return undefined;
-    for (const place of places) {
-      for (const names of place.names) {
-        const shown =
-          place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
-        const output = this.nameHints.translate(place.place, english, names, shown);
-        if (output !== null) return output;
-      }
+    const place = this.namePlace(element, attribute, english);
+    if (place === null) return undefined;
+    for (const names of place.names) {
+      const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
+      const output = this.nameHints.translate(place.place, english, names, shown);
+      if (output !== null) return output;
     }
     // A hint of a place whose hints all hold its name (a terminal's
     // machine, the warm worktrees, an account's row, …) has no other
     // reading: no other entry reads it.
-    return places.every((place) => ONLY_NAME_HINTS.has(place.place)) ? null : undefined;
+    return ONLY_NAME_HINTS.has(place.place) ? null : undefined;
   }
 
   /**
@@ -1535,11 +1555,10 @@ export class Translator {
   }
 
   /**
-   * The places with a name that `element` (with its hint `attribute`) is
-   * in, and the names each shows, exactly as bb wrote them; none elsewhere,
-   * and where the name is bb's own ("Unknown machine", the Personal
-   * project, bb's "Threads"). Mostly one place; the row of a project's
-   * checkout on its settings page is a folder's and a checkout's.
+   * The place with a name that `element` (with its hint `attribute`) is
+   * in, and the names the place shows, exactly as bb wrote them; `null`
+   * elsewhere, and where the name is bb's own ("Unknown machine", the
+   * Personal project, bb's "Threads").
    *
    * - `group`: the header of a sidebar group a person named
    *   (`personNamedGroup`), and the menu of the sheet a project's group
@@ -1551,9 +1570,11 @@ export class Translator {
    *   handle before it, "Reorder <name>".
    * - `machine`, `project`: the menu in the header of a machine's or a
    *   project's settings page (`settingsPageName`).
-   * - `folder`: a folder's row on a project's settings page (`folderRowPath`).
+   * - `folder`: an extra folder's row on a project's settings page
+   *   (`folderRowPath`).
    * - `checkout`: the menu of a machine's checkout on a project's settings
-   *   page, "<machine> checkout actions" (`checkoutMachine`).
+   *   page, "<machine> checkout actions" (`checkoutMachine`); the row's
+   *   badge tells it from a folder's (`CHECKOUT_BADGE`).
    * - `plugin`: the header of a plugin's page (`pluginPageName`), a plugin's
    *   card in the catalog and its row among an author's plugins
    *   (`pluginItemName`); `shown` gives the plugin's name as the page shows
@@ -1572,43 +1593,41 @@ export class Translator {
    * `names` lists what the hint may hold, each a name or the names of a
    * hint with several, in order.
    */
-  private namePlaces(element: Element, attribute: string, english: string): readonly NamedPlace[] {
+  private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
     const group = personNamedGroup(element);
-    if (group !== null) return this.namedByBb(group.label) ? [] : [{ place: "group", names: [group.name] }];
+    if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
     const sheet = element.parentElement?.matches(GROUP_SHEET) === true ? this.groupSheetName(element.parentElement) : null;
-    if (sheet !== null) return [{ place: "group", names: [sheet] }];
+    if (sheet !== null) return { place: "group", names: [sheet] };
     if (element.closest(MACHINE_ROW) !== null) {
       const machine = machineRowName(element, attribute);
-      return machine === null || this.namedByBb(machine.label) ? [] : [{ place: "machine", names: [machine.name] }];
+      return machine === null || this.namedByBb(machine.label) ? null : { place: "machine", names: [machine.name] };
     }
     const project = this.projectRowName(element);
-    if (project !== null) return [{ place: "project", names: [project] }];
+    if (project !== null) return { place: "project", names: [project] };
     const page = this.settingsPageName(element);
-    if (page !== null) return [{ place: page.place, names: [page.name] }];
-    const places: NamedPlace[] = [];
-    const folder = this.folderRowPath(element);
-    if (folder !== null) places.push({ place: "folder", names: [folder] });
+    if (page !== null) return { place: page.place, names: [page.name] };
     const checkout = attribute === "aria-label" ? this.checkoutMachine(element) : null;
-    if (checkout !== null) places.push({ place: "checkout", names: [checkout] });
-    if (places.length > 0) return places;
+    if (checkout !== null) return { place: "checkout", names: [checkout] };
+    const folder = this.folderRowPath(element);
+    if (folder !== null) return { place: "folder", names: [folder] };
     const plugin = this.pluginPageName(element, english) ?? (attribute === "aria-label" ? this.pluginItemName(element, english) : null);
     if (plugin !== null) {
-      return [{ place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) }];
+      return { place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) };
     }
     const machine = this.terminalMachine(element, attribute);
-    if (machine !== null) return [{ place: "terminal", names: [machine] }];
+    if (machine !== null) return { place: "terminal", names: [machine] };
     const pool = this.warmWorktreeNames(element, attribute);
-    if (pool !== null) return [{ place: "warm-worktrees", names: [pool] }];
-    if (attribute !== "aria-label") return [];
+    if (pool !== null) return { place: "warm-worktrees", names: [pool] };
+    if (attribute !== "aria-label") return null;
     const account = this.accountRowName(element);
-    if (account !== null) return [{ place: "account", names: [account] }];
+    if (account !== null) return { place: "account", names: [account] };
     const connection = this.connectionRowName(element);
-    if (connection !== null) return [{ place: "connection", names: [connection] }];
+    if (connection !== null) return { place: "connection", names: [connection] };
     const skill = this.resourcePageName(element, SKILLS, SKILL_PAGE_PATH);
-    if (skill !== null) return [{ place: "skill", names: [skill] }];
+    if (skill !== null) return { place: "skill", names: [skill] };
     const automation = this.automationName(element);
-    if (automation !== null) return [{ place: "automation", names: [automation] }];
-    return [];
+    if (automation !== null) return { place: "automation", names: [automation] };
+    return null;
   }
 
   /**
@@ -1747,7 +1766,7 @@ export class Translator {
     const path = element.ownerDocument.defaultView?.location.pathname ?? "";
     if (!PROJECT_SETTINGS_PATH.test(path) || element.closest(SETTINGS_CONTROL) === null) return null;
     const row = element.closest(LIST_ITEM);
-    if (row === null) return null;
+    if (row === null || row.querySelector(CHECKOUT_BADGE) !== null) return null;
     const own = [...row.querySelectorAll(FOLDER_PATH)].filter((found) => found.closest(LIST_ITEM) === row);
     if (own.length !== 1) return null;
     const name = this.englishTextOf(own[0]!, true, NAME_TEXT_LENGTH);
@@ -1760,14 +1779,17 @@ export class Translator {
    * checkout's row nested in it) when `element` is that row's menu
    * ("<machine> checkout actions"): the machine's name as its row shows it,
    * its link to the machine's settings page, exactly as bb wrote it; `null`
-   * anywhere else. A folder's row under the machine has the same shape: its
-   * menu reads the folder's path, not the machine (`folderRowPath`).
+   * anywhere else. A folder's row under the machine has the same shape
+   * without the badge "main" (`CHECKOUT_BADGE`): its menu reads the
+   * folder's path, not the machine (`folderRowPath`).
    */
   private checkoutMachine(element: Element): string | null {
     const path = element.ownerDocument.defaultView?.location.pathname ?? "";
     if (!PROJECT_SETTINGS_PATH.test(path) || !element.matches('button[aria-haspopup="menu"]')) return null;
     if (element.parentElement?.matches(SETTINGS_CONTROL) !== true) return null;
-    const machineRow = element.closest(LIST_ITEM)?.parentElement?.closest(LIST_ITEM);
+    const row = element.closest(LIST_ITEM);
+    if (row === null || row.querySelector(CHECKOUT_BADGE) === null) return null;
+    const machineRow = row.parentElement?.closest(LIST_ITEM);
     if (machineRow == null) return null;
     const links = machineRow.querySelectorAll(CHECKOUT_MACHINE_NAME);
     if (links.length !== 1) return null;
@@ -1779,8 +1801,8 @@ export class Translator {
    * A plugin's item that holds `element` with its name: the card of the
    * plugin catalog (its button "Open <plugin> details", its switch
    * "Enable <plugin>" or "Disable <plugin>", `CATALOG_CARD_NAME`) or a row
-   * of the plugins an author also made (its button "Open <plugin> details",
-   * `PLUGIN_ROW_NAME`); the element with the name and the names bb may
+   * of the plugins an author also made on a plugin's page (its button
+   * "Open <plugin> details", `PLUGIN_ROW_NAME`); the element with the name and the names bb may
    * write into `hint`, as `pluginPageName` gives them. `null` anywhere
    * else.
    */
@@ -1797,7 +1819,9 @@ export class Translator {
       const card = catalogCardOf(element);
       name = card === null ? null : card.querySelector(CATALOG_CARD_NAME);
     } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
-      name = element.querySelector(PLUGIN_ROW_NAME);
+      // Only on a plugin's page (`/plugins/<id>`): a plugin's own panel
+      // (`/plugins/<id>/<panel>`) may list its own records in the same rows.
+      name = onPluginPage(element) ? element.querySelector(PLUGIN_ROW_NAME) : null;
     }
     return name === null ? null : this.pluginNamesAt(name, hint);
   }
@@ -1861,7 +1885,7 @@ export class Translator {
   private automationName(element: Element): string | null {
     const page = this.resourcePageName(element, AUTOMATIONS, AUTOMATION_PAGE_PATH);
     if (page !== null) return page;
-    if (!element.matches("button") || element.parentElement?.matches("[data-row-action]") !== true) return null;
+    if (!element.matches("button") || automationRowAction(element) === null) return null;
     const row = element.closest(RESOURCE_ROW);
     if (row === null || row.closest(AUTOMATIONS) === null) return null;
     const label = row.querySelector(AUTOMATION_ROW_NAME);
@@ -3192,7 +3216,7 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
 
 /**
  * What one batch of bb's changes touched of the places whose hints read a
- * name the page shows elsewhere (`Translator.namePlaces`): the containers
+ * name the page shows elsewhere (`Translator.namePlace`): the containers
  * whose hints are read again, each with the selector of those hints and
  * each once; the tooltips a button now names or no longer names; whether a
  * project group's header in the sidebar changed (an open touch sheet reads
@@ -3279,6 +3303,15 @@ class NamedPlaces {
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
     }
+    // A row whose hints read the name it shows (an account's, an MCP
+    // connection's, an automation's, a plugin's among its author's), and
+    // the header of an automation's or a skill's page: its hints are read
+    // again, whichever of the name and the hint bb changed first.
+    const item = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element);
+    if (item !== null) this.hints.set(item, "[aria-label]");
+    const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
+    const controls = heading === null ? null : resourceHeaderControls(heading);
+    if (controls !== null) this.hints.set(controls, "[aria-label]");
   }
 
   /**
@@ -3394,6 +3427,62 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
   const name = trimmed.slice(0, open).trimEnd();
   if (name.length === 0) return null;
   return { name, tag: inner.toLowerCase() === "experimental" ? "Experimental" : inner };
+}
+
+/**
+ * `element` is on a plugin's page (`/plugins/<id>`, bb's ToolsView), not in
+ * a plugin's panel (`/plugins/<id>/<panel>`) or its settings
+ * (`/settings/plugins/<id>`).
+ */
+function onPluginPage(element: Element): boolean {
+  const path = element.ownerDocument.defaultView?.location.pathname ?? "";
+  return path.split("/").filter((segment) => segment.length > 0).length === 2 && pluginIdOfPath(path) !== null;
+}
+
+/**
+ * The action slot (`[data-row-action]`) of an automation's row that holds
+ * `element`, a control at the row's end: its parent, or, for a switch bb
+ * turned off with a reason (a one-time automation that ran or expired), the
+ * parent of the focusable span bb wraps it in for the reason's tooltip
+ * (bb 0.52 automations, `LifecycleSwitch`). `null` for anything else.
+ */
+function automationRowAction(element: Element): Element | null {
+  const parent = element.parentElement;
+  if (parent === null) return null;
+  if (parent.matches("[data-row-action]")) return parent;
+  const slot = parent.parentElement;
+  return parent.matches("span[tabindex]") && element.matches('[role="switch"]') && slot?.matches("[data-row-action]") === true
+    ? slot
+    : null;
+}
+
+/**
+ * The row of an account in the Account Pooler that holds `element`: the
+ * element whose first child is the handle that reorders the account, the
+ * row's button and menus its second (`accountRowName`). `null` elsewhere.
+ */
+function accountRowOf(element: Element): Element | null {
+  if (element.closest(ACCOUNT_POOL) === null) return null;
+  for (let row: Element | null = element; row !== null; row = row.parentElement) {
+    if (row.childElementCount === 2 && row.firstElementChild!.matches(SORT_HANDLE)) return row;
+  }
+  return null;
+}
+
+/**
+ * The controls of the header of an automation's or a skill's page whose
+ * heading is `heading` (`resourcePageName`): the header's last child, the
+ * heading in its first. `null` for another `h1`.
+ */
+function resourceHeaderControls(heading: Element): Element | null {
+  if (heading.closest(`${AUTOMATIONS},${SKILLS}`) === null) return null;
+  let header = heading.parentElement;
+  for (let depth = 0; header !== null && depth < 5; depth += 1, header = header.parentElement) {
+    const first = header.firstElementChild;
+    const last = header.lastElementChild;
+    if (first !== last && first?.contains(heading) === true && last?.querySelector('button[aria-haspopup="menu"]') != null) return last;
+  }
+  return null;
 }
 
 /**

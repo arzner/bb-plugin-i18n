@@ -370,22 +370,26 @@ is one of the entries for that place with exactly that name in place of
 | `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project's or a machine's group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for a project's sheet, the header of the group whose project its "Project settings" item opens; for a machine's sheet (its items name nothing), the header of the machine's group whose menu button is the sidebar's one open menu and has the sheet's title as its hint |
 | `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
 | `project`: a project's row in Settings → Projects (not Personal's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
-| `folder`: a folder's row on a project's settings page | "{name} actions" | the folder's path under its name (`span.font-mono`) |
-| `checkout`: the menu of a machine's checkout on a project's settings page | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
-| `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in the catalog, and its row among the other plugins of its author | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button) | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it |
+| `folder`: an extra folder's row on a project's settings page (a row without a badge) | "{name} actions" | the folder's path under its name (`span.font-mono`) |
+| `checkout`: the menu of a machine's checkout on a project's settings page (bb's badge "main" after the row's title tells it from an extra folder's row) | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
+| `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in the catalog, and its row among the other plugins of its author on that page (not the same rows in a plugin's own panel) | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button) | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it |
 | `terminal`: the `title` of the machine a terminal starts on (a new tab's "Start terminal", a file preview's header), on its value or its menu's button | "Machine: {name}" | the machine's name the value or the button shows, in a picker labelled "Machine" (see the table above); bb's "Loading…" and "No machines" have exact entries ("Machine: Loading…") |
 | `warm-worktrees`: Settings → Plugins → Worktree, a project's count menu, a machine's count menu (a project with checkouts on several machines) and a folder's checkbox | "{name} warm worktrees", "{name} warm worktrees on {name2}", "{name} warm worktrees: worktree of {name2}", "{name} warm worktrees on {name2}: worktree of {name3}" | the titles of the rows from the project's down to the control's own: `{name}` the project, `{name2}` the machine, the folder (its last path segment, as the row shows it) last |
 | `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details" | the account's label, the first span in the row's button, kept as written there too |
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
-| `skill`: the menu in the header of a skill's page (`…/plugins/bb--skills/<panel>/skill/<id>`, `…/registry/<id>`) | "{name} actions" | the page's one heading, kept as written there too |
-| `automation`: an automation's row (its switch and its menu) and the menu in the header of its page (`…/plugins/automations/automations/<project>/<id>`) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
+| `skill`: the menu in the header of a skill's page (`…/plugins/bb--skills/<panel>/skill/<id>`, `…/registry/<id>`, a registry skill's id with its slashes: `registry/acme/tools/docs`) | "{name} actions" | the page's one heading, kept as written there too |
+| `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (`…/plugins/automations/automations/<project>/<id>`) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
 one of 200 characters or over two lines, and a project named "QA section"
 gets «Действия с разделом «QA section»». A hint that is not an entry with
 the name its place shows stays English. When bb puts the title back after
-a rename is given up, the link is looked at again. A tooltip (Radix's, in
+a rename is given up, the link is looked at again; when a name changes in
+a row or a page header of these places (an account, a connection, an
+automation, a skill, a project), its hints are read again, whichever of
+the two bb changed first, and a machine's touch sheet is titled again when
+its group's menu shows as open. A tooltip (Radix's, in
 its portal) that repeats the `aria-label` of the button it belongs to
 (the button names the tooltip in `aria-describedby` while it is open)
 reads as that button's translation. Outside these places the entries never

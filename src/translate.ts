@@ -680,7 +680,7 @@ export const CSV_CELL_SELECTOR = [
 
 /**
  * Names a person gives in bb's built-in plugins, where the name hints of
- * #195 read them (translator.ts `namePlaces`), in bb 0.52's markup: an
+ * #195 read them (translator.ts `namePlace`), in bb 0.52's markup: an
  * account's label in its Account Pooler row (the handle that reorders it,
  * then its button, the label first in it), an MCP connection's name in its
  * row (one button, the name above the address), an automation's name in
