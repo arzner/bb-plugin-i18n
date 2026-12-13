@@ -163,6 +163,7 @@ Matches are exact and only outside protected subtrees:
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`) |
+| a CSV file's cells in its preview (bb 0.52) | the text of a body cell (`tr[data-index] > td[title]`) and of a column's header (`th[scope="col"]` with a `title` that is not empty), bb's `span.block.max-w-full.truncate` there, a span no other place of bb's has (`CSV_CELL_SELECTOR`); the cell's `title` with it |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
 titled "Question" is a title, not the "Question" label.
@@ -249,7 +250,12 @@ in every language:
 | | the folder browser of a project on another machine: a file's or a folder's name, and a folder's name in the path above the list | `span[title]` in a row of its virtualized list (`li[data-index]`, not a toast's `li[data-sonner-toast]`); a folder's button in the bar between "Go to parent folder" and "Edit path" (`div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button`; those two icons sit together in no other bar of bb's) |
 | | a file bb cannot preview: its name above its type and size | `p.font-medium` first in the card whose link downloads the file (`div:has(> a[download])`) |
 | | a file preview's tab in the panel beside a thread, where the strip shows its tabs in full: the label and its hint (the name, for a file of a folder with its workspace and source) | `span.truncate` in a tab's select button (`[data-tab-pill] > button`) with bb's wider gap for a touch's close button (`max-md:pointer-coarse:pl-3.5`), which the full strip gives a file preview's tab only; the compact strip gives it every tab and adds a gap of its own (`max-md:pointer-coarse:pl-9`), so it is excluded |
+| a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
+| | the commit chip of the notice "Commit created" ("a1b2c3d · Fix the parser"), with its hint, and a commit in the Diff tab's picker of what to show: its button, and its item in the picker's menu with the hint "<sha> <subject>" | the short sha and the subject after it in an element that holds the two and nothing else of bb's (`COMMIT_SELECTOR`), and that element's `title`: the chip's `span[title]` with a `font-mono` sha, a dot and a `truncate` subject, all `whitespace-pre`; the picker's `span.items-baseline` with a `font-mono text-muted-foreground` sha and a `truncate` subject; each only while the sha reads a short sha (lowercase hex, 4 to 64 characters: git's least with `core.abbrev`, seven by default, a whole SHA-256 sha with `core.abbrev=no`), and read again when bb adds or drops the sha before a label that reads the same. bb's choices of the picker ("All changes", "Uncommitted changes") come without a sha |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
+| an account's name (bb 0.52) | the sidebar's usage panel: an account's name over its windows (the label a person gave the account, as the Account Pooler shows it, else the account's e-mail, else the provider's name) with its hint, the e-mail under it, and the account's `aria-label` (its name, after the provider's where the panel shows all providers' accounts) | the `h3` in the header of an account's `section[aria-label]` in `[data-provider-usage-header] ~ [role="tabpanel"]`, and that section's `p[title]`; the section's `aria-label` is kept as bb wrote it (`ACCOUNT_NAME_SELECTOR`) |
+| | the usage panel's tab of a provider where the panel shows more than one: its `aria-label` and `title`, the provider's name | a `button[role="tab"].w-7` (the provider's icon only) in `[data-provider-usage-header] > [role="tablist"]` (`USAGE_PROVIDER_TAB_SELECTOR`); bb's "All accounts" tab (`px-2`, showing "All") is translated |
+| | Settings → Usage: the provider's name over an account's card, and the account's label or e-mail under it | the `h3` in the header of a card's `section[aria-labelledby]` in `section[class~="@container/usage-settings"]`, and the `p.truncate` right after it; bb's note of a failed refresh after the name does not truncate |
 | a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
 | | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
 | | the last crumb of a machine's settings page, a project's folders by machine, the machine row of a thread's Info panel, a machine's row on the updates page | `[aria-current="page"]` after the crumb `a[href$="/settings/machines"]`; the link after the machine's icon in a settings row; `dd > span[title] > span:first-child` after a `dt` with the machine's icon; the first piece after the icon in `[data-updates-machine]` |
@@ -291,7 +297,16 @@ machine's labels around its name: "this machine", "Online", "(offline)",
 thread's "Machine is paused", bb's group "No machine" in the sidebar, and
 "Unknown machine", which bb writes into a machine's group when it no longer
 knows the machine (a machine named exactly "Unknown machine", spaces
-included, reads as that label there, and only there).
+included, reads as that label there, and only there). So are bb's words
+around a commit ("Open diff", "Copy commit SHA", the time since it, the
+notice's "Commit created"), around an account ("Loading usage…", "Usage
+unavailable.", a provider's sign-in hint, the note of a failed refresh)
+and in a CSV file's preview: the corner's "#", the rows' numbers, the
+header bb writes for a column the file leaves unnamed ("Column 3", its
+`title` empty) and the note under the table. An account's name holds no
+word of bb's: the label a person gave it, its e-mail, or the provider's
+name, a product's name that every glossary keeps as written, so it is
+kept whichever of the three it is.
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 
@@ -678,7 +693,12 @@ the hints as bb wrote them.
 
 The plan's badge beside an account's name ("Max", "Team") is a name the
 provider gives; it stays as bb wrote it (`USAGE_PANEL_PLAN_SELECTOR`), as
-on Settings → Usage.
+on Settings → Usage. So do the account's name, its hint and the e-mail
+under it, and the account's `aria-label` (`ACCOUNT_NAME_SELECTOR`, see
+[Names you gave](#names-you-gave)), and a provider's tab in the header
+where the panel shows several (`USAGE_PROVIDER_TAB_SELECTOR`): an Account Pooler account labelled
+"Personal" or "Main" keeps its label, while bb's "Loading usage…" in its
+place is translated.
 
 ### Window title
 
@@ -1596,13 +1616,15 @@ section.
   bb's `provider-acp` names by period ("Monthly usage"), and their reset
   times; a provider's own label of a window of another kind stays English
   unless it is a key ("Current session" is). A model's name stays
-  as bb writes it, and so does the plan's badge beside an account ("Max",
-  "Team", "Prolite"), kept like a [name you gave](#names-you-gave)
-  (`PROVIDER_PLAN_SELECTOR`). The usage panel in the sidebar is
-  translated with entries of its own (see
+  as bb writes it, and so do the plan's badge beside an account ("Max",
+  "Team", "Prolite") and the account's names (the provider's, the
+  account's label or e-mail), kept like a [name you gave](#names-you-gave)
+  (`PROVIDER_PLAN_SELECTOR`, `ACCOUNT_NAME_SELECTOR`). The usage panel in
+  the sidebar is translated with entries of its own (see
   [The sidebar's usage panel](#the-sidebars-usage-panel)); a hint of a
   window there that does not read as bb's in exactly one way stays as bb
-  wrote it, whole, and so does the panel's plan badge.
+  wrote it, whole, and so do the panel's plan badge and the account's
+  name.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed
@@ -1664,17 +1686,21 @@ section.
   skills go in … on <name>, replacing any copy already there.", which no
   language translates yet (#165). A sentence of bb's that
   holds a machine's name in one string ("Nothing to update on Server.",
-  "Server is offline.") keeps the name only through a template.
+  "Server is offline.") keeps the name only through a template. The
+  machine picker of the usage panel and of Settings → Usage shows a
+  machine's name, or a usage source's label, without a marker of its own
+  either (#217); the account names beside it are kept.
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs
   (every tab there has the same markup, bb's own "Info" or "Diff" too)
   and for a pinned file of the thread storage (a tab without a close
   button), and a file attached to a message another thread or an
-  automation sent (a chip without a marker under the message). A commit's subject in the Info panel's "Commits" and
-  a CSV file's cells in its preview are user content of the same kind,
-  not names of files, and are translated when they equal a key too (#210,
-  #211).
+  automation sent (a chip without a marker under the message). A commit's
+  subject (#210) is still translated when it equals a key in one place:
+  the title a phone's screen reader hears for the sheet of a commit's
+  "More actions" in the Info panel (a visually hidden heading of the sheet
+  every menu opens on a phone, with nothing that tells the commit's apart).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by, so

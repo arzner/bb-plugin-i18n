@@ -48,7 +48,9 @@ import {
   ATTRIBUTE_PROTECTED_SELECTOR,
   CHILD_PANEL_SELECTOR,
   CHILD_PROMPT_SELECTOR,
+  COMMIT_SELECTOR,
   CONCURRENCY_HOST_ROW_SELECTOR,
+  CSV_CELL_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
   FILE_PATH_TITLE_SELECTOR,
   MACHINE_CHECKBOX_NAME,
@@ -66,9 +68,11 @@ import {
   PICKER_VALUE_SELECTOR,
   PLAN_REVIEW_CARD_SELECTOR,
   PLAN_REVIEW_TITLE,
+  PICKER_COMMIT,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
+  SHORT_SHA,
   QUESTION_CARD_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
@@ -80,7 +84,9 @@ import {
   TRANSLATE_NO,
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
+  USAGE_PANEL_ACCOUNT_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
+  USAGE_PROVIDER_TAB_SELECTOR,
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
@@ -509,6 +515,9 @@ function marksShown(element: Element): boolean {
   return element.parentElement?.closest('[role="toolbar"],[role="tablist"]') != null;
 }
 
+/** A commit's short sha in the Diff tab's picker, before its subject (`COMMIT_SELECTOR`). */
+const PICKER_SHA = 'span[class~="font-mono"][class~="text-muted-foreground"]';
+
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
 
@@ -735,6 +744,7 @@ export class Translator {
           for (const removed of record.removedNodes) places?.removed(removed, record.target);
         }
         this.queueMachineCheckbox(record.target);
+        this.queueCommitSubject(record);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
@@ -754,6 +764,25 @@ export class Translator {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
     const checkbox = element?.closest("label")?.querySelector(':scope > button[role="checkbox"]');
     if (checkbox != null && checkbox !== element && checkbox.matches(MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
+  }
+
+  /**
+   * A commit's short sha came or went before a label (`COMMIT_SELECTOR`):
+   * the Diff tab's picker shows a commit after bb's choice, or the other
+   * way round. React keeps the label's text where it reads the same (a
+   * commit titled "All changes" after bb's "All changes"), so the element
+   * is read again: a subject gets its English back, bb's label its
+   * translation.
+   */
+  private queueCommitSubject(record: MutationRecord): void {
+    if (record.target.nodeType !== Node.ELEMENT_NODE) return;
+    const target = record.target as Element;
+    const label = target.lastElementChild;
+    if (label === null || !target.matches(PICKER_COMMIT) || !label.matches('span[class~="truncate"]')) return;
+    const shaGone = [...record.removedNodes].some(
+      (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PICKER_SHA),
+    );
+    if (shaGone || label.matches(COMMIT_SELECTOR)) this.queue.add(target);
   }
 
   /**
@@ -1813,9 +1842,16 @@ export class Translator {
    * label in its tab ("Question 2" on the second, `questionTabFallback`).
    * Read in English, exactly
    * as written: the translation of ours there must not hide it, and a
-   * machine named "Unknown  machine" is a name.
+   * machine named "Unknown  machine" is a name. A commit's sha and
+   * subject (`COMMIT_SELECTOR`) are a commit's only while the sha, their
+   * element's first child, reads a short sha (`SHORT_SHA`); anything else
+   * in that shape is bb's.
    */
   private namedByBb(element: Element): boolean {
+    if (element.matches(COMMIT_SELECTOR)) {
+      const sha = element.parentElement?.firstElementChild;
+      return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
+    }
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
@@ -2038,25 +2074,52 @@ export class Translator {
    * not bb's label while the element shows bb's labels too: a machine's
    * name (the `aria-label` of a machine's option in the picker, and of a
    * machine's checkbox in the dialog that installs bb's CLI skills, where
-   * it is the name beside the checkbox), a question
+   * it is the name beside the checkbox), an account's name (the
+   * `aria-label` of an account in the usage panel, which holds the
+   * provider's and the account's names and no word of bb's), a provider's
+   * name (the `aria-label` and the `title` of a provider's tab in the usage
+   * panel, `USAGE_PROVIDER_TAB_SELECTOR`), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), a thread's title (the `title` of a timeline row
    * that links to a thread: "<thread> assigned to <parent>"), a file's
    * path (the `title` of a file search's row of a path or a recent file,
    * which shows bb's "open" too, and of bb's path component in a diff's
-   * header, also on the button that shows bb's "Open file"), or the
+   * header, also on the button that shows bb's "Open file"), a commit or a
+   * CSV file's cell around which bb writes the `title` (`commitOrCell`), or the
    * provider's reason for an approval (the `title` of the card's title;
    * "Click to collapse" on the unfolded title is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
-    if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR) || this.machineCheckbox(element, english);
+    if (attribute === "aria-label") {
+      return (
+        element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
+        element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
+        element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||
+        this.machineCheckbox(element, english)
+      );
+    }
     if (attribute !== "title") return false;
+    if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return true;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
     if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
+    if (this.commitOrCell(element)) return true;
     if (element.matches(PATH_TITLE_SELECTOR) && showsPath(element)) return true;
     return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
+  }
+
+  /**
+   * Whether `element`'s `title` repeats the user content it holds and
+   * nothing else: a commit's short sha and subject (`COMMIT_SELECTOR`, the
+   * commit chip's "<sha> · <subject>", the Diff tab picker's item "<sha>
+   * <subject>"), or a CSV file's cell (`CSV_CELL_SELECTOR`, the `td` or
+   * `th` around its text).
+   */
+  private commitOrCell(element: Element): boolean {
+    if (element.firstElementChild?.matches(CSV_CELL_SELECTOR) === true) return true;
+    const subject = element.lastElementChild;
+    return subject !== null && element.matches("span") && subject.matches(COMMIT_SELECTOR) && !this.namedByBb(subject);
   }
 
   /**

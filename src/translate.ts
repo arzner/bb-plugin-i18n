@@ -538,11 +538,144 @@ export const USAGE_WINDOW_LEFT_SELECTOR = `${USAGE_PANEL_WINDOW_SELECTOR} > span
 export const USAGE_PANEL_PLAN_SELECTOR = `${USAGE_PANEL_SELECTOR} section[aria-label] > div:first-child > h3 + span`;
 
 /**
+ * An account in the usage panel (bb 0.52 `provider-usage/app` `mt`), the
+ * only `section` there: its `aria-label` is the account's name, after the
+ * provider's name where the panel shows the accounts of all providers
+ * ("Claude Code Personal"). Both are names (`ACCOUNT_NAME_SELECTOR`), and
+ * bb writes no word of its own there, so the hint stays as bb wrote it
+ * (translator.ts, `keptHint`).
+ */
+export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[aria-label]`;
+
+/**
+ * A tab of the usage panel's header where the panel shows more than one
+ * provider (bb 0.52 `provider-usage/dist/app.js`, the tab list "Usage
+ * provider"): "All accounts" (bb's, with its text "All"), then a tab per
+ * provider, an icon without text whose `aria-label` is the provider's
+ * `displayName` and whose `title` is that name or bb's warning
+ * "<name>: an account usage window is at least 95% used." (in no
+ * dictionary). A provider's tab keeps both hints as written, as the
+ * account's name keeps the provider's name (`ACCOUNT_NAME_SELECTOR`;
+ * translator.ts, `keptHint`). It is told from "All accounts" by its fixed
+ * width, `w-7` (bb's tab of all accounts is `px-2`); not by its text, since
+ * a provider's own icon may hold some (an `svg`'s `title`).
+ */
+export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"][class~="w-7"]';
+
+/** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
+const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
+
+/**
+ * The names of a provider's account (#203), where bb 0.52's `provider-usage`
+ * plugin shows them:
+ *
+ * - the usage panel: the account's name (`h3`, its `title` the same), which
+ *   is the label a person gave the account (an Account Pooler account,
+ *   "Personal", "Team"), else the account's e-mail, else the provider's
+ *   name; and the e-mail under it when the name is a label (the account's
+ *   only `p` with a `title`). bb's own texts there ("Loading usage…",
+ *   "Usage unavailable.", a provider's sign-in hint) are `p`s without one;
+ * - Settings → Usage: the provider's name (the card's `h3`), then the
+ *   account's label or e-mail (the `p` right after it, the only one that
+ *   truncates; bb's note of a failed refresh and its other texts follow
+ *   without that class).
+ *
+ * A provider's name ("Claude Code", "Codex", a third-party provider's) is a
+ * product's name, which every glossary keeps as written; no slot of these
+ * holds a word of bb's. Part of `USER_CONTENT_SELECTOR`, next to the plan's
+ * badge (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`).
+ */
+export const ACCOUNT_NAME_SELECTOR = [
+  `${USAGE_PANEL_ACCOUNT_SELECTOR} > div:first-child > h3`,
+  `${USAGE_PANEL_ACCOUNT_SELECTOR} > p[title]`,
+  `${USAGE_SETTINGS_ACCOUNT} > div:first-child h3`,
+  `${USAGE_SETTINGS_ACCOUNT} > div:first-child h3 + p[class~="truncate"]`,
+].join(",");
+
+/**
+ * A commit's subject where the Git plugin of bb 0.52 shows it as a text of
+ * its own (#210), so that a commit titled "Settings" or "Done" keeps its
+ * subject: the thread's Info panel, section "Commits", a commit's tree row
+ * (`Ri` → `ct`), whose leading icon is a plain dot, `span.size-[7px]` in
+ * the icon's box (no other place of bb's uses that size); its button shows
+ * the subject, its `title` the subject too. bb's actions beside it ("Open
+ * diff", "Copy commit SHA") and its time are no part of it. Part of
+ * `USER_CONTENT_SELECTOR`; the places that show a commit as its short sha
+ * and its subject are `COMMIT_SELECTOR`.
+ */
+export const COMMIT_SUBJECT_SELECTOR = 'section[data-info-section] li:has(> span > span[class~="size-[7px]"]:only-child) > span > button:first-child';
+
+/** The element of the Diff tab's picker that holds a choice: a commit's sha and subject, or bb's label alone. */
+export const PICKER_COMMIT = 'span[class~="items-baseline"]';
+
+/**
+ * A commit's subject where the Git plugin of bb 0.52 shows it after the
+ * commit's short sha (#210), in an element that holds the two and nothing
+ * else of bb's:
+ *
+ * - the commit chip of the notice "Commit created" (`chunk-JDZ3KVBK` `ue`):
+ *   a `span` with the `title` "<sha> · <subject>", holding the sha
+ *   (`font-mono`), a dot and the subject (`truncate`), all three
+ *   `whitespace-pre` (a timeline row's pieces are never `font-mono`);
+ * - the Diff tab's picker of what to show (`chunk-KEU2GQH3` `Ca`): a commit
+ *   on its button and as an item of its menu (with the `title` "<sha>
+ *   <subject>"), the sha (`font-mono text-muted-foreground`, a pair of
+ *   classes nothing else of bb's gives a span) and the subject
+ *   (`truncate`) in a `span.items-baseline`. bb's own choices there ("All
+ *   changes", "Uncommitted changes") come without a sha.
+ *
+ * The selector reaches the sha and the subject; the translator keeps them
+ * only while the element's first child, the sha, reads a short sha
+ * (`SHORT_SHA`), and then keeps the element's `title` too. Anything else in
+ * the same shape is bb's. (The pieces themselves, not the element around
+ * them: `:has()`, which telling the element apart would need, makes the
+ * tests' selector engine many times slower over the whole list.) Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const COMMIT_SELECTOR = [
+  'span[title] > span[class~="font-mono"][class~="whitespace-pre"]:first-child:nth-last-child(3)',
+  'span[title] > span[class~="font-mono"][class~="whitespace-pre"]:first-child + span[class~="whitespace-pre"] + span[class~="truncate"][class~="whitespace-pre"]:last-child',
+  `${PICKER_COMMIT} > span[class~="font-mono"][class~="text-muted-foreground"]:first-child:nth-last-child(2)`,
+  `${PICKER_COMMIT} > span[class~="font-mono"][class~="text-muted-foreground"]:first-child + span[class~="truncate"]:last-child`,
+].join(",");
+
+/**
+ * A commit's short sha as git writes it (`%h`, lowercase hex): seven
+ * characters by default, more in a large repository, as few as four with
+ * `core.abbrev` (git's minimum), the whole sha with `core.abbrev=no`: 40
+ * characters, 64 in a SHA-256 repository. The Diff tab's picker shows it as
+ * git gives it; the chip cuts the full sha to seven.
+ */
+export const SHORT_SHA = /^[0-9a-f]{4,64}$/;
+
+/** The text of a CSV preview's cell: bb's span, the only place of bb's with these classes. */
+const CSV_TEXT = 'span[class~="block"][class~="max-w-full"][class~="truncate"]:only-child';
+
+/**
+ * A cell of a CSV file's preview (#211, bb 0.52 FilePreview `Me`): the text
+ * of a body cell (`tr[data-index] > td`) and of a column's header
+ * (`th[scope="col"]`), in a `span.block.max-w-full.truncate` (the only
+ * place of bb's with that span); the cell's `title`, its value again, is
+ * kept with it (translator.ts, `keptHint`). The file's content, not bb's
+ * labels. bb's own words in the table stay out: the corner's "#", a row's
+ * number (`th[scope="row"]`), and the header bb writes for a column the
+ * file leaves unnamed, "Column 3", whose `title` is empty. Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const CSV_CELL_SELECTOR = [
+  `tr[data-index] > td[title] > ${CSV_TEXT}`,
+  `thead > tr > th[scope="col"][title]:not([title=""]) > ${CSV_TEXT}`,
+].join(",");
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
- * (`MACHINE_NAME_SELECTOR`); the words an agent wrote into the card of
- * its question (`AGENT_CONTENT_SELECTOR`); and the plan a provider names
- * (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`). Such a name or answer
+ * (`MACHINE_NAME_SELECTOR`), a file's (`FILE_NAME_SELECTOR`); a commit's
+ * subject (`COMMIT_SUBJECT_SELECTOR`, `COMMIT_SELECTOR`) and a CSV
+ * file's cells (`CSV_CELL_SELECTOR`); the words an agent wrote into the card
+ * of its question (`AGENT_CONTENT_SELECTOR`); and the plan and the account a
+ * provider names (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`,
+ * `ACCOUNT_NAME_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -614,10 +747,18 @@ export const USER_CONTENT_SELECTOR = [
   // A file's or a folder's name in the Info panel, the Diff tab, the file
   // search, the folder browser and a file preview.
   FILE_NAME_SELECTOR,
+  // A commit's subject in the Info panel; a commit's sha and subject in
+  // the commit chip and the Diff tab's picker.
+  COMMIT_SUBJECT_SELECTOR,
+  COMMIT_SELECTOR,
+  // A CSV file's cells in its preview.
+  CSV_CELL_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,
   USAGE_PANEL_PLAN_SELECTOR,
+  // An account's name in the usage panel and on Settings → Usage.
+  ACCOUNT_NAME_SELECTOR,
 ].join(",");
 
 /**

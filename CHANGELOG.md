@@ -3,6 +3,36 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.27 (bb 0.52.0)
+
+- An account's names stay as written in the sidebar's usage panel and on
+  Settings → Usage (#203): the account's name over its windows (the label a
+  person gave it, as the Account Pooler shows it, its e-mail, or the
+  provider's name) with its hint, the e-mail under it and the account's
+  `aria-label` in the panel, and a provider's tab in the panel's header
+  (`USAGE_PROVIDER_TAB_SELECTOR`); the provider's name over an account's card and
+  the account's label or e-mail under it on Settings → Usage
+  (`ACCOUNT_NAME_SELECTOR`). An account labelled "Personal" or "Main" no
+  longer reads «Личное» or «Основное». bb's texts around them ("Loading
+  usage…", "Usage unavailable.", a sign-in hint, the note of a failed
+  refresh) are translated as before.
+- A commit's subject stays as written where the Git plugin shows it as a
+  text of its own (#210): a commit's row in the Info panel's "Commits" with
+  its hint (told by the commit's dot, `COMMIT_SUBJECT_SELECTOR`), the
+  commit chip of the notice "Commit created" with its hint "<sha> ·
+  <subject>", and a commit in the Diff tab's picker of what to show, its
+  button and its menu's item with the hint (`COMMIT_SELECTOR`, each only
+  after a short sha of 4 to 64 characters, the sha kept too, and read again
+  when bb adds or drops the sha before the same label). bb's "Open diff", "Copy commit SHA",
+  "All changes" and "Uncommitted changes" are translated as before. The
+  heading a phone's screen reader hears for a commit's "More actions"
+  sheet has no marker and stays in Known limitations.
+- A CSV file's cells stay as written in its preview (#211): the body's
+  cells and the columns' headers, with their `title` (`CSV_CELL_SELECTOR`).
+  bb's own words in the table, the corner's "#", the rows' numbers and the
+  header it writes for a column the file leaves unnamed ("Column 3"), are
+  not cells.
+
 ## 0.12.25 (bb 0.52.0)
 
 - The timeline's leads bb builds from a template are translated in all

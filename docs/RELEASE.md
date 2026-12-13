@@ -68,7 +68,14 @@ left (the helpers that turn "Five-hour limit" into "5h" and a reset into
 "2h 33m" or "now"), a window's button (its `title` "<window> · <reset>",
 its `aria-label` "<window>: <usage>. <reset>", the texts in its first
 span, the expanded line "<reset> · <cost>") and the account's section
-(`h3` and the plan's badge after it) with `src/usage-panel-dom.test.ts`,
+(`h3` and the plan's badge after it, the e-mail's `p[title]`, the
+section's `aria-label`: `ACCOUNT_NAME_SELECTOR`, #203, the provider tabs'
+`aria-label` and `title`: `USAGE_PROVIDER_TAB_SELECTOR`, told from "All
+accounts" by `w-7`, also the card of
+Settings → Usage in the plugin's settings chunk, its `h3` and the
+`p.truncate` after it, and what each can hold: an account's label, its
+e-mail, a provider's name and nothing of bb's) with
+`src/usage-panel-dom.test.ts`, `src/accounts-commits-csv.test.ts`,
 `USAGE_PANEL_SELECTOR` and its neighbours in `src/translate.ts` and the
 lists in `src/usage-panel.ts`; also the Account Pooler's
 `usageWindowLabel` ("<n> day limit", "<n> hour limit") in
@@ -224,6 +231,18 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   component that is not the path (`PATH_TITLE_SELECTOR`). A file the
   agent changed in a timeline row is told by the timeline's accent
   (`.text-timeline-accent`, `accent: "file"` in `thread-detail-*.js`).
+  A commit's subject (#210) is anchored the same way: the commit row's dot
+  `size-[7px]` in `git/dist/app.js` (no other place of bb's may use that
+  size: grep the bundles), the commit chip's three `whitespace-pre` spans
+  with the `font-mono` sha (`ue` in a `git/dist/chunks` chunk) and the
+  Diff tab picker's `font-mono text-muted-foreground` sha (`Ca`), the
+  last two keeping a subject only after a short sha
+  (`COMMIT_SUBJECT_SELECTOR`, `COMMIT_SELECTOR`); and a CSV file's cells
+  (#211) by the preview's `span.block.max-w-full.truncate` in
+  `FilePreview-*.js` (`CSV_CELL_SELECTOR`), with bb's fallback header
+  "Column <n>" (an empty `title`) left out. After a release, commit
+  "Settings" in a live check thread's repository and preview a CSV file
+  whose cells read "Done" and "Settings".
 
 Then:
 
