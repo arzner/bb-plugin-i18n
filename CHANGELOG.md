@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.26 (bb 0.52.0)
+## 0.12.28 (bb 0.52.0)
 
 - The hints around a name that #187 left English are translated in their
   places, in every language, around the name each place shows, kept byte
