@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
+| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
+| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -863,6 +868,7 @@
 | Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
 | Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
 | Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Weekly usage | 每周用量 |  | `core.json` |
 | What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
 | What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
@@ -1000,11 +1006,5 @@
 | Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
 | Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
-| You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
-| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
-| You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
-| You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
-| You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Tier | Рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Time | Час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| Timed out | Час очікування минув | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Timeline image preview | Перегляд зображення в стрічці | thread-detail (title) | `src/bb-0.51-07.json` |
+| Tint browser tabs to tell instances apart. | Підфарбовуй вкладки браузера, щоб розрізняти екземпляри. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
 | Title | Назва | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 | Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Підписувати рядки команд Bash коротким описом команди від Claude замість самої команди. Запити схвалення все одно показують команду. Діє з наступного повідомлення кожного треду; наявні рядки зберігають свої назви. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Titles use the start of the prompt. | Назви беруться з початку промпту. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
@@ -288,6 +293,7 @@
 | Web notifications | Вебсповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | Щотижня | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
 | Weekly limit | Тижневий ліміт | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Використання за тиждень |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Що малює «Новий тред», «Плагіни», «Навички» й сторінки плагінів на бічній панелі. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | What Enter does in the prompt box while the thread runs. | Що робить Enter у полі промпту, поки тред виконується. | SettingsView (description) | `src/bb-0.51-07.json` |
 | What is thread storage? | Що таке сховище треду? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |

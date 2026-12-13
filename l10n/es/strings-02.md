@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize list | Personalizar lista | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | Personalizar navegación | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | Modelo siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -13,6 +14,8 @@
 | Cycle provider forward | Proveedor siguiente | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | Bajar el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | Subir el esfuerzo de razonamiento | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Daily limit | Límite diario |  | `core.json` |
+| Daily usage | Uso diario |  | `core.json` |
 | Danger zone | Zona de peligro | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
 | Dark | Oscuro | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | Morado y rosa oscuros de alto contraste | index (description) | `src/bb-0.51-02.json` |
@@ -529,6 +532,7 @@
 | Finishing… | Terminando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | first cut · 00:42 | primer corte · 00:42 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Fit image to screen | Ajustar imagen a la pantalla | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Five-hour limit | Límite de cinco horas |  | `core.json` |
 | Fix | Corregir | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Fix before moving | Corregir antes del traslado | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Fix the plugin, then reload. | Corrige el plugin y recarga. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Loading projects… | Cargando proyectos… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | Se agotó el tiempo al cargar los prompts. Inténtalo de nuevo. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Loading providers… | Cargando proveedores… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading queued messages | Cargando mensajes en cola | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Loading reasoning levels | Cargando niveles de razonamiento | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
-| Loading registry skill | Cargando habilidad del registro | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading servers | Cargando servidores | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
+| Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
+| Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
+| New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
+| new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
 | New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
@@ -1001,10 +1006,5 @@
 | Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Ready | 就绪 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-07.json` |
-| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
-| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

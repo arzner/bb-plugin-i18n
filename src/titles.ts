@@ -15,6 +15,14 @@
  * - `en` is the whole title: exact, or a template with `{name…}` and `{n…}`
  *   placeholders as in patterns.json. A placeholder's text is put back as
  *   bb wrote it, character for character: that is where the user content is.
+ * - `{label…}` stands for one of bb's labels, translated as a whole as the
+ *   page translates it (`TitleLabels`: an exact key of the dictionary, the
+ *   user's entries included). A value that is no such label (a third-party
+ *   marketplace's category, a third-party plugin's name on its own page)
+ *   makes the entry not hold: the title stays as bb wrote it, unless
+ *   another entry holds ("{name} · Plugins" keeps a plugin's name and
+ *   translates the rest). Never split at " · ": "Memory · Files" is one
+ *   value, and it is a label only if it is a key as a whole.
  * - `path` is the screen: a pattern of bb's route, matched against the
  *   address's path. Literal segments, `:param` for any one segment, and a
  *   trailing `*` for whatever follows (nothing included). Literals match in
@@ -72,7 +80,22 @@ export interface TitleRules {
 /** The part of a compiled template that `compileTitles` uses (patterns.ts). */
 export interface TitleTemplate {
   translate(key: string): string | null;
+  /**
+   * Like `translate`; `translateLabel` translates the value of each
+   * `{label…}` (whole, with `TITLE_PATTERN_OPTIONS`), `null` keeping it as
+   * written.
+   */
+  match(key: string, translateLabel?: (piece: string) => string | null): { readonly text: string } | null;
 }
+
+/**
+ * The translation of `label`, the value of a `{label…}` in a window title on
+ * the screen at `where`, or `null` when it is none of bb's labels there:
+ * the entry then does not hold. engine.ts gives the dictionary's exact keys
+ * (with the user's entries), less a third-party plugin's name on its own
+ * page (plugin-names.ts).
+ */
+export type TitleLabels = (label: string, where: TitleLocation) => string | null;
 
 /** Compiles one template entry; throws on a malformed one (patterns.ts). */
 export type CompileTemplate = (entry: { readonly en: string; readonly text: string }) => TitleTemplate;
@@ -86,10 +109,15 @@ export const TITLE_NAME_LENGTH = 400;
 
 /**
  * The options of patterns.ts's compilePatterns for title templates: long
- * names, and names that may start or end with a no-break space, which
- * `document.title` keeps (it strips ASCII spaces only).
+ * names, names that may start or end with a no-break space, which
+ * `document.title` keeps (it strips ASCII spaces only), and a `{label}`
+ * taken whole.
  */
-export const TITLE_PATTERN_OPTIONS = { maxNameLength: TITLE_NAME_LENGTH, nameEdges: "ascii-space" } as const;
+export const TITLE_PATTERN_OPTIONS = {
+  maxNameLength: TITLE_NAME_LENGTH,
+  nameEdges: "ascii-space",
+  splitLabels: false,
+} as const;
 
 /** `normalizeKey` of translate.ts: for the entries' English. */
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
@@ -102,7 +130,8 @@ const stripAndCollapse = (raw: string): string => raw.replace(/[\t\n\f\r ]+/g, "
 
 /** The placeholder syntax of patterns.ts; names are checked separately. */
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
-const KNOWN_PLACEHOLDER = /^(?:n|name)\d*$/;
+const KNOWN_PLACEHOLDER = /^(?:n|name|label)\d*$/;
+const LABEL_PLACEHOLDER = /\{label\d*\}/;
 
 const placeholdersOf = (value: string): string[] => [...value.matchAll(PLACEHOLDER)].map((match) => match[1]!);
 
@@ -249,8 +278,8 @@ export interface ParseTitleOptions {
  *
  * - Fields: `en`, the language code, `path`, and optional `query` and `note`.
  * - `en` is normalized like a key, the translation trimmed; neither is empty.
- * - Placeholders are `{n…}` and `{name…}`; the translation uses only those
- *   of `en`. An exact title has no `|`: alternatives and plural forms are
+ * - Placeholders are `{n…}`, `{name…}` and `{label…}`; the translation uses
+ *   only those of `en`. An exact title has no `|`: alternatives and plural forms are
  *   for templates.
  * - `path` is a route pattern that reaches no screen of user content;
  *   `query` maps parameter names to `null` or a string.
@@ -285,7 +314,9 @@ export function parseTitleEntries(
     }
     const names = placeholdersOf(en);
     for (const name of names) {
-      if (!KNOWN_PLACEHOLDER.test(name)) throw new Error(`${where}: "${en}" uses {${name}}; use {n…} or {name…}`);
+      if (!KNOWN_PLACEHOLDER.test(name)) {
+        throw new Error(`${where}: "${en}" uses {${name}}; use {n…}, {name…} or {label…}`);
+      }
     }
     for (const name of placeholdersOf(text)) {
       if (!names.includes(name)) throw new Error(`${where}: "${en}": the translation uses {${name}}, English lacks it`);
@@ -321,6 +352,8 @@ interface CompiledTitle {
   /** A template, and the length of its literal text (most specific first). */
   readonly template?: TitleTemplate;
   readonly weight: number;
+  /** Whether the template has a `{label…}`: tried before one without at the same weight. */
+  readonly labelled?: boolean;
 }
 
 /**
@@ -328,13 +361,15 @@ interface CompiledTitle {
  * (which the build would have refused) is skipped: that title shape stays
  * English, and nothing else changes. The user's own entries (`overrides`)
  * win over an exact title entry with the same English, as they win over the
- * shipped dictionary; they never add a screen. `null` when no entry is left,
- * so a language without titles.json takes no step at all.
+ * shipped dictionary; they never add a screen. `labels` translates the
+ * value of a `{label…}`; without it such an entry never holds. `null` when
+ * no entry is left, so a language without titles.json takes no step at all.
  */
 export function compileTitles(
   entries: readonly TitleEntry[],
   compileTemplate: CompileTemplate,
   overrides?: Readonly<Record<string, string>>,
+  labels?: TitleLabels,
 ): TitleRules | null {
   const exact: CompiledTitle[] = [];
   const templates: CompiledTitle[] = [];
@@ -352,14 +387,20 @@ export function compileTitles(
         const weight = Math.max(
           ...entry.en.split("|").map((alternative) => alternative.replace(PLACEHOLDER, "").trim().length),
         );
-        templates.push({ path, query, template: compileTemplate({ en: entry.en, text: entry.text }), weight });
+        const labelled = LABEL_PLACEHOLDER.test(entry.en);
+        templates.push({ path, query, template: compileTemplate({ en: entry.en, text: entry.text }), weight, labelled });
       }
     } catch {
       // A malformed entry skips its shape.
     }
   }
   if (exact.length + templates.length === 0) return null;
-  templates.sort((left, right) => right.weight - left.weight);
+  // The most literal text first; at the same, a `{label}` before a
+  // `{name}`: "{label} · Plugins" translates a built-in plugin's name,
+  // "{name} · Plugins" keeps any other.
+  templates.sort(
+    (left, right) => right.weight - left.weight || Number(right.labelled === true) - Number(left.labelled === true),
+  );
   const holds = (entry: CompiledTitle, where: TitleLocation) =>
     pathHolds(entry.path, where.pathname) && queryHolds(entry.query, where.search ?? "");
   return {
@@ -372,8 +413,21 @@ export function compileTitles(
       }
       for (const entry of templates) {
         if (!holds(entry, where)) continue;
-        const text = entry.template!.translate(key);
-        if (text !== null) return text;
+        if (entry.labelled !== true) {
+          const text = entry.template!.translate(key);
+          if (text !== null) return text;
+          continue;
+        }
+        // Every `{label}` must be one of bb's labels here, or the entry
+        // does not hold.
+        if (labels === undefined) continue;
+        let known = true;
+        const found = entry.template!.match(key, (label) => {
+          const text = labels(label, where);
+          if (text === null) known = false;
+          return text;
+        });
+        if (found !== null && known) return found.text;
       }
       return null;
     },

@@ -298,11 +298,13 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
       expect(byId("tab-0").getAttribute("title")).toBe("Settings");
       expect(byId("tab-1-label").textContent).toBe("Settings");
       expect(byId("tab-1").getAttribute("title")).toBe("Red");
-      // bb's own short label is bb's: no language translates "Question {n}" yet.
+      // bb's own short label is bb's, translated by "Question {n}" (#180).
       expect(byId("tab-2-label").textContent).toBe(bbLabel("Question 3"));
+      expect(byId("tab-2-label").textContent).not.toBe("Question 3");
       expect(byId("tab-2").getAttribute("title")).toBe("Cancel");
-      // "1 of 3" is bb's.
+      // "1 of 3" is bb's, translated as one row (#180).
       expect(byId("counter").closest(USER_CONTENT_SELECTOR)).toBeNull();
+      expect(byId("counter").textContent).not.toBe("1 of 3");
     });
 
     it("gives an option its English back when bb moves it into the card", async () => {
@@ -605,8 +607,9 @@ describe.each(REGISTRY)("the cards of an agent that waits in %s", (locale) => {
 });
 
 describe("bb's own short label of a question's tab", () => {
-  // No language translates "Question {n}" yet; with a template that does,
-  // bb's label is translated and the agent's short label is not.
+  // With a template of "Question {n}" (every language ships one since
+  // #180, see question-card-labels.test.ts; this one is made up), bb's
+  // label is translated and the agent's short label is not.
   const templates = compilePatterns("ru", [{ en: "Question {n}", text: "Вопрос {n}" }]);
   const tabs = (labels: readonly string[]) =>
     `<section data-testid="user-question-banner"><div data-question-tabs="">` +

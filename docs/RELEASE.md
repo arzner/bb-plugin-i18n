@@ -47,6 +47,19 @@ place of the old caption; to keep the old one for older bb versions, give
 it an exception in that test. The snapshot holds no templates, so check the
 banner's "{n} plugins aren’t running" in the bundle by hand (`ToolsView`).
 
+The usage windows of Settings → Usage are not in the snapshot either: the
+server of the built-in `provider-usage` plugin names a window by its kind
+("Five-hour limit", "Daily limit", "Weekly limit", "Weekly · <model>") in a
+map the extractor does not read, and its settings chunk builds "{n}% used"
+and the reset times ("Resets in 2 hr 33 min", "Resets <date>") from
+template literals. The built-in `provider-acp` names an ACP agent's
+windows by period the same way ("Daily usage", "Weekly usage", "Monthly
+usage"). They are entries by hand (`core.json`, `patterns.json`, #178). At
+every bb update, look at `normalizeUsageMeasurement` in
+`provider-usage/dist/server.js`, at the period map next to "Plan usage" in
+`provider-acp/dist/server.js` and at the reset and percentage strings in
+the chunks of `provider-usage`, and follow a change in the entries.
+
 The translator finds a plugin's name in these places by bb's markup
 (`inPluginSlot` in `src/translator.ts`), which no strings diff shows: a
 renamed test id or a new wrapper leaves the snapshot as it was. So at every
@@ -212,6 +225,10 @@ Repeat until nothing clipped is left and the English left is explained.
 CI repeats this check without agent threads on the pull request (one job per
 language, judged by the job `livecheck`, see step 5) and is the gate. The
 local run stays: it is faster, and only it sees the agent-thread screens.
+It is also the only run that sees Settings → Usage with data: the throwaway
+bb reads the usage of the host's provider logins, CI has none. A coverage
+difference on `settings_usage` between the local run and CI, or between
+two local runs on hosts with other logins, comes from that (#178).
 
 The dialogs are local-only too. After every screen of every language, the
 run with agent threads opens bb's dialogs and menus in each language

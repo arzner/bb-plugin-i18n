@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
+| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
+| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
@@ -177,6 +182,7 @@
 | Web Push Notify settings | Настройки веб-пуш уведомлений |  | `src/wave6.json` |
 | Weekly | Неделя | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-plugins.json` |
 | Weekly limit | Недельный лимит | plugin provider-codex (label) | `src/wave2-07.json` |
+| Weekly usage | Расход за неделю |  | `core.json` |
 | What bb collects, what stays on your own machines, and what bb connect can see. | Что собирает bb, что остаётся на твоих машинах и что может видеть bb connect. |  | `src/wave2-11.json` |
 | What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | Что умеет bb и как ты (мой агент) можешь с ним взаимодействовать? Кратко опиши возможности bb и то, как ты использовал бы bb CLI для работы с тредами и проектами. |  | `src/wave2-11.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Что отображает «Новый тред», «Плагины», «Навыки» и страницы плагинов в боковой панели. | PluginChoiceSettings (description) | `src/wave5.json` |

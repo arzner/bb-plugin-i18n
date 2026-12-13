@@ -158,16 +158,23 @@ export function compilePluginNames(
 
 /**
  * The plugin id a path names: the last segment after `plugins`
- * (`/plugins/<id>`, `/settings/plugins/<id>`), or `null`.
+ * (`/plugins/<id>`, `/settings/plugins/<id>`), or `null`. Each segment is
+ * read decoded and `plugins` in any case, as bb's router and the window
+ * title's routes read them (`/PLUGINS/<id>` and `/%70lugins/<id>` are the
+ * plugin's page). An id that does not decode names no plugin.
  */
 export function pluginIdOfPath(path: string): string | null {
   const segments = path.split("/").filter((segment) => segment.length > 0);
-  if (segments.length < 2 || segments[segments.length - 2] !== "plugins") return null;
-  try {
-    return decodeURIComponent(segments[segments.length - 1]!);
-  } catch {
-    return null;
-  }
+  if (segments.length < 2) return null;
+  const decoded = (segment: string): string | null => {
+    try {
+      return decodeURIComponent(segment);
+    } catch {
+      return null;
+    }
+  };
+  if (decoded(segments[segments.length - 2]!)?.toLowerCase() !== "plugins") return null;
+  return decoded(segments[segments.length - 1]!);
 }
 
 /**

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
+| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
+| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 | File attachment | 文件附件 | ThreadOutline (text) | `src/bb-0.51-14.json` |
 | File changed on disk, edits not saved. | 磁盘上的文件已更改，编辑未保存。 | plugin monaco-editor (text, label) | `src/bb-0.51-09.json` |
 | File changes pending approval | 文件更改等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -64,6 +67,7 @@
 | first cut · 00:42 | 初剪 · 00:42 | ToolsView (text) | `src/bb-0.51-14.json` |
 | First-principles codebase simplification | 基于第一性原理的代码库简化 |  | `src/bb-0.51-02.json` |
 | Fit image to screen | 使图片适合屏幕 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-07.json` |
+| Five-hour limit | 5 小时限额 |  | `core.json` |
 | Fix | 修复 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Fix auth bug | 修复认证 bug |  | `src/bb-0.51-02.json` |
 | Fix auth bug assigned to parent | 修复认证 bug，已分配给父级 |  | `src/bb-0.51-02.json` |
@@ -929,6 +933,7 @@
 | Monitored | 已监控 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 正在监控 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
+| Monthly usage | 每月用量 |  | `core.json` |
 | More | 更多 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-06.json` |
 | More actions | 更多操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-08.json` |
 | More agents, more models, redesigned Settings | 更多智能体、更多模型、重新设计的设置 | SettingsView (headline) | `src/bb-0.51-12.json` |
@@ -1001,10 +1006,5 @@
 | needs you | 需要你处理 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Needs your input: | 需要你的输入： |  | `src/bb-0.51-03.json` |
 | Network access | 网络访问 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
-| Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
-| Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
-| New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
-| new | 新 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

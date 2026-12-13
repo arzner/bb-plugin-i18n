@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stale worktrees | Veraltete Worktrees | plugin automations (label) | `src/bb-0.50-28.json` |
+| Star | Mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Star current draft | Aktuellen Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Star draft | Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
+| Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
 | Star prompt | Prompt mit Stern markieren | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
 | Starred | Mit Stern | plugin prompt-library (text) | `src/bb-0.50-32.json` |
 | Start | Starten | plugin github (text) | `src/bb-0.50-31.json` |
@@ -925,6 +930,7 @@
 | Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 | Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
 | Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Weekly usage | Wochennutzung |  | `core.json` |
 | What bb collects, what stays on your own machines, and what bb connect can see. | Was bb erfasst, was auf deinen eigenen Rechnern bleibt und was bb connect sehen kann. |  | `src/bb-0.50-15.json` |
 | What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | Was kann bb, und wie kannst du (mein Agent) damit interagieren? Fasse die Fähigkeiten von bb zusammen und wie du die bb CLI für die Arbeit mit Threads und Projekten nutzen würdest. |  | `src/bb-0.50-15.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Was „Neuer Thread“, Plugins, Skills und Plugin-Seiten in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
@@ -1000,11 +1006,5 @@
 | Working | Arbeitet | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50-18.json` |
 | Working directory unavailable | Arbeitsverzeichnis nicht verfügbar | plugin automations (text) | `src/bb-0.50-28.json` |
 | Working for you | Arbeitet für dich | ToolsView (text) | `src/bb-0.50-26.json` |
-| Working locally | Lokal | plugin-frontend (text) | `src/bb-0.50-17.json` |
-| Working remotely | Remote | plugin-frontend (text) | `src/bb-0.50-17.json` |
-| Working tree | Arbeitsverzeichnis |  | `src/bb-0.50-15.json` |
-| Working with agents | Arbeiten mit Agents |  | `src/bb-0.50-15.json` |
-| Working... | Arbeitet… | thread-detail (text) | `src/bb-0.50-24.json` |
-| Works with | Funktioniert mit |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

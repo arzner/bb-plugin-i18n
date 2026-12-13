@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | Fehlgeschlagene Runde | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | Workflow fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed · try again | Fehlgeschlagen · erneut versuchen | SidebarUpdatesBadge (text) | `src/bb-0.50-02.json` |
@@ -89,6 +92,7 @@
 | first cut · 00:42 | erster Schnitt · 00:42 | ToolsView (text) | `src/bb-0.50-25.json` |
 | First-principles codebase simplification | Vereinfachung der Codebasis nach ersten Prinzipien |  | `src/bb-0.50-08.json` |
 | Fit image to screen | Bild an Bildschirm anpassen | plugin-sdk-thread-members (aria-label) | `src/bb-0.50-16.json` |
+| Five-hour limit | Fünf-Stunden-Limit |  | `core.json` |
 | Fix | Beheben | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Fix auth bug | Auth-Bug beheben |  | `src/bb-0.50-08.json` |
 | Fix auth bug assigned to parent | Auth-Bug beheben, dem übergeordneten Thread zugewiesen |  | `src/bb-0.50-08.json` |
@@ -966,6 +970,7 @@
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
+| Monthly usage | Monatsnutzung |  | `core.json` |
 | More | Mehr | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.50-05.json` |
 | More actions | Weitere Aktionen | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.50-17.json` |
 | More agents, more models, redesigned Settings | Mehr Agents, mehr Modelle, neu gestaltete Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
@@ -1001,10 +1006,5 @@
 | Move to top level | Auf die oberste Ebene verschieben | plugin docs (text) | `src/bb-0.50-29.json` |
 | Move top | Nach oben | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move your server — experimental. | Server umziehen – experimentell. |  | `src/bb-0.50-10.json` |
-| Moved file | Datei verschoben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
-| Moving attachments to the selected project... | Anhänge werden in das gewählte Projekt verschoben… | root-compose (text) | `src/bb-0.50-16.json` |
-| Moving file | Verschiebt Datei | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
-| Moving stops every running turn and pauses scheduled automations. | Der Umzug stoppt alle laufenden Runden und pausiert geplante Automatisierungen. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Moving… | Wird verschoben… | plugin storage-retention (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

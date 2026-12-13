@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove the Tailscale Serve mapping bb created | Прибрати зіставлення Tailscale Serve, створене bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Remove worktree | Видалити робоче дерево | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove worktrees | Видалити робочі дерева | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Removed | Видалено | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | Видалення | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | Видалення зіставлення Tailscale Serve від bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | Не вдалося видалити маркетплейс | SettingsView (text) | `src/bb-0.51-05.json` |
 | Removing… | Видалення… | SettingsView (text) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Threads using the most storage | Треди, що займають найбільше місця | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Threads · Archived | Треди · Архів | index (text) | `src/bb-0.51-07.json` |
 | Throughput | Пропускна здатність | ToolsView (text) | `src/bb-0.51-07.json` |
-| Tier | Рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Time | Час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| Timed out | Час очікування минув | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Timeline image preview | Перегляд зображення в стрічці | thread-detail (title) | `src/bb-0.51-07.json` |
-| Tint browser tabs to tell instances apart. | Підфарбовуй вкладки браузера, щоб розрізняти екземпляри. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

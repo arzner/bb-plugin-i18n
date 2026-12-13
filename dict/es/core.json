@@ -158,5 +158,29 @@
   {
     "en": "just now",
     "es": "hace un momento"
+  },
+  {
+    "en": "Five-hour limit",
+    "es": "Límite de cinco horas"
+  },
+  {
+    "en": "Daily limit",
+    "es": "Límite diario"
+  },
+  {
+    "en": "Current session",
+    "es": "Sesión actual"
+  },
+  {
+    "en": "Daily usage",
+    "es": "Uso diario"
+  },
+  {
+    "en": "Weekly usage",
+    "es": "Uso semanal"
+  },
+  {
+    "en": "Monthly usage",
+    "es": "Uso mensual"
   }
 ]

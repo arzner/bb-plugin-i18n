@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4302 |
+| translated | 4308 |
 | kept in English on purpose | 53 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 106 |
+| templates | 118 |
 | sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 41 |
-| window titles | 36 |
+| sentences translated as one unit | 42 |
+| window titles | 38 |
 
 ## Strings
 
@@ -67,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize list |
-| [2](strings-02.md) | Customize navigation | Loading servers |
-| [3](strings-03.md) | Loading settings navigation | Removing bb's Tailscale Serve mapping… |
-| [4](strings-04.md) | Removing the marketplace failed | Title |
-| [5](strings-05.md) | Title Bash command rows with Claude's sh… | → rendering first cut |
+| [1](strings-01.md) | % left | Customize footer |
+| [2](strings-02.md) | Customize list | Loading providers… |
+| [3](strings-03.md) | Loading queued messages | Remove the Tailscale Serve mapping bb cr… |
+| [4](strings-04.md) | Remove worktree | Tier |
+| [5](strings-05.md) | Time | → rendering first cut |
 
 ## Templates
 
@@ -191,6 +191,18 @@ examples of the numbers it is used for.
 | {label} · paired {label2} | {label} · pareada {label2} |
 | {label} · paired Yesterday | {label} · pareada ontem |
 | last seen {label} | última conexão {label} |
+| `{n}` question<br>`{n}` questions | **0, 1:** `{n}` pergunta<br>**1000000, 2, 3, 4:** `{n}` perguntas |
+| Question `{n}` | Pergunta `{n}` |
+| Question `{n}` of `{n2}` | Pergunta `{n}` de `{n2}` |
+| `{n}` of `{n2}` | `{n}` de `{n2}` |
+| `{n}`% used | `{n}`% usado |
+| Resets in `{n}` min | Redefinição em `{n}` min |
+| Resets in `{n}` hr | Redefinição em `{n}` h |
+| Resets in `{n}` hr `{n2}` min | Redefinição em `{n}` h `{n2}` min |
+| Resets `{name}` | Redefinição: `{name}` |
+| Weekly · `{name}` | Semanal · `{name}` |
+| Five-hour limit · `{name}` | Limite de cinco horas · `{name}` |
+| Daily limit · `{name}` | Limite diário · `{name}` |
 
 ## Sidebar hints with the row's name
 
@@ -271,6 +283,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | Abrir │ \[…\] │ e descartar suas alterações não salvas? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` │ para corrigir | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Isso exclui permanentemente o banco de dados, os ajustes e os dados de plugins que │ \[…\] │ manteve quando o servidor mudou para │ \[…\] │ . O servidor em │ \[…\] │ não é afetado. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ de │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -310,6 +323,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | Procurar · Plugins | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | Instalados · Plugins | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | Criar um plugin · Plugins | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | *same as English* | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | *same as English* | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | Browse · Skills | `/skills !shelf` | Procurar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | Procurar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | My skills · Skills | `/skills !shelf` | Minhas habilidades · Habilidades | the skill library (?view=library); a ?shelf= collection puts its own name first |

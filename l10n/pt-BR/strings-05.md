@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| Timed out | Tempo esgotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Timeline image preview | Prévia de imagem do histórico | thread-detail (title) | `src/bb-0.51-07.json` |
+| Tint browser tabs to tell instances apart. | Colorir as abas do navegador para distinguir as instâncias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
+| Title | Título | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 | Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Usar como título das linhas de comandos Bash a descrição curta do Claude em vez do próprio comando. Os pedidos de aprovação continuam mostrando o comando. Vale a partir da próxima mensagem de cada conversa; as linhas existentes mantêm os títulos. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Titles use the start of the prompt. | Os títulos usam o início do prompt. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
 | To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
@@ -287,6 +292,7 @@
 | Web notifications | Notificações na web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
 | Weekly limit | Limite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Uso semanal |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | O que desenha Nova conversa, Plugins, Habilidades e páginas de plugins na barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | What Enter does in the prompt box while the thread runs. | O que o Enter faz na caixa de prompt enquanto a conversa roda. | SettingsView (description) | `src/bb-0.51-07.json` |
 | What is thread storage? | O que é o armazenamento da conversa? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading queued messages | Carregando mensagens na fila | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Loading reasoning levels | Carregando níveis de raciocínio | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
+| Loading registry skill | Carregando habilidade do registro | plugin skills (message) | `src/bb-0.51-04.json` |
+| Loading servers | Carregando servidores | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 | Loading settings navigation | Carregando navegação dos ajustes | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar customization | Carregando personalização da barra lateral | SidebarNavigationCustomize (aria-label) | `src/bb-0.51-04.json` |
 | Loading sidebar navigation | Carregando navegação da barra lateral | index, plugin thread-list (aria-label) | `src/bb-0.51-04.json` |
@@ -185,6 +189,7 @@
 | Monitored | Monitorado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Monitorando | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Mensal | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Monthly usage | Uso mensal |  | `core.json` |
 | More | Mais | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-04.json` |
 | More actions | Mais ações | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | More agents, more models, redesigned Settings | Mais agentes, mais modelos, Ajustes redesenhados | SettingsView (headline) | `src/bb-0.51-04.json` |
@@ -1002,10 +1007,5 @@
 | Remove source? | Remover origem? | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | Remover divisão | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Remove the Tailscale Serve mapping bb created | Remover o mapeamento do Tailscale Serve criado pelo bb | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Remove worktree | Remover worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
-| Remove worktrees | Remover worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Removed | Removido | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
-| Removing | Removendo | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
-| Removing bb's Tailscale Serve mapping… | Removendo o mapeamento do Tailscale Serve do bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

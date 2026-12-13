@@ -45,15 +45,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6017 |
+| translated | 6023 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 108 |
+| templates | 120 |
 | sidebar hints with the row's name | 4 |
-| sentences translated as one unit | 41 |
-| window titles | 37 |
+| sentences translated as one unit | 42 |
+| window titles | 39 |
 
 ## Strings
 
@@ -62,12 +62,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit and squash merge |
-| [2](strings-02.md) | Commit changes | File actions |
-| [3](strings-03.md) | File attachment | new |
-| [4](strings-04.md) | New annotation | Ready to connect devices. |
-| [5](strings-05.md) | Ready to merge | Stop all and move |
-| [6](strings-06.md) | Stop and add text | You marked it fixed |
-| [7](strings-07.md) | You said it isn't an issue | 🧠 Extended |
+| [2](strings-02.md) | Commit changes | Fewer models |
+| [3](strings-03.md) | Fewest first | Network access |
+| [4](strings-04.md) | Never | Reading task output |
+| [5](strings-05.md) | Reading todos | Steer running threads on Enter |
+| [6](strings-06.md) | Steer when ready | You |
+| [7](strings-07.md) | You can close this window. | 🧠 Extended |
 
 ## Templates
 
@@ -187,6 +187,18 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
 | {label} · paired {label2} | {label} · {label2}配对 |
 | last seen {label} | 上次在线：{label} |
+| `{n}` question<br>`{n}` questions | `{n}` 个问题 |
+| Question `{n}` | 问题 `{n}` |
+| Question `{n}` of `{n2}` | 问题 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
+| `{n}`% used | `{n}`% 已用 |
+| Resets in `{n}` min | `{n}` 分钟后重置 |
+| Resets in `{n}` hr | `{n}` 小时后重置 |
+| Resets in `{n}` hr `{n2}` min | `{n}` 小时 `{n2}` 分钟后重置 |
+| Resets `{name}` | 重置时间：`{name}` |
+| Weekly · `{name}` | 每周 · `{name}` |
+| Five-hour limit · `{name}` | 5 小时限额 · `{name}` |
+| Daily limit · `{name}` | 每日限额 · `{name}` |
 
 ## Sidebar hints with the row's name
 
@@ -255,6 +267,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | 打开 │ \[…\] │ 并丢弃未保存的更改？ | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` 项待修复 │ ∅ | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 这会永久删除数据库、设置和插件数据。这些数据是 │ \[…\] │ 在服务器迁移到 │ \[…\] │ 时保留下来的。位于 │ \[…\] │ 上的服务器不受影响。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -294,6 +307,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | 浏览 · 插件 | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | 已安装 · 插件 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | 创建插件 · 插件 | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | {label} · 插件 | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | {label} · 插件 | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · 插件 | a plugin's page: its name, or its id when bb does not know it |
 | Browse · Skills | `/skills !shelf` | 浏览 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | 浏览 · 技能 | the skill catalog; a ?shelf= collection puts its own name first |

@@ -20,10 +20,12 @@ import {
 } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
 import { compilePatterns, type PatternMatcher } from "./patterns.js";
+import { pluginIdOfPath, type PluginNameRules } from "./plugin-names.js";
 import { compileRows, type RowRules } from "./rows.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
 import { compileSidebarHints, type SidebarHintRules } from "./sidebar-hints.js";
-import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleRules } from "./titles.js";
+import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleLabels, type TitleRules } from "./titles.js";
+import { normalizeKey } from "./translate.js";
 import { withOverrides } from "./user-dictionary.js";
 
 /** Whether `code` has a dictionary (the language registry: dict/<code>/). */
@@ -175,17 +177,48 @@ export function settingsSearchIndexFor(
 }
 
 /**
+ * What a `{label}` of a window title is (titles.ts): one of bb's labels as
+ * the page translates it, an exact key of `dictionary` (built on first
+ * use). On a plugin's page (`/plugins/<id>`, `/settings/plugins/<id>`),
+ * the name of the third-party plugin of that id (`pluginNames`) is no
+ * label: the page keeps it English there (#49), and so does the title.
+ * The user's entries win over a discovered name, as on the page
+ * (`compilePluginNames` leaves their keys out).
+ */
+export function titleLabels(
+  dictionary: () => Readonly<Record<string, string>>,
+  pluginNames: PluginNameRules | null = null,
+): TitleLabels {
+  return (label, where) => {
+    const key = normalizeKey(label);
+    const entries = dictionary();
+    if (!Object.prototype.hasOwnProperty.call(entries, key)) return null;
+    const plugin = pluginNames?.get(key);
+    if (plugin !== undefined) {
+      const here = pluginIdOfPath(where.pathname);
+      if (here !== null && plugin.ids.has(here)) return null;
+    }
+    return entries[key]!;
+  };
+}
+
+/**
  * A language's window title entries (dict/<lang>/titles.json), with the
- * user's entries for `locale` (if any) on top of exact titles. `null` when
- * the language has none: the window title stays English.
+ * user's entries for `locale` (if any) on top of exact titles and in the
+ * labels of a `{label}` (`titleLabels`, with the discovered third-party
+ * plugin names). `null` when the language has none: the window title
+ * stays English.
  */
 export function titlesFor(
   locale: DictionaryLocale,
   overrides?: Readonly<Record<string, string>>,
+  pluginNames?: PluginNameRules | null,
 ): TitleRules | null {
+  let dictionary: Readonly<Record<string, string>> | null = null;
   return compileTitles(
     TITLES[locale],
     (entry) => compilePatterns(locale, [entry], TITLE_PATTERN_OPTIONS),
     overrides,
+    titleLabels(() => (dictionary ??= dictionaryFor(locale, overrides)), pluginNames ?? null),
   );
 }

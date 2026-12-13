@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Timed out | Tiempo agotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Timeline image preview | Vista previa de imagen del historial | thread-detail (title) | `src/bb-0.51-07.json` |
+| Tint browser tabs to tell instances apart. | Colorea las pestañas del navegador para distinguir instancias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
+| Title | Título | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Titula las filas de comandos Bash con la breve descripción del comando que da Claude en lugar del propio comando. Las solicitudes de aprobación siguen mostrando el comando. Tiene efecto desde el siguiente mensaje de cada hilo; las filas existentes conservan sus títulos. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Titles use the start of the prompt. | Los títulos usan el inicio del prompt. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
 | To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para cambiar qué máquina ejecuta el servidor, abre el menú ⋯ de otra máquina abajo y elige | SettingsView (text) | `src/bb-0.51-07.json` |
@@ -286,6 +291,7 @@
 | Web notifications | Notificaciones web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
 | Weekly limit | Límite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Uso semanal |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Qué dibuja Nuevo hilo, Plugins, Habilidades y las páginas de plugins en la barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | What Enter does in the prompt box while the thread runs. | Qué hace Intro en el cuadro del prompt mientras el hilo se ejecuta. | SettingsView (description) | `src/bb-0.51-07.json` |
 | What is thread storage? | ¿Qué es el almacenamiento del hilo? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |

@@ -367,6 +367,7 @@
 | Current (main) | Aktuell (main) |  | `src/bb-0.50-07.json` |
 | Current checkout | Aktueller Checkout |  | `src/bb-0.50-07.json` |
 | Current server | Aktueller Server | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
+| Current session | Aktuelle Sitzung |  | `core.json` |
 | Current: | Aktuell: | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | Current: master | Aktuell: master |  | `src/bb-0.50-07.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51.json` |
@@ -395,6 +396,8 @@
 | Cycle provider forward | Nächster Anbieter | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Cycle reasoning effort backward | Denkaufwand verringern | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Cycle reasoning effort forward | Denkaufwand erhöhen | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Daily limit | Tageslimit |  | `core.json` |
+| Daily usage | Tagesnutzung |  | `core.json` |
 | Danger zone | Gefahrenzone | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.50-15.json` |
 | Dark | Dunkel | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.50-22.json` |
 | Dark, high-contrast purple and pink | Dunkel, kontrastreich, Lila und Pink | index (description) | `src/bb-0.50-02.json` |
@@ -1003,8 +1006,5 @@
 | Failed to update queued message | Nachricht in der Warteschlange konnte nicht aktualisiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to update queued message. | Nachricht in der Warteschlange konnte nicht aktualisiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to update thread. | Thread konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update Viewed. | „Angesehen“ konnte nicht aktualisiert werden. | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to upload attachment. | Anhang konnte nicht hochgeladen werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed tool: | Tool fehlgeschlagen: | thread-detail (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

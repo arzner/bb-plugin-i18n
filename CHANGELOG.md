@@ -3,6 +3,51 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.19 (bb 0.52.0)
+
+- The window title of a catalog shelf (`/plugins?shelf=…`) is translated
+  through its category (#111): "Utilities · Plugins" reads «Утилиты ·
+  Плагины». The new `{label}` slot of `titles.json` takes the whole value
+  as one of bb's labels, an exact key of the dictionary (your own entries
+  included), and is never split at " · "; a name there leaves the whole
+  title English: bb's collection "BB Official", a category a third-party
+  marketplace brings. All nine languages.
+- A built-in plugin's page has its name translated in the window title as
+  the page and the glossary have it (#111): "Memory · Plugins" reads
+  «Память · Плагины». The name of a third-party plugin stays English on its
+  own page (`src/plugin-names.ts`, #49), with the rest of the title
+  translated as before; a user's entry for the name wins, as on the page.
+- Settings → Usage with live provider data (#178): the window names bb's
+  `provider-usage` plugin gives ("Five-hour limit", "Daily limit", and
+  "Weekly · <model>", "Five-hour limit · <model>", "Daily limit · <model>"
+  with the model's name as written), a provider's "Current session", an
+  ACP agent's "Daily usage", "Weekly usage" and "Monthly usage" (bb's
+  `provider-acp`), "{n}% used" and the reset times ("Resets in 2 hr 33
+  min", "Resets <date>" with bb's date as the browser wrote it) are
+  translated in all nine languages, by hand: the servers keep the names in
+  maps and the settings chunk builds the rest from template literals,
+  which the string extractor does not read. Model and plan names stay as
+  written; the glossaries say so. The plan's badge beside an account is
+  kept like a name you gave (`PROVIDER_PLAN_SELECTOR`): Claude's plan "Max"
+  was «Максимальное» in Russian. The hints of a window in the sidebar's
+  usage panel, which join the window's name, a model's name and the reset
+  time, stay as bb wrote them, whole (`USAGE_PANEL_WINDOW_SELECTOR`, #193);
+  the reset time the panel shows is translated.
+- A plugin's page counts as that plugin's page for its third-party name
+  however the address spells `plugins` (`/PLUGINS/<id>`, `/%70lugins/<id>`),
+  as bb's router and the window title's routes read it.
+- A question card with several questions (#180): its label "{n} questions"
+  (text, `title`, both `aria-label`s, and the piece after "Waiting for
+  answers to" in the timeline), bb's own label "Question {n}" of a tab
+  without the agent's short label, and the counter "1 of 3" beside the
+  tabs (a row entry: three text nodes) are translated in all nine
+  languages. An agent's own short label stays as written, also one that
+  reads "Question 7". With several child threads waiting in a parent, the
+  counter "1 of 3" between "Previous question" and "Next question" and the
+  screen readers' "Question 2 of 3" are translated too. Russian and
+  Ukrainian "Delivering answers to" take «на», like "Waiting for answers
+  to", so the count after it reads right.
+
 ## 0.12.18 (bb 0.52.0)
 
 - Machine names where bb 0.52 shows them without its machine icon stay as

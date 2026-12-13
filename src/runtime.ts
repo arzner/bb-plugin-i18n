@@ -185,15 +185,19 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
   if (next !== null) {
     const locale = next;
     const dictionary = dictionaryFor(locale);
+    const overrides = overridesFor(userDictionary.overrides, locale);
+    // One list for the page and the window title: a third-party plugin's
+    // name stays English on its page and in the title of that page.
+    const names = compilePluginNames(pluginNames, overrides);
     translator = new Translator({
       dictionary,
       templates: patternsFor(locale),
       approvalLabels: approvalLabelsFor(locale),
       sidebarHints: sidebarHintsFor(locale),
-      context: contextFor(locale, overridesFor(userDictionary.overrides, locale)),
-      titles: titlesFor(locale, overridesFor(userDictionary.overrides, locale)),
-      rows: rowsFor(locale, overridesFor(userDictionary.overrides, locale)),
-      pluginNames: compilePluginNames(pluginNames, overridesFor(userDictionary.overrides, locale)),
+      context: contextFor(locale, overrides),
+      titles: titlesFor(locale, overrides, names),
+      rows: rowsFor(locale, overrides),
+      pluginNames: names,
       collectMissing: collecting,
       collector: () => createCollector(locale, dictionary),
       onMissing: (keys) => {

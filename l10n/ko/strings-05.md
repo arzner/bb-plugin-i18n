@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Time | 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| Timed out | 시간 초과 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Timeline image preview | 타임라인 이미지 미리 보기 | thread-detail (title) | `src/bb-0.51-07.json` |
+| Tint browser tabs to tell instances apart. | 인스턴스를 구분할 수 있도록 브라우저 탭에 색을 입힙니다. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
+| Title | 제목 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 | Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Bash 명령 행의 제목으로 명령 자체 대신 Claude가 작성한 짧은 명령 설명을 표시합니다. 승인 프롬프트에는 여전히 명령이 표시됩니다. 각 스레드의 다음 메시지부터 적용되며, 기존 행은 제목이 유지됩니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Titles use the start of the prompt. | 제목은 프롬프트의 시작 부분을 사용합니다. | SettingsView (offDescription) | `src/bb-0.51-07.json` |
 | To | 받는 사람 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
@@ -287,6 +292,7 @@
 | Web notifications | 웹 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | 주간 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
 | Weekly limit | 주간 한도 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | 주간 사용량 |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 사이드바의 새 스레드, 플러그인, 스킬, 플러그인 페이지를 그리는 요소입니다. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | What Enter does in the prompt box while the thread runs. | 스레드가 실행 중일 때 프롬프트 입력란에서 Enter의 동작입니다. | SettingsView (description) | `src/bb-0.51-07.json` |
 | What is thread storage? | 스레드 저장소란? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |

@@ -408,3 +408,41 @@ The entries under "Messages" are bb's own labels.
 | Attachments (under Messages, bb's own) | 附件 |
 | Redirected context (under Messages, bb's own) | 重定向的上下文 |
 | Unattributed (under Messages, bb's own) | 未归类 |
+
+## Provider usage (#178)
+
+Settings → Usage lists the usage windows of each provider account. The
+names of the windows are bb's words: the built-in `provider-usage` plugin
+names a window by its kind, so they are translated, as are the share used
+and the reset time. They are runtime strings, not in the snapshot of bb's
+strings, and live in `core.json` and `patterns.json`.
+
+Names stay as bb writes them: a model's name after the window's
+name ("Weekly · Opus", "Five-hour limit · Gemini") and a plan's name in
+the account's badge (Max, Pro, Plus, Prolite, Team, …), also where a key
+of the dictionary reads the same. The
+date of a reset is the browser's (`toLocaleString`), as everywhere else in
+bb.
+
+| English | Simplified Chinese |
+|---|---|
+| Five-hour limit | 5 小时限额 |
+| Daily limit | 每日限额 |
+| Weekly limit | 每周限额 |
+| Weekly · &lt;model&gt; (a window of one model family) | 每周 · Opus |
+| Five-hour limit · &lt;model&gt;, Daily limit · &lt;model&gt; (bb names any window with a model so) | 5 小时限额 · Gemini、每日限额 · Gemini |
+| Current session (a provider's label of a window of another kind) | 当前会话 |
+| Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | 每日用量、每周用量、每月用量 |
+| {n}% used | 10% 已用 |
+| Resets in {n} min, in {n} hr, in {n} hr {n2} min | 5 分钟后重置，2 小时后重置，2 小时 33 分钟后重置 |
+| Resets &lt;date&gt; | 重置时间：周五 22:00 |
+| Resetting now | 正在重置 |
+
+## Question card with several questions (#180)
+
+| English | Simplified Chinese |
+|---|---|
+| {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2 个问题 |
+| Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 问题 2 |
+| {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
+| {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3、问题 2 / 3 |

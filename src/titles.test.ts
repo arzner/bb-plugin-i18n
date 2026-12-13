@@ -15,6 +15,7 @@ import {
   TITLE_NAME_LENGTH,
   TITLE_PATTERN_OPTIONS,
   type TitleEntry,
+  type TitleLabels,
 } from "./titles.js";
 
 /** Screens whose title is user content: a thread's, a project's, a plugin panel's. */
@@ -56,9 +57,11 @@ describe("route patterns", () => {
 describe.each(REGISTRY)("title entries in %s", (lang) => {
   const source = `dict/${lang}/titles.json`;
   const parse = (entries: unknown) => parseTitleEntries(entries, { lang, source });
-  const compile = (entries: readonly TitleEntry[], overrides?: Readonly<Record<string, string>>) =>
-    compileTitles(entries, (entry) => compilePatterns(lang, [entry], TITLE_PATTERN_OPTIONS), overrides);
+  const compile = (entries: readonly TitleEntry[], overrides?: Readonly<Record<string, string>>, labels?: TitleLabels) =>
+    compileTitles(entries, (entry) => compilePatterns(lang, [entry], TITLE_PATTERN_OPTIONS), overrides, labels);
   const t = (text: string) => `${lang}:${text}`;
+  /** bb's labels for a `{label}`: these few, translated as `t` does. */
+  const known = (...keys: string[]): TitleLabels => (label) => (keys.includes(label) ? t(label) : null);
 
   it("are read with the language's field, normalized", () => {
     expect(
@@ -70,6 +73,19 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
       { en: "Settings", text: t("Settings"), path: "/settings/*" },
       { en: "{name} · Plugins", text: t("{name} · Plugins"), path: "/plugins/:pluginId", note: "a page" },
     ]);
+  });
+
+  it("are read with a {label}, and a {label} entry may keep the rest English", () => {
+    expect(
+      parse([
+        { en: "{label} · Plugins", [lang]: t("{label} · Plugins"), path: "/plugins" },
+        { en: "{label} · Plugins", [lang]: "{label} · Plugins", path: "/plugins/:pluginId" },
+      ]),
+    ).toEqual([
+      { en: "{label} · Plugins", text: t("{label} · Plugins"), path: "/plugins" },
+      { en: "{label} · Plugins", text: "{label} · Plugins", path: "/plugins/:pluginId" },
+    ]);
+    expect(() => parse([{ en: "{label} · Plugins", [lang]: "{label2}", path: "/plugins" }])).toThrow(/uses \{label2\}/);
   });
 
   it("are read with a query condition, and the same title may hold for another query", () => {
@@ -89,7 +105,7 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     ["no path", [{ en: "Settings", [lang]: "x" }], /needs string fields/],
     ["an empty title", [{ en: " ", [lang]: "x", path: "/settings" }], /"en" is empty/],
     ["an empty translation", [{ en: "Settings", [lang]: " ", path: "/settings" }], /has no translation/],
-    ["an unknown placeholder", [{ en: "{count} · Plugins", [lang]: "x", path: "/plugins" }], /uses \{count\}/],
+    ["an unknown placeholder", [{ en: "{count} · Plugins", [lang]: "x", path: "/plugins" }], /uses \{count\}; use \{n…\}, \{name…\} or \{label…\}/],
     ["a placeholder English lacks", [{ en: "{name} · Plugins", [lang]: "{name2}", path: "/plugins/:id" }], /uses \{name2\}/],
     ["alternatives in an exact title", [{ en: "Browse|Find", [lang]: "x", path: "/plugins" }], /"\|" separates/],
     ["a relative path", [{ en: "Settings", [lang]: "x", path: "settings" }], /must start with "\/"/],
@@ -282,5 +298,75 @@ describe.each(REGISTRY)("title entries in %s", (lang) => {
     expect(rules.translate("Browse", { pathname: "/plugins" })).toBeNull();
     // An entry equal to the English keeps the title English.
     expect(compile(entries, { Settings: "Settings" })!.translate("Settings", { pathname: "/settings" })).toBe("Settings");
+  });
+
+  describe("with a {label} (#111)", () => {
+    const shelf = { en: "{label} · Plugins", text: t("{label} · Plugins"), path: "/plugins" };
+    const page = { en: "{label} · Plugins", text: t("{label} · Plugins"), path: "/plugins/:pluginId" };
+    const named = { en: "{name} · Plugins", text: t("{name} · Plugins"), path: "/plugins/:pluginId" };
+    const catalog = { pathname: "/plugins", search: "?shelf=category:utilities" };
+
+    it("translate a label as bb's labels have it", () => {
+      const rules = compile([shelf], undefined, known("Utilities", "Themes & Appearance"))!;
+      expect(rules.translate("Utilities · Plugins", catalog)).toBe(t(`${t("Utilities")} · Plugins`));
+      expect(rules.translate("Themes & Appearance · Plugins", catalog)).toBe(t(`${t("Themes & Appearance")} · Plugins`));
+    });
+
+    it("keep the whole title English when the label is none of bb's labels", () => {
+      const rules = compile([shelf], undefined, known("Utilities"))!;
+      expect(rules.translate("Acme Widgets · Plugins", catalog)).toBeNull();
+      expect(rules.translate("utilities · Plugins", catalog)).toBeNull();
+      expect(rules.translate("Utilities · Plugins", { pathname: "/threads/thr_1" })).toBeNull();
+    });
+
+    it("never split a label: two labels joined by bb's separator are one value", () => {
+      const seen: string[] = [];
+      const rules = compile([shelf], undefined, (label) => {
+        seen.push(label);
+        return label === "Memory" || label === "Files" ? t(label) : null;
+      })!;
+      expect(rules.translate("Memory · Files · Plugins", catalog)).toBeNull();
+      expect(seen).toEqual(["Memory · Files"]);
+    });
+
+    it("ask about the label on the screen of the title", () => {
+      const asked: string[] = [];
+      const rules = compile([page], undefined, (label, where) => {
+        asked.push(`${label} on ${where.pathname}`);
+        return where.pathname === "/plugins/memory" ? t(label) : null;
+      })!;
+      expect(rules.translate("Memory · Plugins", { pathname: "/plugins/memory" })).toBe(t(`${t("Memory")} · Plugins`));
+      expect(rules.translate("Memory · Plugins", { pathname: "/plugins/memory-notes" })).toBeNull();
+      expect(asked).toEqual(["Memory on /plugins/memory", "Memory on /plugins/memory-notes"]);
+    });
+
+    it("come before a {name} entry with the same literal text, which holds for any other name", () => {
+      for (const entries of [
+        [page, named],
+        [named, page],
+      ]) {
+        const rules = compile(entries, undefined, known("Memory"))!;
+        const pathname = "/plugins/memory";
+        expect(rules.translate("Memory · Plugins", { pathname })).toBe(t(`${t("Memory")} · Plugins`));
+        expect(rules.translate("Interface Language · Plugins", { pathname })).toBe(t("Interface Language · Plugins"));
+      }
+    });
+
+    it("never hold without bb's labels", () => {
+      const rules = compile([shelf, page])!;
+      expect(rules.translate("Utilities · Plugins", catalog)).toBeNull();
+      expect(rules.translate("Memory · Plugins", { pathname: "/plugins/memory" })).toBeNull();
+    });
+
+    it("leave an exact title first", () => {
+      const rules = compile(
+        [shelf, { en: "Browse · Plugins", text: t("Browse"), path: "/plugins", query: { shelf: null } }],
+        undefined,
+        known("Browse"),
+      )!;
+      expect(rules.translate("Browse · Plugins", { pathname: "/plugins" })).toBe(t("Browse"));
+      // With ?shelf= before the catalog has loaded, bb's title is still "Browse · Plugins".
+      expect(rules.translate("Browse · Plugins", catalog)).toBe(t(`${t("Browse")} · Plugins`));
+    });
   });
 });

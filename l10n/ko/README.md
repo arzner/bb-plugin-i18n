@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4351 |
+| translated | 4357 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 108 |
+| templates | 120 |
 | sidebar hints with the row's name | 4 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 41 |
-| window titles | 37 |
+| sentences translated as one unit | 42 |
+| window titles | 39 |
 
 ## Strings
 
@@ -67,11 +67,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize list |
-| [2](strings-02.md) | Customize navigation | Loading servers |
-| [3](strings-03.md) | Loading settings navigation | Removing bb's Tailscale Serve mapping… |
-| [4](strings-04.md) | Removing the marketplace failed | Title |
-| [5](strings-05.md) | Title Bash command rows with Claude's sh… | → rendering first cut |
+| [1](strings-01.md) | % left | Customize footer |
+| [2](strings-02.md) | Customize list | Loading providers… |
+| [3](strings-03.md) | Loading queued messages | Remove the Tailscale Serve mapping bb cr… |
+| [4](strings-04.md) | Remove worktree | Tier |
+| [5](strings-05.md) | Time | → rendering first cut |
 
 ## Templates
 
@@ -191,6 +191,18 @@ of the same label. ko has no plural forms: a translation is a single line.
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: `{name}`). 비워 두면 접두사를 붙이지 않습니다. |
 | {label} · paired {label2} | {label} · {label2} 페어링 |
 | last seen {label} | 마지막 접속: {label} |
+| `{n}` question<br>`{n}` questions | 질문 `{n}`개 |
+| Question `{n}` | 질문 `{n}` |
+| Question `{n}` of `{n2}` | 질문 `{n}` / `{n2}` |
+| `{n}` of `{n2}` | `{n}` / `{n2}` |
+| `{n}`% used | `{n}`% 사용됨 |
+| Resets in `{n}` min | `{n}`분 후 초기화 |
+| Resets in `{n}` hr | `{n}`시간 후 초기화 |
+| Resets in `{n}` hr `{n2}` min | `{n}`시간 `{n2}`분 후 초기화 |
+| Resets `{name}` | 초기화: `{name}` |
+| Weekly · `{name}` | 주간 · `{name}` |
+| Five-hour limit · `{name}` | 5시간 한도 · `{name}` |
+| Daily limit · `{name}` | 일일 한도 · `{name}` |
 
 ## Sidebar hints with the row's name
 
@@ -271,6 +283,7 @@ Lines of the English column are spellings of the same sentence.
 | Open │ \[…\] │ and discard your unsaved changes? | 저장하지 않은 변경 사항을 버리고 │ \[…\] │ 파일을 여시겠습니까? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}`개 │ 수정 필요 | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 │ \[…\] │ 머신에 남아 있던 것이며, 서버 이전 대상은 │ \[…\] │ 입니다. │ \[…\] │ 머신의 서버는 영향을 받지 않습니다. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
+| `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 
 ## Window titles
 
@@ -310,6 +323,8 @@ screen is the thread's title, which is never translated.
 | Browse · Plugins | `/plugins !shelf` | 찾아보기 · 플러그인 | the plugin catalog; a ?shelf= collection puts its own name first |
 | Installed · Plugins | `/plugins !shelf` | 설치됨 · 플러그인 | the installed plugins (?view=installed); a ?shelf= collection puts its own name first |
 | Create a plugin · Plugins | `/plugins !shelf` | 플러그인 만들기 · 플러그인 | ?view=create; a ?shelf= collection puts its own name first |
+| {label} · Plugins | `/plugins` | {label} · 플러그인 | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
+| {label} · Plugins | `/plugins/:pluginId` | {label} · 플러그인 | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
 | `{name}` · Plugins | `/plugins/:pluginId` | `{name}` · 플러그인 | a plugin's page: its name, or its id when bb does not know it |
 | Browse · Skills | `/skills !shelf` | 찾아보기 · 스킬 | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | 찾아보기 · 스킬 | the skill catalog; a ?shelf= collection puts its own name first |

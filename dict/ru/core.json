@@ -1382,5 +1382,29 @@
   {
     "en": "last seen Yesterday",
     "ru": "была в сети вчера"
+  },
+  {
+    "en": "Five-hour limit",
+    "ru": "Пятичасовой лимит"
+  },
+  {
+    "en": "Daily limit",
+    "ru": "Дневной лимит"
+  },
+  {
+    "en": "Current session",
+    "ru": "Текущая сессия"
+  },
+  {
+    "en": "Daily usage",
+    "ru": "Расход за день"
+  },
+  {
+    "en": "Weekly usage",
+    "ru": "Расход за неделю"
+  },
+  {
+    "en": "Monthly usage",
+    "ru": "Расход за месяц"
   }
 ]

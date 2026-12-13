@@ -21,7 +21,8 @@
  *   translated like a label of its own (exact key, then templates) by the
  *   caller of `match` (translate.ts); a piece nothing translates stays as
  *   written (as bb wrote it, with a `SlotSource`), and so does the
- *   separator.
+ *   separator. A window title takes its `{label}` whole, unsplit
+ *   (`CompileOptions.splitLabels`, titles.ts).
  *   A template that starts with a `{label}` ("{label} · paired {label2}")
  *   matches only where the first piece is one of bb's own strings
  *   (`CompileOptions.labels`, the snapshot), not a person's name that
@@ -156,6 +157,15 @@ export interface CompileOptions {
    * `{label}` must be one of them. Without the set, any piece may be.
    */
   readonly labels?: ReadonlySet<string>;
+  /**
+   * Whether a `{label}` value is split at ` · ` into pieces that are
+   * translated one by one (the default, for labels in the page). `false`
+   * hands the whole value to `translateLabel` as one piece: a window
+   * title's `{label}` is one of bb's labels as a whole, or none
+   * (titles.ts), so "Memory · Files", a plugin's name, is never read as
+   * two labels.
+   */
+  readonly splitLabels?: boolean;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -270,8 +280,10 @@ function compileAlternative(
 export function compilePatterns(
   locale: string,
   entries: readonly PatternEntry[],
-  { maxNameLength = LABEL_CEILING, nameEdges = "any-space", labels }: CompileOptions = {},
+  { maxNameLength = LABEL_CEILING, nameEdges = "any-space", labels, splitLabels = true }: CompileOptions = {},
 ): PatternMatcher {
+  const separator = splitLabels ? LABEL_SEPARATOR : null;
+  const piecesOf = (value: string): string[] => (separator === null ? [value] : value.split(separator));
   const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
   const labelSlot = nameSource(LABEL_CEILING, NAME_EDGE[nameEdges]);
   const categories = pluralCategories(locale);
@@ -325,7 +337,7 @@ export function compilePatterns(
       const values = new Map<string, string>();
       pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
       if (pattern.leadingLabel !== null) {
-        const first = values.get(pattern.leadingLabel)!.split(LABEL_SEPARATOR)[0]!;
+        const first = piecesOf(values.get(pattern.leadingLabel)!)[0]!;
         if (labels !== undefined && !labels.has(first)) continue;
       }
       // What passes through comes from bb's text, where a value must still
@@ -355,7 +367,7 @@ export function compilePatterns(
         // A piece goes to `translateLabel` as bb wrote it, which normalizes
         // it for the lookup and reads a nested template's values from it.
         let from = 0;
-        const pieces = value.split(LABEL_SEPARATOR).map((piece) => {
+        const pieces = piecesOf(value).map((piece) => {
           const at = from;
           from += piece.length + LABEL_SEPARATOR.length;
           if (piece.length === 0) return piece;

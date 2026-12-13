@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted workflow: | ワークフローが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
+| Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -392,6 +396,7 @@
 | Monitored | 監視しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 監視中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 月間 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
+| Monthly usage | 月間使用量 |  | `core.json` |
 | More | その他 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-03.json` |
 | More actions | その他の操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 | More agents, more models, redesigned Settings | エージェントとモデルの追加、設定画面の刷新 | SettingsView (headline) | `src/bb-0.51-03.json` |
@@ -1001,10 +1006,5 @@
 | Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
-| Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
-| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-04.json` |
-| Port | ポート | plugin connect (placeholder) | `src/bb-0.52-03.json` |
-| Port must be an integer between 1 and 65535 | ポートは1～65535の整数にしてください | plugin connect (text) | `src/bb-0.52-03.json` |
-| Port to share | 共有するポート | plugin connect (aria-label) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

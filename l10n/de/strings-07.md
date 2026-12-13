@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Working locally | Lokal | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Working remotely | Remote | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Working tree | Arbeitsverzeichnis |  | `src/bb-0.50-15.json` |
+| Working with agents | Arbeiten mit Agents |  | `src/bb-0.50-15.json` |
+| Working... | Arbeitet… | thread-detail (text) | `src/bb-0.50-24.json` |
+| Works with | Funktioniert mit |  | `src/bb-0.50-15.json` |
 | Workspace | Arbeitsbereich |  | `src/bb-0.50-16.json` |
 | Workspace and navigation | Arbeitsbereich und Navigation |  | `src/bb-0.50-15.json` |
 | Workspace cleaning up | Arbeitsbereich wird aufgeräumt |  | `src/bb-0.50-15.json` |

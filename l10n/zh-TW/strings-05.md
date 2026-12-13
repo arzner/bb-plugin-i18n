@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Time | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| Timed out | 已逾時 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Timeline image preview | 時間軸圖片預覽 | thread-detail (title) | `src/bb-0.51-07.json` |
+| Tint browser tabs to tell instances apart. | 為瀏覽器分頁著色以區分執行個體。 | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
+| Title | 標題 | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 | Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | 以 Claude 對命令的簡短描述（而非命令本身）作為 Bash 命令那一列的標題。核准提示仍會顯示命令。從每個對話的下一則訊息開始生效；現有的列保留其標題。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Titles use the start of the prompt. | 標題使用提示詞的開頭。 | SettingsView (offDescription) | `src/bb-0.51-07.json` |
 | To | 收件者 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
@@ -287,6 +292,7 @@
 | Web notifications | 網頁通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Weekly | 每週 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
 | Weekly limit | 每週限額 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | 每週用量 |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 側邊欄中「新對話」、外掛、技能和外掛頁面由誰繪製。 | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | What Enter does in the prompt box while the thread runs. | 對話執行時在輸入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | What is thread storage? | 什麼是對話儲存？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |

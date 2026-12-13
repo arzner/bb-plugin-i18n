@@ -448,3 +448,43 @@ The entries under "Messages" are bb's own labels.
 | Attachments (under Messages, bb's own) | Вкладення |
 | Redirected context (under Messages, bb's own) | Перенаправлений контекст |
 | Unattributed (under Messages, bb's own) | Без категорії |
+
+## Provider usage (#178)
+
+Settings → Usage lists the usage windows of each provider account. The
+names of the windows are bb's words: the built-in `provider-usage` plugin
+names a window by its kind, so they are translated, as are the share used
+and the reset time. They are runtime strings, not in the snapshot of bb's
+strings, and live in `core.json` and `patterns.json`.
+
+Names stay as bb writes them: a model's name after the window's
+name ("Weekly · Opus", "Five-hour limit · Gemini") and a plan's name in
+the account's badge (Max, Pro, Plus, Prolite, Team, …), also where a key
+of the dictionary reads the same. The
+date of a reset is the browser's (`toLocaleString`), as everywhere else in
+bb.
+
+| English | Ukrainian |
+|---|---|
+| Five-hour limit | П’ятигодинний ліміт |
+| Daily limit | Денний ліміт |
+| Weekly limit | Тижневий ліміт |
+| Weekly · &lt;model&gt; (a window of one model family) | Щотижня · Opus |
+| Five-hour limit · &lt;model&gt;, Daily limit · &lt;model&gt; (bb names any window with a model so) | П’ятигодинний ліміт · Gemini, Денний ліміт · Gemini |
+| Current session (a provider's label of a window of another kind) | Поточний сеанс |
+| Daily usage, Weekly usage, Monthly usage (an ACP agent's windows by period, bb's `provider-acp`) | Використання за день, Використання за тиждень, Використання за місяць |
+| {n}% used | 10% використано |
+| Resets in {n} min, in {n} hr, in {n} hr {n2} min | Скидання через 5 хв, через 2 год, через 2 год 33 хв |
+| Resets &lt;date&gt; | Скидання: пт, 22:00 |
+| Resetting now | Скидається зараз |
+
+## Question card with several questions (#180)
+
+| English | Ukrainian |
+|---|---|
+| {n} questions (the card's label; the timeline's "Waiting for answers to …") | 2 запитання, 5 запитань, 21 запитання |
+| Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Запитання 2 |
+| {n} of {n} (the counter beside the tabs, a row entry) | 1 з 3 |
+| {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 з 3, Запитання 2 з 3 |
+
+The lead "Delivering answers to" reads «Передавання відповідей на», like «Очікування відповідей на»: the count after it is in the accusative («на 2 запитання»).

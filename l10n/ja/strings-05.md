@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer | 割り込み送信 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-05.json` |
+| Steer current run (Enter) | 実行中のターンに割り込み（Enter） |  | `core.json` |
+| Steer failed | 割り込みに失敗しました | thread-detail (text) | `src/bb-0.51-05.json` |
+| Steer pending | 割り込み待ち | thread-detail (text) | `src/bb-0.51-05.json` |
+| Steer when ready | 準備ができたら割り込み | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Steer when ready (Enter) | 準備ができたら割り込み（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | この時間アイドル状態が続いたエージェントを停止してメモリを解放します。スレッドの履歴は保持され、次のメッセージで再開します。5分ごとに確認します。 | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -717,6 +722,7 @@
 | Web notifications | Web 通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Weekly | 週間 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-10.json` |
 | Weekly limit | 週間上限 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Weekly usage | 週間使用量 |  | `core.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | サイドバーの新規スレッド、プラグイン、スキル、プラグインページを描画するもの。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | What Enter does in the prompt box while the thread runs. | スレッドの実行中に入力欄で Enter を押したときの動作。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | What is thread storage? | スレッドのストレージとは？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |

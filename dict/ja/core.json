@@ -158,5 +158,29 @@
   {
     "en": "Home",
     "ja": "ホーム"
+  },
+  {
+    "en": "Five-hour limit",
+    "ja": "5時間上限"
+  },
+  {
+    "en": "Daily limit",
+    "ja": "1日上限"
+  },
+  {
+    "en": "Current session",
+    "ja": "現在のセッション"
+  },
+  {
+    "en": "Daily usage",
+    "ja": "1日の使用量"
+  },
+  {
+    "en": "Weekly usage",
+    "ja": "週間使用量"
+  },
+  {
+    "en": "Monthly usage",
+    "ja": "月間使用量"
   }
 ]

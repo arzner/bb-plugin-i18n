@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize list | 목록 사용자 지정 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | 탐색 사용자 지정 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle model forward | 다음 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -13,6 +14,8 @@
 | Cycle provider forward | 다음 공급자로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort backward | 추론 수준 낮추기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Cycle reasoning effort forward | 추론 수준 높이기 | app-command-metadata (text) | `src/bb-0.51-02.json` |
+| Daily limit | 일일 한도 |  | `core.json` |
+| Daily usage | 일일 사용량 |  | `core.json` |
 | Danger zone | 위험 영역 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-02.json` |
 | Dark | 다크 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-02.json` |
 | Dark, high-contrast purple and pink | 어둡고 대비가 강한 보라색과 분홍색 | index (description) | `src/bb-0.51-02.json` |
@@ -530,6 +533,7 @@
 | Finishing… | 완료하는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | first cut · 00:42 | 첫 편집본 · 00:42 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Fit image to screen | 이미지를 화면에 맞추기 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Five-hour limit | 5시간 한도 |  | `core.json` |
 | Fix | 수정 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Fix before moving | 이전 전에 수정 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Fix the plugin, then reload. | 플러그인을 수정한 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Loading projects… | 프로젝트 불러오는 중… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | 프롬프트를 불러오는 시간이 초과되었습니다. 다시 시도하세요. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Loading providers… | 공급자 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading queued messages | 대기 중인 메시지 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Loading reasoning levels | 추론 수준 불러오는 중 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
-| Loading registry skill | 레지스트리 스킬 불러오는 중 | plugin skills (message) | `src/bb-0.51-04.json` |
-| Loading servers | 서버 불러오는 중 | plugin server-switcher (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

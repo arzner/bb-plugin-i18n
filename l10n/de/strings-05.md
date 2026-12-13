@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran progressive\_skill\_used | progressive\_skill\_used ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran script | Skript ausgeführt | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
+| Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
+| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran tool | Tool ausgeführt | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.50-18.json` |
 | Ran tool manage\_task | Tool manage\_task ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran tool read\_file | Tool read\_file ausgeführt |  | `src/bb-0.50-12.json` |
@@ -1001,10 +1006,5 @@
 | Squash merging pull request | Pull Request wird per Squash gemergt | plugin github-pr-status (squash) | `src/bb-0.50-31.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten. | plugin git (text) | `src/bb-0.50-30.json` |
 | Stacked diff view | Gestapelte Diff-Ansicht |  | `src/bb-0.50-13.json` |
-| Stale worktrees | Veraltete Worktrees | plugin automations (label) | `src/bb-0.50-28.json` |
-| Star | Mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
-| Star current draft | Aktuellen Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
-| Star draft | Entwurf mit Stern markieren | plugin prompt-library (text) | `src/bb-0.50-32.json` |
-| Star on GitHub | Stern auf GitHub vergeben | plugin github-star (text) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

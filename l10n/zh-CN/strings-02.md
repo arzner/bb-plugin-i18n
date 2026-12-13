@@ -351,6 +351,7 @@
 | Current (main) | 当前（main） |  | `src/bb-0.51-02.json` |
 | Current checkout | 当前工作副本 |  | `src/bb-0.51-02.json` |
 | Current server | 当前服务器 | plugin server-switcher (aria-label) | `src/bb-0.51-10.json` |
+| Current session | 当前会话 |  | `core.json` |
 | Current: | 当前： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Current: master | 当前：master |  | `src/bb-0.51-02.json` |
 | Custom | 自定义 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-12.json` |
@@ -378,6 +379,8 @@
 | Cycle provider forward | 下一个提供商 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Cycle reasoning effort backward | 降低推理强度 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Cycle reasoning effort forward | 提高推理强度 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Daily limit | 每日限额 |  | `core.json` |
+| Daily usage | 每日用量 |  | `core.json` |
 | Danger zone | 危险区域 | MachineSettingsView, ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 | Dark | 深色 | SettingsView, plugin theme-preview (dark, label, text) | `src/bb-0.51-12.json` |
 | Dark, high-contrast purple and pink | 深色高对比度的紫色与粉色 | index (description) | `src/bb-0.51-06.json` |
@@ -1003,8 +1006,5 @@
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
-| File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
-| File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

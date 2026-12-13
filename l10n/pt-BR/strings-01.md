@@ -991,6 +991,7 @@
 | Current (detached) | Atual (desanexado) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current (empty repo) | Atual (repositório vazio) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | Servidor atual | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
+| Current session | Sessão atual |  | `core.json` |
 | Current: | Atual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
@@ -1005,6 +1006,5 @@
 | Customize actions | Personalizar ações | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Personalize quase tudo no bb com plugins. Ative alguns e mude quando quiser. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | Personalizar rodapé | index (text) | `src/bb-0.51-02.json` |
-| Customize list | Personalizar lista | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

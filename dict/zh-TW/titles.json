@@ -165,6 +165,18 @@
     "note": "?view=create; a ?shelf= collection puts its own name first"
   },
   {
+    "en": "{label} · Plugins",
+    "zh-TW": "{label} · 外掛",
+    "path": "/plugins",
+    "note": "a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English"
+  },
+  {
+    "en": "{label} · Plugins",
+    "zh-TW": "{label} · 外掛",
+    "path": "/plugins/:pluginId",
+    "note": "a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins"
+  },
+  {
     "en": "{name} · Plugins",
     "zh-TW": "{name} · 外掛",
     "path": "/plugins/:pluginId",

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove worktree | Remover worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
+| Remove worktrees | Remover worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Removed | Removido | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removing | Removendo | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
+| Removing bb's Tailscale Serve mapping… | Removendo o mapeamento do Tailscale Serve do bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | Falha ao remover o marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
 | Removing… | Removendo… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | Renomear | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Threads · Archived | Conversas · Arquivadas | index (text) | `src/bb-0.51-07.json` |
 | Throughput | Vazão | ToolsView (text) | `src/bb-0.51-07.json` |
 | Tier | Nível | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Time | Hora | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| Timed out | Tempo esgotado | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Timeline image preview | Prévia de imagem do histórico | thread-detail (title) | `src/bb-0.51-07.json` |
-| Tint browser tabs to tell instances apart. | Colorir as abas do navegador para distinguir as instâncias. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-07.json` |
-| Title | Título | plugin github (text, placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

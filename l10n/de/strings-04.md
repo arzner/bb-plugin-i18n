@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Moved file | Datei verschoben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
+| Moving attachments to the selected project... | Anhänge werden in das gewählte Projekt verschoben… | root-compose (text) | `src/bb-0.50-16.json` |
+| Moving file | Verschiebt Datei | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
+| Moving stops every running turn and pauses scheduled automations. | Der Umzug stoppt alle laufenden Runden und pausiert geplante Automatisierungen. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Moving… | Wird verschoben… | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Much smaller live updates: | Viel kleinere Live-Updates: |  | `src/bb-0.50-10.json` |
 | Multi-machine picker — experimental. | Auswahl aus mehreren Rechnern – experimentell. |  | `src/bb-0.50-10.json` |
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
@@ -1001,10 +1006,5 @@
 | Ran command | Befehl ausgeführt | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Ran headroom\_status | headroom\_status ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran JavaScript | JavaScript ausgeführt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Ran progressive\_skill\_used | progressive\_skill\_used ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran script | Skript ausgeführt | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
-| Ran security\_scan | security\_scan ausgeführt |  | `src/bb-0.50-12.json` |
-| Ran skill | Skill ausgeführt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Ran subagent: | Subagent ausgeführt: | thread-detail (text) | `src/bb-0.50-23.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
