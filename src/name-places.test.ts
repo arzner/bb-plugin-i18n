@@ -104,6 +104,9 @@ const groupSheet = (name: string, id = "proj_1") =>
 const PROJECT_GROUP_NAME_FOR_TEST =
   '[data-sidebar-project-id] > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]';
 
+/** A sidebar group's touch sheet (translator.ts's `GROUP_SHEET`). */
+const GROUP_SHEET_FOR_TEST = '[data-persistent-drawer-content][role="dialog"][aria-labelledby]';
+
 /** Names a person may give: one reads like a key in every language, one like a section, one with odd spaces. */
 const NAMES = ["studio-mac", "Settings", "QA section", "Threads", "East  coast", "$& and $1"];
 
@@ -591,6 +594,26 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
     instance.flush();
     expect(reads).toBe(1);
     expectPlaced("proj_7-menu", "project", "project 7 actions", "project 7");
+  });
+
+  it.each(NAMES)("keeps the name %j whole in a touch sheet's title that names no project", (name) => {
+    start(groupSheet(name).replace(/<a href="\/settings\/projects\/proj_1" role="menuitem">.*?<\/a>/, ""));
+    // bb's own groups are exact keys; any other title stays as bb wrote it.
+    expect(document.getElementById("_r_1v_")!.textContent).toBe(exact(`${name} actions`) ?? `${name} actions`);
+  });
+
+  it("looks for no open touch sheet when bb removes a thread's row from a project group", async () => {
+    const group = groupWithTooltip("Acme")
+      .replace(/<div data-radix-popper-content-wrapper.*$/, "")
+      .replace(/<\/div>$/, `<a id="thread-row" href="/t"><span class="bb-thread-title" title="Fix">Fix</span></a></div>`);
+    const instance = start(group);
+    const spy = vi.spyOn(Document.prototype, "querySelectorAll");
+    document.getElementById("thread-row")!.remove();
+    await Promise.resolve();
+    const searches = spy.mock.calls.filter(([selector]) => selector === GROUP_SHEET_FOR_TEST).length;
+    spy.mockRestore();
+    instance.flush();
+    expect(searches).toBe(0);
   });
 
   it.each(NAMES)("translates the touch sheet of the project group %j like the group's menu", (name) => {

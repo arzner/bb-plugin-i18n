@@ -625,7 +625,7 @@ export class Translator {
         for (const added of record.addedNodes) {
           this.queue.add(added);
           this.queueThreadLink(added);
-          places?.touched(added);
+          places?.touched(added, true);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -1196,13 +1196,14 @@ export class Translator {
     const whole = english.join("");
     if (!this.nameHints.fits(whole)) return null;
     const name = this.groupSheetName(sheet);
-    // Without a project's name (bb's groups: "Pinned actions", Personal's,
-    // a machine's), the title is translated as one text, as its menu's
-    // `aria-label` is.
+    // Without a project's name the title is one of bb's own ("Pinned
+    // actions", "Personal actions") only as an exact key; no template
+    // splits it, the words around a name being a name's (a machine called
+    // "QA section").
     const translation =
       name !== null
         ? this.nameHints.translate("group", whole, name)
-        : resolveValue(this.dictionary, whole, this.templates, this.contextAt(node, title)).output;
+        : resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
     return { texts, english, translation };
   }
 
@@ -2552,6 +2553,7 @@ class NamedPlaces {
   readonly sheets = new Set<Element>();
   groups = false;
   private readonly seen = new Set<Element>();
+  private readonly seenAdded = new Set<Element>();
   private readonly path: string;
   private readonly document: Document;
 
@@ -2561,15 +2563,17 @@ class NamedPlaces {
   }
 
   /**
-   * bb added or changed `node`: its places (each element once a batch); for
-   * an element bb added, also what it brings (a sidebar group, a plugin's
-   * heading, a button that names an open tooltip).
+   * bb added (`added`) or changed `node`, or removed something from it: its
+   * places (each element once a batch); for a node bb added, also what it
+   * brings (a sidebar group, a plugin's heading, a button that names an
+   * open tooltip).
    */
-  touched(node: Node): void {
-    const added = node.nodeType === Node.ELEMENT_NODE;
-    const element = added ? (node as Element) : node.parentElement;
-    if (element === null || this.seen.has(element)) return;
-    this.seen.add(element);
+  touched(node: Node, added = false): void {
+    const deep = added && node.nodeType === Node.ELEMENT_NODE;
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const seen = deep ? this.seenAdded : this.seen;
+    if (element === null || seen.has(element)) return;
+    seen.add(element);
     const header = element.closest(PAGE_HEADER);
     if (header !== null) {
       this.hints.set(header, `${PAGE_HEADER_ACTIONS} [aria-label]`);
@@ -2585,10 +2589,10 @@ class NamedPlaces {
       this.sheets.add(sheet);
       return;
     }
-    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || (added && element.querySelector(PROJECT_GROUP_NAME) !== null))) {
+    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || (deep && element.querySelector(PROJECT_GROUP_NAME) !== null))) {
       this.groups = true;
     }
-    if (added) {
+    if (deep) {
       if (element.matches("[aria-describedby]")) this.linked(element, null);
       for (const trigger of element.querySelectorAll("[aria-describedby]")) this.linked(trigger, null);
     }
@@ -2600,7 +2604,7 @@ class NamedPlaces {
       const heading =
         element.closest("h1") ??
         element.closest("h1 + *")?.previousElementSibling ??
-        (added ? element.querySelector("h1") : null);
+        (deep ? element.querySelector("h1") : null);
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
     }
@@ -2616,10 +2620,13 @@ class NamedPlaces {
     if (node.nodeType !== Node.ELEMENT_NODE || parent.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const from = parent as Element;
-    // The whole group, or a part of its header from a group still there.
+    // The whole group, its header, or the name out of its header (not a
+    // thread's row: its title is a `span[title]` too).
     if (
       !this.groups &&
-      (hasOrIs(element, PROJECT_GROUP_NAME) || (from.closest(PROJECT_GROUP) !== null && hasOrIs(element, GROUP_HEADER_PARTS)))
+      (hasOrIs(element, PROJECT_GROUP_NAME) ||
+        (from.closest(PROJECT_GROUP) !== null && hasOrIs(element, GROUP_HEADER_PARTS)) ||
+        (from.closest(GROUP_LABEL) !== null && hasOrIs(element, "span[title]")))
     ) {
       this.groups = true;
     }
@@ -2640,8 +2647,9 @@ class NamedPlaces {
   }
 }
 
-/** The parts of a sidebar group's header that hold its name (`PROJECT_GROUP_NAME`). */
-const GROUP_HEADER_PARTS = '[data-sidebar-sticky-group], [data-sidebar="group-label"], span[title]';
+/** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */
+const GROUP_LABEL = '[data-sidebar="group-label"]';
+const GROUP_HEADER_PARTS = `[data-sidebar-sticky-group], ${GROUP_LABEL}`;
 
 /** Whether `element` matches `selector` or holds an element that does. */
 function hasOrIs(element: Element, selector: string): boolean {
