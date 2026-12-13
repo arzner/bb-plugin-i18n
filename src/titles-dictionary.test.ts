@@ -282,4 +282,71 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
       }
     });
   });
+
+  describe("of a plugin's settings (#192)", () => {
+    const named = entries.find(({ en, path }) => en === "{name} · Settings" && path === "/settings/plugins/:pluginId");
+    /** The page's title with the plugin's name kept: the "{name} · Settings" entry, or bb's English without one. */
+    const pageTitle = (name: string) => named?.text.replace("{name}", () => name) ?? `${name} · Settings`;
+    /** What follows the name: "Settings" as the entries have it. */
+    const settings = pageTitle("x").slice("x".length);
+
+    it("have an entry for a built-in plugin's name next to the one that keeps a name", () => {
+      const label = entries.find(({ en, path }) => en === "{label} · Settings" && path === "/settings/plugins/:pluginId");
+      expect(label, "{label} · Settings").toBeDefined();
+      expect(named, "{name} · Settings").toBeDefined();
+      expect(label!.text.replace("{label}", "x")).toBe(pageTitle("x"));
+    });
+
+    it("translate a built-in plugin's name on its settings as the glossary has it", () => {
+      // bb 0.52's SettingsPageTitlePublisher: `${pluginName} · Settings` on
+      // /settings/plugins/<id> (bb's /settings/usage redirects there first).
+      for (const [name, pathname, search] of [
+        ["Provider usage", "/settings/plugins/bb--provider-usage", ""],
+        ["Provider usage", "/settings/plugins/bb--provider-usage", "?view=installed"],
+        ["Memory", "/settings/plugins/memory", ""],
+        ["Memory", "/SETTINGS/Plugins/memory", ""],
+      ] as const) {
+        expect(dictionary[name], name).toBeDefined();
+        expect(rules!.translate(`${name} · Settings`, { pathname, search }), `${pathname}${search}`).toBe(`${dictionary[name]}${settings}`);
+      }
+    });
+
+    it("keep a third-party plugin's name on its settings, and translate the built-in one of the same name", () => {
+      const discovered: PluginNameEntry[] = [
+        { name: "Memory", ids: ["memory-notes", "community/memory-notes"], descriptions: ["Keeps notes about every thread you open."] },
+      ];
+      const names = titlesFor(locale, undefined, compilePluginNames(discovered))!;
+      for (const pathname of [
+        "/settings/plugins/memory-notes",
+        "/settings/plugins/community%2Fmemory-notes",
+        "/Settings/PLUGINS/memory-notes",
+        "/settings/%70lugins/memory-notes",
+      ]) {
+        expect(names.translate("Memory · Settings", { pathname }) ?? "Memory · Settings", pathname).toBe(pageTitle("Memory"));
+      }
+      expect(names.translate("Memory · Settings", { pathname: "/settings/plugins/memory" })).toBe(`${dictionary.Memory}${settings}`);
+    });
+
+    it("keep a name that is no label on a plugin's settings as bb wrote it", () => {
+      for (const name of ["Interface Language", "memory", "Memory · Files", "provider usage"]) {
+        const where = { pathname: "/settings/plugins/x" };
+        expect(rules!.translate(`${name} · Settings`, where) ?? `${name} · Settings`, name).toBe(pageTitle(name));
+      }
+    });
+
+    it("leave a project's and a machine's name alone, a label too", () => {
+      for (const pathname of ["/settings/projects/prj_1", "/settings/machines/host-1"]) {
+        expect(rules!.translate("Memory · Settings", { pathname }) ?? "Memory · Settings", pathname).toBe(pageTitle("Memory"));
+      }
+    });
+
+    it("let the user's entry for a plugin's name win, over a third-party name too", () => {
+      const overrides = { Memory: "Mine" };
+      const discovered: PluginNameEntry[] = [{ name: "Memory", ids: ["memory-notes"], descriptions: [] }];
+      const names = titlesFor(locale, overrides, compilePluginNames(discovered, overrides))!;
+      for (const pathname of ["/settings/plugins/memory-notes", "/settings/plugins/memory"]) {
+        expect(names.translate("Memory · Settings", { pathname }), pathname).toBe(`Mine${settings}`);
+      }
+    });
+  });
 });

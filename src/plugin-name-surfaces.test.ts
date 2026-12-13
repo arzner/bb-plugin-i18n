@@ -260,9 +260,18 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
     }
   });
 
-  it("stays English in the window title of its pages", () => {
-    const shown = titlesFor(locale)?.translate(`${name} · Settings`, { pathname: `/settings/plugins/${plugin.id}` });
-    expect((shown ?? name).startsWith(name), shown ?? "").toBe(true);
+  it("stays English in the window title of its pages, as the page knows it (#192)", () => {
+    // The runtime gives the titles the discovered names (runtime.ts); without
+    // them the name is a label like the built-in plugin's.
+    const known = titlesFor(locale, undefined, compilePluginNames(discovered));
+    for (const [title, pathname] of [
+      [`${name} · Settings`, `/settings/plugins/${plugin.id}`],
+      [`${name} · Plugins`, `/plugins/${plugin.id}`],
+    ] as const) {
+      const shown = known?.translate(title, { pathname });
+      expect((shown ?? name).startsWith(name), shown ?? "").toBe(true);
+      expect(titlesFor(locale)?.translate(title, { pathname })?.startsWith(translated!), pathname).toBe(true);
+    }
   });
 
   it("stays English under every caption of bb's notices, in the toast and the notification center", () => {

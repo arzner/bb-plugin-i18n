@@ -402,6 +402,29 @@ bb.
 | Resets &lt;date&gt; | Zurücksetzung: Fr., 22:00 |
 | Resetting now | Wird jetzt zurückgesetzt |
 
+## The sidebar's usage panel (#193)
+
+The usage panel in the sidebar shows bb's short names of the windows and
+the time left until a reset. They are entries with `"place":
+"usage-window"` in `patterns.json` and hold only in the panel: elsewhere
+"5h" is five hours ago and "2m" two million tokens. The units are the abbreviations „Std.“, „Min.“ and „Tg.“ (Duden). A model's
+name stays as bb writes it, and so does the plan's badge beside the
+account's name (Max, Team, …), also where a key reads the same. A window's
+hover hints are translated only when every part is bb's (the two hints
+of a button are read together); their parts are the long names and resets
+of the section above, the frame is the language's.
+
+| English | German |
+|---|---|
+| 5h, 1d, 7d (a window's short name; the time left too) | 5 Std., 1 Tg., 7 Tg. |
+| 7d · &lt;model&gt;, 5h · &lt;model&gt; | 7 Tg. · Opus, 5 Std. · Gemini |
+| 7d usage (an ACP agent's weekly window, from "Weekly usage") | 7-Tage-Nutzung |
+| 33m, 2h 33m, 3d 4h (the time left) | 33 Min., 2 Std. 33 Min., 3 Tg. 4 Std. |
+| now (the time left of a window resetting now) | jetzt |
+| {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2-Tage-Limit, 3-Stunden-Limit |
+| &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
+| &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
+
 ## Question card with several questions (#180)
 
 | English | German |

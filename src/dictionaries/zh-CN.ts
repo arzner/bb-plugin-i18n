@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% 剩余",
@@ -6163,6 +6164,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "每周 · {name}" },
   { en: "Five-hour limit · {name}", text: "5 小时限额 · {name}" },
   { en: "Daily limit · {name}", text: "每日限额 · {name}" },
+  { en: "{n} day limit", text: "{n} 天限额" },
+  { en: "{n} hour limit", text: "{n} 小时限额" },
   { en: "{n} processor|{n} processors", text: "{n} 个处理器" },
   { en: "Auto ({n})", text: "自动（{n}）" },
   { en: "{n} ready", text: "{n} 个就绪" },
@@ -6188,6 +6191,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "项目“{name}”在机器“{name2}”上的预热工作树：文件夹“{name3}”的工作树", place: "warm-worktrees" },
 ];
 
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n} 小时" },
+  { en: "{n}d", text: "{n} 天" },
+  { en: "{n}m", text: "{n} 分钟" },
+  { en: "{n}h {n2}m", text: "{n} 小时 {n2} 分钟" },
+  { en: "{n}d {n2}h", text: "{n} 天 {n2} 小时" },
+  { en: "now", text: "现在" },
+  { en: "{n}h · {name}", text: "{n} 小时 · {name}" },
+  { en: "{n}d · {name}", text: "{n} 天 · {name}" },
+  { en: "{n}d usage", text: "{n} 天用量" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
+];
+
 export const context: readonly ContextEntry[] = [];
 
 export const titles: readonly TitleEntry[] = [
@@ -6211,6 +6228,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "实验功能 · 设置", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "帮助与社区 · 设置", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "已归档的对话 · 设置", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · 设置", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · 设置", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · 设置", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · 设置", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

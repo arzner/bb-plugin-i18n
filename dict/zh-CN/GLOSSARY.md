@@ -456,6 +456,29 @@ bb.
 | Resets &lt;date&gt; | 重置时间：周五 22:00 |
 | Resetting now | 正在重置 |
 
+## The sidebar's usage panel (#193)
+
+The usage panel in the sidebar shows bb's short names of the windows and
+the time left until a reset. They are entries with `"place":
+"usage-window"` in `patterns.json` and hold only in the panel: elsewhere
+"5h" is five hours ago and "2m" two million tokens. The units are written out (小时, 分钟, 天), with a space after the number as elsewhere in this dictionary. A model's
+name stays as bb writes it, and so does the plan's badge beside the
+account's name (Max, Team, …), also where a key reads the same. A window's
+hover hints are translated only when every part is bb's (the two hints
+of a button are read together); their parts are the long names and resets
+of the section above, the frame is the language's.
+
+| English | Chinese |
+|---|---|
+| 5h, 1d, 7d (a window's short name; the time left too) | 5 小时, 1 天, 7 天 |
+| 7d · &lt;model&gt;, 5h · &lt;model&gt; | 7 天 · Opus, 5 小时 · Gemini |
+| 7d usage (an ACP agent's weekly window, from "Weekly usage") | 7 天用量 |
+| 33m, 2h 33m, 3d 4h (the time left) | 33 分钟, 2 小时 33 分钟, 3 天 4 小时 |
+| now (the time left of a window resetting now) | 现在 |
+| {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2 天限额, 3 小时限额 |
+| &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
+| &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 每周限额：42% 已用。2 小时后重置 (full-width colon and 。) |
+
 ## Question card with several questions (#180)
 
 | English | Simplified Chinese |

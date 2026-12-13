@@ -2,7 +2,7 @@
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
  * compiled templates, the name hints, the context entries, the row
- * entries and the window title entries. Shared by the frontend (runtime.ts) and the server's
+ * entries, the window title entries and the usage panel's entries. Shared by the frontend (runtime.ts) and the server's
  * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
@@ -16,6 +16,7 @@ import {
   ROWS,
   NAME_HINTS,
   TITLES,
+  USAGE_WINDOW,
   type DictionaryLocale,
 } from "./dictionaries/index.js";
 import { messagesFor, SECTION_TITLE, sectionTitle } from "./messages.js";
@@ -25,7 +26,20 @@ import { pluginIdOfPath, type PluginNameRules } from "./plugin-names.js";
 import { compileRows, type RowRules } from "./rows.js";
 import { buildSettingsSearchIndex, type SettingsSearchIndex } from "./settings-search.js";
 import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleLabels, type TitleRules } from "./titles.js";
-import { normalizeKey } from "./translate.js";
+import { normalizeKey, resolveValue } from "./translate.js";
+import {
+  compileUsagePanel,
+  USAGE_LEFT_TEXTS,
+  USAGE_NAME_TEXTS,
+  USAGE_RESET_NAMES,
+  USAGE_RESET_TEMPLATES,
+  USAGE_TEXT_PATTERN_OPTIONS,
+  USAGE_USED_TEMPLATE,
+  USAGE_WINDOW_NAMES,
+  USAGE_WINDOW_TEMPLATES,
+  type UsagePanelRules,
+  type UsageText,
+} from "./usage-panel.js";
 import { withOverrides } from "./user-dictionary.js";
 
 /** Whether `code` has a dictionary (the language registry: dict/<code>/). */
@@ -111,6 +125,86 @@ export function nameHintsFor(locale: DictionaryLocale): NameHintRules | null {
     compiledNameHints.set(locale, compileNameHints(NAME_HINTS[locale]));
   }
   return compiledNameHints.get(locale) ?? null;
+}
+
+/** Only `keys` of `dictionary`: the entries a part of a usage window's hint may take. */
+function pick(dictionary: Readonly<Record<string, string>>, keys: readonly string[]): Record<string, string> {
+  const picked: Record<string, string> = {};
+  for (const key of keys) {
+    if (Object.prototype.hasOwnProperty.call(dictionary, key)) picked[key] = dictionary[key]!;
+  }
+  return picked;
+}
+
+/** The templates of `locale` whose English is one of `english`. */
+function templatesOf(locale: DictionaryLocale, english: readonly string[]): PatternMatcher {
+  return compilePatterns(
+    locale,
+    PATTERNS[locale].filter((entry) => english.includes(entry.en)),
+  );
+}
+
+/**
+ * A part of a usage window's hint as `resolution` gives it: the
+ * translation, the English where an entry keeps it English on purpose, or
+ * `null` without an entry.
+ */
+const usagePart = (english: string, resolution: { readonly output: string | null; readonly via?: unknown }): string | null =>
+  resolution.output ?? (resolution.via === undefined ? null : english);
+
+/**
+ * A language's entries for a usage window of the sidebar's usage panel
+ * (the entries of dict/<lang>/patterns.json with `"place":
+ * "usage-window"`, usage-panel.ts), compiled: its texts by the place's own
+ * entries for their span only, the parts of its hints each by the
+ * dictionary's entry for that part and nothing else (a window's name by
+ * bb's names and window templates, how much is used by "{n}% used", a
+ * reset by bb's resets), the user's entries for `locale` (if any) on top,
+ * as on Settings → Usage. A text or a whole hint the user's entries have
+ * is theirs, a label like any other. `null` when the language has none:
+ * the panel's hints stay English.
+ */
+export function usagePanelFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): UsagePanelRules | null {
+  const entries = USAGE_WINDOW[locale];
+  if (entries.length === 0) return null;
+  const dictionary = dictionaryFor(locale, overrides);
+  const textsOf = (forms: readonly string[]) => {
+    const exact: Record<string, string> = {};
+    const templates = entries.filter((entry) => {
+      if (!forms.includes(entry.en)) return false;
+      if (/\{(?:n|name)\d*\}/.test(entry.en)) return true;
+      exact[entry.en] = entry.text;
+      return false;
+    });
+    const matcher = compilePatterns(locale, templates, USAGE_TEXT_PATTERN_OPTIONS);
+    return (english: string) => resolveValue(exact, english, matcher).output;
+  };
+  const texts: Record<UsageText, (english: string) => string | null> = {
+    name: textsOf(USAGE_NAME_TEXTS),
+    left: textsOf(USAGE_LEFT_TEXTS),
+  };
+  const user = overrides ?? {};
+  // A part the user dictionary has is theirs, before any entry of ours
+  // for it, a template's too: as on Settings → Usage, where the part is a
+  // label of its own.
+  const userPart = (english: string): string | undefined =>
+    Object.prototype.hasOwnProperty.call(user, normalizeKey(english)) ? usagePart(english, resolveValue(user, english)) ?? english : undefined;
+  const windowNames = pick(dictionary, USAGE_WINDOW_NAMES);
+  const windowTemplates = templatesOf(locale, USAGE_WINDOW_TEMPLATES);
+  const used = templatesOf(locale, [USAGE_USED_TEMPLATE]);
+  const resetNames = pick(dictionary, USAGE_RESET_NAMES);
+  const resetTemplates = templatesOf(locale, USAGE_RESET_TEMPLATES);
+  const none: Readonly<Record<string, string>> = {};
+  return compileUsagePanel(entries, {
+    text: (slot, english) => texts[slot](english),
+    window: (name) => userPart(name) ?? usagePart(name, resolveValue(windowNames, name, windowTemplates)),
+    used: (usage) => userPart(usage) ?? usagePart(usage, resolveValue(none, usage, used)),
+    reset: (reset) => userPart(reset) ?? usagePart(reset, resolveValue(resetNames, reset, resetTemplates)),
+    userEntry: (english) => Object.prototype.hasOwnProperty.call(user, normalizeKey(english)),
+  });
 }
 
 /**

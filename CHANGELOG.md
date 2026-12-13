@@ -3,6 +3,40 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.23 (bb 0.52.0)
+
+- The window title of a built-in plugin's settings translates the
+  plugin's name as the glossary has it, "Provider usage · Settings" in all
+  nine languages (#192): a `{label} · Settings` entry on
+  `/settings/plugins/:pluginId`. A third-party plugin's name on its own
+  settings, or a name that is no label, stays as bb wrote it. bb's
+  `/settings/usage` is no screen of its own: bb's router replaces it with
+  `/settings/plugins/bb--provider-usage` before the title names the
+  plugin.
+- The sidebar's usage panel is translated in all nine languages (#193):
+  bb's short window names ("5h", "1d", "7d", "7d · Opus" with the model's
+  name kept), the time left ("33m", "2h 33m", "3d 4h", "now") and a
+  window's hover hints. The short forms are entries of a new place,
+  `"place": "usage-window"` in `patterns.json`, that hold only in the
+  span of a window's button that shows them: "5h" and "2m" mean other
+  things elsewhere in bb, and a provider's own window "2m" or "1d usage"
+  is a name: a short name is translated only where it is bb's short form
+  of the window's name the button's hints hold. A window's two hints
+  ("Weekly · Opus · Resets Fri 10:00 PM" and "Weekly · Opus: 42% used.
+  Resets Fri 10:00 PM") are read together, which splits
+  them one way whatever a model's name holds, and translated only when
+  every part is bb's, each part by the dictionary's entries for it and put
+  together by the language's frame; a provider's own window name or an
+  unknown reset keeps the whole hint English. Your own entries win over
+  the panel's, for a whole hint and for each part of it.
+  The plan's badge beside the account ("Max", "Team") stays as written
+  (`USAGE_PANEL_PLAN_SELECTOR`).
+- The Account Pooler's windows by length are translated everywhere: "2
+  day limit", "1.5 hour limit", and "0.3333333333333333 hour limit" for
+  20 minutes: a template's number takes up to 20 decimals now (#193).
+- `bb i18n translate` lists what a window's button in the usage panel
+  shows for a text (`usage panel:` lines).
+
 ## 0.12.22 (bb 0.52.0)
 
 - The timeline's rows of an agent's work keep what the agent or its

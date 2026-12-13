@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "%残り",
@@ -4940,6 +4941,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "週間 · {name}" },
   { en: "Five-hour limit · {name}", text: "5時間上限 · {name}" },
   { en: "Daily limit · {name}", text: "1日上限 · {name}" },
+  { en: "{n} day limit", text: "{n}日上限" },
+  { en: "{n} hour limit", text: "{n}時間上限" },
   { en: "{n} processor|{n} processors", text: "プロセッサー{n}個" },
   { en: "Auto ({n})", text: "自動（{n}）" },
   { en: "{n} ready", text: "{n}件準備完了" },
@@ -4965,6 +4968,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー：フォルダー「{name3}」のワークツリー", place: "warm-worktrees" },
 ];
 
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n}時間" },
+  { en: "{n}d", text: "{n}日" },
+  { en: "{n}m", text: "{n}分" },
+  { en: "{n}h {n2}m", text: "{n}時間{n2}分" },
+  { en: "{n}d {n2}h", text: "{n}日{n2}時間" },
+  { en: "now", text: "まもなく" },
+  { en: "{n}h · {name}", text: "{n}時間 · {name}" },
+  { en: "{n}d · {name}", text: "{n}日 · {name}" },
+  { en: "{n}d usage", text: "{n}日間の使用量" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
+];
+
 export const context: readonly ContextEntry[] = [];
 
 export const titles: readonly TitleEntry[] = [
@@ -4988,6 +5005,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "試験運用機能 · 設定", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "ヘルプとコミュニティ · 設定", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "アーカイブ済みスレッド · 設定", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · 設定", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

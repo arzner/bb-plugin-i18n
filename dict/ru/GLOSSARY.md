@@ -404,6 +404,29 @@ bb.
 | Resets &lt;date&gt; | Сброс: пт, 22:00 |
 | Resetting now | Сбрасывается сейчас |
 
+## The sidebar's usage panel (#193)
+
+The usage panel in the sidebar shows bb's short names of the windows and
+the time left until a reset. They are entries with `"place":
+"usage-window"` in `patterns.json` and hold only in the panel: elsewhere
+"5h" is five hours ago and "2m" two million tokens. The units are «ч» and «мин» without a dot and «дн.» with one, the number before them not declined. A model's
+name stays as bb writes it, and so does the plan's badge beside the
+account's name (Max, Team, …), also where a key reads the same. A window's
+hover hints are translated only when every part is bb's (the two hints
+of a button are read together); their parts are the long names and resets
+of the section above, the frame is the language's.
+
+| English | Russian |
+|---|---|
+| 5h, 1d, 7d (a window's short name; the time left too) | 5 ч, 1 дн., 7 дн. |
+| 7d · &lt;model&gt;, 5h · &lt;model&gt; | 7 дн. · Opus, 5 ч · Gemini |
+| 7d usage (an ACP agent's weekly window, from "Weekly usage") | Расход за 7 дн. |
+| 33m, 2h 33m, 3d 4h (the time left) | 33 мин, 2 ч 33 мин, 3 дн. 4 ч |
+| now (the time left of a window resetting now) | сейчас |
+| {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | Лимит на 2 дня, Лимит на 3 часа |
+| &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | Недельный лимит · Сброс: пт, 22:00 |
+| &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | Недельный лимит: 42% использовано. Сброс через 2 ч |
+
 ## Question card with several questions (#180)
 
 | English | Russian |

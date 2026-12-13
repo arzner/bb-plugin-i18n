@@ -50,10 +50,11 @@ generated from the dictionary files named in the column File by
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 123 |
+| templates | 125 |
 | hints with the name their place shows | 15 |
+| texts and hints of the sidebar's usage panel | 11 |
 | sentences translated as one unit | 43 |
-| window titles | 36 |
+| window titles | 37 |
 
 ## Strings
 
@@ -199,6 +200,8 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Wöchentlich · `{name}` |
 | Five-hour limit · `{name}` | Fünf-Stunden-Limit · `{name}` |
 | Daily limit · `{name}` | Tageslimit · `{name}` |
+| `{n}` day limit | `{n}`-Tage-Limit |
+| `{n}` hour limit | `{n}`-Stunden-Limit |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | `{n}` bereit |
@@ -232,6 +235,33 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“: Worktree des Ordners „`{name2}`“ |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“: Worktree des Ordners „`{name3}`“ |
+
+## The sidebar's usage panel
+
+A usage window in the panel at the bottom of the sidebar
+(`dict/de/patterns.json`, the entries with
+`"place": "usage-window"`). They hold on a window's button only, never
+anywhere else: its short name ("5h", "7d · Opus": `{name}` is a model's
+name and stays as written), the time left until the reset ("2h 33m",
+"now"), and how its hints read: `{label} · {label2}` is the tooltip (the
+window, then the reset), `{label}: {label2}. {label3}` what screen readers
+announce (the window, how much is used, the reset). Each `{label}` is a
+part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
+{n} hr"); punctuation is the language's.
+
+| English | Translation |
+|---|---|
+| `{n}`h | `{n}` Std. |
+| `{n}`d | `{n}` Tg. |
+| `{n}`m | `{n}` Min. |
+| `{n}`h `{n2}`m | `{n}` Std. `{n2}` Min. |
+| `{n}`d `{n2}`h | `{n}` Tg. `{n2}` Std. |
+| now | jetzt |
+| `{n}`h · `{name}` | `{n}` Std. · `{name}` |
+| `{n}`d · `{name}` | `{n}` Tg. · `{name}` |
+| `{n}`d usage | `{n}`-Tages-Nutzung\|`{n}`-Tage-Nutzung |
+| `{label}` · `{label2}` | `{label}` · `{label2}` |
+| `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
 ## Sentences translated as one unit
 
@@ -320,6 +350,7 @@ screen is the thread's title, which is never translated.
 | Experiments · Settings | `/settings/experiments` | Experimente · Einstellungen | bb 0.52: the Experiments section of the settings |
 | Help \& community · Settings | `/settings/community` | Hilfe \& Community · Einstellungen | bb 0.52: the Help \& community section of the settings |
 | Archived threads · Settings | `/settings/archived` | Archivierte Threads · Einstellungen | bb 0.52: the Archived threads section of the settings |
+| {label} · Settings | `/settings/plugins/:pluginId` | {label} · Einstellungen | bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings |
 | `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Einstellungen | bb 0.52: a plugin's settings: the plugin's name |
 | `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Einstellungen | bb 0.52: a project's settings: the project's name, kept as it is |
 | `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Einstellungen | bb 0.52: a machine's settings: the machine's name, kept as it is |

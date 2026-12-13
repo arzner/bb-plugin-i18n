@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% 남음",
@@ -4497,6 +4498,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "주간 · {name}" },
   { en: "Five-hour limit · {name}", text: "5시간 한도 · {name}" },
   { en: "Daily limit · {name}", text: "일일 한도 · {name}" },
+  { en: "{n} day limit", text: "{n}일 한도" },
+  { en: "{n} hour limit", text: "{n}시간 한도" },
   { en: "{n} processor|{n} processors", text: "프로세서 {n}개" },
   { en: "Auto ({n})", text: "자동({n})" },
   { en: "{n} ready", text: "{n}개 준비됨" },
@@ -4520,6 +4523,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "“{name}” 프로젝트의 준비된 워크트리: “{name2}” 폴더의 워크트리", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리: “{name3}” 폴더의 워크트리", place: "warm-worktrees" },
+];
+
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n}시간" },
+  { en: "{n}d", text: "{n}일" },
+  { en: "{n}m", text: "{n}분" },
+  { en: "{n}h {n2}m", text: "{n}시간 {n2}분" },
+  { en: "{n}d {n2}h", text: "{n}일 {n2}시간" },
+  { en: "now", text: "지금" },
+  { en: "{n}h · {name}", text: "{n}시간 · {name}" },
+  { en: "{n}d · {name}", text: "{n}일 · {name}" },
+  { en: "{n}d usage", text: "{n}일 사용량" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4547,6 +4564,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "실험 기능 · 설정", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "도움말 및 커뮤니티 · 설정", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "보관된 스레드 · 설정", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · 설정", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · 설정", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · 설정", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · 설정", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

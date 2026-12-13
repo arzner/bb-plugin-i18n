@@ -17,10 +17,12 @@ import {
   pluginEntries,
   REGISTRY,
   nameHintsFor,
+  usagePanelFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
+import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
 /**
  * Where a translation came from: the user dictionary, the plugin's own
@@ -67,6 +69,25 @@ export interface NameHintExplanation {
   readonly file: string;
 }
 
+/**
+ * How a window's button in the sidebar's usage panel would show the text
+ * (dict/<lang>/patterns.json, place "usage-window"): as its short name, its
+ * time left, its tooltip (`title`) or its `aria-label`.
+ */
+export interface UsagePanelExplanation {
+  /** What bb shows there. */
+  readonly translation: string;
+  readonly where: UsageText | UsageHint;
+  /**
+   * For a hint: the window's name it holds in this reading (the page
+   * reads a hint with the button's other hint, which says where the name
+   * ends). For a short name: the window's name bb shortens to it.
+   */
+  readonly window?: string;
+  /** The file of the place's entries, relative to the repository. */
+  readonly file: string;
+}
+
 export interface Explanation {
   readonly locale: string;
   readonly text: string;
@@ -107,6 +128,12 @@ export interface Explanation {
    * match. Absent when there are none.
    */
   readonly nameHints?: readonly NameHintExplanation[];
+  /**
+   * What a window's button in the sidebar's usage panel shows for the text,
+   * as its text or one of its hints; anywhere else these entries never
+   * match. Absent when there is nothing.
+   */
+  readonly usagePanel?: readonly UsagePanelExplanation[];
 }
 
 const fileMaps = new Map<DictionaryLocale, ReadonlyMap<string, string>>();
@@ -180,6 +207,7 @@ export function explain(
   // A name hint is compared with its entry at any length, also beyond the
   // longest key (a folder's long path).
   const nameHints = nameHintsOf(locale, text, shownPlugin);
+  const usagePanel = usagePanelOf(locale, text, overrides);
   if (resolution.skipped !== undefined) {
     return {
       locale,
@@ -189,6 +217,7 @@ export function explain(
       keptEnglish: false,
       reason: resolution.skipped,
       ...(nameHints.length > 0 ? { nameHints } : {}),
+      ...(usagePanel.length > 0 ? { usagePanel } : {}),
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
@@ -200,6 +229,7 @@ export function explain(
     translation: resolution.output,
     ...(context.length > 0 ? { context } : {}),
     ...(nameHints.length > 0 ? { nameHints } : {}),
+    ...(usagePanel.length > 0 ? { usagePanel } : {}),
     // The ids as bb names the plugins; "<marketplace>/<id>" is only an address.
     ...(plugin !== undefined && translated
       ? { pluginName: { ids: [...plugin.ids].filter((id) => !id.includes("/")).sort() } }
@@ -304,6 +334,47 @@ function nameHintsOf(
   return found;
 }
 
+/**
+ * What a window's button in the sidebar's usage panel shows for `text`: as
+ * its short name, its time left, its tooltip and its aria-label, each as
+ * the translator would write it there (usage-panel.ts). Without the page
+ * a hint's other hint is unknown: each reading of the hint whose parts are
+ * bb's is listed with the window's name it holds, and a short name with
+ * each window's name bb shortens to it.
+ */
+function usagePanelOf(
+  locale: DictionaryLocale,
+  text: string,
+  overrides: Readonly<Record<string, string>> | undefined,
+): UsagePanelExplanation[] {
+  const rules = usagePanelFor(locale, overrides);
+  if (rules === null) return [];
+  const file = `dict/${locale}/patterns.json`;
+  const found: UsagePanelExplanation[] = [];
+  for (const window of longUsageNames(text)) {
+    const translation = rules.text("name", text, window);
+    if (translation !== null) found.push({ translation, where: "name", window, file });
+  }
+  const left = rules.text("left", text, null);
+  if (left !== null) found.push({ translation: left, where: "left", file });
+  // A whole hint the user dictionary has is theirs, a label like any other.
+  if (rules.hint("title", text, null) === undefined) return found;
+  for (const where of ["title", "aria-label"] as const) {
+    for (const reading of usageHintReadings(where, text)) {
+      const translation = rules.compose(where, reading);
+      if (translation !== null) found.push({ translation, where, window: reading.window, file });
+    }
+  }
+  return found;
+}
+
+const USAGE_PANEL_PLACES: Readonly<Record<UsagePanelExplanation["where"], string>> = {
+  name: "as a window's short name",
+  left: "as the time left of a window",
+  title: "as the tooltip of a window's button",
+  "aria-label": "as the aria-label of a window's button",
+};
+
 export interface FormatOptions {
   /** The locale is the active one, not one passed with `--locale`. */
   readonly active: boolean;
@@ -348,8 +419,17 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   ];
   if (explanation.reason !== undefined) {
     lines.push(`translation: ${REASONS[explanation.reason](explanation.locale)}`);
-  } else if (explanation.source === null && (explanation.context !== undefined || explanation.nameHints !== undefined)) {
-    const places = [explanation.context && "context", explanation.nameHints && "name hint"].filter(Boolean).join(" and ");
+  } else if (
+    explanation.source === null &&
+    (explanation.context !== undefined || explanation.nameHints !== undefined || explanation.usagePanel !== undefined)
+  ) {
+    const places = [
+      explanation.context && "context",
+      explanation.nameHints && "name hint",
+      explanation.usagePanel && "usage panel",
+    ]
+      .filter(Boolean)
+      .join(" and ");
     lines.push(`translation: no entry outside the places under ${places}, bb shows the text unchanged`);
   } else if (explanation.source === null) {
     lines.push("translation: no entry, bb shows the text unchanged");
@@ -373,6 +453,11 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
         `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );
+  });
+  explanation.usagePanel?.forEach((entry, index) => {
+    const label = index === 0 ? "usage panel: " : "             ";
+    const window = entry.window === undefined ? "" : ` when its window is ${JSON.stringify(entry.window)}`;
+    lines.push(`${label}${entry.translation}, ${USAGE_PANEL_PLACES[entry.where]} in the sidebar's usage panel${window} (${entry.file})`);
   });
   if (explanation.pluginName !== undefined) {
     const ids = explanation.pluginName.ids.join(", ");

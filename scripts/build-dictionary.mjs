@@ -28,8 +28,11 @@
  * compiled by src/patterns.ts (the dictionary tests compile every template).
  * A template with a `place` field ("thread", "group", "machine", …) is a
  * name hint (src/name-hints.ts): it is not compiled with the others and
- * holds only in that place of bb, around the name the place shows. Any
- * other field of a template is an error.
+ * holds only in that place of bb, around the name the place shows. One
+ * with `"place": "usage-window"` holds only on a usage window of the
+ * sidebar's usage panel (src/usage-panel.ts): a text its button shows
+ * ("{n}h", "now"; exact ones too), or the frame of its hints
+ * ("{label} · {label2}"). Any other field of a template is an error.
  *
  * Context entries carry one condition each, `ancestorAriaLabel`,
  * `siblingText` or `settingsSection`, e.g. `{"en": "New", "ru": "Новые",
@@ -83,6 +86,7 @@ import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { literalsOf, parseRowEntries } from "../src/rows.ts";
 import { checkNameHintEntry, compileNameHints } from "../src/name-hints.ts";
+import { checkUsageWindowEntry, USAGE_TEXT_PATTERN_OPTIONS, USAGE_WINDOW_PLACE } from "../src/usage-panel.ts";
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
 import { MAX_STRING_LENGTH, translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
@@ -157,18 +161,20 @@ function placeholders(value) {
 }
 
 /**
- * dict/<lang>/patterns.json, checked: the templates, and the name hints
- * (entries with `place`, src/name-hints.ts), which never join the
+ * dict/<lang>/patterns.json, checked: the templates, the name hints
+ * (entries with `place`, src/name-hints.ts) and the usage window's entries
+ * (`"place": "usage-window"`, src/usage-panel.ts), which never join the
  * templates.
  */
 function readPatterns(path, lang) {
-  if (!existsSync(path)) return { templates: [], nameHints: [] };
+  if (!existsSync(path)) return { templates: [], nameHints: [], usageWindow: [] };
   const source = relative(root, path).split(sep).join("/");
   const raw = JSON.parse(readFileSync(path, "utf8"));
   const entries = readEntries(path, lang);
   const fields = new Set(["en", lang, "place"]);
   const templates = [];
   const nameHints = [];
+  const usageWindow = [];
   entries.forEach(({ en, text }, index) => {
     // A typo in "place" would turn a hint of one place into a template
     // for every label of that shape.
@@ -176,6 +182,12 @@ function readPatterns(path, lang) {
       if (!fields.has(field)) {
         throw new Error(`${source}[${index}]: unknown field "${field}" (fields: en, ${lang}, place)`);
       }
+    }
+    // The usage window's entries may be exact ("now"): they hold on its
+    // button only, never as a key anywhere else.
+    if (raw[index].place === USAGE_WINDOW_PLACE) {
+      usageWindow.push(checkUsageWindowEntry({ en, text }, `${source}[${index}]`));
+      return;
     }
     const names = placeholders(en);
     if (names.length === 0) {
@@ -204,7 +216,21 @@ function readPatterns(path, lang) {
   } catch (error) {
     throw new Error(`${source}: ${error.message}`);
   }
-  return { templates, nameHints };
+  const seen = new Set();
+  for (const { en } of usageWindow) {
+    if (seen.has(en)) throw new Error(`${source}: "${en}" is listed twice for place ${USAGE_WINDOW_PLACE}`);
+    seen.add(en);
+  }
+  try {
+    compilePatterns(
+      lang,
+      usageWindow.filter(({ en }) => placeholders(en).length > 0 && !/\{label/.test(en)),
+      USAGE_TEXT_PATTERN_OPTIONS,
+    );
+  } catch (error) {
+    throw new Error(`${source} (place ${USAGE_WINDOW_PLACE}): ${error.message}`);
+  }
+  return { templates, nameHints, usageWindow };
 }
 
 /** dict/<lang>/context.json, checked; `[]` when the language has none. */
@@ -337,7 +363,7 @@ for (const lang of languages) {
     .map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(merged.get(key))},`)
     .join("\n");
 
-  const { templates: allTemplates, nameHints } = readPatterns(join(langDir, "patterns.json"), lang);
+  const { templates: allTemplates, nameHints, usageWindow } = readPatterns(join(langDir, "patterns.json"), lang);
   const templates = allTemplates.filter(({ text }) => text.length > 0);
   const templateBody = templates
     .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
@@ -347,6 +373,9 @@ for (const lang of languages) {
       ({ en, text, place }) =>
         `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)}, place: ${JSON.stringify(place)} },`,
     )
+    .join("\n");
+  const usageWindowBody = usageWindow
+    .map(({ en, text }) => `  { en: ${JSON.stringify(en)}, text: ${JSON.stringify(text)} },`)
     .join("\n");
 
   const contextEntries = readContext(join(langDir, "context.json"), lang);
@@ -423,6 +452,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
 ${body}
@@ -435,6 +465,8 @@ ${templateBody}
 ];
 
 export const nameHints: readonly NameHintEntry[] = [${nameHintBody.length > 0 ? `\n${nameHintBody}\n` : ""}];
+
+export const usageWindow: readonly UsageWindowEntry[] = [${usageWindowBody.length > 0 ? `\n${usageWindowBody}\n` : ""}];
 
 export const context: readonly ContextEntry[] = [${contextBody.length > 0 ? `\n${contextBody}\n` : ""}];
 
@@ -452,6 +484,7 @@ export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n
     rows,
     templates: allTemplates,
     nameHints,
+    usageWindow,
     context: contextEntries,
     titles: titleEntries,
     rowEntries,
@@ -471,6 +504,7 @@ export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n
   console.log(
     `${lang}: ${keys.length} strings and ${templates.length} templates ` +
       `${nameHints.length > 0 ? `and ${nameHints.length} name ${nameHints.length === 1 ? "hint" : "hints"} ` : ""}` +
+      `${usageWindow.length > 0 ? `and ${usageWindow.length} usage window ${usageWindow.length === 1 ? "entry" : "entries"} ` : ""}` +
       `from ${sources.length + 1} files ` +
       `${contextEntries.length > 0 ? `and ${contextEntries.length} context ${contextEntries.length === 1 ? "entry" : "entries"} ` : ""}` +
       `${titleEntries.length > 0 ? `and ${titleEntries.length} window ${titleEntries.length === 1 ? "title" : "titles"} ` : ""}` +
@@ -489,7 +523,7 @@ writeFileSync(
 const imports = languages
   .map(
     (lang) =>
-      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  nameHints as ${binding(lang)}NameHints,\n  patterns as ${binding(lang)}Patterns,\n  rows as ${binding(lang)}Rows,\n  titles as ${binding(lang)}Titles,\n} from "./${lang}.js";`,
+      `import ${binding(lang)}, {\n  context as ${binding(lang)}Context,\n  nameHints as ${binding(lang)}NameHints,\n  patterns as ${binding(lang)}Patterns,\n  rows as ${binding(lang)}Rows,\n  titles as ${binding(lang)}Titles,\n  usageWindow as ${binding(lang)}UsageWindow,\n} from "./${lang}.js";`,
   )
   .join("\n");
 
@@ -504,6 +538,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 ${imports}
 
 export const DICTIONARIES = {
@@ -525,6 +560,15 @@ ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}Patterns,`).join
  */
 export const NAME_HINTS: Readonly<Record<DictionaryLocale, readonly NameHintEntry[]>> = {
 ${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}NameHints,`).join("\n")}
+};
+
+/**
+ * The texts and hint frames of a usage window in the sidebar's usage
+ * panel, per language (dict/<lang>/patterns.json, the entries with
+ * \`"place": "usage-window"\`).
+ */
+export const USAGE_WINDOW: Readonly<Record<DictionaryLocale, readonly UsageWindowEntry[]>> = {
+${languages.map((lang) => `  ${property(lang)}: ${binding(lang)}UsageWindow,`).join("\n")}
 };
 
 /**

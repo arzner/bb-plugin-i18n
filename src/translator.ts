@@ -16,6 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextProbe, ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
+import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -77,6 +78,8 @@ import {
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
+  USAGE_WINDOW_LEFT_SELECTOR,
+  USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
   normalizeKey,
   questionTabFallback,
@@ -114,6 +117,12 @@ export interface TranslatorOptions {
    * hints stay English.
    */
   nameHints?: NameHintRules | null;
+  /**
+   * The texts and hints of a usage window in the sidebar's usage panel
+   * (usage-panel.ts): its short name, the time left, and its hints as a
+   * whole. Without them those stay English.
+   */
+  usagePanel?: UsagePanelRules | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /** Row entries (dict/<lang>/rows.json), compiled once per language. */
@@ -486,6 +495,7 @@ export class Translator {
   private readonly templates: TemplateMatcher | null;
   private readonly approvalLabels: ApprovalLabels | null;
   private readonly nameHints: NameHintRules | null;
+  private readonly usagePanel: UsagePanelRules | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
@@ -546,6 +556,8 @@ export class Translator {
   private queue = new Set<Node>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
+  /** The hints of usage window buttons the panel decided (`usageHint`): looked at again wherever bb moves them. */
+  private readonly usageHinted = new WeakMap<Element, Set<string>>();
 
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
@@ -560,6 +572,7 @@ export class Translator {
     this.templates = options.templates ?? null;
     this.approvalLabels = options.approvalLabels ?? null;
     this.nameHints = options.nameHints ?? null;
+    this.usagePanel = options.usagePanel ?? null;
     this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
@@ -1021,6 +1034,17 @@ export class Translator {
       return;
     }
     this.placedTexts.delete(node);
+    // A usage window's short name ("5h") and time left ("2h 33m"): by the
+    // panel's own entries (usage-panel.ts), which nothing else reads ("2m"
+    // is two million tokens elsewhere). A short name they do not give
+    // ("Current session") is a label like any other. Looked at again
+    // wherever bb moves it.
+    const usage = this.usageText(node, english);
+    if (usage !== null) {
+      this.writeTranslation(node, english, usage);
+      this.placedTexts.add(node);
+      return;
+    }
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -1085,19 +1109,25 @@ export class Translator {
       // it gets its English back; so is one that holds a name where it is
       // now (`hintName`: an answer field's "Submit answer" moved into a
       // card whose question's short label is "Submit").
+      // So is a usage window's hint (`usageHint`): moved into the usage
+      // panel or out of it, it is read for where it is now.
       if (
         ours &&
         !named &&
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
-        this.hintName(element, attribute, english) === null
+        this.hintName(element, attribute, english) === null &&
+        this.usageHinted.get(element)?.has(attribute) !== true &&
+        !this.inUsageWindow(element, attribute)
       ) {
         continue;
       }
 
       // A hint around the name its place shows: translated by the place's
-      // name hints only, or not at all (`nameHint`).
-      const placed = this.nameHint(element, attribute, english);
+      // name hints only, or not at all (`nameHint`); a usage window's hints
+      // by the panel's frames only, as a whole, or not at all (`usageHint`).
+      const usage = this.usageHint(element, attribute, english);
+      const placed = usage !== undefined ? usage : this.nameHint(element, attribute, english);
       let output: string | null;
       let missing = false;
       if (placed !== undefined) {
@@ -1904,6 +1934,59 @@ export class Translator {
   }
 
   /**
+   * The translation of `english`, the `title` or `aria-label` of a usage
+   * window's button in the sidebar's usage panel (`USAGE_PANEL_WINDOW_SELECTOR`),
+   * or `null` to keep it whole as bb wrote it: translated only by the
+   * panel's frame with every part bb's (usage-panel.ts), never by a
+   * template for one part, which would read a model's name as a label or
+   * leave the reset English (#193). `undefined` for any other hint.
+   */
+  private usageHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (!this.inUsageWindow(element, attribute)) {
+      this.usageHinted.get(element)?.delete(attribute);
+      return undefined;
+    }
+    // bb writes both hints from the same parts: each is read with the
+    // other, as bb wrote it (`parseUsageHints`).
+    const other = this.englishAttribute(element, attribute === "title" ? "aria-label" : "title");
+    const output = this.usagePanel === null ? null : this.usagePanel.hint(attribute as UsageHint, english, other);
+    if (output !== undefined) {
+      let hinted = this.usageHinted.get(element);
+      if (hinted === undefined) {
+        hinted = new Set();
+        this.usageHinted.set(element, hinted);
+      }
+      hinted.add(attribute);
+    }
+    return output;
+  }
+
+  /** Whether `attribute` of `element` is a hint of a usage window's button in the sidebar's usage panel. */
+  private inUsageWindow(element: Element, attribute: string): boolean {
+    return (attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR);
+  }
+
+  /**
+   * The translation of `node`, a text of a usage window's button that bb
+   * shortens (its short name, `USAGE_WINDOW_NAME_SELECTOR`, or the time
+   * left, `USAGE_WINDOW_LEFT_SELECTOR`), by the panel's own entries for
+   * that span; `null` for any other text, or one they do not give.
+   */
+  private usageText(node: Text, english: string): string | null {
+    const parent = node.parentElement;
+    if (this.usagePanel === null || parent === null) return null;
+    if (parent.matches(USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english, null);
+    if (!parent.matches(USAGE_WINDOW_NAME_SELECTOR)) return null;
+    // A short name is bb's only where bb shortened the window's name its
+    // button's hints hold: a provider's own "1d usage" is a name.
+    const button = parent.closest(USAGE_PANEL_WINDOW_SELECTOR);
+    const title = button === null ? null : this.englishAttribute(button, "title");
+    const ariaLabel = button === null ? null : this.englishAttribute(button, "aria-label");
+    const window = title === null || ariaLabel === null ? null : (splitUsageHints(title, ariaLabel)?.window ?? null);
+    return this.usagePanel.text("name", english, window);
+  }
+
+  /**
    * Whether the hint `attribute` of `element`, `english` as bb wrote it, is
    * not bb's label while the element shows bb's labels too: a machine's
    * name (the `aria-label` of a machine's option in the picker, and of a
@@ -1913,14 +1996,9 @@ export class Translator {
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), or the provider's reason for an approval (the
    * `title` of the card's title; "Click to collapse" on the unfolded title
-   * is bb's). The hints of a usage window in the sidebar's usage panel hold
-   * a model's name among bb's words and stay as bb wrote them, whole
-   * (`USAGE_PANEL_WINDOW_SELECTOR`).
+   * is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
-    if ((attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR)) {
-      return true;
-    }
     if (attribute === "aria-label") return element.matches(MACHINE_NAME_LABEL_SELECTOR) || this.machineCheckbox(element, english);
     if (attribute !== "title") return false;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;

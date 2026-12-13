@@ -407,22 +407,50 @@ export const PROVIDER_PLAN_SELECTOR =
   'section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child';
 
 /**
- * A usage window in the usage panel at the bottom of the sidebar (bb 0.52's
- * `provider-usage`): a button whose `title` ("<window> · <reset>") and
- * `aria-label` ("<window>: <usage>. <reset>") join the window's name, a
- * model's name and the reset time in one string. Its hints stay as bb
- * wrote them, whole: a template for one part ("Weekly · {name}") would
- * leave the rest English or take a model named like a label for bb's
- * label (#193). What the button shows is translated as anywhere else.
+ * The usage panel at the bottom of the sidebar (bb 0.52's `provider-usage`,
+ * its "sidebar footer card"): the tab panel after the panel's header, its
+ * next sibling. (`~`, not `+`: jsdom's selector engine, which the tests
+ * run on, rejects `[a] + [b]` after `PROVIDER_PLAN_SELECTOR` in one list.)
  */
-export const USAGE_PANEL_WINDOW_SELECTOR = '[data-provider-usage-header] + [role="tabpanel"] button[aria-expanded][title]';
+export const USAGE_PANEL_SELECTOR = '[data-provider-usage-header] ~ [role="tabpanel"]';
+
+/**
+ * A usage window in the usage panel, the only button there that bb gives
+ * `aria-expanded` (bb 0.52), with a hint or without (bb may take one away):
+ * a button whose `title` ("<window> · <reset>") and `aria-label`
+ * ("<window>: <usage>. <reset>") join the
+ * window's name, a model's name and the reset time in one string. Its hints
+ * are translated only as a whole, by bb's frame with each part bb's
+ * (usage-panel.ts), or stay as bb wrote them: a template for one part
+ * ("Weekly · {name}") would leave the rest English or take a model named
+ * like a label for bb's label (#193).
+ */
+export const USAGE_PANEL_WINDOW_SELECTOR = `${USAGE_PANEL_SELECTOR} button[aria-expanded]`;
+
+/**
+ * The texts of a usage window's button that bb shortens (usage-panel.ts):
+ * its short name ("5h", "7d · Opus"), the first span of its row, and the
+ * time left until the reset ("2h 33m"), the last, hidden from screen
+ * readers. The row's percentage ("42", "%") has no words.
+ */
+export const USAGE_WINDOW_NAME_SELECTOR = `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span:first-child`;
+export const USAGE_WINDOW_LEFT_SELECTOR = `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span[aria-hidden="true"]:last-child`;
+
+/**
+ * The plan of an account in the usage panel: the badge after the
+ * account's name (`h3`) in its header, the plan's name as the provider
+ * reports it ("Max", "Team"), a name like `PROVIDER_PLAN_SELECTOR` on
+ * Settings → Usage (#193). Part of `USER_CONTENT_SELECTOR`. Without a plan
+ * nothing follows the `h3`.
+ */
+export const USAGE_PANEL_PLAN_SELECTOR = `${USAGE_PANEL_SELECTOR} section[aria-label] > div:first-child > h3 + span`;
 
 /**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`); the words an agent wrote into the card of
  * its question (`AGENT_CONTENT_SELECTOR`); and the plan a provider names
- * (`PROVIDER_PLAN_SELECTOR`). Such a name or answer
+ * (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -492,6 +520,7 @@ export const USER_CONTENT_SELECTOR = [
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,
+  USAGE_PANEL_PLAN_SELECTOR,
 ].join(",");
 
 /**

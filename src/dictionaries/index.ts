@@ -7,12 +7,14 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 import de, {
   context as deContext,
   nameHints as deNameHints,
   patterns as dePatterns,
   rows as deRows,
   titles as deTitles,
+  usageWindow as deUsageWindow,
 } from "./de.js";
 import es, {
   context as esContext,
@@ -20,6 +22,7 @@ import es, {
   patterns as esPatterns,
   rows as esRows,
   titles as esTitles,
+  usageWindow as esUsageWindow,
 } from "./es.js";
 import ja, {
   context as jaContext,
@@ -27,6 +30,7 @@ import ja, {
   patterns as jaPatterns,
   rows as jaRows,
   titles as jaTitles,
+  usageWindow as jaUsageWindow,
 } from "./ja.js";
 import ko, {
   context as koContext,
@@ -34,6 +38,7 @@ import ko, {
   patterns as koPatterns,
   rows as koRows,
   titles as koTitles,
+  usageWindow as koUsageWindow,
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
@@ -41,6 +46,7 @@ import ptBR, {
   patterns as ptBRPatterns,
   rows as ptBRRows,
   titles as ptBRTitles,
+  usageWindow as ptBRUsageWindow,
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
@@ -48,6 +54,7 @@ import ru, {
   patterns as ruPatterns,
   rows as ruRows,
   titles as ruTitles,
+  usageWindow as ruUsageWindow,
 } from "./ru.js";
 import uk, {
   context as ukContext,
@@ -55,6 +62,7 @@ import uk, {
   patterns as ukPatterns,
   rows as ukRows,
   titles as ukTitles,
+  usageWindow as ukUsageWindow,
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
@@ -62,6 +70,7 @@ import zhCN, {
   patterns as zhCNPatterns,
   rows as zhCNRows,
   titles as zhCNTitles,
+  usageWindow as zhCNUsageWindow,
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
@@ -69,6 +78,7 @@ import zhTW, {
   patterns as zhTWPatterns,
   rows as zhTWRows,
   titles as zhTWTitles,
+  usageWindow as zhTWUsageWindow,
 } from "./zh-TW.js";
 
 export const DICTIONARIES = {
@@ -112,6 +122,23 @@ export const NAME_HINTS: Readonly<Record<DictionaryLocale, readonly NameHintEntr
   uk: ukNameHints,
   "zh-CN": zhCNNameHints,
   "zh-TW": zhTWNameHints,
+};
+
+/**
+ * The texts and hint frames of a usage window in the sidebar's usage
+ * panel, per language (dict/<lang>/patterns.json, the entries with
+ * `"place": "usage-window"`).
+ */
+export const USAGE_WINDOW: Readonly<Record<DictionaryLocale, readonly UsageWindowEntry[]>> = {
+  de: deUsageWindow,
+  es: esUsageWindow,
+  ja: jaUsageWindow,
+  ko: koUsageWindow,
+  "pt-BR": ptBRUsageWindow,
+  ru: ruUsageWindow,
+  uk: ukUsageWindow,
+  "zh-CN": zhCNUsageWindow,
+  "zh-TW": zhTWUsageWindow,
 };
 
 /**

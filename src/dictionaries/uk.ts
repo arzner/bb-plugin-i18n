@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% залишилося",
@@ -4495,6 +4496,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Щотижня · {name}" },
   { en: "Five-hour limit · {name}", text: "П’ятигодинний ліміт · {name}" },
   { en: "Daily limit · {name}", text: "Денний ліміт · {name}" },
+  { en: "{n} day limit", text: "Ліміт на {n} день|Ліміт на {n} дні|Ліміт на {n} днів|Ліміт на {n} дня" },
+  { en: "{n} hour limit", text: "Ліміт на {n} годину|Ліміт на {n} години|Ліміт на {n} годин|Ліміт на {n} години" },
   { en: "{n} processor|{n} processors", text: "{n} процесор|{n} процесори|{n} процесорів|{n} процесора" },
   { en: "Auto ({n})", text: "Авто ({n})" },
   { en: "{n} ready", text: "готово: {n}" },
@@ -4518,6 +4521,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Готові робочі дерева проєкту «{name}»: робоче дерево теки «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»: робоче дерево теки «{name3}»", place: "warm-worktrees" },
+];
+
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n} год" },
+  { en: "{n}d", text: "{n} дн." },
+  { en: "{n}m", text: "{n} хв" },
+  { en: "{n}h {n2}m", text: "{n} год {n2} хв" },
+  { en: "{n}d {n2}h", text: "{n} дн. {n2} год" },
+  { en: "now", text: "зараз" },
+  { en: "{n}h · {name}", text: "{n} год · {name}" },
+  { en: "{n}d · {name}", text: "{n} дн. · {name}" },
+  { en: "{n}d usage", text: "Використання за {n} дн." },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4545,6 +4562,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "Експерименти · Налаштування", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "Довідка й спільнота · Налаштування", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "Архів тредів · Налаштування", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · Налаштування", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · Налаштування", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · Налаштування", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · Налаштування", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

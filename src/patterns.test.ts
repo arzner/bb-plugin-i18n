@@ -257,6 +257,25 @@ describe("compiling templates", () => {
     expect(() => compilePatterns("de", [{ en: "Projects", text: "Projekte" }])).toThrow(
       /at least one placeholder/,
     );
+    expect(() => compilePatterns("de", [{ en: "{n}h", text: "{n} Std." }])).toThrow(/English words/);
+  });
+
+  it("take a single letter around a number where the caller's place says what it is (requireWords: false)", () => {
+    // The usage panel's "5h" and "2h 33m" (usage-panel.ts): one letter is
+    // all bb writes there, and the templates hold on its button only.
+    const matcher = compilePatterns(
+      "ru",
+      [
+        { en: "{n}h", text: "{n} ч" },
+        { en: "{n}h {n2}m", text: "{n} ч {n2} мин" },
+      ],
+      { requireWords: false },
+    );
+    expect(matcher.translate("5h")).toBe("5 ч");
+    expect(matcher.translate("2h 33m")).toBe("2 ч 33 мин");
+    expect(matcher.translate("2h33m")).toBeNull();
+    expect(() => compilePatterns("de", [{ en: "{n}", text: "{n}" }], { requireWords: false })).toThrow(/English words/);
+    expect(() => compilePatterns("de", [{ en: "{n} · {n2}", text: "{n}" }], { requireWords: false })).toThrow(/English words/);
   });
 
   it("rejects placeholders that touch each other", () => {

@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% 剩餘",
@@ -4497,6 +4498,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "每週 · {name}" },
   { en: "Five-hour limit · {name}", text: "5 小時限額 · {name}" },
   { en: "Daily limit · {name}", text: "每日限額 · {name}" },
+  { en: "{n} day limit", text: "{n} 天限額" },
+  { en: "{n} hour limit", text: "{n} 小時限額" },
   { en: "{n} processor|{n} processors", text: "{n} 個處理器" },
   { en: "Auto ({n})", text: "自動（{n}）" },
   { en: "{n} ready", text: "{n} 個就緒" },
@@ -4520,6 +4523,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "專案「{name}」的預熱工作樹：資料夾「{name2}」的工作樹", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹：資料夾「{name3}」的工作樹", place: "warm-worktrees" },
+];
+
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n} 小時" },
+  { en: "{n}d", text: "{n} 天" },
+  { en: "{n}m", text: "{n} 分鐘" },
+  { en: "{n}h {n2}m", text: "{n} 小時 {n2} 分鐘" },
+  { en: "{n}d {n2}h", text: "{n} 天 {n2} 小時" },
+  { en: "now", text: "現在" },
+  { en: "{n}h · {name}", text: "{n} 小時 · {name}" },
+  { en: "{n}d · {name}", text: "{n} 天 · {name}" },
+  { en: "{n}d usage", text: "{n} 天用量" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4547,6 +4564,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "實驗功能 · 設定", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "說明與社群 · 設定", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "已封存的對話 · 設定", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · 設定", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · 設定", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },
