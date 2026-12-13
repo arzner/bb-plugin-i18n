@@ -1117,9 +1117,10 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   marked `"trailingSibling": true`: its last slot, a fixed one, may be the
   element right after the element of its other pieces ("Sent to" in its
   span, then the recipient's thread link), when nothing but whitespace
-  stands between the two, that element holds only this one piece, and the
-  piece is kept as written anyway (a mention, a name: `locked`). A
-  translatable label there, another element in between or a second piece
+  stands between the two, that element is a mention (bb's link to a
+  thread, a file or a person, `data-prompt-mention`) and holds only this
+  one piece. Any other element there (a label, code, a name, a button
+  under `translate="no"`), another element in between or a second piece
   in it leaves the row English; such an entry must end in a fixed slot
   (`npm run dict` fails otherwise). The most specific entry wins
   over a shorter one and over the exact keys of the pieces; a piece
@@ -1301,7 +1302,9 @@ plugin](#third-party-plugin-names) gets a `plugin name:` line
 hint](#templates-with-numbers-and-names) translates in its place gets a `name hint:`
 line per place (`nameHints` in JSON) with the name the place has to show; a
 plugin's page shows a built-in plugin's name in the language's words, and
-so does that line.
+so does that line (a name a third-party plugin shares with a built-in one
+reads as the third-party plugin's there: without the page the command
+cannot tell them apart).
 `--locale=L` works too. Text starting with `--` goes after `--`, except
 `--help` and `-h`, which bb itself takes:
 
@@ -1476,10 +1479,10 @@ section.
   thread title (up to 200 characters in bb) fits in "Collapse <title>
   threads". The name hints (the link over a thread's row, a group's menu
   and new-thread button, the places of #187) are compared with their
-  entries instead, at any length. The hover hint of a group's new-thread
-  button reads as its button only while Radix links the two
-  (`aria-describedby` on the button); a tooltip without that link keeps
-  bb's English.
+  entries instead, at any length, and so does `bb i18n translate`. The
+  hover hint of a group's new-thread button reads as its button only while
+  Radix links the two (`aria-describedby` on the button); a tooltip
+  without that link keeps bb's English.
 - Settings → Usage translates the usage windows bb's `provider-usage`
   plugin names by their kind ("Five-hour limit", "Weekly · Opus"), those
   bb's `provider-acp` names by period ("Monthly usage"), and their reset

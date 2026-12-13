@@ -21,8 +21,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   sheet's "Project settings" item. Each entry holds only in its place: the
   same words anywhere else stay English. A hint is read again when the name
   of its place comes or changes after it (a crumb, a row's name, a
-  heading), a tooltip when its button names it, and a path or a project's
-  name may be as long as bb shows it. Left English on purpose, each
+  heading, the sidebar's group for an open touch sheet), a tooltip when its
+  button names it or no longer does, and a path or a project's name may be
+  as long as bb shows it. A plugin's tag is read as bb reads it
+  ("Notes[experimental]", "Notes [ experimental ]"). Left English on purpose, each
   named in the README and in #195: a machine group's touch sheet, a machine's checkout
   row on a project's page, a plugin page's
   switch and settings button, and the places a throwaway bb cannot show
@@ -36,7 +38,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   after the element of "Sent to", so a row entry may now take that one
   element as its last slot (`"trailingSibling": true` in `rows.json`): only
   the element right after, with only whitespace between, holding only that
-  one piece, and only a piece kept as written anyway (a mention, a name).
+  one piece, and only a mention (bb's link to a thread, a file or a
+  person).
   Every other row still never takes a value from outside its element.
   "Sent to" is no longer in `dict/exclude.json`.
 - The entries of these hints are now called name hints: `place` in

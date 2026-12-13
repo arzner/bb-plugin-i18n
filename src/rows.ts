@@ -47,9 +47,9 @@
  * entry with `"trailingSibling": true` ends in a fixed slot that bb renders
  * as the element right after the element of the other pieces ("Sent to" +
  * the recipient's thread link in a thread's timeline): the translator lets
- * that one piece complete the row when it is the only piece of that
- * element and kept as written anyway (a mention, a name), and nothing else
- * from outside (translator.ts). Pure:
+ * that one piece complete the row when that element is a mention (bb's
+ * link to a thread, a file or a person) holding only that piece, and
+ * nothing else from outside (translator.ts). Pure:
  * the DOM side (reading pieces, writing slots) is in translator.ts. No
  * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
  * loads it straight into Node.
@@ -67,7 +67,7 @@ export interface RowEntry {
    * The row's last slot, a fixed one, is the element right after the
    * element that holds the rest of the row ("Sent to" + the recipient's
    * link): the one place a row takes a value from outside that element,
-   * and only a value kept as written anyway (a mention, a name).
+   * and only a mention's.
    */
   readonly trailingSibling?: true;
 }

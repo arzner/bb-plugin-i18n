@@ -632,14 +632,18 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
     ["a button", `<div id="row">Sent to <button type="button">Settings</button></div>`],
     ["a mention", `<div id="row">Sent to <a data-prompt-mention="true" href="/t"><span>Coordinator</span></a></div>`],
     ["a mention in its own span", `<div id="row"><span>Sent to <a data-prompt-mention="true" href="/t">Bob</a></span></div>`],
+    ["code", `<div id="row"><span>Sent to</span> <code>Settings</code></div>`],
+    ["a button kept English", `<div id="row"><span>Sent to</span> <button type="button" translate="no">Settings</button></div>`],
+    ["a name", `<div id="row"><span>Sent to</span> <span data-bb-i18n-skip="">Settings</span></div>`],
   ])("leaves \"Sent to\" English as a text beside %s in its own element", (_, markup) => {
     document.body.innerHTML = markup;
     const words = [...document.getElementById("row")!.querySelectorAll("*")]
       .concat(document.getElementById("row")!)
       .flatMap((element) => [...element.childNodes])
-      .find((node) => node.nodeType === Node.TEXT_NODE && node.textContent === "Sent to ")!;
+      .find((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim() === "Sent to")!;
+    const before = words.textContent;
     start(locale);
-    expect(words.textContent).toBe("Sent to ");
+    expect(words.textContent).toBe(before);
     // The recipient as a mention is the recipient's title, kept.
     for (const mention of document.querySelectorAll("[data-prompt-mention]")) {
       expect(["Coordinator", "Bob"]).toContain(mention.textContent);

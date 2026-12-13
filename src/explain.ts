@@ -164,6 +164,19 @@ export function explain(
   }
   const dictionary = dictionaryFor(locale, overrides);
   const resolution = resolveValue(dictionary, text, patternsFor(locale));
+  const names = compilePluginNames(pluginNames, overrides);
+  // A plugin's page shows a built-in plugin's name in the language's words,
+  // a third-party plugin's as written (the translator's `shownPluginName`).
+  // The CLI has no page: a name a third-party plugin shares with a built-in
+  // one reads as the third-party plugin's, as the `plugin name:` line says.
+  const shownPlugin = (name: string): string => {
+    const found = resolveValue(dictionary, name);
+    if (found.output === null) return name;
+    return names?.userEntry(found.entry) === false && names.has(found.key) ? name : found.output;
+  };
+  // A name hint is compared with its entry at any length, also beyond the
+  // longest key (a folder's long path).
+  const nameHints = nameHintsOf(locale, text, shownPlugin);
   if (resolution.skipped !== undefined) {
     return {
       locale,
@@ -172,18 +185,10 @@ export function explain(
       source: null,
       keptEnglish: false,
       reason: resolution.skipped,
+      ...(nameHints.length > 0 ? { nameHints } : {}),
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
-  const names = compilePluginNames(pluginNames, overrides);
-  // A plugin's page shows a built-in plugin's name in the language's words,
-  // a third-party plugin's as written (the translator's `shownPluginName`).
-  const shownPlugin = (name: string): string => {
-    const found = resolveValue(dictionary, name);
-    if (found.output === null) return name;
-    return names?.userEntry(found.entry) === false && names.has(found.key) ? name : found.output;
-  };
-  const nameHints = nameHintsOf(locale, text, shownPlugin);
   const plugin = names?.userEntry(resolution.entry) === false ? names.get(resolution.key) : undefined;
   const translated = resolution.output !== null || context.some((entry) => entry.translation !== null);
   const base = {

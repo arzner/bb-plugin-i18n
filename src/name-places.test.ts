@@ -8,7 +8,7 @@
  * for byte (a plugin's as its page shows it), and the same words anywhere
  * else stay English: another place, no name shown, another page.
  */
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { compilePluginNames } from "./plugin-names.js";
@@ -341,18 +341,96 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
     expectPlaced("folder-menu", "folder", `${path} actions`, path);
   });
 
-  it("translates a plugin's menu that spells its tag otherwise than its page", () => {
+  it.each(["Acme Notes [experimental]", "Acme Notes[experimental]", "Acme Notes [ experimental ]", "Acme Notes [EXPERIMENTAL]"])(
+    "translates a plugin's menu that spells its tag as %j, as bb reads it",
+    (name) => {
+      window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+      const pluginNames = compilePluginNames([
+        { name: "Acme Notes", ids: ["acme-notes"], descriptions: ["Notes for your threads, kept next to each project."] },
+      ]);
+      start(pluginHeader("Acme Notes", "Experimental", name), { pluginNames });
+      expectPlaced("plugin-menu", "plugin", `${name} actions`, name);
+    },
+  );
+
+  it("leaves a plugin's menu English whose tag is not the page's", () => {
     window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
     const pluginNames = compilePluginNames([
       { name: "Acme Notes", ids: ["acme-notes"], descriptions: ["Notes for your threads, kept next to each project."] },
     ]);
-    start(pluginHeader("Acme Notes", "Experimental", "Acme Notes [experimental]"), { pluginNames });
-    const name = "Acme Notes [experimental]";
-    expectPlaced("plugin-menu", "plugin", `${name} actions`, name);
-    // Another tag is no name the page shows.
-    translator!.stop();
     start(pluginHeader("Acme Notes", "Experimental", "Acme Notes [beta]"), { pluginNames });
     expect(hint("plugin-menu")).toBe("Acme Notes [beta] actions");
+    translator!.stop();
+    start(pluginHeader("Acme Notes", "beta", "Acme Notes [Beta]"), { pluginNames });
+    expect(hint("plugin-menu")).toBe("Acme Notes [Beta] actions");
+  });
+
+  it.each(NAMES)("translates the tooltip of %j that opened before its button named it, the name kept whole", async (name) => {
+    const instance = start(groupWithTooltip(name).replace(' aria-describedby="radix-_r_1i_"', ""));
+    const tooltip = document.querySelector('[role="tooltip"]')!;
+    document.getElementById("g-new")!.setAttribute("aria-describedby", "radix-_r_1i_");
+    await Promise.resolve();
+    instance.flush();
+    expect(tooltip.textContent).toBe(hint("g-new"));
+    expect(tooltip.textContent).toBe(hints.translate("group", `New thread in ${name}`, name));
+    // The button no longer names it: the tooltip reads as any text again.
+    document.getElementById("g-new")!.removeAttribute("aria-describedby");
+    await Promise.resolve();
+    instance.flush();
+    expect(tooltip.textContent).toBe(general(`New thread in ${name}`) ?? `New thread in ${name}`);
+  });
+
+  it.each(NAMES)("keeps the tooltip of %j English while its button keeps its hint English", async (name) => {
+    const instance = start(
+      groupWithTooltip(name).replace('id="g-new"', 'id="g-new" translate="no"').replace(' aria-describedby="radix-_r_1i_"', ""),
+    );
+    document.getElementById("g-new")!.setAttribute("aria-describedby", "radix-_r_1i_");
+    await Promise.resolve();
+    instance.flush();
+    expect(hint("g-new")).toBe(`New thread in ${name}`);
+    expect(document.querySelector('[role="tooltip"]')!.textContent).toBe(`New thread in ${name}`);
+  });
+
+  it("translates an open touch sheet when its group comes into the sidebar after it", async () => {
+    const instance = start(`<nav id="sidebar"></nav>` + groupSheet("Acme"));
+    expect(document.getElementById("_r_1v_")!.textContent).toBe("Acme actions");
+    document
+      .getElementById("sidebar")!
+      .insertAdjacentHTML("beforeend", groupWithTooltip("Acme").replace(/<div data-radix-popper-content-wrapper.*$/, ""));
+    await Promise.resolve();
+    instance.flush();
+    const expected = hints.translate("group", "Acme actions", "Acme");
+    expect(document.getElementById("_r_1v_")!.textContent).toBe(expected);
+    expect(hint("sheet-menu")).toBe(expected);
+  });
+
+  it("translates a plugin's menu when the part with its heading comes after the menu", async () => {
+    window.history.replaceState(null, "", "/extensions/plugins/account-pool");
+    const markup = pluginHeader("Account Pooler", "Experimental", "Account Pooler [Experimental]");
+    const part = /<div class="flex min-w-0 flex-1 flex-wrap[^]*?<\/span><\/span><\/span><\/div>/.exec(markup)![0];
+    const instance = start(markup.replace(part, ""));
+    const name = "Account Pooler [Experimental]";
+    expect(hint("plugin-menu")).toBe(`${name} actions`);
+    document.querySelector("span.flex.justify-center")!.insertAdjacentHTML("afterend", part);
+    await Promise.resolve();
+    instance.flush();
+    expectPlaced("plugin-menu", "plugin", `${name} actions`, name, exact(name) ?? name);
+  });
+
+  it("reads the hints of a folder's row once for a batch of changes in it", async () => {
+    window.history.replaceState(null, "", "/settings/projects/proj_1");
+    const instance = start(folderRows("/srv/extra") + `<div role="listitem" id="busy"></div>`);
+    const busy = document.getElementById("busy")!;
+    for (let index = 0; index < 120; index += 1) busy.append(document.createElement("span"));
+    await Promise.resolve();
+    instance.flush();
+    const spy = vi.spyOn(Element.prototype, "querySelectorAll");
+    for (const span of busy.children) span.textContent = "changed";
+    await Promise.resolve();
+    const reads = spy.mock.calls.filter(([selector]) => selector === "[data-settings-control] [aria-label]").length;
+    spy.mockRestore();
+    instance.flush();
+    expect(reads).toBe(1);
   });
 
   it.each(NAMES)("translates the touch sheet of the project group %j like the group's menu", (name) => {

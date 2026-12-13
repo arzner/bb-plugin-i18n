@@ -226,6 +226,8 @@ const PROJECT_GROUP_NAME = '[data-sidebar-project-id] > [data-sidebar-sticky-gro
 /** Radix's tooltip in its portal: the visible content and, inside, its copy for screen readers. */
 const TOOLTIP_CONTENT = "[data-radix-popper-content-wrapper]";
 const TOOLTIP = '[role="tooltip"][id]';
+/** bb's link to a thread, a file or a person in a text (the only trailing slot of a row, `trailingSiblingRow`). */
+const MENTION = "[data-prompt-mention]";
 /** The actions of a page's header, and the header with its breadcrumb (bb 0.52). */
 const PAGE_HEADER_ACTIONS = '[data-testid="page-header-actions"]';
 const PAGE_HEADER = '[data-testid="app-page-header-content-row"]';
@@ -243,10 +245,11 @@ const FOLDER_PATH = "span.font-mono";
 /** A project's row in Settings → Projects. */
 const PROJECT_ROW = "[data-project-row]";
 /**
- * The longest name a place's name is read up to (a project's, a folder's
- * path): far beyond a label, as a name hint compares, never matches.
+ * How much of a place's name is read (a project's, a folder's path): all
+ * of it. These are single small elements, and a name hint is compared with
+ * its entry at any length (unlike a label, `SLOT_TEXT_LENGTH`).
  */
-const NAME_TEXT_LENGTH = 4096;
+const NAME_TEXT_LENGTH = Number.POSITIVE_INFINITY;
 /** The project's name in it: the first text of the row's link, beside the project's icon. */
 const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:first-child > svg + span';
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
@@ -580,8 +583,10 @@ export class Translator {
       childList: true,
       characterData: true,
       attributes: true,
-      // `aria-describedby`: a button names its open tooltip (`tooltipHint`).
+      // `aria-describedby`: a button names its open tooltip (`tooltipHint`);
+      // the old value names the tooltip it no longer does.
       attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby"],
+      attributeOldValue: true,
     });
     try {
       // Nothing on the page is ours yet: the protected areas need no look.
@@ -600,13 +605,14 @@ export class Translator {
    */
   private receive(records: readonly MutationRecord[]): void {
     this.forgetOverwritten(records);
+    const places = this.nameHints === null ? null : new NamedPlaces(this.root);
     for (const record of records) {
       if (record.type === "characterData") {
         this.queue.add(record.target);
-        this.queueNamedPlace(record.target);
+        places?.touched(record.target);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
-          this.queueTooltips(record.target);
+          places?.linked(record.target, record.oldValue);
           continue;
         }
         this.queue.add(record.target);
@@ -615,13 +621,14 @@ export class Translator {
         for (const added of record.addedNodes) {
           this.queue.add(added);
           this.queueThreadLink(added);
-          this.queueNamedPlace(added);
+          places?.touched(added);
         }
-        if (record.removedNodes.length > 0) this.queueNamedPlace(record.target);
+        if (record.removedNodes.length > 0) places?.touched(record.target);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
     }
+    if (places !== null) this.queueNamedPlaces(places);
     if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
   }
 
@@ -642,43 +649,35 @@ export class Translator {
   }
 
   /**
-   * A hint around the name its place shows is looked at again when the
-   * name comes or changes after the hint (`namePlace`): a settings page's
-   * last crumb, the name in a project's or a machine's row, a folder's path,
-   * a plugin's heading. `node` is what bb added or changed.
+   * The hints and texts that read a name somewhere else (`namePlace`,
+   * `tooltipHint`, `sheetTitleHint`) and what bb just changed there
+   * (`places`, one batch of records) are looked at again: a hint once per
+   * place, whatever order the name and the hint came in.
    */
-  private queueNamedPlace(node: Node): void {
-    if (this.nameHints === null) return;
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    if (element === null) return;
-    let hints: Iterable<Element> = [];
-    const header = element.closest(PAGE_HEADER);
-    const row = header === null ? (element.closest(PROJECT_ROW) ?? element.closest(MACHINE_ROW)) : null;
-    const item = header === null && row === null ? element.closest(LIST_ITEM) : null;
-    if (header !== null) hints = header.querySelectorAll(`${PAGE_HEADER_ACTIONS} [aria-label]`);
-    else if (row !== null) hints = row.querySelectorAll("[aria-label]");
-    else if (item !== null) hints = item.querySelectorAll(`${SETTINGS_CONTROL} [aria-label]`);
-    else {
-      const heading = element.closest("h1") ?? element.closest("h1 + *")?.previousElementSibling ?? null;
-      const controls = heading === null ? null : pluginHeaderControls(heading);
-      if (controls !== null) hints = controls.querySelectorAll("[aria-label]");
+  private queueNamedPlaces(places: NamedPlaces): void {
+    for (const [container, selector] of places.hints) {
+      for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
     }
-    for (const hint of hints) if (!element.contains(hint)) this.queue.add(hint);
+    for (const content of places.tooltips) this.requeueTexts(content);
+    if (places.groups) {
+      const document = this.root.ownerDocument ?? globalThis.document;
+      for (const sheet of document.querySelectorAll(GROUP_SHEET)) {
+        const title = sheet.getAttribute("aria-labelledby");
+        const heading = title === null || title.length === 0 ? null : document.getElementById(title);
+        if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
+        for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+      }
+    }
   }
 
   /**
-   * The tooltips `trigger` names in `aria-describedby` (Radix sets it while
-   * one is open) are read again: a tooltip that came before the link reads
-   * as its button now (`tooltipHint`).
+   * `element` and its texts are read again in the next flush, also a text
+   * that holds a translation of ours (which is otherwise left as it is).
    */
-  private queueTooltips(trigger: Node): void {
-    if (this.nameHints === null || trigger.nodeType !== Node.ELEMENT_NODE) return;
-    const ids = (trigger as Element).getAttribute("aria-describedby")?.split(/\s+/) ?? [];
-    const document = this.root.ownerDocument ?? globalThis.document;
-    for (const id of ids) {
-      const content = id.length === 0 ? null : document.getElementById(id)?.closest(TOOLTIP_CONTENT);
-      if (content != null) this.queue.add(content);
-    }
+  private requeueTexts(element: Element): void {
+    this.queue.add(element);
+    const walker = (element.ownerDocument ?? document).createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.placedTexts.add(text as Text);
   }
 
   /**
@@ -925,7 +924,8 @@ export class Translator {
     // of a project group's touch sheet holds the group's name too
     // (`sheetTitleHint`).
     // Such a text is looked at again wherever bb moves it.
-    const placed = this.tooltipHint(node, english) ?? this.sheetTitleHint(node, english);
+    const tooltip = this.tooltipHint(node, english);
+    const placed = tooltip !== undefined ? tooltip : this.sheetTitleHint(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
@@ -1324,12 +1324,7 @@ export class Translator {
     if (name.trim().length === 0) return null;
     const tag = heading.nextElementSibling === null ? "" : this.englishTextOf(heading.nextElementSibling, true).trim();
     if (tag.length === 0) return { heading, names: [name] };
-    const open = `${name} [`;
-    const at = hint.indexOf(open);
-    const end = at < 0 ? -1 : hint.indexOf("]", at + open.length);
-    const written = end < 0 ? null : hint.slice(at + open.length, end);
-    const tagged = written !== null && written.toLowerCase() === tag.toLowerCase() ? written : tag;
-    return { heading, names: [name, `${name} [${tagged}]`] };
+    return { heading, names: [name, ...taggedPluginNames(hint, name, tag)] };
   }
 
   /**
@@ -1986,7 +1981,7 @@ export class Translator {
   /**
    * The text of `element` as bb wrote it, normalized (`exact`: as it is):
    * our translations inside read as their originals. Empty for text longer
-   * than `limit`, by default a label's (a name a place shows takes
+   * than `limit`, by default a label's (a name a place shows is read whole,
    * `NAME_TEXT_LENGTH`).
    */
   private englishTextOf(element: Element, exact = false, limit = SLOT_TEXT_LENGTH): string {
@@ -2490,6 +2485,104 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
 }
 
 /**
+ * What one batch of bb's changes touched of the places whose hints read a
+ * name the page shows elsewhere (`Translator.namePlace`): the containers
+ * whose hints are read again, each with the selector of those hints and
+ * each once; the tooltips a button now names or no longer names; whether a
+ * project group's header in the sidebar changed (an open touch sheet reads
+ * its name there).
+ */
+class NamedPlaces {
+  readonly hints = new Map<Element, string>();
+  readonly tooltips = new Set<Element>();
+  groups = false;
+  private readonly path: string;
+  private readonly document: Document;
+
+  constructor(root: Node) {
+    this.document = root.ownerDocument ?? (root as Document);
+    this.path = this.document.defaultView?.location.pathname ?? "";
+  }
+
+  /** bb added or changed `node`. */
+  touched(node: Node): void {
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    if (element === null) return;
+    const header = element.closest(PAGE_HEADER);
+    if (header !== null) {
+      this.hints.set(header, `${PAGE_HEADER_ACTIONS} [aria-label]`);
+      return;
+    }
+    const row = element.closest(PROJECT_ROW) ?? element.closest(MACHINE_ROW);
+    if (row !== null) {
+      this.hints.set(row, "[aria-label]");
+      return;
+    }
+    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || element.querySelector(PROJECT_GROUP_NAME) !== null)) {
+      this.groups = true;
+    }
+    if (PROJECT_SETTINGS_PATH.test(this.path)) {
+      const item = element.closest(LIST_ITEM);
+      if (item !== null) this.hints.set(item, `${SETTINGS_CONTROL} [aria-label]`);
+    }
+    if (pluginIdOfPath(this.path) !== null) {
+      const heading =
+        element.closest("h1") ?? element.closest("h1 + *")?.previousElementSibling ?? element.querySelector("h1");
+      const controls = heading == null ? null : pluginHeaderControls(heading);
+      if (controls !== null) this.hints.set(controls, "[aria-label]");
+    }
+  }
+
+  /** `trigger`'s `aria-describedby` changed; it was `before`. */
+  linked(trigger: Node, before: string | null): void {
+    if (trigger.nodeType !== Node.ELEMENT_NODE) return;
+    const now = (trigger as Element).getAttribute("aria-describedby") ?? "";
+    for (const id of `${now} ${before ?? ""}`.split(/\s+/)) {
+      const content = id.length === 0 ? null : this.document.getElementById(id)?.closest(TOOLTIP_CONTENT);
+      if (content != null) this.tooltips.add(content);
+    }
+  }
+}
+
+/**
+ * The names with their tag that bb 0.52 shows as `name` and the tag `tag`
+ * on a plugin's page, as `hint` spells them: the parts of the hint that
+ * start with the name and that bb's plugin-display-name reads as that name
+ * and tag ("Notes [experimental]", "Notes[experimental]", "Notes [
+ * experimental ]" beside the tag "Experimental").
+ */
+function taggedPluginNames(hint: string, name: string, tag: string): string[] {
+  const found = new Set<string>();
+  for (let at = hint.indexOf(name); at >= 0; at = hint.indexOf(name, at + 1)) {
+    const from = at + name.length;
+    for (let end = hint.indexOf("]", from); end >= 0 && end - from <= 64; end = hint.indexOf("]", end + 1)) {
+      const written = hint.slice(at, end + 1);
+      const split = splitPluginDisplayName(written);
+      if (split !== null && split.name === name && split.tag === tag) found.add(written);
+    }
+  }
+  return [...found];
+}
+
+/**
+ * bb 0.52's plugin-display-name: a plugin's display name that ends in a
+ * tag in brackets ("Account Pooler [Experimental]") is the name and the
+ * tag's label (`experimental` in any case reads "Experimental", another tag
+ * as written); `null` for a name without a tag.
+ */
+function splitPluginDisplayName(display: string): { readonly name: string; readonly tag: string } | null {
+  const trimmed = display.trimEnd();
+  if (!trimmed.endsWith("]")) return null;
+  const open = trimmed.lastIndexOf("[");
+  if (open <= 0) return null;
+  const inner = trimmed.slice(open + 1, -1).trim();
+  if (inner.length === 0 || inner.length > 24 || inner.includes("[") || inner.includes("]")) return null;
+  const name = trimmed.slice(0, open).trimEnd();
+  if (name.length === 0) return null;
+  return { name, tag: inner.toLowerCase() === "experimental" ? "Experimental" : inner };
+}
+
+/**
  * The controls of the header of a plugin's page (bb 0.52's ToolsView) whose
  * heading is `heading`: the header's last child, beside the part with the
  * heading, holding its buttons ("<plugin> actions"); `null` for another
@@ -2515,9 +2608,9 @@ function pluginHeaderControls(heading: Element): Element | null {
  * the last in `smaller` (the child of the container the search came from),
  * the last, a fixed one, the only piece of the element right after
  * `smaller`, with nothing but whitespace between the two ("Sent to" in its
- * span, then the recipient's link), and a piece kept as written anyway
- * (`RowPiece.locked`: the recipient is a mention, a name), so the row never
- * takes a label that has a translation of its own. Any other row that
+ * span, then the recipient's link), that element a mention (`MENTION`, the
+ * recipient's thread) and its piece kept as written (`RowPiece.locked`), so
+ * the row never takes a label, code, a name or a button. Any other row that
  * would take a value from outside `smaller` stays refused.
  */
 function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element): boolean {
@@ -2534,6 +2627,7 @@ function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element)
   }
   if (next === null) return false;
   const last = members[count - 1]!;
+  if (!(next as Element).matches(MENTION)) return false;
   return next.contains(last) && found.nodes.every((node) => node === last || !next.contains(node));
 }
 

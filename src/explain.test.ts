@@ -354,6 +354,19 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(builtIn?.translation).toContain(shown);
   });
 
+  it("names the hint of a folder's path longer than any key", () => {
+    const path = `/srv/${"deep/".repeat(400)}extra`;
+    const result = explain(locale, `${path} actions`);
+    expect(result.reason).toBe("too-long");
+    expect(result.nameHints?.find((found) => found.place === "folder")).toEqual({
+      translation: hints.translate("folder", `${path} actions`, path),
+      place: "folder",
+      name: path,
+      template: "{name} actions",
+      file,
+    });
+  });
+
   it("lists none where the words leave no name, or bb would build no such hint", () => {
     expect(explain(locale, MISS).nameHints).toBeUndefined();
     expect(explain(locale, "Open").nameHints).toBeUndefined();
