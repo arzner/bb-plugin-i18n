@@ -990,7 +990,7 @@
 | Maximum UTF-8 size of a completion notification (1024-262144). | Максимальный размер уведомления о завершении в байтах UTF-8 (1024–262144). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
 | MB | МБ | SettingsView (text) | `src/bb-0.50.json` |
 | MCP connections | MCP-подключения | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
-| MCP connections \[Early access\] | MCP-подключения \[Ранний доступ\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
+| MCP connections \[Early access\] | MCP-подключения \[Бета-доступ\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
 | MCP HTTP request failed | Ошибка HTTP-запроса MCP | plugin provider-acp (message) | `src/bb-0.52-02.json` |
 | MCP in | MCP в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | MCP server | MCP-сервер | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-plugins.json` |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 | Show more | Показать ещё | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `core.json` |
 | Show more archived threads | Показать больше тредов из архива | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
 | Show more threads | Показать больше тредов | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
@@ -1005,6 +1006,5 @@
 | Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
 | Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
 | Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

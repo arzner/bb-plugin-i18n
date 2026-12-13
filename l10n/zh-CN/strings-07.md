@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
 | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
 | Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |

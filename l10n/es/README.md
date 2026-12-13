@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4332 |
+| translated | 4333 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 130 |
-| hints with the name their place shows | 15 |
+| templates | 131 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 44 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove instances |
-| [4](strings-04.md) | Remove machine | Thread titles, commit messages, and voic… |
-| [5](strings-05.md) | Thread working | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove instance |
+| [4](strings-04.md) | Remove instances | Thread titles |
+| [5](strings-05.md) | Thread titles, commit messages, and voic… | → rendering first cut |
 
 ## Templates
 
@@ -216,6 +216,7 @@ examples of the numbers it is used for.
 | `{n}` ready | **1:** `{n}` listo<br>**1000000, 0, 2, 3:** `{n}` listos |
 | `{n}` setting up | `{n}` en configuración |
 | Project (`{n}`) | Proyecto (`{n}`) |
+| Not found on `{name}`. Pick another machine above. | No se encontró en la máquina «`{name}`». Elige otra máquina arriba. |
 
 ## Hints with the name their place shows
 
@@ -235,15 +236,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Acciones de la sección «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir la máquina «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Acciones de la máquina «`{name}`» |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | Abrir los ajustes del proyecto «`{name}`» |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | Acciones del proyecto «`{name}`» |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Abrir los ajustes del proyecto «`{name}`» |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Acciones del proyecto «`{name}`» |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar el proyecto «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Acciones de la carpeta «`{name}`» |
-| `{name}` actions | the header of a plugin's page | Acciones del plugin «`{name}`» |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Acciones de la copia de trabajo en la máquina «`{name}`» |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Acciones del plugin «`{name}`» |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Activar el plugin «`{name}`» |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Desactivar el plugin «`{name}`» |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ajustes del plugin «`{name}`» |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ver detalles del plugin «`{name}`» |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Máquina: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`»: worktree de la carpeta «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`»: worktree de la carpeta «`{name3}`» |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | Reordenar la cuenta «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler (its label) | Abrir la cuenta «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler (its label) | Acciones de la cuenta «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | Ver detalles de la cuenta «`{name}`» |
+| Open `{name}` | an MCP connection's row | Abrir la conexión MCP «`{name}`» |
+| `{name}` actions | the header of a skill's page | Acciones de la habilidad «`{name}`» |
+| Enable `{name}` | an automation's row and the header of its page | Activar la automatización «`{name}`» |
+| Disable `{name}` | an automation's row and the header of its page | Desactivar la automatización «`{name}`» |
+| `{name}` actions | an automation's row and the header of its page | Acciones de la automatización «`{name}`» |
 
 ## The sidebar's usage panel
 

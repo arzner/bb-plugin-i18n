@@ -246,5 +246,9 @@
   {
     "en": "transferred to",
     "ja": "を親スレッドに移動："
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "ja": "このマシンには見つかりません。上で別のマシンを選んでください。"
   }
 ]

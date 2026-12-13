@@ -3,6 +3,43 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.28 (bb 0.52.0)
+
+- The hints around a name that #187 left English are translated in their
+  places, in every language, around the name each place shows, kept byte
+  for byte (#195): the menu of a machine's checkout on a project's
+  settings page ("<machine> checkout actions"); the switch and the
+  settings of a plugin's page ("Disable <plugin>", "<plugin> settings");
+  a plugin's card in the catalog ("Open <plugin> details", its switch)
+  and its row among an author's other plugins, a built-in plugin's name as
+  the card shows it; the handle that reorders a project in Settings →
+  Projects ("Reorder <project>"); an account's row in the Account Pooler
+  ("Open <label>", "<label> actions", "Reorder <label>", "Open <label>
+  details"); an MCP connection's row ("Open <name>"); the menu of a
+  skill's page; an automation's row (its switch and its menu) and the menu
+  of its page; and a machine group's touch sheet on a phone, read as the
+  group's menu while that group's menu button is the sidebar's one open
+  menu. In the places of a checkout, an account, a connection, a skill and
+  an automation every hint holds the name, so one that names something
+  else stays English. The names those hints hold stay as written where
+  the places show them, as they were translated as labels before (an
+  account or an automation named "Settings"): the folder's name above its
+  path on a project's settings page, an account's label, an MCP
+  connection's name and an automation's name in their rows, and the
+  heading of an automation's or a skill's page.
+  Left English on purpose: "Open <path>" in the git panel and the thread
+  info (the row shows only the base name), the "Sent to" / "Message from"
+  tooltip of a timeline row (one string around a thread's title), and the
+  catalog's install hints (#208). The project menu of bb's app header is
+  not rendered by bb 0.52.
+- The file preview's "Not found on <machine>. Pick another machine above."
+  is translated in every language with the machine's name as written,
+  also one that reads like a label ("Server") or a sentence (#197); bb's
+  own "this machine" in its place has an exact entry of its own.
+- Russian: the MCP gateway's name with its tag reads «MCP-подключения
+  [Бета-доступ]», the glossary's tag as the card shows it (it read «Ранний
+  доступ» in the hints around it).
+
 ## 0.12.27 (bb 0.52.0)
 
 - An account's names stay as written in the sidebar's usage panel and on

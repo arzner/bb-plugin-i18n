@@ -425,6 +425,19 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    專案「{name}」在機器「{name2}」上的預熱工作樹：資料夾「{name3}」的工作樹. The `title` of the machine a terminal
    starts on (`terminal`) is 機器：{name}, like bb's own "Machine: Loading…".
+8. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page 機器「{name}」上工作副本的操作 (`{name}` is the machine); the switch and
+   the settings of a plugin's page and its card in the catalog 啟用外掛「{name}」,
+   停用外掛「{name}」, 外掛「{name}」的設定, 開啟外掛「{name}」的詳細資訊; the drag handle of a project
+   in Settings → Projects 調整專案「{name}」的順序; an account's row in the Account
+   Pooler 開啟帳號「{name}」, 帳號「{name}」的操作, 調整帳號「{name}」的順序, 開啟帳號「{name}」的詳細資訊
+   (`{name}` is the account's label); an MCP connection's row 開啟 MCP
+   連線「{name}」; a skill's page 技能「{name}」的操作; an automation's row and page
+   啟用自動化「{name}」, 停用自動化「{name}」, 自動化「{name}」的操作. A machine group's touch sheet
+   on a phone reads as the group's menu. The file preview's "Not found on
+   <machine>. Pick another machine above." (#197) is a template that keeps the
+   machine's name as written: 在機器「{name}」上找不到。請在上方選擇其他機器。; bb's own "this
+   machine" in its place is an exact entry, 在這台機器上找不到。請在上方選擇其他機器。.
 
 ## Context-dependent entries (context.json)
 

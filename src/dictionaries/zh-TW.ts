@@ -2364,6 +2364,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "未送達",
   "Not found": "找不到",
   "Not found on this machine.": "在這台機器上找不到。",
+  "Not found on this machine. Pick another machine above.": "在這台機器上找不到。請在上方選擇其他機器。",
   "Not installed": "未安裝",
   "Not installed on this machine.": "此機器上未安裝。",
   "Not linked": "未關聯",
@@ -4520,6 +4521,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n} 個就緒" },
   { en: "{n} setting up", text: "{n} 個設定中" },
   { en: "Project ({n})", text: "專案（{n}）" },
+  { en: "Not found on {name}. Pick another machine above.", text: "在機器「{name}」上找不到。請在上方選擇其他機器。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4531,13 +4533,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "機器「{name}」的操作", place: "machine" },
   { en: "Open {name} settings", text: "開啟專案「{name}」的設定", place: "project" },
   { en: "{name} actions", text: "專案「{name}」的操作", place: "project" },
+  { en: "Reorder {name}", text: "調整專案「{name}」的順序", place: "project" },
   { en: "{name} actions", text: "資料夾「{name}」的操作", place: "folder" },
+  { en: "{name} checkout actions", text: "機器「{name}」上工作副本的操作", place: "checkout" },
   { en: "{name} actions", text: "外掛「{name}」的操作", place: "plugin" },
+  { en: "Enable {name}", text: "啟用外掛「{name}」", place: "plugin" },
+  { en: "Disable {name}", text: "停用外掛「{name}」", place: "plugin" },
+  { en: "{name} settings", text: "外掛「{name}」的設定", place: "plugin" },
+  { en: "Open {name} details", text: "開啟外掛「{name}」的詳細資訊", place: "plugin" },
   { en: "Machine: {name}", text: "機器：{name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "專案「{name}」的預熱工作樹", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "專案「{name}」的預熱工作樹：資料夾「{name2}」的工作樹", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "專案「{name}」在機器「{name2}」上的預熱工作樹：資料夾「{name3}」的工作樹", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "調整帳號「{name}」的順序", place: "account" },
+  { en: "Open {name}", text: "開啟帳號「{name}」", place: "account" },
+  { en: "{name} actions", text: "帳號「{name}」的操作", place: "account" },
+  { en: "Open {name} details", text: "開啟帳號「{name}」的詳細資訊", place: "account" },
+  { en: "Open {name}", text: "開啟 MCP 連線「{name}」", place: "connection" },
+  { en: "{name} actions", text: "技能「{name}」的操作", place: "skill" },
+  { en: "Enable {name}", text: "啟用自動化「{name}」", place: "automation" },
+  { en: "Disable {name}", text: "停用自動化「{name}」", place: "automation" },
+  { en: "{name} actions", text: "自動化「{name}」的操作", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

@@ -250,5 +250,9 @@
   {
     "en": "transferred to",
     "zh-TW": "已轉移給"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "zh-TW": "在這台機器上找不到。請在上方選擇其他機器。"
   }
 ]

@@ -297,6 +297,7 @@
 | Not delivered | Nicht zugestellt | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | Nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
 | Not found on this machine. | Auf diesem Rechner nicht gefunden. | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
+| Not found on this machine. Pick another machine above. | Auf diesem Rechner nicht gefunden. Wähle oben einen anderen Rechner. |  | `core.json` |
 | Not installed | Nicht installiert | SettingsView, update-state (label, missing, text) | `src/bb-0.50-22.json` |
 | Not installed on this machine. | Auf diesem Rechner nicht installiert. | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.50-18.json` |
 | Not linked | Nicht verknüpft | plugin tasks (noneLabel, text) | `src/bb-0.50-34.json` |
@@ -1005,6 +1006,5 @@
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
-| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

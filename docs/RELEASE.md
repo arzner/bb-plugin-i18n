@@ -146,6 +146,25 @@ the line before "Previous question", told by its paragraph's class
 `max-h-[calc(5lh+0.125rem)]`, which must stay that line's alone); compare them with
 `src/unmarked-names.test.ts`.
 
+The name hints of #195 find their places by markup too; compare these with
+the fixtures of `src/name-places-plugins.test.ts` and follow a change in
+both: a checkout's row nested in its machine's row on a project's settings
+page (`ProjectDetailSettingsView-*.js`: `${host.name} checkout actions`,
+the machine's link after its icon); the catalog's card (`ToolsView-*.js`:
+the empty button `Open ${displayName} details` first, the name with its tag
+in the second part, the switch in the footer) and an author's rows
+(`resource-list-*.js`, `data-resource-row`); the handle right before a
+project's row (`sortable-settings-rows-*.js`, `aria-roledescription`); the
+Account Pooler's row (`account-pool` chunk: the handle, the button with the
+label first, the menu, the details); the MCP gateway's row (`li > button`,
+the name above the address); the header of a skill's page and of an
+automation's page (the `skills` and `automations` chunks: one `h1` in the
+header's first part, the menu `${name} actions` last, and their paths
+`…/skill/<id>`, `…/registry/<id>`, `…/automations/<project>/<id>`); an
+automation's row (`data-row-action`); and a machine group's touch sheet
+(`thread-list`'s `mobileTitle` `${label} actions`, its menu button's
+`aria-expanded`).
+
 For every language:
 
 ```sh

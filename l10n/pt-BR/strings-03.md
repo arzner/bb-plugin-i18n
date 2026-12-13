@@ -441,6 +441,7 @@
 | Not delivered | Não entregue | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | Não encontrado | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not found on this machine. | Não encontrado nesta máquina. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
+| Not found on this machine. Pick another machine above. | Não encontrado nesta máquina. Escolha outra máquina acima. |  | `core.json` |
 | Not installed | Não instalado | SettingsView, update-state (label, missing, text) | `src/bb-0.51-04.json` |
 | Not installed on this machine. | Não instalado nesta máquina. | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-04.json` |
 | Not linked | Não vinculado | plugin tasks (noneLabel, text) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Remove every stored header | Remover todos os cabeçalhos guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Remover pasta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | Remover instância | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

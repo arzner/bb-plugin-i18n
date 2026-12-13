@@ -675,6 +675,7 @@
 | Not delivered | 未配信 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | 見つかりません | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not found on this machine. | このマシンには見つかりません。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
+| Not found on this machine. Pick another machine above. | このマシンには見つかりません。上で別のマシンを選んでください。 |  | `core.json` |
 | Not installed | 未インストール | SettingsView, update-state (label, missing, text) | `src/bb-0.51-04.json` |
 | Not installed on this machine. | このマシンにはインストールされていません。 | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-04.json` |
 | Not linked | 未関連付け | plugin tasks (noneLabel, text) | `src/bb-0.51-08.json` |
@@ -1005,6 +1006,5 @@
 | Plugin removed from bb | プラグインを bb から削除しました | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin returned an unexpected createSideChat response. | プラグインが予期しない createSideChat の応答を返しました。 | plugin side-chat (text) | `src/bb-0.51-08.json` |
 | Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
-| Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

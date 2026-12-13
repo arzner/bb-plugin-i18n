@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4818 |
+| translated | 4819 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 127 |
-| hints with the name their place shows | 15 |
+| templates | 128 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | sentences translated as one unit | 46 |
 | window titles | 40 |
@@ -64,9 +64,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupt (Control C) |
-| [3](strings-03.md) | Interrupted fetch: | Plugin safe mode is off |
-| [4](strings-04.md) | Plugin safe mode is on | Starting background command |
-| [5](strings-05.md) | Starting sign in… | → rendering first cut |
+| [3](strings-03.md) | Interrupted fetch: | Plugin RPC request failed |
+| [4](strings-04.md) | Plugin safe mode is off | Starting |
+| [5](strings-05.md) | Starting background command | → rendering first cut |
 
 ## Templates
 
@@ -205,6 +205,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` ready | `{n}`件準備完了 |
 | `{n}` setting up | `{n}`件セットアップ中 |
 | Project (`{n}`) | プロジェクト（`{n}`） |
+| Not found on `{name}`. Pick another machine above. | マシン「`{name}`」には見つかりません。上で別のマシンを選んでください。 |
 
 ## Hints with the name their place shows
 
@@ -224,15 +225,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションの操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」を開く |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」の操作 |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | プロジェクト「`{name}`」の設定を開く |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | プロジェクト「`{name}`」の操作 |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の設定を開く |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の操作 |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」を並べ替え |
 | `{name}` actions | a folder's row on a project's settings page | フォルダー「`{name}`」の操作 |
-| `{name}` actions | the header of a plugin's page | プラグイン「`{name}`」の操作 |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | マシン「`{name}`」の作業コピーの操作 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」を有効にする |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」を無効にする |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の設定 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の詳細を開く |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | マシン：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name2}`」のワークツリー |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name3}`」のワークツリー |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | アカウント「`{name}`」を並べ替え |
+| Open `{name}` | an account's row in the Account Pooler (its label) | アカウント「`{name}`」を開く |
+| `{name}` actions | an account's row in the Account Pooler (its label) | アカウント「`{name}`」の操作 |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | アカウント「`{name}`」の詳細を開く |
+| Open `{name}` | an MCP connection's row | MCP 接続「`{name}`」を開く |
+| `{name}` actions | the header of a skill's page | スキル「`{name}`」の操作 |
+| Enable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする |
+| Disable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする |
+| `{name}` actions | an automation's row and the header of its page | オートメーション「`{name}`」の操作 |
 
 ## The sidebar's usage panel
 

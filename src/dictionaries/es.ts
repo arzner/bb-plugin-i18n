@@ -2336,6 +2336,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "No entregado",
   "Not found": "No encontrado",
   "Not found on this machine.": "No se encontró en esta máquina.",
+  "Not found on this machine. Pick another machine above.": "No se encontró en esta máquina. Elige otra máquina arriba.",
   "Not installed": "No instalado",
   "Not installed on this machine.": "No instalado en esta máquina.",
   "Not linked": "Sin vincular",
@@ -4480,6 +4481,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n} listo|{n} listos" },
   { en: "{n} setting up", text: "{n} en configuración" },
   { en: "Project ({n})", text: "Proyecto ({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "No se encontró en la máquina «{name}». Elige otra máquina arriba." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4491,13 +4493,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Acciones de la máquina «{name}»", place: "machine" },
   { en: "Open {name} settings", text: "Abrir los ajustes del proyecto «{name}»", place: "project" },
   { en: "{name} actions", text: "Acciones del proyecto «{name}»", place: "project" },
+  { en: "Reorder {name}", text: "Reordenar el proyecto «{name}»", place: "project" },
   { en: "{name} actions", text: "Acciones de la carpeta «{name}»", place: "folder" },
+  { en: "{name} checkout actions", text: "Acciones de la copia de trabajo en la máquina «{name}»", place: "checkout" },
   { en: "{name} actions", text: "Acciones del plugin «{name}»", place: "plugin" },
+  { en: "Enable {name}", text: "Activar el plugin «{name}»", place: "plugin" },
+  { en: "Disable {name}", text: "Desactivar el plugin «{name}»", place: "plugin" },
+  { en: "{name} settings", text: "Ajustes del plugin «{name}»", place: "plugin" },
+  { en: "Open {name} details", text: "Ver detalles del plugin «{name}»", place: "plugin" },
   { en: "Machine: {name}", text: "Máquina: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "Worktrees listos del proyecto «{name}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Worktrees listos del proyecto «{name}»: worktree de la carpeta «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»: worktree de la carpeta «{name3}»", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "Reordenar la cuenta «{name}»", place: "account" },
+  { en: "Open {name}", text: "Abrir la cuenta «{name}»", place: "account" },
+  { en: "{name} actions", text: "Acciones de la cuenta «{name}»", place: "account" },
+  { en: "Open {name} details", text: "Ver detalles de la cuenta «{name}»", place: "account" },
+  { en: "Open {name}", text: "Abrir la conexión MCP «{name}»", place: "connection" },
+  { en: "{name} actions", text: "Acciones de la habilidad «{name}»", place: "skill" },
+  { en: "Enable {name}", text: "Activar la automatización «{name}»", place: "automation" },
+  { en: "Disable {name}", text: "Desactivar la automatización «{name}»", place: "automation" },
+  { en: "{name} actions", text: "Acciones de la automatización «{name}»", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

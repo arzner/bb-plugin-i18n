@@ -45,13 +45,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6041 |
+| translated | 6042 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 127 |
-| hints with the name their place shows | 15 |
+| templates | 128 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | sentences translated as one unit | 44 |
 | window titles | 40 |
@@ -65,10 +65,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit + squash merge |
 | [2](strings-02.md) | Commit and squash merge | Fetched: |
 | [3](strings-03.md) | Fetching | Needs a key |
-| [4](strings-04.md) | Needs attention | Read from a command — never stored by bb |
-| [5](strings-05.md) | Read from a file — never stored by bb | Starting terminal |
-| [6](strings-06.md) | Starting terminal... | Writes the scope into a local directory… |
-| [7](strings-07.md) | Writing documents for agents. Use when c… | 🧠 Extended |
+| [4](strings-04.md) | Needs attention | Read from |
+| [5](strings-05.md) | Read from a command — never stored by bb | Starting sign-in… |
+| [6](strings-06.md) | Starting terminal | Write to |
+| [7](strings-07.md) | Writes the scope into a local directory… | 🧠 Extended |
 
 ## Templates
 
@@ -207,6 +207,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` ready | `{n}` 个就绪 |
 | `{n}` setting up | `{n}` 个设置中 |
 | Project (`{n}`) | 项目（`{n}`） |
+| Not found on `{name}`. Pick another machine above. | 在机器“`{name}`”上未找到。请在上方选择其他机器。 |
 
 ## Hints with the name their place shows
 
@@ -226,15 +227,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`”分区操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | 打开机器“`{name}`” |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | 机器“`{name}`”的操作 |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | 打开项目“`{name}`”的设置 |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | 项目“`{name}`”的操作 |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 打开项目“`{name}`”的设置 |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 项目“`{name}`”的操作 |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 调整项目“`{name}`”的顺序 |
 | `{name}` actions | a folder's row on a project's settings page | 文件夹“`{name}`”的操作 |
-| `{name}` actions | the header of a plugin's page | 插件“`{name}`”的操作 |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | 机器“`{name}`”上工作副本的操作 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 插件“`{name}`”的操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 启用插件“`{name}`” |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 停用插件“`{name}`” |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 插件“`{name}`”的设置 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 打开插件“`{name}`”的详情 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 机器：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树：文件夹“`{name2}`”的工作树 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树：文件夹“`{name3}`”的工作树 |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | 调整账号“`{name}`”的顺序 |
+| Open `{name}` | an account's row in the Account Pooler (its label) | 打开账号“`{name}`” |
+| `{name}` actions | an account's row in the Account Pooler (its label) | 账号“`{name}`”的操作 |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | 打开账号“`{name}`”的详情 |
+| Open `{name}` | an MCP connection's row | 打开 MCP 连接“`{name}`” |
+| `{name}` actions | the header of a skill's page | 技能“`{name}`”的操作 |
+| Enable `{name}` | an automation's row and the header of its page | 启用自动化“`{name}`” |
+| Disable `{name}` | an automation's row and the header of its page | 停用自动化“`{name}`” |
+| `{name}` actions | an automation's row and the header of its page | 自动化“`{name}`”的操作 |
 
 ## The sidebar's usage panel
 

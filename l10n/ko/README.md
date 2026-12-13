@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4375 |
+| translated | 4376 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 127 |
-| hints with the name their place shows | 15 |
+| templates | 128 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 44 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove instance |
-| [4](strings-04.md) | Remove instances | Thread titles |
-| [5](strings-05.md) | Thread titles, commit messages, and voic… | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove from bb |
+| [4](strings-04.md) | Remove instance | Thread timeline turn-state context is mi… |
+| [5](strings-05.md) | Thread titles | → rendering first cut |
 
 ## Templates
 
@@ -211,6 +211,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` ready | `{n}`개 준비됨 |
 | `{n}` setting up | `{n}`개 설정 중 |
 | Project (`{n}`) | 프로젝트(`{n}`) |
+| Not found on `{name}`. Pick another machine above. | “`{name}`” 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요. |
 
 ## Hints with the name their place shows
 
@@ -230,15 +231,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 작업 |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | “`{name}`” 프로젝트 설정 열기 |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | “`{name}`” 프로젝트 작업 |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 설정 열기 |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 작업 |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 순서 변경 |
 | `{name}` actions | a folder's row on a project's settings page | “`{name}`” 폴더 작업 |
-| `{name}` actions | the header of a plugin's page | “`{name}`” 플러그인 작업 |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | “`{name}`” 머신의 작업 사본 작업 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 작업 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 사용 |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 사용 안 함 |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 설정 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 세부 정보 열기 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 머신: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리: “`{name2}`” 폴더의 워크트리 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리: “`{name3}`” 폴더의 워크트리 |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | “`{name}`” 계정 순서 변경 |
+| Open `{name}` | an account's row in the Account Pooler (its label) | “`{name}`” 계정 열기 |
+| `{name}` actions | an account's row in the Account Pooler (its label) | “`{name}`” 계정 작업 |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | “`{name}`” 계정 세부 정보 열기 |
+| Open `{name}` | an MCP connection's row | “`{name}`” MCP 연결 열기 |
+| `{name}` actions | the header of a skill's page | “`{name}`” 스킬 작업 |
+| Enable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 |
+| Disable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함 |
+| `{name}` actions | an automation's row and the header of its page | “`{name}`” 자동화 작업 |
 
 ## The sidebar's usage panel
 

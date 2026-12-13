@@ -411,6 +411,7 @@
 | Not delivered | Не доставлено | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | Не найдено | thread-detail (text) | `src/batch3.json` |
 | Not found on this machine. | Не найдено на этой машине. | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
+| Not found on this machine. Pick another machine above. | Не найдено на этой машине. Выбери другую машину выше. |  | `core.json` |
 | Not installed | Не установлено | SettingsView, update-state (label, missing, text) | `src/wave2-01.json` |
 | Not installed on this machine. | Не установлено на этой машине. | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/batch3.json` |
 | Not linked | Не связано | plugin tasks (noneLabel, text) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | Project (Off) | Проект (Выкл) |  | `core.json` |
 | Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

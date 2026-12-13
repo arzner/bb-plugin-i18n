@@ -250,5 +250,9 @@
   {
     "en": "transferred to",
     "pt-BR": "transferida para"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "pt-BR": "Não encontrado nesta máquina. Escolha outra máquina acima."
   }
 ]

@@ -368,6 +368,24 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    «Worktrees listos del proyecto «{name}» en la máquina «{name2}»: worktree de la carpeta «{name3}»». The `title` of the machine a terminal
    starts on (`terminal`) is «Máquina: {name}», like bb's own "Machine: Loading…".
+9. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page «Acciones de la copia de trabajo en la máquina «{name}»»
+   (`{name}` is the machine); the switch and the settings of a plugin's page
+   and its card in the catalog «Activar el plugin «{name}»», «Desactivar el
+   plugin «{name}»», «Ajustes del plugin «{name}»», «Ver detalles del plugin
+   «{name}»»; the drag handle of a project in Settings → Projects «Reordenar el
+   proyecto «{name}»»; an account's row in the Account Pooler «Abrir la cuenta
+   «{name}»», «Acciones de la cuenta «{name}»», «Reordenar la cuenta «{name}»»,
+   «Ver detalles de la cuenta «{name}»» (`{name}` is the account's label); an
+   MCP connection's row «Abrir la conexión MCP «{name}»»; a skill's page
+   «Acciones de la habilidad «{name}»»; an automation's row and page «Activar
+   la automatización «{name}»», «Desactivar la automatización «{name}»»,
+   «Acciones de la automatización «{name}»». A machine group's touch sheet on a
+   phone reads as the group's menu. The file preview's "Not found on <machine>.
+   Pick another machine above." (#197) is a template that keeps the machine's
+   name as written: «No se encontró en la máquina «{name}». Elige otra máquina
+   arriba.»; bb's own "this machine" in its place is an exact entry, «No se
+   encontró en esta máquina. Elige otra máquina arriba.».
 
 ## Sentences split into pieces (rows.json)
 

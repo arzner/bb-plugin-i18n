@@ -3165,6 +3165,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "未送达",
   "Not found": "未找到",
   "Not found on this machine.": "在这台机器上未找到。",
+  "Not found on this machine. Pick another machine above.": "在这台机器上未找到。请在上方选择其他机器。",
   "Not installed": "未安装",
   "Not installed on this machine.": "此机器上未安装。",
   "Not linked": "未关联",
@@ -6186,6 +6187,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n} 个就绪" },
   { en: "{n} setting up", text: "{n} 个设置中" },
   { en: "Project ({n})", text: "项目（{n}）" },
+  { en: "Not found on {name}. Pick another machine above.", text: "在机器“{name}”上未找到。请在上方选择其他机器。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6197,13 +6199,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "机器“{name}”的操作", place: "machine" },
   { en: "Open {name} settings", text: "打开项目“{name}”的设置", place: "project" },
   { en: "{name} actions", text: "项目“{name}”的操作", place: "project" },
+  { en: "Reorder {name}", text: "调整项目“{name}”的顺序", place: "project" },
   { en: "{name} actions", text: "文件夹“{name}”的操作", place: "folder" },
+  { en: "{name} checkout actions", text: "机器“{name}”上工作副本的操作", place: "checkout" },
   { en: "{name} actions", text: "插件“{name}”的操作", place: "plugin" },
+  { en: "Enable {name}", text: "启用插件“{name}”", place: "plugin" },
+  { en: "Disable {name}", text: "停用插件“{name}”", place: "plugin" },
+  { en: "{name} settings", text: "插件“{name}”的设置", place: "plugin" },
+  { en: "Open {name} details", text: "打开插件“{name}”的详情", place: "plugin" },
   { en: "Machine: {name}", text: "机器：{name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "项目“{name}”的预热工作树", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "项目“{name}”在机器“{name2}”上的预热工作树", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "项目“{name}”的预热工作树：文件夹“{name2}”的工作树", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "项目“{name}”在机器“{name2}”上的预热工作树：文件夹“{name3}”的工作树", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "调整账号“{name}”的顺序", place: "account" },
+  { en: "Open {name}", text: "打开账号“{name}”", place: "account" },
+  { en: "{name} actions", text: "账号“{name}”的操作", place: "account" },
+  { en: "Open {name} details", text: "打开账号“{name}”的详情", place: "account" },
+  { en: "Open {name}", text: "打开 MCP 连接“{name}”", place: "connection" },
+  { en: "{name} actions", text: "技能“{name}”的操作", place: "skill" },
+  { en: "Enable {name}", text: "启用自动化“{name}”", place: "automation" },
+  { en: "Disable {name}", text: "停用自动化“{name}”", place: "automation" },
+  { en: "{name} actions", text: "自动化“{name}”的操作", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

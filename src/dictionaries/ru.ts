@@ -2708,7 +2708,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MB": "МБ",
   "MCP HTTP request failed": "Ошибка HTTP-запроса MCP",
   "MCP connections": "MCP-подключения",
-  "MCP connections [Early access]": "MCP-подключения [Ранний доступ]",
+  "MCP connections [Early access]": "MCP-подключения [Бета-доступ]",
   "MCP in": "MCP в",
   "MCP server": "MCP-сервер",
   "MCP server · tool call approval": "MCP-сервер · подтверждение вызова инструмента",
@@ -3186,6 +3186,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "Не доставлено",
   "Not found": "Не найдено",
   "Not found on this machine.": "Не найдено на этой машине.",
+  "Not found on this machine. Pick another machine above.": "Не найдено на этой машине. Выбери другую машину выше.",
   "Not installed": "Не установлено",
   "Not installed on this machine.": "Не установлено на этой машине.",
   "Not linked": "Не связано",
@@ -6252,6 +6253,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "готово: {n}" },
   { en: "{n} setting up", text: "настраивается: {n}" },
   { en: "Project ({n})", text: "Проект ({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "Не найдено на машине «{name}». Выбери другую машину выше." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6263,13 +6265,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Действия с машиной «{name}»", place: "machine" },
   { en: "Open {name} settings", text: "Открыть настройки проекта «{name}»", place: "project" },
   { en: "{name} actions", text: "Действия с проектом «{name}»", place: "project" },
+  { en: "Reorder {name}", text: "Переместить проект «{name}»", place: "project" },
   { en: "{name} actions", text: "Действия с папкой «{name}»", place: "folder" },
+  { en: "{name} checkout actions", text: "Действия с рабочей копией на машине «{name}»", place: "checkout" },
   { en: "{name} actions", text: "Действия с плагином «{name}»", place: "plugin" },
+  { en: "Enable {name}", text: "Включить плагин «{name}»", place: "plugin" },
+  { en: "Disable {name}", text: "Отключить плагин «{name}»", place: "plugin" },
+  { en: "{name} settings", text: "Настройки плагина «{name}»", place: "plugin" },
+  { en: "Open {name} details", text: "Подробнее о плагине «{name}»", place: "plugin" },
   { en: "Machine: {name}", text: "Машина: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "Готовые рабочие деревья проекта «{name}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "Готовые рабочие деревья проекта «{name}» на машине «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Готовые рабочие деревья проекта «{name}»: рабочее дерево папки «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Готовые рабочие деревья проекта «{name}» на машине «{name2}»: рабочее дерево папки «{name3}»", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "Переместить аккаунт «{name}»", place: "account" },
+  { en: "Open {name}", text: "Открыть аккаунт «{name}»", place: "account" },
+  { en: "{name} actions", text: "Действия с аккаунтом «{name}»", place: "account" },
+  { en: "Open {name} details", text: "Подробнее об аккаунте «{name}»", place: "account" },
+  { en: "Open {name}", text: "Открыть MCP-подключение «{name}»", place: "connection" },
+  { en: "{name} actions", text: "Действия с навыком «{name}»", place: "skill" },
+  { en: "Enable {name}", text: "Включить автоматизацию «{name}»", place: "automation" },
+  { en: "Disable {name}", text: "Отключить автоматизацию «{name}»", place: "automation" },
+  { en: "{name} actions", text: "Действия с автоматизацией «{name}»", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

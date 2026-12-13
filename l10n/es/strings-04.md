@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instances | Quitar instancias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Quitar máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
 | Remove orphans | Quitar huérfanos | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove plugin from bb? | ¿Quitar el plugin de bb? | ToolsView (title) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Thread timeline renderer context is missing | Falta el contexto del renderizador del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Falta el contexto del estado de turno del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Títulos de hilos | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de hilos, mensajes de commit y entrada de voz de bb cloud, incluidos con tu cuenta de bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -441,6 +441,7 @@
 | Not delivered | 未送達 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | 找不到 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not found on this machine. | 在這台機器上找不到。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
+| Not found on this machine. Pick another machine above. | 在這台機器上找不到。請在上方選擇其他機器。 |  | `core.json` |
 | Not installed | 未安裝 | SettingsView, update-state (label, missing, text) | `src/bb-0.51-04.json` |
 | Not installed on this machine. | 此機器上未安裝。 | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-04.json` |
 | Not linked | 未關聯 | plugin tasks (noneLabel, text) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | 從 bb 中移除 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | 移除執行個體 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -218,5 +218,9 @@
   {
     "en": "transferred to",
     "de": "übertragen an"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "de": "Auf diesem Rechner nicht gefunden. Wähle oben einen anderen Rechner."
   }
 ]

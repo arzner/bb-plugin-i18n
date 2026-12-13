@@ -362,6 +362,21 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー：フォルダー「{name3}」のワークツリー. The `title` of the machine a terminal
    starts on (`terminal`) is マシン：{name}, like bb's own "Machine: Loading…".
+8. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page マシン「{name}」の作業コピーの操作 (`{name}` is the machine); the switch
+   and the settings of a plugin's page and its card in the catalog
+   プラグイン「{name}」を有効にする, プラグイン「{name}」を無効にする, プラグイン「{name}」の設定,
+   プラグイン「{name}」の詳細を開く; the drag handle of a project in Settings → Projects
+   プロジェクト「{name}」を並べ替え; an account's row in the Account Pooler
+   アカウント「{name}」を開く, アカウント「{name}」の操作, アカウント「{name}」を並べ替え, アカウント「{name}」の詳細を開く
+   (`{name}` is the account's label); an MCP connection's row MCP
+   接続「{name}」を開く; a skill's page スキル「{name}」の操作; an automation's row and page
+   オートメーション「{name}」を有効にする, オートメーション「{name}」を無効にする, オートメーション「{name}」の操作. A
+   machine group's touch sheet on a phone reads as the group's menu. The file
+   preview's "Not found on <machine>. Pick another machine above." (#197) is a
+   template that keeps the machine's name as written:
+   マシン「{name}」には見つかりません。上で別のマシンを選んでください。; bb's own "this machine" in its place
+   is an exact entry, このマシンには見つかりません。上で別のマシンを選んでください。.
 
 ## Sentences split into pieces (rows.json)
 

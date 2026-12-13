@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4326 |
+| translated | 4327 |
 | kept in English on purpose | 51 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 125 |
-| hints with the name their place shows | 15 |
+| templates | 126 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 44 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove instance |
-| [4](strings-04.md) | Remove instances | Thread titles |
-| [5](strings-05.md) | Thread titles, commit messages, and voic… | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove from bb |
+| [4](strings-04.md) | Remove instance | Thread timeline turn-state context is mi… |
+| [5](strings-05.md) | Thread titles | → rendering first cut |
 
 ## Templates
 
@@ -211,6 +211,7 @@ examples of the numbers it is used for.
 | `{n}` ready | **0, 1:** `{n}` pronto<br>**1000000, 2, 3, 4:** `{n}` prontos |
 | `{n}` setting up | `{n}` em configuração |
 | Project (`{n}`) | Projeto (`{n}`) |
+| Not found on `{name}`. Pick another machine above. | Não encontrado na máquina “`{name}`”. Escolha outra máquina acima. |
 
 ## Hints with the name their place shows
 
@@ -230,15 +231,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Ações da seção “`{name}`” |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir a máquina “`{name}`” |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Ações da máquina “`{name}`” |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | Abrir os ajustes do projeto “`{name}`” |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | Ações do projeto “`{name}`” |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Abrir os ajustes do projeto “`{name}`” |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Ações do projeto “`{name}`” |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar o projeto “`{name}`” |
 | `{name}` actions | a folder's row on a project's settings page | Ações da pasta “`{name}`” |
-| `{name}` actions | the header of a plugin's page | Ações do plugin “`{name}`” |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Ações da cópia local na máquina “`{name}`” |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ações do plugin “`{name}`” |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ativar o plugin “`{name}`” |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Desativar o plugin “`{name}`” |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ajustes do plugin “`{name}`” |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ver detalhes do plugin “`{name}`” |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Máquina: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`” |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`”: worktree da pasta “`{name2}`” |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`”: worktree da pasta “`{name3}`” |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | Reordenar a conta “`{name}`” |
+| Open `{name}` | an account's row in the Account Pooler (its label) | Abrir a conta “`{name}`” |
+| `{name}` actions | an account's row in the Account Pooler (its label) | Ações da conta “`{name}`” |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | Ver detalhes da conta “`{name}`” |
+| Open `{name}` | an MCP connection's row | Abrir a conexão MCP “`{name}`” |
+| `{name}` actions | the header of a skill's page | Ações da habilidade “`{name}`” |
+| Enable `{name}` | an automation's row and the header of its page | Ativar a automação “`{name}`” |
+| Disable `{name}` | an automation's row and the header of its page | Desativar a automação “`{name}`” |
+| `{name}` actions | an automation's row and the header of its page | Ações da automação “`{name}`” |
 
 ## The sidebar's usage panel
 
