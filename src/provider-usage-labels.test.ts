@@ -18,9 +18,12 @@
  *   name ("Max", "Prolite"), also in the plan's badge of an account, where
  *   "Max" or "Team" would otherwise be a key (`PROVIDER_PLAN_SELECTOR`).
  *
- * The hints of a window in the sidebar's usage panel (`provider-usage/app`)
- * join the window's name, a model's name and the reset time in one string;
- * they stay as bb wrote them, whole (`USAGE_PANEL_WINDOW_SELECTOR`, #193).
+ * - the experimental Account Pooler's windows by length ("2 day limit",
+ *   "1.5 hour limit", `usageWindowLabel`, #193).
+ *
+ * The sidebar's usage panel (`provider-usage/app`) is in
+ * usage-panel-dom.test.ts (#193); here only that without its entries a
+ * window's hints stay whole while the reset line is translated.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -73,6 +76,26 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
     for (const name of ["Five-hour limit", "Daily limit", "Weekly limit", "Weekly", "Current session", ...acp]) {
       expect(label(name), name).not.toBeNull();
       expect(label(name), name).not.toBe(name);
+    }
+  });
+
+  it("translates the Account Pooler's windows by length, the number as bb wrote it (#193)", () => {
+    // bb's usageWindowLabel: `${minutes / 1440} day limit` for whole days,
+    // `${minutes / 60} hour limit` otherwise (five hours, a day and a week
+    // have names of their own).
+    for (const [english, n] of [
+      ["2 day limit", "2"],
+      ["14 day limit", "14"],
+      ["30 day limit", "30"],
+      ["1 hour limit", "1"],
+      ["3 hour limit", "3"],
+      ["1.5 hour limit", "1.5"],
+      ["0.5 hour limit", "0.5"],
+    ] as const) {
+      const text = label(english);
+      expect(text, english).not.toBeNull();
+      expect(text, english).toContain(n);
+      expect(text, english).not.toMatch(/\b(?:day|hour|limit)\b/);
     }
   });
 
@@ -175,7 +198,7 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
     expect(byId("claude-plan").textContent).toBe("Daily limit");
   });
 
-  it("keeps the hints of a window in the sidebar's usage panel whole, and translates what it shows", async () => {
+  it("keeps the hints of a window in the sidebar's usage panel whole without the panel's entries, and translates the reset line", async () => {
     document.body.innerHTML = usagePanel(
       panelWindow("w1", "Weekly · Max", "10% used", "Resets in 2 hr 33 min") +
         panelWindow("w2", "Five-hour limit", "79% used", "Resets 19. Dez., 22:00") +

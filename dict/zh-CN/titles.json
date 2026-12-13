@@ -120,6 +120,12 @@
     "note": "bb 0.52: the Archived threads section of the settings"
   },
   {
+    "en": "{label} · Settings",
+    "zh-CN": "{label} · 设置",
+    "path": "/settings/plugins/:pluginId",
+    "note": "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings"
+  },
+  {
     "en": "{name} · Settings",
     "zh-CN": "{name} · 设置",
     "path": "/settings/plugins/:pluginId",

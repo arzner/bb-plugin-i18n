@@ -50,6 +50,13 @@ the worktree plugin's settings, with the name the place has to show for it
 (`names` in JSON when a hint holds several: the project's, the machine's,
 the folder's). They hold nowhere else.
 
+`usage panel:` lines (`usagePanel` in JSON) say what a window's button in
+the sidebar's usage panel shows for the text: as its text (a short window
+name or the time left, "5h", "2h 33m"), as its tooltip or as its
+aria-label (a whole hint, "Weekly limit · Resets Fri 10:00 PM"). They hold
+nowhere else; a hint the panel cannot read as bb's keeps no line and stays
+English.
+
 An entry whose value equals its key keeps the label English on purpose. A
 language without a dictionary, English included, is "no entry" as well.
 Without `--locale` the command uses the language of the bb window used last,

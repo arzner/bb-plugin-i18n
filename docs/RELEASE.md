@@ -60,6 +60,29 @@ every bb update, look at `normalizeUsageMeasurement` in
 `provider-acp/dist/server.js` and at the reset and percentage strings in
 the chunks of `provider-usage`, and follow a change in the entries.
 
+The usage panel in the sidebar has entries of its own (`"place":
+"usage-window"` in `patterns.json`, #193), read by bb's markup and wording
+in `provider-usage/dist/app.js`, which no strings diff shows either. At
+every bb update, compare in that file the short window names and the time
+left (the helpers that turn "Five-hour limit" into "5h" and a reset into
+"2h 33m" or "now"), a window's button (its `title` "<window> · <reset>",
+its `aria-label` "<window>: <usage>. <reset>", the texts in its first
+span, the expanded line "<reset> · <cost>") and the account's section
+(`h3` and the plan's badge after it) with `src/usage-panel-dom.test.ts`,
+`USAGE_PANEL_SELECTOR` and its neighbours in `src/translate.ts` and the
+lists in `src/usage-panel.ts`; also the Account Pooler's
+`usageWindowLabel` ("<n> day limit", "<n> hour limit") in
+`account-pool/dist/server.js`. A new window name, reset form or
+separator leaves a hint English (the panel keeps what it cannot read);
+follow it in the lists and the entries. The live check sees the panel only
+in a local run with provider logins.
+
+The settings page of a plugin names it in the window title ("Provider
+usage · Settings", `SettingsPageTitlePublisher` in `index-*.js`); bb 0.52
+sends `/settings/usage` to `/settings/plugins/bb--provider-usage` before
+that title is set. A new alias that keeps its own address with a plugin's
+name in the title needs its own entry in `titles.json` (#192).
+
 The translator finds a plugin's name in these places by bb's markup
 (`inPluginSlot` in `src/translator.ts`), which no strings diff shows: a
 renamed test id or a new wrapper leaves the snapshot as it was. So at every

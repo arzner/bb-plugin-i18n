@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% restante",
@@ -4457,6 +4458,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Semanal · {name}" },
   { en: "Five-hour limit · {name}", text: "Límite de cinco horas · {name}" },
   { en: "Daily limit · {name}", text: "Límite diario · {name}" },
+  { en: "{n} day limit", text: "Límite de {n} día|Límite de {n} días" },
+  { en: "{n} hour limit", text: "Límite de {n} hora|Límite de {n} horas" },
   { en: "{n} processor|{n} processors", text: "{n} procesador|{n} procesadores" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} listo|{n} listos" },
@@ -4480,6 +4483,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Worktrees listos del proyecto «{name}»: worktree de la carpeta «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Worktrees listos del proyecto «{name}» en la máquina «{name2}»: worktree de la carpeta «{name3}»", place: "warm-worktrees" },
+];
+
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n} h" },
+  { en: "{n}d", text: "{n} d" },
+  { en: "{n}m", text: "{n} min" },
+  { en: "{n}h {n2}m", text: "{n} h {n2} min" },
+  { en: "{n}d {n2}h", text: "{n} d {n2} h" },
+  { en: "now", text: "ahora" },
+  { en: "{n}h · {name}", text: "{n} h · {name}" },
+  { en: "{n}d · {name}", text: "{n} d · {name}" },
+  { en: "{n}d usage", text: "Uso de {n} d" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4507,6 +4524,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "Experimentos · Ajustes", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "Ayuda y comunidad · Ajustes", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "Hilos archivados · Ajustes", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · Ajustes", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · Ajustes", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · Ajustes", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · Ajustes", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

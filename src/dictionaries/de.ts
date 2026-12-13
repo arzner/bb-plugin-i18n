@@ -10,6 +10,7 @@ import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
 import type { TitleEntry } from "../titles.js";
+import type { UsageWindowEntry } from "../usage-panel.js";
 
 const dictionary: Readonly<Record<string, string>> = {
   "% left": "% übrig",
@@ -6096,6 +6097,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Weekly · {name}", text: "Wöchentlich · {name}" },
   { en: "Five-hour limit · {name}", text: "Fünf-Stunden-Limit · {name}" },
   { en: "Daily limit · {name}", text: "Tageslimit · {name}" },
+  { en: "{n} day limit", text: "{n}-Tage-Limit" },
+  { en: "{n} hour limit", text: "{n}-Stunden-Limit" },
   { en: "{n} processor|{n} processors", text: "{n} Prozessor|{n} Prozessoren" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} bereit" },
@@ -6121,6 +6124,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“: Worktree des Ordners „{name3}“", place: "warm-worktrees" },
 ];
 
+export const usageWindow: readonly UsageWindowEntry[] = [
+  { en: "{n}h", text: "{n} Std." },
+  { en: "{n}d", text: "{n} Tg." },
+  { en: "{n}m", text: "{n} Min." },
+  { en: "{n}h {n2}m", text: "{n} Std. {n2} Min." },
+  { en: "{n}d {n2}h", text: "{n} Tg. {n2} Std." },
+  { en: "now", text: "jetzt" },
+  { en: "{n}h · {name}", text: "{n} Std. · {name}" },
+  { en: "{n}d · {name}", text: "{n} Tg. · {name}" },
+  { en: "{n}d usage", text: "{n}-Tages-Nutzung|{n}-Tage-Nutzung" },
+  { en: "{label} · {label2}", text: "{label} · {label2}" },
+  { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
+];
+
 export const context: readonly ContextEntry[] = [];
 
 export const titles: readonly TitleEntry[] = [
@@ -6144,6 +6161,7 @@ export const titles: readonly TitleEntry[] = [
   { en: "Experiments · Settings", text: "Experimente · Einstellungen", path: "/settings/experiments", note: "bb 0.52: the Experiments section of the settings" },
   { en: "Help & community · Settings", text: "Hilfe & Community · Einstellungen", path: "/settings/community", note: "bb 0.52: the Help & community section of the settings" },
   { en: "Archived threads · Settings", text: "Archivierte Threads · Einstellungen", path: "/settings/archived", note: "bb 0.52: the Archived threads section of the settings" },
+  { en: "{label} · Settings", text: "{label} · Einstellungen", path: "/settings/plugins/:pluginId", note: "bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings" },
   { en: "{name} · Settings", text: "{name} · Einstellungen", path: "/settings/plugins/:pluginId", note: "bb 0.52: a plugin's settings: the plugin's name" },
   { en: "{name} · Settings", text: "{name} · Einstellungen", path: "/settings/projects/:projectId", note: "bb 0.52: a project's settings: the project's name, kept as it is" },
   { en: "{name} · Settings", text: "{name} · Einstellungen", path: "/settings/machines/:hostId", note: "bb 0.52: a machine's settings: the machine's name, kept as it is" },

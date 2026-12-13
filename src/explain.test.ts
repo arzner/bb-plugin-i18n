@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor } from "./engine.js";
+import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor, usagePanelFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { normalizeKey, translateValue } from "./translate.js";
@@ -432,6 +432,46 @@ describe("formatting name hints", () => {
       "name hint:   Готовые рабочие деревья проекта «Atlas» на машине «Box», in a project's warm worktrees in Settings → " +
         "Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) " +
         'when it shows "Atlas" and "Box", template "{name} warm worktrees on {name2}" (dict/ru/patterns.json)\n',
+    );
+  });
+});
+
+describe.each(REGISTRY)("bb i18n translate and the sidebar's usage panel of %s", (locale) => {
+  const panel = usagePanelFor(locale)!;
+  const file = `dict/${locale}/patterns.json`;
+
+  it("names what a window's button shows for a short text, and that nothing else translates it", () => {
+    for (const text of ["5h", "2h 33m", "3d 4h", "7d · Opus"]) {
+      const result = explain(locale, text);
+      expect(result.usagePanel, text).toEqual([{ translation: panel.text(text), where: "text", file }]);
+      expect(result.source, text).toBeNull();
+    }
+  });
+
+  it("names a window's hints as its tooltip and its aria-label show them", () => {
+    const title = "Weekly limit · Resets Fri 10:00 PM";
+    expect(explain(locale, title).usagePanel).toEqual([{ translation: panel.hint("title", title), where: "title", file }]);
+    const aria = "Weekly limit: 42% used. Resets Fri 10:00 PM";
+    expect(explain(locale, aria).usagePanel).toEqual([{ translation: panel.hint("aria-label", aria), where: "aria-label", file }]);
+  });
+
+  it("lists nothing for a hint the panel keeps whole, or a text of no window", () => {
+    for (const text of [MISS, "Weekly tokens · Resets Fri 10:00 PM", "5 hours", "2 m"]) {
+      expect(explain(locale, text).usagePanel, text).toBeUndefined();
+    }
+  });
+});
+
+describe("formatting the usage panel", () => {
+  it("adds a line per place of a window's button and says the text has no entry elsewhere", () => {
+    expect(formatExplanation(explain("ru", "2h 33m"), { active: false, userDictionaryIgnored: false })).toBe(
+      "text:        2h 33m\nlocale:      ru\n" +
+        "translation: no entry outside the places under usage panel, bb shows the text unchanged\n" +
+        "source:      none\n" +
+        "usage panel: 2 ч 33 мин, on a window's button in the sidebar's usage panel (dict/ru/patterns.json)\n",
+    );
+    expect(formatExplanation(explain("ru", "Weekly limit · Resetting now"), { active: false, userDictionaryIgnored: false })).toContain(
+      "usage panel: ",
     );
   });
 });

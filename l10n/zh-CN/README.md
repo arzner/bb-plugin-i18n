@@ -50,10 +50,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 125 |
+| templates | 127 |
 | hints with the name their place shows | 15 |
+| texts and hints of the sidebar's usage panel | 11 |
 | sentences translated as one unit | 43 |
-| window titles | 39 |
+| window titles | 40 |
 
 ## Strings
 
@@ -199,6 +200,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Weekly · `{name}` | 每周 · `{name}` |
 | Five-hour limit · `{name}` | 5 小时限额 · `{name}` |
 | Daily limit · `{name}` | 每日限额 · `{name}` |
+| `{n}` day limit | `{n}` 天限额 |
+| `{n}` hour limit | `{n}` 小时限额 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
 | Auto (`{n}`) | 自动（`{n}`） |
 | `{n}` ready | `{n}` 个就绪 |
@@ -232,6 +235,33 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树：文件夹“`{name2}`”的工作树 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树：文件夹“`{name3}`”的工作树 |
+
+## The sidebar's usage panel
+
+A usage window in the panel at the bottom of the sidebar
+(`dict/zh-CN/patterns.json`, the entries with
+`"place": "usage-window"`). They hold on a window's button only, never
+anywhere else: its short name ("5h", "7d · Opus": `{name}` is a model's
+name and stays as written), the time left until the reset ("2h 33m",
+"now"), and how its hints read: `{label} · {label2}` is the tooltip (the
+window, then the reset), `{label}: {label2}. {label3}` what screen readers
+announce (the window, how much is used, the reset). Each `{label}` is a
+part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
+{n} hr"); punctuation is the language's.
+
+| English | Translation |
+|---|---|
+| `{n}`h | `{n}` 小时 |
+| `{n}`d | `{n}` 天 |
+| `{n}`m | `{n}` 分钟 |
+| `{n}`h `{n2}`m | `{n}` 小时 `{n2}` 分钟 |
+| `{n}`d `{n2}`h | `{n}` 天 `{n2}` 小时 |
+| now | 现在 |
+| `{n}`h · `{name}` | `{n}` 小时 · `{name}` |
+| `{n}`d · `{name}` | `{n}` 天 · `{name}` |
+| `{n}`d usage | `{n}` 天用量 |
+| `{label}` · `{label2}` | `{label}` · `{label2}` |
+| `{label}`: `{label2}`. `{label3}` | `{label}`：`{label2}`。`{label3}` |
 
 ## Sentences translated as one unit
 
@@ -320,6 +350,7 @@ screen is the thread's title, which is never translated.
 | Experiments · Settings | `/settings/experiments` | 实验功能 · 设置 | bb 0.52: the Experiments section of the settings |
 | Help \& community · Settings | `/settings/community` | 帮助与社区 · 设置 | bb 0.52: the Help \& community section of the settings |
 | Archived threads · Settings | `/settings/archived` | 已归档的对话 · 设置 | bb 0.52: the Archived threads section of the settings |
+| {label} · Settings | `/settings/plugins/:pluginId` | {label} · 设置 | bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings |
 | `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · 设置 | bb 0.52: a plugin's settings: the plugin's name |
 | `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · 设置 | bb 0.52: a project's settings: the project's name, kept as it is |
 | `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · 设置 | bb 0.52: a machine's settings: the machine's name, kept as it is |

@@ -55,11 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 128 |
+| templates | 130 |
 | hints with the name their place shows | 15 |
+| texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 43 |
-| window titles | 38 |
+| window titles | 39 |
 
 ## Strings
 
@@ -208,6 +209,8 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Semanal · `{name}` |
 | Five-hour limit · `{name}` | Límite de cinco horas · `{name}` |
 | Daily limit · `{name}` | Límite diario · `{name}` |
+| `{n}` day limit | **1:** Límite de `{n}` día<br>**1000000, 0, 2, 3:** Límite de `{n}` días |
+| `{n}` hour limit | **1:** Límite de `{n}` hora<br>**1000000, 0, 2, 3:** Límite de `{n}` horas |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | **1:** `{n}` listo<br>**1000000, 0, 2, 3:** `{n}` listos |
@@ -241,6 +244,33 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`»: worktree de la carpeta «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`»: worktree de la carpeta «`{name3}`» |
+
+## The sidebar's usage panel
+
+A usage window in the panel at the bottom of the sidebar
+(`dict/es/patterns.json`, the entries with
+`"place": "usage-window"`). They hold on a window's button only, never
+anywhere else: its short name ("5h", "7d · Opus": `{name}` is a model's
+name and stays as written), the time left until the reset ("2h 33m",
+"now"), and how its hints read: `{label} · {label2}` is the tooltip (the
+window, then the reset), `{label}: {label2}. {label3}` what screen readers
+announce (the window, how much is used, the reset). Each `{label}` is a
+part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
+{n} hr"); punctuation is the language's.
+
+| English | Translation |
+|---|---|
+| `{n}`h | `{n}` h |
+| `{n}`d | `{n}` d |
+| `{n}`m | `{n}` min |
+| `{n}`h `{n2}`m | `{n}` h `{n2}` min |
+| `{n}`d `{n2}`h | `{n}` d `{n2}` h |
+| now | ahora |
+| `{n}`h · `{name}` | `{n}` h · `{name}` |
+| `{n}`d · `{name}` | `{n}` d · `{name}` |
+| `{n}`d usage | Uso de `{n}` d |
+| `{label}` · `{label2}` | `{label}` · `{label2}` |
+| `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
 ## Context-dependent translations
 
@@ -341,6 +371,7 @@ screen is the thread's title, which is never translated.
 | Experiments · Settings | `/settings/experiments` | Experimentos · Ajustes | bb 0.52: the Experiments section of the settings |
 | Help \& community · Settings | `/settings/community` | Ayuda y comunidad · Ajustes | bb 0.52: the Help \& community section of the settings |
 | Archived threads · Settings | `/settings/archived` | Hilos archivados · Ajustes | bb 0.52: the Archived threads section of the settings |
+| {label} · Settings | `/settings/plugins/:pluginId` | {label} · Ajustes | bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings |
 | `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Ajustes | bb 0.52: a plugin's settings: the plugin's name |
 | `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Ajustes | bb 0.52: a project's settings: the project's name, kept as it is |
 | `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Ajustes | bb 0.52: a machine's settings: the machine's name, kept as it is |

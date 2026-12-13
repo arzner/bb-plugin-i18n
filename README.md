@@ -162,7 +162,7 @@ Matches are exact and only outside protected subtrees:
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
-| the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`) |
+| the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`) |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
 titled "Question" is a title, not the "Question" label.
@@ -603,6 +603,52 @@ builds it anew. If anything in the plugin's part fails, it removes its
 list and stays out of the search until the window reloads; bb's search works
 as before.
 
+### The sidebar's usage panel
+
+The usage panel in the sidebar (bb's `provider-usage` plugin) shows each
+limit window of an account as a button: a short name ("5h", "7d", "7d ·
+Opus"), how much is used and the time left ("2h 33m", "3d 4h", "now");
+expanded, the reset time and the cost. bb writes these short forms only
+there, and elsewhere the same letters mean other things ("2m" is two
+million tokens in a context meter, "5h" five hours ago in a list), so they
+are translated only by entries with `"place": "usage-window"` in
+`dict/<lang>/patterns.json`, and only in the texts of a window's button
+(`USAGE_WINDOW_TEXT_SELECTOR`):
+
+```json
+[
+  { "en": "{n}h", "ru": "{n} ч", "place": "usage-window" },
+  { "en": "{n}d · {name}", "ru": "{n} дн. · {name}", "place": "usage-window" },
+  { "en": "now", "ru": "сейчас", "place": "usage-window" },
+  { "en": "{label} · {label2}", "ru": "{label} · {label2}", "place": "usage-window" },
+  { "en": "{label}: {label2}. {label3}", "ru": "{label}: {label2}. {label3}", "place": "usage-window" }
+]
+```
+
+A model's name (`{name}`) stays as bb wrote it. A window's hints join its
+long name, how much is used and the reset time in one string: the `title`
+"Weekly · Opus · Resets Fri 10:00 PM" (`{label} · {label2}`) and the
+`aria-label` "Weekly · Opus: 42% used. Resets Fri 10:00 PM" (`{label}:
+{label2}. {label3}`). The panel translates such a hint only when it reads
+in exactly one way as bb wrote it: every split at bb's separators is
+tried, and exactly one must give one of bb's window names (also "Weekly ·
+<model>" and the other names with a model, the Account Pooler's "2 day
+limit"), how much is used ("42% used", or a cost such as "$1.50 / $5") and
+one of bb's resets ("Resets in 2 hr", "Resets Fri 10:00 PM", "Resetting
+now", "Reset time not reported"). Each part is then translated by the
+dictionary's entries for it alone (a cost and a date stay as written), and
+the language's frame puts them together. A window a provider labels its
+own way, a model's name with " · " or ": " that leaves two readings, or a
+reset bb does not write keeps the whole hint English. A frame is one of
+these two and holds each `{label}` once; any other entry of the place has
+only `{n}` and `{name}` slots, or none ("now"); `npm run dict` fails on
+anything else. Without the place's entries a language keeps the short
+texts and the hints as bb wrote them.
+
+The plan's badge beside an account's name ("Max", "Team") is a name the
+provider gives; it stays as bb wrote it (`USAGE_PANEL_PLAN_SELECTOR`), as
+on Settings → Usage.
+
 ### Window title
 
 bb sets the title of its window (the browser tab, the desktop app's window)
@@ -632,7 +678,8 @@ through an entry that names its screen, in `dict/<lang>/titles.json`:
   own entries included), never split at ` · `. Anything else there (a
   category a third-party marketplace brings, a plugin's own name) makes
   the entry not hold, and the title stays as bb wrote it unless another
-  entry holds. On a plugin's page (`/plugins/<id>`) the name of the
+  entry holds. On a plugin's page (`/plugins/<id>`) and its settings
+  (`/settings/plugins/<id>`) the name of the
   [third-party plugin](#third-party-plugin-names) of that id is never a
   label, as on the page itself. At the same length of literal text a
   `{label}` entry is tried before a `{name}` one:
@@ -709,7 +756,8 @@ Screens and titles of bb 0.52.0:
 | Screen | Title | Translated |
 |---|---|---|
 | `/settings`, `/settings/:section` (`/archived`, `/projects/…/archived` and `/projects/…/settings` lead there) | `<section>` · Settings: General · Settings, Appearance · Settings, Archived threads · Settings, … (bb 0.51: Settings) | yes |
-| `/settings/plugins/:pluginId`, `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<plugin, project or machine name>` · Settings | the part after the name |
+| `/settings/plugins/:pluginId` (`/settings/usage` leads there: bb's router replaces it with the provider usage plugin's page before the title names the plugin) | `<plugin name>` · Settings | yes for a built-in plugin's name (as the glossary has it, "Provider usage · Settings"); a third-party plugin's name stays as bb wrote it, the part after it is translated |
+| `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<project or machine name>` · Settings | the part after the name |
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
 | `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
@@ -1020,6 +1068,10 @@ actions"). An unknown field on any template, an unknown place, another
 placeholder or the same place and English twice fail `npm run dict`. The
 review sheet lists these entries with their place.
 
+Entries with `"place": "usage-window"` are no name hints: they hold the
+texts and hints of the sidebar's usage panel, see
+[The sidebar's usage panel](#the-sidebars-usage-panel).
+
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
 alone gives a half-English sentence, so it stays English.
@@ -1321,7 +1373,9 @@ line per place (`nameHints` in JSON) with the name the place has to show; a
 plugin's page shows a built-in plugin's name in the language's words, and
 so does that line (a name a third-party plugin shares with a built-in one
 reads as the third-party plugin's there: without the page the command
-cannot tell them apart).
+cannot tell them apart). A text a window's button in [the sidebar's usage
+panel](#the-sidebars-usage-panel) translates gets a `usage panel:` line
+(`usagePanel` in JSON) for its text, its tooltip or its aria-label.
 `--locale=L` works too. Text starting with `--` goes after `--`, except
 `--help` and `-h`, which bb itself takes:
 
@@ -1507,12 +1561,11 @@ section.
   unless it is a key ("Current session" is). A model's name stays
   as bb writes it, and so does the plan's badge beside an account ("Max",
   "Team", "Prolite"), kept like a [name you gave](#names-you-gave)
-  (`PROVIDER_PLAN_SELECTOR`). The usage panel in the sidebar shows bb's
-  short names ("5h", "7d"); the hints of a window there join the window's
-  name, a model's name and the reset time in one string and stay as bb
-  wrote them, whole (`USAGE_PANEL_WINDOW_SELECTOR`), while the reset time
-  the panel shows is translated. Its plan badge has no protection yet, so
-  a plan named like a key ("Max") is translated there (#193).
+  (`PROVIDER_PLAN_SELECTOR`). The usage panel in the sidebar is
+  translated with entries of its own (see
+  [The sidebar's usage panel](#the-sidebars-usage-panel)); a hint of a
+  window there that does not read as bb's in exactly one way stays as bb
+  wrote it, whole, and so does the panel's plan badge.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed

@@ -265,6 +265,8 @@ const COUNTED = [
  * @param {{ en: string, text: string }[]} options.templates patterns.json, in file order
  * @param {readonly NameHintEntry[]} [options.nameHints] the entries of
  *   patterns.json with `place`, in file order
+ * @param {readonly { en: string, text: string }[]} [options.usageWindow] the
+ *   entries of patterns.json with `"place": "usage-window"`, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
  * @param {readonly RowEntry[]} [options.rowEntries] rows.json, in file order
@@ -282,6 +284,7 @@ export function renderReviewSheet({
   rows,
   templates,
   nameHints = [],
+  usageWindow = [],
   context = [],
   titles = [],
   rowEntries = [],
@@ -391,6 +394,33 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 ${nameHintRows.join("\n")}`
+      : "";
+
+  const usageWindowRows = usageWindow.map(
+    (entry) => `| ${cell(entry.en).replace(/\{(label\d*)\}/g, "`{$1}`")} | ${cell(entry.text).replace(/\{(label\d*)\}/g, "`{$1}`")} |`,
+  );
+  const usageWindowCount =
+    usageWindow.length > 0 ? `\n| texts and hints of the sidebar's usage panel | ${usageWindow.length} |` : "";
+  const usageWindowSection =
+    usageWindow.length > 0
+      ? `
+
+## The sidebar's usage panel
+
+A usage window in the panel at the bottom of the sidebar
+(\`dict/${lang}/patterns.json\`, the entries with
+\`"place": "usage-window"\`). They hold on a window's button only, never
+anywhere else: its short name ("5h", "7d · Opus": \`{name}\` is a model's
+name and stays as written), the time left until the reset ("2h 33m",
+"now"), and how its hints read: \`{label} · {label2}\` is the tooltip (the
+window, then the reset), \`{label}: {label2}. {label3}\` what screen readers
+announce (the window, how much is used, the reset). Each \`{label}\` is a
+part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
+{n} hr"); punctuation is the language's.
+
+| English | Translation |
+|---|---|
+${usageWindowRows.join("\n")}`
       : "";
 
   const glossary = hasGlossary
@@ -548,7 +578,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${nameHintCount}${contextCount}${rowCount}${titleCount}
+| templates | ${templates.length} |${nameHintCount}${usageWindowCount}${contextCount}${rowCount}${titleCount}
 
 ## Strings
 
@@ -568,7 +598,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${nameHintSection}${contextSection}${rowSection}${titleSection}
+${templateRows.join("\n")}${nameHintSection}${usageWindowSection}${contextSection}${rowSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

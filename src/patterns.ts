@@ -166,6 +166,14 @@ export interface CompileOptions {
    * two labels.
    */
   readonly splitLabels?: boolean;
+  /**
+   * Whether the literal text of a template must hold an English word (two
+   * letters), the default: the words are what keeps a template from
+   * matching any short text. `false` for the templates of the sidebar's
+   * usage panel (usage-panel.ts), "{n}h" and "{n}h {n2}m", which hold on a
+   * usage window's button only, where the place says what they are.
+   */
+  readonly requireWords?: boolean;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -206,6 +214,7 @@ function compileAlternative(
   forms: readonly string[],
   nameSlot: string,
   labelSlot: string,
+  requireWords: boolean,
 ): CompiledPattern {
   const slots: string[] = [];
   let source = "^";
@@ -243,7 +252,7 @@ function compileAlternative(
     throw new Error(`"${en}": a template needs at least one placeholder`);
   }
   const literal = en.replace(PLACEHOLDER, "");
-  if (!/[A-Za-z]{2}/.test(literal)) {
+  if (requireWords ? !/[A-Za-z]{2}/.test(literal) : !/[A-Za-z]/.test(literal)) {
     throw new Error(`"${en}": a template needs English words around its placeholders`);
   }
 
@@ -280,7 +289,13 @@ function compileAlternative(
 export function compilePatterns(
   locale: string,
   entries: readonly PatternEntry[],
-  { maxNameLength = LABEL_CEILING, nameEdges = "any-space", labels, splitLabels = true }: CompileOptions = {},
+  {
+    maxNameLength = LABEL_CEILING,
+    nameEdges = "any-space",
+    labels,
+    splitLabels = true,
+    requireWords = true,
+  }: CompileOptions = {},
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
   const piecesOf = (value: string): string[] => (separator === null ? [value] : value.split(separator));
@@ -307,7 +322,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot);
+      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot, requireWords);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }

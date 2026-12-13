@@ -55,11 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 124 |
+| templates | 126 |
 | hints with the name their place shows | 15 |
+| texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 43 |
-| window titles | 39 |
+| window titles | 40 |
 
 ## Strings
 
@@ -206,6 +207,8 @@ examples of the numbers it is used for.
 | Weekly · `{name}` | Неделя · `{name}` |
 | Five-hour limit · `{name}` | Пятичасовой лимит · `{name}` |
 | Daily limit · `{name}` | Дневной лимит · `{name}` |
+| `{n}` day limit | **1, 21, 31:** Лимит на `{n}` день<br>**2, 3, 4:** Лимит на `{n}` дня<br>**0, 5, 6:** Лимит на `{n}` дней<br>**0.5:** Лимит на `{n}` дня |
+| `{n}` hour limit | **1, 21, 31:** Лимит на `{n}` час<br>**2, 3, 4:** Лимит на `{n}` часа<br>**0, 5, 6:** Лимит на `{n}` часов<br>**0.5:** Лимит на `{n}` часа |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
 | Auto (`{n}`) | Авто (`{n}`) |
 | `{n}` ready | готово: `{n}` |
@@ -239,6 +242,33 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`»: рабочее дерево папки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`»: рабочее дерево папки «`{name3}`» |
+
+## The sidebar's usage panel
+
+A usage window in the panel at the bottom of the sidebar
+(`dict/ru/patterns.json`, the entries with
+`"place": "usage-window"`). They hold on a window's button only, never
+anywhere else: its short name ("5h", "7d · Opus": `{name}` is a model's
+name and stays as written), the time left until the reset ("2h 33m",
+"now"), and how its hints read: `{label} · {label2}` is the tooltip (the
+window, then the reset), `{label}: {label2}. {label3}` what screen readers
+announce (the window, how much is used, the reset). Each `{label}` is a
+part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
+{n} hr"); punctuation is the language's.
+
+| English | Translation |
+|---|---|
+| `{n}`h | `{n}` ч |
+| `{n}`d | `{n}` дн. |
+| `{n}`m | `{n}` мин |
+| `{n}`h `{n2}`m | `{n}` ч `{n2}` мин |
+| `{n}`d `{n2}`h | `{n}` дн. `{n2}` ч |
+| now | сейчас |
+| `{n}`h · `{name}` | `{n}` ч · `{name}` |
+| `{n}`d · `{name}` | `{n}` дн. · `{name}` |
+| `{n}`d usage | Расход за `{n}` дн. |
+| `{label}` · `{label2}` | `{label}` · `{label2}` |
+| `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
 ## Context-dependent translations
 
@@ -340,6 +370,7 @@ screen is the thread's title, which is never translated.
 | Experiments · Settings | `/settings/experiments` | Эксперименты · Настройки | bb 0.52: the Experiments section of the settings |
 | Help \& community · Settings | `/settings/community` | Помощь и сообщество · Настройки | bb 0.52: the Help \& community section of the settings |
 | Archived threads · Settings | `/settings/archived` | Архив тредов · Настройки | bb 0.52: the Archived threads section of the settings |
+| {label} · Settings | `/settings/plugins/:pluginId` | {label} · Настройки | bb 0.52: a built-in plugin's settings (also /settings/usage, which bb redirects here): its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Settings |
 | `{name}` · Settings | `/settings/plugins/:pluginId` | `{name}` · Настройки | bb 0.52: a plugin's settings: the plugin's name |
 | `{name}` · Settings | `/settings/projects/:projectId` | `{name}` · Настройки | bb 0.52: a project's settings: the project's name, kept as it is |
 | `{name}` · Settings | `/settings/machines/:hostId` | `{name}` · Настройки | bb 0.52: a machine's settings: the machine's name, kept as it is |
