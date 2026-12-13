@@ -48,7 +48,9 @@ of a plugin's page, the machine a terminal starts on ("Machine: <name>"),
 and the count menus and folder checkboxes of a project's warm worktrees in
 the worktree plugin's settings, with the name the place has to show for it
 (`names` in JSON when a hint holds several: the project's, the machine's,
-the folder's). They hold nowhere else.
+the folder's). They hold nowhere else. A user dictionary entry for the
+whole text wins over them in those places too, so no name hint lines
+appear then.
 
 `usage panel:` lines (`usagePanel` in JSON) say what a window's button in
 the sidebar's usage panel shows for the text: as its short name ("5h",

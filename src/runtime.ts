@@ -200,6 +200,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       titles: titlesFor(locale, overrides, names),
       rows: rowsFor(locale, overrides),
       pluginNames: names,
+      userEntries: overrides ?? null,
       collectMissing: collecting,
       collector: () => createCollector(locale, dictionary),
       onMissing: (keys) => {

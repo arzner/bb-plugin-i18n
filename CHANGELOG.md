@@ -3,6 +3,29 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.30 (bb 0.52.0)
+
+- Your own entries win over the protection of a hint that holds a name
+  (#191): an entry of the user dictionary for a whole hint around a name a
+  person gave, the name as bb writes it, translates it like any label (a
+  sidebar group's header, a machine's row in Settings → Machines, the
+  concurrency limit's field "<machine> thread limit", a question's answer
+  field, the link over a thread's row and every place of the name hints,
+  with a group's tooltip and touch sheet). A user entry "Atlas thread
+  limit" → "Atlas thread limit" now keeps the field of a machine named
+  "Atlas" English. bb's own entry for the same words still never reads a
+  hint with a person's name ("Collapse Threads section" of a section named
+  "Threads"), and the name itself is never translated by an entry, the
+  user's included. `bb i18n translate` lists no name hints for a text the
+  user dictionary has.
+- A user entry for a piece of a sentence split into pieces keeps the
+  sentence's values as written (#171): the sentence is read piece by piece
+  with the user's word for that piece, as before, but its fixed slots (a
+  file's name, a command) are no longer translated as labels. "Open
+  <file> and discard your unsaved changes?" with a user entry for "Open"
+  keeps a file named "Settings" (or "Open") as written. Rows without such a
+  piece are translated as before.
+
 ## 0.12.29 (bb 0.52.0)
 
 - bb's hover hint "open" beside a recent file in a new tab's file search

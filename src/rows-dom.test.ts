@@ -574,3 +574,114 @@ describe("a row with a trailing sibling (#189)", () => {
     });
   });
 });
+
+/**
+ * A row with a piece the user's own entries translate (#171): the user's
+ * word wins for that piece, the other pieces read as labels of their own,
+ * and the row's fixed slots keep their values as bb wrote them, also one
+ * that is a key of the dictionary or of the user's own entries.
+ */
+describe("a row with a piece the user translates (#171)", () => {
+  const COPY: RowEntry = {
+    en: "__BB_NODE_A__Copy __BB_FIXED_B__ __BB_NODE_C__to __BB_FIXED_D__",
+    text: "__BB_NODE_A__Скопировать __BB_FIXED_B__ __BB_NODE_C__в __BB_FIXED_D__",
+  };
+  const COPY_DICT = { ...DICT, Copy: "Копировать", Settings: "Настройки", Desktop: "Рабочий стол" };
+  const MINE = { Copy: "Скопировать (моё)" };
+
+  /** "Copy <from> to <to>": text nodes of one paragraph, as a dialog sentence. */
+  function copySentence(from: string, to: string): HTMLElement {
+    const p = document.createElement("p");
+    p.append("Copy ", from, " to ", to);
+    root.append(p);
+    return p;
+  }
+
+  function startMine(user: Readonly<Record<string, string>> = MINE, entries: RowEntry[] = [COPY, ...ENTRIES]) {
+    return start({
+      dictionary: { ...COPY_DICT, ...user },
+      rows: compileRows("ru", entries, { overridden: user, onInvalid: (error) => { throw error; } }),
+      userEntries: user,
+    });
+  }
+
+  it("is translated as a whole without the user's entry", () => {
+    const p = copySentence("Settings", "Desktop");
+    start({ dictionary: COPY_DICT, rows: compileRows("ru", [COPY]) });
+    expect(texts(p)).toEqual(["Скопировать ", "Settings", " в ", "Desktop"]);
+  });
+
+  it("shows the user's word for the piece and keeps every fixed slot, also one that is a key", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine();
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("keeps a fixed slot that reads as the user's own key", () => {
+    const p = copySentence("Copy", "Copy");
+    startMine();
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Copy", " to ", "Copy"]);
+  });
+
+  it("keeps a user's entry that keeps the piece English, and the values", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine({ Copy: "Copy" });
+    expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("translates the other pieces by their own keys, the user's included", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine({ ...MINE, to: "на" });
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " на ", "Desktop"]);
+  });
+
+  it("keeps bb's spaces between the pieces where the row's translation has none", () => {
+    const row = timelineRow("Waiting for approval", "to run", "Settings");
+    start({
+      dictionary: { ...COPY_DICT, "Waiting for approval": "等待批准" },
+      rows: compileRows("zh-CN", ZH, { overridden: { "Waiting for approval": "等待批准" } }),
+      userEntries: { "Waiting for approval": "等待批准" },
+    });
+    expect(texts(row)).toEqual(["等待批准", " ", "to run", " ", "Settings"]);
+  });
+
+  it("leaves rows without the user's piece whole", () => {
+    const approval = timelineRow("Waiting for approval", "to run", "Settings");
+    const p = copySentence("Settings", "Desktop");
+    startMine();
+    expect(texts(approval)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "Settings"]);
+    expect(texts(p)[1]).toBe("Settings");
+  });
+
+  it("gives a value translated alone its English back when the row comes together", async () => {
+    const p = document.createElement("p");
+    p.append("Settings");
+    root.append(p);
+    const tr = startMine();
+    expect(texts(p)).toEqual(["Настройки"]);
+    p.prepend("Copy ");
+    p.append(" to ", "Desktop");
+    await settle(tr);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("holds while bb changes a value, and dissolves when bb changes a piece of its words", async () => {
+    const p = copySentence("Settings", "Desktop");
+    const tr = startMine();
+    p.childNodes[1]!.textContent = "Desktop";
+    await settle(tr);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Desktop", " to ", "Desktop"]);
+    p.childNodes[0]!.textContent = "Move ";
+    await settle(tr);
+    // No row reads "Move <from> to <to>": each piece is a label of its own.
+    expect(texts(p)).toEqual(["Move ", "Рабочий стол", " to ", "Рабочий стол"]);
+  });
+
+  it("restores bb's text when translation is turned off", () => {
+    const p = copySentence("Settings", "Desktop");
+    const tr = startMine();
+    tr.stop();
+    translator = null;
+    expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
+  });
+});

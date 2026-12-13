@@ -12,7 +12,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { compileRows, splitMarkers } from "./rows.js";
+import { compileRows, literalsOf, splitMarkers } from "./rows.js";
+import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
 let translator: Translator | null = null;
@@ -584,6 +585,85 @@ describe.each(REGISTRY)("the Monaco prompt over unsaved edits (#135) in %s", (lo
     tr.stop();
     translator = null;
     expect(banners.map((banner) => [...banner.childNodes].map((node) => node.textContent))).toEqual(before);
+  });
+});
+
+/**
+ * The same prompt and the other rows with the user's own entry for "Open"
+ * (#171): the user's word wins for that piece, the row is read piece by
+ * piece, and the file stays as written, also one named like a key of the
+ * dictionary or of the user's own entries. Rows without "Open" read as
+ * they do without the user's entry.
+ */
+describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)", (locale) => {
+  const MINE = { Open: "[open]" };
+  const PROMPT_REST = " and discard your unsaved changes?";
+
+  function startWith(user?: Readonly<Record<string, string>>): Translator {
+    translator = new Translator({
+      dictionary: dictionaryFor(locale, user),
+      templates: patternsFor(locale),
+      rows: rowsFor(locale, user),
+      root: document.body,
+      editorPlaceholders: [],
+      userEntries: user ?? null,
+    });
+    translator.start();
+    return translator;
+  }
+
+  function prompt(name: string): HTMLElement {
+    const banner = document.createElement("div");
+    banner.setAttribute("role", "status");
+    banner.append("Open ", name, PROMPT_REST);
+    document.body.append(banner);
+    return banner;
+  }
+
+  it.each(["Settings", "Open", "other.txt"])("keeps the file %j of the Monaco prompt as written, the user's word for \"Open\" shown", (name) => {
+    expect(translateValue(dictionaryFor(locale), "Settings")).not.toBeNull();
+    const banner = prompt(name);
+    const tr = startWith(MINE);
+    const rest = translateValue(dictionaryFor(locale, MINE), PROMPT_REST, patternsFor(locale)) ?? PROMPT_REST;
+    expect([...banner.childNodes].map((node) => node.textContent)).toEqual(["[open] ", name, rest]);
+    tr.stop();
+    translator = null;
+    expect([...banner.childNodes].map((node) => node.textContent)).toEqual(["Open ", name, PROMPT_REST]);
+  });
+
+  it("keeps the file as written without the user's entry too, the row translated", () => {
+    const banner = prompt("Open");
+    startWith();
+    const [open, file, rest] = [...banner.childNodes].map((node) => node.textContent);
+    expect(file).toBe("Open");
+    expect(open).not.toBe("Open ");
+    expect(rest).not.toMatch(/discard|unsaved/);
+  });
+
+  it("translates every row without the piece \"Open\" as it does without the user's entry", () => {
+    const entries = ROWS[locale].filter((entry) => !literalsOf(entry).includes("Open"));
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      for (const english of entry.en.split("|")) {
+        const shown = (user?: Readonly<Record<string, string>>) => {
+          const row = rowOf(english, 2, entry.trailingSibling === true);
+          // A fixed slot's value that is a key of the dictionary.
+          row.querySelectorAll<HTMLElement>('[data-kind="FIXED"]').forEach((span) => (span.textContent = "Settings"));
+          document.body.replaceChildren(row);
+          const tr = startWith(user);
+          const texts = [...row.childNodes].map((node) => node.textContent);
+          tr.stop();
+          translator = null;
+          return texts;
+        };
+        const plain = shown();
+        expect(shown(MINE), english).toEqual(plain);
+        // Children: a span per slot, a space between two.
+        splitMarkers(english)!.forEach((slot, index) => {
+          if (slot.kind === "FIXED") expect(plain[index * 2], english).toBe("Settings");
+        });
+      }
+    }
   });
 });
 

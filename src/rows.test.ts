@@ -208,10 +208,21 @@ describe("compileRows and match", () => {
     expect(listed.match(files("files in src "), 0)).toBeNull();
   });
 
-  it("leaves a piece the user translates as a whole to the user (#118 review)", () => {
+  it("leaves a piece the user translates as a whole to the user: the row is read piece by piece (#118 review, #171)", () => {
     const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
-    expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();
-    expect(mine.match(pieces("Listed", "files in lib"), 0)?.texts).toEqual(["Выведены", "файлы в lib"]);
+    expect(mine.match(pieces("Listed", "files in src"), 0)).toEqual({
+      entry: LISTED_RU,
+      start: 0,
+      texts: ["Listed", "files in src"],
+      spaces: [true],
+      pieceWise: true,
+    });
+    expect(mine.match(pieces("Listed", "files in lib"), 0)).toEqual({
+      entry: LISTED_RU,
+      start: 0,
+      texts: ["Выведены", "файлы в lib"],
+      spaces: [true],
+    });
   });
 
   it("finds the row among pieces before and after it", () => {
@@ -271,9 +282,45 @@ describe("compileRows and match", () => {
     expect(errors).toHaveLength(1);
   });
 
-  it("leaves out an entry with a piece the user translates", () => {
-    expect(compileRows("ru", [APPROVAL], { overridden: { "Waiting for approval": "Жду" } })).toBeNull();
-    expect(compileRows("ru", [APPROVAL], { overridden: { Settings: "Опции" } })).not.toBeNull();
+  it("reads a row with a piece the user translates piece by piece, its fixed slots kept (#171)", () => {
+    const mine = compileRows("ru", [APPROVAL], { overridden: { "Waiting for approval": "Жду" } })!;
+    // Told by the entry as before: every piece in place, any text in the fixed slot.
+    expect(mine.match([piece("Waiting for approval"), piece("to run"), piece("Settings", true)], 1)).toEqual({
+      entry: APPROVAL,
+      start: 0,
+      texts: ["Waiting for approval", "to run", null],
+      spaces: [true, true],
+      pieceWise: true,
+    });
+    expect(mine.match(pieces("Waiting for approval", "to use", "ls"), 0)).toBeNull();
+    expect(mine.match([piece("Waiting for approval", true), piece("to run"), piece("ls")], 0)).toBeNull();
+    // A user entry for no piece of the row leaves it whole.
+    const other = compileRows("ru", [APPROVAL], { overridden: { Settings: "Опции" } })!;
+    expect(other.match(pieces("Waiting for approval", "to run", "Settings"), 2)).toBeNull();
+    expect(other.match(pieces("Waiting for approval", "to run", "Settings"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("reads only the spelling with the user's piece piece by piece (#171)", () => {
+    const entry: RowEntry = { en: `${A}Copy ${B}one file|${A}Duplicate ${B}one file`, text: `${A}Копировать ${B}один файл` };
+    const rules = compileRows("ru", [entry], { overridden: { Copy: "Скопировать" } })!;
+    expect(rules.match(pieces("Copy", "one file"), 0)?.pieceWise).toBe(true);
+    expect(rules.match(pieces("Duplicate", "one file"), 0)).toMatchObject({ texts: ["Копировать", "один файл"] });
+    expect(rules.match(pieces("Duplicate", "one file"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("prefers a row the user's entries leave whole to one read piece by piece, from any piece (#171)", () => {
+    // "Waiting for approval" + "to run" + <command>, and a row of the
+    // command's place that shares "to run" with it but not the user's piece.
+    const tail: RowEntry = { en: `${A}to run ${B}now`, text: `${A}для запуска ${B}сейчас` };
+    const rules = compileRows("ru", [APPROVAL, tail], { overridden: { "Waiting for approval": "Жду" } })!;
+    const row = pieces("Waiting for approval", "to run", "now");
+    expect(rules.match(row, 0)).toBeNull();
+    expect(rules.match(row, 1)).toMatchObject({ start: 1, texts: ["для запуска", "сейчас"] });
+    expect(rules.match(row, 1)?.pieceWise).toBeUndefined();
+    // Without the other row, the user's row is read piece by piece from either piece.
+    const alone = pieces("Waiting for approval", "to run", "ls");
+    expect(rules.match(alone, 0)?.pieceWise).toBe(true);
+    expect(rules.match(alone, 1)?.pieceWise).toBe(true);
   });
 });
 

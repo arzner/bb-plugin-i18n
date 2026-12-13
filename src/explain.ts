@@ -125,7 +125,8 @@ export interface Explanation {
   /**
    * Name hints that translate the text in their place of bb, where the
    * place shows the name they leave for `{name}`; anywhere else they never
-   * match. Absent when there are none.
+   * match. Absent when there are none, and when the user dictionary has the
+   * text: a user entry applies everywhere, there too.
    */
   readonly nameHints?: readonly NameHintExplanation[];
   /**
@@ -205,8 +206,10 @@ export function explain(
     return names?.userEntry(found.entry) === false && names.has(found.key) ? name : found.output;
   };
   // A name hint is compared with its entry at any length, also beyond the
-  // longest key (a folder's long path).
-  const nameHints = nameHintsOf(locale, text, shownPlugin);
+  // longest key (a folder's long path). A user entry for the text is the
+  // user's everywhere, in the places of the name hints too (#191).
+  const userEntry = resolution.entry !== undefined && has(overrides, resolution.entry);
+  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin);
   const usagePanel = usagePanelOf(locale, text, overrides);
   if (resolution.skipped !== undefined) {
     return {
