@@ -35,7 +35,7 @@ import {
   type PluginIdentity,
   type PluginNameRules,
 } from "./plugin-names.js";
-import { isAgentRowPiece, isBbChildPrompt, type ChildCardKind } from "./agent-words.js";
+import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
   AGENT_TITLE_SELECTOR,
@@ -647,6 +647,7 @@ export class Translator {
       if (record.type === "characterData") {
         this.queue.add(record.target);
         places?.touched(record.target);
+        this.queueMachineCheckbox(record.target);
         // A text between a row's pieces changed (the space before a
         // trailing slot, `trailingSiblingRow`): the row is read again.
         this.markRowsBeside(record.target);
@@ -674,12 +675,26 @@ export class Translator {
           places?.touched(record.target);
           for (const removed of record.removedNodes) places?.removed(removed, record.target);
         }
+        this.queueMachineCheckbox(record.target);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
     }
     if (places !== null) this.queueNamedPlaces(places);
     if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
+  }
+
+  /**
+   * A machine's name came or changed beside its checkbox in the dialog that
+   * installs bb's CLI skills (`node` in the checkbox's `label`): the
+   * checkbox's `aria-label` is read again (`machineCheckbox`), so a
+   * translation of ours there gets its English back whatever order bb
+   * wrote the two in.
+   */
+  private queueMachineCheckbox(node: Node): void {
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const checkbox = element?.closest("label")?.querySelector(':scope > button[role="checkbox"]');
+    if (checkbox != null && checkbox !== element && checkbox.matches(MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
   }
 
   /**
@@ -1930,8 +1945,7 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
-    const pieces = [...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece));
-    return pieces.some((_, index) => isAgentRowPiece(pieces, index));
+    return rowHoldsAgentWords([...row.children].slice(0, ROW_PIECES_READ).map((piece) => this.pieceEnglish(piece)));
   }
 
   /**

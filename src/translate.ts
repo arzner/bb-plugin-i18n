@@ -379,10 +379,12 @@ export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="
 /**
  * The child thread's title in that line: a plain link to the child, not
  * bb's ThreadTitle, its text the title as ThreadTitle shows it (or bb's
- * "Thread <id>" for a thread without one, as there). Part of
- * `USER_CONTENT_SELECTOR`.
+ * "Thread <id>" for a thread without one, as there). Told by the line
+ * itself, whatever card comes with it (a plugin's form sits in a wrapper
+ * of its own, a card may come later): the paragraph's height limit is
+ * that line's alone in bb 0.52. Part of `USER_CONTENT_SELECTOR`.
  */
-export const CHILD_TITLE_SELECTOR = `${CHILD_PANEL_SELECTOR} > div:first-child > p > a:first-child`;
+export const CHILD_TITLE_SELECTOR = 'p[class~="max-h-[calc(5lh+0.125rem)]"] > a[href*="/threads/"]:first-child';
 
 /**
  * The prompt in that line, after the link to the child thread: the

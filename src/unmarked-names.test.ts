@@ -106,16 +106,21 @@ function skillsDialog(machines: readonly { id: string; name: string; status?: st
  * A child thread's card in its parent (`_Y`): "<child's title>: <prompt>",
  * the arrows between several, then the card in line.
  */
-const childPanel = (title: string, prompt: string) =>
+const APPROVAL_CARD =
+  `<section aria-label="Approval needed" data-testid="approval-banner" data-presentation="inline" class="flex min-h-0 flex-col">` +
+  `<div><div data-testid="command-preview"><pre>$ npm test</pre></div></div></section>`;
+/** A plugin's form (`FJ`): bb wraps its card in a `div` of its own. */
+const PLUGIN_CARD =
+  `<div data-testid="plugin-request-banner" data-request-kind="form">` +
+  `<section aria-label="Settings" data-presentation="inline" class="flex min-h-0 flex-col"><div><p>Pick a value</p></div></section></div>`;
+const childPanel = (title: string, prompt: string, card = APPROVAL_CARD) =>
   `<div class="px-3 pb-2 pt-2"><div class="flex min-w-0 items-start justify-between gap-2">` +
   `<p class="max-h-[calc(5lh+0.125rem)] min-w-0 flex-1 overflow-y-auto px-2.5 pt-0.5 text-xs text-foreground">` +
   `<a id="child-title" href="/threads/thr_child" class="underline underline-offset-2">${escape(title)}</a>: ` +
   `<span id="prompt" class="text-muted-foreground">${escape(prompt)}</span></p>` +
   `<div class="-mr-1.5 flex shrink-0 items-center text-xs"><button id="previous" type="button" aria-label="Previous question"></button>` +
   `<span class="whitespace-nowrap">1 of 2</span><button type="button" aria-label="Next question"></button></div></div>` +
-  `<span aria-live="polite" class="sr-only">Question 1 of 2</span><div class="mt-1.5">` +
-  `<section aria-label="Approval needed" data-testid="approval-banner" data-presentation="inline" class="flex min-h-0 flex-col">` +
-  `<div><div data-testid="command-preview"><pre>$ npm test</pre></div></div></section></div></div>`;
+  `<span aria-live="polite" class="sr-only">Question 1 of 2</span><div class="mt-1.5">${card}</div></div>`;
 
 // ---------------------------------------------------------------------------
 
@@ -219,6 +224,23 @@ describe.each(REGISTRY)("names without a marker in %s (#184)", (locale) => {
       expect(byId("plain").textContent).toBe(bbLabel("Settings"));
     });
 
+    it("gives the checkbox's hint its English back when the name beside it comes later", async () => {
+      start(skillsDialog([{ id: "m", name: "Settings" }, { id: "n", name: "Cancel" }]).replace('<span id="n" class="min-w-0 truncate">Cancel</span>', "").replace(">Settings</span>", "></span>"));
+      expect(byId("m-check").getAttribute("aria-label")).toBe(bbLabel("Settings"));
+      expect(byId("n-check").getAttribute("aria-label")).toBe(bbLabel("Cancel"));
+      byId("m").textContent = "Settings";
+      const name = document.createElement("span");
+      name.id = "n";
+      name.className = "min-w-0 truncate";
+      name.textContent = "Cancel";
+      byId("n-check").parentElement!.append(name);
+      await settle();
+      expect(byId("m").textContent).toBe("Settings");
+      expect(byId("m-check").getAttribute("aria-label")).toBe("Settings");
+      expect(byId("n").textContent).toBe("Cancel");
+      expect(byId("n-check").getAttribute("aria-label")).toBe("Cancel");
+    });
+
     it("gives a translation of ours its English back when bb renames the machine to a key", async () => {
       start(skillsDialog([{ id: "m", name: "Atlas" }]) + `<p><span id="loose">Settings</span></p>`);
       const loose = byId("loose").firstChild as Text;
@@ -239,6 +261,17 @@ describe.each(REGISTRY)("names without a marker in %s (#184)", (locale) => {
       // A command's card: the prompt beside it is the agent's (#179).
       expect(byId("prompt").textContent).toBe("Do you want to run this command?");
       expect(byId("previous").getAttribute("aria-label")).toBe(bbLabel("Previous question"));
+    });
+
+    it("keeps the title beside a plugin's form, which bb wraps, and before bb shows the card", async () => {
+      start(childPanel("Settings", "Pick a value", PLUGIN_CARD));
+      expect(byId("child-title").textContent).toBe("Settings");
+      translator!.stop();
+      start(childPanel("Cancel", "Waiting", ""));
+      expect(byId("child-title").textContent).toBe("Cancel");
+      byId("child-title").closest(".px-3")!.querySelector(".mt-1\\.5")!.innerHTML = APPROVAL_CARD;
+      await settle();
+      expect(byId("child-title").textContent).toBe("Cancel");
     });
 
     it("translates a link in a paragraph that is not a child's line", () => {

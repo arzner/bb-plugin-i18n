@@ -110,7 +110,8 @@ and a new kind of row in `src/agent-words.ts` and
 well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
 that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
 skills") and a child thread's title above its card (`thread-detail-*.js`,
-the line before "Previous question"); compare them with
+the line before "Previous question", told by its paragraph's class
+`max-h-[calc(5lh+0.125rem)]`, which must stay that line's alone); compare them with
 `src/unmarked-names.test.ts`.
 
 For every language:

@@ -91,13 +91,18 @@ describe("whose words a timeline row of an agent's work holds (agent-words.ts)",
     [["Permission granted for this turn:", "Settings"], [false, true]],
     [["Permission granted:", "Bash"], [false, true]],
     [["Permission denied:", "Cancel"], [false, true]],
-    [["Permission grant interrupted:", "Settings", "(timed out)"], [false, true, false]],
+    // The reason an interruption gives, the provider's (`dp`).
+    [["Permission grant interrupted:", "Settings", "(offline)"], [false, true, true]],
+    [["Permission grant interrupted", "(offline)"], [false, true]],
     [["Ran", "npm test"], [false, true]],
     [["Running", "Settings"], [false, true]],
     [["Ran tool", "Read"], [false, true]],
     [["Running tool:", "Read"], [false, true]],
     [["Running in background:", "Settings"], [false, true]],
-    [["Ran subagent:", "Explore the code", "(Explore)"], [false, true, false]],
+    // A subagent's type, the provider's (`np`).
+    [["Ran subagent:", "Explore the code", "(Explore)"], [false, true, true]],
+    [["Running subagent:", "Settings", "(default)"], [false, true, true]],
+    [["Ran subagent:", "Settings", "default"], [false, true, false]],
     [["Running workflow:", "Release", "(1/2 agents)"], [false, true, false]],
     [["Read", "Cancel"], [false, true]],
     [["Reading", "src/Settings"], [false, true]],
@@ -121,11 +126,16 @@ describe("whose words a timeline row of an agent's work holds (agent-words.ts)",
     [["Ran command", "Settings"], [false, true]],
     [["Listed directory", "Settings"], [false, true]],
     [["Searched the web", "Settings"], [false, true]],
-    // A search's label: bb's "for <query>" follows, a sentence of its rows.
+    // A search's label: bb's "for <query>" follows, a sentence of its rows;
+    // a provider's title of a search bb reads no query from is the provider's.
     [["Searched files", "for Settings"], [false, false]],
     [["Found files", "matching Settings"], [false, false]],
     [["Searched", "for Settings"], [false, false]],
     [["Searching", "in src"], [false, false]],
+    [["Searched", "files"], [false, false]],
+    [["Searched", "Settings"], [false, true]],
+    [["Searched files", "Cancel"], [false, true]],
+    [["Searching", "information"], [false, true]],
     // bb's own words in the agent's place.
     [["Permission denied:", "file changes"], [false, false]],
     [["Ran web search:", "web search"], [false, false]],
@@ -139,9 +149,17 @@ describe("whose words a timeline row of an agent's work holds (agent-words.ts)",
     [["Read file", "3s"], [false, false]],
     [["Ran command", "1m 5s"], [false, false]],
     [["Waiting for approval", "to run", "250ms"], [false, false, false]],
-    // Not bb's summary: the count is not the whole start.
+    [["Ran", "1 subagent, explored 2 files, 1 search"], [false, false]],
+    [["Edited", "2 files, researched 1 search query, 2 web pages"], [false, false]],
+    [["Running", "2 commands, updating plan 1 time"], [false, false]],
+    [["Read file", ""], [false, false]],
+    // Not bb's summary: not its count for the verb, or not bb's counts all through.
     [["Ran", "2 commandsx"], [false, true]],
     [["Ran", "npm test 2 commands"], [false, true]],
+    [["Edited", "2 commands"], [false, true]],
+    [["Ran", "3 files"], [false, true]],
+    [["Ran", "2 commands, QA thread limit"], [false, true]],
+    [["Edited", "1 file, Settings"], [false, true]],
     // Leads that are no lead of these rows, or written otherwise.
     [["Explored", "Settings"], [false, false]],
     [["Listed", "files in Settings"], [false, false]],
@@ -284,6 +302,50 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     // The search's row is translated as one sentence around the query.
     expect(byId("search-1").textContent).not.toBe("for Settings");
     expect(byId("search-1").textContent).toContain("Settings");
+  });
+
+  it("keeps a provider's title after a search's label, the type or reason in parentheses, and a command that only starts like bb's summary", () => {
+    start(
+      timelineRow("search", ["Searched", "Settings"], { em: 1 }) +
+        timelineRow("type", ["Ran subagent:", "Settings", "(default)"], { em: 1 }) +
+        timelineRow("reason", ["Permission grant interrupted:", "Settings", "(offline)"], { em: 1 }) +
+        timelineRow("file", ["Edited", "2 commands"], { em: 1 }) +
+        timelineRow("tail", ["Ran", "2 commands, Settings"], { em: 1 }),
+    );
+    // "(offline)" reads the same in some languages ("offline" in German).
+    for (const key of ["(default)", "Searched"]) expect(bbLabel(key), key).not.toBe(key);
+    expect(byId("search-0").textContent).toBe(bbLabel("Searched"));
+    expect(byId("search-1").textContent).toBe("Settings");
+    expect(byId("type-0").textContent).toBe(bbLabel("Ran subagent:"));
+    expect(byId("type-1").textContent).toBe("Settings");
+    expect(byId("type-2").textContent).toBe("(default)");
+    expect(byId("reason-2").textContent).toBe("(offline)");
+    expect(byId("file-0").textContent).toBe(bbLabel("Edited"));
+    expect(byId("file-1").textContent).toBe("2 commands");
+    expect(byId("tail-1").textContent).toBe("2 commands, Settings");
+  });
+
+  it("keeps a search row's hint as bb wrote it, which holds the agent's query", () => {
+    start(timelineRow("search", ["Searched files", "for QA thread limit"]) + timelineRow("files", ["Searched", "files"]));
+    expect(titleOf("search")).toBe("Searched files for QA thread limit");
+    expect(byId("search-1").textContent).toContain("QA thread limit");
+  });
+
+  it("reads a timer bb has not started yet as bb's: the row's hint is translated", async () => {
+    // A provider's label without a title (`Bf`): bb's timer (`kf`) is an
+    // empty span in the first second.
+    start(
+      `<div data-timeline-row-id="timer"><div class="flex min-w-0 items-center gap-2">` +
+        `<span class="min-w-0 max-w-full text-sm leading-5 inline-flex items-baseline gap-1 overflow-hidden whitespace-nowrap" title="Running command">` +
+        `<span id="timer-0" class="${PLAIN}">Running command</span>` +
+        ` <span id="timer-duration" class="shrink-0 whitespace-pre text-muted-foreground tabular-nums"></span>` +
+        `</span></div></div>`,
+    );
+    expect(titleOf("timer")).toBe(bbLabel("Running command"));
+    byId("timer-duration").textContent = "2s";
+    await settle();
+    expect(titleOf("timer")).toBe(bbLabel("Running command"));
+    expect(byId("timer-0").textContent).toBe(bbLabel("Running command"));
   });
 
   it("reads no lead in a link to a thread, whatever the thread is titled", () => {

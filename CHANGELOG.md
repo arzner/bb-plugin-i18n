@@ -10,21 +10,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   after "Permission granted for this session:" (and the other grant and
   denial leads), the command after "Running" and "Ran", the tool after
   "Ran tool" and "Running tool:", a subagent's, a background command's or a
-  workflow's task, the path after "Read", "Edited" and the other verbs of a
+  workflow's task, a subagent's type and an interrupted permission's reason
+  in parentheses, the path after "Read", "Edited" and the other verbs of a
   file change, the queries of a web search, the address of a fetch, a
   plan's step, the third piece after "Waiting for approval" "to run" ("to
   use", "to edit") and after "Waiting for permission" or "Delivering
   permission" "to use", and the piece after a provider's label of a tool
-  ("Read file", "Ran command"), while it runs and once it has run. A tool
+  ("Read file", "Ran command", also a search's "Searched" with the
+  provider's title), while it runs and once it has run. A tool
   named "Read" or a file named "Cancel" was translated there; the lead
   still is. Rows are told by bb's lead, read exactly as bb 0.52 writes it,
   not by bb's emphasized style, which a summary's rows do not show. bb's
   own words in that place stay translated: "file changes" after
   "Permission denied:", "web search", "2/5 steps done", a duration, and
-  bb's summary of several pieces of work ("Ran" "2 commands"); a search's
-  row ("Searched files" "for <query>") stays a sentence of its own. The
-  row's hover hint stays as bb wrote it where the row shows such a piece,
-  as for a question's row, so no template reads the agent's words apart.
+  bb's summary of several pieces of work, read whole with the count its
+  verb starts with ("Ran" "2 commands", not "Edited" "2 commands"); a
+  search's row ("Searched files" "for <query>") stays a sentence of its
+  own. The row's hover hint stays as bb wrote it where the row shows such a
+  piece, and in a search's row that holds the query, as for a question's
+  row, so no template reads the agent's words apart.
   A link to a thread is never read as a lead: a thread titled "Read" does
   not keep "assigned to" English in the row that assigns it to a parent.
   The providers' labels once a tool has run come from the snapshot of bb's
@@ -33,7 +37,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   without a marker of their own (#184): a machine's projects on its
   settings page (the row "Projects", Personal still bb's), the machines of
   the dialog that installs bb's CLI skills (the name and its checkbox's
-  hint), and a child thread's title above its card in the parent. The
+  hint, also when the name comes after the checkbox), and a child thread's
+  title above its card in the parent, whatever the card. The
   worktree plugin's projects and folders, the issue's other two places,
   are kept since 0.12.21.
 
