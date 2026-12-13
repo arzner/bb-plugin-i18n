@@ -51,11 +51,13 @@ the worktree plugin's settings, with the name the place has to show for it
 the folder's). They hold nowhere else.
 
 `usage panel:` lines (`usagePanel` in JSON) say what a window's button in
-the sidebar's usage panel shows for the text: as its text (a short window
-name or the time left, "5h", "2h 33m"), as its tooltip or as its
-aria-label (a whole hint, "Weekly limit · Resets Fri 10:00 PM"). They hold
-nowhere else; a hint the panel cannot read as bb's keeps no line and stays
-English.
+the sidebar's usage panel shows for the text: as its short name ("5h",
+"7d · Opus") or its time left ("2h 33m"), or as its tooltip or its
+aria-label (a whole hint, "Weekly limit · Resets Fri 10:00 PM"). The page
+reads a hint with the button's other hint, which the command does not
+have: each reading of the hint is listed with the window's name it holds
+(`window` in JSON). They hold nowhere else; a hint none of whose readings
+is bb's keeps no line and stays English.
 
 An entry whose value equals its key keeps the label English on purpose. A
 language without a dictionary, English included, is "no entry" as well.

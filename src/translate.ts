@@ -431,10 +431,8 @@ export const USAGE_PANEL_WINDOW_SELECTOR = `${USAGE_PANEL_SELECTOR} button[aria-
  * time left until the reset ("2h 33m"), the last, hidden from screen
  * readers. The row's percentage ("42", "%") has no words.
  */
-export const USAGE_WINDOW_TEXT_SELECTOR = [
-  `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span:first-child`,
-  `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span[aria-hidden="true"]:last-child`,
-].join(",");
+export const USAGE_WINDOW_NAME_SELECTOR = `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span:first-child`;
+export const USAGE_WINDOW_LEFT_SELECTOR = `${USAGE_PANEL_WINDOW_SELECTOR} > span:first-child > span[aria-hidden="true"]:last-child`;
 
 /**
  * The plan of an account in the usage panel: the badge after the

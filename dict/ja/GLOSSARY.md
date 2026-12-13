@@ -529,9 +529,9 @@ the time left until a reset. They are entries with `"place":
 "5h" is five hours ago and "2m" two million tokens. The units are written out (時間, 分, 日), without a space; the time left of a window resetting now reads まもなく ("shortly"), as a countdown does. A model's
 name stays as bb writes it, and so does the plan's badge beside the
 account's name (Max, Team, …), also where a key reads the same. A window's
-hover hints are translated only when they read as bb's in exactly one way;
-their parts are the long names and resets of the section above, the frame
-is the language's.
+hover hints are translated only when every part is bb's (the two hints
+of a button are read together); their parts are the long names and resets
+of the section above, the frame is the language's.
 
 | English | Japanese |
 |---|---|

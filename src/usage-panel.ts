@@ -29,26 +29,33 @@
  * hold on such a button only:
  *
  * - An entry without `{label…}` translates a text the button shows, its
- *   short name or its time left: a template ("{n}h", "{n}d · {name}",
- *   "{n}h {n2}m") or an exact text ("now"); `{name}` is a model's name and
- *   stays as written. Such an entry is never matched anywhere else: "2m"
- *   is two million tokens elsewhere in bb, "5h" a thread's age.
+ *   short name or its time left, one of bb's forms of it
+ *   (`USAGE_NAME_TEXTS`, `USAGE_LEFT_TEXTS`): a template ("{n}h", "{n}d ·
+ *   {name}", "{n}h {n2}m") or an exact text ("now"); `{name}` is a model's
+ *   name and stays as written. Such an entry holds only in its span of the
+ *   button, a short name only where bb shortened one (`SHORT_NAME`), and
+ *   never anywhere else: "2m" is two million tokens elsewhere in bb, "5h" a
+ *   thread's age, and a provider's own window "2m" is a name.
  * - An entry with `{label…}` is how a hint reads in the language: bb's
  *   frame (`USAGE_HINT_FRAMES`), its parts in bb's order, each translated
  *   on its own: `{label} · {label2}` is the `title` (the window, the reset),
  *   `{label}: {label2}. {label3}` the `aria-label` (the window, the usage,
  *   the reset).
  *
- * A hint is translated only when it reads as bb builds it from parts that
- * are all bb's, in exactly one way (`parseUsageHint`): the window one of
- * bb's names (`isUsageWindowName`), the usage "{n}% used" or a cost, the
- * reset one of bb's forms (`isUsageReset`). Then each part is translated
- * by the language's own entry for it, never by another label's (a model's
- * name and a reset's date stay as written), and the hint by the frame. A
- * part without a translation, a language without the frame, or a hint that
- * reads otherwise (a provider's own window name, a model named like a
- * reset) keep the whole hint as bb wrote it: no hint is half English, and
- * no model's name is read as a label.
+ * A hint is read together with the other hint of its button
+ * (`parseUsageHints`): the window is what both start with, the reset what
+ * both end with, the usage what the `aria-label` holds between them. That
+ * reading is unique whatever the window's or the model's name holds (": "
+ * follows the window in one hint, " · " in the other). The hint is
+ * translated only when every part is bb's: the window one of bb's names
+ * (`isUsageWindowName`), the usage "{n}% used" or a cost, the reset one of
+ * bb's forms (`isUsageReset`). Then each part is translated by the
+ * language's own entry for it, never by another label's (a model's name
+ * and a reset's date stay as written), and the hint by the frame. A part
+ * without an entry, a language without the frame, a button without its
+ * other hint, or a hint that reads otherwise (a provider's own window name,
+ * a model named like a reset) keep the whole hint as bb wrote it: no hint
+ * is half English, and no model's name is read as a label.
  *
  * No runtime imports, like titles.ts: scripts/build-dictionary.mjs loads it
  * straight into Node. engine.ts compiles a language's entries with the
@@ -74,6 +81,31 @@ export const USAGE_TEXT_PATTERN_OPTIONS = { requireWords: false } as const;
 
 /** The hints of a window's button that bb builds from parts. */
 export type UsageHint = "title" | "aria-label";
+
+/** The texts of a window's button that bb shortens: its short name (the first span) and the time left (the last). */
+export type UsageText = "name" | "left";
+
+/**
+ * bb's short names of a window (`st`), the English of the entries for the
+ * first span: "Five-hour limit" → "5h", "Daily limit" → "1d", "Weekly
+ * limit" → "7d", with a model "7d · Opus", "Weekly usage" → "7d usage".
+ */
+export const USAGE_NAME_TEXTS: readonly string[] = ["{n}h", "{n}d", "{n}h · {name}", "{n}d · {name}", "{n}d usage"];
+
+/** bb's time left until the reset (`it`), the English of the entries for the last span. */
+export const USAGE_LEFT_TEXTS: readonly string[] = ["now", "{n}m", "{n}h", "{n}h {n2}m", "{n}d", "{n}d {n2}h"];
+
+/**
+ * What `st` writes when it shortens a name: "5h", "1d" or "7d", alone, with
+ * a model, or "7d" before the rest of a name that starts with "Weekly"
+ * ("7d usage", "7d tokens"). Any other name is the provider's, as written.
+ */
+const SHORT_NAME = /^(?:5h|1d|7d)(?:$| · | )/;
+
+/** Whether `english`, a text in the span `slot` of a window's button, is one bb shortened there. */
+export function isUsageShortText(slot: UsageText, english: string): boolean {
+  return slot === "left" || SHORT_NAME.test(english);
+}
 
 /** bb's frame of each hint: `{label}` the window, then the parts in bb's order. */
 export const USAGE_HINT_FRAMES: Readonly<Record<UsageHint, string>> = {
@@ -150,8 +182,9 @@ function frameOf(en: string): UsageHint | null {
  * - A frame (an entry with `{label…}`) is one of `USAGE_HINT_FRAMES`, and
  *   its translation holds each of its slots exactly once, nothing else, and
  *   no `|`: a part is never dropped or doubled.
- * - Any other entry has `{n…}` and `{name…}` only, or no placeholder at
- *   all (an exact text, "now"); its translation uses only those of `en`.
+ * - Any other entry is one of bb's short texts (`USAGE_NAME_TEXTS`,
+ *   `USAGE_LEFT_TEXTS`), with `{n…}` and `{name…}` only, or no placeholder
+ *   at all ("now"); its translation uses only those of `en`.
  */
 export function checkUsageWindowEntry({ en, text }: { readonly en: string; readonly text: string }, where: string): UsageWindowEntry {
   if (text.length === 0) {
@@ -175,6 +208,12 @@ export function checkUsageWindowEntry({ en, text }: { readonly en: string; reado
     }
     return { en, text };
   }
+  if (!USAGE_NAME_TEXTS.includes(en) && !USAGE_LEFT_TEXTS.includes(en)) {
+    throw new Error(
+      `${where}: "${en}" is none of bb's short texts of a usage window: ` +
+        [...new Set([...USAGE_NAME_TEXTS, ...USAGE_LEFT_TEXTS])].map((text) => `"${text}"`).join(", "),
+    );
+  }
   for (const slot of slots) {
     if (!TEXT_SLOT.test(slot)) {
       throw new Error(`${where}: "${en}" uses {${slot}}; a usage window's text has {n…} and {name…}, a hint's frame {label…}`);
@@ -189,8 +228,12 @@ export function checkUsageWindowEntry({ en, text }: { readonly en: string; reado
   return { en, text };
 }
 
-/** A number as bb writes it into a window's name or a reset ("2", "1.5"). */
-const NUMBER = String.raw`\d{1,12}(?:\.\d{1,6})?`;
+/**
+ * A number as bb writes it into a window's name or a reset ("2", "1.5",
+ * the Account Pooler's "0.3333333333333333" for 20 minutes: JavaScript's
+ * shortest form of a double, up to 20 decimals).
+ */
+const NUMBER = String.raw`\d{1,12}(?:\.\d{1,20})?`;
 /** A model's name or a date: one line, no space at its edges. */
 const VALUE = String.raw`[^\s](?:[^\n\r  ]*[^\s])?`;
 const WINDOW_SHAPES: readonly RegExp[] = [
@@ -207,11 +250,13 @@ const RESET_SHAPES: readonly RegExp[] = [
 ];
 const USED = /^\d{1,12}% used$/;
 /**
- * An amount of a cost (`K`: USD in the browser's number format): digits,
- * a currency sign or code ("$", "US$", "USD"), separators and spaces, no
- * word. "$1.50", "1,50 $", "US$1.50", "1,50 USD".
+ * An amount of a cost (`K`: USD in the browser's own locale, which need
+ * not be the plugin's language: "$1.50", "1,50 $", "US$1.50", "١٫٥٠ US$",
+ * "1,50 щ.д."): one line with a digit of any script. The hints' structure
+ * already says where the usage is; this only tells a cost, which stays as
+ * written, from anything else.
  */
-const AMOUNT = /^(?=[^\n]*\d)(?:[\p{N}\p{Sc}\p{Zs}.,'’٫٬‎‏؜+-]|US|USD)+$/u;
+const AMOUNT = /^(?=[^\n]*\p{N})[^\n]+$/u;
 
 /** Whether `name`, a window's name as bb wrote it, is one of bb's names (see `USAGE_WINDOW_NAMES`, `USAGE_WINDOW_TEMPLATES`). */
 export function isUsageWindowName(name: string): boolean {
@@ -234,16 +279,42 @@ export function isUsageAmount(usage: string): boolean {
   return USED.test(usage) || isUsageCost(usage);
 }
 
+/** The parts of a window's hints, as bb wrote them. */
+export interface UsageHintParts {
+  readonly window: string;
+  /** How much is used, `null` where only the `title` was read (`usageHintReadings`). */
+  readonly usage: string | null;
+  readonly reset: string;
+}
+
 /**
- * The parts of `hint`, the hint `kind` of a window's button as bb wrote
- * it, in bb's order (the window, the reset; for `aria-label` the window,
- * the usage, the reset), or `null` when it does not read so in exactly one
- * way: every split at bb's separators is tried, and only one may give
- * bb's window, usage and reset. A window named with a reset's words, a
- * model with ": " or a date with ". " in it is read right as long as no
- * other split reads as well.
+ * The parts of a window's hints, its `title` and its `aria-label` as bb
+ * wrote them, or `null` when they do not read as bb builds them from parts
+ * that are all bb's. bb writes `${window} · ${reset}` and `${window}:
+ * ${usage}. ${reset}`: the window is what both start with, the reset what
+ * both end with. At most one split of the `title` at " · " fits the
+ * `aria-label` (at the window's end one has ": ", the other " · "), so
+ * nothing in a window's or a model's name can make it read another way.
  */
-export function parseUsageHint(kind: UsageHint, hint: string): readonly string[] | null {
+export function parseUsageHints(title: string, ariaLabel: string): UsageHintParts | null {
+  for (let index = title.indexOf(" · "); index !== -1; index = title.indexOf(" · ", index + 1)) {
+    const window = title.slice(0, index);
+    const reset = title.slice(index + 3);
+    const head = `${window}: `;
+    const tail = `. ${reset}`;
+    if (ariaLabel.length <= head.length + tail.length || !ariaLabel.startsWith(head) || !ariaLabel.endsWith(tail)) continue;
+    const usage = ariaLabel.slice(head.length, ariaLabel.length - tail.length);
+    return isUsageWindowName(window) && isUsageAmount(usage) && isUsageReset(reset) ? { window, usage, reset } : null;
+  }
+  return null;
+}
+
+/**
+ * Every reading of one hint alone whose parts are all bb's: the readings
+ * the page may take, depending on the button's other hint. For tools that
+ * explain a translation without the page (`bb i18n translate`).
+ */
+export function usageHintReadings(kind: UsageHint, hint: string): UsageHintParts[] {
   const at = (separator: string, from = 0): number[] => {
     const found: number[] = [];
     for (let index = hint.indexOf(separator, from); index !== -1; index = hint.indexOf(separator, index + 1)) {
@@ -251,55 +322,64 @@ export function parseUsageHint(kind: UsageHint, hint: string): readonly string[]
     }
     return found;
   };
-  let parts: string[] | null = null;
-  let readings = 0;
+  const readings: UsageHintParts[] = [];
   if (kind === "title") {
     for (const index of at(" · ")) {
       const window = hint.slice(0, index);
       const reset = hint.slice(index + 3);
-      if (!isUsageWindowName(window) || !isUsageReset(reset)) continue;
-      readings += 1;
-      parts = [window, reset];
+      if (isUsageWindowName(window) && isUsageReset(reset)) readings.push({ window, usage: null, reset });
     }
-  } else {
-    for (const colon of at(": ")) {
-      const window = hint.slice(0, colon);
-      if (!isUsageWindowName(window)) continue;
-      for (const stop of at(". ", colon + 2)) {
-        const usage = hint.slice(colon + 2, stop);
-        const reset = hint.slice(stop + 2);
-        if (!isUsageAmount(usage) || !isUsageReset(reset)) continue;
-        readings += 1;
-        parts = [window, usage, reset];
-      }
+    return readings;
+  }
+  for (const colon of at(": ")) {
+    const window = hint.slice(0, colon);
+    if (!isUsageWindowName(window)) continue;
+    for (const stop of at(". ", colon + 2)) {
+      const usage = hint.slice(colon + 2, stop);
+      const reset = hint.slice(stop + 2);
+      if (usage.length > 0 && isUsageAmount(usage) && isUsageReset(reset)) readings.push({ window, usage, reset });
     }
   }
-  return readings === 1 ? parts : null;
+  return readings;
 }
 
-/** How the parts of a hint and the texts of a window's button translate in a language. */
+/**
+ * How the parts of a hint and the texts of a window's button translate in a
+ * language. A part an entry keeps English on purpose is its English; `null`
+ * is a part without an entry.
+ */
 export interface UsageParts {
-  /** A text the button shows (its short name, its time left), by the place's entries only. */
-  text(english: string): string | null;
+  /** A text the button shows in its span `slot`, by the place's entries for that span only. */
+  text(slot: UsageText, english: string): string | null;
   /** A window's name: bb's exact name, or a window template (a model kept as written). */
   window(name: string): string | null;
   /** "{n}% used". */
   used(usage: string): string | null;
   /** A reset: bb's exact one, or a reset template (a date kept as written). */
   reset(reset: string): string | null;
+  /** Whether the user dictionary has `english` as a key: then it is a label like any other. */
+  userEntry(english: string): boolean;
 }
 
 /** A language's usage window entries, compiled (`compileUsagePanel`). */
 export interface UsagePanelRules {
   /** How many entries there are. */
   readonly size: number;
-  /** The translation of a text a window's button shows, or `null` (no entry of the place gives it). */
-  text(english: string): string | null;
+  /**
+   * The translation of a text a window's button shows in its span `slot`,
+   * or `null`: no entry of the place gives it, a short name bb did not
+   * shorten, or a text the user dictionary has (a label like any other).
+   */
+  text(slot: UsageText, english: string): string | null;
   /**
    * The translation of `english`, the hint `kind` of a window's button as
-   * bb wrote it, or `null` to keep it whole as bb wrote it.
+   * bb wrote it, read with `other`, the button's other hint as bb wrote it
+   * (`parseUsageHints`); `null` to keep it whole as bb wrote it; `undefined`
+   * when the user dictionary has it, a label like any other.
    */
-  hint(kind: UsageHint, english: string): string | null;
+  hint(kind: UsageHint, english: string, other: string | null): string | null | undefined;
+  /** The translation of the hint `kind` made of `parts` (bb's), or `null` to keep it whole. */
+  compose(kind: UsageHint, parts: UsageHintParts): string | null;
   /** The entries, for tools that explain a translation. */
   entries(): readonly UsageWindowEntry[];
 }
@@ -320,28 +400,31 @@ export function compileUsagePanel(entries: readonly UsageWindowEntry[], parts: U
   return {
     size: entries.length,
     entries: () => entries,
-    text: (english) => parts.text(english),
-    hint(kind, english) {
-      const frame = frames.get(kind);
-      if (frame === undefined) return null;
-      const found = parseUsageHint(kind, english);
-      if (found === null) return null;
-      const translated: string[] = [];
-      for (const [index, part] of found.entries()) {
-        const last = index === found.length - 1;
-        const text =
-          index === 0
-            ? parts.window(part)
-            : last
-              ? parts.reset(part)
-              : isUsageCost(part)
-                ? part
-                : parts.used(part);
-        if (text === null) return null;
-        translated.push(text);
-      }
-      // One pass: a part that holds "{label2}" (a model's name) stays as it is.
-      return frame.replace(/\{label(\d*)\}/g, (whole, digits: string) => translated[digits === "" ? 0 : Number(digits) - 1] ?? whole);
+    text: (slot, english) =>
+      isUsageShortText(slot, english) && !parts.userEntry(english) ? parts.text(slot, english) : null,
+    hint(kind, english, other) {
+      if (parts.userEntry(english)) return undefined;
+      if (other === null) return null;
+      const found = kind === "title" ? parseUsageHints(english, other) : parseUsageHints(other, english);
+      return found === null ? null : compose(kind, found);
     },
+    compose: (kind, found) => compose(kind, found),
   };
+
+  function compose(kind: UsageHint, found: UsageHintParts): string | null {
+    const frame = frames.get(kind);
+    if (frame === undefined) return null;
+    const window = parts.window(found.window);
+    const reset = parts.reset(found.reset);
+    if (window === null || reset === null) return null;
+    let translated = [window, reset];
+    if (kind === "aria-label") {
+      if (found.usage === null) return null;
+      const usage = isUsageCost(found.usage) ? found.usage : parts.used(found.usage);
+      if (usage === null) return null;
+      translated = [window, usage, reset];
+    }
+    // One pass: a part that holds "{label2}" (a model's name) stays as it is.
+    return frame.replace(/\{label(\d*)\}/g, (whole, digits: string) => translated[digits === "" ? 0 : Number(digits) - 1] ?? whole);
+  }
 }

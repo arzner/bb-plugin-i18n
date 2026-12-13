@@ -91,6 +91,9 @@ describe.each(REGISTRY)("provider usage labels in %s (#178)", (locale) => {
       ["3 hour limit", "3"],
       ["1.5 hour limit", "1.5"],
       ["0.5 hour limit", "0.5"],
+      // 20 and 1 minutes: bb writes `${minutes / 60}`, JavaScript's shortest form.
+      ["0.3333333333333333 hour limit", "0.3333333333333333"],
+      ["0.016666666666666666 hour limit", "0.016666666666666666"],
     ] as const) {
       const text = label(english);
       expect(text, english).not.toBeNull();

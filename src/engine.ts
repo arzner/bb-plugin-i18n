@@ -29,6 +29,8 @@ import { compileTitles, TITLE_PATTERN_OPTIONS, type TitleLabels, type TitleRules
 import { normalizeKey, resolveValue } from "./translate.js";
 import {
   compileUsagePanel,
+  USAGE_LEFT_TEXTS,
+  USAGE_NAME_TEXTS,
   USAGE_RESET_NAMES,
   USAGE_RESET_TEMPLATES,
   USAGE_TEXT_PATTERN_OPTIONS,
@@ -36,6 +38,7 @@ import {
   USAGE_WINDOW_NAMES,
   USAGE_WINDOW_TEMPLATES,
   type UsagePanelRules,
+  type UsageText,
 } from "./usage-panel.js";
 import { withOverrides } from "./user-dictionary.js";
 
@@ -142,14 +145,24 @@ function templatesOf(locale: DictionaryLocale, english: readonly string[]): Patt
 }
 
 /**
+ * A part of a usage window's hint as `resolution` gives it: the
+ * translation, the English where an entry keeps it English on purpose, or
+ * `null` without an entry.
+ */
+const usagePart = (english: string, resolution: { readonly output: string | null; readonly via?: unknown }): string | null =>
+  resolution.output ?? (resolution.via === undefined ? null : english);
+
+/**
  * A language's entries for a usage window of the sidebar's usage panel
  * (the entries of dict/<lang>/patterns.json with `"place":
  * "usage-window"`, usage-panel.ts), compiled: its texts by the place's own
- * entries only, the parts of its hints each by the dictionary's entry for
- * that part and nothing else (a window's name by bb's names and window
- * templates, how much is used by "{n}% used", a reset by bb's resets), the
- * user's entries for `locale` (if any) on top, as on Settings → Usage.
- * `null` when the language has none: the panel's hints stay English.
+ * entries for their span only, the parts of its hints each by the
+ * dictionary's entry for that part and nothing else (a window's name by
+ * bb's names and window templates, how much is used by "{n}% used", a
+ * reset by bb's resets), the user's entries for `locale` (if any) on top,
+ * as on Settings → Usage. A text or a whole hint the user's entries have
+ * is theirs, a label like any other. `null` when the language has none:
+ * the panel's hints stay English.
  */
 export function usagePanelFor(
   locale: DictionaryLocale,
@@ -158,14 +171,22 @@ export function usagePanelFor(
   const entries = USAGE_WINDOW[locale];
   if (entries.length === 0) return null;
   const dictionary = dictionaryFor(locale, overrides);
-  const exact: Record<string, string> = {};
-  const texts = entries.filter((entry) => {
-    if (/\{label\d*\}/.test(entry.en)) return false;
-    if (/\{(?:n|name)\d*\}/.test(entry.en)) return true;
-    exact[entry.en] = entry.text;
-    return false;
-  });
-  const textMatcher = compilePatterns(locale, texts, USAGE_TEXT_PATTERN_OPTIONS);
+  const textsOf = (forms: readonly string[]) => {
+    const exact: Record<string, string> = {};
+    const templates = entries.filter((entry) => {
+      if (!forms.includes(entry.en)) return false;
+      if (/\{(?:n|name)\d*\}/.test(entry.en)) return true;
+      exact[entry.en] = entry.text;
+      return false;
+    });
+    const matcher = compilePatterns(locale, templates, USAGE_TEXT_PATTERN_OPTIONS);
+    return (english: string) => resolveValue(exact, english, matcher).output;
+  };
+  const texts: Record<UsageText, (english: string) => string | null> = {
+    name: textsOf(USAGE_NAME_TEXTS),
+    left: textsOf(USAGE_LEFT_TEXTS),
+  };
+  const user = overrides ?? {};
   const windowNames = pick(dictionary, USAGE_WINDOW_NAMES);
   const windowTemplates = templatesOf(locale, USAGE_WINDOW_TEMPLATES);
   const used = templatesOf(locale, [USAGE_USED_TEMPLATE]);
@@ -173,10 +194,11 @@ export function usagePanelFor(
   const resetTemplates = templatesOf(locale, USAGE_RESET_TEMPLATES);
   const none: Readonly<Record<string, string>> = {};
   return compileUsagePanel(entries, {
-    text: (english) => resolveValue(exact, english, textMatcher).output,
-    window: (name) => resolveValue(windowNames, name, windowTemplates).output,
-    used: (usage) => resolveValue(none, usage, used).output,
-    reset: (reset) => resolveValue(resetNames, reset, resetTemplates).output,
+    text: (slot, english) => texts[slot](english),
+    window: (name) => usagePart(name, resolveValue(windowNames, name, windowTemplates)),
+    used: (usage) => usagePart(usage, resolveValue(none, usage, used)),
+    reset: (reset) => usagePart(reset, resolveValue(resetNames, reset, resetTemplates)),
+    userEntry: (english) => Object.prototype.hasOwnProperty.call(user, normalizeKey(english)),
   });
 }
 

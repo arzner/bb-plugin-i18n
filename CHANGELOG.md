@@ -17,17 +17,21 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   bb's short window names ("5h", "1d", "7d", "7d · Opus" with the model's
   name kept), the time left ("33m", "2h 33m", "3d 4h", "now") and a
   window's hover hints. The short forms are entries of a new place,
-  `"place": "usage-window"` in `patterns.json`, that hold only in a
-  window's button: "5h" and "2m" mean other things elsewhere in bb. A hint
-  ("Weekly · Opus · Resets Fri 10:00 PM", and the aria-label "…: 42%
-  used. Resets …") is translated only when it reads as bb's in exactly one
-  way, each part by the dictionary's entries for it and put together by
-  the language's frame; a provider's own window name, a model's name that
-  leaves two readings or an unknown reset keeps the whole hint English.
+  `"place": "usage-window"` in `patterns.json`, that hold only in the
+  span of a window's button that shows them: "5h" and "2m" mean other
+  things elsewhere in bb, and a provider's own window "2m" is a name. A
+  window's two hints ("Weekly · Opus · Resets Fri 10:00 PM" and "Weekly ·
+  Opus: 42% used. Resets Fri 10:00 PM") are read together, which splits
+  them one way whatever a model's name holds, and translated only when
+  every part is bb's, each part by the dictionary's entries for it and put
+  together by the language's frame; a provider's own window name or an
+  unknown reset keeps the whole hint English. Your own entries win over
+  the panel's.
   The plan's badge beside the account ("Max", "Team") stays as written
   (`USAGE_PANEL_PLAN_SELECTOR`).
 - The Account Pooler's windows by length are translated everywhere: "2
-  day limit", "1.5 hour limit" (#193).
+  day limit", "1.5 hour limit", and "0.3333333333333333 hour limit" for
+  20 minutes: a template's number takes up to 20 decimals now (#193).
 - `bb i18n translate` lists what a window's button in the usage panel
   shows for a text (`usage panel:` lines).
 

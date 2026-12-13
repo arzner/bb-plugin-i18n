@@ -612,8 +612,11 @@ expanded, the reset time and the cost. bb writes these short forms only
 there, and elsewhere the same letters mean other things ("2m" is two
 million tokens in a context meter, "5h" five hours ago in a list), so they
 are translated only by entries with `"place": "usage-window"` in
-`dict/<lang>/patterns.json`, and only in the texts of a window's button
-(`USAGE_WINDOW_TEXT_SELECTOR`):
+`dict/<lang>/patterns.json`, and only in the span of a window's button
+that shows them: a short name (`USAGE_WINDOW_NAME_SELECTOR`) only where
+bb shortened one ("5h", "1d", "7d", alone, with a model or before the
+rest of a weekly name; a provider's own window "2m" stays a name), the
+time left (`USAGE_WINDOW_LEFT_SELECTOR`) in its own span:
 
 ```json
 [
@@ -629,21 +632,27 @@ A model's name (`{name}`) stays as bb wrote it. A window's hints join its
 long name, how much is used and the reset time in one string: the `title`
 "Weekly · Opus · Resets Fri 10:00 PM" (`{label} · {label2}`) and the
 `aria-label` "Weekly · Opus: 42% used. Resets Fri 10:00 PM" (`{label}:
-{label2}. {label3}`). The panel translates such a hint only when it reads
-in exactly one way as bb wrote it: every split at bb's separators is
-tried, and exactly one must give one of bb's window names (also "Weekly ·
-<model>" and the other names with a model, the Account Pooler's "2 day
-limit"), how much is used ("42% used", or a cost such as "$1.50 / $5") and
-one of bb's resets ("Resets in 2 hr", "Resets Fri 10:00 PM", "Resetting
-now", "Reset time not reported"). Each part is then translated by the
-dictionary's entries for it alone (a cost and a date stay as written), and
+{label2}. {label3}`). The panel reads the two hints of a button together:
+the window is what both start with, the reset what both end with, the
+usage what the `aria-label` holds between them, a reading nothing in a
+window's or a model's name can make ambiguous. It translates them only
+when every part is bb's: one of bb's window names (also "Weekly · <model>"
+and the other names with a model, the Account Pooler's "2 day limit"),
+how much is used ("42% used", or a cost such as "$1.50 / $5" in the
+browser's own number format) and one of bb's resets ("Resets in 2 hr",
+"Resets Fri 10:00 PM", "Resetting now", "Reset time not reported"). Each
+part is then translated by the dictionary's entries for it alone (a cost
+and a date stay as written, a part an entry keeps English stays so), and
 the language's frame puts them together. A window a provider labels its
-own way, a model's name with " · " or ": " that leaves two readings, or a
-reset bb does not write keeps the whole hint English. A frame is one of
-these two and holds each `{label}` once; any other entry of the place has
-only `{n}` and `{name}` slots, or none ("now"); `npm run dict` fails on
-anything else. Without the place's entries a language keeps the short
-texts and the hints as bb wrote them.
+own way, a reset bb does not write, or a button without its other hint
+keeps the whole hint English. [Your own entries](#your-own-translations)
+win: an entry for a short text ("5h") or a whole hint is used as for any
+label, an entry for a part ("Weekly limit") is that part. A frame is one
+of these two and holds each `{label}` once; any other entry of the place
+is one of bb's short texts ("{n}h", "{n}d · {name}", "{n}h {n2}m", "now",
+…) with only `{n}` and `{name}` slots; `npm run dict` fails on anything
+else. Without the place's entries a language keeps the short texts and
+the hints as bb wrote them.
 
 The plan's badge beside an account's name ("Max", "Team") is a name the
 provider gives; it stays as bb wrote it (`USAGE_PANEL_PLAN_SELECTOR`), as
@@ -1569,10 +1578,10 @@ section.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed
-  there. A name in it (a skill's, an automation's, a plugin's on its
-  settings page) stays as bb writes it, also where the page shows a
-  built-in plugin's translated name; only a built-in plugin's own page
-  (`/plugins/<id>`) and a catalog shelf translate the name in the title.
+  there. A name in it (a skill's, an automation's) stays as bb writes it;
+  only a built-in plugin's own page (`/plugins/<id>`), its settings
+  (`/settings/plugins/<id>`) and a catalog shelf translate the name in
+  the title.
   A catalog category that is not one of bb's labels keeps its shelf's
   whole title English.
 - A third-party plugin name stays English only where bb shows it as a

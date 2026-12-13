@@ -78,7 +78,8 @@ import {
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
-  USAGE_WINDOW_TEXT_SELECTOR,
+  USAGE_WINDOW_LEFT_SELECTOR,
+  USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
   normalizeKey,
   questionTabFallback,
@@ -555,6 +556,8 @@ export class Translator {
   private queue = new Set<Node>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
+  /** The hints of usage window buttons the panel decided (`usageHint`): looked at again wherever bb moves them. */
+  private readonly usageHinted = new WeakMap<Element, Set<string>>();
 
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
@@ -1106,12 +1109,16 @@ export class Translator {
       // it gets its English back; so is one that holds a name where it is
       // now (`hintName`: an answer field's "Submit answer" moved into a
       // card whose question's short label is "Submit").
+      // So is a usage window's hint (`usageHint`): moved into the usage
+      // panel or out of it, it is read for where it is now.
       if (
         ours &&
         !named &&
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
-        this.hintName(element, attribute, english) === null
+        this.hintName(element, attribute, english) === null &&
+        this.usageHinted.get(element)?.has(attribute) !== true &&
+        !this.inUsageWindow(element, attribute)
       ) {
         continue;
       }
@@ -1935,21 +1942,42 @@ export class Translator {
    * leave the reset English (#193). `undefined` for any other hint.
    */
   private usageHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if ((attribute !== "title" && attribute !== "aria-label") || !element.matches(USAGE_PANEL_WINDOW_SELECTOR)) {
+    if (!this.inUsageWindow(element, attribute)) {
+      this.usageHinted.get(element)?.delete(attribute);
       return undefined;
     }
-    return this.usagePanel?.hint(attribute as UsageHint, english) ?? null;
+    // bb writes both hints from the same parts: each is read with the
+    // other, as bb wrote it (`parseUsageHints`).
+    const other = this.englishAttribute(element, attribute === "title" ? "aria-label" : "title");
+    const output = this.usagePanel === null ? null : this.usagePanel.hint(attribute as UsageHint, english, other);
+    if (output !== undefined) {
+      let hinted = this.usageHinted.get(element);
+      if (hinted === undefined) {
+        hinted = new Set();
+        this.usageHinted.set(element, hinted);
+      }
+      hinted.add(attribute);
+    }
+    return output;
+  }
+
+  /** Whether `attribute` of `element` is a hint of a usage window's button in the sidebar's usage panel. */
+  private inUsageWindow(element: Element, attribute: string): boolean {
+    return (attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR);
   }
 
   /**
    * The translation of `node`, a text of a usage window's button that bb
-   * shortens (`USAGE_WINDOW_TEXT_SELECTOR`: its short name, the time
-   * left), by the panel's own entries; `null` for any other text, or one
-   * they do not give.
+   * shortens (its short name, `USAGE_WINDOW_NAME_SELECTOR`, or the time
+   * left, `USAGE_WINDOW_LEFT_SELECTOR`), by the panel's own entries for
+   * that span; `null` for any other text, or one they do not give.
    */
   private usageText(node: Text, english: string): string | null {
-    if (this.usagePanel === null || node.parentElement?.matches(USAGE_WINDOW_TEXT_SELECTOR) !== true) return null;
-    return this.usagePanel.text(english);
+    const parent = node.parentElement;
+    if (this.usagePanel === null || parent === null) return null;
+    if (parent.matches(USAGE_WINDOW_NAME_SELECTOR)) return this.usagePanel.text("name", english);
+    if (parent.matches(USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english);
+    return null;
   }
 
   /**

@@ -120,7 +120,12 @@ const LABEL_SLOT = /^label\d*$/;
 /** How bb joins the labels of one line ("Online · Linux · paired 2m ago"). */
 export const LABEL_SEPARATOR = " · ";
 
-const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
+/**
+ * A number as bb writes it: thousands separated ("1,024"), or digits with
+ * a decimal part up to JavaScript's shortest form of a double (the Account
+ * Pooler's `${minutes / 60} hour limit`: "0.3333333333333333").
+ */
+const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
 /**
  * The longest label templates run on (MAX_STRING_LENGTH, translate.ts; this
  * module has no runtime imports). A `{name}` and a `{label}` may take all of

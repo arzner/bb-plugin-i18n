@@ -22,7 +22,7 @@ import {
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
-import type { UsageHint } from "./usage-panel.js";
+import { usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
 /**
  * Where a translation came from: the user dictionary, the plugin's own
@@ -71,13 +71,18 @@ export interface NameHintExplanation {
 
 /**
  * How a window's button in the sidebar's usage panel would show the text
- * (dict/<lang>/patterns.json, place "usage-window"): as its text, its
- * tooltip (`title`) or its `aria-label`.
+ * (dict/<lang>/patterns.json, place "usage-window"): as its short name, its
+ * time left, its tooltip (`title`) or its `aria-label`.
  */
 export interface UsagePanelExplanation {
   /** What bb shows there. */
   readonly translation: string;
-  readonly where: "text" | UsageHint;
+  readonly where: UsageText | UsageHint;
+  /**
+   * For a hint: the window's name it holds in this reading. The page reads
+   * a hint with the button's other hint, which says where the name ends.
+   */
+  readonly window?: string;
   /** The file of the place's entries, relative to the repository. */
   readonly file: string;
 }
@@ -330,8 +335,10 @@ function nameHintsOf(
 
 /**
  * What a window's button in the sidebar's usage panel shows for `text`: as
- * its text, its tooltip and its aria-label, each as the translator would
- * write it there (usage-panel.ts).
+ * its short name, its time left, its tooltip and its aria-label, each as
+ * the translator would write it there (usage-panel.ts). Without the page
+ * a hint's other hint is unknown: each reading of the hint whose parts are
+ * bb's is listed with the window's name it holds.
  */
 function usagePanelOf(
   locale: DictionaryLocale,
@@ -340,16 +347,26 @@ function usagePanelOf(
 ): UsagePanelExplanation[] {
   const rules = usagePanelFor(locale, overrides);
   if (rules === null) return [];
+  const file = `dict/${locale}/patterns.json`;
   const found: UsagePanelExplanation[] = [];
-  for (const where of ["text", "title", "aria-label"] as const) {
-    const translation = where === "text" ? rules.text(text) : rules.hint(where, text);
-    if (translation !== null) found.push({ translation, where, file: `dict/${locale}/patterns.json` });
+  for (const where of ["name", "left"] as const) {
+    const translation = rules.text(where, text);
+    if (translation !== null) found.push({ translation, where, file });
+  }
+  // A whole hint the user dictionary has is theirs, a label like any other.
+  if (rules.hint("title", text, null) === undefined) return found;
+  for (const where of ["title", "aria-label"] as const) {
+    for (const reading of usageHintReadings(where, text)) {
+      const translation = rules.compose(where, reading);
+      if (translation !== null) found.push({ translation, where, window: reading.window, file });
+    }
   }
   return found;
 }
 
 const USAGE_PANEL_PLACES: Readonly<Record<UsagePanelExplanation["where"], string>> = {
-  text: "on a window's button",
+  name: "as a window's short name",
+  left: "as the time left of a window",
   title: "as the tooltip of a window's button",
   "aria-label": "as the aria-label of a window's button",
 };
@@ -435,7 +452,8 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   });
   explanation.usagePanel?.forEach((entry, index) => {
     const label = index === 0 ? "usage panel: " : "             ";
-    lines.push(`${label}${entry.translation}, ${USAGE_PANEL_PLACES[entry.where]} in the sidebar's usage panel (${entry.file})`);
+    const window = entry.window === undefined ? "" : ` when its window is ${JSON.stringify(entry.window)}`;
+    lines.push(`${label}${entry.translation}, ${USAGE_PANEL_PLACES[entry.where]} in the sidebar's usage panel${window} (${entry.file})`);
   });
   if (explanation.pluginName !== undefined) {
     const ids = explanation.pluginName.ids.join(", ");

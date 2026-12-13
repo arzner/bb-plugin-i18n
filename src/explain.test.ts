@@ -440,25 +440,41 @@ describe.each(REGISTRY)("bb i18n translate and the sidebar's usage panel of %s",
   const panel = usagePanelFor(locale)!;
   const file = `dict/${locale}/patterns.json`;
 
-  it("names what a window's button shows for a short text, and that nothing else translates it", () => {
-    for (const text of ["5h", "2h 33m", "3d 4h", "7d · Opus"]) {
+  it("names what a window's button shows for a short text, in the span that shows it, and that nothing else translates it", () => {
+    for (const text of ["5h", "1d", "7d · Opus", "7d usage"]) {
+      expect(explain(locale, text).usagePanel?.find(({ where }) => where === "name"), text).toEqual({ translation: panel.text("name", text), where: "name", file });
+    }
+    for (const text of ["5h", "2h 33m", "3d 4h", "2m"]) {
       const result = explain(locale, text);
-      expect(result.usagePanel, text).toEqual([{ translation: panel.text(text), where: "text", file }]);
+      expect(result.usagePanel?.find(({ where }) => where === "left"), text).toEqual({ translation: panel.text("left", text), where: "left", file });
       expect(result.source, text).toBeNull();
     }
+    expect(explain(locale, "2h 33m").usagePanel?.map(({ where }) => where)).toEqual(["left"]);
+    expect(explain(locale, "7d · Opus").usagePanel?.map(({ where }) => where)).toEqual(["name"]);
   });
 
-  it("names a window's hints as its tooltip and its aria-label show them", () => {
-    const title = "Weekly limit · Resets Fri 10:00 PM";
-    expect(explain(locale, title).usagePanel).toEqual([{ translation: panel.hint("title", title), where: "title", file }]);
-    const aria = "Weekly limit: 42% used. Resets Fri 10:00 PM";
-    expect(explain(locale, aria).usagePanel).toEqual([{ translation: panel.hint("aria-label", aria), where: "aria-label", file }]);
+  it("names a window's hints as its tooltip and its aria-label show them, with the window of each reading", () => {
+    const [window, usage, reset] = ["Weekly limit", "42% used", "Resets Fri 10:00 PM"];
+    const title = `${window} · ${reset}`;
+    const aria = `${window}: ${usage}. ${reset}`;
+    expect(explain(locale, title).usagePanel).toEqual([{ translation: panel.hint("title", title, aria), where: "title", window, file }]);
+    expect(explain(locale, aria).usagePanel).toEqual([{ translation: panel.hint("aria-label", aria, title), where: "aria-label", window, file }]);
+    // A model named like a reset: the page reads it with the other hint.
+    expect(explain(locale, "Weekly · A · Resets Fri 10:00 PM · Resetting now").usagePanel?.map(({ window }) => window)).toEqual([
+      "Weekly · A",
+      "Weekly · A · Resets Fri 10:00 PM",
+    ]);
   });
 
   it("lists nothing for a hint the panel keeps whole, or a text of no window", () => {
     for (const text of [MISS, "Weekly tokens · Resets Fri 10:00 PM", "5 hours", "2 m"]) {
       expect(explain(locale, text).usagePanel, text).toBeUndefined();
     }
+  });
+
+  it("lists nothing for a text or a hint the user dictionary has", () => {
+    expect(explain(locale, "5h", { "5h": "Mine" }).usagePanel).toBeUndefined();
+    expect(explain(locale, "Weekly limit · Resetting now", { "Weekly limit · Resetting now": "Mine" }).usagePanel).toBeUndefined();
   });
 });
 
@@ -468,10 +484,11 @@ describe("formatting the usage panel", () => {
       "text:        2h 33m\nlocale:      ru\n" +
         "translation: no entry outside the places under usage panel, bb shows the text unchanged\n" +
         "source:      none\n" +
-        "usage panel: 2 ч 33 мин, on a window's button in the sidebar's usage panel (dict/ru/patterns.json)\n",
+        "usage panel: 2 ч 33 мин, as the time left of a window in the sidebar's usage panel (dict/ru/patterns.json)\n",
     );
     expect(formatExplanation(explain("ru", "Weekly limit · Resetting now"), { active: false, userDictionaryIgnored: false })).toContain(
-      "usage panel: ",
+      "usage panel: Недельный лимит · Сбрасывается сейчас, as the tooltip of a window's button in the sidebar's usage panel " +
+        'when its window is "Weekly limit" (dict/ru/patterns.json)\n',
     );
   });
 });

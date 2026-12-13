@@ -250,28 +250,36 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
       }
       if (model !== "") expect(title).toContain(` · ${model}`);
     }
-  });
+    // About a hundred buttons: jsdom's selector engine makes this the
+    // slowest test of the panel (a browser matches natively).
+  }, 30_000);
 
-  it("keeps a hint whole where its window is not bb's or it reads two ways", () => {
+  it("keeps a hint whole where its window is not bb's, also one that holds a part of bb's", () => {
     const kept: PanelWindow[] = [
       { id: "k1", label: "Tokens", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
       { id: "k2", label: "Settings", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
       { id: "k3", label: "Weekly tokens", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
+      // Its title alone reads as "Daily usage" with the reset "Resets
+      // 10:00 · Resetting now"; the aria-label says the window is the
+      // provider's whole name (Codex review of #207).
+      { id: "k5", label: "Daily usage · Resets 10:00", usage: "42% used", reset: "Resetting now", left: "now" },
     ];
-    // A model named like a date of a reset: its title reads two ways (the
-    // model "A · Resets Fri 10:00 PM", or "A" with that date before the
-    // reset). Its aria-label reads one way, the model whole.
-    const twice: PanelWindow = { id: "k4", label: "Weekly · A · Resets Fri 10:00 PM", usage: "42% used", reset: "Resets Sat 9:00 AM", left: "3d" };
-    start(usagePanel(account("a", null, [...kept, twice].map(panelWindow).join(""))));
+    start(usagePanel(account("a", null, kept.map(panelWindow).join(""))));
     for (const { id, label: name, usage, reset } of kept) {
       expect(byId(id).getAttribute("title"), id).toBe(`${name} · ${reset}`);
       expect(byId(id).getAttribute("aria-label"), id).toBe(`${name}: ${usage}. ${reset}`);
     }
-    expect(byId("k4").getAttribute("title")).toBe("Weekly · A · Resets Fri 10:00 PM · Resets Sat 9:00 AM");
-    expect(byId("k4").getAttribute("aria-label")).toBe(
-      framed("aria-label", [label("Weekly · A · Resets Fri 10:00 PM")!, label("42% used")!, label("Resets Sat 9:00 AM")!]),
-    );
-    expect(byId("k4").getAttribute("aria-label")).toContain("A · Resets Fri 10:00 PM");
+  });
+
+  it("reads a model named like a reset whole, as the other hint of its button says", () => {
+    // Alone, its title reads two ways (the model "A · Resets Fri 10:00 PM",
+    // or "A" with that date before the reset); with its aria-label one.
+    const model: PanelWindow = { id: "k4", label: "Weekly · A · Resets Fri 10:00 PM", usage: "42% used", reset: "Resets Sat 9:00 AM", left: "3d" };
+    start(usagePanel(account("a", null, panelWindow(model))));
+    const parts = [label("Weekly · A · Resets Fri 10:00 PM")!, label("42% used")!, label("Resets Sat 9:00 AM")!];
+    expect(byId("k4").getAttribute("title")).toBe(framed("title", [parts[0]!, parts[2]!]));
+    expect(byId("k4").getAttribute("aria-label")).toBe(framed("aria-label", parts));
+    expect(byId("k4").getAttribute("title")).toContain("A · Resets Fri 10:00 PM");
   });
 
   it("translates the expanded line's reset and keeps the cost after it as written", () => {
@@ -373,6 +381,69 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
     byId("w").setAttribute("title", "Tokens · Resets in 2 hr");
     await settle();
     expect(byId("w").getAttribute("title")).toBe("Tokens · Resets in 2 hr");
+  });
+
+  it("keeps a provider's window named like a time left as written, and translates the time left (Codex review of #207)", () => {
+    start(usagePanel(account("a", null, panelWindow({ id: "c1", label: "2m", usage: "42% used", reset: "Resets in 2 min", left: "2m" }))));
+    expect(byId("c1-name").textContent).toBe("2m");
+    expect(byId("c1-left").textContent).toBe(entry("{n}m").replace("{n}", "2"));
+    expect(byId("c1").getAttribute("title")).toBe("2m · Resets in 2 min");
+  });
+
+  it("keeps a cost in the browser's own locale as written, whatever its digits and currency", () => {
+    const costs = ["١٫٥٠ US$ / ٥٫٠٠ US$", "1,50 щ.д. / 5,00 щ.д.", "R$ 1,50 / R$ 5,00", "US$1.50 / US$5.00"];
+    start(usagePanel(account("a", null, costs.map((usage, index) => panelWindow({ id: `u${index}`, label: "Pay as you go", usage, reset: "Resets in 2 hr", left: "2h" })).join(""))));
+    for (const [index, usage] of costs.entries()) {
+      expect(byId(`u${index}`).getAttribute("aria-label"), usage).toBe(framed("aria-label", [label("Pay as you go")!, usage, label("Resets in 2 hr")!]));
+    }
+  });
+
+  it("translates the Account Pooler's windows by length, a long fraction too", () => {
+    const windows = ["2 day limit", "1.5 hour limit", "0.3333333333333333 hour limit", "0.016666666666666666 hour limit"];
+    start(usagePanel(account("a", null, windows.map((name, index) => panelWindow({ id: `p${index}`, label: name, usage: "42% used", reset: "Resets in 2 hr", left: "2h" })).join(""))));
+    for (const [index, name] of windows.entries()) {
+      expect(label(name), name).not.toBeNull();
+      expect(byId(`p${index}`).getAttribute("title"), name).toBe(framed("title", [label(name)!, label("Resets in 2 hr")!]));
+    }
+  });
+
+  it("lets the user dictionary win: its entry for a short text or a whole hint, and a part it keeps English (Codex review of #207)", () => {
+    const overrides = {
+      "5h": "Mine",
+      "Weekly limit": "Weekly limit",
+      "Daily limit · Resets in 5 min": "Daily, mine",
+    };
+    const windows: PanelWindow[] = [
+      { id: "o1", label: "Five-hour limit", usage: "42% used", reset: "Resets in 2 hr", left: "5h" },
+      { id: "o2", label: "Weekly limit", usage: "42% used", reset: "Resets in 2 hr", left: "2h" },
+      { id: "o3", label: "Daily limit", usage: "42% used", reset: "Resets in 5 min", left: "5m" },
+    ];
+    start(usagePanel(account("a", null, windows.map(panelWindow).join(""))), {
+      dictionary: dictionaryFor(locale, overrides),
+      usagePanel: usagePanelFor(locale, overrides),
+    });
+    expect(byId("o1-name").textContent).toBe("Mine");
+    expect(byId("o1-left").textContent).toBe("Mine");
+    expect(byId("o2-name").textContent).toBe(entry("{n}d").replace("{n}", "7"));
+    expect(byId("o2").getAttribute("title")).toBe(framed("title", ["Weekly limit", label("Resets in 2 hr")!]));
+    expect(byId("o2").getAttribute("aria-label")).toBe(framed("aria-label", ["Weekly limit", label("42% used")!, label("Resets in 2 hr")!]));
+    expect(byId("o3").getAttribute("title")).toBe("Daily, mine");
+    expect(byId("o3").getAttribute("aria-label")).toBe(framed("aria-label", [label("Daily limit")!, label("42% used")!, label("Resets in 5 min")!]));
+  });
+
+  it("reads a moved button's hints where it is now, in the panel and out of it (Codex review of #207)", async () => {
+    const button = panelWindow({ id: "mv", label: "Weekly · Opus", usage: "42% used", reset: "Resets in 2 hr", left: "2h" });
+    start(`<div id="outside">${button}</div>` + usagePanel(account("a", null, "")));
+    const outside = { title: byId("mv").getAttribute("title"), aria: byId("mv").getAttribute("aria-label") };
+    document.querySelector("#panel section")!.appendChild(byId("mv"));
+    await settle();
+    const parts = [label("Weekly · Opus")!, label("42% used")!, label("Resets in 2 hr")!];
+    expect(byId("mv").getAttribute("title")).toBe(framed("title", [parts[0]!, parts[2]!]));
+    expect(byId("mv").getAttribute("aria-label")).toBe(framed("aria-label", parts));
+    byId("outside").appendChild(byId("mv"));
+    await settle();
+    expect(byId("mv").getAttribute("title")).toBe(outside.title);
+    expect(byId("mv").getAttribute("aria-label")).toBe(outside.aria);
   });
 
   it("keeps the panel's short texts English anywhere else", () => {
