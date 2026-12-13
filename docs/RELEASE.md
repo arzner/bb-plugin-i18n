@@ -74,8 +74,10 @@ lists in `src/usage-panel.ts`; also the Account Pooler's
 `usageWindowLabel` ("<n> day limit", "<n> hour limit") in
 `account-pool/dist/server.js`. A new window name, reset form or
 separator leaves a hint English (the panel keeps what it cannot read);
-follow it in the lists and the entries. The live check sees the panel only
-in a local run with provider logins.
+follow it in the lists and the entries. The live check does not open the
+panel (a disclosure of the main sidebar's footer, its chart button), and it
+shows windows only with provider logins: open it by hand on the throwaway
+bb of a local run (`--keep`) in a few languages.
 
 The settings page of a plugin names it in the window title ("Provider
 usage · Settings", `SettingsPageTitlePublisher` in `index-*.js`); bb 0.52
