@@ -22,8 +22,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   commit chip of the notice "Commit created" with its hint "<sha> ·
   <subject>", and a commit in the Diff tab's picker of what to show, its
   button and its menu's item with the hint (`COMMIT_SELECTOR`, each only
-  after a short sha, four characters or more, and read again when bb adds
-  or drops the sha before the same label). bb's "Open diff", "Copy commit SHA",
+  after a short sha of 4 to 64 characters, the sha kept too, and read again
+  when bb adds or drops the sha before the same label). bb's "Open diff", "Copy commit SHA",
   "All changes" and "Uncommitted changes" are translated as before. The
   heading a phone's screen reader hears for a commit's "More actions"
   sheet has no marker and stays in Known limitations.

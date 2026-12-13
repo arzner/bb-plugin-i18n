@@ -96,8 +96,10 @@ function panelAccount({ id, name, provider, email, plan, message }: PanelAccount
 
 /**
  * The tab list of the panel's header where it shows more than one provider:
- * bb's "All accounts", then a tab per provider, its icon only, named by the
- * provider's `displayName`.
+ * bb's "All accounts", then a tab per provider, its icon only (a plugin's
+ * icon may hold a text: an `svg`'s `title`), named by the provider's
+ * `displayName`; the second and the third with bb's warning of a window at
+ * 95 % and 80 % in the `title`.
  */
 function providerTabs(providers: readonly string[]): string {
   return (
@@ -107,13 +109,19 @@ function providerTabs(providers: readonly string[]): string {
     providers
       .map(
         (name, index) =>
-          `<button id="tab-${index}" type="button" role="tab" title="${escape(name)}" aria-label="${escape(name)}" aria-selected="false" class="relative flex h-6 shrink-0 items-center justify-center rounded-md w-7">` +
-          `<span data-icon-root="" class="size-3.5 opacity-60"><svg aria-hidden="true"></svg></span>` +
+          `<button id="tab-${index}" type="button" role="tab" title="${escape(providerTabTitle(name, index))}" aria-label="${escape(name)}" aria-selected="false" class="relative flex h-6 shrink-0 items-center justify-center rounded-md w-7">` +
+          `<span data-icon-root="" class="size-3.5 opacity-60"><svg aria-hidden="true"><title>Acme logo</title></svg></span>` +
           `<span aria-hidden="true" data-provider-usage-tone="warning" class="absolute right-0.5 top-0.5 size-1.5 rounded-full"></span></button>`,
       )
       .join("") +
     `</div>`
   );
+}
+
+/** A provider tab's `title`: the provider's name, or bb's warning with it (`providerTabs`). */
+function providerTabTitle(name: string, index: number): string {
+  const percent = [null, 95, 80][index % 3];
+  return percent === null ? name : `${name}: an account usage window is at least ${percent}% used.`;
 }
 
 /** The panel (`ft`): its header (bb's "Usage", or the providers' tabs), then the tab panel with the accounts. */
@@ -452,12 +460,14 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
     });
 
     it("keeps a provider's name on its tab, and translates bb's tab of all accounts", () => {
-      start(usagePanel(panelAccount({ id: "a", name: "Settings", provider: "Default" }), ["Default", "Main"]));
-      for (const [index, name] of ["Default", "Main"].entries()) {
+      const names = ["Default", "Main", "Settings"];
+      start(usagePanel(panelAccount({ id: "a", name: "Settings", provider: "Default" }), names));
+      for (const [index, name] of names.entries()) {
         expect(byId(`tab-${index}`).matches(USAGE_PROVIDER_TAB_SELECTOR)).toBe(true);
         expect(byId(`tab-${index}`).getAttribute("aria-label"), name).toBe(name);
-        expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(name);
+        expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(providerTabTitle(name, index));
       }
+      expect(byId("tab-all").matches(USAGE_PROVIDER_TAB_SELECTOR)).toBe(false);
       expect(byId("tab-all").getAttribute("aria-label")).toBe(bbLabel("All accounts"));
       expect(byId("tab-all").getAttribute("title")).toBe(bbLabel("All accounts"));
       expect(byId("a").getAttribute("aria-label")).toBe("Default Settings");
@@ -522,11 +532,28 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
       expect(byId("o4").getAttribute("title")).toBe("a1b2c3d Settings");
     });
 
-    it("keeps a subject after a short sha of four characters, git's least (`core.abbrev`)", () => {
-      start(pickerButton("four", "Settings", "1048") + pickerMenu([["o0", "Done", "a1b2"]]));
+    it("keeps a short sha of four characters, git's least (`core.abbrev`), up to a whole SHA-256 one, and the subject after it", () => {
+      const sha256 = "0123456789abcdef".repeat(4);
+      start(
+        pickerButton("four", "Settings", "face") +
+          pickerMenu([
+            ["o0", "Done", "a1b2"],
+            ["o1", "Main", sha256],
+          ]) +
+          commitChip("chip", "Default", "deadbee") +
+          `<span id="plain-face">face</span><span id="plain-dead">deadbee</span>`,
+        { dictionary: dictionaryFor(locale, { face: "‹face›", deadbee: "‹deadbee›" }) },
+      );
+      expect(byId("plain-face").textContent).toBe("‹face›");
+      expect(byId("plain-dead").textContent).toBe("‹deadbee›");
+      expect(byId("four-sha").textContent).toBe("face");
       expect(byId("four-label").textContent).toBe("Settings");
       expect(byId("o0-label").textContent).toBe("Done");
       expect(byId("o0").getAttribute("title")).toBe("a1b2 Done");
+      expect(byId("o1-label").textContent).toBe("Main");
+      expect(byId("o1").getAttribute("title")).toBe(`${sha256} Main`);
+      expect(byId("chip-sha").textContent).toBe("deadbee");
+      expect(byId("chip-subject").textContent).toBe("Default");
     });
 
     it("keeps the chip's and the picker item's hints, which a user entry for the whole hint translates elsewhere", () => {
@@ -564,11 +591,13 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
     it("translates the chip's and the picker's shape where it does not lead with a short sha", () => {
       start(
         commitChip("short", "Done", "a1b") +
+          pickerLabel("long", "Main", "0".repeat(65)) +
           commitChip("upper", "Settings", "A1B2C3D") +
           `<span id="plain" class="inline-flex" title="Settings"><span class="shrink-0 whitespace-pre font-mono">1</span><span class="shrink-0 whitespace-pre">·</span><span id="plain-subject" class="min-w-0 truncate whitespace-pre">Settings</span></span>` +
           pickerLabel("pick", "Done", "v2", true),
       );
       expect(byId("short-subject").textContent).toBe(bbLabel("Done"));
+      expect(byId("long-label").textContent).toBe(bbLabel("Main"));
       expect(byId("upper-subject").textContent).toBe(bbLabel("Settings"));
       expect(byId("plain-subject").textContent).toBe(bbLabel("Settings"));
       expect(byId("plain").getAttribute("title")).toBe(bbLabel("Settings"));

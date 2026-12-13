@@ -555,11 +555,12 @@ export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[ari
  * `displayName` and whose `title` is that name or bb's warning
  * "<name>: an account usage window is at least 95% used." (in no
  * dictionary). A provider's tab keeps both hints as written, as the
- * account's name keeps the provider's name (`ACCOUNT_NAME_SELECTOR`); the
- * translator tells it from "All accounts" by its missing text (translator.ts,
- * `keptHint`).
+ * account's name keeps the provider's name (`ACCOUNT_NAME_SELECTOR`;
+ * translator.ts, `keptHint`). It is told from "All accounts" by its fixed
+ * width, `w-7` (bb's tab of all accounts is `px-2`); not by its text, since
+ * a provider's own icon may hold some (an `svg`'s `title`).
  */
-export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"]';
+export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"][class~="w-7"]';
 
 /** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
@@ -604,6 +605,9 @@ export const ACCOUNT_NAME_SELECTOR = [
  */
 export const COMMIT_SUBJECT_SELECTOR = 'section[data-info-section] li:has(> span > span[class~="size-[7px]"]:only-child) > span > button:first-child';
 
+/** The element of the Diff tab's picker that holds a choice: a commit's sha and subject, or bb's label alone. */
+export const PICKER_COMMIT = 'span[class~="items-baseline"]';
+
 /**
  * A commit's subject where the Git plugin of bb 0.52 shows it after the
  * commit's short sha (#210), in an element that holds the two and nothing
@@ -620,25 +624,29 @@ export const COMMIT_SUBJECT_SELECTOR = 'section[data-info-section] li:has(> span
  *   (`truncate`) in a `span.items-baseline`. bb's own choices there ("All
  *   changes", "Uncommitted changes") come without a sha.
  *
- * The selector reaches the subject; the translator keeps it only while the
- * element's first child, the sha, reads a short sha (`SHORT_SHA`), and then
- * keeps the element's `title` too. Anything else in the same shape is bb's.
- * (The subject itself, not the element around it: `:has()`, which telling
- * the element apart would need, makes the tests' selector engine many
- * times slower over the whole list.) Part of `USER_CONTENT_SELECTOR`.
+ * The selector reaches the sha and the subject; the translator keeps them
+ * only while the element's first child, the sha, reads a short sha
+ * (`SHORT_SHA`), and then keeps the element's `title` too. Anything else in
+ * the same shape is bb's. (The pieces themselves, not the element around
+ * them: `:has()`, which telling the element apart would need, makes the
+ * tests' selector engine many times slower over the whole list.) Part of
+ * `USER_CONTENT_SELECTOR`.
  */
 export const COMMIT_SELECTOR = [
+  'span[title] > span[class~="font-mono"][class~="whitespace-pre"]:first-child:nth-last-child(3)',
   'span[title] > span[class~="font-mono"][class~="whitespace-pre"]:first-child + span[class~="whitespace-pre"] + span[class~="truncate"][class~="whitespace-pre"]:last-child',
-  'span[class~="items-baseline"] > span[class~="font-mono"][class~="text-muted-foreground"]:first-child + span[class~="truncate"]:last-child',
+  `${PICKER_COMMIT} > span[class~="font-mono"][class~="text-muted-foreground"]:first-child:nth-last-child(2)`,
+  `${PICKER_COMMIT} > span[class~="font-mono"][class~="text-muted-foreground"]:first-child + span[class~="truncate"]:last-child`,
 ].join(",");
 
 /**
  * A commit's short sha as git writes it (`%h`, lowercase hex): seven
  * characters by default, more in a large repository, as few as four with
- * `core.abbrev` (git's minimum, which the Diff tab's picker shows as git
- * gives it); the chip cuts the full sha to seven.
+ * `core.abbrev` (git's minimum), the whole sha with `core.abbrev=no`: 40
+ * characters, 64 in a SHA-256 repository. The Diff tab's picker shows it as
+ * git gives it; the chip cuts the full sha to seven.
  */
-export const SHORT_SHA = /^[0-9a-f]{4,40}$/;
+export const SHORT_SHA = /^[0-9a-f]{4,64}$/;
 
 /** The text of a CSV preview's cell: bb's span, the only place of bb's with these classes. */
 const CSV_TEXT = 'span[class~="block"][class~="max-w-full"][class~="truncate"]:only-child';

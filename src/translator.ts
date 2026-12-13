@@ -68,6 +68,7 @@ import {
   PICKER_VALUE_SELECTOR,
   PLAN_REVIEW_CARD_SELECTOR,
   PLAN_REVIEW_TITLE,
+  PICKER_COMMIT,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
   MAX_STRING_LENGTH,
@@ -514,14 +515,8 @@ function marksShown(element: Element): boolean {
   return element.parentElement?.closest('[role="toolbar"],[role="tablist"]') != null;
 }
 
-/**
- * Whether `element` is a provider's tab in the usage panel's header
- * (`USAGE_PROVIDER_TAB_SELECTOR`): an icon without text, unlike bb's "All
- * accounts" tab, which shows "All".
- */
-function providerTab(element: Element): boolean {
-  return element.matches(USAGE_PROVIDER_TAB_SELECTOR) && (element.textContent ?? "").trim() === "";
-}
+/** A commit's short sha in the Diff tab's picker, before its subject (`COMMIT_SELECTOR`). */
+const PICKER_SHA = 'span[class~="font-mono"][class~="text-muted-foreground"]';
 
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
@@ -783,9 +778,9 @@ export class Translator {
     if (record.target.nodeType !== Node.ELEMENT_NODE) return;
     const target = record.target as Element;
     const label = target.lastElementChild;
-    if (label === null || !target.matches("span")) return;
+    if (label === null || !target.matches(PICKER_COMMIT) || !label.matches('span[class~="truncate"]')) return;
     const shaGone = [...record.removedNodes].some(
-      (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches('span[class~="font-mono"]'),
+      (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PICKER_SHA),
     );
     if (shaGone || label.matches(COMMIT_SELECTOR)) this.queue.add(target);
   }
@@ -1847,10 +1842,10 @@ export class Translator {
    * label in its tab ("Question 2" on the second, `questionTabFallback`).
    * Read in English, exactly
    * as written: the translation of ours there must not hide it, and a
-   * machine named "Unknown  machine" is a name. A subject after a
-   * commit's short sha (`COMMIT_SELECTOR`) is one only while the sha
-   * before it reads a short sha (`SHORT_SHA`); anything else in that shape
-   * is bb's.
+   * machine named "Unknown  machine" is a name. A commit's sha and
+   * subject (`COMMIT_SELECTOR`) are a commit's only while the sha, their
+   * element's first child, reads a short sha (`SHORT_SHA`); anything else
+   * in that shape is bb's.
    */
   private namedByBb(element: Element): boolean {
     if (element.matches(COMMIT_SELECTOR)) {
@@ -2083,7 +2078,7 @@ export class Translator {
    * `aria-label` of an account in the usage panel, which holds the
    * provider's and the account's names and no word of bb's), a provider's
    * name (the `aria-label` and the `title` of a provider's tab in the usage
-   * panel, `providerTab`), a question
+   * panel, `USAGE_PROVIDER_TAB_SELECTOR`), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), a thread's title (the `title` of a timeline row
@@ -2100,12 +2095,12 @@ export class Translator {
       return (
         element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
         element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
-        providerTab(element) ||
+        element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||
         this.machineCheckbox(element, english)
       );
     }
     if (attribute !== "title") return false;
-    if (providerTab(element)) return true;
+    if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return true;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
     if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;

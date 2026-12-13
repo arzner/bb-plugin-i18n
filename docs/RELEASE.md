@@ -70,7 +70,8 @@ its `aria-label` "<window>: <usage>. <reset>", the texts in its first
 span, the expanded line "<reset> · <cost>") and the account's section
 (`h3` and the plan's badge after it, the e-mail's `p[title]`, the
 section's `aria-label`: `ACCOUNT_NAME_SELECTOR`, #203, the provider tabs'
-`aria-label` and `title`: `USAGE_PROVIDER_TAB_SELECTOR`, also the card of
+`aria-label` and `title`: `USAGE_PROVIDER_TAB_SELECTOR`, told from "All
+accounts" by `w-7`, also the card of
 Settings → Usage in the plugin's settings chunk, its `h3` and the
 `p.truncate` after it, and what each can hold: an account's label, its
 e-mail, a provider's name and nothing of bb's) with
