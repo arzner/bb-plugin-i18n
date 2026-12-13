@@ -547,6 +547,20 @@ export const USAGE_PANEL_PLAN_SELECTOR = `${USAGE_PANEL_SELECTOR} section[aria-l
  */
 export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[aria-label]`;
 
+/**
+ * A tab of the usage panel's header where the panel shows more than one
+ * provider (bb 0.52 `provider-usage/dist/app.js`, the tab list "Usage
+ * provider"): "All accounts" (bb's, with its text "All"), then a tab per
+ * provider, an icon without text whose `aria-label` is the provider's
+ * `displayName` and whose `title` is that name or bb's warning
+ * "<name>: an account usage window is at least 95% used." (in no
+ * dictionary). A provider's tab keeps both hints as written, as the
+ * account's name keeps the provider's name (`ACCOUNT_NAME_SELECTOR`); the
+ * translator tells it from "All accounts" by its missing text (translator.ts,
+ * `keptHint`).
+ */
+export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"]';
+
 /** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
 
@@ -619,10 +633,12 @@ export const COMMIT_SELECTOR = [
 ].join(",");
 
 /**
- * A commit's short sha as git writes it (`%h`, lowercase hex, seven
- * characters or more in a large repository; the chip cuts the sha to seven).
+ * A commit's short sha as git writes it (`%h`, lowercase hex): seven
+ * characters by default, more in a large repository, as few as four with
+ * `core.abbrev` (git's minimum, which the Diff tab's picker shows as git
+ * gives it); the chip cuts the full sha to seven.
  */
-export const SHORT_SHA = /^[0-9a-f]{7,40}$/;
+export const SHORT_SHA = /^[0-9a-f]{4,40}$/;
 
 /** The text of a CSV preview's cell: bb's span, the only place of bb's with these classes. */
 const CSV_TEXT = 'span[class~="block"][class~="max-w-full"][class~="truncate"]:only-child';

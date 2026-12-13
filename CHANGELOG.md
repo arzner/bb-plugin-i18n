@@ -9,7 +9,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Settings → Usage (#203): the account's name over its windows (the label a
   person gave it, as the Account Pooler shows it, its e-mail, or the
   provider's name) with its hint, the e-mail under it and the account's
-  `aria-label` in the panel; the provider's name over an account's card and
+  `aria-label` in the panel, and a provider's tab in the panel's header
+  (`USAGE_PROVIDER_TAB_SELECTOR`); the provider's name over an account's card and
   the account's label or e-mail under it on Settings → Usage
   (`ACCOUNT_NAME_SELECTOR`). An account labelled "Personal" or "Main" no
   longer reads «Личное» or «Основное». bb's texts around them ("Loading
@@ -21,7 +22,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   commit chip of the notice "Commit created" with its hint "<sha> ·
   <subject>", and a commit in the Diff tab's picker of what to show, its
   button and its menu's item with the hint (`COMMIT_SELECTOR`, each only
-  after a short sha). bb's "Open diff", "Copy commit SHA",
+  after a short sha, four characters or more, and read again when bb adds
+  or drops the sha before the same label). bb's "Open diff", "Copy commit SHA",
   "All changes" and "Uncommitted changes" are translated as before. The
   heading a phone's screen reader hears for a commit's "More actions"
   sheet has no marker and stays in Known limitations.

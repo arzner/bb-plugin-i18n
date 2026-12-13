@@ -22,6 +22,8 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
+import { BB_STRINGS } from "./dictionaries/bb-strings.js";
+import { DICTIONARIES } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, usagePanelFor } from "./engine.js";
 import {
   ACCOUNT_NAME_SELECTOR,
@@ -29,6 +31,7 @@ import {
   COMMIT_SUBJECT_SELECTOR,
   CSV_CELL_SELECTOR,
   translateValue,
+  USAGE_PROVIDER_TAB_SELECTOR,
   USER_CONTENT_SELECTOR,
 } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -91,11 +94,35 @@ function panelAccount({ id, name, provider, email, plan, message }: PanelAccount
   );
 }
 
-/** The panel (`ft`): its header, then the tab panel with the accounts. */
-function usagePanel(accounts: string): string {
+/**
+ * The tab list of the panel's header where it shows more than one provider:
+ * bb's "All accounts", then a tab per provider, its icon only, named by the
+ * provider's `displayName`.
+ */
+function providerTabs(providers: readonly string[]): string {
+  return (
+    `<div role="tablist" aria-label="Usage provider" class="flex min-w-0 shrink items-center gap-0.5 overflow-x-auto">` +
+    `<button id="tab-all" type="button" role="tab" title="All accounts" aria-label="All accounts" aria-selected="true" class="relative flex h-6 shrink-0 items-center justify-center rounded-md px-2">` +
+    `<span aria-hidden="true" class="text-2xs font-medium">All</span></button>` +
+    providers
+      .map(
+        (name, index) =>
+          `<button id="tab-${index}" type="button" role="tab" title="${escape(name)}" aria-label="${escape(name)}" aria-selected="false" class="relative flex h-6 shrink-0 items-center justify-center rounded-md w-7">` +
+          `<span data-icon-root="" class="size-3.5 opacity-60"><svg aria-hidden="true"></svg></span>` +
+          `<span aria-hidden="true" data-provider-usage-tone="warning" class="absolute right-0.5 top-0.5 size-1.5 rounded-full"></span></button>`,
+      )
+      .join("") +
+    `</div>`
+  );
+}
+
+/** The panel (`ft`): its header (bb's "Usage", or the providers' tabs), then the tab panel with the accounts. */
+function usagePanel(accounts: string, providers?: readonly string[]): string {
   return (
     `<div class="flex min-h-0 flex-col"><div data-provider-usage-header="" class="flex h-9 min-w-0 shrink-0 items-center">` +
-    `<span id="panel-title" class="px-1.5 text-2xs font-medium text-sidebar-foreground">Usage</span>` +
+    (providers === undefined
+      ? `<span id="panel-title" class="px-1.5 text-2xs font-medium text-sidebar-foreground">Usage</span>`
+      : providerTabs(providers)) +
     `<button type="button" aria-label="Reload provider usage"></button></div>` +
     `<div id="panel" role="tabpanel" aria-label="Provider usage" class="min-h-0 overflow-y-auto p-2.5">` +
     `<div class="grid grid-cols-[max-content_minmax(0,1fr)_max-content_max-content] gap-x-3 gap-y-2">${accounts}</div>` +
@@ -261,10 +288,20 @@ const csvPreview = (name: string, header: readonly string[], rows: readonly (rea
 /** Values that read like labels: keys in every language ("Status" and "Personal" are in most). */
 const KEYS = ["Settings", "Done", "Default", "Main"];
 
-/** The names bb 0.52's agent providers register (`displayName`), which the panel shows for an account without a label or an e-mail. */
 /** A translation of bb's note of a failed refresh, as a user entry would give it. */
 const REFRESHED = "‹refreshed›";
 
+/**
+ * Of bb's strings, some that no language translates: the collection of
+ * missing strings keeps them (`<span>` of `plain`), unless they are a name.
+ */
+const UNTRANSLATED = BB_STRINGS.filter(
+  (text) =>
+    /^[A-Z][a-z]+ [a-z]+ [a-z]+$/.test(text) &&
+    REGISTRY.every((code) => !Object.hasOwn(DICTIONARIES[code], text) && patternsFor(code).match(text) === null),
+).slice(0, 9);
+
+/** The names bb 0.52's agent providers register (`displayName`), which the panel shows for an account without a label or an e-mail. */
 const PROVIDERS = ["Claude Code", "Codex", "Pi", "bb harness", "opencode", "Antigravity", "Grok Build", "Hermes Agent", "omp", "fx"];
 
 describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (locale) => {
@@ -290,9 +327,13 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
   }
 
   it("has the labels the places are tested with", () => {
-    for (const key of [...KEYS, "Priority", "Title", "Usage", "Usage limits", "Open diff", "Copy commit SHA", "More actions"]) {
+    for (const key of [...KEYS, "Priority", "Title", "Usage", "Usage limits", "Open diff", "Copy commit SHA", "More actions", "All accounts"]) {
       expect(bbLabel(key), key).not.toBe(key);
     }
+  });
+
+  it("has bb's strings no language translates, for the collection's checks", () => {
+    expect(UNTRANSLATED).toHaveLength(9);
   });
 
   it("keeps a provider's name as it is: no dictionary translates one", () => {
@@ -397,13 +438,29 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
     });
 
     it("collects none of the names as missing", () => {
+      const [name, email, provider, account, tab, plain] = UNTRANSLATED;
       const instance = start(
-        usagePanel(panelAccount({ id: "a", name: "Work laptop", provider: "Acme Agent", email: "Ops account" })) +
-          usageSettings(settingsAccount({ id: "s", provider: "Acme Agent", account: "Shared seat" })),
+        usagePanel(panelAccount({ id: "a", name: name!, email: email! }), [tab!]) +
+          usageSettings(settingsAccount({ id: "s", provider: provider!, account: account! })) +
+          `<span>${plain}</span>`,
         { collectMissing: true },
       );
       const missing = instance.missingStrings().map(({ text }) => text);
-      for (const name of ["Work laptop", "Acme Agent Work laptop", "Ops account", "Acme Agent", "Shared seat"]) expect(missing).not.toContain(name);
+      // The collector did run.
+      expect(missing).toContain(plain);
+      for (const text of [name, email, provider, account, tab]) expect(missing).not.toContain(text);
+    });
+
+    it("keeps a provider's name on its tab, and translates bb's tab of all accounts", () => {
+      start(usagePanel(panelAccount({ id: "a", name: "Settings", provider: "Default" }), ["Default", "Main"]));
+      for (const [index, name] of ["Default", "Main"].entries()) {
+        expect(byId(`tab-${index}`).matches(USAGE_PROVIDER_TAB_SELECTOR)).toBe(true);
+        expect(byId(`tab-${index}`).getAttribute("aria-label"), name).toBe(name);
+        expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(name);
+      }
+      expect(byId("tab-all").getAttribute("aria-label")).toBe(bbLabel("All accounts"));
+      expect(byId("tab-all").getAttribute("title")).toBe(bbLabel("All accounts"));
+      expect(byId("a").getAttribute("aria-label")).toBe("Default Settings");
     });
   });
 
@@ -465,9 +522,48 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
       expect(byId("o4").getAttribute("title")).toBe("a1b2c3d Settings");
     });
 
+    it("keeps a subject after a short sha of four characters, git's least (`core.abbrev`)", () => {
+      start(pickerButton("four", "Settings", "1048") + pickerMenu([["o0", "Done", "a1b2"]]));
+      expect(byId("four-label").textContent).toBe("Settings");
+      expect(byId("o0-label").textContent).toBe("Done");
+      expect(byId("o0").getAttribute("title")).toBe("a1b2 Done");
+    });
+
+    it("keeps the chip's and the picker item's hints, which a user entry for the whole hint translates elsewhere", () => {
+      start(
+        commitChip("chip", "Settings") +
+          pickerMenu([["o0", "Settings", "a1b2c3d"]]) +
+          `<span id="plain-chip" title="a1b2c3d · Settings">a</span><span id="plain-item" title="a1b2c3d Settings">b</span>`,
+        { dictionary: dictionaryFor(locale, { "a1b2c3d · Settings": "‹chip›", "a1b2c3d Settings": "‹item›" }) },
+      );
+      expect(byId("plain-chip").getAttribute("title")).toBe("‹chip›");
+      expect(byId("plain-item").getAttribute("title")).toBe("‹item›");
+      expect(byId("chip").getAttribute("title")).toBe("a1b2c3d · Settings");
+      expect(byId("o0").getAttribute("title")).toBe("a1b2c3d Settings");
+    });
+
+    it("reads the picker's button again when a commit's sha comes or goes before the same label", async () => {
+      // bb's choice translated in every language: by a user entry.
+      start(pickerButton("pick", "All changes"), { dictionary: dictionaryFor(locale, { "All changes": "‹all›" }) });
+      const label = byId("pick-label");
+      expect(label.textContent).toBe("‹all›");
+      // A commit titled "All changes" chosen after bb's "All changes": React
+      // adds the sha and keeps the label's text.
+      const sha = document.createElement("span");
+      sha.className = "shrink-0 font-mono text-muted-foreground";
+      sha.textContent = "a1b2c3d";
+      label.before(sha);
+      await settle();
+      expect(label.textContent).toBe("All changes");
+      // And back to bb's choice.
+      sha.remove();
+      await settle();
+      expect(label.textContent).toBe("‹all›");
+    });
+
     it("translates the chip's and the picker's shape where it does not lead with a short sha", () => {
       start(
-        commitChip("short", "Done", "a1b2c3") +
+        commitChip("short", "Done", "a1b") +
           commitChip("upper", "Settings", "A1B2C3D") +
           `<span id="plain" class="inline-flex" title="Settings"><span class="shrink-0 whitespace-pre font-mono">1</span><span class="shrink-0 whitespace-pre">·</span><span id="plain-subject" class="min-w-0 truncate whitespace-pre">Settings</span></span>` +
           pickerLabel("pick", "Done", "v2", true),
@@ -492,9 +588,15 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
     });
 
     it("collects no subject as missing", () => {
-      const instance = start(infoSection("commits", "Commits", commitRow("c", "Fix the parser")) + commitChip("chip", "Bump the version"), { collectMissing: true });
+      const [row, chip, item, plain] = UNTRANSLATED;
+      const instance = start(
+        infoSection("commits", "Commits", commitRow("c", row!)) + commitChip("chip", chip!) + pickerMenu([["o0", item!, "a1b2c3d"]]) + `<span>${plain}</span>`,
+        { collectMissing: true },
+      );
       const missing = instance.missingStrings().map(({ text }) => text);
-      for (const text of ["Fix the parser", "Bump the version", "a1b2c3d · Bump the version"]) expect(missing).not.toContain(text);
+      // The collector did run.
+      expect(missing).toContain(plain);
+      for (const text of [row, chip, item]) expect(missing.filter((found) => found.includes(text!)), text).toEqual([]);
     });
   });
 
@@ -551,9 +653,12 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
     });
 
     it("collects no cell as missing", () => {
-      const instance = start(csvPreview("tasks.csv", ["Owner"], [["Release checklist"]]), { collectMissing: true });
+      const [header, cell, plain] = UNTRANSLATED;
+      const instance = start(csvPreview("tasks.csv", [header!], [[cell!]]) + `<span>${plain}</span>`, { collectMissing: true });
       const missing = instance.missingStrings().map(({ text }) => text);
-      for (const text of ["Owner", "Release checklist"]) expect(missing).not.toContain(text);
+      // The collector did run.
+      expect(missing).toContain(plain);
+      for (const text of [header, cell]) expect(missing).not.toContain(text);
     });
   });
 

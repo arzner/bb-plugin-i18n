@@ -85,6 +85,7 @@ import {
   UNCOLLECTED_SELECTOR,
   USAGE_PANEL_ACCOUNT_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
+  USAGE_PROVIDER_TAB_SELECTOR,
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
@@ -513,6 +514,15 @@ function marksShown(element: Element): boolean {
   return element.parentElement?.closest('[role="toolbar"],[role="tablist"]') != null;
 }
 
+/**
+ * Whether `element` is a provider's tab in the usage panel's header
+ * (`USAGE_PROVIDER_TAB_SELECTOR`): an icon without text, unlike bb's "All
+ * accounts" tab, which shows "All".
+ */
+function providerTab(element: Element): boolean {
+  return element.matches(USAGE_PROVIDER_TAB_SELECTOR) && (element.textContent ?? "").trim() === "";
+}
+
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
 
@@ -739,6 +749,7 @@ export class Translator {
           for (const removed of record.removedNodes) places?.removed(removed, record.target);
         }
         this.queueMachineCheckbox(record.target);
+        this.queueCommitSubject(record);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
@@ -758,6 +769,25 @@ export class Translator {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
     const checkbox = element?.closest("label")?.querySelector(':scope > button[role="checkbox"]');
     if (checkbox != null && checkbox !== element && checkbox.matches(MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
+  }
+
+  /**
+   * A commit's short sha came or went before a label (`COMMIT_SELECTOR`):
+   * the Diff tab's picker shows a commit after bb's choice, or the other
+   * way round. React keeps the label's text where it reads the same (a
+   * commit titled "All changes" after bb's "All changes"), so the element
+   * is read again: a subject gets its English back, bb's label its
+   * translation.
+   */
+  private queueCommitSubject(record: MutationRecord): void {
+    if (record.target.nodeType !== Node.ELEMENT_NODE) return;
+    const target = record.target as Element;
+    const label = target.lastElementChild;
+    if (label === null || !target.matches("span")) return;
+    const shaGone = [...record.removedNodes].some(
+      (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches('span[class~="font-mono"]'),
+    );
+    if (shaGone || label.matches(COMMIT_SELECTOR)) this.queue.add(target);
   }
 
   /**
@@ -2051,7 +2081,9 @@ export class Translator {
    * machine's checkbox in the dialog that installs bb's CLI skills, where
    * it is the name beside the checkbox), an account's name (the
    * `aria-label` of an account in the usage panel, which holds the
-   * provider's and the account's names and no word of bb's), a question
+   * provider's and the account's names and no word of bb's), a provider's
+   * name (the `aria-label` and the `title` of a provider's tab in the usage
+   * panel, `providerTab`), a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), a thread's title (the `title` of a timeline row
@@ -2065,9 +2097,15 @@ export class Translator {
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") {
-      return element.matches(MACHINE_NAME_LABEL_SELECTOR) || element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) || this.machineCheckbox(element, english);
+      return (
+        element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
+        element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
+        providerTab(element) ||
+        this.machineCheckbox(element, english)
+      );
     }
     if (attribute !== "title") return false;
+    if (providerTab(element)) return true;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
     if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
