@@ -100,6 +100,10 @@ const groupSheet = (name: string, id = "proj_1") =>
   `<button type="button" role="menuitem"><svg aria-hidden="true"></svg>Rename</button><hr>` +
   `<button type="button" role="menuitem"><svg aria-hidden="true"></svg>Remove</button></div></div>`;
 
+/** The name in a project group's header in the sidebar (translator.ts's `PROJECT_GROUP_NAME`). */
+const PROJECT_GROUP_NAME_FOR_TEST =
+  '[data-sidebar-project-id] > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]';
+
 /** Names a person may give: one reads like a key in every language, one like a section, one with odd spaces. */
 const NAMES = ["studio-mac", "Settings", "QA section", "Threads", "East  coast", "$& and $1"];
 
@@ -113,6 +117,11 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
 
   function start(markup: string, options: Partial<ConstructorParameters<typeof Translator>[0]> = {}) {
     document.body.innerHTML = markup;
+    // bb renders a sheet's title as `{name} actions`: the name and its words in texts of their own.
+    for (const title of document.querySelectorAll("[data-persistent-drawer-content] > h2")) {
+      const text = title.firstChild as Text;
+      if (text.data.endsWith(" actions")) text.splitText(text.data.length - " actions".length);
+    }
     translator = new Translator({
       dictionary,
       templates,
@@ -431,6 +440,88 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
     spy.mockRestore();
     instance.flush();
     expect(reads).toBe(1);
+  });
+
+  it.each(NAMES)("translates the tooltip of %j open before bb put its linked button in", async (name) => {
+    const markup = groupWithTooltip(name);
+    const tooltip = markup.slice(markup.indexOf("<div data-radix-popper-content-wrapper"));
+    const instance = start(`<nav id="sidebar"></nav>${tooltip}`);
+    document.getElementById("sidebar")!.insertAdjacentHTML("beforeend", markup.slice(0, markup.indexOf(tooltip)));
+    await Promise.resolve();
+    instance.flush();
+    expect(document.querySelector('[role="tooltip"]')!.textContent).toBe(hint("g-new"));
+    expect(hint("g-new")).toBe(hints.translate("group", `New thread in ${name}`, name));
+  });
+
+  it.each(NAMES)("gives the tooltip of %j its English back when bb moves its button under translate=\"no\"", async (name) => {
+    const instance = start(groupWithTooltip(name) + `<div id="off" translate="no"></div>`);
+    const tooltip = document.querySelector('[role="tooltip"]')!;
+    expect(tooltip.textContent).toBe(hints.translate("group", `New thread in ${name}`, name));
+    document.getElementById("off")!.append(document.getElementById("g-new")!);
+    await Promise.resolve();
+    instance.flush();
+    expect(hint("g-new")).toBe(`New thread in ${name}`);
+    expect(tooltip.textContent).toBe(`New thread in ${name}`);
+  });
+
+  it("follows a touch sheet whose project link comes after it opened, and its group leaving the sidebar", async () => {
+    const group = groupWithTooltip("Acme").replace(/<div data-radix-popper-content-wrapper.*$/, "");
+    const sheet = groupSheet("Acme");
+    const link = /<a href="\/settings\/projects\/proj_1" role="menuitem">.*?<\/a>/.exec(sheet)![0];
+    const instance = start(`<nav id="sidebar">${group}</nav>` + sheet.replace(link, ""));
+    const title = document.getElementById("_r_1v_")!;
+    expect(title.textContent).toBe("Acme actions");
+    document.getElementById("sheet-menu")!.insertAdjacentHTML("afterbegin", link);
+    await Promise.resolve();
+    instance.flush();
+    const expected = hints.translate("group", "Acme actions", "Acme");
+    expect(title.textContent).toBe(expected);
+    expect(hint("sheet-menu")).toBe(expected);
+    document.getElementById("sidebar")!.replaceChildren();
+    await Promise.resolve();
+    instance.flush();
+    expect(title.textContent).toBe("Acme actions");
+    expect(hint("sheet-menu")).toBe("Acme actions");
+  });
+
+  it("gives a plugin's menu its English back when bb removes the heading", async () => {
+    window.history.replaceState(null, "", "/extensions/plugins/automations");
+    const instance = start(pluginHeader("Automations", null, "Automations"));
+    expect(hint("plugin-menu")).not.toBe("Automations actions");
+    document.getElementById("plugin-heading")!.remove();
+    await Promise.resolve();
+    instance.flush();
+    expect(hint("plugin-menu")).toBe("Automations actions");
+  });
+
+  it.each([
+    ["a space after the tag", "Acme Notes [Beta] "],
+    ["many spaces before the tag", `Acme Notes${" ".repeat(64)}[Beta]`],
+  ])("translates a plugin's menu with %s, as bb reads the name", (_, label) => {
+    window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+    start(pluginHeader("Acme Notes", "Beta", label));
+    expectPlaced("plugin-menu", "plugin", `${label} actions`, label);
+  });
+
+  it("translates a plugin's menu around a heading longer than any label", () => {
+    const name = `Acme ${"Notes ".repeat(40)}Pro`;
+    expect(name.length).toBeGreaterThan(200);
+    window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+    start(pluginHeader(name, null, name));
+    expectPlaced("plugin-menu", "plugin", `${name} actions`, name);
+  });
+
+  it("looks for no new places under a text bb changes, however often", async () => {
+    window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+    const instance = start(pluginHeader("Acme Notes", null, "Acme Notes") + `<main><div data-markdown-preview=""><p id="live">a</p></div></main>`);
+    const text = document.getElementById("live")!.firstChild as Text;
+    const spy = vi.spyOn(Element.prototype, "querySelector");
+    for (let index = 0; index < 120; index += 1) text.data = `streamed ${index}`;
+    await Promise.resolve();
+    const searches = spy.mock.calls.filter(([selector]) => selector === "h1" || selector === PROJECT_GROUP_NAME_FOR_TEST).length;
+    spy.mockRestore();
+    instance.flush();
+    expect(searches).toBe(0);
   });
 
   it.each(NAMES)("translates the touch sheet of the project group %j like the group's menu", (name) => {

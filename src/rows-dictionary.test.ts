@@ -622,6 +622,19 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
     },
   );
 
+  it("gives \"Sent to\" its English back when bb puts more than a space before the mention", async () => {
+    document.body.innerHTML =
+      `<div><span><span id="row" title="Sent to Lead"><span>Sent to</span> ` +
+      `<a data-prompt-mention="true" href="/t"><svg aria-hidden="true"></svg><span>Lead</span></a></span></span></div>`;
+    const tr = start(locale);
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toBe(`${SENT_TO[locale]}Lead`);
+    (row.childNodes[1] as Text).data = " → ";
+    await Promise.resolve();
+    tr.flush();
+    expect(row.firstElementChild!.textContent).toBe("Sent to");
+  });
+
   it("leaves \"Sent to\" English beside anything but a mention", () => {
     document.body.innerHTML = `<p><span id="words">Sent to</span> <button type="button">Settings</button></p>`;
     start(locale);

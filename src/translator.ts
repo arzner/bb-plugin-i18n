@@ -512,6 +512,11 @@ export class Translator {
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
   /**
+   * Elements whose hint a place's name hint translated (`namePlace`): read
+   * again when bb removes something, which may have been their place's name.
+   */
+  private readonly placedHints = new Set<Element>();
+  /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
    * and a write keeps the original, so the texts hold; the next pass starts
    * empty.
@@ -610,6 +615,9 @@ export class Translator {
       if (record.type === "characterData") {
         this.queue.add(record.target);
         places?.touched(record.target);
+        // A text between a row's pieces changed (the space before a
+        // trailing slot, `trailingSiblingRow`): the row is read again.
+        this.markRowsBeside(record.target);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -623,7 +631,10 @@ export class Translator {
           this.queueThreadLink(added);
           places?.touched(added);
         }
-        if (record.removedNodes.length > 0) places?.touched(record.target);
+        if (record.removedNodes.length > 0) {
+          places?.touched(record.target);
+          for (const removed of record.removedNodes) places?.removed(removed);
+        }
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
@@ -650,7 +661,7 @@ export class Translator {
 
   /**
    * The hints and texts that read a name somewhere else (`namePlace`,
-   * `tooltipHint`, `sheetTitleHint`) and what bb just changed there
+   * `tooltipHint`, `sheetTitle`) and what bb just changed there
    * (`places`, one batch of records) are looked at again: a hint once per
    * place, whatever order the name and the hint came in.
    */
@@ -659,13 +670,21 @@ export class Translator {
       for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
     }
     for (const content of places.tooltips) this.requeueTexts(content);
-    if (places.groups) {
-      const document = this.root.ownerDocument ?? globalThis.document;
-      for (const sheet of document.querySelectorAll(GROUP_SHEET)) {
-        const title = sheet.getAttribute("aria-labelledby");
-        const heading = title === null || title.length === 0 ? null : document.getElementById(title);
-        if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
-        for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+    const document = this.root.ownerDocument ?? globalThis.document;
+    const sheets = new Set(places.sheets);
+    if (places.groups) for (const sheet of document.querySelectorAll(GROUP_SHEET)) sheets.add(sheet);
+    for (const sheet of sheets) {
+      const title = sheet.getAttribute("aria-labelledby");
+      const heading = title === null || title.length === 0 ? null : document.getElementById(title);
+      if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
+      for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+    }
+    // Something went: a hint that read its place's name reads it again
+    // (a crumb, a heading, a row's name gone leaves it English).
+    if (places.removals) {
+      for (const hint of this.placedHints) {
+        if (hint.isConnected) this.queue.add(hint);
+        else this.placedHints.delete(hint);
       }
     }
   }
@@ -921,15 +940,19 @@ export class Translator {
     // The tooltip of a button whose hint holds the name of its place (a
     // group's new-thread button: "New thread in <project>") repeats that
     // hint: it reads as the button's hint does (`tooltipHint`). The title
-    // of a project group's touch sheet holds the group's name too
-    // (`sheetTitleHint`).
+    // of a project group's touch sheet holds the group's name too, in texts
+    // of its own (`sheetTitle`).
     // Such a text is looked at again wherever bb moves it.
     const tooltip = this.tooltipHint(node, english);
-    const placed = tooltip !== undefined ? tooltip : this.sheetTitleHint(node, english);
-    if (placed !== undefined) {
-      const next = placed ?? (ours ? english : null);
+    if (tooltip !== undefined) {
+      const next = tooltip ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
       this.placedTexts.add(node);
+      return;
+    }
+    const title = this.sheetTitle(node);
+    if (title !== null) {
+      this.writeSheetTitle(title);
       return;
     }
     this.placedTexts.delete(node);
@@ -1113,11 +1136,15 @@ export class Translator {
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
     const place = this.namePlace(element, attribute, english);
-    if (place === null) return undefined;
-    for (const name of place.names) {
-      const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
-      if (output !== null) return output;
+    if (place !== null) {
+      for (const name of place.names) {
+        const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
+        if (output === null) continue;
+        this.placedHints.add(element);
+        return output;
+      }
     }
+    this.placedHints.delete(element);
     return undefined;
   }
 
@@ -1157,21 +1184,53 @@ export class Translator {
   }
 
   /**
-   * The translation of `english`, the title of the sheet a project's group
-   * in the sidebar opens on a touch screen ("<project> actions", the
-   * sheet's `aria-labelledby`), as the group's menu button reads
-   * (`groupSheetName`); `null` (English) when no entry gives it.
-   * `undefined` for any other text.
+   * The title of the sheet a project's group in the sidebar opens on a
+   * touch screen ("<project> actions", the sheet's `aria-labelledby`) that
+   * holds `node`: bb renders it as `{name} actions`, the name and bb's words
+   * in texts of their own, so the title is read and written whole. Its
+   * texts, each one's English, and the translation as the group's menu
+   * button reads (`groupSheetName`), or `null` (English) when no entry gives
+   * it. `null` for any other text, and for a title that reads no name hint.
    */
-  private sheetTitleHint(node: Text, english: string): string | null | undefined {
-    if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
+  private sheetTitle(
+    node: Text,
+  ): { readonly texts: readonly Text[]; readonly english: readonly string[]; readonly translation: string | null } | null {
+    if (this.nameHints === null) return null;
     const title = node.parentElement;
     const sheet = title?.closest(GROUP_SHEET);
     if (title == null || sheet == null || title.id.length === 0 || sheet.getAttribute("aria-labelledby") !== title.id) {
-      return undefined;
+      return null;
     }
+    const texts: Text[] = [];
+    for (const child of title.childNodes) {
+      if (child.nodeType !== Node.TEXT_NODE) return null;
+      texts.push(child as Text);
+    }
+    const english = texts.map((text) => this.englishOf(text));
+    const whole = english.join("");
+    if (!this.nameHints.fits(whole)) return null;
     const name = this.groupSheetName(sheet);
-    return name === null ? undefined : this.nameHints.translate("group", english, name);
+    // Personal's sheet: bb's project, bb's words ("Personal actions").
+    const translation =
+      name !== null
+        ? this.nameHints.translate("group", whole, name)
+        : sheetProjectId(sheet) === PERSONAL_PROJECT
+          ? resolveValue(this.dictionary, whole, this.templates).output
+          : null;
+    return { texts, english, translation };
+  }
+
+  /**
+   * Writes a sheet's title (`sheetTitle`): the translation into its first
+   * text and the others emptied, or every text's English back.
+   */
+  private writeSheetTitle(title: NonNullable<ReturnType<Translator["sheetTitle"]>>): void {
+    title.texts.forEach((text, index) => {
+      this.forgetOverwrittenText(text);
+      if (title.translation === null) this.restoreText(text);
+      else this.writeTranslation(text, title.english[index]!, index === 0 ? title.translation : "");
+      this.placedTexts.add(text);
+    });
   }
 
   /**
@@ -1183,11 +1242,8 @@ export class Translator {
    * does not show the group.
    */
   private groupSheetName(sheet: Element): string | null {
-    const links = sheet.querySelectorAll(SHEET_PROJECT_LINK);
-    if (links.length !== 1) return null;
-    const href = links[0]!.getAttribute("href") ?? "";
-    const id = /\/settings\/projects\/([^/?#]+)\/?$/.exec(href)?.[1];
-    if (id === undefined || id === PERSONAL_PROJECT) return null;
+    const id = sheetProjectId(sheet);
+    if (id === null || id === PERSONAL_PROJECT) return null;
     const label = [...(this.root.ownerDocument ?? document).querySelectorAll(PROJECT_GROUP_NAME)].find(
       (found) => found.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id") === id,
     );
@@ -1320,7 +1376,7 @@ export class Translator {
     const header = controls?.parentElement;
     const heading = header?.querySelector("h1");
     if (controls == null || heading == null || pluginHeaderControls(heading) !== controls) return null;
-    const name = this.englishTextOf(heading, true);
+    const name = this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
     const tag = heading.nextElementSibling === null ? "" : this.englishTextOf(heading.nextElementSibling, true).trim();
     if (tag.length === 0) return { heading, names: [name] };
@@ -1427,6 +1483,18 @@ export class Translator {
    * Remembers the rows found in `target` or an element around it as stale:
    * the next flush takes them apart and reads them again.
    */
+  /**
+   * The rows found in the element of `text`, a text bb changed, are read
+   * again, unless the text is a row's fixed piece (a title renamed in its
+   * row leaves the row standing).
+   */
+  private markRowsBeside(text: Node): void {
+    const parent = this.rows === null ? null : text.parentElement;
+    const rows = parent == null ? undefined : this.rowsIn.get(parent);
+    if (rows === undefined) return;
+    for (const row of rows) if (!row.fixed.includes(text as Text)) this.staleRows.add(row);
+  }
+
   private markRowsAround(target: Node): void {
     if (this.rows === null) return;
     let element: Element | null = target.nodeType === Node.ELEMENT_NODE ? (target as Element) : target.parentElement;
@@ -2495,7 +2563,10 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
 class NamedPlaces {
   readonly hints = new Map<Element, string>();
   readonly tooltips = new Set<Element>();
+  readonly sheets = new Set<Element>();
   groups = false;
+  removals = false;
+  private readonly seen = new Set<Element>();
   private readonly path: string;
   private readonly document: Document;
 
@@ -2504,10 +2575,16 @@ class NamedPlaces {
     this.path = this.document.defaultView?.location.pathname ?? "";
   }
 
-  /** bb added or changed `node`. */
+  /**
+   * bb added or changed `node`: its places (each element once a batch); for
+   * an element bb added, also what it brings (a sidebar group, a plugin's
+   * heading, a button that names an open tooltip).
+   */
   touched(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    if (element === null) return;
+    const added = node.nodeType === Node.ELEMENT_NODE;
+    const element = added ? (node as Element) : node.parentElement;
+    if (element === null || this.seen.has(element)) return;
+    this.seen.add(element);
     const header = element.closest(PAGE_HEADER);
     if (header !== null) {
       this.hints.set(header, `${PAGE_HEADER_ACTIONS} [aria-label]`);
@@ -2518,8 +2595,17 @@ class NamedPlaces {
       this.hints.set(row, "[aria-label]");
       return;
     }
-    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || element.querySelector(PROJECT_GROUP_NAME) !== null)) {
+    const sheet = element.closest(GROUP_SHEET);
+    if (sheet !== null) {
+      this.sheets.add(sheet);
+      return;
+    }
+    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || (added && element.querySelector(PROJECT_GROUP_NAME) !== null))) {
       this.groups = true;
+    }
+    if (added) {
+      if (element.matches("[aria-describedby]")) this.linked(element, null);
+      for (const trigger of element.querySelectorAll("[aria-describedby]")) this.linked(trigger, null);
     }
     if (PROJECT_SETTINGS_PATH.test(this.path)) {
       const item = element.closest(LIST_ITEM);
@@ -2527,13 +2613,23 @@ class NamedPlaces {
     }
     if (pluginIdOfPath(this.path) !== null) {
       const heading =
-        element.closest("h1") ?? element.closest("h1 + *")?.previousElementSibling ?? element.querySelector("h1");
+        element.closest("h1") ??
+        element.closest("h1 + *")?.previousElementSibling ??
+        (added ? element.querySelector("h1") : null);
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
     }
   }
 
-  /** `trigger`'s `aria-describedby` changed; it was `before`. */
+  /** bb removed `node`: a sidebar group in it leaves its open touch sheet. */
+  removed(node: Node): void {
+    this.removals = true;
+    if (this.groups || node.nodeType !== Node.ELEMENT_NODE) return;
+    const element = node as Element;
+    if (element.matches(PROJECT_GROUP_NAME) || element.querySelector(PROJECT_GROUP_NAME) !== null) this.groups = true;
+  }
+
+  /** `trigger`'s `aria-describedby` changed (it was `before`), or bb added it. */
   linked(trigger: Node, before: string | null): void {
     if (trigger.nodeType !== Node.ELEMENT_NODE) return;
     const now = (trigger as Element).getAttribute("aria-describedby") ?? "";
@@ -2542,6 +2638,18 @@ class NamedPlaces {
       if (content != null) this.tooltips.add(content);
     }
   }
+}
+
+/**
+ * The project whose group opened `sheet`, a touch sheet of a sidebar
+ * group: the id in its one menu item to the project's settings; `null`
+ * without exactly one.
+ */
+function sheetProjectId(sheet: Element): string | null {
+  const links = sheet.querySelectorAll(SHEET_PROJECT_LINK);
+  if (links.length !== 1) return null;
+  const href = links[0]!.getAttribute("href") ?? "";
+  return /\/settings\/projects\/([^/?#]+)\/?$/.exec(href)?.[1] ?? null;
 }
 
 /**
@@ -2554,11 +2662,14 @@ class NamedPlaces {
 function taggedPluginNames(hint: string, name: string, tag: string): string[] {
   const found = new Set<string>();
   for (let at = hint.indexOf(name); at >= 0; at = hint.indexOf(name, at + 1)) {
-    const from = at + name.length;
-    for (let end = hint.indexOf("]", from); end >= 0 && end - from <= 64; end = hint.indexOf("]", end + 1)) {
-      const written = hint.slice(at, end + 1);
-      const split = splitPluginDisplayName(written);
-      if (split !== null && split.name === name && split.tag === tag) found.add(written);
+    for (let end = hint.indexOf("]", at + name.length); end >= 0; end = hint.indexOf("]", end + 1)) {
+      // bb trims the end of the name it reads: spaces after "]" belong to it.
+      for (let stop = end + 1; ; stop += 1) {
+        const written = hint.slice(at, stop);
+        const split = splitPluginDisplayName(written);
+        if (split !== null && split.name === name && split.tag === tag) found.add(written);
+        if (stop >= hint.length || !/\s/.test(hint[stop]!)) break;
+      }
     }
   }
   return [...found];
