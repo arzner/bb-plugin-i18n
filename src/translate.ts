@@ -679,6 +679,27 @@ export const CSV_CELL_SELECTOR = [
 ].join(",");
 
 /**
+ * Names a person gives in bb's built-in plugins, where the name hints of
+ * #195 read them (translator.ts `namePlaces`), in bb 0.52's markup: an
+ * account's label in its Account Pooler row (the handle that reorders it,
+ * then its button, the label first in it), an MCP connection's name in its
+ * row (one button, the name above the address), an automation's name in
+ * its row (the row's button), and the heading of an automation's or a
+ * skill's page: each of the two plugins renders an `h1` in one place only,
+ * its resource page's header, whose title is the automation's or the
+ * skill's name (the badge after it, "BB Official", is a span). Each is a
+ * key-like word as often as any name ("Settings"). Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const PLUGIN_RESOURCE_NAME_SELECTOR = [
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child',
+  '[data-bb-plugin="bb--mcp-gateway"] li > button:only-child > span:nth-child(2) > span:first-child',
+  '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
+  '[data-bb-plugin="automations"] h1.truncate:first-child',
+  '[data-bb-plugin="bb--skills"] h1.truncate:first-child',
+].join(",");
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`), a file's (`FILE_NAME_SELECTOR`); a commit's
@@ -756,6 +777,10 @@ export const USER_CONTENT_SELECTOR = [
   // path segment and whose description is the whole path in a monospace
   // span (bb 0.52 ProjectDetailSettingsView, the only row of that shape).
   FOLDER_ROW_NAME_SELECTOR,
+  // An account's label, an MCP connection's and an automation's name in
+  // their rows, an automation's and a skill's name heading its page: the
+  // names the hints there hold as written.
+  PLUGIN_RESOURCE_NAME_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.

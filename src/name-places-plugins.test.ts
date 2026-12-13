@@ -341,6 +341,15 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expectPlaced("acc-open", "account", `Open ${label}`, label);
       expectPlaced("acc-menu", "account", `${label} actions`, label);
       expectPlaced("acc-details", "account", `Open ${label} details`, label);
+      expect(document.getElementById("acc-label")!.textContent).toBe(label);
+    });
+
+    it("keeps the label as written and translates the row's own words", () => {
+      start(accountRow("Settings"));
+      expect(document.getElementById("acc-label")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
+      expect(document.getElementById("acc-label")!.textContent).toBe("Settings");
+      const ready = [...document.querySelectorAll("#acc-open span")].find((span) => span.textContent!.endsWith(exact("Ready") ?? "Ready"));
+      expect(ready, "Ready").toBeDefined();
     });
 
     it("leaves its hints English where they name another account", () => {
@@ -356,6 +365,7 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       start(accountRow("Settings").replace('data-bb-plugin="account-pool"', 'data-bb-plugin="acme"'));
       expectUsual("acc-open", "Open Settings");
       expectUsual("acc-menu", "Settings actions");
+      expect(document.getElementById("acc-label")!.matches(USER_CONTENT_SELECTOR)).toBe(false);
     });
   });
 
@@ -363,6 +373,8 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
     it.each(NAMES)("translates its button around the name %j", (name) => {
       start(connectionRow(name));
       expectPlaced("conn-open", "connection", `Open ${name}`, name);
+      expect(document.getElementById("conn-name")!.textContent).toBe(name);
+      expect(document.getElementById("conn-name")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
     });
 
     it("leaves its button English where it names another connection, and as it was elsewhere", () => {
@@ -370,6 +382,7 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(hint("conn-open")).toBe("Open Settings");
       restart(connectionRow("Settings").replace('data-bb-plugin="bb--mcp-gateway"', 'data-bb-plugin="acme"'));
       expectUsual("conn-open", "Open Settings");
+      expect(document.getElementById("conn-name")!.matches(USER_CONTENT_SELECTOR)).toBe(false);
     });
   });
 
@@ -379,6 +392,8 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
         window.history.replaceState(null, "", `/plugins/bb--skills/library/${kind}/skill_1`);
         restart(resourceHeader("bb--skills", name, resourceMenu(name)));
         expectPlaced("page-menu", "skill", `${name} actions`, name);
+        expect(document.getElementById("page-heading")!.textContent).toBe(name);
+        expect(document.getElementById("page-heading")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
       }
     });
 
@@ -389,6 +404,9 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       window.history.replaceState(null, "", "/plugins/bb--skills/library");
       restart(resourceHeader("bb--skills", "Settings", resourceMenu("Settings")));
       expectUsual("page-menu", "Settings actions");
+      restart(resourceHeader("acme", "Settings", resourceMenu("Settings")));
+      expect(document.getElementById("page-heading")!.matches(USER_CONTENT_SELECTOR)).toBe(false);
+      expect(document.getElementById("page-heading")!.textContent).toBe(exact("Settings") ?? "Settings");
     });
   });
 
@@ -398,6 +416,8 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       start(automationRow(name));
       expectPlaced("auto-switch", "automation", `Disable ${name}`, name);
       expectPlaced("auto-menu", "automation", `${name} actions`, name);
+      expect(document.getElementById("auto-name")!.textContent).toBe(name);
+      expect(document.getElementById("auto-name")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
       restart(automationRow(name, false));
       expectPlaced("auto-switch", "automation", `Enable ${name}`, name);
     });
@@ -414,6 +434,8 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       );
       expectPlaced("page-menu", "automation", `${name} actions`, name);
       expectUsual("page-switch", "Pause automation");
+      expect(document.getElementById("page-heading")!.textContent).toBe(name);
+      expect(document.getElementById("page-heading")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
     });
 
     it("leaves a row's hints English where they name another automation, and as they were elsewhere", () => {
@@ -424,6 +446,7 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       restart(automationRow("Settings").replace('data-bb-plugin="automations"', 'data-bb-plugin="acme"'));
       expectUsual("auto-switch", "Disable Settings");
       expectUsual("auto-menu", "Settings actions");
+      expect(document.getElementById("auto-name")!.matches(USER_CONTENT_SELECTOR)).toBe(false);
     });
   });
 
