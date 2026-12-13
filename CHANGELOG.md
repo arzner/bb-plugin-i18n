@@ -36,6 +36,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   is translated in every language with the machine's name as written,
   also one that reads like a label ("Server") or a sentence (#197); bb's
   own "this machine" in its place has an exact entry of its own.
+- Russian: the MCP gateway's name with its tag reads «MCP-подключения
+  [Бета-доступ]», the glossary's tag as the card shows it (it read «Ранний
+  доступ» in the hints around it).
 
 ## 0.12.27 (bb 0.52.0)
 

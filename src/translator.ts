@@ -307,9 +307,10 @@ const CATALOG_CARD_OPEN = ':scope > button[aria-label]:first-child:empty';
 const CATALOG_CARD_OPEN_SELF = "button[aria-label]:empty";
 /**
  * The lists of the catalog's cards (bb 0.52 ToolsView, their scroll areas):
- * the catalog, also beside a plugin's details, and an author's plugins.
+ * the catalog, also beside a plugin's details, the installed plugins, and
+ * an author's plugins.
  */
-const CATALOG_RESULTS = "#plugins-browse-results,#plugin-author-results";
+const CATALOG_RESULTS = "#plugins-browse-results,#plugins-installed-results,#plugin-author-results";
 const CATALOG_CARD_NAME = ':scope > span:nth-child(2) > span:nth-child(2) > span > span > span:first-child';
 /**
  * A row of bb's resource list (a plugin's other plugins by its author, the
@@ -3332,7 +3333,7 @@ class NamedPlaces {
     // plugin's name a description now tells apart), whichever bb changed
     // first. A row holds a handful of hints.
     const item = namedItemOf(element);
-    if (item !== null) this.hints.set(item, "[aria-label]");
+    if (item !== null) this.hints.set(item.container, item.read);
     const section = element.closest(AUTHOR_SECTION);
     if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
@@ -3389,15 +3390,16 @@ const SHEET_NAMERS = `${PROJECT_GROUP_NAME},${MACHINE_SHEET_NAMERS}`;
  * The item with a name that `element` is in, whose hints read that name
  * (`Translator.namePlace`): an automation's or an author's plugin's row
  * (`[data-resource-row]`), an MCP connection's row, an account's row, or a
- * plugin's card in the catalog. `null` elsewhere.
+ * plugin's card in the catalog; and what in it is read again (`read`): its
+ * hints, and a card's name, which sits beside the card's button, not in it
+ * (a third-party plugin's name a description now tells apart). `null`
+ * elsewhere.
  */
-function namedItemOf(element: Element): Element | null {
-  return (
-    element.closest(RESOURCE_ROW) ??
-    element.closest(`${MCP_GATEWAY} li`) ??
-    accountRowOf(element) ??
-    (element.closest(CATALOG_RESULTS) === null ? null : catalogCardOf(element))
-  );
+function namedItemOf(element: Element): { readonly container: Element; readonly read: string } | null {
+  const row = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element);
+  if (row !== null) return { container: row, read: "[aria-label]" };
+  const card = element.closest(CATALOG_RESULTS) === null ? null : catalogCardOf(element);
+  return card === null ? null : { container: card, read: `[aria-label],${CATALOG_CARD_NAME}` };
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */

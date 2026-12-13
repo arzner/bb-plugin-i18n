@@ -2708,7 +2708,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "MB": "МБ",
   "MCP HTTP request failed": "Ошибка HTTP-запроса MCP",
   "MCP connections": "MCP-подключения",
-  "MCP connections [Early access]": "MCP-подключения [Ранний доступ]",
+  "MCP connections [Early access]": "MCP-подключения [Бета-доступ]",
   "MCP in": "MCP в",
   "MCP server": "MCP-сервер",
   "MCP server · tool call approval": "MCP-сервер · подтверждение вызова инструмента",

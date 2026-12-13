@@ -337,6 +337,7 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
     it("translates a card beside a plugin's details and among an author's plugins", () => {
       for (const [path, results] of [
         ["/plugins/i18n", "plugins-browse-results"],
+        ["/plugins", "plugins-installed-results"],
         ["/plugins", "plugin-author-results"],
       ] as const) {
         window.history.replaceState(null, "", path);
@@ -633,6 +634,17 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       await settle(instance);
       expect(document.getElementById("row-name")!.textContent).toBe("Settings");
       expectPlaced("row-open", "plugin", "Open Settings details", "Settings");
+    });
+
+    it("reads a card's name and hints again when its description tells a third-party plugin apart", async () => {
+      window.history.replaceState(null, "", "/plugins");
+      const pluginNames = compilePluginNames([{ name: "Settings", ids: ["acme-notes"], descriptions: [DESCRIPTION] }]);
+      const instance = start(catalogCard("Settings", null, "Settings").replace(DESCRIPTION, "Loading"), { pluginNames });
+      const description = document.querySelector("#card-name")!.closest("#card > span")!.nextElementSibling!.firstElementChild!;
+      (description.firstChild as Text).data = DESCRIPTION;
+      await settle(instance);
+      expect(document.getElementById("card-name")!.textContent).toBe("Settings");
+      expectPlaced("card-open", "plugin", "Open Settings details", "Settings");
     });
 
     it("titles a machine's touch sheet when bb puts its group's open menu button in after the sheet", async () => {
