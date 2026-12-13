@@ -405,7 +405,10 @@ to another thread (`title="Sent to <thread>"`, "Message from <thread>": one
 string around the thread's name, while the row itself is a
 [sentence](#sentences-split-into-pieces) with the name as its slot), and the
 catalog card's install hints ("Install <plugin> — 41 installs", "<plugin>
-installed — Built in", #208). The project menu "<project> actions" of bb's
+installed — Built in", #208), and the hint of the focusable wrapper bb puts
+around an automation's switch it turned off with a reason ("Disable
+<name>. Already ran. Edit to reschedule.": a name hint and bb's reason in
+one string, #208; the switch inside it is translated). The project menu "<project> actions" of bb's
 app header is not rendered by bb 0.52: only the archived views show it,
 and bb sends those to Settings → Archived.
 
@@ -1703,7 +1706,8 @@ section.
   bare branch names), a thread's title while it is dragged in the sidebar
   (the same element shows bb's "3 threads" when several are dragged), an
   environment's name (bb shows its own fallback names in the same place), an
-  automation's name (shared list and page elements), and the parent or fork
+  automation's name outside its row and its page's heading (those two are
+  kept since #195), and the parent or fork
   link above a child thread's composer. Common branch names (`main`, `dev`,
   `release`) equal no key. A machine's name is still translated where bb
   0.52 renders it with nothing that tells a machine apart (#185): a cloud

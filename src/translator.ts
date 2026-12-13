@@ -304,6 +304,7 @@ const CHECKOUT_BADGE = ":scope > div:first-child > div.break-words > span:first-
  * name; its footer has the switch ("Enable <plugin>", "Disable <plugin>").
  */
 const CATALOG_CARD_OPEN = ':scope > button[aria-label]:first-child:empty';
+const CATALOG_CARD_OPEN_SELF = "button[aria-label]:empty";
 const CATALOG_CARD_NAME = ':scope > span:nth-child(2) > span:nth-child(2) > span > span > span:first-child';
 /**
  * A row of bb's resource list (a plugin's other plugins by its author, the
@@ -311,6 +312,8 @@ const CATALOG_CARD_NAME = ':scope > span:nth-child(2) > span:nth-child(2) > span
  * actions follow.
  */
 const RESOURCE_ROW = "[data-resource-row]";
+/** A section of bb's resource detail page, its heading (`h2`) in its first child. */
+const AUTHOR_SECTION = "section[data-resource-detail-section]";
 /** The name in the button of a plugin's row ("Open <plugin> details"), a tag right after it. */
 const PLUGIN_ROW_NAME = ":scope > span > span:first-child";
 /** The roots of bb's built-in plugins whose rows and pages have name hints. */
@@ -328,12 +331,13 @@ const CONNECTION_NAME = ":scope > span:nth-child(2) > span:first-child";
 /** An automation's name in its row: the text of the row's button. */
 const AUTOMATION_ROW_NAME = ":scope > span:nth-child(2) > button:first-child > span > span:first-child";
 /**
- * An automation's page and a skill's page (the library's and the
- * registry's) in their plugins' panels. A skill's id is the rest of the
+ * An automation's page (also while it is edited, `…/edit`) and a skill's
+ * page (the library's and the registry's) in their plugins' panels. A
+ * skill's id is the rest of the
  * path, slashes and all: a registry skill's is its source and name
  * ("registry/acme/tools/docs").
  */
-const AUTOMATION_PAGE_PATH = /\/plugins\/automations\/automations\/[^/]+\/[^/]+\/?$/;
+const AUTOMATION_PAGE_PATH = /\/plugins\/automations\/automations\/[^/]+\/[^/]+(?:\/edit)?\/?$/;
 const SKILL_PAGE_PATH = /\/plugins\/bb--skills\/[^/]+\/(?:skill|registry)\/[^/]/;
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
@@ -1801,8 +1805,9 @@ export class Translator {
    * A plugin's item that holds `element` with its name: the card of the
    * plugin catalog (its button "Open <plugin> details", its switch
    * "Enable <plugin>" or "Disable <plugin>", `CATALOG_CARD_NAME`) or a row
-   * of the plugins an author also made on a plugin's page (its button
-   * "Open <plugin> details", `PLUGIN_ROW_NAME`); the element with the name and the names bb may
+   * of the plugins an author also made (its button "Open <plugin>
+   * details", `PLUGIN_ROW_NAME`, in bb's section "More from this author",
+   * `inAuthorSection`); the element with the name and the names bb may
    * write into `hint`, as `pluginPageName` gives them. `null` anywhere
    * else.
    */
@@ -1812,18 +1817,30 @@ export class Translator {
   ): { readonly heading: Element; readonly names: readonly string[] } | null {
     if (!element.matches("button")) return null;
     const holder = element.parentElement;
+    const catalog = onCatalogPage(element);
     let name: Element | null = null;
-    if (holder !== null && holder.querySelector(CATALOG_CARD_OPEN) === element) {
+    if (catalog && holder !== null && holder.querySelector(CATALOG_CARD_OPEN) === element) {
       name = holder.querySelector(CATALOG_CARD_NAME);
-    } else if (element.matches('[role="switch"]')) {
+    } else if (catalog && element.matches('[role="switch"]')) {
       const card = catalogCardOf(element);
       name = card === null ? null : card.querySelector(CATALOG_CARD_NAME);
     } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
-      // Only on a plugin's page (`/plugins/<id>`): a plugin's own panel
-      // (`/plugins/<id>/<panel>`) may list its own records in the same rows.
-      name = onPluginPage(element) ? element.querySelector(PLUGIN_ROW_NAME) : null;
+      // Only in bb's section "More from this author" (a plugin's page, its
+      // pane among the installed plugins): a plugin's own panel or settings
+      // may list its own records in the same rows.
+      name = this.inAuthorSection(holder.parentElement) ? element.querySelector(PLUGIN_ROW_NAME) : null;
     }
     return name === null ? null : this.pluginNamesAt(name, hint);
+  }
+
+  /**
+   * `row` is one of bb's section "More from this author" (a plugin's page,
+   * its pane among the installed plugins; bb 0.52's resource detail
+   * section): the section's heading reads so in bb's English.
+   */
+  private inAuthorSection(row: Element): boolean {
+    const label = row.closest(AUTHOR_SECTION)?.querySelector(":scope > div:first-child > h2");
+    return label != null && this.englishTextOf(label, true).trim() === "More from this author";
   }
 
   /**
@@ -3284,7 +3301,9 @@ class NamedPlaces {
       this.sheets.add(sheet);
       return;
     }
-    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || (deep && element.querySelector(PROJECT_GROUP_NAME) !== null))) {
+    // A group's name, or a machine group bb added with its menu open
+    // already (a touch sheet titled by it, `openMachineSheetName`).
+    if (!this.groups && (element.closest(PROJECT_GROUP_NAME) !== null || (deep && element.querySelector(GROUP_NAME_OR_OPEN_MENU) !== null))) {
       this.groups = true;
     }
     if (deep) {
@@ -3303,12 +3322,16 @@ class NamedPlaces {
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
     }
-    // A row whose hints read the name it shows (an account's, an MCP
-    // connection's, an automation's, a plugin's among its author's), and
-    // the header of an automation's or a skill's page: its hints are read
-    // again, whichever of the name and the hint bb changed first.
-    const item = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element);
-    if (item !== null) this.hints.set(item, "[aria-label]");
+    // The name of a row whose hints read it (an account's, an MCP
+    // connection's, an automation's, a plugin's among its author's or on
+    // its card in the catalog) or the heading of an automation's or a
+    // skill's page changed: the hints there are read again, whichever of
+    // the name and the hint bb changed first. Nothing else in the row (an
+    // account's usage, a connection's state) sets this off.
+    const item = namedItemOf(element, this.path);
+    if (item !== null && (item.name.contains(element) || (deep && element.contains(item.name)))) {
+      this.hints.set(item.container, "[aria-label]");
+    }
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
@@ -3349,6 +3372,42 @@ class NamedPlaces {
       if (content != null) this.tooltips.add(content);
     }
   }
+}
+
+/** What an added subtree may bring that names an open touch sheet (`NamedPlaces.touched`). */
+const GROUP_NAME_OR_OPEN_MENU = `${PROJECT_GROUP_NAME},${MACHINE_GROUP} ${OPEN_MENU_TRIGGER}`;
+
+/**
+ * The item with a name that `element` is in, where hints read that name
+ * (`Translator.namePlace`): an automation's or an author's plugin's row
+ * (`[data-resource-row]`, the name in its first button), an MCP
+ * connection's row, an account's row, or a plugin's card in the catalog
+ * (`path`, the page's); the item and the element that shows the name.
+ * `null` elsewhere.
+ */
+function namedItemOf(element: Element, path: string): { readonly container: Element; readonly name: Element } | null {
+  const row = element.closest(RESOURCE_ROW);
+  if (row !== null) {
+    const name = row.querySelector(":scope > span > button:first-child");
+    return name === null ? null : { container: row, name };
+  }
+  const connection = element.closest(`${MCP_GATEWAY} li`);
+  if (connection !== null) {
+    const name = connection.querySelector(":scope > button:only-child")?.querySelector(CONNECTION_NAME);
+    return name == null ? null : { container: connection, name };
+  }
+  const account = accountRowOf(element);
+  if (account !== null) {
+    const name = account.lastElementChild?.firstElementChild?.querySelector(ACCOUNT_LABEL);
+    return name == null ? null : { container: account, name };
+  }
+  if (path.split("/").filter((segment) => segment.length > 0).pop()?.toLowerCase() === "plugins") {
+    const card = catalogCardOf(element);
+    // The name and its tag share a parent.
+    const name = card?.querySelector(CATALOG_CARD_NAME)?.parentElement;
+    return card == null || name == null ? null : { container: card, name };
+  }
+  return null;
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */
@@ -3430,13 +3489,12 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
 }
 
 /**
- * `element` is on a plugin's page (`/plugins/<id>`, bb's ToolsView), not in
- * a plugin's panel (`/plugins/<id>/<panel>`) or its settings
- * (`/settings/plugins/<id>`).
+ * `element` is on a page of plugins (`/plugins`, `/extensions/plugins`,
+ * `/settings/plugins`), where bb shows the catalog's cards.
  */
-function onPluginPage(element: Element): boolean {
+function onCatalogPage(element: Element): boolean {
   const path = element.ownerDocument.defaultView?.location.pathname ?? "";
-  return path.split("/").filter((segment) => segment.length > 0).length === 2 && pluginIdOfPath(path) !== null;
+  return path.split("/").filter((segment) => segment.length > 0).pop()?.toLowerCase() === "plugins";
 }
 
 /**
@@ -3493,7 +3551,10 @@ function resourceHeaderControls(heading: Element): Element | null {
 function catalogCardOf(element: Element): Element | null {
   let card = element.parentElement;
   for (let depth = 0; card !== null && depth < 6; depth += 1, card = card.parentElement) {
-    if (card.querySelector(CATALOG_CARD_OPEN) !== null && card.querySelector(CATALOG_CARD_NAME) !== null) return card;
+    // The card's button is its first child: one look per ancestor.
+    if (card.firstElementChild?.matches(CATALOG_CARD_OPEN_SELF) === true && card.querySelector(CATALOG_CARD_NAME) !== null) {
+      return card;
+    }
   }
   return null;
 }

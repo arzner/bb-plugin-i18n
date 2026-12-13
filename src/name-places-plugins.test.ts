@@ -86,12 +86,20 @@ const catalogCard = (name: string, tag: string | null, label: string, id = "card
   `<button id="${id}-switch" aria-label="Disable ${escape(label)}" type="button" role="switch" aria-checked="true"></button>` +
   `</span></span></div></div></div>`;
 
-/** A row of an author's other plugins on a plugin's page (bb's resource list): its button with the name and a tag. */
-const pluginRow = (name: string, tag: string | null, label: string) =>
+/**
+ * A row of an author's other plugins on a plugin's page (bb's resource list
+ * in the section "More from this author"): its button with the name and a
+ * tag. `section` null: the same row in a plugin's own list.
+ */
+const pluginRow = (name: string, tag: string | null, label: string, section: string | null = "More from this author") =>
+  (section === null
+    ? "<div>"
+    : `<section class="space-y-3" data-resource-detail-section="definition"><div><h2>${escape(section)}</h2></div><div>`) +
   `<div data-resource-row="true"><span><span><svg></svg></span></span><span>` +
   `<button type="button" id="row-open" aria-label="Open ${escape(label)} details"><span><span id="row-name">${escape(name)}</span>` +
   (tag === null ? "" : `<span><span><span>${escape(tag)}</span></span></span>`) +
-  `</span></button><span>${DESCRIPTION}</span></span><span><span><svg></svg></span></span></div>`;
+  `</span></button><span>${DESCRIPTION}</span></span><span><span><svg></svg></span></span></div>` +
+  (section === null ? "</div>" : "</div></section>");
 
 /** Settings → Projects: the handle that reorders a project, then the project's row (bb 0.52). */
 const sortableProject = (name: string, id = "proj_1", handle = `Reorder ${name}`) =>
@@ -305,17 +313,30 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       start(pluginRow(name, null, name), { pluginNames });
       expect(document.getElementById("row-name")!.textContent).toBe(name);
       expectPlaced("row-open", "plugin", `Open ${name} details`, name);
+      // The same section in the pane of an installed plugin.
+      window.history.replaceState(null, "", "/settings/plugins/agent-annotations");
+      restart(pluginRow(name, null, name), { pluginNames });
+      expectPlaced("row-open", "plugin", `Open ${name} details`, name);
       restart(pluginRow("Acme Notes", "Experimental", "Acme Notes [Experimental]"), { pluginNames });
       expectPlaced("row-open", "plugin", "Open Acme Notes [Experimental] details", "Acme Notes [Experimental]");
     });
 
-    it("leaves the same rows as they were in a plugin's own panel and its settings", () => {
+    it("leaves the same rows as they were in a plugin's own list and under another heading", () => {
       const pluginNames = compilePluginNames([{ name: "Studio", ids: ["acme-notes"], descriptions: [DESCRIPTION] }]);
-      for (const path of ["/plugins/third-party-records/records", "/settings/plugins/third-party-records"]) {
+      for (const path of ["/plugins/third-party-records/records", "/plugins/third-party-records", "/settings/plugins/third-party-records"]) {
         window.history.replaceState(null, "", path);
-        restart(pluginRow("Studio", null, "Studio"), { pluginNames });
+        restart(pluginRow("Studio", null, "Studio", null), { pluginNames });
+        expectUsual("row-open", "Open Studio details");
+        restart(pluginRow("Studio", null, "Studio", "Records"), { pluginNames });
         expectUsual("row-open", "Open Studio details");
       }
+    });
+
+    it("leaves a card's hints as they were off the pages of plugins", () => {
+      window.history.replaceState(null, "", "/settings/general");
+      start(catalogCard("Settings", null, "Settings"));
+      expectUsual("card-open", "Open Settings details");
+      expectUsual("card-switch", "Disable Settings");
     });
 
     it("leaves a card's hints as they were when they name another plugin, and the same words outside a card", () => {
@@ -456,8 +477,9 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
     });
 
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {
-      window.history.replaceState(null, "", "/plugins/automations/automations/proj_1/auto_1");
-      start(
+      for (const path of ["/plugins/automations/automations/proj_1/auto_1", "/plugins/automations/automations/proj_1/auto_1/edit"]) {
+      window.history.replaceState(null, "", path);
+      restart(
         resourceHeader(
           "automations",
           name,
@@ -469,6 +491,7 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expectUsual("page-switch", "Pause automation");
       expect(document.getElementById("page-heading")!.textContent).toBe(name);
       expect(document.getElementById("page-heading")!.matches(USER_CONTENT_SELECTOR)).toBe(true);
+      }
     });
 
     it("leaves a row's hints English where they name another automation, and as they were elsewhere", () => {
@@ -554,6 +577,38 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       rename("page-heading", "lab");
       await settle(instance);
       expectPlaced("page-menu", "skill", "lab actions", "lab");
+    });
+
+    it("follows a plugin's card renamed before its hints, and after them", async () => {
+      window.history.replaceState(null, "", "/plugins");
+      let instance = start(catalogCard("Studio", null, "Studio"));
+      expectPlaced("card-open", "plugin", "Open Studio details", "Studio");
+      rename("card-name", "Lab");
+      await settle(instance);
+      expectUsual("card-open", "Open Studio details");
+      expectUsual("card-switch", "Disable Studio");
+      document.getElementById("card-open")!.setAttribute("aria-label", "Open Lab details");
+      document.getElementById("card-switch")!.setAttribute("aria-label", "Disable Lab");
+      await settle(instance);
+      expectPlaced("card-open", "plugin", "Open Lab details", "Lab");
+      expectPlaced("card-switch", "plugin", "Disable Lab", "Lab");
+      instance = restart(catalogCard("Studio", null, "Studio"));
+      document.getElementById("card-open")!.setAttribute("aria-label", "Open Lab details");
+      await settle(instance);
+      expectUsual("card-open", "Open Lab details");
+      rename("card-name", "Lab");
+      await settle(instance);
+      expectPlaced("card-open", "plugin", "Open Lab details", "Lab");
+    });
+
+    it("titles a machine's touch sheet when bb adds the group with its menu open after the sheet", async () => {
+      const markup = machineSheet("Settings");
+      const sheetAt = markup.indexOf("<div data-bb-portaled-overlay");
+      const instance = start(markup.slice(sheetAt));
+      expect(document.getElementById("_r_1m_")!.textContent).toBe(exact("Settings actions") ?? "Settings actions");
+      document.body.insertAdjacentHTML("afterbegin", markup.slice(0, sheetAt));
+      await settle(instance);
+      expect(document.getElementById("_r_1m_")!.textContent).toBe(hints.translate("group", "Settings actions", "Settings"));
     });
 
     it("titles a machine's touch sheet once its group's menu shows as open after it", async () => {
