@@ -120,6 +120,14 @@ describe("compileRowEntry", () => {
     expect(compile(`${A}Waiting ${FB}ls`, `${A}x ${FB}`)).toThrow(/fixed slot B must be empty/);
   });
 
+  it("takes \"trailingSibling\" only on an entry that ends in a fixed slot (#189)", () => {
+    const sent = { en: `${A}Sent to ${FB}`, text: `${A}Отправлено в тред ${FB}` };
+    expect(() => compileRowEntry("ru", { ...sent, trailingSibling: true })).not.toThrow();
+    expect(() => compileRowEntry("ru", { ...APPROVAL, trailingSibling: true })).not.toThrow();
+    expect(() => compileRowEntry("ru", { ...LISTED_RU, trailingSibling: true })).toThrow(/ends in a fixed slot/);
+    expect(() => compileRowEntry("ru", { ...sent, trailingSibling: false as unknown as true })).toThrow(/true or left out/);
+  });
+
   it("checks placeholders like templates", () => {
     expect(compile(`${A}Listed ${B}files in {path}`, `${A}x ${B}{path}`)).toThrow(/unknown placeholder/);
     expect(compile(`${A}Listed {n} ${B}of {n}`, `${A}x ${B}{n}`)).toThrow(/appears twice/);
@@ -292,6 +300,17 @@ describe("parseRowEntries", () => {
     expect(() => parse([{ en: APPROVAL.en, ru: APPROVAL.text, note: 1 }])).toThrow(/"note" must be a string/);
     expect(() => parse([{ en: APPROVAL.en, ru: `${A}x ${FC}${B}y` }])).toThrow(/\[0\]: translation form 1/);
     expect(() => parse([APPROVAL, APPROVAL].map(({ en, text }) => ({ en, ru: text })))).toThrow(/\[1\]: the same "en"/);
+  });
+
+  it("reads \"trailingSibling\": true, and nothing else in that field (#189)", () => {
+    const en = `${A}Sent to ${FB}`;
+    const ru = `${A}Отправлено в тред ${FB}`;
+    expect(parse([{ en, ru, trailingSibling: true }])).toEqual([{ en: `${A}Sent to${FB}`, text: ru, trailingSibling: true }]);
+    expect(parse([{ en, ru }])).toEqual([{ en: `${A}Sent to${FB}`, text: ru }]);
+    for (const value of [false, "true", 1, null]) {
+      expect(() => parse([{ en, ru, trailingSibling: value }]), String(value)).toThrow(/"trailingSibling" is true or left out/);
+    }
+    expect(() => parse([{ en: `${A}Sent ${B}to`, ru: `${A}x ${B}y`, trailingSibling: true }])).toThrow(/ends in a fixed slot/);
   });
 });
 

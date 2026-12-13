@@ -262,20 +262,24 @@ describe("renderReviewSheet", () => {
     expect(readme).not.toContain("GLOSSARY.md");
   });
 
-  it("lists the sidebar hints with their row, and only where there are any", () => {
+  it("lists the name hints with their place, and only where there are any", () => {
     const [{ content: readme }] = renderReviewSheet({
       lang: "xx",
       rows: [],
       templates: [],
-      sidebarHints: [{ en: "Open {name}", text: "Öffne {name}", sidebarRow: "thread" }],
+      nameHints: [
+        { en: "Open {name}", text: "Öffne {name}", place: "thread" },
+        { en: "{name} actions", text: "Aktionen für {name}", place: "machine" },
+      ],
       contexts: new Map(),
       bbVersion: "9.9.9",
       hasGlossary: false,
     });
-    expect(readme).toContain("## Sidebar hints with the row's name");
-    expect(readme).toContain("| sidebar hints with the row's name | 1 |");
+    expect(readme).toContain("## Hints with the name their place shows");
+    expect(readme).toContain("| hints with the name their place shows | 2 |");
     expect(readme).toMatch(/\| Open `\{name\}` \| the link over a thread's row in the sidebar \| Öffne `\{name\}` \|/);
-    expect(byPath.get("README.md")).not.toContain("Sidebar hints");
+    expect(readme).toMatch(/\| `\{name\}` actions \| a machine's row in Settings → Machines, and its settings page \| Aktionen für `\{name\}` \|/);
+    expect(byPath.get("README.md")).not.toContain("Hints with the name");
   });
 
   it("shows what bb displays for a key without its own translation", () => {

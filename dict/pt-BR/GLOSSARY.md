@@ -383,14 +383,22 @@ the format is described in the README ("Templates with numbers and names").
 8. **A name in a sidebar hint** goes in “” quotes: «Recolher a seção
    “{name}”», «Recolher as conversas de “{name}”». bb's own groups are named
    as the sidebar shows them: «Recolher a seção “Conversas”».
-9. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 8: the link over a thread's row «Abrir a conversa
-   “{name}”», with a draft «Abrir a conversa “{name}” (rascunho não enviado)»;
-   the new-thread button and the menu of a project's or a machine's group «Nova
-   conversa na seção “{name}”», «Ações da seção “{name}”», worded like the same
-   header's «Recolher a seção “{name}”» and like bb's own Personal project. The
-   name is never changed, so the phrase is built around it.
+9. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 8: the link over a thread's row «Abrir a
+   conversa “{name}”», with a draft «Abrir a conversa “{name}” (rascunho não
+   enviado)»; the new-thread button and the menu of a project's or a machine's
+   group «Nova conversa na seção “{name}”», «Ações da seção “{name}”», worded
+   like the same header's «Recolher a seção “{name}”» and like bb's own
+   Personal project. The name is never changed, so the phrase is built around
+   it. Outside the sidebar: «Abrir a máquina “{name}”», «Ações da máquina
+   “{name}”» (a machine's row in Settings → Machines and its page); «Abrir os
+   ajustes do projeto “{name}”», «Ações do projeto “{name}”» (a project's row
+   and page); «Ações da pasta “{name}”» (a folder's row, `{name}` is its path);
+   «Ações do plugin “{name}”» (a plugin's page). The tooltip of a group's
+   new-thread button reads as the button, a project group's touch sheet on a
+   phone as the group's menu. Names stay as written; a built-in plugin's name
+   is the glossary's, as its page shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -424,6 +432,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): «{n} conversas
    selecionadas»; the participle agrees with «conversa(s)».
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): «Enviado para » + the recipient's thread link, the counterpart of
+   «Mensagem de» ("Message from"); the title is a fixed slot and stays as
+   written.
 
 ## Decisions
 

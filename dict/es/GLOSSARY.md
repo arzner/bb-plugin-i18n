@@ -344,14 +344,23 @@ format is described in the README ("Templates with numbers and names").
 6. **A name in a sidebar hint** goes in «» quotes: «Contraer la sección
    «{name}»», «Contraer los hilos de «{name}»». bb's own groups are named as
    the sidebar shows them: «Contraer la sección «Hilos»».
-7. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 6: the link over a thread's row «Abrir el hilo
-   «{name}»», with a draft «Abrir el hilo «{name}» (borrador sin enviar)»; the
-   new-thread button and the menu of a project's or a machine's group «Nuevo
-   hilo en la sección «{name}»», «Acciones de la sección «{name}»», worded like
-   the same header's «Contraer la sección «{name}»» and like bb's own Personal
-   project. The name is never changed, so the phrase is built around it.
+7. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 6: the link over a thread's row «Abrir
+   el hilo «{name}»», with a draft «Abrir el hilo «{name}» (borrador sin
+   enviar)»; the new-thread button and the menu of a project's or a machine's
+   group «Nuevo hilo en la sección «{name}»», «Acciones de la sección
+   «{name}»», worded like the same header's «Contraer la sección «{name}»» and
+   like bb's own Personal project. The name is never changed, so the phrase is
+   built around it. Outside the sidebar: «Abrir la máquina «{name}»», «Acciones
+   de la máquina «{name}»» (a machine's row in Settings → Machines and its
+   page); «Abrir los ajustes del proyecto «{name}»», «Acciones del proyecto
+   «{name}»» (a project's row and page); «Acciones de la carpeta «{name}»» (a
+   folder's row, `{name}` is its path); «Acciones del plugin «{name}»» (a
+   plugin's page). The tooltip of a group's new-thread button reads as the
+   button, a project group's touch sheet on a phone as the group's menu. Names
+   stay as written; a built-in plugin's name is the glossary's, as its page
+   shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -384,6 +393,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): «{n} hilos
    seleccionados»; the participle agrees with «hilo(s)».
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): «Enviado a » + the recipient's thread link, the counterpart of
+   «Mensaje de» ("Message from"); the title is a fixed slot and stays as
+   written.
 
 ## Decisions
 

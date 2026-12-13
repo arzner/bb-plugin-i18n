@@ -6,9 +6,9 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
-import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -4939,11 +4939,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Daily limit · {name}", text: "1日上限 · {name}" },
 ];
 
-export const sidebarHints: readonly SidebarHintEntry[] = [
-  { en: "Open {name}", text: "スレッド「{name}」を開く", sidebarRow: "thread" },
-  { en: "Open {name} (unsubmitted draft)", text: "スレッド「{name}」を開く（未送信の下書きあり）", sidebarRow: "thread" },
-  { en: "New thread in {name}", text: "「{name}」セクションに新しいスレッド", sidebarRow: "group" },
-  { en: "{name} actions", text: "「{name}」セクションの操作", sidebarRow: "group" },
+export const nameHints: readonly NameHintEntry[] = [
+  { en: "Open {name}", text: "スレッド「{name}」を開く", place: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "スレッド「{name}」を開く（未送信の下書きあり）", place: "thread" },
+  { en: "New thread in {name}", text: "「{name}」セクションに新しいスレッド", place: "group" },
+  { en: "{name} actions", text: "「{name}」セクションの操作", place: "group" },
+  { en: "Open {name}", text: "マシン「{name}」を開く", place: "machine" },
+  { en: "{name} actions", text: "マシン「{name}」の操作", place: "machine" },
+  { en: "Open {name} settings", text: "プロジェクト「{name}」の設定を開く", place: "project" },
+  { en: "{name} actions", text: "プロジェクト「{name}」の操作", place: "project" },
+  { en: "{name} actions", text: "フォルダー「{name}」の操作", place: "folder" },
+  { en: "{name} actions", text: "プラグイン「{name}」の操作", place: "plugin" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -5035,4 +5041,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n}件の修正が必要__BB_NODE_B__", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
   { en: "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B____BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F____BB_NODE_G__is not affected.", text: "__BB_NODE_A__これにより、データベース、設定、プラグインのデータが完全に削除されます。これらは __BB_FIXED_B__ __BB_NODE_C__が __BB_FIXED_D__ __BB_NODE_E__へのサーバー移行時に残したものです。 __BB_FIXED_F__ __BB_NODE_G__上のサーバーには影響しません。", note: "Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
+  { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__送信先：__BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
 ];

@@ -382,13 +382,20 @@ format is described in the README ("Templates with numbers and names").
 7. **A name in a sidebar hint**: a name of the user's data goes in “”:
    “{name}” 섹션 접기, “{name}” 스레드 접기; bb's own groups, menu names, go in ‘’ as
    the sidebar shows them: ‘스레드’ 섹션 접기.
-8. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 7: the link over a thread's row “{name}” 스레드 열기,
-   with a draft “{name}” 스레드 열기(제출하지 않은 임시 메시지); the new-thread button and the
-   menu of a project's or a machine's group “{name}” 섹션에 새 스레드, “{name}” 섹션 작업,
-   worded like the same header's “{name}” 섹션 접기 and like bb's own Personal
-   project. The name is never changed, so the phrase is built around it.
+8. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 7: the link over a thread's row “{name}”
+   스레드 열기, with a draft “{name}” 스레드 열기(제출하지 않은 임시 메시지); the new-thread button
+   and the menu of a project's or a machine's group “{name}” 섹션에 새 스레드,
+   “{name}” 섹션 작업, worded like the same header's “{name}” 섹션 접기 and like bb's
+   own Personal project. The name is never changed, so the phrase is built
+   around it. Outside the sidebar: “{name}” 머신 열기, “{name}” 머신 작업 (a machine's
+   row in Settings → Machines and its page); “{name}” 프로젝트 설정 열기, “{name}” 프로젝트
+   작업 (a project's row and page); “{name}” 폴더 작업 (a folder's row, `{name}` is
+   its path); “{name}” 플러그인 작업 (a plugin's page). The tooltip of a group's
+   new-thread button reads as the button, a project group's touch sheet on a
+   phone as the group's menu. Names stay as written; a built-in plugin's name
+   is the glossary's, as its page shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -420,6 +427,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    "for …") reads as item 5; Glob: 파일 찾음: {name2}에서 패턴 “{name}” (done),
    파일 찾는 중: 패턴 “{name}” (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): 스레드 {n}개 선택됨.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): 받는 사람: + the recipient's thread link, the counterpart of 보낸 사람:
+   ("Message from"); the title is a fixed slot after the label and stays as
+   written, so the order is a label, not a sentence.
 
 ## Decisions
 

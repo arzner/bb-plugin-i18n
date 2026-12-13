@@ -251,14 +251,22 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in «» quotes: «Свернуть раздел «{name}»»,
    «Свернуть треды «{name}»». bb's own groups are named as the sidebar shows
    them: «Свернуть раздел «Треды»», «Действия с разделом «Закреплённые»».
-6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 5: the link over a thread's row «Открыть тред
-   «{name}»», with a draft «Открыть тред «{name}» (неотправленный черновик)»;
-   the new-thread button and the menu of a project's or a machine's group
-   «Новый тред в разделе «{name}»», «Действия с разделом «{name}»», worded like
-   the same header's «Свернуть раздел «{name}»» and like bb's own Personal
-   project. The name is never changed, so the phrase is built around it.
+6. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 5: the link over a thread's row «Открыть
+   тред «{name}»», with a draft «Открыть тред «{name}» (неотправленный
+   черновик)»; the new-thread button and the menu of a project's or a machine's
+   group «Новый тред в разделе «{name}»», «Действия с разделом «{name}»»,
+   worded like the same header's «Свернуть раздел «{name}»» and like bb's own
+   Personal project. The name is never changed, so the phrase is built around
+   it. Outside the sidebar: «Открыть машину «{name}»», «Действия с машиной
+   «{name}»» (a machine's row in Settings → Machines and its page); «Открыть
+   настройки проекта «{name}»», «Действия с проектом «{name}»» (a project's row
+   and page); «Действия с папкой «{name}»» (a folder's row, `{name}` is its
+   path); «Действия с плагином «{name}»» (a plugin's page). The tooltip of a
+   group's new-thread button reads as the button, a project group's touch sheet
+   on a phone as the group's menu. Names stay as written; a built-in plugin's
+   name is the glossary's, as its page shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -293,6 +301,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 8. **Bulk thread menu header** ("2 threads" + "selected"): «Выбрано: {n} тред»
    with one|few|many; the colon spares the agreement of the participle, as in
    item 4.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): «Отправлено в тред » + the recipient's thread link, the counterpart
+   of «Сообщение от» ("Message from"); the title is a fixed slot and stays as
+   written.
 
 ## Approval card and editor prompt (#135, #136)
 

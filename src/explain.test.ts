@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { patternsFor, pluginEntries, REGISTRY, sidebarHintsFor } from "./engine.js";
+import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { normalizeKey, translateValue } from "./translate.js";
@@ -296,16 +296,23 @@ describe.each(REGISTRY)("bb i18n translate and the names of third-party plugins 
   });
 });
 
-describe.each(REGISTRY)("bb i18n translate and the sidebar hints of %s", (locale) => {
-  const hints = sidebarHintsFor(locale)!;
+describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) => {
+  const hints = nameHintsFor(locale)!;
   const file = `dict/${locale}/patterns.json`;
 
-  it("names the hint that translates a row's link, with the title it leaves", () => {
+  it("names the hints that translate a row's link, with the title or the machine's name it leaves", () => {
     const text = "Open Fix the login bug";
-    expect(explain(locale, text).sidebar).toEqual([
+    expect(explain(locale, text).nameHints).toEqual([
       {
         translation: hints.translate("thread", text, "Fix the login bug"),
-        sidebarRow: "thread",
+        place: "thread",
+        name: "Fix the login bug",
+        template: "Open {name}",
+        file,
+      },
+      {
+        translation: hints.translate("machine", text, "Fix the login bug"),
+        place: "machine",
         name: "Fix the login bug",
         template: "Open {name}",
         file,
@@ -313,54 +320,84 @@ describe.each(REGISTRY)("bb i18n translate and the sidebar hints of %s", (locale
     ]);
   });
 
-  it("lists every split the words allow: the row's title decides", () => {
+  it("lists every split the words allow: the place and its name decide", () => {
     const text = "Open Fix (unsubmitted draft)";
-    expect(explain(locale, text).sidebar?.map(({ name, template }) => [template, name])).toEqual([
-      ["Open {name}", "Fix (unsubmitted draft)"],
-      ["Open {name} (unsubmitted draft)", "Fix"],
+    expect(explain(locale, text).nameHints?.map(({ place, name, template }) => [place, template, name])).toEqual([
+      ["thread", "Open {name}", "Fix (unsubmitted draft)"],
+      ["thread", "Open {name} (unsubmitted draft)", "Fix"],
+      ["machine", "Open {name}", "Fix (unsubmitted draft)"],
+    ]);
+    expect(explain(locale, "Open Acme settings").nameHints?.map(({ place, name }) => [place, name])).toEqual([
+      ["thread", "Acme settings"],
+      ["machine", "Acme settings"],
+      ["project", "Acme"],
     ]);
   });
 
-  it("names the hint of a group's header", () => {
-    expect(explain(locale, "Acme Clients actions").sidebar).toEqual([
-      {
-        translation: hints.translate("group", "Acme Clients actions", "Acme Clients"),
-        sidebarRow: "group",
+  it("names the hint of every place with a menu \"<name> actions\"", () => {
+    const text = "Acme Clients actions";
+    expect(explain(locale, text).nameHints).toEqual(
+      (["group", "machine", "project", "folder", "plugin"] as const).map((place) => ({
+        translation: hints.translate(place, text, "Acme Clients"),
+        place,
         name: "Acme Clients",
         template: "{name} actions",
         file,
-      },
-    ]);
+      })),
+    );
+  });
+
+  it("names a plugin as its page shows it: a built-in one's name translated, a third-party one's kept", () => {
+    const builtIn = explain(locale, "Automations actions").nameHints?.find((found) => found.place === "plugin");
+    const shown = translateValue(dictionaryFor(locale), "Automations", null) ?? "Automations";
+    expect(builtIn?.translation).toBe(hints.translate("plugin", "Automations actions", "Automations", shown));
+    expect(builtIn?.translation).toContain(shown);
+  });
+
+  it("names the hint of a folder's path longer than any key", () => {
+    const path = `/srv/${"deep/".repeat(400)}extra`;
+    const result = explain(locale, `${path} actions`);
+    expect(result.reason).toBe("too-long");
+    expect(result.nameHints?.find((found) => found.place === "folder")).toEqual({
+      translation: hints.translate("folder", `${path} actions`, path),
+      place: "folder",
+      name: path,
+      template: "{name} actions",
+      file,
+    });
   });
 
   it("lists none where the words leave no name, or bb would build no such hint", () => {
-    expect(explain(locale, MISS).sidebar).toBeUndefined();
-    expect(explain(locale, "Open").sidebar).toBeUndefined();
-    expect(explain(locale, " actions").sidebar).toBeUndefined();
+    expect(explain(locale, MISS).nameHints).toBeUndefined();
+    expect(explain(locale, "Open").nameHints).toBeUndefined();
+    expect(explain(locale, " actions").nameHints).toBeUndefined();
     // bb writes `Open ${title}`; the page leaves this English too.
-    expect(explain(locale, "Open\u00a0Fix").sidebar).toBeUndefined();
+    expect(explain(locale, "Open\u00a0Fix").nameHints).toBeUndefined();
     expect(hints.translate("thread", "Open\u00a0Fix", "Fix")).toBeNull();
   });
 
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
-    expect(explain(locale, text).sidebar).toEqual([
+    expect(explain(locale, text).nameHints).toEqual([
       expect.objectContaining({ name: "First\nSecond", translation: hints.translate("thread", text, "First\nSecond") }),
+      expect.objectContaining({ name: "First\nSecond", translation: hints.translate("machine", text, "First\nSecond") }),
     ]);
     expect(hints.translate("thread", text, "First\nSecond")).not.toBeNull();
   });
 });
 
-describe("formatting sidebar hints", () => {
+describe("formatting name hints", () => {
   it("adds a line per hint and says the text has no entry elsewhere", () => {
     const result = explain("ru", "Open Fix");
     expect(result.source).toBeNull();
     expect(formatExplanation(result, { active: true, userDictionaryIgnored: false })).toBe(
       "text:        Open Fix\nlocale:      ru (active)\n" +
-        "translation: no entry outside the places under sidebar, bb shows the text unchanged\n" +
+        "translation: no entry outside the places under name hint, bb shows the text unchanged\n" +
         "source:      none\n" +
-        "sidebar:     Открыть тред «Fix», in the link over a thread's row in the sidebar when the row shows \"Fix\", " +
-        'template "Open {name}" (dict/ru/patterns.json)\n',
+        "name hint:   Открыть тред «Fix», in the link over a thread's row in the sidebar when it shows \"Fix\", " +
+        'template "Open {name}" (dict/ru/patterns.json)\n' +
+        "             Открыть машину «Fix», in a machine's row in Settings → Machines, and its settings page " +
+        'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n',
     );
   });
 });

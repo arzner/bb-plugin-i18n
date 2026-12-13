@@ -117,8 +117,14 @@
   { "en": "Weekly · {name}", "pt-BR": "Semanal · {name}" },
   { "en": "Five-hour limit · {name}", "pt-BR": "Limite de cinco horas · {name}" },
   { "en": "Daily limit · {name}", "pt-BR": "Limite diário · {name}" },
-  { "en": "Open {name}", "pt-BR": "Abrir a conversa “{name}”", "sidebarRow": "thread" },
-  { "en": "Open {name} (unsubmitted draft)", "pt-BR": "Abrir a conversa “{name}” (rascunho não enviado)", "sidebarRow": "thread" },
-  { "en": "New thread in {name}", "pt-BR": "Nova conversa na seção “{name}”", "sidebarRow": "group" },
-  { "en": "{name} actions", "pt-BR": "Ações da seção “{name}”", "sidebarRow": "group" }
+  { "en": "Open {name}", "pt-BR": "Abrir a conversa “{name}”", "place": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "pt-BR": "Abrir a conversa “{name}” (rascunho não enviado)", "place": "thread" },
+  { "en": "New thread in {name}", "pt-BR": "Nova conversa na seção “{name}”", "place": "group" },
+  { "en": "{name} actions", "pt-BR": "Ações da seção “{name}”", "place": "group" },
+  { "en": "Open {name}", "pt-BR": "Abrir a máquina “{name}”", "place": "machine" },
+  { "en": "{name} actions", "pt-BR": "Ações da máquina “{name}”", "place": "machine" },
+  { "en": "Open {name} settings", "pt-BR": "Abrir os ajustes do projeto “{name}”", "place": "project" },
+  { "en": "{name} actions", "pt-BR": "Ações do projeto “{name}”", "place": "project" },
+  { "en": "{name} actions", "pt-BR": "Ações da pasta “{name}”", "place": "folder" },
+  { "en": "{name} actions", "pt-BR": "Ações do plugin “{name}”", "place": "plugin" }
 ]

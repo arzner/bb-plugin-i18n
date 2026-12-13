@@ -404,13 +404,20 @@ format is described in the README ("Templates with numbers and names").
    around it with spaces against Latin text ("在 {name} 上").
 5. **A name in a sidebar hint** goes in 「」: 收合「{name}」區段, 收合「{name}」的對話. bb's
    own groups are named as the sidebar shows them: 收合「對話」區段.
-6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 5: the link over a thread's row 開啟對話「{name}」, with
-   a draft 開啟對話「{name}」（有未送出的草稿）; the new-thread button and the menu of a
-   project's or a machine's group 在「{name}」區段中建立新對話, 「{name}」區段操作, worded like
-   the same header's 收合「{name}」區段 and like bb's own Personal project. The name
-   is never changed, so the phrase is built around it.
+6. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 5: the link over a thread's row
+   開啟對話「{name}」, with a draft 開啟對話「{name}」（有未送出的草稿）; the new-thread button and
+   the menu of a project's or a machine's group 在「{name}」區段中建立新對話,
+   「{name}」區段操作, worded like the same header's 收合「{name}」區段 and like bb's own
+   Personal project. The name is never changed, so the phrase is built around
+   it. Outside the sidebar: 開啟機器「{name}」, 機器「{name}」的操作 (a machine's row in
+   Settings → Machines and its page); 開啟專案「{name}」的設定, 專案「{name}」的操作 (a
+   project's row and page); 資料夾「{name}」的操作 (a folder's row, `{name}` is its
+   path); 外掛「{name}」的操作 (a plugin's page). The tooltip of a group's new-thread
+   button reads as the button, a project group's touch sheet on a phone as the
+   group's menu. Names stay as written; a built-in plugin's name is the
+   glossary's, as its page shows it.
 
 ## Context-dependent entries (context.json)
 
@@ -448,6 +455,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    正在尋找符合「{name}」的檔案 (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): 已選取 {n} 個對話,
    all in the first piece; the second stays empty.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): 已傳送到 + the recipient's thread link, the counterpart of 訊息來自 ("Message
+   from"), verb before the object as Chinese has it; the title is a fixed slot
+   and stays as written.
 
 ## Decisions
 

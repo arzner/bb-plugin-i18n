@@ -295,13 +295,20 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in Chinese quotes: 收起“{name}”分区,
    收起“{name}”的对话. bb's own groups are named as the sidebar shows them:
    收起“对话”分区.
-6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 5: the link over a thread's row 打开对话“{name}”, with
-   a draft 打开对话“{name}”（有未提交的草稿）; the new-thread button and the menu of a
-   project's or a machine's group 在“{name}”分区中新建对话, “{name}”分区操作, worded like
-   the same header's 收起“{name}”分区 and like bb's own Personal project. The name
-   is never changed, so the phrase is built around it.
+6. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 5: the link over a thread's row
+   打开对话“{name}”, with a draft 打开对话“{name}”（有未提交的草稿）; the new-thread button and
+   the menu of a project's or a machine's group 在“{name}”分区中新建对话, “{name}”分区操作,
+   worded like the same header's 收起“{name}”分区 and like bb's own Personal
+   project. The name is never changed, so the phrase is built around it.
+   Outside the sidebar: 打开机器“{name}”, 机器“{name}”的操作 (a machine's row in
+   Settings → Machines and its page); 打开项目“{name}”的设置, 项目“{name}”的操作 (a
+   project's row and page); 文件夹“{name}”的操作 (a folder's row, `{name}` is its
+   path); 插件“{name}”的操作 (a plugin's page). The tooltip of a group's new-thread
+   button reads as the button, a project group's touch sheet on a phone as the
+   group's menu. Names stay as written; a built-in plugin's name is the
+   glossary's, as its page shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -333,6 +340,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    正在查找匹配“{name}”的文件 (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): 已选择 {n} 个对话,
    all in the first piece; the second stays empty.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): 已发送到 + the recipient's thread link, the counterpart of 消息来自 ("Message
+   from"), verb before the object as Chinese has it; the title is a fixed slot
+   and stays as written.
 
 ## Decisions
 

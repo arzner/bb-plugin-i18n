@@ -6,9 +6,9 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
-import type { SidebarHintEntry } from "../sidebar-hints.js";
 import type { TitleEntry } from "../titles.js";
 
 const dictionary: Readonly<Record<string, string>> = {
@@ -6095,11 +6095,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Daily limit · {name}", text: "Tageslimit · {name}" },
 ];
 
-export const sidebarHints: readonly SidebarHintEntry[] = [
-  { en: "Open {name}", text: "Thread „{name}“ öffnen", sidebarRow: "thread" },
-  { en: "Open {name} (unsubmitted draft)", text: "Thread „{name}“ öffnen (nicht gesendeter Entwurf)", sidebarRow: "thread" },
-  { en: "New thread in {name}", text: "Neuer Thread im Abschnitt „{name}“", sidebarRow: "group" },
-  { en: "{name} actions", text: "Aktionen für Abschnitt „{name}“", sidebarRow: "group" },
+export const nameHints: readonly NameHintEntry[] = [
+  { en: "Open {name}", text: "Thread „{name}“ öffnen", place: "thread" },
+  { en: "Open {name} (unsubmitted draft)", text: "Thread „{name}“ öffnen (nicht gesendeter Entwurf)", place: "thread" },
+  { en: "New thread in {name}", text: "Neuer Thread im Abschnitt „{name}“", place: "group" },
+  { en: "{name} actions", text: "Aktionen für Abschnitt „{name}“", place: "group" },
+  { en: "Open {name}", text: "Rechner „{name}“ öffnen", place: "machine" },
+  { en: "{name} actions", text: "Aktionen für Rechner „{name}“", place: "machine" },
+  { en: "Open {name} settings", text: "Einstellungen des Projekts „{name}“ öffnen", place: "project" },
+  { en: "{name} actions", text: "Aktionen für Projekt „{name}“", place: "project" },
+  { en: "{name} actions", text: "Aktionen für Ordner „{name}“", place: "folder" },
+  { en: "{name} actions", text: "Aktionen für Plugin „{name}“", place: "plugin" },
 ];
 
 export const context: readonly ContextEntry[] = [];
@@ -6186,4 +6192,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__to fix", text: "__BB_NODE_A__{n} __BB_NODE_B__zu beheben", note: "Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and \" to fix\" as two text nodes" },
   { en: "__BB_NODE_A__This permanently deletes the database, settings and plugin data__BB_FIXED_B____BB_NODE_C__kept when the server moved to__BB_FIXED_D____BB_NODE_E__. The server on__BB_FIXED_F____BB_NODE_G__is not affected.", text: "__BB_NODE_A__Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten auf __BB_FIXED_B__ __BB_NODE_C__endgültig gelöscht – der Stand vom Serverumzug auf __BB_FIXED_D__ __BB_NODE_E__. Der Server auf __BB_FIXED_F__ __BB_NODE_G__ist nicht betroffen.", note: "Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__von __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
+  { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__Gesendet an __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
 ];

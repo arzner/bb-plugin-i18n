@@ -3,6 +3,52 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.20 (bb 0.52.0)
+
+- Hints that hold a name are translated around that name in more places
+  of bb 0.52, in all nine languages (#187), the name kept as the place shows
+  it: a machine's row in Settings → Machines ("Open <name>", "<name>
+  actions") and the menu of its settings page; a project's row in Settings
+  → Projects ("Open <name> settings", "<name> actions") and the menu of its
+  settings page; a folder's row on a project's page ("<path> actions"); the
+  menu of a plugin's page ("<plugin> actions", a built-in plugin's name as
+  the glossary words it and the page shows it, a third-party plugin's as
+  written, its tag too: "Account Pooler [Experimental]"). The tooltip of a
+  group's new-thread button in the sidebar reads as the button: Radix
+  names it in the button's `aria-describedby` while it is open. The sheet a
+  project's group opens on a phone (long press) reads as the group's menu:
+  its title and its menu ("<project> actions"), the project found by the
+  sheet's "Project settings" item. Each entry holds only in its place: the
+  same words anywhere else stay English. A hint is read again when the name
+  of its place comes, changes or goes after it (a crumb, a row's name, a
+  heading, the sidebar's group or the project link of an open touch sheet),
+  a tooltip when its button names it, no longer does or moves, and a path,
+  a heading or a project's name may be as long as bb shows it. The sheet's
+  title, which bb renders as the name and its words in texts of their own,
+  is translated whole. A plugin's tag is read as bb reads it
+  ("Notes[experimental]", "Notes [ experimental ]"). Left English on purpose, each
+  named in the README and in #195: a machine group's touch sheet, a machine's checkout
+  row on a project's page, a plugin page's
+  switch and settings button, and the places a throwaway bb cannot show
+  (Account Pooler's accounts, MCP connections, skills, automations).
+- A project's name in its row of Settings → Projects stays as written (not
+  Personal's, which is bb's).
+- "Sent to" + the recipient's thread in a thread's timeline (a message the
+  agent sent to another thread) is one sentence in all nine languages
+  (#189), the recipient's title kept as written: «Отправлено в тред
+  Coordinator», 「送信先：Coordinator」. bb renders the recipient's link
+  after the element of "Sent to", so a row entry may now take that one
+  element as its last slot (`"trailingSibling": true` in `rows.json`): only
+  the element right after, with only whitespace between, holding only that
+  one piece, and only a mention (bb's link to a thread, a file or a
+  person).
+  Every other row still never takes a value from outside its element.
+  "Sent to" is no longer in `dict/exclude.json`.
+- The entries of these hints are now called name hints: `place` in
+  `patterns.json` (`sidebarRow` before), `name hint:` lines in `bb i18n
+  translate` (`nameHints` in JSON), and the review sheets list them with
+  their place.
+
 ## 0.12.19 (bb 0.52.0)
 
 - The window title of a catalog shelf (`/plugins?shelf=…`) is translated

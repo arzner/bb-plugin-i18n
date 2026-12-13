@@ -51,8 +51,8 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 118 |
-| sidebar hints with the row's name | 4 |
-| sentences translated as one unit | 42 |
+| hints with the name their place shows | 10 |
+| sentences translated as one unit | 43 |
 | window titles | 36 |
 
 ## Strings
@@ -200,20 +200,28 @@ examples of the numbers it is used for.
 | Five-hour limit · `{name}` | Fünf-Stunden-Limit · `{name}` |
 | Daily limit · `{name}` | Tageslimit · `{name}` |
 
-## Sidebar hints with the row's name
+## Hints with the name their place shows
 
-Hints for screen readers of a row in bb's sidebar that hold the name the row
-shows (`dict/de/patterns.json`, the entries with `sidebarRow`): the
-thread's title, the project's or the machine's name. `{name}` is that name,
-exactly as the row shows it; an entry holds only in its row, never for
-another label of the same shape.
+Hints for screen readers (and a tooltip, a touch sheet's title) of one
+place in bb that hold the name the place shows
+(`dict/de/patterns.json`, the entries with `place`): a thread's
+title in its sidebar row, a project's or a machine's name in its group, its
+settings row or page, a folder's path, a plugin's name on its page.
+`{name}` is that name, exactly as the place shows it; an entry holds only
+in its place, never for another label of the same shape.
 
-| English | Row | Translation |
+| English | Place | Translation |
 |---|---|---|
 | Open `{name}` | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen (nicht gesendeter Entwurf) |
-| New thread in `{name}` | the header of a project's or a machine's group in the sidebar | Neuer Thread im Abschnitt „`{name}`“ |
-| `{name}` actions | the header of a project's or a machine's group in the sidebar | Aktionen für Abschnitt „`{name}`“ |
+| New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Neuer Thread im Abschnitt „`{name}`“ |
+| `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Aktionen für Abschnitt „`{name}`“ |
+| Open `{name}` | a machine's row in Settings → Machines, and its settings page | Rechner „`{name}`“ öffnen |
+| `{name}` actions | a machine's row in Settings → Machines, and its settings page | Aktionen für Rechner „`{name}`“ |
+| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | Einstellungen des Projekts „`{name}`“ öffnen |
+| `{name}` actions | a project's row in Settings → Projects, and its settings page | Aktionen für Projekt „`{name}`“ |
+| `{name}` actions | a folder's row on a project's settings page | Aktionen für Ordner „`{name}`“ |
+| `{name}` actions | the header of a plugin's page | Aktionen für Plugin „`{name}`“ |
 
 ## Sentences translated as one unit
 
@@ -268,6 +276,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ to fix | `{n}` │ zu beheben | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Dadurch werden die Datenbank, die Einstellungen und die Plugin-Daten auf │ \[…\] │ endgültig gelöscht – der Stand vom Serverumzug auf │ \[…\] │ . Der Server auf │ \[…\] │ ist nicht betroffen. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ von │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
+| Sent to │ \[…\] | Gesendet an │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
 
 ## Window titles
 

@@ -236,15 +236,23 @@ format is described in the README ("Templates with numbers and names").
 5. **A name in a sidebar hint** goes in German quotes: „Abschnitt „{name}“
    einklappen“, „Threads von „{name}“ einklappen“. bb's own groups are named
    as the sidebar shows them: „Abschnitt „Angeheftet“ einklappen“.
-6. **Hints with the row's name** (entries with `"sidebarRow"` in patterns.json,
-   #145, #146) hold only in their row of the sidebar, around the name that row
-   shows, quoted as in rule 5: the link over a thread's row „Thread „{name}“
-   öffnen“, with a draft „Thread „{name}“ öffnen (nicht gesendeter Entwurf)“;
-   the new-thread button and the menu of a project's or a machine's group
-   „Neuer Thread im Abschnitt „{name}““, „Aktionen für Abschnitt „{name}““,
-   worded like the same header's „Abschnitt „{name}“ einklappen“ and like bb's
-   own Personal project. The name is never changed, so the phrase is built
-   around it.
+6. **Hints with the name of their place** (entries with `"place"` in
+   patterns.json, #145, #146, #187) hold only in their place, around the name
+   that place shows, quoted as in rule 5: the link over a thread's row „Thread
+   „{name}“ öffnen“, with a draft „Thread „{name}“ öffnen (nicht gesendeter
+   Entwurf)“; the new-thread button and the menu of a project's or a machine's
+   group „Neuer Thread im Abschnitt „{name}““, „Aktionen für Abschnitt
+   „{name}““, worded like the same header's „Abschnitt „{name}“ einklappen“ and
+   like bb's own Personal project. The name is never changed, so the phrase is
+   built around it. Outside the sidebar: „Rechner „{name}“ öffnen“, „Aktionen
+   für Rechner „{name}““ (a machine's row in Settings → Machines and its page);
+   „Einstellungen des Projekts „{name}“ öffnen“, „Aktionen für Projekt
+   „{name}““ (a project's row and page); „Aktionen für Ordner „{name}““ (a
+   folder's row, `{name}` is its path); „Aktionen für Plugin „{name}““ (a
+   plugin's page). The tooltip of a group's new-thread button reads as the
+   button, a project group's touch sheet on a phone as the group's menu. Names
+   stay as written; a built-in plugin's name is the glossary's, as its page
+   shows it.
 
 ## Sentences split into pieces (rows.json)
 
@@ -279,6 +287,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).
 8. **Bulk thread menu header** ("2 threads" + "selected"): „{n} Threads
    ausgewählt“; the participle needs no agreement.
+9. **A message an agent sent to another thread** ("Sent to" + the thread,
+   #189): „Gesendet an “ + the recipient's thread link, the counterpart of
+   „Nachricht von“ ("Message from"); the title is a fixed slot and stays as
+   written.
 
 ## Decisions
 

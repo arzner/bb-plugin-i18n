@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, sidebarHintsFor } from "./engine.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, nameHintsFor } from "./engine.js";
 import { compileRows } from "./rows.js";
 import { translateValue, UNCOLLECTED_SELECTOR, USER_CONTENT_SELECTOR } from "./translate.js";
 import { keptAsWritten, Translator } from "./translator.js";
@@ -124,7 +124,7 @@ describe("the user content selector", () => {
     ["a branch under the composer", branchChips("Main", "detached HEAD").replace('id="branch"', 'id="x"'), true],
     ['"detached HEAD" under the composer', branchChips("Main", "detached HEAD").replace('id="checkout"', 'id="x"'), false],
     // Its hint holds the title, and only the thread's sidebar hints
-    // translate it, around that title (sidebar-hints.ts).
+    // translate it, around that title (name-hints.ts).
     ["the link over a thread's row", sidebarRow("Today").replace('id="row-link"', 'id="x"'), false],
     ["the title in the archive notification", archiveToast("Today", "Undo").replace('id="toast-title"', 'id="x"'), true],
     ["the archive notification's heading", archiveToast("Today", "Undo").replace('id="toast-heading"', 'id="x"'), false],
@@ -231,10 +231,10 @@ describe.each(REGISTRY)("names a person gave in %s", (locale) => {
   });
 
   it("keeps the title in the row link's \"Open …\", even with an entry for the whole label", () => {
-    const hints = sidebarHintsFor(locale);
+    const hints = nameHintsFor(locale);
     start(sidebarRow(l), {
       dictionary: withOverrides(dictionaryFor(locale), { [`Open ${label}`]: "Mine" }),
-      sidebarHints: hints,
+      nameHints: hints,
     });
     expect(byId("row-link").getAttribute("aria-label")).toBe(hints!.translate("thread", `Open ${label}`, label));
     expect(byId("row-link").getAttribute("aria-label")).toContain(label);

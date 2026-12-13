@@ -119,8 +119,14 @@
   { "en": "Weekly · {name}", "ja": "週間 · {name}" },
   { "en": "Five-hour limit · {name}", "ja": "5時間上限 · {name}" },
   { "en": "Daily limit · {name}", "ja": "1日上限 · {name}" },
-  { "en": "Open {name}", "ja": "スレッド「{name}」を開く", "sidebarRow": "thread" },
-  { "en": "Open {name} (unsubmitted draft)", "ja": "スレッド「{name}」を開く（未送信の下書きあり）", "sidebarRow": "thread" },
-  { "en": "New thread in {name}", "ja": "「{name}」セクションに新しいスレッド", "sidebarRow": "group" },
-  { "en": "{name} actions", "ja": "「{name}」セクションの操作", "sidebarRow": "group" }
+  { "en": "Open {name}", "ja": "スレッド「{name}」を開く", "place": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "ja": "スレッド「{name}」を開く（未送信の下書きあり）", "place": "thread" },
+  { "en": "New thread in {name}", "ja": "「{name}」セクションに新しいスレッド", "place": "group" },
+  { "en": "{name} actions", "ja": "「{name}」セクションの操作", "place": "group" },
+  { "en": "Open {name}", "ja": "マシン「{name}」を開く", "place": "machine" },
+  { "en": "{name} actions", "ja": "マシン「{name}」の操作", "place": "machine" },
+  { "en": "Open {name} settings", "ja": "プロジェクト「{name}」の設定を開く", "place": "project" },
+  { "en": "{name} actions", "ja": "プロジェクト「{name}」の操作", "place": "project" },
+  { "en": "{name} actions", "ja": "フォルダー「{name}」の操作", "place": "folder" },
+  { "en": "{name} actions", "ja": "プラグイン「{name}」の操作", "place": "plugin" }
 ]

@@ -122,8 +122,14 @@
   { "en": "Weekly · {name}", "es": "Semanal · {name}" },
   { "en": "Five-hour limit · {name}", "es": "Límite de cinco horas · {name}" },
   { "en": "Daily limit · {name}", "es": "Límite diario · {name}" },
-  { "en": "Open {name}", "es": "Abrir el hilo «{name}»", "sidebarRow": "thread" },
-  { "en": "Open {name} (unsubmitted draft)", "es": "Abrir el hilo «{name}» (borrador sin enviar)", "sidebarRow": "thread" },
-  { "en": "New thread in {name}", "es": "Nuevo hilo en la sección «{name}»", "sidebarRow": "group" },
-  { "en": "{name} actions", "es": "Acciones de la sección «{name}»", "sidebarRow": "group" }
+  { "en": "Open {name}", "es": "Abrir el hilo «{name}»", "place": "thread" },
+  { "en": "Open {name} (unsubmitted draft)", "es": "Abrir el hilo «{name}» (borrador sin enviar)", "place": "thread" },
+  { "en": "New thread in {name}", "es": "Nuevo hilo en la sección «{name}»", "place": "group" },
+  { "en": "{name} actions", "es": "Acciones de la sección «{name}»", "place": "group" },
+  { "en": "Open {name}", "es": "Abrir la máquina «{name}»", "place": "machine" },
+  { "en": "{name} actions", "es": "Acciones de la máquina «{name}»", "place": "machine" },
+  { "en": "Open {name} settings", "es": "Abrir los ajustes del proyecto «{name}»", "place": "project" },
+  { "en": "{name} actions", "es": "Acciones del proyecto «{name}»", "place": "project" },
+  { "en": "{name} actions", "es": "Acciones de la carpeta «{name}»", "place": "folder" },
+  { "en": "{name} actions", "es": "Acciones del plugin «{name}»", "place": "plugin" }
 ]

@@ -43,7 +43,13 @@
  *
  * A row is matched around a piece that reads one of the entry's translated
  * slots: the entry's slots must lie on consecutive pieces of one small
- * element. Pieces before or after the row keep their own translation. Pure:
+ * element. Pieces before or after the row keep their own translation. An
+ * entry with `"trailingSibling": true` ends in a fixed slot that bb renders
+ * as the element right after the element of the other pieces ("Sent to" +
+ * the recipient's thread link in a thread's timeline): the translator lets
+ * that one piece complete the row when that element is a mention (bb's
+ * link to a thread, a file or a person) holding only that piece, and
+ * nothing else from outside (translator.ts). Pure:
  * the DOM side (reading pieces, writing slots) is in translator.ts. No
  * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
  * loads it straight into Node.
@@ -57,6 +63,13 @@ export interface RowEntry {
   readonly text: string;
   /** Where in bb the entry is meant for; documentation only. */
   readonly note?: string;
+  /**
+   * The row's last slot, a fixed one, is the element right after the
+   * element that holds the rest of the row ("Sent to" + the recipient's
+   * link): the one place a row takes a value from outside that element,
+   * and only a mention's.
+   */
+  readonly trailingSibling?: true;
 }
 
 /** One text node of a row, as the translator reads it. */
@@ -342,6 +355,12 @@ function compileAlternative(
       throw new Error(`${where}: marker ${index + 1} is ${markerOf(slot.kind, slot.letter)}; letters run A, B, C, … in order`);
     }
   });
+  if (entry.trailingSibling !== undefined && entry.trailingSibling !== true) {
+    throw new Error(`${where}: "trailingSibling" is true or left out`);
+  }
+  if (entry.trailingSibling === true && slots[slots.length - 1]!.kind !== "FIXED") {
+    throw new Error(`${where}: a row with "trailingSibling" ends in a fixed slot, the element after the row's own`);
+  }
   const seen = new Set<string>();
   const compiled = slots.map((slot) => compileSlot(slot, where, seen));
   if (!compiled.some((slot) => slot.literal !== null && /[A-Za-z]{2}/.test(slot.literal))) {
@@ -553,7 +572,9 @@ export function compileRows(
  * throws on the first problem, naming the file and the entry. The build and
  * the tests share it.
  *
- * - Fields: `en`, the language code and an optional `note`.
+ * - Fields: `en`, the language code, an optional `note` and an optional
+ *   `trailingSibling` (`true`: the last slot, a fixed one, is the element
+ *   after the row's own; see `RowEntry`).
  * - Slot texts of `en` are normalized like keys (`normalize`, by default
  *   trimmed with inner whitespace collapsed); the build passes its own,
  *   which also decodes HTML entities. The translation is trimmed and
@@ -577,7 +598,7 @@ export function parseRowEntries(
   { lang, source, normalize = normalizeKey, clean = (value) => value.trim() }: ParseRowsOptions,
 ): RowEntry[] {
   if (!Array.isArray(parsed)) throw new Error(`${source}: expected a JSON array`);
-  const allowed = new Set(["en", lang, "note"]);
+  const allowed = new Set(["en", lang, "note", "trailingSibling"]);
   const seen = new Set<string>();
   return parsed.map((raw: unknown, index) => {
     const where = `${source}[${index}]`;
@@ -586,13 +607,18 @@ export function parseRowEntries(
     }
     const item = raw as Record<string, unknown>;
     for (const field of Object.keys(item)) {
-      if (!allowed.has(field)) throw new Error(`${where}: unknown field "${field}" (fields: en, ${lang}, note)`);
+      if (!allowed.has(field)) {
+        throw new Error(`${where}: unknown field "${field}" (fields: en, ${lang}, note, trailingSibling)`);
+      }
     }
     if (typeof item.en !== "string" || typeof item[lang] !== "string") {
       throw new Error(`${where}: needs string fields "en" and "${lang}"`);
     }
     if (item.note !== undefined && typeof item.note !== "string") {
       throw new Error(`${where}: "note" must be a string`);
+    }
+    if (item.trailingSibling !== undefined && item.trailingSibling !== true) {
+      throw new Error(`${where}: "trailingSibling" is true or left out`);
     }
     const en = item.en
       .split("|")
@@ -607,7 +633,12 @@ export function parseRowEntries(
       throw new Error(`${where}: no translation; a row that stays English needs no entry`);
     }
     const note = typeof item.note === "string" ? item.note.trim() : "";
-    const entry: RowEntry = { en, text, ...(note.length > 0 ? { note } : {}) };
+    const entry: RowEntry = {
+      en,
+      text,
+      ...(note.length > 0 ? { note } : {}),
+      ...(item.trailingSibling === true ? { trailingSibling: true as const } : {}),
+    };
     compileRowEntry(lang, entry, where);
     if (seen.has(en)) throw new Error(`${where}: the same "en" is listed twice`);
     seen.add(en);

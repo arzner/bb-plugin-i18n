@@ -441,3 +441,136 @@ describe("restoring and bb's later changes", () => {
     expect(`${row.textContent}${p.textContent}`).not.toMatch(/__BB_|_BB_/);
   });
 });
+
+/**
+ * A row whose last slot is the element right after the element of its other
+ * pieces (#189): the coordinator's "Sent to" in its own span, then the
+ * recipient's thread link, as bb 0.52 renders it in a thread's timeline.
+ */
+describe("a row with a trailing sibling (#189)", () => {
+  const FB = "__BB_FIXED_B__";
+  const SENT: RowEntry = { en: `${A}Sent to ${FB}`, text: `${A}Отправлено в тред ${FB}`, trailingSibling: true };
+  const SENT_JA: RowEntry = { en: `${A}Sent to ${FB}`, text: `${A}送信先：${FB}`, trailingSibling: true };
+  /** The same shape without the flag: what every other row is. */
+  const UNFLAGGED: RowEntry = { en: `${A}Sent to ${FB}`, text: `${A}Отправлено в тред ${FB}` };
+
+  function startWith(entries: RowEntry[], locale = "ru") {
+    return start({ rows: compileRows(locale, entries, { onInvalid: (error) => { throw error; } }) });
+  }
+
+  const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  /** The recipient's link: a thread mention, its icon, then the title. */
+  const mention = (title: string) =>
+    `<a id="to" data-prompt-mention="true" title="Thread: ${escape(title)}" href="/projects/p1/threads/t1">` +
+    `<svg aria-hidden="true"></svg><span>${escape(title)}</span></a>`;
+  /** bb's markup of the row; `between` replaces the space between the two parts. */
+  function sentTo(title: string, { link = mention(title), between = " " } = {}) {
+    root.innerHTML =
+      `<div><span><span><svg aria-hidden="true"></svg><span id="row" title="Sent to ${escape(title)}">` +
+      `<span id="words">Sent to</span>${between}${link}</span></span></span></div>`;
+    return { row: document.getElementById("row")!, words: document.getElementById("words")! };
+  }
+
+  it("translates \"Sent to\" and keeps the recipient's title as written", () => {
+    const { row, words } = sentTo("Coordinator");
+    startWith([SENT]);
+    expect(words.textContent).toBe("Отправлено в тред");
+    expect(document.getElementById("to")!.textContent).toBe("Coordinator");
+    expect(row.textContent).toBe("Отправлено в тред Coordinator");
+    expect(row.getAttribute("title")).toBe("Sent to Coordinator");
+  });
+
+  it("glues the slot to the title where the translation has no space before it", () => {
+    const { row } = sentTo("Coordinator");
+    startWith([SENT_JA], "ja");
+    expect(row.textContent).toBe("送信先：Coordinator");
+  });
+
+  it.each([
+    // A title that is a dictionary key, and one that is bb's whole row.
+    "Running",
+    "Sent to",
+    "Sent to Bob",
+    "Waiting for approval",
+    "  spaced  title ",
+  ])("keeps the recipient %j byte for byte", (title) => {
+    const { words } = sentTo(title);
+    startWith([SENT, ...ENTRIES]);
+    expect(words.textContent).toBe("Отправлено в тред");
+    expect(document.querySelector("#to > span")!.textContent).toBe(title);
+  });
+
+
+  it("puts the English back on stop and follows a renamed recipient", async () => {
+    const { row } = sentTo("Coordinator");
+    const instance = startWith([SENT]);
+    document.querySelector("#to > span")!.textContent = "Lead";
+    await settle(instance);
+    expect(row.textContent).toBe("Отправлено в тред Lead");
+    instance.stop();
+    translator = null;
+    expect(row.textContent).toBe("Sent to Lead");
+  });
+
+  describe("refuses everything else from outside the row's element", () => {
+    it("the same shape without the flag", () => {
+      const { row } = sentTo("Coordinator");
+      startWith([UNFLAGGED]);
+      expect(row.textContent).toBe("Sent to Coordinator");
+    });
+
+    it("an element that is not the next one", () => {
+      const { row } = sentTo("Coordinator", { between: ` <span id="gap"><svg aria-hidden="true"></svg></span> ` });
+      startWith([SENT]);
+      expect(row.textContent).toBe("Sent to  Coordinator");
+    });
+
+    it("text between the two elements", () => {
+      const { row } = sentTo("Coordinator", { between: " → " });
+      startWith([SENT]);
+      expect(row.textContent).toBe("Sent to → Coordinator");
+    });
+
+    it("a next element with more than the one piece", () => {
+      const { row } = sentTo("Coordinator", {
+        link: `<a id="to" data-prompt-mention="true" href="/t/1"><span>Coord</span><span>inator</span></a>`,
+      });
+      startWith([SENT]);
+      expect(row.textContent).toBe("Sent to Coordinator");
+    });
+
+    it("a next element that is no name kept as written: a link, a label with its own entry", () => {
+      const { row } = sentTo("Running", { link: `<a id="to" href="/t/1"><span>Running</span></a>` });
+      startWith([SENT]);
+      expect(row.textContent).toBe("Sent to Выполняется");
+    });
+
+    it("a next element that is not beside the row's own, but further up", () => {
+      root.innerHTML = `<div><span><span><span id="words">Sent to</span></span></span> ${mention("Coordinator")}</div>`;
+      startWith([SENT]);
+      expect(document.getElementById("words")!.textContent).toBe("Sent to");
+    });
+
+    it("a row without the flag in the same shape: a paragraph and the element after it", () => {
+      root.innerHTML =
+        `<div><span id="left"><span>Waiting for approval</span> <span>to run</span></span> <code id="cmd">ls -la</code></div>`;
+      startWith([SENT, ...ENTRIES]);
+      expect(document.getElementById("left")!.textContent).toBe("Ожидание одобрения (отдельно) to run");
+      expect(document.getElementById("cmd")!.textContent).toBe("ls -la");
+    });
+
+    it("the button next to a paragraph with the row's words, the flag loaded too (#118 review)", () => {
+      const box = document.createElement("div");
+      const p = document.createElement("p");
+      p.append("Sent to");
+      const button = document.createElement("button");
+      button.textContent = "Read";
+      box.append(p, " ", button);
+      root.append(box);
+      startWith([SENT, ...ENTRIES]);
+      // The row's own shape, but the button is a label of its own, no name.
+      expect(p.textContent).toBe("Sent to");
+      expect(button.textContent).toBe("Читать");
+    });
+  });
+});
