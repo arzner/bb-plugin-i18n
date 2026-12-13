@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5974 |
+| translated | 5975 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 125 |
-| hints with the name their place shows | 15 |
+| templates | 126 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 44 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command expired |
 | [2](strings-02.md) | Command expires in | Failed to update project. |
 | [3](strings-03.md) | Failed to update pull request | Move pane |
-| [4](strings-04.md) | Move right | Quota switch threshold |
-| [5](strings-05.md) | Quota used | Split diff view |
-| [6](strings-06.md) | Split sizes must match its child count | Worked |
-| [7](strings-07.md) | Worked for | 🧠 Extended |
+| [4](strings-04.md) | Move right | Quit the browser first so its cookie dat… |
+| [5](strings-05.md) | Quota switch threshold | Split |
+| [6](strings-06.md) | Split diff view | Work › Q3 |
+| [7](strings-07.md) | Worked | 🧠 Extended |
 
 ## Templates
 
@@ -213,6 +213,7 @@ examples of the numbers it is used for.
 | `{n}` ready | `{n}` bereit |
 | `{n}` setting up | **1:** `{n}` wird eingerichtet<br>**0, 2, 3:** `{n}` werden eingerichtet |
 | Project (`{n}`) | Projekt (`{n}`) |
+| Not found on `{name}`. Pick another machine above. | Auf Rechner „`{name}`“ nicht gefunden. Wähle oben einen anderen Rechner. |
 
 ## Hints with the name their place shows
 
@@ -232,15 +233,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Aktionen für Abschnitt „`{name}`“ |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Rechner „`{name}`“ öffnen |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Aktionen für Rechner „`{name}`“ |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | Einstellungen des Projekts „`{name}`“ öffnen |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | Aktionen für Projekt „`{name}`“ |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Einstellungen des Projekts „`{name}`“ öffnen |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Aktionen für Projekt „`{name}`“ |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Projekt „`{name}`“ verschieben |
 | `{name}` actions | a folder's row on a project's settings page | Aktionen für Ordner „`{name}`“ |
-| `{name}` actions | the header of a plugin's page | Aktionen für Plugin „`{name}`“ |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Aktionen für den Checkout auf Rechner „`{name}`“ |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Aktionen für Plugin „`{name}`“ |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Plugin „`{name}`“ aktivieren |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Plugin „`{name}`“ deaktivieren |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Einstellungen des Plugins „`{name}`“ |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Details zum Plugin „`{name}`“ öffnen |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Rechner: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“: Worktree des Ordners „`{name2}`“ |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“: Worktree des Ordners „`{name3}`“ |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | Konto „`{name}`“ verschieben |
+| Open `{name}` | an account's row in the Account Pooler (its label) | Konto „`{name}`“ öffnen |
+| `{name}` actions | an account's row in the Account Pooler (its label) | Aktionen für Konto „`{name}`“ |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | Details zum Konto „`{name}`“ öffnen |
+| Open `{name}` | an MCP connection's row | MCP-Verbindung „`{name}`“ öffnen |
+| `{name}` actions | the header of a skill's page | Aktionen für Skill „`{name}`“ |
+| Enable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren |
+| Disable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ deaktivieren |
+| `{name}` actions | an automation's row and the header of its page | Aktionen für Automatisierung „`{name}`“ |
 
 ## The sidebar's usage panel
 

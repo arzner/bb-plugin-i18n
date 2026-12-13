@@ -4,7 +4,8 @@
  * row in the sidebar reads "Open <title>"; the header of a project's or a
  * machine's group has "New thread in <name>" and "<name> actions"; a
  * machine's row in Settings → Machines has "Open <name>" and "<name>
- * actions"; a plugin's page has "<plugin> actions". They are templates of
+ * actions"; a plugin's page has "<plugin> actions" and "Disable <plugin>".
+ * They are templates of
  * `dict/<lang>/patterns.json` with a `place` field:
  *
  *   { "en": "Open {name}", "ru": "Открыть тред «{name}»", "place": "thread" }
@@ -27,18 +28,21 @@
  *   thread's title as the row shows it.
  * - `group`: the header of a sidebar group a person named, a project's or a
  *   machine's, the tooltip of its new-thread button, and the sheet of a
- *   project group's actions on a touch screen; `{name}` is the group's
- *   name. A section's hints say "section" and have ordinary templates; bb's
- *   own groups have exact keys.
+ *   project's or a machine's group's actions on a touch screen; `{name}` is
+ *   the group's name. A section's hints say "section" and have ordinary
+ *   templates; bb's own groups have exact keys.
  * - `machine`: a machine's row in Settings → Machines and the header of the
  *   machine's settings page.
- * - `project`: a project's row in Settings → Projects and the header of the
- *   project's settings page.
+ * - `project`: a project's row in Settings → Projects, the handle that
+ *   reorders it, and the header of the project's settings page.
  * - `folder`: a folder's row on a project's settings page; `{name}` is the
  *   folder's path.
- * - `plugin`: the header of a plugin's page; `{name}` is the plugin's name
- *   as the page shows it: a built-in plugin's in the language's words, a
- *   third-party plugin's as its author wrote it (plugin-names.ts).
+ * - `checkout`: the menu of a machine's checkout on a project's settings
+ *   page ("<machine> checkout actions"); `{name}` is the machine's name.
+ * - `plugin`: the header of a plugin's page, its card in the plugin catalog
+ *   and its row among the plugins its author made; `{name}` is the plugin's
+ *   name as the page shows it: a built-in plugin's in the language's words,
+ *   a third-party plugin's as its author wrote it (plugin-names.ts).
  * - `terminal`: the machine a terminal starts on (bb's TerminalHostSelector:
  *   a new tab's "Start terminal", a file preview's header), the `title` of
  *   its value or of its menu's button; `{name}` is the machine's name.
@@ -49,6 +53,16 @@
  *   ("<project> warm worktrees on <machine>"), and the folder last
  *   ("<project> warm worktrees: worktree of <folder>", `{name2}`; with a
  *   machine, `{name3}`).
+ * - `account`: an account's row in the Account Pooler; `{name}` is the
+ *   account's label.
+ * - `connection`: an MCP connection's row (MCP gateway).
+ * - `skill`: the menu in the header of a skill's page.
+ * - `automation`: an automation's row (its switch and its menu) and the
+ *   menu in the header of its page.
+ *
+ * In the places of a checkout, an account, a connection, a skill, an
+ * automation, a terminal and the warm worktrees, every hint the translator
+ * reads holds the name: one that no entry of the place gives stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
  * `{name3}` in turn, each once, no other placeholder, one English spelling
@@ -64,9 +78,14 @@ export const NAME_PLACES = [
   "machine",
   "project",
   "folder",
+  "checkout",
   "plugin",
   "terminal",
   "warm-worktrees",
+  "account",
+  "connection",
+  "skill",
+  "automation",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -78,9 +97,14 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   machine: 1,
   project: 1,
   folder: 1,
+  checkout: 1,
   plugin: 1,
   terminal: 1,
   "warm-worktrees": 3,
+  account: 1,
+  connection: 1,
+  skill: 1,
+  automation: 1,
 };
 
 /**
@@ -152,11 +176,13 @@ export function describePlace(place: NamePlace): string {
     case "machine":
       return "a machine's row in Settings → Machines, and its settings page";
     case "project":
-      return "a project's row in Settings → Projects, and its settings page";
+      return "a project's row in Settings → Projects with the handle that reorders it, and its settings page";
     case "folder":
       return "a folder's row on a project's settings page";
+    case "checkout":
+      return "the menu of a machine's checkout on a project's settings page (the machine's name)";
     case "plugin":
-      return "the header of a plugin's page";
+      return "the header of a plugin's page, its card in the catalog and its row among an author's plugins";
     case "terminal":
       return "the machine a terminal starts on: a new tab's \"Start terminal\" and a file preview's header";
     case "warm-worktrees":
@@ -164,6 +190,14 @@ export function describePlace(place: NamePlace): string {
         "a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes " +
         "(the project's name first, then the machine's, the folder's last)"
       );
+    case "account":
+      return "an account's row in the Account Pooler (its label)";
+    case "connection":
+      return "an MCP connection's row";
+    case "skill":
+      return "the header of a skill's page";
+    case "automation":
+      return "an automation's row and the header of its page";
   }
 }
 

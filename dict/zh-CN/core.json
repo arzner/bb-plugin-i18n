@@ -226,5 +226,9 @@
   {
     "en": "transferred to",
     "zh-CN": "已转移给"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "zh-CN": "在这台机器上未找到。请在上方选择其他机器。"
   }
 ]

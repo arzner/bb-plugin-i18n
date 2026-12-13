@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4375 |
+| translated | 4376 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 127 |
-| hints with the name their place shows | 15 |
+| templates | 128 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 44 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove instance |
-| [4](strings-04.md) | Remove instances | Thread titles |
-| [5](strings-05.md) | Thread titles, commit messages, and voic… | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove from bb |
+| [4](strings-04.md) | Remove instance | Thread timeline turn-state context is mi… |
+| [5](strings-05.md) | Thread titles | → rendering first cut |
 
 ## Templates
 
@@ -211,6 +211,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` ready | `{n}` 個就緒 |
 | `{n}` setting up | `{n}` 個設定中 |
 | Project (`{n}`) | 專案（`{n}`） |
+| Not found on `{name}`. Pick another machine above. | 在機器「`{name}`」上找不到。請在上方選擇其他機器。 |
 
 ## Hints with the name their place shows
 
@@ -230,15 +231,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」區段操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | 開啟機器「`{name}`」 |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | 機器「`{name}`」的操作 |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | 開啟專案「`{name}`」的設定 |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | 專案「`{name}`」的操作 |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 開啟專案「`{name}`」的設定 |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 專案「`{name}`」的操作 |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 調整專案「`{name}`」的順序 |
 | `{name}` actions | a folder's row on a project's settings page | 資料夾「`{name}`」的操作 |
-| `{name}` actions | the header of a plugin's page | 外掛「`{name}`」的操作 |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | 機器「`{name}`」上工作副本的操作 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 外掛「`{name}`」的操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 啟用外掛「`{name}`」 |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 停用外掛「`{name}`」 |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 外掛「`{name}`」的設定 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 開啟外掛「`{name}`」的詳細資訊 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 機器：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹：資料夾「`{name2}`」的工作樹 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹：資料夾「`{name3}`」的工作樹 |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | 調整帳號「`{name}`」的順序 |
+| Open `{name}` | an account's row in the Account Pooler (its label) | 開啟帳號「`{name}`」 |
+| `{name}` actions | an account's row in the Account Pooler (its label) | 帳號「`{name}`」的操作 |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | 開啟帳號「`{name}`」的詳細資訊 |
+| Open `{name}` | an MCP connection's row | 開啟 MCP 連線「`{name}`」 |
+| `{name}` actions | the header of a skill's page | 技能「`{name}`」的操作 |
+| Enable `{name}` | an automation's row and the header of its page | 啟用自動化「`{name}`」 |
+| Disable `{name}` | an automation's row and the header of its page | 停用自動化「`{name}`」 |
+| `{name}` actions | an automation's row and the header of its page | 自動化「`{name}`」的操作 |
 
 ## The sidebar's usage panel
 

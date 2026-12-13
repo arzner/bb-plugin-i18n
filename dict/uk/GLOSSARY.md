@@ -346,6 +346,24 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    «Готові робочі дерева проєкту «{name}» на машині «{name2}»: робоче дерево теки «{name3}»». The `title` of the machine a terminal
    starts on (`terminal`) is «Машина: {name}», like bb's own "Machine: Loading…".
+9. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page «Дії з робочою копією на машині «{name}»» (`{name}` is the
+   machine); the switch and the settings of a plugin's page and its card in the
+   catalog «Увімкнути плагін «{name}»», «Вимкнути плагін «{name}»»,
+   «Налаштування плагіна «{name}»», «Подробиці про плагін «{name}»»; the drag
+   handle of a project in Settings → Projects «Перемістити проєкт «{name}»»; an
+   account's row in the Account Pooler «Відкрити обліковий запис «{name}»»,
+   «Дії з обліковим записом «{name}»», «Перемістити обліковий запис «{name}»»,
+   «Подробиці про обліковий запис «{name}»» (`{name}` is the account's label);
+   an MCP connection's row «Відкрити MCP-підключення «{name}»»; a skill's page
+   «Дії з навичкою «{name}»»; an automation's row and page «Увімкнути
+   автоматизацію «{name}»», «Вимкнути автоматизацію «{name}»», «Дії з
+   автоматизацією «{name}»». A machine group's touch sheet on a phone reads as
+   the group's menu. The file preview's "Not found on <machine>. Pick another
+   machine above." (#197) is a template that keeps the machine's name as
+   written: «Не знайдено на машині «{name}». Вибери іншу машину вище.»; bb's
+   own "this machine" in its place is an exact entry, «Не знайдено на цій
+   машині. Вибери іншу машину вище.».
 
 ## Sentences split into pieces (rows.json)
 

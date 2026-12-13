@@ -1470,5 +1470,9 @@
   {
     "en": "transferred to",
     "ru": "передано"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "ru": "Не найдено на этой машине. Выбери другую машину выше."
   }
 ]

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
 | Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
 | project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
@@ -1006,6 +1007,5 @@
 | Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
 | Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
 | Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
-| Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -403,6 +403,20 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    “{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리: “{name3}” 폴더의 워크트리. The `title` of the machine a terminal
    starts on (`terminal`) is 머신: {name}, like bb's own "Machine: Loading…".
+10. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page “{name}” 머신의 작업 사본 작업 (`{name}` is the machine); the switch
+   and the settings of a plugin's page and its card in the catalog “{name}”
+   플러그인 사용, “{name}” 플러그인 사용 안 함, “{name}” 플러그인 설정, “{name}” 플러그인 세부 정보 열기; the
+   drag handle of a project in Settings → Projects “{name}” 프로젝트 순서 변경; an
+   account's row in the Account Pooler “{name}” 계정 열기, “{name}” 계정 작업, “{name}”
+   계정 순서 변경, “{name}” 계정 세부 정보 열기 (`{name}` is the account's label); an MCP
+   connection's row “{name}” MCP 연결 열기; a skill's page “{name}” 스킬 작업; an
+   automation's row and page “{name}” 자동화 사용, “{name}” 자동화 사용 안 함, “{name}” 자동화
+   작업. A machine group's touch sheet on a phone reads as the group's menu. The
+   file preview's "Not found on <machine>. Pick another machine above." (#197)
+   is a template that keeps the machine's name as written: “{name}” 머신에서 찾을 수
+   없습니다. 위에서 다른 머신을 선택하세요.; bb's own "this machine" in its place is an exact
+   entry, 이 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요..
 
 ## Sentences split into pieces (rows.json)
 

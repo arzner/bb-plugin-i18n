@@ -2586,6 +2586,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "未配信",
   "Not found": "見つかりません",
   "Not found on this machine.": "このマシンには見つかりません。",
+  "Not found on this machine. Pick another machine above.": "このマシンには見つかりません。上で別のマシンを選んでください。",
   "Not installed": "未インストール",
   "Not installed on this machine.": "このマシンにはインストールされていません。",
   "Not linked": "未関連付け",
@@ -4963,6 +4964,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n}件準備完了" },
   { en: "{n} setting up", text: "{n}件セットアップ中" },
   { en: "Project ({n})", text: "プロジェクト（{n}）" },
+  { en: "Not found on {name}. Pick another machine above.", text: "マシン「{name}」には見つかりません。上で別のマシンを選んでください。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4974,13 +4976,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "マシン「{name}」の操作", place: "machine" },
   { en: "Open {name} settings", text: "プロジェクト「{name}」の設定を開く", place: "project" },
   { en: "{name} actions", text: "プロジェクト「{name}」の操作", place: "project" },
+  { en: "Reorder {name}", text: "プロジェクト「{name}」を並べ替え", place: "project" },
   { en: "{name} actions", text: "フォルダー「{name}」の操作", place: "folder" },
+  { en: "{name} checkout actions", text: "マシン「{name}」の作業コピーの操作", place: "checkout" },
   { en: "{name} actions", text: "プラグイン「{name}」の操作", place: "plugin" },
+  { en: "Enable {name}", text: "プラグイン「{name}」を有効にする", place: "plugin" },
+  { en: "Disable {name}", text: "プラグイン「{name}」を無効にする", place: "plugin" },
+  { en: "{name} settings", text: "プラグイン「{name}」の設定", place: "plugin" },
+  { en: "Open {name} details", text: "プラグイン「{name}」の詳細を開く", place: "plugin" },
   { en: "Machine: {name}", text: "マシン：{name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "プロジェクト「{name}」の準備済みワークツリー", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "プロジェクト「{name}」の準備済みワークツリー：フォルダー「{name2}」のワークツリー", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "マシン「{name2}」上のプロジェクト「{name}」の準備済みワークツリー：フォルダー「{name3}」のワークツリー", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "アカウント「{name}」を並べ替え", place: "account" },
+  { en: "Open {name}", text: "アカウント「{name}」を開く", place: "account" },
+  { en: "{name} actions", text: "アカウント「{name}」の操作", place: "account" },
+  { en: "Open {name} details", text: "アカウント「{name}」の詳細を開く", place: "account" },
+  { en: "Open {name}", text: "MCP 接続「{name}」を開く", place: "connection" },
+  { en: "{name} actions", text: "スキル「{name}」の操作", place: "skill" },
+  { en: "Enable {name}", text: "オートメーション「{name}」を有効にする", place: "automation" },
+  { en: "Disable {name}", text: "オートメーション「{name}」を無効にする", place: "automation" },
+  { en: "{name} actions", text: "オートメーション「{name}」の操作", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

@@ -441,6 +441,7 @@
 | Not delivered | 전달되지 않음 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | 찾을 수 없음 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not found on this machine. | 이 머신에서 찾을 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
+| Not found on this machine. Pick another machine above. | 이 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요. |  | `core.json` |
 | Not installed | 설치되지 않음 | SettingsView, update-state (label, missing, text) | `src/bb-0.51-04.json` |
 | Not installed on this machine. | 이 머신에 설치되어 있지 않습니다. | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-04.json` |
 | Not linked | 연결되지 않음 | plugin tasks (noneLabel, text) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

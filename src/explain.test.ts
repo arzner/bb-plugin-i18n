@@ -310,13 +310,13 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
         template: "Open {name}",
         file,
       },
-      {
-        translation: hints.translate("machine", text, "Fix the login bug"),
-        place: "machine",
+      ...(["machine", "account", "connection"] as const).map((place) => ({
+        translation: hints.translate(place, text, "Fix the login bug"),
+        place,
         name: "Fix the login bug",
         template: "Open {name}",
         file,
-      },
+      })),
     ]);
   });
 
@@ -326,18 +326,23 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
       ["thread", "Open {name}", "Fix (unsubmitted draft)"],
       ["thread", "Open {name} (unsubmitted draft)", "Fix"],
       ["machine", "Open {name}", "Fix (unsubmitted draft)"],
+      ["account", "Open {name}", "Fix (unsubmitted draft)"],
+      ["connection", "Open {name}", "Fix (unsubmitted draft)"],
     ]);
     expect(explain(locale, "Open Acme settings").nameHints?.map(({ place, name }) => [place, name])).toEqual([
       ["thread", "Acme settings"],
       ["machine", "Acme settings"],
       ["project", "Acme"],
+      ["plugin", "Open Acme"],
+      ["account", "Acme settings"],
+      ["connection", "Acme settings"],
     ]);
   });
 
   it("names the hint of every place with a menu \"<name> actions\"", () => {
     const text = "Acme Clients actions";
     expect(explain(locale, text).nameHints).toEqual(
-      (["group", "machine", "project", "folder", "plugin"] as const).map((place) => ({
+      (["group", "machine", "project", "folder", "plugin", "account", "skill", "automation"] as const).map((place) => ({
         translation: hints.translate(place, text, "Acme Clients"),
         place,
         name: "Acme Clients",
@@ -405,7 +410,9 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([
       expect.objectContaining({ name: "First\nSecond", translation: hints.translate("thread", text, "First\nSecond") }),
-      expect.objectContaining({ name: "First\nSecond", translation: hints.translate("machine", text, "First\nSecond") }),
+      ...(["machine", "account", "connection"] as const).map((place) =>
+        expect.objectContaining({ name: "First\nSecond", translation: hints.translate(place, text, "First\nSecond") }),
+      ),
     ]);
     expect(hints.translate("thread", text, "First\nSecond")).not.toBeNull();
   });
@@ -422,6 +429,10 @@ describe("formatting name hints", () => {
         "name hint:   Открыть тред «Fix», in the link over a thread's row in the sidebar when it shows \"Fix\", " +
         'template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть машину «Fix», in a machine's row in Settings → Machines, and its settings page " +
+        'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
+        "             Открыть аккаунт «Fix», in an account's row in the Account Pooler (its label) " +
+        'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
+        "             Открыть MCP-подключение «Fix», in an MCP connection's row " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n',
     );
   });

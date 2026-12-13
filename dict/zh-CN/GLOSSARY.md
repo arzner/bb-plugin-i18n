@@ -316,6 +316,19 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    项目“{name}”在机器“{name2}”上的预热工作树：文件夹“{name3}”的工作树. The `title` of the machine a terminal
    starts on (`terminal`) is 机器：{name}, like bb's own "Machine: Loading…".
+8. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page 机器“{name}”上工作副本的操作 (`{name}` is the machine); the switch and
+   the settings of a plugin's page and its card in the catalog 启用插件“{name}”,
+   停用插件“{name}”, 插件“{name}”的设置, 打开插件“{name}”的详情; the drag handle of a project
+   in Settings → Projects 调整项目“{name}”的顺序; an account's row in the Account
+   Pooler 打开账号“{name}”, 账号“{name}”的操作, 调整账号“{name}”的顺序, 打开账号“{name}”的详情
+   (`{name}` is the account's label); an MCP connection's row 打开 MCP
+   连接“{name}”; a skill's page 技能“{name}”的操作; an automation's row and page
+   启用自动化“{name}”, 停用自动化“{name}”, 自动化“{name}”的操作. A machine group's touch sheet
+   on a phone reads as the group's menu. The file preview's "Not found on
+   <machine>. Pick another machine above." (#197) is a template that keeps the
+   machine's name as written: 在机器“{name}”上未找到。请在上方选择其他机器。; bb's own "this
+   machine" in its place is an exact entry, 在这台机器上未找到。请在上方选择其他机器。.
 
 ## Sentences split into pieces (rows.json)
 

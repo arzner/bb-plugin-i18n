@@ -2363,6 +2363,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "전달되지 않음",
   "Not found": "찾을 수 없음",
   "Not found on this machine.": "이 머신에서 찾을 수 없습니다.",
+  "Not found on this machine. Pick another machine above.": "이 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요.",
   "Not installed": "설치되지 않음",
   "Not installed on this machine.": "이 머신에 설치되어 있지 않습니다.",
   "Not linked": "연결되지 않음",
@@ -4520,6 +4521,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n}개 준비됨" },
   { en: "{n} setting up", text: "{n}개 설정 중" },
   { en: "Project ({n})", text: "프로젝트({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "“{name}” 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4531,13 +4533,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "“{name}” 머신 작업", place: "machine" },
   { en: "Open {name} settings", text: "“{name}” 프로젝트 설정 열기", place: "project" },
   { en: "{name} actions", text: "“{name}” 프로젝트 작업", place: "project" },
+  { en: "Reorder {name}", text: "“{name}” 프로젝트 순서 변경", place: "project" },
   { en: "{name} actions", text: "“{name}” 폴더 작업", place: "folder" },
+  { en: "{name} checkout actions", text: "“{name}” 머신의 작업 사본 작업", place: "checkout" },
   { en: "{name} actions", text: "“{name}” 플러그인 작업", place: "plugin" },
+  { en: "Enable {name}", text: "“{name}” 플러그인 사용", place: "plugin" },
+  { en: "Disable {name}", text: "“{name}” 플러그인 사용 안 함", place: "plugin" },
+  { en: "{name} settings", text: "“{name}” 플러그인 설정", place: "plugin" },
+  { en: "Open {name} details", text: "“{name}” 플러그인 세부 정보 열기", place: "plugin" },
   { en: "Machine: {name}", text: "머신: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "“{name}” 프로젝트의 준비된 워크트리", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "“{name}” 프로젝트의 준비된 워크트리: “{name2}” 폴더의 워크트리", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "“{name2}” 머신의 “{name}” 프로젝트 준비된 워크트리: “{name3}” 폴더의 워크트리", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "“{name}” 계정 순서 변경", place: "account" },
+  { en: "Open {name}", text: "“{name}” 계정 열기", place: "account" },
+  { en: "{name} actions", text: "“{name}” 계정 작업", place: "account" },
+  { en: "Open {name} details", text: "“{name}” 계정 세부 정보 열기", place: "account" },
+  { en: "Open {name}", text: "“{name}” MCP 연결 열기", place: "connection" },
+  { en: "{name} actions", text: "“{name}” 스킬 작업", place: "skill" },
+  { en: "Enable {name}", text: "“{name}” 자동화 사용", place: "automation" },
+  { en: "Disable {name}", text: "“{name}” 자동화 사용 안 함", place: "automation" },
+  { en: "{name} actions", text: "“{name}” 자동화 작업", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

@@ -479,6 +479,17 @@ export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="
 export const CHILD_TITLE_SELECTOR = 'p[class~="max-h-[calc(5lh+0.125rem)]"] > a[href*="/threads/"]:first-child';
 
 /**
+ * The name above a folder's path on a project's settings page (a machine's
+ * checkout of the project and its extra folders, bb 0.52
+ * ProjectDetailSettingsView): bb's settings row (`role="listitem"`), its
+ * title the path's last segment ("Settings" of `/home/me/Settings`), its
+ * description the whole path in `span.block.truncate.font-mono`, a shape no
+ * other settings row has. Part of `USER_CONTENT_SELECTOR`.
+ */
+export const FOLDER_ROW_NAME_SELECTOR =
+  '[role="listitem"] > div:first-child:has(> div > div > span.block.truncate.font-mono) > div.break-words > span:first-child';
+
+/**
  * The prompt in that line, after the link to the child thread: the
  * question, the provider's reason, the command or the tool, as the agent or
  * its provider wrote it, or bb's own words for a card without one
@@ -740,6 +751,11 @@ export const USER_CONTENT_SELECTOR = [
   // link to each project's settings, its text the name, with bb's " · "
   // between them. Personal is bb's, as above.
   'span:first-child + div > span.truncate > span > a[href*="/settings/projects/"]:not([href$="/proj_personal"])',
+  // A folder's name on a project's settings page (a machine's checkout and
+  // its extra folders): bb's settings row whose title is the folder's last
+  // path segment and whose description is the whole path in a monospace
+  // span (bb 0.52 ProjectDetailSettingsView, the only row of that shape).
+  FOLDER_ROW_NAME_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread titles | 스레드 제목 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb 계정에 포함된 bb cloud의 스레드 제목, 커밋 메시지, 음성 입력입니다. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread working | 스레드 작업 중 | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드가 작업 중 | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |

@@ -246,5 +246,9 @@
   {
     "en": "transferred to",
     "es": "transferido a"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "es": "No se encontró en esta máquina. Elige otra máquina arriba."
   }
 ]

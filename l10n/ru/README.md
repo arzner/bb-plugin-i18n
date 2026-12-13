@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6108 |
+| translated | 6109 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 126 |
-| hints with the name their place shows | 15 |
+| templates | 127 |
+| hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 3 |
 | sentences translated as one unit | 44 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Codex authorization returned an invalid… |
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
 | [3](strings-03.md) | Failed to move thread. | Memory kind |
-| [4](strings-04.md) | Memory plugin details | Project commands |
-| [5](strings-05.md) | Project default | Show messages from before a context clea… |
-| [6](strings-06.md) | Show more | Use 1–10 uppercase letters and digits, s… |
-| [7](strings-07.md) | Use a private getbb.app address. | 🧠 Extended |
+| [4](strings-04.md) | Memory plugin details | Project checkouts stay on its disk, but… |
+| [5](strings-05.md) | Project commands | Show Mermaid source |
+| [6](strings-06.md) | Show messages from before a context clea… | Usage unavailable. |
+| [7](strings-07.md) | Use 1–10 uppercase letters and digits, s… | 🧠 Extended |
 
 ## Templates
 
@@ -214,6 +214,7 @@ examples of the numbers it is used for.
 | `{n}` ready | готово: `{n}` |
 | `{n}` setting up | настраивается: `{n}` |
 | Project (`{n}`) | Проект (`{n}`) |
+| Not found on `{name}`. Pick another machine above. | Не найдено на машине «`{name}`». Выбери другую машину выше. |
 
 ## Hints with the name their place shows
 
@@ -233,15 +234,30 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Действия с разделом «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Открыть машину «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Действия с машиной «`{name}`» |
-| Open `{name}` settings | a project's row in Settings → Projects, and its settings page | Открыть настройки проекта «`{name}`» |
-| `{name}` actions | a project's row in Settings → Projects, and its settings page | Действия с проектом «`{name}`» |
+| Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Открыть настройки проекта «`{name}`» |
+| `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Действия с проектом «`{name}`» |
+| Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Переместить проект «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Действия с папкой «`{name}`» |
-| `{name}` actions | the header of a plugin's page | Действия с плагином «`{name}`» |
+| `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Действия с рабочей копией на машине «`{name}`» |
+| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Действия с плагином «`{name}`» |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Включить плагин «`{name}`» |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Отключить плагин «`{name}`» |
+| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Настройки плагина «`{name}`» |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Подробнее о плагине «`{name}`» |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Машина: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`»: рабочее дерево папки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`»: рабочее дерево папки «`{name3}`» |
+| Reorder `{name}` | an account's row in the Account Pooler (its label) | Переместить аккаунт «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler (its label) | Открыть аккаунт «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler (its label) | Действия с аккаунтом «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler (its label) | Подробнее об аккаунте «`{name}`» |
+| Open `{name}` | an MCP connection's row | Открыть MCP-подключение «`{name}`» |
+| `{name}` actions | the header of a skill's page | Действия с навыком «`{name}`» |
+| Enable `{name}` | an automation's row and the header of its page | Включить автоматизацию «`{name}`» |
+| Disable `{name}` | an automation's row and the header of its page | Отключить автоматизацию «`{name}`» |
+| `{name}` actions | an automation's row and the header of its page | Действия с автоматизацией «`{name}`» |
 
 ## The sidebar's usage panel
 

@@ -274,6 +274,23 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    «Готовые рабочие деревья проекта «{name}» на машине «{name2}»: рабочее дерево папки «{name3}»». The `title` of the machine a terminal
    starts on (`terminal`) is «Машина: {name}», like bb's own "Machine: Loading…".
+8. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page «Действия с рабочей копией на машине «{name}»» (`{name}` is
+   the machine); the switch and the settings of a plugin's page and its card in
+   the catalog «Включить плагин «{name}»», «Отключить плагин «{name}»»,
+   «Настройки плагина «{name}»», «Подробнее о плагине «{name}»»; the drag
+   handle of a project in Settings → Projects «Переместить проект «{name}»»; an
+   account's row in the Account Pooler «Открыть аккаунт «{name}»», «Действия с
+   аккаунтом «{name}»», «Переместить аккаунт «{name}»», «Подробнее об аккаунте
+   «{name}»» (`{name}` is the account's label); an MCP connection's row
+   «Открыть MCP-подключение «{name}»»; a skill's page «Действия с навыком
+   «{name}»»; an automation's row and page «Включить автоматизацию «{name}»»,
+   «Отключить автоматизацию «{name}»», «Действия с автоматизацией «{name}»». A
+   machine group's touch sheet on a phone reads as the group's menu. The file
+   preview's "Not found on <machine>. Pick another machine above." (#197) is a
+   template that keeps the machine's name as written: «Не найдено на машине
+   «{name}». Выбери другую машину выше.»; bb's own "this machine" in its place
+   is an exact entry, «Не найдено на этой машине. Выбери другую машину выше.».
 
 ## Sentences split into pieces (rows.json)
 

@@ -250,6 +250,7 @@ in every language:
 | | the folder browser of a project on another machine: a file's or a folder's name, and a folder's name in the path above the list | `span[title]` in a row of its virtualized list (`li[data-index]`, not a toast's `li[data-sonner-toast]`); a folder's button in the bar between "Go to parent folder" and "Edit path" (`div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button`; those two icons sit together in no other bar of bb's) |
 | | a file bb cannot preview: its name above its type and size | `p.font-medium` first in the card whose link downloads the file (`div:has(> a[download])`) |
 | | a file preview's tab in the panel beside a thread, where the strip shows its tabs in full: the label and its hint (the name, for a file of a folder with its workspace and source) | `span.truncate` in a tab's select button (`[data-tab-pill] > button`) with bb's wider gap for a touch's close button (`max-md:pointer-coarse:pl-3.5`), which the full strip gives a file preview's tab only; the compact strip gives it every tab and adds a gap of its own (`max-md:pointer-coarse:pl-9`), so it is excluded |
+| a folder's name | the name above a folder's path on a project's settings page (a machine's checkout of the project and its extra folders, bb 0.52) | the first span of the row's title (`div.break-words`) in a settings row (`[role="listitem"]`) whose description is the path in `span.block.truncate.font-mono`, a shape no other settings row has (`FOLDER_ROW_NAME_SELECTOR`) |
 | a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
 | | the commit chip of the notice "Commit created" ("a1b2c3d · Fix the parser"), with its hint, and a commit in the Diff tab's picker of what to show: its button, and its item in the picker's menu with the hint "<sha> <subject>" | the short sha and the subject after it in an element that holds the two and nothing else of bb's (`COMMIT_SELECTOR`), and that element's `title`: the chip's `span[title]` with a `font-mono` sha, a dot and a `truncate` subject, all `whitespace-pre`; the picker's `span.items-baseline` with a `font-mono text-muted-foreground` sha and a `truncate` subject; each only while the sha reads a short sha (lowercase hex, 4 to 64 characters: git's least with `core.abbrev`, seven by default, a whole SHA-256 sha with `core.abbrev=no`), and read again when bb adds or drops the sha before a label that reads the same. bb's choices of the picker ("All changes", "Uncommitted changes") come without a sha |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
@@ -365,13 +366,18 @@ is one of the entries for that place with exactly that name in place of
 | Place | Hints | The name, as the place shows it |
 | --- | --- | --- |
 | `thread`: the link over a thread's row in the sidebar | "Open {name}", "Open {name} (unsubmitted draft)" | the `title` of the `.bb-thread-title` in the link's row |
-| `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for the sheet, the header of the group whose project its "Project settings" item opens |
+| `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project's or a machine's group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for a project's sheet, the header of the group whose project its "Project settings" item opens; for a machine's sheet (its items name nothing), the header of the machine's group whose menu button is the sidebar's one open menu and has the sheet's title as its hint |
 | `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
-| `project`: a project's row in Settings → Projects (not Personal's), and the menu of its settings page | "Open {name} settings", "{name} actions" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
+| `project`: a project's row in Settings → Projects (not Personal's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
 | `folder`: a folder's row on a project's settings page | "{name} actions" | the folder's path under its name (`span.font-mono`) |
-| `plugin`: the header of a plugin's page (`…/plugins/<id>`) | "{name} actions" | the page's heading, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading shows it |
+| `checkout`: the menu of a machine's checkout on a project's settings page | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
+| `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in the catalog, and its row among the other plugins of its author | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button) | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it |
 | `terminal`: the `title` of the machine a terminal starts on (a new tab's "Start terminal", a file preview's header), on its value or its menu's button | "Machine: {name}" | the machine's name the value or the button shows, in a picker labelled "Machine" (see the table above); bb's "Loading…" and "No machines" have exact entries ("Machine: Loading…") |
 | `warm-worktrees`: Settings → Plugins → Worktree, a project's count menu, a machine's count menu (a project with checkouts on several machines) and a folder's checkbox | "{name} warm worktrees", "{name} warm worktrees on {name2}", "{name} warm worktrees: worktree of {name2}", "{name} warm worktrees on {name2}: worktree of {name3}" | the titles of the rows from the project's down to the control's own: `{name}` the project, `{name2}` the machine, the folder (its last path segment, as the row shows it) last |
+| `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details" | the account's label, the first span in the row's button |
+| `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address |
+| `skill`: the menu in the header of a skill's page (`…/plugins/bb--skills/<panel>/skill/<id>`, `…/registry/<id>`) | "{name} actions" | the page's one heading |
+| `automation`: an automation's row (its switch and its menu) and the menu in the header of its page (`…/plugins/automations/automations/<project>/<id>`) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -383,15 +389,20 @@ its portal) that repeats the `aria-label` of the button it belongs to
 (the button names the tooltip in `aria-describedby` while it is open)
 reads as that button's translation. Outside these places the entries never
 match, so a menu button "Acme actions" anywhere else stays as it was, also
-one bb moves there from a group's header. Left English on purpose (#187):
-a machine group's touch sheet (not seen on a throwaway bb), a machine's
-checkout row on a project's page ("<machine> checkout actions"), the
-switch and the settings button of a plugin's page ("Enable <plugin>",
-"<plugin> settings"), a file's path in the git panel and the thread info
-("Open <path>": the row shows only the file's base name), and the places
-bb 0.52 shows only with data a throwaway bb has none of (Account Pooler's
-accounts, MCP connections, skills, automations): #195 adds them where
-their markup is seen.
+one bb moves there from a group's header. In the places of a checkout, an
+account, a connection, a skill, an automation, a terminal and the warm
+worktrees every hint the plugin reads there holds the name, so one that no
+entry gives with the name the place shows (bb wrote another name into it)
+stays English. Left English on purpose (#195): a file's path in the git
+panel and the thread info ("Open <path>": the row shows only the file's
+base name, the hint the whole path), the tooltip of a timeline row from or
+to another thread (`title="Sent to <thread>"`, "Message from <thread>": one
+string around the thread's name, while the row itself is a
+[sentence](#sentences-split-into-pieces) with the name as its slot), and the
+catalog card's install hints ("Install <plugin> — 41 installs", "<plugin>
+installed — Built in", #208). The project menu "<project> actions" of bb's
+app header is not rendered by bb 0.52: only the archived views show it,
+and bb sends those to Settings → Archived.
 
 ### Words of an agent or its provider
 
@@ -1089,24 +1100,33 @@ lists the places):
   the same row.
 - `"group"`: a hint in the header of a group a person named (a project, a
   machine, a section; not bb's own "Threads", "Pinned", Personal or "No
-  machine"), the tooltip of its new-thread button and a project group's
-  touch sheet; `{name}` is the group's name in the header. A section's
+  machine"), the tooltip of its new-thread button and a project's or a
+  machine's group's touch sheet; `{name}` is the group's name in the header. A section's
   hints say "section" and have ordinary templates.
 - `"machine"`, `"project"`: a machine's or a project's row in the settings
-  (`[data-machine-row]`, `[data-project-row]`) and the menu in the header
-  of its settings page; `{name}` is the name in the row, or the page's last
-  crumb.
+  (`[data-machine-row]`, `[data-project-row]`, with the drag handle right
+  before a project's row) and the menu in the header of its settings page;
+  `{name}` is the name in the row, or the page's last crumb.
 - `"folder"`: a folder's row on a project's settings page; `{name}` is its
   path.
-- `"plugin"`: the menu in the header of a plugin's page; `{name}` is the
-  plugin's name in the language's words where the page translates it (a
-  built-in plugin), else as written.
+- `"checkout"`: the menu of a machine's checkout on a project's settings
+  page; `{name}` is the machine's name in its row.
+- `"plugin"`: the menu, the switch and the settings in the header of a
+  plugin's page, a card of the plugin catalog (its button and its switch)
+  and a row of an author's other plugins; `{name}` is the plugin's name in
+  the language's words where the page translates it (a built-in plugin),
+  else as written.
 - `"terminal"`: the `title` "Machine: <name>" of the machine a terminal
   starts on; `{name}` is the machine's name the picker shows.
 - `"warm-worktrees"`: the count menus and folder checkboxes of a project's
   warm worktrees (Settings → Plugins → Worktree); its hints hold up to three
   names, in the order bb writes them: `{name}` the project, `{name2}` the
   machine or the folder, `{name3}` the folder after a machine.
+- `"account"`, `"connection"`: an account's row in the Account Pooler
+  (`{name}` is its label) and an MCP connection's row.
+- `"skill"`, `"automation"`: the menu in the header of a skill's or an
+  automation's page (`{name}` is the page's heading), and an automation's
+  row (its switch and its menu).
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -1606,8 +1626,11 @@ section.
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>
   threads". The name hints (the link over a thread's row, a group's menu
-  and new-thread button, the places of #187) are compared with their
-  entries instead, at any length, and so does `bb i18n translate`. The
+  and new-thread button, the places of #187 and #195) are compared with
+  their entries instead, at any length, and so does `bb i18n translate`.
+  A machine group's touch sheet names nothing in its own markup: its title
+  is read as the machine's only while that group's menu button is the
+  sidebar's one open menu, with the sheet's title as its hint. The
   hover hint of a group's new-thread button reads as its button only while
   Radix links the two (`aria-describedby` on the button); a tooltip
   without that link keeps bb's English.

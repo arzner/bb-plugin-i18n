@@ -260,6 +260,7 @@
 | Not delivered | 未送达 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | 未找到 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Not found on this machine. | 在这台机器上未找到。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
+| Not found on this machine. Pick another machine above. | 在这台机器上未找到。请在上方选择其他机器。 |  | `core.json` |
 | Not installed | 未安装 | SettingsView, update-state (label, missing, text) | `src/bb-0.51-12.json` |
 | Not installed on this machine. | 此机器上未安装。 | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-08.json` |
 | Not linked | 未关联 | plugin tasks (noneLabel, text) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
 | Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Read from | 读取自 |  | `src/bb-0.51-04.json` |
-| Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

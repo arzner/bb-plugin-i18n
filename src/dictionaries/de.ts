@@ -3118,6 +3118,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "Nicht zugestellt",
   "Not found": "Nicht gefunden",
   "Not found on this machine.": "Auf diesem Rechner nicht gefunden.",
+  "Not found on this machine. Pick another machine above.": "Auf diesem Rechner nicht gefunden. Wähle oben einen anderen Rechner.",
   "Not installed": "Nicht installiert",
   "Not installed on this machine.": "Auf diesem Rechner nicht installiert.",
   "Not linked": "Nicht verknüpft",
@@ -6117,6 +6118,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n} bereit" },
   { en: "{n} setting up", text: "{n} wird eingerichtet|{n} werden eingerichtet" },
   { en: "Project ({n})", text: "Projekt ({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "Auf Rechner „{name}“ nicht gefunden. Wähle oben einen anderen Rechner." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6128,13 +6130,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Aktionen für Rechner „{name}“", place: "machine" },
   { en: "Open {name} settings", text: "Einstellungen des Projekts „{name}“ öffnen", place: "project" },
   { en: "{name} actions", text: "Aktionen für Projekt „{name}“", place: "project" },
+  { en: "Reorder {name}", text: "Projekt „{name}“ verschieben", place: "project" },
   { en: "{name} actions", text: "Aktionen für Ordner „{name}“", place: "folder" },
+  { en: "{name} checkout actions", text: "Aktionen für den Checkout auf Rechner „{name}“", place: "checkout" },
   { en: "{name} actions", text: "Aktionen für Plugin „{name}“", place: "plugin" },
+  { en: "Enable {name}", text: "Plugin „{name}“ aktivieren", place: "plugin" },
+  { en: "Disable {name}", text: "Plugin „{name}“ deaktivieren", place: "plugin" },
+  { en: "{name} settings", text: "Einstellungen des Plugins „{name}“", place: "plugin" },
+  { en: "Open {name} details", text: "Details zum Plugin „{name}“ öffnen", place: "plugin" },
   { en: "Machine: {name}", text: "Rechner: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "Vorbereitete Worktrees des Projekts „{name}“", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Vorbereitete Worktrees des Projekts „{name}“: Worktree des Ordners „{name2}“", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“: Worktree des Ordners „{name3}“", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "Konto „{name}“ verschieben", place: "account" },
+  { en: "Open {name}", text: "Konto „{name}“ öffnen", place: "account" },
+  { en: "{name} actions", text: "Aktionen für Konto „{name}“", place: "account" },
+  { en: "Open {name} details", text: "Details zum Konto „{name}“ öffnen", place: "account" },
+  { en: "Open {name}", text: "MCP-Verbindung „{name}“ öffnen", place: "connection" },
+  { en: "{name} actions", text: "Aktionen für Skill „{name}“", place: "skill" },
+  { en: "Enable {name}", text: "Automatisierung „{name}“ aktivieren", place: "automation" },
+  { en: "Disable {name}", text: "Automatisierung „{name}“ deaktivieren", place: "automation" },
+  { en: "{name} actions", text: "Aktionen für Automatisierung „{name}“", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

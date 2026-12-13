@@ -254,5 +254,9 @@
   {
     "en": "transferred to",
     "uk": "передано"
+  },
+  {
+    "en": "Not found on this machine. Pick another machine above.",
+    "uk": "Не знайдено на цій машині. Вибери іншу машину вище."
   }
 ]

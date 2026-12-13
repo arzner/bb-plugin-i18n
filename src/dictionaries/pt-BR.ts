@@ -2331,6 +2331,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "Não entregue",
   "Not found": "Não encontrado",
   "Not found on this machine.": "Não encontrado nesta máquina.",
+  "Not found on this machine. Pick another machine above.": "Não encontrado nesta máquina. Escolha outra máquina acima.",
   "Not installed": "Não instalado",
   "Not installed on this machine.": "Não instalado nesta máquina.",
   "Not linked": "Não vinculado",
@@ -4469,6 +4470,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "{n} pronto|{n} prontos" },
   { en: "{n} setting up", text: "{n} em configuração" },
   { en: "Project ({n})", text: "Projeto ({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "Não encontrado na máquina “{name}”. Escolha outra máquina acima." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4480,13 +4482,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Ações da máquina “{name}”", place: "machine" },
   { en: "Open {name} settings", text: "Abrir os ajustes do projeto “{name}”", place: "project" },
   { en: "{name} actions", text: "Ações do projeto “{name}”", place: "project" },
+  { en: "Reorder {name}", text: "Reordenar o projeto “{name}”", place: "project" },
   { en: "{name} actions", text: "Ações da pasta “{name}”", place: "folder" },
+  { en: "{name} checkout actions", text: "Ações da cópia local na máquina “{name}”", place: "checkout" },
   { en: "{name} actions", text: "Ações do plugin “{name}”", place: "plugin" },
+  { en: "Enable {name}", text: "Ativar o plugin “{name}”", place: "plugin" },
+  { en: "Disable {name}", text: "Desativar o plugin “{name}”", place: "plugin" },
+  { en: "{name} settings", text: "Ajustes do plugin “{name}”", place: "plugin" },
+  { en: "Open {name} details", text: "Ver detalhes do plugin “{name}”", place: "plugin" },
   { en: "Machine: {name}", text: "Máquina: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "Worktrees prontos do projeto “{name}”", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "Worktrees prontos do projeto “{name}” na máquina “{name2}”", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Worktrees prontos do projeto “{name}”: worktree da pasta “{name2}”", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Worktrees prontos do projeto “{name}” na máquina “{name2}”: worktree da pasta “{name3}”", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "Reordenar a conta “{name}”", place: "account" },
+  { en: "Open {name}", text: "Abrir a conta “{name}”", place: "account" },
+  { en: "{name} actions", text: "Ações da conta “{name}”", place: "account" },
+  { en: "Open {name} details", text: "Ver detalhes da conta “{name}”", place: "account" },
+  { en: "Open {name}", text: "Abrir a conexão MCP “{name}”", place: "connection" },
+  { en: "{name} actions", text: "Ações da habilidade “{name}”", place: "skill" },
+  { en: "Enable {name}", text: "Ativar a automação “{name}”", place: "automation" },
+  { en: "Disable {name}", text: "Desativar a automação “{name}”", place: "automation" },
+  { en: "{name} actions", text: "Ações da automação “{name}”", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

@@ -2361,6 +2361,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not delivered": "Не доставлено",
   "Not found": "Не знайдено",
   "Not found on this machine.": "Не знайдено на цій машині.",
+  "Not found on this machine. Pick another machine above.": "Не знайдено на цій машині. Вибери іншу машину вище.",
   "Not installed": "Не встановлено",
   "Not installed on this machine.": "Не встановлено на цій машині.",
   "Not linked": "Не пов’язано",
@@ -4518,6 +4519,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} ready", text: "готово: {n}" },
   { en: "{n} setting up", text: "налаштовується: {n}" },
   { en: "Project ({n})", text: "Проєкт ({n})" },
+  { en: "Not found on {name}. Pick another machine above.", text: "Не знайдено на машині «{name}». Вибери іншу машину вище." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4529,13 +4531,28 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Дії з машиною «{name}»", place: "machine" },
   { en: "Open {name} settings", text: "Відкрити налаштування проєкту «{name}»", place: "project" },
   { en: "{name} actions", text: "Дії з проєктом «{name}»", place: "project" },
+  { en: "Reorder {name}", text: "Перемістити проєкт «{name}»", place: "project" },
   { en: "{name} actions", text: "Дії з текою «{name}»", place: "folder" },
+  { en: "{name} checkout actions", text: "Дії з робочою копією на машині «{name}»", place: "checkout" },
   { en: "{name} actions", text: "Дії з плагіном «{name}»", place: "plugin" },
+  { en: "Enable {name}", text: "Увімкнути плагін «{name}»", place: "plugin" },
+  { en: "Disable {name}", text: "Вимкнути плагін «{name}»", place: "plugin" },
+  { en: "{name} settings", text: "Налаштування плагіна «{name}»", place: "plugin" },
+  { en: "Open {name} details", text: "Подробиці про плагін «{name}»", place: "plugin" },
   { en: "Machine: {name}", text: "Машина: {name}", place: "terminal" },
   { en: "{name} warm worktrees", text: "Готові робочі дерева проєкту «{name}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees: worktree of {name2}", text: "Готові робочі дерева проєкту «{name}»: робоче дерево теки «{name2}»", place: "warm-worktrees" },
   { en: "{name} warm worktrees on {name2}: worktree of {name3}", text: "Готові робочі дерева проєкту «{name}» на машині «{name2}»: робоче дерево теки «{name3}»", place: "warm-worktrees" },
+  { en: "Reorder {name}", text: "Перемістити обліковий запис «{name}»", place: "account" },
+  { en: "Open {name}", text: "Відкрити обліковий запис «{name}»", place: "account" },
+  { en: "{name} actions", text: "Дії з обліковим записом «{name}»", place: "account" },
+  { en: "Open {name} details", text: "Подробиці про обліковий запис «{name}»", place: "account" },
+  { en: "Open {name}", text: "Відкрити MCP-підключення «{name}»", place: "connection" },
+  { en: "{name} actions", text: "Дії з навичкою «{name}»", place: "skill" },
+  { en: "Enable {name}", text: "Увімкнути автоматизацію «{name}»", place: "automation" },
+  { en: "Disable {name}", text: "Вимкнути автоматизацію «{name}»", place: "automation" },
+  { en: "{name} actions", text: "Дії з автоматизацією «{name}»", place: "automation" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

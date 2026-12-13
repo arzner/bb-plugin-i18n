@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
 | Worked for | Gearbeitet für | thread-detail (text) | `src/bb-0.50-24.json` |
 | Worked for (8m 14s) | Gearbeitet (8m 14s) |  | `src/bb-0.50-15.json` |
 | Worked for … | Gearbeitet … |  | `src/bb-0.50-15.json` |

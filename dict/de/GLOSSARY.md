@@ -260,6 +260,24 @@ format is described in the README ("Templates with numbers and names").
    translation keeps each once, in the order the language needs:
    „Vorbereitete Worktrees des Projekts „{name}“ auf Rechner „{name2}“: Worktree des Ordners „{name3}““. The `title` of the machine a terminal
    starts on (`terminal`) is „Rechner: {name}“, like bb's own "Machine: Loading…".
+8. **More places with a name** (#195): the menu of a machine's checkout on a
+   project's page „Aktionen für den Checkout auf Rechner „{name}““ (`{name}` is
+   the machine); the switch and the settings of a plugin's page and its card in
+   the catalog „Plugin „{name}“ aktivieren“, „Plugin „{name}“ deaktivieren“,
+   „Einstellungen des Plugins „{name}““, „Details zum Plugin „{name}“ öffnen“;
+   the drag handle of a project in Settings → Projects „Projekt „{name}“
+   verschieben“; an account's row in the Account Pooler „Konto „{name}“
+   öffnen“, „Aktionen für Konto „{name}““, „Konto „{name}“ verschieben“,
+   „Details zum Konto „{name}“ öffnen“ (`{name}` is the account's label); an
+   MCP connection's row „MCP-Verbindung „{name}“ öffnen“; a skill's page
+   „Aktionen für Skill „{name}““; an automation's row and page „Automatisierung
+   „{name}“ aktivieren“, „Automatisierung „{name}“ deaktivieren“, „Aktionen für
+   Automatisierung „{name}““. A machine group's touch sheet on a phone reads as
+   the group's menu. The file preview's "Not found on <machine>. Pick another
+   machine above." (#197) is a template that keeps the machine's name as
+   written: „Auf Rechner „{name}“ nicht gefunden. Wähle oben einen anderen
+   Rechner.“; bb's own "this machine" in its place is an exact entry, „Auf
+   diesem Rechner nicht gefunden. Wähle oben einen anderen Rechner.“.
 
 ## Sentences split into pieces (rows.json)
 

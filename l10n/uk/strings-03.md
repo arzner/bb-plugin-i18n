@@ -442,6 +442,7 @@
 | Not delivered | Не доставлено | thread-detail (text) | `src/bb-0.52-01.json` |
 | Not found | Не знайдено | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not found on this machine. | Не знайдено на цій машині. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
+| Not found on this machine. Pick another machine above. | Не знайдено на цій машині. Вибери іншу машину вище. |  | `core.json` |
 | Not installed | Не встановлено | SettingsView, update-state (label, missing, text) | `src/bb-0.51-04.json` |
 | Not installed on this machine. | Не встановлено на цій машині. | plugin-frontend, plugin provider-usage (text, notInstalled) | `src/bb-0.51-04.json` |
 | Not linked | Не пов’язано | plugin tasks (noneLabel, text) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Remove due date | Прибрати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
