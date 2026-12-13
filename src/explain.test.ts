@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CONTEXT, DICTIONARIES, PATTERNS, type DictionaryLocale } from "./dictionaries/index.js";
 import { SOURCES } from "./dictionaries/sources.js";
-import { patternsFor, pluginEntries, REGISTRY, nameHintsFor } from "./engine.js";
+import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { normalizeKey, translateValue } from "./translate.js";
@@ -345,6 +345,13 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
         file,
       })),
     );
+  });
+
+  it("names a plugin as its page shows it: a built-in one's name translated, a third-party one's kept", () => {
+    const builtIn = explain(locale, "Automations actions").nameHints?.find((found) => found.place === "plugin");
+    const shown = translateValue(dictionaryFor(locale), "Automations", null) ?? "Automations";
+    expect(builtIn?.translation).toBe(hints.translate("plugin", "Automations actions", "Automations", shown));
+    expect(builtIn?.translation).toContain(shown);
   });
 
   it("lists none where the words leave no name, or bb would build no such hint", () => {

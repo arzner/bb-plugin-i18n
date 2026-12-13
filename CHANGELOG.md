@@ -19,7 +19,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   project's group opens on a phone (long press) reads as the group's menu:
   its title and its menu ("<project> actions"), the project found by the
   sheet's "Project settings" item. Each entry holds only in its place: the
-  same words anywhere else stay English. Left English on purpose, each
+  same words anywhere else stay English. A hint is read again when the name
+  of its place comes or changes after it (a crumb, a row's name, a
+  heading), a tooltip when its button names it, and a path or a project's
+  name may be as long as bb shows it. Left English on purpose, each
   named in the README and in #195: a machine group's touch sheet, a machine's checkout
   row on a project's page, a plugin page's
   switch and settings button, and the places a throwaway bb cannot show

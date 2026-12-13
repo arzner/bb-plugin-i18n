@@ -242,6 +242,11 @@ const SETTINGS_CONTROL = "[data-settings-control]";
 const FOLDER_PATH = "span.font-mono";
 /** A project's row in Settings → Projects. */
 const PROJECT_ROW = "[data-project-row]";
+/**
+ * The longest name a place's name is read up to (a project's, a folder's
+ * path): far beyond a label, as a name hint compares, never matches.
+ */
+const NAME_TEXT_LENGTH = 4096;
 /** The project's name in it: the first text of the row's link, beside the project's icon. */
 const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:first-child > svg + span';
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
@@ -501,6 +506,8 @@ export class Translator {
   private missingTimer: ReturnType<typeof setTimeout> | null = null;
 
   private queue = new Set<Node>();
+  /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
+  private readonly placedTexts = new WeakSet<Text>();
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
    * and a write keeps the original, so the texts hold; the next pass starts
@@ -573,7 +580,8 @@ export class Translator {
       childList: true,
       characterData: true,
       attributes: true,
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES],
+      // `aria-describedby`: a button names its open tooltip (`tooltipHint`).
+      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby"],
     });
     try {
       // Nothing on the page is ours yet: the protected areas need no look.
@@ -595,14 +603,21 @@ export class Translator {
     for (const record of records) {
       if (record.type === "characterData") {
         this.queue.add(record.target);
+        this.queueNamedPlace(record.target);
       } else if (record.type === "attributes") {
+        if (record.attributeName === "aria-describedby") {
+          this.queueTooltips(record.target);
+          continue;
+        }
         this.queue.add(record.target);
         if (record.attributeName === "title") this.queueThreadLink(record.target);
       } else {
         for (const added of record.addedNodes) {
           this.queue.add(added);
           this.queueThreadLink(added);
+          this.queueNamedPlace(added);
         }
+        if (record.removedNodes.length > 0) this.queueNamedPlace(record.target);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
@@ -624,6 +639,46 @@ export class Translator {
     if (row == null) return;
     const link = [...row.querySelectorAll(THREAD_LINK)].find((found) => found.closest(SIDEBAR_ROW) === row);
     if (link !== undefined && !element.contains(link)) this.queue.add(link);
+  }
+
+  /**
+   * A hint around the name its place shows is looked at again when the
+   * name comes or changes after the hint (`namePlace`): a settings page's
+   * last crumb, the name in a project's or a machine's row, a folder's path,
+   * a plugin's heading. `node` is what bb added or changed.
+   */
+  private queueNamedPlace(node: Node): void {
+    if (this.nameHints === null) return;
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    if (element === null) return;
+    let hints: Iterable<Element> = [];
+    const header = element.closest(PAGE_HEADER);
+    const row = header === null ? (element.closest(PROJECT_ROW) ?? element.closest(MACHINE_ROW)) : null;
+    const item = header === null && row === null ? element.closest(LIST_ITEM) : null;
+    if (header !== null) hints = header.querySelectorAll(`${PAGE_HEADER_ACTIONS} [aria-label]`);
+    else if (row !== null) hints = row.querySelectorAll("[aria-label]");
+    else if (item !== null) hints = item.querySelectorAll(`${SETTINGS_CONTROL} [aria-label]`);
+    else {
+      const heading = element.closest("h1") ?? element.closest("h1 + *")?.previousElementSibling ?? null;
+      const controls = heading === null ? null : pluginHeaderControls(heading);
+      if (controls !== null) hints = controls.querySelectorAll("[aria-label]");
+    }
+    for (const hint of hints) if (!element.contains(hint)) this.queue.add(hint);
+  }
+
+  /**
+   * The tooltips `trigger` names in `aria-describedby` (Radix sets it while
+   * one is open) are read again: a tooltip that came before the link reads
+   * as its button now (`tooltipHint`).
+   */
+  private queueTooltips(trigger: Node): void {
+    if (this.nameHints === null || trigger.nodeType !== Node.ELEMENT_NODE) return;
+    const ids = (trigger as Element).getAttribute("aria-describedby")?.split(/\s+/) ?? [];
+    const document = this.root.ownerDocument ?? globalThis.document;
+    for (const id of ids) {
+      const content = id.length === 0 ? null : document.getElementById(id)?.closest(TOOLTIP_CONTENT);
+      if (content != null) this.queue.add(content);
+    }
   }
 
   /**
@@ -861,7 +916,7 @@ export class Translator {
     // A detail line we translated in the approval card that bb moved out
     // of it is translated where it is now.
     const leftCard = this.approvalWritten.delete(node);
-    if (ours && !leftCard && !this.dependsOnPlace(english)) return;
+    if (ours && !leftCard && !this.dependsOnPlace(english) && !this.placedTexts.has(node)) return;
     // A node the plugin tracks was found outside a protected area above.
     if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
     // The tooltip of a button whose hint holds the name of its place (a
@@ -869,12 +924,15 @@ export class Translator {
     // hint: it reads as the button's hint does (`tooltipHint`). The title
     // of a project group's touch sheet holds the group's name too
     // (`sheetTitleHint`).
+    // Such a text is looked at again wherever bb moves it.
     const placed = this.tooltipHint(node, english) ?? this.sheetTitleHint(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
+      this.placedTexts.add(node);
       return;
     }
+    this.placedTexts.delete(node);
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -1054,7 +1112,7 @@ export class Translator {
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
-    const place = this.namePlace(element, attribute);
+    const place = this.namePlace(element, attribute, english);
     if (place === null) return undefined;
     for (const name of place.names) {
       const output = this.nameHints.translate(place.place, english, name, place.shown?.(name) ?? name);
@@ -1083,6 +1141,18 @@ export class Translator {
     if (trigger === null || content!.contains(trigger)) return undefined;
     const hint = this.englishAttribute(trigger, "aria-label");
     if (hint === null || hint !== english) return undefined;
+    // The tooltip reads as its button: a translation the button shows, or
+    // English where the button's hints stay English (translate="no", a
+    // protected area, a name), else the name hint the button gets.
+    const shown = trigger.getAttribute("aria-label");
+    if (shown !== hint) return shown;
+    if (
+      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null ||
+      this.keptAsWritten(trigger) ||
+      this.keptHint(trigger, "aria-label", hint)
+    ) {
+      return null;
+    }
     return this.nameHint(trigger, "aria-label", hint);
   }
 
@@ -1158,6 +1228,7 @@ export class Translator {
   private namePlace(
     element: Element,
     attribute: string,
+    english: string,
   ): { readonly place: NamePlace; readonly names: readonly string[]; readonly shown?: (name: string) => string } | null {
     const group = personNamedGroup(element);
     if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
@@ -1173,7 +1244,7 @@ export class Translator {
     if (page !== null) return { place: page.place, names: [page.name] };
     const folder = this.folderRowPath(element);
     if (folder !== null) return { place: "folder", names: [folder] };
-    const plugin = this.pluginPageName(element);
+    const plugin = this.pluginPageName(element, english);
     if (plugin !== null) {
       return { place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) };
     }
@@ -1192,7 +1263,7 @@ export class Translator {
     const label = row?.querySelector(PROJECT_ROW_NAME);
     if (label?.closest("a")?.getAttribute("href")?.endsWith(`/${PERSONAL_PROJECT}`) === true) return null;
     if (label == null) return null;
-    const name = this.englishTextOf(label, true);
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
 
@@ -1209,7 +1280,7 @@ export class Translator {
     for (const [place, crumb] of PAGE_CRUMBS) {
       const label = header.querySelector(crumb);
       if (label === null) continue;
-      const name = this.englishTextOf(label, true);
+      const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
       return name.trim().length === 0 ? null : { place, name };
     }
     return null;
@@ -1228,34 +1299,37 @@ export class Translator {
     if (row === null) return null;
     const own = [...row.querySelectorAll(FOLDER_PATH)].filter((found) => found.closest(LIST_ITEM) === row);
     if (own.length !== 1) return null;
-    const name = this.englishTextOf(own[0]!, true);
+    const name = this.englishTextOf(own[0]!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
 
   /**
    * The header of a plugin's page (ToolsView of bb 0.52, on `…/plugins/<id>`)
    * that holds `element` among its controls ("<plugin> actions"), its
-   * heading, and the names bb writes into those hints: the heading's
-   * text, and with a tag beside it ("Experimental") the name with the tag
-   * ("Account Pooler [Experimental]"), as bb wrote them. `null` anywhere
-   * else: a header needs the one `h1` in its first part and the control in
-   * its last.
+   * heading, and the names bb may write into `hint`: the heading's text,
+   * and with a tag beside it ("Experimental") the name with the tag in
+   * brackets as the hint spells it ("Account Pooler [Experimental]", also
+   * "Notes [experimental]": the page shows bb's capitalized tag). `null`
+   * anywhere else (`pluginHeaderControls`).
    */
-  private pluginPageName(element: Element): { readonly heading: Element; readonly names: readonly string[] } | null {
-    const path = element.ownerDocument.defaultView?.location.pathname;
-    if (path === undefined || pluginIdOfPath(path) === null) return null;
+  private pluginPageName(
+    element: Element,
+    hint: string,
+  ): { readonly heading: Element; readonly names: readonly string[] } | null {
     const controls = element.parentElement;
     const header = controls?.parentElement;
-    if (controls == null || header == null || header.lastElementChild !== controls || header.firstElementChild === controls) {
-      return null;
-    }
-    const headings = header.querySelectorAll("h1");
-    const heading = headings[0];
-    if (headings.length !== 1 || heading === undefined || !header.firstElementChild!.contains(heading)) return null;
+    const heading = header?.querySelector("h1");
+    if (controls == null || heading == null || pluginHeaderControls(heading) !== controls) return null;
     const name = this.englishTextOf(heading, true);
     if (name.trim().length === 0) return null;
     const tag = heading.nextElementSibling === null ? "" : this.englishTextOf(heading.nextElementSibling, true).trim();
-    return { heading, names: tag.length > 0 ? [name, `${name} [${tag}]`] : [name] };
+    if (tag.length === 0) return { heading, names: [name] };
+    const open = `${name} [`;
+    const at = hint.indexOf(open);
+    const end = at < 0 ? -1 : hint.indexOf("]", at + open.length);
+    const written = end < 0 ? null : hint.slice(at + open.length, end);
+    const tagged = written !== null && written.toLowerCase() === tag.toLowerCase() ? written : tag;
+    return { heading, names: [name, `${name} [${tagged}]`] };
   }
 
   /**
@@ -1291,15 +1365,16 @@ export class Translator {
       if (found === null) return false;
       const match = rows.match(found.pieces, found.at);
       if (match !== null) {
+        // An entry made for a trailing slot (`trailingSibling`) holds only
+        // in that shape: its last piece the element right after the one of
+        // its other pieces, a name kept as written ("Sent to" + a mention).
+        if (match.entry.trailingSibling === true) {
+          return smaller !== null && trailingSiblingRow(found, match, smaller) && this.applyRow(found, match);
+        }
         // The words of a sentence lie together. When the smaller element
         // already held every translated piece, the row's value would come
-        // from outside it (a button next to a paragraph): no row, except
-        // the one trailing slot of an entry made for it (`trailingSibling`).
-        if (
-          smaller !== null &&
-          this.translatedMembers(found, match).every((member) => smaller!.contains(member)) &&
-          !trailingSiblingRow(found, match, smaller)
-        ) {
+        // from outside it (a button next to a paragraph): no row.
+        if (smaller !== null && this.translatedMembers(found, match).every((member) => smaller!.contains(member))) {
           return false;
         }
         return this.applyRow(found, match);
@@ -1911,14 +1986,15 @@ export class Translator {
   /**
    * The text of `element` as bb wrote it, normalized (`exact`: as it is):
    * our translations inside read as their originals. Empty for text longer
-   * than a name.
+   * than `limit`, by default a label's (a name a place shows takes
+   * `NAME_TEXT_LENGTH`).
    */
-  private englishTextOf(element: Element, exact = false): string {
+  private englishTextOf(element: Element, exact = false, limit = SLOT_TEXT_LENGTH): string {
     let text = "";
     const walker = bbTextWalker(element);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       text += this.englishOf(current as Text);
-      if (text.length > SLOT_TEXT_LENGTH) return "";
+      if (text.length > limit) return "";
     }
     return exact ? text : normalizeKey(text);
   }
@@ -2411,6 +2487,26 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
   const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
   const name = label?.getAttribute("title") || label?.textContent || "";
   return label === undefined || name.trim().length === 0 ? null : { name, label };
+}
+
+/**
+ * The controls of the header of a plugin's page (bb 0.52's ToolsView) whose
+ * heading is `heading`: the header's last child, beside the part with the
+ * heading, holding its buttons ("<plugin> actions"); `null` for another
+ * `h1`, another layout, or off a plugin's page (`…/plugins/<id>`).
+ */
+function pluginHeaderControls(heading: Element): Element | null {
+  const path = heading.ownerDocument.defaultView?.location.pathname;
+  if (path === undefined || pluginIdOfPath(path) === null || !heading.matches("h1")) return null;
+  let header = heading.parentElement;
+  for (let depth = 0; header !== null && depth < 4; depth += 1, header = header.parentElement) {
+    const first = header.firstElementChild;
+    const last = header.lastElementChild;
+    if (first === null || last === null || first === last || !first.contains(heading)) continue;
+    if (last.contains(heading) || last.querySelector("button[aria-label]") === null) continue;
+    return header.querySelectorAll("h1").length === 1 ? last : null;
+  }
+  return null;
 }
 
 /**

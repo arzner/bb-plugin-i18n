@@ -272,6 +272,89 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
     expect(document.querySelector('[role="tooltip"]')!.textContent).toBe(hint("g-new"));
   });
 
+  it("translates a tooltip that was open before its trigger named it", async () => {
+    const instance = start(groupWithTooltip("Acme").replace(' aria-describedby="radix-_r_1i_"', ""));
+    const tooltip = document.querySelector('[role="tooltip"]')!;
+    expect(tooltip.textContent).toBe("New thread in Acme");
+    document.getElementById("g-new")!.setAttribute("aria-describedby", "radix-_r_1i_");
+    await Promise.resolve();
+    instance.flush();
+    expect(tooltip.textContent).toBe(hint("g-new"));
+    expect(tooltip.textContent).toBe(hints.translate("group", "New thread in Acme", "Acme"));
+  });
+
+  it("keeps a tooltip English whose trigger keeps its hint English", () => {
+    start(groupWithTooltip("Acme").replace('id="g-new"', 'id="g-new" translate="no"'));
+    expect(hint("g-new")).toBe("New thread in Acme");
+    expect(document.querySelector('[role="tooltip"]')!.textContent).toBe("New thread in Acme");
+  });
+
+  it("gives a tooltip's translated text its English back where bb moves it", async () => {
+    const instance = start(groupWithTooltip("Acme") + `<main><p id="moved"></p></main>`);
+    const tooltip = document.querySelector('[role="tooltip"]')!;
+    const text = tooltip.firstChild!;
+    expect(text.textContent).toBe(hints.translate("group", "New thread in Acme", "Acme"));
+    document.getElementById("moved")!.appendChild(text);
+    await Promise.resolve();
+    instance.flush();
+    expect(text.textContent).toBe(general("New thread in Acme") ?? "New thread in Acme");
+  });
+
+  it("translates a page's menu when its crumb shows the name after the menu came", async () => {
+    const instance = start(pageHeader("projects", "demo").replace('aria-current="page">demo<', 'aria-current="page"><'));
+    expect(hint("page-menu")).toBe("demo actions");
+    document.getElementById("crumb")!.textContent = "demo";
+    await Promise.resolve();
+    instance.flush();
+    expectPlaced("page-menu", "project", "demo actions", "demo");
+  });
+
+  it("follows a renamed machine in its row: the menu reads the name its row shows now", async () => {
+    const instance = start(machineRow("studio"));
+    expectPlaced("m-menu", "machine", "studio actions", "studio");
+    // bb renames the label first; the hints follow with the next render.
+    (document.getElementById("m-name")!.firstChild as Text).data = "lab";
+    await Promise.resolve();
+    instance.flush();
+    expect(hint("m-menu")).toBe("studio actions");
+    document.getElementById("m-menu")!.setAttribute("aria-label", "lab actions");
+    await Promise.resolve();
+    instance.flush();
+    expectPlaced("m-menu", "machine", "lab actions", "lab");
+  });
+
+  it("translates a plugin's menu when its heading comes after the menu", async () => {
+    window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+    const instance = start(pluginHeader("", null, "Acme Notes"));
+    expect(hint("plugin-menu")).toBe("Acme Notes actions");
+    document.getElementById("plugin-heading")!.textContent = "Acme Notes";
+    await Promise.resolve();
+    instance.flush();
+    expectPlaced("plugin-menu", "plugin", "Acme Notes actions", "Acme Notes");
+  });
+
+  it("translates a folder's menu around a path longer than any label", () => {
+    const path = `/srv/${"deep/".repeat(45)}extra`;
+    expect(path.length).toBeGreaterThan(200);
+    window.history.replaceState(null, "", "/settings/projects/proj_1");
+    start(folderRows(path));
+    expectPlaced("folder-menu", "folder", `${path} actions`, path);
+  });
+
+  it("translates a plugin's menu that spells its tag otherwise than its page", () => {
+    window.history.replaceState(null, "", "/extensions/plugins/acme-notes");
+    const pluginNames = compilePluginNames([
+      { name: "Acme Notes", ids: ["acme-notes"], descriptions: ["Notes for your threads, kept next to each project."] },
+    ]);
+    start(pluginHeader("Acme Notes", "Experimental", "Acme Notes [experimental]"), { pluginNames });
+    const name = "Acme Notes [experimental]";
+    expectPlaced("plugin-menu", "plugin", `${name} actions`, name);
+    // Another tag is no name the page shows.
+    translator!.stop();
+    start(pluginHeader("Acme Notes", "Experimental", "Acme Notes [beta]"), { pluginNames });
+    expect(hint("plugin-menu")).toBe("Acme Notes [beta] actions");
+  });
+
   it.each(NAMES)("translates the touch sheet of the project group %j like the group's menu", (name) => {
     start(groupWithTooltip(name).replace(/<div data-radix-popper-content-wrapper.*$/, "") + groupSheet(name));
     const title = document.getElementById("_r_1v_")!;

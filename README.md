@@ -1297,9 +1297,11 @@ focus, on a switch and when it gets focus again); in English every string
 is "no entry", and before any window has reported it asks for `--locale`.
 A text that is the name of a [third-party
 plugin](#third-party-plugin-names) gets a `plugin name:` line
-(`pluginName` in JSON) with the plugins it names, and one a [sidebar
-hint](#templates-with-numbers-and-names) translates in its row gets a `sidebar:` line
-(`sidebar` in JSON) with the name the row has to show.
+(`pluginName` in JSON) with the plugins it names, and one a [name
+hint](#templates-with-numbers-and-names) translates in its place gets a `name hint:`
+line per place (`nameHints` in JSON) with the name the place has to show; a
+plugin's page shows a built-in plugin's name in the language's words, and
+so does that line.
 `--locale=L` works too. Text starting with `--` goes after `--`, except
 `--help` and `-h`, which bb itself takes:
 

@@ -627,4 +627,22 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
     start(locale);
     expect(document.getElementById("words")!.textContent).toBe("Sent to");
   });
+
+  it.each([
+    ["a button", `<div id="row">Sent to <button type="button">Settings</button></div>`],
+    ["a mention", `<div id="row">Sent to <a data-prompt-mention="true" href="/t"><span>Coordinator</span></a></div>`],
+    ["a mention in its own span", `<div id="row"><span>Sent to <a data-prompt-mention="true" href="/t">Bob</a></span></div>`],
+  ])("leaves \"Sent to\" English as a text beside %s in its own element", (_, markup) => {
+    document.body.innerHTML = markup;
+    const words = [...document.getElementById("row")!.querySelectorAll("*")]
+      .concat(document.getElementById("row")!)
+      .flatMap((element) => [...element.childNodes])
+      .find((node) => node.nodeType === Node.TEXT_NODE && node.textContent === "Sent to ")!;
+    start(locale);
+    expect(words.textContent).toBe("Sent to ");
+    // The recipient as a mention is the recipient's title, kept.
+    for (const mention of document.querySelectorAll("[data-prompt-mention]")) {
+      expect(["Coordinator", "Bob"]).toContain(mention.textContent);
+    }
+  });
 });

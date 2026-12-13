@@ -175,8 +175,15 @@ export function explain(
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
-  const nameHints = nameHintsOf(locale, text);
   const names = compilePluginNames(pluginNames, overrides);
+  // A plugin's page shows a built-in plugin's name in the language's words,
+  // a third-party plugin's as written (the translator's `shownPluginName`).
+  const shownPlugin = (name: string): string => {
+    const found = resolveValue(dictionary, name);
+    if (found.output === null) return name;
+    return names?.userEntry(found.entry) === false && names.has(found.key) ? name : found.output;
+  };
+  const nameHints = nameHintsOf(locale, text, shownPlugin);
   const plugin = names?.userEntry(resolution.entry) === false ? names.get(resolution.key) : undefined;
   const translated = resolution.output !== null || context.some((entry) => entry.translation !== null);
   const base = {
@@ -261,10 +268,13 @@ function contextEntriesOf(
  * around a name in it, with that name. In bb an entry holds when its place
  * shows that name (name-hints.ts compares the hint with the entry's English
  * around it), so the same text with the same name is translated here as
- * there; a plugin's page puts a built-in plugin's name in the language's
- * words, which this does not.
+ * there; `shownPlugin` gives a plugin's name as its page shows it.
  */
-function nameHintsOf(locale: DictionaryLocale, text: string): NameHintExplanation[] {
+function nameHintsOf(
+  locale: DictionaryLocale,
+  text: string,
+  shownPlugin: (name: string) => string,
+): NameHintExplanation[] {
   const rules = nameHintsFor(locale);
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
@@ -273,7 +283,7 @@ function nameHintsOf(locale: DictionaryLocale, text: string): NameHintExplanatio
     if (text.length < before.length + after.length) continue;
     if (!text.startsWith(before) || !text.endsWith(after)) continue;
     const name = text.slice(before.length, text.length - after.length);
-    const translation = rules.translate(entry.place, text, name);
+    const translation = rules.translate(entry.place, text, name, entry.place === "plugin" ? shownPlugin(name) : name);
     if (translation === null) continue;
     found.push({
       translation,
