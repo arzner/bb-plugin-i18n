@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Видалити екземпляр | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Видалити екземпляри | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -466,6 +467,7 @@
 | Show fewer machines | Показати менше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show footer | Показати нижню панель | index (text) | `src/bb-0.51-06.json` |
 | Show full description | Показати повний опис | ToolsView (text) | `src/bb-0.51-06.json` |
+| Show full diff | Показати повний диф |  | `core.json` |
 | Show full message | Показати повідомлення повністю | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Show Git changes above the composer | Показувати зміни Git над полем введення | plugin git (label) | `src/bb-0.51-11.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показуй HTML-візуалізації просто в повідомленнях асистента — написані у відповіді як блок коду або прочитані з файлу робочого простору чи сховища треду, — а також документи Markdown із файлу. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
-| Thread table of contents | Зміст треду | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread timeline renderer context is missing | Відсутній контекст рендерера стрічки треду | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

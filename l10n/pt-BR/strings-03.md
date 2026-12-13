@@ -519,6 +519,7 @@
 | Only threads whose title contains this text | Só conversas cujo título contém este texto | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | ABERTO | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Abra uma issue no GitHub para relatar um bug ou pedir um recurso. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Abra uma pasta de notas desta máquina ou de um host conectado. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Abrir uma aba no painel secundário. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -531,6 +532,7 @@
 | Open diff | Abrir diff | plugin git (label) | `src/bb-0.51-09.json` |
 | Open DNS settings | Abrir ajustes de DNS | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Open externally | Abrir externamente | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open file | Abrir arquivo |  | `core.json` |
 | Open file externally | Abrir arquivo externamente | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | Abrir arquivo em aba | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Abrir pasta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
@@ -1006,6 +1008,5 @@
 | Remove due date | Remover prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Remover todos os cabeçalhos guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Remover pasta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -41,6 +41,11 @@ generated from the dictionary files named in the column File by
 - **File**: the dictionary file under `dict/zh-CN/` the translation comes
   from. `core.json` overrides the files in `src/`.
 
+  A string that needs another translation in one place of bb has a second
+  row right after it, with the file `context.json`: its translation is
+  marked *only …* with the place, and the first row is what bb shows
+  everywhere else. See [Context-dependent translations](#context-dependent-translations).
+
 ## Counts
 
 | Strings | Count |
@@ -53,7 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 128 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
-| sentences translated as one unit | 44 |
+| context-dependent translations | 1 |
+| sentences translated as one unit | 47 |
 | window titles | 40 |
 
 ## Strings
@@ -279,6 +285,18 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | `{label}` · `{label2}` | `{label}` · `{label2}` |
 | `{label}`: `{label2}`. `{label3}` | `{label}`：`{label2}`。`{label3}` |
 
+## Context-dependent translations
+
+Strings translated differently in one place of bb
+(`dict/zh-CN/context.json`). The place is what bb shows around the
+string, always its English: an element's aria-label (a name screen readers
+announce), the text next to it, or the settings section it is in. Everywhere
+else the string's own row applies.
+
+| English | Where | Translation | Note |
+|---|---|---|---|
+| open | next to the icon "ArrowUpRight" | 打开 | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it |
+
 ## Sentences translated as one unit
 
 Sentences bb builds from several pieces (`dict/zh-CN/rows.json`): a
@@ -334,6 +352,9 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 已发送到 │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
 | Waiting for approval │ to edit │ \[…\] | 正在等待批准 │ 以编辑 │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
+| \[…\] │ assigned to │ parent | \[…\] │ 已分配给 │ 父对话 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| \[…\] │ released from │ parent | \[…\] │ 已脱离 │ 父对话 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| \[…\] │ transferred to │ parent | \[…\] │ 已转移给 │ 父对话 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 
 ## Window titles
 

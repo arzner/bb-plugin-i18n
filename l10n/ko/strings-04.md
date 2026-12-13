@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 인스턴스 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | 머신 제거 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
@@ -465,6 +466,7 @@
 | Show fewer machines | 머신 적게 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show footer | 바닥글 표시 | index (text) | `src/bb-0.51-06.json` |
 | Show full description | 전체 설명 표시 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Show full diff | 전체 diff 표시 |  | `core.json` |
 | Show full message | 전체 메시지 표시 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Show Git changes above the composer | 입력창 위에 Git 변경 사항 표시 | plugin git (label) | `src/bb-0.51-11.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 답장에 펜스 블록으로 작성하거나 작업 영역 또는 스레드 저장소 파일에서 읽은 HTML 시각화와 파일의 Markdown 문서를 어시스턴트 메시지 안에 인라인으로 표시합니다. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 스레드 저장소 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 스레드 목차 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread timeline renderer context is missing | 스레드 타임라인 렌더러 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread timeline turn-state context is missing | 스레드 타임라인 턴 상태 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

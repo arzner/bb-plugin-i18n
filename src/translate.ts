@@ -454,6 +454,42 @@ export const FILE_NAME_SELECTOR = [
 export const PATH_TITLE_SELECTOR = 'span[dir="rtl"][title], button[title]:has(> span[dir="rtl"]:only-child)';
 
 /**
+ * bb's own labels that its path component shows in place of a path
+ * (bb 0.52: the Git plugin's Diff tab, `Mg` with a `displayName`, after
+ * "This diff was truncated for display.", "Too large to display (…)" and
+ * "No renderable diff for this file."). The component writes them between
+ * the two left-to-right marks too, so no key matches them as they stand
+ * (`pathComponentLabel`).
+ */
+export const PATH_COMPONENT_LABELS: readonly string[] = ["Open file", "Show full diff"];
+
+/**
+ * The span of bb's path component as the only child of the button that
+ * opens the path: the one shape in which bb shows a label of its own there
+ * (`PATH_COMPONENT_LABELS`), with the path as the button's `title`.
+ */
+export const PATH_LABEL_SELECTOR = 'button[title] > span[dir="rtl"]:only-child';
+
+/** The mark bb's path component puts before and after what it shows. */
+export const PATH_MARK = "\u200E";
+
+/**
+ * The label of `PATH_COMPONENT_LABELS` that bb's path component shows in
+ * `text` (exactly as bb wrote it: the label between the two marks), where
+ * `path` is the `title` of its button; `null` when the text is anything
+ * else, or when the path names a file or a folder that reads like the
+ * label (any part of it, between slashes or backslashes): a file "Open
+ * file" shows its own name there, which stays as written.
+ */
+export function pathComponentLabel(text: string, path: string): string | null {
+  if (text.length < 3 || !text.startsWith(PATH_MARK) || !text.endsWith(PATH_MARK)) return null;
+  const label = text.slice(PATH_MARK.length, -PATH_MARK.length);
+  if (!PATH_COMPONENT_LABELS.includes(label)) return null;
+  if (path.split(/[\\/]/).includes(label)) return null;
+  return label;
+}
+
+/**
  * A row of a new tab's file search whose `title` is the file's path (a path
  * on the machine, a recent file): its name is kept (`FILE_NAME_SELECTOR`),
  * and so is the hint, a relative path that may read like a key

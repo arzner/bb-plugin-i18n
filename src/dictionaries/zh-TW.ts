@@ -2455,6 +2455,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Open data directory": "開啟資料目錄",
   "Open diff": "開啟差異",
   "Open externally": "在外部開啟",
+  "Open file": "開啟檔案",
   "Open file externally": "在外部開啟檔案",
   "Open file in tab": "在分頁中開啟檔案",
   "Open folder in…": "開啟資料夾方式…",
@@ -3370,6 +3371,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Show fewer machines": "顯示較少機器",
   "Show footer": "顯示頁尾",
   "Show full description": "顯示完整描述",
+  "Show full diff": "顯示完整差異",
   "Show full message": "顯示完整訊息",
   "Show images in remote inline visualizations": "在遠端內嵌視覺化中顯示圖片",
   "Show in files": "在檔案中顯示",
@@ -4573,6 +4575,7 @@ export const usageWindow: readonly UsageWindowEntry[] = [
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "新訊息", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (新)" },
+  { en: "open", text: "開啟", condition: "siblingIcon", value: "ArrowUpRight", note: "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase \"open\" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -4663,4 +4666,7 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
   { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__已傳送到 __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
   { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to edit__BB_FIXED_C__", text: "__BB_NODE_A__正在等待核准__BB_NODE_B__以編輯 __BB_FIXED_C__", note: "timeline: a file change waiting for approval; the path follows and stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已指派給__BB_NODE_C__父對話", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已脫離__BB_NODE_C__父對話", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已轉移給__BB_NODE_C__父對話", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
 ];

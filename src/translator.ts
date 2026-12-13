@@ -61,6 +61,8 @@ import {
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
+  PATH_LABEL_SELECTOR,
+  PATH_MARK,
   PATH_TITLE_SELECTOR,
   PICKER_BUTTON_NAME_SELECTOR,
   PICKER_ITEM_NAME_SELECTOR,
@@ -92,6 +94,7 @@ import {
   USER_CONTENT_SELECTOR,
   normalizeKey,
   questionTabFallback,
+  pathComponentLabel,
   resolveValue,
   translateValue,
   type ContextLookup,
@@ -427,9 +430,6 @@ function linksThread(row: Element): boolean {
   for (const piece of row.children) if (piece.matches(TIMELINE_THREAD_LINK_SELECTOR)) return true;
   return false;
 }
-
-/** The mark bb's path component puts before and after a path. */
-const PATH_MARK = "\u200E";
 
 /**
  * Whether `element` (`PATH_TITLE_SELECTOR`) is bb's path component or the
@@ -1221,6 +1221,19 @@ export class Translator {
       this.placedTexts.add(node);
       return;
     }
+    // bb's own label in its path component ("Open file", "Show full diff"),
+    // between the marks that keep a path from reading as a label: the
+    // label is translated inside the marks, only where the button's
+    // `title`, the path, is no file or folder named like it
+    // (`pathComponentLabel`). Looked at again wherever bb moves it.
+    const pathLabel = this.pathLabel(node, english);
+    if (pathLabel !== null) {
+      const output = resolveValue(this.dictionary, pathLabel, this.templates, this.contextAt(node, node.parentElement)).output;
+      const next = output === null ? (ours ? english : null) : `${PATH_MARK}${output}${PATH_MARK}`;
+      if (next !== null) this.writeTranslation(node, english, next);
+      this.placedTexts.add(node);
+      return;
+    }
     if (this.translateRow(node, english)) return;
 
     const resolution = resolveValue(
@@ -1967,6 +1980,19 @@ export class Translator {
     const kept =
       this.pluginNames?.userEntry(resolution.entry) === false && this.showsPlugin(resolution.key, text, heading);
     return kept ? name : resolution.output;
+  }
+
+  /**
+   * The label of bb's own that `node`, its English `english`, shows in bb's
+   * path component (`pathComponentLabel`): the component's span alone in
+   * the button that opens the path (`PATH_LABEL_SELECTOR`), the text its
+   * only node; `null` anywhere else.
+   */
+  private pathLabel(node: Text, english: string): string | null {
+    const span = node.parentElement;
+    const button = span?.parentElement;
+    if (span == null || button == null || span.childNodes.length !== 1 || !span.matches(PATH_LABEL_SELECTOR)) return null;
+    return pathComponentLabel(english, button.getAttribute("title") ?? "");
   }
 
   /**
@@ -2812,6 +2838,7 @@ export class Translator {
         return title === null || title === undefined ? null : normalizeKey(title);
       },
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
+      siblingIcons: () => this.siblingIcons(self, element),
     };
   }
 
@@ -2835,6 +2862,25 @@ export class Translator {
       if (container === null) continue;
       for (const [sibling, text] of this.childTexts(container)) {
         if (sibling !== node && text !== null && text.length > 0) yield text;
+      }
+    }
+  }
+
+  /**
+   * The icons next to a label, by the name bb gives them (`data-icon` on
+   * the icon's root, an `svg` or its placeholder while it loads): beside
+   * its element and, for a text node, beside the text inside its element,
+   * as `siblingTexts` reads the texts there.
+   */
+  private *siblingIcons(self: Node, element: Element | null): Generator<string> {
+    if (element === null) return;
+    const levels: [Node, Element | null][] = [[element, element.parentElement]];
+    if (self !== element) levels.unshift([self, element]);
+    for (const [node, container] of levels) {
+      if (container === null) continue;
+      for (const sibling of container.children) {
+        const icon = sibling === node ? null : sibling.getAttribute("data-icon");
+        if (icon !== null && icon.length > 0) yield icon;
       }
     }
   }

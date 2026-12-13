@@ -205,6 +205,7 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
         siblingTexts: () => [],
         settingsSection: () => null,
         timelineRowPart: () => "lead",
+        siblingIcons: () => [],
       }),
     ) ?? english;
 

@@ -383,8 +383,8 @@ for (const lang of languages) {
   // the general translation shows. Strings seen only at runtime are missing
   // from the snapshot too, so this warns instead of failing.
   for (const { en, condition, value } of contextEntries) {
-    // A timeline row's part ("lead") is no text of bb's.
-    for (const text of condition === "timelineRow" ? [en] : [en, value]) {
+    // A timeline row's part ("lead") and an icon's name are no text of bb's.
+    for (const text of condition === "timelineRow" || condition === "siblingIcon" ? [en] : [en, value]) {
       if (!contexts.has(text)) {
         console.warn(
           `warning: dict/${lang}/context.json: "${en}" (${condition} ${JSON.stringify(value)}): ` +

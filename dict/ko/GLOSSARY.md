@@ -621,5 +621,13 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 편집 승인 기다리는 중: &lt;path&gt; |
 | file changes, web search | 파일 변경, 웹 검색 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 상위 스레드에 할당됨: / 상위 스레드에서 해제됨: / 상위 스레드로 이동됨: |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | 상위 스레드에 할당됨, 상위 스레드에서 해제됨, 상위 스레드로 이동됨 |
 
-The verb of a parent change names the parent thread and ends in a colon before its title, so no particle follows a link. bb's fallback "parent" (a change that names no parent) stays English (#213).
+The verb of a parent change names the parent thread and ends in a colon before its title, so no particle follows a link. bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213): the verb names the parent thread already, so the row drops the colon and splits it before the participle («상위 스레드에» + «할당됨»).
+
+## bb's small labels (#212, #215)
+
+| English | Korean |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 열기 |
+| Open file / Show full diff (the Diff tab's links after its notices, #215) | 파일 열기 / 전체 diff 표시 |

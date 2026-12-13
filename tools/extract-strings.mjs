@@ -408,7 +408,23 @@ function bundleClass(bundle) {
   return bundle.where.endsWith("/app") ? "app" : "backend";
 }
 
-function accepts(kind, position, raw) {
+/**
+ * Whether a literal is an entry of a JSX `children` array next to an element
+ * or a value: `children: [icon, "open"]` (bb 0.52's hover hint of a recent
+ * file, an arrow icon and the word). React renders it as a text node of its
+ * own beside that sibling, so it is a word on the screen, not an enum value
+ * the lowercase rule of `looksLikeText` drops.
+ */
+export function besideElement(node) {
+  const array = node.parent;
+  if (!array || !ts.isArrayLiteralExpression(array)) return false;
+  const property = array.parent;
+  if (!property || !ts.isPropertyAssignment(property) || property.initializer !== array) return false;
+  if (propertyName(property) !== "children") return false;
+  return array.elements.some((element) => literalText(element) === null);
+}
+
+function accepts(kind, position, raw, beside = false) {
   if (position === null || NON_TEXT_PROPS.has(position) || position.startsWith("data-"))
     return false;
   // A word glued to a value, as in `children: [count, " files"]`, renders as
@@ -419,6 +435,11 @@ function accepts(kind, position, raw) {
     /^\s|\s$/.test(raw) &&
     /^\s*[a-z]+(?: [a-z]+)*\s*$/.test(raw)
   ) {
+    return true;
+  }
+  // So does a lowercase word next to an element in the same `children`
+  // array (`[icon, "open"]`, `besideElement`).
+  if (kind === "app" && position === "children" && beside && /^[a-z]{2,}$/.test(raw)) {
     return true;
   }
   if (!looksLikeText(raw)) return false;
@@ -442,7 +463,7 @@ function extractFrom(bundle, found) {
     const raw = literalText(node);
     if (raw !== null) {
       const position = positionOf(node);
-      if (accepts(kind, position, raw)) record(found, raw, bundle.where, position);
+      if (accepts(kind, position, raw, besideElement(node))) record(found, raw, bundle.where, position);
     }
     // Template literals with substitutions are skipped: bb renders them as one
     // text node with variable content, which an exact-match dictionary cannot

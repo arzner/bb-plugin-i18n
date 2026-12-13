@@ -559,5 +559,13 @@ The lead "Delivering answers to" reads «Передавання відповід
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Очікування схвалення на редагування &lt;path&gt; |
 | file changes (after "Permission denied:"), web search (a search without queries) | зміни файлів, вебпошук |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | призначено, звільнено від, передано |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | призначено батьківському треду, звільнено від батьківського треда, передано батьківському треду |
 
-The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) stays English (#213).
+The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «призначено батьківському треду», «звільнено від батьківського треда», «передано батьківському треду».
+
+## bb's small labels (#212, #215)
+
+| English | Ukrainian |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | відкрити |
+| Open file / Show full diff (the Diff tab's links after its notices, #215) | Відкрити файл / Показати повний диф |

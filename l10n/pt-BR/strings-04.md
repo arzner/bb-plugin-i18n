@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Remover instância | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Remover instâncias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Remover máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
@@ -465,6 +466,7 @@
 | Show fewer machines | Mostrar menos máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show footer | Mostrar rodapé | index (text) | `src/bb-0.51-06.json` |
 | Show full description | Mostrar descrição completa | ToolsView (text) | `src/bb-0.51-06.json` |
+| Show full diff | Mostrar diff completo |  | `core.json` |
 | Show full message | Mostrar mensagem completa | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Show Git changes above the composer | Mostrar as alterações do Git acima da caixa de mensagem | plugin git (label) | `src/bb-0.51-11.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Mostre visualizações HTML embutidas nas mensagens do assistente, escritas na resposta como bloco cercado ou lidas de um arquivo do espaço de trabalho ou do armazenamento da conversa, e documentos Markdown de um arquivo. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Sumário da conversa | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread timeline turn-state context is missing | Falta o contexto de estado do turno no histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

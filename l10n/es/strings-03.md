@@ -519,6 +519,7 @@
 | Only threads whose title contains this text | Solo hilos cuyo título contiene este texto | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | ABIERTA | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Abre una issue en GitHub para informar de un error o pedir una función. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Abre una carpeta de notas de esta máquina o de un host conectado. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Abre una pestaña en el panel secundario. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -531,6 +532,7 @@
 | Open diff | Abrir diff | plugin git (label) | `src/bb-0.51-09.json` |
 | Open DNS settings | Abrir ajustes de DNS | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Open externally | Abrir externamente | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open file | Abrir archivo |  | `core.json` |
 | Open file externally | Abrir archivo externamente | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | Abrir archivo en una pestaña | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Abrir carpeta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
@@ -1006,6 +1008,5 @@
 | Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Remove instance | Quitar instancia | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

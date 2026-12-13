@@ -58,8 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 127 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 3 |
-| sentences translated as one unit | 44 |
+| context-dependent translations | 4 |
+| sentences translated as one unit | 47 |
 | window titles | 40 |
 
 ## Strings
@@ -299,6 +299,7 @@ else the string's own row applies.
 | New | inside an element with aria-label "New messages" | Новые | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
 | Default | in the settings section "Providers" | По умолчанию | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option |
 | Read | as the lead of a timeline row | Прочитано | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry |
+| open | next to the icon "ArrowUpRight" | открыть | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it |
 
 ## Sentences translated as one unit
 
@@ -355,6 +356,9 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ of │ `{n2}` | `{n}` │ из │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | Отправлено в тред │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
 | Waiting for approval │ to edit │ \[…\] | Ожидание одобрения │ на изменение │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
+| \[…\] │ assigned to │ parent | \[…\] │ назначено │ родительскому треду | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| \[…\] │ released from │ parent | \[…\] │ освобождено от │ родительского треда | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| \[…\] │ transferred to │ parent | \[…\] │ передано │ родительскому треду | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 
 ## Window titles
 

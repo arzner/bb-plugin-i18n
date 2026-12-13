@@ -254,5 +254,13 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "zh-TW": "在這台機器上找不到。請在上方選擇其他機器。"
+  },
+  {
+    "en": "Open file",
+    "zh-TW": "開啟檔案"
+  },
+  {
+    "en": "Show full diff",
+    "zh-TW": "顯示完整差異"
   }
 ]

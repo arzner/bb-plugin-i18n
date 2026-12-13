@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove from bb | 從 bb 中移除 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | 移除執行個體 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 移除執行個體 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | 移除機器 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
@@ -465,6 +466,7 @@
 | Show fewer machines | 顯示較少機器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show footer | 顯示頁尾 | index (text) | `src/bb-0.51-06.json` |
 | Show full description | 顯示完整描述 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Show full diff | 顯示完整差異 |  | `core.json` |
 | Show full message | 顯示完整訊息 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Show Git changes above the composer | 在輸入框上方顯示 Git 變更 | plugin git (label) | `src/bb-0.51-11.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 在助理訊息中內嵌顯示 HTML 視覺化內容（在回覆中以圍欄程式碼區塊編寫，或從工作區或對話儲存檔案中讀取），以及來自檔案的 Markdown 文件。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 對話目錄 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread timeline turn-state context is missing | 缺少對話時間軸回合狀態的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

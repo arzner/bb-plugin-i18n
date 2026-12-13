@@ -511,5 +511,12 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 正在等待批准以编辑 &lt;path&gt; |
 | file changes, web search | 文件更改, 网页搜索 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 已分配给, 已脱离, 已转移给 |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | 已分配给父对话, 已脱离父对话, 已转移给父对话 |
 
-bb's fallback "parent" (a change that names no parent) stays English (#213).
+bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213), glued to the verb: «已分配给父对话», «已脱离父对话», «已转移给父对话».
+
+## bb's small labels (#212, #215)
+
+| English | Simplified Chinese |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 打开 |

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread timeline turn-state context is missing | 缺少對話時間軸回合狀態的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | 對話標題 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | 來自 bb cloud 的對話標題、提交訊息和語音輸入，已包含在你的 bb 帳號中。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread working | 對話進行中 | plugin-frontend (runtime) | `src/bb-0.51-07.json` |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove instance | Quitar instancia | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Quitar instancias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Quitar máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
 | Remove orphans | Quitar huérfanos | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -464,6 +465,7 @@
 | Show fewer machines | Mostrar menos máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show footer | Mostrar pie | index (text) | `src/bb-0.51-06.json` |
 | Show full description | Mostrar descripción completa | ToolsView (text) | `src/bb-0.51-06.json` |
+| Show full diff | Mostrar diff completo |  | `core.json` |
 | Show full message | Mostrar mensaje completo | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Show Git changes above the composer | Mostrar cambios de Git encima del cuadro de mensaje | plugin git (label) | `src/bb-0.51-11.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Muestra visualizaciones HTML integradas en los mensajes del asistente, escritas en la respuesta como bloque delimitado o leídas de un archivo del espacio de trabajo o del almacenamiento del hilo, y documentos Markdown de un archivo. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Tabla de contenido del hilo | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Falta el contexto del renderizador del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread timeline turn-state context is missing | Falta el contexto del estado de turno del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread titles | Títulos de hilos | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

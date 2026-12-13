@@ -254,5 +254,13 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "pt-BR": "Não encontrado nesta máquina. Escolha outra máquina acima."
+  },
+  {
+    "en": "Open file",
+    "pt-BR": "Abrir arquivo"
+  },
+  {
+    "en": "Show full diff",
+    "pt-BR": "Mostrar diff completo"
   }
 ]

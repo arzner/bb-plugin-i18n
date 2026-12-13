@@ -3,6 +3,35 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.29 (bb 0.52.0)
+
+- bb's hover hint "open" beside a recent file in a new tab's file search
+  and a recent page in a browser tab is translated in all nine languages
+  (#212), with a context entry of a new kind, `siblingIcon`: the word
+  beside bb's arrow icon (`ArrowUpRight`). A lowercase "open" elsewhere
+  stays as bb wrote it: the GitHub plugin writes it as a pull request's
+  or an issue's state (next to "draft", "merged", "closed") and as the
+  value of its search qualifier `is:open`. The strings snapshot keeps a
+  lowercase word that is a JSX child next to an element now
+  (`[icon, "open"]`), which adds "open", the Memory plugin's "updated"
+  and the API docs' "roadmap".
+- A parent change that names no parent thread reads as one sentence
+  (#213): bb's own word "parent" after "assigned to", "released from" and
+  "transferred to" is a row entry per verb in all nine languages, its form
+  following the verb (Russian «назначено родительскому треду»,
+  «освобождено от родительского треда»; German „zugewiesen an den
+  übergeordneten Thread“, „freigegeben vom übergeordneten Thread“), the
+  child thread's link kept as a fixed slot. bb 0.52 itself always names
+  the parent; such an event comes only from elsewhere.
+- "Open file" and "Show full diff" in the Git plugin's Diff tab are
+  translated (#215): bb writes them through its path component, between
+  the two left-to-right marks that keep a path from reading as a label.
+  The label is translated inside the marks only in the component's own
+  button, while its `title`, the path, names no file or folder called
+  like the label; a path in the same component, a file named "Open file"
+  included, stays as written. Ukrainian, Spanish, Brazilian Portuguese,
+  Korean and Traditional Chinese get the two labels.
+
 ## 0.12.28 (bb 0.52.0)
 
 - The hints around a name that #187 left English are translated in their

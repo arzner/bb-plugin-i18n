@@ -17,6 +17,9 @@
  *   the language's general entry.
  * - A thread's title in a row (a link to the thread) stays as written, also
  *   where it reads like a label, and so does the row's hint, which holds it.
+ * - A parent change that names no parent ("<thread> assigned to parent",
+ *   bb's own word in the parent's place, no link) reads as one sentence
+ *   in every language (#213), the thread's link kept.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -113,6 +116,70 @@ const TEMPLATE_LEADS = [
 
 /** A thread's title that reads like a label: a key in every language. */
 const TITLES = ["Settings", "Changes", "Done"];
+
+/** The verbs of a parent change (thread-detail `rf`). */
+const VERBS = ["assigned to", "released from", "transferred to"] as const;
+
+/**
+ * bb's fallback "parent" after each verb (#213), as each language reads the
+ * row: the verb's piece and the parent's piece. Its form follows the verb
+ * (Russian «назначено родительскому треду», «освобождено от родительского
+ * треда»), so the row is one entry per verb in `rows.json`.
+ */
+const PARENT_FALLBACK: Readonly<Record<string, Readonly<Record<(typeof VERBS)[number], readonly [string, string]>>>> = {
+  ru: {
+    "assigned to": ["назначено", "родительскому треду"],
+    "released from": ["освобождено от", "родительского треда"],
+    "transferred to": ["передано", "родительскому треду"],
+  },
+  de: {
+    "assigned to": ["zugewiesen an", "den übergeordneten Thread"],
+    "released from": ["freigegeben", "vom übergeordneten Thread"],
+    "transferred to": ["übertragen an", "den übergeordneten Thread"],
+  },
+  "zh-CN": {
+    "assigned to": ["已分配给", "父对话"],
+    "released from": ["已脱离", "父对话"],
+    "transferred to": ["已转移给", "父对话"],
+  },
+  ja: {
+    "assigned to": ["を親スレッドに割り当て", ""],
+    "released from": ["を親スレッドから解除", ""],
+    "transferred to": ["を親スレッドに移動", ""],
+  },
+  uk: {
+    "assigned to": ["призначено", "батьківському треду"],
+    "released from": ["звільнено від", "батьківського треду"],
+    "transferred to": ["передано", "батьківському треду"],
+  },
+  es: {
+    "assigned to": ["asignado", "al hilo padre"],
+    "released from": ["liberado", "del hilo padre"],
+    "transferred to": ["transferido", "al hilo padre"],
+  },
+  "pt-BR": {
+    "assigned to": ["atribuída", "à conversa mãe"],
+    "released from": ["liberada", "da conversa mãe"],
+    "transferred to": ["transferida para", "a conversa mãe"],
+  },
+  ko: {
+    "assigned to": ["상위 스레드에", "할당됨"],
+    "released from": ["상위 스레드에서", "해제됨"],
+    "transferred to": ["상위 스레드로", "이동됨"],
+  },
+  "zh-TW": {
+    "assigned to": ["已指派給", "父對話"],
+    "released from": ["已脫離", "父對話"],
+    "transferred to": ["已轉移給", "父對話"],
+  },
+};
+
+/** Languages whose row glues the parent to the verb: bb's space between the two is emptied. */
+const GLUED = new Set(["zh-CN", "zh-TW", "ja"]);
+
+it("has the parent's fallback for every language of the registry", () => {
+  expect(Object.keys(PARENT_FALLBACK).sort()).toEqual([...REGISTRY].sort());
+});
 
 describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (locale) => {
   const dictionary = dictionaryFor(locale);
@@ -285,6 +352,67 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
       for (const title of ["Fix the login bug", "Release train", "Fix the login bug assigned to Release train"]) {
         expect(missing).not.toContain(title);
       }
+    });
+  });
+
+  describe("bb's fallback \"parent\" in a parent change (#213)", () => {
+    const fallback = PARENT_FALLBACK[locale]!;
+    /** The row's title span as the language reads it: bb's spaces, the one after the verb emptied where the row glues. */
+    const sentence = (title: string, verb: (typeof VERBS)[number]) =>
+      `${title} ${fallback[verb][0]}${GLUED.has(locale) ? "" : " "}${fallback[verb][1]}`;
+
+    it.each(VERBS)("reads \"<thread> %s parent\" as one sentence and keeps the thread", (verb) => {
+      start(TITLES.map((title, index) => timelineRow(`f${index}`, [{ thread: title }, verb, "parent"])).join(""));
+      TITLES.forEach((title, index) => {
+        expect(byId(`f${index}-0`).textContent, title).toBe(title);
+        expect(byId(`f${index}-1`).textContent, title).toBe(fallback[verb][0]);
+        expect(byId(`f${index}-2`).textContent, title).toBe(fallback[verb][1]);
+        expect(byId(`f${index}-0`).parentElement!.textContent, title).toBe(sentence(title, verb));
+        // The row's hint holds the thread's title: kept as bb wrote it.
+        expect(titleOf(`f${index}`), title).toBe(`${title} ${verb} parent`);
+      });
+    });
+
+    it("keeps the thread's piece of the sentence where bb writes it without a link", () => {
+      start(timelineRow("bare", ["Settings", "assigned to", "parent"]));
+      expect(byId("bare-0").textContent).toBe("Settings");
+      expect(byId("bare-1").textContent).toBe(fallback["assigned to"][0]);
+      expect(byId("bare-2").textContent).toBe(fallback["assigned to"][1]);
+    });
+
+    it("leaves a parent thread titled \"parent\" to its link: the verb is translated alone", () => {
+      start(timelineRow("p", [{ thread: "Docs" }, "assigned to", { thread: "parent" }]));
+      expect(byId("p-1").textContent).toBe(bbLabel("assigned to"));
+      expect(byId("p-2").textContent).toBe("parent");
+    });
+
+    it("reads the sentence when bb writes the fallback after the verb", async () => {
+      start(timelineRow("late", [{ thread: "Docs" }, "released from"]));
+      expect(byId("late-1").textContent).toBe(bbLabel("released from"));
+      const row = byId("late-0").parentElement!;
+      const parent = document.createElement("span");
+      parent.id = "late-2";
+      parent.textContent = "parent";
+      row.append(" ", parent);
+      await settle();
+      expect(byId("late-1").textContent).toBe(fallback["released from"][0]);
+      expect(byId("late-2").textContent).toBe(fallback["released from"][1]);
+    });
+
+    it("keeps a lone \"parent\" English: it has no entry of its own", () => {
+      start(`<p><span id="loose">parent</span></p>` + timelineRow("plain", ["parent"]) + timelineRow("verb", [{ thread: "Docs" }, "parent"]));
+      expect(byId("loose").textContent).toBe("parent");
+      expect(byId("plain-0").textContent).toBe("parent");
+      expect(byId("verb-1").textContent).toBe("parent");
+    });
+
+    it("puts bb's English back when translation is turned off", () => {
+      start(VERBS.map((verb, index) => timelineRow(`off${index}`, [{ thread: "Docs" }, verb, "parent"])).join(""));
+      translator!.stop();
+      translator = null;
+      VERBS.forEach((verb, index) => {
+        expect(byId(`off${index}-0`).parentElement!.textContent, verb).toBe(`Docs ${verb} parent`);
+      });
     });
   });
 });
