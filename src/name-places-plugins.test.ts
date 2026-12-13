@@ -74,7 +74,8 @@ const DESCRIPTION = "Notes for your threads, kept next to each project.";
  * with the author, the install state and, for an installed plugin, its
  * switch.
  */
-const catalogCard = (name: string, tag: string | null, label: string, id = "card") =>
+const catalogCard = (name: string, tag: string | null, label: string, id = "card", results: string | null = "plugins-browse-results") =>
+  (results === null ? "" : `<div id="${results}" data-resource-collection-scroll=""><div>`) +
   `<div id="${id}"><button type="button" id="${id}-open" aria-label="Open ${escape(label)} details"></button>` +
   `<span><span><span><span aria-hidden="true" data-catalog-entry-icon-glyph=""><svg></svg></span></span></span>` +
   `<span><span><span><span id="${id}-name">${escape(name)}</span>` +
@@ -84,7 +85,8 @@ const catalogCard = (name: string, tag: string | null, label: string, id = "card
   `<span><a href="/plugins?author=acme">Acme Labs</a></span></span></span><span><span>` +
   `<button type="button" aria-disabled="true" aria-label="${escape(label)} installed — Built in"><span aria-hidden="true">Built in</span></button>` +
   `<button id="${id}-switch" aria-label="Disable ${escape(label)}" type="button" role="switch" aria-checked="true"></button>` +
-  `</span></span></div></div></div>`;
+  `</span></span></div></div></div>` +
+  (results === null ? "" : "</div></div>");
 
 /**
  * A row of an author's other plugins on a plugin's page (bb's resource list
@@ -332,11 +334,23 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       }
     });
 
-    it("leaves a card's hints as they were off the pages of plugins", () => {
-      window.history.replaceState(null, "", "/settings/general");
-      start(catalogCard("Settings", null, "Settings"));
-      expectUsual("card-open", "Open Settings details");
-      expectUsual("card-switch", "Disable Settings");
+    it("translates a card beside a plugin's details and among an author's plugins", () => {
+      for (const [path, results] of [
+        ["/plugins/i18n", "plugins-browse-results"],
+        ["/plugins", "plugin-author-results"],
+      ] as const) {
+        window.history.replaceState(null, "", path);
+        restart(catalogCard("Acme Notes", null, "Acme Notes", "card", results));
+        expectPlaced("card-open", "plugin", "Open Acme Notes details", "Acme Notes");
+        expectPlaced("card-switch", "plugin", "Disable Acme Notes", "Acme Notes");
+      }
+    });
+
+    it("leaves the same markup as it was outside bb's lists of cards", () => {
+      window.history.replaceState(null, "", "/plugins");
+      start(catalogCard("Acme Notes", null, "Acme Notes", "card", null));
+      expectUsual("card-open", "Open Acme Notes details");
+      expectUsual("card-switch", "Disable Acme Notes");
     });
 
     it("leaves a card's hints as they were when they name another plugin, and the same words outside a card", () => {
@@ -435,8 +449,9 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
 
   describe("a skill's page", () => {
     it.each(NAMES)("translates the menu in its header around the name %j", (name) => {
-      for (const id of ["skill/skill_1", "registry/skill_1", "registry/acme/tools/docs", "registry/acme%2Ftools%2Fdocs"]) {
-        window.history.replaceState(null, "", `/plugins/bb--skills/library/${id}`);
+      // Its own address, and a thread's while bb shows the page in a panel beside it.
+      for (const path of ["/plugins/bb--skills/library/skill/skill_1", "/plugins/bb--skills/library/registry/acme/tools/docs", "/threads/thr_1"]) {
+        window.history.replaceState(null, "", path);
         restart(resourceHeader("bb--skills", name, resourceMenu(name)));
         expectPlaced("page-menu", "skill", `${name} actions`, name);
         expect(document.getElementById("page-heading")!.textContent).toBe(name);
@@ -444,14 +459,12 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       }
     });
 
-    it("leaves the menu English where it names another skill, and as it was on another page", () => {
+    it("leaves the menu English where it names another skill, and as it was outside the plugin", () => {
       window.history.replaceState(null, "", "/plugins/bb--skills/library/skill/skill_1");
       start(resourceHeader("bb--skills", "QA section", resourceMenu("Settings")));
       expect(hint("page-menu")).toBe("Settings actions");
-      window.history.replaceState(null, "", "/plugins/bb--skills/library");
-      restart(resourceHeader("bb--skills", "Settings", resourceMenu("Settings")));
-      expectUsual("page-menu", "Settings actions");
       restart(resourceHeader("acme", "Settings", resourceMenu("Settings")));
+      expectUsual("page-menu", "Settings actions");
       expect(document.getElementById("page-heading")!.matches(USER_CONTENT_SELECTOR)).toBe(false);
       expect(document.getElementById("page-heading")!.textContent).toBe(exact("Settings") ?? "Settings");
     });
@@ -477,7 +490,11 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
     });
 
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {
-      for (const path of ["/plugins/automations/automations/proj_1/auto_1", "/plugins/automations/automations/proj_1/auto_1/edit"]) {
+      for (const path of [
+        "/plugins/automations/automations/proj_1/auto_1",
+        "/plugins/automations/automations/proj_1/auto_1/edit",
+        "/threads/thr_1",
+      ]) {
       window.history.replaceState(null, "", path);
       restart(
         resourceHeader(
@@ -599,6 +616,50 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       rename("card-name", "Lab");
       await settle(instance);
       expectPlaced("card-open", "plugin", "Open Lab details", "Lab");
+    });
+
+    it("reads an author's row again when its section's heading or its description changes", async () => {
+      window.history.replaceState(null, "", "/plugins/agent-annotations");
+      const pluginNames = compilePluginNames([{ name: "Settings", ids: ["acme-notes"], descriptions: [DESCRIPTION] }]);
+      let instance = start(pluginRow("Settings", null, "Settings"), { pluginNames });
+      expectPlaced("row-open", "plugin", "Open Settings details", "Settings");
+      (document.querySelector("section h2")!.firstChild as Text).data = "Records";
+      await settle(instance);
+      expectUsual("row-open", "Open Settings details");
+      // A third-party plugin named like a label, told apart by its description once bb shows it.
+      instance = restart(pluginRow("Settings", null, "Settings").replace(DESCRIPTION, "Loading"), { pluginNames });
+      const description = document.querySelector("#row-open + span")!;
+      (description.firstChild as Text).data = DESCRIPTION;
+      await settle(instance);
+      expect(document.getElementById("row-name")!.textContent).toBe("Settings");
+      expectPlaced("row-open", "plugin", "Open Settings details", "Settings");
+    });
+
+    it("titles a machine's touch sheet when bb puts its group's open menu button in after the sheet", async () => {
+      const instance = start(machineSheet("Settings", false));
+      const button = document.getElementById("group-menu")!;
+      // bb renders the button anew, with its English hint.
+      const open = button.cloneNode(true) as Element;
+      open.setAttribute("aria-label", "Settings actions");
+      open.setAttribute("aria-expanded", "true");
+      button.replaceWith(open);
+      await settle(instance);
+      expect(document.getElementById("_r_1m_")!.textContent).toBe(hints.translate("group", "Settings actions", "Settings"));
+    });
+
+    it("titles a machine's touch sheet again when its group's name and menu change after the title", async () => {
+      const instance = start(machineSheet("Settings"));
+      const title = document.getElementById("_r_1m_")!;
+      expect(title.textContent).toBe(hints.translate("group", "Settings actions", "Settings"));
+      (title.firstChild as Text).data = "Lab";
+      await settle(instance);
+      expect(title.textContent).not.toBe(hints.translate("group", "Lab actions", "Lab"));
+      const label = document.querySelector("[data-sidebar-visibility-group] span[title]")!;
+      label.setAttribute("title", "Lab");
+      (label.firstChild as Text).data = "Lab";
+      document.getElementById("group-menu")!.setAttribute("aria-label", "Lab actions");
+      await settle(instance);
+      expect(title.textContent).toBe(hints.translate("group", "Lab actions", "Lab"));
     });
 
     it("titles a machine's touch sheet when bb adds the group with its menu open after the sheet", async () => {
