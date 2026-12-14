@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | 선택한 머신에서 모델 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading models... | 모델 불러오는 중… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading more… | 더 불러오는 중… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | 새 탭 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -17,6 +21,7 @@
 | Loading preview… | 미리 보기 불러오는 중… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | 프로젝트 불러오는 중… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | 프롬프트를 불러오는 시간이 초과되었습니다. 다시 시도하세요. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading provider usage… | 공급자 사용량 불러오는 중… |  | `core.json` |
 | Loading providers… | 공급자 불러오는 중… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | 대기 중인 메시지 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | 추론 수준 불러오는 중 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -362,6 +367,7 @@
 | No machine | 머신 없음 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine is online. Start one to choose a project folder. | 온라인 상태인 머신이 없습니다. 프로젝트 폴더를 선택하려면 머신을 시작하세요. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | 머신 없음 | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | 등록된 머신이 없습니다. |  | `core.json` |
 | No machines are paired yet. | 아직 페어링된 머신이 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | 사용할 수 있는 머신이 없습니다. | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | 아직 연결된 머신 없음 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -615,6 +621,8 @@
 | Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1003,13 +1011,5 @@
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 원격 액세스와 호스팅 서비스는 이 계정을 사용합니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app을 통한 원격 액세스 — 이 bb에 https://\<handle\>.getbb.app으로 접속할 수 있게 됩니다. 모든 원격 액세스를 차단하려면 사용 안 함으로 설정하세요. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | 원격 서버 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | 제거 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | 연결과 저장된 헤더 제거 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Remove all | 모두 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove anyway | 그래도 제거 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
-| Remove attachment? | 첨부 파일을 제거하시겠습니까? | plugin tasks (title) | `src/bb-0.51-10.json` |
-| Remove attachments over the 25 MB limit before creating the task. | 작업을 만들기 전에 25 MB 한도를 넘는 첨부 파일을 제거하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove checkout | 작업 사본 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

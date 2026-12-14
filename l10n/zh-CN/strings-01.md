@@ -321,6 +321,8 @@
 | Another supported API endpoint. | 其他受支持的 API 端点。 |  | `src/bb-0.51-01.json` |
 | Answered | 已回答 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-10.json` |
 | Anthropic API key | Anthropic API 密钥 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
+| Anthropic is rate-limiting usage checks for this account. | Anthropic 正在对此账号的用量检查进行速率限制。 |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic 正在对此账号的用量检查进行速率限制，显示上次更新的数据。 |  | `core.json` |
 | Anthropic upstream base URL | Anthropic 上游基础 URL |  | `src/bb-0.51-01.json` |
 | Antigravity (agy): Loading models... | Antigravity (agy)：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Antigravity provider | Antigravity 提供商 |  | `src/bb-0.51-01.json` |
@@ -1008,8 +1010,5 @@
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
 | Commands and shortcuts. | 命令与快捷键。 |  | `src/bb-0.51-01.json` |
 | Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
-| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
-| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
-| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

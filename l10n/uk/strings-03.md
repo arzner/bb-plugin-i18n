@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading model picker | Завантаження вибору моделі | thread-and-compose (label) | `src/bb-0.51-04.json` |
+| Loading models | Завантаження моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | Завантаження моделей з вибраної машини... | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading models... | Завантаження моделей... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | Завантаження ще… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | Завантаження нової вкладки | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | Завантаження старіших повідомлень... | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -18,6 +22,7 @@
 | Loading preview… | Завантаження перегляду… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | Завантаження проєктів… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | Час завантаження промптів минув. Спробуй ще раз. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading provider usage… | Завантаження використання провайдерів… |  | `core.json` |
 | Loading providers… | Завантаження провайдерів… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | Завантаження повідомлень у черзі | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Завантаження рівнів міркування | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -363,6 +368,7 @@
 | No machine | Без машини | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine is online. Start one to choose a project folder. | Жодна машина не в мережі. Запусти одну, щоб вибрати теку проєкту. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | Немає машин | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | Немає зареєстрованих машин. |  | `core.json` |
 | No machines are paired yet. | Поки немає сполучених машин. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | Немає доступних машин. | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | Поки не під’єднано жодної машини | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -616,6 +622,8 @@
 | Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1003,13 +1011,5 @@
 | Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | Віддалений доступ і хмарні сервіси використовують цей обліковий запис. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Віддалений доступ через getbb.app — цей bb стає доступним за адресою https://\<handle\>.getbb.app. Вимкни, щоб перекрити будь-який віддалений доступ. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | Віддалений сервер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | Прибрати | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | Видалити підключення та його збережені заголовки | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Remove all | Видалити все | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove anyway | Усе одно видалити | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
-| Remove attachment? | Прибрати вкладення? | plugin tasks (title) | `src/bb-0.51-10.json` |
-| Remove attachments over the 25 MB limit before creating the task. | Прибери вкладення понад ліміт 25 МБ, перш ніж створювати завдання. | plugin tasks (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

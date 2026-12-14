@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4345 |
+| translated | 4357 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
-| [2](strings-02.md) | Customize actions | Loading more… |
-| [3](strings-03.md) | Loading new tab | Remove due date |
-| [4](strings-04.md) | Remove every stored header | Thread restored |
-| [5](strings-05.md) | Thread starting | → rendering first cut |
+| [1](strings-01.md) | % left | Custom instructions |
+| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
+| [3](strings-03.md) | Loading models | Remote server |
+| [4](strings-04.md) | Remove | Thread list couldn't load. |
+| [5](strings-05.md) | Thread Management | → rendering first cut |
 
 ## Templates
 

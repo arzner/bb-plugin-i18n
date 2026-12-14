@@ -228,6 +228,8 @@
 | Another plugin uses this ID | 다른 플러그인이 이 ID를 사용합니다 | ToolsView (title) | `src/bb-0.51-01.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | 다른 로그인 또는 로그아웃이 이를 대체했습니다. 위의 계정을 확인하세요. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | 답변함 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic is rate-limiting usage checks for this account. | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | 언제든지 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | 이 네트워크의 누구나 bb를 사용할 수 있습니다. 신뢰하는 네트워크에서만 추가하세요. |  | `src/bb-0.51-01.json` |
@@ -933,6 +935,8 @@
 | Couldn't start the bb update. | bb 업데이트를 시작할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't start the move. | 이전을 시작할 수 없습니다. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | 녹음을 받아쓸 수 없음 | thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Couldn’t check usage for this account. | 이 계정의 사용량을 확인할 수 없습니다. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | 이 계정의 사용량을 확인할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | 머신이 이 서버에 접속할 수 있는지 확인할 수 없습니다. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | 남은 워크트리를 정리할 수 없음 | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
 | Couldn’t delete archived thread files | 보관된 스레드 파일을 삭제할 수 없음 | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
@@ -1007,9 +1011,5 @@
 | Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
-| Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| Custom theme name collides with a built-in palette id | 사용자 지정 테마 이름이 기본 제공 팔레트 ID와 겹칩니다 | index (text) | `src/bb-0.51-02.json` |
-| Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 사용자 지정 테마 이름에는 문자, 숫자, '.', '\_', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-02.json` |
-| Customizable navigation, new and improved ACP support, and diff review | 사용자 지정 가능한 탐색, 새롭게 개선된 ACP 지원, diff 검토 | SettingsView (headline) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

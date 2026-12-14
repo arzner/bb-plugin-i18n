@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worktree removal started. | 已开始删除工作树。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 已删除工作树 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
+| Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
+| Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | 已删除工作树 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 预先设置好的工作树，让默认分支上的新对话立即开始。除非你为某台机器单独设置，否则每台机器都沿用项目的数量。 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
+| Wrap diff lines | 差异自动换行 |  | `src/bb-0.51-05.json` |
+| Wrap lines | 自动换行 | plugin git, thread-detail (text) | `src/bb-0.51-13.json` |
 | Wrap long lines | 长行自动换行 |  | `src/bb-0.51-05.json` |
 | Write 1 path | 写入 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Write a follow-up | 写一条追问 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |

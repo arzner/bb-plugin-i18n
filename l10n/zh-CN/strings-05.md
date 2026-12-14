@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
+| Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Reaches a different bb server | 指向另一个 bb 服务器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Reactions coming soon | 回应功能即将推出 | plugin tasks (title) | `src/bb-0.51-11.json` |
+| Read | 已读取 | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-13.json` |
+| Read 1 path | 已读取 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
 | Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
 | Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Read from | 读取自 |  | `src/bb-0.51-04.json` |
@@ -998,13 +1006,5 @@
 | Start side chat | 开始侧边对话 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 启动终端 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
 | Start thread | 开始对话 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | 开始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | 开始语音输入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Start voice input · Right-click for voice preferences | 开始语音输入 · 右键单击打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Start writing… | 开始写作… | plugin docs (placeholder) | `src/bb-0.51-08.json` |
-| Started | 已开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
-| Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

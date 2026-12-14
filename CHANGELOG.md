@@ -3,6 +3,36 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.35 (bb 0.52.0)
+
+- The Account Pooler's messages about an account's usage are translated
+  (#229): "Usage could not be collected for this account. Try refreshing
+  usage.", "Couldn’t check usage for this account.", "Usage has not been
+  observed for this account." and the rate-limiting message, which the
+  plugin writes for two providers only ("Anthropic is rate-limiting usage
+  checks for this account.", "OpenAI is …"), each an exact entry in all
+  nine languages, alone and with "Showing last update." after them. bb
+  shows such a message as the account's state in the sidebar's usage panel
+  and on Settings → Usage, or, when a refresh fails while it still shows
+  the account's last windows, as the refresh error with "Showing last
+  update." (bb's server keeps the last good answer). Both are notes that
+  read only an entry of the whole note, so the rate-limiting message has
+  an entry per provider (a template would not apply there, and another
+  provider's message keeps the note English). They are literals of the
+  plugin's server, which the strings snapshot does not collect (#198).
+- The Account Pooler's details dialog translates "Last used" with a
+  machine (#231): "3h ago · Server" reads «3 ч назад · Server», the time
+  ("just now", "<n> min ago", "<n>h ago", "<n>d ago") translated by its
+  own entries and everything from the " · " after it kept as written, so
+  a machine named "Settings" or "Lab · East" stays so. Only the value
+  right after the fact "Last used" of the plugin's dialog is read that
+  way (a phone's drawer too), also when a value of ours moves there; the
+  time alone and bb's "Never" are translated as before, and the user's
+  own entry for the whole value wins.
+- bb 0.43's usage panel translates its two sentences without a machine,
+  "Loading provider usage…" and "No machines are enrolled." (#234): exact
+  entries in all nine languages, read in the panel's tab panel like its
+  other paragraphs. bb 0.52 no longer writes them.
 ## 0.12.34 (bb 0.52.0)
 
 - The GitHub plugin's lowercase state badges read in all nine languages

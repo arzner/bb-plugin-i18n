@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models | Carregando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | Carregando modelos da máquina selecionada... | root-compose (text) | `src/bb-0.51-04.json` |
+| Loading models... | Carregando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading more… | Carregando mais… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | Carregando nova aba | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | Carregando mensagens anteriores... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | Carregando mensagens anteriores… | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -17,6 +21,7 @@
 | Loading preview… | Carregando prévia… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | Carregando projetos… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | O carregamento dos prompts esgotou o tempo. Tente de novo. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading provider usage… | Carregando uso de provedores… |  | `core.json` |
 | Loading providers… | Carregando provedores… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | Carregando mensagens na fila | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Carregando níveis de raciocínio | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -362,6 +367,7 @@
 | No machine | Sem máquina | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine is online. Start one to choose a project folder. | Nenhuma máquina está online. Inicie uma para escolher uma pasta de projeto. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | Nenhuma máquina | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | Nenhuma máquina registrada. |  | `core.json` |
 | No machines are paired yet. | Nenhuma máquina pareada ainda. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | Nenhuma máquina disponível. | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | Nenhuma máquina conectada ainda | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -615,6 +621,8 @@
 | Open with built-in preview | Abrir com a prévia integrada | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Abrir espaço de trabalho |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | A OpenAI está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
 | Opening… | Abrindo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Abre uma visualização de busca | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Abre os arquivos que o plugin mostra num visualizador fornecido por ele. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1003,13 +1011,5 @@
 | Remote access and hosted services start once it does. | O acesso remoto e os serviços hospedados começam quando isso acontecer. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | O acesso remoto e os serviços hospedados usam esta conta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acesso remoto via getbb.app — este bb fica acessível em https://\<handle\>.getbb.app. Desative para cortar todo o acesso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | Remover | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | Remover uma conexão e os cabeçalhos guardados dela | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Remove all | Remover tudo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove anyway | Remover mesmo assim | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
-| Remove attachment? | Remover anexo? | plugin tasks (title) | `src/bb-0.51-10.json` |
-| Remove attachments over the 25 MB limit before creating the task. | Remova os anexos acima do limite de 25 MB antes de criar a tarefa. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove checkout | Remover cópia local | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

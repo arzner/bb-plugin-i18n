@@ -443,6 +443,15 @@ const ACCOUNT_DIALOG_TITLES: readonly (readonly [string, string])[] = [
   ["Remove ", "?"],
   ["Sign in again to ", ""],
 ];
+/** bb's term of the fact the Account Pooler's details dialog writes with a machine after it (`accountLastUsed`). */
+const ACCOUNT_LAST_USED = "Last used";
+/**
+ * The time at the start of the Account Pooler's "Last used" when a machine
+ * follows (bb 0.52 `account-pool` `zn`, then " · <machine>"): "just now",
+ * "<n> min ago", "<n>h ago", "<n>d ago". None holds " · ", so the first one
+ * ends the time, whatever the machine's name holds.
+ */
+const ACCOUNT_LAST_USED_TIME = /^(?:just now|\d+ min ago|\d+h ago|\d+d ago)(?= · )/;
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
@@ -1341,8 +1350,16 @@ export class Translator {
     const leftCard = this.approvalWritten.delete(node);
     // A note in the usage views is read again too: what it is depends on
     // the panel's header, which bb may render after it (a notice the
-    // header tells is a placed text already).
-    if (ours && !leftCard && !this.dependsOnPlace(english) && !this.placedTexts.has(node) && !this.usageNote(node.parentElement)) {
+    // header tells is a placed text already). So is the Account Pooler's
+    // "Last used" that a label of ours moved into (`accountLastUsed`).
+    if (
+      ours &&
+      !leftCard &&
+      !this.dependsOnPlace(english) &&
+      !this.placedTexts.has(node) &&
+      !this.usageNote(node.parentElement) &&
+      !this.lastUsedValue(node.parentElement)
+    ) {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
@@ -1364,8 +1381,11 @@ export class Translator {
     // ("Remove <label>?"), and a usage notice that names a machine
     // ("<machine> is offline. …"): by the place's name hints only. First:
     // on a phone the dialog is a drawer labelled by its title, which reads
-    // like a group's touch sheet (`sheetTitle`).
+    // like a group's touch sheet (`sheetTitle`). The details dialog's
+    // "Last used" with a machine ("3h ago · Server"): the time by its own
+    // entries, the machine as written.
     let placed = this.accountDialogTitle(node, english);
+    if (placed === undefined) placed = this.accountLastUsed(node, english);
     if (placed === undefined) placed = this.usageNotice(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
@@ -2098,6 +2118,41 @@ export class Translator {
     const label = english.slice(form[0].length, english.length - form[1].length);
     if (label.trim().length === 0 || this.userLabel(node, title, english)) return undefined;
     return this.nameHints?.translate("account", english, label) ?? null;
+  }
+
+  /**
+   * The translation of `english`, the value of "Last used" in the Account
+   * Pooler's details dialog (#231): the `dd`, one text, right after the
+   * `dt` that reads "Last used" in bb's English, in the facts' `dl` of a
+   * dialog of the plugin (`ACCOUNT_DIALOG_SELECTOR`; no other dialog of
+   * the plugin has a `dl`). bb writes there the relative time and, when
+   * the plugin knows it, " · " and the machine the account was last used
+   * on ("3h ago · Server"). The time is translated by its own entries
+   * ("{n}h ago", "just now"), the rest is kept as bb wrote it, so a
+   * machine named like a key ("Settings") stays as written; `null`
+   * (English) where no entry gives the time. `undefined` for any other
+   * text: the time alone and bb's "Never" are labels; a value the user's
+   * own entries translate as a whole is theirs (`userLabel`, #191).
+   */
+  private accountLastUsed(node: Text, english: string): string | null | undefined {
+    const value = node.parentElement;
+    const time = ACCOUNT_LAST_USED_TIME.exec(english)?.[0];
+    if (time === undefined || !this.lastUsedValue(value) || this.userLabel(node, value, english)) return undefined;
+    const output = resolveValue(this.dictionary, time, this.templates, this.contextAt(node, value)).output;
+    return output === null ? null : `${output}${english.slice(time.length)}`;
+  }
+
+  /**
+   * Whether `element` is the value of "Last used" in the Account Pooler's
+   * details dialog (`accountLastUsed`): a `dd` with one text, right after
+   * the `dt` that reads "Last used" in bb's English, in a `dl` of a dialog
+   * of the plugin.
+   */
+  private lastUsedValue(element: Element | null): element is Element {
+    if (element?.localName !== "dd" || element.childNodes.length !== 1) return false;
+    const term = element.previousElementSibling;
+    if (term?.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
+    return element.closest(ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
   }
 
   /**

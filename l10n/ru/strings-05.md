@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
+| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
+| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
+| Progress update | Обновление прогресса |  | `src/wave2-10.json` |
+| Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
+| Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
+| Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
+| Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
 | Project (Off) | Проект (Выкл) |  | `core.json` |
 | Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
@@ -999,13 +1007,5 @@
 | Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
 | Show full description | Показать полное описание | ToolsView (text) | `src/wave2-04.json` |
-| Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
-| Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
-| Show Git changes above the composer | Показывать изменения Git над полем ввода | plugin git (label) | `src/wave5.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показывай HTML-визуализации прямо в сообщениях ассистента — из блока в ответе или из файла рабочего пространства или хранилища треда, — а также Markdown-документы из файла. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Show images in remote inline visualizations | Показывать изображения в удалённых встроенных визуализациях | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | Показать в файлах | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
-| Show in sidebar | Показать на боковой панели |  | `src/wave2-04.json` |
-| Show keyboard hints when holding CMD / Control | Показывать подсказки клавиш при удержании CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/batch1.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

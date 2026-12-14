@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom section ids that are collapsed. | IDs de secciones personalizadas contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Custom theme name collides with a built-in palette id | El nombre del tema personalizado coincide con el id de una paleta integrada | index (text) | `src/bb-0.51-02.json` |
+| Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Los nombres de temas personalizados pueden usar letras, dígitos, '.', '\_' y '-' y no pueden empezar por '.' | index (text) | `src/bb-0.51-02.json` |
+| Customizable navigation, new and improved ACP support, and diff review | Navegación personalizable, soporte de ACP nuevo y mejorado, y revisión de diffs | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Customize actions | Personalizar acciones | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Personaliza casi todo en bb con plugins. Activa unos cuantos y cámbialos cuando quieras. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | Personalizar pie | index (text) | `src/bb-0.51-02.json` |
@@ -1004,9 +1008,5 @@
 | Loading microphones | Cargando micrófonos | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Cargando micrófonos. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Cargando selector de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Loading models | Cargando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
-| Loading models from the selected machine... | Cargando modelos de la máquina elegida... | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading models... | Cargando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading more… | Cargando más… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

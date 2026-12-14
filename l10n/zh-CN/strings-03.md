@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
+| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
+| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
+| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -714,6 +718,7 @@
 | Loading projects… | 正在加载项目… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-08.json` |
 | Loading prompts timed out. Try again. | 加载提示词超时，请重试。 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Loading prototype | 正在加载 prototype |  | `src/bb-0.51-02.json` |
+| Loading provider usage… | 正在加载提供商用量… |  | `core.json` |
 | Loading providers and usage… | 正在加载提供商和用量… |  | `src/bb-0.51-02.json` |
 | Loading providers… | 正在加载提供商… | SettingsView (text) | `src/bb-0.51-12.json` |
 | Loading queued message details… | 正在加载排队消息详情… |  | `src/bb-0.51-02.json` |
@@ -1002,10 +1007,5 @@
 | Must fix | 必须修复 |  | `src/bb-0.51-03.json` |
 | Muted | 静音 | plugin push-notifications (muted) | `src/bb-0.51-10.json` |
 | My skills | 我的技能 | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
-| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
-| Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
-| Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

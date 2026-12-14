@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
+| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
+| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
@@ -273,6 +276,8 @@
 | Couldn't start the move. | 无法开始迁移。 | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-07.json` |
 | Couldn't start the tunnel | 无法启动隧道 |  | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | 无法转写你的录音 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Couldn’t check usage for this account. | 无法检查此账号的用量。 |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | 无法检查此账号的用量，显示上次更新的数据。 |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | 无法检查机器是否能访问此服务器。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Couldn’t clean up leftover worktrees | 无法清理残留的工作树 | plugin storage-retention (worktrees) | `src/bb-0.51-10.json` |
 | Couldn’t delete archived thread files | 无法删除已归档对话的文件 | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-10.json` |
@@ -1004,9 +1009,5 @@
 | Faster loading, lighter live updates, and a long list of fixes | 更快的加载、更轻量的实时更新和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Faster responses on supported Opus models at a higher cost per token. | 在受支持的 Opus 模型上更快响应，每 token 成本更高。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Faster styles inside plugins | 插件内更快的样式 |  | `src/bb-0.51-02.json` |
-| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
-| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
-| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
-| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

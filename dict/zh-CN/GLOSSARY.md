@@ -515,6 +515,19 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | 无法刷新用量，显示上次更新的数据。 |
 | &lt;machine&gt; is offline. Showing last update. | Server 已离线，显示上次更新的数据。 |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server 已离线，重新连接后将刷新用量。 |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | 无法收集此账号的用量。请尝试刷新用量。 |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic 正在对此账号的用量检查进行速率限制。 |
+| Couldn’t check usage for this account. | 无法检查此账号的用量。 |
+| Usage has not been observed for this account. | 尚未观察到此账号的用量。 |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | 无法检查此账号的用量，显示上次更新的数据。 |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | 正在加载提供商用量… |
+| No machines are enrolled. (bb 0.43) | 没有已注册的机器。 |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "3 小时前 · Server".
 
 ## Question card with several questions (#180)
 

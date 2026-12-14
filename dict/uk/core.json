@@ -306,5 +306,53 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "uk": "Codex автентифіковано ключем API, який не має лімітів використання підписки. Показано останнє оновлення."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "uk": "Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "uk": "Anthropic обмежує частоту перевірок використання цього облікового запису."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "uk": "OpenAI обмежує частоту перевірок використання цього облікового запису."
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "uk": "Не вдалося перевірити використання цього облікового запису."
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "uk": "Дані про використання цього облікового запису ще не отримано."
+  },
+  {
+    "en": "Loading provider usage…",
+    "uk": "Завантаження використання провайдерів…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "uk": "Немає зареєстрованих машин."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "uk": "Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. Показано останнє оновлення."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "uk": "Anthropic обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "uk": "OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення."
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "uk": "Не вдалося перевірити використання цього облікового запису. Показано останнє оновлення."
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "uk": "Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення."
   }
 ]

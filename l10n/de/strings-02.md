@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
+| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -289,6 +291,8 @@
 | Couldn't start the move. | Der Umzug konnte nicht gestartet werden. | MachineRenameDialog (fallbackMessage) | `src/bb-0.50-15.json` |
 | Couldn't start the tunnel | Der Tunnel konnte nicht gestartet werden |  | `src/bb-0.50-28.json` |
 | Couldn't transcribe your recording | Deine Aufnahme konnte nicht transkribiert werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Couldn’t check usage for this account. | Die Nutzung dieses Kontos konnte nicht geprüft werden. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | Die Nutzung dieses Kontos konnte nicht geprüft werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | Konnte nicht prüfen, ob Rechner diesen Server erreichen. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Couldn’t clean up leftover worktrees | Übrig gebliebene Worktrees konnten nicht bereinigt werden | plugin storage-retention (worktrees) | `src/bb-0.50-33.json` |
 | Couldn’t delete archived thread files | Dateien archivierter Threads konnten nicht gelöscht werden | plugin storage-retention (archivedFileCleanup) | `src/bb-0.50-33.json` |
@@ -1005,9 +1009,5 @@
 | Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

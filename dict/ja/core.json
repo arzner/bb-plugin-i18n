@@ -290,5 +290,53 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "ja": "Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "ja": "このアカウントの使用量を収集できませんでした。使用量を更新してみてください。"
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "ja": "Anthropic がこのアカウントの使用量チェックをレート制限しています。"
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "ja": "OpenAI がこのアカウントの使用量チェックをレート制限しています。"
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "ja": "このアカウントの使用量を確認できませんでした。"
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "ja": "このアカウントの使用量はまだ確認されていません。"
+  },
+  {
+    "en": "Loading provider usage…",
+    "ja": "プロバイダーの使用量を読み込み中…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "ja": "登録されているマシンはありません。"
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "ja": "このアカウントの使用量を収集できませんでした。使用量を更新してみてください。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "ja": "Anthropic がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "ja": "OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "ja": "このアカウントの使用量を確認できませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "ja": "このアカウントの使用量はまだ確認されていません。前回の更新内容を表示しています。"
   }
 ]

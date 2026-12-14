@@ -625,6 +625,19 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |
 | &lt;machine&gt; is offline. Showing last update. | “Server” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | “Server” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |
+| Couldn’t check usage for this account. | 이 계정의 사용량을 확인할 수 없습니다. |
+| Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | 이 계정의 사용량을 확인할 수 없습니다. 마지막 업데이트를 표시합니다. |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | 공급자 사용량 불러오는 중… |
+| No machines are enrolled. (bb 0.43) | 등록된 머신이 없습니다. |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "3시간 전 · Server".
 
 ## Question card with several questions (#180)
 

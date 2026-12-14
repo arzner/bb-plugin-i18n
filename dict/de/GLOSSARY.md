@@ -467,6 +467,19 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |
 | &lt;machine&gt; is offline. Showing last update. | Server ist offline. Der letzte Stand wird angezeigt. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic drosselt die Nutzungsabfragen für dieses Konto. |
+| Couldn’t check usage for this account. | Die Nutzung dieses Kontos konnte nicht geprüft werden. |
+| Usage has not been observed for this account. | Für dieses Konto wurde noch keine Nutzung beobachtet. |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | Die Nutzung dieses Kontos konnte nicht geprüft werden. Der letzte Stand wird angezeigt. |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt. |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | Anbieter-Nutzung wird geladen… |
+| No machines are enrolled. (bb 0.43) | Es sind keine Rechner registriert. |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "vor 3 Std. · Server".
 
 ## Question card with several questions (#180)
 

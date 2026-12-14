@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote server | 遠端伺服器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
+| Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Remove all | 全部移除 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove anyway | 仍然移除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | 移除附件？ | plugin tasks (title) | `src/bb-0.51-10.json` |
+| Remove attachments over the 25 MB limit before creating the task. | 建立任務前，請移除超過 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove checkout | 移除工作副本 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | 移除截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
@@ -998,13 +1006,5 @@
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 清單中顯示的對話狀態：使用中、已封存或兩者。至少選擇一種。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
-| Thread list couldn't load. | 無法載入對話清單。 | index (message) | `src/bb-0.51-07.json` |
-| Thread Management | 對話管理 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread name | 對話名稱 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
-| Thread needs user input | 對話需要使用者輸入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
-| Thread nesting is limited to 4 levels. | 對話巢狀最多 4 層。 | index (body) | `src/bb-0.51-07.json` |
-| Thread not running | 對話未在執行 | index (title) | `src/bb-0.51-07.json` |
-| Thread outline | 對話大綱 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

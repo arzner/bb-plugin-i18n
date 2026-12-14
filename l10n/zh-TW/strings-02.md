@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom section ids that are collapsed. | 已摺疊的自訂區段 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Custom theme name collides with a built-in palette id | 自訂主題名稱與內建配色 ID 衝突 | index (text) | `src/bb-0.51-02.json` |
+| Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 自訂主題名稱可使用字母、數字、「.」、「\_」和「-」，且不能以「.」開頭 | index (text) | `src/bb-0.51-02.json` |
+| Customizable navigation, new and improved ACP support, and diff review | 可自訂的導覽、全新改進的 ACP 支援和差異審閱 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Customize actions | 自訂操作 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。 | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
 | Customize footer | 自訂頁尾 | index (text) | `src/bb-0.51-02.json` |
@@ -1004,9 +1008,5 @@
 | Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
-| Loading models from the selected machine... | 正在從所選機器載入模型… | root-compose (text) | `src/bb-0.51-04.json` |
-| Loading models... | 正在載入模型… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading more… | 正在載入更多… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

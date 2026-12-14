@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
+| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
+| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -311,6 +316,7 @@
 | No machine | Без машины | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | No machine is online. Start one to choose a project folder. | Ни одна машина не в сети. Запусти машину, чтобы выбрать папку проекта. | ProjectPathDialog (text) | `src/wave2-09.json` |
 | No machines | Нет машин | TerminalHostSelector (value) | `src/wave2-09.json` |
+| No machines are enrolled. | Ни одна машина не подключена. |  | `core.json` |
 | No machines are paired yet. | Пока нет сопряжённых машин. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | No machines available. | Нет доступных машин. | SettingsView (message) | `src/wave2-06.json` |
 | No machines connected yet | Пока не подключено ни одной машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -690,6 +696,8 @@
 | Open workspace in Htop (Ctrl + O) | Открыть рабочую область в Htop (Ctrl + O) |  | `src/wave2-10.json` |
 | Open worktree settings, such as warm worktrees | Открыть настройки рабочих деревьев, например готовые рабочие деревья | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
 | OpenAI | *kept in English on purpose* |  | `src/wave2-06.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | opener.extensions))\].sort(), \[fileOpeners\], ); if (extensions.length === 0) return null; return ( | *same as English* |  | `src/wave2-12.json` |
 | opener.extensions.includes(extension)); const location = getExperimentalFileLocationStart(intent.location); return ( | *same as English* |  | `src/wave2-12.json` |
 | opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time. | открытие или закрытие страницы плагина больше не пересчитывает стили всего приложения, а меню «Открыть» отвечает мгновенно вместо повторного сканирования твоих приложений каждый раз. |  | `src/wave5.json` |
@@ -1003,13 +1011,5 @@
 | Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
 | Privacy | Конфиденциальность |  | `src/wave2-06.json` |
 | Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
-| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
-| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
-| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
-| Progress update | Обновление прогресса |  | `src/wave2-10.json` |
-| Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
-| Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
-| Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
-| Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

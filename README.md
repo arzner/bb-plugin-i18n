@@ -268,6 +268,7 @@ in every language:
 | | a machine a machine provider made (a cloud machine), whose MachineLabel shows the provider's logo in place of the icon: its row in Settings → Machines, the composer's machine button and list of machines, the machine under a thread's composer next to the project, the Info panel | the span after the logo (`span[aria-hidden="true"]`) in each of these places only, since the same logo span leads an agent's or an environment's label: `[data-machine-row] > a`, the only child of a `button[data-promptbox-shrinkable-control]`'s content, `[role="option"][data-value^="host_"]` after the status dot, the span after a `[data-option-display]`, `dd > span[title$=" (connected)"] > span:first-child` (or "offline", "unavailable") after a `dt` with the logo; a plugin's own icon (`data-icon-root`) is no logo |
 | | Settings → Plugins → Concurrency limit: a machine's row, and its field's hint "<name> thread limit" | the row's title in the rows of the section with a heading ("Host limits") of `[data-bb-plugin="concurrency-limit"]`; the hint by the template `{name} thread limit` only, the name as bb wrote it |
 | | the machine a terminal starts on (bb's TerminalHostSelector): a new tab's "Start terminal" and the header of a file preview, the machine alone, or as a menu's button and the menu's items (a portal; on a phone a drawer) | the value (`[data-promptbox-full-label]` of the `[data-option-display]`) or the button's label in the last slot after `#file-search-result-start-terminal`; elsewhere only bb's label of the picker tells a machine apart, read in English: a value whose label for screen readers is "Machine: ", the name on a `button[aria-haspopup="menu"]` whose `aria-label` is "Machine" (in the span with its `title`), an item's label in a menu (`[role="menu"]`, the phone's `[role="dialog"]`) that `aria-labelledby` names after an element labelled "Machine"; bb's "Loading…" and "No machines" as the plain value stay bb's labels (the menu's button always names a machine), and the same markup with another label (the composer's model, a reasoning level) is translated |
+| | the Account Pooler's details dialog of an account (bb 0.52): the machine after the time of "Last used" ("3h ago · Server", #231) | the `dd`, one text, right after the `dt` that reads "Last used" in bb's English, in the facts' `dl` of a dialog of the plugin (`ACCOUNT_DIALOG_SELECTOR`, a phone's drawer too; no other dialog of the plugin has a `dl`): the time bb writes first ("just now", "5 min ago", "3h ago", "2d ago") is translated by its own entries, everything from the " · " after it is kept as written, a " · " in the machine's name too; the time alone and bb's "Never" are labels as before, and the user's own entry for the whole value wins |
 | | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | | the dialog that installs bb's CLI skills (Settings, with several machines): each machine's name and its checkbox's hint | the span after the status dot (an empty `span[aria-hidden="true"]`) after a `button[role="checkbox"]` in a `label` of a `[role="dialog"]`; the checkbox's `aria-label` while it is the name beside it |
@@ -789,6 +790,21 @@ machine.") is a note, translated only by an entry of its whole text (a
 provider's error that is exactly "Error" reads by that entry); the
 user's own entry for the whole notice wins, also one without the last
 mark. A note bb moves out of these places is read afresh as a label.
+The Account Pooler, as a usage source, writes its own message as an
+account's state when it has no windows to show (#229): "Usage could not
+be collected for this account. Try refreshing usage.", "Couldn’t check
+usage for this account.", "Usage has not been observed for this
+account." and "<provider> is rate-limiting usage checks for this
+account.", which it writes for two providers only, "Anthropic" and
+"OpenAI". bb shows such a message as the account's state, or, when a
+refresh fails while bb still shows the account's last windows, as its
+refresh error with "Showing last update." after it (bb's server keeps
+the last good answer and makes the new message the refresh error). Each
+message has an exact entry of the whole note, alone and with "Showing
+last update.", the rate-limiting one an entry per provider, as a note
+never reads a template. bb 0.43's panel
+without a machine writes "Loading provider usage…" and "No machines are
+enrolled." right in its tab panel (#234), exact entries too.
 
 ### Window title
 

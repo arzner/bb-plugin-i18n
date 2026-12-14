@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | 指示 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | インターフェース | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | 中断（Ctrl+C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
@@ -213,6 +217,7 @@
 | Loading preview… | プレビューを読み込み中… | FilePreview (text) | `src/bb-0.51-03.json` |
 | Loading projects… | プロジェクトを読み込み中… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-03.json` |
 | Loading prompts timed out. Try again. | プロンプトの読み込みがタイムアウトしました。もう一度お試しください。 | plugin prompt-library (text) | `src/bb-0.51-08.json` |
+| Loading provider usage… | プロバイダーの使用量を読み込み中… |  | `core.json` |
 | Loading providers… | プロバイダーを読み込み中… | SettingsView (text) | `src/bb-0.51-03.json` |
 | Loading queued messages | キュー内のメッセージを読み込み中 | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading reasoning levels | 推論レベルを読み込み中 | ModelReasoningMenu (aria-label) | `src/bb-0.51-03.json` |
@@ -591,6 +596,7 @@
 | No machine has a token yet. | まだトークンを持っているマシンはありません。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | No machine is online. Start one to choose a project folder. | オンラインのマシンがありません。プロジェクトのフォルダーを選ぶには、マシンを起動してください。 | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | マシンがありません | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | 登録されているマシンはありません。 |  | `core.json` |
 | No machines are paired yet. | まだペアリングされているマシンはありません。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | 利用可能なマシンはありません。 | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | まだマシンが接続されていません | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -858,6 +864,8 @@
 | Open with built-in preview | 組み込みプレビューで開く | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
 | Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -1002,13 +1010,5 @@
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin installed | プラグインをインストールしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin is up to date | プラグインは最新です | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin marketplaces | プラグインマーケットプレイス | index (label) | `src/bb-0.51-04.json` |
-| Plugin not found. | プラグインが見つかりません。 | ToolsView (message) | `src/bb-0.51-04.json` |
-| Plugin pages | プラグインのページ | CommandPaletteBody (group) | `src/bb-0.51-04.json` |
-| Plugin publishing skill | プラグイン公開のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
-| Plugin removal failed | プラグインの削除に失敗しました | ToolsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

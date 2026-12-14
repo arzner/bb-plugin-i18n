@@ -1506,5 +1506,53 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "ru": "Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "ru": "Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "ru": "Anthropic ограничивает частоту проверок расхода этого аккаунта."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "ru": "OpenAI ограничивает частоту проверок расхода этого аккаунта."
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "ru": "Не удалось проверить расход этого аккаунта."
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "ru": "Данные о расходе этого аккаунта ещё не получены."
+  },
+  {
+    "en": "Loading provider usage…",
+    "ru": "Загрузка расхода провайдеров…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "ru": "Ни одна машина не подключена."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "ru": "Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. Показано последнее обновление."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "ru": "Anthropic ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "ru": "OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "ru": "Не удалось проверить расход этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "ru": "Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление."
   }
 ]
