@@ -4,7 +4,7 @@
  * spaces between them, a dialog sentence around a count), what is never
  * touched, and what happens when bb changes a row afterwards.
  */
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { compileContext } from "./context.js";
 import { compilePluginNames } from "./plugin-names.js";
@@ -799,5 +799,389 @@ describe("a row read piece by piece beside other rows (#171)", () => {
     tr.stop();
     translator = null;
     expect(texts(row)).toEqual(["Waiting for approval", " ", "to run", " ", "Open"]);
+  });
+});
+
+/**
+ * Builds a page with `build`, lets bb change it (`change`) once with the
+ * translator running and once before it starts: the texts of the page,
+ * in order, after each. A row must read the same both ways (#227, #228).
+ */
+async function lateAndFirst(
+  begin: () => Translator,
+  build: () => void,
+  change: () => void,
+): Promise<{ late: (string | null)[]; first: (string | null)[]; english: (string | null)[] }> {
+  const all = () => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const found: (string | null)[] = [];
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      // An icon's title is never a piece.
+      if (node.parentElement?.closest("svg") == null) found.push(node.textContent);
+    }
+    return found;
+  };
+  root.replaceChildren();
+  build();
+  const tr = begin();
+  change();
+  await settle(tr);
+  const late = all();
+  tr.stop();
+  translator = null;
+  const english = all();
+  root.replaceChildren();
+  build();
+  change();
+  const again = begin();
+  const first = all();
+  again.stop();
+  translator = null;
+  return { late, first, english };
+}
+
+/**
+ * A row's value that bb renders after the row's words (#227): filled into
+ * an empty text, added as a text or an element, nested in several, next to
+ * an icon's title, and a value with no translation of its own or one kept
+ * as written. It joins the row as on a first render, with the user's word
+ * for a piece and without it.
+ */
+describe("a value that comes after its row's words (#227)", () => {
+  const OPEN: RowEntry = {
+    en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
+    text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
+  };
+  const SENT: RowEntry = { en: "__BB_NODE_A__Sent to __BB_FIXED_B__", text: "__BB_NODE_A__Отправлено в тред __BB_FIXED_B__", trailingSibling: true };
+  const BRANCH: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+  const ASSIGNED: RowEntry = { en: `__BB_FIXED_A__ ${B}assigned to ${C}parent`, text: `__BB_FIXED_A__ ${B}назначен ${C}родителю` };
+  const ROWS_DICT = { ...DICT, Open: "Открыть", Settings: "Настройки", "Sent to": "Отправлено", New: "Новый", File: "Файл" };
+  const REST = " and discard your unsaved changes?";
+
+  const begin = (user?: Readonly<Record<string, string>>) => () =>
+    start({
+      dictionary: { ...ROWS_DICT, ...user },
+      rows: compileRows("ru", [OPEN, SENT, BRANCH, ASSIGNED, ...ENTRIES], {
+        overridden: user,
+        onInvalid: (error) => {
+          throw error;
+        },
+      }),
+      userEntries: user ?? null,
+    });
+
+  /** The Monaco prompt's paragraph, `value` where the file goes. */
+  function prompt(...value: (string | Node)[]): HTMLElement {
+    const p = document.createElement("p");
+    p.append("Open ", ...value, REST);
+    root.append(p);
+    return p;
+  }
+
+  const nested = (depth: number, text: string) => {
+    const outer = document.createElement("span");
+    let inner = outer;
+    for (let level = 1; level < depth; level += 1) inner = inner.appendChild(document.createElement("span"));
+    inner.append(text);
+    return outer;
+  };
+
+  /** Where bb puts the file's name in the prompt later. */
+  const shapes: [string, () => void, (name: string) => void][] = [
+    ["filled into an empty text", () => void prompt(""), (name) => (root.querySelector("p")!.childNodes[1]!.textContent = name)],
+    ["added as a text between the words", () => void prompt(), (name) => root.querySelector("p")!.insertBefore(document.createTextNode(name), root.querySelector("p")!.childNodes[1]!)],
+    ["added in an element", () => void prompt(), (name) => root.querySelector("p")!.insertBefore(nested(1, name), root.querySelector("p")!.childNodes[1]!)],
+    ["added inside three elements", () => void prompt(), (name) => root.querySelector("p")!.insertBefore(nested(3, name), root.querySelector("p")!.childNodes[1]!)],
+    [
+      "added beside an icon's title",
+      () => void prompt(),
+      (name) => {
+        const span = document.createElement("span");
+        span.innerHTML = `<svg aria-hidden="true"><title>File</title></svg>`;
+        span.append(name);
+        root.querySelector("p")!.insertBefore(span, root.querySelector("p")!.childNodes[1]!);
+      },
+    ],
+    ["filled into an empty text three elements down", () => void prompt(nested(3, "")), (name) => (root.querySelector("p span span span")!.firstChild!.textContent = name)],
+    ["added into an empty element three elements down", () => void prompt(nested(3, "")), (name) => root.querySelector("p span span span")!.replaceChildren(name)],
+  ];
+  const users: [string, Readonly<Record<string, string>> | undefined][] = [
+    ["without user entries", undefined],
+    ["with the user's word for a piece", { Open: "Раскрыть" }],
+  ];
+
+  describe.each(users)("%s", (_, user) => {
+    it.each(shapes)("joins a file name %s, as on a first render", async (_, build, fill) => {
+      for (const name of ["other.txt", "Settings", "Open"]) {
+        const { late, first, english } = await lateAndFirst(begin(user), build, () => fill(name));
+        expect(late, name).toEqual(first);
+        // The row came together: the file as written, the words translated.
+        expect(late, name).toContain(name);
+        expect(late.join(""), name).toContain(user === undefined ? "Открыть " : "Раскрыть ");
+        expect(late.join(""), name).not.toContain("Настройки");
+        expect(english.join(""), name).toBe(`Open ${name}${REST}`);
+      }
+    });
+  });
+
+  describe.each(users)("\"Sent to\" and a mention that comes later, %s", (_, user) => {
+    const row = () => {
+      const outer = document.createElement("div");
+      outer.innerHTML = `<span><span id="row" title="Sent to Lead"><span>Sent to</span> </span></span>`;
+      root.append(outer);
+    };
+    const mention = (title: string) => {
+      const link = document.createElement("a");
+      link.dataset.promptMention = "true";
+      link.href = "/t";
+      link.innerHTML = `<svg aria-hidden="true"><title>Thread</title></svg><span>${title}</span>`;
+      return link;
+    };
+
+    it("joins a mention bb adds after the words", async () => {
+      for (const title of ["Lead", "Settings", "Waiting for approval"]) {
+        const { late, first } = await lateAndFirst(begin(user), row, () => document.getElementById("row")!.append(mention(title)));
+        expect(late, title).toEqual(first);
+        expect(late.join(""), title).toContain(`Отправлено в тред ${title}`);
+      }
+    });
+
+    it("joins the title bb fills into the mention later", async () => {
+      const build = () => {
+        row();
+        document.getElementById("row")!.append(mention(""));
+      };
+      const { late, first } = await lateAndFirst(begin(user), build, () => {
+        document.querySelector("#row a span")!.append("Lead");
+      });
+      expect(late).toEqual(first);
+      expect(late.join("")).toContain("Отправлено в тред Lead");
+    });
+  });
+
+  it("takes a word of ours that bb moves into its row", async () => {
+    // The word starts out of the row's reach, and the row out of the
+    // word's: three elements up from either hold nothing of the other.
+    const build = () => {
+      root.innerHTML = `<div><div><div id="from"><span>Open </span></div></div></div><div><div><div id="to"></div></div></div>`;
+      const p = document.createElement("p");
+      p.append("Settings", REST);
+      document.getElementById("to")!.append(p);
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const p = root.querySelector("p")!;
+      p.insertBefore(document.querySelector("#from span")!.firstChild!, p.firstChild);
+    });
+    expect(late).toEqual(first);
+    expect(late).toEqual(["Открыть ", "Settings", " и отбросить несохранённые изменения?"]);
+  });
+
+  it("takes a word of ours that bb moves into its row alone, beside a mention", async () => {
+    const build = () => {
+      root.innerHTML =
+        `<div id="from"><span>Sent to</span></div><div><span id="row"> ` +
+        `<a data-prompt-mention="true" href="/t"><span>Lead</span></a></span></div>`;
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const row = document.getElementById("row")!;
+      row.insertBefore(document.querySelector("#from span")!, row.firstChild);
+    });
+    expect(late).toEqual(first);
+    expect(late.join("")).toContain("Отправлено в тред Lead");
+  });
+
+  it("reads a row anew when bb changes its fixed value into a word that starts another row first", async () => {
+    // "<thread> assigned to parent" holds its thread while bb renames it,
+    // but a name that reads "branch" after "New" is "New branch" on a
+    // first render.
+    const build = () => void timelineRow("New", "Settings", "assigned to", "parent");
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      root.querySelectorAll("span span")[1]!.firstChild!.textContent = "branch";
+    });
+    expect(first).toEqual(["Новая", " ", "ветка", " ", "assigned to", " ", "parent"]);
+    expect(late).toEqual(first);
+  });
+
+  it("lets a row that comes together take a piece first from a row in an element inside it", async () => {
+    // "New" + "branch" is a row of their own element until "to run" comes:
+    // on a first render "Waiting for approval" takes "New" as its command.
+    const build = () => {
+      root.innerHTML = `<div id="row"><span>Waiting for approval</span> <span id="branch"><span>New</span> <span>branch</span></span></div>`;
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const words = document.createElement("span");
+      words.textContent = "to run";
+      document.getElementById("row")!.insertBefore(words, document.getElementById("branch"));
+    });
+    expect(first.join("")).toContain("на запускNew");
+    expect(late).toEqual(first);
+  });
+
+  it("holds its fixed value while bb changes it into a text that is no row's word", async () => {
+    const row = timelineRow("Waiting for approval", "to run", "ls");
+    const tr = begin()();
+    const fixed = row.querySelectorAll("span")[2]!.firstChild as Text;
+    fixed.data = "Settings";
+    await settle(tr);
+    expect(texts(row)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "Settings"]);
+  });
+
+  it("leaves a label that no row takes as a fixed slot as it is", async () => {
+    const p = document.createElement("p");
+    p.append("Open ");
+    root.append(p);
+    const tr = begin({ Open: "Раскрыть" })();
+    p.append("Settings");
+    await settle(tr);
+    expect(texts(p)).toEqual(["Раскрыть ", "Настройки"]);
+  });
+
+  it("completes a row when bb empties a text between its words", async () => {
+    const build = () => void timelineRow("Waiting for approval", "x", "to run", "ls");
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      root.querySelectorAll("span span")[1]!.firstChild!.textContent = " ";
+    });
+    expect(late).toEqual(first);
+    expect(late.join("")).toContain("Ожидание одобрения");
+    expect(late.join("")).toContain("на запуск");
+  });
+});
+
+/**
+ * A text between a row's pieces that bb changes in an element of its own
+ * (`<span> </span>`, #228): the row is read again, as on a first render,
+ * whatever the language does with the spaces between its pieces, with the
+ * user's word for a piece and without it.
+ */
+describe("a text bb changes between a row's pieces, in an element of its own (#228)", () => {
+  /**
+   * "Waiting for approval" + `<span> </span>` + "to run" + a command, as the
+   * issue's row; the command "Read" is a key of the dictionary, so a value
+   * the row still held would read English.
+   */
+  const build = () => {
+    const row = document.createElement("span");
+    row.innerHTML = "<span>Waiting for approval</span><span> </span><span>to run</span> <span>Read</span>";
+    root.append(row);
+  };
+  const write = () => {
+    root.querySelectorAll("span span")[1]!.firstChild!.textContent = "other";
+  };
+  const cases: [string, () => Translator][] = [
+    ["ru", () => start()],
+    ["ru with the user's word for a piece", () => start({
+      dictionary: { ...DICT, "Waiting for approval": "Жду" },
+      rows: compileRows("ru", ENTRIES, { overridden: { "Waiting for approval": "Жду" } }),
+      userEntries: { "Waiting for approval": "Жду" },
+    })],
+    ["zh-CN", () => start({ dictionary: { Read: "读取" }, rows: compileRows("zh-CN", ZH) })],
+    ["zh-CN with the user's word for a piece", () => start({
+      dictionary: { Read: "读取", "Waiting for approval": "等" },
+      rows: compileRows("zh-CN", ZH, { overridden: { "Waiting for approval": "等" } }),
+      userEntries: { "Waiting for approval": "等" },
+    })],
+  ];
+
+  it.each(cases)("dissolves the row in %s", async (_, begin) => {
+    const { late, first } = await lateAndFirst(begin, build, write);
+    expect(late).toEqual(first);
+    // No row reads around "other": its pieces are labels of their own.
+    expect(late.join("")).not.toMatch(/на запуск|以运行/);
+    expect(late).not.toContain("Read");
+  });
+
+  it("dissolves a row when bb writes into a whitespace text three elements down between its pieces", async () => {
+    const deep = () => {
+      const row = document.createElement("span");
+      row.innerHTML = "<span>Waiting for approval</span><b><i><s> </s></i></b><span>to run</span> <span>Read</span>";
+      root.append(row);
+    };
+    const { late, first } = await lateAndFirst(() => start(), deep, () => {
+      root.querySelector("s")!.firstChild!.textContent = "other";
+    });
+    expect(late).toEqual(first);
+    expect(late.join("")).not.toContain("на запуск");
+  });
+
+  it("reads the row again, and keeps it, when bb changes a text after it in the row's element", async () => {
+    const after = () => {
+      build();
+      root.querySelector("span")!.insertAdjacentHTML("beforeend", " <span><i>2m</i></span>");
+    };
+    const { late, first } = await lateAndFirst(() => start(), after, () => {
+      root.querySelector("i")!.firstChild!.textContent = "3m";
+    });
+    expect(late).toEqual(first);
+    expect(late.join("")).toContain("Ожидание одобрения на запуск Read");
+  });
+
+  it("holds the row while bb changes its fixed piece", async () => {
+    build();
+    const tr = start();
+    const command = root.querySelectorAll("span span")[3]!.firstChild as Text;
+    command.data = "Running";
+    await settle(tr);
+    // "Running" is a key of the dictionary: the row holds it as its value.
+    expect(root.textContent).toBe("Ожидание одобрения на запуск Running");
+  });
+});
+
+/**
+ * What bb's changes outside rows cost the rows (#227, #228): no row is read
+ * for labels bb adds beside a standing row, nor for words streamed into a
+ * message, and a count that ticks beside a row word reads only its own.
+ */
+describe("bb's changes outside rows", () => {
+  type Private = { rowPieces: (...args: unknown[]) => unknown; translateRow: (...args: unknown[]) => unknown };
+  const spy = (name: keyof Private) => vi.spyOn(Translator.prototype as unknown as Private, name);
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("read no row: 80 labels added at once, a message's words streamed in", async () => {
+    const row = timelineRow("Waiting for approval", "to run", "ls");
+    const list = document.createElement("div");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    message.innerHTML = "<div><p>Hello</p></div>";
+    root.append(list, message);
+    const tr = start({ dictionary: { ...DICT, Settings: "Настройки" } });
+    const pieces = spy("rowPieces");
+    for (let index = 0; index < 80; index += 1) {
+      const button = document.createElement("button");
+      button.textContent = "Settings";
+      list.append(button);
+    }
+    await settle(tr);
+    expect(list.textContent).toBe("Настройки".repeat(80));
+    const p = message.querySelector("p")!;
+    for (let index = 0; index < 20; index += 1) {
+      (p.firstChild as Text).data += " word";
+      await settle(tr);
+      const span = document.createElement("span");
+      span.textContent = ` word${index}`;
+      p.append(span);
+      await settle(tr);
+    }
+    expect(pieces).not.toHaveBeenCalled();
+    expect(row.textContent).toBe("Ожидание одобрения на запуск ls");
+  });
+
+  it("read only the count's own row search when a count ticks beside a row word", async () => {
+    const box = document.createElement("div");
+    box.innerHTML = "<span>Listed</span> <span>12</span>";
+    root.append(box);
+    const FIX: RowEntry = { en: `${A}{n} ${B}to fix`, text: `${A}{n} ${B}исправить` };
+    const tr = start({ rows: compileRows("ru", [FIX, ...ENTRIES], { onInvalid: (error) => { throw error; } }) });
+    const search = spy("translateRow");
+    const count = box.lastElementChild!.firstChild as Text;
+    for (let tick = 13; tick < 23; tick += 1) {
+      count.data = String(tick);
+      await settle(tr);
+    }
+    // The count is a row word ("{n} to fix") and looks for its row, once per
+    // change; "Listed" beside it is not read again.
+    expect(search).toHaveBeenCalledTimes(10);
+    expect(search.mock.calls.every(([node]) => node === count)).toBe(true);
   });
 });

@@ -1542,10 +1542,28 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   where the piece starts or ends with an English word is bb's spacing and
   does not count (" at me.getbb.app" for "at {name}").
 - When bb changes a piece of a translated row (the row turns into "Running
-  ls"), or adds, removes or replaces a node in the row's element, the row
-  dissolves: its pieces get their English back and are translated again,
-  alone or as the row anew. Each piece keeps the English bb last wrote, so
-  turning translation off restores exactly that.
+  ls"), adds, removes or replaces a node anywhere in the row's element, or
+  changes any other text the row was read from (a word written into a
+  `<span> </span>` between two pieces, in whatever element of the row's it
+  is, #228), the row dissolves: its pieces get their English back and are
+  translated again, alone or as the row anew. A fixed piece bb changes
+  (a command, a thread's title) keeps the row standing, unless bb empties
+  it or it now reads as a row's word, which may start another row. Each
+  piece keeps the English bb last wrote, so turning translation off
+  restores exactly that.
+- A row's value that bb renders after the row's words (#227), a file's
+  name filled into an empty text or added between the words later, at any
+  depth, translated as a label of its own or not, or the recipient's
+  mention after "Sent to", joins the row: when bb adds or removes a node,
+  or turns a text from whitespace into words or back, in an element where
+  a row's word looked for its row and found none, the row's words there
+  look again. So does a word bb moves into its row that shows a
+  translation of ours. Together with the rows bb changed, they are read in
+  document order, and the rows that hold a piece in that element are
+  taken apart first: the page reads as a first render of it would. Only
+  the elements above bb's change are looked at, once per update, and only
+  where a row stands or waits: a list of labels, an agent's streamed words
+  or a count that ticks cost the rows nothing.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
@@ -1886,13 +1904,14 @@ section.
 - A [row entry](#sentences-split-into-pieces) can only fill the pieces bb
   rendered: it cannot add a space (a slot boundary without one in bb stays
   glued) and cannot remove the CSS gap between the pieces of a one-line
-  timeline row (Chinese and Japanese rows show a 4 px gap there). A row
-  whose value bb renders after its words, in a later update, is not
-  found: only a new translated piece looks for its row. Such a value reads
-  as a label of its own then, also next to the user's word for a piece of
-  the row. The
-  hover hint (`title`) of a timeline row is bb's whole English sentence in
-  one string; rows do not translate it.
+  timeline row (Chinese and Japanese rows show a 4 px gap there). A row's
+  words look for it again only where bb changes something in an element
+  they looked through: a row that comes together only because bb removed
+  texts from a larger element (one with more than 16 pieces or 64 texts
+  when the words were read, a list) is found only when bb renders one of
+  its words again. The hover hint (`title`) of a
+  timeline row is bb's whole English sentence in one string; rows do not
+  translate it.
 - A timeline search row ("Searched for useState in src") is one sentence
   only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes

@@ -751,3 +751,180 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
     }
   });
 });
+
+/**
+ * The page's texts after `change`, once made while the translator runs and
+ * once before it starts (a first render of the same page), with the user's
+ * own entries `user`. A row reads the same both ways (#227, #228).
+ */
+async function lateAndFirst(
+  locale: DictionaryLocale,
+  user: Readonly<Record<string, string>> | undefined,
+  build: () => void,
+  change: () => void,
+): Promise<{ late: string[]; first: string[] }> {
+  const begin = () => {
+    translator = new Translator({
+      dictionary: dictionaryFor(locale, user),
+      templates: patternsFor(locale),
+      rows: rowsFor(locale, user),
+      root: document.body,
+      editorPlaceholders: [],
+      userEntries: user ?? null,
+    });
+    translator.start();
+    return translator;
+  };
+  // The texts a reader sees: an icon's title is none.
+  const shown = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const found: string[] = [];
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      if (node.parentElement?.closest("svg") == null) found.push(node.textContent ?? "");
+    }
+    return found;
+  };
+  document.body.replaceChildren();
+  build();
+  const tr = begin();
+  change();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  tr.flush();
+  const late = shown();
+  tr.stop();
+  document.body.replaceChildren();
+  build();
+  change();
+  const again = begin();
+  const first = shown();
+  again.stop();
+  translator = null;
+  return { late, first };
+}
+
+const USERS: readonly [string, Readonly<Record<string, string>> | undefined][] = [
+  ["without user entries", undefined],
+  ["with the user's word for a piece", { Open: "[open]", "Waiting for approval": "[waiting]", "Sent to": "[sent]" }],
+];
+
+/**
+ * The Monaco prompt and "Sent to" when their value comes after their words
+ * (#227): the file name filled in or added later, at any depth, the
+ * recipient's mention added later or its title filled in. Each reads as a
+ * first render of the same page, in every language, with the user's word
+ * for a piece and without it.
+ */
+describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s", (locale) => {
+  const REST = " and discard your unsaved changes?";
+
+  function prompt(...value: (string | Node)[]): HTMLElement {
+    const banner = document.createElement("div");
+    banner.setAttribute("role", "status");
+    banner.append("Open ", ...value, REST);
+    for (const label of ["Discard and open", "Cancel"]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      banner.append(button);
+    }
+    document.body.append(banner);
+    return banner;
+  }
+
+  const nested = (depth: number, text: string) => {
+    const outer = document.createElement("span");
+    let inner = outer;
+    for (let level = 1; level < depth; level += 1) inner = inner.appendChild(document.createElement("span"));
+    inner.append(text);
+    return outer;
+  };
+  const banner = () => document.querySelector('[role="status"]')!;
+  const beforeRest = (node: Node) => banner().insertBefore(node, banner().childNodes[1]!);
+
+  const shapes: [string, () => void, (name: string) => void][] = [
+    ["filled into an empty text", () => void prompt(""), (name) => (banner().childNodes[1]!.textContent = name)],
+    ["added as a text", () => void prompt(), (name) => void beforeRest(document.createTextNode(name))],
+    ["added in an element", () => void prompt(), (name) => void beforeRest(nested(1, name))],
+    ["added inside three elements", () => void prompt(), (name) => void beforeRest(nested(3, name))],
+    [
+      "added beside an icon's title",
+      () => void prompt(),
+      (name) => {
+        const span = document.createElement("span");
+        span.innerHTML = `<svg aria-hidden="true"><title>File</title></svg>`;
+        span.append(name);
+        beforeRest(span);
+      },
+    ],
+    [
+      "filled into an empty text three elements down",
+      () => void prompt(nested(3, "")),
+      (name) => (banner().querySelector("span span span")!.firstChild!.textContent = name),
+    ],
+  ];
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each(shapes)("takes the Monaco prompt's file name %s in", async (_, build, fill) => {
+      for (const name of ["other.txt", "Settings", "Open"]) {
+        const { late, first } = await lateAndFirst(locale, user, build, () => fill(name));
+        expect(late, name).toEqual(first);
+        // The row: the file as written, the words translated (with the
+        // user's word for "Open", piece by piece: the rest has no entry of
+        // its own and stays English, #171).
+        expect(late, name).toContain(name);
+        if (user === undefined) expect(late.join(""), name).not.toMatch(/discard|unsaved/);
+        else expect(late, name).toContain("[open] ");
+      }
+    });
+
+    it.each(["Coordinator", "Settings"])("takes the recipient %j of \"Sent to\" in when the mention comes later", async (title) => {
+      const build = () => {
+        document.body.innerHTML =
+          `<div><span><span><svg aria-hidden="true"></svg><span id="row" title="Sent to ${title}"><span>Sent to</span> </span></span></span></div>`;
+      };
+      const mention = (text: string) => {
+        const link = document.createElement("a");
+        link.dataset.promptMention = "true";
+        link.href = "/projects/p/threads/t";
+        link.innerHTML = `<svg aria-hidden="true"><title>Thread</title></svg><span>${text}</span>`;
+        return link;
+      };
+      const added = await lateAndFirst(locale, user, build, () => document.getElementById("row")!.append(mention(title)));
+      expect(added.late).toEqual(added.first);
+      expect(added.late).toContain(title);
+      expect(added.late).not.toContain("Sent to");
+      const filled = await lateAndFirst(
+        locale,
+        user,
+        () => {
+          build();
+          document.getElementById("row")!.append(mention(""));
+        },
+        () => document.querySelector("#row a span")!.append(title),
+      );
+      expect(filled.late).toEqual(filled.first);
+      expect(filled.late).toEqual(added.first);
+    });
+  });
+});
+
+/**
+ * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
+ * run" + a command, then bb writes a word into the span. The row dissolves
+ * in every language, with the user's word for a piece and without it: the
+ * page reads as a first render of it, the command translated as the label
+ * it is ("Settings"), no longer held as the row's value.
+ */
+describe.each(REGISTRY)("a text bb writes between a row's pieces, in an element of its own (#228), in %s", (locale) => {
+  it.each(USERS)("dissolves the row %s", async (_, user) => {
+    const build = () => {
+      document.body.innerHTML =
+        "<div><span><span>Waiting for approval</span><span> </span><span>to run</span> <span>Settings</span></span></div>";
+    };
+    const { late, first } = await lateAndFirst(locale, user, build, () => {
+      document.querySelectorAll("span span")[1]!.firstChild!.textContent = "other";
+    });
+    expect(late).toEqual(first);
+    expect(late).toContain("other");
+    expect(late).toContain(dictionaryFor(locale).Settings);
+  });
+});

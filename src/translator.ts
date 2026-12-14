@@ -559,6 +559,8 @@ const SENTENCE_NODES = 2 * NAME_SENTENCE_PIECES + 2;
 const INVISIBLE = "svg,style,script,noscript,template";
 /** Edge whitespace of a text: kept around what a slot writes. */
 const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
+/** A text that is not whitespace only, found without copying it (a streamed text grows long). */
+const NOT_BLANK = /\S/;
 
 /**
  * A place with a name around a hint (`Translator.namePlace`): the names it
@@ -588,11 +590,26 @@ interface RowState {
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
   /**
+   * Every text the row was read from (`RowPieces.reads`): when bb changes
+   * one of them, the row is read again (`rowTextChanged`), wherever in the
+   * container it is (#228).
+   */
+  readonly reads: readonly Text[];
+  /**
    * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
    * its own label, which may depend on where it is.
    */
   readonly pieceWise: boolean;
 }
+
+/**
+ * Whether a text of ours that reads as a row's word looks for its row
+ * again (`Translator.translateTextNode`), which a text of ours otherwise
+ * does not: `"row"`, always (`rereadRows`: bb changed something around it,
+ * it may complete its row now); `"moved"`, where bb moved it (it came in a
+ * node bb added); `"no"`, never.
+ */
+type RowLook = "row" | "moved" | "no";
 
 /** A sentence of bb's around a name (`NAME_SENTENCES`) and where a piece is in it. */
 interface NameSentence {
@@ -614,6 +631,12 @@ interface RowPieces {
   readonly spaces: readonly (readonly Text[])[];
   /** Index of the piece that triggered the search. */
   readonly at: number;
+  /**
+   * Every text read, in order: the pieces and all whitespace, also the
+   * whitespace in a protected area that is never emptied; not the text of
+   * an invisible element (`INVISIBLE`), which is never a piece.
+   */
+  readonly reads: readonly Text[];
 }
 
 /** What the plugin adds to bb's page itself: never read as bb's text. */
@@ -789,8 +812,31 @@ export class Translator {
   private rowOf = new WeakMap<Text, RowState>();
   /** The rows found in an element; replaced on revert. */
   private rowsIn = new WeakMap<Element, Set<RowState>>();
-  /** Rows whose element got or lost a node since the last flush. */
+  /** Rows bb changed since the last flush: a text they were read from (`rowTextChanged`). */
   private staleRows = new Set<RowState>();
+  /** The rows read from each text (`RowState.reads`); replaced on revert. */
+  private rowReads = new WeakMap<Text, Set<RowState>>();
+  /**
+   * The elements a row word looked through for its row and found none in
+   * (`translateRow`): when bb changes something under one of them, the row
+   * words there look again (`rereadRows`, #227). Replaced on revert.
+   */
+  private rowWaits = new WeakSet<Element>();
+  /**
+   * Elements bb changed since the last flush, for the rows (`rereadRows`):
+   * `true` where it added or removed a node, `false` where only a text in
+   * it changed.
+   */
+  private touched = new Map<Element, boolean>();
+  /** Nodes bb added since the last flush: a text of ours in one moved. */
+  private added = new Set<Node>();
+  /**
+   * Row words that looked for their row in the current pass and found none
+   * (`translateRow`). The page holds still within a pass, so a second look
+   * (a row word `rereadRows` read that is queued too) would find none
+   * either; forgotten when a row is taken apart, which frees its pieces.
+   */
+  private readonly rowMisses = new Set<Text>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -900,12 +946,16 @@ export class Translator {
       // (`openMachineSheetName`).
       attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded"],
       attributeOldValue: true,
+      // A text that turns from whitespace into words or back changes which
+      // texts are a row's pieces (`rowTextChanged`).
+      characterDataOldValue: true,
     });
     try {
       // Nothing on the page is ours yet: the protected areas need no look.
       this.translateSubtree(this.root, false);
     } finally {
       this.childTextCache.clear();
+      this.rowMisses.clear();
     }
     this.flushMissingSoon();
   }
@@ -925,9 +975,10 @@ export class Translator {
         places?.touched(record.target);
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
-        // A text between a row's pieces changed (the space before a
-        // trailing slot, `trailingSiblingRow`): the row is read again.
-        this.markRowsBeside(record.target);
+        // A text a row was read from changed (a piece, the space between
+        // two, in any element of the row's): the row is read again. A text
+        // filled in may complete a row.
+        this.rowTextChanged(record.target as Text, record.oldValue);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -957,6 +1008,7 @@ export class Translator {
       } else {
         for (const added of record.addedNodes) {
           this.queue.add(added);
+          if (this.rows !== null) this.added.add(added);
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
@@ -973,12 +1025,13 @@ export class Translator {
         this.queueCommitSubject(record);
         this.queueAccountDialog(record.target);
         this.queueUsagePanel(record.target);
-        // A piece replaced, added or removed: the row is read again.
-        this.markRowsAround(record.target);
+        // A piece replaced, added or removed: the rows around are read
+        // again, and so are the row words that wait there.
+        if (record.target.nodeType === Node.ELEMENT_NODE) this.touch(record.target as Element, true);
       }
     }
     if (places !== null) this.queueNamedPlaces(places);
-    if (this.queue.size > 0 || this.staleRows.size > 0) this.scheduleFlush();
+    if (this.queue.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
   }
 
   /**
@@ -1203,16 +1256,21 @@ export class Translator {
     this.queue = new Set();
     const stale = this.staleRows;
     this.staleRows = new Set();
+    const touched = this.touched;
+    this.touched = new Map();
+    const added = this.added;
+    this.added = new Set();
     try {
-      // First the rows whose element changed, so that a new piece joins
-      // its row instead of being translated alone.
-      for (const row of stale) this.dissolveRow(row, null);
+      // First the rows around bb's changes, so that a new piece joins its
+      // row instead of being translated alone.
+      this.rereadRows(stale, touched);
       for (const node of queued) {
         if (!node.isConnected) continue;
-        this.translateSubtree(node, true);
+        this.translateSubtree(node, true, added.has(node));
       }
     } finally {
       this.childTextCache.clear();
+      this.rowMisses.clear();
       // Each write of ours took its own change off the observer; anything
       // left is someone else's.
       const records = this.observer?.takeRecords() ?? [];
@@ -1252,10 +1310,12 @@ export class Translator {
    * `protectedAreas`: whether the protected areas inside `node` are looked
    * through for labels of ours, which only a move can bring there; the
    * first pass, before anything is ours, skips them.
+   * `moved`: bb added `node` (`RowLook`), so a text of ours in it moved.
    */
-  private translateSubtree(node: Node, protectedAreas: boolean): void {
+  private translateSubtree(node: Node, protectedAreas: boolean, moved = false): void {
+    const look: RowLook = moved ? "moved" : "no";
     if (node.nodeType === Node.TEXT_NODE) {
-      this.translateTextNode(node as Text);
+      this.translateTextNode(node as Text, look);
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
@@ -1315,7 +1375,7 @@ export class Translator {
     let current = walker.nextNode();
     while (current !== null) {
       if (current.nodeType === Node.TEXT_NODE) {
-        this.translateTextNode(current as Text);
+        this.translateTextNode(current as Text, look);
       } else {
         this.translateAttributes(current as Element);
       }
@@ -1323,7 +1383,7 @@ export class Translator {
     }
   }
 
-  private translateTextNode(node: Text): void {
+  private translateTextNode(node: Text, look: RowLook = "no"): void {
     // A text of ours that bb wrote over is bb's: the pair is forgotten, so
     // that bb writing our words into it later (off the page, unseen) does
     // not make it ours again.
@@ -1403,9 +1463,11 @@ export class Translator {
     // A note in the usage views is read again too: what it is depends on
     // the panel's header, which bb may render after it (a notice the
     // header tells is a placed text already). So is the Account Pooler's
-    // "Last used" that a label of ours moved into (`accountLastUsed`).
+    // "Last used" that a label of ours moved into (`accountLastUsed`), and
+    // a row word that may complete its row now (`RowLook`).
     if (
       ours &&
+      !(look === "row" || (look === "moved" && this.rowWord(english))) &&
       !leftCard &&
       !this.dependsOnPlace(english) &&
       !this.placedTexts.has(node) &&
@@ -2736,37 +2798,52 @@ export class Translator {
   /**
    * Translates the row around `node` as one unit, if a row entry matches
    * there: the element of the node and up to `ROW_DEPTH` - 1 elements above
-   * it are searched, the smallest first. Whether it did.
+   * it are searched, the smallest first. Whether it did. Where none is
+   * shown, the elements searched wait for the row (`rowWaits`): what bb
+   * changes there later may complete it.
    */
   private translateRow(node: Text, english: string): boolean {
     const rows = this.rows;
-    if (rows === null || english.length > ROW_TEXT_LIMIT) return false;
-    if (!rows.triggers(normalizeKey(english))) return false;
+    if (rows === null || !this.rowWord(english) || this.rowMisses.has(node)) return false;
     let container = node.parentElement;
     let smaller: Element | null = null;
+    const searched: Element[] = [];
+    let shown = false;
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
       const found = this.rowPieces(container, node);
-      if (found === null) return false;
+      // An element larger than a row: none further up is smaller.
+      if (found === null) break;
+      searched.push(container);
       const match = rows.match(found.pieces, found.at);
       if (match !== null) {
-        // An entry made for a trailing slot (`trailingSibling`) holds only
-        // in that shape: its last piece the element right after the one of
-        // its other pieces, a name kept as written ("Sent to" + a mention).
         if (match.entry.trailingSibling === true) {
-          return smaller !== null && trailingSiblingRow(found, match, smaller) && this.applyRow(found, match);
+          // An entry made for a trailing slot (`trailingSibling`) holds only
+          // in that shape: its last piece the element right after the one of
+          // its other pieces, a name kept as written ("Sent to" + a mention).
+          shown = smaller !== null && trailingSiblingRow(found, match, smaller) && this.applyRow(found, match);
+        } else {
+          // The words of a sentence lie together. When the smaller element
+          // already held every translated piece, the row's value would come
+          // from outside it (a button next to a paragraph): no row.
+          const outside =
+            smaller !== null && this.translatedMembers(found, match).every((member) => smaller!.contains(member));
+          shown = !outside && this.applyRow(found, match);
         }
-        // The words of a sentence lie together. When the smaller element
-        // already held every translated piece, the row's value would come
-        // from outside it (a button next to a paragraph): no row.
-        if (smaller !== null && this.translatedMembers(found, match).every((member) => smaller!.contains(member))) {
-          return false;
-        }
-        return this.applyRow(found, match);
+        break;
       }
       smaller = container;
       container = container === this.root ? null : container.parentElement;
     }
-    return false;
+    if (!shown) {
+      this.rowMisses.add(node);
+      for (const element of searched) this.rowWaits.add(element);
+    }
+    return shown;
+  }
+
+  /** Whether a text (bb's English) can be a translated piece of some row: worth looking for its row. */
+  private rowWord(english: string): boolean {
+    return this.rows !== null && english.length <= ROW_TEXT_LIMIT && this.rows.triggers(normalizeKey(english));
   }
 
   /**
@@ -2778,6 +2855,7 @@ export class Translator {
     const nodes: Text[] = [];
     const pieces: RowPiece[] = [];
     const spaces: Text[][] = [];
+    const reads: Text[] = [];
     let pending: Text[] = [];
     let at = -1;
     let read = 0;
@@ -2788,6 +2866,7 @@ export class Translator {
       const text = current as Text;
       const parent = text.parentElement;
       if (parent === null || parent.closest(INVISIBLE) !== null) continue;
+      reads.push(text);
       const english = this.englishOf(text);
       if (english.trim().length === 0) {
         // Whitespace in a protected area is never emptied.
@@ -2802,7 +2881,7 @@ export class Translator {
       pending = [];
       pieces.push({ text: key, raw: english, locked: this.lockedPiece(text, parent, key) });
     }
-    return at < 0 ? null : { container, nodes, pieces, spaces, at };
+    return at < 0 ? null : { container, nodes, pieces, spaces, at, reads };
   }
 
   /** The pieces of a match that get a translated slot. */
@@ -2813,30 +2892,133 @@ export class Translator {
   }
 
   /**
-   * Remembers the rows found in `target` or an element around it as stale:
-   * the next flush takes them apart and reads them again.
+   * bb changed the text `text`, which read `old` before (`null`: not known).
+   * The rows read from it are read again in the next flush (#228): a piece
+   * changed, or a text between two pieces, in whatever element of the
+   * row's it is (`<span> </span>` that now holds a word), or one before or
+   * after them. A row holds while bb changes one of its fixed pieces (a
+   * command, a thread's title), unless the piece is emptied or now reads
+   * as a row's word, which may start another row: read again, the row
+   * comes out as it would on a first render.
+   *
+   * A text that turned from whitespace into words or back (a file's name
+   * filled in, a word emptied) changes which texts are pieces around it:
+   * the elements around it are touched, and a row that waits there may
+   * come together (`rereadRows`, #227). Any other change of a text matters
+   * to no row but its own: a fixed slot takes any text, and a text that
+   * now reads as a row's word looks for its row itself. So a count that
+   * ticks or a text that grows costs nothing here.
    */
-  /**
-   * The rows found in the element of `text`, a text bb changed, are read
-   * again, unless the text is a row's fixed piece (a title renamed in its
-   * row leaves the row standing).
-   */
-  private markRowsBeside(text: Node): void {
-    const parent = this.rows === null ? null : text.parentElement;
-    const rows = parent == null ? undefined : this.rowsIn.get(parent);
+  private rowTextChanged(text: Text, old: string | null): void {
+    if (this.rows === null) return;
+    const parent = text.parentElement;
+    const blank = !NOT_BLANK.test(text.data);
+    if (parent !== null && (old === null || !NOT_BLANK.test(old) !== blank)) this.touch(parent, false);
+    const rows = this.rowReads.get(text);
     if (rows === undefined) return;
-    for (const row of rows) if (!row.fixed.includes(text as Text)) this.staleRows.add(row);
+    for (const row of rows) {
+      const holds = row.fixed.includes(text) && !blank && !this.rowWord(text.data);
+      if (!holds) this.staleRows.add(row);
+    }
   }
 
-  private markRowsAround(target: Node): void {
+  /**
+   * Remembers that bb changed something in `element` for the next flush:
+   * `structural` when it added or removed a node there (`rereadRows`).
+   */
+  private touch(element: Element, structural: boolean): void {
     if (this.rows === null) return;
-    let element: Element | null = target.nodeType === Node.ELEMENT_NODE ? (target as Element) : target.parentElement;
-    while (element !== null) {
-      const rows = this.rowsIn.get(element);
-      if (rows !== undefined) for (const row of rows) this.staleRows.add(row);
-      if (element === this.root) break;
-      element = element.parentElement;
+    if (structural) this.touched.set(element, true);
+    else if (!this.touched.has(element)) this.touched.set(element, false);
+  }
+
+  /**
+   * Reads the rows around bb's changes again, as a first render of the
+   * page as it is now would read them (#227, #228). Walking up from each
+   * element bb changed (`touched`):
+   *
+   * - a row in an element where bb added or removed a node is taken
+   *   apart, and so are the rows a changed text was read from
+   *   (`staleRows`);
+   * - an element where a row word waits for its row (`rowWaits`) is read
+   *   again whole: its row words, and the rows with a piece in it, taken
+   *   apart, since a row word may take that piece first now. A value bb
+   *   rendered after its row's words, filled into an empty text or added
+   *   in an element of its own, at any depth, completes the row so,
+   *   whether or not it has a translation of its own, and so does a word
+   *   bb moved there.
+   *
+   * The pieces of the rows taken apart and those row words are then read
+   * in document order, each as on a first render: a row word looks for its
+   * row even where it shows a translation of ours, a piece no row takes is
+   * translated alone, and a row word that still finds none makes the
+   * elements it looked through wait again (`translateRow`). Only elements
+   * bb changed and the elements above them are looked at, each once per
+   * flush, and only where a row stands or waits, so a change elsewhere (a
+   * list of labels, an agent's streamed words) reads nothing.
+   */
+  private rereadRows(stale: ReadonlySet<RowState>, touched: ReadonlyMap<Element, boolean>): void {
+    if (this.rows === null || (stale.size === 0 && touched.size === 0)) return;
+    const dissolve = new Set(stale);
+    const waiting: Element[] = [];
+    /** The elements walked through, and whether as an element bb added or removed a node in. */
+    const walked = new Map<Element, boolean>();
+    for (const [element, structural] of touched) {
+      if (!element.isConnected) continue;
+      for (let current: Element | null = element; current !== null; current = current === this.root ? null : current.parentElement) {
+        const before = walked.get(current);
+        // The elements above were walked through already, at least as far.
+        if (before === true || (before === false && !structural)) break;
+        if (before === undefined && this.rowWaits.has(current)) waiting.push(current);
+        walked.set(current, structural);
+        if (structural) {
+          const rows = this.rowsIn.get(current);
+          if (rows !== undefined) for (const row of rows) dissolve.add(row);
+        }
+      }
     }
+    if (dissolve.size === 0 && waiting.length === 0) return;
+    const words = new Set<Text>();
+    for (const element of waiting) this.rowWordsIn(element, words, dissolve);
+    for (const row of dissolve) for (const member of this.takeApartRow(row, null)) words.add(member);
+    const ordered = [...words]
+      .filter((word) => word.isConnected)
+      .sort((left, right) => (left.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    for (const word of ordered) {
+      if (word.isConnected && !this.rowOf.has(word)) this.translateTextNode(word, "row");
+    }
+  }
+
+  /**
+   * Reads `element`, an element a row word waits in (`rowWaits`), for
+   * `rereadRows`: adds its row words outside rows to `words` (texts outside
+   * a protected area that read as a row's word) and the rows with a piece
+   * in it to `rows`. It waits no longer: a row word that finds no row again
+   * makes it wait anew. An element with more texts than a row can hold
+   * gives nothing.
+   */
+  private rowWordsIn(element: Element, words: Set<Text>, rows: Set<RowState>): void {
+    this.rowWaits.delete(element);
+    const found: Text[] = [];
+    const held: RowState[] = [];
+    let read = 0;
+    const walker = bbTextWalker(element);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      read += 1;
+      if (read > ROW_NODES) return;
+      const text = current as Text;
+      const row = this.rowOf.get(text);
+      if (row !== undefined) {
+        held.push(row);
+        continue;
+      }
+      const parent = text.parentElement;
+      if (parent === null || !this.rowWord(this.englishOf(text))) continue;
+      if (parent.closest(INVISIBLE) !== null || parent.closest(PROTECTED_SELECTOR) !== null) continue;
+      found.push(text);
+    }
+    for (const text of found) words.add(text);
+    for (const row of held) rows.add(row);
   }
 
   /**
@@ -3328,6 +3510,7 @@ export class Translator {
       written: writes.map(([member]) => member),
       fixed,
       container: found.container,
+      reads: found.reads,
       pieceWise: match.pieceWise === true,
     };
     let inContainer = this.rowsIn.get(found.container);
@@ -3336,6 +3519,11 @@ export class Translator {
       this.rowsIn.set(found.container, inContainer);
     }
     inContainer.add(state);
+    for (const text of found.reads) {
+      const rows = this.rowReads.get(text);
+      if (rows === undefined) this.rowReads.set(text, new Set([state]));
+      else rows.add(state);
+    }
     for (const member of fixed) {
       // A value the plugin translated on its own ("Read" as a tool name)
       // gets its English back.
@@ -3377,7 +3565,22 @@ export class Translator {
    * row anew. `except` is left to the caller.
    */
   private dissolveRow(row: RowState, except: Text | null): void {
+    for (const member of this.takeApartRow(row, except)) this.translateTextNode(member);
+  }
+
+  /**
+   * Takes `row` apart without reading anything again: its pieces that still
+   * show it get their English back. Returns those still on the page, but
+   * `except`, which is left to the caller.
+   */
+  private takeApartRow(row: RowState, except: Text | null): Text[] {
+    this.rowMisses.clear();
     this.rowsIn.get(row.container)?.delete(row);
+    for (const text of row.reads) {
+      const rows = this.rowReads.get(text);
+      rows?.delete(row);
+      if (rows?.size === 0) this.rowReads.delete(text);
+    }
     const again: Text[] = [];
     for (const member of [...row.written, ...row.fixed]) {
       if (this.rowOf.get(member) !== row) continue;
@@ -3386,7 +3589,7 @@ export class Translator {
       if (this.writtenText.get(member) === member.data) this.restoreText(member);
       if (member.isConnected) again.push(member);
     }
-    for (const member of again) this.translateTextNode(member);
+    return again;
   }
 
   /**
@@ -3797,6 +4000,11 @@ export class Translator {
     this.rowOf = new WeakMap();
     this.rowsIn = new WeakMap();
     this.staleRows = new Set();
+    this.rowReads = new WeakMap();
+    this.rowWaits = new WeakSet();
+    this.touched = new Map();
+    this.added = new Set();
+    this.rowMisses.clear();
     // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
