@@ -911,20 +911,25 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
  * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
  * run" + a command, then bb writes a word into the span. The row dissolves
  * in every language, with the user's word for a piece and without it: the
- * page reads as a first render of it, the command translated as the label
- * it is ("Settings"), no longer held as the row's value.
+ * page reads as a first render of it. With "ls", the issue's command, the
+ * words no longer read as the row; with "Settings", the command reads as
+ * the label it is, no longer held as the row's value.
  */
 describe.each(REGISTRY)("a text bb writes between a row's pieces, in an element of its own (#228), in %s", (locale) => {
   it.each(USERS)("dissolves the row %s", async (_, user) => {
-    const build = () => {
-      document.body.innerHTML =
-        "<div><span><span>Waiting for approval</span><span> </span><span>to run</span> <span>Settings</span></span></div>";
-    };
-    const { late, first } = await lateAndFirst(locale, user, build, () => {
-      document.querySelectorAll("span span")[1]!.firstChild!.textContent = "other";
-    });
-    expect(late).toEqual(first);
-    expect(late).toContain("other");
-    expect(late).toContain(dictionaryFor(locale).Settings);
+    for (const command of ["ls", "Settings"]) {
+      const build = () => {
+        document.body.innerHTML =
+          `<div><span><span>Waiting for approval</span><span> </span><span>to run</span> <span>${command}</span></span></div>`;
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        document.querySelectorAll("span span")[1]!.firstChild!.textContent = "other";
+      });
+      expect(late, command).toEqual(first);
+      expect(late, command).toContain("other");
+      // No row: "to run" has no entry of its own and reads English.
+      expect(late, command).toContain("to run");
+      expect(late, command).toContain(command === "ls" ? "ls" : dictionaryFor(locale).Settings);
+    }
   });
 });
