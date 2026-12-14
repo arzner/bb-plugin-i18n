@@ -6114,10 +6114,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} day limit", text: "{n}-Tage-Limit" },
   { en: "{n} hour limit", text: "{n}-Stunden-Limit" },
   { en: "Column {n}", text: "Spalte {n}" },
-  { en: "Showing the first {n} rows.", text: "Die ersten {n} Zeilen werden angezeigt." },
-  { en: "Showing the first {n} columns.", text: "Die ersten {n} Spalten werden angezeigt." },
-  { en: "Showing the first {n} rows and {n2} columns.", text: "Die ersten {n} Zeilen und {n2} Spalten werden angezeigt." },
-  { en: "{name} CSV preview", text: "CSV-Vorschau von „{name}“" },
+  { en: "Showing the first {name} rows.", text: "Die ersten {name} Zeilen werden angezeigt." },
+  { en: "Showing the first {name} columns.", text: "Die ersten {name} Spalten werden angezeigt." },
+  { en: "Showing the first {name} rows and {name2} columns.", text: "Die ersten {name} Zeilen und {name2} Spalten werden angezeigt." },
   { en: "Show {name} panel", text: "Bereich „{name}“ anzeigen" },
   { en: "{n} processor|{n} processors", text: "{n} Prozessor|{n} Prozessoren" },
   { en: "Auto ({n})", text: "Auto ({n})" },
@@ -6128,6 +6127,7 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
+  { en: "{name} CSV preview", text: "CSV-Vorschau von „{name}“", place: "csv" },
   { en: "Open {name}", text: "Thread „{name}“ öffnen", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Thread „{name}“ öffnen (nicht gesendeter Entwurf)", place: "thread" },
   { en: "New thread in {name}", text: "Neuer Thread im Abschnitt „{name}“", place: "group" },
@@ -6267,6 +6267,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__zugewiesen an __BB_NODE_C__den übergeordneten Thread", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
   { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__freigegeben __BB_NODE_C__vom übergeordneten Thread", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
   { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__übertragen an __BB_NODE_C__den übergeordneten Thread", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
-  { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__of__BB_FIXED_D____BB_NODE_E__lines.", text: "__BB_NODE_A__Die ersten __BB_FIXED_B__ __BB_NODE_C__von __BB_FIXED_D__ __BB_NODE_E__Zeilen werden angezeigt.", note: "file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes \"Showing the first \", the shown count, \" of\", \" \", the total and \" lines.\" as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218)" },
+  { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__of__BB_FIXED_D____BB_NODE_E__lines.", text: "__BB_NODE_A__Angezeigte Zeilen: __BB_FIXED_B__ __BB_NODE_C__von __BB_FIXED_D__ __BB_NODE_E__insgesamt.", note: "file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes \"Showing the first \", the shown count, \" of\", \" \", the total and \" lines.\" as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows \"1 of 1\" (#218)" },
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__Diff zu groß für die Anzeige (__BB_FIXED_B__ __BB_NODE_C__geänderte Zeilen).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
 ];

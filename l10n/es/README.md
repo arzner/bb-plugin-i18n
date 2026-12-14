@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 137 |
-| hints with the name their place shows | 30 |
+| templates | 136 |
+| hints with the name their place shows | 31 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -212,10 +212,9 @@ examples of the numbers it is used for.
 | `{n}` day limit | **1:** Límite de `{n}` día<br>**1000000, 0, 2, 3:** Límite de `{n}` días |
 | `{n}` hour limit | **1:** Límite de `{n}` hora<br>**1000000, 0, 2, 3:** Límite de `{n}` horas |
 | Column `{n}` | Columna `{n}` |
-| Showing the first `{n}` rows. | Mostrando las primeras `{n}` filas. |
-| Showing the first `{n}` columns. | Mostrando las primeras `{n}` columnas. |
-| Showing the first `{n}` rows and `{n2}` columns. | Mostrando las primeras `{n}` filas y `{n2}` columnas. |
-| `{name}` CSV preview | Vista previa CSV de «`{name}`» |
+| Showing the first `{name}` rows. | Mostrando las primeras `{name}` filas. |
+| Showing the first `{name}` columns. | Mostrando las primeras `{name}` columnas. |
+| Showing the first `{name}` rows and `{name2}` columns. | Mostrando las primeras `{name}` filas y `{name2}` columnas. |
 | Show `{name}` panel | Mostrar panel «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |
 | Auto (`{n}`) | Auto (`{n}`) |
@@ -236,6 +235,7 @@ in its place, never for another label of the same shape.
 
 | English | Place | Translation |
 |---|---|---|
+| `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Vista previa CSV de «`{name}`» |
 | Open `{name}` | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» (borrador sin enviar) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Nuevo hilo en la sección «`{name}`» |
@@ -365,7 +365,7 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ asignado │ al hilo padre | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ liberado │ del hilo padre | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ transferred to │ parent | \[…\] │ transferido │ al hilo padre | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
-| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Mostrando las primeras │ \[…\] │ de │ \[…\] │ líneas. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Líneas mostradas: │ \[…\] │ de │ \[…\] │ en total. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | Diff demasiado grande para mostrarlo ( │ \[…\] │ líneas cambiadas). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles

@@ -7,8 +7,9 @@
  *   header bb writes for a column the file leaves unnamed ("Column 3", its
  *   `title` empty), the note under the table ("Showing the first 500 rows
  *   and 100 columns.", one text node) and the table's `aria-label` "<name>
- *   CSV preview", the file's name kept as written. The counts are bb's caps
- *   (500 rows, 100 columns) written with `toLocaleString`.
+ *   CSV preview", the file's name kept as written, a name hint of the place
+ *   `csv`. The counts are bb's caps (500 rows, 100 columns) written with
+ *   `toLocaleString`, kept as written (`{name}`), in any browser's digits.
  * - The text preview of a long file (BbSourceCode `be`; #218): "Showing the
  *   first <n> of <total> lines." as six text nodes of one span, the counts
  *   in the browser's number format, so a row entry with fixed slots.
@@ -22,7 +23,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import type { DictionaryLocale } from "./dictionaries/index.js";
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { CSV_CELL_SELECTOR, PATH_MARK } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -50,9 +51,9 @@ const local = (count: number, tag: string) => count.toLocaleString(tag);
 /**
  * Browser locales whose number formats differ: a comma, a dot, a no-break
  * space (ru, uk), a narrow no-break space (fr), no separator below 10,000
- * (es), an apostrophe (de-CH).
+ * (es), an apostrophe (de-CH), Arabic-Indic digits (ar-EG: "٥٠٠").
  */
-const BROWSERS = ["en-US", "de-DE", "ru-RU", "fr-FR", "es-ES", "de-CH"] as const;
+const BROWSERS = ["en-US", "de-DE", "ru-RU", "fr-FR", "es-ES", "de-CH", "ar-EG"] as const;
 
 // ---------------------------------------------------------------------------
 // bb 0.52.0's markup
@@ -179,7 +180,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Die ersten ${n} Spalten werden angezeigt.`,
     both: (n, n2) => `Die ersten ${n} Zeilen und ${n2} Spalten werden angezeigt.`,
     csv: (name) => `CSV-Vorschau von „${name}“`,
-    long: (shown, total) => `Die ersten ${shown} von ${total} Zeilen werden angezeigt.`,
+    long: (shown, total) => `Angezeigte Zeilen: ${shown} von ${total} insgesamt.`,
     large: (count) => `Diff zu groß für die Anzeige (${count} geänderte Zeilen).`,
     panel: (name) => `Bereich „${name}“ anzeigen`,
   },
@@ -219,7 +220,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Mostrando las primeras ${n} columnas.`,
     both: (n, n2) => `Mostrando las primeras ${n} filas y ${n2} columnas.`,
     csv: (name) => `Vista previa CSV de «${name}»`,
-    long: (shown, total) => `Mostrando las primeras ${shown} de ${total} líneas.`,
+    long: (shown, total) => `Líneas mostradas: ${shown} de ${total} en total.`,
     large: (count) => `Diff demasiado grande para mostrarlo (${count} líneas cambiadas).`,
     panel: (name) => `Mostrar panel «${name}»`,
   },
@@ -229,7 +230,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Mostrando as primeiras ${n} colunas.`,
     both: (n, n2) => `Mostrando as primeiras ${n} linhas e ${n2} colunas.`,
     csv: (name) => `Prévia CSV de “${name}”`,
-    long: (shown, total) => `Mostrando as primeiras ${shown} de ${total} linhas.`,
+    long: (shown, total) => `Linhas mostradas: ${shown} de ${total} no total.`,
     large: (count) => `Diff grande demais para exibir (${count} linhas alteradas).`,
     panel: (name) => `Mostrar painel “${name}”`,
   },
@@ -271,6 +272,7 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       templates: patternsFor(locale),
       context: contextFor(locale),
       rows: rowsFor(locale),
+      nameHints: nameHintsFor(locale),
       root: document.body,
       editorPlaceholders: [],
       ...options,
@@ -318,7 +320,11 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
     });
 
     it("translates the table's label and keeps the file's name as written, also a name that reads like a key", () => {
-      for (const name of ["tasks.csv", "Settings", "Column 3", "Done", "Show diff panel", "my data (2026).csv"]) {
+      // A name that starts like another template ("Open workspace in {name}",
+      // "Project: {name}") is the file's name too: no other entry reads the
+      // table's hint.
+      const names = ["tasks.csv", "Settings", "Column 3", "Done", "Show diff panel", "my data (2026).csv", "Open workspace in Rome.csv", "Project: Sales", "x CSV preview.csv"];
+      for (const name of names) {
         start(csvPreview(name, ["Status"], [["Done"]]));
         expect(byId("csv").getAttribute("aria-label"), name).toBe(shown.csv(name));
         // The cells stay as written with the label translated: their anchor is no hint.
@@ -329,11 +335,26 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       }
     });
 
+    it("keeps a hint elsewhere that ends like the table's to the other entries", () => {
+      // Only the table's hint is the place's: a project named "Sales CSV
+      // preview" reads with "Project: {name}" as without the entry, and a
+      // hint of the same shape on another element stays as it was.
+      const templates = patternsFor(locale);
+      start(
+        `<button id="project" aria-label="Project: Sales CSV preview"></button>` +
+          `<div id="other" aria-label="notes.csv CSV preview"></div>`,
+      );
+      const project = byId("project").getAttribute("aria-label");
+      expect(project).not.toBe(shown.csv("Project: Sales"));
+      expect(project).toContain("Sales CSV preview");
+      expect(project).toBe(templates.translate("Project: Sales CSV preview") ?? "Project: Sales CSV preview");
+      expect(byId("other").getAttribute("aria-label")).toBe("notes.csv CSV preview");
+    });
+
     it("translates the three notes with bb's caps, written as every browser writes them", () => {
       for (const tag of BROWSERS) {
         const rows = local(500, tag);
         const columns = local(100, tag);
-        expect([rows, columns], tag).toEqual(["500", "100"]);
         for (const [note, expected] of [
           [csvNote(rows, null), shown.rows(rows)],
           [csvNote(null, columns), shown.columns(columns)],
@@ -348,21 +369,15 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       }
     });
 
-    it("keeps a larger count as written where it has a comma or a dot, and leaves a count with spaces English", () => {
-      // bb 0.52's caps never reach 1,000; a later bb might. `{n}` reads a
-      // comma or a dot, never a space between digits (#218, Known limitations).
-      const cases: [string, boolean][] = [
-        ["en-US", true],
-        ["de-DE", true],
-        ["ru-RU", false],
-        ["fr-FR", false],
-      ];
-      for (const [tag, read] of cases) {
+    it("keeps a larger count as written in every browser's format, spaces and other digits included", () => {
+      // bb 0.52's caps never reach 1,000; a later bb might. The count passes
+      // through as bb wrote it, a no-break space and all.
+      for (const tag of BROWSERS) {
         const rows = local(1000, tag);
         const columns = local(2500, tag);
         const note = csvNote(rows, columns);
         start(csvPreview("big.csv", ["a"], [["1"]], note));
-        expect(byId("csv-note").textContent, tag).toBe(read ? shown.both(rows, columns) : note);
+        expect(byId("csv-note").textContent, tag).toBe(shown.both(rows, columns));
         translator!.stop();
         translator = null;
       }
@@ -372,8 +387,10 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
   describe("the note under a long text file (#218)", () => {
     const formats: [string, string, string][] = [
       ...BROWSERS.map((tag) => [tag, local(5000, tag), local(123456, tag)] as [string, string, string]),
-      // bb's budget of 512 KB cut the file before its 5,000th line.
+      // bb's budget of 512 KB cut the file before its 5,000th line, or a
+      // file of one line longer than 512 KB: "1 of 1".
       ["few lines", "1", "3"],
+      ["one long line", "1", "1"],
     ];
 
     it.each(formats)("reads as one sentence around the counts (%s), keeps its six nodes and translates the button", (_tag, count, total) => {

@@ -59,10 +59,18 @@
  * - `skill`: the menu in the header of a skill's page.
  * - `automation`: an automation's row (its switch and its menu) and the
  *   menu in the header of its page.
+ * - `csv`: the table of a CSV file's preview, its `aria-label` ("<file>
+ *   CSV preview"); `{name}` is the file's name, read from the hint itself,
+ *   which bb builds as `${name} CSV preview` and nothing else around a CSV
+ *   table: what matters is that the entry holds there only, never on a
+ *   hint elsewhere that ends the same way ("Project: Sales CSV preview"),
+ *   and that no other template reads the table's hint ("Open workspace in
+ *   {name}" on a file "Open workspace in Rome.csv").
  *
  * In the places of a checkout, an account, a connection, a skill, an
- * automation, a terminal and the warm worktrees, every hint the translator
- * reads holds the name: one that no entry of the place gives stays English.
+ * automation, a CSV table, a terminal and the warm worktrees, every hint the
+ * translator reads holds the name: one that no entry of the place gives
+ * stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
  * `{name3}` in turn, each once, no other placeholder, one English spelling
@@ -86,6 +94,7 @@ export const NAME_PLACES = [
   "connection",
   "skill",
   "automation",
+  "csv",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -105,6 +114,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   connection: 1,
   skill: 1,
   automation: 1,
+  csv: 1,
 };
 
 /**
@@ -198,6 +208,8 @@ export function describePlace(place: NamePlace): string {
       return "the header of a skill's page";
     case "automation":
       return "an automation's row and the header of its page";
+    case "csv":
+      return "the table of a CSV file's preview (the file's name)";
   }
 }
 

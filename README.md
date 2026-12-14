@@ -399,6 +399,7 @@ is one of the entries for that place with exactly that name in place of
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
 | `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`) | "{name} actions" | the page's one heading, kept as written there too |
 | `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
+| `csv`: the table of a CSV file's preview (`table` with an `aria-label` that ends in " CSV preview", bb's FilePreview) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -420,8 +421,8 @@ its portal) that repeats the `aria-label` of the button it belongs to
 reads as that button's translation. Outside these places the entries never
 match, so a menu button "Acme actions" anywhere else stays as it was, also
 one bb moves there from a group's header. In the places of a checkout, an
-account, a connection, a skill, an automation, a terminal and the warm
-worktrees every hint the plugin reads there holds the name, so one that no
+account, a connection, a skill, an automation, a CSV table, a terminal and
+the warm worktrees every hint the plugin reads there holds the name, so one that no
 entry gives with the name the place shows (bb wrote another name into it)
 stays English. Left English on purpose (#195): a file's path in the git
 panel and the thread info ("Open <path>": the row shows only the file's
@@ -1084,10 +1085,13 @@ placeholders:
   browser's number format (`toLocaleString`): "1,000" in English, "1.000"
   in German (read as a decimal, which picks the plural form of one, so
   such a template has a single form), "1 000" in Russian, Ukrainian or
-  French, which `{n}` does not read. A count bb writes in a text node of
-  its own is a [row's](#sentences-split-into-pieces) fixed slot instead,
-  which takes any format (the long-file note and the Diff tab's "Too large
-  to display (…)", #218, #222).
+  French, which `{n}` does not read, nor digits other than 0–9 (an Arabic
+  browser's "٥٠٠"). A count bb writes in a text node of its own is a
+  [row's](#sentences-split-into-pieces) fixed slot instead, which takes any
+  format (the long-file note and the Diff tab's "Too large to display
+  (…)", #218, #222); a count in a sentence of one string that needs no
+  plural form can be a `{name}`, which keeps it as written (the CSV
+  preview's "Showing the first {name} rows.", #218).
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -1136,24 +1140,25 @@ Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
 choice.
 
-Two of bb 0.52's hints around a name are such templates, the name kept as
-bb wrote it:
-
-- "{name} CSV preview" (#218), the `aria-label` of a CSV file's preview
-  table: the file's name, also one that reads like a key ("Settings").
-- "Show {name} panel" (#224), the `aria-label` of a tab of the right panel
-  beside a thread, which bb builds as `Show ${title.toLowerCase()} panel`
-  from the tab's tooltip or title. bb's own two tabs have exact entries
-  ("Show diff panel", "Show thread info panel"), so they read in the
-  language's words for "Diff" and "Thread info"; the tab of a plugin's
-  panel reads the plugin's title as bb wrote it, lowercased, in the
-  language's frame («Показать панель «my tasks»»), like a [third-party
-  plugin's name](#third-party-plugin-names) that stays English. bb 0.52
-  has no other "Show … panel" label but "Show right panel", an exact
-  entry. The place is not checked (no `place`): the hint is bb's own
-  sentence around the title wherever it stands, the place shows the title
-  in another case or not at all (a tooltip), and an exact entry in a name
-  place would no longer hold for bb's own tabs.
+One of bb 0.52's hints around a name is such a template, the name kept as
+bb wrote it: "Show {name} panel" (#224), the `aria-label` of a tab of the
+right panel beside a thread, which bb builds as `Show ${title.toLowerCase()}
+panel` from the tab's tooltip or title. bb's own two tabs have exact
+entries ("Show diff panel", "Show thread info panel"), so they read in the
+language's words for "Diff" and "Thread info"; the tab of a plugin's panel
+reads the plugin's title as bb wrote it, lowercased, in the language's
+frame («Показать панель «my tasks»»), like a [third-party plugin's
+name](#third-party-plugin-names) that stays English. bb 0.52 has no other
+"Show … panel" label but "Show right panel", an exact entry, and no other
+template starts with "Show " and ends with " panel". The place is not
+checked (no `place`): the hint is bb's own sentence around the title
+wherever it stands, the place shows the title in another case or not at
+all (a tooltip), and an exact entry in a name place would no longer hold
+for bb's own tabs. A hint with words on one side of the name only is
+another matter: "{name} CSV preview", the `aria-label` of a CSV file's
+table, would read "Project: Sales CSV preview" (a project named "Sales
+CSV preview") and lose a file named "Open workspace in Rome.csv" to
+"Open workspace in {name}", so it is a name hint of the place `csv` (#218).
 
 A template with a `place` field is a **name hint**: it is not matched
 against labels at all, only used for a hint of that place of bb, around
@@ -1770,16 +1775,17 @@ section.
   writes through the component in a later version stays English until
   `PATH_COMPONENT_LABELS` lists it.
 - A count that bb writes into a label of one string with the browser's
-  number format reads as a template's `{n}` only with a comma or a dot as
-  the thousands separator ("1,000", "1.000"): a browser that groups digits
-  with a space (Russian, Ukrainian, French) leaves such a label English.
-  bb 0.52's CSV notes count at most 500 rows and 100 columns, which no
-  browser groups (#218); the Diff tab's "{n} changed lines." of a file
-  whose diff loads on demand stays English in every language (no
-  template yet, #230). Counts in a text node of their own (the long-file
-  note, "Too large to display (…)") are a row's fixed slots and read in
-  any format; their sentences are worded so that no word agrees with the
-  count.
+  number format reads as a template's `{n}` only in digits 0–9 with a
+  comma or a dot as the thousands separator ("1,000", "1.000"): a browser
+  that groups digits with a space (Russian, Ukrainian, French) or writes
+  other digits (Arabic) leaves such a label English. bb 0.52's CSV notes
+  keep their count as written (`{name}`, single forms, #218); the Diff
+  tab's "{n} changed lines." of a file whose diff loads on demand stays
+  English in every language (no template yet, #230). Counts in a text
+  node of their own (the long-file note, "Too large to display (…)") are a
+  row's fixed slots and read in any format; their sentences are worded so
+  that no word agrees with the count (a long file of one line reads "1 of
+  1").
 - The hint of a right panel tab whose plugin's title, lowercased, reads
   "diff", "thread info" or "right" is bb's own hint of that name and is
   translated as bb's ("Show diff panel"). A plugin's title in the hint is

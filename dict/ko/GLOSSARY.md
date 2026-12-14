@@ -639,7 +639,7 @@ The verb of a parent change names the parent thread and ends in a colon before i
 | row / column (a CSV file's table) | 행 / 열 |
 | line (of a text file, of a diff) | 줄 |
 | Column {n} (bb's header of a column the file leaves unnamed) | 열 {n} |
-| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 행 {n}개까지만 표시합니다. / 열 {n}개까지만 표시합니다. / 행 {n}개, 열 {n2}개까지만 표시합니다. |
+| Showing the first {name} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 행 {name}개까지만 표시합니다. / 열 {name}개까지만 표시합니다. / 행 {name}개, 열 {name2}개까지만 표시합니다. |
 | {name} CSV preview (the table's `aria-label`, the file's name) | “{name}” CSV 미리 보기 |
 | Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 처음 5,000 줄만 표시합니다(전체 12,000 줄). |
 | Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | diff가 너무 커서 표시할 수 없습니다(20,001 줄 변경됨). |
@@ -653,3 +653,6 @@ format, and bb's pieces carry a space after them (" of", " lines.",
 number after a space (5,000 줄), the one exception to typography rule 4.
 A plugin's panel title goes in single quotes, as a plugin's or a menu's
 name (typography rule 5).
+
+The CSV notes keep bb's count as written (`{name}`, not `{n}`), in whatever
+digits the browser writes (٥٠٠ in an Arabic browser).

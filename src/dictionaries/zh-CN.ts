@@ -6183,10 +6183,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} day limit", text: "{n} 天限额" },
   { en: "{n} hour limit", text: "{n} 小时限额" },
   { en: "Column {n}", text: "列 {n}" },
-  { en: "Showing the first {n} rows.", text: "仅显示前 {n} 行。" },
-  { en: "Showing the first {n} columns.", text: "仅显示前 {n} 列。" },
-  { en: "Showing the first {n} rows and {n2} columns.", text: "仅显示前 {n} 行和前 {n2} 列。" },
-  { en: "{name} CSV preview", text: "“{name}”的 CSV 预览" },
+  { en: "Showing the first {name} rows.", text: "仅显示前 {name} 行。" },
+  { en: "Showing the first {name} columns.", text: "仅显示前 {name} 列。" },
+  { en: "Showing the first {name} rows and {name2} columns.", text: "仅显示前 {name} 行和前 {name2} 列。" },
   { en: "Show {name} panel", text: "显示“{name}”面板" },
   { en: "{n} processor|{n} processors", text: "{n} 个处理器" },
   { en: "Auto ({n})", text: "自动（{n}）" },
@@ -6197,6 +6196,7 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
+  { en: "{name} CSV preview", text: "“{name}”的 CSV 预览", place: "csv" },
   { en: "Open {name}", text: "打开对话“{name}”", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "打开对话“{name}”（有未提交的草稿）", place: "thread" },
   { en: "New thread in {name}", text: "在“{name}”分区中新建对话", place: "group" },
@@ -6338,6 +6338,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已分配给父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
   { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已脱离父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
   { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已转移给父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
-  { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__of__BB_FIXED_D____BB_NODE_E__lines.", text: "__BB_NODE_A__仅显示前 __BB_FIXED_B__ __BB_NODE_C__行，共 __BB_FIXED_D__ __BB_NODE_E__行。", note: "file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes \"Showing the first \", the shown count, \" of\", \" \", the total and \" lines.\" as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218)" },
+  { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__of__BB_FIXED_D____BB_NODE_E__lines.", text: "__BB_NODE_A__仅显示前 __BB_FIXED_B__ __BB_NODE_C__行，共 __BB_FIXED_D__ __BB_NODE_E__行。", note: "file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes \"Showing the first \", the shown count, \" of\", \" \", the total and \" lines.\" as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows \"1 of 1\" (#218)" },
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__差异过大，无法显示（__BB_FIXED_B__ __BB_NODE_C__行已更改）。", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
 ];

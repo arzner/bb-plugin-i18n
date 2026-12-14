@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 134 |
-| hints with the name their place shows | 30 |
+| templates | 133 |
+| hints with the name their place shows | 31 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -207,10 +207,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}` 天限額 |
 | `{n}` hour limit | `{n}` 小時限額 |
 | Column `{n}` | 欄 `{n}` |
-| Showing the first `{n}` rows. | 僅顯示前 `{n}` 列。 |
-| Showing the first `{n}` columns. | 僅顯示前 `{n}` 欄。 |
-| Showing the first `{n}` rows and `{n2}` columns. | 僅顯示前 `{n}` 列和前 `{n2}` 欄。 |
-| `{name}` CSV preview | 「`{name}`」的 CSV 預覽 |
+| Showing the first `{name}` rows. | 僅顯示前 `{name}` 列。 |
+| Showing the first `{name}` columns. | 僅顯示前 `{name}` 欄。 |
+| Showing the first `{name}` rows and `{name2}` columns. | 僅顯示前 `{name}` 列和前 `{name2}` 欄。 |
 | Show `{name}` panel | 顯示「`{name}`」面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 個處理器 |
 | Auto (`{n}`) | 自動（`{n}`） |
@@ -231,6 +230,7 @@ in its place, never for another label of the same shape.
 
 | English | Place | Translation |
 |---|---|---|
+| `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」的 CSV 預覽 |
 | Open `{name}` | the link over a thread's row in the sidebar | 開啟對話「`{name}`」 |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 開啟對話「`{name}`」（有未送出的草稿） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 在「`{name}`」區段中建立新對話 |
@@ -360,7 +360,7 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ 已指派給父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
 | \[…\] │ released from │ parent | \[…\] │ 已脫離父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
 | \[…\] │ transferred to │ parent | \[…\] │ 已轉移給父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
-| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 僅顯示前 │ \[…\] │ 行，共 │ \[…\] │ 行。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 僅顯示前 │ \[…\] │ 行，共 │ \[…\] │ 行。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | 差異過大，無法顯示（ │ \[…\] │ 行已變更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles

@@ -279,7 +279,9 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",
   "… columns", joined with " and ") with its caps (`Ce(e,501)`, 500 rows;
   `Z=100` columns), the fallback header "Column <n>" (`Ne`) and the
-  table's `aria-label` "<name> CSV preview"; in `BbSourceCode-*.js` the
+  table's `aria-label` "<name> CSV preview" (the name place `csv`: a
+  `table` whose hint ends in " CSV preview", `CSV_TABLE_HINT` in
+  translator.ts); in `BbSourceCode-*.js` the
   long-file note (`be`: six text nodes, "Showing the first ", the count,
   " of", " ", the total, " lines."); in the Git plugin's shared chunk the
   notice "Too large to display (" + count + " changed lines)." (three

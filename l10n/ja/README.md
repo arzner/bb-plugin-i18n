@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 134 |
-| hints with the name their place shows | 30 |
+| templates | 133 |
+| hints with the name their place shows | 31 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 51 |
@@ -207,10 +207,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}`日上限 |
 | `{n}` hour limit | `{n}`時間上限 |
 | Column `{n}` | 列`{n}` |
-| Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
-| Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
-| Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
-| `{name}` CSV preview | 「`{name}`」の CSV プレビュー |
+| Showing the first `{name}` rows. | 最初の`{name}`行を表示しています。 |
+| Showing the first `{name}` columns. | 最初の`{name}`列を表示しています。 |
+| Showing the first `{name}` rows and `{name2}` columns. | 最初の`{name}`行と`{name2}`列を表示しています。 |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |
@@ -231,6 +230,7 @@ in its place, never for another label of the same shape.
 
 | English | Place | Translation |
 |---|---|---|
+| `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」の CSV プレビュー |
 | Open `{name}` | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く（未送信の下書きあり） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションに新しいスレッド |
@@ -361,7 +361,7 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ を親スレッドに割り当て │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | \[…\] │ released from │ parent | \[…\] │ を親スレッドから解除 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | \[…\] │ transferred to │ parent | \[…\] │ を親スレッドに移動 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
-| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 最初の │ \[…\] │ 行を表示しています（全 │ \[…\] │ 行中）。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 最初の │ \[…\] │ 行を表示しています（全 │ \[…\] │ 行中）。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | 差分が大きすぎて表示できません（ │ \[…\] │ 行の変更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles

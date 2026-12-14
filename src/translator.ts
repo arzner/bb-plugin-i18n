@@ -363,7 +363,14 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "connection",
   "skill",
   "automation",
+  "csv",
 ]);
+/**
+ * The end of the `aria-label` bb 0.52's file preview gives a CSV file's
+ * table (FilePreview: `${name} CSV preview`), the place `csv` of the name
+ * hints: the file's name is the rest of the hint.
+ */
+const CSV_TABLE_HINT = " CSV preview";
 /**
  * The warm worktrees of the worktree plugin (Settings → Plugins → Worktree,
  * bb 0.52): the list of projects, each a settings row with its machines'
@@ -1650,11 +1657,19 @@ export class Translator {
    * - `skill`: the menu in the header of a skill's page (`resourcePageName`).
    * - `automation`: an automation's row and the menu in the header of its
    *   page (`automationName`).
+   * - `csv`: the `aria-label` of a CSV file's table in its preview
+   *   (`CSV_TABLE_HINT`), the file's name read from the hint.
    *
    * `names` lists what the hint may hold, each a name or the names of a
    * hint with several, in order.
    */
   private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
+    // A CSV file's table: bb's hint is the file's name and its own words
+    // after it, so the name is the hint without them.
+    if (attribute === "aria-label" && element.localName === "table" && english.endsWith(CSV_TABLE_HINT)) {
+      const name = english.slice(0, -CSV_TABLE_HINT.length);
+      return name.trim().length === 0 ? null : { place: "csv", names: [name] };
+    }
     const group = personNamedGroup(element);
     if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
     const sheet = element.parentElement?.matches(GROUP_SHEET) === true ? this.groupSheetName(element.parentElement) : null;

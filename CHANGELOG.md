@@ -8,16 +8,21 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - A CSV file's preview reads bb's own words in all nine languages (#218):
   the header bb writes for a column the file leaves unnamed ("Column 3",
   template "Column {n}"), the note under the table ("Showing the first 500
-  rows.", "… 100 columns.", "… 500 rows and 100 columns.") and the
-  table's `aria-label` "<name> CSV preview", the file's name kept as
-  written, also one that reads like a key. The cells and the headers the
-  file names stay as written (#211).
+  rows.", "… 100 columns.", "… 500 rows and 100 columns.", the count kept
+  as the browser writes it, also in other digits than 0–9) and the
+  table's `aria-label` "<name> CSV preview", a name hint of the new place
+  `csv`: the file's name kept as written, also one that reads like a key
+  or starts like another template ("Open workspace in Rome.csv"), and a
+  hint elsewhere that ends the same way ("Project: Sales CSV preview")
+  left to its own entries. The cells and the headers the file names stay
+  as written (#211).
 - The text preview's note under a long file, "Showing the first 5,000 of
   12,000 lines.", reads as one sentence (#218): a row entry over bb's six
   text nodes, the two counts fixed slots, so any number format of the
   browser ("5,000", "5.000", "5 000") stays as bb wrote it; no word
-  agrees with a count («Показаны первые строки: 5 000 из 12 000 в
-  файле.»).
+  agrees with a count, also in a file of one long line, "1 of 1"
+  («Показаны первые строки: 5 000 из 12 000 в файле.», „Angezeigte
+  Zeilen: 5.000 von 12.000 insgesamt.“).
 - The Diff tab's notice "Too large to display (20,001 changed lines)."
   reads as one sentence (#222): a row entry over its three text nodes, the
   count a fixed slot right after the parenthesis («Дифф слишком большой
