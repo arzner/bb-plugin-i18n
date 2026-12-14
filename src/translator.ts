@@ -483,14 +483,11 @@ interface NamedPlace {
 interface RowState {
   readonly written: readonly Text[];
   readonly fixed: readonly Text[];
-  /** The English of each fixed piece when the row took it. */
-  readonly values: readonly string[];
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
   /**
    * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
-   * its own label, which may depend on where it is, and a new value in a
-   * fixed piece reads the row again (`holdsRow`).
+   * its own label, which may depend on where it is.
    */
   readonly pieceWise: boolean;
 }
@@ -1196,8 +1193,6 @@ export class Translator {
       }
       if (this.holdsRow(node)) return;
       this.breakRow(node);
-      // Its pieces, read again, may have taken it into a row anew.
-      if (this.rowOf.get(node)?.fixed.includes(node) === true) return;
       if (this.writtenText.get(node) === node.data) return;
     }
     // A detail line of the approval card is translated by its label only,
@@ -2062,7 +2057,7 @@ export class Translator {
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
       const found = this.rowPieces(container, node);
       if (found === null) return false;
-      const match = rows.match(found.pieces, found.at, (whole, from) => this.rowApplies(found, whole, from));
+      const match = rows.match(found.pieces, found.at);
       if (match !== null) {
         // An entry made for a trailing slot (`trailingSibling`) holds only
         // in that shape: its last piece the element right after the one of
@@ -2118,31 +2113,6 @@ export class Translator {
       pieces.push({ text: key, raw: english, locked: this.lockedPiece(text, parent, key) });
     }
     return at < 0 ? null : { container, nodes, pieces, spaces, at };
-  }
-
-  /**
-   * Whether the row `whole`, found in `found.container` around its piece
-   * `from`, is one the search from that piece would show (`translateRow`):
-   * an entry with a trailing slot only in its one shape, any other row not
-   * when the element the search comes from holds every translated piece but
-   * not the whole row (a value from outside). A row read piece by piece
-   * gives way only to such a row (`RowRules.match`).
-   */
-  private rowApplies(found: RowPieces, whole: RowMatch, from: number): boolean {
-    const node = found.nodes[from];
-    if (node === undefined) return false;
-    // `smaller` of the search from `node`: the child of the container it comes from.
-    let smaller: Element | null = node.parentElement;
-    while (smaller !== null && smaller !== found.container && smaller.parentElement !== found.container) {
-      smaller = smaller.parentElement;
-    }
-    if (smaller === null) return false;
-    if (smaller === found.container) return whole.entry.trailingSibling !== true;
-    if (whole.entry.trailingSibling === true) return trailingSiblingRow(found, whole, smaller);
-    const members = found.nodes.slice(whole.start, whole.start + whole.texts.length);
-    // The whole row in the smaller element: the search finds it there first.
-    if (members.every((member) => smaller!.contains(member))) return true;
-    return !this.translatedMembers(found, whole).every((member) => smaller!.contains(member));
   }
 
   /** The pieces of a match that get a translated slot. */
@@ -2649,7 +2619,6 @@ export class Translator {
     const state: RowState = {
       written: writes.map(([member]) => member),
       fixed,
-      values: fixed.map((member) => this.englishOf(member)),
       container: found.container,
       pieceWise: match.pieceWise === true,
     };
@@ -2688,15 +2657,10 @@ export class Translator {
 
   /**
    * Whether `node` is a fixed piece of a row that still shows something: a
-   * change there (a command, a thread's title) leaves the row as it is. A
-   * row read piece by piece is read again instead: the new value may start
-   * a row the user's entries leave whole, which wins over it (#171).
+   * change there (a command, a thread's title) leaves the row as it is.
    */
   private holdsRow(node: Text): boolean {
-    const row = this.rowOf.get(node);
-    const index = row?.fixed.indexOf(node) ?? -1;
-    if (row === undefined || index < 0 || node.data.trim().length === 0) return false;
-    return !row.pieceWise || row.values[index] === node.data;
+    return this.rowOf.get(node)?.fixed.includes(node) === true && node.data.trim().length > 0;
   }
 
   /**

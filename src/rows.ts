@@ -56,9 +56,9 @@
  * piece (`RowMatch.pieceWise`): each translated piece reads as a label of
  * its own, so the user's word wins there, and the fixed slots keep their
  * values as bb wrote them, never translated as labels, not even by the
- * user's entries (#171). Such a row gives way to any row the user's entries
- * leave whole that shares a piece with it, a fixed one too; without a fixed
- * slot it is no row at all, its pieces labels as without rows. Pure:
+ * user's entries (#171). Such a row is found where and as the row is found
+ * without the user's entries, so rows meet as they do without them; without
+ * a fixed slot it is no row at all, its pieces labels as without rows. Pure:
  * the DOM side (reading pieces, writing slots) is in translator.ts. No
  * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
  * loads it straight into Node.
@@ -139,18 +139,8 @@ export interface RowRules {
   readonly size: number;
   /** Whether a text can be a translated piece of some row: the cheap check before the DOM is read. */
   triggers(key: string): boolean;
-  /**
-   * The row around `pieces[at]`, or `null` when no entry matches there.
-   * `applies`: whether a row translated whole, found around `pieces[from]`,
-   * would be shown on the page (the translator's checks of the elements: a
-   * trailing slot's shape, a value from outside); a row read piece by piece
-   * gives way only to such a row. Without it, every row counts.
-   */
-  match(
-    pieces: readonly RowPiece[],
-    at: number,
-    applies?: (row: RowMatch, from: number) => boolean,
-  ): RowMatch | null;
+  /** The row around `pieces[at]`, or `null` when no entry matches there. */
+  match(pieces: readonly RowPiece[], at: number): RowMatch | null;
 }
 
 export type SlotKind = "NODE" | "FIXED";
@@ -595,9 +585,6 @@ export function compileRows(
       slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
     }
     if (pieceWise) {
-      // Without a fixed slot nothing needs the row: its pieces are labels
-      // of their own, as without rows.
-      if (!alternative.slots.some((slot) => slot.kind === "FIXED")) return null;
       return {
         entry: alternative.entry,
         start,
@@ -615,48 +602,29 @@ export function compileRows(
     return { entry: alternative.entry, start, texts, spaces: alternative.spaces[form]! };
   };
 
-  /**
-   * The rows around `pieces[at]`, the most specific entry first: a row
-   * translated as a whole (no piece the user translates), else the first
-   * row read piece by piece (`pieceWise`), else `null`.
-   */
-  const around = (pieces: readonly RowPiece[], at: number): RowMatch | null => {
-    const key = pieces[at]?.text;
-    if (key === null || key === undefined) return null;
-    const candidates = [
-      ...(byLiteral.get(key) ?? []),
-      ...byPattern.filter((candidate) => fits(candidate, key)),
-    ].sort(
-      ([left], [right]) => right.literalLength - left.literalLength,
-    );
-    let pieceWise: RowMatch | null = null;
-    for (const [alternative, index] of candidates) {
-      const found = lay(alternative, pieces, at - index);
-      if (found === null) continue;
-      if (found.pieceWise !== true) return found;
-      pieceWise ??= found;
-    }
-    return pieceWise;
-  };
-
   return {
     size: alternatives.length,
     triggers: (key) => byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)),
-    match(pieces, at, applies = () => true) {
-      const found = around(pieces, at);
-      if (found === null || found.pieceWise !== true) return found;
-      // A row the user's entries leave whole is translated as before: it
-      // wins over a row read piece by piece that shares a piece with it, a
-      // fixed one too, whichever piece the search starts from, where it is
-      // shown at all.
-      const end = found.start + found.texts.length;
-      for (let other = 0; other < pieces.length; other += 1) {
-        if (other === at) continue;
-        const whole = around(pieces, other);
-        if (whole === null || whole.pieceWise === true) continue;
-        if (whole.start < end && found.start < whole.start + whole.texts.length && applies(whole, other)) return null;
+    match(pieces, at) {
+      const key = pieces[at]?.text;
+      if (key === null || key === undefined) return null;
+      const candidates = [
+        ...(byLiteral.get(key) ?? []),
+        ...byPattern.filter((candidate) => fits(candidate, key)),
+      ].sort(
+        ([left], [right]) => right.literalLength - left.literalLength,
+      );
+      for (const [alternative, index] of candidates) {
+        const found = lay(alternative, pieces, at - index);
+        if (found === null) continue;
+        // A row read piece by piece takes the pieces it takes without the
+        // user's entries, so rows meet as they do without them. Without a
+        // fixed slot it protects nothing: no row, its pieces are labels of
+        // their own, as without rows.
+        if (found.pieceWise === true && found.texts.every((text) => text !== null)) return null;
+        return found;
       }
-      return found;
+      return null;
     },
   };
 }

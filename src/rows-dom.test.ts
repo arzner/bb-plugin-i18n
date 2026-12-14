@@ -717,11 +717,12 @@ describe("a row with a piece the user translates (#171)", () => {
 });
 
 /**
- * Rows the user's entries leave whole beside a row read piece by piece:
- * the whole one wins where it is shown, whatever bb changes later, and one
- * the page never shows takes nothing from it (#171 review).
+ * A row read piece by piece beside other rows: it takes the pieces the row
+ * takes without the user's entries, so rows meet as they do without them,
+ * also as bb changes them, and a row the page never shows takes nothing
+ * from it (#171 review).
  */
-describe("a row read piece by piece beside a whole one (#171)", () => {
+describe("a row read piece by piece beside other rows (#171)", () => {
   const OPEN: RowEntry = {
     en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
     text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
@@ -750,24 +751,29 @@ describe("a row read piece by piece beside a whole one (#171)", () => {
     expect(texts(p)).toEqual(["Отправлено", "Раскрыть ", "Settings", REST]);
   });
 
-  it("gives way to a whole row that a value bb changes later starts", async () => {
+  it("takes the pieces the row takes without the user's entries, also as bb changes its value", async () => {
     const user = { "Waiting for approval": "Жду" };
     const row = timelineRow("Waiting for approval", "to run", "Settings", "branch");
     const tr = startWith(user);
     expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Settings", " ", "branch"]);
     row.querySelectorAll("span")[2]!.firstChild!.textContent = "New";
     await settle(tr);
-    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Новая", " ", "ветка"]);
-    // The same as when bb shows the row that way from the start.
+    // "New" stays the command of "to run", as in the row without the user's entry.
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "New", " ", "branch"]);
     tr.stop();
     translator = null;
     root.replaceChildren();
-    const again = timelineRow("Waiting for approval", "to run", "New", "branch");
+    const first = timelineRow("Waiting for approval", "to run", "New", "branch");
     startWith(user);
-    expect(texts(again)).toEqual(["Жду", " ", "to run", " ", "Новая", " ", "ветка"]);
+    expect(texts(first)).toEqual(["Жду", " ", "to run", " ", "New", " ", "branch"]);
+    translator!.stop();
+    translator = null;
+    expect(texts(first)).toEqual(["Waiting for approval", " ", "to run", " ", "New", " ", "branch"]);
+    startWith({});
+    expect(texts(first)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "New", " ", "branch"]);
   });
 
-  it("holds its fixed value as bb changes it, read again", async () => {
+  it("holds its fixed value as bb changes it", async () => {
     const user = { "Waiting for approval": "Жду" };
     const row = timelineRow("Waiting for approval", "to run", "Settings");
     const tr = startWith(user);

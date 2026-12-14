@@ -26,8 +26,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   <file> and discard your unsaved changes?" with a user entry for "Open"
   keeps a file named "Settings" (or "Open") as written. A user entry
   counts for a piece whose label reads it without the piece's trailing
-  mark too. Rows without such a piece are translated as before, and win
-  over such a row where they share a piece and the page shows them.
+  mark too. Rows without such a piece are translated as before, and rows
+  that share a piece meet as they do without the user entry.
 
 ## 0.12.29 (bb 0.52.0)
 

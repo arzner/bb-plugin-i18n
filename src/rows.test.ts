@@ -315,44 +315,33 @@ describe("compileRows and match", () => {
     expect(rules.match(row, 2)?.pieceWise).toBe(true);
   });
 
-  it("prefers a row the user's entries leave whole to one read piece by piece, from any piece (#171)", () => {
-    // "Waiting for approval" + "to run" + <command>, and a row of the
-    // command's place that shares "to run" with it but not the user's piece.
+  it("finds a row read piece by piece where and as it finds the row without the user's entries (#171)", () => {
+    // Rows that meet: the command's place reads "now" in one, "New branch" in
+    // another, a fixed first slot in a third.
     const tail: RowEntry = { en: `${A}to run ${B}now`, text: `${A}для запуска ${B}сейчас` };
-    const rules = compileRows("ru", [APPROVAL, tail], { overridden: { "Waiting for approval": "Жду" } })!;
-    const row = pieces("Waiting for approval", "to run", "now");
-    expect(rules.match(row, 0)).toBeNull();
-    expect(rules.match(row, 1)).toMatchObject({ start: 1, texts: ["для запуска", "сейчас"] });
-    expect(rules.match(row, 1)?.pieceWise).toBeUndefined();
-    // Without the other row, the user's row is read piece by piece from either piece.
-    const alone = pieces("Waiting for approval", "to run", "ls");
-    expect(rules.match(alone, 0)?.pieceWise).toBe(true);
-    expect(rules.match(alone, 1)?.pieceWise).toBe(true);
-  });
-
-  it("gives way to a row the user's entries leave whole that takes its fixed piece (#171)", () => {
-    // A whole row whose translated piece is the user's row's fixed one.
     const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
-    const user = { overridden: { "Waiting for approval": "Жду" } };
-    const rules = compileRows("ru", [APPROVAL, branch], user)!;
-    const row = pieces("Waiting for approval", "to run", "New", "branch");
-    expect(rules.match(row, 0)).toBeNull();
-    expect(rules.match(row, 1)).toBeNull();
-    expect(rules.match(row, 2)).toMatchObject({ start: 2, texts: ["Новая", "ветка"] });
-    // A whole row that takes the same piece as its own fixed one, found from after the user's row.
     const FA = "__BB_FIXED_A__";
     const deleted: RowEntry = { en: `${FA} ${B}was deleted`, text: `${FA} ${B}удалён` };
-    const shared = compileRows("ru", [APPROVAL, deleted], user)!;
-    const both = pieces("Waiting for approval", "to run", "ls", "was deleted");
-    expect(shared.match(both, 0)).toBeNull();
-    expect(shared.match(both, 3)).toMatchObject({ start: 2, texts: [null, "удалён"] });
-    // A whole row the page does not show (`applies`) takes nothing from it.
-    expect(shared.match(both, 0, () => false)?.pieceWise).toBe(true);
-    expect(shared.match(both, 0, (whole, from) => !(whole.entry === deleted && from === 3))?.pieceWise).toBe(true);
-    // Rows that only lie side by side leave the user's row standing.
-    const after = pieces("Waiting for approval", "to run", "ls", "New", "branch");
-    expect(rules.match(after, 0)?.pieceWise).toBe(true);
-    expect(rules.match(after, 3)).toMatchObject({ start: 3, texts: ["Новая", "ветка"] });
+    const entries = [APPROVAL, tail, branch, deleted];
+    const plain = compileRows("ru", entries)!;
+    const mine = compileRows("ru", entries, { overridden: { "Waiting for approval": "Жду" } })!;
+    const shapes = [
+      pieces("Waiting for approval", "to run", "now"),
+      pieces("Waiting for approval", "to run", "New", "branch"),
+      pieces("Waiting for approval", "to run", "ls", "was deleted"),
+      pieces("Waiting for approval", "to run", "ls", "New", "branch"),
+    ];
+    for (const row of shapes) {
+      row.forEach((_, at) => {
+        const without = plain.match(row, at);
+        const found = mine.match(row, at);
+        expect([found?.entry, found?.start], `${row.map((piece) => piece.text).join(" | ")} @${at}`).toEqual([
+          without?.entry,
+          without?.start,
+        ]);
+        expect(found?.pieceWise).toBe(found?.entry === APPROVAL ? true : undefined);
+      });
+    }
   });
 });
 
