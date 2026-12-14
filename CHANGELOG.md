@@ -41,7 +41,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (ru, de, zh-CN: "Open Memory details", "Memory plugin details",
   "Workflows settings" and the rest of that class) and the footer items'
   "Reorder …" keys (ru, de, zh-CN, ja): the places above give them, and a
-  third-party plugin or a section of the same name keeps its name.
+  third-party plugin or a section of the same name keeps its name. The ru
+  keys "Sort: Plugin name, ascending" and "Sort: Automation name,
+  ascending" went too: they named the column in other words than its menu
+  item and its descending sort, which the template now gives alike.
 
 ## 0.12.35 (bb 0.52.0)
 

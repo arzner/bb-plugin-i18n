@@ -140,11 +140,6 @@
   "context": "components/tools/ExtensionsDetailStates.stories.tsx"
  },
  {
-  "en": "Sort: Plugin name, ascending",
-  "ru": "Сортировка: имя плагина, по возрастанию",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Squash merge completed",
   "ru": "Сквош-слияние завершено",
   "context": "components/ui/sonner.stories.tsx"

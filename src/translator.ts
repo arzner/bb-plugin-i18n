@@ -2394,13 +2394,15 @@ export class Translator {
     const holder = element.parentElement;
     const catalog = element.closest(CATALOG_RESULTS) !== null;
     let name: Element | null = null;
+    // Any other button of a card names the card's plugin: its switch, its
+    // install button (also while it installs), in the card's footer. The
+    // banner of plugins that are not running stands in the same list, above
+    // the cards.
+    const card = catalog ? catalogCardOf(element) : null;
     if (catalog && holder !== null && holder.querySelector(CATALOG_CARD_OPEN) === element) {
       name = holder.querySelector(CATALOG_CARD_NAME);
-    } else if (catalog) {
-      // Any other button of the card names the card's plugin: its switch,
-      // its install button (also while it installs), in the card's footer.
-      const card = catalogCardOf(element);
-      name = card === null ? null : card.querySelector(CATALOG_CARD_NAME);
+    } else if (card !== null) {
+      name = card.querySelector(CATALOG_CARD_NAME);
     } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
       // Only in bb's section "More from this author" (a plugin's page, its
       // pane among the installed plugins): a plugin's own panel or settings

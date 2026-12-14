@@ -4796,8 +4796,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Sort field for the chronological organization.": "Поле сортировки для хронологической организации.",
   "Sort order for the chronological sidebar organization.": "Порядок сортировки при хронологической организации боковой панели.",
   "Sort tasks": "Сортировка задач",
-  "Sort: Automation name, ascending": "Сортировка: название автоматизации, по возрастанию",
-  "Sort: Plugin name, ascending": "Сортировка: имя плагина, по возрастанию",
   "Source": "Исходный код",
   "Source access denied. Check repository permissions.": "Нет доступа к источнику. Проверь права на репозиторий.",
   "Source actions": "Действия с источником",

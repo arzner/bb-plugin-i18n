@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6084 |
+| translated | 6082 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -73,8 +73,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to pin thread. | Menu |
 | [4](strings-04.md) | Merge | Project worktree counts on this machine |
 | [5](strings-05.md) | Project: No project | Show the branch's GitHub pull request in… |
-| [6](strings-06.md) | Show the chat count next to a project | Use the repository's default branch |
-| [7](strings-07.md) | Use the repository’s default branch | 🧠 Extended |
+| [6](strings-06.md) | Show the chat count next to a project | Use theirs |
+| [7](strings-07.md) | Use this bb from any device, anywhere —… | 🧠 Extended |
 
 ## Templates
 

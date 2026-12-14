@@ -123,8 +123,6 @@
 | Sort field for the chronological organization. | Поле сортировки для хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Sort order for the chronological sidebar organization. | Порядок сортировки при хронологической организации боковой панели. | index (text) | `src/bb-0.50.json` |
 | Sort tasks | Сортировка задач | plugin tasks (mobileTitle) | `src/bb-0.50-plugins.json` |
-| Sort: Automation name, ascending | Сортировка: название автоматизации, по возрастанию |  | `src/wave2-10.json` |
-| Sort: Plugin name, ascending | Сортировка: имя плагина, по возрастанию |  | `src/wave2-04.json` |
 | Source | Исходный код | ToolsView, plugin provider-usage (text, label) | `src/wave2-10.json` |
 | Source access denied. Check repository permissions. | Нет доступа к источнику. Проверь права на репозиторий. | ToolsView (text) | `src/bb-0.50.json` |
 | Source actions | Действия с источником |  | `src/batch2.json` |
@@ -1006,5 +1004,7 @@
 | Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
+| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -318,6 +318,11 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
       expectPlaced("banner-open", "plugin", `View details for ${name}`, name);
       restart(notRunningBanner(name, "3 plugins aren’t running"), { pluginNames: thirdParty(name) });
       expectPlaced("banner-open", "plugin", `View details for ${name}`, name);
+      // bb 0.52 shows the banner in the installed plugins' list, above their cards.
+      restart(`<div id="plugins-installed-results" data-resource-collection-scroll=""><div>${notRunningBanner(name)}</div></div>`, {
+        pluginNames: thirdParty(name),
+      });
+      expectPlaced("banner-open", "plugin", `View details for ${name}`, name);
     });
 
     it("keeps a third-party plugin's name a built-in one shares, and writes bb's own as the row shows it", () => {
@@ -464,6 +469,16 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
         expect(output, english).not.toBeNull();
         expect(output, english).toContain(exact(column) ?? column);
         expect(output, english).not.toMatch(/ascending|descending/);
+      }
+    });
+
+    it("names a column alike in both directions of its sort", () => {
+      for (const column of ["Plugin name", "Automation name", "Name"]) {
+        const shown = exact(column) ?? column;
+        for (const direction of ["ascending", "descending"]) {
+          const english = `Sort: ${column}, ${direction}`;
+          expect(general(english), english).toContain(shown);
+        }
       }
     });
 
