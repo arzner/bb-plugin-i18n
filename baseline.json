@@ -1,48 +1,48 @@
 {
  "schema": 1,
- "commit": "ae97afe30fc257f6425b509a75c5a01632adb7bd",
- "run": 49276513608,
- "date": "2026-12-14T11:42:06.256Z",
+ "commit": "3b90a5c4b951c605ebff9989b3b7d915bc23b6ad",
+ "run": 49308258577,
+ "date": "2026-12-14T14:32:33.234Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 71.3,
+   "coverage": 71.4,
    "translatedNodes": 1221,
-   "englishNodes": 491,
+   "englishNodes": 490,
    "screens": 20,
    "clipped": 0
   },
   "es": {
    "coverage": 73.9,
    "translatedNodes": 1265,
-   "englishNodes": 447,
+   "englishNodes": 446,
    "screens": 20,
    "clipped": 0
   },
   "ja": {
-   "coverage": 77.2,
+   "coverage": 77.3,
    "translatedNodes": 1322,
-   "englishNodes": 390,
+   "englishNodes": 389,
    "screens": 20,
    "clipped": 0
   },
   "ko": {
-   "coverage": 78.3,
+   "coverage": 78.4,
    "translatedNodes": 1341,
-   "englishNodes": 371,
+   "englishNodes": 370,
    "screens": 20,
    "clipped": 0
   },
   "pt-BR": {
    "coverage": 72.9,
    "translatedNodes": 1248,
-   "englishNodes": 464,
+   "englishNodes": 463,
    "screens": 20,
    "clipped": 0
   },
   "ru": {
    "coverage": 78.5,
-   "translatedNodes": 1344,
+   "translatedNodes": 1343,
    "englishNodes": 368,
    "screens": 20,
    "clipped": 0
@@ -50,21 +50,21 @@
   "uk": {
    "coverage": 77.2,
    "translatedNodes": 1321,
-   "englishNodes": 391,
+   "englishNodes": 390,
    "screens": 20,
    "clipped": 0
   },
   "zh-CN": {
    "coverage": 78.4,
    "translatedNodes": 1342,
-   "englishNodes": 370,
+   "englishNodes": 369,
    "screens": 20,
    "clipped": 0
   },
   "zh-TW": {
-   "coverage": 78.3,
+   "coverage": 78.4,
    "translatedNodes": 1341,
-   "englishNodes": 371,
+   "englishNodes": 370,
    "screens": 20,
    "clipped": 0
   }
@@ -108,9 +108,9 @@
     "clipped": 0
    },
    "ru": {
-    "coverage": 85.3,
-    "translatedNodes": 1237,
-    "englishNodes": 214,
+    "coverage": 85.2,
+    "translatedNodes": 1236,
+    "englishNodes": 215,
     "screens": 22,
     "clipped": 0
    },
