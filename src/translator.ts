@@ -783,33 +783,35 @@ function isPluginUi(node: Node): boolean {
 /** Elements that are never seen (`INVISIBLE`), by name: a row's walk skips them whole. */
 const INVISIBLE_NAMES = new Set(INVISIBLE.split(","));
 
-/** Picks a row's texts (`rowTextsOf`): what is never seen and the plugin's own elements are skipped whole. */
-const ROW_WALK_FILTER: NodeFilter = {
-  acceptNode: (node) =>
-    node.nodeType === Node.TEXT_NODE
-      ? NodeFilter.FILTER_ACCEPT
-      : INVISIBLE_NAMES.has((node as Element).localName) || (node as Element).hasAttribute(PLUGIN_UI_ATTRIBUTE)
-        ? NodeFilter.FILTER_REJECT
-        : NodeFilter.FILTER_ACCEPT,
-};
-
 /**
  * The text nodes a row may read in `element`: bb's, none in what is never
- * seen (an icon of many paths is not walked). `null` when it holds more
- * than a row can: past `ROW_NODES` texts or `ROW_ELEMENTS` elements, so an
- * element with nothing but empty elements in it is not walked through.
+ * seen (an icon of many paths is not walked through) or in the plugin's
+ * own elements. `null` when it holds more than a row can: past
+ * `ROW_NODES` texts or `ROW_ELEMENTS` elements, so an element with nothing
+ * but empty elements in it is not walked through either. The walk takes
+ * no filter: a call back for each node would cost more than the walk.
  */
 function rowTextsOf(element: Element): Text[] | null {
   const texts: Text[] = [];
   let elements = 0;
-  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, ROW_WALK_FILTER);
-  for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let current = walker.nextNode();
+  while (current !== null) {
     if (current.nodeType === Node.TEXT_NODE) {
       if (texts.length === ROW_NODES) return null;
       texts.push(current as Text);
-    } else if (++elements > ROW_ELEMENTS) {
-      return null;
+    } else {
+      if (++elements > ROW_ELEMENTS) return null;
+      const inner = current as Element;
+      if (INVISIBLE_NAMES.has(inner.localName) || inner.hasAttribute(PLUGIN_UI_ATTRIBUTE)) {
+        // Past it: its next sibling, or the next sibling of the nearest
+        // element above it that has one.
+        current = walker.nextSibling();
+        while (current === null && walker.parentNode() !== null && walker.currentNode !== element) current = walker.nextSibling();
+        continue;
+      }
     }
+    current = walker.nextNode();
   }
   return texts;
 }
