@@ -577,7 +577,7 @@ The leads report what happened in the neuter, like «Змінено», «Про�
 | row / column (a CSV file's table) | рядок / стовпець |
 | line (of a text file, of a diff) | рядок |
 | Column {n} (bb's header of a column the file leaves unnamed) | Стовпець {n} |
-| Showing the first {name} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Показано перші рядки ({name}). / Показано перші стовпці ({name}). / Показано перші рядки ({name}) і стовпці ({name2}). |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Показано перші рядки ({n}). / Показано перші стовпці ({n}). / Показано перші рядки ({n}) і стовпці ({n2}). |
 | {name} CSV preview (the table's `aria-label`, the file's name) | Перегляд CSV-файлу «{name}» |
 | Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Показано перші рядки: 5 000 з 12 000 у файлі. |
 | Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Диф завеликий для показу (20 001 — кількість змінених рядків). |
@@ -591,6 +591,3 @@ of the templates: a colon or parentheses). The CSV notes say the count in
 parentheses for the same reason. A piece's own spaces stay: "Too large to
 display (" ends right before the count, so the words after it follow a
 space, and the long file's note ends with words («… з 12 000 у файлі.»).
-
-The CSV notes keep bb's count as written (`{name}`, not `{n}`), in whatever
-digits the browser writes (٥٠٠ in an Arabic browser).

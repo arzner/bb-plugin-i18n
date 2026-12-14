@@ -9,7 +9,7 @@
  *   and 100 columns.", one text node) and the table's `aria-label` "<name>
  *   CSV preview", the file's name kept as written, a name hint of the place
  *   `csv`. The counts are bb's caps (500 rows, 100 columns) written with
- *   `toLocaleString`, kept as written (`{name}`), in any browser's digits.
+ *   `toLocaleString`, which `{n}` reads in the digits 0–9.
  * - The text preview of a long file (BbSourceCode `be`; #218): "Showing the
  *   first <n> of <total> lines." as six text nodes of one span, the counts
  *   in the browser's number format, so a row entry with fixed slots.
@@ -180,7 +180,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Die ersten ${n} Spalten werden angezeigt.`,
     both: (n, n2) => `Die ersten ${n} Zeilen und ${n2} Spalten werden angezeigt.`,
     csv: (name) => `CSV-Vorschau von „${name}“`,
-    long: (shown, total) => `Angezeigte Zeilen: ${shown} von ${total} insgesamt.`,
+    long: (shown, total) => `Die ersten Zeilen werden angezeigt: ${shown} von ${total} insgesamt.`,
     large: (count) => `Diff zu groß für die Anzeige (${count} geänderte Zeilen).`,
     panel: (name) => `Bereich „${name}“ anzeigen`,
   },
@@ -220,7 +220,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Mostrando las primeras ${n} columnas.`,
     both: (n, n2) => `Mostrando las primeras ${n} filas y ${n2} columnas.`,
     csv: (name) => `Vista previa CSV de «${name}»`,
-    long: (shown, total) => `Líneas mostradas: ${shown} de ${total} en total.`,
+    long: (shown, total) => `Mostrando las primeras líneas: ${shown} de ${total} en total.`,
     large: (count) => `Diff demasiado grande para mostrarlo (${count} líneas cambiadas).`,
     panel: (name) => `Mostrar panel «${name}»`,
   },
@@ -230,7 +230,7 @@ const SHOWN: Record<DictionaryLocale, Shown> = {
     columns: (n) => `Mostrando as primeiras ${n} colunas.`,
     both: (n, n2) => `Mostrando as primeiras ${n} linhas e ${n2} colunas.`,
     csv: (name) => `Prévia CSV de “${name}”`,
-    long: (shown, total) => `Linhas mostradas: ${shown} de ${total} no total.`,
+    long: (shown, total) => `Mostrando as primeiras linhas: ${shown} de ${total} no total.`,
     large: (count) => `Diff grande demais para exibir (${count} linhas alteradas).`,
     panel: (name) => `Mostrar painel “${name}”`,
   },
@@ -340,21 +340,28 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       // preview" reads with "Project: {name}" as without the entry, and a
       // hint of the same shape on another element stays as it was.
       const templates = patternsFor(locale);
+      // A table that is not bb's CSV preview (a plugin's, in no scrolling
+      // frame of FilePreview's) is no place either.
       start(
         `<button id="project" aria-label="Project: Sales CSV preview"></button>` +
+          `<table id="table" aria-label="Project: Sales CSV preview"><tbody><tr><td>1</td></tr></tbody></table>` +
+          `<div class="persistent-scrollbar"><table id="framed" class="min-w-full" aria-label="Project: Sales CSV preview"></table></div>` +
           `<div id="other" aria-label="notes.csv CSV preview"></div>`,
       );
-      const project = byId("project").getAttribute("aria-label");
-      expect(project).not.toBe(shown.csv("Project: Sales"));
-      expect(project).toContain("Sales CSV preview");
-      expect(project).toBe(templates.translate("Project: Sales CSV preview") ?? "Project: Sales CSV preview");
+      const expected = templates.translate("Project: Sales CSV preview") ?? "Project: Sales CSV preview";
+      expect(expected).not.toBe(shown.csv("Project: Sales"));
+      expect(expected).toContain("Sales CSV preview");
+      for (const id of ["project", "table", "framed"]) {
+        expect(byId(id).getAttribute("aria-label"), id).toBe(expected);
+      }
       expect(byId("other").getAttribute("aria-label")).toBe("notes.csv CSV preview");
     });
 
-    it("translates the three notes with bb's caps, written as every browser writes them", () => {
-      for (const tag of BROWSERS) {
+    it("translates the three notes with bb's caps, written as every browser with the digits 0–9 writes them", () => {
+      for (const tag of BROWSERS.filter((browser) => browser !== "ar-EG")) {
         const rows = local(500, tag);
         const columns = local(100, tag);
+        expect([rows, columns], tag).toEqual(["500", "100"]);
         for (const [note, expected] of [
           [csvNote(rows, null), shown.rows(rows)],
           [csvNote(null, columns), shown.columns(columns)],
@@ -369,15 +376,32 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       }
     });
 
-    it("keeps a larger count as written in every browser's format, spaces and other digits included", () => {
-      // bb 0.52's caps never reach 1,000; a later bb might. The count passes
-      // through as bb wrote it, a no-break space and all.
-      for (const tag of BROWSERS) {
-        const rows = local(1000, tag);
-        const columns = local(2500, tag);
+    it("keeps a count as written where `{n}` reads it, and leaves a note English where it does not", () => {
+      // bb 0.52's caps never reach 1,000; a later bb might. `{n}` reads the
+      // digits 0–9 with a comma or a dot, never a space between digits nor
+      // other digits (Known limitations, #230).
+      const cases: [string, number, number, boolean][] = [
+        ["en-US", 1000, 2500, true],
+        ["de-DE", 1000, 2500, true],
+        ["ru-RU", 1000, 2500, false],
+        ["fr-FR", 1000, 2500, false],
+        ["ar-EG", 500, 100, false],
+      ];
+      for (const [tag, rowCount, columnCount, read] of cases) {
+        const rows = local(rowCount, tag);
+        const columns = local(columnCount, tag);
         const note = csvNote(rows, columns);
         start(csvPreview("big.csv", ["a"], [["1"]], note));
-        expect(byId("csv-note").textContent, tag).toBe(shown.both(rows, columns));
+        expect(byId("csv-note").textContent, tag).toBe(read ? shown.both(rows, columns) : note);
+        translator!.stop();
+        translator = null;
+      }
+    });
+
+    it("reads only a count in the notes' templates, never words", () => {
+      for (const note of ["Showing the first 10 non-empty rows.", "Showing the first few columns."]) {
+        start(`<p id="note">${note}</p>`);
+        expect(byId("note").textContent, note).toBe(note);
         translator!.stop();
         translator = null;
       }

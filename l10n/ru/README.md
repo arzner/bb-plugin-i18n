@@ -210,9 +210,9 @@ examples of the numbers it is used for.
 | `{n}` day limit | **1, 21, 31:** Лимит на `{n}` день<br>**2, 3, 4:** Лимит на `{n}` дня<br>**0, 5, 6:** Лимит на `{n}` дней<br>**0.5:** Лимит на `{n}` дня |
 | `{n}` hour limit | **1, 21, 31:** Лимит на `{n}` час<br>**2, 3, 4:** Лимит на `{n}` часа<br>**0, 5, 6:** Лимит на `{n}` часов<br>**0.5:** Лимит на `{n}` часа |
 | Column `{n}` | Столбец `{n}` |
-| Showing the first `{name}` rows. | Показаны первые строки (`{name}`). |
-| Showing the first `{name}` columns. | Показаны первые столбцы (`{name}`). |
-| Showing the first `{name}` rows and `{name2}` columns. | Показаны первые строки (`{name}`) и столбцы (`{name2}`). |
+| Showing the first `{n}` rows. | Показаны первые строки (`{n}`). |
+| Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
+| Showing the first `{n}` rows and `{n2}` columns. | Показаны первые строки (`{n}`) и столбцы (`{n2}`). |
 | Show `{name}` panel | Показать панель «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
 | Auto (`{n}`) | Авто (`{n}`) |

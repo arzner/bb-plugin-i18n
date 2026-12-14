@@ -207,9 +207,9 @@ examples of the numbers it is used for.
 | `{n}` day limit | **0, 1:** Limite de `{n}` dia<br>**1000000, 2, 3, 4:** Limite de `{n}` dias |
 | `{n}` hour limit | **0, 1:** Limite de `{n}` hora<br>**1000000, 2, 3, 4:** Limite de `{n}` horas |
 | Column `{n}` | Coluna `{n}` |
-| Showing the first `{name}` rows. | Mostrando as primeiras `{name}` linhas. |
-| Showing the first `{name}` columns. | Mostrando as primeiras `{name}` colunas. |
-| Showing the first `{name}` rows and `{name2}` columns. | Mostrando as primeiras `{name}` linhas e `{name2}` colunas. |
+| Showing the first `{n}` rows. | Mostrando as primeiras `{n}` linhas. |
+| Showing the first `{n}` columns. | Mostrando as primeiras `{n}` colunas. |
+| Showing the first `{n}` rows and `{n2}` columns. | Mostrando as primeiras `{n}` linhas e `{n2}` colunas. |
 | Show `{name}` panel | Mostrar painel “`{name}`” |
 | `{n}` processor<br>`{n}` processors | **0, 1:** `{n}` processador<br>**1000000, 2, 3, 4:** `{n}` processadores |
 | Auto (`{n}`) | Auto (`{n}`) |
@@ -360,7 +360,7 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ atribuída │ à conversa mãe | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ liberada │ da conversa mãe | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ transferred to │ parent | \[…\] │ transferida para │ a conversa mãe | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
-| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Linhas mostradas: │ \[…\] │ de │ \[…\] │ no total. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Mostrando as primeiras linhas: │ \[…\] │ de │ \[…\] │ no total. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | Diff grande demais para exibir ( │ \[…\] │ linhas alteradas). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles

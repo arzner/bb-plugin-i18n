@@ -372,6 +372,11 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
  */
 const CSV_TABLE_HINT = " CSV preview";
 /**
+ * bb 0.52's CSV table in its scrolling frame (FilePreview), told from any
+ * other table, a plugin's too, by the frame's and the table's classes.
+ */
+const CSV_TABLE = "div.persistent-scrollbar > table.table-fixed.border-separate.border-spacing-0.font-mono";
+/**
  * The warm worktrees of the worktree plugin (Settings → Plugins → Worktree,
  * bb 0.52): the list of projects, each a settings row with its machines'
  * rows (several checkouts) or its folders' rows (one checkout) nested in
@@ -1658,7 +1663,7 @@ export class Translator {
    * - `automation`: an automation's row and the menu in the header of its
    *   page (`automationName`).
    * - `csv`: the `aria-label` of a CSV file's table in its preview
-   *   (`CSV_TABLE_HINT`), the file's name read from the hint.
+   *   (`CSV_TABLE`, `CSV_TABLE_HINT`), the file's name read from the hint.
    *
    * `names` lists what the hint may hold, each a name or the names of a
    * hint with several, in order.
@@ -1666,7 +1671,7 @@ export class Translator {
   private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
     // A CSV file's table: bb's hint is the file's name and its own words
     // after it, so the name is the hint without them.
-    if (attribute === "aria-label" && element.localName === "table" && english.endsWith(CSV_TABLE_HINT)) {
+    if (attribute === "aria-label" && english.endsWith(CSV_TABLE_HINT) && element.matches(CSV_TABLE)) {
       const name = english.slice(0, -CSV_TABLE_HINT.length);
       return name.trim().length === 0 ? null : { place: "csv", names: [name] };
     }

@@ -207,9 +207,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}`일 한도 |
 | `{n}` hour limit | `{n}`시간 한도 |
 | Column `{n}` | 열 `{n}` |
-| Showing the first `{name}` rows. | 행 `{name}`개까지만 표시합니다. |
-| Showing the first `{name}` columns. | 열 `{name}`개까지만 표시합니다. |
-| Showing the first `{name}` rows and `{name2}` columns. | 행 `{name}`개, 열 `{name2}`개까지만 표시합니다. |
+| Showing the first `{n}` rows. | 행 `{n}`개까지만 표시합니다. |
+| Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |
+| Showing the first `{n}` rows and `{n2}` columns. | 행 `{n}`개, 열 `{n2}`개까지만 표시합니다. |
 | Show `{name}` panel | ‘`{name}`’ 패널 표시 |
 | `{n}` processor<br>`{n}` processors | 프로세서 `{n}`개 |
 | Auto (`{n}`) | 자동(`{n}`) |

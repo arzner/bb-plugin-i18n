@@ -595,7 +595,7 @@ The verb of a parent change follows the child thread's title and ends in a full-
 | row / column (a CSV file's table) | 行 / 列 |
 | line (of a text file, of a diff) | 行 |
 | Column {n} (bb's header of a column the file leaves unnamed) | 列{n} |
-| Showing the first {name} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 最初の{name}行を表示しています。 / 最初の{name}列を表示しています。 / 最初の{name}行と{name2}列を表示しています。 |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 最初の{n}行を表示しています。 / 最初の{n}列を表示しています。 / 最初の{n}行と{n2}列を表示しています。 |
 | {name} CSV preview (the table's `aria-label`, the file's name) | 「{name}」の CSV プレビュー |
 | Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 最初の 5,000 行を表示しています（全 12,000 行中）。 |
 | Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | 差分が大きすぎて表示できません（20,001 行の変更）。 |
@@ -608,6 +608,3 @@ them ("Showing the first ", " of", " lines."), which a row cannot remove:
 there a counter follows its number after a space (5,000 行), the one
 exception to typography rule 3. "Too large to display (" ends right before
 the count, so the full-width （ is glued to it.
-
-The CSV notes keep bb's count as written (`{name}`, not `{n}`), in whatever
-digits the browser writes (٥٠٠ in an Arabic browser).

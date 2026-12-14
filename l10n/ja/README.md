@@ -207,9 +207,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}`日上限 |
 | `{n}` hour limit | `{n}`時間上限 |
 | Column `{n}` | 列`{n}` |
-| Showing the first `{name}` rows. | 最初の`{name}`行を表示しています。 |
-| Showing the first `{name}` columns. | 最初の`{name}`列を表示しています。 |
-| Showing the first `{name}` rows and `{name2}` columns. | 最初の`{name}`行と`{name2}`列を表示しています。 |
+| Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
+| Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
+| Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |

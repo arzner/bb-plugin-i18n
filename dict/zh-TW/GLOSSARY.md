@@ -727,7 +727,7 @@ bb's fallback "parent" (a change that names no parent) is a row entry per verb (
 | row / column (a CSV file's table) | 列 / 欄 |
 | line (of a text file, of a diff) | 行 |
 | Column {n} (bb's header of a column the file leaves unnamed) | 欄 {n} |
-| Showing the first {name} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 僅顯示前 {name} 列。 / 僅顯示前 {name} 欄。 / 僅顯示前 {name} 列和前 {name2} 欄。 |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 僅顯示前 {n} 列。 / 僅顯示前 {n} 欄。 / 僅顯示前 {n} 列和前 {n2} 欄。 |
 | {name} CSV preview (the table's `aria-label`, the file's name) | 「{name}」的 CSV 預覽 |
 | Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 僅顯示前 5,000 行，共 12,000 行。 |
 | Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | 差異過大，無法顯示（20,001 行已變更）。 |
@@ -740,6 +740,3 @@ number format; bb's pieces carry the spaces around them, which the
 half-width space between Han text and digits wants anyway. "Too large to
 display (" ends right before the count, so the full-width （ is glued to
 it.
-
-The CSV notes keep bb's count as written (`{name}`, not `{n}`), in whatever
-digits the browser writes (٥٠٠ in an Arabic browser).

@@ -399,7 +399,7 @@ is one of the entries for that place with exactly that name in place of
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
 | `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`) | "{name} actions" | the page's one heading, kept as written there too |
 | `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
-| `csv`: the table of a CSV file's preview (`table` with an `aria-label` that ends in " CSV preview", bb's FilePreview) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
+| `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -1089,9 +1089,7 @@ placeholders:
   browser's "٥٠٠"). A count bb writes in a text node of its own is a
   [row's](#sentences-split-into-pieces) fixed slot instead, which takes any
   format (the long-file note and the Diff tab's "Too large to display
-  (…)", #218, #222); a count in a sentence of one string that needs no
-  plural form can be a `{name}`, which keeps it as written (the CSV
-  preview's "Showing the first {name} rows.", #218).
+  (…)", #218, #222).
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -1778,10 +1776,13 @@ section.
   number format reads as a template's `{n}` only in digits 0–9 with a
   comma or a dot as the thousands separator ("1,000", "1.000"): a browser
   that groups digits with a space (Russian, Ukrainian, French) or writes
-  other digits (Arabic) leaves such a label English. bb 0.52's CSV notes
-  keep their count as written (`{name}`, single forms, #218); the Diff
-  tab's "{n} changed lines." of a file whose diff loads on demand stays
-  English in every language (no template yet, #230). Counts in a text
+  other digits (Arabic: "٥٠٠") leaves such a label English (#230). bb
+  0.52's CSV notes count at most 500 rows and 100 columns, which no
+  browser groups, so only a browser with other digits keeps them English
+  (#218); a `{name}` in their place would keep any count but also read
+  words as one ("Showing the first 10 non-empty rows."). The Diff tab's
+  "{n} changed lines." of a file whose diff loads on demand stays English
+  in every language (no template yet, #230). Counts in a text
   node of their own (the long-file note, "Too large to display (…)") are a
   row's fixed slots and read in any format; their sentences are worded so
   that no word agrees with the count (a long file of one line reads "1 of

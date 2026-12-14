@@ -207,9 +207,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}` 天限額 |
 | `{n}` hour limit | `{n}` 小時限額 |
 | Column `{n}` | 欄 `{n}` |
-| Showing the first `{name}` rows. | 僅顯示前 `{name}` 列。 |
-| Showing the first `{name}` columns. | 僅顯示前 `{name}` 欄。 |
-| Showing the first `{name}` rows and `{name2}` columns. | 僅顯示前 `{name}` 列和前 `{name2}` 欄。 |
+| Showing the first `{n}` rows. | 僅顯示前 `{n}` 列。 |
+| Showing the first `{n}` columns. | 僅顯示前 `{n}` 欄。 |
+| Showing the first `{n}` rows and `{n2}` columns. | 僅顯示前 `{n}` 列和前 `{n2}` 欄。 |
 | Show `{name}` panel | 顯示「`{name}`」面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 個處理器 |
 | Auto (`{n}`) | 自動（`{n}`） |

@@ -209,9 +209,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` day limit | `{n}` 天限额 |
 | `{n}` hour limit | `{n}` 小时限额 |
 | Column `{n}` | 列 `{n}` |
-| Showing the first `{name}` rows. | 仅显示前 `{name}` 行。 |
-| Showing the first `{name}` columns. | 仅显示前 `{name}` 列。 |
-| Showing the first `{name}` rows and `{name2}` columns. | 仅显示前 `{name}` 行和前 `{name2}` 列。 |
+| Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
+| Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
+| Showing the first `{n}` rows and `{n2}` columns. | 仅显示前 `{n}` 行和前 `{n2}` 列。 |
 | Show `{name}` panel | 显示“`{name}`”面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
 | Auto (`{n}`) | 自动（`{n}`） |

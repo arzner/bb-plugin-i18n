@@ -480,18 +480,17 @@ The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. 
 | row / column (a CSV file's table) | Zeile / Spalte |
 | line (of a text file, of a diff) | Zeile |
 | Column {n} (bb's header of a column the file leaves unnamed) | Spalte {n} |
-| Showing the first {name} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Die ersten {name} Zeilen werden angezeigt. / Die ersten {name} Spalten werden angezeigt. / Die ersten {name} Zeilen und {name2} Spalten werden angezeigt. |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Die ersten {n} Zeilen werden angezeigt. / Die ersten {n} Spalten werden angezeigt. / Die ersten {n} Zeilen und {n2} Spalten werden angezeigt. |
 | {name} CSV preview (the table's `aria-label`, the file's name) | CSV-Vorschau von „{name}“ |
-| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Angezeigte Zeilen: 5.000 von 12.000 insgesamt. |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Die ersten Zeilen werden angezeigt: 5.000 von 12.000 insgesamt. |
 | Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Diff zu groß für die Anzeige (20.001 geänderte Zeilen). |
 | Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | Bereich „{name}“ anzeigen |
 
 bb writes these counts with the browser's number format („5.000“ in a
-German browser). The CSV notes keep bb's count as written (`{name}`, not
-`{n}`: also digits other than 0–9, „٥٠٠“ in an Arabic browser) and have
-one form only, the plural: bb's caps are 500 rows and 100 columns. In the
-two row entries the counts are fixed slots without a plural form. The
-Diff tab's count is always above 20,000, so the plural fits; a long
-file's note may read „1 von 1“ (a file of one line longer than 512 KB),
-so its words agree with neither count: „Angezeigte Zeilen: 5.000 von
-12.000 insgesamt.“
+German browser). The CSV notes have one form only, the plural: bb's caps
+are 500 rows and 100 columns, and a „1.000“ would read as a decimal one
+and pick the singular. In the two row entries the counts are fixed slots
+without a plural form. The Diff tab's count is always above 20,000, so
+the plural fits; a long file's note may read „1 von 1“ (a file of one
+line longer than 512 KB), so its words agree with neither count: „Die
+ersten Zeilen werden angezeigt: 5.000 von 12.000 insgesamt.“
