@@ -6,6 +6,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { compileContext } from "./context.js";
 import { compilePluginNames } from "./plugin-names.js";
 import { compileRows, type RowEntry } from "./rows.js";
 import { Translator } from "./translator.js";
@@ -572,5 +573,231 @@ describe("a row with a trailing sibling (#189)", () => {
       expect(p.textContent).toBe("Sent to");
       expect(button.textContent).toBe("Читать");
     });
+  });
+});
+
+/**
+ * A row with a piece the user's own entries translate (#171): the user's
+ * word wins for that piece, the other pieces read as labels of their own,
+ * and the row's fixed slots keep their values as bb wrote them, also one
+ * that is a key of the dictionary or of the user's own entries.
+ */
+describe("a row with a piece the user translates (#171)", () => {
+  const COPY: RowEntry = {
+    en: "__BB_NODE_A__Copy __BB_FIXED_B__ __BB_NODE_C__to __BB_FIXED_D__",
+    text: "__BB_NODE_A__Скопировать __BB_FIXED_B__ __BB_NODE_C__в __BB_FIXED_D__",
+  };
+  const COPY_DICT = { ...DICT, Copy: "Копировать", Settings: "Настройки", Desktop: "Рабочий стол" };
+  const MINE = { Copy: "Скопировать (моё)" };
+
+  /** "Copy <from> to <to>": text nodes of one paragraph, as a dialog sentence. */
+  function copySentence(from: string, to: string): HTMLElement {
+    const p = document.createElement("p");
+    p.append("Copy ", from, " to ", to);
+    root.append(p);
+    return p;
+  }
+
+  function startMine(user: Readonly<Record<string, string>> = MINE, entries: RowEntry[] = [COPY, ...ENTRIES]) {
+    return start({
+      dictionary: { ...COPY_DICT, ...user },
+      rows: compileRows("ru", entries, { overridden: user, onInvalid: (error) => { throw error; } }),
+      userEntries: user,
+    });
+  }
+
+  it("is translated as a whole without the user's entry", () => {
+    const p = copySentence("Settings", "Desktop");
+    start({ dictionary: COPY_DICT, rows: compileRows("ru", [COPY]) });
+    expect(texts(p)).toEqual(["Скопировать ", "Settings", " в ", "Desktop"]);
+  });
+
+  it("shows the user's word for the piece and keeps every fixed slot, also one that is a key", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine();
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("keeps a fixed slot that reads as the user's own key", () => {
+    const p = copySentence("Copy", "Copy");
+    startMine();
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Copy", " to ", "Copy"]);
+  });
+
+  it("keeps a user's entry that keeps the piece English, and the values", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine({ Copy: "Copy" });
+    expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("translates the other pieces by their own keys, the user's included", () => {
+    const p = copySentence("Settings", "Desktop");
+    startMine({ ...MINE, to: "на" });
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " на ", "Desktop"]);
+  });
+
+  it("keeps bb's spaces between the pieces where the row's translation has none", () => {
+    const row = timelineRow("Waiting for approval", "to run", "Settings");
+    start({
+      dictionary: { ...COPY_DICT, "Waiting for approval": "等待批准" },
+      rows: compileRows("zh-CN", ZH, { overridden: { "Waiting for approval": "等待批准" } }),
+      userEntries: { "Waiting for approval": "等待批准" },
+    });
+    expect(texts(row)).toEqual(["等待批准", " ", "to run", " ", "Settings"]);
+  });
+
+  it("leaves rows without the user's piece whole", () => {
+    const approval = timelineRow("Waiting for approval", "to run", "Settings");
+    const p = copySentence("Settings", "Desktop");
+    startMine();
+    expect(texts(approval)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "Settings"]);
+    expect(texts(p)[1]).toBe("Settings");
+  });
+
+  it("gives a value translated alone its English back when the row comes together", async () => {
+    const p = document.createElement("p");
+    p.append("Settings");
+    root.append(p);
+    const tr = startMine();
+    expect(texts(p)).toEqual(["Настройки"]);
+    p.prepend("Copy ");
+    p.append(" to ", "Desktop");
+    await settle(tr);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("holds while bb changes a value, and dissolves when bb changes a piece of its words", async () => {
+    const p = copySentence("Settings", "Desktop");
+    const tr = startMine();
+    p.childNodes[1]!.textContent = "Desktop";
+    await settle(tr);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Desktop", " to ", "Desktop"]);
+    p.childNodes[0]!.textContent = "Move ";
+    await settle(tr);
+    // No row reads "Move <from> to <to>": each piece is a label of its own.
+    expect(texts(p)).toEqual(["Move ", "Рабочий стол", " to ", "Рабочий стол"]);
+  });
+
+  it("restores bb's text when translation is turned off", () => {
+    const p = copySentence("Settings", "Desktop");
+    const tr = startMine();
+    tr.stop();
+    translator = null;
+    expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("reads a row without a fixed slot piece by piece too: a neighbour row takes none of its pieces", () => {
+    const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+    const assigned: RowEntry = { en: "__BB_FIXED_A__ __BB_NODE_B__assigned to", text: "__BB_FIXED_A__ __BB_NODE_B__назначена" };
+    const dictionary = { ...COPY_DICT, New: "Новый", branch: "ветвь", "assigned to": "назначено" };
+    const shown = (user: Readonly<Record<string, string>>) => {
+      root.replaceChildren();
+      const p = document.createElement("p");
+      p.append("New", " ", "branch", " ", "assigned to");
+      root.append(p);
+      const tr = start({
+        dictionary: { ...dictionary, ...user },
+        rows: compileRows("ru", [branch, assigned], { overridden: user }),
+        userEntries: user,
+      });
+      const result = texts(p);
+      tr.stop();
+      translator = null;
+      return result;
+    };
+    // Without the user's entry "New branch" holds "branch", so "assigned to" is no row.
+    expect(shown({})).toEqual(["Новая", " ", "ветка", " ", "назначено"]);
+    expect(shown({ New: "Новая (моё)" })).toEqual(["Новая (моё)", " ", "ветвь", " ", "назначено"]);
+  });
+
+  it("reads a piece again where its translation depends on the place", async () => {
+    const dialog = document.createElement("div");
+    const p = copySentence("Settings", "Desktop");
+    dialog.append(p);
+    root.append(dialog);
+    const context = compileContext([{ en: "to", text: "в папку", condition: "ancestorAriaLabel", value: "Folders" }]);
+    const again = start({
+      dictionary: { ...COPY_DICT, ...MINE },
+      rows: compileRows("ru", [COPY], { overridden: MINE }),
+      userEntries: MINE,
+      context,
+    });
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+    dialog.setAttribute("aria-label", "Folders");
+    await settle(again);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " в папку ", "Desktop"]);
+    dialog.removeAttribute("aria-label");
+    await settle(again);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+});
+
+/**
+ * A row read piece by piece beside other rows: it takes the pieces the row
+ * takes without the user's entries, so rows meet as they do without them,
+ * also as bb changes them, and a row the page never shows takes nothing
+ * from it (#171 review).
+ */
+describe("a row read piece by piece beside other rows (#171)", () => {
+  const OPEN: RowEntry = {
+    en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
+    text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
+  };
+  const SENT: RowEntry = { en: "__BB_NODE_A__Sent to __BB_FIXED_B__", text: "__BB_NODE_A__Отправлено в тред __BB_FIXED_B__", trailingSibling: true };
+  const BRANCH: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+  const ROWS_DICT = { ...DICT, Open: "Открыть", Settings: "Настройки", "Sent to": "Отправлено" };
+  const REST = " and discard your unsaved changes?";
+
+  function startWith(user: Readonly<Record<string, string>>) {
+    return start({
+      dictionary: { ...ROWS_DICT, ...user },
+      rows: compileRows("ru", [OPEN, SENT, BRANCH, ...ENTRIES], { overridden: user, onInvalid: (error) => { throw error; } }),
+      userEntries: user,
+    });
+  }
+
+  it("keeps the value of a row read piece by piece next to a whole row the page never shows", () => {
+    // "Sent to" + "Open" would be a row only with a mention after "Sent to"'s span.
+    const p = document.createElement("p");
+    const sent = document.createElement("span");
+    sent.textContent = "Sent to";
+    p.append(sent, "Open ", "Settings", REST);
+    root.append(p);
+    startWith({ Open: "Раскрыть" });
+    expect(texts(p)).toEqual(["Отправлено", "Раскрыть ", "Settings", REST]);
+  });
+
+  it("takes the pieces the row takes without the user's entries, also as bb changes its value", async () => {
+    const user = { "Waiting for approval": "Жду" };
+    const row = timelineRow("Waiting for approval", "to run", "Settings", "branch");
+    const tr = startWith(user);
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Settings", " ", "branch"]);
+    row.querySelectorAll("span")[2]!.firstChild!.textContent = "New";
+    await settle(tr);
+    // "New" stays the command of "to run", as in the row without the user's entry.
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "New", " ", "branch"]);
+    tr.stop();
+    translator = null;
+    root.replaceChildren();
+    const first = timelineRow("Waiting for approval", "to run", "New", "branch");
+    startWith(user);
+    expect(texts(first)).toEqual(["Жду", " ", "to run", " ", "New", " ", "branch"]);
+    translator!.stop();
+    translator = null;
+    expect(texts(first)).toEqual(["Waiting for approval", " ", "to run", " ", "New", " ", "branch"]);
+    startWith({});
+    expect(texts(first)).toEqual(["Ожидание одобрения", " ", "на запуск", " ", "New", " ", "branch"]);
+  });
+
+  it("holds its fixed value as bb changes it", async () => {
+    const user = { "Waiting for approval": "Жду" };
+    const row = timelineRow("Waiting for approval", "to run", "Settings");
+    const tr = startWith(user);
+    row.querySelectorAll("span")[2]!.firstChild!.textContent = "Open";
+    await settle(tr);
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Open"]);
+    tr.stop();
+    translator = null;
+    expect(texts(row)).toEqual(["Waiting for approval", " ", "to run", " ", "Open"]);
   });
 });

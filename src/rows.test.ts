@@ -208,10 +208,22 @@ describe("compileRows and match", () => {
     expect(listed.match(files("files in src "), 0)).toBeNull();
   });
 
-  it("leaves a piece the user translates as a whole to the user (#118 review)", () => {
+  it("leaves a piece the user translates as a whole to the user: the row is read piece by piece (#118 review, #171)", () => {
     const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
-    expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();
-    expect(mine.match(pieces("Listed", "files in lib"), 0)?.texts).toEqual(["Выведены", "файлы в lib"]);
+    expect(mine.match(pieces("Listed", "files in src"), 0)).toEqual({
+      entry: LISTED_RU,
+      start: 0,
+      texts: ["Listed", "files in src"],
+      spaces: [true],
+      pieceWise: true,
+    });
+    expect(mine.match(pieces("Listed", "files in src"), 1)?.pieceWise).toBe(true);
+    expect(mine.match(pieces("Listed", "files in lib"), 0)).toEqual({
+      entry: LISTED_RU,
+      start: 0,
+      texts: ["Выведены", "файлы в lib"],
+      spaces: [true],
+    });
   });
 
   it("finds the row among pieces before and after it", () => {
@@ -271,9 +283,73 @@ describe("compileRows and match", () => {
     expect(errors).toHaveLength(1);
   });
 
-  it("leaves out an entry with a piece the user translates", () => {
-    expect(compileRows("ru", [APPROVAL], { overridden: { "Waiting for approval": "Жду" } })).toBeNull();
-    expect(compileRows("ru", [APPROVAL], { overridden: { Settings: "Опции" } })).not.toBeNull();
+  it("reads a row with a piece the user translates piece by piece, its fixed slots kept (#171)", () => {
+    const mine = compileRows("ru", [APPROVAL], { overridden: { "Waiting for approval": "Жду" } })!;
+    // Told by the entry as before: every piece in place, any text in the fixed slot.
+    expect(mine.match([piece("Waiting for approval"), piece("to run"), piece("Settings", true)], 1)).toEqual({
+      entry: APPROVAL,
+      start: 0,
+      texts: ["Waiting for approval", "to run", null],
+      spaces: [true, true],
+      pieceWise: true,
+    });
+    expect(mine.match(pieces("Waiting for approval", "to use", "ls"), 0)).toBeNull();
+    expect(mine.match([piece("Waiting for approval", true), piece("to run"), piece("ls")], 0)).toBeNull();
+    // A user entry for no piece of the row leaves it whole.
+    const other = compileRows("ru", [APPROVAL], { overridden: { Settings: "Опции" } })!;
+    expect(other.match(pieces("Waiting for approval", "to run", "Settings"), 2)).toBeNull();
+    expect(other.match(pieces("Waiting for approval", "to run", "Settings"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("reads only the spelling with the user's piece piece by piece (#171)", () => {
+    const entry: RowEntry = { en: `${A}Copy ${B}to ${FC}|${A}Duplicate ${B}to ${FC}`, text: `${A}Копировать ${B}в ${FC}` };
+    const rules = compileRows("ru", [entry], { overridden: { Copy: "Скопировать" } })!;
+    expect(rules.match(pieces("Copy", "to", "Desktop"), 0)?.pieceWise).toBe(true);
+    expect(rules.match(pieces("Duplicate", "to", "Desktop"), 0)).toMatchObject({ texts: ["Копировать", "в", null] });
+    expect(rules.match(pieces("Duplicate", "to", "Desktop"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("counts a user entry a piece resolves to as a label, its trailing mark aside (#171)", () => {
+    const entry: RowEntry = { en: `${A}Open ${FB} ${C}and discard your unsaved changes?`, text: `${A}Открыть ${FB} ${C}и отбросить изменения?` };
+    const user = { "and discard your unsaved changes": "и выбросить мои правки" };
+    const row = pieces("Open", "Settings", "and discard your unsaved changes?");
+    // Only the key itself counts without the dictionary's lookup.
+    expect(compileRows("ru", [entry], { overridden: user })!.match(row, 0)?.pieceWise).toBeUndefined();
+    const resolve = (key: string) => (key in user ? key : key.endsWith("?") && key.slice(0, -1) in user ? key.slice(0, -1) : key);
+    const rules = compileRows("ru", [entry], { overridden: user, resolve })!;
+    expect(rules.match(row, 0)).toMatchObject({ texts: ["Open", null, "and discard your unsaved changes?"], pieceWise: true });
+    expect(rules.match(row, 2)?.pieceWise).toBe(true);
+  });
+
+  it("finds a row read piece by piece where and as it finds the row without the user's entries (#171)", () => {
+    // Rows that meet: the command's place reads "now" in one, "New branch" in
+    // another, a fixed first slot in a third.
+    const tail: RowEntry = { en: `${A}to run ${B}now`, text: `${A}для запуска ${B}сейчас` };
+    const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+    const FA = "__BB_FIXED_A__";
+    const deleted: RowEntry = { en: `${FA} ${B}was deleted`, text: `${FA} ${B}удалён` };
+    // A row without a fixed slot that holds the user's piece.
+    const waiting: RowEntry = { en: `${A}Waiting for approval ${B}to run ${C}now`, text: `${A}a ${B}b ${C}c` };
+    const entries = [APPROVAL, tail, branch, deleted, waiting];
+    const plain = compileRows("ru", entries)!;
+    const mine = compileRows("ru", entries, { overridden: { "Waiting for approval": "Жду" } })!;
+    const shapes = [
+      pieces("Waiting for approval", "to run", "now"),
+      pieces("Waiting for approval", "to run", "New", "branch"),
+      pieces("Waiting for approval", "to run", "ls", "was deleted"),
+      pieces("Waiting for approval", "to run", "ls", "New", "branch"),
+    ];
+    for (const row of shapes) {
+      row.forEach((_, at) => {
+        const without = plain.match(row, at);
+        const found = mine.match(row, at);
+        expect([found?.entry, found?.start], `${row.map((piece) => piece.text).join(" | ")} @${at}`).toEqual([
+          without?.entry,
+          without?.start,
+        ]);
+        expect(found?.pieceWise).toBe(found?.entry === APPROVAL || found?.entry === waiting ? true : undefined);
+      });
+    }
   });
 });
 

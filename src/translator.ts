@@ -150,6 +150,15 @@ export interface TranslatorOptions {
    */
   pluginNames?: PluginNameRules | null;
   /**
+   * The user's own entries for the language (the user dictionary), which
+   * `dictionary` already has on top: they tell the user's entries from the
+   * shipped ones. A user entry means "this label, everywhere", so it also
+   * translates a hint that holds a name (`nameHint`, `hintName`), where a
+   * shipped entry for the whole hint has no say (#191). Without them every
+   * entry counts as shipped.
+   */
+  userEntries?: Readonly<Record<string, string>> | null;
+  /**
    * Editor placeholder values to translate through a stylesheet from the
    * start; `EDITOR_PLACEHOLDERS` by default. Other values the editors on
    * the page show get their rules as they appear. An empty list turns the
@@ -476,6 +485,11 @@ interface RowState {
   readonly fixed: readonly Text[];
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
+  /**
+   * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
+   * its own label, which may depend on where it is.
+   */
+  readonly pieceWise: boolean;
 }
 
 /** A sentence of bb's around a name (`NAME_SENTENCES`) and where a piece is in it. */
@@ -642,6 +656,7 @@ export class Translator {
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
   private readonly pluginNames: PluginNameRules | null;
+  private readonly userEntries: Readonly<Record<string, string>> | null;
   private readonly editorPlaceholders: readonly string[];
   /** Values found in an editor on the page that have a rule. */
   private readonly foundPlaceholders: string[] = [];
@@ -720,6 +735,8 @@ export class Translator {
     this.titles = options.titles ?? null;
     this.rows = options.rows ?? null;
     this.pluginNames = options.pluginNames ?? null;
+    const userEntries = options.userEntries ?? null;
+    this.userEntries = userEntries !== null && Object.keys(userEntries).length > 0 ? userEntries : null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.placeholderRules = new Set(this.editorPlaceholders);
     this.root = options.root ?? document.body;
@@ -1165,8 +1182,15 @@ export class Translator {
     if (row !== undefined) {
       // A piece of a row the plugin shows: the row decides. A fixed piece
       // (a command) may change and the row holds; any other change by bb
-      // dissolves the row, and its pieces are looked at again.
-      if (ours) return;
+      // dissolves the row, and its pieces are looked at again. A piece of a
+      // row read piece by piece shows its own label: where that depends on
+      // the place (a context entry, a plugin's name), it is read again.
+      if (ours) {
+        if (row.pieceWise && !row.fixed.includes(node) && this.dependsOnPlace(english)) {
+          this.writeTranslation(node, english, this.labelText(node, english).output ?? english);
+        }
+        return;
+      }
       if (this.holdsRow(node)) return;
       this.breakRow(node);
       if (this.writtenText.get(node) === node.data) return;
@@ -1236,27 +1260,35 @@ export class Translator {
     }
     if (this.translateRow(node, english)) return;
 
-    const resolution = resolveValue(
-      this.dictionary,
-      english,
-      this.templates,
-      this.contextAt(node, node.parentElement),
-    );
     // A label of ours that needs no translation in its new place gets its
     // English back.
-    const output =
-      resolution.output !== null &&
-      this.pluginNames?.userEntry(resolution.entry) === false &&
-      this.showsPlugin(resolution.key, node, node.parentElement)
-        ? null
-        : resolution.output;
-    const next = output ?? (ours ? english : null);
+    const label = this.labelText(node, english);
+    const next = label.output ?? (ours ? english : null);
     if (next === null) {
       // An entry that keeps the label English is not a missing string.
-      if (resolution.via === undefined) this.recordMissing(english, node.parentElement, false);
+      if (!label.known) this.recordMissing(english, node.parentElement, false);
       return;
     }
     this.writeTranslation(node, english, next);
+  }
+
+  /**
+   * What the text `node` (`english` as bb wrote it) shows as a label of its
+   * own, where it is: the dictionary's entry, a context entry or a template
+   * (`output`, edge whitespace kept), or `null` to show the English, also
+   * for the name of a third-party plugin where it shows that plugin.
+   * `known`: an entry reads the label, also one that keeps it English.
+   */
+  private labelText(node: Text, english: string): { readonly output: string | null; readonly known: boolean } {
+    const parent = node.parentElement;
+    const resolution = resolveValue(this.dictionary, english, this.templates, this.contextAt(node, parent));
+    const output =
+      resolution.output !== null &&
+      this.pluginNames?.userEntry(resolution.entry) === false &&
+      this.showsPlugin(resolution.key, node, parent)
+        ? null
+        : resolution.output;
+    return { output, known: resolution.via !== undefined };
   }
 
   /** Shows `next` in `node`, whose English is `english`, unless it shows it already. */
@@ -1336,9 +1368,11 @@ export class Translator {
         // wording for its own group ("Collapse Threads section", "Threads
         // actions"), and a shorter template would cut the name ("QA section
         // actions" of a project "QA section"). A label an entry knows is no
-        // missing string, also where the name keeps the entry from it.
+        // missing string, also where the name keeps the entry from it. The
+        // user's own entry for the whole hint is the exception: it means
+        // that label everywhere, a hint with a name too (#191).
         const known = resolution.via !== undefined;
-        if (resolution.via !== undefined) {
+        if (resolution.via !== undefined && !this.userEntry(resolution.entry)) {
           const name = this.hintName(element, attribute, english);
           if (name !== null && holdsWord(resolution.key, normalizeKey(name))) {
             resolution = this.wholeNameTemplate(english, name);
@@ -1413,8 +1447,13 @@ export class Translator {
    *   with the guard of `translateAttributes`; in a place whose hints all
    *   hold its name (`ONLY_NAME_HINTS`: a checkout's menu, an account's row,
    *   …) it stays English.
+   *
+   * A hint the user's own entries translate as a whole (`userLabel`) is
+   * theirs, a label like any other, in every one of these places:
+   * `undefined`, so it goes the usual way (#191).
    */
   private nameHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (this.userLabel(element, element, english)) return undefined;
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
@@ -1496,6 +1535,11 @@ export class Translator {
     const english = texts.map((text) => this.englishOf(text));
     const whole = english.join("");
     if (!this.nameHints.fits(whole)) return null;
+    // The user's own entry for the whole title is theirs, as on the menu
+    // under it (`nameHint`, #191).
+    if (this.userLabel(node, title, whole)) {
+      return { texts, english, translation: resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output };
+    }
     const name = this.groupSheetName(sheet, whole);
     // Without a group's name the title is one of bb's own ("Pinned
     // actions", "Personal actions") only as an exact key; no template
@@ -2320,6 +2364,28 @@ export class Translator {
     return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
   }
 
+  /** Whether `entry`, the dictionary key a label matched (`Resolution.entry`), is one of the user's own. */
+  private userEntry(entry: string | undefined): boolean {
+    return entry !== undefined && this.userEntries !== null && Object.prototype.hasOwnProperty.call(this.userEntries, entry);
+  }
+
+  /**
+   * Whether the label `english` (`self`, a text or the element whose hint it
+   * is, in `element`) reads, as a whole, as one of the user's own entries
+   * there: its key, or its key without a trailing mark, the way any label
+   * is looked up. The context entries come first as for any label; the
+   * user's keys have none (`contextFor`).
+   */
+  private userLabel(self: Node, element: Element | null, english: string): boolean {
+    if (this.userEntries === null) return false;
+    const key = normalizeKey(english);
+    const base = TRAILING_PUNCTUATION.exec(key)?.[1];
+    const has = (candidate: string | undefined) =>
+      candidate !== undefined && Object.prototype.hasOwnProperty.call(this.userEntries, candidate);
+    if (!has(key) && !has(base)) return false;
+    return this.userEntry(resolveValue(this.dictionary, english, null, this.contextAt(self, element)).entry);
+  }
+
   /**
    * `english`, a hint that holds `name` as a word, translated by a template
    * that puts the name back whole, exactly as bb wrote it, or not at all
@@ -2509,6 +2575,12 @@ export class Translator {
    * without a space are emptied, and a fixed piece shows its English. Nothing
    * else is touched, and nothing is written when a piece already belongs to
    * another row or a slot's text still holds a marker.
+   *
+   * A row read piece by piece (`RowMatch.pieceWise`: the user's entries
+   * translate one of its pieces) shows each translated piece as a label of
+   * its own (`labelText`, the user's word where they have one) and keeps
+   * every space; its fixed pieces show their English all the same, as
+   * values, never labels (#171).
    */
   private applyRow(found: RowPieces, match: RowMatch): boolean {
     const count = match.texts.length;
@@ -2522,6 +2594,11 @@ export class Translator {
       if (this.rowOf.has(member)) return false;
       if (text === null || text === undefined) {
         fixed.push(member);
+        continue;
+      }
+      if (match.pieceWise === true) {
+        const english = this.englishOf(member);
+        writes.push([member, english, this.labelText(member, english).output ?? english]);
         continue;
       }
       // Decoded and checked when the entry was compiled; a marker never
@@ -2539,7 +2616,12 @@ export class Translator {
       }
     }
 
-    const state: RowState = { written: writes.map(([member]) => member), fixed, container: found.container };
+    const state: RowState = {
+      written: writes.map(([member]) => member),
+      fixed,
+      container: found.container,
+      pieceWise: match.pieceWise === true,
+    };
     let inContainer = this.rowsIn.get(found.container);
     if (inContainer === undefined) {
       inContainer = new Set();

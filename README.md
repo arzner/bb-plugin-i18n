@@ -366,7 +366,11 @@ its own words does not apply ("Open workspace in QA thread limit" of a
 machine "Open workspace in QA" is "{name} thread limit", not "Open
 workspace in {name}"; "QA section actions" of a machine "QA section" is
 not the actions of a section "QA"). A hint no template covers that way
-stays English there. A thread's row is not
+stays English there. The one entry for the whole hint that does apply is
+[your own](#your-own-translations) (#191): it means that label everywhere,
+so a user entry "Atlas thread limit" → "Atlas thread limit" keeps the field
+of a machine named "Atlas" English, and one for "Collapse Threads section"
+reads the section a person named "Threads" too. A thread's row is not
 such a header: its own buttons ("Thread actions", "Archive") are
 translated whatever its title.
 
@@ -400,7 +404,11 @@ The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
 one of 200 characters or over two lines, and a project named "QA section"
 gets «Действия с разделом «QA section»». A hint that is not an entry with
-the name its place shows stays English. When bb puts the title back after
+the name its place shows stays English. An entry of the user dictionary for
+the whole hint ("Open Studio", "Open settings" over a thread titled
+"settings") wins over the place's entries, as over any label, also in the
+places where every hint holds the name and on a group's tooltip and touch
+sheet (#191). When bb puts the title back after
 a rename is given up, the link is looked at again; when anything changes
 in a row, a card or a page header of these places (an account, a
 connection, an automation, a skill, a project, a plugin), or in the heading
@@ -1005,7 +1013,21 @@ Your entries win over the shipped dictionary, its templates and its
 [context entries](#context-dependent-translations) and apply without a
 reload: an entry of yours means that label everywhere. A translation equal to its English text (`"Worktree"`
 above) keeps that label English, like an empty translation in the shipped
-dictionaries. Each language keeps its own entries; a language without any is
+dictionaries.
+That holds for a hint around a [name you gave](#names-you-gave) too: an
+entry of yours for the whole hint, the name as bb writes it ("Atlas thread
+limit", "Open Atlas", "Collapse Threads section" of a section named
+"Threads"), wins over the templates and name hints that put the name back,
+where a shipped entry for bb's own label of the same words never reads it.
+The hint is read like any label: whitespace runs fold into one space and a
+trailing mark may be left out of the key, so "Open settings" also reads a
+thread titled "settings?" ("Open settings?") and "Open QA Notes" one titled
+"QA" and "Notes" over two lines.
+The name itself is never translated by an entry, yours included. In a
+[sentence split into pieces](#sentences-split-into-pieces) your entry for a
+piece wins over the sentence's translation; the sentence is then read piece
+by piece, and its values (a file's name, a command) stay as bb wrote them,
+also one that reads like a key of yours. Each language keeps its own entries; a language without any is
 translated exactly as shipped. The shipped entries' rules hold: whole labels
 only, never inside [protected areas](#what-is-never-translated), always
 written as text. The editor lists problems as you type (broken JSON, an empty
@@ -1322,10 +1344,29 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   dissolves: its pieces get their English back and are translated again,
   alone or as the row anew. Each piece keeps the English bb last wrote, so
   turning translation off restores exactly that.
-- A user translation of a literal piece ([your own
-  translations](#your-own-translations)) drops the rows that contain it,
-  and one of a placeholder piece ("files in src") keeps that label out of
-  any row, so the user's wording wins.
+- A user translation of a piece of a row ([your own
+  translations](#your-own-translations)), a literal one ("Open") or the
+  whole text a placeholder piece reads ("files in src"), wins over the
+  row's translation (#171); a piece counts where its label reads the
+  user's entry, also one without the piece's trailing mark ("and discard
+  your unsaved changes" for "…changes?"). A row with a fixed slot is then
+  still told by its entry, but read piece by piece: each translated piece
+  is a label of its own (the user's word for theirs, the dictionary's or a
+  context entry's for the others, English where none has one), and bb's
+  whitespace between the pieces stays. Its fixed slots keep their values
+  as bb wrote them, as in a row translated whole: a file named "Settings"
+  in "Open <file> and discard your unsaved changes?" stays "Settings" next
+  to the user's word for "Open", and so does a file named "Open", since a
+  value is never a label, not even for the user's entries. Only the
+  spelling of an entry with such a piece is read piece by piece, and a row
+  without one is translated whole as before. A row read piece by piece is
+  found where and as the row is found without the user's entries (the most
+  specific entry, never a piece already in another row), a row without a
+  fixed slot too, so rows that share a piece meet as they do without them:
+  "New" after "Waiting for approval" + "to run" stays the command there,
+  also before "branch". A user entry that unprotects a label (the name of
+  a [third-party plugin](#third-party-plugin-names) the user translates)
+  lets that label be a translated piece of a row, as anywhere else.
 
 Times are not part of a row: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch
@@ -1645,7 +1686,9 @@ section.
   glued) and cannot remove the CSS gap between the pieces of a one-line
   timeline row (Chinese and Japanese rows show a 4 px gap there). A row
   whose value bb renders after its words, in a later update, is not
-  found: only a new translated piece looks for its row. The
+  found: only a new translated piece looks for its row. Such a value reads
+  as a label of its own then, also next to the user's word for a piece of
+  the row. The
   hover hint (`title`) of a timeline row is bb's whole English sentence in
   one string; rows do not translate it.
 - A timeline search row ("Searched for useState in src") is one sentence

@@ -115,10 +115,11 @@ const compiledNameHints = new Map<DictionaryLocale, NameHintRules | null>();
  * A language's name hints (the entries of dict/<lang>/patterns.json with
  * `place`), compiled on first use: templates that hold only in one place of
  * bb, around the name the place shows (name-hints.ts). `null` when the
- * language has none. The user's entries do not change them: the row link's
- * label holds a thread's title, and in a place with a name the guard of the
- * translator gives an exact entry no say over a label with that name
- * (translator.ts `translateAttributes`).
+ * language has none. The user's entries are not compiled into them: the
+ * translator gives a user entry for a whole hint the say over these
+ * entries, as over any label (`TranslatorOptions.userEntries`), while a
+ * shipped exact entry has none over a hint with a name (translator.ts
+ * `translateAttributes`).
  */
 export function nameHintsFor(locale: DictionaryLocale): NameHintRules | null {
   if (!compiledNameHints.has(locale)) {
@@ -235,16 +236,23 @@ const compiledRows = new Map<DictionaryLocale, RowRules | null>();
 
 /**
  * A language's row entries (dict/<lang>/rows.json), compiled. Without the
- * user's entries they are compiled once and kept; an entry with a piece the
- * user's entries for `locale` translate is left out, so the user's word wins
- * there. `null` when none is left, so the translator takes no extra step.
+ * user's entries they are compiled once and kept; a row with a piece the
+ * user's entries for `locale` translate (the piece's label resolves to one
+ * of them, also without its trailing mark) is read piece by piece, so the
+ * user's word wins there while its fixed slots stay as bb wrote them
+ * (rows.ts `RowMatch.pieceWise`). `null` when the language has none, so
+ * the translator takes no extra step.
  */
 export function rowsFor(
   locale: DictionaryLocale,
   overrides?: Readonly<Record<string, string>>,
 ): RowRules | null {
   if (overrides !== undefined && Object.keys(overrides).length > 0) {
-    return compileRows(locale, ROWS[locale], { overridden: overrides });
+    const dictionary = dictionaryFor(locale, overrides);
+    return compileRows(locale, ROWS[locale], {
+      overridden: overrides,
+      resolve: (key) => resolveValue(dictionary, key).entry,
+    });
   }
   if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale]));
   return compiledRows.get(locale) ?? null;
