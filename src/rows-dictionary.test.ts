@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
@@ -954,6 +954,40 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
       tr.stop();
       expect(late).toEqual(firstRender(locale, user, () => void (document.body.innerHTML = markup(""))));
     });
+
+    it("takes a mention bb moves from a row it took off the page into another \"Sent to\"", async () => {
+      // The mention held the row bb dropped, which the browser may put
+      // before the other row: the DOM leaves the order of a node off the
+      // page to it (review 5).
+      const mention = `<a data-prompt-mention="true" href="/projects/p/threads/t"><span>Support</span></a>`;
+      const other = `<div><span id="two"><span>Sent to</span> </span></div>`;
+      document.body.innerHTML = `<div><span id="one"><span>Sent to</span> ${mention}</span></div>${other}`;
+      const tr = begin(locale, user);
+      const one = document.getElementById("one")!;
+      expect(one.textContent).not.toContain("Sent to");
+      one.remove();
+      await settle(tr);
+      const original = Node.prototype.compareDocumentPosition;
+      const order = vi.spyOn(Node.prototype, "compareDocumentPosition").mockImplementation(function (this: Node, node: Node) {
+        const position = original.call(this, node);
+        if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED)) return position;
+        return Node.DOCUMENT_POSITION_DISCONNECTED | Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC | Node.DOCUMENT_POSITION_PRECEDING;
+      });
+      try {
+        document.getElementById("two")!.append(one.querySelector("a")!);
+        await settle(tr);
+      } finally {
+        order.mockRestore();
+      }
+      const late = shown();
+      tr.stop();
+      const first = firstRender(locale, user, () => {
+        document.body.innerHTML = other;
+        document.getElementById("two")!.insertAdjacentHTML("beforeend", mention);
+      });
+      expect(first).not.toContain("Sent to");
+      expect(late).toEqual(first);
+    });
   });
 });
 
@@ -1017,6 +1051,38 @@ describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) =>
       });
       expect(late).toEqual(first);
       expect(late.join("")).not.toMatch(/Showing the first|lines\./);
+    });
+  });
+});
+
+/**
+ * The file preview's note when bb fills its texts in another order (#227):
+ * the total first, the shown count three elements down. The counts stay
+ * the row's values, also with the user's own entry for a count, in every
+ * language (review 5).
+ */
+describe.each(REGISTRY)("a long file's note bb fills in another order in %s", (locale) => {
+  const COUNT: Readonly<Record<string, string>> = { "2": "TWO" };
+  describe.each([...USERS, ["with the user's entry for a count", COUNT] as const])("%s", (_, user) => {
+    it("keeps the counts as the row's values, as on a first render", async () => {
+      const build = () => {
+        document.body.innerHTML = `<p><span id="note"></span></p>`;
+        const deep = document.createElement("span");
+        deep.appendChild(document.createElement("span")).appendChild(document.createElement("span")).append("");
+        document.getElementById("note")!.append("", deep, "", "", "", "");
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        const [lead, deep, of, space, total, lines] = [...document.getElementById("note")!.childNodes];
+        (total as Text).data = "2";
+        (lead as Text).data = "Showing the first ";
+        ((deep as Element).firstElementChild!.firstElementChild!.firstChild as Text).data = "1";
+        (of as Text).data = " of";
+        (space as Text).data = " ";
+        (lines as Text).data = " lines.";
+      });
+      expect(late).toEqual(first);
+      expect(late).toContain("2");
+      expect(late).not.toContain("TWO");
     });
   });
 });

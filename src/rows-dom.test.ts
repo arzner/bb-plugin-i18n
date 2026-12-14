@@ -1374,6 +1374,140 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toBe(first);
   });
 
+  it("takes a long recipient bb empties off the page and fills again with a long name into \"Sent to\"", async () => {
+    // What the row remembered of its value is read anew when bb puts the
+    // mention back (review 5).
+    const title = "x".repeat(1024);
+    const renamed = "z".repeat(1024);
+    const markup = (name: string) =>
+      `<div><span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span>${name}</span></a></span></div>`;
+    root.innerHTML = markup(title);
+    const tr = begin()();
+    const row = document.getElementById("row")!;
+    const name = row.querySelector("a span")!.firstChild as Text;
+    row.remove();
+    await settle(tr);
+    name.data = "";
+    root.firstElementChild!.append(row);
+    await settle(tr);
+    name.data = renamed;
+    await settle(tr);
+    const late = row.textContent;
+    tr.stop();
+    translator = null;
+    root.innerHTML = markup(renamed);
+    const again = begin()();
+    const first = document.getElementById("row")!.textContent;
+    again.stop();
+    translator = null;
+    expect(first).toBe(`Отправлено в тред ${renamed}`);
+    expect(late).toBe(first);
+  });
+
+  /**
+   * Runs `run` with the browser putting a node off the page `order`
+   * (`Node.DOCUMENT_POSITION_PRECEDING` or `_FOLLOWING`) of one on it: the
+   * DOM leaves that order to the browser (Chromium may say either).
+   */
+  async function withDetachedOrder(order: number, run: () => Promise<void>): Promise<void> {
+    const original = Node.prototype.compareDocumentPosition;
+    const spy = vi.spyOn(Node.prototype, "compareDocumentPosition").mockImplementation(function (this: Node, other: Node) {
+      const position = original.call(this, other);
+      if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED)) return position;
+      return Node.DOCUMENT_POSITION_DISCONNECTED | Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC | order;
+    });
+    try {
+      await run();
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const ORDERS: [string, number][] = [
+    ["before", Node.DOCUMENT_POSITION_PRECEDING],
+    ["after", Node.DOCUMENT_POSITION_FOLLOWING],
+  ];
+
+  it.each(ORDERS)("takes a mention bb moves from a row it took off the page into another \"Sent to\" (that row read %s)", async (_, order) => {
+    // The mention held the row bb dropped (review 5).
+    const mention = `<a data-prompt-mention="true" href="/t"><span>Support</span></a>`;
+    root.innerHTML =
+      `<div><span id="one"><span>Sent to</span> ${mention}</span></div>` + `<div><span id="two"><span>Sent to</span> </span></div>`;
+    const tr = begin()();
+    const one = document.getElementById("one")!;
+    expect(one.textContent).toBe("Отправлено в тред Support");
+    one.remove();
+    await settle(tr);
+    await withDetachedOrder(order, async () => {
+      document.getElementById("two")!.append(one.querySelector("a")!);
+      await settle(tr);
+    });
+    const late = document.getElementById("two")!.textContent;
+    tr.stop();
+    translator = null;
+    root.innerHTML = `<div><span id="two"><span>Sent to</span> ${mention}</span></div>`;
+    const again = begin()();
+    const first = document.getElementById("two")!.textContent;
+    again.stop();
+    translator = null;
+    expect(first).toBe("Отправлено в тред Support");
+    expect(late).toBe(first);
+  });
+
+  it.each(ORDERS)("takes a command bb moves from a row it took off the page into another row (that row read %s)", async (_, order) => {
+    // (review 5)
+    root.innerHTML =
+      `<div><span id="one"><span>Waiting for approval</span> <span>to run</span> <span id="command">ls</span></span></div>` +
+      `<div><span id="two"><span>Waiting for approval</span> <span>to run</span> </span></div>`;
+    const tr = begin()();
+    const one = document.getElementById("one")!;
+    expect(one.textContent).toBe("Ожидание одобрения на запуск ls");
+    one.remove();
+    await settle(tr);
+    await withDetachedOrder(order, async () => {
+      document.getElementById("two")!.append(one.querySelector("#command")!);
+      await settle(tr);
+    });
+    const late = texts(document.getElementById("two")!);
+    tr.stop();
+    translator = null;
+    root.innerHTML = `<div><span id="two"><span>Waiting for approval</span> <span>to run</span> <span id="command">ls</span></span></div>`;
+    const again = begin()();
+    const first = texts(document.getElementById("two")!);
+    again.stop();
+    translator = null;
+    expect(first.join("")).toBe("Ожидание одобрения на запуск ls");
+    expect(late).toEqual(first);
+  });
+
+  it("writes nothing when bb moves two standing rows together", async () => {
+    // "branch" reads "New branch" with the first row's "New", which that
+    // row holds: the second row stands as it was (review 5).
+    const pair =
+      `<div id="pair"><span><span>Waiting for approval</span> <span>to run</span> <span>New</span></span>` +
+      `<span><span>branch</span> <span>assigned to</span> <span>parent</span></span></div>`;
+    root.innerHTML = `<div id="away">${pair}</div><div id="to"></div>`;
+    const tr = begin()();
+    const before = texts(document.getElementById("pair")!.lastElementChild!);
+    expect(before).toEqual(["branch", " ", "назначен", " ", "родителю"]);
+    const writes = vi.spyOn(Translator.prototype as unknown as { writeText: () => void }, "writeText");
+    try {
+      document.getElementById("to")!.append(document.getElementById("pair")!);
+      await settle(tr);
+      expect(writes).not.toHaveBeenCalled();
+    } finally {
+      writes.mockRestore();
+    }
+    const late = texts(document.getElementById("pair")!);
+    tr.stop();
+    translator = null;
+    root.innerHTML = `<div id="to">${pair}</div>`;
+    const again = begin()();
+    const first = texts(document.getElementById("pair")!);
+    again.stop();
+    translator = null;
+    expect(late).toEqual(first);
+  });
+
   it("holds its fixed value while bb changes it into a text that is no row's word", async () => {
     const row = timelineRow("Waiting for approval", "to run", "ls");
     const tr = begin()();
@@ -1775,5 +1909,129 @@ describe("bb's changes outside rows", () => {
     }
     const long = test.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
     expect(long.length).toBeLessThanOrEqual(4);
+  });
+
+  /** How often `run` reads a change's old value (`MutationRecord.oldValue`). */
+  async function oldValueReads(run: () => Promise<void>): Promise<number> {
+    const descriptor = Object.getOwnPropertyDescriptor(MutationRecord.prototype, "oldValue")!;
+    let reads = 0;
+    Object.defineProperty(MutationRecord.prototype, "oldValue", {
+      configurable: true,
+      get() {
+        reads += 1;
+        return descriptor.get!.call(this);
+      },
+    });
+    try {
+      await run();
+    } finally {
+      Object.defineProperty(MutationRecord.prototype, "oldValue", descriptor);
+    }
+    return reads;
+  }
+
+  it("keep no row bb took off the page for a timer bb moves whole into a message", async () => {
+    // (review 5)
+    const box = document.createElement("div");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    root.append(box, message);
+    const rows: HTMLElement[] = [];
+    for (let index = 0; index < 8; index += 1) {
+      const row = document.createElement("span");
+      row.innerHTML = `<span>Waiting for approval</span> <span>to run</span> <span>ls</span> <i>${index}m</i>`;
+      box.append(row);
+      rows.push(row);
+    }
+    const tr = start();
+    const timers = rows.map((row) => row.querySelector("i")!);
+    for (const row of rows) row.remove();
+    await settle(tr);
+    for (const timer of timers) message.append(timer);
+    await settle(tr);
+    const reads = (tr as unknown as { rowReads: WeakMap<Text, Set<unknown>> }).rowReads;
+    expect(timers.map((timer) => reads.get(timer.firstChild as Text)?.size ?? 0)).toEqual(timers.map(() => 0));
+  });
+
+  it("read a message's long whitespace once while bb streams words and spaces after it", async () => {
+    // 131,072 spaces, then a word and a space each time: both ends of the
+    // text are whitespace (review 5).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const p = document.createElement("p");
+    p.append(" ".repeat(131072) + "Я ");
+    message.append(p);
+    root.append(message);
+    const tr = start();
+    const exec = vi.spyOn(RegExp.prototype, "exec");
+    const text = p.firstChild as Text;
+    for (let index = 0; index < 8; index += 1) {
+      for (let chunk = 0; chunk < 4; chunk += 1) text.appendData("Я ");
+      await settle(tr);
+    }
+    const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBeLessThanOrEqual(2);
+  });
+
+  it("read no old value of a long message bb empties", async () => {
+    // (review 5)
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const p = document.createElement("p");
+    p.append("Я".repeat(4096));
+    message.append(p);
+    root.append(message);
+    const tr = start();
+    const text = p.firstChild as Text;
+    text.appendData("Я");
+    await settle(tr);
+    const reads = await oldValueReads(async () => {
+      text.data = "";
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
+  });
+
+  it("read no old value of a long queued message bb adds with its row", async () => {
+    // The row's walk came to the message after the row remembered it
+    // (review 5).
+    const tr = start();
+    const row = document.createElement("span");
+    row.innerHTML = `<span>Waiting for approval</span> <span>to run</span> <span>ls</span><div data-queued-message-row=""><p></p></div>`;
+    const text = document.createTextNode("word ".repeat(26215));
+    row.querySelector("p")!.append(text);
+    root.append(row);
+    await settle(tr);
+    expect(row.textContent).toContain("Ожидание одобрения");
+    const reads = await oldValueReads(async () => {
+      text.appendData("word ");
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
+    expect(row.textContent).toContain("Ожидание одобрения");
+  });
+
+  it("read no element with more elements than a row holds as a row, on a first render and later", async () => {
+    // An icon of many paths is never seen and is not walked (review 5).
+    const filler = "<i></i>".repeat(300);
+    const icon = `<svg aria-hidden="true">${"<path></path>".repeat(300)}</svg>`;
+    root.innerHTML =
+      `<span id="many"><span>Waiting for approval</span> <span>to run</span> <span>${filler}ls</span></span>` +
+      `<span id="icon"><span>Waiting for approval</span> <span>to run</span> <span>${icon}ls</span></span>`;
+    const tr = start();
+    expect(document.getElementById("many")!.textContent).not.toContain("на запуск");
+    expect(document.getElementById("icon")!.textContent).toBe("Ожидание одобрения на запуск ls");
+    tr.stop();
+    translator = null;
+    root.innerHTML =
+      `<span id="many"><span>Waiting for approval</span> <span>to run</span> <span>${filler}</span></span>` +
+      `<span id="icon"><span>Waiting for approval</span> <span>to run</span> <span>${icon}</span></span>`;
+    const late = start();
+    for (const id of ["many", "icon"]) document.querySelector(`#${id} > span:last-child`)!.append("ls");
+    await settle(late);
+    expect(document.getElementById("many")!.textContent).not.toContain("на запуск");
+    expect(document.getElementById("icon")!.textContent).toBe("Ожидание одобрения на запуск ls");
   });
 });

@@ -1558,35 +1558,40 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   depth, translated as a label of its own or not, or the recipient's
   mention after "Sent to", joins the row: when bb adds or removes a node,
   turns a text from whitespace into words or back, or changes a text so
-  that it fits other slots of the row entries, in an element where a
-  row's word looked for its row and found none, the row's words there look
+  that it fits other slots of the row entries, in an element where a row's
+  word looked for its row and found none, the row's words there look
   again. So does a word bb moves into its row that shows a translation of
   ours, and a piece bb moves out of its row takes the row apart, also
-  where bb took the row's element off the page first. The element of a
-  row taken apart is read again whole, so words bb adds around a row make
-  the longer row ("Showing the first " and " lines." around "1 of 2").
-  Each row word looks for its row first without writing anything: a row
-  that holds a piece it would take is taken apart when the word comes
-  before that row's first translated piece, and so is one that a row word
-  bb adds would take a piece of, in whatever element bb adds it. A fixed
-  piece of a row is such a word too where it reads as a word of another
-  row (a thread named "branch" when bb adds "New" before it, even where
-  "New" is too deep to reach it), and a row a word finds waits for a
-  piece before that word that shows a row of its own first (bb filled
-  "assigned to" before "branch"). Then the pieces of the rows taken apart
-  and the words that found a row are read in document order: the page
-  reads as a first render of it would. A row bb moves is read again where
-  it reads otherwise than when it was found, or is no longer found as it
-  was (a mention that lost its mark, a space no longer locked, a piece
-  before it that shows a row of its own): bb changed it off the page,
-  where the plugin sees nothing. A text that shows a translation of ours stands
-  for its English, so bb writing the user's word for a label ("branch" for
-  "Settings") as its new English is a change of the text too. Only the
-  elements above bb's change are looked at, once per update, each element
-  read once, and only where a row stands or waits: a list of labels, an
-  agent's streamed words or a count that ticks read no row, a timer after
-  a row writes nothing, and a long message bb streams costs no copy of its
-  old text, also where it follows a row in the row's element.
+  where bb took the row's element off the page first; a row word where the
+  piece lands may take it then (a mention bb moves on to another
+  "Sent to"). The element of a row taken apart is read again whole, so
+  words bb adds around a row make the longer row ("Showing the first " and
+  " lines." around "1 of 2"). Each row word looks for its row first
+  without writing anything: a row that holds a piece it would take is
+  taken apart when the word comes before that row's first translated
+  piece, and so is one that a row word bb adds would take a piece of, in
+  whatever element bb adds it. A fixed piece of a row is such a word too
+  where it reads as a word of another row (a thread named "branch" when bb
+  adds "New" before it, even where "New" is too deep to reach it), and a
+  row a word finds waits for a piece before that word that shows a row of
+  its own first (bb filled "assigned to" before "branch"), unless a row
+  read before that piece holds a piece of its row; a piece of the row the
+  earlier piece shows (a count) stays that row's. Then the pieces of the
+  rows taken apart and the words that found a row are read in document
+  order: the page reads as a first render of it would. A row bb moves is
+  read again where it reads otherwise than when it was found, or is no
+  longer found as it was (a mention that lost its mark, a space no longer
+  locked, a piece before it that shows a row of its own): bb changed it
+  off the page, where the plugin sees nothing. A text that shows a
+  translation of ours stands for its English, so bb writing the user's
+  word for a label ("branch" for "Settings") as its new English is a
+  change of the text too. Only the elements above bb's change are looked
+  at, once per update, each element read once, and only where a row stands
+  or waits: a list of labels, an agent's streamed words or a count that
+  ticks read no row, a timer after a row writes nothing, and a long
+  message bb streams costs no copy of its old text, also where it follows
+  a row in the row's element or bb empties it, nor a read through a run of
+  whitespace it starts and ends with for each change.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
@@ -1930,11 +1935,12 @@ section.
   timeline row (Chinese and Japanese rows show a 4 px gap there). A row's
   words look for it again only where bb changes something in an element
   they looked through: a row that comes together only because bb removed
-  texts from a larger element (one with more than 16 pieces or 64 texts
-  when the words were read, a list) is found only when bb renders one of
-  its words again. The hover hint (`title`) of a
-  timeline row is bb's whole English sentence in one string; rows do not
-  translate it.
+  texts from a larger element (one with more than 16 pieces, 64 texts or
+  256 elements when the words were read, a list) is found only when bb
+  renders one of its words again. An element with more than 256 elements
+  in it (an icon's paths aside) is never read as a row. The hover hint
+  (`title`) of a timeline row is bb's whole English sentence in one
+  string; rows do not translate it.
 - A timeline search row ("Searched for useState in src") is one sentence
   only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes

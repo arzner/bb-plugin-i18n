@@ -21,22 +21,30 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   whole, so words bb adds around a row make the longer one («Показаны
   первые строки: 1 из 2 в файле.», not "Showing the first 1 из 2 lines."),
   and a piece bb moves out of its row reads as a label again, also after
-  bb took the row's element off the page, and a row bb moves back after it
-  changed it off the page (a file name emptied, a mention's mark dropped,
-  a space unlocked) reads as a first render of it. Every row word looks
-  for its row first without writing, a row word bb adds takes the pieces
-  of a row after it wherever bb adds it, and a row's fixed value that
-  reads as another row's word takes that row where a first render does (a
-  thread named "branch" when bb adds "New" before it, fills the row's
-  texts in another order or moves the row next to "New"); the page then
-  reads as a first render of it. Only the elements above a change are
-  looked at, once per update, each read once: a list of labels, an agent's
-  streamed words or a count that ticks read no row, and a long message bb
-  streams costs no copy of its old text, also after a row's last piece. A
+  bb took the row's element off the page, or joins the row it lands in (a
+  mention bb moves on to another "Sent to", whatever order the browser
+  gives the row it left), and a row bb moves back after it changed it off
+  the page (a file name emptied, a mention's mark dropped, a space
+  unlocked) reads as a first render of it. Every row word looks for its
+  row first without writing, a row word bb adds takes the pieces of a row
+  after it wherever bb adds it, and a row's fixed value that reads as
+  another row's word takes that row where a first render does (a thread
+  named "branch" when bb adds "New" before it, fills the row's texts in
+  another order or moves the row next to "New"), unless a row read before
+  it holds "New", and a count of the long file's note stays the row's
+  value when bb fills the note in another order, also with the user's
+  entry for the count; the page then reads as a first render of it, and
+  two standing rows bb moves together write nothing. Only the elements
+  above a change are looked at, once per update, each read once: a list of
+  labels, an agent's streamed words or a count that ticks read no row, and
+  a long message bb streams costs no copy of its old text, also after a
+  row's last piece, in a row bb adds or when bb empties it, nor a read
+  through a run of whitespace it starts and ends with for each change. A
   list of row words that wait (fifteen "Open" buttons) is read once when
   bb adds a label to it, and eighty "Open" buttons bb adds at once take a
-  quarter of the time they did: an element larger than a row is left
-  before its pieces are looked at closely, and the slots a text fits are
+  quarter of the time they did: an element larger than a row (more than 64
+  texts or 256 elements) is left before its pieces are looked at closely,
+  an icon's paths are not walked through, and the slots a text fits are
   worked out once.
 - A text bb changes between a row's pieces dissolves the row in any
   element of the row's (#228), such as a `<span> </span>` bb writes a word
