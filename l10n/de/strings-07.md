@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Work in checkout | Im Checkout arbeiten |  | `src/bb-0.50-15.json` |
+| Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
+| Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
+| Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
+| Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Work with shells and command-line programs inside bb. | Mit Shells und Kommandozeilenprogrammen in bb arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
 | Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
 | Worked for | Gearbeitet für | thread-detail (text) | `src/bb-0.50-24.json` |
 | Worked for (8m 14s) | Gearbeitet (8m 14s) |  | `src/bb-0.50-15.json` |

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6042 |
+| translated | 6050 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 31 |
+| templates | 131 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 49 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit + squash merge |
-| [2](strings-02.md) | Commit and squash merge | Fetched: |
-| [3](strings-03.md) | Fetching | Needs a key |
-| [4](strings-04.md) | Needs attention | Read from |
-| [5](strings-05.md) | Read from a command — never stored by bb | Starting sign-in… |
-| [6](strings-06.md) | Starting terminal | Write to |
-| [7](strings-07.md) | Writes the scope into a local directory… | 🧠 Extended |
+| [1](strings-01.md) | % left | Comment body cannot be empty |
+| [2](strings-02.md) | Comments and blank lines are ignored. | February |
+| [3](strings-03.md) | Fetched | Navigation |
+| [4](strings-04.md) | Navigation couldn't load. | Read aloud |
+| [5](strings-05.md) | Read applyPromo.ts | Starting |
+| [6](strings-06.md) | Starting background command | Wrap lines |
+| [7](strings-07.md) | Wrap long lines | 🧠 Extended |
 
 ## Templates
 
@@ -176,8 +176,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Nothing to update on `{name}`. | `{name}` 上没有需要更新的内容。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |
 | `{name}` thread limit | `{name}` 上的对话上限 |
-| Usage machine: `{name}` | 用量所在机器：`{name}` |
-| `{name}` usage for all accounts | `{name}` 所有账号的用量 |
 | Create a worktree from `{name}` | 从 `{name}` 创建工作树 |
 | Ran `{name}` | 已运行 `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | 已运行 `{n}` 条命令 |
@@ -233,6 +231,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | “`{name}`”的 CSV 预览 |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已离线，显示上次更新的数据。 |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已离线，重新连接后将刷新用量。 |
 | Open `{name}` | the link over a thread's row in the sidebar | 打开对话“`{name}`” |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 打开对话“`{name}`”（有未提交的草稿） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 在“`{name}`”分区中新建对话 |
@@ -254,10 +254,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树：文件夹“`{name2}`”的工作树 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树：文件夹“`{name3}`”的工作树 |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | 调整账号“`{name}`”的顺序 |
-| Open `{name}` | an account's row in the Account Pooler (its label) | 打开账号“`{name}`” |
-| `{name}` actions | an account's row in the Account Pooler (its label) | 账号“`{name}`”的操作 |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | 打开账号“`{name}`”的详情 |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | 用量所在机器：`{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 所有账号的用量 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 上 `{name2}` 的用量 |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 调整账号“`{name}`”的顺序 |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 打开账号“`{name}`” |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | 账号“`{name}`”的操作 |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | 打开账号“`{name}`”的详情 |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | 移除账号“`{name}`”？ |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 重新登录账号“`{name}`” |
 | Open `{name}` | an MCP connection's row | 打开 MCP 连接“`{name}`” |
 | `{name}` actions | the header of a skill's page | 技能“`{name}`”的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 启用自动化“`{name}`” |

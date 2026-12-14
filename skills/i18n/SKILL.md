@@ -45,10 +45,14 @@ of a project's or a machine's group ("<name> actions", and the tooltip of its
 new-thread button), a machine's or a project's row in the settings and the
 menu of its settings page, a folder's row on a project's page, the menu
 of a plugin's page, the machine a terminal starts on ("Machine: <name>"),
-and the count menus and folder checkboxes of a project's warm worktrees in
-the worktree plugin's settings, with the name the place has to show for it
-(`names` in JSON when a hint holds several: the project's, the machine's,
-the folder's). They hold nowhere else. A user dictionary entry for the
+the count menus and folder checkboxes of a project's warm worktrees in
+the worktree plugin's settings, the sidebar usage panel's machine picker
+and tab panel ("Usage machine: <name>", "<machine> <provider> usage") and
+the usage notices of a machine's state ("<machine> is offline. …"), and
+an account's row and dialog titles in the Account Pooler ("Remove
+<label>?"), with the name the place has to show for it (`names` in JSON
+when a hint holds several: the project's, the machine's, the folder's).
+They hold nowhere else. A user dictionary entry for the
 whole text wins over them in those places too, so no name hint lines
 appear then.
 

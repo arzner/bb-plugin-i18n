@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading new tab | 새 탭 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading older messages... | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading older messages… | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading page | 페이지 불러오는 중 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading PDF… | PDF 불러오는 중… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
 | Loading plugin | 플러그인 불러오는 중 | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -1005,8 +1008,5 @@
 | Remove attachment? | 첨부 파일을 제거하시겠습니까? | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 작업을 만들기 전에 25 MB 한도를 넘는 첨부 파일을 제거하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove checkout | 작업 사본 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

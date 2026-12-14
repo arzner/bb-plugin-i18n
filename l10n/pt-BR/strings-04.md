@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove due date | Remover prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove every stored header | Remover todos os cabeçalhos guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | Remover pasta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Remover do bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Remover instância | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Remover instâncias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread not running | A conversa não está rodando | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | Índice da conversa | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
-| Thread restored | Conversa restaurada | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread starting | Conversa iniciando | index (title) | `src/bb-0.51-07.json` |
-| Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

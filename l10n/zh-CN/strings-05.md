@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
+| Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Read from | 读取自 |  | `src/bb-0.51-04.json` |
 | Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
 | Read from a file — never stored by bb | 从文件读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
 | Read LIN-482 | 已读取 LIN-482 |  | `src/bb-0.51-04.json` |
@@ -1003,8 +1006,5 @@
 | Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
 | Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
-| Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

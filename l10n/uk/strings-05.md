@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
+| Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Зміст треду | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
@@ -210,12 +213,17 @@
 | Urgent | Терміново | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Використання | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | Не вдалося зібрати дані про використання. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | Не вдалося зібрати дані про використання. Показано останнє оновлення. |  | `core.json` |
+| Usage could not be refreshed. | Не вдалося оновити дані про використання. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Не вдалося оновити дані про використання. Показано останнє оновлення. |  | `core.json` |
 | Usage limits | Ліміти використання | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Машина для використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Машина для використання: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | Дані про використання не надано. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | Використання не повідомлено. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | Провайдер використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage resources could not be listed. | Не вдалося отримати список ресурсів використання. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Не вдалося отримати список ресурсів використання. Показано останнє оновлення. |  | `core.json` |
 | Usage source | Джерело даних про використання | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage unavailable. | Дані про використання недоступні. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Використовуй 1–10 великих літер і цифр, починаючи з літери. | plugin tasks (text) | `src/bb-0.51-10.json` |

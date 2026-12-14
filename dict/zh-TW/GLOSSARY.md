@@ -439,6 +439,14 @@ format is described in the README ("Templates with numbers and names").
    machine's name as written: 在機器「{name}」上找不到。請在上方選擇其他機器。; bb's own "this
    machine" in its place is an exact entry, 在這台機器上找不到。請在上方選擇其他機器。.
 
+9. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker 用量所在機器：{name}, its tab panel {name} 所有帳號的用量 and
+   {name} 上 {name2} 的用量 (`{name}` is the machine or the usage source the picker
+   shows, `{name2}` the provider; both kept as written); the titles of the
+   Account Pooler's dialogs 移除帳號「{name}」？ and 重新登入帳號「{name}」 (`{name}` is the
+   account's label). The details dialog's title is the label alone and stays as
+   written.
+
 ## Context-dependent entries (context.json)
 
 | English | Where | Chinese | Elsewhere |
@@ -689,6 +697,22 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2 天限額, 3 小時限額 |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 每週限額：42% 已用。2 小時後重設 (full-width colon and 。) |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notices,
+name hints of the usage panel's machine read only in the status line of the
+usage views, the machine's name kept as written (a provider's message that
+reads the same in an account's note stays English).
+
+| English | Chinese |
+|---|---|
+| Usage could not be refreshed. | 無法重新整理用量。 |
+| Usage resources could not be listed. | 無法列出用量資源。 |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | 無法重新整理用量，顯示上次更新的資料。 |
+| &lt;machine&gt; is offline. Showing last update. | Server 已離線，顯示上次更新的資料。 |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server 已離線，重新連線後將重新整理用量。 |
 
 ## Question card with several questions (#180)
 

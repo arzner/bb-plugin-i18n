@@ -605,7 +605,9 @@
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Налаштування контексту 1M у Claude Code змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code не зміг прочитати використання тарифу цього облікового запису. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code не зміг прочитати використання тарифу цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. Показано останнє оновлення. |  | `core.json` |
 | Claude Code memory | Пам’ять Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Дозволи Claude Code змінилися | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
@@ -692,6 +694,7 @@
 | Codex authorization returned an invalid response. Start again. | Авторизація Codex повернула некоректну відповідь. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization was declined. Start again. | Авторизацію Codex відхилено. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex автентифіковано ключем API, який не має лімітів використання підписки. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex автентифіковано ключем API, який не має лімітів використання підписки. Показано останнє оновлення. |  | `core.json` |
 | Codex memory | Пам’ять Codex | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Провайдер Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Маршрутизація провайдера Codex змінилася; історію розмови збережено. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
@@ -1003,8 +1006,5 @@
 | Custom theme name collides with a built-in palette id | Назва власної теми збігається з ID вбудованої палітри | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Назви власних тем можуть містити літери, цифри, «.», «\_» і «-» та не можуть починатися з «.» | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | Настроювана навігація, нова й покращена підтримка ACP і рев’ю дифів | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Customize actions | Налаштувати дії | plugin thread-list (label) | `src/bb-0.51-08.json` |
-| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Налаштовуй майже все в bb за допомогою плагінів. Увімкни кілька й змінюй їх будь-коли. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
-| Customize footer | Налаштувати нижню панель | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

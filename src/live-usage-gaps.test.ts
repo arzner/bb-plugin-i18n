@@ -19,7 +19,11 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-/** Labels bb builds from a name, and the names in them. */
+/**
+ * Labels bb builds from a name, and the names in them. The usage panel's
+ * "Usage machine: <machine>" and "<machine> usage for all accounts" are its
+ * name hints now (#217, usage-pickers-pooler-dialogs.test.ts).
+ */
 const TEMPLATED: readonly (readonly [string, readonly string[]])[] = [
   ["Collapse Acme Clients section", ["Acme Clients"]],
   ["Expand Acme Clients section", ["Acme Clients"]],
@@ -32,9 +36,6 @@ const TEMPLATED: readonly (readonly [string, readonly string[]])[] = [
   ["Environment: Modal Sandbox", ["Modal Sandbox"]],
   ["Nothing to update on studio-mac.", ["studio-mac"]],
   ["Nothing to update on all 3 machines.", ["3"]],
-  ["Usage machine: studio-mac", ["studio-mac"]],
-  ["Codex usage for all accounts", ["Codex"]],
-  ["Claude Code usage for all accounts", ["Claude Code"]],
   ["Create a worktree from feat/live-usage-gaps", ["feat/live-usage-gaps"]],
   ["Ran Bash", ["Bash"]],
   ["Ran mcp__bb-bridge__bb_workflow_run", ["mcp__bb-bridge__bb_workflow_run"]],

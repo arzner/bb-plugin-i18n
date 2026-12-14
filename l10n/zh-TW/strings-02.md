@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize actions | 自訂操作 | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。 | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
+| Customize footer | 自訂頁尾 | index (text) | `src/bb-0.51-02.json` |
 | Customize list | 自訂清單 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | 自訂導覽 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 上一個模型 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Loading models from the selected machine... | 正在從所選機器載入模型… | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | 正在載入模型… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | 正在載入更多… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading new tab | 正在載入新分頁 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading older messages... | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading older messages… | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

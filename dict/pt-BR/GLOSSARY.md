@@ -424,6 +424,14 @@ the format is described in the README ("Templates with numbers and names").
    outra máquina acima.»; bb's own "this machine" in its place is an exact
    entry, «Não encontrado nesta máquina. Escolha outra máquina acima.».
 
+12. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker «Máquina de uso: {name}», its tab panel «Uso de
+   {name} em todas as contas» and «Uso de {name2} em {name}» (`{name}` is the
+   machine or the usage source the picker shows, `{name2}` the provider; both
+   kept as written); the titles of the Account Pooler's dialogs «Remover a conta
+   “{name}”?» and «Entrar de novo na conta “{name}”» (`{name}` is the account's
+   label). The details dialog's title is the label alone and stays as written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/pt-BR/rows.json`;
@@ -614,6 +622,22 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | Limite de 2 dias, Limite de 3 horas |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notices,
+name hints of the usage panel's machine read only in the status line of the
+usage views, the machine's name kept as written (a provider's message that
+reads the same in an account's note stays English).
+
+| English | Portuguese |
+|---|---|
+| Usage could not be refreshed. | Não foi possível atualizar o uso. |
+| Usage resources could not be listed. | Não foi possível listar os recursos de uso. |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | Não foi possível atualizar o uso. Mostrando a última atualização. |
+| &lt;machine&gt; is offline. Showing last update. | Server está offline. Mostrando a última atualização. |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server está offline. O uso será atualizado quando a máquina se reconectar. |
 
 ## Question card with several questions (#180)
 

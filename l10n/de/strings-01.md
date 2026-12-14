@@ -832,7 +832,9 @@
 | Claude Code and Codex updates available | Updates für Claude Code und Codex verfügbar |  | `src/bb-0.50-06.json` |
 | Claude Code and Pi updates available | Updates für Claude Code und Pi verfügbar |  | `src/bb-0.50-06.json` |
 | Claude Code could not read this account's plan usage. | Claude Code konnte die Tarifnutzung dieses Kontos nicht lesen. | plugin provider-claude-code (message) | `src/bb-0.50-36.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code konnte die Tarifnutzung dieses Kontos nicht lesen. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Claude Code memory | Erinnerungen von Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude Code permissions changed | Berechtigungen von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude Code provider | Claude-Code-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
@@ -965,6 +967,7 @@
 | Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
 | Codex Parent | Übergeordneter Codex |  | `src/bb-0.50-07.json` |
 | Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
@@ -1003,8 +1006,5 @@
 | Color | Farbe | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-34.json` |
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
-| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
-| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
-| Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

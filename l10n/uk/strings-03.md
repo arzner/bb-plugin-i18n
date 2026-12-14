@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading more… | Завантаження ще… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
+| Loading new tab | Завантаження нової вкладки | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading older messages... | Завантаження старіших повідомлень... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | Завантаження старіших повідомлень… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading page | Завантаження сторінки | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading PDF… | Завантаження PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
@@ -1005,8 +1008,5 @@
 | Remove anyway | Усе одно видалити | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | Прибрати вкладення? | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | Прибери вкладення понад ліміт 25 МБ, перш ніж створювати завдання. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove checkout | Видалити робочу копію | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove due date | Прибрати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
+| Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
+| Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
 | Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 | Show more | Показать ещё | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `core.json` |
 | Show more archived threads | Показать больше тредов из архива | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
@@ -993,6 +996,9 @@
 | Usability | Удобство |  | `src/wave5.json` |
 | Usage | Расход | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
 | Usage could not be collected. | Не удалось собрать данные о расходе. | plugin provider-usage (message) | `src/bb-0.50-plugins.json` |
+| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
 | Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
 | Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
@@ -1000,11 +1006,5 @@
 | Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
 | Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
 | Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
-| Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
-| Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Usage source | Источник расхода | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
-| Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
-| Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
-| Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

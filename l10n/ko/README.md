@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4380 |
+| translated | 4388 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 31 |
+| templates | 131 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove folder |
-| [4](strings-04.md) | Remove from bb | Thread stopping |
-| [5](strings-05.md) | Thread storage | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading more… |
+| [3](strings-03.md) | Loading new tab | Remove checkout |
+| [4](strings-04.md) | Remove due date | Thread requests are unavailable outside… |
+| [5](strings-05.md) | Thread restored | → rendering first cut |
 
 ## Templates
 
@@ -176,8 +176,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Nothing to update on `{name}`. | `{name}`에는 업데이트할 항목이 없습니다. |
 | Nothing to update on all `{n}` machines. | 머신 `{n}`대 모두 업데이트할 항목이 없습니다. |
 | `{name}` thread limit | `{name}` 스레드 한도 |
-| Usage machine: `{name}` | 사용량 머신: `{name}` |
-| `{name}` usage for all accounts | `{name}` 모든 계정 사용량 |
 | Create a worktree from `{name}` | `{name}`에서 워크트리 만들기 |
 | Ran `{name}` | `{name}` 실행함 |
 | Ran `{n}` command<br>Ran `{n}` commands | 명령 `{n}`개 실행함 |
@@ -231,6 +229,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | “`{name}`” CSV 미리 보기 |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
 | Open `{name}` | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션에 새 스레드 |
@@ -252,10 +252,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리: “`{name2}`” 폴더의 워크트리 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리: “`{name3}`” 폴더의 워크트리 |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | “`{name}`” 계정 순서 변경 |
-| Open `{name}` | an account's row in the Account Pooler (its label) | “`{name}`” 계정 열기 |
-| `{name}` actions | an account's row in the Account Pooler (its label) | “`{name}`” 계정 작업 |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | “`{name}`” 계정 세부 정보 열기 |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | 사용량 머신: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 모든 계정 사용량 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` `{name2}` 사용량 |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정 순서 변경 |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정 열기 |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정 작업 |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정 세부 정보 열기 |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정을 제거하시겠습니까? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정에 다시 로그인 |
 | Open `{name}` | an MCP connection's row | “`{name}`” MCP 연결 열기 |
 | `{name}` actions | the header of a skill's page | “`{name}`” 스킬 작업 |
 | Enable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 |

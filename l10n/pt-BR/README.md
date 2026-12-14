@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4331 |
+| translated | 4339 |
 | kept in English on purpose | 51 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 131 |
-| hints with the name their place shows | 31 |
+| templates | 129 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove folder |
-| [4](strings-04.md) | Remove from bb | Thread stopping |
-| [5](strings-05.md) | Thread storage | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading more… |
+| [3](strings-03.md) | Loading new tab | Remove checkout |
+| [4](strings-04.md) | Remove due date | Thread requests are unavailable outside… |
+| [5](strings-05.md) | Thread restored | → rendering first cut |
 
 ## Templates
 
@@ -175,8 +175,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | Nada a atualizar em `{name}`. |
 | Nothing to update on all `{n}` machines. | Nada a atualizar nas `{n}` máquinas. |
 | `{name}` thread limit | Limite de conversas em `{name}` |
-| Usage machine: `{name}` | Máquina de uso: `{name}` |
-| `{name}` usage for all accounts | Uso de `{name}` em todas as contas |
 | Create a worktree from `{name}` | Criar um worktree a partir de `{name}` |
 | Ran `{name}` | Executado: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **0, 1:** `{n}` comando executado<br>**1000000, 2, 3, 4:** `{n}` comandos executados |
@@ -231,6 +229,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Prévia CSV de “`{name}`” |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está offline. Mostrando a última atualização. |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está offline. O uso será atualizado quando a máquina se reconectar. |
 | Open `{name}` | the link over a thread's row in the sidebar | Abrir a conversa “`{name}`” |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Abrir a conversa “`{name}`” (rascunho não enviado) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Nova conversa na seção “`{name}`” |
@@ -252,10 +252,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`” |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`”: worktree da pasta “`{name2}`” |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`”: worktree da pasta “`{name3}`” |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Reordenar a conta “`{name}`” |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Abrir a conta “`{name}`” |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Ações da conta “`{name}`” |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Ver detalhes da conta “`{name}`” |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Máquina de uso: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Uso de `{name}` em todas as contas |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Uso de `{name2}` em `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Reordenar a conta “`{name}`” |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Abrir a conta “`{name}`” |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Ações da conta “`{name}`” |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Ver detalhes da conta “`{name}`” |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Remover a conta “`{name}`”? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Entrar de novo na conta “`{name}`” |
 | Open `{name}` | an MCP connection's row | Abrir a conexão MCP “`{name}`” |
 | `{name}` actions | the header of a skill's page | Ações da habilidade “`{name}`” |
 | Enable `{name}` | an automation's row and the header of its page | Ativar a automação “`{name}`” |

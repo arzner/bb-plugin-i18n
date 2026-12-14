@@ -820,7 +820,9 @@
 | Claude Code and Codex updates available | Claude Code 和 Codex 有可用更新 |  | `src/bb-0.51-01.json` |
 | Claude Code and Pi updates available | Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
 | Claude Code could not read this account's plan usage. | Claude Code 无法读取此账号的套餐用量。 | plugin provider-claude-code (message) | `src/bb-0.51-09.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code 无法读取此账号的套餐用量，显示上次更新的数据。 |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量，显示上次更新的数据。 |  | `core.json` |
 | Claude Code memory | Claude Code 记忆 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Code permissions changed | Claude Code 权限已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code provider | Claude Code 提供商 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
@@ -952,6 +954,7 @@
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额。 | plugin provider-codex (message) | `src/bb-0.51-10.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
 | Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
 | Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
@@ -1003,8 +1006,5 @@
 | Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
 | Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
 | Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
-| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
-| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

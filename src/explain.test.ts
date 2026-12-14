@@ -6,6 +6,7 @@ import { SOURCES } from "./dictionaries/sources.js";
 import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor, usagePanelFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
+import { readingsIn } from "./name-hints.js";
 import { normalizeKey, translateValue } from "./translate.js";
 
 const MISS = "Qzxv nothing like a label";
@@ -406,6 +407,61 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     ]);
   });
 
+  it("names every reading of a usage panel's hint whose machine and provider stand side by side", () => {
+    const text = "Server Claude Code usage";
+    const usage = explain(locale, text).nameHints?.filter((found) => found.place === "usage-machine");
+    expect(usage).toEqual([
+      {
+        translation: hints.translate("usage-machine", text, ["Server Claude", "Code"]),
+        place: "usage-machine",
+        name: "Server Claude",
+        names: ["Server Claude", "Code"],
+        template: "{name} {name2} usage",
+        file,
+      },
+      {
+        translation: hints.translate("usage-machine", text, ["Server", "Claude Code"]),
+        place: "usage-machine",
+        name: "Server",
+        names: ["Server", "Claude Code"],
+        template: "{name} {name2} usage",
+        file,
+      },
+    ]);
+  });
+
+  it("lists the first readings of a long usage panel's hint and counts the rest", () => {
+    const text = "A B C D E F G H I J K L usage";
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage).toHaveLength(8);
+    expect(usage.slice(0, -1).every((found) => found.moreReadings === undefined)).toBe(true);
+    expect(usage.at(-1)?.moreReadings).toBe(3);
+    expect(formatExplanation(explain(locale, text), { active: true, userDictionaryIgnored: false })).toContain(
+      "and 3 more readings of the template, one per place of the space between the names, not listed",
+    );
+  });
+
+  it("lists and counts the readings of a usage panel's hint that translate, not the places without a name", () => {
+    // The first places of the space between the names leave the second
+    // name blank: no reading.
+    const text = `East Coast${" ".repeat(11)}usage`;
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage.length).toBeGreaterThan(0);
+    expect(usage.every((found) => found.names?.every((name) => name.trim().length > 0))).toBe(true);
+    expect(usage.map((found) => found.names?.map((name) => name.trim()))).toContainEqual(["East", "Coast"]);
+    const translated = readingsIn("{name} {name2} usage", text).filter(
+      (names) => hints.translate("usage-machine", text, names) !== null,
+    );
+    expect(usage.length + (usage.at(-1)?.moreReadings ?? 0)).toBe(translated.length);
+  });
+
+  it("counts the readings of a very long usage panel's hint past the list", () => {
+    const text = `${"A ".repeat(4000)}usage`;
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage).toHaveLength(8);
+    expect(usage.at(-1)?.moreReadings).toBe(readingsIn("{name} {name2} usage", text).length - 8);
+  });
+
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([
@@ -430,7 +486,7 @@ describe("formatting name hints", () => {
         'template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть машину «Fix», in a machine's row in Settings → Machines, and its settings page " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
-        "             Открыть аккаунт «Fix», in an account's row in the Account Pooler (its label) " +
+        "             Открыть аккаунт «Fix», in an account's row in the Account Pooler and the titles of its dialogs (its label) " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть MCP-подключение «Fix», in an MCP connection's row " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n',

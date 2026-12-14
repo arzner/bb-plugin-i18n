@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Quitar instancia | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | Quitar instancias | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Remove machine | Quitar máquina | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
@@ -1003,8 +1006,5 @@
 | Thread outline | Índice del hilo | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Hilo restaurado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread starting | Iniciando el hilo | index (title) | `src/bb-0.51-07.json` |
-| Thread stopping | Deteniendo el hilo | index (title) | `src/bb-0.51-07.json` |
-| Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
 | Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
 | Move steps | Umzugsschritte | ServerMoveOverlayController (aria-label) | `src/bb-0.50-19.json` |
@@ -1004,8 +1007,5 @@
 | Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
 | Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
 | Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
-| Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

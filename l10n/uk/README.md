@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4379 |
+| translated | 4387 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 132 |
-| hints with the name their place shows | 31 |
+| templates | 130 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages... |
-| [3](strings-03.md) | Loading older messages… | Remove every stored header |
-| [4](strings-04.md) | Remove folder | Thread starting |
-| [5](strings-05.md) | Thread stopping | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading models... |
+| [3](strings-03.md) | Loading more… | Remove attachments over the 25 MB limit… |
+| [4](strings-04.md) | Remove checkout | Thread outline |
+| [5](strings-05.md) | Thread requests are unavailable outside… | → rendering first cut |
 
 ## Templates
 
@@ -174,8 +174,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |
 | `{name}` thread limit | Ліміт тредів на `{name}` |
-| Usage machine: `{name}` | Машина для використання: `{name}` |
-| `{name}` usage for all accounts | Використання `{name}` для всіх облікових записів |
 | Create a worktree from `{name}` | Створити робоче дерево з `{name}` |
 | Ran `{name}` | Виконано: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
@@ -232,6 +230,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Перегляд CSV-файлу «`{name}`» |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Показано останнє оновлення. |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 | Open `{name}` | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» (ненадіслана чернетка) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Новий тред у розділі «`{name}`» |
@@ -253,10 +253,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`»: робоче дерево теки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`»: робоче дерево теки «`{name3}`» |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Перемістити обліковий запис «`{name}`» |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Відкрити обліковий запис «`{name}`» |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Дії з обліковим записом «`{name}`» |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Подробиці про обліковий запис «`{name}`» |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Машина для використання: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Використання `{name}` для всіх облікових записів |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Використання `{name2}` на `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Перемістити обліковий запис «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Відкрити обліковий запис «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Дії з обліковим записом «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Подробиці про обліковий запис «`{name}`» |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Видалити обліковий запис «`{name}`»? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Увійти знову в обліковий запис «`{name}`» |
 | Open `{name}` | an MCP connection's row | Відкрити MCP-підключення «`{name}`» |
 | `{name}` actions | the header of a skill's page | Дії з навичкою «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`» |

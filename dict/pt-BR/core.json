@@ -270,5 +270,37 @@
   {
     "en": "Show thread info panel",
     "pt-BR": "Mostrar painel de info da conversa"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "pt-BR": "Não foi possível atualizar o uso."
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "pt-BR": "Não foi possível listar os recursos de uso."
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "pt-BR": "Não foi possível atualizar o uso. Mostrando a última atualização."
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "pt-BR": "Não foi possível listar os recursos de uso. Mostrando a última atualização."
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "pt-BR": "Não foi possível coletar o uso. Mostrando a última atualização."
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "pt-BR": "O Claude Code não conseguiu ler o uso do plano desta conta. Mostrando a última atualização."
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "pt-BR": "O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de `claude setup-token`, o que não permite ler o uso do plano. Mostrando a última atualização."
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "pt-BR": "O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. Mostrando a última atualização."
   }
 ]

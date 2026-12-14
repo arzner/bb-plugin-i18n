@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread starting | 스레드 시작하는 중 | index (title) | `src/bb-0.51-07.json` |
+| Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 스레드 저장소 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 스레드 목차 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | 스레드 타임라인 렌더러 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -209,12 +212,17 @@
 | Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 사용량 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage limits | 사용 한도 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | 사용량 머신 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | 사용량 머신: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | 사용량이 제공되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | 사용량이 보고되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | 사용량 공급자 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage resources could not be listed. | 사용량 리소스 목록을 가져올 수 없습니다. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 사용량 리소스 목록을 가져올 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage source | 사용량 소스 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage unavailable. | 사용량을 사용할 수 없습니다. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | 문자로 시작하는 1–10자의 대문자와 숫자를 사용하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |

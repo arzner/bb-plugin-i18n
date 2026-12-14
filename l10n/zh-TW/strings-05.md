@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread restored | 已還原對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread starting | 對話正在啟動 | index (title) | `src/bb-0.51-07.json` |
+| Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 對話目錄 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -209,12 +212,17 @@
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | 無法收集用量，顯示上次更新的資料。 |  | `core.json` |
+| Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | 用量所在機器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | 用量所在機器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | 未提供用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | 未回報用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | 用量提供者 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage resources could not be listed. | 無法列出用量資源。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 無法列出用量資源，顯示上次更新的資料。 |  | `core.json` |
 | Usage source | 用量來源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage unavailable. | 用量無法使用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 個大寫字母和數字，並以字母開頭。 | plugin tasks (text) | `src/bb-0.51-10.json` |

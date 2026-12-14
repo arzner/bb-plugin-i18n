@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | 인스턴스 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 인스턴스 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread not running | 스레드가 실행 중이 아님 | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | 스레드 개요 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
-| Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread starting | 스레드 시작하는 중 | index (title) | `src/bb-0.51-07.json` |
-| Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

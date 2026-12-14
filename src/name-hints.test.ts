@@ -20,6 +20,7 @@ import {
   MAX_NAME_HINT_LENGTH,
   NAME_PLACES,
   namesIn,
+  readingsIn,
   type NameHintEntry,
   type NameHintRules,
 } from "./name-hints.js";
@@ -53,6 +54,11 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["{name} warm worktrees on {name2}", "warm-worktrees"],
   ["{name} warm worktrees: worktree of {name2}", "warm-worktrees"],
   ["{name} warm worktrees on {name2}: worktree of {name3}", "warm-worktrees"],
+  ["Usage machine: {name}", "usage-machine"],
+  ["{name} usage for all accounts", "usage-machine"],
+  ["{name} {name2} usage", "usage-machine"],
+  ["Remove {name}?", "account"],
+  ["Sign in again to {name}", "account"],
 ];
 
 const RU: readonly NameHintEntry[] = [
@@ -97,6 +103,8 @@ describe("name hint entries", () => {
     ["two names that touch", { en: "{name}{name2} warm worktrees", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
     ["two names with a space between", { en: "Pool {name} {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
     ["two names with a mark between", { en: "Pool {name}: {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
+    ["two names that touch where the page gives the first", { en: "{name}{name2} usage", text: "{name} {name2}", place: "usage-machine" }, /without English words/],
+    ["two names with two spaces between where the page gives the first", { en: "{name}  {name2} usage", text: "{name} {name2}", place: "usage-machine" }, /without English words/],
     ["the names out of bb's order", { en: "{name2} warm worktrees on {name}", text: "{name} {name2}", place: "warm-worktrees" }, /up to \{name3\}/],
     [
       "a translation without the second name",
@@ -119,6 +127,12 @@ describe("name hint entries", () => {
       place: "warm-worktrees",
     };
     expect(check(entry)()).toEqual(entry);
+  });
+
+  it("takes a space between two names where the page gives the first (the usage panel's machine)", () => {
+    const entry = { en: "{name} {name2} usage", text: "Расход {name2} на «{name}»", place: "usage-machine" };
+    expect(check(entry)()).toEqual(entry);
+    expect(check({ en: "{name} on {name2} usage", text: "{name} {name2}", place: "usage-machine" })()).toBeDefined();
   });
 
   it("rejects the same place and English twice, and takes the same English for two places", () => {
@@ -229,6 +243,41 @@ describe("a name hint with its place's name", () => {
     expect(namesIn("{name} warm worktrees on {name2}", "Atlas warm worktrees")).toBeNull();
   });
 
+  it("lists every reading of two names side by side, the first slot taking the most first", () => {
+    expect(readingsIn("{name} {name2} usage", "Server Claude Code usage")).toEqual([
+      ["Server Claude", "Code"],
+      ["Server", "Claude Code"],
+    ]);
+    expect(readingsIn("{name} {name2} usage", "East  coast Codex usage")).toEqual([
+      ["East  coast", "Codex"],
+      ["East ", "coast Codex"],
+      ["East", " coast Codex"],
+    ]);
+    expect(readingsIn("{name} {name2} usage", "Server usage")).toEqual([]);
+    expect(readingsIn("{name} {name2} usage", "Server Codex")).toEqual([]);
+    expect(readingsIn("Usage machine: {name}", "Usage machine: Server")).toEqual([["Server"]]);
+    // Every place between the words: nine readings of ten words, the last "A" and the rest.
+    const many = readingsIn("{name} {name2} usage", "A B C D E F G H I J usage");
+    expect(many).toHaveLength(9);
+    expect(many.at(-1)).toEqual(["A", "B C D E F G H I J"]);
+  });
+
+  it("tells whether a text has an entry's words in one pass, a long one too", () => {
+    const rules = compileNameHints([
+      { en: "{name} {name2} usage", text: "{name2} — {name}", place: "usage-machine" },
+      { en: "Remove {name}?", text: "Убрать {name}?", place: "account" },
+    ])!;
+    for (const hint of ["Server Codex usage", "A  B usage", "Remove x?", "Remove ??"]) expect(rules.fits(hint), hint).toBe(true);
+    for (const hint of ["Server usage", " usage", "Remove ?", "Remove x", "Server Codex usage "]) expect(rules.fits(hint), hint).toBe(false);
+    // A long text of spaces neither matches nor takes long (a regex of
+    // `[\s\S]+` slots backtracks over it).
+    const long = `${" ".repeat(50_000)}x`;
+    const started = performance.now();
+    expect(rules.fits(long)).toBe(false);
+    expect(rules.fits(`${long} usage`)).toBe(true);
+    expect(performance.now() - started).toBeLessThan(200);
+  });
+
   it("translates a group's hint around the group's whole name", () => {
     expect(rules.translate("group", "QA section actions", "QA section")).toBe("Действия с разделом «QA section»");
     expect(rules.translate("group", "Collapse QA section", "QA")).toBeNull();
@@ -261,6 +310,11 @@ describe.each(REGISTRY)("name hint entries of %s", (locale) => {
     "Acme warm worktrees on Box",
     "Acme warm worktrees: worktree of docs",
     "Acme warm worktrees on Box: worktree of docs",
+    "Usage machine: Acme",
+    "Acme usage for all accounts",
+    "Acme Codex usage",
+    "Remove Acme?",
+    "Sign in again to Acme",
   ])(
     "never matches %j as an ordinary template",
     (label) => {

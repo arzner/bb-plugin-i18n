@@ -605,7 +605,9 @@
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Claude Code 1M 上下文設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code 無法讀取此帳號的方案用量。 | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code 無法讀取此帳號的方案用量，顯示上次更新的資料。 |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量，顯示上次更新的資料。 |  | `core.json` |
 | Claude Code memory | Claude Code 記憶 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Claude Code 權限已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Claude Code 提供者 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
@@ -692,6 +694,7 @@
 | Codex authorization returned an invalid response. Start again. | Codex 授權傳回了無效回應，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization was declined. Start again. | Codex 授權被拒絕，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額。 | plugin provider-codex (message) | `src/bb-0.51-11.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額，顯示上次更新的資料。 |  | `core.json` |
 | Codex memory | Codex 記憶 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Codex 提供者 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 提供者路由已變更；對話歷史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
@@ -1003,8 +1006,5 @@
 | Custom theme name collides with a built-in palette id | 自訂主題名稱與內建配色 ID 衝突 | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 自訂主題名稱可使用字母、數字、「.」、「\_」和「-」，且不能以「.」開頭 | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | 可自訂的導覽、全新改進的 ACP 支援和差異審閱 | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Customize actions | 自訂操作 | plugin thread-list (label) | `src/bb-0.51-08.json` |
-| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 使用外掛自訂 bb 的幾乎一切。先啟用幾個，隨時可以變更。 | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
-| Customize footer | 自訂頁尾 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

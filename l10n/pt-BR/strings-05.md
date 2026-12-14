@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread restored | Conversa restaurada | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread starting | Conversa iniciando | index (title) | `src/bb-0.51-07.json` |
+| Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Sumário da conversa | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -209,12 +212,17 @@
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
+| Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | Uso não fornecido. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | Uso não informado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | Provedor de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage resources could not be listed. | Não foi possível listar os recursos de uso. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Não foi possível listar os recursos de uso. Mostrando a última atualização. |  | `core.json` |
 | Usage source | Fonte de uso | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage unavailable. | Uso indisponível. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Use de 1 a 10 letras maiúsculas e dígitos, começando com uma letra. | plugin tasks (text) | `src/bb-0.51-10.json` |

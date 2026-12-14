@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
+| Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | bb の自動アップデートの設定を変更できませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | アップデートを確認できませんでした | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | npm で新しいリリースを確認できませんでした。 | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 指示 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
-| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
-| Interface | インターフェース | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interrupt (Control C) | 中断（Ctrl+C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

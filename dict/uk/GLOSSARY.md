@@ -365,6 +365,15 @@ format is described in the README ("Templates with numbers and names").
    own "this machine" in its place is an exact entry, «Не знайдено на цій
    машині. Вибери іншу машину вище.».
 
+10. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker «Машина для використання: {name}», its tab panel
+   «Використання {name} для всіх облікових записів» and «Використання {name2} на
+   {name}» (`{name}` is the machine or the usage source the picker shows,
+   `{name2}` the provider; both kept as written); the titles of the Account
+   Pooler's dialogs «Видалити обліковий запис «{name}»?» and «Увійти знову в
+   обліковий запис «{name}»» (`{name}` is the account's label). The details
+   dialog's title is the label alone and stays as written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/uk/rows.json`;
@@ -537,6 +546,22 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | Ліміт на 2 дні, Ліміт на 3 години |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notices,
+name hints of the usage panel's machine read only in the status line of the
+usage views, the machine's name kept as written (a provider's message that
+reads the same in an account's note stays English).
+
+| English | Ukrainian |
+|---|---|
+| Usage could not be refreshed. | Не вдалося оновити дані про використання. |
+| Usage resources could not be listed. | Не вдалося отримати список ресурсів використання. |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | Не вдалося оновити дані про використання. Показано останнє оновлення. |
+| &lt;machine&gt; is offline. Showing last update. | Server не в мережі. Показано останнє оновлення. |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 
 ## Question card with several questions (#180)
 

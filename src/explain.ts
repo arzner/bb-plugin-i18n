@@ -20,7 +20,7 @@ import {
   usagePanelFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
+import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
@@ -67,7 +67,17 @@ export interface NameHintExplanation {
   readonly template: string;
   /** The file of the entry, relative to the repository. */
   readonly file: string;
+  /**
+   * How many more readings of the same entry the text has that translate
+   * and the list leaves out (`READINGS_LISTED`), on the last one listed:
+   * where two names stand side by side, each place of the space between
+   * them is one.
+   */
+  readonly moreReadings?: number;
 }
+
+/** How many readings of one entry `bb i18n translate` lists where two names stand side by side. */
+export const READINGS_LISTED = 8;
 
 /**
  * How a window's button in the sidebar's usage panel would show the text
@@ -320,19 +330,37 @@ function nameHintsOf(
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
-    const names = namesIn(entry.en, text);
-    if (names === null) continue;
-    const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
-    const translation = rules.translate(entry.place, text, names, shown);
-    if (translation === null) continue;
-    found.push({
-      translation,
-      place: entry.place,
-      name: names[0]!,
-      ...(names.length > 1 ? { names } : {}),
-      template: entry.en,
-      file: `dict/${locale}/patterns.json`,
-    });
+    // Where two names stand side by side, only the page tells where one
+    // ends: every reading counts ("Server Claude Code usage").
+    const readings = ADJACENT_NAMES.has(entry.place)
+      ? readingsIn(entry.en, text)
+      : [namesIn(entry.en, text)].filter((names) => names !== null);
+    // Each place of the space between two names is a reading: a long text
+    // has many, so the first that translate are listed and the rest that
+    // do counted.
+    const listed = found.length;
+    let more = 0;
+    for (const names of readings) {
+      // Past the list only the count is wanted: a reading of the entry's
+      // own words translates where no name is blank (`translate`), and
+      // building each translation of a long text would take long.
+      if (found.length - listed === READINGS_LISTED) {
+        if (names.every((name) => name.trim().length > 0)) more += 1;
+        continue;
+      }
+      const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
+      const translation = rules.translate(entry.place, text, names, shown);
+      if (translation === null) continue;
+      found.push({
+        translation,
+        place: entry.place,
+        name: names[0]!,
+        ...(names.length > 1 ? { names } : {}),
+        template: entry.en,
+        file: `dict/${locale}/patterns.json`,
+      });
+    }
+    if (more > 0) found[found.length - 1] = { ...found[found.length - 1]!, moreReadings: more };
   }
   return found;
 }
@@ -456,6 +484,11 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
         `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );
+    if (entry.moreReadings !== undefined) {
+      lines.push(
+        `             and ${entry.moreReadings} more readings of the template, one per place of the space between the names, not listed`,
+      );
+    }
   });
   explanation.usagePanel?.forEach((entry, index) => {
     const label = index === 0 ? "usage panel: " : "             ";

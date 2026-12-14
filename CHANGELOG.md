@@ -3,6 +3,79 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.33 (bb 0.52.0)
+
+- The usage pickers keep a machine's name and a usage source's label as
+  written (#217): the sidebar usage panel's picker (its button, the items
+  of its menu with their hints, a phone's drawer "Usage source") and
+  Settings → Usage's picker, told by bb's label of the picker read in
+  English ("Usage machine: <name>", "Usage source") and the location's
+  icon (bb 0.43's status dot in its menu); a machine named "Server" or a source labelled "Main" stays so,
+  while bb's "Usage" beside "Usage machine" and the same markup under
+  another label are translated. The panel's hints "Usage machine:
+  <name>", "<machine> usage for all accounts" and "<machine> <provider>
+  usage" are name hints of a new place, `usage-machine`, in all nine
+  languages, the names kept whole, in bb 0.43's panel too (the button
+  right in the header, the name a span deeper, `w-8` tabs); bb's
+  "Provider usage" is translated as before. The provider is what the tab
+  panel's hint holds after the machine the picker shows, and the hint is
+  read again when the header changes, comes after the panel or goes (the
+  picker's own hint too, whichever of its hint and name bb writes
+  first), so a hint
+  that reads the same for another pair ("East Coast Codex usage" of
+  "East" and "Coast Codex", then of "East Coast" and "Codex") follows the
+  names.
+- The usage notes are translated (#219): the plugin's own "Usage could
+  not be refreshed." and "Usage resources could not be listed.", and bb's
+  messages the panel shows with "Showing last update." after them ("Usage
+  could not be collected.", Claude Code's two messages about plan usage,
+  Codex's about an API key), each by an exact entry of the whole note. An
+  account's note (the panel's under an account's name, Settings → Usage's
+  under an account's heading and the account's state beside it, where a
+  provider's error shows, and bb 0.43's paragraphs in the panel) is read
+  by an entry of the whole note only, never a template nor the entry of
+  its words without the last mark ("Failed!" is not read as "Failed"), so
+  a provider's own message keeps the whole note English unless it is
+  exactly a key, also one that starts like a template ("On this machine
+  the quota endpoint is offline."); a note or a notice the panel shows before its header is
+  read again when the header comes, and a note bb moves out of these
+  places is read afresh as a label. The notices
+  "<machine> is offline. Showing last update." and "<machine> is offline.
+  Usage will refresh when it reconnects." are `usage-machine` name hints,
+  read only in the status line of the usage panel and Settings → Usage,
+  the machine's name kept as written; a provider's message that reads the
+  same in an account's note ("API endpoint is offline. Showing last
+  update.") stays English. bb 0.43 writes its only notice, "<machine> is
+  offline. Usage will refresh when it reconnects.", into a paragraph of
+  the panel, read with the machine its picker shows: one text right in
+  the tab panel is translated; under a provider's heading the name and
+  the sentence are two texts, both kept English (no longer the name
+  translated as a key). Any other paragraph there (a provider's error,
+  bb's "Not installed on this machine.") is a note: only an entry of its
+  whole text translates it, so a provider's error that reads like the
+  notice stays English, while one that is exactly a key ("Error") reads
+  by that entry. The user's own entry for the whole notice wins there,
+  also one written without the last mark. The two messages are literals the strings snapshot does not
+  collect (a call argument and an `error` field of the plugin's server);
+  the extractor is left as it is (#198).
+- The Account Pooler's dialogs keep an account's label (#209): the
+  details dialog, titled by the label alone, keeps it as written while
+  the dialog holds the account's facts (`dl`), which no other dialog of
+  the plugin has, and reads the title again when they come after it
+  ("Settings" no longer becomes the translation of "Settings"); "Remove
+  <label>?" and "Sign in again to <label>" are `account` name hints
+  around the label the title holds, never read by an exact key ("Remove
+  project?" of an account labelled "project"), on a phone's drawer too.
+  bb's own titles ("Sign in to Claude", "Set priority") are translated as
+  before.
+- A name hint's words are found in one pass over a text (no regex with a
+  slot per name, which backtracks over a long text with the new two-name
+  entry), and `bb i18n translate` lists every reading of a hint whose two
+  names stand side by side ("Server Claude Code usage": "Server" and
+  "Claude Code", or "Server Claude" and "Code"): the first eight that
+  translate, and how many more do (a place that leaves a name blank is no
+  reading).
+
 ## 0.12.32 (bb 0.52.0)
 
 - A CSV file's preview reads bb's own words in all nine languages (#218):

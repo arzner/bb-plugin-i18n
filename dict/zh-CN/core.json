@@ -230,5 +230,37 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "zh-CN": "在这台机器上未找到。请在上方选择其他机器。"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "zh-CN": "无法刷新用量。"
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "zh-CN": "无法列出用量资源。"
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "zh-CN": "无法刷新用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "zh-CN": "无法列出用量资源，显示上次更新的数据。"
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "zh-CN": "无法收集用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "zh-CN": "Claude Code 无法读取此账号的套餐用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "zh-CN": "Claude Code 使用 API 密钥、云提供商或 `claude setup-token` 令牌登录，无法读取套餐用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "zh-CN": "Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。"
   }
 ]

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin removed from bb | プラグインを bb から削除しました | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin returned an unexpected createSideChat response. | プラグインが予期しない createSideChat の応答を返しました。 | plugin side-chat (text) | `src/bb-0.51-08.json` |
+| Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
 | Plugin safe mode is off | プラグインのセーフモードはオフです | index (text) | `src/bb-0.51-04.json` |
 | Plugin safe mode is on | プラグインのセーフモードはオンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin settings | プラグインの設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-04.json` |
@@ -1003,8 +1006,5 @@
 | Start using bb | bb を使い始める | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-05.json` |
 | Start voice input | 音声入力を開始 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-05.json` |
 | Start voice input · Right-click for voice preferences | 音声入力を開始 · 右クリックで音声設定 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Start writing… | 書き始める… | plugin docs (placeholder) | `src/bb-0.51-09.json` |
-| Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

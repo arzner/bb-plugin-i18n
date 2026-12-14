@@ -611,8 +611,103 @@ export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[ari
  */
 export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"][class~="w-7"]';
 
+/**
+ * bb's labels of the pickers of a usage location (#217, bb 0.52's
+ * `provider-usage`), read in English as bb wrote them, under a translation
+ * of ours: the usage panel's button reads "Usage machine: <name>" while it
+ * shows a machine or a usage source ("Usage machine" and bb's "Usage"
+ * without one); Settings → Usage's button reads "Usage source", and so does
+ * the heading of the drawer either menu opens in on a phone. No other
+ * picker or menu of bb's has these labels.
+ */
+export const USAGE_MACHINE_LABEL = "Usage machine";
+export const USAGE_SOURCE_LABEL = "Usage source";
+
+/** The leading icon of a usage location: a machine's `Laptop`, a usage source's `Layers` (an Account Pooler). */
+const USAGE_LOCATION_ICONS = ["Laptop", "Layers"].map((icon) => `[data-icon="${icon}"]:first-child`);
+/** bb 0.43's dot of a machine's status before its name in the usage panel's menu. */
+export const USAGE_STATUS_DOT = 'span[aria-hidden="true"][class~="rounded-full"]:first-child';
+
+/**
+ * Where a picker of a usage location shows a machine's name or a usage
+ * source's label (an Account Pooler's own label, else the plugin's name),
+ * by bb 0.52's markup; the translator checks bb's label of the picker
+ * (`USAGE_MACHINE_LABEL`, `USAGE_SOURCE_LABEL`):
+ *
+ * - the usage panel's button (`provider-usage/dist/app.js` `gt`), in the
+ *   panel's header: its `truncate` span, the name or bb's "Usage", the
+ *   button's `aria-label` "Usage machine: <name>" with a name (bb 0.43
+ *   nests the span one deeper, its button right in the header);
+ * - Settings → Usage's button (the settings chunk `Q`): the location's icon,
+ *   the name in a `truncate` span, bb's chevron;
+ * - an item of either menu (a portal: a Radix menu labelled by its button,
+ *   on a phone a drawer labelled by its heading): the location's icon, the
+ *   name in a `truncate` span, then bb's check mark; in bb 0.43 a span
+ *   with the machine's status dot first, the name, bb's "Offline".
+ */
+export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] button[aria-haspopup="menu"] span[class~="truncate"]';
+export const USAGE_SOURCE_BUTTON_NAME_SELECTOR = USAGE_LOCATION_ICONS.map(
+  (icon) => `button[aria-haspopup="menu"] > ${icon} + span[class~="truncate"]`,
+).join(",");
+export const USAGE_PICKER_ITEM_NAME_SELECTOR = [
+  ...['[role="menuitemradio"]', '[role="menuitem"]'].flatMap((item) =>
+    USAGE_LOCATION_ICONS.map((icon) => `${item} > ${icon} + span[class~="truncate"]`),
+  ),
+  `[role="menuitemradio"] > span > ${USAGE_STATUS_DOT} + span[class~="truncate"]`,
+].join(",");
+export const USAGE_PICKER_NAME_SELECTOR = [
+  USAGE_PICKER_BUTTON_NAME_SELECTOR,
+  USAGE_SOURCE_BUTTON_NAME_SELECTOR,
+  USAGE_PICKER_ITEM_NAME_SELECTOR,
+].join(",");
+
+/**
+ * The message of a notice of the usage panel and Settings → Usage (#219):
+ * bb's status line (`provider-usage` `ut` in the panel's tab panel, `Pm` in
+ * Settings → Usage's section), an icon first, then the message in a span.
+ * bb writes its own sentences there, the machine's state among them
+ * ("<machine> is offline. Showing last update."), never a provider's
+ * message, which goes into an account's note (a `p`).
+ */
+export const USAGE_NOTICE_SELECTOR = [
+  '[data-provider-usage-header] ~ [role="tabpanel"]',
+  'section[class~="@container/usage-settings"]',
+]
+  .map((view) => `${view} [role="status"] > svg[data-icon]:first-child + span`)
+  .join(",");
+
 /** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
+
+/**
+ * bb 0.43's notice of a machine that is offline in the usage panel's tab
+ * panel: a paragraph right in it (no provider), one text, or under a
+ * provider's heading (`div.mt-2.5`), the machine's name and the sentence
+ * as two texts (one text there is a provider's error). The translator
+ * reads it with the machine the picker shows.
+ */
+export const USAGE_NOTICE_043_SELECTOR = ['', ' > div[class~="mt-2.5"]']
+  .map((inside) => `[data-provider-usage-header] ~ [role="tabpanel"]${inside} > p`)
+  .join(",");
+
+/**
+ * An account's note in the usage views (#219), where bb writes a message
+ * as it comes, a provider's own among them, alone or with "Showing last
+ * update." after it: in the usage panel the notes under an account's name
+ * (the account's `section` in the tab panel, a `p` across the grid; not
+ * the `truncate` one under the name; told without the panel's header,
+ * which bb may render later), on Settings → Usage the note under an
+ * account's heading and the account's state beside its windows (`T`: a
+ * `p` right in the `div` after the heading, the windows' reset lines
+ * deeper). Only an exact entry of the whole note reads it, never a
+ * template ("On {name}" over "On this machine the quota endpoint is
+ * offline.") nor the entry of its words without the last mark.
+ */
+export const USAGE_ACCOUNT_NOTE_SELECTOR = [
+  '[role="tabpanel"] section[aria-label][class~="grid-cols-subgrid"] > p[class~="col-span-full"]:not([class~="truncate"])',
+  `${USAGE_SETTINGS_ACCOUNT} h3 ~ p:not([class~="truncate"])`,
+  `${USAGE_SETTINGS_ACCOUNT} h3 ~ div > p`,
+].join(",");
 
 /**
  * The names of a provider's account (#203), where bb 0.52's `provider-usage`
@@ -717,6 +812,26 @@ export const CSV_CELL_SELECTOR = [
 ].join(",");
 
 /**
+ * An account's label in its row of the Account Pooler (Settings → Plugins
+ * → Account Pooler, bb 0.52's `account-pool`): the handle that reorders the
+ * account, then its button, the label first in it.
+ */
+export const ACCOUNT_LABEL_SELECTOR =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child';
+
+/**
+ * A dialog of the Account Pooler (#209, bb 0.52's `account-pool`, the
+ * plugin's dialog shell `kn`): Radix's dialog on a desktop, bb's drawer on a
+ * phone, each with the plugin's root marker; its title is the `h2` that
+ * labels it (`aria-labelledby`). Every dialog of the plugin has that shell:
+ * an account's details, titled with the account's label alone; "Remove
+ * <label>?"; "Sign in again to <label>"; and bb's own titles ("Sign in to
+ * Claude", "Set priority"). The translator tells them apart
+ * (`accountDialogTitle`).
+ */
+export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
+
+/**
  * Names a person gives in bb's built-in plugins, where the name hints of
  * #195 read them (translator.ts `namePlace`), in bb 0.52's markup: an
  * account's label in its Account Pooler row (the handle that reorders it,
@@ -730,7 +845,7 @@ export const CSV_CELL_SELECTOR = [
  * `USER_CONTENT_SELECTOR`.
  */
 export const PLUGIN_RESOURCE_NAME_SELECTOR = [
-  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child',
+  ACCOUNT_LABEL_SELECTOR,
   '[data-bb-plugin="bb--mcp-gateway"] li > button:only-child > span:nth-child(2) > span:first-child',
   '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   '[data-bb-plugin="automations"] h1.truncate:first-child',

@@ -53,8 +53,19 @@
  *   ("<project> warm worktrees on <machine>"), and the folder last
  *   ("<project> warm worktrees: worktree of <folder>", `{name2}`; with a
  *   machine, `{name3}`).
- * - `account`: an account's row in the Account Pooler; `{name}` is the
- *   account's label.
+ * - `usage-machine`: the sidebar's usage panel, the `aria-label` of its
+ *   machine picker's button ("Usage machine: <name>") and of its tab panel
+ *   ("<machine> usage for all accounts", "<machine> <provider> usage");
+ *   `{name}` is the machine or the usage source the picker shows, `{name2}`
+ *   the provider, what the hint holds between the machine's name and
+ *   " usage". Also the notices of the usage panel and Settings → Usage
+ *   about a machine's state ("<machine> is offline. Showing last update."),
+ *   the machine's name read from the notice itself, which only bb writes. The two names stand
+ *   side by side with a space between them: the page gives the first, so
+ *   the hint is never split (`ADJACENT_NAMES`).
+ * - `account`: an account's row in the Account Pooler, and the titles of
+ *   its dialogs that name it ("Remove <label>?", "Sign in again to
+ *   <label>"); `{name}` is the account's label.
  * - `connection`: an MCP connection's row (MCP gateway).
  * - `skill`: the menu in the header of a skill's page.
  * - `automation`: an automation's row (its switch and its menu) and the
@@ -68,9 +79,9 @@
  *   {name}" on a file "Open workspace in Rome.csv").
  *
  * In the places of a checkout, an account, a connection, a skill, an
- * automation, a CSV table, a terminal and the warm worktrees, every hint the
- * translator reads holds the name: one that no entry of the place gives
- * stays English.
+ * automation, a CSV table, a terminal, the warm worktrees and the usage
+ * panel's machine, every hint the translator reads holds the name: one that
+ * no entry of the place gives stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
  * `{name3}` in turn, each once, no other placeholder, one English spelling
@@ -90,6 +101,7 @@ export const NAME_PLACES = [
   "plugin",
   "terminal",
   "warm-worktrees",
+  "usage-machine",
   "account",
   "connection",
   "skill",
@@ -110,12 +122,24 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   plugin: 1,
   terminal: 1,
   "warm-worktrees": 3,
+  "usage-machine": 2,
   account: 1,
   connection: 1,
   skill: 1,
   automation: 1,
   csv: 1,
 };
+
+/**
+ * The places whose hints may hold two names with no English word between
+ * them: the usage panel's "<machine> <provider> usage". Elsewhere words
+ * between two names tell where one ends ("Pool {name} {name2}" could split
+ * "Pool A B C" two ways); here the page gives the machine's name, so the
+ * hint is read with it (`translate`) and never split. Only `bb i18n
+ * translate`, which explains a hint without the page, lists every reading
+ * (`readingsIn`).
+ */
+export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -200,8 +224,13 @@ export function describePlace(place: NamePlace): string {
         "a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes " +
         "(the project's name first, then the machine's, the folder's last)"
       );
+    case "usage-machine":
+      return (
+        "the sidebar's usage panel, its machine picker's button and its tab panel " +
+        "(the machine or the usage source first, then the provider), and the usage notices of a machine's state"
+      );
     case "account":
-      return "an account's row in the Account Pooler (its label)";
+      return "an account's row in the Account Pooler and the titles of its dialogs (its label)";
     case "connection":
       return "an MCP connection's row";
     case "skill":
@@ -241,8 +270,10 @@ export function checkNameHintEntry(
     throw new Error(`${where}: "${en}": a name hint needs English words around ${SLOT}`);
   }
   // Words between two names tell where one ends: "Pool {name} {name2}"
-  // could split "Pool A B C" two ways.
-  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !/[A-Za-z]{2}/.test(piece))) {
+  // could split "Pool A B C" two ways. Where the page gives the first name
+  // (`ADJACENT_NAMES`), something between them is enough, a space.
+  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : /[A-Za-z]{2}/;
+  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !between.test(piece))) {
     throw new Error(`${where}: "${en}": two names without English words between them`);
   }
   if (en.length > MAX_NAME_HINT_LENGTH) {
@@ -271,14 +302,13 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
   if (entries.length === 0) return null;
   /**
    * The words between the names (`pieces`, one more than the names), which
-   * name stands in each slot (`slots`, 0 for `{name}`), the translation, and
-   * a regex of the words around any names, for `fits`.
+   * name stands in each slot (`slots`, 0 for `{name}`), and the
+   * translation; `fits` reads the pieces (`holdsPieces`).
    */
   type Shape = {
     readonly pieces: readonly string[];
     readonly slots: readonly number[];
     readonly text: string;
-    readonly around: RegExp;
   };
   const byPlace = new Map<NamePlace, Shape[]>();
   const seen = new Set<string>();
@@ -290,9 +320,8 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
     const slots = [...entry.en.matchAll(PLACEHOLDER)].map((match) =>
       match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
     );
-    const around = new RegExp(`^${pieces.map(escapeRegExp).join("[\\s\\S]+")}$`);
     const shapes = byPlace.get(entry.place) ?? [];
-    shapes.push({ pieces, slots, text: entry.text, around });
+    shapes.push({ pieces, slots, text: entry.text });
     byPlace.set(entry.place, shapes);
   }
   const all = [...byPlace.values()].flat();
@@ -325,8 +354,66 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
       }
       return found;
     },
-    fits: (hint) => all.some((shape) => shape.around.test(hint)),
+    fits: (hint) => all.some((shape) => holdsPieces(shape.pieces, hint)),
   };
+}
+
+/**
+ * Whether `hint` reads as `pieces` with at least one character in each slot
+ * between them: the first piece starts it, the last ends it, the others
+ * come in order. Each middle piece is taken where it first fits, which
+ * leaves the most room after it, so one pass decides (a regex of
+ * `[\s\S]+` slots backtracks over long texts, and every text and hint is
+ * looked at).
+ */
+function holdsPieces(pieces: readonly string[], hint: string): boolean {
+  const first = pieces[0]!;
+  const last = pieces[pieces.length - 1]!;
+  if (!hint.startsWith(first) || !hint.endsWith(last)) return false;
+  let at = first.length;
+  for (let index = 1; index < pieces.length - 1; index += 1) {
+    const found = hint.indexOf(pieces[index]!, at + 1);
+    if (found < 0) return false;
+    at = found + pieces[index]!.length;
+  }
+  return hint.length - last.length >= at + 1;
+}
+
+/**
+ * Every reading of `hint` in the slots of `en` (`namesIn`): where two
+ * names stand side by side (`ADJACENT_NAMES`), only the page tells where
+ * one ends ("Server Claude Code usage": "Server" and "Claude Code", or
+ * "Server Claude" and "Code"). In the order of `namesIn`'s reading, the
+ * first slot taking the most. A place of adjacent names has two, so the
+ * readings are as many as the places the words between them fit (`bb
+ * i18n translate` lists the first few and counts the rest).
+ */
+export function readingsIn(en: string, hint: string): readonly (readonly string[])[] {
+  const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
+  const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
+    match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
+  );
+  if (!holdsPieces(pieces, hint)) return [];
+  const readings: string[][] = [];
+  const end = hint.length - pieces[pieces.length - 1]!.length;
+  const walk = (index: number, at: number, values: string[]) => {
+    if (index === pieces.length - 1) {
+      if (end - at < 1) return;
+      const all = [...values, hint.slice(at, end)];
+      const names: string[] = [];
+      slots.forEach((slot, position) => {
+        names[slot] = all[position]!;
+      });
+      readings.push(names);
+      return;
+    }
+    const piece = pieces[index]!;
+    const starts: number[] = [];
+    for (let found = hint.indexOf(piece, at + 1); found >= 0 && found <= end; found = hint.indexOf(piece, found + 1)) starts.push(found);
+    for (const start of starts.reverse()) walk(index + 1, start + piece.length, [...values, hint.slice(at, start)]);
+  };
+  walk(1, pieces[0]!.length, []);
+  return readings;
 }
 
 /**

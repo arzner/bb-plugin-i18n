@@ -378,6 +378,14 @@ format is described in the README ("Templates with numbers and names").
    マシン「{name}」には見つかりません。上で別のマシンを選んでください。; bb's own "this machine" in its place
    is an exact entry, このマシンには見つかりません。上で別のマシンを選んでください。.
 
+9. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker 使用量を取得するマシン：{name}, its tab panel {name}
+   のすべてのアカウントの使用量 and {name} の {name2} の使用量 (`{name}` is the machine or the
+   usage source the picker shows, `{name2}` the provider; both kept as written);
+   the titles of the Account Pooler's dialogs アカウント「{name}」を削除しますか？ and
+   アカウント「{name}」にもう一度サインイン (`{name}` is the account's label). The details
+   dialog's title is the label alone and stays as written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ja/rows.json`;
@@ -558,6 +566,22 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2日上限, 3時間上限 |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 週間上限：42%使用済み。2時間後にリセット (full-width colon and 。) |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notices,
+name hints of the usage panel's machine read only in the status line of the
+usage views, the machine's name kept as written (a provider's message that
+reads the same in an account's note stays English).
+
+| English | Japanese |
+|---|---|
+| Usage could not be refreshed. | 使用量を更新できませんでした。 |
+| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | 使用量を更新できませんでした。前回の更新内容を表示しています。 |
+| &lt;machine&gt; is offline. Showing last update. | Server はオフラインです。前回の更新内容を表示しています。 |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server はオフラインです。再接続すると使用量が更新されます。 |
 
 ## Question card with several questions (#180)
 

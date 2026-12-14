@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading new tab | Cargando nueva pestaña | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading older messages... | Cargando mensajes anteriores... | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading older messages… | Cargando mensajes anteriores… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading page | Cargando página | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading PDF… | Cargando PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
 | Loading plugin | Cargando plugin | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -1005,8 +1008,5 @@
 | Remove attachments over the 25 MB limit before creating the task. | Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove checkout | Quitar copia de trabajo | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | Quitar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

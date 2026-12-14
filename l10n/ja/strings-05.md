@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start writing… | 書き始める… | plugin docs (placeholder) | `src/bb-0.51-09.json` |
+| Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
 | Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
 | Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -627,6 +630,9 @@
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-09.json` |
 | Usage | 使用量 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Usage could not be collected. | 使用量を収集できませんでした。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
+| Usage could not be collected. Showing last update. | 使用量を収集できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage could not be refreshed. | 使用量を更新できませんでした。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 使用量を更新できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
 | Usage limit | 使用量の上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Usage limits | 使用量の上限 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | Usage machine | 使用量を取得するマシン | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
@@ -635,6 +641,8 @@
 | Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Usage provider | 使用量のプロバイダー | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
 | Usage refreshed | 使用量を更新しました | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
 | Usage source | 使用量のソース | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
 | Usage unavailable. | 使用量を取得できません。 | plugin provider-usage (unavailable) | `src/bb-0.51-09.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | 英大文字と数字を1〜10文字で使い、英字で始めてください。 | plugin tasks (text) | `src/bb-0.51-09.json` |
