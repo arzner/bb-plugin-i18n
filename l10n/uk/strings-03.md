@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading model picker | Завантаження вибору моделі | thread-and-compose (label) | `src/bb-0.51-04.json` |
+| Loading models | Завантаження моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
 | Loading models from the selected machine... | Завантаження моделей з вибраної машини... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | Завантаження моделей... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | Завантаження ще… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
@@ -621,6 +623,7 @@
 | Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | Віддалений доступ і хмарні сервіси використовують цей обліковий запис. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Віддалений доступ через getbb.app — цей bb стає доступним за адресою https://\<handle\>.getbb.app. Вимкни, щоб перекрити будь-який віддалений доступ. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | Віддалений сервер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | Прибрати | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

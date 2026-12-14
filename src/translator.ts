@@ -1350,8 +1350,16 @@ export class Translator {
     const leftCard = this.approvalWritten.delete(node);
     // A note in the usage views is read again too: what it is depends on
     // the panel's header, which bb may render after it (a notice the
-    // header tells is a placed text already).
-    if (ours && !leftCard && !this.dependsOnPlace(english) && !this.placedTexts.has(node) && !this.usageNote(node.parentElement)) {
+    // header tells is a placed text already). So is the Account Pooler's
+    // "Last used" that a label of ours moved into (`accountLastUsed`).
+    if (
+      ours &&
+      !leftCard &&
+      !this.dependsOnPlace(english) &&
+      !this.placedTexts.has(node) &&
+      !this.usageNote(node.parentElement) &&
+      !this.lastUsedValue(node.parentElement)
+    ) {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
@@ -2128,14 +2136,23 @@ export class Translator {
    */
   private accountLastUsed(node: Text, english: string): string | null | undefined {
     const value = node.parentElement;
-    if (value?.localName !== "dd" || value.childNodes.length !== 1) return undefined;
     const time = ACCOUNT_LAST_USED_TIME.exec(english)?.[0];
-    const term = value.previousElementSibling;
-    if (time === undefined || term?.localName !== "dt" || value.parentElement?.localName !== "dl") return undefined;
-    if (value.closest(ACCOUNT_DIALOG_SELECTOR) === null || this.englishTextOf(term) !== ACCOUNT_LAST_USED) return undefined;
-    if (this.userLabel(node, value, english)) return undefined;
+    if (time === undefined || !this.lastUsedValue(value) || this.userLabel(node, value, english)) return undefined;
     const output = resolveValue(this.dictionary, time, this.templates, this.contextAt(node, value)).output;
     return output === null ? null : `${output}${english.slice(time.length)}`;
+  }
+
+  /**
+   * Whether `element` is the value of "Last used" in the Account Pooler's
+   * details dialog (`accountLastUsed`): a `dd` with one text, right after
+   * the `dt` that reads "Last used" in bb's English, in a `dl` of a dialog
+   * of the plugin.
+   */
+  private lastUsedValue(element: Element | null): element is Element {
+    if (element?.localName !== "dd" || element.childNodes.length !== 1) return false;
+    const term = element.previousElementSibling;
+    if (term?.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
+    return element.closest(ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
   }
 
   /**

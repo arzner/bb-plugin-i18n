@@ -282,5 +282,25 @@
   {
     "en": "No machines are enrolled.",
     "de": "Es sind keine Rechner registriert."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "de": "Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "de": "Anthropic drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "de": "OpenAI drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "de": "Die Nutzung dieses Kontos konnte nicht geprüft werden. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "de": "Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt."
   }
 ]

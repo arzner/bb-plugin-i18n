@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
+| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
+| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
 | Progress update | Обновление прогресса |  | `src/wave2-10.json` |
 | Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
 | Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
@@ -1004,8 +1007,5 @@
 | Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
 | Show full description | Показать полное описание | ToolsView (text) | `src/wave2-04.json` |
-| Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
-| Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
-| Show Git changes above the composer | Показывать изменения Git над полем ввода | plugin git (label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

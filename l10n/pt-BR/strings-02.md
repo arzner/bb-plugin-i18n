@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom section ids that are collapsed. | IDs das seções personalizadas que estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Custom theme name collides with a built-in palette id | O nome do tema personalizado coincide com o id de uma paleta integrada | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Nomes de temas personalizados podem usar letras, dígitos, '.', '\_' e '-' e não podem começar com '.' | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | Navegação personalizável, suporte ACP novo e melhorado e revisão de diffs | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Customize actions | Personalizar ações | plugin thread-list (label) | `src/bb-0.51-08.json` |
@@ -1006,7 +1008,5 @@
 | Loading microphones | Carregando microfones | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Carregando microfones. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Carregando seletor de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Loading models | Carregando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
-| Loading models from the selected machine... | Carregando modelos da máquina selecionada... | root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

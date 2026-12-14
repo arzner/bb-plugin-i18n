@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
@@ -337,6 +338,7 @@
 | Couldn't start the tunnel | Не удалось запустить туннель |  | `src/bb-0.50-plugins.json` |
 | Couldn't transcribe your recording | Не удалось расшифровать запись | thread-and-compose (text) | `src/bb-0.50.json` |
 | Couldn’t check usage for this account. | Не удалось проверить расход этого аккаунта. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | Не удалось проверить расход этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | Не удалось проверить, могут ли машины достучаться до этого сервера. | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Couldn’t clean up leftover worktrees | Не удалось убрать оставшиеся рабочие деревья | plugin storage-retention (worktrees) | `src/bb-0.50-plugins.json` |
 | Couldn’t delete archived thread files | Не удалось удалить файлы тредов из архива | plugin storage-retention (archivedFileCleanup) | `src/bb-0.50-plugins.json` |
@@ -1008,7 +1010,5 @@
 | Failed to load turn details. | Не удалось загрузить подробности хода. | thread-detail (label) | `src/batch3.json` |
 | Failed to load turn summary details. | Не удалось загрузить детали сводки хода. | thread-detail (errorMessage) | `src/wave2-08.json` |
 | Failed to load your bb account: | Не удалось загрузить аккаунт bb: | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
-| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

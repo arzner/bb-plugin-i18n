@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4836 |
+| translated | 4841 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not send this response. Try again… |
-| [2](strings-02.md) | Could not start the download. | Installs when bb restarts |
-| [3](strings-03.md) | Instructions | Plugin is up to date |
-| [4](strings-04.md) | Plugin marketplaces | Start side chat |
-| [5](strings-05.md) | Start terminal | → rendering first cut |
+| [1](strings-01.md) | % left | Could not scan this machine. |
+| [2](strings-02.md) | Could not send this response. Try again… | Installs |
+| [3](strings-03.md) | Installs itself when you're idle | Plugin installation failed |
+| [4](strings-04.md) | Plugin installation queued | Start from: |
+| [5](strings-05.md) | Start on the account whose weekly quota… | → rendering first cut |
 
 ## Templates
 

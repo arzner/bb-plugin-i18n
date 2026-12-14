@@ -318,5 +318,25 @@
   {
     "en": "No machines are enrolled.",
     "ja": "登録されているマシンはありません。"
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "ja": "このアカウントの使用量を収集できませんでした。使用量を更新してみてください。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "ja": "Anthropic がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "ja": "OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "ja": "このアカウントの使用量を確認できませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "ja": "このアカウントの使用量はまだ確認されていません。前回の更新内容を表示しています。"
   }
 ]

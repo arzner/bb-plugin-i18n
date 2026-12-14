@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
+| Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
+| Show Git changes above the composer | Показывать изменения Git над полем ввода | plugin git (label) | `src/wave5.json` |
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показывай HTML-визуализации прямо в сообщениях ассистента — из блока в ответе или из файла рабочего пространства или хранилища треда, — а также Markdown-документы из файла. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Show images in remote inline visualizations | Показывать изображения в удалённых встроенных визуализациях | SettingsView (label) | `src/bb-0.52-01.json` |
 | Show in files | Показать в файлах | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
@@ -1001,10 +1004,7 @@
 | Usability | Удобство |  | `src/wave5.json` |
 | Usage | Расход | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
 | Usage could not be collected for this account. Try refreshing usage. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. Показано последнее обновление. |  | `core.json` |
 | Usage could not be collected. | Не удалось собрать данные о расходе. | plugin provider-usage (message) | `src/bb-0.50-plugins.json` |
-| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
-| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
-| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

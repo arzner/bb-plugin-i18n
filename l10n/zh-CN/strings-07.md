@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worktree removal started. | 已开始删除工作树。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 已删除工作树 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
+| Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
 | Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |

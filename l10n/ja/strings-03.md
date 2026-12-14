@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 指示 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
@@ -863,6 +865,7 @@
 | Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
 | Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -1007,8 +1010,5 @@
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin installed | プラグインをインストールしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
-| Plugin is up to date | プラグインは最新です | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

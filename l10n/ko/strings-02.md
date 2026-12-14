@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Custom theme name collides with a built-in palette id | 사용자 지정 테마 이름이 기본 제공 팔레트 ID와 겹칩니다 | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 사용자 지정 테마 이름에는 문자, 숫자, '.', '\_', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | 사용자 지정 가능한 탐색, 새롭게 개선된 ACP 지원, diff 검토 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Customize actions | 작업 사용자 지정 | plugin thread-list (label) | `src/bb-0.51-08.json` |
@@ -1006,7 +1008,5 @@
 | Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 마이크를 불러오는 중입니다. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 모델 선택기 불러오는 중 | thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
-| Loading models from the selected machine... | 선택한 머신에서 모델 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -264,6 +264,7 @@
 | Answered | 回答済み | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
 | Anthropic API key | Anthropic API キー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | いつでも | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | このネットワーク上の誰でも bb を使用できます。信頼できるネットワークでのみ追加してください。 |  | `src/bb-0.51-01.json` |
@@ -1010,6 +1011,5 @@
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
 | Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

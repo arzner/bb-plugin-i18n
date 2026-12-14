@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5990 |
+| translated | 5995 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | comma, separated |
-| [2](strings-02.md) | Comma-separated "owner/repo" list to tra… | Failed to update keyboard shortcuts. |
-| [3](strings-03.md) | Failed to update local source. | Move |
-| [4](strings-04.md) | Move a session between agents and machin… | Queued message failed to send |
-| [5](strings-05.md) | Queued message not found | Spawning agent |
-| [6](strings-06.md) | Spawns a new worktree | Who can use it |
-| [7](strings-07.md) | Window and layout | 🧠 Extended |
+| [1](strings-01.md) | % left | Color |
+| [2](strings-02.md) | comma, separated | Failed to update experiments. |
+| [3](strings-03.md) | Failed to update general settings. | Most first |
+| [4](strings-04.md) | Mount only nearby rows in long timelines… | Queue for when the host is back |
+| [5](strings-05.md) | Queued | Spawned 2 workers |
+| [6](strings-06.md) | Spawned a subagent: | Which profile's cookies should be copied… |
+| [7](strings-07.md) | While it's on, older mobile apps connect… | 🧠 Extended |
 
 ## Templates
 

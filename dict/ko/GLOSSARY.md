@@ -629,6 +629,8 @@ reads the same in an account's note stays English).
 | &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |
 | Couldn’t check usage for this account. | 이 계정의 사용량을 확인할 수 없습니다. |
 | Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | 이 계정의 사용량을 확인할 수 없습니다. 마지막 업데이트를 표시합니다. |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |
 | Loading provider usage… (bb 0.43's panel without a machine, #234) | 공급자 사용량 불러오는 중… |
 | No machines are enrolled. (bb 0.43) | 등록된 머신이 없습니다. |
 

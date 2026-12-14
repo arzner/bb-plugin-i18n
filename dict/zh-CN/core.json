@@ -290,5 +290,25 @@
   {
     "en": "No machines are enrolled.",
     "zh-CN": "没有已注册的机器。"
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "zh-CN": "无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。"
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "zh-CN": "Anthropic 正在对此账号的用量检查进行速率限制，显示上次更新的数据。"
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "zh-CN": "OpenAI 正在对此账号的用量检查进行速率限制，显示上次更新的数据。"
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "zh-CN": "无法检查此账号的用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "zh-CN": "尚未观察到此账号的用量，显示上次更新的数据。"
   }
 ]

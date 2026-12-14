@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
+| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
 | Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
 | February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
@@ -1005,7 +1007,5 @@
 | Must fix | 必须修复 |  | `src/bb-0.51-03.json` |
 | Muted | 静音 | plugin push-notifications (muted) | `src/bb-0.51-10.json` |
 | My skills | 我的技能 | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
-| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

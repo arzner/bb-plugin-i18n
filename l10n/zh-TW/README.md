@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4395 |
+| translated | 4400 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom theme name collides with a built-… |
-| [2](strings-02.md) | Custom theme names may use letters, digi… | Loading models from the selected machine… |
-| [3](strings-03.md) | Loading models... | Remove a connection and its stored heade… |
-| [4](strings-04.md) | Remove all | Thread name |
-| [5](strings-05.md) | Thread needs user input | → rendering first cut |
+| [1](strings-01.md) | % left | Custom instructions |
+| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
+| [3](strings-03.md) | Loading models | Remote access via getbb.app — this bb be… |
+| [4](strings-04.md) | Remote server | Thread list |
+| [5](strings-05.md) | Thread list couldn't load. | → rendering first cut |
 
 ## Templates
 

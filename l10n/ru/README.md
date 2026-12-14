@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6124 |
+| translated | 6129 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex account |
-| [2](strings-02.md) | Codex account could not be saved. Start… | Failed to mark thread read. |
-| [3](strings-03.md) | Failed to mark thread unread | Memory |
-| [4](strings-04.md) | Memory \& Context | Product updates and what we’re building… |
-| [5](strings-05.md) | Progress update | Show Git changes above the composer |
-| [6](strings-06.md) | Show HTML visualizations inline in assis… | Usage has not been observed for this acc… |
-| [7](strings-07.md) | Usage limit | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex 0.145.0 → 0.146.0 |
+| [2](strings-02.md) | Codex account | Failed to load your bb account: |
+| [3](strings-03.md) | Failed to mark thread read | Med |
+| [4](strings-04.md) | Medium | Privacy \& diagnostics |
+| [5](strings-05.md) | Privacy Blur | Show full description |
+| [6](strings-06.md) | Show full diff | Usage could not be collected. |
+| [7](strings-07.md) | Usage could not be collected. Showing la… | 🧠 Extended |
 
 ## Templates
 

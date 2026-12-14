@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление. |  | `core.json` |
 | Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
 | Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |

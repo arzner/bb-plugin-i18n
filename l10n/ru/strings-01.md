@@ -342,6 +342,7 @@
 | Answered | Отвечено | plugin provider-codex, thread-detail (text, title) | `src/wave5.json` |
 | Anthropic API key | API-ключ Anthropic | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | Anthropic upstream base URL | Базовый URL Anthropic upstream |  | `src/bb-0.50-plugins.json` |
 | Antigravity | *same as English* | thread-detail (antigravity) | `src/wave2-07.json` |
 | Antigravity (agy): Loading models... | Antigravity (agy): Загрузка моделей... |  | `src/wave6.json` |
@@ -1009,6 +1010,5 @@
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/wave2-01.json` |
 | Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
-| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin installed | プラグインをインストールしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin is up to date | プラグインは最新です | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin marketplaces | プラグインマーケットプレイス | index (label) | `src/bb-0.51-04.json` |
 | Plugin not found. | プラグインが見つかりません。 | ToolsView (message) | `src/bb-0.51-04.json` |
 | Plugin pages | プラグインのページ | CommandPaletteBody (group) | `src/bb-0.51-04.json` |
@@ -1003,8 +1006,5 @@
 | Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
 | Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -229,6 +229,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | 另一次登入或登出已取代了本次登入。請檢視上方的帳號。 | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | 已回答 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | 任何時間 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | 此網路中的任何人都可以使用 bb；請只在你信任的網路中新增。 |  | `src/bb-0.51-01.json` |
@@ -935,6 +936,7 @@
 | Couldn't start the move. | 無法開始遷移。 | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | 無法轉錄你的錄音 | thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Couldn’t check usage for this account. | 無法檢查此帳號的用量。 |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | 無法檢查此帳號的用量，顯示上次更新的資料。 |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | 無法檢查機器是否能連線到此伺服器。 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | 無法清理殘留的工作樹 | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
 | Couldn’t delete archived thread files | 無法刪除已封存對話的檔案 | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
@@ -1009,7 +1011,5 @@
 | Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
-| Custom section ids that are collapsed. | 已摺疊的自訂區段 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| Custom theme name collides with a built-in palette id | 自訂主題名稱與內建配色 ID 衝突 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

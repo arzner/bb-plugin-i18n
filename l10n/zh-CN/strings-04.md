@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
+| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
 | Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
@@ -534,6 +536,7 @@
 | Open workspace in Htop (Ctrl + O) | 在 Htop 中打开工作区（Ctrl + O） |  | `src/bb-0.51-03.json` |
 | Open worktree settings, such as warm worktrees | 打开工作树设置，例如预热工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在对此账号的用量检查进行速率限制。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在对此账号的用量检查进行速率限制，显示上次更新的数据。 |  | `core.json` |
 | Opening… | 正在打开… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | OpenRouter Free Models Router | *same as English* |  | `src/bb-0.51-03.json` |
 | Opens a search view | 打开搜索视图 | CommandPaletteBody (text) | `src/bb-0.51-05.json` |
@@ -1006,8 +1009,5 @@
 | Re-checked the stack trace | 已重新检查堆栈跟踪 |  | `src/bb-0.51-04.json` |
 | Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
-| Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
-| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
-| Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

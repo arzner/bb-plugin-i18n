@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | 正在從所選機器載入模型… | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | 正在載入模型… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | 正在載入更多… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | 正在載入新分頁 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
@@ -620,6 +622,7 @@
 | Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
 | Opening… | 正在開啟… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 開啟搜尋檢視 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 在外掛提供的檢視器中開啟外掛顯示的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | 遠端伺服器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

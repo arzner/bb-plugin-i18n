@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models | Cargando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | Cargando modelos de la máquina elegida... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | Cargando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | Cargando más… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | Cargando nueva pestaña | workspace-route (aria-label) | `src/bb-0.51-04.json` |
@@ -620,6 +622,7 @@
 | Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
 | Opening… | Abriendo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Abre una vista de búsqueda | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Abre los archivos que muestra el plugin en un visor propio del plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Remote access and hosted services use this account. | El acceso remoto y los servicios alojados usan esta cuenta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://\<handle\>.getbb.app. Desactívalo para cortar todo el acceso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | Quitar | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | Quitar una conexión y sus encabezados guardados | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Remove all | Quitar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

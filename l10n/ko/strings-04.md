@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote server | 원격 서버 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Remove | 제거 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
+| Remove a connection and its stored headers | 연결과 저장된 헤더 제거 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | 모두 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove anyway | 그래도 제거 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | 첨부 파일을 제거하시겠습니까? | plugin tasks (title) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 목록에 표시할 스레드 상태: 활성, 보관됨 또는 둘 다. 하나 이상 필요합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | 스레드 링크 복사됨 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 스레드 목록 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
-| Thread list couldn't load. | 스레드 목록을 불러올 수 없습니다. | index (message) | `src/bb-0.51-07.json` |
-| Thread Management | 스레드 관리 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread name | 스레드 이름 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
+| Loading models from the selected machine... | 선택한 머신에서 모델 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | 모델 불러오는 중… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | 더 불러오는 중… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | 새 탭 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
@@ -620,6 +622,7 @@
 | Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 원격 액세스와 호스팅 서비스는 이 계정을 사용합니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app을 통한 원격 액세스 — 이 bb에 https://\<handle\>.getbb.app으로 접속할 수 있게 됩니다. 모든 원격 액세스를 차단하려면 사용 안 함으로 설정하세요. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | 원격 서버 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Remove | 제거 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
-| Remove a connection and its stored headers | 연결과 저장된 헤더 제거 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
+| Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
 | Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
@@ -576,6 +578,7 @@
 | Open workspace in Htop (Ctrl + O) | Arbeitsbereich in Htop öffnen (Ctrl + O) |  | `src/bb-0.50-11.json` |
 | Open worktree settings, such as warm worktrees | Worktree-Einstellungen öffnen, etwa vorbereitete Worktrees | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt. |  | `core.json` |
 | opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time. | Das Öffnen oder Schließen einer Plugin-Seite gestaltet nicht mehr die ganze App neu, und das Menü „Öffnen“ reagiert sofort, statt jedes Mal deine Apps neu zu durchsuchen. |  | `src/bb-0.50-11.json` |
 | Opening… | Wird geöffnet… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | OpenRouter Free Models Router | *same as English* |  | `src/bb-0.50-11.json` |
@@ -1006,8 +1009,5 @@
 | Queue for after the stop | Für nach dem Stopp einreihen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
-| Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

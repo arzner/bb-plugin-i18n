@@ -471,6 +471,8 @@ reads the same in an account's note stays English).
 | &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic drosselt die Nutzungsabfragen für dieses Konto. |
 | Couldn’t check usage for this account. | Die Nutzung dieses Kontos konnte nicht geprüft werden. |
 | Usage has not been observed for this account. | Für dieses Konto wurde noch keine Nutzung beobachtet. |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | Die Nutzung dieses Kontos konnte nicht geprüft werden. Der letzte Stand wird angezeigt. |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt. |
 | Loading provider usage… (bb 0.43's panel without a machine, #234) | Anbieter-Nutzung wird geladen… |
 | No machines are enrolled. (bb 0.43) | Es sind keine Rechner registriert. |
 

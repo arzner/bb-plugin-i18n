@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4352 |
+| translated | 4357 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom theme name collides with a built-… |
-| [2](strings-02.md) | Custom theme names may use letters, digi… | Loading models from the selected machine… |
-| [3](strings-03.md) | Loading models... | Remove all |
-| [4](strings-04.md) | Remove anyway | Thread needs user input |
-| [5](strings-05.md) | Thread nesting is limited to 4 levels. | → rendering first cut |
+| [1](strings-01.md) | % left | Custom instructions |
+| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
+| [3](strings-03.md) | Loading models | Remote server |
+| [4](strings-04.md) | Remove | Thread list couldn't load. |
+| [5](strings-05.md) | Thread Management | → rendering first cut |
 
 ## Templates
 

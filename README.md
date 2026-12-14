@@ -796,10 +796,13 @@ be collected for this account. Try refreshing usage.", "Couldn’t check
 usage for this account.", "Usage has not been observed for this
 account." and "<provider> is rate-limiting usage checks for this
 account.", which it writes for two providers only, "Anthropic" and
-"OpenAI". Each is an exact entry of the whole note, the last one an
-entry per provider, as a note never reads a template. bb shows them
-alone: it adds "Showing last update." to a failed refresh only, never to
-an account's state, so they have no entry with it. bb 0.43's panel
+"OpenAI". bb shows such a message as the account's state, or, when a
+refresh fails while bb still shows the account's last windows, as its
+refresh error with "Showing last update." after it (bb's server keeps
+the last good answer and makes the new message the refresh error). Each
+message has an exact entry of the whole note, alone and with "Showing
+last update.", the rate-limiting one an entry per provider, as a note
+never reads a template. bb 0.43's panel
 without a machine writes "Loading provider usage…" and "No machines are
 enrolled." right in its tab panel (#234), exact entries too.
 

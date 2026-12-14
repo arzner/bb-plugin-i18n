@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread list couldn't load. | 無法載入對話清單。 | index (message) | `src/bb-0.51-07.json` |
+| Thread Management | 對話管理 | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread name | 對話名稱 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 對話需要使用者輸入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
 | Thread nesting is limited to 4 levels. | 對話巢狀最多 4 層。 | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | 對話未在執行 | index (title) | `src/bb-0.51-07.json` |
@@ -217,11 +220,13 @@
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | 無法收集此帳號的用量。請嘗試重新整理用量。 |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 無法收集此帳號的用量。請嘗試重新整理用量。顯示上次更新的資料。 |  | `core.json` |
 | Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 無法收集用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage has not been observed for this account. | 尚未觀察到此帳號的用量。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 尚未觀察到此帳號的用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | 用量所在機器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | 用量所在機器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |

@@ -229,6 +229,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | Outro login ou um logout substituiu este. Verifique a conta acima. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | Respondida | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
 | Anthropic is rate-limiting usage checks for this account. | A Anthropic está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | A Anthropic está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | Qualquer momento | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | Qualquer pessoa nesta rede pode usar o bb; adicione apenas numa rede confiável. |  | `src/bb-0.51-01.json` |
@@ -935,6 +936,7 @@
 | Couldn't start the move. | Não foi possível iniciar a mudança. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | Não foi possível transcrever sua gravação | thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Couldn’t check usage for this account. | Não foi possível verificar o uso desta conta. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | Não foi possível verificar o uso desta conta. Mostrando a última atualização. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | Não foi possível verificar se as máquinas alcançam este servidor. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | Não foi possível limpar os worktrees restantes | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
 | Couldn’t delete archived thread files | Não foi possível excluir os arquivos das conversas arquivadas | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
@@ -1009,7 +1011,5 @@
 | Custom date and time | Data e hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Ambientes personalizados, plugins de máquina e controle do navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Instruções próprias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
-| Custom section ids that are collapsed. | IDs das seções personalizadas que estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| Custom theme name collides with a built-in palette id | O nome do tema personalizado coincide com o id de uma paleta integrada | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

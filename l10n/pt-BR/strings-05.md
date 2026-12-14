@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread list couldn't load. | Não foi possível carregar a lista de conversas. | index (message) | `src/bb-0.51-07.json` |
+| Thread Management | Gestão de conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread name | Nome da conversa | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | A conversa precisa de uma resposta do usuário | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
 | Thread nesting is limited to 4 levels. | O aninhamento de conversas é limitado a 4 níveis. | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | A conversa não está rodando | index (title) | `src/bb-0.51-07.json` |
@@ -217,11 +220,13 @@
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | O uso desta conta ainda não foi observado. Mostrando a última atualização. |  | `core.json` |
 | Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |

@@ -7,8 +7,10 @@
  * - The Account Pooler's messages about an account's usage (bb 0.52
  *   `account-pool/dist/server.js`, `registerUsageSource`): the account's
  *   state (`usage.message`) in the usage panel's note and on Settings →
- *   Usage, read by exact entries of the whole note; the rate-limiting one
- *   by an entry per provider, as bb names only two.
+ *   Usage, and after a failed refresh of an account whose last windows bb
+ *   still shows, the refresh error with "Showing last update." after it;
+ *   read by exact entries of the whole note, the rate-limiting one by an
+ *   entry per provider, as bb names only two.
  * - The details dialog's "Last used": the relative time with " · <machine>"
  *   after it, the time translated by its own entries, the rest as bb wrote
  *   it, only in the `dd` after the `dt` "Last used" of the plugin's dialog.
@@ -78,6 +80,34 @@ const settingsAccount = (label: string, message: string) =>
   `<p class="truncate text-xs text-muted-foreground">${escape(label)}</p>` +
   `<div class="mt-1.5"><p id="state" class="text-xs text-muted-foreground">${escape(message)}</p></div>` +
   `</div></div></div></section></section>`;
+
+/**
+ * An account of the panel (`mt`) after a failed refresh while bb still
+ * shows its last windows: the server keeps the last good answer and turns
+ * the new answer's message into `refreshError`, which the panel writes
+ * with " Showing last update." after it (`_m`), then the windows.
+ */
+const panelStaleAccount = (label: string, note: string) =>
+  `<section aria-label="${escape(label)}" class="col-span-full grid grid-cols-subgrid"><div class="col-span-full flex h-5 min-w-0 items-center gap-1.5">` +
+  `<h3 title="${escape(label)}" class="min-w-0 flex-1 truncate text-2xs font-medium">${escape(label)}</h3></div>` +
+  `<p id="note" class="col-span-full text-2xs text-subtle-foreground">${escape(note)}</p>` +
+  `<button type="button" title="Weekly limit · Resets in 2 hr" aria-label="Weekly limit: 42% used. Resets in 2 hr" class="col-span-full grid grid-cols-subgrid">` +
+  `<span>7d</span><span>42%</span><span>2h</span></button></section>`;
+
+/**
+ * The same on Settings → Usage (`X`): the note (`W`) under the account's
+ * label, the windows in the `div.pl-6` below.
+ */
+const settingsStaleAccount = (label: string, note: string) =>
+  `<section class="@container/usage-settings space-y-3"><section aria-labelledby="account-heading" class="space-y-3.5 py-3.5">` +
+  `<div class="flex items-start justify-between gap-2"><div class="flex min-w-0 flex-1 items-start gap-2.5">` +
+  `<span aria-hidden="true" class="mt-0.5 shrink-0"><svg></svg></span><div class="min-w-0 flex-1">` +
+  `<h3 id="account-heading" class="text-sm font-semibold text-foreground">Codex</h3>` +
+  `<p class="truncate text-xs text-muted-foreground">${escape(label)}</p>` +
+  `<p id="state" class="text-xs text-muted-foreground">${escape(note)}</p></div></div></div>` +
+  `<div class="pl-6"><div class="space-y-3.5"><div class="space-y-1"><div class="flex items-baseline justify-between gap-2">` +
+  `<span class="text-xs text-foreground">Weekly limit</span><span class="text-xs tabular-nums text-muted-foreground">42% used</span></div>` +
+  `<p class="text-xs text-muted-foreground">Resets in 2 hr</p></div></div></div></section></section>`;
 
 /**
  * bb 0.43's usage panel before it has a machine (`l === null`): no tabs,
@@ -202,12 +232,39 @@ describe.each(REGISTRY)("the Account Pooler's usage messages, its \"Last used\" 
       expect(exact("OpenAI is rate-limiting usage checks for this account.")).toContain("OpenAI");
     });
 
-    it("leaves a message with words after it English in a note, as bb never writes it so", () => {
-      // The panel adds "Showing last update." to a refresh error only, never
-      // to the account's state, which is where these messages go.
-      const stale = `${POOL_MESSAGES[4]!} Showing last update.`;
-      start(usagePanel(panelAccount("Personal", stale)));
-      expect(byId("note").textContent).toBe(stale);
+    it.each(POOL_MESSAGES)("translates %j with \"Showing last update.\" after a failed refresh, by an entry of the whole note", (message) => {
+      // A good answer first, then the message: the server keeps the windows
+      // and makes the message the refresh error, which bb writes with
+      // "Showing last update." after it while it shows windows.
+      const stale = `${message} Showing last update.`;
+      expect(exact(stale)).not.toBeNull();
+      expect(exact(stale)).not.toBe(stale);
+      for (const label of ["Personal", "Settings"]) {
+        start(usagePanel(panelStaleAccount(label, stale)));
+        expect(byId("note").textContent, label).toBe(exact(stale));
+        start(settingsStaleAccount(label, stale));
+        expect(byId("state").textContent, label).toBe(exact(stale));
+      }
+      // Without windows bb writes the refresh error alone.
+      start(usagePanel(panelStaleAccount("Personal", message)));
+      expect(byId("note").textContent).toBe(exact(message));
+    });
+
+    it("follows the note from the message alone to the message after a failed refresh", async () => {
+      const message = POOL_MESSAGES[2]!;
+      start(usagePanel(panelStaleAccount("Personal", message)));
+      expect(byId("note").textContent).toBe(exact(message));
+      byId("note").firstChild!.textContent = `${message} Showing last update.`;
+      await settle();
+      expect(byId("note").textContent).toBe(exact(`${message} Showing last update.`));
+    });
+
+    it("leaves another provider's rate-limiting note English after a failed refresh too", () => {
+      const own = "Google is rate-limiting usage checks for this account. Showing last update.";
+      start(usagePanel(panelStaleAccount("Personal", own)));
+      expect(byId("note").textContent).toBe(own);
+      start(settingsStaleAccount("Personal", own));
+      expect(byId("state").textContent).toBe(own);
     });
 
     it("takes the user's own entry for a whole message", () => {
@@ -326,6 +383,29 @@ describe.each(REGISTRY)("the Account Pooler's usage messages, its \"Last used\" 
       await settle();
       expect(byId("last-used").textContent).toBe(lastUsed("2d ago · QA section"));
     });
+
+    it.each(["QA section actions", "Server thread limit"])(
+      "reads a value translated elsewhere again when the same node moves into \"Last used\", and back (%j)",
+      async (machine) => {
+        // Outside the dialog a template reads the whole value ("{name} section actions").
+        const english = `3h ago · ${machine}`;
+        expect(general(english), english).not.toBeNull();
+        start(`<div id="outside">${accountFacts(english)}</div>${accountDialog("Personal", "")}`);
+        const value = byId("last-used").firstChild!;
+        expect(byId("last-used").textContent).toBe(general(english));
+        // The same `dl`, its `dd` and text node, moved into the dialog.
+        byId("dialog-body").append(byId("facts"));
+        await settle();
+        expect(byId("last-used").firstChild).toBe(value);
+        expect(byId("last-used").textContent).toBe(lastUsed(english));
+        expect(byId("last-used").textContent!.endsWith(` · ${machine}`)).toBe(true);
+        // And out again: read as a label there.
+        byId("outside").append(byId("facts"));
+        await settle();
+        expect(byId("last-used").firstChild).toBe(value);
+        expect(byId("last-used").textContent).toBe(general(english));
+      },
+    );
 
     it("takes the user's own entry for the whole value or the time, never for the machine", () => {
       start(accountDialog("Personal", accountFacts("3h ago · Settings")), { "3h ago · Settings": "⟪whole⟫" });

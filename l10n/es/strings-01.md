@@ -229,6 +229,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | Otro inicio o cierre de sesión sustituyó a este. Revisa la cuenta de arriba. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | Respondida | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
+| Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic está limitando la frecuencia de las comprobaciones de uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | Cuando sea | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | Cualquiera en esta red puede usar bb; añádela solo en una red de confianza. |  | `src/bb-0.51-01.json` |
@@ -935,6 +936,7 @@
 | Couldn't start the move. | No se pudo iniciar el traslado. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | No se pudo transcribir tu grabación | thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Couldn’t check usage for this account. | No se pudo comprobar el uso de esta cuenta. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | No se pudo comprobar el uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | No se pudo comprobar si las máquinas llegan a este servidor. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | No se pudieron limpiar los worktrees sobrantes | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
 | Couldn’t delete archived thread files | No se pudieron eliminar los archivos de hilos archivados | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
@@ -1009,7 +1011,5 @@
 | Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Instrucciones propias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
-| Custom section ids that are collapsed. | IDs de secciones personalizadas contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| Custom theme name collides with a built-in palette id | El nombre del tema personalizado coincide con el id de una paleta integrada | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

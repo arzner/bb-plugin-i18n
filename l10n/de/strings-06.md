@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
+| Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
 | Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
 | Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
@@ -800,11 +803,13 @@
 | Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
 | Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage could not be collected for this account. Try refreshing usage. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage could not be collected. | Die Nutzung konnte nicht erfasst werden. | plugin provider-usage (message) | `src/bb-0.50-37.json` |
 | Usage could not be collected. Showing last update. | Die Nutzung konnte nicht erfasst werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage could not be refreshed. | Die Nutzung konnte nicht aktualisiert werden. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage has not been observed for this account. | Für dieses Konto wurde noch keine Nutzung beobachtet. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage limit | Nutzungslimit | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
 | Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
@@ -1001,10 +1006,5 @@
 | Which connections agents can use in this project. A thread can still switch one off for itself. | Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | Welches Plugin deine Threads in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
-| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |
-| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über dein bb-Konto an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse direkt verwenden. |  | `src/bb-0.50-35.json` |
-| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner Adresse von bb connect; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen. | plugin mcp (description) | `src/bb-0.52-02.json` |
-| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Während du bb auf dem Handy, im Browser oder in der Desktop-App nutzt, wird diese Geräteart sofort benachrichtigt und die anderen 90 Sekunden später, nur wenn der Thread dann noch ungelesen ist. | plugin push-notifications (description) | `src/bb-0.51.json` |
-| Who can use it | Wer es nutzen kann | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

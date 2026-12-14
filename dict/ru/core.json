@@ -1534,5 +1534,25 @@
   {
     "en": "No machines are enrolled.",
     "ru": "Ни одна машина не подключена."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage. Showing last update.",
+    "ru": "Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. Показано последнее обновление."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account. Showing last update.",
+    "ru": "Anthropic ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account. Showing last update.",
+    "ru": "OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "Couldn’t check usage for this account. Showing last update.",
+    "ru": "Не удалось проверить расход этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "Usage has not been observed for this account. Showing last update.",
+    "ru": "Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление."
   }
 ]

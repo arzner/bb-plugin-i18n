@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove | Quitar | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
+| Remove a connection and its stored headers | Quitar una conexión y sus encabezados guardados | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Remove all | Quitar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove anyway | Quitar de todos modos | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | ¿Quitar adjunto? | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |
-| Thread Management | Gestión de hilos | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread name | Nombre del hilo | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
-| Thread needs user input | El hilo necesita tu respuesta | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

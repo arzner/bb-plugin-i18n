@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
 | Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
@@ -1004,7 +1006,5 @@
 | MCP server, bb CLI install, and Settings search | MCP-сервер, установка bb CLI и поиск по настройкам | SettingsView (headline) | `src/bb-0.50.json` |
 | MCP tools | Инструменты MCP |  | `src/claude-code-context.json` |
 | Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
-| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
-| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

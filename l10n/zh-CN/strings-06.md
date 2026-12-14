@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start using bb | 开始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | 开始语音输入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Start voice input · Right-click for voice preferences | 开始语音输入 · 右键单击打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Start writing… | 开始写作… | plugin docs (placeholder) | `src/bb-0.51-08.json` |
 | Started | 已开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -740,11 +743,13 @@
 | Usability | 易用性 |  | `src/bb-0.51-05.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
 | Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 | Usage could not be collected. Showing last update. | 无法收集用量，显示上次更新的数据。 |  | `core.json` |
 | Usage could not be refreshed. | 无法刷新用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 无法刷新用量，显示上次更新的数据。 |  | `core.json` |
 | Usage has not been observed for this account. | 尚未观察到此账号的用量。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 尚未观察到此账号的用量，显示上次更新的数据。 |  | `core.json` |
 | Usage limit | 用量限额 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Usage limits | 用量限额 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage limits machine | 用量限额所用机器 |  | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Worktree | 工作树 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-07.json` |
 | Worktree actions | 工作树操作 |  | `src/bb-0.51-05.json` |
 | Worktree group | 工作树分组 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Worktree removal started. | 已开始删除工作树。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Worktree removed | 已删除工作树 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
-| Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
-| Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

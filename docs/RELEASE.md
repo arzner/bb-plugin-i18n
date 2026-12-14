@@ -213,8 +213,11 @@ this account.` (an exact entry each for "Anthropic" and "OpenAI", the
 two values the plugin writes; a new provider there needs its own
 entry), "Couldn’t check usage for this account." and "Usage has not
 been observed for this account.". bb shows them as the account's state
-(`usage.message`), never with "Showing last update.", which the panel
-adds to `refreshError` only; if that changes, add the whole notes too.
+(`usage.message`) or, after a failed refresh of an account whose last
+good answer `provider-usage`'s server keeps (`fetchResource` stores an
+error answer's message as the refresh error), as `refreshError` with
+"Showing last update." after it (`_m`, `W`): each message has an exact
+entry alone and one with that ending.
 bb 0.43's panel without a machine wrote "Loading provider usage…" and
 "No machines are enrolled." (#234), exact entries though no snapshot has
 them. In the `account-pool` chunk, the details dialog's "Last used"

@@ -519,6 +519,8 @@ reads the same in an account's note stays English).
 | &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic 正在对此账号的用量检查进行速率限制。 |
 | Couldn’t check usage for this account. | 无法检查此账号的用量。 |
 | Usage has not been observed for this account. | 尚未观察到此账号的用量。 |
+| Couldn’t check usage for this account. Showing last update. (each of the Account Pooler's messages after a failed refresh, an exact entry per message) | 无法检查此账号的用量，显示上次更新的数据。 |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |
 | Loading provider usage… (bb 0.43's panel without a machine, #234) | 正在加载提供商用量… |
 | No machines are enrolled. (bb 0.43) | 没有已注册的机器。 |
 
