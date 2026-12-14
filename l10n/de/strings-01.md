@@ -326,6 +326,7 @@
 | Another supported API endpoint. | Ein anderer unterstützter API-Endpunkt. |  | `src/bb-0.50-05.json` |
 | Answered | Beantwortet | plugin provider-codex, thread-detail (text, title) | `src/bb-0.50-18.json` |
 | Anthropic API key | Anthropic-API-Schlüssel | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
+| Anthropic is rate-limiting usage checks for this account. | Anthropic drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
 | Anthropic upstream base URL | Upstream-Basis-URL für Anthropic |  | `src/bb-0.50-27.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51.json` |
 | Antigravity (agy): Loading models... | Antigravity (agy): Modelle werden geladen… |  | `src/bb-0.50-05.json` |
@@ -1009,6 +1010,5 @@
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | sammelt Protokolle, aktuelle Deployments und fehlschlagende Checks, bevor es die kleinste Korrektur vorschlägt | plugin skills (description) | `src/bb-0.50-25.json` |
 | Color | Farbe | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-34.json` |
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
-| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

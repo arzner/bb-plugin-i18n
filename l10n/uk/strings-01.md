@@ -228,6 +228,7 @@
 | Another plugin uses this ID | Інший плагін використовує цей ID | ToolsView (title) | `src/bb-0.51-01.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | Цей вхід замінено іншим входом або виходом. Перевір обліковий запис вище. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | Відповідь надано | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic is rate-limiting usage checks for this account. | Anthropic обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | Antigravity | *kept in English on purpose* | thread-detail (antigravity) | `src/bb-0.51-01.json` |
 | Any time | Будь-коли | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Anyone on this network can use bb; only add it on a network you trust. | Будь-хто в цій мережі може користуватися bb; додавай її лише в мережі, якій довіряєш. |  | `src/bb-0.51-01.json` |
@@ -933,6 +934,7 @@
 | Couldn't start the bb update. | Не вдалося запустити оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't start the move. | Не вдалося почати перенесення. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | Не вдалося транскрибувати запис | thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Couldn’t check usage for this account. | Не вдалося перевірити використання цього облікового запису. |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | Не вдалося перевірити, чи можуть машини дістатися до цього сервера. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | Не вдалося прибрати залишкові робочі дерева | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
 | Couldn’t delete archived thread files | Не вдалося видалити файли архівованих тредів | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
@@ -1009,7 +1011,5 @@
 | Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | ID згорнутих власних розділів. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Custom theme name collides with a built-in palette id | Назва власної теми збігається з ID вбудованої палітри | index (text) | `src/bb-0.51-02.json` |
-| Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Назви власних тем можуть містити літери, цифри, «.», «\_» і «-» та не можуть починатися з «.» | index (text) | `src/bb-0.51-02.json` |
-| Customizable navigation, new and improved ACP support, and diff review | Настроювана навігація, нова й покращена підтримка ACP і рев’ю дифів | SettingsView (headline) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

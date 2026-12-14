@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5983 |
+| translated | 5990 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
-| [2](strings-02.md) | Command | Failed to update merge base |
-| [3](strings-03.md) | Failed to update merge base branch | Move archived threads to cold storage |
-| [4](strings-04.md) | Move bottom | Quick open file |
-| [5](strings-05.md) | Quick palette | Specific hosts |
-| [6](strings-06.md) | Speed | Work in a project checkout on this machi… |
-| [7](strings-07.md) | Work in checkout | 🧠 Extended |
+| [1](strings-01.md) | % left | comma, separated |
+| [2](strings-02.md) | Comma-separated "owner/repo" list to tra… | Failed to update keyboard shortcuts. |
+| [3](strings-03.md) | Failed to update local source. | Move |
+| [4](strings-04.md) | Move a session between agents and machin… | Queued message failed to send |
+| [5](strings-05.md) | Queued message not found | Spawning agent |
+| [6](strings-06.md) | Spawns a new worktree | Who can use it |
+| [7](strings-07.md) | Window and layout | 🧠 Extended |
 
 ## Templates
 

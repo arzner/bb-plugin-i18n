@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove all | Remover tudo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove anyway | Remover mesmo assim | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | Remover anexo? | plugin tasks (title) | `src/bb-0.51-10.json` |
+| Remove attachments over the 25 MB limit before creating the task. | Remova os anexos acima do limite de 25 MB antes de criar a tarefa. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove checkout | Remover cópia local | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | Remover prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Remover todos os cabeçalhos guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Remover pasta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Thread list couldn't load. | Não foi possível carregar a lista de conversas. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | Gestão de conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nome da conversa | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
-| Thread needs user input | A conversa precisa de uma resposta do usuário | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
-| Thread nesting is limited to 4 levels. | O aninhamento de conversas é limitado a 4 níveis. | index (body) | `src/bb-0.51-07.json` |
-| Thread not running | A conversa não está rodando | index (title) | `src/bb-0.51-07.json` |
-| Thread outline | Índice da conversa | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6050 |
+| translated | 6057 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | commented |
-| [2](strings-02.md) | Comments and blank lines are ignored. | February |
-| [3](strings-03.md) | Fetched | Navigation |
-| [4](strings-04.md) | Navigation couldn't load. | Read aloud |
-| [5](strings-05.md) | Read applyPromo.ts | Starting |
-| [6](strings-06.md) | Starting background command | Wrap lines |
-| [7](strings-07.md) | Wrap long lines | 🧠 Extended |
+| [1](strings-01.md) | % left | Comment |
+| [2](strings-02.md) | Comment body cannot be empty | Favorite Models |
+| [3](strings-03.md) | Favorite Models settings | Name cannot be empty. |
+| [4](strings-04.md) | Native Windows support, service tiers, a… | Reachable on your tailnet |
+| [5](strings-05.md) | Reaches a different bb server | Start voice input · Right-click for voic… |
+| [6](strings-06.md) | Start writing… | Worktree Setup settings |
+| [7](strings-07.md) | Worktrees | 🧠 Extended |
 
 ## Templates
 

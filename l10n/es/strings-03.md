@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models... | Cargando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading more… | Cargando más… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | Cargando nueva pestaña | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | Cargando mensajes anteriores... | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | Cargando mensajes anteriores… | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -17,6 +19,7 @@
 | Loading preview… | Cargando vista previa… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | Cargando proyectos… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | Se agotó el tiempo al cargar los prompts. Inténtalo de nuevo. | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading provider usage… | Cargando uso de proveedores… |  | `core.json` |
 | Loading providers… | Cargando proveedores… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | Cargando mensajes en cola | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | Cargando niveles de razonamiento | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -362,6 +365,7 @@
 | No machine | Sin máquina | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine is online. Start one to choose a project folder. | No hay ninguna máquina conectada. Inicia una para elegir la carpeta del proyecto. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | Sin máquinas | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | No hay máquinas registradas. |  | `core.json` |
 | No machines are paired yet. | Aún no hay máquinas vinculadas. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | No hay máquinas disponibles. | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | Aún no hay máquinas conectadas | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -615,6 +619,7 @@
 | Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
 | Opening… | Abriendo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Abre una vista de búsqueda | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Abre los archivos que muestra el plugin en un visor propio del plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1006,10 +1011,5 @@
 | Remove | Quitar | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | Quitar una conexión y sus encabezados guardados | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | Quitar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove anyway | Quitar de todos modos | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
-| Remove attachment? | ¿Quitar adjunto? | plugin tasks (title) | `src/bb-0.51-10.json` |
-| Remove attachments over the 25 MB limit before creating the task. | Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove checkout | Quitar copia de trabajo | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove due date | Quitar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

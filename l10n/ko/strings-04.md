@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove all | 모두 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove anyway | 그래도 제거 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | 첨부 파일을 제거하시겠습니까? | plugin tasks (title) | `src/bb-0.51-10.json` |
+| Remove attachments over the 25 MB limit before creating the task. | 작업을 만들기 전에 25 MB 한도를 넘는 첨부 파일을 제거하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove checkout | 작업 사본 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Thread list couldn't load. | 스레드 목록을 불러올 수 없습니다. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | 스레드 관리 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 스레드 이름 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
-| Thread needs user input | 사용자 입력이 필요한 스레드 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
-| Thread nesting is limited to 4 levels. | 스레드는 최대 4단계까지 중첩할 수 있습니다. | index (body) | `src/bb-0.51-07.json` |
-| Thread not running | 스레드가 실행 중이 아님 | index (title) | `src/bb-0.51-07.json` |
-| Thread outline | 스레드 개요 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

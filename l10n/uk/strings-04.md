@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove a connection and its stored headers | Видалити підключення та його збережені заголовки | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Remove all | Видалити все | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove anyway | Усе одно видалити | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | Прибрати вкладення? | plugin tasks (title) | `src/bb-0.51-10.json` |
+| Remove attachments over the 25 MB limit before creating the task. | Прибери вкладення понад ліміт 25 МБ, перш ніж створювати завдання. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove checkout | Видалити робочу копію | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove due date | Прибрати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1001,10 +1006,5 @@
 | Thread list | Список тредів | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Не вдалося завантажити список тредів. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | Керування тредами | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread name | Назва треду | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
-| Thread needs user input | Тред чекає на введення | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
-| Thread nesting is limited to 4 levels. | Вкладеність тредів обмежено 4 рівнями. | index (body) | `src/bb-0.51-07.json` |
-| Thread not running | Тред не виконується | index (title) | `src/bb-0.51-07.json` |
-| Thread outline | Зміст треду | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

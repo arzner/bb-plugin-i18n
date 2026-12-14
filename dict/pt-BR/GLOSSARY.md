@@ -638,6 +638,17 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | Não foi possível atualizar o uso. Mostrando a última atualização. |
 | &lt;machine&gt; is offline. Showing last update. | Server está offline. Mostrando a última atualização. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server está offline. O uso será atualizado quando a máquina se reconectar. |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | A Anthropic está limitando a frequência das verificações de uso desta conta. |
+| Couldn’t check usage for this account. | Não foi possível verificar o uso desta conta. |
+| Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | Carregando uso de provedores… |
+| No machines are enrolled. (bb 0.43) | Nenhuma máquina registrada. |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "há 3 h · Server".
 
 ## Question card with several questions (#180)
 

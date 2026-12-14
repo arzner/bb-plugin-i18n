@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin marketplaces | プラグインマーケットプレイス | index (label) | `src/bb-0.51-04.json` |
+| Plugin not found. | プラグインが見つかりません。 | ToolsView (message) | `src/bb-0.51-04.json` |
+| Plugin pages | プラグインのページ | CommandPaletteBody (group) | `src/bb-0.51-04.json` |
+| Plugin publishing skill | プラグイン公開のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
+| Plugin removal failed | プラグインの削除に失敗しました | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin removed from bb | プラグインを bb から削除しました | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin returned an unexpected createSideChat response. | プラグインが予期しない createSideChat の応答を返しました。 | plugin side-chat (text) | `src/bb-0.51-08.json` |
 | Plugin RPC request failed | プラグインの RPC リクエストに失敗しました | plugin-frontend, plugin git (message) | `src/bb-0.51-04.json` |
@@ -1001,10 +1006,5 @@
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
-| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
-| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | bb を使い始める | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-05.json` |
-| Start voice input | 音声入力を開始 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-05.json` |
-| Start voice input · Right-click for voice preferences | 音声入力を開始 · 右クリックで音声設定 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

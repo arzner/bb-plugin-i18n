@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start writing… | 开始写作… | plugin docs (placeholder) | `src/bb-0.51-08.json` |
+| Started | 已开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
+| Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
+| Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
 | Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
@@ -734,10 +739,12 @@
 | Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
 | Usability | 易用性 |  | `src/bb-0.51-05.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
 | Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 | Usage could not be collected. Showing last update. | 无法收集用量，显示上次更新的数据。 |  | `core.json` |
 | Usage could not be refreshed. | 无法刷新用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 无法刷新用量，显示上次更新的数据。 |  | `core.json` |
+| Usage has not been observed for this account. | 尚未观察到此账号的用量。 |  | `core.json` |
 | Usage limit | 用量限额 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Usage limits | 用量限额 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage limits machine | 用量限额所用机器 |  | `src/bb-0.51-05.json` |
@@ -999,12 +1006,5 @@
 | Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
 | Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
-| Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees removed | 已删除工作树 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
-| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 预先设置好的工作树，让默认分支上的新对话立即开始。除非你为某台机器单独设置，否则每台机器都沿用项目的数量。 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
-| Wrap diff lines | 差异自动换行 |  | `src/bb-0.51-05.json` |
-| Wrap lines | 自动换行 | plugin git, thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

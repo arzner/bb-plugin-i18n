@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
+| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | bb を使い始める | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-05.json` |
+| Start voice input | 音声入力を開始 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-05.json` |
+| Start voice input · Right-click for voice preferences | 音声入力を開始 · 右クリックで音声設定 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Start writing… | 書き始める… | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -629,10 +634,12 @@
 | Uploading attachments... | 添付ファイルをアップロードしています… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-06.json` |
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-09.json` |
 | Usage | 使用量 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage could not be collected for this account. Try refreshing usage. | このアカウントの使用量を収集できませんでした。使用量を更新してみてください。 |  | `core.json` |
 | Usage could not be collected. | 使用量を収集できませんでした。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 | Usage could not be collected. Showing last update. | 使用量を収集できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
 | Usage could not be refreshed. | 使用量を更新できませんでした。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 使用量を更新できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage has not been observed for this account. | このアカウントの使用量はまだ確認されていません。 |  | `core.json` |
 | Usage limit | 使用量の上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Usage limits | 使用量の上限 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | Usage machine | 使用量を取得するマシン | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |

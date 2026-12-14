@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread nesting is limited to 4 levels. | Los hilos se pueden anidar como máximo 4 niveles. | index (body) | `src/bb-0.51-07.json` |
+| Thread not running | El hilo no está en curso | index (title) | `src/bb-0.51-07.json` |
+| Thread outline | Índice del hilo | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
+| Thread restored | Hilo restaurado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | Iniciando el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Deteniendo el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -210,10 +215,12 @@
 | Uploading attachments... | Subiendo adjuntos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | No se pudo recoger el uso de esta cuenta. Prueba a actualizar el uso. |  | `core.json` |
 | Usage could not be collected. | No se pudo recoger el uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | No se pudo recoger el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage could not be refreshed. | No se pudo actualizar el uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | No se pudo actualizar el uso. Se muestra la última actualización. |  | `core.json` |
+| Usage has not been observed for this account. | Aún no se ha observado el uso de esta cuenta. |  | `core.json` |
 | Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina del uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |

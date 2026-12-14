@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
 | Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -748,6 +750,7 @@
 | Loading projects… | Projekte werden geladen… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.50-16.json` |
 | Loading prompts timed out. Try again. | Zeitüberschreitung beim Laden der Prompts. Versuche es erneut. | plugin prompt-library (text) | `src/bb-0.50-31.json` |
 | Loading prototype | prototype wird geladen |  | `src/bb-0.50-09.json` |
+| Loading provider usage… | Anbieter-Nutzung wird geladen… |  | `core.json` |
 | Loading providers and usage… | Anbieter und Nutzung werden geladen… |  | `src/bb-0.50-09.json` |
 | Loading providers… | Anbieter werden geladen… | SettingsView (text) | `src/bb-0.50-20.json` |
 | Loading queued message details… | Details der Nachricht in der Warteschlange werden geladen… |  | `src/bb-0.50-09.json` |
@@ -1004,8 +1007,5 @@
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
-| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
-| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -205,7 +205,25 @@ hints there hold the provider's name ("Sign in to <provider>, then
 reload usage.", "Your <provider> session expired. …"): none has an entry
 yet, and one would be an exact entry per provider. The server's two messages are not in the snapshot
 (`provider-usage/dist/server.js`, #198); follow a change of their words
-in the dictionaries.
+in the dictionaries. Neither are the Account Pooler's messages about an
+account's usage (`account-pool/dist/server.js`, `registerUsageSource`,
+#229): the `??` chain of "Usage could not be collected for this account.
+Try refreshing usage.", `${provider} is rate-limiting usage checks for
+this account.` (an exact entry each for "Anthropic" and "OpenAI", the
+two values the plugin writes; a new provider there needs its own
+entry), "Couldn’t check usage for this account." and "Usage has not
+been observed for this account.". bb shows them as the account's state
+(`usage.message`), never with "Showing last update.", which the panel
+adds to `refreshError` only; if that changes, add the whole notes too.
+bb 0.43's panel without a machine wrote "Loading provider usage…" and
+"No machines are enrolled." (#234), exact entries though no snapshot has
+them. In the `account-pool` chunk, the details dialog's "Last used"
+(#231) is read by its markup: the `dd` right after the `dt` "Last used"
+in the facts' `dl`, one text, the relative time of `zn` ("just now",
+"<n> min ago", "<n>h ago", "<n>d ago", `ACCOUNT_LAST_USED_TIME` in
+`src/translator.ts`) and `` ` · ${lastUsedHostName}` `` after it;
+compare it with `src/pooler-messages-last-used.test.ts` and follow a new
+time form, separator or term there.
 
 For every language:
 

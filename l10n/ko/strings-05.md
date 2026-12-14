@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread needs user input | 사용자 입력이 필요한 스레드 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
+| Thread nesting is limited to 4 levels. | 스레드는 최대 4단계까지 중첩할 수 있습니다. | index (body) | `src/bb-0.51-07.json` |
+| Thread not running | 스레드가 실행 중이 아님 | index (title) | `src/bb-0.51-07.json` |
+| Thread outline | 스레드 개요 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | 스레드 시작하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
@@ -211,10 +216,12 @@
 | Uploading attachments... | 첨부 파일 업로드하는 중… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 사용량 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |  | `core.json` |
 | Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |  | `core.json` |
 | Usage limits | 사용 한도 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | 사용량 머신 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | 사용량 머신: | plugin provider-usage (text) | `src/bb-0.51-10.json` |

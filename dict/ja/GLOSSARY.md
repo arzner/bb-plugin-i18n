@@ -582,6 +582,17 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | 使用量を更新できませんでした。前回の更新内容を表示しています。 |
 | &lt;machine&gt; is offline. Showing last update. | Server はオフラインです。前回の更新内容を表示しています。 |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server はオフラインです。再接続すると使用量が更新されます。 |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | このアカウントの使用量を収集できませんでした。使用量を更新してみてください。 |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic がこのアカウントの使用量チェックをレート制限しています。 |
+| Couldn’t check usage for this account. | このアカウントの使用量を確認できませんでした。 |
+| Usage has not been observed for this account. | このアカウントの使用量はまだ確認されていません。 |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | プロバイダーの使用量を読み込み中… |
+| No machines are enrolled. (bb 0.43) | 登録されているマシンはありません。 |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "3時間前 · Server".
 
 ## Question card with several questions (#180)
 

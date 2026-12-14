@@ -302,5 +302,33 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "zh-TW": "Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額，顯示上次更新的資料。"
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "zh-TW": "無法收集此帳號的用量。請嘗試重新整理用量。"
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "zh-TW": "Anthropic 正在對此帳號的用量檢查進行速率限制。"
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "zh-TW": "OpenAI 正在對此帳號的用量檢查進行速率限制。"
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "zh-TW": "無法檢查此帳號的用量。"
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "zh-TW": "尚未觀察到此帳號的用量。"
+  },
+  {
+    "en": "Loading provider usage…",
+    "zh-TW": "正在載入提供者用量…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "zh-TW": "沒有已註冊的機器。"
   }
 ]

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4339 |
+| translated | 4346 |
 | kept in English on purpose | 51 |
 | same as English | 44 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
-| [2](strings-02.md) | Customize actions | Loading more… |
-| [3](strings-03.md) | Loading new tab | Remove checkout |
-| [4](strings-04.md) | Remove due date | Thread requests are unavailable outside… |
-| [5](strings-05.md) | Thread restored | → rendering first cut |
+| [1](strings-01.md) | % left | Custom theme name collides with a built-… |
+| [2](strings-02.md) | Custom theme names may use letters, digi… | Loading models from the selected machine… |
+| [3](strings-03.md) | Loading models... | Remove a connection and its stored heade… |
+| [4](strings-04.md) | Remove all | Thread name |
+| [5](strings-05.md) | Thread needs user input | → rendering first cut |
 
 ## Templates
 

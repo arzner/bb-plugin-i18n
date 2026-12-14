@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread name | Назва треду | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
+| Thread needs user input | Тред чекає на введення | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
+| Thread nesting is limited to 4 levels. | Вкладеність тредів обмежено 4 рівнями. | index (body) | `src/bb-0.51-07.json` |
+| Thread not running | Тред не виконується | index (title) | `src/bb-0.51-07.json` |
+| Thread outline | Зміст треду | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
@@ -212,10 +217,12 @@
 | Uploading attachments... | Вивантаження вкладень... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | Терміново | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Використання | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. |  | `core.json` |
 | Usage could not be collected. | Не вдалося зібрати дані про використання. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Не вдалося зібрати дані про використання. Показано останнє оновлення. |  | `core.json` |
 | Usage could not be refreshed. | Не вдалося оновити дані про використання. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Не вдалося оновити дані про використання. Показано останнє оновлення. |  | `core.json` |
+| Usage has not been observed for this account. | Дані про використання цього облікового запису ще не отримано. |  | `core.json` |
 | Usage limits | Ліміти використання | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Машина для використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Машина для використання: | plugin provider-usage (text) | `src/bb-0.51-10.json` |

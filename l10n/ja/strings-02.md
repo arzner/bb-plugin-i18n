@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
@@ -59,6 +60,7 @@
 | Couldn't start the bb update. | bb のアップデートを開始できませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't start the move. | 移行を開始できませんでした。 | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't transcribe your recording | 録音を文字起こしできませんでした | thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Couldn’t check usage for this account. | このアカウントの使用量を確認できませんでした。 |  | `core.json` |
 | Couldn’t check whether machines can reach this server. | マシンがこのサーバーにアクセスできるかどうかを確認できませんでした。 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Couldn’t clean up leftover worktrees | 残ったワークツリーをクリーンアップできませんでした | plugin storage-retention (worktrees) | `src/bb-0.51-07.json` |
 | Couldn’t delete archived thread files | アーカイブ済みスレッドのファイルを削除できませんでした | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-07.json` |
@@ -1006,7 +1008,5 @@
 | Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Instructions | 指示 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
-| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

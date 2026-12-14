@@ -467,6 +467,17 @@ reads the same in an account's note stays English).
 | Usage could not be refreshed. Showing last update. (an exact entry per message) | Не удалось обновить данные о расходе. Показано последнее обновление. |
 | &lt;machine&gt; is offline. Showing last update. | Server не в сети. Показано последнее обновление. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server не в сети. Расход обновится, когда машина снова подключится. |
+| Usage could not be collected for this account. Try refreshing usage. (the Account Pooler's messages, #229) | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. |
+| &lt;provider&gt; is rate-limiting usage checks for this account. (an exact entry per provider: Anthropic, OpenAI) | Anthropic ограничивает частоту проверок расхода этого аккаунта. |
+| Couldn’t check usage for this account. | Не удалось проверить расход этого аккаунта. |
+| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |
+| Loading provider usage… (bb 0.43's panel without a machine, #234) | Загрузка расхода провайдеров… |
+| No machines are enrolled. (bb 0.43) | Ни одна машина не подключена. |
+
+The Account Pooler's details dialog writes "Last used" as the relative time and,
+when it knows it, " · " and the machine the account was last used on (#231). The
+time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
+machine's name stay as bb wrote them: "3 ч назад · Server".
 
 ## Question card with several questions (#180)
 

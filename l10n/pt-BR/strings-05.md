@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread needs user input | A conversa precisa de uma resposta do usuário | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
+| Thread nesting is limited to 4 levels. | O aninhamento de conversas é limitado a 4 níveis. | index (body) | `src/bb-0.51-07.json` |
+| Thread not running | A conversa não está rodando | index (title) | `src/bb-0.51-07.json` |
+| Thread outline | Índice da conversa | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Conversa restaurada | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | Conversa iniciando | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
@@ -211,10 +216,12 @@
 | Uploading attachments... | Enviando anexos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |  | `core.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
+| Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |  | `core.json` |
 | Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |

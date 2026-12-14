@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models... | 正在載入模型… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading more… | 正在載入更多… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
 | Loading new tab | 正在載入新分頁 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Loading older messages... | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading older messages… | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -17,6 +19,7 @@
 | Loading preview… | 正在載入預覽… | FilePreview (text) | `src/bb-0.51-04.json` |
 | Loading projects… | 正在載入專案… | plugin environment-git-worktree, root-compose (text) | `src/bb-0.51-04.json` |
 | Loading prompts timed out. Try again. | 載入提示詞逾時，請重試。 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Loading provider usage… | 正在載入提供者用量… |  | `core.json` |
 | Loading providers… | 正在載入提供者… | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading queued messages | 正在載入已排入佇列的訊息 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Loading reasoning levels | 正在載入推理強度 | ModelReasoningMenu (aria-label) | `src/bb-0.51-04.json` |
@@ -362,6 +365,7 @@
 | No machine | 無機器 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine is online. Start one to choose a project folder. | 沒有線上的機器。請啟動一台機器以選擇專案資料夾。 | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | No machines | 沒有機器 | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
+| No machines are enrolled. | 沒有已註冊的機器。 |  | `core.json` |
 | No machines are paired yet. | 還沒有配對的機器。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | No machines available. | 沒有可用的機器。 | SettingsView (message) | `src/bb-0.51-04.json` |
 | No machines connected yet | 尚未連線任何機器 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -615,6 +619,7 @@
 | Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
 | Opening… | 正在開啟… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 開啟搜尋檢視 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 在外掛提供的檢視器中開啟外掛顯示的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1006,10 +1011,5 @@
 | Remote server | 遠端伺服器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Remove all | 全部移除 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Remove anyway | 仍然移除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
-| Remove attachment? | 移除附件？ | plugin tasks (title) | `src/bb-0.51-10.json` |
-| Remove attachments over the 25 MB limit before creating the task. | 建立任務前，請移除超過 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove checkout | 移除工作副本 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

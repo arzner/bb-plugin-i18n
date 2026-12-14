@@ -302,5 +302,33 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "ko": "Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "ko": "이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "ko": "Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "ko": "OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다."
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "ko": "이 계정의 사용량을 확인할 수 없습니다."
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "ko": "이 계정의 사용량이 아직 확인되지 않았습니다."
+  },
+  {
+    "en": "Loading provider usage…",
+    "ko": "공급자 사용량 불러오는 중…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "ko": "등록된 머신이 없습니다."
   }
 ]

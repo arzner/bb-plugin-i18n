@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показывай HTML-визуализации прямо в сообщениях ассистента — из блока в ответе или из файла рабочего пространства или хранилища треда, — а также Markdown-документы из файла. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Show images in remote inline visualizations | Показывать изображения в удалённых встроенных визуализациях | SettingsView (label) | `src/bb-0.52-01.json` |
+| Show in files | Показать в файлах | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
+| Show in sidebar | Показать на боковой панели |  | `src/wave2-04.json` |
+| Show keyboard hints when holding CMD / Control | Показывать подсказки клавиш при удержании CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/batch1.json` |
 | Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
 | Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
 | Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
@@ -995,16 +1000,11 @@
 | Urgent | Срочно | plugin tasks (urgent) | `src/bb-0.50-plugins.json` |
 | Usability | Удобство |  | `src/wave5.json` |
 | Usage | Расход | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage could not be collected for this account. Try refreshing usage. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. |  | `core.json` |
 | Usage could not be collected. | Не удалось собрать данные о расходе. | plugin provider-usage (message) | `src/bb-0.50-plugins.json` |
 | Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
 | Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
-| Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
-| Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
-| Usage machine | Машина для расхода | plugin provider-usage (aria-label) | `src/bb-0.50-plugins.json` |
-| Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
-| Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
-| Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

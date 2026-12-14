@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
+| Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
+| Usage machine | Машина для расхода | plugin provider-usage (aria-label) | `src/bb-0.50-plugins.json` |
+| Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
+| Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
 | Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
 | Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Usage resources could not be listed. | Не удалось получить список ресурсов расхода. |  | `core.json` |

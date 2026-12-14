@@ -302,5 +302,33 @@
   {
     "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
     "pt-BR": "O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. Mostrando a última atualização."
+  },
+  {
+    "en": "Usage could not be collected for this account. Try refreshing usage.",
+    "pt-BR": "Não foi possível coletar o uso desta conta. Tente atualizar o uso."
+  },
+  {
+    "en": "Anthropic is rate-limiting usage checks for this account.",
+    "pt-BR": "A Anthropic está limitando a frequência das verificações de uso desta conta."
+  },
+  {
+    "en": "OpenAI is rate-limiting usage checks for this account.",
+    "pt-BR": "A OpenAI está limitando a frequência das verificações de uso desta conta."
+  },
+  {
+    "en": "Couldn’t check usage for this account.",
+    "pt-BR": "Não foi possível verificar o uso desta conta."
+  },
+  {
+    "en": "Usage has not been observed for this account.",
+    "pt-BR": "O uso desta conta ainda não foi observado."
+  },
+  {
+    "en": "Loading provider usage…",
+    "pt-BR": "Carregando uso de provedores…"
+  },
+  {
+    "en": "No machines are enrolled.",
+    "pt-BR": "Nenhuma máquina registrada."
   }
 ]

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
@@ -844,6 +846,7 @@
 | Loading projects… | Загрузка проектов… | plugin environment-git-worktree, root-compose (text) | `src/wave2-09.json` |
 | Loading prompts timed out. Try again. | Время загрузки промптов истекло. Попробуй снова. | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
 | Loading prototype | Загрузка prototype |  | `src/wave2-03.json` |
+| Loading provider usage… | Загрузка расхода провайдеров… |  | `core.json` |
 | Loading providers and usage… | Загрузка провайдеров и расхода… |  | `src/wave2-06.json` |
 | Loading providers… | Загрузка провайдеров… | SettingsView (text) | `src/batch3.json` |
 | Loading queued message details… | Загрузка деталей сообщения в очереди… |  | `src/wave5.json` |
@@ -1003,8 +1006,5 @@
 | Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
 | Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
 | Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
-| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

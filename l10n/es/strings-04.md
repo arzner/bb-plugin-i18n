@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove anyway | Quitar de todos modos | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
+| Remove attachment? | ¿Quitar adjunto? | plugin tasks (title) | `src/bb-0.51-10.json` |
+| Remove attachments over the 25 MB limit before creating the task. | Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove checkout | Quitar copia de trabajo | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove due date | Quitar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | Quitar todos los encabezados guardados | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Quitar carpeta | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Quitar de bb | ToolsView (text) | `src/bb-0.51-05.json` |
@@ -1001,10 +1006,5 @@
 | Thread Management | Gestión de hilos | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nombre del hilo | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | El hilo necesita tu respuesta | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
-| Thread nesting is limited to 4 levels. | Los hilos se pueden anidar como máximo 4 niveles. | index (body) | `src/bb-0.51-07.json` |
-| Thread not running | El hilo no está en curso | index (title) | `src/bb-0.51-07.json` |
-| Thread outline | Índice del hilo | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
-| Thread restored | Hilo restaurado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

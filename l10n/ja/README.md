@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4829 |
+| translated | 4836 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not start the download. |
-| [2](strings-02.md) | Could not stop this turn. Try again. | IntelliJ IDEA |
-| [3](strings-03.md) | Inter, sans-serif | Plugin removal failed |
-| [4](strings-04.md) | Plugin removed from bb | Start voice input · Right-click for voic… |
-| [5](strings-05.md) | Start writing… | → rendering first cut |
+| [1](strings-01.md) | % left | Could not send this response. Try again… |
+| [2](strings-02.md) | Could not start the download. | Installs when bb restarts |
+| [3](strings-03.md) | Instructions | Plugin is up to date |
+| [4](strings-04.md) | Plugin marketplaces | Start side chat |
+| [5](strings-05.md) | Start terminal | → rendering first cut |
 
 ## Templates
 

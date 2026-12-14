@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Window and layout | Fenster und Layout | app-command-metadata (label) | `src/bb-0.50-04.json` |
+| Windows (via WSL), Linux \& remote machines | Windows (über WSL), Linux \& entfernte Rechner |  | `src/bb-0.50-15.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows-Netzwerkpfade werden nicht unterstützt. Verbinde die Freigabe mit einem Laufwerksbuchstaben und verwende einen Pfad wie C:\\Users\\me\\repo. | index (text) | `src/bb-0.50-04.json` |
+| Wire up the tasks CLI | Die Tasks-CLI anbinden |  | `src/bb-0.50-15.json` |
+| Won't fix | Wird nicht behoben |  | `src/bb-0.50-15.json` |
+| Work in a project | In einem Projekt arbeiten | root-compose (text) | `src/bb-0.50-17.json` |
+| Work in a project checkout on this machine. | In einem Projekt-Checkout auf diesem Rechner arbeiten. | plugin environment-project-checkout (description) | `src/bb-0.50-35.json` |
 | Work in checkout | Im Checkout arbeiten |  | `src/bb-0.50-15.json` |
 | Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
