@@ -52,10 +52,13 @@
  * nothing else from outside (translator.ts).
  *
  * A row with a piece the user's own entries translate (the user dictionary)
- * is still told by its entry, but read piece by piece (`RowMatch.pieceWise`):
- * each translated piece reads as a label of its own, so the user's word wins
- * there, and the fixed slots keep their values as bb wrote them, never
- * translated as labels, not even by the user's entries (#171). Pure:
+ * is still told by its entry when it has a fixed slot, but read piece by
+ * piece (`RowMatch.pieceWise`): each translated piece reads as a label of
+ * its own, so the user's word wins there, and the fixed slots keep their
+ * values as bb wrote them, never translated as labels, not even by the
+ * user's entries (#171). Such a row gives way to any row the user's entries
+ * leave whole that shares a piece with it, a fixed one too; without a fixed
+ * slot it is no row at all, its pieces labels as without rows. Pure:
  * the DOM side (reading pieces, writing slots) is in translator.ts. No
  * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
  * loads it straight into Node.
@@ -121,10 +124,11 @@ export interface RowMatch {
   readonly spaces: readonly boolean[];
   /**
    * The user's own entries translate a piece of the row
-   * (`CompileRowsOptions.overridden`): the entry's translation is not
-   * shown, each translated piece reads as a label of its own, so the user's
-   * word for it wins, and the row is still told by the entry, so its fixed
-   * slots keep their values as bb wrote them (#171).
+   * (`CompileRowsOptions.overridden`) and the row has a fixed slot: the
+   * entry's translation is not shown, each translated piece reads as a
+   * label of its own, so the user's word for it wins, and the row is still
+   * told by the entry, so its fixed slots keep their values as bb wrote
+   * them (#171).
    */
   readonly pieceWise?: true;
 }
@@ -464,6 +468,15 @@ export interface CompileRowsOptions {
    */
   readonly overridden?: Readonly<Record<string, string>>;
   /**
+   * The entry a piece's text (a key) resolves to as a label of its own, as
+   * `resolveValue` gives it without a place: the user translates the piece
+   * when that entry is one of `overridden`. The translator passes the
+   * dictionary's lookup, so a user entry without the piece's trailing mark
+   * ("and discard your unsaved changes" for "…changes?") counts where the
+   * label resolves to it; without one, only the key itself counts.
+   */
+  readonly resolve?: (key: string) => string | undefined;
+  /**
    * What happens to an entry that does not compile: skipped by default (the
    * row stays English), so a bad entry never stops the translator; the tests
    * pass a function that throws.
@@ -478,11 +491,14 @@ export interface CompileRowsOptions {
 export function compileRows(
   locale: string,
   entries: readonly RowEntry[],
-  { overridden, onInvalid = () => {} }: CompileRowsOptions = {},
+  { overridden, resolve = (key) => key, onInvalid = () => {} }: CompileRowsOptions = {},
 ): RowRules | null {
-  /** Whether the user's own entries translate this English text. */
-  const userTranslates = (text: string) =>
-    overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, text);
+  /** Whether the user's own entries translate this English text as a label. */
+  const userTranslates = (text: string) => {
+    if (overridden === undefined) return false;
+    const entry = resolve(text);
+    return entry !== undefined && Object.prototype.hasOwnProperty.call(overridden, entry);
+  };
   const alternatives: CompiledAlternative[] = [];
   for (const entry of entries) {
     let compiled: CompiledAlternative[];
@@ -569,6 +585,9 @@ export function compileRows(
       slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
     }
     if (pieceWise) {
+      // Without a fixed slot nothing needs the row: its pieces are labels
+      // of their own, as without rows.
+      if (!alternative.slots.some((slot) => slot.kind === "FIXED")) return null;
       return {
         entry: alternative.entry,
         start,
@@ -616,14 +635,15 @@ export function compileRows(
     match(pieces, at) {
       const found = around(pieces, at);
       if (found === null || found.pieceWise !== true) return found;
-      // A row the user's entries leave untouched is translated as before:
-      // it wins over a row read piece by piece that shares a piece with
-      // it, whichever piece the search starts from.
-      for (let index = 0; index < found.texts.length; index += 1) {
-        const other = found.start + index;
-        if (other === at || found.texts[index] === null) continue;
+      // A row the user's entries leave whole is translated as before: it
+      // wins over a row read piece by piece that shares a piece with it, a
+      // fixed one too, whichever piece the search starts from.
+      const end = found.start + found.texts.length;
+      for (let other = 0; other < pieces.length; other += 1) {
+        if (other === at) continue;
         const whole = around(pieces, other);
-        if (whole !== null && whole.pieceWise !== true) return null;
+        if (whole === null || whole.pieceWise === true) continue;
+        if (whole.start < end && found.start < whole.start + whole.texts.length) return null;
       }
       return found;
     },

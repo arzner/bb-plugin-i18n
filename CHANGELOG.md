@@ -16,15 +16,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Atlas" English. bb's own entry for the same words still never reads a
   hint with a person's name ("Collapse Threads section" of a section named
   "Threads"), and the name itself is never translated by an entry, the
-  user's included. `bb i18n translate` lists no name hints for a text the
-  user dictionary has.
+  user's included. The hint is read like any label: whitespace folded, a
+  trailing mark left out of the key where the key has none. `bb i18n
+  translate` lists no name hints for a text the user dictionary has.
 - A user entry for a piece of a sentence split into pieces keeps the
   sentence's values as written (#171): the sentence is read piece by piece
   with the user's word for that piece, as before, but its fixed slots (a
   file's name, a command) are no longer translated as labels. "Open
   <file> and discard your unsaved changes?" with a user entry for "Open"
-  keeps a file named "Settings" (or "Open") as written. Rows without such a
-  piece are translated as before.
+  keeps a file named "Settings" (or "Open") as written. A user entry
+  counts for a piece whose label reads it without the piece's trailing
+  mark too. Rows without such a piece are translated as before, and win
+  over such a row where they share a piece.
+- A sentence's value that bb shows after the sentence's words (a file's
+  name filled in later) joins its sentence instead of keeping a
+  translation as a label of its own: the sentence is translated whole, or
+  piece by piece with a user entry, and the value stays as written.
 
 ## 0.12.29 (bb 0.52.0)
 

@@ -485,6 +485,11 @@ interface RowState {
   readonly fixed: readonly Text[];
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
+  /**
+   * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
+   * its own label, which may depend on where it is.
+   */
+  readonly pieceWise: boolean;
 }
 
 /** A sentence of bb's around a name (`NAME_SENTENCES`) and where a piece is in it. */
@@ -684,6 +689,8 @@ export class Translator {
   private rowsIn = new WeakMap<Element, Set<RowState>>();
   /** Rows whose element got or lost a node since the last flush. */
   private staleRows = new Set<RowState>();
+  /** Nodes bb added and texts bb changed since the last flush (`joinRows`). */
+  private arrivals = new Set<Node>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -820,6 +827,7 @@ export class Translator {
         // A text between a row's pieces changed (the space before a
         // trailing slot, `trailingSiblingRow`): the row is read again.
         this.markRowsBeside(record.target);
+        if (this.rows !== null) this.arrivals.add(record.target);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -851,6 +859,7 @@ export class Translator {
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
+          if (this.rows !== null) this.arrivals.add(added);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -1012,6 +1021,8 @@ export class Translator {
     this.queue = new Set();
     const stale = this.staleRows;
     this.staleRows = new Set();
+    const arrivals = this.arrivals;
+    this.arrivals = new Set();
     try {
       // First the rows whose element changed, so that a new piece joins
       // its row instead of being translated alone.
@@ -1020,6 +1031,8 @@ export class Translator {
         if (!node.isConnected) continue;
         this.translateSubtree(node, true);
       }
+      // Then a value that came after its row's words (`joinRows`).
+      for (const node of arrivals) this.joinRows(node);
     } finally {
       this.childTextCache.clear();
       // Each write of ours took its own change off the observer; anything
@@ -1177,8 +1190,15 @@ export class Translator {
     if (row !== undefined) {
       // A piece of a row the plugin shows: the row decides. A fixed piece
       // (a command) may change and the row holds; any other change by bb
-      // dissolves the row, and its pieces are looked at again.
-      if (ours) return;
+      // dissolves the row, and its pieces are looked at again. A piece of a
+      // row read piece by piece shows its own label: where that depends on
+      // the place (a context entry, a plugin's name), it is read again.
+      if (ours) {
+        if (row.pieceWise && !row.fixed.includes(node) && this.dependsOnPlace(english)) {
+          this.writeTranslation(node, english, this.labelText(node, english).output ?? english);
+        }
+        return;
+      }
       if (this.holdsRow(node)) return;
       this.breakRow(node);
       if (this.writtenText.get(node) === node.data) return;
@@ -2138,6 +2158,57 @@ export class Translator {
   }
 
   /**
+   * A value that came after its row's words: a row is found from its
+   * translated pieces only, so a text bb adds or fills later in a row's
+   * fixed slot (a file's name between "Open " and " and discard your
+   * unsaved changes?") was read as a label of its own. When such a text
+   * (`node`, or the one text of an element bb added) shows a translation of
+   * ours, the pieces around it that start a row taking it as a fixed slot
+   * are read again: the row comes together, and the value gets its English
+   * back (#171). Only a text we translated is looked at, so bb's other
+   * changes (an agent's streamed words) cost nothing here.
+   */
+  private joinRows(node: Node): void {
+    const rows = this.rows;
+    if (rows === null || !node.isConnected) return;
+    const value = this.loneText(node);
+    if (value === null || this.rowOf.has(value) || this.writtenText.get(value) !== value.data) return;
+    const words = new Set<Text>();
+    let container = value.parentElement;
+    for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
+      const found = this.rowPieces(container, value);
+      if (found === null) break;
+      found.pieces.forEach((piece, index) => {
+        const word = found.nodes[index]!;
+        if (index === found.at || piece.text === null || this.rowOf.has(word) || !rows.triggers(piece.text)) return;
+        const match = rows.match(found.pieces, index);
+        if (match !== null && match.start <= found.at && match.texts[found.at - match.start] === null) words.add(word);
+      });
+      container = container === this.root ? null : container.parentElement;
+    }
+    for (const word of words) {
+      if (this.rowOf.has(value)) break;
+      // Read again also where it shows a translation of ours.
+      this.placedTexts.add(word);
+      this.translateTextNode(word);
+    }
+  }
+
+  /** `node` itself when it is a text, else the one text that is not whitespace in it, or `null`. */
+  private loneText(node: Node): Text | null {
+    if (node.nodeType === Node.TEXT_NODE) return node as Text;
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    const walker = bbTextWalker(node);
+    let lone: Text | null = null;
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      if ((current as Text).data.trim().length === 0) continue;
+      if (lone !== null) return null;
+      lone = current as Text;
+    }
+    return lone;
+  }
+
+  /**
    * Whether only a fixed slot may take this piece: it is in a protected
    * subtree, a name a person gave, translation is off there, or it is a
    * plugin name where bb shows the plugin.
@@ -2604,7 +2675,12 @@ export class Translator {
       }
     }
 
-    const state: RowState = { written: writes.map(([member]) => member), fixed, container: found.container };
+    const state: RowState = {
+      written: writes.map(([member]) => member),
+      fixed,
+      container: found.container,
+      pieceWise: match.pieceWise === true,
+    };
     let inContainer = this.rowsIn.get(found.container);
     if (inContainer === undefined) {
       inContainer = new Set();
@@ -3071,6 +3147,7 @@ export class Translator {
     this.rowOf = new WeakMap();
     this.rowsIn = new WeakMap();
     this.staleRows = new Set();
+    this.arrivals = new Set();
     // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();

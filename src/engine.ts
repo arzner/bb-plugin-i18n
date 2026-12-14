@@ -237,7 +237,8 @@ const compiledRows = new Map<DictionaryLocale, RowRules | null>();
 /**
  * A language's row entries (dict/<lang>/rows.json), compiled. Without the
  * user's entries they are compiled once and kept; a row with a piece the
- * user's entries for `locale` translate is read piece by piece, so the
+ * user's entries for `locale` translate (the piece's label resolves to one
+ * of them, also without its trailing mark) is read piece by piece, so the
  * user's word wins there while its fixed slots stay as bb wrote them
  * (rows.ts `RowMatch.pieceWise`). `null` when the language has none, so
  * the translator takes no extra step.
@@ -247,7 +248,11 @@ export function rowsFor(
   overrides?: Readonly<Record<string, string>>,
 ): RowRules | null {
   if (overrides !== undefined && Object.keys(overrides).length > 0) {
-    return compileRows(locale, ROWS[locale], { overridden: overrides });
+    const dictionary = dictionaryFor(locale, overrides);
+    return compileRows(locale, ROWS[locale], {
+      overridden: overrides,
+      resolve: (key) => resolveValue(dictionary, key).entry,
+    });
   }
   if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale]));
   return compiledRows.get(locale) ?? null;

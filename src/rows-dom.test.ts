@@ -6,6 +6,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { compileContext } from "./context.js";
 import { compilePluginNames } from "./plugin-names.js";
 import { compileRows, type RowEntry } from "./rows.js";
 import { Translator } from "./translator.js";
@@ -683,5 +684,104 @@ describe("a row with a piece the user translates (#171)", () => {
     tr.stop();
     translator = null;
     expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
+  });
+
+  it("is no row without a fixed slot: its pieces are labels of their own, as without rows", () => {
+    const p = document.createElement("p");
+    p.append("Its", " ", "1 child thread", " ", "will be deleted too.");
+    root.append(p);
+    startMine({ Its: "Её (моё)" });
+    expect(texts(p)).toEqual(["Её (моё)", " ", "1 child thread", " ", "will be deleted too."]);
+  });
+
+  it("reads a piece again where its translation depends on the place", async () => {
+    const dialog = document.createElement("div");
+    const p = copySentence("Settings", "Desktop");
+    dialog.append(p);
+    root.append(dialog);
+    const context = compileContext([{ en: "to", text: "в папку", condition: "ancestorAriaLabel", value: "Folders" }]);
+    const again = start({
+      dictionary: { ...COPY_DICT, ...MINE },
+      rows: compileRows("ru", [COPY], { overridden: MINE }),
+      userEntries: MINE,
+      context,
+    });
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+    dialog.setAttribute("aria-label", "Folders");
+    await settle(again);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " в папку ", "Desktop"]);
+    dialog.removeAttribute("aria-label");
+    await settle(again);
+    expect(texts(p)).toEqual(["Скопировать (моё) ", "Settings", " to ", "Desktop"]);
+  });
+});
+
+/**
+ * A row's value that comes after its words: bb fills the name in later, or
+ * adds it between words it rendered before. A row is found from its words
+ * only, so the value was translated as a label of its own; it joins its row
+ * now and keeps its English, with the user's word for a piece and without
+ * (#171 review).
+ */
+describe("a value that comes after its row's words (#171)", () => {
+  const OPEN: RowEntry = {
+    en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
+    text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
+  };
+  const OPEN_DICT = { ...DICT, Open: "Открыть", Settings: "Настройки" };
+  const MINE = { Open: "Раскрыть" };
+  const REST = " and discard your unsaved changes?";
+
+  function startWith(user?: Readonly<Record<string, string>>) {
+    return start({
+      dictionary: { ...OPEN_DICT, ...user },
+      rows: compileRows("ru", [OPEN, ...ENTRIES], { overridden: user, onInvalid: (error) => { throw error; } }),
+      userEntries: user ?? null,
+    });
+  }
+
+  const cases: [string, Readonly<Record<string, string>> | undefined, string[]][] = [
+    ["with the user's word for a piece", MINE, ["Раскрыть ", "Settings", REST]],
+    ["as a whole without it", undefined, ["Открыть ", "Settings", " и отбросить несохранённые изменения?"]],
+  ];
+
+  describe.each(cases)("%s", (_, user, shown) => {
+    it("takes a name bb fills into an empty text in", async () => {
+      const p = document.createElement("p");
+      p.append("Open ", "", REST);
+      root.append(p);
+      const tr = startWith(user);
+      p.childNodes[1]!.textContent = "Settings";
+      await settle(tr);
+      expect(texts(p)).toEqual(shown);
+    });
+
+    it("takes a name bb adds between the words in, as a text or in an element", async () => {
+      for (const asElement of [false, true]) {
+        root.replaceChildren();
+        const p = document.createElement("p");
+        p.append("Open ", REST);
+        root.append(p);
+        const tr = startWith(user);
+        const name = asElement ? document.createElement("span") : document.createTextNode("Settings");
+        name.textContent = "Settings";
+        p.insertBefore(name, p.childNodes[1]!);
+        await settle(tr);
+        expect(texts(p)).toEqual(shown);
+        tr.stop();
+        translator = null;
+        expect(texts(p)).toEqual(["Open ", "Settings", REST]);
+      }
+    });
+  });
+
+  it("leaves a label that no row takes as a fixed slot as it is", async () => {
+    const p = document.createElement("p");
+    p.append("Open ");
+    root.append(p);
+    const tr = startWith(MINE);
+    p.append("Settings");
+    await settle(tr);
+    expect(texts(p)).toEqual(["Раскрыть ", "Настройки"]);
   });
 });

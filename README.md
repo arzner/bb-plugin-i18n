@@ -1019,6 +1019,10 @@ entry of yours for the whole hint, the name as bb writes it ("Atlas thread
 limit", "Open Atlas", "Collapse Threads section" of a section named
 "Threads"), wins over the templates and name hints that put the name back,
 where a shipped entry for bb's own label of the same words never reads it.
+The hint is read like any label: whitespace runs fold into one space and a
+trailing mark may be left out of the key, so "Open settings" also reads a
+thread titled "settings?" ("Open settings?") and "Open QA Notes" one titled
+"QA" and "Notes" over two lines.
 The name itself is never translated by an entry, yours included. In a
 [sentence split into pieces](#sentences-split-into-pieces) your entry for a
 piece wins over the sentence's translation; the sentence is then read piece
@@ -1343,17 +1347,25 @@ the plugin loads (an invalid entry is dropped, the row stays English):
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
-  row's translation (#171). The row is still told by its entry, but read
-  piece by piece: each translated piece is a label of its own (the user's
-  word for theirs, the dictionary's for the others, English where none
-  has one), and bb's whitespace between the pieces stays. Its fixed slots
-  keep their values as bb wrote them, as in a row translated whole: a file
-  named "Settings" in "Open <file> and discard your unsaved changes?"
-  stays "Settings" next to the user's word for "Open", and so does a file
-  named "Open", since a value is never a label, not even for the user's
-  entries. Only the spelling of an entry with such a piece is read piece
-  by piece, and a row without one is translated whole as before: it also
-  wins over a row read piece by piece that shares a piece with it.
+  row's translation (#171); a piece counts where its label reads the
+  user's entry, also one without the piece's trailing mark ("and discard
+  your unsaved changes" for "…changes?"). A row with a fixed slot is then
+  still told by its entry, but read piece by piece: each translated piece
+  is a label of its own (the user's word for theirs, the dictionary's or a
+  context entry's for the others, English where none has one), and bb's
+  whitespace between the pieces stays. Its fixed slots keep their values
+  as bb wrote them, as in a row translated whole: a file named "Settings"
+  in "Open <file> and discard your unsaved changes?" stays "Settings" next
+  to the user's word for "Open", and so does a file named "Open", since a
+  value is never a label, not even for the user's entries. A row without a
+  fixed slot is no row then: its pieces are labels of their own. Only the
+  spelling of an entry with such a piece is read piece by piece, and a row
+  without one is translated whole as before: it also wins over a row read
+  piece by piece that shares a piece with it, a fixed one too.
+- A value that comes after its row's words (bb fills a file's name in, or
+  adds it between words it showed before) joins the row when it showed a
+  translation as a label of its own: the row's words are read again, the
+  row comes together, and the value gets its English back.
 
 Times are not part of a row: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch

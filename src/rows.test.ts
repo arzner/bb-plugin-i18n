@@ -208,15 +208,10 @@ describe("compileRows and match", () => {
     expect(listed.match(files("files in src "), 0)).toBeNull();
   });
 
-  it("leaves a piece the user translates as a whole to the user: the row is read piece by piece (#118 review, #171)", () => {
+  it("leaves a piece the user translates as a whole to the user: a row without a fixed slot is no row then (#118 review, #171)", () => {
     const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
-    expect(mine.match(pieces("Listed", "files in src"), 0)).toEqual({
-      entry: LISTED_RU,
-      start: 0,
-      texts: ["Listed", "files in src"],
-      spaces: [true],
-      pieceWise: true,
-    });
+    expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();
+    expect(mine.match(pieces("Listed", "files in src"), 1)).toBeNull();
     expect(mine.match(pieces("Listed", "files in lib"), 0)).toEqual({
       entry: LISTED_RU,
       start: 0,
@@ -301,11 +296,23 @@ describe("compileRows and match", () => {
   });
 
   it("reads only the spelling with the user's piece piece by piece (#171)", () => {
-    const entry: RowEntry = { en: `${A}Copy ${B}one file|${A}Duplicate ${B}one file`, text: `${A}Копировать ${B}один файл` };
+    const entry: RowEntry = { en: `${A}Copy ${B}to ${FC}|${A}Duplicate ${B}to ${FC}`, text: `${A}Копировать ${B}в ${FC}` };
     const rules = compileRows("ru", [entry], { overridden: { Copy: "Скопировать" } })!;
-    expect(rules.match(pieces("Copy", "one file"), 0)?.pieceWise).toBe(true);
-    expect(rules.match(pieces("Duplicate", "one file"), 0)).toMatchObject({ texts: ["Копировать", "один файл"] });
-    expect(rules.match(pieces("Duplicate", "one file"), 0)?.pieceWise).toBeUndefined();
+    expect(rules.match(pieces("Copy", "to", "Desktop"), 0)?.pieceWise).toBe(true);
+    expect(rules.match(pieces("Duplicate", "to", "Desktop"), 0)).toMatchObject({ texts: ["Копировать", "в", null] });
+    expect(rules.match(pieces("Duplicate", "to", "Desktop"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("counts a user entry a piece resolves to as a label, its trailing mark aside (#171)", () => {
+    const entry: RowEntry = { en: `${A}Open ${FB} ${C}and discard your unsaved changes?`, text: `${A}Открыть ${FB} ${C}и отбросить изменения?` };
+    const user = { "and discard your unsaved changes": "и выбросить мои правки" };
+    const row = pieces("Open", "Settings", "and discard your unsaved changes?");
+    // Only the key itself counts without the dictionary's lookup.
+    expect(compileRows("ru", [entry], { overridden: user })!.match(row, 0)?.pieceWise).toBeUndefined();
+    const resolve = (key: string) => (key in user ? key : key.endsWith("?") && key.slice(0, -1) in user ? key.slice(0, -1) : key);
+    const rules = compileRows("ru", [entry], { overridden: user, resolve })!;
+    expect(rules.match(row, 0)).toMatchObject({ texts: ["Open", null, "and discard your unsaved changes?"], pieceWise: true });
+    expect(rules.match(row, 2)?.pieceWise).toBe(true);
   });
 
   it("prefers a row the user's entries leave whole to one read piece by piece, from any piece (#171)", () => {
@@ -321,6 +328,28 @@ describe("compileRows and match", () => {
     const alone = pieces("Waiting for approval", "to run", "ls");
     expect(rules.match(alone, 0)?.pieceWise).toBe(true);
     expect(rules.match(alone, 1)?.pieceWise).toBe(true);
+  });
+
+  it("gives way to a row the user's entries leave whole that takes its fixed piece (#171)", () => {
+    // A whole row whose translated piece is the user's row's fixed one.
+    const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+    const user = { overridden: { "Waiting for approval": "Жду" } };
+    const rules = compileRows("ru", [APPROVAL, branch], user)!;
+    const row = pieces("Waiting for approval", "to run", "New", "branch");
+    expect(rules.match(row, 0)).toBeNull();
+    expect(rules.match(row, 1)).toBeNull();
+    expect(rules.match(row, 2)).toMatchObject({ start: 2, texts: ["Новая", "ветка"] });
+    // A whole row that takes the same piece as its own fixed one, found from after the user's row.
+    const FA = "__BB_FIXED_A__";
+    const deleted: RowEntry = { en: `${FA} ${B}was deleted`, text: `${FA} ${B}удалён` };
+    const shared = compileRows("ru", [APPROVAL, deleted], user)!;
+    const both = pieces("Waiting for approval", "to run", "ls", "was deleted");
+    expect(shared.match(both, 0)).toBeNull();
+    expect(shared.match(both, 3)).toMatchObject({ start: 2, texts: [null, "удалён"] });
+    // Rows that only lie side by side leave the user's row standing.
+    const after = pieces("Waiting for approval", "to run", "ls", "New", "branch");
+    expect(rules.match(after, 0)?.pieceWise).toBe(true);
+    expect(rules.match(after, 3)).toMatchObject({ start: 3, texts: ["Новая", "ветка"] });
   });
 });
 

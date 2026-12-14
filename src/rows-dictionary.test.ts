@@ -631,6 +631,14 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
     expect([...banner.childNodes].map((node) => node.textContent)).toEqual(["Open ", name, PROMPT_REST]);
   });
 
+  it("reads the prompt piece by piece for the user's entry a piece resolves to without its mark", () => {
+    const user = { "and discard your unsaved changes": "[discard]" };
+    const banner = prompt("Settings");
+    startWith(user);
+    const open = translateValue(dictionaryFor(locale, user), "Open ") ?? "Open ";
+    expect([...banner.childNodes].map((node) => node.textContent)).toEqual([open, "Settings", " [discard]?"]);
+  });
+
   it("keeps the file as written without the user's entry too, the row translated", () => {
     const banner = prompt("Open");
     startWith();

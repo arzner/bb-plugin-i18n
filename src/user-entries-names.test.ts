@@ -278,6 +278,16 @@ describe.each(REGISTRY)("the user's own entries on hints with a name in %s (#191
       expect(hint("answer")).toBe(mine("Submit answer"));
       expect(byId("t-title").textContent).toBe("settings");
     });
+
+    it("take it as any label is read: whitespace folded, a trailing mark kept aside", () => {
+      const user = entriesOf("Open settings", "Open QA Notes");
+      start(threadRow("settings?"), user);
+      expect(hint("t-link")).toBe(`${mine("Open settings")}?`);
+      translator?.stop();
+      start(threadRow("QA\n  Notes"), user);
+      expect(hint("t-link")).toBe(mine("Open QA Notes"));
+      expect(byId("t-title").textContent).toBe("QA\n  Notes");
+    });
   });
 
   it("gives every hint bb's English back when translation is turned off", () => {
