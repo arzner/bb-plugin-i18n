@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 128 |
+| templates | 134 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 47 |
+| sentences translated as one unit | 49 |
 | window titles | 40 |
 
 ## Strings
@@ -208,6 +208,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 每日限额 · `{name}` |
 | `{n}` day limit | `{n}` 天限额 |
 | `{n}` hour limit | `{n}` 小时限额 |
+| Column `{n}` | 列 `{n}` |
+| Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
+| Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
+| Showing the first `{n}` rows and `{n2}` columns. | 仅显示前 `{n}` 行和前 `{n2}` 列。 |
+| `{name}` CSV preview | “`{name}`”的 CSV 预览 |
+| Show `{name}` panel | 显示“`{name}`”面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
 | Auto (`{n}`) | 自动（`{n}`） |
 | `{n}` ready | `{n}` 个就绪 |
@@ -355,6 +361,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ 已分配给父对话 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
 | \[…\] │ released from │ parent | \[…\] │ 已脱离父对话 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
 | \[…\] │ transferred to │ parent | \[…\] │ 已转移给父对话 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 仅显示前 │ \[…\] │ 行，共 │ \[…\] │ 行。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Too large to display ( │ \[…\] │ changed lines). | 差异过大，无法显示（ │ \[…\] │ 行已更改）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles
 

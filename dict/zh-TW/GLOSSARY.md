@@ -719,3 +719,24 @@ bb's fallback "parent" (a change that names no parent) is a row entry per verb (
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 開啟 |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | 開啟檔案 / 顯示完整差異 |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Traditional Chinese |
+|---|---|
+| row / column (a CSV file's table) | 列 / 欄 |
+| line (of a text file, of a diff) | 行 |
+| Column {n} (bb's header of a column the file leaves unnamed) | 欄 {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 僅顯示前 {n} 列。 / 僅顯示前 {n} 欄。 / 僅顯示前 {n} 列和前 {n2} 欄。 |
+| {name} CSV preview (the table's `aria-label`, the file's name) | 「{name}」的 CSV 預覽 |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 僅顯示前 5,000 行，共 12,000 行。 |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | 差異過大，無法顯示（20,001 行已變更）。 |
+| Show diff panel / Show thread info panel (the right panel's tabs) | 顯示差異面板 / 顯示對話資訊面板 |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | 顯示「{name}」面板 |
+
+A table's row is 列 and its column 欄 (core terms), a text's line 行. In the
+two row entries the counts are fixed slots, written in the browser's
+number format; bb's pieces carry the spaces around them, which the
+half-width space between Han text and digits wants anyway. "Too large to
+display (" ends right before the count, so the full-width （ is glued to
+it.

@@ -644,3 +644,23 @@ The verbs of a parent change agree with «conversa» (feminine). bb's fallback "
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | abrir |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir arquivo / Mostrar diff completo |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Brazilian Portuguese |
+|---|---|
+| row / column (a CSV file's table) | linha / coluna |
+| line (of a text file, of a diff) | linha |
+| Column {n} (bb's header of a column the file leaves unnamed) | Coluna {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Mostrando as primeiras {n} linhas. / Mostrando as primeiras {n} colunas. / Mostrando as primeiras {n} linhas e {n2} colunas. |
+| {name} CSV preview (the table's `aria-label`, the file's name) | Prévia CSV de “{name}” |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Mostrando as primeiras 5.000 de 12.000 linhas. |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Diff grande demais para exibir (20.001 linhas alteradas). |
+| Show diff panel / Show thread info panel (the right panel's tabs) | Mostrar painel de diff / Mostrar painel de info da conversa |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | Mostrar painel “{name}” |
+
+bb writes these counts with the browser's number format («5.000» in a
+Brazilian browser). The CSV notes have one form only: bb's caps are 500
+rows and 100 columns, and a «1.000» would read as a decimal one. In the
+two row entries the counts are fixed slots without a plural form; they are
+always above one, so the plural fits.

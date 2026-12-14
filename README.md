@@ -1080,7 +1080,14 @@ placeholders:
 ```
 
 - `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
-  thousands separators (`3`, `1.5`, `1,024`).
+  thousands separators (`3`, `1.5`, `1,024`). bb writes some counts with the
+  browser's number format (`toLocaleString`): "1,000" in English, "1.000"
+  in German (read as a decimal, which picks the plural form of one, so
+  such a template has a single form), "1 000" in Russian, Ukrainian or
+  French, which `{n}` does not read. A count bb writes in a text node of
+  its own is a [row's](#sentences-split-into-pieces) fixed slot instead,
+  which takes any format (the long-file note and the Diff tab's "Too large
+  to display (…)", #218, #222).
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -1128,6 +1135,25 @@ dictionary tests. Placeholders in any other dictionary file are an error.
 Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
 choice.
+
+Two of bb 0.52's hints around a name are such templates, the name kept as
+bb wrote it:
+
+- "{name} CSV preview" (#218), the `aria-label` of a CSV file's preview
+  table: the file's name, also one that reads like a key ("Settings").
+- "Show {name} panel" (#224), the `aria-label` of a tab of the right panel
+  beside a thread, which bb builds as `Show ${title.toLowerCase()} panel`
+  from the tab's tooltip or title. bb's own two tabs have exact entries
+  ("Show diff panel", "Show thread info panel"), so they read in the
+  language's words for "Diff" and "Thread info"; the tab of a plugin's
+  panel reads the plugin's title as bb wrote it, lowercased, in the
+  language's frame («Показать панель «my tasks»»), like a [third-party
+  plugin's name](#third-party-plugin-names) that stays English. bb 0.52
+  has no other "Show … panel" label but "Show right panel", an exact
+  entry. The place is not checked (no `place`): the hint is bb's own
+  sentence around the title wherever it stands, the place shows the title
+  in another case or not at all (a tooltip), and an exact entry in a name
+  place would no longer hold for bb's own tabs.
 
 A template with a `place` field is a **name hint**: it is not matched
 against labels at all, only used for a hint of that place of bb, around
@@ -1289,10 +1315,20 @@ translates such a row as one unit:
   with CSS, so entries avoid it.
 - `__BB_FIXED_X__`: a value (a command, a tool, a path). It matches any text
   and keeps it unchanged; the slot is empty in `en` and in the translation.
+  A count that bb writes in the browser's number format ("20,001",
+  "20.001", "20 001") is such a value too: the file preview's note of a
+  long file, "Showing the first <n> of <total> lines.", and the Diff tab's
+  "Too large to display (<n> changed lines)." (#218, #222). A fixed slot
+  has no plural form, so those sentences are worded around the count
+  without agreeing with it (Russian «Показаны первые строки: 5 000 из
+  6 000 в файле.»).
 - Spaces: where the translation has no whitespace right before a marker
   (`正在等待批准__BB_NODE_B__以运行`), the whitespace-only nodes bb put
   between the two pieces are emptied; where it has, they stay. A space is
-  never added. bb's one-line timeline rows space their pieces with CSS (a
+  never added, and the whitespace at the edges of a piece is bb's and
+  stays: "Too large to display (" ends right before the count, so the
+  words before the count end there too («… (20 001 — число изменённых
+  строк).»). bb's one-line timeline rows space their pieces with CSS (a
   4 px flex gap) and ignore those nodes; there a glued boundary keeps the
   small gap, and it reads glued where the row wraps and in dialogs.
 - `|` in `en` separates spellings, `|` in the translation separates plural
@@ -1732,9 +1768,22 @@ section.
   is no file called like the label: for a file "Open file" the link reads
   "Open file". A label bb
   writes through the component in a later version stays English until
-  `PATH_COMPONENT_LABELS` lists it. The notice before them, "Too large to
-  display (N changed lines).", is three text nodes, which no language
-  translates yet (#222).
+  `PATH_COMPONENT_LABELS` lists it.
+- A count that bb writes into a label of one string with the browser's
+  number format reads as a template's `{n}` only with a comma or a dot as
+  the thousands separator ("1,000", "1.000"): a browser that groups digits
+  with a space (Russian, Ukrainian, French) leaves such a label English.
+  bb 0.52's CSV notes count at most 500 rows and 100 columns, which no
+  browser groups (#218); the Diff tab's "{n} changed lines." of a file
+  whose diff loads on demand stays English in every language (no
+  template yet, #230). Counts in a text node of their own (the long-file
+  note, "Too large to display (…)") are a row's fixed slots and read in
+  any format; their sentences are worded so that no word agrees with the
+  count.
+- The hint of a right panel tab whose plugin's title, lowercased, reads
+  "diff", "thread info" or "right" is bb's own hint of that name and is
+  translated as bb's ("Show diff panel"). A plugin's title in the hint is
+  lowercased, as bb writes it (#224).
 - The hover hint "open" (#212) is translated beside bb's arrow icon only.
   The GitHub plugin's lowercase states of a pull request or an issue
   ("open", "draft", "merged", "closed", "approved") stay English (#221);

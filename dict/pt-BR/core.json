@@ -262,5 +262,13 @@
   {
     "en": "Show full diff",
     "pt-BR": "Mostrar diff completo"
+  },
+  {
+    "en": "Show diff panel",
+    "pt-BR": "Mostrar painel de diff"
+  },
+  {
+    "en": "Show thread info panel",
+    "pt-BR": "Mostrar painel de info da conversa"
   }
 ]

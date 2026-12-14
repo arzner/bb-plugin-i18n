@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 126 |
+| templates | 132 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 47 |
+| sentences translated as one unit | 49 |
 | window titles | 37 |
 
 ## Strings
@@ -208,6 +208,12 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Tageslimit · `{name}` |
 | `{n}` day limit | `{n}`-Tage-Limit |
 | `{n}` hour limit | `{n}`-Stunden-Limit |
+| Column `{n}` | Spalte `{n}` |
+| Showing the first `{n}` rows. | Die ersten `{n}` Zeilen werden angezeigt. |
+| Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
+| Showing the first `{n}` rows and `{n2}` columns. | Die ersten `{n}` Zeilen und `{n2}` Spalten werden angezeigt. |
+| `{name}` CSV preview | CSV-Vorschau von „`{name}`“ |
+| Show `{name}` panel | Bereich „`{name}`“ anzeigen |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | `{n}` bereit |
@@ -356,6 +362,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ zugewiesen an │ den übergeordneten Thread | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ freigegeben │ vom übergeordneten Thread | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ transferred to │ parent | \[…\] │ übertragen an │ den übergeordneten Thread | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Die ersten │ \[…\] │ von │ \[…\] │ Zeilen werden angezeigt. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Too large to display ( │ \[…\] │ changed lines). | Diff zu groß für die Anzeige ( │ \[…\] │ geänderte Zeilen). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles
 

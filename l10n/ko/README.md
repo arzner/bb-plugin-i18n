@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4378 |
+| translated | 4380 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 128 |
+| templates | 134 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
-| sentences translated as one unit | 47 |
+| sentences translated as one unit | 49 |
 | window titles | 40 |
 
 ## Strings
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
 | [3](strings-03.md) | Loading page | Remove folder |
-| [4](strings-04.md) | Remove from bb | Thread table of contents |
-| [5](strings-05.md) | Thread timeline renderer context is miss… | → rendering first cut |
+| [4](strings-04.md) | Remove from bb | Thread stopping |
+| [5](strings-05.md) | Thread storage | → rendering first cut |
 
 ## Templates
 
@@ -206,6 +206,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 일일 한도 · `{name}` |
 | `{n}` day limit | `{n}`일 한도 |
 | `{n}` hour limit | `{n}`시간 한도 |
+| Column `{n}` | 열 `{n}` |
+| Showing the first `{n}` rows. | 행 `{n}`개까지만 표시합니다. |
+| Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |
+| Showing the first `{n}` rows and `{n2}` columns. | 행 `{n}`개, 열 `{n2}`개까지만 표시합니다. |
+| `{name}` CSV preview | “`{name}`” CSV 미리 보기 |
+| Show `{name}` panel | ‘`{name}`’ 패널 표시 |
 | `{n}` processor<br>`{n}` processors | 프로세서 `{n}`개 |
 | Auto (`{n}`) | 자동(`{n}`) |
 | `{n}` ready | `{n}`개 준비됨 |
@@ -354,6 +360,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ 상위 스레드에 │ 할당됨 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ 상위 스레드에서 │ 해제됨 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ transferred to │ parent | \[…\] │ 상위 스레드로 │ 이동됨 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 처음 │ \[…\] │ 줄만 표시합니다(전체 │ \[…\] │ 줄). | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Too large to display ( │ \[…\] │ changed lines). | diff가 너무 커서 표시할 수 없습니다( │ \[…\] │ 줄 변경됨). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles
 

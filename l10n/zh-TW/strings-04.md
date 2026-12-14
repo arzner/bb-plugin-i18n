@@ -461,6 +461,7 @@
 | Show details | 顯示詳細資訊 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | 顯示診斷事件 | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | 顯示差異 | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | 顯示差異面板 |  | `core.json` |
 | Show each thread's agent provider icon before its title. | 在每個對話標題前顯示其代理程式提供者的圖示。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Show fewer | 收合 | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Show fewer machines | 顯示較少機器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
@@ -501,6 +502,7 @@
 | Show the next question without submitting. | 顯示下一個問題，但不送出。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the previous question on a card with several questions. | 在包含多個問題的卡片上顯示上一個問題。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | 在輸入框上方顯示 Pull Request 的狀態、「標記為就緒」和合併操作。 | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
+| Show thread info panel | 顯示對話資訊面板 |  | `core.json` |
 | Show value | 顯示值 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | 顯示「保持喚醒」是否已啟用及其使用哪些主機 | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | 顯示 Tailscale Serve 是否能連線到此 bb 及其位址 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | Thread restored | 已還原對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | 對話正在啟動 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
-| Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
-| Thread table of contents | 對話目錄 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

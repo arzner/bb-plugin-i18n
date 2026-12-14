@@ -3,6 +3,35 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.32 (bb 0.52.0)
+
+- A CSV file's preview reads bb's own words in all nine languages (#218):
+  the header bb writes for a column the file leaves unnamed ("Column 3",
+  template "Column {n}"), the note under the table ("Showing the first 500
+  rows.", "… 100 columns.", "… 500 rows and 100 columns.") and the
+  table's `aria-label` "<name> CSV preview", the file's name kept as
+  written, also one that reads like a key. The cells and the headers the
+  file names stay as written (#211).
+- The text preview's note under a long file, "Showing the first 5,000 of
+  12,000 lines.", reads as one sentence (#218): a row entry over bb's six
+  text nodes, the two counts fixed slots, so any number format of the
+  browser ("5,000", "5.000", "5 000") stays as bb wrote it; no word
+  agrees with a count («Показаны первые строки: 5 000 из 12 000 в
+  файле.»).
+- The Diff tab's notice "Too large to display (20,001 changed lines)."
+  reads as one sentence (#222): a row entry over its three text nodes, the
+  count a fixed slot right after the parenthesis («Дифф слишком большой
+  для показа (20 001 — число изменённых строк).»), with bb's link "Open
+  file" translated after it as before (#215).
+- The right panel's tabs: "Show diff panel" and "Show thread info panel"
+  in Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean and
+  Traditional Chinese, as Russian, German and Simplified Chinese had them;
+  the tab of a plugin's panel ("Show my tasks panel", bb lowercases the
+  title) by the template "Show {name} panel" in all nine languages, the
+  plugin's title kept as bb wrote it (#224).
+- Found on the way, filed: the Diff tab's "9,500 changed lines." and bb's
+  other notes that count with the browser's number format (#230).
+
 ## 0.12.30 (bb 0.52.0)
 
 - Your own entries win over the protection of a hint that holds a name

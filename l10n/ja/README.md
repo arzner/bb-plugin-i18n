@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4819 |
+| translated | 4821 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 128 |
+| templates | 134 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
-| sentences translated as one unit | 49 |
+| sentences translated as one unit | 51 |
 | window titles | 40 |
 
 ## Strings
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupt (Control C) |
 | [3](strings-03.md) | Interrupted fetch: | Plugin RPC request failed |
-| [4](strings-04.md) | Plugin safe mode is off | Starting |
-| [5](strings-05.md) | Starting background command | → rendering first cut |
+| [4](strings-04.md) | Plugin safe mode is off | Started background command |
+| [5](strings-05.md) | Started workflow | → rendering first cut |
 
 ## Templates
 
@@ -206,6 +206,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 1日上限 · `{name}` |
 | `{n}` day limit | `{n}`日上限 |
 | `{n}` hour limit | `{n}`時間上限 |
+| Column `{n}` | 列`{n}` |
+| Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
+| Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
+| Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
+| `{name}` CSV preview | 「`{name}`」の CSV プレビュー |
+| Show `{name}` panel | 「`{name}`」パネルを表示 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |
 | `{n}` ready | `{n}`件準備完了 |
@@ -355,6 +361,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ を親スレッドに割り当て │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | \[…\] │ released from │ parent | \[…\] │ を親スレッドから解除 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | \[…\] │ transferred to │ parent | \[…\] │ を親スレッドに移動 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | 最初の │ \[…\] │ 行を表示しています（全 │ \[…\] │ 行中）。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them (#218) |
+| Too large to display ( │ \[…\] │ changed lines). | 差分が大きすぎて表示できません（ │ \[…\] │ 行の変更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles
 

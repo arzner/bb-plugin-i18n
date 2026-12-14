@@ -475,3 +475,26 @@ The leads report what happened in the neuter, like «Изменено», «Со�
 | English | Russian |
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | открыть |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Russian |
+|---|---|
+| row / column (a CSV file's table) | строка / столбец |
+| line (of a text file, of a diff) | строка |
+| Column {n} (bb's header of a column the file leaves unnamed) | Столбец {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Показаны первые строки ({n}). / Показаны первые столбцы ({n}). / Показаны первые строки ({n}) и столбцы ({n2}). |
+| {name} CSV preview (the table's `aria-label`, the file's name) | Предпросмотр CSV-файла «{name}» |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Показаны первые строки: 5 000 из 12 000 в файле. |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Дифф слишком большой для показа (20 001 — число изменённых строк). |
+| Show diff panel / Show thread info panel (the right panel's tabs) | Показать панель диффа / Показать панель информации о треде |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | Показать панель «{name}» |
+
+bb writes these counts with the browser's number format («5 000» in a
+Russian browser), and in the two row entries they are fixed slots, which
+have no plural form: the words around a count never agree with it (rule 2
+of the templates: a colon or parentheses). The CSV notes say the count in
+parentheses for the same reason. A piece's own spaces stay: "Too large to
+display (" ends right before the count, so the words after the count
+follow a space («(20 001 — число изменённых строк)»), and the long file's
+note ends with words, not with the count («… из 12 000 в файле.»).
