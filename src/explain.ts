@@ -341,13 +341,16 @@ function nameHintsOf(
     const listed = found.length;
     let more = 0;
     for (const names of readings) {
+      // Past the list only the count is wanted: a reading of the entry's
+      // own words translates where no name is blank (`translate`), and
+      // building each translation of a long text would take long.
+      if (found.length - listed === READINGS_LISTED) {
+        if (names.every((name) => name.trim().length > 0)) more += 1;
+        continue;
+      }
       const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
       const translation = rules.translate(entry.place, text, names, shown);
       if (translation === null) continue;
-      if (found.length - listed === READINGS_LISTED) {
-        more += 1;
-        continue;
-      }
       found.push({
         translation,
         place: entry.place,

@@ -284,6 +284,31 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
     for (const name of typeof names === "string" ? [names] : names) expect(output, english).toContain(name);
   }
 
+  /** A word with an entry while the word with "!" has none: "Failed!" reads as "Failed" as a label. */
+  const markedWord = () =>
+    ["Failed", "Error", "Offline", "Unavailable"].find(
+      (each) => dictionary[each] !== undefined && dictionary[`${each}!`] === undefined && exact(each) !== null,
+    )!;
+
+  /**
+   * Shows `markup` with its usage panel's header taken out: the returned
+   * call puts the header back before the tab panel, as bb may render it
+   * after the panel.
+   */
+  async function headerLater(markup: string, user?: Readonly<Record<string, string>>) {
+    start('<div id="host"></div>', user);
+    const holder = document.createElement("template");
+    holder.innerHTML = markup;
+    const header = holder.content.querySelector("[data-provider-usage-header]")!;
+    header.remove();
+    byId("host").append(holder.content);
+    await settle();
+    return async () => {
+      byId("panel").before(header);
+      await settle();
+    };
+  }
+
   it("has the labels the places are tested with", () => {
     for (const key of ["Usage", "Usage machine", "Usage source", "Provider usage", "Priority", "Set priority", "Settings", "Close"]) {
       expect(general(key), key).not.toBeNull();
@@ -607,10 +632,7 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
 
     it("reads a note without the entry of its words before the last mark", () => {
       // A word with an entry, the word with "!" none: elsewhere a label reads as the word does.
-      const word = ["Failed", "Error", "Offline", "Unavailable"].find(
-        (each) => dictionary[each] !== undefined && dictionary[`${each}!`] === undefined && exact(each) !== null,
-      )!;
-      const note = `${word}!`;
+      const note = `${markedWord()}!`;
       expect(general(note)).not.toBeNull();
       for (const markup of [(text: string) => usagePanel("Server", "Provider usage", panelNote(text)), settingsAccountNote]) {
         start(markup(note));
@@ -628,34 +650,20 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
     });
 
     it("reads the notes of a panel whose header bb renders after them", async () => {
-      // The header taken out of the panel's markup, put back once the panel shows.
-      const later = async (markup: string) => {
-        start('<div id="host"></div>');
-        const holder = document.createElement("template");
-        holder.innerHTML = markup;
-        const header = holder.content.querySelector("[data-provider-usage-header]")!;
-        header.remove();
-        byId("host").append(holder.content);
-        await settle();
-        return async () => {
-          byId("panel").before(header);
-          await settle();
-        };
-      };
       const own = "On this machine the quota endpoint is offline.";
-      let render = await later(usagePanel("Server", "Provider usage", panelNote(own)));
+      let render = await headerLater(usagePanel("Server", "Provider usage", panelNote(own)));
       expect(byId("note").textContent).toBe(own);
       await render();
       expect(byId("note").textContent).toBe(own);
       // bb 0.43: the name and bb's sentence in two texts under a provider's heading.
       const english = "Settings is offline. Usage will refresh when it reconnects.";
-      render = await later(usagePanel043("Settings", ["Claude Code"], 0, `<div class="mt-2.5"><p id="notice" class="text-xs text-muted-foreground"></p></div>`));
+      render = await headerLater(usagePanel043("Settings", ["Claude Code"], 0, `<div class="mt-2.5"><p id="notice" class="text-xs text-muted-foreground"></p></div>`));
       byId("notice").append("Settings", " is offline. Usage will refresh when it reconnects.");
       await settle();
       await render();
       expect(byId("notice").textContent).toBe(english);
       // bb 0.43: the sentence right in the tab panel.
-      render = await later(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`));
+      render = await headerLater(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`));
       expect(byId("notice").textContent).toBe(english);
       await render();
       expect(byId("notice").textContent).toBe(hints.translate("usage-machine", english, "Settings"));
@@ -694,8 +702,37 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
         expect(byId("notice").textContent, error).toBe(error);
       }
       // bb's own words there still translate.
-      start(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">No machines are enrolled.</p>`));
-      expect(byId("notice").textContent).toBe(usual("No machines are enrolled."));
+      const own = "No providers report usage limits on this machine.";
+      expect(exact(own)).not.toBeNull();
+      start(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${own}</p>`));
+      expect(byId("notice").textContent).toBe(exact(own));
+    });
+
+    it("takes the user's own entry for bb 0.43's notice, also one without its last mark", async () => {
+      const english = "Settings is offline. Usage will refresh when it reconnects.";
+      const user = { "Settings is offline. Usage will refresh when it reconnects": "⟪offline⟫" };
+      const mine = translateValue(dictionaryFor(locale, user), english, null);
+      expect(mine).toContain("⟪offline⟫");
+      const markup = usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`);
+      start(markup, user);
+      expect(byId("notice").textContent).toBe(mine);
+      const render = await headerLater(markup, user);
+      expect(byId("notice").textContent).toBe(mine);
+      await render();
+      expect(byId("notice").textContent).toBe(mine);
+    });
+
+    it("reads a note afresh once bb moves it out of the usage views", async () => {
+      // Read as a label while no header tells the panel, given back as a note, then a label again.
+      const note = `${markedWord()}!`;
+      const render = await headerLater(usagePanel043("Server", ["Claude Code"], 0, `<p id="note" class="text-xs text-muted-foreground">${note}</p>`));
+      expect(byId("note").textContent).toBe(general(note));
+      expect(general(note)).not.toBe(note);
+      await render();
+      expect(byId("note").textContent).toBe(note);
+      document.body.append(byId("note"));
+      await settle();
+      expect(byId("note").textContent).toBe(general(note));
     });
 
     it("leaves a provider's message that reads like a notice English, and the same words outside the usage views", () => {

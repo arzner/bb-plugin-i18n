@@ -1327,16 +1327,10 @@ export class Translator {
     // A detail line we translated in the approval card that bb moved out
     // of it is translated where it is now.
     const leftCard = this.approvalWritten.delete(node);
-    // A note or a notice in the usage views is read again too: what it is
-    // depends on the panel's header, which bb may render after it.
-    if (
-      ours &&
-      !leftCard &&
-      !this.dependsOnPlace(english) &&
-      !this.placedTexts.has(node) &&
-      !this.usageNote(node.parentElement) &&
-      node.parentElement?.matches(USAGE_NOTICE_SELECTOR) !== true
-    ) {
+    // A note in the usage views is read again too: what it is depends on
+    // the panel's header, which bb may render after it (a notice the
+    // header tells is a placed text already).
+    if (ours && !leftCard && !this.dependsOnPlace(english) && !this.placedTexts.has(node) && !this.usageNote(node.parentElement)) {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
@@ -1400,8 +1394,13 @@ export class Translator {
     if (this.translateRow(node, english)) return;
 
     // A label of ours that needs no translation in its new place gets its
-    // English back.
+    // English back. A note's is given back as bb's (`giveBack`): it reads
+    // as a note only where it is, and moved on it is read afresh.
     const label = this.labelText(node, english);
+    if (label.output === null && ours && this.usageNote(node.parentElement)) {
+      this.giveBack(node);
+      return;
+    }
     const next = label.output ?? (ours ? english : null);
     if (next === null) {
       // An entry that keeps the label English is not a missing string.
@@ -1444,7 +1443,9 @@ export class Translator {
    * usage panel: `USAGE_NOTICE_043_SELECTOR`).
    */
   private usageNote(element: Element | null): boolean {
-    return element?.matches(USAGE_ACCOUNT_NOTE_SELECTOR) === true || element?.matches(USAGE_NOTICE_043_SELECTOR) === true;
+    // Every note place is a paragraph: anything else is told without a selector.
+    if (element?.localName !== "p") return false;
+    return element.matches(USAGE_ACCOUNT_NOTE_SELECTOR) || element.matches(USAGE_NOTICE_043_SELECTOR);
   }
 
   /** Shows `next` in `node`, whose English is `english`, unless it shows it already. */
@@ -2134,7 +2135,10 @@ export class Translator {
     if (texts.length !== (notice.parentElement === panel ? 1 : 2) || texts.some((text) => text.nodeType !== Node.TEXT_NODE)) return undefined;
     if (this.englishTextOf(notice, true, NAME_TEXT_LENGTH * 2) !== `${machine}${USAGE_NOTICE_043_ENDING}`) return undefined;
     if (texts.length === 2) return this.englishOf(texts[0] as Text) === machine ? null : undefined;
-    if (this.userLabel(node, notice, english)) return undefined;
+    // The user's own entry for the whole notice, also one without its last
+    // mark: the paragraph is a note otherwise (`usageNote`), which reads
+    // whole keys only.
+    if (this.userLabel(node, notice, english)) return resolveValue(this.dictionary, english, null, this.contextAt(node, notice)).output;
     return this.nameHints?.translate("usage-machine", english, machine) ?? null;
   }
 

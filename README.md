@@ -764,7 +764,7 @@ bb's sentences: the plugin's own "Usage could not be refreshed." and
 messages with "Showing last update." after them ("Usage could not be
 collected.", Claude Code's two about plan usage, Codex's about an API
 key), each an exact entry of the whole note, so a provider's own message
-keeps the whole note English: an account's note (`USAGE_ACCOUNT_NOTE_SELECTOR`:
+keeps the whole note English unless it is exactly a key: an account's note (`USAGE_ACCOUNT_NOTE_SELECTOR`:
 the panel's under an account's name, Settings → Usage's under an
 account's heading and the account's state beside it, where a provider's
 error shows) and bb 0.43's paragraphs in the panel are read by an entry
@@ -780,8 +780,12 @@ English (#219). bb 0.43 writes its only notice, "<machine> is offline.
 Usage will refresh when it reconnects.", into a paragraph of the panel
 (`USAGE_NOTICE_043_SELECTOR`), read with the machine its picker shows:
 one text right in the tab panel is translated; under a provider's
-heading the name and the sentence are two texts and stay English, and
-one text there is a provider's error.
+heading the name and the sentence are two texts and stay English. Any
+other paragraph there (a provider's error, bb's "Not installed on this
+machine.") is a note, translated only by an entry of its whole text (a
+provider's error that is exactly "Error" reads by that entry); the
+user's own entry for the whole notice wins, also one without the last
+mark. A note bb moves out of these places is read afresh as a label.
 
 ### Window title
 

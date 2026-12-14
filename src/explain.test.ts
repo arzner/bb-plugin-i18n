@@ -455,6 +455,13 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(usage.length + (usage.at(-1)?.moreReadings ?? 0)).toBe(translated.length);
   });
 
+  it("counts the readings of a very long usage panel's hint past the list", () => {
+    const text = `${"A ".repeat(4000)}usage`;
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage).toHaveLength(8);
+    expect(usage.at(-1)?.moreReadings).toBe(readingsIn("{name} {name2} usage", text).length - 8);
+  });
+
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([

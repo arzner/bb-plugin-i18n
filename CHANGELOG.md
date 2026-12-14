@@ -35,10 +35,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   provider's error shows, and bb 0.43's paragraphs in the panel) is read
   by an entry of the whole note only, never a template nor the entry of
   its words without the last mark ("Failed!" is not read as "Failed"), so
-  a provider's own message keeps the whole note English, also one that
-  starts like a template ("On this machine the quota endpoint is
-  offline."); a note or a notice the panel shows before its header is
-  read again when the header comes. The notices
+  a provider's own message keeps the whole note English unless it is
+  exactly a key, also one that starts like a template ("On this machine
+  the quota endpoint is offline."); a note or a notice the panel shows before its header is
+  read again when the header comes, and a note bb moves out of these
+  places is read afresh as a label. The notices
   "<machine> is offline. Showing last update." and "<machine> is offline.
   Usage will refresh when it reconnects." are `usage-machine` name hints,
   read only in the status line of the usage panel and Settings → Usage,
@@ -49,8 +50,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the panel, read with the machine its picker shows: one text right in
   the tab panel is translated; under a provider's heading the name and
   the sentence are two texts, both kept English (no longer the name
-  translated as a key), and one text there is a provider's error, kept
-  English however it reads. The two messages are literals the strings snapshot does not
+  translated as a key). Any other paragraph there (a provider's error,
+  bb's "Not installed on this machine.") is a note: only an entry of its
+  whole text translates it, so a provider's error that reads like the
+  notice stays English, while one that is exactly a key ("Error") reads
+  by that entry. The user's own entry for the whole notice wins there,
+  also one written without the last mark. The two messages are literals the strings snapshot does not
   collect (a call argument and an `error` field of the plugin's server);
   the extractor is left as it is (#198).
 - The Account Pooler's dialogs keep an account's label (#209): the
