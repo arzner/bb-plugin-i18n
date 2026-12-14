@@ -1528,6 +1528,115 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toBe(first);
   });
 
+  /** Defines `x-fill-r7`: when the plugin writes its hint, it fills the empty text `#fill-r7` with "Support". */
+  function defineFill(): void {
+    if (customElements.get("x-fill-r7") !== undefined) return;
+    customElements.define(
+      "x-fill-r7",
+      class extends HTMLElement {
+        static observedAttributes = ["title"];
+        attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+          const text = (document.getElementById("fill-r7")?.firstChild ?? null) as Text | null;
+          if (value !== "Settings" && text !== null && text.data === "") text.data = "Support";
+        }
+      },
+    );
+  }
+
+  it.each([
+    ["a long message bb added", () => "Я".repeat(1024)],
+    ["a label the plugin translated", () => "Settings"],
+  ])("takes a mention made of %s, emptied off the page and filled while the plugin writes a hint", async (_, value) => {
+    // bb empties the text off the page and puts it back as the mention
+    // after a waiting "Sent to"; a custom element bb adds with it fills it
+    // when the plugin writes its hint, before the walk gets to the text
+    // (review 7).
+    defineFill();
+    const markup = (name: string) =>
+      `<div><span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span id="fill-r7">${name}</span></a></span></div>`;
+    root.innerHTML = `<div><span id="row"><span>Sent to</span> </span></div><div id="away"></div><div id="hint"></div>`;
+    const tr = begin()();
+    const holder = document.createElement("div");
+    if (value().length > 100) holder.setAttribute("data-message-column", "");
+    const text = document.createTextNode(value());
+    holder.append(text);
+    document.getElementById("away")!.append(holder);
+    await settle(tr);
+    holder.remove();
+    await settle(tr);
+    text.data = "";
+    const link = document.createElement("a");
+    link.dataset.promptMention = "true";
+    link.href = "/t";
+    link.innerHTML = `<span id="fill-r7"></span>`;
+    link.firstElementChild!.append(text);
+    const fill = document.createElement("x-fill-r7");
+    fill.setAttribute("title", "Settings");
+    document.getElementById("hint")!.append(fill);
+    document.getElementById("row")!.append(link);
+    await settle(tr);
+    await settle(tr);
+    const late = document.getElementById("row")!.textContent;
+    tr.stop();
+    translator = null;
+    root.innerHTML = markup("Support");
+    const again = begin()();
+    const first = document.getElementById("row")!.textContent;
+    again.stop();
+    translator = null;
+    expect(late).toBe(first);
+    expect(late).toContain("Отправлено в тред");
+  });
+
+  it("reads a whitespace message beside a row word that waits once, whatever bb adds and removes next to it", async () => {
+    // 131,072 spaces, unchanged (review 7).
+    const box = document.createElement("div");
+    box.innerHTML = `<button>Open</button><div data-message-column=""><p></p></div><div id="next"></div>`;
+    box.querySelector("p")!.append(" ".repeat(131072));
+    root.append(box);
+    const tr = begin()();
+    const exec = vi.spyOn(RegExp.prototype, "exec");
+    for (let index = 0; index < 8; index += 1) {
+      const button = document.createElement("button");
+      button.textContent = "Settings";
+      document.getElementById("next")!.append(button);
+      await settle(tr);
+      button.remove();
+      await settle(tr);
+    }
+    const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBeLessThanOrEqual(1);
+  });
+
+  it.each([
+    ["a timer after its last piece that ticks before each move", false],
+    ["its first piece three elements down", true],
+  ])("writes nothing when bb moves a standing row with %s", async (_, deep) => {
+    // (review 7)
+    const first = deep ? `<span><span><span>Waiting for approval</span></span></span>` : `<span>Waiting for approval</span>`;
+    const markup = (tick: string) => `<span id="row">${first} <span>to run</span> <span>ls</span> <i><b>${tick}</b></i></span>`;
+    root.innerHTML = `<div id="one">${markup("0m")}</div><div id="two"></div>`;
+    const tr = begin()();
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toContain("Ожидание одобрения на запуск ls");
+    const timer = row.querySelector("b")!.firstChild as Text;
+    const writes = vi.spyOn(Translator.prototype as unknown as { writeText: () => void }, "writeText");
+    try {
+      for (let index = 1; index <= 6; index += 1) {
+        if (!deep) {
+          timer.data = `${index}m`;
+          await settle(tr);
+        }
+        document.getElementById(index % 2 === 1 ? "two" : "one")!.append(row);
+        await settle(tr);
+      }
+      expect(writes).not.toHaveBeenCalled();
+    } finally {
+      writes.mockRestore();
+    }
+    expect(row.textContent).toContain("Ожидание одобрения на запуск ls");
+  });
+
   it("writes nothing when bb moves two standing rows together", async () => {
     // "branch" reads "New branch" with the first row's "New", which that
     // row holds: the second row stands as it was (review 5).
@@ -2041,6 +2150,58 @@ describe("bb's changes outside rows", () => {
     }
     const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
     expect(long.length).toBeLessThanOrEqual(2);
+  });
+
+  it("read no text of a long message bb adds far from rows", async () => {
+    // Eight paragraphs of 4,096 "Я" in a message (review 7).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const long: Text[] = [];
+    for (let index = 0; index < 8; index += 1) {
+      const p = document.createElement("p");
+      const text = document.createTextNode("Я".repeat(4096));
+      long.push(text);
+      p.append(text);
+      message.append(p);
+    }
+    const descriptor = Object.getOwnPropertyDescriptor(CharacterData.prototype, "data")!;
+    let reads = 0;
+    Object.defineProperty(CharacterData.prototype, "data", {
+      configurable: true,
+      get() {
+        if (long.includes(this as Text)) reads += 1;
+        return descriptor.get!.call(this);
+      },
+      set(value: string) {
+        descriptor.set!.call(this, value);
+      },
+    });
+    try {
+      root.append(message);
+      await settle(tr);
+    } finally {
+      Object.defineProperty(CharacterData.prototype, "data", descriptor);
+    }
+    expect(reads).toBe(0);
+  });
+
+  it("read no old value of a long message bb adds and empties in one update", async () => {
+    // (review 7)
+    timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    const reads = await oldValueReads(async () => {
+      const message = document.createElement("div");
+      message.setAttribute("data-message-column", "");
+      message.innerHTML = "<p></p>";
+      const text = document.createTextNode("Я".repeat(4096));
+      message.firstElementChild!.append(text);
+      root.append(message);
+      text.data = "";
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
   });
 
   /** How often `run` reads a change's old value (`MutationRecord.oldValue`). */

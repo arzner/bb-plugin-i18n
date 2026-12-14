@@ -26,7 +26,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   gives the row it left, or one that stayed where bb rendered "Sent to"
   anew off the page), and a row bb moves back after it changed it off
   the page (a file name emptied, a mention's mark dropped, a space
-  unlocked) reads as a first render of it. Every row word looks for its
+  unlocked) reads as a first render of it, and so does a row bb puts back
+  with its own nodes after it showed others in its element; a text bb
+  emptied off the page and fills while the plugin writes a hint (a custom
+  element's callback) counts as filled. Every row word looks for its
   row first without writing, a row word bb adds takes the pieces of a row
   after it wherever bb adds it, and a row's fixed value that reads as
   another row's word takes that row where a first render does (a thread
@@ -34,15 +37,18 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   another order or moves the row next to "New"), unless a row read before
   it holds "New", and a count of the long file's note stays the row's
   value when bb fills the note in another order, also with the user's
-  entry for the count; the page then reads as a first render of it, and
-  two standing rows bb moves together write nothing. Only the elements
+  entry for the count; the page then reads as a first render of it. Two
+  standing rows bb moves together write nothing, nor does a row bb moves
+  after its timer ticked or whose first piece lies three elements down.
+  Only the elements
   above a change are looked at, once per update, each read once: a list of
   labels, an agent's streamed words or a count that ticks read no row, and
   a long message bb streams costs no copy of its old text, also after a
-  row's last piece, in a row bb adds, when bb adds it or empties it, nor a
-  read through a run of whitespace it starts and ends with for each
-  change, each move or each time a row word beside it reads its element
-  again (a terminal's escape code after it counts as a word); a timer
+  row's last piece, in a row bb adds, when bb adds it or empties it, also
+  in one update, nor a read through a run of whitespace it starts and
+  ends with for each change, each move or each time a row word beside it
+  reads its element again (a terminal's escape code after it counts as a
+  word), and a message bb adds far from rows is not read at all; a timer
   keeps one row however often bb renders the row anew. A
   list of row words that wait (fifteen "Open" buttons) is read once when
   bb adds a label to it, and eighty "Open" buttons bb adds at once take a

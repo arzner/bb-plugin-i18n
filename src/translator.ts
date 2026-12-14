@@ -623,6 +623,13 @@ const LONG_BLANK = "\u0000long blank";
 const LONG_WORDS = "\u0000long words";
 
 /**
+ * A long text bb added or moved (`Translator.longTexts`), of which nothing
+ * is known but that it is long: whether it has a word is found out when it
+ * is read or changed.
+ */
+const LONG_UNSEEN = -2;
+
+/**
  * A place with a name around a hint (`Translator.namePlace`): the names it
  * shows, exactly as bb wrote them (each a name, or the names of a hint with
  * several), and how a name reads there when the place does not show it as
@@ -656,10 +663,13 @@ interface RowState {
    */
   readonly reads: readonly Text[];
   /**
-   * The English of each of `reads` when the row was found
-   * (`Translator.rowStands`), a long one only as blank or not (`rowEnglish`).
+   * The English of each of `reads` when the row was found, and since bb
+   * changed one so that the row stands (a timer after it, its command;
+   * `Translator.rowTextChanged`): a row bb moves that reads otherwise was
+   * changed off the page (`Translator.rowStands`). A long one only as
+   * blank or not (`Translator.rowEnglishOf`).
    */
-  readonly english: readonly string[];
+  readonly english: string[];
   /** The entry that matched, and the row's first piece (`Translator.rowStands`). */
   readonly entry: RowEntry;
   readonly first: Text;
@@ -677,6 +687,12 @@ interface RowState {
    * (`rereadRows`).
    */
   readonly lead: Text;
+  /**
+   * The row word whose search found the row (`RowPieces.at`): a row bb
+   * moves is looked for from it again (`Translator.rowStands`), since the
+   * row's first piece may lie deeper than a search reaches.
+   */
+  readonly anchor: Text;
   /**
    * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
    * its own label, which may depend on where it is.
@@ -1006,6 +1022,11 @@ export class Translator {
   /** Nodes bb added since the last flush: a text of ours in one moved (`RowLook`). */
   private added = new Set<Node>();
   /**
+   * The nodes bb added that the flush running walks through (`added` as it
+   * took them; `unwalked`), `null` outside a flush.
+   */
+  private walking: ReadonlySet<Node> | null = null;
+  /**
    * The texts bb changed since the last flush and the English each read
    * before (`""` for a long one, which fits no slot), where it is not known
    * yet whether they fit other row slots now (`rowTextChanged`);
@@ -1017,16 +1038,18 @@ export class Translator {
   /**
    * The texts longer than any row's piece can be (`ROW_TEXT_LIMIT`, a
    * message bb streams) as the plugin last saw them, after a change of
-   * bb's, where a row read them (`blankRead`) or where bb added them:
-   * where each has a word (`wordAt`), `-1` where it is whitespace only
-   * (`rowTextChanged`). Their next change needs no `oldValue`, which would
-   * be a copy of the text for each change, and finds the word where it
-   * was. Every change is seen before a text is read: a flush takes what
-   * the observer holds first, and a write of ours takes in at once what
-   * came with it (`settleWrite`); a write of ours drops what is known of
-   * the text. A text bb moves keeps it only where its word is found at
-   * once (`textMoved`): bb may have changed it off the page, where the
-   * plugin sees nothing. Replaced on revert.
+   * bb's or where a row read them (`blankRead`): where each has a word
+   * (`wordAt`), `-1` where it is whitespace only; `LONG_UNSEEN` where bb
+   * added or moved it (`textMoved`). Their next change needs no
+   * `oldValue`, which would be a copy of the text for each change, and
+   * finds the word where it was (`rowTextChanged`). Every change is seen
+   * before a text is read: a flush takes what the observer holds first,
+   * and a write of ours takes in at once what came with it
+   * (`settleWrite`); a write of ours drops what is known of the text. bb
+   * may change a text off the page, where the plugin sees nothing: until
+   * the walk through what bb put back reaches it (`unwalked`), nothing
+   * known of it is taken for true, and the walk keeps only a word found
+   * where it was. Replaced on revert.
    */
   private longTexts = new WeakMap<Text, number>();
   /** The translated slots each text fits (`rowSlots`), forgotten all at once when it grows. */
@@ -1185,6 +1208,11 @@ export class Translator {
     if (this.rowMisses.size > 0) this.rowMisses.clear();
     if (this.rowsStanding.size > 0) this.rowsStanding.clear();
     if (this.rows !== null) {
+      // What bb added is known before its texts' changes are read
+      // (`unwalked`).
+      for (const record of records) {
+        if (record.type === "childList") for (const added of record.addedNodes) this.added.add(added);
+      }
       // Before our pairs are forgotten: a text of ours stood for its English.
       // A text bb changes several times in one batch (a message it
       // streams, also by turns with another) is read once: what it read
@@ -1243,7 +1271,6 @@ export class Translator {
       } else {
         for (const added of record.addedNodes) {
           this.queue.add(added);
-          if (this.rows !== null) this.added.add(added);
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
@@ -1501,6 +1528,7 @@ export class Translator {
     this.changing = changing;
     const added = this.added;
     if (added.size > 0) this.added = new Set();
+    this.walking = added.size > 0 ? added : null;
     try {
       // First the rows around bb's changes, so that a new piece joins its
       // row instead of being translated alone.
@@ -1522,6 +1550,7 @@ export class Translator {
         this.rereadRows(lateStale, late);
       }
     } finally {
+      this.walking = null;
       this.spareTouched.clear();
       if (this.changing.size > 0) this.changing.clear();
       this.endPass();
@@ -3246,13 +3275,13 @@ export class Translator {
   /**
    * Whether `row`, which bb moved, still stands as a first render would
    * show it: the same texts in its element, each with the same English;
-   * its first translated piece finds the same row there (what an entry
+   * the row word that found it finds the same row there (what an entry
    * asks of the shape, a mention's mark, or of a piece, a lock), emptying
    * the same whitespace; and no piece before it would show another row
    * first (`earlierRowWord`). A row bb moved may have changed off the
    * page, where the plugin sees nothing. Read once per pass; a row that
-   * stands reads its texts again (`rowReads`), also one bb took out and
-   * put back with it.
+   * stands reads its texts again (`rowReads`) and stands in its element
+   * again (`standIn`), also one bb took out and put back with it.
    */
   private rowStands(row: RowState): boolean {
     let stands = this.rowsStanding.get(row);
@@ -3260,6 +3289,7 @@ export class Translator {
       stands = this.rowReadsAsFound(row);
       this.rowsStanding.set(row, stands);
       if (stands) {
+        this.standIn(row);
         for (const text of row.reads) {
           const rows = this.rowReads.get(text);
           if (rows === undefined) this.rowReads.set(text, new Set([row]));
@@ -3280,7 +3310,7 @@ export class Translator {
     ) {
       return false;
     }
-    const found = this.searchRow(row.lead).row;
+    const found = this.searchRow(row.anchor).row;
     if (
       found === null ||
       found.found.container !== row.container ||
@@ -3292,7 +3322,7 @@ export class Translator {
     }
     const spaces = this.emptiedSpaces(found.found, found.match);
     if (spaces.length !== row.spaces.length || !spaces.every((space, index) => space === row.spaces[index])) return false;
-    return this.earlierRowWord(row.lead, found, row) === null;
+    return this.earlierRowWord(row.anchor, found, row) === null;
   }
 
   /**
@@ -3373,14 +3403,18 @@ export class Translator {
    * English, ours where we wrote it). Where a row reads a text longer than
    * any piece (a message) that is bb's, where it has a word is remembered
    * (`longTexts`): a row word that reads the element again, and its next
-   * change, find it there without a search through the text.
+   * change, find it there without a search through the text, and one
+   * whitespace only when last seen is not searched again, but where bb
+   * may have changed it unseen (`unwalked`).
    */
   private blankRead(text: Text): boolean {
     const data = text.data;
     const ours = this.writtenText.get(text) === data;
     const english = ours ? (this.originalText.get(text) ?? data) : data;
     if (ours || english.length <= ROW_TEXT_LIMIT) return blankText(english);
-    const word = wordAt(english, this.longTexts.get(text) ?? -1);
+    const known = this.longTexts.get(text);
+    if (known === -1 && this.unwalked(text) === null) return true;
+    const word = wordAt(english, known !== undefined && known >= 0 ? known : -1);
     this.longTexts.set(text, word);
     return word < 0;
   }
@@ -3423,13 +3457,15 @@ export class Translator {
    * text (an agent's streamed words) never gets there, so it costs
    * nothing here.
    *
-   * What a text read before is its English: a text of ours stands for the
-   * English we wrote it for, so bb writing the user's word for a label as
-   * its new English is a change. Otherwise it is bb's old text
-   * (`oldValue`), but where the text was longer than a row's piece can be
-   * (a message bb streams, `longTexts`): its old value would be a copy of
-   * it for each change, and it fit no slot, so only where it had a word is
-   * remembered, and found there again while bb adds to it.
+   * What a text read before is its English: a text of ours that still
+   * showed our write stands for the English we wrote it for, so bb writing
+   * the user's word for a label as its new English is a change. Otherwise
+   * it is bb's old text (`oldValue`), but where the text was longer than a
+   * row's piece can be (a message bb streams, `longTexts`): its old value
+   * would be a copy of it for each change, and it fit no slot, so only
+   * where it had a word is remembered, and found there again while bb adds
+   * to it. A row the change leaves standing reads the text as it is now
+   * (`RowState.english`).
    *
    * A row bb took off the page that `text` is no longer in (bb moved the
    * text on to a row it rendered anew) reads it no more: it is let go.
@@ -3437,27 +3473,47 @@ export class Translator {
   private rowTextChanged(text: Text, record: MutationRecord): void {
     if (this.rows === null) return;
     const data = text.data;
-    // The English it read before: ours stood for the English we wrote it
-    // for (the user's "branch" for "Settings"); a long text, none that a
-    // slot takes (""); otherwise bb's text.
-    const ours = this.writtenText.has(text) ? this.originalText.get(text) : undefined;
+    const long = data.length > ROW_TEXT_LIMIT;
+    const written = this.writtenText.get(text);
     const known = this.longTexts.get(text);
+    // A text in a node bb added that the plugin has not walked through yet
+    // (`unwalked`): bb may have changed it off the page, unseen, so nothing
+    // known of it holds, and its old value is no news either. The walk
+    // reads it as it is (`textMoved`), and the rows around what bb added
+    // are read again (`rereadRows`); a change in the middle of the walk (a
+    // custom element's callback) has what read it read again. Looked for
+    // only where something would be taken for true or copied.
+    if (written === undefined && (known !== undefined || long || data.length === 0)) {
+      const unwalked = this.unwalked(text);
+      if (unwalked !== null) {
+        if (known !== undefined) this.longTexts.delete(text);
+        if (unwalked === "walking") {
+          const rows = this.letGo(text);
+          if (rows !== undefined) for (const row of rows) this.staleRows.add(row);
+          if (text.parentElement !== null) this.touch(text.parentElement, false);
+          this.changedFrom.delete(text);
+        }
+        return;
+      }
+    }
+    // The English it read before: a long text, none that a slot takes
+    // (""); ours where it still showed our write stood for the English we
+    // wrote it for (the user's "branch" for "Settings"); otherwise bb's
+    // text.
     let before: string | null;
     let wasBlank: boolean | undefined;
-    if (ours !== undefined) {
-      before = ours;
-      wasBlank = blankText(ours);
-    } else if (known !== undefined) {
+    if (written === undefined && known !== undefined) {
       before = "";
-      wasBlank = known < 0;
+      wasBlank = known === LONG_UNSEEN ? undefined : known < 0;
     } else {
-      before = record.oldValue;
+      const old = record.oldValue;
+      const ours = written !== undefined && old === written ? this.originalText.get(text) : undefined;
+      before = ours ?? old;
       wasBlank = before === null ? undefined : blankText(before);
     }
-    const long = data.length > ROW_TEXT_LIMIT;
     let blank: boolean;
     if (long) {
-      const word = wordAt(data, known ?? -1);
+      const word = wordAt(data, known !== undefined && known >= 0 ? known : -1);
       this.longTexts.set(text, word);
       blank = word < 0;
     } else {
@@ -3467,13 +3523,19 @@ export class Translator {
     /** Whether it may make other rows now; `undefined`: not known yet. */
     let other: boolean | undefined = wasBlank === undefined || wasBlank !== blank || undefined;
     // Long before and after: it fits no slot either way.
-    if (other === undefined && long && ours === undefined && known !== undefined) other = false;
+    if (other === undefined && long && written === undefined && known !== undefined) other = false;
     const rows = this.letGo(text);
     if (rows !== undefined) {
       for (const row of rows) {
         if (!(row.inside.has(text) && !row.fixed.includes(text))) {
           other ??= this.rowSlots(before!) !== this.rowSlots(data);
-          if (!other) continue;
+          if (!other) {
+            // The row stands: it reads the text as it is now
+            // (`RowState.english`), also when bb moves it.
+            const index = row.reads.indexOf(text);
+            if (index >= 0) row.english[index] = long ? (blank ? LONG_BLANK : LONG_WORDS) : data;
+            continue;
+          }
         }
         this.staleRows.add(row);
       }
@@ -3488,20 +3550,47 @@ export class Translator {
   }
 
   /**
+   * Whether `node` is in a node bb added that the plugin has not walked
+   * through yet (bb may have changed it off the page before it put it
+   * back, unseen): `"pending"` for the next flush (`added`), `"walking"`
+   * for the one running (`walking`, also where it walked through it
+   * already). A few nodes added are asked whether they hold it; more, the
+   * elements above it are looked up.
+   */
+  private unwalked(node: Node): "pending" | "walking" | null {
+    const walking = this.walking;
+    const pending = this.added;
+    if (walking === null && pending.size === 0) return null;
+    if ((walking?.size ?? 0) + pending.size <= 4) {
+      if (walking !== null) for (const added of walking) if (added.contains(node)) return "walking";
+      for (const added of pending) if (added.contains(node)) return "pending";
+      return null;
+    }
+    let found: "pending" | null = null;
+    for (let current: Node | null = node; current !== null; current = current.parentNode) {
+      if (walking?.has(current) === true) return "walking";
+      if (found === null && pending.has(current)) found = "pending";
+    }
+    return found;
+  }
+
+  /**
    * bb moved `text` (it came in a node bb added), also a text the plugin
    * never translates (a timer bb moved into a message, a mention). bb may
-   * have changed it off the page, where the plugin sees nothing: a long
-   * text (`longTexts`) is remembered where its word is found at once
-   * (`wordNear`), also one bb just added, and forgotten otherwise (its
-   * next change reads its old value), with no search through it. A row bb
+   * have changed it off the page, where the plugin sees nothing. Of a long
+   * text (`longTexts`) the word it had is kept where it still is (one code
+   * unit read); otherwise it is only known to be long (`LONG_UNSEEN`), with
+   * nothing read of it: the first read of a long text copies it. A row bb
    * took off the page that it left reads it no more (`letGo`).
    */
   private textMoved(text: Text): void {
     if (this.rows === null) return;
-    if (text.length > ROW_TEXT_LIMIT) {
-      const word = wordNear(text.data, this.longTexts.get(text) ?? -1);
-      if (word >= 0) this.longTexts.set(text, word);
-      else this.longTexts.delete(text);
+    const length = text.length;
+    if (length > ROW_TEXT_LIMIT) {
+      const known = this.longTexts.get(text);
+      if (known === undefined || known < 0 || known >= length || isSpace(text.data.charCodeAt(known))) {
+        this.longTexts.set(text, LONG_UNSEEN);
+      }
     } else {
       this.longTexts.delete(text);
     }
@@ -4215,17 +4304,10 @@ export class Translator {
       spaces,
       inside: new Set(found.reads.slice(first, last + 1)),
       lead: members[match.texts.findIndex((text) => text !== null)] ?? members[0]!,
+      anchor: found.nodes[found.at]!,
       pieceWise: match.pieceWise === true,
     };
-    let inContainer = this.rowsIn.get(found.container);
-    if (inContainer === undefined) {
-      inContainer = new Set();
-      this.rowsIn.set(found.container, inContainer);
-    }
-    // A row whose words bb rendered anew off the page (its first translated
-    // piece left the element, `rowHolds`) stands there no more: let go.
-    for (const other of inContainer) if (!found.container.contains(other.lead)) inContainer.delete(other);
-    inContainer.add(state);
+    this.standIn(state);
     for (const text of found.reads) {
       const rows = this.rowReads.get(text);
       if (rows === undefined) {
@@ -4252,6 +4334,22 @@ export class Translator {
       if (member.data !== next) this.writeText(member, next);
     }
     return true;
+  }
+
+  /**
+   * `row` stands in its element (`rowsIn`): a change bb makes there takes
+   * it apart. A row whose words bb rendered anew off the page (its first
+   * translated piece left the element, `rowHolds`) stands there no more:
+   * it is let go.
+   */
+  private standIn(row: RowState): void {
+    let rows = this.rowsIn.get(row.container);
+    if (rows === undefined) {
+      rows = new Set();
+      this.rowsIn.set(row.container, rows);
+    }
+    for (const other of rows) if (other !== row && !row.container.contains(other.lead)) rows.delete(other);
+    rows.add(row);
   }
 
   /**

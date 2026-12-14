@@ -1118,6 +1118,49 @@ describe.each(REGISTRY)("a long space bb fills and empties between a row's piece
 });
 
 /**
+ * A row whose element bb takes off the page, shows anew and puts back,
+ * then takes off again and puts back with the row's own nodes: the row
+ * stands again, and a text bb adds between its pieces takes it apart, as
+ * a first render of the page reads it (review 7).
+ */
+describe.each(REGISTRY)("a row bb puts back with its own nodes after it showed others in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("is taken apart by a text bb adds between its pieces", async () => {
+      const pieces = `<span>Waiting for approval</span> <span>to run</span> <span>Settings</span>`;
+      const build = () => {
+        document.body.innerHTML = `<div><span id="row">${pieces}</span></div>`;
+      };
+      build();
+      const tr = begin(locale, user);
+      const row = document.getElementById("row")!;
+      const host = row.parentElement!;
+      const own = [...row.childNodes];
+      row.remove();
+      await settle(tr);
+      row.innerHTML = pieces;
+      host.append(row);
+      await settle(tr);
+      row.remove();
+      await settle(tr);
+      row.replaceChildren(...own);
+      host.append(row);
+      await settle(tr);
+      row.insertBefore(document.createTextNode("other"), own[1]!);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          const again = document.getElementById("row")!;
+          again.insertBefore(document.createTextNode("other"), again.childNodes[1]!);
+        }),
+      );
+    });
+  });
+});
+
+/**
  * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
  * run" + a command, then bb writes a word into the span. The row dissolves
  * in every language, with the user's word for a piece and without it: the

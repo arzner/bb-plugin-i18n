@@ -1583,18 +1583,24 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   read again where it reads otherwise than when it was found, or is no
   longer found as it was (a mention that lost its mark, a space no longer
   locked, a piece before it that shows a row of its own): bb changed it
-  off the page, where the plugin sees nothing. A text that shows a
-  translation of ours stands for its English, so bb writing the user's
-  word for a label ("branch" for "Settings") as its new English is a
-  change of the text too. Only the elements above bb's change are looked
+  off the page, where the plugin sees nothing. A row bb puts back as it
+  was stands again, also after bb showed other nodes in its element, and
+  moving a standing row writes nothing. A text that shows a translation
+  of ours stands for its English while it still shows it, so bb writing
+  the user's word for a label ("branch" for "Settings") as its new
+  English is a change of the text too; what bb changed in a text off the
+  page counts as it reads when bb puts it back, also where it changes it
+  again before the plugin has walked through what bb added (a custom
+  element's callback when the plugin writes a hint). Only the elements above bb's change are looked
   at, once per update, each element read once, and only where a row stands
   or waits: a list of labels, an agent's streamed words or a count that
   ticks read no row, a timer after a row writes nothing and keeps one row
   however often bb renders the row anew, and a long message bb streams
   costs no copy of its old text, also where it follows a row in the row's
-  element or bb adds it or empties it, nor a read through a run of
-  whitespace it starts and ends with for each change, for each move of
-  bb's, or each time a row word beside it reads its element again.
+  element or bb adds it or empties it, also in one update, nor a read
+  through a run of whitespace it starts and ends with for each change,
+  for each move of bb's, or each time a row word beside it reads its
+  element again; a message bb adds far from rows is not read at all.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
