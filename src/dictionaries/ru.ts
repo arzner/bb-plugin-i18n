@@ -6259,8 +6259,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "Показаны первые столбцы ({n})." },
   { en: "Showing the first {n} rows and {n2} columns.", text: "Показаны первые строки ({n}) и столбцы ({n2})." },
   { en: "Show {name} panel", text: "Показать панель «{name}»" },
-  { en: "{name} is offline. Showing last update.", text: "{name} не в сети. Показано последнее обновление." },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} не в сети. Расход обновится, когда машина снова подключится." },
   { en: "{n} processor|{n} processors", text: "{n} процессор|{n} процессора|{n} процессоров" },
   { en: "Auto ({n})", text: "Авто ({n})" },
   { en: "{n} ready", text: "готово: {n}" },
@@ -6271,6 +6269,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "Предпросмотр CSV-файла «{name}»", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} не в сети. Показано последнее обновление.", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} не в сети. Расход обновится, когда машина снова подключится.", place: "usage-machine" },
   { en: "Open {name}", text: "Открыть тред «{name}»", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Открыть тред «{name}» (неотправленный черновик)", place: "thread" },
   { en: "New thread in {name}", text: "Новый тред в разделе «{name}»", place: "group" },

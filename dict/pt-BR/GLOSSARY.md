@@ -626,8 +626,10 @@ of the section above, the frame is the language's.
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
 plugin's own messages; the same and bb's other messages with "Showing last
 update." after them, each an exact entry of the whole note in `core.json` (a
-provider's own message keeps the whole note English); and the offline notes,
-the machine's name kept as written.
+provider's own message keeps the whole note English); and the offline notices,
+name hints of the usage panel's machine read only in the status line of the
+usage views, the machine's name kept as written (a provider's message that
+reads the same in an account's note stays English).
 
 | English | Portuguese |
 |---|---|

@@ -6124,8 +6124,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "Die ersten {n} Spalten werden angezeigt." },
   { en: "Showing the first {n} rows and {n2} columns.", text: "Die ersten {n} Zeilen und {n2} Spalten werden angezeigt." },
   { en: "Show {name} panel", text: "Bereich „{name}“ anzeigen" },
-  { en: "{name} is offline. Showing last update.", text: "{name} ist offline. Der letzte Stand wird angezeigt." },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist." },
   { en: "{n} processor|{n} processors", text: "{n} Prozessor|{n} Prozessoren" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} bereit" },
@@ -6136,6 +6134,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "CSV-Vorschau von „{name}“", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} ist offline. Der letzte Stand wird angezeigt.", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist.", place: "usage-machine" },
   { en: "Open {name}", text: "Thread „{name}“ öffnen", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Thread „{name}“ öffnen (nicht gesendeter Entwurf)", place: "thread" },
   { en: "New thread in {name}", text: "Neuer Thread im Abschnitt „{name}“", place: "group" },

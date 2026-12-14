@@ -4531,8 +4531,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "열 {n}개까지만 표시합니다." },
   { en: "Showing the first {n} rows and {n2} columns.", text: "행 {n}개, 열 {n2}개까지만 표시합니다." },
   { en: "Show {name} panel", text: "‘{name}’ 패널 표시" },
-  { en: "{name} is offline. Showing last update.", text: "“{name}” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다." },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "“{name}” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다." },
   { en: "{n} processor|{n} processors", text: "프로세서 {n}개" },
   { en: "Auto ({n})", text: "자동({n})" },
   { en: "{n} ready", text: "{n}개 준비됨" },
@@ -4543,6 +4541,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "“{name}” CSV 미리 보기", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "“{name}” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다.", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "“{name}” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다.", place: "usage-machine" },
   { en: "Open {name}", text: "“{name}” 스레드 열기", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "“{name}” 스레드 열기(제출하지 않은 임시 메시지)", place: "thread" },
   { en: "New thread in {name}", text: "“{name}” 섹션에 새 스레드", place: "group" },

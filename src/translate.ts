@@ -625,6 +625,8 @@ export const USAGE_SOURCE_LABEL = "Usage source";
 
 /** The leading icon of a usage location: a machine's `Laptop`, a usage source's `Layers` (an Account Pooler). */
 const USAGE_LOCATION_ICONS = ["Laptop", "Layers"].map((icon) => `[data-icon="${icon}"]:first-child`);
+/** bb 0.43's dot of a machine's status before its name in the usage panel's menu. */
+export const USAGE_STATUS_DOT = 'span[aria-hidden="true"][class~="rounded-full"]:first-child';
 
 /**
  * Where a picker of a usage location shows a machine's name or a usage
@@ -640,20 +642,39 @@ const USAGE_LOCATION_ICONS = ["Laptop", "Layers"].map((icon) => `[data-icon="${i
  *   the name in a `truncate` span, bb's chevron;
  * - an item of either menu (a portal: a Radix menu labelled by its button,
  *   on a phone a drawer labelled by its heading): the location's icon, the
- *   name in a `truncate` span, then bb's check mark.
+ *   name in a `truncate` span, then bb's check mark; in bb 0.43 a span
+ *   with the machine's status dot first, the name, bb's "Offline".
  */
 export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] button[aria-haspopup="menu"] span[class~="truncate"]';
 export const USAGE_SOURCE_BUTTON_NAME_SELECTOR = USAGE_LOCATION_ICONS.map(
   (icon) => `button[aria-haspopup="menu"] > ${icon} + span[class~="truncate"]`,
 ).join(",");
-export const USAGE_PICKER_ITEM_NAME_SELECTOR = ['[role="menuitemradio"]', '[role="menuitem"]']
-  .flatMap((item) => USAGE_LOCATION_ICONS.map((icon) => `${item} > ${icon} + span[class~="truncate"]`))
-  .join(",");
+export const USAGE_PICKER_ITEM_NAME_SELECTOR = [
+  ...['[role="menuitemradio"]', '[role="menuitem"]'].flatMap((item) =>
+    USAGE_LOCATION_ICONS.map((icon) => `${item} > ${icon} + span[class~="truncate"]`),
+  ),
+  `[role="menuitemradio"] > span > ${USAGE_STATUS_DOT} + span[class~="truncate"]`,
+].join(",");
 export const USAGE_PICKER_NAME_SELECTOR = [
   USAGE_PICKER_BUTTON_NAME_SELECTOR,
   USAGE_SOURCE_BUTTON_NAME_SELECTOR,
   USAGE_PICKER_ITEM_NAME_SELECTOR,
 ].join(",");
+
+/**
+ * The message of a notice of the usage panel and Settings → Usage (#219):
+ * bb's status line (`provider-usage` `ut` in the panel's tab panel, `Pm` in
+ * Settings → Usage's section), an icon first, then the message in a span.
+ * bb writes its own sentences there, the machine's state among them
+ * ("<machine> is offline. Showing last update."), never a provider's
+ * message, which goes into an account's note (a `p`).
+ */
+export const USAGE_NOTICE_SELECTOR = [
+  '[data-provider-usage-header] ~ [role="tabpanel"]',
+  'section[class~="@container/usage-settings"]',
+]
+  .map((view) => `${view} [role="status"] > svg[data-icon]:first-child + span`)
+  .join(",");
 
 /** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';

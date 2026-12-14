@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 36 |
+| templates | 131 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -209,8 +209,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 僅顯示前 `{n}` 欄。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 僅顯示前 `{n}` 列和前 `{n2}` 欄。 |
 | Show `{name}` panel | 顯示「`{name}`」面板 |
-| `{name}` is offline. Showing last update. | `{name}` 已離線，顯示上次更新的資料。 |
-| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` 已離線，重新連線後將重新整理用量。 |
 | `{n}` processor<br>`{n}` processors | `{n}` 個處理器 |
 | Auto (`{n}`) | 自動（`{n}`） |
 | `{n}` ready | `{n}` 個就緒 |
@@ -231,6 +229,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」的 CSV 預覽 |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已離線，顯示上次更新的資料。 |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已離線，重新連線後將重新整理用量。 |
 | Open `{name}` | the link over a thread's row in the sidebar | 開啟對話「`{name}`」 |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 開啟對話「`{name}`」（有未送出的草稿） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 在「`{name}`」區段中建立新對話 |
@@ -252,9 +252,9 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹：資料夾「`{name2}`」的工作樹 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹：資料夾「`{name3}`」的工作樹 |
-| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | 用量所在機器：`{name}` |
-| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` 所有帳號的用量 |
-| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` 上 `{name2}` 的用量 |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | 用量所在機器：`{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 所有帳號的用量 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 上 `{name2}` 的用量 |
 | Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 調整帳號「`{name}`」的順序 |
 | Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 開啟帳號「`{name}`」 |
 | `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | 帳號「`{name}`」的操作 |

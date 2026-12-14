@@ -4972,8 +4972,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "最初の{n}列を表示しています。" },
   { en: "Showing the first {n} rows and {n2} columns.", text: "最初の{n}行と{n2}列を表示しています。" },
   { en: "Show {name} panel", text: "「{name}」パネルを表示" },
-  { en: "{name} is offline. Showing last update.", text: "{name} はオフラインです。前回の更新内容を表示しています。" },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} はオフラインです。再接続すると使用量が更新されます。" },
   { en: "{n} processor|{n} processors", text: "プロセッサー{n}個" },
   { en: "Auto ({n})", text: "自動（{n}）" },
   { en: "{n} ready", text: "{n}件準備完了" },
@@ -4984,6 +4982,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "「{name}」の CSV プレビュー", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} はオフラインです。前回の更新内容を表示しています。", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} はオフラインです。再接続すると使用量が更新されます。", place: "usage-machine" },
   { en: "Open {name}", text: "スレッド「{name}」を開く", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "スレッド「{name}」を開く（未送信の下書きあり）", place: "thread" },
   { en: "New thread in {name}", text: "「{name}」セクションに新しいスレッド", place: "group" },

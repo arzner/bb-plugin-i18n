@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 131 |
-| hints with the name their place shows | 36 |
+| templates | 129 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -211,8 +211,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
 | Showing the first `{n}` rows and `{n2}` columns. | Die ersten `{n}` Zeilen und `{n2}` Spalten werden angezeigt. |
 | Show `{name}` panel | Bereich „`{name}`“ anzeigen |
-| `{name}` is offline. Showing last update. | `{name}` ist offline. Der letzte Stand wird angezeigt. |
-| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | `{n}` bereit |
@@ -233,6 +231,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | CSV-Vorschau von „`{name}`“ |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` ist offline. Der letzte Stand wird angezeigt. |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
 | Open `{name}` | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen (nicht gesendeter Entwurf) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Neuer Thread im Abschnitt „`{name}`“ |
@@ -254,9 +254,9 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“: Worktree des Ordners „`{name2}`“ |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“: Worktree des Ordners „`{name3}`“ |
-| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Rechner für die Nutzung: `{name}` |
-| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Nutzung von `{name}` für alle Konten |
-| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Nutzung von `{name2}` auf `{name}` |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Rechner für die Nutzung: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Nutzung von `{name}` für alle Konten |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Nutzung von `{name2}` auf `{name}` |
 | Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ verschieben |
 | Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ öffnen |
 | `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Aktionen für Konto „`{name}`“ |

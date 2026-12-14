@@ -4480,8 +4480,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "Mostrando as primeiras {n} colunas." },
   { en: "Showing the first {n} rows and {n2} columns.", text: "Mostrando as primeiras {n} linhas e {n2} colunas." },
   { en: "Show {name} panel", text: "Mostrar painel “{name}”" },
-  { en: "{name} is offline. Showing last update.", text: "{name} está offline. Mostrando a última atualização." },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} está offline. O uso será atualizado quando a máquina se reconectar." },
   { en: "{n} processor|{n} processors", text: "{n} processador|{n} processadores" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} pronto|{n} prontos" },
@@ -4492,6 +4490,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "Prévia CSV de “{name}”", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} está offline. Mostrando a última atualização.", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} está offline. O uso será atualizado quando a máquina se reconectar.", place: "usage-machine" },
   { en: "Open {name}", text: "Abrir a conversa “{name}”", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Abrir a conversa “{name}” (rascunho não enviado)", place: "thread" },
   { en: "New thread in {name}", text: "Nova conversa na seção “{name}”", place: "group" },

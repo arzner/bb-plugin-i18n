@@ -4531,8 +4531,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "僅顯示前 {n} 欄。" },
   { en: "Showing the first {n} rows and {n2} columns.", text: "僅顯示前 {n} 列和前 {n2} 欄。" },
   { en: "Show {name} panel", text: "顯示「{name}」面板" },
-  { en: "{name} is offline. Showing last update.", text: "{name} 已離線，顯示上次更新的資料。" },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} 已離線，重新連線後將重新整理用量。" },
   { en: "{n} processor|{n} processors", text: "{n} 個處理器" },
   { en: "Auto ({n})", text: "自動（{n}）" },
   { en: "{n} ready", text: "{n} 個就緒" },
@@ -4543,6 +4541,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "「{name}」的 CSV 預覽", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} 已離線，顯示上次更新的資料。", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} 已離線，重新連線後將重新整理用量。", place: "usage-machine" },
   { en: "Open {name}", text: "開啟對話「{name}」", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "開啟對話「{name}」（有未送出的草稿）", place: "thread" },
   { en: "New thread in {name}", text: "在「{name}」區段中建立新對話", place: "group" },

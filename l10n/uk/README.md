@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 132 |
-| hints with the name their place shows | 36 |
+| templates | 130 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -210,8 +210,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показано перші рядки (`{n}`) і стовпці (`{n2}`). |
 | Show `{name}` panel | Показати панель «`{name}`» |
-| `{name}` is offline. Showing last update. | `{name}` не в мережі. Показано останнє оновлення. |
-| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процесор<br>**2, 3, 4:** `{n}` процесори<br>**0, 5, 6:** `{n}` процесорів<br>**0.5:** `{n}` процесора |
 | Auto (`{n}`) | Авто (`{n}`) |
 | `{n}` ready | готово: `{n}` |
@@ -232,6 +230,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Перегляд CSV-файлу «`{name}`» |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Показано останнє оновлення. |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 | Open `{name}` | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» (ненадіслана чернетка) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Новий тред у розділі «`{name}`» |
@@ -253,9 +253,9 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`»: робоче дерево теки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`»: робоче дерево теки «`{name3}`» |
-| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Машина для використання: `{name}` |
-| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Використання `{name}` для всіх облікових записів |
-| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Використання `{name2}` на `{name}` |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Машина для використання: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Використання `{name}` для всіх облікових записів |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | Використання `{name2}` на `{name}` |
 | Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Перемістити обліковий запис «`{name}`» |
 | Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Відкрити обліковий запис «`{name}`» |
 | `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Дії з обліковим записом «`{name}`» |

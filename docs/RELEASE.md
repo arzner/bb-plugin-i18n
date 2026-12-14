@@ -173,12 +173,15 @@ by markup and bb's labels too; compare them with
 the name its whole text in a `span.truncate`, bb's "Usage" while it shows
 none; bb 0.43 nests the span one deeper), its items (`menuitemradio` with the
 `aria-label` of the name, the `Laptop` or `Layers` icon first, the name in
-`span.truncate` after it), its `mobileTitle` "Usage source", and the tab
+`span.truncate` after it; bb 0.43 a span with a status dot first), its
+`mobileTitle` "Usage source" ("Usage machine" in bb 0.43), the tab
 panel's `aria-label` ("Provider usage", "<machine> usage for all
-accounts", "<machine> <provider> usage", the provider the selected `w-7`
-tab, `w-8` in bb 0.43); in its settings chunk the picker
-labelled "Usage source" (icon, `span.truncate`, chevron) and its
-`menuitem`s; in the `account-pool` chunk the dialogs' shell (an `h2` title
+accounts", "<machine> <provider> usage", the provider read from it after
+the machine), and the notice `ut` (`[role="status"]`, an icon, the
+message in a span; `CloudOff` for a machine that is offline); in its settings chunk the picker
+labelled "Usage source" (icon, `span.truncate`, chevron), its
+`menuitem`s and its notice `Pm` (`[role="status"]`, the `Info` icon, the
+message); in the `account-pool` chunk the dialogs' shell (an `h2` title
 that labels a `[role="dialog"]` marked `data-bb-plugin="account-pool"`,
 also a phone's drawer), the details dialog's `dl` of facts (no other
 dialog of the plugin has one) and the titles `Remove ${label}?` and
@@ -187,8 +190,10 @@ Showing last update.` has an exact entry per message in `core.json` (the
 server's "Usage could not be refreshed.", "Usage resources could not be
 listed." and "Usage could not be collected.", the provider plugins'
 messages about plan usage), so check which messages the panel shows that
-way and add the new ones; `${displayName} is offline. …` is in
-`patterns.json`. The server's two messages are not in the snapshot
+way and add the new ones; `${displayName} is offline. …` is a
+`usage-machine` name hint in `patterns.json`, read only in those notices
+(`USAGE_NOTICE_SELECTOR`): if bb ever writes a provider's message into a
+notice, or the offline sentence elsewhere, follow it there. The server's two messages are not in the snapshot
 (`provider-usage/dist/server.js`, #198); follow a change of their words
 in the dictionaries.
 

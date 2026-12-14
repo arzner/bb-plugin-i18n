@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 36 |
+| templates | 131 |
+| hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 51 |
@@ -209,8 +209,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
-| `{name}` is offline. Showing last update. | `{name}` はオフラインです。前回の更新内容を表示しています。 |
-| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` はオフラインです。再接続すると使用量が更新されます。 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |
 | `{n}` ready | `{n}`件準備完了 |
@@ -231,6 +229,8 @@ in its place, never for another label of the same shape.
 | English | Place | Translation |
 |---|---|---|
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」の CSV プレビュー |
+| `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` はオフラインです。前回の更新内容を表示しています。 |
+| `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` はオフラインです。再接続すると使用量が更新されます。 |
 | Open `{name}` | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く（未送信の下書きあり） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションに新しいスレッド |
@@ -252,9 +252,9 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name2}`」のワークツリー |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name3}`」のワークツリー |
-| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | 使用量を取得するマシン：`{name}` |
-| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` のすべてのアカウントの使用量 |
-| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` の `{name2}` の使用量 |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | 使用量を取得するマシン：`{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` のすべてのアカウントの使用量 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` の `{name2}` の使用量 |
 | Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を並べ替え |
 | Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を開く |
 | `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」の操作 |

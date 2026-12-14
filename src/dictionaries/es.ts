@@ -4491,8 +4491,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "Mostrando las primeras {n} columnas." },
   { en: "Showing the first {n} rows and {n2} columns.", text: "Mostrando las primeras {n} filas y {n2} columnas." },
   { en: "Show {name} panel", text: "Mostrar panel «{name}»" },
-  { en: "{name} is offline. Showing last update.", text: "{name} está sin conexión. Se muestra la última actualización." },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} está sin conexión. El uso se actualizará cuando se vuelva a conectar." },
   { en: "{n} processor|{n} processors", text: "{n} procesador|{n} procesadores" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} listo|{n} listos" },
@@ -4503,6 +4501,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "Vista previa CSV de «{name}»", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} está sin conexión. Se muestra la última actualización.", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} está sin conexión. El uso se actualizará cuando se vuelva a conectar.", place: "usage-machine" },
   { en: "Open {name}", text: "Abrir el hilo «{name}»", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Abrir el hilo «{name}» (borrador sin enviar)", place: "thread" },
   { en: "New thread in {name}", text: "Nuevo hilo en la sección «{name}»", place: "group" },

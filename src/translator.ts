@@ -88,6 +88,7 @@ import {
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
   USAGE_MACHINE_LABEL,
+  USAGE_NOTICE_SELECTOR,
   USAGE_PANEL_ACCOUNT_SELECTOR,
   USAGE_PANEL_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
@@ -97,6 +98,7 @@ import {
   USAGE_PROVIDER_TAB_SELECTOR,
   USAGE_SOURCE_BUTTON_NAME_SELECTOR,
   USAGE_SOURCE_LABEL,
+  USAGE_STATUS_DOT,
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
@@ -413,18 +415,20 @@ const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR}`;
 const USAGE_PANEL_PICKER = '[data-provider-usage-header] button[aria-haspopup="menu"]';
 /** The usage panel's header (bb 0.52's `provider-usage`), right before its tab panel. */
 const USAGE_PANEL_HEADER = "[data-provider-usage-header]";
-/** A provider's selected tab in that header (`USAGE_PROVIDER_TAB_SELECTOR`; bb 0.43's are `w-8`). */
-const USAGE_SELECTED_PROVIDER = ["w-7", "w-8"]
-  .map((width) => `:scope > [role="tablist"] > button[role="tab"][class~="${width}"][aria-selected="true"]`)
-  .join(",");
 /** What a provider's tab panel's `aria-label` ends with: "<machine> <provider> usage". */
 const USAGE_SUFFIX = " usage";
 /** bb's own `aria-label` of the tab panel without a machine and a provider. */
 const PROVIDER_USAGE = "Provider usage";
 /** The name in an item of a usage location's menu, read from the item (`USAGE_PICKER_ITEM_NAME_SELECTOR`). */
-const USAGE_ITEM_NAME = ["Laptop", "Layers"]
-  .map((icon) => `:scope > [data-icon="${icon}"]:first-child + span[class~="truncate"]`)
-  .join(",");
+const USAGE_ITEM_NAME = [
+  ...["Laptop", "Layers"].map((icon) => `:scope > [data-icon="${icon}"]:first-child + span[class~="truncate"]`),
+  `:scope > span > ${USAGE_STATUS_DOT} + span[class~="truncate"]`,
+].join(",");
+/**
+ * bb's notices of a machine's state in the usage views, each the words
+ * after the machine's name (`usageNotice`).
+ */
+const USAGE_NOTICE_ENDINGS = [" is offline. Showing last update.", " is offline. Usage will refresh when it reconnects."];
 /**
  * bb 0.52's titles of the Account Pooler's dialogs around an account's
  * label, each the words before the label and after it: "Remove <label>?",
@@ -906,6 +910,7 @@ export class Translator {
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
+          this.queueUsagePanel(added, true);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -914,6 +919,7 @@ export class Translator {
         this.queueMachineCheckbox(record.target);
         this.queueCommitSubject(record);
         this.queueAccountDialog(record.target);
+        this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the row is read again.
         this.markRowsAround(record.target);
       }
@@ -936,15 +942,18 @@ export class Translator {
   }
 
   /**
-   * The usage panel's picker or a provider's tab changed (#217): the tab
-   * panel, whose `aria-label` names both, is read again. bb leaves that
-   * label as it was where it reads the same for another pair ("East Coast
-   * Codex usage" of the machine "East" and the provider "Coast Codex", then
-   * of "East Coast" and "Codex").
+   * Something in the usage panel's header changed or came (#217), with
+   * `added` a node added to the page, which may hold the header: the tab
+   * panel, whose `aria-label` names the machine the header's picker shows,
+   * is read again, whatever order bb rendered the two in, and where bb
+   * leaves that label as it was because it reads the same for another
+   * pair ("East Coast Codex usage" of the machine "East" and the provider
+   * "Coast Codex", then of "East Coast" and "Codex").
    */
-  private queueUsagePanel(node: Node): void {
+  private queueUsagePanel(node: Node, added = false): void {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const header = element?.closest(USAGE_PANEL_HEADER);
+    if (element == null) return;
+    const header = element.closest(USAGE_PANEL_HEADER) ?? (added ? element.querySelector(USAGE_PANEL_HEADER) : null);
     const panel = header?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
     if (panel != null) this.queue.add(panel);
   }
@@ -1311,12 +1320,14 @@ export class Translator {
       return;
     }
     // The title of an Account Pooler's dialog that names an account
-    // ("Remove <label>?"): by the account's name hints only. First: on a
-    // phone the dialog is a drawer labelled by its title, which reads like
-    // a group's touch sheet (`sheetTitle`).
-    const dialogTitle = this.accountDialogTitle(node, english);
-    if (dialogTitle !== undefined) {
-      const next = dialogTitle ?? (ours ? english : null);
+    // ("Remove <label>?"), and a usage notice that names a machine
+    // ("<machine> is offline. …"): by the place's name hints only. First:
+    // on a phone the dialog is a drawer labelled by its title, which reads
+    // like a group's touch sheet (`sheetTitle`).
+    let placed = this.accountDialogTitle(node, english);
+    if (placed === undefined) placed = this.usageNotice(node, english);
+    if (placed !== undefined) {
+      const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
       this.placedTexts.add(node);
       return;
@@ -1948,11 +1959,11 @@ export class Translator {
    * shows (`usagePanelMachine`), on the picker's button ("Usage machine:
    * <name>") and on the tab panel ("<machine> usage for all accounts"), and
    * with the provider the tab panel shows after it ("<machine> <provider>
-   * usage"): the selected provider's tab in the header, or with a single
-   * provider (no tabs) what the hint holds between the machine's name and
-   * " usage". `null` for any other element, while the picker shows no
-   * machine, and for a hint that does not start with the machine's name
-   * (bb's "Provider usage").
+   * usage"): what the hint holds between the machine's name and " usage",
+   * bb's provider of the selected tab, so no tab is read (the page gives the
+   * machine, which tells where the provider starts). `null` for any other
+   * element, while the picker shows no machine, and for a hint that does
+   * not start with the machine's name (bb's "Provider usage").
    */
   private usageMachineNames(element: Element, english: string): PlaceNames[] | null {
     if (element.matches(USAGE_PANEL_PICKER)) {
@@ -1964,13 +1975,7 @@ export class Translator {
     const picker = header?.querySelector('button[aria-haspopup="menu"]');
     const machine = header == null || picker == null ? null : this.usagePanelMachine(picker);
     if (machine === null || english === PROVIDER_USAGE || !english.startsWith(`${machine} `)) return null;
-    const tab = header!.querySelector(USAGE_SELECTED_PROVIDER);
-    const provider =
-      tab !== null
-        ? this.originalAttribute(tab, "aria-label")
-        : header!.querySelector(':scope > [role="tablist"]') === null && english.endsWith(USAGE_SUFFIX)
-          ? english.slice(machine.length + 1, english.length - USAGE_SUFFIX.length)
-          : null;
+    const provider = english.endsWith(USAGE_SUFFIX) ? english.slice(machine.length + 1, english.length - USAGE_SUFFIX.length) : null;
     return provider === null || provider.trim().length === 0 ? [machine] : [machine, [machine, provider]];
   }
 
@@ -2028,6 +2033,27 @@ export class Translator {
     const label = english.slice(form[0].length, english.length - form[1].length);
     if (label.trim().length === 0 || this.userLabel(node, title, english)) return undefined;
     return this.nameHints?.translate("account", english, label) ?? null;
+  }
+
+  /**
+   * The translation of `english`, the text of a notice of the usage panel
+   * or Settings → Usage (`USAGE_NOTICE_SELECTOR`, a single text), where bb
+   * wrote a machine's name before one of its sentences about the machine's
+   * state (`USAGE_NOTICE_ENDINGS`, #219): the `usage-machine` name hint's
+   * with that name, kept as written, or `null` (English) where no entry
+   * gives the notice. Only there: a provider's message that reads the same
+   * ("API endpoint is offline." in an account's note) stays English.
+   * `undefined` for any other text, and for a notice the user's own entries
+   * translate as a whole (`userLabel`, #191).
+   */
+  private usageNotice(node: Text, english: string): string | null | undefined {
+    const notice = node.parentElement;
+    if (notice === null || notice.childNodes.length !== 1 || !notice.matches(USAGE_NOTICE_SELECTOR)) return undefined;
+    const ending = USAGE_NOTICE_ENDINGS.find((end) => english.length > end.length && english.endsWith(end));
+    if (ending === undefined) return undefined;
+    const name = english.slice(0, english.length - ending.length);
+    if (name.trim().length === 0 || this.userLabel(node, notice, english)) return undefined;
+    return this.nameHints?.translate("usage-machine", english, name) ?? null;
   }
 
   /**

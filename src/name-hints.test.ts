@@ -256,7 +256,10 @@ describe("a name hint with its place's name", () => {
     expect(readingsIn("{name} {name2} usage", "Server usage")).toEqual([]);
     expect(readingsIn("{name} {name2} usage", "Server Codex")).toEqual([]);
     expect(readingsIn("Usage machine: {name}", "Usage machine: Server")).toEqual([["Server"]]);
-    expect(readingsIn("{name} {name2} usage", "a b c d e f g h i j k usage", 3)).toHaveLength(3);
+    // Every place between the words: nine readings of ten words, the last "A" and the rest.
+    const many = readingsIn("{name} {name2} usage", "A B C D E F G H I J usage");
+    expect(many).toHaveLength(9);
+    expect(many.at(-1)).toEqual(["A", "B C D E F G H I J"]);
   });
 
   it("tells whether a text has an entry's words in one pass, a long one too", () => {

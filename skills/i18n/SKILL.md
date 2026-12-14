@@ -47,7 +47,8 @@ menu of its settings page, a folder's row on a project's page, the menu
 of a plugin's page, the machine a terminal starts on ("Machine: <name>"),
 the count menus and folder checkboxes of a project's warm worktrees in
 the worktree plugin's settings, the sidebar usage panel's machine picker
-and tab panel ("Usage machine: <name>", "<machine> <provider> usage"), and
+and tab panel ("Usage machine: <name>", "<machine> <provider> usage") and
+the usage notices of a machine's state ("<machine> is offline. …"), and
 an account's row and dialog titles in the Account Pooler ("Remove
 <label>?"), with the name the place has to show for it (`names` in JSON
 when a hint holds several: the project's, the machine's, the folder's).

@@ -57,8 +57,10 @@
  *   machine picker's button ("Usage machine: <name>") and of its tab panel
  *   ("<machine> usage for all accounts", "<machine> <provider> usage");
  *   `{name}` is the machine or the usage source the picker shows, `{name2}`
- *   the provider whose tab is selected (with one provider, what the hint
- *   holds between the machine's name and " usage"). The two names stand
+ *   the provider, what the hint holds between the machine's name and
+ *   " usage". Also the notices of the usage panel and Settings → Usage
+ *   about a machine's state ("<machine> is offline. Showing last update."),
+ *   the machine's name read from the notice itself, which only bb writes. The two names stand
  *   side by side with a space between them: the page gives the first, so
  *   the hint is never split (`ADJACENT_NAMES`).
  * - `account`: an account's row in the Account Pooler, and the titles of
@@ -133,8 +135,9 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
  * them: the usage panel's "<machine> <provider> usage". Elsewhere words
  * between two names tell where one ends ("Pool {name} {name2}" could split
  * "Pool A B C" two ways); here the page gives the machine's name, so the
- * hint is read with it (`translate`) and never split. Only `namesIn`, which
- * explains a hint without the page, takes one of the readings.
+ * hint is read with it (`translate`) and never split. Only `bb i18n
+ * translate`, which explains a hint without the page, lists every reading
+ * (`readingsIn`).
  */
 export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
 
@@ -224,7 +227,7 @@ export function describePlace(place: NamePlace): string {
     case "usage-machine":
       return (
         "the sidebar's usage panel, its machine picker's button and its tab panel " +
-        "(the machine or the usage source first, then the provider)"
+        "(the machine or the usage source first, then the provider), and the usage notices of a machine's state"
       );
     case "account":
       return "an account's row in the Account Pooler and the titles of its dialogs (its label)";
@@ -377,13 +380,15 @@ function holdsPieces(pieces: readonly string[], hint: string): boolean {
 }
 
 /**
- * Every reading of `hint` in the slots of `en` (`namesIn`), up to `limit`:
- * where two names stand side by side (`ADJACENT_NAMES`), only the page
- * tells where one ends ("Server Claude Code usage": "Server" and "Claude
- * Code", or "Server Claude" and "Code"). In the order of `namesIn`'s
- * reading, the first slot taking the most.
+ * Every reading of `hint` in the slots of `en` (`namesIn`): where two
+ * names stand side by side (`ADJACENT_NAMES`), only the page tells where
+ * one ends ("Server Claude Code usage": "Server" and "Claude Code", or
+ * "Server Claude" and "Code"). In the order of `namesIn`'s reading, the
+ * first slot taking the most. A place of adjacent names has two, so the
+ * readings are as many as the places the words between them fit, each
+ * listed.
  */
-export function readingsIn(en: string, hint: string, limit = 8): readonly (readonly string[])[] {
+export function readingsIn(en: string, hint: string): readonly (readonly string[])[] {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
   const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
     match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
@@ -392,7 +397,6 @@ export function readingsIn(en: string, hint: string, limit = 8): readonly (reado
   const readings: string[][] = [];
   const end = hint.length - pieces[pieces.length - 1]!.length;
   const walk = (index: number, at: number, values: string[]) => {
-    if (readings.length >= limit) return;
     if (index === pieces.length - 1) {
       if (end - at < 1) return;
       const all = [...values, hint.slice(at, end)];

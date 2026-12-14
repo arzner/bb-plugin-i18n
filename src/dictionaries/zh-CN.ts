@@ -6193,8 +6193,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Showing the first {n} columns.", text: "仅显示前 {n} 列。" },
   { en: "Showing the first {n} rows and {n2} columns.", text: "仅显示前 {n} 行和前 {n2} 列。" },
   { en: "Show {name} panel", text: "显示“{name}”面板" },
-  { en: "{name} is offline. Showing last update.", text: "{name} 已离线，显示上次更新的数据。" },
-  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} 已离线，重新连接后将刷新用量。" },
   { en: "{n} processor|{n} processors", text: "{n} 个处理器" },
   { en: "Auto ({n})", text: "自动（{n}）" },
   { en: "{n} ready", text: "{n} 个就绪" },
@@ -6205,6 +6203,8 @@ export const patterns: readonly PatternEntry[] = [
 
 export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} CSV preview", text: "“{name}”的 CSV 预览", place: "csv" },
+  { en: "{name} is offline. Showing last update.", text: "{name} 已离线，显示上次更新的数据。", place: "usage-machine" },
+  { en: "{name} is offline. Usage will refresh when it reconnects.", text: "{name} 已离线，重新连接后将刷新用量。", place: "usage-machine" },
   { en: "Open {name}", text: "打开对话“{name}”", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "打开对话“{name}”（有未提交的草稿）", place: "thread" },
   { en: "New thread in {name}", text: "在“{name}”分区中新建对话", place: "group" },
